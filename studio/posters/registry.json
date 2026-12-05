@@ -1939,5 +1939,36 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "carousel-20261205-cover": {
+  "date": "2026-12-05",
+  "title": "Jio Platforms’ $480 million software bet",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "carousel-20261205",
+  "story": "carousel-20261205",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art-reimagine",
+   "upscale-x4-x2",
+   "caricature-painted-into-editor-art",
+   "relabelled-props",
+   "poster-paper-header",
+   "double-rule"
+  ],
+  "newMove": "caricature-painted-into-editor-art",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg"
+  ],
+  "file": "studio/posters/carousel-20261205-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

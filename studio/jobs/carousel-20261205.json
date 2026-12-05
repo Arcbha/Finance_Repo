@@ -1,67 +1,79 @@
 {
-  "id": "carousel-20261205",
-  "started": "2026-12-05T05:00:57Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-05T05:00:57Z",
-      "note": "/carousel carousel-20261205"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-05T05:01:05Z"
-    },
-    {
-      "stage": "pop-culture",
-      "at": "2026-12-05T05:02:21Z"
-    },
-    {
-      "stage": "freshness-brief",
-      "at": "2026-12-05T05:02:35Z"
-    },
-    {
-      "stage": "spacing-plan",
-      "at": "2026-12-05T05:03:15Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-05T05:03:39Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-05T05:33:54Z",
-      "note": "Claude Opus poster-artist did not complete. Check the Claude account pool."
-    }
+ "id": "carousel-20261205",
+ "started": "2026-12-05T05:00:57Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-05T05:00:57Z",
+   "note": "/carousel carousel-20261205"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-05T05:01:05Z"
+  },
+  {
+   "stage": "pop-culture",
+   "at": "2026-12-05T05:02:21Z"
+  },
+  {
+   "stage": "freshness-brief",
+   "at": "2026-12-05T05:02:35Z"
+  },
+  {
+   "stage": "spacing-plan",
+   "at": "2026-12-05T05:03:15Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-05T05:03:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-05T05:33:54Z",
+   "note": "Claude Opus poster-artist did not complete. Check the Claude account pool."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-05T05:58:19Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-05T05:58:19Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-05T06:04:22Z",
+   "note": "cover options a+c rendered, poster.py render PASS, colour gate PASS both dirs"
+  }
+ ],
+ "command": "/carousel carousel-20261205",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "updated": "2026-12-05T06:04:22Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "5/5 · cover options ready",
+ "next": "COVER OPTIONS carousel-20261205: a (same-art, studio pick) and c (wild) in concepts/; palette in both color.json; Sol finishes the picked cover per cover-strategy.md",
+ "heartbeat": "2026-12-05T06:01:25Z",
+ "cost": {
+  "session_pct": 26.0,
+  "weekly_pct": 3.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/carousel carousel-20261205",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "updated": "2026-12-05T05:33:54Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "poster-artist",
-  "progress": "5/5 · cover concepts",
-  "next": "Make the same-art and wild cover stills with one shared palette",
-  "heartbeat": "2026-12-05T05:32:04Z",
-  "blocked": "Claude Opus poster-artist did not complete. Check the Claude account pool.",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 26.0,
     "weekly_pct": 3.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 26.0,
-        "weekly_pct": 3.0,
-        "minutes": 30.0
-      }
-    },
-    "minutes": 30.0,
-    "failovers": 0,
-    "finished": "2026-12-05T05:33:51+00:00",
-    "kind": "carousel"
-  }
+    "minutes": 30.0
+   }
+  },
+  "minutes": 30.0,
+  "failovers": 0,
+  "finished": "2026-12-05T05:33:51+00:00",
+  "kind": "carousel"
+ }
 }

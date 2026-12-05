@@ -16,18 +16,63 @@
    "layout": "poster-panel",
    "motif": "figure",
    "focal": "the grinning Mukesh Ambani showman holding up two jars of software",
-   "fonts": {"display": "Fraunces 800 (opsz 144, SOFT 60, WONK 1)", "body": "Satoshi 600"},
+   "fonts": {
+    "display": "Fraunces 800 (opsz 144, SOFT 60, WONK 1)",
+    "body": "Satoshi 600"
+   },
    "typePx": 124,
-   "geometry": {"tag": [76, 150], "headline": [72, 198, 940, "3 lines, line-height 0.92"], "rules": [538, 548], "art": [0, 560, 1080, 824]},
+   "geometry": {
+    "tag": [
+     76,
+     150
+    ],
+    "headline": [
+     72,
+     198,
+     940,
+     "3 lines, line-height 0.92"
+    ],
+    "rules": [
+     538,
+     548
+    ],
+    "art": [
+     0,
+     560,
+     1080,
+     824
+    ]
+   },
    "lineage": "bm-20261130-173110-shots-15 (painted ringmaster ad) → kept the medium, the pose, the tightrope cast, the jar-and-label grammar and the sky; fresh: faces recast as the Ambanis, labels recast as the software venture, ivory poster header",
    "assets": [
-    {"file": "assets/magician-original.jpg", "source": "studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg (editor bookmark, 219×167)", "marks": "the jar brand labels covered completely by the new labels; no signature or watermark found"},
-    {"file": "assets/ref/mukesh-a.jpg", "source": "https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg", "use": "likeness reference only, repainted (never shown as a photo)"},
-    {"file": "assets/ref/akash.jpg", "source": "https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg", "use": "likeness reference only, repainted"},
-    {"file": "assets/ref/isha-b.jpg", "source": "https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg", "use": "likeness reference only (face crop), repainted; the watermark sits on the dress, outside the crop"}
+    {
+     "file": "assets/magician-original.jpg",
+     "source": "studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg (editor bookmark, 219×167)",
+     "marks": "the jar brand labels covered completely by the new labels; no signature or watermark found"
+    },
+    {
+     "file": "assets/ref/mukesh-a.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg",
+     "use": "likeness reference only, repainted (never shown as a photo)"
+    },
+    {
+     "file": "assets/ref/akash.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg",
+     "use": "likeness reference only, repainted"
+    },
+    {
+     "file": "assets/ref/isha-b.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg",
+     "use": "likeness reference only (face crop), repainted; the watermark sits on the dress, outside the crop"
+    }
    ],
    "newMove": "caricature-painted-into-editor-art",
-   "loop": "for Sol: framing fixed — the showman raises both jars a little and tips them toward the viewer (cut-out arms + jars rotating about the shoulders), Akash steps along the rope and Isha swings (cut-out layers at their own speeds); never a zoom"
+   "loop": "for Sol: framing fixed — the showman raises both jars a little and tips them toward the viewer (cut-out arms + jars rotating about the shoulders), Akash steps along the rope and Isha swings (cut-out layers at their own speeds); never a zoom",
+   "src": "studio/posters/carousel-20261205-cover/concepts/a.jpg",
+   "slides_src": [],
+   "palette": "color.json (colorist, seeds p0462 + p0007): ivory FFF8EA ground, navy 14224A headline + rules, vermilion C2321F tag",
+   "face": "Mukesh repainted 2026-12-05 (tools/repaint_mukesh.py, eye-aligned, caricature warp, painting-skin transfer, painted planes + ink contour); v1 kept as assets/magician-ambani-v1.png",
+   "finish": "Sol: render with python3 engine/poster.py render carousel-20261205-cover after copying this page to poster.html (assets/ paths); a is already copied and passes the audit"
   },
   {
    "id": "c",
@@ -44,18 +89,64 @@
    "layout": "stacked-cargo",
    "motif": "crate",
    "focal": "the Mukesh Ambani showman rising out of the export crate",
-   "fonts": {"display": "Tanker (stencil-cut by mask)", "body": "Satoshi 600/700"},
+   "fonts": {
+    "display": "Tanker (stencil-cut by mask)",
+    "body": "Satoshi 600/700"
+   },
    "typePx": 128,
-   "geometry": {"art": [0, 110, 1080, 824], "lid": [696, 30], "crate": [720, 660], "tag": [76, 792], "stamp": ["right 76", 778], "headline": [72, 840, 940, "3 lines, line-height 0.94"]},
+   "geometry": {
+    "art": [
+     0,
+     110,
+     1080,
+     824
+    ],
+    "lid": [
+     696,
+     30
+    ],
+    "crate": [
+     720,
+     660
+    ],
+    "tag": [
+     76,
+     792
+    ],
+    "stamp": [
+     "right 76",
+     778
+    ],
+    "headline": [
+     72,
+     840,
+     940,
+     "3 lines, line-height 0.94"
+    ]
+   },
    "lineage": "own idea from the story (COVER-PLAYBOOK §10), carried by the editor's art used radically; taste from the sheet: one painted figure, hard props, printed type on a real object",
    "assets": [
-    {"file": "assets/magician-ambani.png", "source": "same composite as option a"},
-    {"file": "assets/crate-planks-diffuse.jpg", "source": "https://polyhaven.com/a/blue_painted_planks", "licence": "CC0", "marks": "none"}
+    {
+     "file": "assets/magician-ambani.png",
+     "source": "same composite as option a"
+    },
+    {
+     "file": "assets/crate-planks-diffuse.jpg",
+     "source": "https://polyhaven.com/a/blue_painted_planks",
+     "licence": "CC0",
+     "marks": "none"
+    }
    ],
    "newMove": "headline-as-export-crate-stencil",
-   "loop": "for Sol: framing fixed — the crate lid lifts a few degrees and the showman rises 6–8 % of the frame out of it with the jars, then settles back; the stamp thumps once; never a zoom"
+   "loop": "for Sol: framing fixed — the crate lid lifts a few degrees and the showman rises 6–8 % of the frame out of it with the jars, then settles back; the stamp thumps once; never a zoom",
+   "src": "studio/posters/carousel-20261205-cover/concepts/c.jpg",
+   "slides_src": [],
+   "palette": "color.json (colorist, seeds p0462 + p0007): navy 14224A crate, ivory FFF8EA stencil headline, marigold F2B33D tag, light vermilion F07A5E stamp",
+   "face": "Mukesh repainted 2026-12-05 (tools/repaint_mukesh.py, eye-aligned, caricature warp, painting-skin transfer, painted planes + ink contour); v1 kept as assets/magician-ambani-v1.png",
+   "finish": "Sol: render with python3 engine/poster.py render carousel-20261205-cover after copying this page to poster.html (assets/ paths); a is already copied and passes the audit"
   }
  ],
  "chosen": "a",
- "why": "The cover is on the editor's art and the editor's note asks for this exact painting recast with Mukesh Ambani; a keeps the painting whole and lets its props tell the deal. c is built to the same floor (same caricatures, same palette) so it can be finished if the editor prefers the cargo idea."
+ "why": "The cover is on the editor's art and the editor's note asks for this exact painting recast with Mukesh Ambani; a keeps the painting whole and lets its props tell the deal. c is built to the same floor (same caricatures, same palette) so it can be finished if the editor prefers the cargo idea.",
+ "strategy": "studio/carousels/carousel-20261205/cover-strategy.md"
 }
