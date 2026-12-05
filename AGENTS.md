@@ -26,6 +26,10 @@ Design system: `design-system/` (tokens, fonts, guidelines). Component library: 
 
 Type in one line so you never open the type files: **Satoshi** for display, hero numerals, data labels; **Inter** for body and captions. No mono.
 
+## Pull requests
+
+For authorized studio changes in Finance_Repo or RM Inbox, merge the pull request into its intended branch once verification and required checks or reviews pass. Confirm GitHub reports it merged and verify deployment when the change ships to production. Ask only when the editor requests review before merge or a platform approval, required reviewer or unresolved check blocks the merge. Follow branch protections and report the specific blocker.
+
 ## Reply protocol
 
 Crisp. One line per point. No preamble, no recap, no explaining the workflow back. Ask only when the answer changes the build; otherwise decide and note the choice in one clause. Never restate the brief.
