@@ -17,11 +17,30 @@ jobs:
           SEEDANCE_API_KEYS: ${{ secrets.SEEDANCE_API_KEYS }}
         run: |
           PYTHONPATH=engine python - <<'PY'
-          import json, os, sys, tempfile
+          import json, os, re, sys, tempfile
+          from urllib.error import HTTPError
+          from urllib.request import urlopen
           from pathlib import Path
           from PIL import Image
           import seedream
 
+          def diagnostics(request, **kwargs):
+              try:
+                  return urlopen(request, **kwargs)
+              except HTTPError as exc:
+                  try:
+                      provider = json.loads(exc.read(128000)).get("error") or {}
+                      code = provider.get("code", "")
+                      if isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", code):
+                          print("BytePlus provider code:", code)
+                      request_id = exc.headers.get("X-Request-Id", "")
+                      if re.fullmatch(r"[A-Za-z0-9_-]{1,100}", request_id):
+                          print("BytePlus request ID:", request_id)
+                  except (ValueError, AttributeError):
+                      pass
+                  raise
+
+          seedream.urlopen = diagnostics
           with tempfile.TemporaryDirectory() as folder:
               root = Path(folder).resolve()
               reference = root / "studio" / "editor-assets" / "probe" / "paper.png"
