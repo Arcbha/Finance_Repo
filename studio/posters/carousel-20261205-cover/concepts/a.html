@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- option a · same-art · "The software showman" — reimagine of the editor's painted magician (bm-20261130-173110-shots-15):
+     ×4 Real-ESRGAN → ×2 → Mukesh Ambani caricature painted into the magician's face from its own photo reference (aligned, warped,
+     colour-matched to the art's skin, edge-preserving + Kuwahara paint planes, inked contour), Akash and Isha Ambani painted onto the
+     two tightrope performers, the branded jars relabelled SOFTWARE · tested in RELIANCE / bound for US · EUROPE, final ×1.5 pass.
+     layout: poster-panel (headline on ivory poster paper, the painting as a full-bleed stage panel below)
+     fonts: Fraunces 800 (headline) + Satoshi 600 (tag) -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#FFF8EA}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(180deg,#FFF8EA 0%,#FBF3E2 41%)}
+.art{position:absolute;left:0;top:560px;width:1080px;height:824px;overflow:hidden}
+.art img{position:absolute;left:0;top:0;width:1080px;height:824px;display:block}
+/* poster furniture: a double rule over the stage panel */
+.rule{position:absolute;left:0;width:1080px;background:#14224A}
+.r1{top:548px;height:6px}
+.r2{top:538px;height:2px}
+.tag{position:absolute;left:76px;top:150px;font-family:'Satoshi',Arial,sans-serif;font-weight:600;font-size:28px;line-height:1;
+  letter-spacing:0.08em;text-transform:uppercase;color:#C2321F}
+.head{position:absolute;left:72px;top:198px;width:940px;font-family:'Fraunces',Georgia,serif;font-weight:800;
+  font-variation-settings:'opsz' 144,'SOFT' 60,'WONK' 1;font-size:124px;line-height:0.92;letter-spacing:-0.025em;color:#14224A}
+</style></head>
+<body><div class="stage">
+  <div class="tag" data-t="copy">NSE: JPL · with Accenture</div>
+  <h1 class="head" data-t="headline" data-cite="Accenture newsroom 2 Dec 2026 + NSE filing JPL 2 Dec 2026: US$240m each, US$480m combined initial capital">Jio Platforms’<br>$480 million<br>software bet</h1>
+  <div class="rule r2"></div><div class="rule r1"></div>
+  <div class="art" data-hero>
+    <img src="../assets/magician-ambani.png" alt="" data-t="object" data-asset="editor-art bm-20261130-173110-shots-15 (upscaled, caricatures painted in, jars relabelled)">
+  </div>
+</div>
+<script>
+window.posterReady = (async () => { await document.fonts.ready; })();
+</script>
+</body></html>

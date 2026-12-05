@@ -10,8 +10,10 @@
   "artwork": [
     "bm-20261130-173110-shots-15"
   ],
-  "status": "started",
+  "status": "failed",
   "by": "rm-inbox",
   "added": "2026-12-05T10:27:36+05:30",
-  "started": "2026-12-05T10:27:37+05:30"
+  "started": "2026-12-05T10:27:37+05:30",
+  "finished": "2026-12-05T11:03:54+05:30",
+  "error": "Claude Opus poster-artist did not complete. Check the Claude account pool."
 }

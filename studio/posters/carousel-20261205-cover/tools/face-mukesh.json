@@ -1,0 +1,84 @@
+{
+ "base": "studio/posters/carousel-20261205-cover/assets/magician-x8.png",
+ "out": "/tmp/car1.png",
+ "photo": "studio/posters/carousel-20261205-cover/assets/ref/mukesh-a-x4.png",
+ "src_eyes": [
+  [
+   780,
+   492
+  ],
+  [
+   1032,
+   540
+  ]
+ ],
+ "dst_eyes": [
+  [
+   812,
+   410
+  ],
+  [
+   940,
+   410
+  ]
+ ],
+ "face": {
+  "cx": 876,
+  "cy": 488,
+  "rx": 122,
+  "ry": 146,
+  "top": 352,
+  "bottom": 630
+ },
+ "widen": 0.2,
+ "bulges": [
+  {
+   "x": 876,
+   "y": 530,
+   "r": 80,
+   "k": 0.22
+  },
+  {
+   "x": 798,
+   "y": 505,
+   "r": 58,
+   "k": 0.1
+  },
+  {
+   "x": 954,
+   "y": 505,
+   "r": 58,
+   "k": 0.1
+  }
+ ],
+ "vscale": 1.0,
+ "skin_box": [
+  780,
+  360,
+  1000,
+  620
+ ],
+ "keep_hat": {
+  "y_max": 400
+ },
+ "debug": "/tmp/car1-crop.png",
+ "debug_box": [
+  600,
+  230,
+  1150,
+  720
+ ],
+ "transfer": 0.65,
+ "contrast": 1.25,
+ "hi_from": 0.55,
+ "hi_amt": 0.7,
+ "lo_from": 0.36,
+ "lo_amt": 0.6,
+ "kuwahara": 6,
+ "soften": 0.5,
+ "line_amt": 0.6,
+ "feather": 2.5,
+ "contour": 0.7,
+ "poster_levels": 7,
+ "poster_amt": 0.35
+}
