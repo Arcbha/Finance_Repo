@@ -3,8 +3,11 @@
   "kind": "revise",
   "note": "Slide 1 (cover): The Jio news piece cover is not good because the face doesn't look like Mukesh Ambani. Either make his likeness more recognizable and cohesive with the full artwork, do something new using a saved artwork, or make a fresh cover.",
   "added": "2026-12-05T15:19:37+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "action": "chat-queued-build",
-  "origin_request": "m-20261205-151711-bcc"
+  "origin_request": "m-20261205-151711-bcc",
+  "started": "2026-12-05T15:21:45+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
