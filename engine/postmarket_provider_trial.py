@@ -30,18 +30,18 @@ def prepare(directory):
         ],
     }
     response = deepseek_request("/chat/completions", request)
-    brief = json.loads(response["choices"][0]["message"]["content"])
-    if len(brief.get("slides", [])) != 8:
-        raise SystemExit("DeepSeek did not return eight slides.")
     directory.mkdir(parents=True, exist_ok=True)
-    (directory / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2))
-    (directory / "brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=2))
     usage = response.get("usage", {})
     (directory / "deepseek-run.json").write_text(json.dumps({
         "model": response.get("model", request["model"]),
         "prompt_tokens": usage.get("prompt_tokens"),
         "completion_tokens": usage.get("completion_tokens"),
     }, indent=2))
+    brief = json.loads(response["choices"][0]["message"]["content"])
+    if len(brief.get("slides", [])) != 8:
+        raise SystemExit("DeepSeek did not return eight slides.")
+    (directory / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2))
+    (directory / "brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=2))
 
 
 def reuse(directory):

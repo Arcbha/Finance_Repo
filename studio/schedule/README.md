@@ -206,11 +206,28 @@ At 02:00 IST the usage workflow refreshes the provider readings it can access, a
 checks for queued work and retries whose reset has passed. Edition schedules still govern
 when new pre-market, midday, post-market, and evening requests are created.
 
-Studio → Analytics reads `studio/carousel-usage.json` from the private finance repository. Its
-version 1 `runs` object keys each entry by request ID and attempt number. Each entry includes its
-completion time, post, format, status, phase, and measurements. First builds, cover selection,
-revisions and continuations each get their own reading, including failed attempts. The app totals
-them per post, and counts a live attempt once when its final entry arrives. The ledger keeps 90 days.
+Studio → Analytics reads monthly JSON ledgers at `studio/model-usage/YYYY-MM.json`. Each receipt
+records its triggering action, process, phase, time, outcome, model readings and role where observed.
+Build requests use their request ID and attempt as a stable key. Chat also records each escalation
+call. A live build is counted once when its finished receipt appears. The older rolling ledger,
+`studio/carousel-usage.json`, remains readable for historical data and older clients.
+
+RM Inbox actions that consume models include Build now, cover selection, edit, fix, rating, retry,
+answering a blocked job, subject suggestions, Top 5, and Studio Chat. Learning Center submissions
+carry their source action into the scheduled study. When several references are studied together,
+the receipt lists all their source actions and counts the batch once. Scheduled jobs and GitHub
+provider trials are also recorded. Browsing, copying, saving bookmarks and other controls that do
+not start model work add no usage. Receipts omit prompts, attachments and credentials.
+
+For a week-over-week report, pass two inclusive date ranges in IST:
+
+```sh
+python3 engine/usage_report.py 2026-12-07 2026-12-13 --compare 2026-11-30 2026-12-06
+```
+
+The report groups by action, process and phase, with model and role totals inside each group.
+Token totals, observed quota, older estimates, and credit spend use separate fields. Missing
+measurements remain visible through sample counts.
 
 The dedicated Codex account is shared by Build Now, Studio Chat, Top 5 and provider trials. Their
 jobs use the same GitHub Actions concurrency queue. They run one at a time, and up to 100 jobs

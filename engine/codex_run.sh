@@ -7,7 +7,8 @@ prompt=${1:?prompt file} log=${2:?log file} effort=${3:-medium}
 : "${CODEX_AUTH_JSON:?Codex login secret is missing}"
 model=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"))["coordinator"])')
 home=$(mktemp -d "${RUNNER_TEMP:-/tmp}/rm-codex.XXXXXX")
-trap 'rm -rf -- "$home"' EXIT
+work=
+trap 'rm -rf -- "$home"; if [ -n "$work" ]; then rm -rf -- "$work"; fi' EXIT
 umask 077
 printf '%s' "$CODEX_AUTH_JSON" > "$home/auth.json"
 printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
@@ -20,19 +21,36 @@ if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then      # the hosted runner 
 fi
 work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/codex-run.XXXXXX")
 rm -f /tmp/codex_studio_reset
-env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/before.json" >/dev/null 2>&1 || true
+env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/codex-before.json" >/dev/null 2>&1 || true
 rc=0
 env -u GH_TOKEN codex -a never exec --model "$model" -c "model_reasoning_effort=\"$effort\"" --sandbox workspace-write \
   -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' -c 'agents.enabled=false' \
-  --json --output-last-message "$log" - < "$prompt" > "$work/events.jsonl" 2> "$work/err.txt" || rc=$?
-env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/after.json" >/dev/null 2>&1 || true
-if [ -s "$work/after.json" ] && [ -n "${GH_TOKEN:-}" ]; then
-  python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$work/after.json" &&
-    bash engine/usage_push.sh "$work/after.json" usage-codex || true
+  --json --output-last-message "$log" - < "$prompt" > "$work/codex-studio-events.jsonl" 2> "$work/err.txt" || rc=$?
+env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/codex-studio-usage.json" >/dev/null 2>&1 || true
+if [ -s "$work/codex-studio-usage.json" ] && [ -n "${GH_TOKEN:-}" ]; then
+  python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$work/codex-studio-usage.json" &&
+    bash engine/usage_push.sh "$work/codex-studio-usage.json" usage-codex || true
+fi
+if [ -n "${RM_CODEX_USAGE_LOG:-}" ]; then
+  python3 - "$work" "$home" "$model" "$rc" "$RM_CODEX_USAGE_LOG" <<'PYCODE' || echo 'Could not log model usage.'
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+sys.path.insert(0, "engine")
+from carousel_usage import capture_codex
+
+work, home, model, code, log = sys.argv[1:]
+row = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+       "outcome": "completed" if code == "0" else "failed",
+       "measurements": capture_codex(Path(work), Path(home), model)}
+with Path(log).open("a") as stream:
+    stream.write(json.dumps(row) + "\n")
+PYCODE
 fi
 if [ "$rc" != 0 ]; then
-  if grep -qiE 'usage.limit.reached|rate.limit.(exceeded|reached)|hit your usage limit|out of credits' "$work/events.jsonl" "$work/err.txt"; then
-    python3 - "$work/after.json" > /tmp/codex_studio_reset <<'PY' || true
+  if grep -qiE 'usage.limit.reached|rate.limit.(exceeded|reached)|hit your usage limit|out of credits' "$work/codex-studio-events.jsonl" "$work/err.txt"; then
+    python3 - "$work/codex-studio-usage.json" > /tmp/codex_studio_reset <<'PY' || true
 import json, sys
 sys.path.insert(0, "engine")
 from studio_models import codex_retry_at

@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 25
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
+      RM_CODEX_USAGE_LOG: ${{ runner.temp }}/market-model-usage.jsonl
       TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +59,7 @@ jobs:
               t = t.replace("{{" + k + "}}", os.environ.get(k, ""))
           print(t)
           PY
+          rm -f "$RM_CODEX_USAGE_LOG"
           bash engine/codex_run.sh /tmp/prompt.md /tmp/claude.txt low
       - name: Check, render, record
         if: always()
@@ -70,6 +72,7 @@ jobs:
           git config user.name  "rm-desk[bot]"
           git config user.email "rm-desk-bot@users.noreply.github.com"
           git add -A news/morning studio/schedule/now
+          if [ -d studio/model-usage ]; then git add -A studio/model-usage; fi
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -q -m "market-now: top 5 at ${{ steps.req.outputs.hhmm }} IST (${{ steps.req.outputs.phase }})"
           url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"

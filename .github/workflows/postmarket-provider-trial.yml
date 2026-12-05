@@ -33,6 +33,9 @@ jobs:
           lfs: false
           sparse-checkout: |
             engine/provider_usage.py
+            engine/carousel_usage.py
+            engine/usage_report.py
+            studio/model-usage/
             engine/postmarket_provider_trial.py
             engine/usage_push.sh
           sparse-checkout-cone-mode: false
@@ -150,6 +153,56 @@ jobs:
               if snapshot.exists() and not json.loads(snapshot.read_text()).get("unavailable"):
                   subprocess.run(["bash", "engine/usage_push.sh", str(snapshot), f"usage-{provider}"], check=True)
           PY
+      - name: Record trial model usage
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSED_BRIEF: ${{ inputs.previous_brief_run }}
+          TRIAL_STATUS: ${{ job.status }}
+        run: |
+          python - <<'PYCODE'
+          import os
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          sys.path.insert(0, "engine")
+          from carousel_usage import cli_codex_turn, codex_quota, deepseek_measurement, read_json, token_count
+          from usage_report import save_receipt
+
+          root = Path.cwd()
+          temp = Path(os.environ["RUNNER_TEMP"])
+          trial = temp / "carousel"
+          log = temp / "codex-trial.jsonl"
+          quota = codex_quota(read_json(trial / "codex-before.json", {}), read_json(trial / "codex-after.json", {}))
+          measurements = [quota]
+          if log.exists():
+              turn = cli_codex_turn(log.read_text(errors="replace"), "gpt-6.2-sol")
+              measurements.append({"model": "sol", "role": "trial-render", "tokens": turn["tokens"],
+                                   "tokens_partial": turn["tokens"] is None})
+          if not os.environ.get("REUSED_BRIEF") and (trial / "deepseek-before.json").exists():
+              usage = read_json(trial / "deepseek-run.json", {})
+              tokens = token_count(usage, "prompt_tokens", "completion_tokens") if usage else None
+              measurements.append({**deepseek_measurement(read_json(trial / "deepseek-before.json", {}),
+                                  read_json(trial / "deepseek-after.json", {}), tokens), "role": "trial-draft"})
+          run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+          save_receipt(root, f"trial:{run_id}:{attempt}", {
+              "at": datetime.now(timezone.utc).isoformat(), "kind": "trial", "slug": f"trial:{run_id}",
+              "title": "Post-market provider trial", "process": "provider-trial", "action": "github-provider-trial",
+              "source": "github", "phase": "trial", "status": os.environ["TRIAL_STATUS"], "measurements": measurements,
+          })
+          PYCODE
+          git config user.name "rm-studio[bot]"
+          git config user.email "rm-studio-bot@users.noreply.github.com"
+          git add -- studio/model-usage
+          git diff --cached --quiet && exit 0
+          git commit -q -m "usage: provider trial $GITHUB_RUN_ID"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3; do
+            git push -q "$url" HEAD:main && exit 0
+            git pull -q --rebase "$url" main || exit 1
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

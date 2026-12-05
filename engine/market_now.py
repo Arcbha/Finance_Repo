@@ -179,6 +179,16 @@ def finish(rid, code):
     if err:
         r["error"] = err
     wj(p, r)
+    try:
+        from usage_report import save_codex_calls
+        save_codex_calls(ROOT, os.environ.get("RM_CODEX_USAGE_LOG"), f"brief:{rid}", {
+            "at": r["finished"], "kind": "brief", "slug": rid, "title": "Top 5 now",
+            "process": "market-brief", "source": r.get("by") or "studio",
+            "action": r.get("action") or ("top-five-now" if r.get("by") == "rm-inbox" else "market-brief"),
+            "phase": "brief", "status": r["status"],
+        })
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"· market brief usage recording failed: {type(exc).__name__}")
     print(("✗ " + err) if err else f"✓ {r['result']}")
     sys.exit(1 if err else 0)
 

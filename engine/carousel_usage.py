@@ -85,7 +85,10 @@ def claude_measurements(cost):
             model["tokens"] += item["tokens"]
             model["weight"] += item.get("weight", 0)
         total = attempt.get("session_pct") if not attempt.get("window_reset") else None
-        rows.extend(split_window(total, models, "claude-other"))
+        measured = split_window(total, models, "claude-other")
+        if attempt.get("role"):
+            measured = [{**row, "role": attempt["role"]} for row in measured]
+        rows.extend(measured)
     return rows
 
 
@@ -112,8 +115,10 @@ def cli_codex_turn(log, model):
             "workers_unknown": any(not group for group in spawns.values())}
 
 
-def record_codex_turn(directory, log, model):
+def record_codex_turn(directory, log, model, role=None):
     row = cli_codex_turn(log, model)
+    if role:
+        row["role"] = role
     with (directory / "codex-usage-turns.jsonl").open("a") as stream:
         stream.write(json.dumps(row) + "\n")
 
@@ -123,7 +128,7 @@ def rollout_tokens(home, roots, since):
     for path in (home / "sessions").rglob("rollout-*.jsonl"):
         if path.stat().st_mtime < since:
             continue
-        thread = parent = model = None
+        thread = parent = model = role = None
         total = 0
         weights = {}
         for event in events(path.read_text(errors="replace")):
@@ -135,7 +140,9 @@ def rollout_tokens(home, roots, since):
                 if isinstance(source, dict):
                     subagent = source.get("subagent")
                     if isinstance(subagent, dict):
-                        parent = (subagent.get("thread_spawn") or {}).get("parent_thread_id")
+                        spawn = subagent.get("thread_spawn") or {}
+                        parent = spawn.get("parent_thread_id")
+                        role = payload.get("agent_role") or spawn.get("agent_role")
             if kind == "turn_context":
                 model = model_name(payload.get("model") or "") or "codex-model-unknown"
             if kind == "event_msg" and payload.get("type") == "token_count":
@@ -146,7 +153,7 @@ def rollout_tokens(home, roots, since):
                     weights[name] = weights.get(name, 0) + cumulative - total
                 total = max(total, cumulative)
         if thread and sum(weights.values()) >= sum(threads.get(thread, (None, {}))[1].values()):
-            threads[thread] = (parent, weights)
+            threads[thread] = (parent, weights, role)
 
     def owning_root(thread):
         path = set()
@@ -157,10 +164,10 @@ def rollout_tokens(home, roots, since):
             thread = threads.get(thread, (None, {}))[0]
 
     found = {}
-    for thread, (_, weights) in threads.items():
+    for thread, (_, weights, role) in threads.items():
         root = owning_root(thread)
         if root is not None:
-            found.setdefault(root, {})[thread] = weights
+            found.setdefault(root, {})[thread] = (weights, role)
     return found
 
 
@@ -179,28 +186,30 @@ def capture_codex(directory, home, model, *, pending=False):
         elif root not in roots or (turn["tokens"] or 0) >= (roots[root]["tokens"] or 0):
             roots[root] = turn
     prompt = directory / "codex-build-prompt.md"
-    by_root = rollout_tokens(home, roots, prompt.stat().st_mtime) if home is not None and prompt.exists() else {}
+    by_root = rollout_tokens(home, roots, prompt.stat().st_mtime if prompt.exists() else 0) if home is not None and roots else {}
     models = {}
     incomplete = not turns
     for turn in [*roots.values(), *unidentified]:
         seen = by_root.get(turn["thread"], {})
-        children = [weights for thread, weights in seen.items() if thread != turn["thread"]]
-        root_weights = seen.get(turn["thread"])
+        children = [details for thread, details in seen.items() if thread != turn["thread"]]
+        root_weights, root_role = seen.get(turn["thread"], ({}, None))
         if not root_weights and turn["tokens"] is not None:
             root_weights = {turn["model"] or "codex-model-unknown": turn["tokens"]}
         incomplete |= (not root_weights or bool(turn.get("workers_unknown", turn.get("spawned", False)))
-                       or any(not seen.get(worker) for worker in turn.get("workers", []))
-                       or not all(children))
-        for weights in [root_weights or {}, *children]:
+                       or any(not seen.get(worker, ({}, None))[0] for worker in turn.get("workers", []))
+                       or any(not weights for weights, _ in children))
+        for weights, role in [(root_weights or {}, turn.get("role") or root_role), *children]:
             for name, tokens in weights.items():
-                models[name] = models.get(name, 0) + tokens
-    rows = [{"model": name, "tokens": tokens, "session_pct": None, "tokens_partial": incomplete or pending}
-            for name, tokens in models.items()]
+                key = name, role
+                models[key] = models.get(key, 0) + tokens
+    rows = [{"model": name, "tokens": tokens, "session_pct": None, "tokens_partial": incomplete or pending,
+             **({"role": role} if role else {})}
+            for (name, role), tokens in models.items()]
     before = read_json(directory / "codex-before.json", {})
     after = read_json(directory / "codex-studio-usage.json", {})
     quota = codex_quota(before, after, pending=pending)
     if quota["reading"] == "measured" and models and not incomplete:
-        quota["observed_models"] = sorted(models)
+        quota["observed_models"] = sorted({name for name, _ in models})
     return rows + [quota]
 
 
@@ -212,6 +221,8 @@ def build_phase(request):
         return "continuation"
     if kind == "rate":
         return "rating"
+    if kind == "study":
+        return "reference-study"
     return "first-build"
 
 
@@ -241,6 +252,12 @@ def live_measurements(directory, cost, home=None, model="gpt-6.2-sol"):
     return rows
 
 
+def usage_action(request):
+    source = request.get("by") or "studio"
+    phase = build_phase(request)
+    return request.get("action") or (f"{source}-{phase}" if source != "rm-inbox" else phase)
+
+
 def record(request_id, request, directory, cost):
     slug = request["slug"]
     kind = request["kind"]
@@ -254,7 +271,7 @@ def record(request_id, request, directory, cost):
     elif kind == "reel" or (ROOT / "studio/reels" / slug).is_dir():
         format_name = "reel"
     else:
-        return
+        format_name = kind if kind in {"poster", "menu", "study", "rate"} else "studio"
 
     codex = read_json(directory / "codex-measurements.json")
     if codex is None:
@@ -271,10 +288,23 @@ def record(request_id, request, directory, cost):
     cutoff = (datetime.now(timezone.utc) - timedelta(days=90)).timestamp()
     ledger["runs"] = {key: row for key, row in ledger["runs"].items()
                       if datetime.fromisoformat(row["at"]).timestamp() >= cutoff}
-    ledger["runs"][f"{request_id}:{request.get('attempts', 1)}"] = {
+    key = f"{request_id}:{request.get('attempts', 1)}"
+    phase = build_phase(request)
+    source = request.get("by") or "studio"
+    action = usage_action(request)
+    receipt = {
         "at": request["finished"], "slug": family_slug, "title": entry.get("title") or family_slug,
-        "kind": format_name, "phase": build_phase(request), "status": request["status"], "measurements": measurements,
+        "kind": format_name, "process": kind, "action": action, "source": source, "phase": phase,
+        "status": request["status"], "measurements": measurements,
     }
+    for field in ("retry_of", "reference_actions", "origin_request"):
+        if request.get(field):
+            receipt[field] = request[field]
+    from usage_report import save_receipt
+    save_receipt(ROOT, key, receipt)
+    if format_name not in {"carousel", "reel"}:
+        return
+    ledger["runs"][key] = receipt
     path.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 

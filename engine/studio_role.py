@@ -99,6 +99,8 @@ def run_opus(directory, slug, role, model, brief, env):
         if attempt_cost.is_file():
             from claude_cost import COST, close, rj
             current = rj(attempt_cost)
+            for attempt in current["attempts"]:
+                attempt["role"] = role["name"]
             previous = rj(COST)
             if previous:
                 current["started"] = previous["started"]
@@ -141,7 +143,7 @@ def run_astra(directory, slug, role, model, brief, env):
         ], input=role_prompt(slug, role,
                             "Continue from any saved Opus work for this stage.\n" + brief), cwd=ROOT, env=env,
            text=True, capture_output=True, timeout=1950)
-        record_codex_turn(directory, proc.stdout, model)
+        record_codex_turn(directory, proc.stdout, model, role["name"])
         if proc.returncode and CODEX_LIMIT.search(proc.stdout + proc.stderr):
             raise RoleFailure("Claude Opus and Codex Astra reached their limits.",
                               codex_retry_at(usage_snapshot("codex")), "codex")
@@ -208,7 +210,7 @@ class RoleServer(socketserver.UnixStreamServer):
             return run_builder(ROOT, self.slug, self.roles[role], model, brief, self.env, observe=observe)
         finally:
             after = usage_snapshot("deepseek")
-            row = deepseek_measurement(before, after, tokens)
+            row = {**deepseek_measurement(before, after, tokens), "role": role}
             with (self.directory / "deepseek-measurements.jsonl").open("a") as stream:
                 stream.write(json.dumps(row) + "\n")
 

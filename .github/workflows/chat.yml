@@ -56,7 +56,10 @@ jobs:
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 engine/chat.py run "${{ steps.msg.outputs.id }}"
+          RM_CODEX_USAGE_LOG: ${{ runner.temp }}/chat-model-usage.jsonl
+        run: |
+          rm -f "$RM_CODEX_USAGE_LOG"
+          python3 engine/chat.py run "${{ steps.msg.outputs.id }}"
       - name: Ship app changes
         if: steps.msg.outputs.id != ''
         run: python3 engine/chat.py ship-app "${{ steps.msg.outputs.id }}"
