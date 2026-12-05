@@ -1,8 +1,52 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-04 15:44 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-05 02:53 UTC · never edited by hand._
+
+## AI touchpoints and model routing
+This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
+
+| Touchpoint | Agent or service | Model route | Work |
+|---|---|---|---|
+| Pre/post-market · midday/evening · Suggest subjects | coordinator, storyteller, desk-editor | GPT-6.2 Sol | Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline. |
+| News · Send & build now (carousel) · Daily News | coordinator, storyteller, desk-editor, poster-artist, freshness, spacer | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit | Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below. |
+| Studio · Choose cover · automatic cover pick · carousel Fix/Edit | coordinator, freshness, spacer, desk-editor | GPT-6.2 Sol | Uses the saved cover and palette. Sol finishes the cover, creates artwork and applies revisions; review roles run as needed. |
+| Studio · Retry or answer a blocked job | coordinator | GPT-6.2 Sol | Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model. |
+| Studio · Standalone poster | poster-artist, colorist | Claude Opus → GPT-6.2 Astra on quota limit | Develops the poster and approves its palette using the standalone poster stages. |
+| Studio · Reel build | coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit, DeepSeek Flash | Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools. |
+| Studio · Reel voice pass | director | GPT-6.2 Sol for direction; ElevenLabs for speech | Re-anchors visuals to measured speech. ElevenLabs generates voice in the voice step when run. |
+| Top 5 now | coordinator | GPT-6.2 Sol | Sol writes the market brief from gathered sources. |
+| Top 5 · Make carousel | coordinator, poster-artist | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit | Turns the completed brief into a carousel using the same cover handoff and Sol slide production. |
+| Studio Chat · Send or Retry | coordinator | GPT-6.2 Sol | Sol answers or queues a studio task. Escalation increases reasoning effort on Sol. |
+| Learning Center · send link, upload, change who learns | studier and routed specialists | GPT-6.2 Sol for studier; routed specialists use the roster below | The scheduled Study batch analyses references and routes lessons to the named specialists. Their model routes are listed below. |
+| Studio · Rate · Consolidate | learner | GPT-6.2 Sol | Records feedback and updates the studio's evidence and taste memory. |
+| GitHub · Post-market provider trial | trial draft and trial renderer | DeepSeek Flash for drafting; GPT-6.2 Sol for rendering | DeepSeek drafts the brief when a fresh draft is requested. Sol builds the trial carousel. |
+
+Saving drafts and bookmarks, choosing cover-art references, browsing, and refreshing analytics use regular app operations. Rendering and automated audits use the engine.
+
+### Agent roster
+| Agent | Model route | Main responsibility |
+|---|---|---|
+| coordinator | GPT-6.2 Sol | Runs the studio queue, builds carousel interiors and routes each stage. |
+| broll-artist | GPT-6.2 Sol | Chooses and prepares the B-roll of a cinematic reel or trailer — per sentence, a literal pick (the story's own people, products, places, proof) and a metaphoric… |
+| builder | DeepSeek Flash | Builds a studio reel from its plan — fetches fresh assets (contact sheet), compiles, renders checking stills then the final preview MP4, runs the style audit, a… |
+| colorist | Claude Opus → GPT-6.2 Astra on quota limit | Owns COLOUR and GRADE — chooses each reel's palette and grade before the director builds, judges the render's colour, and learns colour taste from the reference… |
+| critic | GPT-6.2 Sol | Judges a rendered studio reel against the house style — reads the style audit, compares the per-shot sheet against golden (and one exemplar), and sends back at… |
+| desk-editor | GPT-6.2 Sol | Owns CONTENT QUALITY of news posts (pre-market, post-market and every news carousel) — the editor-in-chief's desk. |
+| director | GPT-6.2 Sol | Turns the storyteller's script into a studio reel's visuals. |
+| explainer-director | GPT-6.2 Sol | Section 2 (EXPLAINER, the turn at 2.5–4.5 s → ~10–12 s) of a studio reel — designs THE TURN out of the hook and the explainer's first frames in a second design… |
+| freshness | GPT-6.2 Sol | Owns VISUAL FRESHNESS across posts — the open-vocabulary answer to "posts keep looking the same" (editor 2026-11-30). |
+| hook-director | GPT-6.2 Sol | Section 1 (HOOK, 0 → the turn, ~3 s) of a studio reel — chooses the hook's design language, writes 3 concepts, builds the strongest as a reel-local shot that st… |
+| learner | GPT-6.2 Sol | Keeps the studio's memory. On /rate — writes the reel's journal entry, records the rating, updates PLAYBOOK evidence counts (2 confirmations = firm, contradicte… |
+| pacer | GPT-6.2 Sol | Owns the reel's PACING — rhythm of hits, beat lengths, energy arc, stop-start stillness and (after the voice) whether visual hits land on the words. |
+| pop-wit | GPT-6.2 Sol | Decides whether a post uses a pop-culture cue from the editor's shelf (RM Inbox → Artwork → Pop culture — a show, a film in trend, a trending news moment, a con… |
+| poster-artist | Claude Opus → GPT-6.2 Astra on quota limit | Makes single-image poster art — a 4:5 poster post, or slide 1 (the cover) of a carousel — from a story, a brief and taste references. |
+| setpiece-director | GPT-6.2 Sol | Section 3 (INDUSTRY SET PIECE, ~10–12 s → ~18–22 s) of a studio reel — invents and builds a SpaceX-level bespoke animation where the story's real data becomes t… |
+| spacer | GPT-6.2 Sol | Owns SPACING and VERTICAL RHYTHM of every carousel slide and poster — the gaps between kicker, heading, sub-heading, hero figure, caption, body, lists, rehook a… |
+| storyteller | GPT-6.2 Sol | Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagra… |
+| studier | GPT-6.2 Sol | Studies new references ONCE each — reels, images and carousels (pictures and/or videos). |
+| transitioner | GPT-6.2 Sol | Owns TRANSITIONS and EASING — how every scene hand-off, B-roll cut and entrance moves (duration, cubic-bezier curve, overshoot, cut vs eased). |
 
 ## Carousels
-Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
+The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one per slide with its own visual. Standalone posters use the steps in `/poster`.
 
 ### Principles
 - **The library expands the horizon; it never limits creativity.** References teach taste; agents make something of their own (replicate mode only when the editor asks).
@@ -14,25 +58,25 @@ Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), b
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | sonnet | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
-| 2 | **desk-editor** | sonnet | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
-| 3 | **colorist** | opus | `choose`: the carousel's palette (iron gate) before carousel.json; the cover gets its own, in step. |
-| 4 | **poster-artist** | opus | Slide 1 cover (drives the story, COVER-PLAYBOOK) and slide 3's second signature art with the follow footer. |
-| 5 | **spacer** | sonnet | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
-| 6 | **desk-editor** | sonnet | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
-| 7 | **learner** | sonnet | On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars. |
-
-Reel-only agents (never on a carousel): hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner.
+| 1 | **storyteller** | GPT-6.2 Sol | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
+| 2 | **desk-editor** | GPT-6.2 Sol | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
+| 3 | **freshness** | GPT-6.2 Sol | Checks recent posts for visual repetition and reviews the new artwork. |
+| 4 | **pop-wit** | GPT-6.2 Sol | Offers a story-relevant pop-culture cue when applicable. |
+| 5 | **poster-artist** | Claude Opus → GPT-6.2 Astra on quota limit | One call for slide 1 cover options, shared palette and visual strategy. Saves the handoff. |
+| 6 | **coordinator** | GPT-6.2 Sol | Finishes the selected cover and its loop. Builds slides 2 onward and their fresh artwork, then handles revisions. |
+| 7 | **spacer** | GPT-6.2 Sol | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
+| 8 | **desk-editor** | GPT-6.2 Sol | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
+| 9 | **learner** | GPT-6.2 Sol | On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars. |
 
 ### Rulebooks
 | file | rules |
 |---|---|
 | `engine/CAROUSEL.md` | the carousel spec: slide types, house type system, slide 3, follow slide, no summary slide |
-| `studio/SCRIPT-RULEBOOK.md §8–10` | the story on slides: cover = hook (≤ 9 words), rehooks, closing + CTA second-last, solo follow last, no summary slide, plain English |
+| `studio/SCRIPT-RULEBOOK.md §8–10` | the story on slides: cover = hook (≤ 9 words), rehooks, standard format uses a solo follow slide; Daily News keeps each interior slot for a story |
 | `studio/VISUAL-MATRIX.md` | the slot plan: one signature, one never-reused wild, data, explainers (memes are the editor's) |
 | `studio/COVER-PLAYBOOK.md` | the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story |
 | `studio/POSTERS.md` | the poster-artist's taste memory (covers and posters) |
-| `studio/follow/README.md` | the follow calls: slide 3 footer + arrow, the solo follow slide at the end |
+| `studio/follow/README.md` | standard carousel follow calls: slide 3 footer and solo follow slide; Daily News uses each slot for a story |
 | `.claude/commands/premarket.md · postmarket.md` | the 8-slide pre-market and post-market formats |
 | `studio/schedule/README.md` | schedules, the artwork shelf, build-now from the app |
 
@@ -312,22 +356,18 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | sonnet | Phase A: facts (two sources), the lens, the stakes and the script by the SCRIPT-RULEBOOK; automatic script check. |
-| 2 | **colorist** | opus | `choose`: palette + grade before anything is built; `check` judges the render. |
-| 3 | **hook-director** | sonnet | S1 HOOK (0 → ~3 s): design language, 3 concepts, builds the strongest; hook_check + hook_novelty. |
-| 4 | **explainer-director** | sonnet | S2 EXPLAINER: THE TURN out of the hook, the facts, a related second design language; turn_check. |
-| 5 | **setpiece-director** | sonnet | S3 INDUSTRY SET PIECE: the data becomes the industry's own object or process; setpiece_check. |
-| 6 | **director** | sonnet | Assets, sections 4+, and the voice re-anchor (`/reel <slug> voice`). |
-| 7 | **broll-artist** | sonnet | Cinematic / trailer reels: a literal and a larger-than-life B-roll pick per sentence. |
-| 8 | **builder** | haiku | Fetch, compile, stills, the preview MP4, style audit; applies the critic's fixes. |
-| 9 | **critic** | sonnet | Judges the render against golden + one exemplar: at most 5 shot-list fixes, 2 loops. |
-| 10 | **pacer** | sonnet | Rhythm, beat lengths, hits on words — PASS required to publish. |
-| 11 | **transitioner** | sonnet | Hand-offs, cuts and easing curves — PASS required to publish. |
-| 12 | **learner** | sonnet | On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars. |
-
-Carousel-only agents (never on a reel): desk-editor, poster-artist, spacer.
-
-Memory agents (both formats): freshness (sonnet), pop-wit (sonnet), studier (sonnet).
+| 1 | **storyteller** | GPT-6.2 Sol | Phase A: facts (two sources), the lens, the stakes and the script by the SCRIPT-RULEBOOK; automatic script check. |
+| 2 | **colorist** | Claude Opus → GPT-6.2 Astra on quota limit | `choose`: palette + grade before anything is built; `check` judges the render. |
+| 3 | **hook-director** | GPT-6.2 Sol | S1 HOOK (0 → ~3 s): design language, 3 concepts, builds the strongest; hook_check + hook_novelty. |
+| 4 | **explainer-director** | GPT-6.2 Sol | S2 EXPLAINER: THE TURN out of the hook, the facts, a related second design language; turn_check. |
+| 5 | **setpiece-director** | GPT-6.2 Sol | S3 INDUSTRY SET PIECE: the data becomes the industry's own object or process; setpiece_check. |
+| 6 | **director** | GPT-6.2 Sol | Assets, sections 4+, and the voice re-anchor (`/reel <slug> voice`). |
+| 7 | **broll-artist** | GPT-6.2 Sol | Cinematic / trailer reels: a literal and a larger-than-life B-roll pick per sentence. |
+| 8 | **builder** | DeepSeek Flash | Fetch, compile, stills, the preview MP4, style audit; applies the critic's fixes. |
+| 9 | **critic** | GPT-6.2 Sol | Judges the render against golden + one exemplar: at most 5 shot-list fixes, 2 loops. |
+| 10 | **pacer** | GPT-6.2 Sol | Rhythm, beat lengths, hits on words — PASS required to publish. |
+| 11 | **transitioner** | GPT-6.2 Sol | Hand-offs, cuts and easing curves — PASS required to publish. |
+| 12 | **learner** | GPT-6.2 Sol | On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars. |
 
 ### Rulebooks
 | file | rules |
