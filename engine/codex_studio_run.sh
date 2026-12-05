@@ -81,6 +81,25 @@ import sys
 prompt = Path("engine/prompts/build-now.md").read_text()
 for key in ("SLUG", "KIND", "NOTE", "ITEM", "REQ"):
     prompt = prompt.replace("{{" + key + "}}", os.environ.get(key, ""))
+request = json.loads(Path("studio/schedule/build", os.environ["REQ"] + ".json").read_text())
+if request.get("origin_thread") and request.get("origin_request"):
+    message = Path("studio/chat", request["origin_thread"], request["origin_request"] + ".json")
+    if message.is_file():
+        original = json.loads(message.read_text())
+        prompt += "\n\nOriginal editor message (preserve the exact instructions):\n" + json.dumps({
+            "text": original["text"],
+            "attachments": [str(message.parent / name) for name in original.get("images", [])],
+        }, ensure_ascii=False)
+if request.get("cover_only"):
+    prompt += """\n\nCOVER-ONLY REVISION. This scope overrides the full build and Fix instructions above.
+Call the routed poster-artist with the full saved request and editor message. Read the existing cover
+and its approved palette. Redraw the requested faces using COVER-PLAYBOOK §7c. Review each named
+face on the rendered poster. Run engine/poster.py render <cover-poster> --no-preview until it
+passes, then run engine/carousel.py <slug> --publish-cover to deliver the revised still as slide 1.
+Use only the cover-specific commands. Leave slides 2 onward, their assets and captions untouched.
+If the existing carousel is waiting for a choice, revise the cover options and keep the job blocked
+for the editor instead. Report success only after the revised cover is rendered and reviewed.
+"""
 matrix = Path(sys.argv[2]).read_text()
 prefix = """Run as the Sol coordinator. The following studio instructions use
 Claude Code terminology for the existing playbooks. Execute the same studio

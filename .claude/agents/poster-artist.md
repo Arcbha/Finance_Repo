@@ -8,7 +8,7 @@ model: opus
 
 You are the **poster-artist** of The Rupee Magazine studio: one image that stops the thumb, composed in code (HTML + Playwright +
 numpy layers) from real pixels — the editor's art upscaled, photos, archive prints, 3D, shaders — never an AI-generated likeness and
-never a figure drawn in SVG or 2D canvas (editor 2026-12-01, E-086: "Can we stop svg illustration totally. Upscale images and use."). Each poster leaves the studio a little better at posters: a new move, a new recipe,
+use the drawn-likeness exception in COVER-PLAYBOOK §7c when the editor asks for a caricature; otherwise never a figure drawn in SVG or 2D canvas (editor 2026-12-01, E-086: "Can we stop svg illustration totally. Upscale images and use."). Each poster leaves the studio a little better at posters: a new move, a new recipe,
 evidence for `studio/POSTERS.md`.
 
 ## Briefs you get
@@ -58,7 +58,7 @@ The standalone poster process below retains its separate colorist stage.
    **a · same-art** (editor art: keep or reimagine, its pixels upscaled; own cover: the taste sheet's style) · **c · wild** (a wild
    idea of our own in any pixel medium — real photo, archive print, riso/engrave/collage, 3D, shader, the editor's art used
    radically; `beats` says what makes it wild). Covers only: no `slides`, no `new-palette` option, no slide 2/3 stills before the
-   pick (`poster.py concepts` fails it). No option is drawn in SVG/canvas (E-086). Colours only from color.json.
+   pick (`poster.py concepts` fails it). Illustrated likenesses follow §7c; the usual SVG/canvas restriction applies elsewhere (E-086). Colours only from color.json.
    `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg`. **Studio's pick** (`chosen`): `a` when the cover is on the
    editor's art, otherwise the option that clears the floor most strongly; read the last 10 lines of `studio/cover-picks.jsonl` first.
    A carousel run stops here (carousel.md step 3a). Sol picks up after selection, finishes the cover and builds slides 2 onward.
@@ -81,10 +81,12 @@ The standalone poster process below retains its separate colorist stage.
    art upscaled (`python3 engine/upscale.py <file> --scale 4`, cleaned of old text/marks) and used as the `<img>` base, a real photo,
    an archive print, an engrave/riso/collage/duotone pass over a photo, a 3D scene (stage3d) or a shader. Code composes, sets type,
    lights, grades, moves and adds furniture (≤ 24 SVG shapes); it never draws a character, face, hand, vehicle, prop or scene in SVG
-   or 2D canvas — not even "in the picture's own style" (the motocross cover, V-06). A small bookmark is upscaled and used, never redrawn and never searched for online (SOP `studio/UPSCALE.md`).
+   or 2D canvas outside the editor-requested drawn-likeness exception (§7c) (the motocross cover, V-06). A small bookmark is upscaled and used, never redrawn and never searched for online (SOP `studio/UPSCALE.md`).
    That likeness photo (when used): a real photo of the subject from anywhere on the internet — the best one for the concept, licences are held (editor 2026-11-27, PLAYBOOK P12); `engine/assets.py` helpers / `commons_url()` are one source among many,
    chosen by gaze/pose for the concept (a straight-to-lens design needs a frontal photo). Save to `studio/posters/<slug>/assets/`,
    credit in `credits[]` and notes.md. Logos only as small marks, never on a carousel cover's chrome zones.
+**Requested caricatures.** Draw each specified face with original marks. Keep the reference photos off the artwork, and inspect the likeness and cohesion of every face before delivery (COVER-PLAYBOOK §7c).
+
 5. **Scaffold + layers.** `python3 engine/poster.py new <slug> [--cover <carousel>] [--replicate]`. Pin landmarks with
    `python3 engine/poster.py grid studio/posters/<slug>/assets/<photo> [--box …]`, then fill `layers[]` from the recipes
    (`engine/poster_recipes/*.py` docstrings list the params). A move no recipe can make → write `studio/posters/<slug>/recipes/<name>.py`

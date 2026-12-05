@@ -231,7 +231,7 @@ def actions_from(files, thread, mid):
             path = ROOT / f
             j = rj(path, {})
             if j.get("status") == "pending" and j.get("by") == "chat":
-                j.update(action="chat-queued-build", origin_request=mid)
+                j.update(action="chat-queued-build", origin_request=mid, origin_thread=thread)
                 save(path, j)
             acts.append({"kind": j.get("kind", "request"), "slug": j.get("slug", ""), "file": f})
         elif re.match(r"studio/popculture/[^/]+/cue\.json$", f):
