@@ -1,6 +1,6 @@
 {
   "id": "t-20261202-120617",
-  "updated": "2026-12-02T12:11:19+05:30",
+  "updated": "2026-12-05T15:19:14+05:30",
   "messages": [
     {
       "id": "m-20261202-120820-b42",
@@ -30,6 +30,19 @@
         }
       ],
       "reply": "The Buffett deep dive is queued as `midday-2026-12-02-2`, and it will show up in Studio. The live bar shows it building. The run will start once the build-now Action picks it up on GitHub. I haven't checked how that run behaves. The slug is the second midday post of the day, because today's menu post already holds `midday-2026-12-02`.\n\nThe brief I passed in:\n- **Cover:** around \"all the things you need to know about Warren Buffett\".\n- **Quotes:** his important quotes as still image slides.\n- **Infographics:** Berkshire Hathaway over the years (market cap and similar) as video slides, such as a graph climbing.\n- **Figures:** two sources for each one.\n\nI also changed the account order in `engine/accounts.py`. Google (\"main\") now goes first for every run while its 5-hour window has room. Once it is limited or spent, runs move to Outlook (B) as before. I only checked the order output, not a live run. This replaces the earlier rule that put the account with the most weekly usage left first. Tell me if you want that back."
+    },
+    {
+      "id": "m-20261205-151711-bcc",
+      "thread": "t-20261202-120617",
+      "text": "Jio news piece cover is not good it doesn't look like Mukesh ambani face. Either make it better and cohesive to full art or do something new from saved artworks or make a fresh one",
+      "images": [],
+      "mode": "auto",
+      "added": "2026-12-05T09:47:11.040Z",
+      "status": "running",
+      "by": "rm-inbox",
+      "action": "chat-send",
+      "started": "2026-12-05T15:19:14+05:30",
+      "attempts": 1
     }
   ]
 }
