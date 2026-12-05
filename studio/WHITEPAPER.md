@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-05 02:53 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-05 18:08 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -109,6 +109,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 #### Schedule · artwork shelf · pre-market post (editor, 2026-11-25)
 - Artwork saved for a later post (chat, or a bookmark picked in RM Inbox): `python3 engine/schedule.py art add <file> --use-on <date|next> --slot premarket|postmarket|any --for cover|wild|slide|any --note "…"`; a run takes it with `art pick` + `art use <id> <slug>` (→ `studio/editor-assets/<slug>/`).
 - A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
+- **Artwork routing (2026-12-05)**. For new or changed image art, Opus directs cover and slide visuals and Sol gets all production image pixels from Seedream 5.5, then composes, renders and reviews.
 - **Carousels from the app** (editor 2026-11-26): every carousel action is a build-now request (build, pre/post now, Top 5 → carousel, Fix, rate, answer, retry; hourly GitHub scheduler for scheduled carousel kinds), run through `studio/model-routing.json` and auto-retry after a limit; RM Inbox's live bar reads the `live` branch.
 - Post-market post (editor 2026-11-26, time 2026-11-27): `/postmarket` at 15:20 IST on market days (switch: RM Inbox → Pre & Post; closing figures confirmed after 15:30): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`.
 - **Four posts a day** (editor 2026-11-27): pre-market 07:00, **midday deep dive** (menu 11:30 → your pick or the top pick → build 12:30; runs every day, weekends and NSE holidays included — editor 2026-11-29), post-market 15:20, **evening deep dive** (menu 18:30 → build 19:30).
