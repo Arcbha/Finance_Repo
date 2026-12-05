@@ -12,6 +12,8 @@ import sys
 import tempfile
 import urllib.error
 
+import seedream
+
 from studio_builder import run_builder
 from carousel_usage import deepseek_measurement, record_codex_turn, token_count
 from provider_usage import usage_snapshot
@@ -19,19 +21,16 @@ from studio_models import CODEX_LIMIT, ROOT, allowed_models, codex_retry_at, rol
 
 CLAUDE_SECRETS = ("OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B")
 CREDENTIALS = (*CLAUDE_SECRETS, "DEEPSEEK_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN",
-               "ANTHROPIC_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "CODEX_AUTH_JSON", "OPENAI_API_KEY")
+               "ANTHROPIC_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "CODEX_AUTH_JSON", "OPENAI_API_KEY", "SEEDANCE_API_KEYS")
 MAX_REQUEST = 48_000
 CAROUSEL_KINDS = {"carousel", "premarket", "postmarket", "midday", "evening"}
 CAROUSEL_COVER = """
-Carousel cover and visual strategy is your entire assignment. This scope overrides earlier role steps.
-In this one stage, choose the shared palette yourself using the colorist's palette-selection rules,
-build the existing two cover options (slide 1 only), and write cover-strategy.md in the carousel
-directory as the final artifact, once the palette and cover options are complete. For each cover option give Sol a short direction for fresh downstream backgrounds and
-infographics: palette roles, medium/material, light, composition and motifs to carry forward.
-Write the palette as the colorist in both existing color.json files, with one common set of approved
-tokens and a per-slide plan. Save the playable cover options with enough metadata to let Sol finish
-the selected cover without another Opus call. Do not build, source or edit any art, copy, slide or
-render for slide 2 onward. Do not create the cover loop or review the finished carousel.
+Lead the cover and downstream visual strategy. Write studio/carousels/<slug>/cover-strategy.md
+with two distinct cover briefs (a and c), reference image paths, and a brief per proposed slide.
+Describe each image's subject, framing, medium, light, texture, motifs and negative space for copy.
+Choose the shared palette as colorist and write the two existing color.json files.
+Return the strategy to Sol. Stop before generating or editing pixels, laying out the poster, rendering
+options or building any slide. Sol generates every new artwork with Seedream and renders the pages.
 """
 
 
@@ -123,7 +122,7 @@ def run_opus(directory, slug, role, model, brief, env):
 
 
 def role_prompt(slug, role, brief):
-    palette = "" if brief.endswith(CAROUSEL_COVER) else "Use the existing colorist palette and return new colour requests. "
+    palette = "" if CAROUSEL_COVER in brief else "Use the existing colorist palette and return new colour requests. "
     return (
         f"You are the {role['name']} for studio post {slug}. Run only the requested stage. "
         f"Return the decisions, artifacts and any blockers. {palette}Do not run subagents, repeat paid steps or publish.\n\n"
@@ -157,6 +156,8 @@ class RoleServer(socketserver.UnixStreamServer):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
             raise ValueError("Invalid studio slug.")
         self.slug = slug
+        self.request_kind = request_kind
+        self.seedream_key = os.environ.get("SEEDANCE_API_KEYS", "").strip()
         job = ROOT / "studio/jobs" / f"{slug}.json"
         carousel_revision = request_kind in {"revise", "resume", "continue"} and (
             (ROOT / "studio/carousels" / slug).is_dir()
@@ -172,7 +173,7 @@ class RoleServer(socketserver.UnixStreamServer):
         self.models = {name: prior_models[name] for name, config in self.matrix.items()
                        if config["provider"] != "codex" and prior_models.get(name) in allowed_models(config)}
         self.opus_retry = None
-        self.env = {k: v for k, v in os.environ.items() if k not in CREDENTIALS}
+        self.env = {k: v for k, v in os.environ.items() if k not in CREDENTIALS and k != "RM_STUDIO_ROLE_SOCKET"}
         super().__init__(str(path), RoleHandler)
 
     def run_artist(self, role, route, brief):
@@ -216,6 +217,20 @@ class RoleServer(socketserver.UnixStreamServer):
                 stream.write(json.dumps(row) + "\n")
 
     def run_role(self, role, brief):
+        if role == "seedream-image":
+            try:
+                request = json.loads(brief)
+                target = request.get("target")
+                if self.cover_only and target != "cover":
+                    return {"error": "This request is scoped to slide 1. Use the cover target."}
+                kind = self.request_kind
+                if not self.carousel_job and (ROOT / "studio/posters" / self.slug / "poster.json").is_file():
+                    kind = "poster"
+                return seedream.generate(ROOT, self.directory, self.seedream_key, self.slug, request, post_kind=kind)
+            except seedream.ImageError as exc:
+                return {"error": str(exc)}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                return {"error": "Seedream could not complete the image request. Check the references and API availability."}
         config = self.matrix.get(role)
         if not config or config["provider"] == "codex":
             return {"error": "Use the registered Codex agent for that role."}
@@ -233,10 +248,13 @@ class RoleServer(socketserver.UnixStreamServer):
                 model = self.models.setdefault(role, config["model"])
                 return {"model": model, "result": f"Reuse {handoff.relative_to(ROOT)} and the saved cover."}
             if self.cover_only:
-                brief += ("\nRevise slide 1 artwork only. Use the approved palette and existing cover poster. "
-                          "Read COVER-PLAYBOOK §7c. Leave the carousel and its other slides to the coordinator.")
+                brief += ("\nDirect the slide 1 edit using the approved palette. Return an image brief and reference paths. "
+                          "Read COVER-PLAYBOOK §7c. Sol calls Seedream and renders the cover. Keep other slides out of scope.")
             else:
                 brief = f"{brief}\n\n{CAROUSEL_COVER}"
+        if role == "poster-artist":
+            brief += ("\nAs visual strategist, write or return the image brief and references, layout direction and palette. "
+                      "Sol alone calls Seedream and renders the production artwork. Do not draw, generate or edit image files.")
         model = config["model"]
         try:
             if config["provider"] == "claude":
