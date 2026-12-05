@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "ambani-jio-accenture-20261205",
+   "kind": "carousel",
+   "title": "Jio Platforms bets its AI can sell abroad",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/ambani-jio-accenture-20261205-cover/concepts/a.jpg",
+     "full": "studio/posters/ambani-jio-accenture-20261205-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-05T18:45:14Z",
+   "created": "2026-12-05T18:35:06Z",
+   "coverOptions": {
+    "poster": "ambani-jio-accenture-20261205-cover",
+    "chosen": "a",
+    "why": "The painted option carries the editor’s reference into an original story composition.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Jio Platforms bets its AI can sell abroad",
+      "idea": "An illustrated showman sends a travelling wagon carrying the venture's AI tool toward customers abroad.",
+      "beats": "The recognizable showman acts out the move from a home workshop to customers abroad.",
+      "src": "studio/posters/ambani-jio-accenture-20261205-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Jio Platforms packs its AI for buyers abroad",
+      "idea": "A baggage scan shows telecom, retail and energy equipment wired to a single chip as it heads abroad.",
+      "beats": "An airport baggage scan makes the tools from three Reliance businesses visible in a single X-ray suitcase.",
+      "src": "studio/posters/ambani-jio-accenture-20261205-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 9.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 9.0,
+      "weekly_pct": 1.0,
+      "minutes": 4.5
+     }
+    },
+    "tokens": {
+     "input": 38,
+     "output": 25403,
+     "cache_read": 1373098,
+     "cache_write": 100443,
+     "total": 1498982
+    },
+    "minutes": 4.5,
+    "failovers": 0,
+    "finished": "2026-12-05T18:42:08+00:00",
+    "kind": "carousel"
+   }
+  },
+  {
    "slug": "carousel-20261205",
    "kind": "carousel",
    "title": "Jio Platforms’ $480 million software bet",

@@ -1,0 +1,80 @@
+{
+  "story": "ambani-jio-accenture-20261205",
+  "title": "Jio Platforms bets its AI can sell abroad",
+  "postDate": "2026-12-06",
+  "supersample": 2,
+  "facts": "studio/carousels/ambani-jio-accenture-20261205/notes.md",
+  "coverTest": {
+    "claim": "Jio Platforms bets its AI can sell abroad",
+    "tension": "bets",
+    "focal": "the glowing brass automaton in the lead cage-wagon",
+    "oneThing": "a tool built at home is setting out to be sold abroad",
+    "gap": "what is in the wagon, who pays for it, and who buys it?",
+    "typePx": 128,
+    "contrast": 14.6,
+    "score": 5,
+    "style": "painted circus poster, reimagined",
+    "mode": "reimagine",
+    "artMedium": "painted gouache/oil illustration",
+    "base": "studio/editor-assets/ambani-jio-accenture-20261205/cover-inspiration.jpg",
+    "route": "reimagine — editor's painted vocabulary, own composition, drawn likeness (§7c)",
+    "story": {
+      "news": "Jio Platforms and Accenture will build AI tools with Reliance businesses and sell them to companies abroad; US$240 million each to start",
+      "shows": "the impresario waving off a touring wagon that carries the product, pulled by two equal horses toward foreign skylines",
+      "mode": "metaphor",
+      "why": "a home show going on tour is the plain picture of 'built in-house, now for sale abroad'"
+    },
+    "inspiration": [
+      {
+        "ref": "studio/editor-assets/ambani-jio-accenture-20261205/cover-inspiration.jpg",
+        "took": "painted brushwork, warm stage light, cream-teal cloud sky, showman's tailcoat",
+        "ours": "departure on a diagonal, an off-centre real subject in action, the product as a brass automaton, no jars or rope act"
+      }
+    ],
+    "world": {
+      "place": "a circus home ground at the moment the touring train leaves",
+      "number": "US$240 million each = two identical horses in matched harness",
+      "props": [
+        "big-top tent (the Reliance home ground)",
+        "cage-wagon with the brass automaton (the AI tool)",
+        "far skylines (US and Europe)"
+      ],
+      "headline": "Jio Platforms bets its AI can sell abroad"
+    },
+    "from": "artwork",
+    "artwork": {
+      "offered": 1,
+      "looked": "studio/editor-assets/ambani-jio-accenture-20261205/cover-inspiration.jpg",
+      "chose": "studio/editor-assets/ambani-jio-accenture-20261205/cover-inspiration.jpg",
+      "why": "editor restriction for this post: the original magician illustration is the only visual inspiration; no shelf bookmark reserved",
+      "taste": {
+        "from": [
+          "cover-inspiration.jpg"
+        ],
+        "took": "painted brushwork and stage light (a); c is from the story"
+      }
+    }
+  },
+  "fonts": {
+    "head": "Bodoni Moda",
+    "body": "Satoshi"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "ambani-jio-accenture-20261205-cover",
+      "title": "Jio Platforms bets its AI can sell abroad",
+      "slot": "signature",
+      "component": "hook",
+      "look": "painted touring wagon",
+      "motif": "route",
+      "medium": "editor-art",
+      "layout": "stack-top-left",
+      "source": "editor-ref:studio/editor-assets/ambani-jio-accenture-20261205/cover-inspiration.jpg",
+      "palette": {
+        "ground": "#F6E9C8",
+        "accent": "#EE6B57"
+      }
+    }
+  ]
+}

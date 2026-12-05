@@ -3,10 +3,42 @@
   "kind": "carousel",
   "note": "Fresh build from the original Jio–Accenture article. Use only the provided original magician illustration as cover inspiration. Opus directs two new concepts, including one in that painted vocabulary. Seedream 5.5 creates the images. If showing Mukesh, make the likeness recognizable at thumbnail size; use likeness references off-canvas. Review the faces and any jar labels for paint continuity and perspective. Stop after the two cover stills reach Studio. Wait for the editor to choose before building any other slides.",
   "added": "2026-12-05T21:32:38+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "hold_cover": true,
   "started": "2026-12-06T00:02:09+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "finished": "2026-12-06T00:15:33+05:30",
+  "cost": {
+    "session_pct": 9.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 9.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.5
+      }
+    },
+    "tokens": {
+      "input": 38,
+      "output": 25403,
+      "cache_read": 1373098,
+      "cache_write": 100443,
+      "total": 1498982
+    },
+    "minutes": 4.5,
+    "failovers": 0,
+    "finished": "2026-12-05T18:42:08+00:00",
+    "kind": "carousel"
+  }
 }

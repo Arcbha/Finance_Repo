@@ -1,0 +1,74 @@
+{
+  "id": "ambani-jio-accenture-20261205",
+  "started": "2026-12-05T18:35:06Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-05T18:35:06Z",
+      "note": "/carousel ambani-jio-accenture-20261205"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-05T18:35:10Z"
+    },
+    {
+      "stage": "pop-culture",
+      "at": "2026-12-05T18:36:28Z"
+    },
+    {
+      "stage": "freshness-brief",
+      "at": "2026-12-05T18:36:45Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-05T18:37:21Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-05T18:42:16Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-05T18:45:14Z",
+      "note": "COVER OPTIONS ambani-jio-accenture-20261205: two covers in RM Inbox"
+    }
+  ],
+  "command": "/carousel ambani-jio-accenture-20261205",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-art",
+  "updated": "2026-12-05T18:45:14Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "sol",
+  "progress": "5/5",
+  "next": "Generate the two approved Seedream illustrations",
+  "heartbeat": "2026-12-05T18:39:35Z",
+  "blocked": "COVER OPTIONS ambani-jio-accenture-20261205: two covers in RM Inbox",
+  "cost": {
+    "session_pct": 9.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 9.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.5
+      }
+    },
+    "tokens": {
+      "input": 38,
+      "output": 25403,
+      "cache_read": 1373098,
+      "cache_write": 100443,
+      "total": 1498982
+    },
+    "minutes": 4.5,
+    "failovers": 0,
+    "finished": "2026-12-05T18:42:08+00:00",
+    "kind": "carousel"
+  }
+}
