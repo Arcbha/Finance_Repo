@@ -16,6 +16,8 @@ import ast, re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from studio_models import role_matrix, routing
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "studio/WHITEPAPER.md"
 
@@ -89,19 +91,21 @@ PRINCIPLES = [
 CAROUSEL_STEPS = [
     ("storyteller", "Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks)."),
     ("desk-editor", "News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe)."),
-    ("colorist", "`choose`: the carousel's palette (iron gate) before carousel.json; the cover gets its own, in step."),
-    ("poster-artist", "Slide 1 cover (drives the story, COVER-PLAYBOOK) and slide 3's second signature art with the follow footer."),
+    ("freshness", "Checks recent posts for visual repetition and reviews the new artwork."),
+    ("pop-wit", "Offers a story-relevant pop-culture cue when applicable."),
+    ("poster-artist", "One call for slide 1 cover options, shared palette and visual strategy. Saves the handoff."),
+    ("coordinator", "Finishes the selected cover and its loop. Builds slides 2 onward and their fresh artwork, then handles revisions."),
     ("spacer", "`plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate \"Spacing\")."),
     ("desk-editor", "`final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes."),
     ("learner", "On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars."),
 ]
 CAROUSEL_RULEBOOKS = [
     ("engine/CAROUSEL.md", "the carousel spec: slide types, house type system, slide 3, follow slide, no summary slide"),
-    ("studio/SCRIPT-RULEBOOK.md §8–10", "the story on slides: cover = hook (≤ 9 words), rehooks, closing + CTA second-last, solo follow last, no summary slide, plain English"),
+    ("studio/SCRIPT-RULEBOOK.md §8–10", "the story on slides: cover = hook (≤ 9 words), rehooks, standard format uses a solo follow slide; Daily News keeps each interior slot for a story"),
     ("studio/VISUAL-MATRIX.md", "the slot plan: one signature, one never-reused wild, data, explainers (memes are the editor's)"),
     ("studio/COVER-PLAYBOOK.md", "the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story"),
     ("studio/POSTERS.md", "the poster-artist's taste memory (covers and posters)"),
-    ("studio/follow/README.md", "the follow calls: slide 3 footer + arrow, the solo follow slide at the end"),
+    ("studio/follow/README.md", "standard carousel follow calls: slide 3 footer and solo follow slide; Daily News uses each slot for a story"),
     (".claude/commands/premarket.md · postmarket.md", "the 8-slide pre-market and post-market formats"),
     ("studio/schedule/README.md", "schedules, the artwork shelf, build-now from the app"),
 ]
@@ -137,9 +141,19 @@ CAROUSEL_HOUSE = ("Colour", "Stories by link", "Schedule", "Bookmarks", "When so
 
 
 def main():
-    ag = {}
+    definitions = {}
     for p in sorted((ROOT / ".claude/agents").glob("*.md")):
-        f = front(p); ag[f.get("name", p.stem)] = f.get("model", "") or "session"
+        metadata = front(p)
+        definitions[metadata["name"]] = metadata
+    names = {"opus": "Claude Opus", "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.2-astra": "GPT-6.2 Astra",
+             "deepseek-flash": "DeepSeek Flash"}
+    routes = role_matrix(definitions)
+    ag = {"coordinator": names[routing()["coordinator"]]}
+    for role, route in routes.items():
+        ag[role] = names.get(route["model"], route["model"])
+        fallback = route.get("rate_limit_fallback")
+        if fallback:
+            ag[role] += f" → {names.get(fallback, fallback)} on quota limit"
     cmds = {}
     for p in sorted((ROOT / ".claude/commands").glob("*.md")):
         cmds["/" + p.stem] = first(front(p).get("description", ""), 220)
@@ -148,7 +162,7 @@ def main():
     cg, pg, pb = gates(ROOT / "engine/carousel.py"), gates(ROOT / "engine/poster.py"), playbook()
 
     def steps(rows):
-        return ["| step | agent | model | does |", "|---|---|---|---|"] + [f"| {i} | **{n}** | {ag.get(n, '')} | {d} |" for i, (n, d) in enumerate(rows, 1)]
+        return ["| step | agent | model | does |", "|---|---|---|---|"] + [f"| {i} | **{n}** | {ag[n]} | {d} |" for i, (n, d) in enumerate(rows, 1)]
 
     def files(rows):
         return ["| file | rules |", "|---|---|"] + [f"| `{f}` | {d} |" for f, d in rows]
@@ -166,15 +180,58 @@ def main():
     def table(rows):
         return ["| gate | wants |", "|---|---|"] + [f"| {n} | {w} |" for n, w in rows]
 
-    used = {n for n, _ in CAROUSEL_STEPS} | {n for n, _ in REEL_STEPS}
+    touchpoints = [
+        ("Pre/post-market · midday/evening · Suggest subjects", "coordinator, storyteller, desk-editor",
+         "Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline."),
+        ("News · Send & build now (carousel) · Daily News", "coordinator, storyteller, desk-editor, poster-artist, freshness, spacer",
+         "Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below."),
+        ("Studio · Choose cover · automatic cover pick · carousel Fix/Edit", "coordinator, freshness, spacer, desk-editor",
+         "Uses the saved cover and palette. Sol finishes the cover, creates artwork and applies revisions; review roles run as needed."),
+        ("Studio · Retry or answer a blocked job", "coordinator",
+         "Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model."),
+        ("Studio · Standalone poster", "poster-artist, colorist",
+         "Develops the poster and approves its palette using the standalone poster stages."),
+        ("Studio · Reel build", "coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner",
+         "Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools."),
+        ("Studio · Reel voice pass", "director",
+         "Re-anchors visuals to measured speech. ElevenLabs generates voice in the voice step when run."),
+        ("Top 5 now", "coordinator",
+         "Sol writes the market brief from gathered sources."),
+        ("Top 5 · Make carousel", "coordinator, poster-artist",
+         "Turns the completed brief into a carousel using the same cover handoff and Sol slide production."),
+        ("Studio Chat · Send or Retry", "coordinator",
+         "Sol answers or queues a studio task. Escalation increases reasoning effort on Sol."),
+        ("Learning Center · send link, upload, change who learns", "studier and routed specialists",
+         "The scheduled Study batch analyses references and routes lessons to the named specialists. Their model routes are listed below."),
+        ("Studio · Rate · Consolidate", "learner",
+         "Records feedback and updates the studio's evidence and taste memory."),
+        ("GitHub · Post-market provider trial", "trial draft and trial renderer",
+         "DeepSeek drafts the brief when a fresh draft is requested. Sol builds the trial carousel."),
+    ]
     L = ["# The Rupee Magazine — the studio rulebook",
          f"_Generated from the repo by engine/whitepaper.py · {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC · never edited by hand._", "",
-         "## Carousels",
-         "Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` "
-         "→ `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).",
-         "", "### Principles"] + [f"- {x}" for x in PRINCIPLES]
+         "## AI touchpoints and model routing",
+         "This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.", "",
+         "| Touchpoint | Agent or service | Model route | Work |", "|---|---|---|---|"]
+    for trigger, roles, work in touchpoints:
+        members = roles.split(", ")
+        models = ", ".join(dict.fromkeys(ag[role] for role in members if role in ag))
+        if trigger == "Studio · Reel voice pass":
+            models += " for direction; ElevenLabs for speech"
+        if trigger.startswith("GitHub"):
+            models = "DeepSeek Flash for drafting; GPT-6.2 Sol for rendering"
+        if trigger.startswith("Learning"):
+            models = "GPT-6.2 Sol for studier; routed specialists use the roster below"
+        L.append(f"| {trigger} | {roles} | {models or roles} | {work} |")
+    L += ["", "Saving drafts and bookmarks, choosing cover-art references, browsing, and refreshing analytics use regular app operations. Rendering and automated audits use the engine.", "",
+          "### Agent roster", "| Agent | Model route | Main responsibility |", "|---|---|---|",
+          f"| coordinator | {ag['coordinator']} | Runs the studio queue, builds carousel interiors and routes each stage. |"]
+    for name, role in definitions.items():
+        L.append(f"| {name} | {ag[name]} | {first(role['description'], 160).replace(chr(124), '/')} |")
+    L += ["", "## Carousels",
+          "The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one per slide with its own visual. Standalone posters use the steps in `/poster`.", "",
+          "### Principles"] + [f"- {x}" for x in PRINCIPLES]
     L += ["", "### Agents, in pipeline order"] + steps(CAROUSEL_STEPS)
-    L += ["", "Reel-only agents (never on a carousel): " + ", ".join(n for n, _ in REEL_STEPS if n not in {m for m, _ in CAROUSEL_STEPS}) + "."]
     L += ["", "### Rulebooks"] + files(CAROUSEL_RULEBOOKS)
     L += ["", "### Commands"] + commands(CAROUSEL_CMDS)
     L += ["", "### House rules"] + rules(CAROUSEL_HOUSE, [x for x in studio if re.search(CAROUSEL_RX, x, re.I)])
@@ -186,10 +243,6 @@ def main():
           "**Remotion** reel (9:16, script → VO → storyboard → build → SFX → mix → render → audit). Ready = audit PASS + critic + pacer + transitioner PASS.",
           "", "### Principles"] + [f"- {x}" for x in PRINCIPLES]
     L += ["", "### Agents, in pipeline order"] + steps(REEL_STEPS)
-    L += ["", "Carousel-only agents (never on a reel): " + ", ".join(dict.fromkeys(n for n, _ in CAROUSEL_STEPS if n not in {m for m, _ in REEL_STEPS})) + "."]
-    other = sorted(set(ag) - used)
-    if other:
-        L += ["", "Memory agents (both formats): " + ", ".join(f"{n} ({ag[n]})" for n in other) + "."]
     L += ["", "### Rulebooks"] + files(REEL_RULEBOOKS)
     L += ["", "### Commands"] + commands(REEL_CMDS)
     L += ["", "### House rules"] + rules(REEL_HOUSE, [x for x in studio if not re.search(r"carousel|slide|desk-editor|one size", x, re.I)])
