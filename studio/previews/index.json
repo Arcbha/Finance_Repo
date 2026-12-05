@@ -362,6 +362,77 @@
  ],
  "carousels": [
   {
+   "slug": "carousel-20261205",
+   "kind": "carousel",
+   "title": "Jio Platforms’ $480 million software bet",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/carousel-20261205-cover/concepts/a.jpg",
+     "full": "studio/posters/carousel-20261205-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-05T06:04:43Z",
+   "created": "2026-12-05",
+   "coverOptions": {
+    "poster": "carousel-20261205-cover",
+    "chosen": "a",
+    "why": "The cover is on the editor's art and the editor's note asks for this exact painting recast with Mukesh Ambani; a keeps the painting whole and lets its props tell the deal. c is built to the same floor (same caricatures, same palette) so it can be finished if the editor prefers the cargo idea.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The software showman",
+      "idea": "The editor's painted ringmaster, reimagined: Mukesh Ambani's caricature painted into the magician's face in the art's own brushwork, Akash and Isha Ambani as the two tightrope performers, and the two branded jars relabelled in the art's own label grammar as SOFTWARE · tested in RELIANCE (left hand) and SOFTWARE · bound for US · EUROPE (right hand). The showman presents a home-made product for sale abroad; the headline sits on ivory poster paper above the stage panel.",
+      "beats": "Better than the reference in one named way: the props now act the story (made at home, sold abroad) and the cast is the family that runs telecom and retail, so the painting itself says the deal. The magician's face is now a recognisable caricature with the same painted planes and inked contour as the rest of the picture.",
+      "src": "studio/posters/carousel-20261205-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Shipped from the stage",
+      "idea": "The same painted showman, Akash and Isha included, now rises out of a real photographed painted-plank export crate inked navy. The headline is the crate's own stencil, a vermilion consignment stamp reads Export · US · Europe. The stage act has become cargo.",
+      "beats": "Wild because the painting meets a real wood photograph: the show sits on top, the cargo below, and the type is part of the crate instead of a header. The composition is reversed from a: picture first, headline low, and the export idea becomes a physical object.",
+      "src": "studio/posters/carousel-20261205-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 13.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 13.0,
+      "weekly_pct": 1.0,
+      "minutes": 6.2
+     }
+    },
+    "tokens": {
+     "input": 86,
+     "output": 33068,
+     "cache_read": 4242749,
+     "cache_write": 125296,
+     "total": 4401199
+    },
+    "minutes": 6.2,
+    "failovers": 0,
+    "finished": "2026-12-05T06:04:36+00:00",
+    "kind": "carousel",
+    "total_pct": 39.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "carousel-20261205-cover",
    "kind": "poster",
    "title": "Jio Platforms’ $480 million software bet",

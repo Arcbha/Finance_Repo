@@ -4,29 +4,43 @@
   "note": "For the cover art, replace the face of magician with mukesh ambani face. Dont use a real photo to replace but draw a caricature in the samw visual vocabulary so it looks cohesive. If possible replace the faces of 2 people in the back with scions of his.",
   "item": "20261205-0926-carousel",
   "added": "2026-12-05T10:27:37+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-05T11:26:19+05:30",
   "attempts": 2,
   "provider": "studio",
-  "role_models_used": {},
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
   "cost": {
-    "session_pct": 26.0,
-    "weekly_pct": 3.0,
+    "session_pct": 13.0,
+    "weekly_pct": 1.0,
     "account": "main",
     "accounts": [
       "main"
     ],
     "by_account": {
       "main": {
-        "session_pct": 26.0,
-        "weekly_pct": 3.0,
-        "minutes": 30.0
+        "session_pct": 13.0,
+        "weekly_pct": 1.0,
+        "minutes": 6.2
       }
     },
-    "minutes": 30.0,
+    "tokens": {
+      "input": 86,
+      "output": 33068,
+      "cache_read": 4242749,
+      "cache_write": 125296,
+      "total": 4401199
+    },
+    "minutes": 6.2,
     "failovers": 0,
-    "finished": "2026-12-05T05:33:51+00:00",
-    "kind": "carousel"
-  }
+    "finished": "2026-12-05T06:04:36+00:00",
+    "kind": "carousel",
+    "total_pct": 39.0,
+    "runs": 2
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "finished": "2026-12-05T11:34:50+05:30"
 }
