@@ -145,6 +145,43 @@ MEASURE_JS = """() => {
                  if (t && t !== 'none') { const m = new DOMMatrixReadOnly(t); sx *= Math.hypot(m.a, m.b); sy *= Math.hypot(m.c, m.d) } k = k.parentElement }
                  return Math.abs(sx / sy - 1) > 0.02 ? +(sx / sy).toFixed(3) : 0 })() });
   }
+  // Measure rendered text ranges, rather than the containing block, and sample a
+  // letter's crossbar at 360 px wide to catch hairlines that vanish on phones.
+  const thumbScale = Math.min(1, 360 / window.innerWidth);
+  const title = [];
+  const tested = new Map();
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d', {willReadFrequently: true});
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const e of document.querySelectorAll('[data-t="headline"]')) {
+    const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      const style = getComputedStyle(node.parentElement);
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = [...range.getClientRects()].filter(r => r.width && r.height);
+      if (!rects.length) continue;
+      const font = `${style.fontStyle} ${style.fontWeight} ${parseFloat(style.fontSize) * thumbScale}px ${style.fontFamily}`;
+      let bridge = null;
+      if (/[A-Za-z]/.test(node.textContent)) {
+        if (!tested.has(font)) {
+          ctx.clearRect(0, 0, 128, 128);
+          ctx.font = font;
+          ctx.fillText('H', 64, 64);
+          const px = ctx.getImageData(64, 0, 1, 128).data;
+          let alpha = 0;
+          for (let i = 3; i < px.length; i += 4) alpha += px[i] / 255;
+          tested.set(font, +alpha.toFixed(2));
+        }
+        bridge = tested.get(font);
+      }
+      for (const r of rects) title.push({l: r.left, r: r.right, t: r.top, b: r.bottom,
+        family: style.fontFamily.split(',')[0], bridge});
+    }
+  }
   const fonts = [...document.fonts].filter(f => f.status === 'error').map(f => f.family);
   // pictures: how much the browser had to blow each <img> up (editor 2026-11-28: bookmarks come in small — never shown soft)
   const imgs = [...document.images].filter(i => i.naturalWidth && i.getBoundingClientRect().width > 40).map(i => {
@@ -153,9 +190,30 @@ MEASURE_JS = """() => {
              shown: [Math.round(r.width), Math.round(r.height)], up: +Math.max(r.width * dpr / i.naturalWidth, r.height * dpr / i.naturalHeight).toFixed(2),
              ok: i.hasAttribute('data-lowres-ok') };
   });
-  return { texts: out, failedFonts: fonts, imgs };
+  return { texts: out, failedFonts: fonts, imgs, title };
 }"""
 
+
+
+def cover_type_problems(spec, measured):
+    """Guard new cover options and final renders against clipped or fragile headline type."""
+    if spec.get("for") != "carousel-cover" or str(spec.get("created") or "") < "2026-12-06":
+        return []
+    title = measured.get("title") or []
+    if not title:
+        return ['mark the headline data-t="headline" so the renderer can measure it']
+    width, height = spec["size"]
+    problems = []
+    if min(r["l"] for r in title) < 54 or max(r["r"] for r in title) > width - 54:
+        problems.append("headline ink needs at least 54 px on each side for the grid crop")
+    top = min(r["t"] for r in title)
+    bottom = max(r["b"] for r in title)
+    if bottom - top > height * 0.32:
+        problems.append("headline occupies over 32% of the cover height; tighten the copy or type block")
+    fragile = sorted({r["family"] for r in title if r["bridge"] is not None and r["bridge"] < 0.9})
+    if fragile:
+        problems.append("headline hairlines lose weight at 360 px: " + ", ".join(fragile))
+    return problems
 
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -176,6 +234,7 @@ async def shoot(d, spec, out_png):
         except Exception:  # noqa: BLE001 — cloud sessions ship their own Chromium
             import glob
             exe = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))), None)
+            exe = exe or shutil.which("chromium")
             if not exe:
                 raise
             b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
@@ -315,9 +374,14 @@ def cmd_concepts(slug):
     for c in items:
         sub = {**spec, "html": f"concepts/{c['html']}", "scale": 1}
         png = cd / f"{c['id']}.png"
-        asyncio.run(shoot(d, sub, png))
-        Image.open(png).convert("RGB").save(cd / f"{c['id']}.jpg", quality=84)
-        png.unlink()
+        try:
+            measured = asyncio.run(shoot(d, sub, png))
+            issues = cover_type_problems(sub, measured)
+            if issues:
+                raise SpecError(f"cover option {c['id']} · " + "; ".join(issues))
+            Image.open(png).convert("RGB").save(cd / f"{c['id']}.jpg", quality=84)
+        finally:
+            png.unlink(missing_ok=True)
         c["src"] = f"{(cd / (c['id'] + '.jpg')).relative_to(ROOT).as_posix()}"
         c["slides_src"] = []
         for k, page in enumerate(c.get("slides") or [], 2):          # stills only — no loop until the editor picks
@@ -445,6 +509,9 @@ def audit(slug, d, spec, m, png):
     sq = [f"'{x['text'][:18]}' ×{x['squeeze']}" for x in m["texts"] if x.get("squeeze")]
     check("Type style", len(fams) <= 2 and not sq, f"{' + '.join(fams) or '—'}" + (f" · squeezed: {', '.join(sq[:3])}" if sq else " · no squeezed type"),
           "≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut)")
+    if spec.get("for") == "carousel-cover" and str(spec.get("created") or "") >= "2026-12-06":
+        type_issues = cover_type_problems(spec, m)
+        check("Cover typography", not type_issues, "; ".join(type_issues) or "grid-safe headline with stable strokes at 360 px")
     soft = [f"{i['src']} {i['nat'][0]}×{i['nat'][1]} shown {i['shown'][0]}×{i['shown'][1]} (×{i['up']})" for i in m.get("imgs", []) if i["up"] > 1.25 and not i["ok"]]
     check("Picture resolution", not soft, "; ".join(soft[:3]) or f"{len(m.get('imgs', []))} picture(s), none blown up past ×1.25",
           "a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look")

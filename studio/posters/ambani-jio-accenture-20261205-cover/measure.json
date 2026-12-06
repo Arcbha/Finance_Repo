@@ -1,0 +1,63 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Jio Platforms bets its AI can sell abroad",
+   "px": 120,
+   "l": 72,
+   "r": 1008,
+   "t": 126,
+   "b": 457.171875,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 680.34375,
+   "t": 107,
+   "b": 255,
+   "family": "Fraunces",
+   "bridge": 2
+  },
+  {
+   "l": 72,
+   "r": 689.40625,
+   "t": 217.390625,
+   "b": 365.390625,
+   "family": "Fraunces",
+   "bridge": 2
+  },
+  {
+   "l": 72,
+   "r": 567.53125,
+   "t": 327.78125,
+   "b": 475.78125,
+   "family": "Fraunces",
+   "bridge": 2
+  }
+ ]
+}

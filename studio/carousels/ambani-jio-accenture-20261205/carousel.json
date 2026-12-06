@@ -10,13 +10,13 @@
     "focal": "the glowing brass automaton in the lead cage-wagon",
     "oneThing": "a tool built at home is setting out to be sold abroad",
     "gap": "what is in the wagon, who pays for it, and who buys it?",
-    "typePx": 128,
+    "typePx": 120,
     "contrast": 14.6,
     "score": 5,
     "style": "painted circus poster, reimagined",
     "mode": "reimagine",
     "artMedium": "painted gouache/oil illustration",
-    "base": "studio/editor-assets/ambani-jio-accenture-20261205/cover-inspiration.jpg",
+    "base": "studio/posters/ambani-jio-accenture-20261205-cover/assets/seedream/option-a.png",
     "route": "reimagine — editor's painted vocabulary, own composition, drawn likeness (§7c)",
     "story": {
       "news": "Jio Platforms and Accenture will build AI tools with Reliance businesses and sell them to companies abroad; US$240 million each to start",
@@ -53,10 +53,15 @@
         ],
         "took": "painted brushwork and stage light (a); c is from the story"
       }
+    },
+    "language": {
+      "medium": "painted gouache/oil illustration",
+      "kept": "Visible oil and gouache brushwork, warm stage light, cream and teal skies, and the theatrical showman.",
+      "fresh": "The showman sends an AI automaton abroad in a departing wagon train."
     }
   },
   "fonts": {
-    "head": "Bodoni Moda",
+    "head": "Fraunces",
     "body": "Satoshi"
   },
   "slides": [

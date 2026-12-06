@@ -117,6 +117,14 @@ pills, ticks, a date dash — ≤ 24 SVG shapes). Code never draws the picture: 
 prop or scene in SVG paths or 2D canvas, in any style. Charts are data and live on `medium: chart` slides only. Gate "No SVG
 illustration" (floor). Record `coverTest.build` (`reference` | `photo` | `archive` | `3d` | `shader` | `mix`).
 
+### Cover typography at phone size
+
+Render and inspect each cover option and the final cover at 360 px wide. Read the headline as it
+appears against the actual artwork. Check for fragile letter strokes, clear spacing, and whether the
+type leaves enough room for the artwork. For covers created from 2026-12-06, the poster engine checks
+actual headline text ranges for the 54 px grid gutter, caps the headline block at 32 percent of cover
+height, and measures the selected Latin type's crossbar at phone size to catch hairlines.
+
 ## 7c. Drawn likenesses in illustrated covers
 When the editor asks for a drawing or caricature, draw each requested face from scratch in the illustration's own style.
 Use photos as off-canvas likeness references for the person's distinctive features. Build new shapes, lines and paint.
