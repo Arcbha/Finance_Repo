@@ -3,10 +3,13 @@
   "kind": "revise",
   "note": "Cover option a. Finish the full carousel. The cover artwork is approved. Reuse the existing Seedream cover pixels and corrected Fraunces typography; preserve the new type audit and verify mobile legibility. Use the saved visual strategy to generate any new downstream picture art with Seedream 5.5. Record each agent's work at the job stages. Render and complete the desk and carousel audits, then put the finished carousel in RM Inbox Studio.",
   "added": "2026-12-06T10:33:27+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "action": "studio-cover-pick",
   "started": "2026-12-06T10:36:37+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS",
+  "preview": "studio/carousels/ambani-jio-accenture-20261205/contact.jpg",
+  "finished": "2026-12-06T10:50:28+05:30"
 }

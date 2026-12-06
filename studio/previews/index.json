@@ -366,17 +366,54 @@
    "kind": "carousel",
    "title": "Jio Platforms bets its AI can sell abroad",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "PASS",
    "slides": [
     {
+     "type": "video",
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/01.mp4",
+     "poster": "studio/previews/carousels/ambani-jio-accenture-20261205/01.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/01.mp4"
+    },
+    {
      "type": "image",
-     "src": "studio/posters/ambani-jio-accenture-20261205-cover/concepts/a.jpg",
-     "full": "studio/posters/ambani-jio-accenture-20261205-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/02.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/03.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/04.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/05.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/06.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/07.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/ambani-jio-accenture-20261205/08.jpg",
+     "full": "studio/carousels/ambani-jio-accenture-20261205/out/08.png"
     }
    ],
-   "caption": "",
-   "rendered": "2026-12-05T18:45:14Z",
+   "caption": "Jio Platforms and Accenture plan to build AI tools with Reliance Industries and sell them to other companies. Each partner committed US$240 million in initial capital. The venture aims to begin operating by mid-to-late 2027, with the United States and Europe as its first target markets. The milestone to watch is the first outside customer.",
+   "rendered": "2026-12-06T05:20:19Z",
    "created": "2026-12-05T18:35:06Z",
+   "postDate": "2026-12-06",
    "coverOptions": {
     "poster": "ambani-jio-accenture-20261205-cover",
     "chosen": "a",

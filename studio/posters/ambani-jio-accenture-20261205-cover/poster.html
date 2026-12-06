@@ -8,9 +8,22 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { position: relative; isolation: isolate; width: 1080px; height: 1350px; overflow: hidden; background: #F6E9C8; color: #121A19; }
+    main { position: relative; isolation: isolate; width: 1080px; height: 1350px; overflow: hidden; background: #FFFFFF; color: #121A19; }
     .art, .light { position: absolute; inset: 0; width: 100%; height: 100%; }
     .art { object-fit: cover; transform: translateY(10px); }
+    .wagon-motion {
+      mask-image: radial-gradient(ellipse 59% 40% at 87% 73%, #000000 45%, transparent 93%);
+      visibility: hidden;
+    }
+    .departing-art {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .departing-art .art {
+      transform: translate(var(--wagon-x, 0px), calc(10px + var(--wagon-y, 0px)));
+    }
     .light { background: linear-gradient(180deg, #F6E9C8 0%, transparent 11%, transparent 100%); }
     .story { position: absolute; left: 72px; right: 72px; top: 126px; }
     h1 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 120px; font-weight: 650; line-height: .92; letter-spacing: -.026em; }
@@ -24,6 +37,9 @@
 <body>
   <main>
     <img class="art" src="/studio/posters/ambani-jio-accenture-20261205-cover/assets/seedream/option-a.png" alt="An illustrated showman sends a travelling wagon carrying the venture&#x27;s AI tool toward customers abroad.">
+    <div class="departing-art wagon-motion" aria-hidden="true">
+      <img class="art" src="/studio/posters/ambani-jio-accenture-20261205-cover/assets/seedream/option-a.png" alt="">
+    </div>
     <div class="light" aria-hidden="true"></div>
     <header class="preview-chrome" data-t="chrome">The Rupee Magazine</header>
     <section class="story">
@@ -36,6 +52,13 @@
     <footer class="preview-chrome" data-t="chrome">Swipe →</footer>
   </main>
   <script>
+    const wagon = document.querySelector('.wagon-motion');
+    window.coverLoop = (phase) => {
+      const travel = (1 - Math.cos(2 * Math.PI * phase)) / 2;
+      wagon.style.visibility = travel > 0 ? 'visible' : 'hidden';
+      wagon.style.setProperty('--wagon-x', `${36 * travel}px`);
+      wagon.style.setProperty('--wagon-y', `${-42 * travel}px`);
+    };
     if (location.pathname.includes("/concepts/")) document.body.classList.add("option");
   </script>
 </body>

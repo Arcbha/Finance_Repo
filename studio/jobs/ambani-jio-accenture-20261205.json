@@ -1,74 +1,154 @@
 {
-  "id": "ambani-jio-accenture-20261205",
-  "started": "2026-12-05T18:35:06Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-05T18:35:06Z",
-      "note": "/carousel ambani-jio-accenture-20261205"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-05T18:35:10Z"
-    },
-    {
-      "stage": "pop-culture",
-      "at": "2026-12-05T18:36:28Z"
-    },
-    {
-      "stage": "freshness-brief",
-      "at": "2026-12-05T18:36:45Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-05T18:37:21Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-05T18:42:16Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-05T18:45:14Z",
-      "note": "COVER OPTIONS ambani-jio-accenture-20261205: two covers in RM Inbox"
-    }
+ "id": "ambani-jio-accenture-20261205",
+ "started": "2026-12-05T18:35:06Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-05T18:35:06Z",
+   "note": "/carousel ambani-jio-accenture-20261205"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-05T18:35:10Z"
+  },
+  {
+   "stage": "pop-culture",
+   "at": "2026-12-05T18:36:28Z"
+  },
+  {
+   "stage": "freshness-brief",
+   "at": "2026-12-05T18:36:45Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-05T18:37:21Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-05T18:42:16Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-05T18:45:14Z",
+   "note": "COVER OPTIONS ambani-jio-accenture-20261205: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-06T05:08:39Z"
+  },
+  {
+   "stage": "cover-pick",
+   "at": "2026-12-06T05:08:39Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-06T05:08:50Z"
+  },
+  {
+   "stage": "spacing-plan",
+   "at": "2026-12-06T05:09:13Z"
+  },
+  {
+   "stage": "spacing-review",
+   "at": "2026-12-06T05:11:55Z"
+  },
+  {
+   "stage": "still-render",
+   "at": "2026-12-06T05:13:00Z",
+   "note": "Spacer PASS, all eight pages measured"
+  },
+  {
+   "stage": "freshness-review",
+   "at": "2026-12-06T05:13:37Z"
+  },
+  {
+   "stage": "desk-review",
+   "at": "2026-12-06T05:13:37Z"
+  },
+  {
+   "stage": "slide-art-retry",
+   "at": "2026-12-06T05:14:08Z"
+  },
+  {
+   "stage": "fixes-1",
+   "at": "2026-12-06T05:15:09Z"
+  },
+  {
+   "stage": "fixes-2",
+   "at": "2026-12-06T05:16:09Z"
+  },
+  {
+   "stage": "still-verification",
+   "at": "2026-12-06T05:16:38Z",
+   "note": "Second and final batched fixes applied"
+  },
+  {
+   "stage": "freshness-verification",
+   "at": "2026-12-06T05:17:10Z"
+  },
+  {
+   "stage": "desk-verification",
+   "at": "2026-12-06T05:17:10Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-06T05:17:42Z",
+   "note": "Desk PASS, Cold read PASS, Freshness PASS, and cover type passed at 360 px"
+  },
+  {
+   "stage": "final-render",
+   "at": "2026-12-06T05:18:48Z",
+   "note": "Cover loop passed at 16% peak and 10% mean with frame zero matching the poster"
+  },
+  {
+   "stage": "motion-freshness",
+   "at": "2026-12-06T05:19:35Z",
+   "note": "The final MP4 passes cover motion and grid checks"
+  },
+  {
+   "stage": "final-audit",
+   "at": "2026-12-06T05:20:02Z",
+   "note": "Final motion render reviewed and freshness PASS"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-06T05:20:19Z"
+  }
+ ],
+ "command": "/carousel ambani-jio-accenture-20261205",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-06T05:20:19Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "8/8",
+ "heartbeat": "2026-12-05T18:39:35Z",
+ "cost": {
+  "session_pct": 9.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/carousel ambani-jio-accenture-20261205",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-art",
-  "updated": "2026-12-05T18:45:14Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "sol",
-  "progress": "5/5",
-  "next": "Generate the two approved Seedream illustrations",
-  "heartbeat": "2026-12-05T18:39:35Z",
-  "blocked": "COVER OPTIONS ambani-jio-accenture-20261205: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 9.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 9.0,
-        "weekly_pct": 1.0,
-        "minutes": 4.5
-      }
-    },
-    "tokens": {
-      "input": 38,
-      "output": 25403,
-      "cache_read": 1373098,
-      "cache_write": 100443,
-      "total": 1498982
-    },
-    "minutes": 4.5,
-    "failovers": 0,
-    "finished": "2026-12-05T18:42:08+00:00",
-    "kind": "carousel"
-  }
+    "minutes": 4.5
+   }
+  },
+  "tokens": {
+   "input": 38,
+   "output": 25403,
+   "cache_read": 1373098,
+   "cache_write": 100443,
+   "total": 1498982
+  },
+  "minutes": 4.5,
+  "failovers": 0,
+  "finished": "2026-12-05T18:42:08+00:00",
+  "kind": "carousel"
+ }
 }

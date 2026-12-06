@@ -1,68 +1,139 @@
 {
- "chosen_by": "colorist",
- "post": "ambani-jio-accenture-20261205",
- "signals": {
-  "news": "Jio Platforms + Accenture joint venture: AI tools built with Reliance businesses, to be sold to companies in the US and Europe",
-  "move": "a plan, not a price move: a home-built product setting out for outside buyers",
-  "art": "editor's painted circus illustration (sea-teal sky, cream clouds, brass jars, stage light) — reshaped, not sampled",
-  "freshness": "the previous post on this story ran navy + mustard + cream; navy rests entirely (also V-04)"
- },
- "theme": "paper+ink",
- "primary": "#2C6E6C",
- "accent": "#EE6B57",
- "secondary": "#E3A23F",
- "counter": "#3DB5AA",
- "pos": "#3DB5AA",
- "neg": "#EE6B57",
- "ground": ["#F6E9C8", "#0B0F0F"],
- "ground_cover": "#F6E9C8",
- "ground_cover_c": "#0B0F0F",
- "ground_follow": "#FBF6EA",
- "type": "#121A19",
- "type_secondary": "#3E4A48",
- "type_on_dark": "#F6E9C8",
- "tokens": {
-  "cream_sky": "#F6E9C8",
-  "paper": "#FBF6EA",
-  "sea_teal": "#2C6E6C",
-  "signal_teal": "#3DB5AA",
-  "brass": "#E3A23F",
-  "coral": "#EE6B57",
-  "oxblood": "#7E2236",
-  "ink": "#121A19",
-  "ink_soft": "#3E4A48",
-  "scan_black": "#0B0F0F",
-  "plate_edge": "#E6D7B2"
- },
- "plate": {
-  "light": "#FBF6EA",
-  "light_edge": "#E6D7B2",
-  "dark": "#121A19",
-  "on_dark_text": "#F6E9C8"
- },
- "approved": ["#F6E9C8", "#FBF6EA", "#2C6E6C", "#3DB5AA", "#E3A23F", "#EE6B57", "#7E2236", "#121A19", "#3E4A48", "#0B0F0F", "#E6D7B2", "#FFFFFF", "#000000"],
- "rules": "Type: ink #121A19 on cream_sky/paper (about 15:1) or cream_sky on scan_black/ink (about 16:1) — the only claim/body pairs. Coral = the ONE hot hit per frame (the cargo glow, one claim word on dark, one number): display >= 72 px on dark only, never text on cream (about 2.6:1), never a full-slide ground (V-02). Brass = the product/AI object and figures on dark. Sea teal = the world (coat, tent shade, scan metal, chart base); cream type on sea teal is display-only, body goes on a paper plate. Signal teal = second series / X-ray metal glow, on dark only. Oxblood = depth and shadow in paint (tent stripes, wagon wood); cream type on oxblood is fine. No navy, no violet-blue.",
- "mix": {
-  "rule": "60/30/10 of the non-ground area",
-  "sea_teal_60": "paint world (a) / scan metal (c), chart bases",
-  "brass_oxblood_30": "the product, wagons, tent stripes, figures on dark",
-  "coral_10": "one hit per frame"
- },
- "grade_vf": "eq=contrast=1.03:saturation=1.03,colorbalance=rs=0.01:bs=-0.01:rh=0.01:bh=-0.015,noise=alls=3:allf=t",
- "seeds": {
-  "used": ["p0011", "p0041"],
-  "how": "p0011 (Coolors trending: slate teal / butter / ochre / oxblood) gave the brass ochre and the oxblood depth; its slate teal pushed greener and its butter warmed to a painted cream sky. p0041 (Coolors trending: cerulean / aqua / cream / peach / coral) gave the coral hit and the aqua, cooled to signal teal for the X-ray metals. Ink, scan black and paper built from the story. At most 2 tokens near any one seed."
- },
- "slides": {
-  "1": {"a": "cream_sky sky + ink claim; sea_teal coat and world; brass automaton; coral cargo glow (the one hit); oxblood tent stripes and wagon wood",
-        "c": "scan_black ground + cream_sky claim; signal_teal metals and brass organics in the X-ray; coral = the one chip at the centre"},
-  "2": "data — paper ground, two equal stacks in sea_teal and brass, ink figures, coral only on the total",
-  "3": "signature-follow — the chosen cover's world and ground; follow footer in coral on dark (c) or oxblood on cream (a)",
-  "4": "explainer — ink ground, signal_teal routes, brass nodes, cream type",
-  "5": "wild — sea_teal ground, cream display type, body on a paper plate, coral spill of light through the door",
-  "6": "proof — paper ground, ink timeline, brass milestone, coral on 2027 only",
-  "7": "signature-return — the chosen cover's ground, quiet, brass object, no coral",
-  "8": "follow — paper ground, ink type, one coral mark"
- },
- "why": "A warm painted-circus palette pulled away from the navy of the previous post: sea-glass teal carries the world, brass is the product being sent out, coral is the single spark of the outside buyer. The same tokens work as paint (a) and as a false-colour X-ray scan (c), so either cover can lead the post."
+  "chosen_by": "colorist",
+  "post": "ambani-jio-accenture-20261205",
+  "signals": {
+    "news": "Jio Platforms + Accenture joint venture: AI tools built with Reliance businesses, to be sold to companies in the US and Europe",
+    "move": "a plan, not a price move: a home-built product setting out for outside buyers",
+    "art": "editor's painted circus illustration (sea-teal sky, cream clouds, brass jars, stage light) — reshaped, not sampled",
+    "freshness": "the previous post on this story ran navy + mustard + cream; navy rests entirely (also V-04)"
+  },
+  "theme": "paper+ink",
+  "primary": "#2C6E6C",
+  "accent": "#EE6B57",
+  "secondary": "#E3A23F",
+  "counter": "#3DB5AA",
+  "pos": "#3DB5AA",
+  "neg": "#EE6B57",
+  "ground": [
+    "#F6E9C8",
+    "#0B0F0F"
+  ],
+  "ground_cover": "#F6E9C8",
+  "ground_cover_c": "#0B0F0F",
+  "ground_follow": "#FBF6EA",
+  "type": "#121A19",
+  "type_secondary": "#3E4A48",
+  "type_on_dark": "#F6E9C8",
+  "tokens": {
+    "cream_sky": "#F6E9C8",
+    "paper": "#FBF6EA",
+    "sea_teal": "#2C6E6C",
+    "signal_teal": "#3DB5AA",
+    "brass": "#E3A23F",
+    "coral": "#EE6B57",
+    "oxblood": "#7E2236",
+    "ink": "#121A19",
+    "ink_soft": "#3E4A48",
+    "scan_black": "#0B0F0F",
+    "plate_edge": "#E6D7B2"
+  },
+  "plate": {
+    "light": "#FBF6EA",
+    "light_edge": "#E6D7B2",
+    "dark": "#121A19",
+    "on_dark_text": "#F6E9C8"
+  },
+  "approved": [
+    "#F6E9C8",
+    "#FBF6EA",
+    "#2C6E6C",
+    "#3DB5AA",
+    "#E3A23F",
+    "#EE6B57",
+    "#7E2236",
+    "#121A19",
+    "#3E4A48",
+    "#0B0F0F",
+    "#E6D7B2",
+    "#FFFFFF",
+    "#000000"
+  ],
+  "rules": "Type: ink #121A19 on cream_sky/paper (about 15:1) or cream_sky on scan_black/ink (about 16:1) — the only claim/body pairs. Coral = the ONE hot hit per frame (the cargo glow, one claim word on dark, one number): display >= 72 px on dark only, never text on cream (about 2.6:1), never a full-slide ground (V-02). Brass = the product/AI object and figures on dark. Sea teal = the world (coat, tent shade, scan metal, chart base); cream type on sea teal is display-only, body goes on a paper plate. Signal teal = second series / X-ray metal glow, on dark only. Oxblood = depth and shadow in paint (tent stripes, wagon wood); cream type on oxblood is fine. No navy, no violet-blue.",
+  "mix": {
+    "rule": "60/30/10 of the non-ground area",
+    "sea_teal_60": "paint world (a) / scan metal (c), chart bases",
+    "brass_oxblood_30": "the product, wagons, tent stripes, figures on dark",
+    "coral_10": "one hit per frame"
+  },
+  "grade_vf": "eq=contrast=1.03:saturation=1.03,colorbalance=rs=0.01:bs=-0.01:rh=0.01:bh=-0.015,noise=alls=3:allf=t",
+  "seeds": {
+    "used": [
+      "p0011",
+      "p0041"
+    ],
+    "how": "p0011 (Coolors trending: slate teal / butter / ochre / oxblood) gave the brass ochre and the oxblood depth; its slate teal pushed greener and its butter warmed to a painted cream sky. p0041 (Coolors trending: cerulean / aqua / cream / peach / coral) gave the coral hit and the aqua, cooled to signal teal for the X-ray metals. Ink, scan black and paper built from the story. At most 2 tokens near any one seed."
+  },
+  "slides": {
+    "1": {
+      "a": "cream_sky sky + ink claim; sea_teal coat and world; brass automaton; coral cargo glow (the one hit); oxblood tent stripes and wagon wood",
+      "c": "scan_black ground + cream_sky claim; signal_teal metals and brass organics in the X-ray; coral = the one chip at the centre"
+    },
+    "2": {
+      "direction": "data — paper ground, two equal stacks in sea_teal and brass, ink figures, coral only on the total",
+      "palette": {
+        "ground": "#FFFFFF",
+        "accent": "#2C6E6C"
+      },
+      "ink": "#121A19"
+    },
+    "3": {
+      "direction": "signature-follow — the chosen cover's world and ground; follow footer in coral on dark (c) or oxblood on cream (a)",
+      "palette": {
+        "ground": "#FFFFFF",
+        "accent": "#7E2236"
+      },
+      "ink": "#121A19"
+    },
+    "4": {
+      "direction": "explainer — ink ground, signal_teal routes, brass nodes, cream type",
+      "palette": {
+        "ground": "#2C6E6C",
+        "accent": "#E3A23F"
+      },
+      "ink": "#F6E9C8"
+    },
+    "5": {
+      "direction": "wild — sea_teal ground, cream display type, body on a paper plate, coral spill of light through the door",
+      "palette": {
+        "ground": "#2C6E6C",
+        "accent": "#EE6B57"
+      },
+      "ink": "#F6E9C8"
+    },
+    "6": {
+      "direction": "proof — paper ground, ink timeline, brass milestone, coral on 2027 only",
+      "palette": {
+        "ground": "#FFFFFF",
+        "accent": "#E3A23F"
+      },
+      "ink": "#121A19"
+    },
+    "7": {
+      "direction": "signature-return — the chosen cover's ground, quiet, brass object, no coral",
+      "palette": {
+        "ground": "#FFFFFF",
+        "accent": "#E3A23F"
+      },
+      "ink": "#121A19"
+    },
+    "8": {
+      "direction": "follow — paper ground, ink type, one coral mark",
+      "palette": {
+        "ground": "#FFFFFF",
+        "accent": "#EE6B57"
+      },
+      "ink": "#121A19"
+    }
+  },
+  "why": "A warm painted-circus palette pulled away from the navy of the previous post: sea-glass teal carries the world, brass is the product being sent out, coral is the single spark of the outside buyer. The same tokens work as paint (a) and as a false-colour X-ray scan (c), so either cover can lead the post."
 }

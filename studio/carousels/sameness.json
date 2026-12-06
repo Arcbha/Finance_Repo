@@ -56,7 +56,8 @@
   "E006": {
    "name": "coin river",
    "aliases": [
-    "coin grid"
+    "coin grid",
+    "paired harnessed horses with brass collar medallions"
    ],
    "concepts": [
     "coin",
@@ -76,7 +77,9 @@
    "name": "skyline of bars along the foot",
    "aliases": [
     "skyline of rising bars along the foot",
-    "bar skyline along the foot"
+    "bar skyline along the foot",
+    "faint city skyline at the end of a road",
+    "stone city gate behind an object handoff"
    ],
    "concepts": [
     "bars",
@@ -2944,6 +2947,246 @@
     "rail",
     "strip"
    ]
+  },
+  "E254": {
+   "name": "top hat raised in salute over a painted showman",
+   "aliases": [],
+   "concepts": [
+    "hat",
+    "paint",
+    "rais",
+    "salute",
+    "showman"
+   ]
+  },
+  "E255": {
+   "name": "horse-drawn glass circus wagon receding along a dusty road",
+   "aliases": [],
+   "concepts": [
+    "circu",
+    "dusty",
+    "glas",
+    "horse-drawn",
+    "reced",
+    "road",
+    "wagon"
+   ]
+  },
+  "E256": {
+   "name": "circus tent and sculpted clouds behind a departing caravan",
+   "aliases": [],
+   "concepts": [
+    "caravan",
+    "circu",
+    "cloud",
+    "depart",
+    "sculpt",
+    "tent"
+   ]
+  },
+  "E257": {
+   "name": "giant funding figure across the top above an illustration",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "figure",
+    "fund",
+    "giant",
+    "illustration"
+   ]
+  },
+  "E258": {
+   "name": "showman and two apprentices tuning an automaton at a workbench",
+   "aliases": [],
+   "concepts": [
+    "apprentic",
+    "automaton",
+    "showman",
+    "tun",
+    "workbench"
+   ]
+  },
+  "E259": {
+   "name": "curtain opening over a workshop",
+   "aliases": [],
+   "concepts": [
+    "curtain",
+    "open",
+    "workshop"
+   ]
+  },
+  "E260": {
+   "name": "solid rectangular copy plates laid on top of illustrations",
+   "aliases": [],
+   "concepts": [
+    "copy",
+    "illustration",
+    "laid",
+    "plat",
+    "rectangular",
+    "solid"
+   ]
+  },
+  "E261": {
+   "name": "tiny brass automaton on a steel gantry with telegram wires",
+   "aliases": [
+    "tiny brass automaton on a steel gantry with telecom wires"
+   ],
+   "concepts": [
+    "automaton",
+    "bras",
+    "gantry",
+    "steel",
+    "telegram",
+    "tiny",
+    "wir"
+   ]
+  },
+  "E262": {
+   "name": "network masts connected by sagging lit cables",
+   "aliases": [],
+   "concepts": [
+    "cabl",
+    "connect",
+    "lit",
+    "mast",
+    "network",
+    "sagg"
+   ]
+  },
+  "E263": {
+   "name": "door swung open by a gloved hand",
+   "aliases": [],
+   "concepts": [
+    "door",
+    "glov",
+    "hand",
+    "open",
+    "swung"
+   ]
+  },
+  "E264": {
+   "name": "spill of stage light across floorboards through a doorway",
+   "aliases": [],
+   "concepts": [
+    "doorway",
+    "floorboard",
+    "light",
+    "spill",
+    "stage",
+    "through"
+   ]
+  },
+  "E265": {
+   "name": "letterpress bill pinned to rough boards",
+   "aliases": [],
+   "concepts": [
+    "bill",
+    "board",
+    "letterpres",
+    "pinn",
+    "rough"
+   ]
+  },
+  "E266": {
+   "name": "concert bill framed by draped fabric",
+   "aliases": [],
+   "concepts": [
+    "bill",
+    "concert",
+    "drap",
+    "fabric",
+    "frame"
+   ]
+  },
+  "E267": {
+   "name": "hands passing a brass automaton through a wagon window",
+   "aliases": [],
+   "concepts": [
+    "automaton",
+    "bras",
+    "frame",
+    "hand",
+    "pass",
+    "through",
+    "wagon"
+   ]
+  },
+  "E268": {
+   "name": "miniature rectangular reprise of the cover at lower right",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "miniature",
+    "rectangular",
+    "reprise"
+   ]
+  },
+  "E269": {
+   "name": "faint city skyline at the end of a road",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "faint",
+    "road",
+    "skyline"
+   ]
+  },
+  "E270": {
+   "name": "paired harnessed horses with brass collar medallions",
+   "aliases": [],
+   "concepts": [
+    "bras",
+    "coin",
+    "collar",
+    "harness",
+    "hors",
+    "pair"
+   ]
+  },
+  "E271": {
+   "name": "stone city gate behind an object handoff",
+   "aliases": [],
+   "concepts": [
+    "gate",
+    "handoff",
+    "object",
+    "skyline",
+    "stone"
+   ]
+  },
+  "E274": {
+   "name": "white margin for copy beside a painted workshop",
+   "aliases": [],
+   "concepts": [
+    "copy",
+    "for",
+    "margin",
+    "paint",
+    "white",
+    "workshop"
+   ]
+  },
+  "E275": {
+   "name": "scene shading behind type",
+   "aliases": [],
+   "concepts": [
+    "scene",
+    "shad",
+    "type"
+   ]
+  },
+  "E277": {
+   "name": "blank ticket with a perforated edge laid on rough paper",
+   "aliases": [],
+   "concepts": [
+    "blank",
+    "document",
+    "edge",
+    "laid",
+    "perforat",
+    "rough"
+   ]
   }
  },
  "posts": {
@@ -3397,6 +3640,48 @@
     "faded stage decoration printed underneath the lower body copy",
     "horizontal date rail on a strip of carved proscenium ornament",
     "alternating light and dark slides before a solid follow card"
+   ]
+  },
+  "ambani-jio-accenture-20261205": {
+   "elements": [
+    "E254",
+    "E255",
+    "E256",
+    "E269",
+    "E257",
+    "E270",
+    "E258",
+    "E259",
+    "E274",
+    "E261",
+    "E262",
+    "E263",
+    "E264",
+    "E275",
+    "E265",
+    "E267",
+    "E271",
+    "E277"
+   ],
+   "phrases": [
+    "top hat raised in salute over a painted showman",
+    "horse-drawn glass circus wagon receding along a dusty road",
+    "circus tent and sculpted clouds behind a departing caravan",
+    "faint city skyline at the end of a road",
+    "giant funding figure across the top above an illustration",
+    "paired harnessed horses with brass collar medallions",
+    "showman and two apprentices tuning an automaton at a workbench",
+    "curtain opening over a workshop",
+    "white margin for copy beside a painted workshop",
+    "tiny brass automaton on a steel gantry with telecom wires",
+    "network masts connected by sagging lit cables",
+    "door swung open by a gloved hand",
+    "spill of stage light across floorboards through a doorway",
+    "scene shading behind type",
+    "letterpress bill pinned to rough boards",
+    "hands passing a brass automaton through a wagon window",
+    "stone city gate behind an object handoff",
+    "blank ticket with a perforated edge laid on rough paper"
    ]
   }
  }
