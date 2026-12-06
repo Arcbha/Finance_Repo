@@ -213,6 +213,24 @@ def require_asset(root, name, folder):
         raise ImageError(f"Use a verified Seedream source from {folder.relative_to(root)}.")
 
 
+def require_editor_art(root, name, slug):
+    if not isinstance(name, str):
+        raise ImageError("Record the supplied artwork path.")
+    folder = (root / "studio/editor-assets" / slug).resolve()
+    path = (root / name).resolve()
+    if not path.is_relative_to(folder) or not path.is_file():
+        raise ImageError("Use artwork supplied in this post's editor-assets folder.")
+    with Image.open(path) as image:
+        image.verify()
+
+
+def require_cover_art(root, spec, folder, slug):
+    if spec.get("artworkReference"):
+        require_editor_art(root, spec["artworkReference"], slug)
+    else:
+        require_asset(root, spec.get("seedreamAsset"), folder)
+
+
 def verify_build(root, request, directory):
     """Require provider-produced artwork for new covers and newly rendered picture slides."""
     from build_now import cover_checkpoint
@@ -234,10 +252,10 @@ def verify_build(root, request, directory):
     if checkpoint and (new_carousel or cover_only or "cover" in roles):
         concepts = json.loads((cover_folder / "concepts/concepts.json").read_text())["concepts"]
         for option in concepts:
-            require_asset(root, option.get("seedreamAsset"), cover_assets)
+            require_cover_art(root, option, cover_assets, slug)
     elif cover_only or (new_carousel and first) or ("cover" in roles and not selecting) or kind == "poster":
         poster = json.loads((cover_folder / "poster.json").read_text())
-        require_asset(root, poster.get("seedreamAsset"), cover_assets)
+        require_cover_art(root, poster, cover_assets, slug)
 
     if spec.is_file() and not checkpoint and (first or "slide" in roles) and not cover_only:
         for index, slide in enumerate(json.loads(spec.read_text())["slides"][1:], 2):
@@ -247,7 +265,10 @@ def verify_build(root, request, directory):
             requires_art = slide.get("image") or slide.get("type") in {"clip", "photo", "news", "meme"} or (
                 slide.get("art") and slide.get("medium") not in {"type", "chart", "map"}
             )
-            if rendered and (new_carousel or selecting) and requires_art and not paths:
+            editor_art = slide.get("artworkReference")
+            if editor_art:
+                require_editor_art(root, editor_art, slug)
+            if rendered and (new_carousel or selecting) and requires_art and not (paths or editor_art):
                 raise ImageError(f"Slide {index} needs its Seedream artwork sources in seedreamAssets.")
             for name in paths:
                 require_asset(root, name, carousel / "assets/seedream")

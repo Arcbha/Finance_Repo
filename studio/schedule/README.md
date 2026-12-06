@@ -90,7 +90,7 @@ does the same from the chat.
 ## Seedream artwork and usage
 
 Manual requests, schedules, Pre-market, Post-market, Midday, Evening, Daily News, and chat fixes share the `build-now` queue.
-Opus directs the cover and plans the slide visuals. Sol calls the shared Seedream tool for all new and edited art, then lays out,
+Opus directs the cover and plans the slide visuals. The same brief gives every production entry point the keep, reimagine and new artwork routes, plus the fixed-camera motion plan in `engine/prompts/art-direction.md`. Sol calls the shared Seedream tool for all new and edited art, then lays out,
 renders and reviews the result. Seedream 5.5 generates covers, slide 2, standalone poster and reel artwork. Seedream 5.0 Flash generates new image art
 from slide 3 onward. The visual reviewer can request a targeted 5.5 refinement. Existing approved artwork is reused on
 resumes and copy fixes when it still fits. Cover-only requests stay on slide 1. The alternate post-market provider trial is an isolated experiment outside this queue.

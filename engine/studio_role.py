@@ -254,7 +254,8 @@ class RoleServer(socketserver.UnixStreamServer):
                 brief = f"{brief}\n\n{CAROUSEL_COVER}"
         if role == "poster-artist":
             brief += ("\nAs visual strategist, write or return the image brief and references, layout direction and palette. "
-                      "Sol alone calls Seedream and renders the production artwork. Do not draw, generate or edit image files.")
+                      "Sol alone calls Seedream and renders the production artwork. Do not draw, generate or edit image files.\n\n"
+                      + (Path(__file__).resolve().parent / "prompts/art-direction.md").read_text())
         model = config["model"]
         try:
             if config["provider"] == "claude":

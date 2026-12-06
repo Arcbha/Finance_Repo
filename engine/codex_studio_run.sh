@@ -139,7 +139,8 @@ if True:
     )
     matrix = json.dumps(routes, indent=2)
 image_rules = Path("engine/prompts/seedream-art.md").read_text()
-Path(sys.argv[1]).write_text(prefix + matrix + "\n\n" + prompt + "\n\n" + image_rules)
+art_direction = Path("engine/prompts/art-direction.md").read_text()
+Path(sys.argv[1]).write_text(prefix + matrix + "\n\n" + prompt + "\n\n" + image_rules + "\n\n" + art_direction)
 PY
 
 (
