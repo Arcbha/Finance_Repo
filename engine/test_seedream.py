@@ -7,6 +7,7 @@ import tempfile
 import threading
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from PIL import Image
 
@@ -28,11 +29,11 @@ class SeedreamTest(unittest.TestCase):
         Image.new("RGB", (16, 20), "blue").save(out, format="PNG")
         return out.getvalue()
 
-    def response(self, request, *, timeout):
+    def response(self, request, *, timeout, model=seedream.MODEL):
         body = json.loads(request.data)
         self.assertEqual(request.full_url, seedream.ENDPOINT)
         self.assertEqual(request.headers["Authorization"], "Bearer fixture-key")
-        self.assertEqual(body["model"], seedream.MODEL)
+        self.assertEqual(body["model"], model)
         self.assertEqual(body["response_format"], "b64_json")
         return BytesIO(json.dumps({"data": [{"b64_json": base64.b64encode(self.image()).decode(),
                                               "size": "1280x1600"}],
@@ -75,6 +76,45 @@ class SeedreamTest(unittest.TestCase):
             reply = server.run_role("seedream-image", json.dumps(self.spec))
         self.assertIn("slide 1", reply["error"])
 
+    def test_slide_two_and_three_select_different_models(self):
+        self.assertEqual(seedream.slide_route({"target": "slide", "name": "slide-2"}), (seedream.MODEL, 2))
+        self.assertEqual(seedream.slide_route({"target": "slide", "name": "custom", "slide_number": 3}), (seedream.FLASH, 3))
+        self.assertEqual(seedream.slide_route({"target": "slide", "name": "slide-08-ticket"}), (seedream.FLASH, 8))
+        self.assertEqual(seedream.slide_route({"target": "slide", "name": "variant", "slide_number": 4,
+                                             "refine": "Match the painted texture"}), (seedream.MODEL, 4))
+        with self.assertRaisesRegex(seedream.ImageError, "slide-number"):
+            seedream.slide_route({"target": "slide", "name": "ambiguous"})
+
+    def test_flash_receipt_and_provenance(self):
+        spec = {**self.spec, "target": "slide", "name": "slide-3"}
+        with patch.object(seedream, "urlopen", side_effect=lambda request, **kwargs: self.response(
+            request, model=seedream.FLASH, **kwargs
+        )) as api:
+            first = seedream.generate(self.root, self.directory, "fixture-key", "smoke", spec, post_kind="carousel")
+            self.assertTrue(seedream.verified(self.root / first["path"]))
+            self.assertEqual((first["model"], first["usage"]["slide_number"], first["usage"]["spend"]), (seedream.FLASH, 3, .018))
+            reused = seedream.generate(self.root, self.directory, "fixture-key", "smoke", spec, post_kind="carousel")
+            self.assertEqual((reused["model"], reused["reused"]), (seedream.FLASH, True))
+            self.assertEqual(api.call_count, 1)
+
+    def test_inactive_flash_records_fallback(self):
+        spec = {**self.spec, "target": "slide", "name": "slide-4"}
+        models = []
+
+        def respond(request, **kwargs):
+            model = json.loads(request.data)["model"]
+            models.append(model)
+            if model == seedream.FLASH:
+                raise HTTPError(request.full_url, 404, "Not Found", {}, BytesIO(b'{"error":{"code":"ModelNotOpen"}}'))
+            return self.response(request, **kwargs)
+
+        with patch.object(seedream, "urlopen", side_effect=respond):
+            reply = seedream.generate(self.root, self.directory, "fixture-key", "smoke", spec, post_kind="carousel")
+        self.assertEqual(models, [seedream.FLASH, seedream.MODEL])
+        self.assertEqual(reply["usage"]["routing_reason"], "Flash model not activated")
+        self.assertEqual(reply["usage"]["spend"], .02)
+        self.assertEqual(len(seedream.measurements(self.directory)), 1)
+
     def test_unwired_provider_stops(self):
         with self.assertRaisesRegex(seedream.ImageError, "SEEDANCE_API_KEYS"):
             seedream.generate(self.root, self.directory, "", "smoke", self.spec, post_kind="poster")
@@ -82,6 +122,7 @@ class SeedreamTest(unittest.TestCase):
     def test_credit_rates(self):
         self.assertEqual(seedream.estimate(1280 * 1600, 3), .044)
         self.assertEqual(seedream.estimate(2048 ** 2, 3), .059)
+        self.assertEqual(seedream.estimate(2048 ** 2, 3, seedream.FLASH), .018)
 
 
 if __name__ == "__main__":

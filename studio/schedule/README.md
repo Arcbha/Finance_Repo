@@ -91,12 +91,13 @@ does the same from the chat.
 
 Manual requests, schedules, Pre-market, Post-market, Midday, Evening, Daily News, and chat fixes share the `build-now` queue.
 Opus directs the cover and plans the slide visuals. Sol calls the shared Seedream tool for all new and edited art, then lays out,
-renders and reviews the result. Seedream 5.5 handles every image at launch. Existing approved artwork can be reused on a resume
-or copy fix. Cover-only requests stay on slide 1. The alternate post-market provider trial is an isolated experiment outside this queue.
+renders and reviews the result. Seedream 5.5 generates covers, slide 2, standalone poster and reel artwork. Seedream 5.0 Flash generates new image art
+from slide 3 onward. The visual reviewer can request a targeted 5.5 refinement. Existing approved artwork is reused on
+resumes and copy fixes when it still fits. Cover-only requests stay on slide 1. The alternate post-market provider trial is an isolated experiment outside this queue.
 
-The role server receives the `SEEDANCE_API_KEYS` GitHub Actions secret. Activate Dola-Seedream 5.5 in its BytePlus project.
+The role server receives the `SEEDANCE_API_KEYS` GitHub Actions secret. Activate Dola-Seedream 5.5 and Dola-Seedream 5.0 Flash in its BytePlus project.
 The image tool accepts local references and saves a source receipt alongside each image. See `engine/prompts/seedream-art.md`.
-Failed provider calls block the affected art stage. They do not switch to a different image model.
+An inactive Flash model falls back to 5.5 and records the reason in the usage receipt. Other provider errors block the affected art stage.
 
 RM Inbox → Pre & Post → Provider usage reads monthly image counts and provider-reported output tokens from the Studio ledger in
 IST. Studio Analytics displays the same receipts by post and attempt. Dollar values are estimates at published list rates before
