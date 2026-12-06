@@ -15,6 +15,7 @@ from PIL import Image
 from usage_report import IST
 
 MODEL = "dola-seedream-5-5-261028"
+FLASH = "dola-seedream-5-0-flash-260915"
 ENDPOINT = "https://ark.ap-southeast.bytepluses.com/api/v3/images/generations"
 SIZES = ("1280x1600", "1536x1536", "1600x1280", "1152x2048", "2048x1152")
 NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
@@ -45,7 +46,9 @@ def reference(root, name):
     return f"data:image/{fmt};base64,{base64.b64encode(content).decode()}"
 
 
-def estimate(pixels, inputs):
+def estimate(pixels, inputs, model=MODEL):
+    if model == FLASH:
+        return 0.018
     if pixels <= 1536 ** 2 * 1.05 ** 2:
         output = 0.020
     elif pixels <= 2048 ** 2 * 1.05 ** 2:
@@ -53,6 +56,45 @@ def estimate(pixels, inputs):
     else:
         output = 0.079
     return round(output + 0.008 * inputs, 6)
+
+
+def slide_route(spec):
+    target, number, reason = spec.get("target"), spec.get("slide_number"), spec.get("refine")
+    if target != "slide":
+        if number is not None or reason is not None:
+            raise ImageError("Slide number and 5.5 refinement apply to carousel slides only.")
+        return MODEL, None
+    if number is None:
+        match = re.fullmatch(r"slide-0*([1-9]\d*)(?:-[a-z0-9-]+)?", spec["name"])
+        number = int(match[1]) if match else None
+    if type(number) is not int or number < 2:
+        raise ImageError("Pass --slide-number with the actual slide number (2 or higher).")
+    if reason is not None and (not isinstance(reason, str) or not reason.strip() or len(reason) > 300):
+        raise ImageError("Give a short visual review reason when refining a slide with 5.5.")
+    return (FLASH if number >= 3 and not reason else MODEL), number
+
+
+class ModelNotOpen(ImageError):
+    pass
+
+
+def request_image(key, payload):
+    request = Request(ENDPOINT, json.dumps(payload).encode(),
+                      {"Authorization": f"Bearer {key.strip()}", "Content-Type": "application/json"}, method="POST")
+    try:
+        with urlopen(request, timeout=180) as response:
+            return json.loads(response.read(40_000_000))
+    except HTTPError as exc:
+        try:
+            code = (json.loads(exc.read(16_384)).get("error") or {}).get("code")
+        except (OSError, ValueError, AttributeError):
+            code = None
+        if exc.code == 404 and code == "ModelNotOpen":
+            raise ModelNotOpen(f"Seedream model {payload['model']} is not activated in BytePlus.") from None
+        advice = {401: "check the repository secret", 403: "check model activation and project access",
+                  429: "check the project's rate limit or available quota"}
+        suffix = advice.get(exc.code)
+        raise ImageError(f"Seedream returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
 
 
 def generate(root, directory, key, slug, spec, *, post_kind):
@@ -75,30 +117,33 @@ def generate(root, directory, key, slug, spec, *, post_kind):
     }
     if not isinstance(target, str) or target not in roots:
         raise ImageError("Select a cover, slide or reel image.")
+    model, slide_number = slide_route(spec)
     folder = (root / "studio").joinpath(*roots[target], "assets", "seedream")
     path = folder / f"{name}.png"
     if folder.resolve() != folder or path.is_symlink():
         raise ImageError("Image output must stay inside the studio workspace.")
     provenance = path.with_suffix(".seedream.json")
     if path.exists() or provenance.exists():
-        if verified(path):
-            return {"model": MODEL, "path": path.relative_to(root).as_posix(), "reused": True}
+        if (meta := verified_metadata(path)) is not None:
+            if spec.get("refine") and meta["model"] != MODEL:
+                raise ImageError("Give the 5.5 refinement a new asset name.")
+            if meta.get("slide_number") not in (None, slide_number):
+                raise ImageError("Give artwork for each slide its own asset name.")
+            return {"model": meta["model"], "path": path.relative_to(root).as_posix(), "reused": True}
         raise ImageError("Use a fresh name for this image variant.")
 
-    payload = {"model": MODEL, "prompt": prompt, "size": size, "response_format": "b64_json",
+    payload = {"model": model, "prompt": prompt, "size": size, "response_format": "b64_json",
                "output_format": "png", "watermark": False}
     if refs:
         payload["image"] = [reference(root, ref) for ref in refs]
-    request = Request(ENDPOINT, json.dumps(payload).encode(),
-                      {"Authorization": f"Bearer {key.strip()}", "Content-Type": "application/json"}, method="POST")
+    fallback = False
     try:
-        with urlopen(request, timeout=180) as response:
-            result = json.loads(response.read(40_000_000))
-    except HTTPError as exc:
-        advice = {401: "check the repository secret", 403: "check model activation and project access",
-                  429: "check the project's rate limit or available quota"}
-        suffix = advice.get(exc.code)
-        raise ImageError(f"Seedream returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
+        result = request_image(key, payload)
+    except ModelNotOpen:
+        if model != FLASH:
+            raise
+        model, fallback = MODEL, True
+        result = request_image(key, {**payload, "model": model})
     usage = result.get("usage") or {}
     images = [item for item in result.get("data", []) if item.get("b64_json")]
     if not images:
@@ -111,10 +156,16 @@ def generate(root, directory, key, slug, spec, *, post_kind):
     inputs = usage.get("input_images", len(refs))
     reported_size = images[0].get("size") or size
     width, height = map(int, reported_size.split("x"))
-    receipt = {"model": "seedream", "provider_model": MODEL, "role": target,
+    receipt = {"model": "seedream", "provider_model": model, "role": target,
                "tokens": tokens if isinstance(tokens, int) else None, "tokens_partial": not isinstance(tokens, int),
-               "images": count, "input_images": inputs, "spend": estimate(width * height, inputs) * count,
+               "images": count, "input_images": inputs, "spend": estimate(width * height, inputs, model) * count,
                "currency": "USD", "spend_estimated": True, "at": datetime.now(IST).isoformat()}
+    if slide_number is not None:
+        receipt["slide_number"] = slide_number
+    if fallback:
+        receipt["routing_reason"] = "Flash model not activated"
+    elif spec.get("refine"):
+        receipt["routing_reason"] = "5.5 visual refinement"
     with (directory / LOG).open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(receipt) + "\n")
     content = base64.b64decode(images[0]["b64_json"], validate=True)
@@ -126,16 +177,25 @@ def generate(root, directory, key, slug, spec, *, post_kind):
     pending = path.with_suffix(".tmp")
     pending.write_bytes(content)
     pending.replace(path)
-    provenance.write_text(json.dumps({"model": MODEL, "sha256": sha256(content).hexdigest()}) + "\n")
-    return {"model": MODEL, "path": path.relative_to(root).as_posix(), "usage": receipt}
+    meta = {"model": model, "sha256": sha256(content).hexdigest()}
+    if slide_number is not None:
+        meta["slide_number"] = slide_number
+    provenance.write_text(json.dumps(meta) + "\n")
+    return {"model": model, "path": path.relative_to(root).as_posix(), "usage": receipt}
+
+
+def verified_metadata(path):
+    try:
+        meta = json.loads(path.with_suffix(".seedream.json").read_text())
+        if meta["model"] in (MODEL, FLASH) and meta["sha256"] == sha256(path.read_bytes()).hexdigest():
+            return meta
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
 
 
 def verified(path):
-    try:
-        meta = json.loads(path.with_suffix(".seedream.json").read_text())
-        return meta["model"] == MODEL and meta["sha256"] == sha256(path.read_bytes()).hexdigest()
-    except (OSError, ValueError, KeyError, TypeError):
-        return False
+    return verified_metadata(path) is not None
 
 
 def measurements(directory):
@@ -210,9 +270,12 @@ def main():
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--ref", action="append", default=[])
     parser.add_argument("--size", choices=SIZES, default=SIZES[0])
+    parser.add_argument("--slide-number", type=int, help="the position of this artwork in the carousel")
+    parser.add_argument("--refine", metavar="REVIEW_REASON", help="retry a difficult slide with Seedream 5.5")
     args = parser.parse_args()
     reply = call_role_server("seedream-image", json.dumps({"target": args.target, "name": args.name,
-                             "prompt": args.prompt, "refs": args.ref, "size": args.size}))
+                             "prompt": args.prompt, "refs": args.ref, "size": args.size,
+                             "slide_number": args.slide_number, "refine": args.refine}))
     if reply.get("error"):
         sys.exit(reply["error"])
     print(json.dumps(reply))
