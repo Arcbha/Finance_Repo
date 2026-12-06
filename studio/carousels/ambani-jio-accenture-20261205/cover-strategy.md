@@ -163,3 +163,7 @@ All slides are 1080×1350. Every art carries one fact of its slide (`artFact`), 
 | 8 follow | Paper ground, house type, one luggage-tag-shaped follow object typed by the renderer. |
 
 **Display face for the rest of the post:** the chosen cover's face for headings (Bodoni Moda for a, Big Shoulders Display for c), Inter for body.
+
+## Editor typography correction · 2026-12-06
+
+Use option A for the full carousel. The artwork is approved. Retain both Seedream assets and the exact cover headline. Option A now uses Fraunces 650, 120 px, .92 line height, with no italic. Option C's alternate uses Big Shoulders Display 650, 120 px, .94 line height. Carry Fraunces and Satoshi through the finished carousel for editorial continuity. Inspect the final cover at 360 px before building or publishing slides.
