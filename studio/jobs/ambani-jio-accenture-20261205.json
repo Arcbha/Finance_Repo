@@ -113,17 +113,30 @@
   {
    "stage": "done",
    "at": "2026-12-06T05:20:19Z"
+  },
+  {
+   "stage": "rate-palette",
+   "at": "2026-12-06T05:57:13Z"
+  },
+  {
+   "stage": "rate-learner",
+   "at": "2026-12-06T05:57:14Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-06T05:58:06Z",
+   "note": "Loved rating recorded by learner. Existing audit and desk review PASS."
   }
  ],
  "command": "/carousel ambani-jio-accenture-20261205",
  "pipeline": "carousel",
  "status": "done",
  "stage": "done",
- "updated": "2026-12-06T05:20:19Z",
+ "updated": "2026-12-06T05:58:06Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "8/8",
+ "agent": "learner",
+ "progress": "",
  "heartbeat": "2026-12-05T18:39:35Z",
  "cost": {
   "session_pct": 9.0,

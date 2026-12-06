@@ -4,6 +4,10 @@ Read in full before concepting (poster-artist, director, every cover and slide a
 not rules. `/rate` with verdict **loved** appends one entry (newest first, keep the last 12): post · what it did · the editor's words.
 A pattern here is a direction to grow, never a template — make the next one better or different, never a copy.
 
+- **ambani-jio-accenture-20261205 — "Jio Platforms bets its AI can sell abroad."** The painted circus reference became a
+  departure scene: Mukesh Ambani lifts his hat as a carriage carrying a brass automaton rolls away. The automaton returns at
+  the workshop bench, at a telecom mast and in a handoff to a buyer. Keeping the reference's painted theatrical world gave the
+  post a way to show where the product would be built, what it could do and what a first sale would look like. Editor: "loved".
 - **postmarket-2026-12-04 — "Banks rallied after the RBI raised rates."** The editor's photographed iridescent Esc key became a
   6.00% key, with the policy rate printed in the perspective of the cap. The key press carried the cover loop, three keys showed
   the index gains, and overlapping exposures showed the half-point hike. The legend swap gave the reference photo a job in
