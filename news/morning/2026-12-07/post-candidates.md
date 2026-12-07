@@ -1,95 +1,63 @@
-# Post-market candidates · 2026-12-07 (gathered 11:45 IST, news since Mon 07 Dec 09:15)
-573 items read, 23 fresh, 23 stories. Feed errors: 0.
+# Post-market candidates · 2026-12-07 (gathered 15:30 IST, news since Mon 07 Dec 09:15)
+573 items read, 60 fresh, 60 stories. Feed errors: 0.
 
-1. **H.G. Infra shares jump 12% after emerging as L-1 bidder for M.P. project, stock up 9% in one week | What lies ahead?** — score 17.1 (1 outlet(s), 1 section(s), results, deals & corporate, big move, 1h old)
+1. **PC Jeweller shares: Up 72% in 6 months! Stock jumps 5%: Gold prices rebound; Q2 profit surge in focus | Buy or sell?** — score 18.3 (1 outlet(s), 1 section(s), stocks to watch, results, commodities & fx, big move, -buy or sell, 1h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/pc-jeweller-shares-up-72-in-6-months-stock-jumps-5-gold-prices-rebound-q2-profit-surge-in-focus-buy-or-sell-11796632846015.html
+
+2. **Gold and silver volatility fuelled MCX’s rally. What happens when it fades?** — score 16.8 (1 outlet(s), 1 section(s), results, commodities & fx, big move, 3h old)
+   outlets: Mint
+   - https://www.livemint.com/market/mcx-share-price-outlook-gold-silver-volatility-earnings-growth-11796621768502.html
+
+3. **H.G. Infra shares jump 12% after emerging as L-1 bidder for M.P. project, stock up 9% in one week | What lies ahead?** — score 16.2 (1 outlet(s), 1 section(s), results, deals & corporate, big move, 5h old)
    outlets: Mint
    - https://www.livemint.com/market/stock-market-news/hg-infra-shares-jump-12-after-emerging-as-l-1-bidder-for-m-p-project-stock-up-9-in-one-week-what-lies-ahead-11796616972117.html
 
-2. **Rupee inches higher as Fed rate hike bets cool, traders cite muted flows** — score 16.4 (1 outlet(s), 1 section(s), policy, commodities & fx, 0h old)
+4. **India bonds seen rising as Treasury yields dip on weak US data** — score 15.7 (1 outlet(s), 1 section(s), policy, commodities & fx, 3h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/markets/bonds/india-bonds-seen-rising-as-treasury-yields-dip-on-weak-us-data/articleshow/136518040.cms
+
+5. **Global Markets: 5 key triggers investors will track this week** — score 15.5 (1 outlet(s), 1 section(s), policy, geopolitics, 4h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/global-markets-5-key-triggers-investors-will-track-this-week/slideshow/136516838.cms
+
+6. **Rupee inches higher as Fed rate hike bets cool, traders cite muted flows** — score 15.5 (1 outlet(s), 1 section(s), policy, commodities & fx, 4h old)
    outlets: ET
    - https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-as-fed-rate-hike-bets-cool-traders-cite-muted-flows/articleshow/136516451.cms
 
-3. **Gold, silver prices today, 7 December: How may US Fed rate hike affect gold, silver rates in India on MCX? Explained** — score 14.9 (1 outlet(s), 1 section(s), policy, commodities & fx, calendar today, -explained, 2h old)
+7. **RBI unlikely to hike rates in February, may maintain prolonged pause: HSBC Chief India Economist Pranjul Bhandari** — score 15.1 (1 outlet(s), 1 section(s), policy, calendar today, 1h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/news/economy/indicators/rbi-unlikely-to-hike-rates-in-february-may-maintain-prolonged-pause-hsbc-chief-india-economist-pranjul-bhandari/articleshow/136520072.cms
+
+8. **23-hour US stock trading begins: Opportunities and risks for global investors** — score 14.8 (1 outlet(s), 1 section(s), policy, calendar today, 3h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/23-hour-us-stock-trading-begins-opportunities-and-risks-for-global-investors/slideshow/136519114.cms
+
+9. **Multibagger stock Cupid touches 52-week high, soars 331% in 2026, gives 21,000% returns in 5 years | Key levels to watch** — score 14.0 (1 outlet(s), 1 section(s), results, big move, 2h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/multibagger-stock-cupid-touches-52-week-high-soars-331-in-2026-gives-21-000-returns-in-5-years-key-levels-to-watch-11796626845918.html
+
+10. **Gold, silver prices today, 7 December: How may US Fed rate hike affect gold, silver rates in India on MCX? Explained** — score 13.9 (1 outlet(s), 1 section(s), policy, commodities & fx, calendar today, -explained, 6h old)
    outlets: Mint
    - https://www.livemint.com/market/commodities/gold-silver-prices-today-7-december-how-may-us-fed-rate-hike-affect-gold-silver-rates-in-india-on-mcx-explained-11796613372637.html
 
-4. **RBI's jumbo hike makes economists lift their India peak rate forecasts** — score 13.2 (1 outlet(s), 1 section(s), policy, 1h old)
+11. **Multibagger stock to buy: Up 220% in 2026! Defence share hits 52-week high on 6% intraday rally; buy, sell or hold?** — score 13.0 (1 outlet(s), 1 section(s), big move, calendar today, 2h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/multibagger-stock-to-buy-up-220-in-2026-defence-share-raymond-hits-52-week-high-on-6-intraday-rally-buy-or-sell-11796628313711.html
+
+12. **Foreign investors shun textile stocks; can FTAs revive sentiment?** — score 12.9 (1 outlet(s), 1 section(s), flows, 2h old)
+   outlets: Mint
+   - https://www.livemint.com/market/mark-to-market/indian-textile-stocks-fpi-outflows-fta-export-growth-outlook-11796626308602.html
+
+13. **India bonds steady as traders await Fed decision** — score 12.9 (1 outlet(s), 1 section(s), policy, 3h old)
    outlets: ET
-   - https://economictimes.indiatimes.com/news/economy/policy/rbis-jumbo-hike-makes-economists-lift-their-india-peak-rate-forecasts/articleshow/136515113.cms
+   - https://economictimes.indiatimes.com/markets/bonds/india-bonds-steady-as-traders-await-fed-decision/articleshow/136518768.cms
 
-5. **Lalbaba Engineering’s Rs 967 crore IPO price band announced. Know dates, other important details** — score 12.9 (1 outlet(s), 1 section(s), ipo, calendar today, 2h old)
+14. **Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?** — score 12.6 (1 outlet(s), 1 section(s), big move, calendar today, 4h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/reliance-industries-shares-remain-volatile-despite-stock-market-rally-down-15-in-2026-what-should-investors-do-11796621647955.html
+
+15. **Tech picks: Tata Motors, Cohance among 5 stocks to buy for up to 20% returns in short term** — score 12.6 (1 outlet(s), 1 section(s), stocks to watch, 4h old)
    outlets: ET
-   - https://economictimes.indiatimes.com/markets/ipos/fpos/lalbaba-engineerings-rs-967-crore-ipo-price-band-announced-know-dates-other-important-details/articleshow/136514028.cms
-
-6. **Ashok Leyland among 3 midcap stocks with a rising dividend payout ratio for 5 consecutive years** — score 12.4 (1 outlet(s), 1 section(s), deals & corporate, 0h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/stocks/news/ashok-leyland-among-3-midcap-stocks-with-a-rising-dividend-payout-ratio-for-5-consecutive-years/slideshow/136516883.cms
-
-7. **Kalpataru looks overseas to revive railway, water businesses** — score 12.2 (1 outlet(s), 1 section(s), results, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/kalpataru-projects-revive-railway-water-businesses-growth-strategy-11796614686299.html
-
-8. **Polyhose India explores minority stake sale to raise up to $150 million** — score 12.1 (1 outlet(s), 1 section(s), deals & corporate, 2h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/polyhose-india-explores-minority-stake-sale-to-raise-up-to-150-million-11796611852601.html
-
-9. **Oyo parent seeks $2.5 billion market valuation in IPO,  steep cut from earlier target** — score 11.4 (1 outlet(s), 1 section(s), ipo, 0h old)
-   outlets: Mint
-   - https://www.livemint.com/market/ipo/oyo-parent-oravel-ipo-price-band-oyo-valuation-11796618239121.html
-
-10. **Nifty IT index jumps 3% today | LTM, Tech Mahindra, TCS among top gainers - Which IT stock to buy? Experts' views** — score 11.1 (1 outlet(s), 1 section(s), calendar today, 2h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/nifty-it-index-jumps-3-today-ltm-tech-mahindra-tcs-among-top-gainers-which-it-stock-to-buy-experts-views-11796616425855.html
-
-11. **Fibe parent Social Worth Technologies sets IPO price band at Rs 170-179. Check key dates and details** — score 11.0 (1 outlet(s), 1 section(s), ipo, 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/ipos/fpos/fibe-parent-social-worth-technologies-sets-ipo-price-band-at-rs-170-179-check-key-dates-and-details/articleshow/136514439.cms
-
-12. **Delhi DDA housing schemes: 3 options to book flats till December 31; check eligibility, prices and booking amount** — score 9.5 (1 outlet(s), 1 section(s), 0h old)
-   outlets: Mint
-   - https://www.livemint.com/industry/real-estate/delhi-dda-housing-schemes-3-options-to-book-flats-till-december-31-check-eligibility-prices-and-booking-amount-11796623201404.html
-
-13. **APL Apollo bets on Tata Steel partnership to expand European presence, take on larger rivals** — score 9.4 (1 outlet(s), 1 section(s), 0h old)
-   outlets: Mint
-   - https://www.livemint.com/industry/manufacturing/apl-apollo-tata-steel-partnership-global-expansion-europe-11796617408678.html
-
-14. **Adani Enterprises to launch Rs 1,000 crore NCD issue this week. Key details** — score 9.4 (1 outlet(s), 1 section(s), 0h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/bonds/adani-enterprises-to-launch-rs-1000-crore-ncd-issue-this-week-key-details/articleshow/136516376.cms
-
-15. **India, Brazil look to deepen trade and defence ties, says envoy** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/news/india-brazil-trade-deal-mercosur-expansion-defence-cooperation-11796612977308.html
-
-16. **Bengaluru to Goa: Couple compares cost of living, reveals expenses on groceries, house help, petrol and entertainment** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/news/trends/bengaluru-to-goa-couple-compares-cost-of-living-reveals-expenses-on-groceries-house-help-petrol-and-entertainment-11796619209110.html
-
-17. **Vande Bharat compulsory meal charges: Why IRCTC is testing a ‘pilot model’ — here's what train passengers should know** — score 9.2 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/industry/infrastructure/vande-bharat-compulsory-meal-charges-why-irctc-is-testing-a-pilot-model-heres-what-train-passengers-should-know-11796618868424.html
-
-18. **Lakshmi Yojana scheme: Delhi govt likely to scrap annual electricity consumption cap, make MP/MLA letter an option** — score 9.2 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/news/india/lakshmi-yojana-scheme-delhi-govt-likely-to-scrap-annual-electricity-consumption-cap-make-mp-mla-letter-an-option-11796619566244.html
-
-19. **Capital gains: Bollywood attracts a new generation of producers—from corporate groups to independent names** — score 9.0 (1 outlet(s), 1 section(s), 2h old)
-   outlets: Mint
-   - https://www.livemint.com/industry/media/new-film-producers-enter-hindi-cinema-as-box-office-booms-11796544867677.html
-
-20. **Tata Motors among 5 stocks showing White Marubozu pattern** — score 9.0 (1 outlet(s), 1 section(s), 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/stocks/news/tata-motors-among-5-stocks-showing-white-marubozu-pattern/slideshow/136514400.cms
-
-21. **Ola Electric Mobility among 3 stocks that closed above VWAP** — score 8.9 (1 outlet(s), 1 section(s), 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/stocks/news/ola-electric-mobility-among-3-stocks-that-closed-above-vwap/slideshow/136514343.cms
-
-22. **Positive Breakout: These 7 stocks close above their 200 DMA** — score 8.9 (1 outlet(s), 1 section(s), 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-7-stocks-close-above-their-200-dma/slideshow/136514304.cms
-
-23. **Vedanta Power shares: Down 11% in 6 months! Should you buy this Anil Agarwal-owned stock? Experts' views, target, SL** — score 8.3 (1 outlet(s), 1 section(s), calendar today, -should you buy, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/vedanta-power-shares-down-11-in-6-months-should-you-buy-this-anil-agarwal-owned-stock-experts-views-target-sl-11796617707206.html
+   - https://economictimes.indiatimes.com/markets/stocks/news/tech-picks-tata-motors-cohance-among-5-stocks-to-buy-for-up-to-20-returns-in-short-term/slideshow/136517642.cms
 

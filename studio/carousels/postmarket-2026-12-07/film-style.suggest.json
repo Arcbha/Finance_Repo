@@ -1,0 +1,135 @@
+{
+ "slug": "carousel:postmarket-2026-12-07",
+ "date": "2026-12-07",
+ "story": [
+  "price-move",
+  "policy",
+  "deal",
+  "results"
+ ],
+ "sector": [
+  "markets",
+  "tech",
+  "energy",
+  "infra"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "news-package",
+   "score": 13.75,
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story policy/price-move/results",
+    "sector markets"
+   ],
+   "idea": "full on-air package: rundown, strap, price board — results day, budget, RBI",
+   "needs": [
+    "generated images",
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 3
+  },
+  {
+   "style": "caption-news",
+   "score": 10.75,
+   "name": "Caption News",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story price-move/results",
+    "sector markets"
+   ],
+   "idea": "figures carry the story muted: the headline number counts, the 'yet' number flips it",
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "dataviz",
+   "score": 10.75,
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story price-move/results",
+    "sector markets"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "briefing-board",
+   "score": 10.25,
+   "name": "Engineering Briefing Board",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story deal",
+    "sector infra"
+   ],
+   "idea": "options tested on one briefing wall — bidders, deal structures, A vs B",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  },
+  {
+   "style": "data-physical",
+   "score": 10.25,
+   "name": "Data Physicalization",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story results",
+    "sector energy"
+   ],
+   "idea": "years of numbers stacked as real plates on a dial",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light",
+   "story_hits": 1
+  }
+ ],
+ "wildcard": {
+  "style": "spreadsheet",
+  "score": 9.25,
+  "name": "Spreadsheet Film",
+  "category": "Screens & Interfaces",
+  "sections": [
+   "S2"
+  ],
+  "prior": 3,
+  "why": [
+   "story results",
+   "sector markets"
+  ],
+  "idea": "the sheet tells the story — unhide a column and the answer flips",
+  "needs": [],
+  "tone": "light",
+  "story_hits": 1
+ },
+ "resting": {}
+}

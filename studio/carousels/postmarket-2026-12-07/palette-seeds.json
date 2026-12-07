@@ -1,0 +1,572 @@
+{
+ "fetched": "2026-12-07T10:01Z",
+ "source": "studio/palettes/library.json (Coolors trending + Color Hunt, saved daily)",
+ "library": true,
+ "mix": {
+  "Coolors": 12,
+  "Color Hunt": 12
+ },
+ "rule": "draw on ≥ 1 library palette (ids p…); raw material, never the answer: reshape 1–3 with COLOR.md; ≥ 3 tokens within ΔE 6 of one seed fails",
+ "seeds": [
+  {
+   "id": "p0001",
+   "hex": [
+    "#606C38",
+    "#283618",
+    "#FEFAE0",
+    "#DDA15E",
+    "#BC6C25"
+   ],
+   "likes": "97.3K",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/606c38-283618-fefae0-dda15e-bc6c25",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0456",
+   "hex": [
+    "#A8DF8E",
+    "#F0FFDF",
+    "#FFD8DF",
+    "#FFAAB8"
+   ],
+   "likes": "8310",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/a8df8ef0ffdfffd8dfffaab8",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0003",
+   "hex": [
+    "#CDB4DB",
+    "#FFC8DD",
+    "#FFAFCC",
+    "#BDE0FE",
+    "#A2D2FF"
+   ],
+   "likes": "87.9K",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0457",
+   "hex": [
+    "#FF9A86",
+    "#FFB399",
+    "#FFD6A6",
+    "#FFF0BE"
+   ],
+   "likes": "5569",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/ff9a86ffb399ffd6a6fff0be",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0012",
+   "hex": [
+    "#000000",
+    "#14213D",
+    "#FCA311",
+    "#E5E5E5",
+    "#FFFFFF"
+   ],
+   "likes": "54.4K",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/000000-14213d-fca311-e5e5e5-ffffff",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0458",
+   "hex": [
+    "#810B38",
+    "#F1E2D1",
+    "#DCC3AA",
+    "#541A1A"
+   ],
+   "likes": "5245",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/810b38f1e2d1dcc3aa541a1a",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0015",
+   "hex": [
+    "#386641",
+    "#6A994E",
+    "#A7C957",
+    "#F2E8CF",
+    "#BC4749"
+   ],
+   "likes": "23K",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/386641-6a994e-a7c957-f2e8cf-bc4749",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0459",
+   "hex": [
+    "#FE9EC7",
+    "#F9F6C4",
+    "#89D4FF",
+    "#44ACFF"
+   ],
+   "likes": "4191",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/fe9ec7f9f6c489d4ff44acff",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0038",
+   "hex": [
+    "#6F1D1B",
+    "#BB9457",
+    "#432818",
+    "#99582A",
+    "#FFE6A7"
+   ],
+   "likes": "22.8K",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/6f1d1b-bb9457-432818-99582a-ffe6a7",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0460",
+   "hex": [
+    "#0A2947",
+    "#F3E4C9",
+    "#D3D4C0",
+    "#8B5E3C"
+   ],
+   "likes": "3900",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/0a2947f3e4c9d3d4c08b5e3c",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0040",
+   "hex": [
+    "#D9ED92",
+    "#B5E48C",
+    "#99D98C",
+    "#76C893",
+    "#52B69A",
+    "#34A0A4",
+    "#168AAD",
+    "#1A759F",
+    "#1E6091",
+    "#184E77"
+   ],
+   "likes": "17.4K",
+   "days_trending": 5,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/d9ed92-b5e48c-99d98c-76c893-52b69a-34a0a4-168aad-1a759f-1e6091-184e77",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0463",
+   "hex": [
+    "#D8A2A2",
+    "#FFDCDC",
+    "#FFF9D6",
+    "#8EA66B"
+   ],
+   "likes": "3660",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/d8a2a2ffdcdcfff9d68ea66b",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0016",
+   "hex": [
+    "#EF476F",
+    "#FFD166",
+    "#06D6A0",
+    "#118AB2",
+    "#073B4C"
+   ],
+   "likes": "36.2K",
+   "days_trending": 4,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/ef476f-ffd166-06d6a0-118ab2-073b4c",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0461",
+   "hex": [
+    "#15173D",
+    "#982598",
+    "#E491C9",
+    "#F1E9E9"
+   ],
+   "likes": "3604",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/15173d982598e491c9f1e9e9",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0043",
+   "hex": [
+    "#D4E09B",
+    "#F6F4D2",
+    "#CBDFBD",
+    "#F19C79",
+    "#A44A3F"
+   ],
+   "likes": "19.9K",
+   "days_trending": 4,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/d4e09b-f6f4d2-cbdfbd-f19c79-a44a3f",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0464",
+   "hex": [
+    "#FA5C5C",
+    "#FD8A6B",
+    "#FEC288",
+    "#FBEF76"
+   ],
+   "likes": "3499",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/fa5c5cfd8a6bfec288fbef76",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0525",
+   "hex": [
+    "#003049",
+    "#D62828",
+    "#F77F00",
+    "#FCBF49",
+    "#EAE2B7"
+   ],
+   "likes": "48K",
+   "days_trending": 2,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/003049-d62828-f77f00-fcbf49-eae2b7",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0465",
+   "hex": [
+    "#FE81D4",
+    "#FAACBF",
+    "#FBC3C1",
+    "#FFEABB"
+   ],
+   "likes": "3469",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/fe81d4faacbffbc3c1ffeabb",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0526",
+   "hex": [
+    "#27187E",
+    "#758BFD",
+    "#AEB8FE",
+    "#F1F2F6",
+    "#FF8600"
+   ],
+   "likes": "5,073",
+   "days_trending": 2,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/27187e-758bfd-aeb8fe-f1f2f6-ff8600",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0468",
+   "hex": [
+    "#FF9D9D",
+    "#FFC5AA",
+    "#EEF8CD",
+    "#BBF1D2"
+   ],
+   "likes": "3459",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/ff9d9dffc5aaeef8cdbbf1d2",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0013",
+   "hex": [
+    "#5F0F40",
+    "#9A031E",
+    "#FB8B24",
+    "#E36414",
+    "#0F4C5C"
+   ],
+   "likes": "27.6K",
+   "days_trending": 4,
+   "last_seen": "2026-12-02",
+   "url": "https://coolors.co/palette/5f0f40-9a031e-fb8b24-e36414-0f4c5c",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0466",
+   "hex": [
+    "#F075AE",
+    "#F7DB91",
+    "#FFFDCE",
+    "#9BC264"
+   ],
+   "likes": "3446",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/f075aef7db91fffdce9bc264",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0536",
+   "hex": [
+    "#004E64",
+    "#00A5CF",
+    "#9FFFCB",
+    "#25A18E",
+    "#7AE582"
+   ],
+   "likes": "6,067",
+   "days_trending": 1,
+   "last_seen": "2026-12-07",
+   "url": "https://coolors.co/palette/004e64-00a5cf-9fffcb-25a18e-7ae582",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0467",
+   "hex": [
+    "#213C51",
+    "#6594B1",
+    "#DDAED3",
+    "#EEEEEE"
+   ],
+   "likes": "3445",
+   "days_trending": 6,
+   "last_seen": "2026-12-07",
+   "url": "https://colorhunt.co/palette/213c516594b1ddaed3eeeeee",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  }
+ ],
+ "shelf": {
+  "loved": [
+   {
+    "slug": "india-us-tariff-25-or-17",
+    "date": "2026-12-01",
+    "accent": "#FF7A6B",
+    "ground": [
+     "#BBCEDF",
+     "#1D343B"
+    ],
+    "note": "loved (one-tap, no colour comment)"
+   },
+   {
+    "slug": "evening-2026-11-29",
+    "date": "2026-12-01",
+    "accent": "#1FC7B0",
+    "ground": [
+     "#F4FAF7",
+     "#E8F1E4"
+    ],
+    "note": "loved"
+   },
+   {
+    "slug": "premarket-2026-12-02",
+    "date": "2026-12-02",
+    "accent": "#5B3DF5",
+    "ground": [
+     "#E7E5F1",
+     "#DAD7EA"
+    ],
+    "note": "loved (one-tap, no colour comment)"
+   },
+   {
+    "slug": "midday-2026-12-02",
+    "date": "2026-12-04",
+    "accent": "#C8156A",
+    "ground": [
+     "#FFF4BE",
+     "#FBE592"
+    ],
+    "note": "loved (one-tap, no comment)"
+   },
+   {
+    "slug": "postmarket-2026-12-04",
+    "date": "2026-12-04",
+    "accent": "#FFD23F",
+    "ground": [
+     "#072E2A",
+     "#0A3530"
+    ],
+    "note": "loved"
+   },
+   {
+    "slug": "ambani-jio-accenture-20261205",
+    "date": "2026-12-06",
+    "accent": "#EE6B57",
+    "ground": [
+     "#F6E9C8",
+     "#0B0F0F"
+    ],
+    "note": "loved"
+   }
+  ],
+  "wrong": [
+   {
+    "slug": "evening-2026-11-29-v3-cover",
+    "date": "2026-11-29",
+    "accent": "#24DED4",
+    "ground": [
+     "#080A2C",
+     "#111850",
+     "#1B2470"
+    ],
+    "note": "editor 2026-11-29: \"its violet blue was v bad\""
+   },
+   {
+    "slug": "postmarket-2026-12-01",
+    "date": "2026-12-01",
+    "accent": "#B1249F",
+    "ground": [
+     "#15123A",
+     "#1F1A52"
+    ],
+    "note": "wrong (one-tap, no why) — editor 2026-12-01: \"the palette I had said no via app earlier was for that artwork and not in general — it can be used in certain other way\""
+   }
+  ]
+ }
+}

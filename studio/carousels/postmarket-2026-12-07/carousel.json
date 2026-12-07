@@ -1,0 +1,74 @@
+{
+  "story": "postmarket-2026-12-07",
+  "title": "Software stocks lift the market.",
+  "postDate": "2026-12-07",
+  "facts": "studio/carousels/postmarket-2026-12-07/notes.md",
+  "fonts": {
+    "head": "Funnel Display",
+    "body": "Satoshi"
+  },
+  "coverTest": {
+    "claim": "Software stocks lift the market.",
+    "tension": "lift",
+    "oneThing": "Software stocks carried the index gain",
+    "focal": "The engineer’s jade-lit laptop and its rising slices",
+    "gap": "Which sectors rose and fell underneath?",
+    "typePx": 132,
+    "contrast": 13.3,
+    "score": 5,
+    "style": "Backlit optical-slice photography",
+    "route": "mix",
+    "mode": "reimagine",
+    "artMedium": "photo",
+    "artwork": {
+      "offered": 79,
+      "looked": [
+        "20261128-191440-shots-37",
+        "20261130-173110-shots-09",
+        "20261128-191440-shots-44",
+        "20261130-173110-shots-03"
+      ],
+      "chose": "bm-20261128-191440-shots-37-postmarket-2026-12-07",
+      "why": "The optical slicing gives software lifting the index a physical action.",
+      "taste": {
+        "from": [
+          "20261128-191440-shots-37",
+          "20261130-173110-shots-25"
+        ],
+        "took": "Pale paper, one local colour accent, and data expressed as a physical object."
+      }
+    },
+    "lineage": "Kept the left-facing profile, backlight, paper ground and vertical slicing. A laptop replaces the guitar and the slices climb.",
+    "story": {
+      "news": "Software stocks led the Nifty 50 higher while realty fell.",
+      "shows": "A laptop lights a software engineer whose silhouette becomes rising strips.",
+      "mode": "metaphor",
+      "why": "The rise starts at the laptop and carries through the silhouette."
+    },
+    "world": {
+      "place": "A pale backlit software scene",
+      "number": "Software gain",
+      "props": "Laptop and rising image strips",
+      "headline": "Software stocks lift the market."
+    }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "postmarket-2026-12-07-cover",
+      "title": "Software stocks lift the market.",
+      "kicker": "7 December · Close",
+      "slot": "signature",
+      "component": "HOOK",
+      "look": "optical-slice-photo",
+      "motif": "figure",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "source": "studio/posters/postmarket-2026-12-07-cover/assets/seedream/option-a.png",
+      "palette": {
+        "ground": "#EAF2EC",
+        "accent": "#00785A"
+      }
+    }
+  ]
+}

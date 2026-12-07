@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-07",
+   "kind": "carousel",
+   "title": "Software stocks lift the market.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-07-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-07-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-07T10:21:16Z",
+   "created": "2026-12-07T10:00:14Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-07-cover",
+    "chosen": "a",
+    "why": "The editor’s sliced silhouette gives the software-led gain a clear visual.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Software stocks lift the market.",
+      "idea": "A software engineer’s silhouette steps upward in strips as a laptop lights his face.",
+      "beats": "A jade laptop replaces the guitar and the slices rise with the software sector.",
+      "src": "studio/posters/postmarket-2026-12-07-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Software stocks lift the market.",
+      "idea": "A laptop props up a carved exchange façade, sending a tiny brick house down the slope.",
+      "beats": "The tilted stone turns the day’s software lift and property weakness into one physical action.",
+      "src": "studio/posters/postmarket-2026-12-07-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 10.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 10.0,
+      "weekly_pct": 1.0,
+      "minutes": 4.8
+     }
+    },
+    "tokens": {
+     "input": 58,
+     "output": 25217,
+     "cache_read": 2510871,
+     "cache_write": 112742,
+     "total": 2648888
+    },
+    "minutes": 4.8,
+    "failovers": 0,
+    "finished": "2026-12-07T10:18:45+00:00",
+    "kind": "postmarket"
+   }
+  },
+  {
    "slug": "midday-2026-12-07",
    "kind": "carousel",
    "title": "Lowest bid. The wires wait.",
