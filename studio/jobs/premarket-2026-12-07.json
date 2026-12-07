@@ -1,90 +1,107 @@
 {
-  "id": "premarket-2026-12-07",
-  "started": "2026-12-07T02:35:36Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-07T02:35:36Z",
-      "note": "/premarket 2026-12-07"
-    },
-    {
-      "stage": "gather",
-      "at": "2026-12-07T02:35:36Z"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-07T02:35:48Z"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-07T02:37:46Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-07T02:38:40Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-07T02:39:35Z"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-07T02:39:40Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-07T02:39:52Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-07T02:46:34Z"
-    },
-    {
-      "stage": "cover-review",
-      "at": "2026-12-07T02:48:49Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-07T02:49:21Z",
-      "note": "COVER OPTIONS premarket-2026-12-07: two covers in RM Inbox"
-    }
+ "id": "premarket-2026-12-07",
+ "started": "2026-12-07T02:35:36Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T02:35:36Z",
+   "note": "/premarket 2026-12-07"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-07T02:35:36Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-07T02:35:48Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-07T02:37:46Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T02:38:40Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T02:39:35Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-07T02:39:40Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-07T02:39:52Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-07T02:46:34Z"
+  },
+  {
+   "stage": "cover-review",
+   "at": "2026-12-07T02:48:49Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T02:49:21Z",
+   "note": "COVER OPTIONS premarket-2026-12-07: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-07T03:19:53Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T03:19:53Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T03:20:27Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T03:20:27Z",
+   "note": "Seedream reported an estimated $0.036 for slide 2. Artwork for slides 3–8 requires further paid media requests, which this unattended run prohibits. Option A is recorded; carousel audit and final desk review are pending."
+  }
+ ],
+ "command": "/premarket 2026-12-07",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "slide-art",
+ "next": "Generate artwork for slides 3–8 when paid media is authorized",
+ "updated": "2026-12-07T03:20:27Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "slide 2/8 artwork returned",
+ "heartbeat": "2026-12-07T02:45:15Z",
+ "cost": {
+  "session_pct": 12.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-07",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-review",
-  "next": "Studio cover options checkpoint",
-  "updated": "2026-12-07T02:49:21Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "freshness",
-  "progress": "2/2 covers",
-  "heartbeat": "2026-12-07T02:45:15Z",
-  "blocked": "COVER OPTIONS premarket-2026-12-07: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 12.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 12.0,
-        "weekly_pct": 1.0,
-        "minutes": 6.5
-      }
-    },
-    "tokens": {
-      "input": 58,
-      "output": 34536,
-      "cache_read": 2789441,
-      "cache_write": 137148,
-      "total": 2961183
-    },
-    "minutes": 6.5,
-    "failovers": 0,
-    "finished": "2026-12-07T02:46:26+00:00",
-    "kind": "premarket"
-  }
+    "minutes": 6.5
+   }
+  },
+  "tokens": {
+   "input": 58,
+   "output": 34536,
+   "cache_read": 2789441,
+   "cache_write": 137148,
+   "total": 2961183
+  },
+  "minutes": 6.5,
+  "failovers": 0,
+  "finished": "2026-12-07T02:46:26+00:00",
+  "kind": "premarket"
+ },
+ "blocked": "Seedream reported an estimated $0.036 for slide 2. Artwork for slides 3–8 requires further paid media requests, which this unattended run prohibits. Option A is recorded; carousel audit and final desk review are pending."
 }
