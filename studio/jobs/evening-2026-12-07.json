@@ -1,66 +1,66 @@
 {
-  "id": "evening-2026-12-07",
-  "started": "2026-12-07T14:10:10Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-07T14:10:10Z",
-      "note": "/deepdive evening 2026-12-07"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-07T14:10:36Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-07T14:11:52Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-07T14:18:03Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-07T14:18:56Z",
-      "note": "COVER OPTIONS evening-2026-12-07: two covers in RM Inbox"
-    }
+ "id": "evening-2026-12-07",
+ "started": "2026-12-07T14:10:10Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T14:10:10Z",
+   "note": "/deepdive evening 2026-12-07"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-07T14:10:36Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-07T14:11:52Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-07T14:18:03Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T14:18:56Z",
+   "note": "COVER OPTIONS evening-2026-12-07: two covers in RM Inbox"
+  }
+ ],
+ "command": "/deepdive evening 2026-12-07",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "Review rendered cover options",
+ "updated": "2026-12-07T15:22:54Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "2 cover stills",
+ "heartbeat": "2026-12-07T14:14:37Z",
+ "cost": {
+  "session_pct": 14.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive evening 2026-12-07",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "Review rendered cover options",
-  "updated": "2026-12-07T14:18:56Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "2 cover stills",
-  "heartbeat": "2026-12-07T14:14:37Z",
-  "blocked": "COVER OPTIONS evening-2026-12-07: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 14.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 14.0,
-        "weekly_pct": 1.0,
-        "minutes": 5.0
-      }
-    },
-    "tokens": {
-      "input": 60,
-      "output": 26700,
-      "cache_read": 2480151,
-      "cache_write": 99098,
-      "total": 2606009
-    },
-    "minutes": 5.0,
-    "failovers": 0,
-    "finished": "2026-12-07T14:16:12+00:00",
-    "kind": "evening"
-  }
+    "minutes": 5.0
+   }
+  },
+  "tokens": {
+   "input": 60,
+   "output": 26700,
+   "cache_read": 2480151,
+   "cache_write": 99098,
+   "total": 2606009
+  },
+  "minutes": 5.0,
+  "failovers": 0,
+  "finished": "2026-12-07T14:16:12+00:00",
+  "kind": "evening"
+ },
+ "_ref": "local"
 }
