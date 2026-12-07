@@ -78,7 +78,7 @@ def waiting():
         except ValueError:
             continue
         st = r.get("status", "pending")
-        if st == "pending":
+        if st in ("pending", "queued"):   # "queued" was written by hand once (2026-12-07) and the run said "nothing pending"
             out.append((0, p))
         elif st == "running" and r.get("started") and (t - datetime.fromisoformat(r["started"])).total_seconds() > 3 * 3600 \
                 and r.get("attempts", 1) < 3:
