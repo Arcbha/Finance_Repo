@@ -103,6 +103,16 @@ def codex_retry_at(snapshot):
     return max((reset for reset in resets if reset > now), default=now + timedelta(hours=1)).isoformat()
 
 
+def codex_exhausted(snapshot):
+    """the reset time (ISO) when a Codex quota snapshot shows a window at 0 % left that has not reset yet, else None —
+    build-now then skips Sol and starts the Claude Sonnet fallback at once (editor 2026-12-07)"""
+    now = datetime.now(timezone.utc)
+    for window in snapshot.get("windows", []):
+        if window.get("left") == 0 and window.get("resets_at") and datetime.fromisoformat(window["resets_at"]) > now:
+            return codex_retry_at(snapshot)
+    return None
+
+
 def record_result(codex_home, directory, status):
     events = []
     for line in (directory / "codex-studio-events.jsonl").read_text(errors="replace").splitlines():
@@ -170,11 +180,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("codex_home", type=Path)
     parser.add_argument("--result", nargs=2, metavar=("DIRECTORY", "STATUS"))
+    parser.add_argument("--codex-exhausted", metavar="SNAPSHOT", help="print the reset time and exit 0 if Sol's quota is spent")
     parser.add_argument("--verify-roles", nargs=3, metavar=("DIRECTORY", "REQUEST", "KIND"))
     args = parser.parse_args()
     if args.verify_roles is not None:
         directory, request_id, kind = args.verify_roles
         verify_roles(Path(directory), request_id, kind)
+    elif args.codex_exhausted is not None:
+        try:
+            when = codex_exhausted(json.loads(Path(args.codex_exhausted).read_text()))
+        except (OSError, ValueError):
+            when = None
+        if when:
+            print(when)
+        raise SystemExit(0 if when else 1)
     elif args.result is None:
         print(json.dumps(build_agents(args.codex_home), indent=2))
     else:

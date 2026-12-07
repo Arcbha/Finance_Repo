@@ -225,14 +225,20 @@ def finish(rid, outcome):
                 retry_at = datetime.fromisoformat(reset.read_text().strip()).astimezone(IST)
             except ValueError:
                 retry_at = datetime.now(IST) + timedelta(hours=1)
+            both = Path("/tmp/coordinator_limits").is_file()      # the Claude Sonnet fallback ran and every account was limited too
+            who = "Sol and every Claude account reached" if both else "Codex reached"
             r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
-                     error=f"Codex reached a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
+                     error=f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
         elif cover_checkpoint(r["slug"]) and outcome == "success":
             r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
         elif found and outcome == "success":
             r.update(status="done", verdict=verdict or "rendered", preview=preview)
         else:
             r.update(status="failed", error=said or f"The studio run ended ({outcome}) before completing the build stage.")
+    used = Path("/tmp/coordinator_used")
+    if used.is_file():      # Sol hit its limit and Claude Sonnet finished the work (engine/claude_studio_run.sh)
+        r["coordinator_used"] = "claude-sonnet"
+        r["coordinator_note"] = " ".join(used.read_text().split())[:200]
     r["finished"] = now()
     try:
         _record_cost(r, since)
@@ -341,6 +347,8 @@ if __name__ == "__main__":
         print("yes" if waiting() else "no"); sys.exit(0)
     if a and a[0] == "check" and len(a) > 1:
         check(a[1])
+    if a and a[0] == "checkpoint" and len(a) > 1:       # exit 0 when the post stopped at its cover-options checkpoint (a finished stage)
+        sys.exit(0 if cover_checkpoint(a[1]) else 1)
     if a and a[0] == "live":
         live(a[1] if len(a) > 1 else ""); sys.exit(0)
     if not a or a[0] not in ("request", "prepare", "finish"):

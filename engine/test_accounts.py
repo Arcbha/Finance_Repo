@@ -53,3 +53,35 @@ class Rank(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WeeklyLeftPolicy(unittest.TestCase):
+    """editor 2026-12-07 (Sol → Claude Sonnet fallback): most weekly usage left first, then the next most, the least last"""
+
+    def run_policy(self, rows, labels):
+        import os
+        from unittest import mock
+        u = {r["label"]: r for r in rows}
+        with mock.patch.object(accounts, "_readings", return_value=u), mock.patch.dict(os.environ, {"ACCOUNT_POLICY": "weekly-left"}):
+            return accounts.by_usage(labels)
+
+    def test_most_weekly_left_first(self):
+        rows = [acct("main", 80, 20), acct("B", 80, 70), acct("A", 80, 45)]
+        self.assertEqual(self.run_policy(rows, ["main", "B", "A"]), ["B", "A", "main"])
+
+    def test_ignores_deadline_and_the_google_first_rule(self):     # main refills tomorrow with less left; the policy still prefers B
+        rows = [acct("main", 90, 30, w_in=8), acct("B", 90, 60, w_in=140)]
+        self.assertEqual(self.run_policy(rows, ["main", "B"]), ["B", "main"])
+
+    def test_spent_five_hour_window_goes_after_accounts_that_can_start(self):
+        rows = [acct("B", 2, 90), acct("main", 60, 20)]
+        self.assertEqual(self.run_policy(rows, ["B", "main"]), ["main", "B"])
+
+    def test_default_policy_unchanged(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("ACCOUNT_POLICY", None)
+            rows = {r["label"]: r for r in [acct("main", 90, 30, w_in=8), acct("B", 90, 60, w_in=140)]}
+            with mock.patch.object(accounts, "_readings", return_value=rows):
+                self.assertEqual(accounts.by_usage(["main", "B"])[0], "main")

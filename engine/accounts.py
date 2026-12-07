@@ -25,6 +25,8 @@ next one (the files on disk carry the progress). State: studio/schedule/accounts
                                                    recorded (last_fail_at, last_fail) and the run moves to the next account ONCE
                                                    (editor 2026-11-30: "if a post creation gets failed, it should trigger other account")
     AVOID=<label> … order …                       → that account goes last (build_now re-runs a failed request on another account)
+    ACCOUNT_POLICY=weekly-left … order …          → free accounts by weekly usage left, most first (no deadline/balance rules, no "Google
+                                                   first"): used by the Sol → Claude Sonnet fallback (engine/claude_studio_run.sh)
     python3 engine/accounts.py wait_s             → seconds until the first account is free again (claude_run.sh waits ≤ 40 min)
     python3 engine/accounts.py retry_at           → the earliest time any account may be free again (ISO), or now
 """
@@ -132,9 +134,23 @@ def rank(labels, u=None, t=None):
     return out, why
 
 
+def weekly_left_order(labels):
+    """ACCOUNT_POLICY=weekly-left (editor 2026-12-07, Sol → Claude Sonnet fallback): the account with the MOST weekly usage left goes
+    first, the next most after it, the least last; a spent 5-hour window (< 5 % left) goes after the accounts that can start now.
+    An account with no reading counts as 50 %. Limited accounts are ordered after these by `order` (earliest reset first)."""
+    u = _readings()
+    g = lambda l, k: ((u.get(l) or {}).get(k) or {}).get("left")
+    week = lambda l: g(l, "weekly") if g(l, "weekly") is not None else 50
+    sess = lambda l: g(l, "session") if g(l, "session") is not None else 50
+    labels = list(labels)
+    return sorted(labels, key=lambda l: (sess(l) < SPENT, -week(l), -sess(l), labels.index(l)))   # a tie keeps the caller's order
+
+
 def by_usage(labels, prefer=""):
     """order free accounts with rank() above (studio/usage.json, read just before every run); `prefer` (the old per-post
     account plan) decides nothing"""
+    if os.environ.get("ACCOUNT_POLICY") == "weekly-left":
+        return weekly_left_order(labels)
     order, why = rank(list(labels))
     # editor 2026-12-02: "use google account till it exhausts for all reels, then outlook" → Account Google ("main") first
     # while its 5-hour window has room; the existing limit handling still moves on to Outlook (B) once it is limited/spent
@@ -183,6 +199,9 @@ def main():
         print(" ".join(out))
     elif a[:1] == ["explain"]:
         o, w = rank(a[1:])
+        if os.environ.get("ACCOUNT_POLICY") == "weekly-left":
+            o = weekly_left_order(a[1:])
+            w = {l: f"policy weekly-left: {((_readings().get(l) or {}).get('weekly') or {}).get('left', 50)}% weekly left" for l in o}
         print("; ".join(f"{i + 1}. {l}: {w.get(l, '')}" for i, l in enumerate(o)))
     elif a[:1] == ["limited"] and len(a) >= 2:
         text = Path(a[2]).read_text(errors="ignore")[-4000:] if len(a) > 2 and Path(a[2]).exists() else ""

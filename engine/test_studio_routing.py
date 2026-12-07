@@ -275,3 +275,16 @@ class CarouselUsageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CodexExhausted(unittest.TestCase):
+    def test_spent_window_reports_its_reset(self):
+        from datetime import datetime, timedelta, timezone
+        later = (datetime.now(timezone.utc) + timedelta(hours=3)).isoformat()
+        self.assertEqual(studio_models.codex_exhausted({"windows": [{"left": 0, "resets_at": later}]})[:13], later[:13])
+        self.assertIsNone(studio_models.codex_exhausted({"windows": [{"left": 35, "resets_at": later}]}))
+        self.assertIsNone(studio_models.codex_exhausted({}))
+
+    def test_fallback_is_claude_sonnet(self):
+        route = studio_models.routing()["coordinator_fallback"]
+        self.assertEqual((route["provider"], route["model"], route["account_policy"]), ("claude", "sonnet", "weekly-left"))
