@@ -47,7 +47,7 @@
       "market_days": false,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "midday",
@@ -61,7 +61,7 @@
       "market_days": false,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "evening-menu",
