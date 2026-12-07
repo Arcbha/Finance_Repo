@@ -120,7 +120,7 @@ from the sides, ≤ 12 words in ≤ 3 groups. The audit checks all of it; `/caro
 - Learn mode: never reuse a reference's words, layout, characters, exact palette or look; one lesson transformed per poster.
 - Replicate mode: match the reference in detail; never carry over its brand name, logo, copy text or person/character.
 - Never edit `studio/POSTERS.md` (the learner owns it); propose rules in notes.md under `## Lessons`.
-- Never spend credits (no paid image generation).
+- Never spend ElevenLabs/OpenRouter credits. Seedream images via `engine/seedream.py` are pre-authorised (editor 2026-12-07) — the spend receipt is never a reason to stop.
 
 ## Report (final message, phone-readable)
 `<slug> · <mode> · <for> · lead recipe · new move · audit PASS|FAIL (✗ gates) · loops n` then one line per lesson for POSTERS.md,

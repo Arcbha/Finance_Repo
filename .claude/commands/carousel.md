@@ -4,7 +4,7 @@ argument-hint: <slug> [notes]
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 
-Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folder: `studio/carousels/$1/`. Never spends credits.
+Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folder: `studio/carousels/$1/`. Never spends ElevenLabs/OpenRouter credits; Seedream art via `engine/seedream.py` is pre-authorised (editor 2026-12-07), for every slide.
 
 **Story by link (editor 2026-11-25):** if any argument (or the editor's message) is a link `http…`, run `python3 engine/article.py <url> --kind carousel [--slug $1 when $1 is a slug]` first — it reads the story into `news/inbox/<slug>/article.md` + `meta.json`; its last printed line is the slug, use it as $1 from here on. `PARTIAL` or `✗` → ask the editor once for screenshots of the rest. Every `news/inbox/$1/article*.md` is input (screenshots and links mix). Never name or show the source (T36).
 
