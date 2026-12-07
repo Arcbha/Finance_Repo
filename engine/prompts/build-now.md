@@ -49,7 +49,8 @@ Continue a chat run (kind `continue`, queued by `jobs.py autoqueue`, editor 2026
 Live bar (RM Inbox shows who is working): at every stage run `python3 engine/jobs.py stage {{SLUG}} <stage> --agent <who is working now: storyteller, colorist, poster-artist, director, builder, critic, pacer, transitioner, or "engine"> --progress "<n/m when it applies, e.g. slide 3/7>" --next "<next step>"`; during a long step `python3 engine/jobs.py beat {{SLUG}} --agent <who> --progress "…"` every few minutes. Start the job first if it doesn't exist (`jobs.py start {{SLUG}} "<command>" --pipeline carousel`).
 
 Rules for this unattended run:
-- Never spend ElevenLabs or other paid media credits; a reel is built in visual mode only (no voice).
+- Never spend ElevenLabs (voice/SFX) or OpenRouter credits; a reel is built in visual mode only (no voice).
+- **Seedream is pre-authorised** (editor 2026-12-07, artwork routing `engine/prompts/seedream-art.md`): every new image — cover options, slide 2–8 art, refinements — goes through `python3 engine/seedream.py`, a few cents each. Its `spend` receipt is an estimate to log, never a reason to stop: do NOT `jobs.py block` for it, and never skip slides because of it. Block only if Seedream itself fails (an error, no usable image).
 - Never name or show the news source on screen (T36). No buy/sell calls.
 - Use `python3 engine/jobs.py start|stage|done {{SLUG}} …` as the command says; a push from here will fail (no git credentials) — that is expected: the workflow saves everything when you finish.
 - Fix audit failures in carousel.md step 5's batched rounds (audit + freshness + desk-editor findings together, at most 2 rounds), never one finding at a time and never by weakening a gate. If a gate still fails, finish anyway and say which. Target: one carousel ≤ 50 % of a 5-hour session (editor 2026-12-01; the post's line in Studio shows it).
