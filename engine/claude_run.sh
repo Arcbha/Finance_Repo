@@ -35,7 +35,7 @@ limited=""; badtok=""; fail_retries=0
 BUDGET="${CLAUDE_RUN_BUDGET_S:-0}"            # whole-run seconds (0 = no per-attempt timeout)
 MIN_RETRY="${CLAUDE_RUN_MIN_RETRY_S:-900}"    # a failure retry needs at least this much budget left
 continue_note() {   # $1 = why the earlier attempt stopped
-  { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped (%s) on another Claude account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages. Never start or repeat a paid step (ElevenLabs voice/SFX, OpenRouter or any paid API) on this retry: if one is still needed, `python3 engine/jobs.py block <slug> "<what>"` and stop.\n' "$1"; } > /tmp/claude_prompt.md
+  { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped (%s) on another Claude account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages. Never start or repeat a paid step (ElevenLabs voice/SFX, OpenRouter) on this retry (Seedream images via engine/seedream.py stay allowed; a finished Seedream asset is reused, never regenerated): if one is still needed, `python3 engine/jobs.py block <slug> "<what>"` and stop.\n' "$1"; } > /tmp/claude_prompt.md
 }
 try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none could run (limits / bad tokens)
   local tried=" "

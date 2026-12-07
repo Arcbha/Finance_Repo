@@ -85,7 +85,7 @@ does the same from the chat.
 - Auth: the same `ANTHROPIC_API_KEY` secret = the Claude plan OAuth token: builds use the Pro plan's usage, no per-run billing.
   A full carousel is a big run and can reach the plan's 5-hour usage limit: the work so far is saved; tap Build now again after
   the reset to continue.
-- No voice, no paid media, no posting; gates are fixed by the command's loops, never weakened.
+- No voice, no ElevenLabs/OpenRouter spend, no posting (Seedream artwork via `engine/seedream.py` is pre-authorised, editor 2026-12-07); gates are fixed by the command's loops, never weakened.
 
 ## Seedream artwork and usage
 
