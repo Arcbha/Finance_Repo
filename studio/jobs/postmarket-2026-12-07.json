@@ -1,138 +1,140 @@
 {
- "id": "postmarket-2026-12-07",
- "started": "2026-12-07T10:00:14Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-07T10:00:14Z",
-   "note": "/postmarket 2026-12-07"
-  },
-  {
-   "stage": "research",
-   "at": "2026-12-07T10:00:25Z"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-07T10:11:01Z"
-  },
-  {
-   "stage": "pop-culture",
-   "at": "2026-12-07T10:12:12Z"
-  },
-  {
-   "stage": "freshness-brief",
-   "at": "2026-12-07T10:12:20Z"
-  },
-  {
-   "stage": "spacing-plan",
-   "at": "2026-12-07T10:13:07Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-07T10:13:38Z"
-  },
-  {
-   "stage": "cover-artwork",
-   "at": "2026-12-07T10:18:48Z"
-  },
-  {
-   "stage": "cover-review",
-   "at": "2026-12-07T10:20:44Z"
-  },
-  {
-   "stage": "cover-review",
-   "at": "2026-12-07T10:20:53Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-07T10:21:16Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-07T10:21:16Z",
-   "note": "COVER OPTIONS postmarket-2026-12-07: two covers in RM Inbox"
-  },
-  {
-   "stage": "cover-select",
-   "at": "2026-12-07T11:30:16Z"
-  },
-  {
-   "stage": "slide-art",
-   "at": "2026-12-07T11:30:29Z"
-  },
-  {
-   "stage": "spacing",
-   "at": "2026-12-07T11:32:37Z"
-  },
-  {
-   "stage": "still-render",
-   "at": "2026-12-07T11:33:51Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-07T11:35:25Z"
-  },
-  {
-   "stage": "review-round-1",
-   "at": "2026-12-07T11:35:41Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-07T11:36:14Z"
-  },
-  {
-   "stage": "review-round-2",
-   "at": "2026-12-07T11:36:46Z"
-  },
-  {
-   "stage": "cover-loop",
-   "at": "2026-12-07T11:37:38Z"
-  },
-  {
-   "stage": "final-audit",
-   "at": "2026-12-07T11:41:04Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-07T11:42:05Z",
-   "note": "Cover option a built. Audit: only Sameness review fails (E218 alternating dark/light grounds per colorist plan; slide 8 follow is already picture-led, freshness misread it as a solid card). Desk-editor PASS round 2. Loop limits spent."
-  }
- ],
- "command": "/postmarket 2026-12-07",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-07T11:42:05Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "8/8",
- "heartbeat": "2026-12-07T10:16:53Z",
- "cost": {
-  "session_pct": 10.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "postmarket-2026-12-07",
+  "started": "2026-12-07T10:00:14Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-07T10:00:14Z",
+      "note": "/postmarket 2026-12-07"
+    },
+    {
+      "stage": "research",
+      "at": "2026-12-07T10:00:25Z"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-07T10:11:01Z"
+    },
+    {
+      "stage": "pop-culture",
+      "at": "2026-12-07T10:12:12Z"
+    },
+    {
+      "stage": "freshness-brief",
+      "at": "2026-12-07T10:12:20Z"
+    },
+    {
+      "stage": "spacing-plan",
+      "at": "2026-12-07T10:13:07Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-07T10:13:38Z"
+    },
+    {
+      "stage": "cover-artwork",
+      "at": "2026-12-07T10:18:48Z"
+    },
+    {
+      "stage": "cover-review",
+      "at": "2026-12-07T10:20:44Z"
+    },
+    {
+      "stage": "cover-review",
+      "at": "2026-12-07T10:20:53Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-07T10:21:16Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-07T10:21:16Z",
+      "note": "COVER OPTIONS postmarket-2026-12-07: two covers in RM Inbox"
+    },
+    {
+      "stage": "cover-select",
+      "at": "2026-12-07T11:30:16Z"
+    },
+    {
+      "stage": "slide-art",
+      "at": "2026-12-07T11:30:29Z"
+    },
+    {
+      "stage": "spacing",
+      "at": "2026-12-07T11:32:37Z"
+    },
+    {
+      "stage": "still-render",
+      "at": "2026-12-07T11:33:51Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-07T11:35:25Z"
+    },
+    {
+      "stage": "review-round-1",
+      "at": "2026-12-07T11:35:41Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-07T11:36:14Z"
+    },
+    {
+      "stage": "review-round-2",
+      "at": "2026-12-07T11:36:46Z"
+    },
+    {
+      "stage": "cover-loop",
+      "at": "2026-12-07T11:37:38Z"
+    },
+    {
+      "stage": "final-audit",
+      "at": "2026-12-07T11:41:04Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-07T11:42:05Z",
+      "note": "Cover option a built. Audit: only Sameness review fails (E218 alternating dark/light grounds per colorist plan; slide 8 follow is already picture-led, freshness misread it as a solid card). Desk-editor PASS round 2. Loop limits spent."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 10.0,
+  "command": "/postmarket 2026-12-07",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-07T11:42:05Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "8/8",
+  "heartbeat": "2026-12-07T10:16:53Z",
+  "cost": {
+    "session_pct": 3.0,
     "weekly_pct": 1.0,
-    "minutes": 4.8
-   }
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 3.0,
+        "weekly_pct": 1.0,
+        "minutes": 0.9
+      }
+    },
+    "tokens": {
+      "input": 30,
+      "output": 5072,
+      "cache_read": 595921,
+      "cache_write": 95181,
+      "total": 696204
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-07T11:42:11+00:00",
+    "kind": "revise",
+    "total_pct": 13.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 58,
-   "output": 25217,
-   "cache_read": 2510871,
-   "cache_write": 112742,
-   "total": 2648888
-  },
-  "minutes": 4.8,
-  "failovers": 0,
-  "finished": "2026-12-07T10:18:45+00:00",
-  "kind": "postmarket"
- },
- "_ref": "local"
+  "_ref": "local"
 }

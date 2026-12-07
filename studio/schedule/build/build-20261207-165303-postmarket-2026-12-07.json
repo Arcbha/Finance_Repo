@@ -3,11 +3,41 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-07T16:53:03+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-07T16:53:03+05:30",
   "started": "2026-12-07T16:58:21+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "Claude sonnet fallback failed: Slide 2 needs its Seedream artwork sources in seedreamAssets.",
+  "finished": "2026-12-07T17:12:16+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 3.0,
+        "weekly_pct": 1.0,
+        "minutes": 0.9
+      }
+    },
+    "tokens": {
+      "input": 30,
+      "output": 5072,
+      "cache_read": 595921,
+      "cache_write": 95181,
+      "total": 696204
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-07T11:42:11+00:00",
+    "kind": "revise",
+    "total_pct": 13.0,
+    "runs": 2
+  }
 }
