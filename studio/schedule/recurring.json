@@ -32,7 +32,7 @@
         4,
         5
       ],
-      "enabled": false,
+      "enabled": true,
       "account": "main"
     },
     {
@@ -75,7 +75,7 @@
       "market_days": true,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "evening",
@@ -89,7 +89,7 @@
       "market_days": true,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": false
+      "enabled": true
     }
   ]
 }
