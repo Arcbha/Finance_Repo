@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-07",
+  "edition": "evening",
+  "status": "menu",
+  "made": "2026-12-07T18:46:21+05:30",
+  "decide_by": "2026-12-07T19:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "India’s closing auction and derivatives settlement",
+      "why": "Pre-market cover and lead pick. Today’s Indian closing-market rule changes have already had a dedicated explanation."
+    },
+    {
+      "subject": "Encube Ethicals IPO",
+      "why": "Pre-market calendar item on the offer close and UPI deadline."
+    },
+    {
+      "subject": "GIFT Nifty, Wall Street’s tech sell-off and India’s opening cues",
+      "why": "Pre-market data pick included global equity moves, Brent, the rupee and foreign and domestic cash flows."
+    },
+    {
+      "subject": "US household inflation expectations, consumer credit and the Federal Reserve meeting",
+      "why": "Pre-market global pick and post-market look-ahead."
+    },
+    {
+      "subject": "India–US trade negotiations",
+      "why": "Pre-market geopolitics pick, including tariff implications for clothing and jewellery. Also the subject of the 30 November midday deep dive."
+    },
+    {
+      "subject": "Adani Ports and Special Economic Zone’s Karanja Terminal acquisition",
+      "why": "Pre- and post-market company coverage."
+    },
+    {
+      "subject": "Indian Oil Corporation’s refinery and green ammonia investment",
+      "why": "Pre- and post-market company coverage."
+    },
+    {
+      "subject": "Aether Industries and BASF’s plastics additives agreement",
+      "why": "Pre-market company pick."
+    },
+    {
+      "subject": "Oswal Pumps’ Maharashtra solar pump empanelment",
+      "why": "Pre-market company pick."
+    },
+    {
+      "subject": "Indian software rally and sector divergence",
+      "why": "Post-market cover and market close, including property, healthcare and metals."
+    },
+    {
+      "subject": "Raymond Limited’s replacement auto parts expansion",
+      "why": "Post-market stock story."
+    },
+    {
+      "subject": "H.G. Infra Engineering’s Madhya Pradesh transmission bid",
+      "why": "Today’s midday build and a post-market company item."
+    },
+    {
+      "subject": "Brainbees Solutions and the Swara Baby Products IPO",
+      "why": "Post-market company item."
+    },
+    {
+      "subject": "SpiceJet’s March-quarter loss and flight suspension",
+      "why": "Post-market company item."
+    },
+    {
+      "subject": "Milestone Gears IPO",
+      "why": "Post-market look-ahead."
+    },
+    {
+      "subject": "GST collections, November 2026",
+      "why": "1 December midday deep-dive subject."
+    },
+    {
+      "subject": "December RBI repo decision",
+      "why": "2 December midday top pick and 3 December midday top candidate, with the hike also in today’s opening background."
+    },
+    {
+      "subject": "KSH International",
+      "why": "4 December midday deep-dive subject."
+    },
+    {
+      "subject": "Maharashtra State Electricity Distribution Company (Mahavitaran)",
+      "why": "4 December evening deep-dive subject."
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "macro",
+      "subject": "India’s fixed investment and household spending",
+      "title": "Investment Outruns Household Spending in India",
+      "why_today": "S&P Global Ratings’ higher FY28 growth forecast, reported on 7 December, puts the sources of India’s domestic demand back in focus.",
+      "angle": "Compare the faster growth in fixed investment with the slower rise in household spending, then trace it to equipment orders for Larsen & Toubro and sales volumes for Hindustan Unilever.",
+      "not_a_repeat": "Pre-market focused on the opening and trade talks, post-market on the software rally, and midday on one transmission bid. This compares demand across the Indian economy.",
+      "figures": [
+        "7.9% year-on-year real GDP growth in July–September FY27",
+        "10.4% year-on-year real growth in gross fixed capital formation in July–September FY27",
+        "7.1% year-on-year real growth in private final consumption expenditure in July–September FY27"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/economy/indias-gdp-grows-7-9-in-q2-fy27-manufacturing-and-services-remain-strong-11796036185417.html?openSearch=true"
+        },
+        {
+          "outlet": "Ministry of Statistics and Programme Implementation, quarterly GDP release",
+          "url": "https://www.mospi.gov.in/uploads/release_calendar/1796035887893_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf#page=3"
+        },
+        {
+          "outlet": "The Economic Times, 7 December news peg",
+          "url": "https://m.economictimes.com/news/economy/indicators/india-gdp-growth-sp-raises-fy28-forecast-to-7-2-inflation-global-pressures/amp_articleshow/136515226.cms"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "sector",
+      "subject": "US stock exchanges and overnight trading",
+      "title": "Wall Street’s Longer Day Tests Overnight Liquidity",
+      "why_today": "Nasdaq and NYSE Arca opened their first extended session on Monday morning in India.",
+      "angle": "Follow an order placed through a participating broker from an Indian investor’s morning to the regular US close, showing why fewer buyers and sellers overnight can widen the gap between their prices.",
+      "not_a_repeat": "The morning lead article briefly mentioned longer US hours amid global cues, but the roundup’s market-structure story was India’s closing auction. This explains how US overnight trading affects the price an Indian investor can get.",
+      "figures": [
+        "23 hours of trading per day under the expanded schedule on Nasdaq and NYSE Arca",
+        "Five trading days per week under the expanded schedule",
+        "One-hour scheduled evening pause between consecutive trading days"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times, first-session Reuters report",
+          "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/us-stocks-begin-23-hour-trading-in-new-era-for-wall-street/articleshow/136512924.cms"
+        },
+        {
+          "outlet": "The Economic Times, extended-hours explainer",
+          "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/23-hour-us-stock-trading-begins-opportunities-and-risks-for-global-investors/slideshow/136519114.cms"
+        },
+        {
+          "outlet": "Nasdaq",
+          "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-77"
+        },
+        {
+          "outlet": "NYSE Arca regulatory memo",
+          "url": "https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_%28Arca_Equities%29_%2811.10.2026%29.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "stock",
+      "subject": "Black Box Limited",
+      "title": "Black Box’s Bigger Backlog Faces a Delivery Test",
+      "why_today": "Unusually heavy trading on 7 December put the listed digital infrastructure contractor’s growing order backlog back in focus.",
+      "angle": "Separate new orders won, the work still to deliver and revenue already recognised, then show what building data centres means for staffing, delivery and cash collection.",
+      "not_a_repeat": "Post-market covered the broad software rally and midday covered one power-transmission bid. This follows how one data-centre contractor turns signed orders across its businesses into sales.",
+      "figures": [
+        "US$1,044 million outstanding order backlog as of 30 September 2026",
+        "88% year-on-year growth in the September order backlog",
+        "US$298 million of new orders booked in the September FY27 quarter"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/black-box-stock-jumps-15-on-massive-volume-spike-90-jump-in-2026-is-another-multibagger-run-coming-11796638173013.html"
+        },
+        {
+          "outlet": "Black Box Limited results announcement filed with NSE",
+          "url": "https://nsearchives.nseindia.com/corporate/BBOX_13112026122059_SE_PR_Q2FY27_Signed.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "Multi Commodity Exchange of India",
+      "title": "Calmer Bullion Could Squeeze Exchange Earnings",
+      "why_today": "Fresh coverage of swings in gold and silver puts the durability of Multi Commodity Exchange of India’s trading fees in focus.",
+      "angle": "Show how the exchange earns fees on the premiums people pay for options, and why a quiet gold market can matter more for those fees than whether the metal’s price is high or low.",
+      "not_a_repeat": "The roundups covered the broader equity session and selected corporate announcements, while midday explained a power-transmission bid. None examined how a commodity exchange earns its fees.",
+      "figures": [
+        "₹799.66 crore consolidated operating revenue in the September FY27 quarter",
+        "₹454.57 crore consolidated profit in the September FY27 quarter",
+        "₹197.47 crore consolidated profit in the comparable September FY26 quarter"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint, 7 December news peg",
+          "url": "https://www.livemint.com/market/mcx-share-price-outlook-gold-silver-volatility-earnings-growth-11796621768502.html"
+        },
+        {
+          "outlet": "The Economic Times, quarterly results",
+          "url": "https://economictimes.indiatimes.com/markets/stocks/earnings/mcx-q2-results-profit-rockets-130-yoy-to-rs-455-crore-revenue-jumps-114/articleshow/135504568.cms"
+        },
+        {
+          "outlet": "Multi Commodity Exchange of India results filing on BSE",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a053064c-46df-4678-b680-247b97f3bed9.pdf"
+        }
+      ]
+    }
+  ]
+}

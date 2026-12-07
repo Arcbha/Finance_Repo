@@ -1,0 +1,42 @@
+{
+ "id": "menu-evening-2026-12-07",
+ "started": "2026-12-07T13:11:12Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T13:11:12Z",
+   "note": "/deepdive-menu evening 2026-12-07"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-07T13:11:12Z"
+  },
+  {
+   "stage": "candidates",
+   "at": "2026-12-07T13:11:18Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-07T13:14:56Z"
+  },
+  {
+   "stage": "write",
+   "at": "2026-12-07T13:16:27Z",
+   "note": "Desk picks PASS after one swap. Verified scheduled menu and 19:30 IST deadline."
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T13:16:27Z",
+   "note": "Menu audit PASS. Desk picks PASS. Four verified candidates."
+  }
+ ],
+ "command": "/deepdive-menu evening 2026-12-07",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-07T13:16:27Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "4/4 candidates"
+}
