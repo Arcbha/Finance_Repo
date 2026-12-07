@@ -51,9 +51,24 @@ HOOK: Software stocks lift the market.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Start with the Nifty 50, Sensex and Nifty Bank, then show how many stocks rose and fell.
 BODY 1 — insight: Rising software shares can lift the main index while realty shares fall.
-REHOOK 1: One of the day’s notable moves came from the repair shop.
+REHOOK 1: At Raymond, the story was in the repair shop.
 BODY 2 — insight: Raymond Limited is widening its parts business by serving cars already on the road.
-REHOOK 2: What could spread the buying on Tuesday?
+REHOOK 2: The Fed meets this week.
 BODY 3 — insight: The US rate meeting opens as India gets a new mainboard offering.
 CLOSING: The next test is whether buying spreads beyond software.
 CTA: Follow The Rupee Magazine.
+
+## Cover selection
+
+Option A was selected in the Studio request. The finished edition uses the saved optical-slice concept and shared palette. The pending data list above was excluded from the slide copy.
+
+
+## Taste calls
+
+The saved mint and jade palette keeps the chosen image’s backlighting legible. The market readout stays spare for scanning and the sector bars carry the source image’s optical slats. The closing calendar gives the meeting and decision separate dates.
+
+The cover uses a Lanczos upscaled derivative of the selected Seedream artwork. The original Seedream file remains the provenance source. The Fed decision’s U.S. date is 9 December, corresponding to 10 December in India. [Federal Reserve calendar](https://www.federalreserve.gov/newsevents/2026-December.htm), [India-time schedule](https://www.fistotex.com/blog/next-fomc-meeting-december-2026-date-time-india).
+
+## Cover motion review
+
+The camera and headline stay fixed. Vertical image strips climb in sequence as the laptop glow responds. The title-area matte protects the headline during the rise. The phone-size check showed the full headline through the movement and the same pose at the start and reset. The interrupted frame capture was resumed from its saved frames.

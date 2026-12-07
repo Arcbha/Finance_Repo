@@ -2051,5 +2051,31 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-12-07-cover": {
+  "date": "2026-12-07",
+  "title": "Software stocks lift the market.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "rising-slice-wave"
+  ],
+  "newMove": "rising-slice-wave",
+  "palette": null,
+  "fonts": {
+   "display": "Funnel Display",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-07/cover-bm-20261128-191440-shots-37-postmarket-2026-12-07.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-07-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

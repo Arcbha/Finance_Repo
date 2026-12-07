@@ -51,18 +51,62 @@
    "stage": "blocked",
    "at": "2026-12-07T10:21:16Z",
    "note": "COVER OPTIONS postmarket-2026-12-07: two covers in RM Inbox"
+  },
+  {
+   "stage": "cover-select",
+   "at": "2026-12-07T11:30:16Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T11:30:29Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T11:32:37Z"
+  },
+  {
+   "stage": "still-render",
+   "at": "2026-12-07T11:33:51Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T11:35:25Z"
+  },
+  {
+   "stage": "review-round-1",
+   "at": "2026-12-07T11:35:41Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T11:36:14Z"
+  },
+  {
+   "stage": "review-round-2",
+   "at": "2026-12-07T11:36:46Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-07T11:37:38Z"
+  },
+  {
+   "stage": "final-audit",
+   "at": "2026-12-07T11:41:04Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T11:42:05Z",
+   "note": "Cover option a built. Audit: only Sameness review fails (E218 alternating dark/light grounds per colorist plan; slide 8 follow is already picture-led, freshness misread it as a solid card). Desk-editor PASS round 2. Loop limits spent."
   }
  ],
  "command": "/postmarket 2026-12-07",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover-options",
- "next": "After the cover pick, confirm remaining figures, then render and review slides 2–8",
- "updated": "2026-12-07T11:23:03Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-07T11:42:05Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "2/2",
+ "progress": "8/8",
  "heartbeat": "2026-12-07T10:16:53Z",
  "cost": {
   "session_pct": 10.0,

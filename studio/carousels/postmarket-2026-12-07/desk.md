@@ -26,3 +26,21 @@ Before the selected-cover build renders the full post:
 - **C:** The laptop visibly props up an exchange façade. The toy house reinforces the software and property split without adding a numerical claim. C makes the market connection more immediately legible.
 
 Cold read: PASS for both covers. The separate full-carousel review remains at the selected-cover stage.
+
+## Final
+
+**Verdict: FAIL, first rendered review.** The displayed index closes, sector moves and Raymond range match the two-source facts in the notes. The cover pays off on slides 2–4. The slide 3 accent follow and the final standalone follow both read at phone size. The edition carries no on-screen outlet names or trade calls.
+
+**Cold read: fixes on slides 2, 4, 6 and 7.**
+
+1. Date the closing tape and the sector chart. Name the Nifty sector indices explicitly so the bars can stand alone when forwarded.
+2. Give the companies on slide 6 their full listed names and use plain verbs. Name Swara Baby and explain the smaller initial public offering. Keep H.G. Infra’s status as lowest bidder.
+3. On slide 7, put the decision on 10 December India time and spell out “initial public offering”. The Federal Reserve sets out the meeting dates and the calendar conversion puts its decision shortly after midnight in India. [Federal Reserve](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) · [India-time calendar](https://insights.axczel.com/updates/week-ahead-7-dec-11-dec-2026/)
+
+**Artwork review.** The ascending strips and laptop make the cover’s market claim more legible than the reference’s guitar portrait. The negative-print software silhouette carries that language directly into slide 3. Slides 2 and 4 use flat chart construction and stand furthest from the reference’s photographic finish. Slides 5–8 carry the optical-slice language through backlight, shadow, silhouettes or vertical documentary crops. Slide 5’s wordmark sits over busy detail, also flagged by the engine.
+
+## Final · round 2
+
+**Verdict: PASS.** I checked the re-rendered sheet. The dates on the close and sector chart are visible, the bars carry recognised Nifty index names, and their values match the sourcing notes. Slide 6 names the companies and states what each did. Slide 7 makes the 10 December decision date clear for Indian readers and spells out the public offering. Both follow calls are legible, the second-last slide closes the story, and the last slide is a solo follow. The flat closing-tape slide remains the least photographic part of the sequence. The cover’s ascending strips and laptop still provide the clearest story-specific improvement on the reference.
+
+Cold read: PASS.

@@ -6,7 +6,7 @@
     1080,
     1350
   ],
-  "html": "concepts/a.html",
+  "html": "poster.html",
   "fonts": {
     "display": "Funnel Display",
     "body": "Inter"
@@ -69,6 +69,12 @@
       "number": "Software gain",
       "props": "Laptop and rising image strips",
       "headline": "Software stocks lift the market."
+    },
+    "base": "studio/posters/postmarket-2026-12-07-cover/assets/option-a-upscaled.png",
+    "language": {
+      "medium": "photo",
+      "kept": "Backlit side profile and optical slicing on pale paper.",
+      "fresh": "A laptop lights the subject and the slices climb."
     }
   }
 }

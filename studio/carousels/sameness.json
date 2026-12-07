@@ -24,7 +24,9 @@
   },
   "E003": {
    "name": "dial or gauge",
-   "aliases": [],
+   "aliases": [
+    "small striped bar meters beside sector names"
+   ],
    "concepts": [
     "dial"
    ]
@@ -45,7 +47,10 @@
     "ribbon bands across the foot",
     "ribbed vertical stripe curtain texture in blue",
     "vertical pinstripe curtain texture along the foot",
-    "painted paint-stroke collage band along the foot"
+    "painted paint-stroke collage band along the foot",
+    "five narrow documentary photo strips in a single horizontal band",
+    "distant walking silhouette with striped floor trails and lifting objects",
+    "silhouette of a man with a laptop cut out and faded into vertical streak lines"
    ],
    "concepts": [
     "frame",
@@ -79,7 +84,8 @@
     "skyline of rising bars along the foot",
     "bar skyline along the foot",
     "faint city skyline at the end of a road",
-    "stone city gate behind an object handoff"
+    "stone city gate behind an object handoff",
+    "skyline of rising vertical bars behind a figure"
    ],
    "concepts": [
     "bars",
@@ -309,7 +315,8 @@
     "giant lime percentage numeral over a two-column body",
     "giant numeral over body text",
     "huge numeral over body text",
-    "giant numeral beside body"
+    "giant numeral beside body",
+    "two big index numerals stacked under a headline"
    ],
    "concepts": [
     "bars",
@@ -633,7 +640,9 @@
   },
   "E057": {
    "name": "hand and tote corner photo crop on a pale ground, text above (slide 3)",
-   "aliases": [],
+   "aliases": [
+    "image above a large figure followed by text"
+   ],
    "concepts": [
     "above",
     "corner",
@@ -2511,7 +2520,8 @@
   "E218": {
    "name": "dark and light alternating grounds before a solid follow card",
    "aliases": [
-    "alternating light and dark slides before a solid follow card"
+    "alternating light and dark slides before a solid follow card",
+    "dark and light alternating slides before a solid green follow card"
    ],
    "concepts": [
     "alternat",
@@ -3560,6 +3570,262 @@
     "steel",
     "up"
    ]
+  },
+  "E306": {
+   "name": "backlit side-profile laptop silhouette on the right",
+   "aliases": [],
+   "concepts": [
+    "backlit",
+    "laptop",
+    "side-profile",
+    "silhouette"
+   ]
+  },
+  "E307": {
+   "name": "staggered vertical optical slices climbing out of the figure",
+   "aliases": [],
+   "concepts": [
+    "climb",
+    "figure",
+    "optical",
+    "out",
+    "slic",
+    "stagger",
+    "vertical"
+   ]
+  },
+  "E308": {
+   "name": "laptop screen rim light on a face",
+   "aliases": [],
+   "concepts": [
+    "laptop",
+    "light",
+    "portrait",
+    "rim",
+    "screen"
+   ]
+  },
+  "E309": {
+   "name": "paired index close rows with deltas inline below a single rule",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "close",
+    "delta",
+    "index",
+    "inline",
+    "pair",
+    "rows",
+    "rule",
+    "single"
+   ]
+  },
+  "E310": {
+   "name": "reverse-print silhouette raising a laptop overhead",
+   "aliases": [],
+   "concepts": [
+    "laptop",
+    "overhead",
+    "rais",
+    "reverse-print",
+    "silhouette"
+   ]
+  },
+  "E311": {
+   "name": "short follow text on a rectangular plate across the lower-left picture",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "lower-left",
+    "photo",
+    "plate",
+    "rectangular",
+    "short",
+    "text"
+   ]
+  },
+  "E312": {
+   "name": "split-axis sector bar chart made of thin vertical slats",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chart",
+    "made",
+    "sector",
+    "slat",
+    "split-axi",
+    "vertical"
+   ]
+  },
+  "E313": {
+   "name": "close-packed flat lay of circular gears and car parts",
+   "aliases": [],
+   "concepts": [
+    "car",
+    "close-pack",
+    "disc",
+    "flat",
+    "gear",
+    "lay",
+    "part"
+   ]
+  },
+  "E314": {
+   "name": "lines of company copy directly below the photo strip",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "company",
+    "copy",
+    "directly",
+    "lin",
+    "photo",
+    "strip"
+   ]
+  },
+  "E315": {
+   "name": "cropped toothed gear on the right edge beside a date list",
+   "aliases": [
+    "giant gear cropped at the right edge"
+   ],
+   "concepts": [
+    "cropp",
+    "date",
+    "edge",
+    "gear",
+    "list",
+    "tooth"
+   ]
+  },
+  "E316": {
+   "name": "split wall-floor horizon behind a silhouette",
+   "aliases": [],
+   "concepts": [
+    "horizon",
+    "silhouette",
+    "split",
+    "wall-floor"
+   ]
+  },
+  "E317": {
+   "name": "laptop screen rim light on a face",
+   "aliases": [],
+   "concepts": [
+    "laptop",
+    "light",
+    "portrait",
+    "rim",
+    "screen"
+   ]
+  },
+  "E318": {
+   "name": "image above a large figure followed by text",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "figure",
+    "follow",
+    "photo",
+    "text"
+   ]
+  },
+  "E319": {
+   "name": "five narrow documentary photo strips in a single horizontal band",
+   "aliases": [],
+   "concepts": [
+    "documentary",
+    "five",
+    "horizontal",
+    "narrow",
+    "photo",
+    "single",
+    "streak",
+    "strip"
+   ]
+  },
+  "E320": {
+   "name": "distant walking silhouette with striped floor trails and lifting objects",
+   "aliases": [],
+   "concepts": [
+    "distant",
+    "foot",
+    "lift",
+    "object",
+    "silhouette",
+    "streak",
+    "strip",
+    "walk"
+   ]
+  },
+  "E321": {
+   "name": "pile of gears and auto parts across the top with a big numeral below",
+   "aliases": [],
+   "concepts": [
+    "auto",
+    "below",
+    "gear",
+    "numeral",
+    "part",
+    "pile"
+   ]
+  },
+  "E322": {
+   "name": "dark industrial photo strip above a list of filings",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "dark",
+    "filing",
+    "industrial",
+    "list",
+    "photo",
+    "strip"
+   ]
+  },
+  "E323": {
+   "name": "lone figure walking toward a horizon on a pier",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "horizon",
+    "lone",
+    "pier",
+    "toward",
+    "walk"
+   ]
+  },
+  "E324": {
+   "name": "dark follow box over body text",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "box",
+    "dark",
+    "follow",
+    "text"
+   ]
+  },
+  "E325": {
+   "name": "two big index numerals stacked under a headline with small labels",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "index",
+    "label",
+    "numeral",
+    "stack"
+   ]
+  },
+  "E326": {
+   "name": "two big index numerals stacked under a headline with small labels",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "index",
+    "label",
+    "numeral",
+    "stack"
+   ]
   }
  },
  "posts": {
@@ -4125,6 +4391,45 @@
     "close crop of ceramic insulators and clipped-on cables at a crossarm",
     "full-width follow block above the connected cables",
     "lineworker halfway up a steel mast beside a hanging rope"
+   ]
+  },
+  "postmarket-2026-12-07": {
+   "elements": [
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E008",
+    "E269",
+    "E271",
+    "E300",
+    "E301",
+    "E003",
+    "E326",
+    "E321",
+    "E322",
+    "E315",
+    "E323",
+    "E324",
+    "E218"
+   ],
+   "phrases": [
+    "silhouette of a man with a laptop cut out and faded into vertical streak lines",
+    "skyline of rising vertical bars behind a figure",
+    "small striped bar meters beside sector names",
+    "two big index numerals stacked under a headline with small labels",
+    "pile of gears and auto parts across the top with a big numeral below",
+    "dark industrial photo strip above a list of filings",
+    "giant gear cropped at the right edge",
+    "lone figure walking toward a horizon on a pier",
+    "dark follow box over body text",
+    "dark and light alternating slides before a solid green follow card"
    ]
   }
  }
