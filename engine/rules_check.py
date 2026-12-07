@@ -109,7 +109,7 @@ for r in runs:   # every recurring kind has a command to run
     check(f"Command for run {r['id']}", (ROOT / f".claude/commands/{cmd}.md").exists(), f".claude/commands/{cmd}.md")
 
 # times written next to a post name in the live docs must be today's times (or a clock offset, or a market time)
-times = {r["at"] for r in runs}
+times = {r["at"] for r in rec.get("runs", [])}   # a switched-off run keeps its documented time (the editor turns posts off in RM Inbox on purpose, 2026-12-07)
 ok_times = times | {fmt(x) for x in gh | kick} | {"09:15", "9:15", "15:30", "9:00", "09:00", "16:30", "8:00", "08:00", "11:30", "19:30"}
 POST = re.compile(r"pre-?market|post-?market|midday|evening|deep.?dive|menu", re.I)
 stale = []
