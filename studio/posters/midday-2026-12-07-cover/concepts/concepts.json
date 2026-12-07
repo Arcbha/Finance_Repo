@@ -1,27 +1,27 @@
 {
- "concepts": [
-  {
-   "id": "a",
-   "kind": "same-art",
-   "title": "Lowest bid. Still waiting.",
-   "idea": "An open high-voltage switch captures the wait between bid ranking and a live project.",
-   "beats": "",
-   "html": "a.html",
-   "seedreamAsset": "studio/posters/midday-2026-12-07-cover/assets/seedream/option-a.png",
-   "src": "studio/posters/midday-2026-12-07-cover/concepts/a.jpg",
-   "slides_src": []
-  },
-  {
-   "id": "c",
-   "kind": "wild",
-   "title": "Lowest bid. The wires wait.",
-   "idea": "An unstrung span separates two towers in a documentary-style illustration.",
-   "beats": "A gap between the towers puts the contractual distance between a quote and an operating asset into the landscape.",
-   "html": "c.html",
-   "seedreamAsset": "studio/posters/midday-2026-12-07-cover/assets/seedream/option-c.png",
-   "src": "studio/posters/midday-2026-12-07-cover/concepts/c.jpg",
-   "slides_src": []
-  }
- ],
- "chosen": null
+  "concepts": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Lowest bid. Still waiting.",
+      "idea": "An open high-voltage switch captures the wait between bid ranking and a live project.",
+      "beats": "",
+      "html": "a.html",
+      "seedreamAsset": "studio/posters/midday-2026-12-07-cover/assets/seedream/option-a.png",
+      "src": "studio/posters/midday-2026-12-07-cover/concepts/a.jpg",
+      "slides_src": []
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Lowest bid. The wires wait.",
+      "idea": "An unstrung span separates two towers in a documentary-style illustration.",
+      "beats": "A gap between the towers puts the contractual distance between a quote and an operating asset into the landscape.",
+      "html": "c.html",
+      "seedreamAsset": "studio/posters/midday-2026-12-07-cover/assets/seedream/option-c.png",
+      "src": "studio/posters/midday-2026-12-07-cover/concepts/c.jpg",
+      "slides_src": []
+    }
+  ],
+  "chosen": "c"
 }

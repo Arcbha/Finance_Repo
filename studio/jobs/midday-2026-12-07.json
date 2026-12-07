@@ -1,82 +1,93 @@
 {
-  "id": "midday-2026-12-07",
-  "started": "2026-12-07T07:10:18Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-07T07:10:18Z",
-      "note": "/deepdive midday 2026-12-07"
-    },
-    {
-      "stage": "story",
-      "at": "2026-12-07T07:10:33Z"
-    },
-    {
-      "stage": "fresh-brief",
-      "at": "2026-12-07T07:11:05Z"
-    },
-    {
-      "stage": "slot-plan",
-      "at": "2026-12-07T07:12:26Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-07T07:12:34Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-07T07:13:00Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-07T07:17:36Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-07T07:19:24Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-07T07:19:59Z",
-      "note": "COVER OPTIONS midday-2026-12-07: two covers in RM Inbox"
-    }
+ "id": "midday-2026-12-07",
+ "started": "2026-12-07T07:10:18Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T07:10:18Z",
+   "note": "/deepdive midday 2026-12-07"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-07T07:10:33Z"
+  },
+  {
+   "stage": "fresh-brief",
+   "at": "2026-12-07T07:11:05Z"
+  },
+  {
+   "stage": "slot-plan",
+   "at": "2026-12-07T07:12:26Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T07:12:34Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-07T07:13:00Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-07T07:17:36Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-07T07:19:24Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T07:19:59Z",
+   "note": "COVER OPTIONS midday-2026-12-07: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-07T07:28:22Z"
+  },
+  {
+   "stage": "cover-selected",
+   "at": "2026-12-07T07:29:09Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-07T07:29:57Z"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-07",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "slides",
+ "next": "Compose slides and measure spacing",
+ "updated": "2026-12-07T07:29:57Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "8/8",
+ "heartbeat": "2026-12-07T07:16:11Z",
+ "cost": {
+  "session_pct": 10.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-07",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "Resume from selected cover and shared palette",
-  "updated": "2026-12-07T07:19:59Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "1/8",
-  "heartbeat": "2026-12-07T07:16:11Z",
-  "blocked": "COVER OPTIONS midday-2026-12-07: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 10.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 10.0,
-        "weekly_pct": 1.0,
-        "minutes": 4.5
-      }
-    },
-    "tokens": {
-      "input": 56,
-      "output": 25090,
-      "cache_read": 2185331,
-      "cache_write": 98068,
-      "total": 2308545
-    },
-    "minutes": 4.5,
-    "failovers": 0,
-    "finished": "2026-12-07T07:17:32+00:00",
-    "kind": "midday"
-  }
+    "minutes": 4.5
+   }
+  },
+  "tokens": {
+   "input": 56,
+   "output": 25090,
+   "cache_read": 2185331,
+   "cache_write": 98068,
+   "total": 2308545
+  },
+  "minutes": 4.5,
+  "failovers": 0,
+  "finished": "2026-12-07T07:17:32+00:00",
+  "kind": "midday"
+ }
 }

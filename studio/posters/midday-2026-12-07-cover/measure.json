@@ -1,0 +1,72 @@
+{
+ "texts": [
+  {
+   "role": "kicker",
+   "text": "H.G. Infra Engineering Limited · NSE: HGINFRA",
+   "px": 28,
+   "l": 76,
+   "r": 1004,
+   "t": 142,
+   "b": 176,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Lowest bid. The wires wait.",
+   "px": 132,
+   "l": 76,
+   "r": 1004,
+   "t": 197,
+   "b": 457.21875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 76,
+   "r": 561.703125,
+   "t": 185,
+   "b": 329,
+   "family": "Archivo",
+   "bridge": 7.25
+  },
+  {
+   "l": 76,
+   "r": 716.515625,
+   "t": 305.109375,
+   "b": 449.109375,
+   "family": "Archivo",
+   "bridge": 7.25
+  }
+ ]
+}
