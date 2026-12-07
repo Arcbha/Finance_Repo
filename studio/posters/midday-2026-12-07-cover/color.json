@@ -1,0 +1,69 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no price move on any slide (desk: a share move only if NSE and Yahoo agree on the same window); the tension is a switch not yet closed, so the colour is a signal waiting to change, never rally green or crash red as a verdict",
+  "news": "lowest bid on a BOOT transmission project: industrial, engineered, product-studio light; one signal-red mark for the condition (not yet awarded, not yet live)",
+  "brand": "no company colour carried; the editor's art sets the language",
+  "sector": "EHV transmission: powder-coated cobalt switchgear, porcelain-white insulators, galvanised steel; energised = lamp cyan, hold = signal red, in progress = amber",
+  "moment": "midday deep dive, no clock world",
+  "hook_word": "STILL / WAITS: signal red, the lamp that has not changed yet"
+ },
+ "seeds": {
+  "from": "editor-art",
+  "art": "studio/editor-assets/midday-2026-12-07/cover-bm-20261130-173110-shots-21-midday-2026-12-07.jpg",
+  "used": ["p0525", "p0526"],
+  "how": "Measured off the editor's art: electric cobalt #0053ED (39 %), deep navy #00133F, lamp red #B71411, olive-yellow lamp #C3C76D. Cobalt deepened to #0042CC so white type reaches 7.9:1 on the cover; navy lifted to ink #001A4D. p0525 gave the signal relationship (deep blue + red + amber): its red reshaped to #C81E17 (darker, toward the art's lamp red), its amber #FCBF49 reshaped to lamp amber #FFD15C (cooler, no mustard; on cobalt/navy only, as lamp marks and large type). p0526 gave only the pale cool paper #F1F2F6 -> #EEF0F5 / #E1E5EE (its indigo and orange dropped). The art's cyan lamp -> energised cyan #7FD8FF. At most 1 token within dE 6 of any seed colour."
+ },
+ "theme": "cobalt-switchgear",
+ "accent": "#C81E17",
+ "accent_on_deep": "#FF6B5E",
+ "counter": "#0042CC",
+ "counter_on_deep": "#7FD8FF",
+ "lamp_amber": "#FFD15C",
+ "lamp_cyan": "#7FD8FF",
+ "cobalt": "#0042CC",
+ "cobalt_bright": "#0A4FE0",
+ "ground": ["#EEF0F5", "#E1E5EE"],
+ "ground_step": "#E1E5EE",
+ "type": "#001A4D",
+ "type_soft": "#4A5A78",
+ "plate": "#001A4D",
+ "plate_type": "#F2F4F8",
+ "field": "#0042CC",
+ "field_type": "#FFFFFF",
+ "field_soft": "#A8B8D8",
+ "hairline": "rgba(0,26,77,0.18)",
+ "scrim": "rgba(0,26,77,0.72)",
+ "gain": "#0042CC",
+ "loss": "#C81E17",
+ "grade_vf": "eq=contrast=1.06:saturation=1.08:gamma=1.0,colorbalance=rs=-0.01:bs=0.02:rh=0.01:bh=0.0,vignette=PI/9,noise=alls=3:allf=t",
+ "cover": {
+  "ground": "#0042CC",
+  "headline": "#FFFFFF",
+  "headline_light": "#F2F4F8",
+  "date": "#A8B8D8",
+  "mark": "#FFD15C",
+  "note": "option a: white claim on cobalt 7.9:1; the tension word may sit on a #001A4D plate (15.2:1) or carry one lamp-amber underline (amber text 5.5:1, display size only); red lives in the picture (the hold lamp). Option c (photo): white claim on a #001A4D scrim band or on the photo's sky graded toward #0042CC; measure >= 7:1 on the render."
+ },
+ "explainer": {
+  "ground": ["#001A4D", "#EEF0F5"],
+  "type": "#F2F4F8",
+  "accent_role": "signal red #C81E17 on paper (5.0:1) = the condition / not yet; lifts to #FF6B5E on navy (6.0:1)",
+  "counter_role": "cobalt #0042CC on paper (5.7:1) = the verified figure / the build; on navy it becomes energised cyan #7FD8FF (10.5:1)"
+ },
+ "slides": {
+  "2": {"palette": {"ground": "#EEF0F5", "accent": "#0042CC"}, "ink": "#001A4D", "plate": "#001A4D", "plate_ink": "#F2F4F8", "plate_accent": "#7FD8FF", "counter": "#C81E17", "chromeColors": {"wm": "#001A4D", "brand": "#0042CC", "swipe": "#4A5A78"}, "note": "tariff plate: figure in cobalt (5.7:1 on paper, display size); 'quoted, if the project proceeds' in signal red"},
+  "3": {"palette": {"ground": "#0042CC", "accent": "#FFD15C"}, "ink": "#FFFFFF", "counter": "#7FD8FF", "follow": {"accent": "#FFD15C"}, "chromeColors": {"wm": "#FFFFFF", "brand": "#FFD15C", "swipe": "#F2F4F8"}, "note": "signature slide on the cover's cobalt; follow footer in lamp amber (5.5:1, >= 30 px semibold); body white 7.9:1"},
+  "4": {"palette": {"ground": "#001A4D", "accent": "#7FD8FF"}, "ink": "#F2F4F8", "counter": "#FF6B5E", "chromeColors": {"wm": "#F2F4F8", "brand": "#7FD8FF", "swipe": "#A8B8D8"}, "note": "the turn to deep navy: build + fund steps in cyan"},
+  "5": {"palette": {"ground": "#E1E5EE", "accent": "#C81E17"}, "ink": "#001A4D", "counter": "#0042CC", "chromeColors": {"wm": "#001A4D", "brand": "#C81E17", "swipe": "#4A5A78"}, "note": "wild, pale steel ground; red text >= 36 px (4.6:1), cobalt 5.2:1"},
+  "6": {"palette": {"ground": "#EEF0F5", "accent": "#0042CC"}, "ink": "#001A4D", "counter": "#C81E17", "chromeColors": {"wm": "#001A4D", "brand": "#0042CC", "swipe": "#4A5A78"}, "note": "filing proof; 24 months in cobalt"},
+  "7": {"palette": {"ground": "#001A4D", "accent": "#FFD15C"}, "ink": "#F2F4F8", "counter": "#7FD8FF", "chromeColors": {"wm": "#F2F4F8", "brand": "#FFD15C", "swipe": "#A8B8D8"}, "note": "milestones: hold = #FF6B5E, in progress = #FFD15C, live = #7FD8FF (the three lamps)"},
+  "8": {"palette": {"ground": "#0042CC", "accent": "#7FD8FF"}, "ink": "#FFFFFF", "follow": {"accent": "#FFD15C"}, "chromeColors": {"wm": "#FFFFFF", "brand": "#7FD8FF", "swipe": "#F2F4F8"}, "note": "solo follow on cobalt; the line energised (cyan)"}
+ },
+ "wild_c": {
+  "uses": "the same tokens; the photograph's own sky graded toward cobalt, soil/steel/crops stay natural picture pixels",
+  "note": "no extra hexes: black-cotton soil, galvanised steel and crop greens are photo pixels only, never a slide ground (gate 'No earth / noir'); headline on #001A4D scrim or the cobalt sky, >= 7:1"
+ },
+ "why": "The editor's signal-hardware poster in its own colours: electric cobalt deepened for legibility, deep navy ink, pale steel paper, and the three lamp states as the only spikes (red = not yet, amber = in progress, cyan = energised), so the colour itself tells bid -> build -> operate. Ground order paper, cobalt, navy, steel, paper, navy, cobalt (no strict light/dark alternation, rests E218). One palette for both options.",
+ "approved": ["#0042CC", "#0A4FE0", "#001A4D", "#4A5A78", "#EEF0F5", "#E1E5EE", "#F2F4F8", "#A8B8D8", "#C81E17", "#FF6B5E", "#FFD15C", "#7FD8FF", "rgba(0,26,77,0.18)", "rgba(0,26,77,0.72)"]
+}

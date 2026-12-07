@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-07",
+   "kind": "carousel",
+   "title": "H.G. Infra Engineering’s grid bid",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-07-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-07-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-07T07:19:24Z",
+   "created": "2026-12-07",
+   "coverOptions": {
+    "poster": "midday-2026-12-07-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Lowest bid. Still waiting.",
+      "idea": "An open high-voltage switch captures the wait between bid ranking and a live project.",
+      "beats": "",
+      "src": "studio/posters/midday-2026-12-07-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Lowest bid. The wires wait.",
+      "idea": "An unstrung span separates two towers in a documentary-style illustration.",
+      "beats": "A gap between the towers puts the contractual distance between a quote and an operating asset into the landscape.",
+      "src": "studio/posters/midday-2026-12-07-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 10.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 10.0,
+      "weekly_pct": 1.0,
+      "minutes": 4.5
+     }
+    },
+    "tokens": {
+     "input": 56,
+     "output": 25090,
+     "cache_read": 2185331,
+     "cache_write": 98068,
+     "total": 2308545
+    },
+    "minutes": 4.5,
+    "failovers": 0,
+    "finished": "2026-12-07T07:17:32+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "premarket-2026-12-07",
    "kind": "carousel",
    "title": "The closing bell splits.",
