@@ -24,7 +24,7 @@
 - **Any other scheduled run**: carousel/poster items are queued by the hourly GitHub scheduler (:47) or the next RM kick; reels and
   custom items have no clock of their own — scheduled from the chat they get a one-shot scheduled task at the exact minute (→ `/run-due`).
 - Nothing is ever posted to Instagram by itself, and no credits are spent: voice, paid SFX and editor sign-offs stop the
-  run with a question (`jobs.py block`) and a push notification. Usage limit mid-run → build-now continues it on the next account, or after the reset (:11/:41 cron, RM kick).
+  run with a question (`jobs.py block`) and a push notification. Usage limit mid-run → build-now continues it on the next account, or after the reset (:00/:11/:41 cron, RM kick).
 
 ## From the chat
 - "Save this for tomorrow's morning post as the cover: <note>" + the image → `python3 engine/schedule.py art add <file> --use-on <date> --slot premarket --for cover --note "…"` (`--use-on next` = whichever morning post comes next).
@@ -146,7 +146,7 @@ bookmarks that have pictures.
   `CLAUDE_TOKEN_A`, `CLAUDE_TOKEN_B` (or `ANTHROPIC_API_KEY_2`) (+ the original `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` as `main`). A usage-limit
   notice marks that account limited (reset time read from the notice, else retried in 60 min — a 5-hour window counts from the
   session's start, so it can reset sooner) and the same task continues on the next account. Every account limited → the request
-  is `limited` with `retry_at`; build-now's half-hourly schedule (:11/:41) continues it by itself. Limited accounts are still
+  is `limited` with `retry_at`; build-now's half-hourly schedule (:00/:11/:41) continues it by itself. Limited accounts are still
   tried last, never skipped. **A failed run fails over too** (editor 2026-11-30): a crash, non-zero exit, overload/5xx, an
   attempt that ran out of the step's time (`CLAUDE_RUN_BUDGET_S`) or an exit 0 without the post (`CLAUDE_RUN_CHECK` →
   `build_now.py check <id>`) is recorded (`accounts.json` `last_fail`, `last_fail_at`) and runs once more on the next account
