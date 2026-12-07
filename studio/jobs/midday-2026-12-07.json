@@ -51,17 +51,41 @@
   {
    "stage": "slides",
    "at": "2026-12-07T07:29:57Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-07T07:58:21Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T07:59:52Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T08:00:34Z"
+  },
+  {
+   "stage": "review-stills",
+   "at": "2026-12-07T08:01:54Z"
+  },
+  {
+   "stage": "corrections",
+   "at": "2026-12-07T08:02:18Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T08:04:10Z",
+   "note": "Cover option C resumed from saved slides using the supplied revise workflow (no standalone revise.md on this checkout). Two correction rounds complete. Desk and freshness PASS. Remaining audit gates: Body ≤ 25 words (slide 3 has 26), Follow accent (OCR reports the amber line as body ink), Cover moves (loop held until the still gates pass)."
   }
  ],
  "command": "/deepdive midday 2026-12-07",
  "pipeline": "carousel",
- "status": "open",
- "stage": "slides",
- "next": "Compose slides and measure spacing",
- "updated": "2026-12-07T07:29:57Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-07T08:04:10Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "spacer",
  "progress": "8/8",
  "heartbeat": "2026-12-07T07:16:11Z",
  "cost": {

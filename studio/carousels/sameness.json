@@ -606,7 +606,9 @@
   },
   "E055": {
    "name": "one photo cropped differently on every slide (photo-crop world)",
-   "aliases": [],
+   "aliases": [
+    "one photo cropped differently on every slide"
+   ],
    "concepts": [
     "cropp",
     "differently",
@@ -3397,6 +3399,167 @@
     "print",
     "vertically"
    ]
+  },
+  "E294": {
+   "name": "bolt-fastened brushed metal rating plate in extreme close-up",
+   "aliases": [],
+   "concepts": [
+    "bolt-fasten",
+    "brush",
+    "close-up",
+    "extreme",
+    "metal",
+    "plate",
+    "rat"
+   ]
+  },
+  "E295": {
+   "name": "giant yearly fee across a light inset above its prose",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "fee",
+    "giant",
+    "inset",
+    "light",
+    "prose",
+    "yearly"
+   ]
+  },
+  "E296": {
+   "name": "rectangular headline plates placed against edge-to-edge infrastructure photography",
+   "aliases": [],
+   "concepts": [
+    "against",
+    "edge-to-edge",
+    "headline",
+    "infrastructure",
+    "photography",
+    "plac",
+    "plat",
+    "rectangular"
+   ]
+  },
+  "E297": {
+   "name": "dark fades rising behind doubled headings at the foot",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "doubl",
+    "fad",
+    "foot",
+    "heading",
+    "ris"
+   ]
+  },
+  "E298": {
+   "name": "two vertically stacked rectangular photo fragments separated by a narrow gutter",
+   "aliases": [
+    "stacked horizontal photo fragments separated by narrow gutters"
+   ],
+   "concepts": [
+    "fragment",
+    "gutter",
+    "narrow",
+    "photo",
+    "rectangular",
+    "separat",
+    "stack",
+    "vertically"
+   ]
+  },
+  "E299": {
+   "name": "full-width follow block above a pylon landscape",
+   "aliases": [
+    "full-width follow block above the connected cables"
+   ],
+   "concepts": [
+    "above",
+    "block",
+    "follow",
+    "full-width",
+    "landscape",
+    "pylon"
+   ]
+  },
+  "E300": {
+   "name": "unstrung gap between two steel lattice towers over furrowed farmland",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "farmland",
+    "furrow",
+    "gap",
+    "grid",
+    "skyline",
+    "steel",
+    "unstrung"
+   ]
+  },
+  "E301": {
+   "name": "aerial power corridor showing lattice tower footings",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "corridor",
+    "footing",
+    "grid",
+    "power",
+    "show",
+    "skyline"
+   ]
+  },
+  "E302": {
+   "name": "steel trusses and wooden cable reels spread out in a site yard",
+   "aliases": [],
+   "concepts": [
+    "cable",
+    "out",
+    "reel",
+    "site",
+    "spread",
+    "steel",
+    "truss",
+    "wooden",
+    "yard"
+   ]
+  },
+  "E303": {
+   "name": "hard hat and open worksheet on a site table",
+   "aliases": [],
+   "concepts": [
+    "hat",
+    "open",
+    "site",
+    "table",
+    "worksheet"
+   ]
+  },
+  "E304": {
+   "name": "close crop of ceramic insulators and clipped-on cables at a crossarm",
+   "aliases": [],
+   "concepts": [
+    "cabl",
+    "ceramic",
+    "clipped-on",
+    "close",
+    "crop",
+    "crossarm",
+    "insulator"
+   ]
+  },
+  "E305": {
+   "name": "lineworker halfway up a steel mast beside a hanging rope",
+   "aliases": [],
+   "concepts": [
+    "halfway",
+    "hang",
+    "lineworker",
+    "mast",
+    "rope",
+    "steel",
+    "up"
+   ]
   }
  },
  "posts": {
@@ -3932,6 +4095,36 @@
     "plain left inset listing three times beside outdoor signboards",
     "single corner bell on a close crop of poster paper",
     "vertically displaced halves of one printed bell inside the two frame interiors"
+   ]
+  },
+  "midday-2026-12-07": {
+   "elements": [
+    "E231",
+    "E300",
+    "E301",
+    "E294",
+    "E295",
+    "E296",
+    "E298",
+    "E302",
+    "E303",
+    "E304",
+    "E299",
+    "E305"
+   ],
+   "phrases": [
+    "electrical pylon and overhead cable photo running through the middle",
+    "unstrung gap between two steel lattice towers over furrowed farmland",
+    "bolt-fastened brushed metal rating plate in extreme close-up",
+    "giant yearly fee across a light inset above its prose",
+    "rectangular headline plates placed against edge-to-edge infrastructure photography",
+    "aerial power corridor showing lattice tower footings",
+    "stacked horizontal photo fragments separated by narrow gutters",
+    "steel trusses and wooden cable reels spread out in a site yard",
+    "hard hat and open worksheet on a site table",
+    "close crop of ceramic insulators and clipped-on cables at a crossarm",
+    "full-width follow block above the connected cables",
+    "lineworker halfway up a steel mast beside a hanging rope"
    ]
   }
  }

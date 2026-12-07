@@ -20,11 +20,11 @@ build.mkdir(exist_ok=True)
 # A separate placement for each composition. The box is also the text backing.
 placements = {
     2: ("left:0;top:0;width:1080px;height:752px", "left:72px;right:72px;top:650px"),
-    3: ("inset:0;width:1080px;height:1350px", "left:54px;width:738px;bottom:82px"),
-    4: ("right:0;top:0;width:660px;height:1350px", "left:54px;width:610px;top:188px"),
+    3: ("left:0;top:0;width:1080px;height:960px", "left:72px;width:760px;bottom:56px"),
+    4: ("right:0;top:0;width:660px;height:1350px", "left:72px;width:630px;top:188px"),
     5: ("left:0;bottom:0;width:1080px;height:790px", "right:54px;width:836px;top:134px"),
     6: ("left:0;top:0;width:1080px;height:770px", "left:84px;right:84px;bottom:95px"),
-    7: ("left:0;top:0;width:620px;height:1350px", "right:54px;width:610px;bottom:134px"),
+    7: ("left:0;top:0;width:620px;height:1350px", "right:72px;width:630px;bottom:134px"),
     8: ("left:0;bottom:0;width:1080px;height:840px", "left:72px;right:72px;top:141px"),
 }
 
@@ -52,17 +52,18 @@ for number, slide in enumerate(spec["slides"][1:], 2):
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; width: 1080px; height: 1350px; overflow: hidden;
   background: {ground}; color: {ink}; font-family: Inter, Arial, sans-serif; }}
-img {{ position: absolute; object-fit: cover; {image_style}; }}
+img {{ position: absolute; object-fit: cover; object-position: { {3: "right bottom", 6: "center bottom"}.get(number, "center") }; {image_style}; }}
 article {{ position: absolute; padding: 28px 24px; background: {ground}; {text_style}; }}
 h1, p, aside {{ margin: 0; }}
-small {{ display: block; font-size: 28px; line-height: 1.2; font-weight: 660; margin-bottom: 26px; }}
-h1 {{ font-family: Archivo, Arial, sans-serif; font-size: {132 if number == 2 else 78}px;
-  font-weight: 800; line-height: 1; letter-spacing: -.035em; }}
+small {{ display: block; font-size: 28px; line-height: 1.2; font-weight: 660; margin-bottom: 32px; }}
+h1 {{ font-family: Archivo, Arial, sans-serif; font-size: {132 if number == 2 else 96}px;
+  font-weight: 800; font-stretch: {"78%" if number == 2 else "100%"}; line-height: 1; letter-spacing: 0; }}
 p {{ margin-top: 34px; font-size: 44px; line-height: 1.15; }}
 aside {{ margin-top: 34px; font-size: 28px; line-height: 1.2; font-weight: 680; }}
-strong {{ display: block; margin-top: 34px; font-size: 30px; line-height: 1.2; color: {accent}; }}
+strong {{ display: block; margin-top: 34px; font-size: 28px; line-height: 1.2; padding: 12px; border-left: 4px solid; color: {accent}; }}
+.chrome-back {{position:absolute;top:0;left:0;right:0;height:116px;background:{ground};}}
 </style>
-<img src="{image}" alt="{escape(slide['art'], quote=True)}"><article>{text}</article>
+<img src="{image}" alt="{escape(slide['art'], quote=True)}"><div class="chrome-back"></div><article>{text}</article>
 </html>'''
     pages.append((doc, build / f"slide-{number}.png", False))
     css = doc.split("<style>", 1)[1].split("</style>", 1)[0]

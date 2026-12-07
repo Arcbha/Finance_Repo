@@ -43,20 +43,42 @@
           "place": "Western Madhya Pradesh farmland",
           "number": "The open span holds back the quoted annual charge",
           "headline": "Lowest bid. The wires wait."
+        },
+        "artwork": {
+          "offered": 79,
+          "chose": null,
+          "why": "Option C uses newly generated field artwork. The bookmark informed the cobalt and hardware treatment.",
+          "taste": {
+            "from": [
+              "20261130-173110-shots-21",
+              "20261128-191440-shots-12"
+            ],
+            "took": "Cobalt field palette and wide documentary framing."
+          }
         }
       },
-      "cite": "F1 F4"
+      "cite": "F1 F4",
+      "palette": {
+        "ground": "#001A4D",
+        "accent": "#FFD15C"
+      },
+      "chromeColors": {
+        "wm": "#FFFFFF",
+        "brand": "#FFD15C",
+        "swipe": "#FFFFFF",
+        "wmBg": "#001A4D",
+        "swipeBg": "#001A4D"
+      }
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-07/build/slide-2.png",
       "frame": 0,
-      "title": "₹154.69 crore",
       "heading": "₹154.69 crore",
       "copy": [
         "Quoted yearly fee",
         "₹154.69 crore",
-        "H.G. Infra Engineering Limited quoted this annual charge for new power lines in Madhya Pradesh.",
+        "H.G. Infra Engineering Limited quoted this yearly charge for the link if it enters service.",
         "Does the lowest quote secure the job?"
       ],
       "slot": "data",
@@ -75,18 +97,32 @@
       "cite": "F2 F4",
       "textOn": "plate",
       "chartArea": 0.52,
-      "openLine": "Does the lowest quote secure the job?"
+      "openLine": "Does the lowest quote secure the job?",
+      "palette": {
+        "ground": "#EEF0F5",
+        "accent": "#0042CC"
+      },
+      "chromeColors": {
+        "wm": "#001A4D",
+        "brand": "#0042CC",
+        "swipe": "#4A5A78",
+        "wmBg": "#EEF0F5"
+      },
+      "labels": [
+        "Quoted yearly fee",
+        "₹154.69 crore"
+      ],
+      "pays": "What the lowest bidder quoted"
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-07/build/slide-3.png",
       "frame": 0,
-      "title": "The lowest quote came first",
-      "heading": "The lowest quote came first",
+      "heading": "The company bid lowest.",
       "copy": [
-        "Bid ranking",
-        "The lowest quote came first",
-        "A formal award would move the power project forward.",
+        "H.G. Infra Engineering Limited",
+        "The company bid lowest.",
+        "On December 5, it announced the lowest bid for the power link. A formal award is the next step.",
         "What would the company have to build?",
         "Follow The Rupee Magazine for the next grid-bid update."
       ],
@@ -113,18 +149,31 @@
         "cover": "Across the empty span",
         "s3": "Under its lattice beside a working climber",
         "context": "Building remains a milestone after the bid"
-      }
+      },
+      "palette": {
+        "ground": "#0042CC",
+        "accent": "#FFD15C"
+      },
+      "chromeColors": {
+        "wm": "#FFFFFF",
+        "brand": "#FFD15C",
+        "swipe": "#F2F4F8",
+        "wmBg": "#0042CC"
+      },
+      "labels": [
+        "H.G. Infra Engineering Limited"
+      ],
+      "followCarrier": "Cobalt inspection tag with an amber edge"
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-07/build/slide-4.png",
       "frame": 0,
-      "title": "The grid has to be built first",
-      "heading": "The grid has to be built first",
+      "heading": "The grid needs new lines.",
       "copy": [
         "Kukshi and Alirajpur",
-        "The grid has to be built first",
-        "The bid schedules 24 months for new power lines and substations.",
+        "The grid needs new lines.",
+        "The bid schedules 24 months to build lines and substations. The aerial scene is illustrative.",
         "What pays for the build while the fee waits?"
       ],
       "slot": "explainer",
@@ -132,7 +181,7 @@
       "kind": "process",
       "layout": "map-callouts",
       "motif": "route",
-      "medium": "map",
+      "medium": "photo",
       "look": "An aerial corridor shows completed and unfinished tower footings.",
       "art": "An aerial corridor shows completed and unfinished tower footings.",
       "artFact": "An aerial corridor shows completed and unfinished tower footings.",
@@ -143,17 +192,29 @@
       "cite": "F3 F4",
       "textOn": "plate",
       "openLine": "What pays for the build while the fee waits?",
-      "pays": "What would the company have to build?"
+      "pays": "What would the company have to build?",
+      "palette": {
+        "ground": "#001A4D",
+        "accent": "#7FD8FF"
+      },
+      "chromeColors": {
+        "wm": "#F2F4F8",
+        "brand": "#7FD8FF",
+        "swipe": "#A8B8D8",
+        "wmBg": "#001A4D"
+      },
+      "labels": [
+        "Kukshi and Alirajpur"
+      ]
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-07/build/slide-5.png",
       "frame": 0,
-      "title": "The builder has to fund the wait",
-      "heading": "The builder has to fund the wait",
+      "heading": "The builder funds the work.",
       "copy": [
         "Upfront funding",
-        "The builder has to fund the wait",
+        "The builder funds the work.",
         "The developer raises money for construction. Fees normally start once the link enters service.",
         "How much of the fee stays with the operator?"
       ],
@@ -168,23 +229,36 @@
       "artFact": "A laydown yard shows equipment the developer must fund before earning fees.",
       "source": "Seedream editorial illustration",
       "seedreamAssets": [
-        "studio/carousels/midday-2026-12-07/assets/seedream/slide-5.png"
+        "studio/carousels/midday-2026-12-07/assets/seedream/slide-5-yard.png"
       ],
       "cite": "F6 F7",
       "textOn": "plate",
       "openLine": "How much of the fee stays with the operator?",
-      "pays": "What pays for the build while the fee waits?"
+      "pays": "What pays for the build while the fee waits?",
+      "palette": {
+        "ground": "#E1E5EE",
+        "accent": "#C81E17"
+      },
+      "chromeColors": {
+        "wm": "#001A4D",
+        "brand": "#C81E17",
+        "swipe": "#4A5A78",
+        "wmBg": "#E1E5EE"
+      },
+      "labels": [
+        "Upfront funding"
+      ],
+      "wild": true
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-07/build/slide-6.png",
       "frame": 0,
-      "title": "The fee still has to cover costs",
-      "heading": "The fee still has to cover costs",
+      "heading": "The fee covers costs first.",
       "copy": [
         "Illustrative arithmetic",
-        "The fee still has to cover costs",
-        "For example, ₹100 in fees minus ₹30 to run the line leaves ₹70 before interest, taxes and other costs.",
+        "The fee covers costs first.",
+        "For example, ₹100 in fees less ₹30 to run the line leaves ₹70 before other costs.",
         "Which update would move the bid forward?"
       ],
       "slot": "proof",
@@ -192,7 +266,7 @@
       "kind": "comparison",
       "layout": "frame-in-frame",
       "motif": "document",
-      "medium": "document",
+      "medium": "photo",
       "look": "The site-office worksheet grounds the operating cost example in the work of running the line.",
       "art": "The site-office worksheet grounds the operating cost example in the work of running the line.",
       "artFact": "The site-office worksheet grounds the operating cost example in the work of running the line.",
@@ -204,17 +278,29 @@
       "textOn": "plate",
       "chartArea": 0.52,
       "openLine": "Which update would move the bid forward?",
-      "pays": "How much of the fee stays with the operator?"
+      "pays": "How much of the fee stays with the operator?",
+      "palette": {
+        "ground": "#EEF0F5",
+        "accent": "#0042CC"
+      },
+      "chromeColors": {
+        "wm": "#001A4D",
+        "brand": "#0042CC",
+        "swipe": "#4A5A78",
+        "wmBg": "#EEF0F5"
+      },
+      "labels": [
+        "Illustrative arithmetic"
+      ]
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-07/build/slide-7.png",
       "frame": 0,
-      "title": "The next milestone is a formal award",
-      "heading": "The next milestone is a formal award",
+      "heading": "A formal award comes next.",
       "copy": [
         "Next disclosure",
-        "The next milestone is a formal award",
+        "A formal award comes next.",
         "An award comes before the build and the start of service.",
         "The bid sets the price. The working grid earns the fee."
       ],
@@ -223,7 +309,7 @@
       "kind": "document",
       "layout": "timeline-rail",
       "motif": "timeline",
-      "medium": "collage",
+      "medium": "photo",
       "look": "Three pictures trace the span from pilot rope through commissioning.",
       "art": "Three pictures trace the span from pilot rope through commissioning.",
       "artFact": "Three pictures trace the span from pilot rope through commissioning.",
@@ -233,7 +319,20 @@
       ],
       "cite": "F5 F7",
       "textOn": "plate",
-      "pays": "Which update would move the bid forward?"
+      "pays": "Which update would move the bid forward?",
+      "palette": {
+        "ground": "#001A4D",
+        "accent": "#FFD15C"
+      },
+      "chromeColors": {
+        "wm": "#F2F4F8",
+        "brand": "#FFD15C",
+        "swipe": "#A8B8D8",
+        "wmBg": "#001A4D"
+      },
+      "labels": [
+        "Next disclosure"
+      ]
     },
     {
       "type": "end",
@@ -251,11 +350,11 @@
       "motif": "lattice",
       "medium": "photo",
       "look": "The completed span resolves the open gap from the cover.",
-      "art": "The completed span resolves the open gap from the cover.",
+      "art": "Close view of attached conductors and insulators on an illustrative completed crossarm.",
       "artFact": "The completed span resolves the open gap from the cover.",
       "source": "Seedream editorial illustration",
       "seedreamAssets": [
-        "studio/carousels/midday-2026-12-07/assets/seedream/slide-8.png"
+        "studio/carousels/midday-2026-12-07/assets/seedream/slide-8-connected.png"
       ],
       "cite": "",
       "textOn": "plate",
@@ -266,6 +365,16 @@
       "clip": {
         "src": "studio/carousels/midday-2026-12-07/build/slide-8.png",
         "frame": 0
+      },
+      "palette": {
+        "ground": "#0042CC",
+        "accent": "#7FD8FF"
+      },
+      "chromeColors": {
+        "wm": "#FFFFFF",
+        "brand": "#7FD8FF",
+        "swipe": "#F2F4F8",
+        "wmBg": "#0042CC"
       }
     }
   ],
@@ -301,5 +410,20 @@
     "why": "Full quote, yearly unit, company and project with conditional context."
   },
   "ctaKind": "follow",
-  "caption": "H.G. Infra Engineering Limited is the lowest bidder for the Kukshi–Alirajpur power link. Its quoted yearly charge depends on a working link. The cover and field scenes are representative editorial illustrations."
+  "caption": "H.G. Infra Engineering Limited is the lowest bidder for the Kukshi–Alirajpur power link. Its quoted yearly charge depends on a working link. The cover and field scenes are representative editorial illustrations.",
+  "artShelf": {
+    "bookmark": "none",
+    "why": "Option C uses newly generated field artwork. The bookmark informed the cobalt and hardware treatment."
+  },
+  "structure": {
+    "hook": 1,
+    "lock-in": 2,
+    "body 1": 3,
+    "rehook 1": 4,
+    "body 2": 5,
+    "rehook 2": 6,
+    "body 3": 7,
+    "closing": 7,
+    "cta": 8
+  }
 }
