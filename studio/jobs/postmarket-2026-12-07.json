@@ -1,94 +1,94 @@
 {
-  "id": "postmarket-2026-12-07",
-  "started": "2026-12-07T10:00:14Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-07T10:00:14Z",
-      "note": "/postmarket 2026-12-07"
-    },
-    {
-      "stage": "research",
-      "at": "2026-12-07T10:00:25Z"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-07T10:11:01Z"
-    },
-    {
-      "stage": "pop-culture",
-      "at": "2026-12-07T10:12:12Z"
-    },
-    {
-      "stage": "freshness-brief",
-      "at": "2026-12-07T10:12:20Z"
-    },
-    {
-      "stage": "spacing-plan",
-      "at": "2026-12-07T10:13:07Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-07T10:13:38Z"
-    },
-    {
-      "stage": "cover-artwork",
-      "at": "2026-12-07T10:18:48Z"
-    },
-    {
-      "stage": "cover-review",
-      "at": "2026-12-07T10:20:44Z"
-    },
-    {
-      "stage": "cover-review",
-      "at": "2026-12-07T10:20:53Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-07T10:21:16Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-07T10:21:16Z",
-      "note": "COVER OPTIONS postmarket-2026-12-07: two covers in RM Inbox"
-    }
+ "id": "postmarket-2026-12-07",
+ "started": "2026-12-07T10:00:14Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T10:00:14Z",
+   "note": "/postmarket 2026-12-07"
+  },
+  {
+   "stage": "research",
+   "at": "2026-12-07T10:00:25Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-07T10:11:01Z"
+  },
+  {
+   "stage": "pop-culture",
+   "at": "2026-12-07T10:12:12Z"
+  },
+  {
+   "stage": "freshness-brief",
+   "at": "2026-12-07T10:12:20Z"
+  },
+  {
+   "stage": "spacing-plan",
+   "at": "2026-12-07T10:13:07Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-07T10:13:38Z"
+  },
+  {
+   "stage": "cover-artwork",
+   "at": "2026-12-07T10:18:48Z"
+  },
+  {
+   "stage": "cover-review",
+   "at": "2026-12-07T10:20:44Z"
+  },
+  {
+   "stage": "cover-review",
+   "at": "2026-12-07T10:20:53Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-07T10:21:16Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T10:21:16Z",
+   "note": "COVER OPTIONS postmarket-2026-12-07: two covers in RM Inbox"
+  }
+ ],
+ "command": "/postmarket 2026-12-07",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "After the cover pick, confirm remaining figures, then render and review slides 2–8",
+ "updated": "2026-12-07T11:23:03Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "2/2",
+ "heartbeat": "2026-12-07T10:16:53Z",
+ "cost": {
+  "session_pct": 10.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/postmarket 2026-12-07",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "After the cover pick, confirm remaining figures, then render and review slides 2–8",
-  "updated": "2026-12-07T10:21:16Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "2/2",
-  "heartbeat": "2026-12-07T10:16:53Z",
-  "blocked": "COVER OPTIONS postmarket-2026-12-07: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 10.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 10.0,
-        "weekly_pct": 1.0,
-        "minutes": 4.8
-      }
-    },
-    "tokens": {
-      "input": 58,
-      "output": 25217,
-      "cache_read": 2510871,
-      "cache_write": 112742,
-      "total": 2648888
-    },
-    "minutes": 4.8,
-    "failovers": 0,
-    "finished": "2026-12-07T10:18:45+00:00",
-    "kind": "postmarket"
-  }
+    "minutes": 4.8
+   }
+  },
+  "tokens": {
+   "input": 58,
+   "output": 25217,
+   "cache_read": 2510871,
+   "cache_write": 112742,
+   "total": 2648888
+  },
+  "minutes": 4.8,
+  "failovers": 0,
+  "finished": "2026-12-07T10:18:45+00:00",
+  "kind": "postmarket"
+ },
+ "_ref": "local"
 }
