@@ -17,13 +17,17 @@
 | Cite | Fact | Primary source | Independent reporting |
 | --- | --- | --- | --- |
 | gdp-growth | Real GDP rose 7.9% year on year in July–September 2026. | [MoSPI via PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758&lang=1&reg=3) | [Mint](https://www.livemint.com/economy/indias-gdp-grows-7-9-in-q2-fy27-manufacturing-and-services-remain-strong-11796036185417.html?openSearch=true) |
-| fixed-investment-growth | Real fixed investment grew 10.4% year on year in July–September 2026. This is spending on durable assets such as buildings and machinery. | [MoSPI via PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758&lang=1&reg=3) | [Mint](https://www.livemint.com/economy/indias-gdp-grows-7-9-in-q2-fy27-manufacturing-and-services-remain-strong-11796036185417.html?openSearch=true) |
-| private-consumption-growth | Real private consumption, our household spending measure, grew 7.1% year on year in the same quarter. | [MoSPI via PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758&lang=1&reg=3) | [Mint](https://www.livemint.com/economy/indias-gdp-grows-7-9-in-q2-fy27-manufacturing-and-services-remain-strong-11796036185417.html?openSearch=true) |
+| F1 | Real fixed investment grew 10.4% year on year in July–September 2026. This is spending on durable assets such as buildings and machinery. | [MoSPI via PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758&lang=1&reg=3) | [Mint](https://www.livemint.com/economy/indias-gdp-grows-7-9-in-q2-fy27-manufacturing-and-services-remain-strong-11796036185417.html?openSearch=true) |
+| F2 | Real private consumption, our household spending measure, grew 7.1% year on year in the same quarter. | [MoSPI via PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758&lang=1&reg=3) | [Mint](https://www.livemint.com/economy/indias-gdp-grows-7-9-in-q2-fy27-manufacturing-and-services-remain-strong-11796036185417.html?openSearch=true) |
 | growth-gap | The two published real growth rates differ by 3.3 percentage points (10.4 minus 7.1). | [MoSPI via PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758&lang=1&reg=3) | [Mint](https://www.livemint.com/economy/indias-gdp-grows-7-9-in-q2-fy27-manufacturing-and-services-remain-strong-11796036185417.html?openSearch=true) |
-| spending-shares | Private consumption accounted for 55.4% and fixed investment 35.8% of GDP at current prices in July–September. That is ₹55.40 and ₹35.80 of each ₹100. | [MoSPI Statement 4](https://mospi.gov.in/uploads/latestreleasesfiles/1796035596614-Press%20Note%20on%20GDP%20Estimates%20for%20Q2%202026-27.pdf#page=12) | [Business Standard](https://www.business-standard.com/economy/news/investment-demand-moderates-in-q2-fy27-consumption-growth-remains-steady-126113001208_1.html) |
-| investment-slowed | Real fixed investment growth eased from 11.9% in April–June 2026 to 10.4% in July–September. Private consumption held at 7.1% in both quarters. All are year-on-year rates. | [MoSPI Statement 2](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10619_20261130_15175301.pdf#page=10) | [Crisil Intelligence](https://intelligence.crisil.com/content/dam/crisil-intelligence/what-we-think/reports/2026/11/momentum-endures.pdf#page=3) |
-| lt-orders | Larsen & Toubro Limited’s September-quarter total new orders rose 28% year on year. International contracts made up 63% of the total. | [Larsen & Toubro Limited Q2 FY27 results presentation](https://investors.larsentoubro.com/upload/AnalystPres/FY2027AnalystPresL%26T%20Q2%20FY27%20Analyst%20Presentation.pdf#page=6) | [Mint](https://www.livemint.com/companies/company-results/lt-q2-quarterly-results-fy27-11793107268468.html), [ET Infra](https://infra.economictimes.indiatimes.com/news/corporate/lt-net-rises-33-in-q2-on-order-inflows/135249659) |
-| hul-volume | Hindustan Unilever Limited’s underlying volume grew 7% on the prior year in the September 2026 quarter. Underlying sales rose 15%. Volume tracks how much product it sold. | [Hindustan Unilever Limited earnings release](https://www.hul.co.in/files/outcome-of-board-meeting-press-release-and-investor-presentation-28102026.pdf#page=3) | [The Economic Times](https://economictimes.indiatimes.com/industry/cons-products/fmcg/hul-sales-rise-15-to-hit-14-quarter-high-but-inflation-clouds-demand-outlook/articleshow/135278464.cms) |
+| F3 | Private consumption accounted for 55.4% and fixed investment 35.8% of GDP at current prices in July–September. That is ₹55.40 and ₹35.80 of each ₹100. | [MoSPI Statement 4](https://mospi.gov.in/uploads/latestreleasesfiles/1796035596614-Press%20Note%20on%20GDP%20Estimates%20for%20Q2%202026-27.pdf#page=12) | [Business Standard](https://www.business-standard.com/economy/news/investment-demand-moderates-in-q2-fy27-consumption-growth-remains-steady-126113001208_1.html) |
+| F6 | Real fixed investment growth eased from 11.9% in April–June 2026 to 10.4% in July–September. Private consumption held at 7.1% in both quarters. All are year-on-year rates. | [MoSPI Statement 2](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10619_20261130_15175301.pdf#page=10) | [Crisil Intelligence](https://intelligence.crisil.com/content/dam/crisil-intelligence/what-we-think/reports/2026/11/momentum-endures.pdf#page=3) |
+| F4 | Larsen & Toubro Limited’s September-quarter total new orders rose 28% year on year. International contracts made up 63% of the total. | [Larsen & Toubro Limited Q2 FY27 results presentation](https://investors.larsentoubro.com/upload/AnalystPres/FY2027AnalystPresL%26T%20Q2%20FY27%20Analyst%20Presentation.pdf#page=6) | [Mint](https://www.livemint.com/companies/company-results/lt-q2-quarterly-results-fy27-11793107268468.html), [ET Infra](https://infra.economictimes.indiatimes.com/news/corporate/lt-net-rises-33-in-q2-on-order-inflows/135249659) |
+| F5 | Hindustan Unilever Limited’s underlying volume grew 7% on the prior year in the September 2026 quarter. Underlying sales rose 15%. Volume tracks how much product it sold. | [Hindustan Unilever Limited earnings release](https://www.hul.co.in/files/outcome-of-board-meeting-press-release-and-investor-presentation-28102026.pdf#page=3) | [The Economic Times](https://economictimes.indiatimes.com/industry/cons-products/fmcg/hul-sales-rise-15-to-hit-14-quarter-high-but-inflation-clouds-demand-outlook/articleshow/135278464.cms) |
+
+| F7 | LT moved from 4110.70 to 4150.00 at the 7 December close. | [NSE Dec 7 market table](https://www.nseindia.in/market-data/live-equity-market?symbol=NIFTY+50) | [Yahoo Finance LT.NS](https://finance.yahoo.com/quote/LT.NS/history/) |
+
+| F8 | HINDUNILVR moved from 2207.00 to 2227.90 at the 7 December close. | [NSE Dec 7 market snapshot](https://www.nseindia.in/?seqId=21750) | [Yahoo Finance HINDUNILVR.NS](https://finance.yahoo.com/quote/HINDUNILVR.NS/history/) |
 
 ## Price checks
 
@@ -38,13 +42,13 @@ Larsen & Toubro Limited rose 0.96% and Hindustan Unilever Limited rose 0.95% on 
 
 ## Structure
 
-HOOK: India’s Investment Outruns Household Spending
+HOOK: India built faster than it shopped
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): India’s fixed investment grew 10.4%. Household spending grew 7.1%. Both rates strip out price changes.
 BODY 1 — insight: Household spending grew more slowly and still made up more of India’s economy.
 REHOOK 1: Where does a new project show up first?
 BODY 2 — insight: A new contract can lead to sales over several quarters. For a household goods maker, volume tells you how much product is selling.
-REHOOK 2: Can shoppers close the gap as investment cools?
+REHOOK 2: Are the spending growth rates getting closer?
 BODY 3 — insight: Real fixed investment growth cooled from 11.9% to 10.4%, while private consumption held at 7.1%.
 CLOSING: The next growth release can tell you if shoppers are gaining on builders.
 CTA: Follow The Rupee Magazine for the next read on what India builds and buys.
@@ -63,3 +67,11 @@ CTA: Follow The Rupee Magazine for the next read on what India builds and buys.
 | 8 | Solo follow | Follow The Rupee Magazine. See what India builds and buys next. | One topic-specific follow ask. |
 
 Keep real growth distinct from current-price GDP shares. Household consumption includes services and purchases outside packaged goods. Fixed investment includes public and private projects. Larsen & Toubro Limited’s worldwide orders illustrate how the channel works and include overseas activity.
+
+## Cover selection and final checks
+
+The revision records option A from the saved cover concepts and uses its engraving direction across all eight slides. The cover keeps both rates and the period so the comparison can be read on its own.
+
+The saved palette passed the colour provenance check. The carousel audit classified the assigned chalk and kraft grounds as earth tones. The role server returned “Sol handles carousel revisions using the saved cover and palette.” The final swipe label measured 2.6:1 against the printed paper and needs 3:1. Both still-review fix rounds were used.
+
+The motion source uses separate builder, crane-jib and shopper layers over a paper plate sampled from the chosen cover. The headline and framing stay fixed. Sampled browser frames returned to the opening image. Encoding the loop remains gated on the still audit.

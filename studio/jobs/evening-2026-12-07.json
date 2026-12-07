@@ -23,19 +23,47 @@
    "stage": "blocked",
    "at": "2026-12-07T14:18:56Z",
    "note": "COVER OPTIONS evening-2026-12-07: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-07T15:33:28Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T15:33:28Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T15:37:30Z"
+  },
+  {
+   "stage": "still-review",
+   "at": "2026-12-07T15:38:16Z"
+  },
+  {
+   "stage": "review-fixes",
+   "at": "2026-12-07T15:40:29Z"
+  },
+  {
+   "stage": "review-fixes",
+   "at": "2026-12-07T15:41:44Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T15:42:47Z",
+   "note": "Both still-review fix rounds used. Desk and freshness PASS. Final audit FAIL: Header contrast (cover swipe 2.6:1), No earth / noir (saved palette), and Cover moves (loop held at still audit)."
   }
  ],
  "command": "/deepdive evening 2026-12-07",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover-options",
- "next": "Review rendered cover options",
- "updated": "2026-12-07T15:22:54Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-07T15:42:47Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "2 cover stills",
- "heartbeat": "2026-12-07T14:14:37Z",
+ "progress": "Round 2/2",
+ "heartbeat": "2026-12-07T15:36:07Z",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,

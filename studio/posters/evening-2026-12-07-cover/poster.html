@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1350px; overflow: hidden; background: #F4ECD6; color: #1F2D21; font-family: Satoshi, Arial, sans-serif; }
+.art { position: absolute; top: 65px; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.top { position: absolute; inset: 0 0 auto; height: 445px; background: linear-gradient(116deg, #E3D4B0 0%, transparent 70%); mask-image: linear-gradient(black 0%, black 52%, transparent 100%); }
+.brand { position: absolute; top: 62px; left: 76px; right: 76px; padding-bottom: 14px; border-bottom: 1px solid rgba(31,45,33,0.18); display: flex; justify-content: space-between; align-items: baseline; font-size: 23px; font-weight: 800; }
+time { font-size: 20px; font-weight: 600; }
+.copy { position: absolute; left: 76px; right: 76px; top: 114px; text-align: left; }
+h1 { font-family: Antonio, Arial, sans-serif; font-size: 124px; font-weight: 700; line-height: .94; }
+.sub { margin-top: 39px; font-size: 28px; font-weight: 700; line-height: 1.15; }
+.period { margin-top: 18px; font-size: 28px; font-weight: 650; }
+.motion-scene { position: absolute; inset: 447px 0 0; overflow: hidden; opacity: 0; pointer-events: none;
+  mask-image: linear-gradient(transparent, black 34px); }
+.footer-paper { position: absolute; inset: auto 0 0; height: 110px; background: linear-gradient(transparent, #F4ECD6 57%); }
+.motion-paper { position: absolute; inset: 0; background: url(assets/motion/paper.webp) center / cover; }
+.motion-stage { position: absolute; left: 0; top: -447px; width: 1080px; height: 1350px; }
+.motion-layer { position: absolute; inset: 0; background-size: 1080px 1350px; }
+.motion-builder { transform-origin: 398px 1245px; }
+.motion-carapace { background-image: url(assets/motion/builder.webp); }
+.motion-jib { background-image: url(assets/motion/jib.webp); transform-origin: 515px 681px; }
+.motion-shopper { background-image: url(assets/motion/shopper.webp); transform-origin: 794px 1234px; }
+</style>
+</head>
+<body>
+<img class="art" src="/studio/posters/evening-2026-12-07-cover/assets/seedream/option-a.png" alt="">
+<div class="motion-scene" aria-hidden="true">
+  <div class="motion-paper"></div>
+  <div class="motion-stage motion-builder">
+    <div class="motion-layer motion-carapace"></div>
+    <div class="motion-layer motion-jib"></div>
+  </div>
+  <div class="motion-stage motion-shopper"></div>
+</div>
+<div class="top"></div>
+<div class="footer-paper"></div>
+<div class="copy">
+<h1 data-t="headline" data-hero>India built faster<br>than it shopped</h1>
+<p class="sub" data-t="subhead" data-cite="fixed-investment-growth private-consumption-growth">Fixed investment 10.4% · Household spending 7.1%</p>
+<p class="period" data-t="period">July–September 2026 · real growth from a year earlier</p>
+</div>
+<script>
+const scene = document.querySelector('.motion-scene');
+const builder = document.querySelector('.motion-builder');
+const shopper = document.querySelector('.motion-shopper');
+const jib = document.querySelector('.motion-jib');
+const pulse = (time, start, end) => {
+  if (time <= start || time >= end) return 0;
+  return Math.sin(Math.PI * (time - start) / (end - start)) ** 2;
+};
+window.coverLoop = t => {
+  const raise = pulse(t, .035, .69);
+  const sweep = pulse(t, .09, .76);
+  const hop = pulse(t, .42, .92);
+  const recoil = pulse(t, .70, .94);
+  scene.style.opacity = Math.min(1, pulse(t, 0, 1) * 24);
+  builder.style.transform = `translate(${56 * raise}px, ${-24 * raise}px) rotate(${5 * raise - 2 * recoil}deg)`;
+  jib.style.transform = `rotate(${-22 * sweep + 3 * recoil}deg)`;
+  shopper.style.transform = `translate(${-55 * hop}px, ${-94 * hop}px) rotate(${-5 * hop + 2 * recoil}deg)`;
+};
+</script>
+</body>
+</html>

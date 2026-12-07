@@ -366,16 +366,51 @@
    "kind": "carousel",
    "title": "India built faster than it shopped",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/evening-2026-12-07-cover/concepts/a.jpg",
-     "full": "studio/posters/evening-2026-12-07-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/evening-2026-12-07/01.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-07/02.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-07/03.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-07/04.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-07/05.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-07/06.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-07/07.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-07/08.jpg",
+     "full": "studio/carousels/evening-2026-12-07/out/08.png"
     }
    ],
    "caption": "India’s investment and household spending grew at different speeds.",
-   "rendered": "2026-12-07T14:18:56Z",
+   "rendered": "2026-12-07T15:42:40Z",
    "created": "2026-12-07",
    "coverOptions": {
     "poster": "evening-2026-12-07-cover",

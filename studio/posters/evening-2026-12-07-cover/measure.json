@@ -1,0 +1,89 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "India built faster than it shopped",
+   "px": 124,
+   "l": 76,
+   "r": 1004,
+   "t": 114,
+   "b": 347.09375,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Antonio"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "subhead",
+   "text": "Fixed investment 10.4% · Household spending 7.1%",
+   "px": 28,
+   "l": 76,
+   "r": 1004,
+   "t": 386.09375,
+   "b": 418.28125,
+   "cite": "fixed-investment-growth private-consumption-growth",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "period",
+   "text": "July–September 2026 · real growth from a year earlier",
+   "px": 28,
+   "l": 76,
+   "r": 1004,
+   "t": 436.28125,
+   "b": 474.28125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 76,
+   "r": 880,
+   "t": 92,
+   "b": 252,
+   "family": "Antonio",
+   "bridge": 4.74
+  },
+  {
+   "l": 76,
+   "r": 824,
+   "t": 208.546875,
+   "b": 368.546875,
+   "family": "Antonio",
+   "bridge": 4.74
+  }
+ ]
+}

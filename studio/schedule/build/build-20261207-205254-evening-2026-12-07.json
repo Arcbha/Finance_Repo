@@ -3,11 +3,14 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-07T20:52:54+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-07T20:52:54+05:30",
   "started": "2026-12-07T20:57:22+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "FAIL — 3 gate(s)",
+  "preview": "studio/carousels/evening-2026-12-07/contact.jpg",
+  "finished": "2026-12-07T21:12:59+05:30"
 }

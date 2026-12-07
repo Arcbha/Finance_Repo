@@ -1,32 +1,33 @@
 {
- "concepts": [
-  {
-   "id": "a",
-   "kind": "same-art",
-   "title": "India built faster than it shopped",
-   "idea": "An engraved tortoise-builder leads a hare-shopper carrying grocery bags.",
-   "beats": "Turns the reference’s trophy winner into a builder and stages a second runner.",
-   "html": "a.html",
-   "seedreamAsset": "studio/posters/evening-2026-12-07-cover/assets/seedream/option-a.png",
-   "route": "reimagine",
-   "referenceImage": "studio/editor-assets/evening-2026-12-07/cover-bm-20261128-191440-shots-30-any-2026-12-07.jpg",
-   "src": "studio/posters/evening-2026-12-07-cover/concepts/a.jpg",
-   "slides_src": []
-  },
-  {
-   "id": "c",
-   "kind": "wild",
-   "title": "India built faster than it shopped",
-   "idea": "A tower crane lifts a grocery trolley above a concrete building site.",
-   "beats": "Makes the contrast tangible by putting the supermarket trolley on the crane hook.",
-   "html": "c.html",
-   "seedreamAsset": "studio/posters/evening-2026-12-07-cover/assets/seedream/option-c-photo.png",
-   "route": "new",
-   "referenceImage": null,
-   "src": "studio/posters/evening-2026-12-07-cover/concepts/c.jpg",
-   "slides_src": []
-  }
- ],
- "chosen": "a",
- "why": "The engraving carries the editor’s reference into a scene about the gap in growth rates."
+  "concepts": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "India built faster than it shopped",
+      "idea": "An engraved tortoise-builder leads a hare-shopper carrying grocery bags.",
+      "beats": "Turns the reference’s trophy winner into a builder and stages a second runner.",
+      "html": "a.html",
+      "seedreamAsset": "studio/posters/evening-2026-12-07-cover/assets/seedream/option-a.png",
+      "route": "reimagine",
+      "referenceImage": "studio/editor-assets/evening-2026-12-07/cover-bm-20261128-191440-shots-30-any-2026-12-07.jpg",
+      "src": "studio/posters/evening-2026-12-07-cover/concepts/a.jpg",
+      "slides_src": [],
+      "artworkReference": "studio/editor-assets/evening-2026-12-07/cover-bm-20261128-191440-shots-30-any-2026-12-07.jpg"
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "India built faster than it shopped",
+      "idea": "A tower crane lifts a grocery trolley above a concrete building site.",
+      "beats": "Makes the contrast tangible by putting the supermarket trolley on the crane hook.",
+      "html": "c.html",
+      "seedreamAsset": "studio/posters/evening-2026-12-07-cover/assets/seedream/option-c-photo.png",
+      "route": "new",
+      "referenceImage": null,
+      "src": "studio/posters/evening-2026-12-07-cover/concepts/c.jpg",
+      "slides_src": []
+    }
+  ],
+  "chosen": "a",
+  "why": "The engraving carries the editor’s reference into a scene about the gap in growth rates."
 }

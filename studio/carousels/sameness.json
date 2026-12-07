@@ -50,7 +50,8 @@
     "painted paint-stroke collage band along the foot",
     "five narrow documentary photo strips in a single horizontal band",
     "distant walking silhouette with striped floor trails and lifting objects",
-    "silhouette of a man with a laptop cut out and faded into vertical streak lines"
+    "silhouette of a man with a laptop cut out and faded into vertical streak lines",
+    "rectangular medal plaque hanging below a folded ribbon"
    ],
    "concepts": [
     "frame",
@@ -3826,6 +3827,219 @@
     "numeral",
     "stack"
    ]
+  },
+  "E327": {
+   "name": "tortoise holding a trophy with concrete floors stacked into its shell",
+   "aliases": [],
+   "concepts": [
+    "concrete",
+    "foot",
+    "hold",
+    "shell",
+    "stack",
+    "tortoise",
+    "trophy"
+   ]
+  },
+  "E328": {
+   "name": "lattice crane with a suspended girder on the tortoise shell",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "girder",
+    "grid",
+    "shell",
+    "suspend",
+    "tortoise"
+   ]
+  },
+  "E329": {
+   "name": "hare carrying two paper grocery bags beside the builder",
+   "aliases": [],
+   "concepts": [
+    "bags",
+    "builder",
+    "carry",
+    "document",
+    "grocery",
+    "hare"
+   ]
+  },
+  "E330": {
+   "name": "parallel crosshatching on paper across engraved scenes",
+   "aliases": [],
+   "concepts": [
+    "crosshatch",
+    "document",
+    "engrav",
+    "parallel",
+    "scen"
+   ]
+  },
+  "E331": {
+   "name": "racetrack lanes stacked vertically with the two animal racers",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "lan",
+    "racer",
+    "racetrack",
+    "stack",
+    "vertically"
+   ]
+  },
+  "E332": {
+   "name": "two thin comparison bars as lane lengths on the racetrack",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "comparison",
+    "lane",
+    "length",
+    "racetrack"
+   ]
+  },
+  "E333": {
+   "name": "paired small figures printed beside their values in two columns",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "figure",
+    "pair",
+    "print",
+    "valu"
+   ]
+  },
+  "E334": {
+   "name": "crane and girder shown at the edge of a partly built concrete floor",
+   "aliases": [],
+   "concepts": [
+    "built",
+    "concrete",
+    "crane",
+    "edge",
+    "foot",
+    "girder",
+    "partly",
+    "shown"
+   ]
+  },
+  "E335": {
+   "name": "landscape of repeating concrete floor bays and rebar",
+   "aliases": [],
+   "concepts": [
+    "bays",
+    "concrete",
+    "foot",
+    "landscape",
+    "rebar",
+    "repeat"
+   ]
+  },
+  "E336": {
+   "name": "dark reverse engraving of packets and soap boxes on a diagonal shop shelf",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "dark",
+    "diagonal",
+    "engrav",
+    "packet",
+    "reverse",
+    "shelf",
+    "shop",
+    "soap"
+   ]
+  },
+  "E337": {
+   "name": "toothed boring machine cutter head in a framed drawing",
+   "aliases": [],
+   "concepts": [
+    "bor",
+    "cutter",
+    "draw",
+    "frame",
+    "head",
+    "machine",
+    "tooth"
+   ]
+  },
+  "E338": {
+   "name": "stacked paper grocery bags and packages in a framed store shelf",
+   "aliases": [],
+   "concepts": [
+    "bags",
+    "document",
+    "frame",
+    "grocery",
+    "packag",
+    "shelf",
+    "stack",
+    "store"
+   ]
+  },
+  "E339": {
+   "name": "paired adjoining engraving frames with captions and returns below",
+   "aliases": [],
+   "concepts": [
+    "adjoin",
+    "below",
+    "caption",
+    "engrav",
+    "fram",
+    "pair",
+    "return"
+   ]
+  },
+  "E340": {
+   "name": "road with furrows converging behind two walking animal figures",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "converg",
+    "figure",
+    "furrow",
+    "road",
+    "walk"
+   ]
+  },
+  "E341": {
+   "name": "pale paper strips over an illustrated spending comparison",
+   "aliases": [],
+   "concepts": [
+    "comparison",
+    "document",
+    "illustrat",
+    "pale",
+    "spend",
+    "strip"
+   ]
+  },
+  "E342": {
+   "name": "inset border embossed around an oversized paper tag",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "document",
+    "emboss",
+    "frame",
+    "inset",
+    "oversiz",
+    "tag"
+   ]
+  },
+  "E343": {
+   "name": "rectangular medal plaque hanging below a folded ribbon",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "fold",
+    "hang",
+    "medal",
+    "plaque",
+    "rectangular",
+    "streak"
+   ]
   }
  },
  "posts": {
@@ -4430,6 +4644,46 @@
     "lone figure walking toward a horizon on a pier",
     "dark follow box over body text",
     "dark and light alternating slides before a solid green follow card"
+   ]
+  },
+  "evening-2026-12-07": {
+   "elements": [
+    "E327",
+    "E328",
+    "E329",
+    "E330",
+    "E331",
+    "E332",
+    "E333",
+    "E334",
+    "E335",
+    "E336",
+    "E337",
+    "E338",
+    "E339",
+    "E340",
+    "E341",
+    "E343",
+    "E342"
+   ],
+   "phrases": [
+    "tortoise holding a trophy with concrete floors stacked into its shell",
+    "lattice crane with a suspended girder on the tortoise shell",
+    "hare carrying two paper grocery bags beside the builder",
+    "parallel crosshatching on paper across engraved scenes",
+    "racetrack lanes stacked vertically with the two animal racers",
+    "two thin comparison bars as lane lengths on the racetrack",
+    "paired small figures printed beside their values in two columns",
+    "crane and girder shown at the edge of a partly built concrete floor",
+    "landscape of repeating concrete floor bays and rebar",
+    "dark reverse engraving of packets and soap boxes on a diagonal shop shelf",
+    "toothed boring machine cutter head in a framed drawing",
+    "stacked paper grocery bags and packages in a framed store shelf",
+    "paired adjoining engraving frames with captions and returns below",
+    "road with furrows converging behind two walking animal figures",
+    "pale paper strips over an illustrated spending comparison",
+    "rectangular medal plaque hanging below a folded ribbon",
+    "inset border embossed around an oversized paper tag"
    ]
   }
  }
