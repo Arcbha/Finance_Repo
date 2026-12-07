@@ -1,5 +1,6 @@
 {
   "coordinator": "gpt-6.2-sol",
+  "coordinator_fallback": {"provider": "claude", "model": "sonnet", "account_policy": "weekly-left"},
   "roles": {
     "sonnet": {"provider": "codex", "model": "gpt-6.2-sol", "effort": "medium"},
     "opus": {"provider": "claude", "model": "opus", "rate_limit_fallback": "gpt-6.2-astra"},

@@ -3,7 +3,7 @@
 # (editor 2026-11-26). Tries each account engine/accounts.py orders (secrets CLAUDE_TOKEN_A, CLAUDE_TOKEN_B, then the
 # original CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY as "main"); on a usage-limit notice it records the limit and runs the
 # same task again on the next account with a "continue from the files on disk" note. Writes the account in use to
-# /tmp/claude_account and the outcome to /tmp/claude_status: ok | failed | limited (every account at its limit).
+# $RT/claude_account and the outcome to $RT/claude_status: ok | failed | limited (every account at its limit).
 # Exit 0 ok · 1 failed · 75 limited.
 #
 # Failed runs fail over too (editor 2026-11-30: "If a post creation gets failed, it should trigger other account to start"):
@@ -13,13 +13,14 @@
 # retry per run. Paid steps are never redone: the note tells the retry to `jobs.py block` instead.
 #
 # Session cost (editor 2026-11-30): before and after every attempt the account's 5-hour % used is read (claude_cost.py snap,
-# the free usage endpoint) → /tmp/claude_cost.json {session_pct, weekly_pct, tokens, minutes, by_account, attempts}.
+# the free usage endpoint) → $RT/claude_cost.json {session_pct, weekly_pct, tokens, minutes, by_account, attempts}.
 # Claude runs with --output-format json (token totals); the log still gets the plain reply text (CLAUDE_RUN_TEXT=1 → old mode).
 #
 # Model + interactive mode (editor 2026-12-01, RM Inbox chat): CLAUDE_MODEL=<alias or id> runs every attempt with `--model`
 # (unset = the CLI's default); CLAUDE_RUN_NOWAIT=1 never sleeps for a limited account (a chat reply is not worth a 40-min wait:
 # it returns 75 at once). The reason each account was chosen is printed (accounts.py explain).
 set -u
+RT="${CLAUDE_RUN_TMP:-/tmp}"     # scratch files; the Sol fallback sets its own so the role server's Opus runs (default /tmp) never overwrite them
 PROMPT="$1"; LOG="$2"; shift 2
 MODEL_ARGS=(); [ -n "${CLAUDE_MODEL:-}" ] && MODEL_ARGS=(--model "$CLAUDE_MODEL")
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
@@ -27,55 +28,55 @@ have=(); for l in main B A; do   # tie order only — accounts.py order puts the
   t="$(printf '%s' "${TOK[$l]}" | tr -d '[:space:]')"; [ -n "$t" ] && TOK[$l]="$t" && have+=("$l"); done
 python3 engine/claude_usage.py >/dev/null 2>&1 || true     # fresh usage left → accounts.py order: most WEEKLY usage left first (editor 2026-11-29)
 unset CLAUDE_TOKEN_A CLAUDE_TOKEN_B OAUTH_SECRET KEY_SECRET
-COST="${CLAUDE_COST:-/tmp/claude_cost.json}"; export CLAUDE_COST="$COST"
+COST="${CLAUDE_COST:-$RT/claude_cost.json}"; export CLAUDE_COST="$COST"
 python3 engine/claude_cost.py init
-if [ ${#have[@]} -eq 0 ]; then echo "::error::no Claude token secret (CLAUDE_TOKEN_A / CLAUDE_TOKEN_B / CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY)"; echo failed > /tmp/claude_status; exit 1; fi
-: > "$LOG"; cp "$PROMPT" /tmp/claude_prompt.md
+if [ ${#have[@]} -eq 0 ]; then echo "::error::no Claude token secret (CLAUDE_TOKEN_A / CLAUDE_TOKEN_B / CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY)"; echo failed > $RT/claude_status; exit 1; fi
+: > "$LOG"; cp "$PROMPT" $RT/claude_prompt.md
 limited=""; badtok=""; fail_retries=0
 BUDGET="${CLAUDE_RUN_BUDGET_S:-0}"            # whole-run seconds (0 = no per-attempt timeout)
 MIN_RETRY="${CLAUDE_RUN_MIN_RETRY_S:-900}"    # a failure retry needs at least this much budget left
 continue_note() {   # $1 = why the earlier attempt stopped
-  { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped (%s) on another Claude account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages. Never start or repeat a paid step (ElevenLabs voice/SFX, OpenRouter) on this retry (Seedream images via engine/seedream.py stay allowed; a finished Seedream asset is reused, never regenerated): if one is still needed, `python3 engine/jobs.py block <slug> "<what>"` and stop.\n' "$1"; } > /tmp/claude_prompt.md
+  { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped (%s) on another Claude account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages. Never start or repeat a paid step (ElevenLabs voice/SFX, OpenRouter) on this retry (Seedream images via engine/seedream.py stay allowed; a finished Seedream asset is reused, never regenerated): if one is still needed, `python3 engine/jobs.py block <slug> "<what>"` and stop.\n' "$1"; } > $RT/claude_prompt.md
 }
 try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none could run (limits / bad tokens)
   local tried=" "
   echo "── account order: $(python3 engine/accounts.py explain "${have[@]}" 2>/dev/null)"
   for L in $(python3 engine/accounts.py order "${have[@]}"); do
     case "$tried" in *" $L "*) continue;; esac; tried="$tried$L "          # each account at most once per pass
-    echo "$L" > /tmp/claude_account; echo "── account $L"
+    echo "$L" > $RT/claude_account; echo "── account $L"
     T="${TOK[$L]}"
     if [[ "$T" == sk-ant-oat* ]]; then export CLAUDE_CODE_OAUTH_TOKEN="$T"; unset ANTHROPIC_API_KEY; else export ANTHROPIC_API_KEY="$T"; unset CLAUDE_CODE_OAUTH_TOKEN; fi
-    RM_USAGE_TOKEN="$T" python3 engine/claude_cost.py snap "$L" > /tmp/claude_usage_before.json 2>/dev/null || echo '{}' > /tmp/claude_usage_before.json
+    RM_USAGE_TOKEN="$T" python3 engine/claude_cost.py snap "$L" > $RT/claude_usage_before.json 2>/dev/null || echo '{}' > $RT/claude_usage_before.json
     tmo=(); if [ "$BUDGET" -gt 0 ]; then left=$((BUDGET - SECONDS)); [ "$left" -lt 60 ] && left=60; tmo=(timeout --kill-after=30 "$left"); fi
     t0=$SECONDS
     if [ -n "${CLAUDE_RUN_TEXT:-}" ]; then
-      "${tmo[@]}" claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format text --allowedTools "$@" > /tmp/claude_out.json 2> /tmp/claude_err.txt
-      rc=$?; cat /tmp/claude_out.json /tmp/claude_err.txt > /tmp/claude_attempt.txt
+      "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format text --allowedTools "$@" > $RT/claude_out.json 2> $RT/claude_err.txt
+      rc=$?; cat $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt
     else
-      "${tmo[@]}" claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format json --allowedTools "$@" > /tmp/claude_out.json 2> /tmp/claude_err.txt
-      rc=$?; python3 engine/claude_cost.py text /tmp/claude_out.json /tmp/claude_err.txt > /tmp/claude_attempt.txt
+      "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format json --allowedTools "$@" > $RT/claude_out.json 2> $RT/claude_err.txt
+      rc=$?; python3 engine/claude_cost.py text $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt
     fi
     secs=$((SECONDS - t0))
-    cat /tmp/claude_attempt.txt; cat /tmp/claude_attempt.txt >> "$LOG"
-    RM_USAGE_TOKEN="$T" python3 engine/claude_cost.py snap "$L" > /tmp/claude_usage_after.json 2>/dev/null || echo '{}' > /tmp/claude_usage_after.json
-    cost() { python3 engine/claude_cost.py attempt "$L" /tmp/claude_usage_before.json /tmp/claude_usage_after.json "$rc" "$1" "$secs" /tmp/claude_out.json || true; }
-    if python3 engine/accounts.py is_limit /tmp/claude_attempt.txt "$rc"; then
+    cat $RT/claude_attempt.txt; cat $RT/claude_attempt.txt >> "$LOG"
+    RM_USAGE_TOKEN="$T" python3 engine/claude_cost.py snap "$L" > $RT/claude_usage_after.json 2>/dev/null || echo '{}' > $RT/claude_usage_after.json
+    cost() { python3 engine/claude_cost.py attempt "$L" $RT/claude_usage_before.json $RT/claude_usage_after.json "$rc" "$1" "$secs" $RT/claude_out.json || true; }
+    if python3 engine/accounts.py is_limit $RT/claude_attempt.txt "$rc"; then
       limited=1; cost limited
-      echo "── account $L hit its usage limit; retry after $(python3 engine/accounts.py limited "$L" /tmp/claude_attempt.txt)"
+      echo "── account $L hit its usage limit; retry after $(python3 engine/accounts.py limited "$L" $RT/claude_attempt.txt)"
       continue_note "a usage limit"
       continue
     fi
-    if [ "$rc" -ne 0 ] && python3 engine/accounts.py is_auth /tmp/claude_attempt.txt; then
+    if [ "$rc" -ne 0 ] && python3 engine/accounts.py is_auth $RT/claude_attempt.txt; then
       cost bad_token
       echo "::warning::Claude account $L: token expired or revoked — trying the next account (run claude setup-token on it and update its secret)"
       python3 engine/accounts.py bad "$L"; badtok=1; continue
     fi
     why=""
     if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then why="timed out after $((secs/60)) min"
-    elif [ "$rc" -ne 0 ]; then why="exit $rc: $(tail -c 160 /tmp/claude_attempt.txt | tr '\n' ' ')"
-    elif python3 engine/claude_cost.py is_error /tmp/claude_out.json; then why="error reply: $(tail -c 160 /tmp/claude_attempt.txt | tr '\n' ' ')"
-    elif [ -n "${CLAUDE_RUN_CHECK:-}" ] && ! bash -c "$CLAUDE_RUN_CHECK" >/tmp/claude_check.txt 2>&1; then
-      why="finished without the post: $(tail -c 160 /tmp/claude_check.txt | tr '\n' ' ')"
+    elif [ "$rc" -ne 0 ]; then why="exit $rc: $(tail -c 160 $RT/claude_attempt.txt | tr '\n' ' ')"
+    elif python3 engine/claude_cost.py is_error $RT/claude_out.json; then why="error reply: $(tail -c 160 $RT/claude_attempt.txt | tr '\n' ' ')"
+    elif [ -n "${CLAUDE_RUN_CHECK:-}" ] && ! bash -c "$CLAUDE_RUN_CHECK" >$RT/claude_check.txt 2>&1; then
+      why="finished without the post: $(tail -c 160 $RT/claude_check.txt | tr '\n' ' ')"
     fi
     if [ -z "$why" ]; then cost ok; python3 engine/accounts.py ok "$L"; return 0; fi
     cost "failed"
@@ -102,7 +103,7 @@ if [ $rc -eq 75 ] && [ -n "${limited:-}" ] && [ -z "${CLAUDE_RUN_NOWAIT:-}" ]; t
   fi
 fi
 finish
-if [ $rc -eq 0 ]; then echo ok > /tmp/claude_status; exit 0; fi
-if [ $rc -eq 1 ]; then echo failed > /tmp/claude_status; exit 1; fi
-if [ -z "${limited:-}" ] && [ -n "${badtok:-}" ]; then echo "::error::every Claude token is expired or revoked"; echo failed > /tmp/claude_status; exit 1; fi
-echo limited > /tmp/claude_status; exit 75
+if [ $rc -eq 0 ]; then echo ok > $RT/claude_status; exit 0; fi
+if [ $rc -eq 1 ]; then echo failed > $RT/claude_status; exit 1; fi
+if [ -z "${limited:-}" ] && [ -n "${badtok:-}" ]; then echo "::error::every Claude token is expired or revoked"; echo failed > $RT/claude_status; exit 1; fi
+echo limited > $RT/claude_status; exit 75

@@ -218,6 +218,26 @@ Claude limit is spent only where Opus is needed. The roles come from each agent'
 (`opus` → Opus route, `sonnet` → Sol, `haiku` → DeepSeek). A fresh request tries Opus again; if neither Opus nor Astra can
 finish, the queue saves the work and retries after a provider resets. Secrets: the Claude tokens, `CODEX_AUTH_JSON`, `DEEPSEEK_API_KEY`.
 
+### When Sol is rate-limited — the Claude Sonnet fallback (editor 2026-12-07)
+
+If Codex Sol hits its usage limit (mid-run, or its quota is already spent when the run starts), the same request does not park
+until Sol resets: the workflow's **Fallback — Claude Sonnet** step (`engine/claude_studio_run.sh`) takes it over at once.
+
+1. **Who does Sol's work:** a Claude Sonnet coordinator runs the same prompt (`engine/studio_prompt.py … claude`). Every role Sol
+   had (`model: sonnet` in `.claude/agents/`) is a native Claude subagent on Sonnet. Opus roles (poster-artist, colorist), DeepSeek
+   and Seedream still go through the role server, unchanged. It continues from the job ledger and never redoes a finished stage
+   or a finished Seedream asset; the Seedream provenance check still applies.
+2. **Which Claude account:** `ACCOUNT_POLICY=weekly-left` — the account with the **most weekly usage left first** (a spent 5-hour
+   window goes after the ones that can start), then, if it hits its limit, the next most, and the one with the **least weekly
+   usage left last**. This policy is for the fallback only; other Claude runs keep the deadline/balance ranking.
+3. **Everything limited:** Sol and every Claude account at their limits → the request is `limited` with `retry_at` = the earliest
+   moment Sol *or* any Claude account is free; the queue's `:00/:11/:41` cron and every RM kick pick it up then.
+4. **Late handover:** with under ~20 min left of the 150-min job the request is parked for 15 min instead; the next run continues
+   on Claude Sonnet. A failure of the fallback that is not a limit is recorded as `failed` with its reason.
+5. **Record:** the request gets `coordinator_used: claude-sonnet`; `studio/model-routing.json` → `coordinator_fallback` names the model.
+6. **Skip a spent Sol:** `codex_studio_run.sh` checks Sol's quota snapshot first; at 0 % left it exits at once so the fallback starts
+   without a doomed Sol turn.
+
 ## Post usage analytics
 
 At 02:00 IST the usage workflow refreshes the provider readings it can access, and Build now
