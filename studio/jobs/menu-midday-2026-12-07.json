@@ -1,0 +1,41 @@
+{
+ "id": "menu-midday-2026-12-07",
+ "started": "2026-12-07T06:15:14Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T06:15:14Z",
+   "note": "/deepdive-menu midday 2026-12-07"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-07T06:15:14Z"
+  },
+  {
+   "stage": "candidates",
+   "at": "2026-12-07T06:15:18Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T06:18:00Z"
+  },
+  {
+   "stage": "menu",
+   "at": "2026-12-07T06:19:12Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T06:19:12Z",
+   "note": "Menu schema and desk picks PASS; five candidates; both desk wording edits applied."
+  }
+ ],
+ "command": "/deepdive-menu midday 2026-12-07",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-07T06:19:12Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": ""
+}

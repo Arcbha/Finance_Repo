@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-07",
+  "edition": "midday",
+  "status": "menu",
+  "made": "2026-12-07T11:49:12+05:30",
+  "decide_by": "2026-12-07T12:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "India’s closing auction and derivatives trading hours",
+      "why": "Pre-market cover and closing-auction explainer."
+    },
+    {
+      "subject": "Encube Ethicals’ public offer",
+      "why": "Pre-market flagged its closing day and payment cutoff."
+    },
+    {
+      "subject": "GIFT Nifty and the Indian market open",
+      "why": "Pre-market market setup and data slide."
+    },
+    {
+      "subject": "Wall Street technology sell-off",
+      "why": "Pre-market global market snapshot and Infosys and Tata Consultancy Services read-through."
+    },
+    {
+      "subject": "Brent, the rupee and institutional cash flows",
+      "why": "Pre-market data slide covered oil, the currency and foreign and domestic cash flows."
+    },
+    {
+      "subject": "US household inflation expectations, consumer credit and Federal Reserve decision",
+      "why": "Pre-market global diary."
+    },
+    {
+      "subject": "India–US trade talks",
+      "why": "Pre-market geopolitics slide and 30 November midday deep dive."
+    },
+    {
+      "subject": "Adani Ports and Special Economic Zone’s Karanja Terminal bid",
+      "why": "Pre-market company announcements."
+    },
+    {
+      "subject": "Indian Oil Corporation’s refinery and green ammonia projects",
+      "why": "Pre-market company announcements."
+    },
+    {
+      "subject": "Aether Industries and BASF’s plastics additives agreement",
+      "why": "Pre-market company announcements."
+    },
+    {
+      "subject": "Oswal Pumps’ Maharashtra solar farm-pump empanelment",
+      "why": "Pre-market company announcements."
+    },
+    {
+      "subject": "November GST collections",
+      "why": "1 December midday deep dive subject."
+    },
+    {
+      "subject": "Reserve Bank of India’s December rate decision",
+      "why": "2 December midday auto-pick and 3 December midday top subject. The policy hike also appeared in the morning market background."
+    },
+    {
+      "subject": "KSH International",
+      "why": "4 December midday deep dive subject."
+    },
+    {
+      "subject": "Mahavitaran",
+      "why": "4 December evening deep dive subject."
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "H.G. Infra Engineering",
+      "title": "H.G. Infra Engineering’s Grid Bid Clears First Hurdle",
+      "why_today": "The company’s lowest-bidder disclosure for a Madhya Pradesh transmission project is drawing attention in Monday’s session.",
+      "angle": "Explain what still has to happen after the lowest bid, then trace how construction funding turns into an operating business that earns annual transmission charges.",
+      "not_a_repeat": "The morning company slide covered four other corporate updates, and the recent power stories focused on utilities and exchanges.",
+      "figures": [
+        "₹154.69 crore in quoted annual transmission charges",
+        "24-month scheduled execution period"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/hg-infra-shares-jump-12-after-emerging-as-l-1-bidder-for-m-p-project-stock-up-9-in-one-week-what-lies-ahead-11796616972117.html"
+        },
+        {
+          "outlet": "H.G. Infra Engineering exchange filing (BSE), Annexure A",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a574199c-c5e0-4c27-9fdf-caa07e7c5379.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "sector",
+      "subject": "Indian finished steel",
+      "title": "Steel Demand Rose. Imports Rose Faster.",
+      "why_today": "Monday is the first trading session after the Steel Ministry published provisional figures for April–November.",
+      "angle": "Show how rising demand can lift shipments while faster import growth limits what domestic mills can charge, using Tata Steel and JSW Steel as the read-through.",
+      "not_a_repeat": "The morning roundup and recent deep dives did not cover steel import competition.",
+      "figures": [
+        "Finished-steel consumption up 7.6% year on year",
+        "Finished-steel production up 4.1% year on year",
+        "Finished-steel import volume up 33.3% year on year"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/indias-steel-consumption-rises-7-6-in-apr-nov-imports-jump-33-3-as-production-grows-steel-ministry/articleshow/136483484.cms"
+        },
+        {
+          "outlet": "Ministry of Steel (Press Information Bureau)",
+          "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2346003&lang=2&reg=48"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "India–Mercosur trade negotiations",
+      "title": "India’s South American Trade Pact Has Narrow Reach",
+      "why_today": "Brazil’s ambassador said today that negotiators are finishing the scope of an expanded trade pact before exchanging offers.",
+      "angle": "Explain why the list of products eligible for lower duties matters for exporters and why faster local regulatory approvals are a separate lever for Indian drugmakers.",
+      "not_a_repeat": "The morning roundup covered India’s talks with Washington. This would examine access to South American markets under a separate agreement.",
+      "figures": [
+        "India offers preferences on 450 tariff lines",
+        "Mercosur offers preferences on 452 tariff lines",
+        "India–Mercosur trade reached $20.84 billion in 2025"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint, 7 December envoy interview",
+          "url": "https://www.livemint.com/news/india-brazil-trade-deal-mercosur-expansion-defence-cooperation-11796612977308.html"
+        },
+        {
+          "outlet": "The Economic Times, 2025 trade and Indian tariff schedule",
+          "url": "https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/india-seeks-easier-pharma-access-in-brazil-pushes-to-expand-mercosur-trade-pact/articleshow/133643451.cms"
+        },
+        {
+          "outlet": "The Economic Times, both tariff schedules",
+          "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-to-kick-off-trade-talks-with-mercosur-bloc/articleshow/53661486.cms"
+        },
+        {
+          "outlet": "Ministry of Commerce and Industry, both tariff schedules",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2310083&lang=2&reg=48"
+        },
+        {
+          "outlet": "Ministry of Commerce and Industry, 2025 trade",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2304804&lang=1&reg=3"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "Lalbaba Engineering",
+      "title": "Where Lalbaba Engineering’s Offer Money Goes",
+      "why_today": "Lalbaba Engineering announced its initial public offering price band this morning.",
+      "angle": "Follow the money from the share application into two buckets, with newly issued shares financing the company and the sale of existing shares paying selling shareholders.",
+      "not_a_repeat": "The morning IPO mention was Encube Ethicals. Recent deep dives covered different issuers.",
+      "figures": [
+        "Up to ₹967 crore in the total offer",
+        "Up to ₹680 crore in new shares",
+        "Up to ₹287 crore in shares sold by existing holders"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/lalbaba-engineerings-rs-967-crore-ipo-price-band-announced-know-dates-other-important-details/articleshow/136514028.cms"
+        },
+        {
+          "outlet": "Lalbaba Engineering board resolution approving the prospectus",
+          "url": "https://lalbabagroup.com/md/BR-Approval-of-RHP-%26-Abridged-Prospectus.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "lens": "macro",
+      "subject": "Sovereign Gold Bond early redemption",
+      "title": "The Gold Bond Exit Uses Three Prices",
+      "why_today": "Eligible holders of this Sovereign Gold Bond series reach their early redemption date today.",
+      "angle": "Trace how the government’s gold-linked debt uses an average market price to settle in rupees, and show why late buyers start with a different cost from original online subscribers.",
+      "not_a_repeat": "The 4 December evening menu’s alternate option examined US hiring and Indian gold prices. This story explains an actual Indian government debt payout and its pricing rule.",
+      "figures": [
+        "₹12,613 per unit for early redemption on 7 December",
+        "₹4,741 per unit paid by original online subscribers who used digital payment",
+        "Three business days of benchmark gold prices used for redemption"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/wealth/invest/166-return-on-sgb-premature-redemption-date-gold-bond-turns-rs-1-lakh-investment-into-rs-2-66-lakh/articleshow/136469624.cms"
+        },
+        {
+          "outlet": "Reserve Bank of India, 2026 redemption price",
+          "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64127"
+        },
+        {
+          "outlet": "Reserve Bank of India, 2021 issue price",
+          "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52628"
+        }
+      ]
+    }
+  ]
+}
