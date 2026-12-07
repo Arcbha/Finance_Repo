@@ -5,10 +5,42 @@
   "item": "2026-12-07-evening",
   "prefer": "B",
   "added": "2026-12-07T19:33:38+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-07T19:33:44+05:30",
   "started": "2026-12-07T19:38:37+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "finished": "2026-12-07T19:49:08+05:30",
+  "cost": {
+    "session_pct": 14.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 14.0,
+        "weekly_pct": 1.0,
+        "minutes": 5.0
+      }
+    },
+    "tokens": {
+      "input": 60,
+      "output": 26700,
+      "cache_read": 2480151,
+      "cache_write": 99098,
+      "total": 2606009
+    },
+    "minutes": 5.0,
+    "failovers": 0,
+    "finished": "2026-12-07T14:16:12+00:00",
+    "kind": "evening"
+  }
 }

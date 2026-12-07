@@ -1,0 +1,121 @@
+{
+ "slug": "carousel:evening-2026-12-07",
+ "date": "2026-12-07",
+ "story": [
+  "results",
+  "macro",
+  "how-it-works"
+ ],
+ "sector": [],
+ "section": null,
+ "top": [
+  {
+   "style": "dataviz",
+   "score": 11.25,
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro/results"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "news-package",
+   "score": 11.25,
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro/results"
+   ],
+   "idea": "full on-air package: rundown, strap, price board — results day, budget, RBI",
+   "needs": [
+    "generated images",
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "whiteboard",
+   "score": 11.25,
+   "name": "Whiteboard Explainer",
+   "category": "Sketch & Board",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story how-it-works/macro"
+   ],
+   "idea": "marker draws the mechanism while the voice explains — repo rate, NIM, why a stock moved",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "sketchnote",
+   "score": 9.75,
+   "name": "Sketchnote",
+   "category": "Sketch & Board",
+   "sections": [
+    "S2"
+   ],
+   "prior": 2,
+   "why": [
+    "story how-it-works/results"
+   ],
+   "idea": "one-page visual note of a result or a mechanism",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "assembly-line-diagram",
+   "score": 8.25,
+   "name": "Assembly-Line Diagram",
+   "category": "Line Diagrams",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story how-it-works"
+   ],
+   "idea": "a process as a factory line, station by station — value chain, how a loan or fund works",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  }
+ ],
+ "wildcard": {
+  "style": "bauhaus-shapes",
+  "score": 8.25,
+  "name": "Bauhaus Shapes",
+  "category": "Graphic & Type",
+  "sections": [
+   "S2",
+   "S3"
+  ],
+  "prior": 3,
+  "why": [
+   "story macro"
+  ],
+  "idea": "shapes do the maths — compounding, doubling, inflation eating returns",
+  "needs": [],
+  "tone": "light",
+  "story_hits": 1
+ },
+ "resting": {}
+}
