@@ -1,0 +1,82 @@
+{
+  "title": "The closing bell splits.",
+  "story": "premarket-2026-12-07",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-07",
+  "size": [
+    1080,
+    1350
+  ],
+  "scale": 2,
+  "references": [
+    "studio/editor-assets/premarket-2026-12-07/cover-bm-20261128-191440-shots-01-premarket-2026-12-07.jpg"
+  ],
+  "concepts": [
+    {
+      "id": "a",
+      "from": "editor art"
+    },
+    {
+      "id": "c",
+      "from": "story"
+    }
+  ],
+  "moves": [],
+  "newMove": "",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Satoshi"
+  },
+  "layers": [],
+  "html": "concepts/a.html",
+  "facts": [],
+  "credits": [],
+  "caption": "",
+  "coverTest": {
+    "claim": "The closing bell splits.",
+    "tension": "splits",
+    "focal": "One bell divided by the shared frame post",
+    "oneThing": "The same market now closes at different times for different holdings",
+    "gap": "Which contracts get the extra minutes?",
+    "typePx": 124,
+    "contrast": 7.98,
+    "score": 5,
+    "style": "Paired editorial prints in a photographed setting",
+    "artwork": {
+      "offered": 80,
+      "looked": [
+        "20261128-191440-shots-01",
+        "20261130-173110-shots-14",
+        "20261126-173349-shots"
+      ],
+      "chose": "bm-20261128-191440-shots-01-premarket-2026-12-07",
+      "why": "The two frames make the different closing times visible.",
+      "taste": {
+        "from": [
+          "20261128-191440-shots-01"
+        ],
+        "took": "Paired steel frames, thick-outline print, flat grounds and garden daylight."
+      }
+    },
+    "story": {
+      "news": "India changes its closing rules for stocks and derivatives",
+      "shows": "One bell across two exchange timings",
+      "mode": "mix",
+      "why": "The split across both printed panels gives the changed closing times a physical form."
+    },
+    "inspiration": [
+      "studio/editor-assets/premarket-2026-12-07/cover-bm-20261128-191440-shots-01-premarket-2026-12-07.jpg"
+    ],
+    "lineage": "The frontal garden framing and joined steel stands carry over. A split closing bell replaces both illustrated mascots.",
+    "world": {
+      "place": "A two-panel exchange display",
+      "number": "15 minutes between the two derivatives cutoffs",
+      "props": "One split closing bell; two printed contract labels",
+      "headline": "The closing bell splits."
+    },
+    "route": "heavy copy, customised"
+  },
+  "created": "2026-12-07"
+}

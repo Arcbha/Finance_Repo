@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-07",
+   "kind": "carousel",
+   "title": "The closing bell splits.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-07-cover/concepts/a.jpg",
+     "full": "studio/posters/premarket-2026-12-07-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "India’s closing rules change on 7 December. Eligible stocks enter a closing auction, while most equity derivatives trade beyond the old closing bell.",
+   "rendered": "2026-12-07T02:49:21Z",
+   "created": "2026-12-07",
+   "coverOptions": {
+    "poster": "premarket-2026-12-07-cover",
+    "chosen": "a",
+    "why": "One bell split by the shared poster post puts the new closing times directly on the editor’s paired composition.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The closing bell splits.",
+      "idea": "One bell, two frames",
+      "beats": "One printed bell spans the original paired frames.",
+      "src": "studio/posters/premarket-2026-12-07-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The closing bell splits.",
+      "idea": "One bell, two shadows",
+      "beats": "Two shadow lengths turn the closing times into distance.",
+      "src": "studio/posters/premarket-2026-12-07-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 12.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 12.0,
+      "weekly_pct": 1.0,
+      "minutes": 6.5
+     }
+    },
+    "tokens": {
+     "input": 58,
+     "output": 34536,
+     "cache_read": 2789441,
+     "cache_write": 137148,
+     "total": 2961183
+    },
+    "minutes": 6.5,
+    "failovers": 0,
+    "finished": "2026-12-07T02:46:26+00:00",
+    "kind": "premarket"
+   }
+  },
+  {
    "slug": "ambani-jio-accenture-20261205",
    "kind": "carousel",
    "title": "Jio Platforms bets its AI can sell abroad",

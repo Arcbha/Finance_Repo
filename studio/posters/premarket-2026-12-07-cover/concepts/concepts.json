@@ -1,0 +1,39 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The closing bell splits.",
+   "idea": "One bell, two frames",
+   "beats": "One printed bell spans the original paired frames.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-07-cover/assets/seedream/option-a.png",
+   "reference": "studio/editor-assets/premarket-2026-12-07/cover-bm-20261128-191440-shots-01-premarket-2026-12-07.jpg",
+   "artworkRoute": "reimagine",
+   "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Satoshi"
+   },
+   "src": "studio/posters/premarket-2026-12-07-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The closing bell splits.",
+   "idea": "One bell, two shadows",
+   "beats": "Two shadow lengths turn the closing times into distance.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-07-cover/assets/seedream/option-c.png",
+   "artworkRoute": "new",
+   "fonts": {
+    "display": "Zodiak",
+    "body": "Satoshi"
+   },
+   "src": "studio/posters/premarket-2026-12-07-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "One bell split by the shared poster post puts the new closing times directly on the editor’s paired composition."
+}
