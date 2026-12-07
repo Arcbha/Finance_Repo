@@ -3,9 +3,12 @@
   "kind": "resume",
   "note": "Seedream is pre-authorised (editor 2026-12-07): its spend receipt is never a reason to block. Cover option A is chosen and slide 2 art is already on disk (reuse it, do not regenerate). Continue from slide-art: slides 3-8 art via engine/seedream.py (Flash from slide 3), then carousel audit, freshness, spacing and the desk-editor final.",
   "added": "2026-12-07T04:25:00Z",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "started": "2026-12-07T11:27:30+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "rendered",
+  "preview": "",
+  "finished": "2026-12-07T11:41:07+05:30"
 }

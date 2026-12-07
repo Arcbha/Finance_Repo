@@ -1999,5 +1999,31 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "premarket-2026-12-07-cover": {
+  "date": "2026-12-07",
+  "title": "The closing bell splits.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-07",
+  "story": "premarket-2026-12-07",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "one-figure-split-by-the-frame-post"
+  ],
+  "newMove": "one-figure-split-by-the-frame-post",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-07/cover-bm-20261128-191440-shots-01-premarket-2026-12-07.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-07-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

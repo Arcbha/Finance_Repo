@@ -1,19 +1,80 @@
 <!doctype html>
-<html><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><title>The closing bell splits.</title>
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
-<script src="/engine/runtime/poster-kit.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; }
+body { position: relative; color: #1E2B2C; background: #EFE6D2; font-family: Satoshi, sans-serif; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+body::before,body::after{content:"";position:absolute;z-index:2;background:#1E2B2C;height:67px}body::before{left:54px;top:29px;width:358px}body::after{right:54px;top:1240px;width:190px}
+h1 { margin: 0; position: absolute; font-weight: 800; line-height: .91; letter-spacing: normal; }
+h1 span { display: block; white-space: nowrap; }
+.kicker, .context, .time { position: absolute; margin: 0; font-weight: 750; font-size: 28px; line-height: 1.08; }
+.time strong, .time span { display: block; }
+.time strong { font-size: 42px; font-weight: 800; }
+.time span { margin-top: 6px; }
+.a h1 { top: 303px; left: 99px; font-family: "Bricolage Grotesque", sans-serif; font-stretch: 88%; font-size: 124px; }
+.a h1 .right { position: absolute; top: 0; left: 509px; }
+.a .kicker { top: 238px; left: 99px; }
+.a .context { top: 258px; left: 608px; }
+.a .time { top: 915px; max-width: 380px; }
+.a .time.first { left: 99px; }
+.a .time.last { left: 608px; }
+.c h1 { top: 164px; left: 79px; font-family: Zodiak, serif; font-size: 128px; }
+.c .kicker { top: 118px; left: 83px; }
+.c .context { top: 431px; left: 83px; max-width: 210px; }
+.c .time { border-left: 5px solid; padding-left: 15px; }
+.c .time.first { top: 1018px; left: 414px; border-color: #E0452A; }
+.c .time.last { top: 1099px; left: 654px; border-color: #176457; }
 </style></head>
-<body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
-</div>
+<body class="a">
+<img class="art" src="/studio/posters/premarket-2026-12-07-cover/assets/seedream/option-a-x1.6875.png" alt="">
+<p class="kicker" data-t="kicker">7 December · Open</p>
+<h1 data-t="headline" data-hero><span>The<br>closing</span><span class="right">bell<br>splits.</span></h1>
+<p class="context" data-t="object">India’s new closing rules</p>
+<div class="time first" data-t="object"><strong>3:30 pm</strong><span>Expiring index contracts stop</span></div>
+<div class="time last" data-t="object"><strong>3:45 pm</strong><span>Most equity futures and options</span></div>
+<style>
+.bell-window { position:absolute; top:492px; height:414px; overflow:hidden; display:none; }
+.bell-window:nth-of-type(1) { left:238px; width:281px; }
+.bell-window:nth-of-type(2) { left:566px; width:223px; }
+.bell-window img { position:absolute; width:1080px; height:1350px; max-width:none; }
+.bell-window .paper { top:-250px; }
+.bell-window .half { top:-492px; }
+.bell-window:nth-of-type(1) img { left:-238px; }
+.bell-window:nth-of-type(2) img { left:-566px; }
+</style>
 <script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
+const originalArt = document.querySelector('.art');
+const bellWindows = ['left','right'].map((side) => {
+    const windowLayer = document.createElement('aside');
+    windowLayer.className = 'bell-window';
+    windowLayer.setAttribute('aria-hidden','true');
+    const paper = originalArt.cloneNode();
+    paper.className = 'paper';
+    const half = originalArt.cloneNode();
+    half.className = 'half';
+    windowLayer.append(paper, half);
+    document.body.insertBefore(windowLayer, document.querySelector('.kicker'));
+    return {windowLayer, half};
+});
+window.coverLoop = (time) => {
+    const phase = Math.max(0, time);
+    const travel = (start, end) => {
+        const progress = (phase - start) / (end - start);
+        return progress > 0 && progress < 1 ? Math.sin(Math.PI * progress) ** 2 : 0;
+    };
+    const swings = [travel(0,.46),travel(.10,.98)];
+    const responses = [travel(.09,.69), travel(.22,1)];
+    for (const [index, layer] of bellWindows.entries()) {
+        const swing = swings[index];
+        const response = responses[index];
+        layer.windowLayer.style.display = Math.max(swing, response) > 0.001 ? 'block' : 'none';
+        layer.windowLayer.style.filter = `brightness(${1 - .38 * response})`;
+        layer.half.style.transform = `translateY(${-250 * swing}px) rotate(${(index === 0 ? -5 : 5) * swing}deg)`;
+        layer.half.style.clipPath = 'inset(492px 0 444px)';
+    }
+};
 </script>
+
 </body></html>

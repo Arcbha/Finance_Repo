@@ -162,7 +162,8 @@
    "aliases": [
     "price tag hanging on a string",
     "hang tag on a string",
-    "shipping label tag"
+    "shipping label tag",
+    "front-door jamb and hanging price tag on a sidewalk poster"
    ],
    "concepts": [
     "price",
@@ -3187,6 +3188,215 @@
     "perforat",
     "rough"
    ]
+  },
+  "E278": {
+   "name": "paired galvanized advertising frames with a single bell printed across their shared mullion",
+   "aliases": [],
+   "concepts": [
+    "advertis",
+    "bell",
+    "fram",
+    "galvaniz",
+    "mullion",
+    "pair",
+    "print",
+    "shar",
+    "single"
+   ]
+  },
+  "E279": {
+   "name": "garden hedge and turf as the outdoor poster world",
+   "aliases": [],
+   "concepts": [
+    "garden",
+    "hedge",
+    "outdoor",
+    "poster",
+    "turf",
+    "world"
+   ]
+  },
+  "E280": {
+   "name": "heavy black ink outlines of bells and household objects on matte paper",
+   "aliases": [],
+   "concepts": [
+    "bell",
+    "black",
+    "document",
+    "heavy",
+    "household",
+    "ink",
+    "matte",
+    "object",
+    "outlin"
+   ]
+  },
+  "E281": {
+   "name": "two columns of market snapshots on an inset poster sheet",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "inset",
+    "market",
+    "poster",
+    "sheet",
+    "snapshot"
+   ]
+  },
+  "E282": {
+   "name": "ticket slip beside a cash register with a curling receipt",
+   "aliases": [],
+   "concepts": [
+    "cash",
+    "curl",
+    "document",
+    "register",
+    "slip"
+   ]
+  },
+  "E283": {
+   "name": "plain rectangular text panel across the middle or upper part of a photograph",
+   "aliases": [],
+   "concepts": [
+    "middle",
+    "panel",
+    "part",
+    "photo",
+    "plain",
+    "rectangular",
+    "text"
+   ]
+  },
+  "E284": {
+   "name": "horizontal bell-ended tracks inside an outdoor frame",
+   "aliases": [],
+   "concepts": [
+    "bell-end",
+    "frame",
+    "horizontal",
+    "inside",
+    "outdoor",
+    "track"
+   ]
+  },
+  "E285": {
+   "name": "staggered clothing posters receding along a dockside walkway at ground level",
+   "aliases": [],
+   "concepts": [
+    "cloth",
+    "dockside",
+    "ground",
+    "level",
+    "poster",
+    "reced",
+    "stagger",
+    "walkway"
+   ]
+  },
+  "E286": {
+   "name": "translucent rectangular scrim over a dockside photograph",
+   "aliases": [],
+   "concepts": [
+    "dockside",
+    "photo",
+    "rectangular",
+    "scrim",
+    "translucent"
+   ]
+  },
+  "E287": {
+   "name": "four paired industry posters arranged as a two-by-two display",
+   "aliases": [
+    "four paired industry posters arranged as a tall two-by-two display on the left of copy"
+   ],
+   "concepts": [
+    "arrang",
+    "display",
+    "four",
+    "industry",
+    "pair",
+    "poster",
+    "two-by-two"
+   ]
+  },
+  "E288": {
+   "name": "outlined pumpjack and tank drawings inside separate poster windows",
+   "aliases": [
+    "outlined crane, refinery, tank and pumpjack in separate poster windows"
+   ],
+   "concepts": [
+    "drawing",
+    "frame",
+    "inside",
+    "outlin",
+    "poster",
+    "pumpjack",
+    "separate",
+    "tank"
+   ]
+  },
+  "E289": {
+   "name": "staggered a-frame signboards beside a garden path",
+   "aliases": [],
+   "concepts": [
+    "a-frame",
+    "garden",
+    "path",
+    "signboard",
+    "stagger"
+   ]
+  },
+  "E290": {
+   "name": "plain left inset listing three times beside outdoor signboards",
+   "aliases": [],
+   "concepts": [
+    "inset",
+    "list",
+    "outdoor",
+    "plain",
+    "signboard",
+    "tim"
+   ]
+  },
+  "E291": {
+   "name": "single corner bell on a close crop of poster paper",
+   "aliases": [],
+   "concepts": [
+    "bell",
+    "close",
+    "corner",
+    "crop",
+    "document",
+    "poster",
+    "single"
+   ]
+  },
+  "E292": {
+   "name": "centered narrow photograph below a full-width text block",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "block",
+    "center",
+    "full-width",
+    "narrow",
+    "photo",
+    "text"
+   ]
+  },
+  "E293": {
+   "name": "vertically displaced halves of one printed bell inside the two frame interiors",
+   "aliases": [],
+   "concepts": [
+    "bell",
+    "displac",
+    "frame",
+    "halv",
+    "inside",
+    "interior",
+    "print",
+    "vertically"
+   ]
   }
  },
  "posts": {
@@ -3682,6 +3892,46 @@
     "hands passing a brass automaton through a wagon window",
     "stone city gate behind an object handoff",
     "blank ticket with a perforated edge laid on rough paper"
+   ]
+  },
+  "premarket-2026-12-07": {
+   "elements": [
+    "E278",
+    "E279",
+    "E280",
+    "E281",
+    "E282",
+    "E017",
+    "E292",
+    "E283",
+    "E284",
+    "E285",
+    "E286",
+    "E287",
+    "E288",
+    "E289",
+    "E290",
+    "E291",
+    "E293"
+   ],
+   "phrases": [
+    "paired galvanized advertising frames with a single bell printed across their shared mullion",
+    "garden hedge and turf as the outdoor poster world",
+    "heavy black ink outlines of bells and household objects on matte paper",
+    "two columns of market snapshots on an inset poster sheet",
+    "ticket slip beside a cash register with a curling receipt",
+    "front-door jamb and hanging price tag on a sidewalk poster",
+    "centered narrow photograph below a full-width text block",
+    "plain rectangular text panel across the middle or upper part of a photograph",
+    "horizontal bell-ended tracks inside an outdoor frame",
+    "staggered clothing posters receding along a dockside walkway at ground level",
+    "translucent rectangular scrim over a dockside photograph",
+    "four paired industry posters arranged as a tall two-by-two display on the left of copy",
+    "outlined crane, refinery, tank and pumpjack in separate poster windows",
+    "staggered a-frame signboards beside a garden path",
+    "plain left inset listing three times beside outdoor signboards",
+    "single corner bell on a close crop of poster paper",
+    "vertically displaced halves of one printed bell inside the two frame interiors"
    ]
   }
  }
