@@ -58,3 +58,5 @@ estimate + script_check, and log the editor's or critic's point in `studio/scrip
 **Cold reader (editor 2026-11-29, SCRIPT-RULEBOOK §13):** write every slide for someone who never saw the news: who, what and when on the slide itself; our plain sentence before any quote; show the real evidence list when the story is about numbers (e.g. recent IPOs: grey market premium before listing vs listing price, two sources per row). No short forms on the cover (COVER-PLAYBOOK §1b).
 
 **Picture thinking (editor 2026-11-29, COVER-PLAYBOOK §10):** with the facts, hand the artist the story's physical numbers — the level, the gap, the split, the before/after — so the cover can make the data a world (the 26,000 glass ceiling, 25 points short).
+
+**Voice** (editor 2026-12-08): read `studio/VOICE.md` before writing — headline grammar, figure framing and explaining learned from the editor's newspaper and Instagram pages. Principles only: never reuse a page's words (`python3 engine/voice.py check <slug>` must pass).

@@ -505,12 +505,20 @@ def main():
         studies = [json.loads(q.read_text()) for q in (ROOT / "studio/schedule/build").glob("*.json") if '"study"' in q.read_text()]
         busy = any(s.get("kind") == "study" and (s.get("status") in ("pending", "running", "limited")
                    or datetime.fromisoformat(s.get("added") or "2000-01-01T00:00:00+05:30") > recent) for s in studies)
-        if new and not busy:
+        # voice shelf (editor 2026-12-08): newspaper / Instagram pages from RM Inbox → Saved → Voice, studied by the voice-coach in
+        # the same study run; an upload past its month rotating out also queues one (VOICE.md is re-synthesised without it)
+        import voice
+        vlive = voice.items(False)
+        vnew = [j["id"] for j in vlive if j.get("status") != "studied"]
+        vold = [j["id"] for j in vlive if not j.get("pinned") and voice.age_days(j) > voice.ROTATE_DAYS]
+        if (new or vnew or vold) and not busy:
             from carousel_usage import read_json
             references = [read_json(ROOT / "references/inbox" / f"{card_id}.json", {}) for card_id in new]
             actions = sorted({ref["action"] for ref in references if ref.get("action")})
-            build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}",
-                              by="scheduler", reference_actions=actions)
+            brief = "; ".join(x for x in (f"{len(new)} reference(s) waiting: {', '.join(new[:8])}" if new else "",
+                                          f"voice shelf: {len(vnew)} upload(s) to study" if vnew else "",
+                                          f"voice shelf: {len(vold)} upload(s) rotate out" if vold else "") if x)
+            build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", brief, by="scheduler", reference_actions=actions)
             d = d + [("study", "study", {})]
         print(f"QUEUED {len(d)}")
     elif a.cmd == "missed":            # E-057: a recurring run whose window closed with nothing queued = the clocks failed

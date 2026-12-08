@@ -2057,6 +2057,17 @@ def audit(slug, d, spec, slides, theme, meas):
             en_bad.append(f"slide {i}: " + "; ".join(b[:3]))
     check("Plain English", not en_bad, " | ".join(en_bad) or "full sentences · every % says of what · no vague shorthand",
           "explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)")
+    # voice shelf (editor 2026-12-08: newspaper / Instagram pages are a model, "I fear it will cage the thinking to those words"):
+    # the writers learn principles from studio/VOICE.md; no phrase of an uploaded page may land on a slide
+    try:
+        import voice as _voice
+        _vt = [" ".join(x["text"] for x in SHOT_TXT[i]) if i in SHOT_TXT else " ".join(str(x) for x in (s.get("copy") or []))
+               for i, s in enumerate(slides)]
+        _vok, _vseen = _voice.gate(slug, _vt + [_voice.post_text(slug)])
+    except Exception as e:          # the guard is cheap and local; a crash must not pass silently
+        _vok, _vseen = False, f"voice guard error: {e}"
+    check("Voice not copied", _vok, _vseen,
+          "no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md)")
     # ---- 2026-11-29 rules (editor's review of evening-2026-11-29, E-066). New posts only: older posts keep their verdicts.
     if str(spec.get("postDate") or "9999") >= "2026-11-29":
         copy_by = []                                  # (slide no., text) for every line a reader sees, burnt-in copy and the cover included

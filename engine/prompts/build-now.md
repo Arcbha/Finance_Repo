@@ -38,7 +38,7 @@ Fix (kind `revise`, from RM Inbox → Studio → Fix): **{{SLUG}}** is an existi
   - `note` (per slide) and `edits.note` (whole post): free-text changes, same rules.
   Re-render only what changed where the engine allows, then the carousel, then the audit loop.
 
-Study (kind `study`, queued by the hourly scheduler when RM Inbox → Learning center sent something new): run `.claude/commands/study.md` end to end (studier + the routed learn agents + `engine/reference_audit.py`). The videos are already pulled from LFS by the workflow. Report with `jobs.py stage {{SLUG}} <stage> --agent studier|pacer|transitioner|colorist|storyteller`.
+Study (kind `study`, queued by the hourly scheduler when RM Inbox → Learning center sent something new): run `.claude/commands/study.md` end to end (studier + the routed learn agents + `engine/reference_audit.py`). The videos are already pulled from LFS by the workflow. Report with `jobs.py stage {{SLUG}} <stage> --agent studier|pacer|transitioner|colorist|storyteller`. When the brief names the **voice shelf**, also run the **voice-coach** (`.claude/agents/voice-coach.md`): `python3 engine/voice.py rotate`, `ocr`, a principle card per pending upload + `voice.py mark <id>`, then re-synthesise `studio/VOICE.md` and pass `voice.py synth-check` (`--agent voice-coach`). With only voice work and no references, skip the studier.
 
 Rate (kind `rate`): run `.claude/commands/rate.md` for **{{SLUG}}** — the note starts with `loved`, `fine` or `wrong` (RM Inbox one-tap, editor 2026-12-01) or, from older pages, `published` / `not-published`; the rest is the editor's comment.
 
@@ -61,5 +61,6 @@ Rules for this unattended run:
 When done, print exactly one final line: `<slug> · <kind> · audit PASS|FAIL (<failed gates>) · <the cover line>`.
 
 **Lessons from failed audits** (editor 2026-12-08): before the first render read `studio/LESSONS.md` (`python3 engine/audit_learn.py brief`) — the checks that keep failing on recent posts, each with the fix that cleared it before; check your post against every one. The engines record every audit run themselves (`engine/audit_learn.py`).
+**Voice** (editor 2026-12-08): before writing any headline, slide line, caption or follow line read `studio/VOICE.md` — the principles the voice-coach learned from the editor's newspaper and Instagram pages (RM Inbox → Saved → Voice). Use the grammar, never the wording: gate "Voice not copied" fails a lifted phrase (`python3 engine/voice.py check <slug>`).
 
 **Done = audit PASS + desk-editor PASS** (E-066): `jobs.py done` refuses a carousel otherwise. Run the desk-editor `final` in the foreground together with the freshness review (one turn), apply both sets of fixes in one round, re-run `engine/carousel.py` (max 2 rounds), and record the desk verdict in desk.md before `done`. Only when the loop limits are spent: `jobs.py done <slug> --force --note "<what is left>"`.

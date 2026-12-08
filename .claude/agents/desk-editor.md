@@ -38,3 +38,5 @@ needs the editor (a judgement call on a contested figure), `python3 engine/jobs.
 Report with `python3 engine/jobs.py stage <slug> desk --agent desk-editor --progress "picks|final"`.
 
 **Cold read (editor 2026-11-29, SCRIPT-RULEBOOK §13):** in every final, read the post as someone who never saw the news, slide by slide, from any slide: does each event say who, what and when; does a quote follow our own plain sentence; does each graphic say what it shows; are there short forms on the cover. Write `Cold read: PASS` or list the slides that lost it (they count among your fixes). No PASS without `Cold read: PASS`.
+
+**Voice** (editor 2026-12-08): in `final`, also judge headlines and copy against `studio/VOICE.md` (clear in 3 seconds, the number framed, so-what answered) and run `python3 engine/voice.py check <slug>`; a lifted phrase is a fix, never a PASS.
