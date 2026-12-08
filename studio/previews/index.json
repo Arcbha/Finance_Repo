@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-08",
+   "kind": "carousel",
+   "title": "Oil falls below $90 as tech slides",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-08-cover/concepts/a.jpg",
+     "full": "studio/posters/premarket-2026-12-08-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-08T03:39:13Z",
+   "created": "2026-12-08",
+   "coverOptions": {
+    "poster": "premarket-2026-12-08-cover",
+    "chosen": "a",
+    "why": "The editor’s painted forecourt already communicates fuel. The action and the price board make today’s threshold visible.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Oil falls below $90 as tech slides",
+      "idea": "Brent below $90: the totem's red arrow points down past the headline's $90; the tank fills under a lower board",
+      "beats": "Same side-on camera with the subject acting out cheaper fuel",
+      "src": "studio/posters/premarket-2026-12-08-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Oil falls below $90 as tech slides",
+      "idea": "the oil film stops just below the red notch the headline names $90",
+      "beats": "Macro photograph makes the dipstick the chart",
+      "src": "studio/posters/premarket-2026-12-08-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 12.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 12.0,
+      "weekly_pct": 1.0,
+      "minutes": 4.9
+     }
+    },
+    "tokens": {
+     "input": 48,
+     "output": 27649,
+     "cache_read": 2645466,
+     "cache_write": 143265,
+     "total": 2816428
+    },
+    "minutes": 4.9,
+    "failovers": 0,
+    "finished": "2026-12-08T03:36:45+00:00",
+    "kind": "premarket"
+   }
+  },
+  {
    "slug": "evening-2026-12-07",
    "kind": "carousel",
    "title": "India built faster than it shopped",

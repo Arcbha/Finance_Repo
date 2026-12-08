@@ -1,0 +1,65 @@
+{
+  "title": "Oil falls below $90 as tech slides",
+  "story": "premarket-2026-12-08",
+  "created": "2026-12-08",
+  "postDate": "2026-12-08",
+  "kind": "premarket",
+  "coverTest": {
+    "claim": "Oil falls below $90 as tech slides",
+    "tension": "falls",
+    "focal": "Fuel board downward arrow",
+    "oneThing": "Brent is below $90 a barrel",
+    "gap": "Does cheaper oil offset the pressure from US tech?",
+    "typePx": 122,
+    "contrast": 10.38,
+    "score": 5,
+    "style": "Painted forecourt editorial",
+    "artwork": {
+      "offered": 120,
+      "looked": "20261128-191440-shots-12, 20261207-172447-shots-03, 20261207-172447-shots-11",
+      "chose": "bm-20261128-191440-shots-12-premarket-2026-12-08",
+      "why": "the forecourt is the oil story; pump + canopy price board = the Brent-below-$90 gauge; note bent from 'out of fuel' to 'the fill-up got cheaper'",
+      "taste": {
+        "from": [
+          "20261128-191440-shots-12",
+          "20261207-172447-shots-11"
+        ],
+        "took": "cel-shaded figure over painterly background and wet-paving reflections; one continuous route on a photographed relief (slide 5)"
+      }
+    },
+    "world": {
+      "place": "a painted fuel forecourt mid-morning",
+      "number": "Brent below $90: the totem's red arrow points down past the headline's $90; the tank fills under a lower board",
+      "props": [
+        "nozzle = the cheaper fill-up / India's import bill",
+        "closed laptop on the roof = US tech sliding, set aside",
+        "wet reflection = tanker risk can ripple it back"
+      ],
+      "headline": "Oil falls below $90 as tech slides"
+    },
+    "story": {
+      "news": "Brent fell below $90 before India opened while US tech stocks fell overnight",
+      "shows": "Fuel nozzle, falling price board and laptop",
+      "mode": "mix",
+      "why": "The filling station turns the crude threshold into an everyday action"
+    },
+    "lineage": "Editor’s painted forecourt → side-on composition, canopy and wet-paving reflections carried into a fill-up beneath a falling price board.",
+    "inspiration": [
+      "studio/editor-assets/premarket-2026-12-08/cover-bm-20261128-191440-shots-12-premarket-2026-12-08.jpg"
+    ]
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "premarket-2026-12-08-cover",
+      "title": "Oil falls below $90 as tech slides",
+      "slot": "signature",
+      "component": "Poster",
+      "look": "Full-bleed editorial photograph",
+      "motif": "Fuel hardware",
+      "layout": "stack-top-left",
+      "medium": "editor-art",
+      "source": "studio/editor-assets/premarket-2026-12-08/cover-bm-20261128-191440-shots-12-premarket-2026-12-08.jpg"
+    }
+  ]
+}

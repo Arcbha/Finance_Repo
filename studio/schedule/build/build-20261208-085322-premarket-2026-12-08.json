@@ -4,9 +4,41 @@
   "note": "",
   "action": "build-now-premarket",
   "added": "2026-12-08T03:23:22.264Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-08T08:56:08+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "finished": "2026-12-08T09:09:30+05:30",
+  "cost": {
+    "session_pct": 12.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 12.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.9
+      }
+    },
+    "tokens": {
+      "input": 48,
+      "output": 27649,
+      "cache_read": 2645466,
+      "cache_write": 143265,
+      "total": 2816428
+    },
+    "minutes": 4.9,
+    "failovers": 0,
+    "finished": "2026-12-08T03:36:45+00:00",
+    "kind": "premarket"
+  }
 }

@@ -1,0 +1,107 @@
+{
+  "chosen_by": "colorist",
+  "signals": {
+    "move": "Brent below $90 before the open (relief for an importer) against Dow -0.7% and Nasdaq Composite -1.5% overnight: one fall that helps India, one that tests it; the oil fall is not painted as a loss",
+    "news": "Pre-market 8 December: oil slips under $90 as Gulf exports recover, US tech slides into the Fed meeting, GIFT Nifty above Monday's close, Matangi Rubber debuts",
+    "brand": "no company or fuel-retailer colours; the editor's painted forecourt (20261128-191440-shots-12) lends powder-sky shadows, a red canopy stripe and warm paving stones, re-inked here",
+    "sector": "fuel forecourt: canopy-stripe tomato for the price board and fuel hardware, a sodium-amber for lit digits and lamps, petrol-teal ink for every line and word",
+    "moment": "pre-market, but no dawn, no horizon glow, no sun as the idea: flat mid-morning painted daylight under a canopy",
+    "hook_word": "FALLS: the price board is the only tomato-red object on the cover; tech's slide is told in ink, not in a second red"
+  },
+  "seeds": {
+    "from": "library",
+    "used": ["p0538", "p0522", "p0015"],
+    "how": "p0538 gave the teal relationship: 006D77 darkened and greyed to petrol ink 10303A, 83C5BE/EDF6F9 met in the middle as powder sky C9E3E8, its E29578 pushed redder toward the canopy tomato. p0522 gave the warm pair: F95738 cooled and dulled to tomato E04A32 (art and big marks), text-safe A8321F; F4D35E/EE964B merged into sodium amber F5B841 (lit digits on dark only). p0015 gave the paving: F2E8CF warmed to stone EFE3CF, its 386641 lifted to forecourt green 1F6E52 for gains. Slate 3E5F66, dark crude 0E1C20 and coral-hi FF7A5C are mine. At most 2 tokens sit within dE 6 of any one seed."
+  },
+  "theme": "forecourt-sky-tomato",
+  "accent": "#E04A32",
+  "accent_text": "#A8321F",
+  "accent_hi": "#FF7A5C",
+  "counter": "#F5B841",
+  "counter_hi": "#F5B841",
+  "gain": "#1F6E52",
+  "loss": "#A8321F",
+  "ground": ["#C9E3E8", "#EFE3CF"],
+  "base": "#C9E3E8",
+  "type": "#10303A",
+  "type_soft": "#3E5F66",
+  "scrim": "rgba(201,227,232,0.88)",
+  "hairline": "rgba(16,48,58,0.18)",
+  "roles": {
+    "ink": {"hex": "#10303A", "role": "petrol-teal ink: all type, the painting's line work and deepest shadows (10.4:1 on sky, 11.0:1 on stone)"},
+    "sky": {"hex": "#C9E3E8", "role": "powder sky / main ground: the painted daylight behind the canopy, the paper of data slides"},
+    "stone": {"hex": "#EFE3CF", "role": "second ground: the forecourt paving, list and notice slides"},
+    "price": {"hex": "#E04A32", "role": "the fuel price: canopy stripe, price board, pump body, the Brent line; art and figures >= 96 px only (3.0:1 on sky), never small text, never a full-slide ground (V-02)"},
+    "price_text": {"hex": "#A8321F", "role": "oil words and small oil figures, and any fall in small type (5.0:1 on sky, 5.3:1 on stone)"},
+    "lamp": {"hex": "#F5B841", "role": "lit price digits, canopy lamps, tanker lights: on dark ground only (9.8:1 on crude, 7.9:1 on ink), never on sky or stone"},
+    "gain": {"hex": "#1F6E52", "role": "rises and inflows (GIFT Nifty above, institutions bought): >= 32 px on sky (4.6:1)"},
+    "follow": {"hex": "#A8321F", "role": "slide-3 follow footer on sky/stone (5.0/5.3:1, >= 30 px semibold)"}
+  },
+  "dark": {
+    "ground": ["#0E1C20", "#10303A"],
+    "type": "#EFE3CF",
+    "type_soft": "#8FBFC8",
+    "accent": "#FF7A5C",
+    "counter": "#F5B841",
+    "hairline": "rgba(239,227,207,0.18)",
+    "scrim": "rgba(14,28,32,0.82)"
+  },
+  "explainer": {
+    "ground": ["#C9E3E8", "#EFE3CF"],
+    "type": "#10303A",
+    "type_soft": "#3E5F66",
+    "accent_role": "A8321F for oil words and falls in small type, E04A32 for oil bars and big numerals",
+    "counter_role": "1F6E52 for rises and inflows",
+    "hairline": "rgba(16,48,58,0.18)"
+  },
+  "seedream": "Painted cel-shaded anime background style with crisp ink line work: powder-sky daylight C9E3E8, petrol-teal shadows and line 10303A, warm stone paving EFE3CF, one tomato-red E04A32 only on the canopy stripe, pump and price board, sodium-amber F5B841 only on lit lamps or digits; no purple, no navy wash, no sunrise or sunset glow, no lettering.",
+  "seedream_c": "Macro studio photograph on dark crude-petrol ground 0E1C20 to 10303A, one warm amber oil highlight F5B841, steel in neutral greys, a single tomato-red E04A32 mark only on the gauge notch or cap; no purple, no blue glow, no lettering.",
+  "grade_vf": "eq=contrast=1.04:saturation=1.02:gamma=1.0,colorbalance=rs=0.0:gs=0.0:bs=0.01:rh=0.012:gh=0.004:bh=-0.006,noise=alls=3:allf=t",
+  "slides": {
+    "1": {"palette": {"ground": "#C9E3E8", "accent": "#E04A32"}, "ink": "#10303A", "counter": "#F5B841",
+          "note": "a = painted forecourt, headline ink on the powder sky above the canopy, the price board the only tomato; c = dipstick macro on crude 0E1C20, headline EFE3CF, notch tomato, oil film amber"},
+    "2": {"palette": {"ground": "#C9E3E8", "accent": "#A8321F"}, "ink": "#10303A", "counter": "#1F6E52",
+          "note": "a: dashboard rows on sky, equal size, Brent row label in price_text, GIFT Nifty + inflows in gain, Dow/Nasdaq falls in loss A8321F. c: same rows on sky (the dark stays for slides 1, 3, 5, 8); figures equal size in ink, falls A8321F, rises 1F6E52 (E030 resting)"},
+    "3": {"palette": {"ground": "#C9E3E8", "accent": "#E04A32"}, "ink": "#10303A", "plate": "#C9E3E8", "follow": "#A8321F",
+          "note": "signature, cover echo in a new pose; copy on the sky area or a sky scrim; follow footer price_text. c version: same sky ground, macro photo on pale seamless, follow A8321F"},
+    "4": {"palette": {"ground": "#EFE3CF", "accent": "#A8321F"}, "ink": "#10303A", "counter": "#1F6E52",
+          "note": "exchange-notice pair on stone; Matangi debut time in ink, allotment in gain"},
+    "5": {"palette": {"ground": "#0E1C20", "accent": "#FF7A5C"}, "ink": "#EFE3CF", "type_soft": "#8FBFC8", "counter": "#F5B841",
+          "note": "wild, the only dark slide: night-water relief, tanker lights amber, route line coral-hi; accent stays a line (V-02)"},
+    "6": {"palette": {"ground": "#EFE3CF", "accent": "#A8321F"}, "ink": "#10303A", "counter": "#1F6E52",
+          "note": "five company dispatches on stone; rupee amounts in ink, no colour per company"},
+    "7": {"palette": {"ground": "#C9E3E8", "accent": "#A8321F"}, "ink": "#10303A", "counter": "#1F6E52",
+          "note": "timeline rail on sky; times in ink, the Fed slot marked with one tomato tick"},
+    "8": {"palette": {"ground": "#C9E3E8", "accent": "#E04A32"}, "ink": "#10303A", "counter": "#F5B841",
+          "note": "solo follow on a picture detail of the cover world (pump nozzle / dipstick), never a flat colour card"}
+  },
+  "rhythm": "1 sky picture · 2 sky · 3 sky picture · 4 stone · 5 crude (the only dark) · 6 stone · 7 sky · 8 sky picture: one continuous daylight surface, framing and medium change inside it, no light/dark alternation before a solid follow card (E218 resting). Under option c only the cover and slide 5 sit on crude 0E1C20; every other slide stays on sky/stone.",
+  "why": "The editor's forecourt is a painted daylight scene, so the post is daylight: powder sky, warm paving, one tomato canopy-red that means fuel price and nothing else, petrol-teal ink for every line. Away from the last five grounds (chalk-olive engraving, cobalt switchgear, mint-jade, oat-vermilion, spruce) and from navy/violet (V-04); no full-slide accent (V-02); no dawn glow for the open.",
+  "contrast": {
+    "10303A on C9E3E8": 10.38,
+    "10303A on EFE3CF": 11.0,
+    "3E5F66 on C9E3E8": 5.15,
+    "3E5F66 on EFE3CF": 5.46,
+    "A8321F on C9E3E8": 4.98,
+    "A8321F on EFE3CF": 5.27,
+    "E04A32 on C9E3E8": 3.01,
+    "E04A32 on EFE3CF": 3.19,
+    "1F6E52 on C9E3E8": 4.58,
+    "1F6E52 on EFE3CF": 4.86,
+    "EFE3CF on 10303A": 11.0,
+    "EFE3CF on 0E1C20": 13.73,
+    "C9E3E8 on 0E1C20": 12.97,
+    "F5B841 on 0E1C20": 9.8,
+    "F5B841 on 10303A": 7.85,
+    "FF7A5C on 0E1C20": 6.79,
+    "8FBFC8 on 0E1C20": 8.67
+  },
+  "approved": [
+    "#10303A", "#0E1C20", "#C9E3E8", "#EFE3CF", "#3E5F66", "#E04A32", "#A8321F", "#FF7A5C", "#F5B841", "#1F6E52", "#8FBFC8",
+    "rgba(201,227,232,0.88)", "rgba(16,48,58,0.18)", "rgba(239,227,207,0.18)", "rgba(14,28,32,0.82)"
+  ],
+  "chrome_colors": {
+    "light_slides": {"wm": "#10303A", "brand": "#A8321F", "swipe": "#10303A"},
+    "dark_slides": {"wm": "#EFE3CF", "brand": "#FF7A5C", "swipe": "#EFE3CF"}
+  }
+}
