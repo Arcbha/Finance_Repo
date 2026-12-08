@@ -26,26 +26,26 @@
  "gain": "#2F7A5B",
  "loss": "#A3301C",
  "ground": [
-  "#2A1210",
-  "#3D1A14"
+  "#2E0E16",
+  "#401622"
  ],
- "base": "#2A1210",
+ "base": "#2E0E16",
  "type": "#F5E6C8",
  "type_soft": "#D9BFA0",
- "scrim": "rgba(42,18,16,0.84)",
+ "scrim": "rgba(46,14,22,0.84)",
  "hairline": "rgba(245,230,200,0.18)",
  "roles": {
   "curtain": {
-   "hex": "#2A1210",
-   "role": "oxblood curtain / main dark ground of the cover and dark slides (cream type 14.3:1)"
+   "hex": "#2E0E16",
+   "role": "crimson-oxblood curtain (hue 8, off the earth band) / main dark ground of the cover and dark slides (cream type 14.3:1)"
   },
   "curtain2": {
-   "hex": "#3D1A14",
+   "hex": "#401622",
    "role": "second dark: curtain folds, panel step on dark slides"
   },
   "cream": {
    "hex": "#F5E6C8",
-   "role": "type on dark; the light ground (board / paper) of data and dispatch slides"
+   "role": "type on dark and the cream in the rendered art only; never a slide ground (earth gate)"
   },
   "ink": {
    "hex": "#24120E",
@@ -86,12 +86,28 @@
   "follow": {
    "hex": "#F7B548",
    "role": "slide-3 follow footer on dark (9.8:1, >= 30 px semibold); on cream use slip_text A3301C"
+  },
+  "rose_board": {
+   "hex": "#F8E6E0",
+   "role": "the light ground (rose-cream board) of data and dispatch slides: ink 14.9:1, slip_text 5.8:1, gain 4.3:1 (>= 32 px), soft 6.5:1"
+  },
+  "rose_board2": {
+   "hex": "#F2DCD6",
+   "role": "second light: panel step / card on the rose board"
+  },
+  "art_shade": {
+   "hex": "#2A1210",
+   "role": "art-only: the curtain shadow already inside the Seedream plates and cover; never a ground or a fill"
+  },
+  "art_fold": {
+   "hex": "#3D1A14",
+   "role": "art-only: curtain fold shade inside the rendered art; never a ground or a fill"
   }
  },
  "dark": {
   "ground": [
-   "#2A1210",
-   "#3D1A14"
+   "#2E0E16",
+   "#401622"
   ],
   "type": "#F5E6C8",
   "type_soft": "#D9BFA0",
@@ -99,12 +115,12 @@
   "counter": "#F7B548",
   "gain": "#6CC79A",
   "hairline": "rgba(245,230,200,0.18)",
-  "scrim": "rgba(42,18,16,0.84)"
+  "scrim": "rgba(46,14,22,0.84)"
  },
  "explainer": {
   "ground": [
-   "#F5E6C8",
-   "#EEDCB8"
+   "#F8E6E0",
+   "#F2DCD6"
   ],
   "type": "#24120E",
   "type_soft": "#6B4A3A",
@@ -118,49 +134,49 @@
  "slides": {
   "2": {
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#A3301C"
    },
-   "note": "cream board, ink type; close figures ink; Nifty change in gain 2F7A5B; Nifty Bank change in slip_text A3301C"
+   "note": "rose-cream board, ink type; close figures ink; Nifty change in gain 2F7A5B; Nifty Bank change in slip_text A3301C"
   },
   "3": {
    "palette": {
-    "ground": "#2A1210",
+    "ground": "#2E0E16",
     "accent": "#F7B548"
    },
    "note": "dark signature art; cream story text on curtain scrim; follow footer limelight F7B548"
   },
   "4": {
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#2F7A5B"
    },
-   "note": "cream board; gainers gain 2F7A5B, laggards slip_text A3301C; no amber text"
+   "note": "rose-cream board; gainers gain 2F7A5B, laggards slip_text A3301C; no amber text"
   },
   "5": {
    "palette": {
-    "ground": "#2A1210",
+    "ground": "#2E0E16",
     "accent": "#6CC79A"
    },
    "note": "dark wild art; cream type; Data Patterns rise gain_hi 6CC79A"
   },
   "6": {
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#2F7A5B"
    },
    "note": "cream dispatches; ink type; moves gain / slip_text"
   },
   "7": {
    "palette": {
-    "ground": "#2A1210",
+    "ground": "#2E0E16",
     "accent": "#8FB6C9"
    },
    "note": "dark; cream type; Fed line cloud 8FB6C9; dates soft-dark D9BFA0"
   },
   "8": {
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#A3301C"
    },
    "note": "follow: cream or dark (not the same as slide 7, and not the dark/light alternation into a solid card the freshness brief rests); one limelight mark"
@@ -169,17 +185,22 @@
  "approved": [
   "#24120E",
   "#2A1210",
+  "#2E0E16",
   "#2F7A5B",
   "#3D1A14",
+  "#401622",
   "#6B4A3A",
   "#6CC79A",
   "#8FB6C9",
   "#A3301C",
   "#D2462B",
   "#D9BFA0",
-  "#EEDCB8",
+  "#F2DCD6",
   "#F5E6C8",
   "#F7B548",
-  "#FF6F4F"
- ]
+  "#F8E6E0",
+  "#FF6F4F",
+  "rgba(46,14,22,0.84)"
+ ],
+ "grounds_moved": "2026-12-08 approve: grounds moved off the earth band (gate No earth / noir): dark 2A1210->2E0E16, 3D1A14->401622; light F5E6C8->F8E6E0, EEDCB8->F2DCD6; cream F5E6C8 stays as type on dark"
 }

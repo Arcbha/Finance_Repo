@@ -48,18 +48,22 @@
   {
    "stage": "slides-built",
    "at": "2026-12-08T14:42:31Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-08T14:47:27Z"
   }
  ],
  "command": "/postmarket 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-built",
- "next": "render, audit, freshness, desk",
- "updated": "2026-12-08T14:44:07Z",
+ "stage": "render",
+ "next": "freshness + desk final, cover loop",
+ "updated": "2026-12-08T14:47:27Z",
  "branch": "main",
  "where": "github",
- "agent": "colorist",
- "progress": "ground fix",
+ "agent": "engine",
+ "progress": "reviews",
  "heartbeat": "2026-12-08T14:44:07Z",
  "cost": {
   "session_pct": 10.0,

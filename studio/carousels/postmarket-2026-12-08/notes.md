@@ -61,11 +61,11 @@ HOOK: Nifty slips back below 26,000.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): The Nifty 50 gave back 206.70 points from the high.
 BODY 1 — insight: Banks finished down while the main index held near its starting point.
-REHOOK 1: Consumer durables and real estate found buyers.
+REHOOK 1: Durables up, media down.
 BODY 2 — insight: Higher property shares and falling media shares produced different days inside the same market.
-REHOOK 2: A fighter-jet bid set defence stocks apart.
+REHOOK 2: Five stocks, five stories.
 BODY 3 — insight: Traders repriced the bidders while the outcome was still unofficial.
-CLOSING: Wednesday’s market closes before the Fed speaks.
+CLOSING: The Fed speaks after the close.
 CTA: Follow The Rupee Magazine.
 
 ## Cover options checkpoint

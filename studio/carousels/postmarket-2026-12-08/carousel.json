@@ -69,7 +69,7 @@
     "studio/posters/postmarket-2026-12-08-cover/assets/seedream/option-a.png"
    ],
    "palette": {
-    "ground": "#2A1210",
+    "ground": "#2E0E16",
     "accent": "#F7B548"
    },
    "chromeInk": "light",
@@ -85,14 +85,14 @@
    "frame": 0,
    "slot": "data",
    "component": "LOCK-IN",
-   "look": "intraday-line",
+   "look": "plank-floor-line",
    "motif": "line",
    "layout": "map-callouts",
-   "medium": "chart",
+   "medium": "editor-art",
    "source": "studio/carousels/postmarket-2026-12-08/notes.md",
    "artFact": "The intraday Nifty line crosses the 26,000 band and falls back under it.",
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#A3301C"
    },
    "chromeColors": {
@@ -103,7 +103,7 @@
    "chromeInk": "dark",
    "copy": [
     "8 December · Close",
-    "It crossed 26,000, then gave it back",
+    "It crossed 26,000, then gave it back.",
     "26,142.05 high",
     "25,935.35 close",
     "Nifty 50",
@@ -135,7 +135,7 @@
    "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-3.png",
    "artFact": "The performer watches the empty lit stage from the wing, the unlit spotlight across it.",
    "palette": {
-    "ground": "#2A1210",
+    "ground": "#2E0E16",
     "accent": "#F7B548"
    },
    "chromeColors": {
@@ -146,7 +146,7 @@
    "chromeInk": "light",
    "copy": [
     "Why it slipped",
-    "Traders held back from the high",
+    "Traders held back from the high.",
     "The Nifty touched 26,142.05. Some traders then booked profits, with the US Fed decision still ahead.",
     "Follow The Rupee Magazine to see who gets the spotlight next."
    ],
@@ -178,7 +178,7 @@
    "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-4.png",
    "artFact": "A lit house and car on one side, a dim film reel on the other.",
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#2F7A5B"
    },
    "chromeColors": {
@@ -221,7 +221,7 @@
    "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-5.png",
    "artFact": "An aircraft shape under a dust sheet, the reveal not yet made.",
    "palette": {
-    "ground": "#2A1210",
+    "ground": "#2E0E16",
     "accent": "#6CC79A"
    },
    "chromeColors": {
@@ -255,7 +255,7 @@
    "source": "studio/carousels/postmarket-2026-12-08/notes.md",
    "artFact": "One line per material stock move.",
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#2F7A5B"
    },
    "chromeColors": {
@@ -266,25 +266,22 @@
    "chromeInk": "dark",
    "copy": [
     "Stocks in the news",
-    "Six stocks, six stories",
+    "Five stocks, five stories.",
     "Data Patterns",
     "+9.61%",
-    "Fighter-jet prototype bid; result pending",
-    "Bharat Forge · BEML",
-    "+6.80% · +1.32%",
-    "Rose on the same bid reports",
+    "Fighter-jet bid; no result yet.",
+    "Bharat Forge",
+    "+6.80%",
+    "Named the bid front-runner.",
     "Bharat Electronics",
     "−2.77%",
-    "Reported in the rival group",
-    "Adani Green Energy",
-    "+0.46%",
-    "More battery storage at Khavda",
+    "In the rival group.",
     "Adani Power",
     "−5.47%",
-    "No confirmed cause found",
+    "No confirmed cause found.",
     "Juniper Green Energy",
     "+3.26%",
-    "Last part of a project went online"
+    "Its project is now fully online."
    ],
    "art": "Typeset dispatch rows.",
    "cite": "studio/carousels/postmarket-2026-12-08/notes.md"
@@ -302,7 +299,7 @@
    "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-7.png",
    "artFact": "The far-wing spotlight stands ready: the next cue is the Fed.",
    "palette": {
-    "ground": "#2A1210",
+    "ground": "#2E0E16",
     "accent": "#8FB6C9"
    },
    "chromeColors": {
@@ -313,13 +310,10 @@
    "chromeInk": "light",
    "copy": [
     "What to watch",
-    "The Fed speaks after the close",
-    "12:30 am IST · Thursday 10 December",
-    "US Federal Reserve rate decision.",
-    "Same session",
-    "Rupee about ₹92.5 a dollar. Brent below $90. Nikkei +0.65%.",
-    "7 December flows",
-    "Foreign ₹684 crore, domestic ₹3,345 crore net buying."
+    "The Fed speaks after the close.",
+    "The US Fed decides at 12:30 am IST on Thursday 10 December.",
+    "The rupee held near ₹92.5 a dollar; Brent traded below $90.",
+    "On 7 December, foreigners bought ₹684 crore, domestic funds ₹3,345 crore."
    ],
    "seedreamAssets": [
     "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-7.png"
@@ -338,7 +332,7 @@
    "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-8.png",
    "artFact": "A blank admission stub: the follow is the ticket.",
    "palette": {
-    "ground": "#F5E6C8",
+    "ground": "#F8E6E0",
     "accent": "#A3301C"
    },
    "chromeColors": {
@@ -376,5 +370,9 @@
   "body-3": 6,
   "closing": 7,
   "cta": 8
- }
+ },
+ "acronyms": [
+  "VIX",
+  "IST"
+ ]
 }
