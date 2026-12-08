@@ -366,17 +366,54 @@
    "kind": "carousel",
    "title": "Oil falls below $90 as tech slides",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "PASS",
    "slides": [
     {
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-08/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-08/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/01.mp4"
+    },
+    {
      "type": "image",
-     "src": "studio/posters/premarket-2026-12-08-cover/concepts/a.jpg",
-     "full": "studio/posters/premarket-2026-12-08-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/premarket-2026-12-08/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-08/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-08/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-08/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-08/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-08/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-08/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-08/out/08.png"
     }
    ],
-   "caption": "",
-   "rendered": "2026-12-08T03:39:13Z",
+   "caption": "Brent traded below $90 ahead of India’s open as US technology shares fell. Watch the Fed, Gulf shipping and today’s company announcements. All times IST.",
+   "rendered": "2026-12-08T05:42:35Z",
    "created": "2026-12-08",
+   "postDate": "2026-12-08",
    "coverOptions": {
     "poster": "premarket-2026-12-08-cover",
     "chosen": "a",

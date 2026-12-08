@@ -43,18 +43,41 @@
    "stage": "blocked",
    "at": "2026-12-08T03:39:20Z",
    "note": "COVER OPTIONS premarket-2026-12-08: two covers in RM Inbox"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-08T05:29:53Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-08T05:34:25Z"
+  },
+  {
+   "stage": "audit-revision",
+   "at": "2026-12-08T05:37:00Z"
+  },
+  {
+   "stage": "audit-revision",
+   "at": "2026-12-08T05:38:24Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-08T05:40:05Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T05:42:53Z"
   }
  ],
  "command": "/premarket 2026-12-08",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover-options",
- "next": "Studio cover selection",
- "updated": "2026-12-08T05:23:07Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-08T05:42:53Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "2/2",
+ "progress": "8/8",
  "heartbeat": "2026-12-08T03:37:49Z",
  "cost": {
   "session_pct": 12.0,

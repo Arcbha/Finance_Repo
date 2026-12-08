@@ -3,11 +3,14 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-08T10:53:07+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-08T10:53:07+05:30",
   "started": "2026-12-08T10:57:48+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS",
+  "preview": "studio/carousels/premarket-2026-12-08/contact.jpg",
+  "finished": "2026-12-08T11:13:04+05:30"
 }

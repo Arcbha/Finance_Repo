@@ -4040,6 +4040,261 @@
     "rectangular",
     "streak"
    ]
+  },
+  "E344": {
+   "name": "side-on painted petrol forecourt and coupé",
+   "aliases": [],
+   "concepts": [
+    "coup",
+    "forecourt",
+    "paint",
+    "petrol",
+    "side-on"
+   ]
+  },
+  "E345": {
+   "name": "broad canopy roof cutting diagonally behind headline",
+   "aliases": [],
+   "concepts": [
+    "broad",
+    "canopy",
+    "cutt",
+    "diagonally",
+    "headline",
+    "roof"
+   ]
+  },
+  "E346": {
+   "name": "fuel price totem with downward arrow",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "downward",
+    "fuel",
+    "price",
+    "totem"
+   ]
+  },
+  "E347": {
+   "name": "puddle with mirrored car and canopy",
+   "aliases": [],
+   "concepts": [
+    "canopy",
+    "car",
+    "mirror",
+    "puddle"
+   ]
+  },
+  "E348": {
+   "name": "amber rectangular pump windows in a two-by-three grid",
+   "aliases": [],
+   "concepts": [
+    "amber",
+    "frame",
+    "grid",
+    "pump",
+    "rectangular",
+    "two-by-three"
+   ]
+  },
+  "E349": {
+   "name": "heading above six equally weighted market rows",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "equally",
+    "head",
+    "market",
+    "rows",
+    "six",
+    "weight"
+   ]
+  },
+  "E350": {
+   "name": "seated woman reading on a car bonnet",
+   "aliases": [],
+   "concepts": [
+    "bonnet",
+    "car",
+    "figure",
+    "read",
+    "seat"
+   ]
+  },
+  "E351": {
+   "name": "gradient between upper-left copy and bottom artwork",
+   "aliases": [],
+   "concepts": [
+    "artwork",
+    "between",
+    "copy",
+    "gradient",
+    "upper-left"
+   ]
+  },
+  "E352": {
+   "name": "tyre rack and hose coils beside pinned envelope",
+   "aliases": [],
+   "concepts": [
+    "coil",
+    "envelope",
+    "hose",
+    "pinn",
+    "rack",
+    "tyre"
+   ]
+  },
+  "E353": {
+   "name": "relief coastline with a single winding tanker route",
+   "aliases": [],
+   "concepts": [
+    "coastline",
+    "relief",
+    "route",
+    "single",
+    "tanker",
+    "wind"
+   ]
+  },
+  "E354": {
+   "name": "two small tankers in dark water",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "tanker",
+    "water"
+   ]
+  },
+  "E355": {
+   "name": "five company dispatch lines above a repeated forecourt scene",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "company",
+    "dispatch",
+    "five",
+    "forecourt",
+    "lin",
+    "repeat",
+    "scene"
+   ]
+  },
+  "E356": {
+   "name": "canopy strip with three illuminated rectangles at the foot of the agenda",
+   "aliases": [],
+   "concepts": [
+    "agenda",
+    "canopy",
+    "foot",
+    "illuminat",
+    "rectangl",
+    "strip"
+   ]
+  },
+  "E357": {
+   "name": "nozzle in its cradle beside an edge crop of the coupé",
+   "aliases": [],
+   "concepts": [
+    "coup",
+    "cradle",
+    "crop",
+    "edge",
+    "nozzle"
+   ]
+  },
+  "E358": {
+   "name": "top picture band above paired ipo notices",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "ipo",
+    "notic",
+    "pair",
+    "photo",
+    "streak"
+   ]
+  },
+  "E359": {
+   "name": "six equal market reading labels laid onto amber pump windows",
+   "aliases": [],
+   "concepts": [
+    "amber",
+    "equal",
+    "frame",
+    "label",
+    "laid",
+    "market",
+    "onto",
+    "pump",
+    "read",
+    "six"
+   ]
+  },
+  "E360": {
+   "name": "paper follow slip over the front wheel",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "follow",
+    "slip",
+    "wheel"
+   ]
+  },
+  "E361": {
+   "name": "twin columns of company dispatches above five pinned blank paper slips",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bars",
+    "blank",
+    "company",
+    "dispatch",
+    "document",
+    "five",
+    "pinn",
+    "slip",
+    "twin"
+   ]
+  },
+  "E362": {
+   "name": "narrow vertical crop of canopy lights through the right side of the events page",
+   "aliases": [],
+   "concepts": [
+    "canopy",
+    "crop",
+    "event",
+    "light",
+    "narrow",
+    "page",
+    "side",
+    "through",
+    "vertical"
+   ]
+  },
+  "E363": {
+   "name": "paper follow slip below the cropped car scene",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "car",
+    "cropp",
+    "document",
+    "follow",
+    "scene",
+    "slip"
+   ]
+  },
+  "E364": {
+   "name": "puddle reflection slides independently as the price totem drops",
+   "aliases": [],
+   "concepts": [
+    "drop",
+    "independently",
+    "price",
+    "puddle",
+    "reflection",
+    "totem"
+   ]
   }
  },
  "posts": {
@@ -4684,6 +4939,42 @@
     "pale paper strips over an illustrated spending comparison",
     "rectangular medal plaque hanging below a folded ribbon",
     "inset border embossed around an oversized paper tag"
+   ]
+  },
+  "premarket-2026-12-08": {
+   "elements": [
+    "E344",
+    "E345",
+    "E346",
+    "E364",
+    "E348",
+    "E359",
+    "E350",
+    "E363",
+    "E352",
+    "E358",
+    "E353",
+    "E354",
+    "E361",
+    "E362",
+    "E357"
+   ],
+   "phrases": [
+    "side-on painted petrol forecourt and coupé",
+    "broad canopy roof cutting diagonally behind headline",
+    "fuel price totem with downward arrow",
+    "puddle reflection slides independently as the price totem drops",
+    "amber rectangular pump windows in a two-by-three grid",
+    "six equal market reading labels laid onto amber pump windows",
+    "seated woman reading on a car bonnet",
+    "paper follow slip below the cropped car scene",
+    "tyre rack and hose coils beside pinned envelope",
+    "top picture band above paired ipo notices",
+    "relief coastline with a single winding tanker route",
+    "two small tankers in dark water",
+    "twin columns of company dispatches above five pinned blank paper slips",
+    "narrow vertical crop of canopy lights through the right side of the events page",
+    "nozzle in its cradle beside an edge crop of the coupé"
    ]
   }
  }

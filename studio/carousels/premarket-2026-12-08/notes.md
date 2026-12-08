@@ -12,13 +12,13 @@ Last line for slide 7 — “For India, cheaper oil helps while Gulf cargoes kee
 
 ## Structure
 
-HOOK: Brent slips below $90.  
+HOOK: Oil falls below $90 as tech slides.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓  
 LOCK-IN (proof): Indian futures pointed higher early, while US benchmarks fell overnight.  
 BODY 1 — insight: Rising US labour costs can lift rate expectations and put pressure on the rupee. Matangi Rubber gets its first market price today.  
-REHOOK 1: The oil price has a shipping risk.  
+REHOOK 1: Gulf oil exports recover.
 BODY 2 — insight: Recovering Gulf exports can lower Indian import costs, but new shipping disruptions can reverse the benefit. Company filings give five separate reasons for stocks to draw attention.  
-REHOOK 2: Three times that can change the session.  
+REHOOK 2: Three events to watch.
 BODY 3 — insight: Matangi Rubber starts regular trading, US labour-cost revisions reach the market after India’s close and US rate guidance comes later in the week.  
 CLOSING: For India, cheaper oil helps while Gulf cargoes keep moving.  
 CTA: Follow The Rupee Magazine.
@@ -87,3 +87,13 @@ CTA: Follow The Rupee Magazine.
 - The exact Nifty 50 close stays off the slide because [NSE’s daily file](https://archives.nseindia.com/content/indices/ind_close_all_07122026.csv) was readable, while Yahoo Finance did not return a readable price for that session.
 - The rupee row uses the closing level. Reported changes from Friday use different reference closes.
 - Matangi Rubber’s time is scheduled for regular trading if the prior auction discovers a price.
+
+## Editor override
+
+“Cover option a” selects the saved painted forecourt and its approved palette.
+
+The saved cover-selection handoff supplied the art and palette. The checkout had no standalone revise command. Slides 4–6 use reassigned tokens from the approved palette to meet the ground-colour gate. The selected cover’s Bricolage Grotesque and shared sky palette carry through the edition for continuity.
+
+## Cover motion
+
+The fuel board moves down, then resets as the foreground reflection moves on a separate clock. The framing and headline stay fixed. The 216 px frame strip shows the price board and reflection returning to their opening positions. The encoded cover matched the still at frame zero and measured 13% peak motion and 6% mean motion.

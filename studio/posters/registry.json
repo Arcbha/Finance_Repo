@@ -2103,5 +2103,31 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "premarket-2026-12-08-cover": {
+  "date": "2026-12-08",
+  "title": "Oil falls below $90 as tech slides",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-08",
+  "story": "premarket-2026-12-08",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "The painted price-board reflection moves independently of the forecourt"
+  ],
+  "newMove": "Fuel board drops while the forecourt reflection ripples on a separate clock",
+  "palette": null,
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-08/cover-bm-20261128-191440-shots-12-premarket-2026-12-08.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-08-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
