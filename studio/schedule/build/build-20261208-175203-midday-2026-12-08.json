@@ -4,9 +4,42 @@
   "note": "Cover option a",
   "action": "studio-cover-pick",
   "added": "2026-12-08T12:22:03.801Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-08T18:07:33+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "FAIL — 1 gate(s)",
+  "preview": "studio/carousels/midday-2026-12-08/contact.jpg",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude sonnet (account B) finished the work Sol started.",
+  "finished": "2026-12-08T18:29:51+05:30",
+  "cost": {
+    "session_pct": 10.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 10.0,
+        "weekly_pct": 1.0,
+        "minutes": 8.9
+      }
+    },
+    "tokens": {
+      "input": 92,
+      "output": 18251,
+      "cache_read": 2216999,
+      "cache_write": 245881,
+      "total": 2481223
+    },
+    "minutes": 8.9,
+    "failovers": 0,
+    "finished": "2026-12-08T12:59:46+00:00",
+    "kind": "revise",
+    "total_pct": 21.0,
+    "runs": 2
+  }
 }
