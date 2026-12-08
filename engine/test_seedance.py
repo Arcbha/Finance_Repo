@@ -83,21 +83,15 @@ class SeedanceTest(unittest.TestCase):
             return self.api(request, timeout=timeout)
         return api
 
-    def test_fallback_chain_fast_then_pro_then_mini(self):
-        with patch.object(seedance, "urlopen", side_effect=self.closed(seedance.FAST, seedance.PRO)):
-            reply = seedance.generate(self.root, self.directory, "fixture-key", "smoke", self.spec, sleep=lambda s: None)
-        self.assertEqual(reply["model"], seedance.MINI)
-        self.assertTrue(reply["last_frame"])
-        self.assertEqual(seedream.measurements(self.directory)[0]["routing_reason"], f"{seedance.FAST} not activated")
-
-    def test_exact_uses_pro_and_named_model_never_falls_back(self):
+    def test_pro_fast_only_no_silent_fallback(self):
         with patch.object(seedance, "urlopen", side_effect=self.api):
             reply = seedance.generate(self.root, self.directory, "fixture-key", "smoke", {**self.spec, "exact": True, "name": "exact"})
-        self.assertEqual(reply["model"], seedance.PRO)
-        with patch.object(seedance, "urlopen", side_effect=self.closed(seedance.PRO15)), \
+        self.assertEqual(reply["model"], seedance.FAST)
+        self.assertFalse(reply["last_frame"])
+        with patch.object(seedance, "urlopen", side_effect=self.closed(seedance.FAST)), \
                 self.assertRaisesRegex(seedance.ImageError, "not activated"):
-            seedance.generate(self.root, self.directory, "k", "smoke",
-                              {**self.spec, "model": seedance.PRO15, "strict_model": True, "name": "bake-15"})
+            seedance.generate(self.root, self.directory, "fixture-key", "smoke", {**self.spec, "name": "closed"})
+        self.assertEqual(len(self.created), 1)
 
     def test_refuses_another_posts_plate_and_vague_action(self):
         with self.assertRaisesRegex(seedance.ImageError, "own cover"):

@@ -25,14 +25,16 @@ TASKS = "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tas
 FAST = "seedance-1-0-pro-fast-251015"    # DEFAULT (editor 2026-12-08: "switch to Pro Fast"): first frame only, camera_fixed,
                                          # silent; ≈ $1.0 per M tokens = ≈ $0.09 a 4 s 720p take. The loop's tail is eased back
                                          # into the plate by poster.py, so the seam stays clean without a last frame.
-PRO = "seedance-1-0-pro-250528"          # motion.exact: first + last frame for out-and-back actions (the bell strike); ≈ $2.5/M
+PRO = "seedance-1-0-pro-250528"          # not used now (first + last frame, ≈ $2.5/M); kept for a later switch
 PRO15 = "seedance-1-5-pro-251215"        # bake-off candidate only (first + last frame); ≈ $0.05 a second (resellers, unconfirmed)
 MINI = "dreamina-seedance-2-0-mini-260615"   # last fallback; ≈ $0.08 a second at 720p, 4 s minimum
 MODELS = (FAST, PRO, PRO15, MINI)
 LAST_FRAME = {PRO, PRO15, MINI}          # models that take a last frame (seamless by themselves)
 RATES = {FAST: 1.0e-6, PRO: 2.52e-6}     # per token; the others are estimated per second
 PER_SECOND = {PRO15: 0.05, MINI: 0.08}
-FALLBACK = {FAST: PRO, PRO: MINI, PRO15: None, MINI: None}
+# editor 2026-12-08: "Lets just go with 1.0 flash for now" — Pro Fast only: no silent fallback to a pricier model; if it is
+# unavailable the loop stops with the error and SHAPES §5's code fallback applies.
+FALLBACK = {FAST: None, PRO: None, PRO15: None, MINI: None}
 FRAMES = 97                              # 1.0 pro takes 25 + 4n frames at 24 fps: 97 = 4.04 s
 POLL_S, WAIT_S = 6, 20 * 60
 
@@ -128,7 +130,7 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     if not key:
         raise ImageError("Seedance is unavailable. Check the SEEDANCE_API_KEYS repository secret.")
     poster, name, plate = spec.get("poster"), spec.get("name", "loop"), spec.get("plate")
-    model = spec.get("model") or (PRO if spec.get("exact") else FAST)
+    model = spec.get("model") or FAST
     if model not in MODELS:
         raise ImageError("Use a Studio Seedance model.")
     if poster not in (slug, f"{slug}-cover") and not str(poster).startswith(f"{slug}-cover"):
