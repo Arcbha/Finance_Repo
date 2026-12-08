@@ -4821,7 +4821,8 @@
   "E410": {
    "name": "ruled list of stocks with green and red deltas",
    "aliases": [
-    "ruled stock list with green red deltas"
+    "ruled stock list with green red deltas",
+    "ruled stock list with green/red deltas"
    ],
    "concepts": [
     "delta",
@@ -4853,7 +4854,9 @@
   },
   "E413": {
    "name": "diorama props in spotlight cone",
-   "aliases": [],
+   "aliases": [
+    "diorama props in a spotlight cone"
+   ],
    "concepts": [
     "cone",
     "diorama",
@@ -4863,7 +4866,9 @@
   },
   "E414": {
    "name": "paper ticket prop in a spotlight pool",
-   "aliases": [],
+   "aliases": [
+    "paper ticket in a spotlight pool"
+   ],
    "concepts": [
     "document",
     "pool",
@@ -4893,7 +4898,9 @@
   },
   "E417": {
    "name": "dark slides in a row, light slide, dark slides, ending on a stage picture",
-   "aliases": [],
+   "aliases": [
+    "dark run / one light / dark run ending on a stage picture"
+   ],
    "concepts": [
     "dark",
     "end",
@@ -4901,6 +4908,16 @@
     "photo",
     "row",
     "stage"
+   ]
+  },
+  "E418": {
+   "name": "line chart with a threshold band",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "line",
+    "streak",
+    "threshold"
    ]
   }
  },
@@ -5615,7 +5632,7 @@
     "E402",
     "E403",
     "E404",
-    "E416",
+    "E418",
     "E405",
     "E412",
     "E406",
@@ -5635,11 +5652,11 @@
     "plank floor strip",
     "stage lamp close-up",
     "ghost under a sheet on a stage",
-    "diorama props in spotlight cone",
-    "paper ticket prop in a spotlight pool",
-    "ruled stock list with green red deltas",
+    "diorama props in a spotlight cone",
+    "paper ticket in a spotlight pool",
+    "ruled stock list with green/red deltas",
     "empty stage with curtain frame",
-    "dark slides in a row, light slide, dark slides, ending on a stage picture"
+    "dark run / one light / dark run ending on a stage picture"
    ]
   }
  }

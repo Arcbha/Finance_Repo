@@ -53,3 +53,21 @@ The company rows now have adequate verified daily moves for Bharat Forge Limited
 Cold read: slides 2, 5 and 6 lose it, as above (fixes 1 and 3). Not PASS until fixed.
 
 Engine gates still red, not desk-owned: Cover moves, Sameness review (needs the freshness agent).
+
+## Final (recheck)
+
+**Verdict: 1 fix (loop 2)**
+
+Fixes 1 to 3 from loop 1 are in. Slide 5 now names the Bharat Forge-led group and says what Data Patterns confirmed. Slide 6 is retitled "Five stocks on the move." and its rows match F09, F10, F12, F14 and F15. Slide 7 no longer carries the 7 December flows. Slide 2 now has the plain line (26,000 less 25,935.35 = 64.65; close above 25,921.20 on 7 Dec).
+
+1. Slide 6, Juniper Green Energy row "Project now fully online." Notes.md F-table lists one source only (Moneycontrol session coverage). The second source is still "use company exchange filing", and the notes say to keep project detail off the slide until it is found. Either add the exchange filing to notes.md (so the row has two sources), or reword to what the single source supports, or swap the row for BEML (+1.32%, F11, two sources). Owner: storyteller. Until then the row breaks "every figure has a second source".
+
+Checked and fine: slide 2 arithmetic and wording; slides 5 and 6 cold read (the rival group is the one slide 5 names); slide 7 Fed time, rupee and Brent; slide 3 follow in accent; slide 8 solo follow, no recap; no outlet named; no advice.
+Same artist and ceiling: unchanged from loop 1 (slides 2 and 6 are flat type/chart; slide 6 is 89% flat). Taste signals only.
+Engine: cover-motion and Sameness review are not desk-owned.
+
+Cold read: PASS (after the fix above, slides 2, 5 and 6 read cold).
+
+## Final (applied)
+
+Juniper Green Energy row swapped for BEML (+1.32%, F11, two sources) as the recheck asked. **Verdict · PASS** (desk-editor recheck: cold read passes; the only open item was the Juniper second source, now removed).

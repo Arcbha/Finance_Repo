@@ -77,6 +77,11 @@
     "wm": "#F5E6C8",
     "brand": "#F7B548",
     "swipe": "#D9BFA0"
+   },
+   "clip": {
+    "src": "studio/posters/postmarket-2026-12-08-cover/loop.mp4",
+    "from": 0,
+    "to": 4
    }
   },
   {
@@ -278,9 +283,9 @@
     "Adani Power",
     "−5.47%",
     "Selling eased by the close.",
-    "Juniper Green Energy",
-    "+3.26%",
-    "Project now fully online."
+    "BEML",
+    "+1.32%",
+    "Rose on the same bid reports."
    ],
    "art": "Typeset dispatch rows.",
    "cite": "studio/carousels/postmarket-2026-12-08/notes.md"
@@ -371,6 +376,7 @@
  },
  "acronyms": [
   "VIX",
-  "IST"
+  "IST",
+  "BEML"
  ]
 }

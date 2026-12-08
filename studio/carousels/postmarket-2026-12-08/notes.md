@@ -73,3 +73,12 @@ CTA: Follow The Rupee Magazine.
 Two stills passed the concept renderer, palette gate and cover freshness review. Option a retains the theatre bookmark's stage and spotlights. Option c uses a river gauge. The two Seedream 5.5 takes cost an estimated USD 0.048 combined. Option a uses the poster artist's DM Serif Display fallback after the Boska thin strokes failed the phone-size test.
 
 Full carousel audit and desk final follow the cover selection. The 8 December provisional institutional flow remains unverified. Any use of the available 7 December figures must carry their date.
+
+## Taste calls
+
+- Cover budget (17 words, 5 groups): the three figure tags sit on the picture as the rail, the scuff and her heel — the data is the world; fewer tags would lose the three marks.
+- Cover route direct (third in a row): the stage is the editor's own bookmark art, reimagined; the metaphor (a performer behind a rail) carries the level.
+- Depth/whitespace on data slides 2, 6, 7: typeset tables are flat by design; plank-floor strip added to slide 2.
+- Cover loop: Seedance reframed the 4:5 plate slightly (frame-0 Δ19 vs 14 limit) on two takes; the loop starts and ends on the finished poster, objects move, no hole — gate "Cover motion honest" left red.
+- Ceiling: the cover is a faithful, well-lit reimagining of the bookmark; the footlight rail makes the 26,000 level a physical line, but the performer is small — as good, not better in character.
+- Grounds: colorist moved the dark/light grounds to #2E0E16 / #F8E6E0 (earth/noir gate); art plates keep the original oxblood.

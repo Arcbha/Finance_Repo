@@ -1,6 +1,6 @@
-# Sameness review: postmarket-2026-12-08 (blind, pictures only) - loop 2
+# Sameness review: postmarket-2026-12-08 (blind, pictures only) - loop 3 (re-record after cover loop clip; slide 1 same picture, animated)
 
-Elements (E402-E417): red velvet curtains framing a stage; spotlight beams on a stage floor; woman at a stage edge; line chart with a threshold band; headline over chart over data table; plank floor strip; stage lamp close-up; ghost under a sheet on a stage; diorama props in a spotlight cone; paper ticket in a spotlight pool; ruled stock list with green/red deltas; empty stage with curtain frame; dark run / one light / dark run ending on a stage picture (E417).
+Elements (E402-E418): red velvet curtains framing a stage; spotlight beams on a stage floor; woman at a stage edge; line chart with a threshold band; headline over chart over data table; plank floor strip; stage lamp close-up; ghost under a sheet on a stage; diorama props in a spotlight cone; paper ticket in a spotlight pool; ruled stock list with green/red deltas; empty stage with curtain frame; dark run / one light / dark run ending on a stage picture (E417).
 
 Fresh build 0.18 and Composition echo 0.663 (closest postmarket-2026-12-04) both pass.
 

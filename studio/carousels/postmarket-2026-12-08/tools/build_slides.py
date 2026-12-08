@@ -72,7 +72,7 @@ s6=sec(6,cream,f'''<article><header data-t="kicker">Stocks in the news</header><
 <li><div><b>Bharat Forge</b><span class="up">+6.80%</span></div><em>Reported bid front-runner.</em></li>
 <li><div><b>Bharat Electronics</b><span class="dn">−2.77%</span></div><em>Reported in the rival group.</em></li>
 <li><div><b>Adani Power</b><span class="dn">−5.47%</span></div><em>Selling eased by the close.</em></li>
-<li><div><b>Juniper Green Energy</b><span class="up">+3.26%</span></div><em>Project now fully online.</em></li></ul></article>''')
+<li><div><b>BEML</b><span class="up">+1.32%</span></div><em>Rose on the same bid reports.</em></li></ul></article>''')
 s7=sec(7,dark,f'''<img class="art" src="{A}slide-7-x2.png" alt=""><article><header data-t="kicker">What to watch</header><h1 data-t="heading">The Fed speaks after the close.</h1>
 <p class="fed">The US Fed decides at 12:30 am IST on Thursday 10 December.</p>
 <p>The rupee held near <span class="r">₹92.5</span> a dollar; Brent traded below $90.</p></article>''')

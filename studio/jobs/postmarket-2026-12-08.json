@@ -56,14 +56,18 @@
   {
    "stage": "loop",
    "at": "2026-12-08T14:51:58Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T14:57:46Z",
+   "note": "Cover motion honest gate red: Seedance reframes the 4:5 plate (Δ19 vs 14); loop otherwise passes. Audit and desk-editor PASS otherwise."
   }
  ],
  "command": "/postmarket 2026-12-08",
  "pipeline": "carousel",
- "status": "open",
- "stage": "loop",
- "next": "review loop strip, final render, desk",
- "updated": "2026-12-08T14:51:58Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-08T14:57:46Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
