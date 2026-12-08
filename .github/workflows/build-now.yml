@@ -27,7 +27,38 @@ permissions:
   contents: write
   actions: write
 jobs:
+  # editor 2026-12-08 (GitHub minutes ran out): a run with nothing to do (the :11/:41 cron, a push that queued nothing) still cost ~3 min,
+  # ~2½ of them checking out a 3 GB repo. This gate reads only the queue (blobless sparse checkout, ~10 s, billed 1 min) with the same
+  # function `prepare` uses; the build starts only when something waits. A manual / dispatched run always goes on to `prepare`.
+  # (The 30-minutely "Usage left" refresh no longer rides on empty runs — usage.yml refreshes it every 3 h, and every build refreshes it.)
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.q.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            engine
+            studio/schedule
+            studio/jobs
+          lfs: false
+          persist-credentials: false
+      - name: Is anything waiting?
+        id: q
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(python3 engine/build_now.py more)" = "yes" ]; then
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=no" >> "$GITHUB_OUTPUT"; echo "nothing waiting — build skipped"
+          fi
   build:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
     concurrency:
       group: rm-codex-account
       queue: max

@@ -20,8 +20,21 @@ jobs:
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
     steps:
+      # editor 2026-12-08 (GitHub minutes ran out): the repo is ~3 GB, so a plain checkout took ~2½ min of every 2–4 min run. History
+      # without file contents (blob:none) + only the folders this job reads (engine, the job / queue / palette files): ~2 s; the merge
+      # fetches just the files it changes. Same pattern as usage.yml.
       - uses: actions/checkout@v4
-        with: { ref: main, fetch-depth: 0, lfs: false }
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            engine
+            studio/jobs
+            studio/schedule
+            studio/chat
+            studio/palettes
+          lfs: false
       - name: Merge when a job asked for it
         env: { BRANCH: '${{ github.ref_name }}' }
         run: |
