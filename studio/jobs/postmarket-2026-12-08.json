@@ -1,74 +1,74 @@
 {
-  "id": "postmarket-2026-12-08",
-  "started": "2026-12-08T12:20:21Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-08T12:20:21Z",
-      "note": "/postmarket 2026-12-08"
-    },
-    {
-      "stage": "gather",
-      "at": "2026-12-08T12:20:25Z"
-    },
-    {
-      "stage": "sourcing",
-      "at": "2026-12-08T12:20:40Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-08T12:24:33Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-08T12:30:20Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-08T12:33:22Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-08T12:33:22Z",
-      "note": "COVER OPTIONS postmarket-2026-12-08: two covers in RM Inbox"
-    }
+ "id": "postmarket-2026-12-08",
+ "started": "2026-12-08T12:20:21Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-08T12:20:21Z",
+   "note": "/postmarket 2026-12-08"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-08T12:20:25Z"
+  },
+  {
+   "stage": "sourcing",
+   "at": "2026-12-08T12:20:40Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-08T12:24:33Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-08T12:30:20Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-08T12:33:22Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-08T12:33:22Z",
+   "note": "COVER OPTIONS postmarket-2026-12-08: two covers in RM Inbox"
+  }
+ ],
+ "command": "/postmarket 2026-12-08",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "Resume with the selected cover and build slides 2–8",
+ "updated": "2026-12-08T14:02:55Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "2/2",
+ "heartbeat": "2026-12-08T12:29:16Z",
+ "cost": {
+  "session_pct": 10.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/postmarket 2026-12-08",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "Resume with the selected cover and build slides 2–8",
-  "updated": "2026-12-08T12:33:22Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "2/2",
-  "heartbeat": "2026-12-08T12:29:16Z",
-  "blocked": "COVER OPTIONS postmarket-2026-12-08: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 10.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 10.0,
-        "weekly_pct": 0.0,
-        "minutes": 5.5
-      }
-    },
-    "tokens": {
-      "input": 56,
-      "output": 26267,
-      "cache_read": 2412704,
-      "cache_write": 109130,
-      "total": 2548157
-    },
-    "minutes": 5.5,
-    "failovers": 0,
-    "finished": "2026-12-08T12:30:17+00:00",
-    "kind": "postmarket"
-  }
+    "minutes": 5.5
+   }
+  },
+  "tokens": {
+   "input": 56,
+   "output": 26267,
+   "cache_read": 2412704,
+   "cache_write": 109130,
+   "total": 2548157
+  },
+  "minutes": 5.5,
+  "failovers": 0,
+  "finished": "2026-12-08T12:30:17+00:00",
+  "kind": "postmarket"
+ },
+ "_ref": "local"
 }
