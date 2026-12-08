@@ -26,7 +26,8 @@
    "name": "dial or gauge",
    "aliases": [
     "small striped bar meters beside sector names",
-    "test tube vial gauge with percent"
+    "test tube vial gauge with percent",
+    "glass test tube gauge with percent labels"
    ],
    "concepts": [
     "dial"
@@ -4522,7 +4523,9 @@
   },
   "E383": {
    "name": "painterly illustrated clerk at a desk by a lantern",
-   "aliases": [],
+   "aliases": [
+    "painted clerk at a desk with a lantern"
+   ],
    "concepts": [
     "clerk",
     "desk",
@@ -4533,7 +4536,9 @@
   },
   "E384": {
    "name": "whisky tumbler glass prop",
-   "aliases": [],
+   "aliases": [
+    "whisky tumbler glass with ice on cover"
+   ],
    "concepts": [
     "glas",
     "prop",
@@ -4552,7 +4557,9 @@
   },
   "E386": {
    "name": "stacks of paper piles as bars",
-   "aliases": [],
+   "aliases": [
+    "two paper stacks as bar comparison"
+   ],
    "concepts": [
     "bars",
     "document",
@@ -4581,7 +4588,9 @@
   },
   "E389": {
    "name": "full-bleed single warm brown painted world on every slide",
-   "aliases": [],
+   "aliases": [
+    "single warm brick-red painted world across all slides"
+   ],
    "concepts": [
     "brown",
     "full-ble",
@@ -4602,7 +4611,9 @@
   },
   "E391": {
    "name": "photo crop pair side by side",
-   "aliases": [],
+   "aliases": [
+    "two photo crops side by side"
+   ],
    "concepts": [
     "crop",
     "pair",
@@ -4618,6 +4629,55 @@
     "last",
     "parcel",
     "tied"
+   ]
+  },
+  "E393": {
+   "name": "row of three small desk props on a table",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "prop",
+    "row",
+    "table"
+   ]
+  },
+  "E394": {
+   "name": "oak barrel with whisky pouring",
+   "aliases": [],
+   "concepts": [
+    "barrel",
+    "oak",
+    "pour",
+    "whisky"
+   ]
+  },
+  "E395": {
+   "name": "tied paper bundle",
+   "aliases": [],
+   "concepts": [
+    "bundle",
+    "document",
+    "tied"
+   ]
+  },
+  "E396": {
+   "name": "dark caption plates over painted art",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "caption",
+    "dark",
+    "paint",
+    "plat"
+   ]
+  },
+  "E397": {
+   "name": "headline top over art over body",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "body",
+    "headline"
    ]
   }
  },
@@ -5303,30 +5363,30 @@
   },
   "midday-2026-12-08": {
    "elements": [
-    "E383",
     "E384",
+    "E383",
     "E003",
-    "E385",
+    "E393",
+    "E394",
     "E386",
-    "E387",
-    "E388",
-    "E389",
-    "E390",
     "E391",
-    "E392"
+    "E395",
+    "E389",
+    "E396",
+    "E397"
    ],
    "phrases": [
-    "painterly illustrated clerk at a desk by a lantern",
-    "whisky tumbler glass prop",
-    "test tube vial gauge with percent",
-    "oak barrel backdrop",
-    "stacks of paper piles as bars",
-    "stamp and ledger props row",
-    "two-column big numerals side by side",
-    "full-bleed single warm brown painted world on every slide",
-    "serif headline top left over painting",
-    "photo crop pair side by side",
-    "tied parcel bundle on last slide"
+    "whisky tumbler glass with ice on cover",
+    "painted clerk at a desk with a lantern",
+    "glass test tube gauge with percent labels",
+    "row of three small desk props on a table",
+    "oak barrel with whisky pouring",
+    "two paper stacks as bar comparison",
+    "two photo crops side by side",
+    "tied paper bundle",
+    "single warm brick-red painted world across all slides",
+    "dark caption plates over painted art",
+    "headline top over art over body"
    ]
   }
  }

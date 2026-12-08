@@ -39,3 +39,21 @@ Ceiling: the cover is a good gouache scene (an old man with a lamp, writing, wit
 Same artist: slides 2, 3, 5 and 6 keep the pencil/gouache surface. Slide 4's props are smaller, flatter and emptier, with a large dead zone in the middle. Slide 7's photo inset is a real photograph and leaves the series; give it the same grade or a painted treatment.
 Screenshot slide: 6 (stands alone once the base and labels are fixed).
 Cold read: slides 5 and 6 lose it (see fixes 1 and 2).
+
+## Final (round 4)
+
+Verdict: 1 fix (process gate only; content passes).
+
+Verified: slide 5 names both companies in full, says what was disclosed (a customs probe), the "how" (more duty, less profit per bottle) and dated NSE closes (7 Dec UNITDSPR +0.61%, ABDL -1.89%, matches F7). Slide 6 labels "Old duty on eligible Scotch" and "Opening treaty duty" now sit on dark plates and read on a phone; the Rs 100 customs value, before-other-taxes caveat and undecided bulk rate are beside the figures. Cover loop waived: notes.md "Cover loop (fallback)" gives the reason (three Seedance takes restyled the art), and the grid thumbnail gate passes. Same artist: slides 2-6 keep the pencil/gouache surface.
+
+1. Audit.txt still shows "Sameness review" red (review older than the latest render). Re-run the freshness review on the current slide 5/6 render so the gate goes green. No other mechanical blocker.
+
+Optional, not a fix: slide 5 closer "How far apart are they?" is clearer as "How far apart are the two rates?"; the three taste signals (palette neighbours, slide 7 depth, layout echo) are tolerable.
+
+Cold read: PASS
+Screenshot slide: 6, stands alone.
+Ceiling: the cover does not beat the editor's art; the painted tube on slide 2 and barrel pour on slide 5 are the strongest pieces.
+
+## Final (round 5)
+
+Verdict: PASS. The only open item in round 4 (stale Sameness review) is green; cover ships as a still by waiver (notes.md).

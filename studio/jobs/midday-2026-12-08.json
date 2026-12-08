@@ -88,14 +88,18 @@
   {
    "stage": "fixes",
    "at": "2026-12-08T12:52:39Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T12:59:42Z",
+   "note": "Cover moves gate left: three Seedance takes restyled the plate (Δ≈20, band shift), cover ships as the finished still; desk PASS, freshness PASS"
   }
  ],
  "command": "/deepdive midday 2026-12-08",
  "pipeline": "carousel",
- "status": "open",
- "stage": "fixes",
- "next": "carousel render, cover loop",
- "updated": "2026-12-08T12:52:39Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-08T12:59:42Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

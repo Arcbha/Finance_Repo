@@ -65,3 +65,6 @@ CTA: Follow The Rupee Magazine to see which import bills reach the bottling line
 
 - The shared red ground keeps the illustration series continuous. The cover retains the editor-selected upper-left headline arrangement.
 - The chosen cover sets one focal scene and keeps the still restrained before the motion pass.
+
+## Cover loop (fallback)
+Three Seedance takes (2026-12-08) all reframed and restyled the plate (Δ ≈ 20 against the still) and failed "nothing slides as one piece" (band shift 0.39–0.41). Each action brief was narrower than the last (pen/ice → pen/lantern → lantern/glint only) and the result was the same, so the post ships with the finished cover still. Better without a loop than with a take that restyles the art.
