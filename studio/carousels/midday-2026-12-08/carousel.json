@@ -52,7 +52,7 @@
     ],
     "mode": "reimagine",
     "artMedium": "illustration",
-    "base": "studio/posters/midday-2026-12-08-cover/assets/seedream/option-a.png",
+    "base": "studio/posters/midday-2026-12-08-cover/assets/option-a-upscaled.png",
     "language": {
       "medium": "illustration",
       "kept": "Gouache and pencil texture, warm ground, foreground tumbler, quiet figure behind.",
@@ -70,8 +70,364 @@
       "medium": "editor-art",
       "motif": "object",
       "component": "HOOK",
-      "source": "F1–F3"
+      "source": "F1–F3",
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      }
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/midday-2026-12-08/build/slide-2.png",
+      "frame": 0,
+      "copy": [
+        "India cuts duty on eligible Scotch.",
+        "150% old duty",
+        "75%",
+        "Opening treaty duty",
+        "40% by year ten",
+        "Bulk shipments are still under review.",
+        "What did customs ease while it decides?"
+      ],
+      "heading": "India cuts duty on eligible Scotch.",
+      "slot": "data",
+      "component": "LOCK-IN",
+      "look": "customs-diagonal",
+      "motif": "ruler",
+      "layout": "diagonal",
+      "medium": "editor-art",
+      "source": "F3",
+      "cite": "F3",
+      "art": "A diagonal liquid gauge shows how far the treaty rates fall.",
+      "artFact": "A diagonal liquid gauge shows how far the treaty rates fall.",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-08/assets/seedream/slide-2.png"
+      ],
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "kind": "data-art",
+      "pays": "Explains the rates the cover leaves open.",
+      "openLine": "What did customs ease while it decides?",
+      "chartArea": 0.66,
+      "labels": [
+        "150% old duty",
+        "75%",
+        "Opening treaty duty",
+        "40% by year ten"
+      ]
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/midday-2026-12-08/build/slide-3.png",
+      "frame": 0,
+      "copy": [
+        "A promise frees the cargo.",
+        "India eased release of seized Scotch on 7 Dec. Importers can promise payment without a bank guarantee.",
+        "Who still owes the bill?",
+        "Follow The Rupee Magazine for the costs behind Indian whisky."
+      ],
+      "heading": "A promise frees the cargo.",
+      "slot": "signature-follow",
+      "component": "BODY 1",
+      "look": "customs-full-bleed-caption",
+      "motif": "figure",
+      "layout": "full-bleed-caption",
+      "medium": "editor-art",
+      "source": "F1",
+      "cite": "F1",
+      "art": "The assessor returns a sealed guarantee envelope and retains the written promise.",
+      "artFact": "The assessor returns a sealed guarantee envelope and retains the written promise.",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-08/assets/seedream/slide-3-refined.png"
+      ],
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "kind": "character",
+      "pays": "Answers the preceding slide through the next stage of the shipment.",
+      "openLine": "Who still owes the bill?",
+      "follow": "own",
+      "followCarrier": "Customs counter docket strip",
+      "textOn": "scrim",
+      "coverEcho": {
+        "element": "Customs assessor",
+        "cover": "Seated and writing in a ledger",
+        "s3": "Standing, returning the guarantee envelope",
+        "context": "The guarantee is returned while customs retains the written promise"
+      }
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/midday-2026-12-08/build/slide-4.png",
+      "frame": 0,
+      "copy": [
+        "Who still owes the bill?",
+        "Temporary duty calculation",
+        "Final customs decision",
+        "Importer may owe extra duty and interest.",
+        "Will customs count bulk Scotch as whisky or a blending ingredient?"
+      ],
+      "heading": "Who still owes the bill?",
+      "slot": "explainer",
+      "component": "REHOOK 1",
+      "look": "customs-timeline-rail",
+      "motif": "timeline",
+      "layout": "timeline-rail",
+      "medium": "editor-art",
+      "source": "F2",
+      "cite": "F2",
+      "art": "A release slip, open ledger and bill trace each stage of customs assessment.",
+      "artFact": "A release slip, open ledger and bill trace each stage of customs assessment.",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-08/assets/seedream/slide-4.png"
+      ],
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#9ED6CC"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#9ED6CC",
+        "swipe": "#E6C7A8"
+      },
+      "kind": "steps",
+      "pays": "Answers the preceding slide through the next stage of the shipment.",
+      "openLine": "Will customs count bulk Scotch as whisky or a blending ingredient?"
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/midday-2026-12-08/build/slide-5.png",
+      "frame": 0,
+      "copy": [
+        "The cost reaches the blend.",
+        "United Spirits Limited uses Scotch.",
+        "Allied Blenders and Distillers Limited flagged it.",
+        "Extra duty can cut profit.",
+        "7 Dec NSE closes: UNITDSPR up 0.61%, ABDL down 1.89%.",
+        "How far apart are the duties?"
+      ],
+      "heading": "The cost reaches the blend.",
+      "slot": "wild",
+      "component": "BODY 2",
+      "look": "customs-annotated-object",
+      "motif": "machine",
+      "layout": "annotated-object",
+      "medium": "editor-art",
+      "source": "F4, F5, F7",
+      "cite": "F4, F5, F7",
+      "art": "The overhead blending vat shows bulk Scotch entering the whisky blend.",
+      "artFact": "The overhead blending vat shows bulk Scotch entering the whisky blend.",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-08/assets/seedream/slide-5.png"
+      ],
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "kind": "photo",
+      "pays": "Answers the preceding slide through the next stage of the shipment.",
+      "openLine": "How far apart are the duties?",
+      "wild": true,
+      "labels": [
+        "7 Dec NSE closes: UNITDSPR up 0.61%, ABDL down 1.89%."
+      ]
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/midday-2026-12-08/build/slide-6.png",
+      "frame": 0,
+      "copy": [
+        "The bill depends on the rate.",
+        "₹150",
+        "₹75",
+        "Old duty",
+        "Opening treaty duty",
+        "Example on ₹100 of customs value, before other taxes. The final rate for disputed bulk Scotch is undecided.",
+        "Where would a higher duty show up?"
+      ],
+      "heading": "The bill depends on the rate.",
+      "slot": "proof",
+      "component": "BODY 3",
+      "look": "customs-split-horizontal",
+      "motif": "split-screen",
+      "layout": "split-horizontal",
+      "medium": "editor-art",
+      "source": "F3, F6",
+      "cite": "F3, F6",
+      "art": "Two stacks of slips illustrate the two duties on the same customs value.",
+      "artFact": "Two stacks of slips illustrate the two duties on the same customs value.",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-08/assets/seedream/slide-6.png"
+      ],
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "kind": "versus",
+      "pays": "Answers the preceding slide through the next stage of the shipment.",
+      "openLine": "Where would a higher duty show up?",
+      "chartArea": 0.58,
+      "labels": [
+        "₹150",
+        "₹75",
+        "Old duty",
+        "Opening treaty duty"
+      ]
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/midday-2026-12-08/build/slide-7.png",
+      "frame": 0,
+      "copy": [
+        "The bill is still open.",
+        "Customs decides which category bulk Scotch falls under.",
+        "Whisky makers report what they pay for ingredients.",
+        "A cleared Scotch shipment can still carry an open duty bill."
+      ],
+      "heading": "The bill is still open.",
+      "slot": "explainer",
+      "component": "CLOSING",
+      "look": "customs-magazine-columns",
+      "motif": "document",
+      "layout": "magazine-columns",
+      "medium": "editor-art",
+      "source": "F2, F4, F5",
+      "cite": "F2, F4, F5",
+      "art": "The empty ledger row shows that the final bill is unsettled.",
+      "artFact": "The empty ledger row shows that the final bill is unsettled.",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-08/assets/seedream/slide-7.png"
+      ],
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#9ED6CC"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#9ED6CC",
+        "swipe": "#E6C7A8"
+      },
+      "kind": "document",
+      "pays": "Answers the preceding slide through the next stage of the shipment.",
+      "closing": true,
+      "photo": "studio/carousels/midday-2026-12-08/assets/scotch-bond.jpg"
+    },
+    {
+      "type": "end",
+      "copy": [
+        "The bill behind the blend.",
+        "Follow The Rupee Magazine",
+        "See which import bills reach the bottling line."
+      ],
+      "heading": "The bill behind the blend.",
+      "slot": "end",
+      "component": "CTA",
+      "look": "customs-centered-poster",
+      "motif": "receipt",
+      "layout": "centered-poster",
+      "medium": "editor-art",
+      "source": "F4, F5",
+      "cite": "F4, F5",
+      "art": "A tied customs bill echoes the ingredient cost behind the blend.",
+      "artFact": "A tied customs bill echoes the ingredient cost behind the blend.",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-08/assets/seedream/slide-8.png"
+      ],
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "clip": {
+        "src": "studio/carousels/midday-2026-12-08/build/slide-8.png",
+        "frame": 0
+      },
+      "line": "The bill behind the blend.",
+      "cta": "Follow The Rupee Magazine See which import bills reach the bottling line.",
+      "follow": "own"
     }
   ],
-  "caption": "India has eased customs clearance for bulk Scotch. The final duty decision can still change what Indian blenders pay for an ingredient."
+  "caption": "India has eased customs clearance for bulk Scotch. The final duty decision can still change what Indian blenders pay for an ingredient.",
+  "fonts": {
+    "head": "Zodiak",
+    "body": "Satoshi"
+  },
+  "supersample": 2,
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": 3,
+    "REHOOK 1": 4,
+    "BODY 2": 5,
+    "BODY 3": 6,
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "insight": {
+    "line": "India eased release of seized Scotch on 7 Dec. Importers can promise payment without a bank guarantee.",
+    "slide": 3
+  },
+  "dinnerNumber": {
+    "text": "75%",
+    "cite": "F3",
+    "slide": 2
+  },
+  "rupeeMaths": {
+    "text": "₹100 of customs value",
+    "slide": 6
+  },
+  "screenshot": {
+    "slide": 6,
+    "why": "Both duties are labelled with their shared customs value and assumptions."
+  },
+  "artShelf": {
+    "bookmark": "20261128-191440-shots-23",
+    "why": "The artwork places the Scotch beside the assessor's still-open ledger."
+  },
+  "editorOverrides": {
+    "coverOption": "Cover option a"
+  },
+  "practical": {
+    "companies": [
+      "United Spirits Limited",
+      "Allied Blenders and Distillers Limited"
+    ],
+    "effectSlide": 5
+  },
+  "acronyms": [
+    "UNITDSPR",
+    "ABDL"
+  ]
 }

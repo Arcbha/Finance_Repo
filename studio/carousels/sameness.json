@@ -63,7 +63,8 @@
    "name": "coin river",
    "aliases": [
     "coin grid",
-    "paired harnessed horses with brass collar medallions"
+    "paired harnessed horses with brass collar medallions",
+    "torn slip, rubber stamp, ledger and coins lined along one counter"
    ],
    "concepts": [
     "coin",
@@ -4295,6 +4296,228 @@
     "reflection",
     "totem"
    ]
+  },
+  "E365": {
+   "name": "whisky tumbler and ice in the foreground on a torn release slip",
+   "aliases": [],
+   "concepts": [
+    "foreground",
+    "ice",
+    "release",
+    "slip",
+    "torn",
+    "tumbler",
+    "whisky"
+   ]
+  },
+  "E366": {
+   "name": "clerk bent over a ledger at a lamplit customs desk",
+   "aliases": [],
+   "concepts": [
+    "bent",
+    "clerk",
+    "custom",
+    "desk",
+    "lamplit",
+    "ledger"
+   ]
+  },
+  "E367": {
+   "name": "big foreground prop with a seated figure beyond it",
+   "aliases": [],
+   "concepts": [
+    "beyond",
+    "figure",
+    "foreground",
+    "it",
+    "prop",
+    "seat"
+   ]
+  },
+  "E368": {
+   "name": "transparent measuring cylinder on a diagonal with tariff labels on its scale",
+   "aliases": [],
+   "concepts": [
+    "cylinder",
+    "diagonal",
+    "label",
+    "measur",
+    "scale",
+    "tariff",
+    "transparent"
+   ]
+  },
+  "E369": {
+   "name": "bank guarantee envelope held toward the viewer by a uniformed clerk",
+   "aliases": [
+    "bank guarantee envelope held across a counter by the assessor"
+   ],
+   "concepts": [
+    "bank",
+    "clerk",
+    "envelope",
+    "guarantee",
+    "held",
+    "toward",
+    "uniform",
+    "viewer"
+   ]
+  },
+  "E370": {
+   "name": "head-on uniformed clerk framed within a painted border",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "frame",
+    "head-on",
+    "paint",
+    "uniform",
+    "within"
+   ]
+  },
+  "E371": {
+   "name": "overhead circular vat with a stream of liquid falling into its centre",
+   "aliases": [],
+   "concepts": [
+    "centre",
+    "disc",
+    "fall",
+    "liquid",
+    "overhead",
+    "stream",
+    "vat"
+   ]
+  },
+  "E372": {
+   "name": "nosing glass held over the vat by a hand",
+   "aliases": [],
+   "concepts": [
+    "glas",
+    "hand",
+    "held",
+    "nos",
+    "vat"
+   ]
+  },
+  "E373": {
+   "name": "clipboard at the vat rim with the copy running over it",
+   "aliases": [
+    "clipboard at the vat rim"
+   ],
+   "concepts": [
+    "clipboard",
+    "copy",
+    "it",
+    "rim",
+    "runn",
+    "vat"
+   ]
+  },
+  "E374": {
+   "name": "two different heights of stacked slips with rates checked side by side",
+   "aliases": [],
+   "concepts": [
+    "check",
+    "different",
+    "height",
+    "rat",
+    "side",
+    "slip",
+    "stack"
+   ]
+  },
+  "E375": {
+   "name": "ledger and pen in a soft-edged inset",
+   "aliases": [],
+   "concepts": [
+    "inset",
+    "ledger",
+    "pen",
+    "soft-edg"
+   ]
+  },
+  "E376": {
+   "name": "two narrow text columns below a single inset picture",
+   "aliases": [
+    "two narrow text columns below a paired inset"
+   ],
+   "concepts": [
+    "bars",
+    "below",
+    "inset",
+    "narrow",
+    "photo",
+    "single",
+    "text"
+   ]
+  },
+  "E377": {
+   "name": "string-tied packet of documents alone at the centre",
+   "aliases": [],
+   "concepts": [
+    "alone",
+    "centre",
+    "document",
+    "packet",
+    "string-ti"
+   ]
+  },
+  "E378": {
+   "name": "gouache and pencil grain over paper",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "gouache",
+    "grain",
+    "pencil"
+   ]
+  },
+  "E379": {
+   "name": "stippled pool of lamplight across a desk",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "lamplight",
+    "pool",
+    "stippl"
+   ]
+  },
+  "E380": {
+   "name": "three assessment stations on a counter with a slip, stamp, open ledger and small folded bill",
+   "aliases": [],
+   "concepts": [
+    "assessment",
+    "bill",
+    "counter",
+    "fold",
+    "ledger",
+    "open",
+    "slip",
+    "stamp",
+    "station"
+   ]
+  },
+  "E381": {
+   "name": "head-on assessor with a lamp and casks behind the counter",
+   "aliases": [],
+   "concepts": [
+    "assessor",
+    "cask",
+    "counter",
+    "head-on",
+    "lamp"
+   ]
+  },
+  "E382": {
+   "name": "ledger and pen beside a cropped photograph of the countryside",
+   "aliases": [],
+   "concepts": [
+    "countryside",
+    "cropp",
+    "ledger",
+    "pen",
+    "photo"
+   ]
   }
  },
  "posts": {
@@ -4975,6 +5198,44 @@
     "twin columns of company dispatches above five pinned blank paper slips",
     "narrow vertical crop of canopy lights through the right side of the events page",
     "nozzle in its cradle beside an edge crop of the coupé"
+   ]
+  },
+  "midday-2026-12-08": {
+   "elements": [
+    "E365",
+    "E366",
+    "E367",
+    "E368",
+    "E369",
+    "E381",
+    "E380",
+    "E371",
+    "E372",
+    "E373",
+    "E374",
+    "E382",
+    "E376",
+    "E377",
+    "E378",
+    "E379"
+   ],
+   "phrases": [
+    "whisky tumbler and ice in the foreground on a torn release slip",
+    "clerk bent over a ledger at a lamplit customs desk",
+    "big foreground prop with a seated figure beyond it",
+    "transparent measuring cylinder on a diagonal with tariff labels on its scale",
+    "bank guarantee envelope held across a counter by the assessor",
+    "head-on assessor with a lamp and casks behind the counter",
+    "three assessment stations on a counter with a slip, stamp, open ledger and small folded bill",
+    "overhead circular vat with a stream of liquid falling into its centre",
+    "nosing glass held over the vat by a hand",
+    "clipboard at the vat rim",
+    "two different heights of stacked slips with rates checked side by side",
+    "ledger and pen beside a cropped photograph of the countryside",
+    "two narrow text columns below a paired inset",
+    "string-tied packet of documents alone at the centre",
+    "gouache and pencil grain over paper",
+    "stippled pool of lamplight across a desk"
    ]
   }
  }

@@ -1,64 +1,186 @@
 {
- "chosen_by": "colorist",
- "signals": {
-  "move": "no price move: a customs release with the bill left open. The page is calm and warm (the liquid has arrived) with one cool counter-colour for everything still unresolved (final category, extra duty, interest)",
-  "news": "bulk Scotch cleared on a bond while classification and final duty stay open: amber liquid in a dark cask world, a teal 'open' mark",
-  "brand": "no company colour carried (United Spirits and Allied Blenders and Distillers are named, never branded); the editor's bookmark 20261128-191440-shots-23 sets the relationship: terracotta paper, glowing amber tumbler, sepia monochrome figure",
-  "sector": "spirits: cask wood, amber whisky, warm paper; customs: one cool stamp-ink teal",
-  "moment": "midday deep dive, no clock world, no sun",
-  "hook_word": "OPEN: teal, the one cool colour on the page"
- },
- "seeds": {
-  "from": "editor-art + library",
-  "art": "bookmarks/20261128-191440-shots-23/01.jpg",
-  "used": ["p0038", "p0013"],
-  "how": "Measured off the bookmark (PIL, 8 colours): terracotta ground #CA684D (77 %), shadow sienna #9B4C33, amber liquid #DC9660 / #CF5B2C, cream highlight #F5EADA, sepia #773928. The terracotta stays as the picture's own clay #B85A3E (art only: type on it reads 3.8:1, so no copy sits on clay). p0038 (cask) gave the relationship oxblood-espresso-caramel-cream: its oxblood #6F1D1B deepened and warmed to the cask ground #5E2214 (paper type 10.1:1), its #99582A kept as a step #7A3020 (7.6:1), its caramel #BB9457 lifted to whisky amber #F0A445 (5.9:1 on cask, figures and labels >= 28 px semibold only), its cream #FFE6A7 moved off yellow to paper #F7E7CF, its espresso #432818 darkened to object ink #22110A (15:1 on paper). p0013 gave only the cool counter: its petrol #0F4C5C reshaped to stamp teal #0F5A63 (ink on paper objects, 6.5:1) and lifted to open-teal #9ED6CC on cask (7.6:1); its plum, red and oranges dropped. Not more than 2 tokens within dE 6 of any seed colour."
- },
- "theme": "cask-amber-open-teal",
- "fonts_note": "route a: display Zodiak 700 (tension word Zodiak 700 italic if the cut exists, else upright), body Inter 500/600 · route c: display Clash Display 600, body Inter 500/600 — not colours, recorded for Sol. Not used in the last 10 covers.",
- "accent": "#F0A445",
- "counter": "#9ED6CC",
- "counter_on_paper": "#0F5A63",
- "glow": "#F0A445",
- "clay": "#B85A3E",
- "ground": ["#5E2214", "#7A3020"],
- "ground_step": "#7A3020",
- "type": "#F7E7CF",
- "type_soft": "#E6C7A8",
- "paper": "#F7E7CF",
- "ink": "#22110A",
- "plate": "#5E2214",
- "plate_type": "#F7E7CF",
- "hairline": "rgba(247,231,207,0.22)",
- "scrim": "rgba(46,16,9,0.78)",
- "gain": "#F0A445",
- "loss": "#9ED6CC",
- "grade_vf": "eq=contrast=1.04:saturation=0.97:gamma=1.0,colorbalance=rs=0.015:gs=0.004:bs=-0.012:rh=0.01:bh=-0.01,vignette=PI/9,noise=alls=4:allf=t",
- "brightness_band": "every page ground sits in the dark-warm cask band (L* 18-30). No light page grounds, no dark/light alternation (freshness E218). Paper appears only as objects inside the pictures (the release slip, the duty ledger, the stub), never as a page ground.",
- "cover": {
-  "ground": "#5E2214",
-  "ground_mid": "#B85A3E",
-  "headline": "#F7E7CF",
-  "tension": "#9ED6CC",
-  "sub": "#E6C7A8",
-  "mark": "#F0A445",
-  "note": "both options: paper claim on the cask band at the top 10.1:1; the claim never sits on clay (3.8:1). The tension word 'open' takes open-teal #9ED6CC (7.6:1). Amber #F0A445 lives in the whisky only (route a: the tumbler; route c: the backlit sight glass). Clay #B85A3E is route a's picture ground around the glass, darkening to cask toward the top where the claim sits. Route c: the photo's steel and shadow grade toward cask; no clay."
- },
- "explainer": {
-  "ground": ["#5E2214", "#7A3020"],
+  "chosen_by": "colorist",
+  "signals": {
+    "move": "no price move: a customs release with the bill left open. The page is calm and warm (the liquid has arrived) with one cool counter-colour for everything still unresolved (final category, extra duty, interest)",
+    "news": "bulk Scotch cleared on a bond while classification and final duty stay open: amber liquid in a dark cask world, a teal 'open' mark",
+    "brand": "no company colour carried (United Spirits and Allied Blenders and Distillers are named, never branded); the editor's bookmark 20261128-191440-shots-23 sets the relationship: terracotta paper, glowing amber tumbler, sepia monochrome figure",
+    "sector": "spirits: cask wood, amber whisky, warm paper; customs: one cool stamp-ink teal",
+    "moment": "midday deep dive, no clock world, no sun",
+    "hook_word": "OPEN: teal, the one cool colour on the page"
+  },
+  "seeds": {
+    "from": "editor-art + library",
+    "art": "bookmarks/20261128-191440-shots-23/01.jpg",
+    "used": [
+      "p0038",
+      "p0013"
+    ],
+    "how": "Measured off the bookmark (PIL, 8 colours): terracotta ground #CA684D (77 %), shadow sienna #9B4C33, amber liquid #DC9660 / #CF5B2C, cream highlight #F5EADA, sepia #773928. The terracotta stays as the picture's own clay #B85A3E (art only: type on it reads 3.8:1, so no copy sits on clay). p0038 (cask) gave the relationship oxblood-espresso-caramel-cream: its oxblood #6F1D1B deepened and warmed to the cask ground #5E2214 (paper type 10.1:1), its #99582A kept as a step #7A3020 (7.6:1), its caramel #BB9457 lifted to whisky amber #F0A445 (5.9:1 on cask, figures and labels >= 28 px semibold only), its cream #FFE6A7 moved off yellow to paper #F7E7CF, its espresso #432818 darkened to object ink #22110A (15:1 on paper). p0013 gave only the cool counter: its petrol #0F4C5C reshaped to stamp teal #0F5A63 (ink on paper objects, 6.5:1) and lifted to open-teal #9ED6CC on cask (7.6:1); its plum, red and oranges dropped. Not more than 2 tokens within dE 6 of any seed colour."
+  },
+  "theme": "cask-amber-open-teal",
+  "fonts_note": "route a: display Zodiak 700 (tension word Zodiak 700 italic if the cut exists, else upright), body Inter 500/600 · route c: display Clash Display 600, body Inter 500/600 — not colours, recorded for Sol. Not used in the last 10 covers.",
+  "accent": "#F0A445",
+  "counter": "#9ED6CC",
+  "counter_on_paper": "#0F5A63",
+  "glow": "#F0A445",
+  "clay": "#B85A3E",
+  "ground": [
+    "#5E2214",
+    "#7A3020"
+  ],
+  "ground_step": "#7A3020",
   "type": "#F7E7CF",
-  "accent_role": "amber = the Scotch itself and the treaty rates (75%, 40%, Rs 75): #F0A445 on cask",
-  "counter_role": "teal = whatever is still open: the final category, extra duty, interest, the old 150% ghost line — #9ED6CC on cask, #0F5A63 when printed on paper objects"
- },
- "slides": {
-  "1": {"palette": {"ground": "#5E2214", "accent": "#F0A445"}, "ink": "#F7E7CF", "counter": "#9ED6CC", "chromeColors": {"wm": "#F7E7CF", "brand": "#F0A445", "swipe": "#E6C7A8"}, "note": "cover, both options; claim paper, 'open' teal"},
-  "2": {"palette": {"ground": "#5E2214", "accent": "#F0A445"}, "ink": "#F7E7CF", "counter": "#9ED6CC", "chromeColors": {"wm": "#F7E7CF", "brand": "#F0A445", "swipe": "#E6C7A8"}, "note": "gauge slide: 75% and 40% marks in amber, the old 150% mark in teal as a ghost line; figures typeset on the object's own marks"},
-  "3": {"palette": {"ground": "#7A3020", "accent": "#F0A445"}, "ink": "#F7E7CF", "counter": "#9ED6CC", "follow": {"accent": "#9ED6CC"}, "chromeColors": {"wm": "#F7E7CF", "brand": "#F0A445", "swipe": "#E6C7A8"}, "note": "signature slide; the cover hero returns; follow footer in open-teal 28 px (5.7:1 on #7A3020, 7.6:1 where the scrim deepens to cask), body paper"},
-  "4": {"palette": {"ground": "#5E2214", "accent": "#9ED6CC"}, "ink": "#F7E7CF", "counter": "#F0A445", "chromeColors": {"wm": "#F7E7CF", "brand": "#9ED6CC", "swipe": "#E6C7A8"}, "note": "process rail: temporary assessment in amber, final decision and 'difference + interest' in teal; step text on cask, labels on paper objects in ink #22110A"},
-  "5": {"palette": {"ground": "#5E2214", "accent": "#F0A445"}, "ink": "#F7E7CF", "counter": "#9ED6CC", "chromeColors": {"wm": "#F7E7CF", "brand": "#F0A445", "swipe": "#E6C7A8"}, "note": "wild picture slide (blending line); company names in paper semibold, callout dots amber, 'higher duty' callout teal; copy on a cask scrim"},
-  "6": {"palette": {"ground": "#5E2214", "accent": "#F0A445"}, "ink": "#F7E7CF", "counter": "#9ED6CC", "chromeColors": {"wm": "#F7E7CF", "brand": "#F0A445", "swipe": "#E6C7A8"}, "note": "versus on one baseline: 'Old eligible Scotch rate Rs 150' in teal, 'Opening treaty rate Rs 75' in amber, both same size and baseline, labels paper; if printed on a paper ledger object, amounts in ink #22110A and stamp teal #0F5A63"},
-  "7": {"palette": {"ground": "#7A3020", "accent": "#9ED6CC"}, "ink": "#F7E7CF", "counter": "#F0A445", "chromeColors": {"wm": "#F7E7CF", "brand": "#9ED6CC", "swipe": "#E6C7A8"}, "note": "magazine columns on the cask step; the closing line in paper 600, the two things to watch flagged teal"},
-  "8": {"palette": {"ground": "#5E2214", "accent": "#F0A445"}, "ink": "#F7E7CF", "counter": "#9ED6CC", "chromeColors": {"wm": "#F7E7CF", "brand": "#F0A445", "swipe": "#E6C7A8"}, "note": "solo follow slide on cask: 'The bill behind the blend' in paper, 'Follow The Rupee Magazine' in amber (5.9:1, >= 56 px semibold), one reduced cue from the art"}
- },
- "rejected": "a light terracotta page with dark type (ink on clay 4.0:1, below the cover's 7); alternating paper/cask pages (E218); a gold-on-black luxury whisky look (generic, not this story)"
+  "type_soft": "#E6C7A8",
+  "paper": "#F7E7CF",
+  "ink": "#22110A",
+  "plate": "#5E2214",
+  "plate_type": "#F7E7CF",
+  "hairline": "rgba(247,231,207,0.22)",
+  "scrim": "rgba(46,16,9,0.78)",
+  "gain": "#F0A445",
+  "loss": "#9ED6CC",
+  "grade_vf": "eq=contrast=1.04:saturation=0.97:gamma=1.0,colorbalance=rs=0.015:gs=0.004:bs=-0.012:rh=0.01:bh=-0.01,vignette=PI/9,noise=alls=4:allf=t",
+  "brightness_band": "every page ground sits in the dark-warm cask band (L* 18-30). No light page grounds, no dark/light alternation (freshness E218). Paper appears only as objects inside the pictures (the release slip, the duty ledger, the stub), never as a page ground.",
+  "cover": {
+    "ground": "#5E2214",
+    "ground_mid": "#B85A3E",
+    "headline": "#F7E7CF",
+    "tension": "#9ED6CC",
+    "sub": "#E6C7A8",
+    "mark": "#F0A445",
+    "note": "both options: paper claim on the cask band at the top 10.1:1; the claim never sits on clay (3.8:1). The tension word 'open' takes open-teal #9ED6CC (7.6:1). Amber #F0A445 lives in the whisky only (route a: the tumbler; route c: the backlit sight glass). Clay #B85A3E is route a's picture ground around the glass, darkening to cask toward the top where the claim sits. Route c: the photo's steel and shadow grade toward cask; no clay."
+  },
+  "explainer": {
+    "ground": [
+      "#5E2214",
+      "#7A3020"
+    ],
+    "type": "#F7E7CF",
+    "accent_role": "amber = the Scotch itself and the treaty rates (75%, 40%, Rs 75): #F0A445 on cask",
+    "counter_role": "teal = whatever is still open: the final category, extra duty, interest, the old 150% ghost line — #9ED6CC on cask, #0F5A63 when printed on paper objects"
+  },
+  "slides": {
+    "1": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#9ED6CC",
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "note": "cover, both options; claim paper, 'open' teal"
+    },
+    "2": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#9ED6CC",
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "note": "gauge slide: 75% and 40% marks in amber, the old 150% mark in teal as a ghost line; figures typeset on the object's own marks"
+    },
+    "3": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#9ED6CC",
+      "follow": {
+        "accent": "#9ED6CC"
+      },
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "note": "signature slide; the cover hero returns; follow footer in open-teal 28 px (5.7:1 on #7A3020, 7.6:1 where the scrim deepens to cask), body paper"
+    },
+    "4": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#9ED6CC"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#F0A445",
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#9ED6CC",
+        "swipe": "#E6C7A8"
+      },
+      "note": "process rail: temporary assessment in amber, final decision and 'difference + interest' in teal; step text on cask, labels on paper objects in ink #22110A"
+    },
+    "5": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#9ED6CC",
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "note": "wild picture slide (blending line); company names in paper semibold, callout dots amber, 'higher duty' callout teal; copy on a cask scrim"
+    },
+    "6": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#9ED6CC",
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "note": "versus on one baseline: 'Old eligible Scotch rate Rs 150' in teal, 'Opening treaty rate Rs 75' in amber, both same size and baseline, labels paper; if printed on a paper ledger object, amounts in ink #22110A and stamp teal #0F5A63"
+    },
+    "7": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#9ED6CC"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#F0A445",
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#9ED6CC",
+        "swipe": "#E6C7A8"
+      },
+      "note": "magazine columns on the cask step; the closing line in paper 600, the two things to watch flagged teal"
+    },
+    "8": {
+      "palette": {
+        "ground": "#7A3020",
+        "accent": "#F0A445"
+      },
+      "ink": "#F7E7CF",
+      "counter": "#9ED6CC",
+      "chromeColors": {
+        "wm": "#F7E7CF",
+        "brand": "#F0A445",
+        "swipe": "#E6C7A8"
+      },
+      "note": "solo follow slide on cask: 'The bill behind the blend' in paper, 'Follow The Rupee Magazine' in amber (5.9:1, >= 56 px semibold), one reduced cue from the art"
+    }
+  },
+  "rejected": "a light terracotta page with dark type (ink on clay 4.0:1, below the cover's 7); alternating paper/cask pages (E218); a gold-on-black luxury whisky look (generic, not this story)",
+  "approved": [
+    "#9ED6CC",
+    "#E6C7A8",
+    "#F0A445",
+    "#F7E7CF"
+  ]
 }

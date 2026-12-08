@@ -35,7 +35,7 @@ HOOK: Bulk Scotch clears customs. Its duty bill stays open.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): The treaty halved the duty on eligible Scotch to 75%.
 BODY 1 — insight: Customs has eased a bank-credit hurdle while the duty dispute is still open.
-REHOOK 1: What does customs call the liquid in the tank?
+REHOOK 1: Will customs count bulk Scotch as whisky or a blending ingredient?
 BODY 2 — insight: That customs category can change the cost of the Scotch that goes into Indian blends.
 REHOOK 2: Where would a higher duty show up?
 BODY 3 — insight: Follow final customs assessments and what the whisky makers disclose about ingredient costs.
@@ -49,8 +49,19 @@ CTA: Follow The Rupee Magazine to see which import bills reach the bottling line
 | 1 | Cover | Bulk Scotch clears customs. Its duty bill stays open. | What rate is at stake? |
 | 2 | Number | The India–UK trade deal took eligible Scotch from 150% duty to 75%. F3. | What did customs ease while it decides? |
 | 3 | Character | India now lets seized bulk Scotch out on a written promise. Customs has waived the bank guarantee, a bank's promise to pay. F1. Follow The Rupee Magazine for the costs behind Indian whisky. | Who still owes the bill? |
-| 4 | Steps | Indian importers can seek a temporary duty calculation. They may owe the difference and interest after the final decision. F2. | What does customs call the liquid in the tank? |
+| 4 | Steps | Indian importers can seek a temporary duty calculation. They may owe the difference and interest after the final decision. F2. | Will customs count bulk Scotch as whisky or a blending ingredient? |
 | 5 | Photo | United Spirits Limited uses bulk Scotch in local blends. Allied Blenders and Distillers Limited flagged the dispute. A higher duty can raise ingredient costs. F4, F5. | How far apart are the old and treaty bills? |
 | 6 | Versus | Screenshot-ready rupee maths. Labels: Old eligible Scotch rate / Opening treaty rate for eligible Scotch. F3, F6. | Where would a higher duty show up? |
 | 7 | Document | Watch customs' final decision on the type of imported Scotch. Then check what the whisky makers report about ingredient costs. Closing line above. F2, F4, F5. | — |
 | 8 | End | Head: The bill behind the blend. Sub: Follow The Rupee Magazine to see which import bills reach the bottling line. | — |
+
+## Cover selection and additional verification
+
+- Editor override: “Cover option a”. The saved gouache direction and palette carry through the slides.
+- F7. United Spirits Limited closed at ₹1,477.00 on 7 December 2026 versus ₹1,468.00 on 4 December, up 0.61%. Allied Blenders and Distillers Limited closed at ₹859.50 versus ₹876.10, down 1.89%. [NSE 7 Dec bhavcopy](https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261207_F_0000.csv.zip) · [Allied Blenders, Yahoo Finance](https://query1.finance.yahoo.com/v8/finance/chart/ABDL.NS?period1=1796256000&period2=1796688000&interval=1d). The closes are market context with no attribution to the customs directive. [NSE quote](https://www.nseindia.in/get-quote/equity/UNITDSPR/United-Spirits-Limited) · [Yahoo Finance daily closes](https://query1.finance.yahoo.com/v8/finance/chart/UNITDSPR.NS?period1=1796256000&period2=1796688000&interval=1d) · [Business Standard NSE quote](https://www.business-standard.com/markets/united-spirits-ltd-share-price-8036.html).
+- Slide 7 archive inset: Scotch casks at Balgray Whisky Bond, Scotland. The photograph illustrates storage in Scotland. [Roger Griffith, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Balgray_Bond,_whisky_barrels,_Barrmill,_Ayrshire.JPG).
+
+## Taste calls
+
+- The shared red ground keeps the illustration series continuous. The cover retains the editor-selected upper-left headline arrangement.
+- The chosen cover sets one focal scene and keeps the still restrained before the motion pass.

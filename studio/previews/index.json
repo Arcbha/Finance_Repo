@@ -362,6 +362,111 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-08",
+   "kind": "carousel",
+   "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/01.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/02.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/03.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/04.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/05.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/06.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/07.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-08/08.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/08.png"
+    }
+   ],
+   "caption": "India has eased customs clearance for bulk Scotch. The final duty decision can still change what Indian blenders pay for an ingredient.",
+   "rendered": "2026-12-08T12:50:33Z",
+   "created": "2026-12-08T12:04:04Z",
+   "postDate": "2026-12-08",
+   "coverOptions": {
+    "poster": "midday-2026-12-08-cover",
+    "chosen": "a",
+    "why": "The editor’s art carries the arrival and the unsettled bill in one scene.",
+    "editor_pick": "a",
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+      "idea": "The Scotch has arrived while a customs assessor still writes up the bill.",
+      "beats": "Turns the reference’s background reader into the person deciding what the Scotch will cost.",
+      "src": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+      "idea": "An opened customs seal and an unfilled duty tag hang on a tank of Scotch.",
+      "beats": "Tells both halves of the news with real industrial hardware seen up close.",
+      "src": "studio/posters/midday-2026-12-08-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 11.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 11.0,
+      "weekly_pct": 1.0,
+      "minutes": 5.5
+     }
+    },
+    "tokens": {
+     "input": 46,
+     "output": 28157,
+     "cache_read": 2027903,
+     "cache_write": 121928,
+     "total": 2178034
+    },
+    "minutes": 5.5,
+    "failovers": 0,
+    "finished": "2026-12-08T12:12:37+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "postmarket-2026-12-08",
    "kind": "carousel",
    "title": "Nifty slips back below 26,000",
@@ -428,75 +533,6 @@
     "failovers": 0,
     "finished": "2026-12-08T12:30:17+00:00",
     "kind": "postmarket"
-   }
-  },
-  {
-   "slug": "midday-2026-12-08",
-   "kind": "carousel",
-   "title": "Bulk Scotch clears customs. Its duty bill stays open.",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg",
-     "full": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "India has eased customs clearance for bulk Scotch. The final duty decision can still change what Indian blenders pay for an ingredient.",
-   "rendered": "2026-12-08T12:15:57Z",
-   "created": "2026-12-08T12:04:04Z",
-   "coverOptions": {
-    "poster": "midday-2026-12-08-cover",
-    "chosen": "a",
-    "why": "The editor’s art carries the arrival and the unsettled bill in one scene.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Bulk Scotch clears customs. Its duty bill stays open.",
-      "idea": "The Scotch has arrived while a customs assessor still writes up the bill.",
-      "beats": "Turns the reference’s background reader into the person deciding what the Scotch will cost.",
-      "src": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Bulk Scotch clears customs. Its duty bill stays open.",
-      "idea": "An opened customs seal and an unfilled duty tag hang on a tank of Scotch.",
-      "beats": "Tells both halves of the news with real industrial hardware seen up close.",
-      "src": "studio/posters/midday-2026-12-08-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 11.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 11.0,
-      "weekly_pct": 1.0,
-      "minutes": 5.5
-     }
-    },
-    "tokens": {
-     "input": 46,
-     "output": 28157,
-     "cache_read": 2027903,
-     "cache_write": 121928,
-     "total": 2178034
-    },
-    "minutes": 5.5,
-    "failovers": 0,
-    "finished": "2026-12-08T12:12:37+00:00",
-    "kind": "midday"
    }
   },
   {
