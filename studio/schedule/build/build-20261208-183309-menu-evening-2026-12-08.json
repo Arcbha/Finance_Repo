@@ -5,9 +5,40 @@
   "item": "2026-12-08-evening-menu",
   "prefer": "main",
   "added": "2026-12-08T18:33:09+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-08T18:45:52+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "4 candidates",
+  "preview": "",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude sonnet (account main) finished the work Sol started.",
+  "finished": "2026-12-08T18:49:47+05:30",
+  "cost": {
+    "session_pct": 9.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 9.0,
+        "weekly_pct": 1.0,
+        "minutes": 2.3
+      }
+    },
+    "tokens": {
+      "input": 112270,
+      "output": 23769,
+      "cache_read": 951193,
+      "cache_write": 162966,
+      "total": 1250198
+    },
+    "minutes": 2.3,
+    "failovers": 0,
+    "finished": "2026-12-08T13:19:42+00:00",
+    "kind": "menu"
+  }
 }
