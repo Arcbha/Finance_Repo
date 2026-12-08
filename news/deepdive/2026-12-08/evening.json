@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-08",
+ "edition": "evening",
+ "status": "menu",
+ "made": "2026-12-08T18:49:12+05:30",
+ "decide_by": "2026-12-08T19:30:00+05:30",
+ "top": "c1",
+ "excluded": [
+  {
+   "subject": "Market close / Nifty below 26,000; consumer durables and realty moves",
+   "why": "post-market 2026-12-08 picks"
+  },
+  {
+   "subject": "Data Patterns fighter-jet bid and defence stocks",
+   "why": "post-market 2026-12-08; midday also had a defence-rankings candidate"
+  },
+  {
+   "subject": "Fed decision calendar and gold ahead of the Fed (25 bps hike buzz)",
+   "why": "post-market 2026-12-08 and the pre-market Fed/Australia rate slide; no India-specific long read"
+  },
+  {
+   "subject": "Brent / global tech / rupee flows, Hormuz oil, Matangi and Encube IPOs, Fortis, AU SFB, Dilip Buildcon, LG, Tips",
+   "why": "pre-market 2026-12-08 picks"
+  },
+  {
+   "subject": "Scotch whisky customs dispute",
+   "why": "today's midday deep dive (chosen c1)"
+  },
+  {
+   "subject": "Adani Enterprises bond yields, SGB redemption, defence rankings, AvenuesAI",
+   "why": "today's unbuilt midday candidates; avoided to not duplicate"
+  },
+  {
+   "subject": "RBI rate hikes, GST collections, Mahavitaran, KSH International, HG Infra, India fixed investment and household spending",
+   "why": "deep-dive subjects of the last 7 days (12-01 to 12-07)"
+  },
+  {
+   "subject": "Tesla-SpaceX merger collapse and the $168 bn wipe-out",
+   "why": "the day's big global story but no India angle with two-source figures; it is a US-market story, left for roundups"
+  },
+  {
+   "subject": "India may extend bond tax benefit to foreign corporate debt investors",
+   "why": "only one source (a report-says item); the June 2026 exemption covered government bonds only, nothing confirms corporate debt"
+  },
+  {
+   "subject": "RBI polymer Rs 10 / Rs 20 note trial",
+   "why": "a trial from 2027, no market or money mechanism for a retail investor"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "c1",
+   "lens": "stock",
+   "subject": "Tata Steel and APL Apollo Tubes",
+   "title": "Tata Steel bets Rs 16,756 crore on pipes",
+   "why_today": "The detailed public statement of the open offer was published on 8 December: it opens 15 January at Rs 2,301.40, about 46% above APL Apollo Tubes' market price.",
+   "angle": "Explains why a steelmaker wants a pipe maker (5 MTPA capacity, the 7.5 to 15.5 MTPA platform target), how an open offer forces a buyer to bid for 26% from everyone, and why the market price sits so far below the offer.",
+   "not_a_repeat": "Neither pre-market nor post-market covered it, and midday was whisky; it is a company-and-deal read, not a market move.",
+   "figures": [
+    "Open offer for 26% (7,28,06,387 shares) at Rs 2,301.40, up to Rs 16,755.66 crore",
+    "Offer window 15 to 29 January 2027; Tata Steel already holds 9.91% from a Rs 2,100 block deal on 23 November",
+    "APL Apollo shares down 28.26% in a month; Tata Steel dropped the planned transfer of its tubes and colour-coated businesses on 1 December"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/tata-steels-16-756-crore-open-offer-for-apl-apollo-check-dates-price-and-other-key-details-should-you-participate-11796725657691.html"
+    },
+    {
+     "outlet": "Multibagg (company-filing summary)",
+     "url": "https://www.multibagg.ai/market-pulse/articles/tata-steel-apl-apollo-offer-announcement-cmx4o82i4000a2rp722eto1md"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lens": "sector",
+   "subject": "Newly listed companies: IPO lock-in expiries (capital-markets sector)",
+   "title": "$94 billion of IPO shares are about to unlock",
+   "why_today": "Nuvama's tally published this week: 119 companies' pre-listing lock-ins end between 7 December and 31 March, with SBI Funds Management the biggest on 18 January.",
+   "angle": "Explains what a lock-in is, who can sell when it ends, why the percentage of equity unlocked (65% for CMR Green, 70% for SBI Funds Management) matters more than the dollar total, and what past unlocks did.",
+   "not_a_repeat": "Pre-market had Matangi and Encube IPO listings as new issues; this is the exit side of the IPO boom, nobody covered it.",
+   "figures": [
+    "$94 billion across 119 companies, 7 Dec 2026 to 31 Mar 2027 (Nuvama)",
+    "SBI Funds Management: 1,428 million shares, 70% of equity, on 18 January",
+    "Turtlemint 54% on 28 December; NSE 0.8% on 21 December"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/ipo-lock-in-expiry-94-bln-worth-of-shares-set-to-unlock-across-119-companies-by-march-2027-nse-hero-motors-in-focus-11796717412591.html"
+    },
+    {
+     "outlet": "Business Standard",
+     "url": "https://www.business-standard.com/markets/news/ipo-lock-in-expiry-119-firms-to-see-94-bn-shares-open-for-trade-by-march-126120700555_1.html"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lens": "macro",
+   "subject": "RBI's dollar promises",
+   "title": "RBI owes the market $239 billion in dollars",
+   "why_today": "A Bloomberg report on 8 December says the RBI has cut its offshore short-dollar bets by $15-20 billion after the rupee gained 3% in November.",
+   "angle": "Explains the forward book in plain words: the RBI sells dollars today and promises to deliver more later, so reserves look bigger than the dollars it can really use; shows what a calmer rupee gives it back.",
+   "not_a_repeat": "Pre-market had rupee flows as one line; the RBI-hike deep dive of last week was about rates. This is the reserves and promises mechanism, a slower macro read.",
+   "figures": [
+    "Net short forward dollar position about $239 billion in September, $231.4 billion at end-October (reported)",
+    "Offshore part reportedly down about $15-20 billion since November (Bloomberg via Mint; single source, show as 'reported' or leave off the slide)",
+    "Unencumbered reserves cover about 7 months of imports in October against 10 a year earlier (IDFC First Bank)"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/rbi-cuts-offshore-short-dollar-bets-by-up-to-20-billion-as-rupee-rebounds-3-in-november-11796727050701.html"
+    },
+    {
+     "outlet": "PTI via Deccan Chronicle (IDFC First Bank report, 9 Nov 2026)",
+     "url": "https://www.deccanchronicle.com/amp/business/rbis-239-bn-forward-dollar-bets-may-cap-rupee-gains-despite-fpi-inflows-report-2002899"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lens": "stock",
+   "subject": "Castrol India open offer",
+   "title": "Rs 11.50 a share: who owns Castrol's price?",
+   "why_today": "Reports today say SEBI may overrule the Rs 11.50 dividend deduction from the Castrol India open offer, after the small-investor group SIREN complained; tendering opens 24 December.",
+   "angle": "Explains how an open offer price is built (Rs 194.04 plus Rs 16.91 interest minus Rs 11.50 dividends = Rs 199.45) and why one rule's reading decides about Rs 296 crore for small shareholders.",
+   "not_a_repeat": "Not in any roundup today; a second stock, kept lower because c1 is also an open offer and the SEBI step is only reported, not confirmed. Second open offer: run only if c1 is not picked, never both.",
+   "figures": [
+    "Offer Rs 199.45 a share for 26% (25.72 crore shares), about Rs 5,129 crore",
+    "Rs 11.50 deducted; without it Rs 210.95; SIREN puts the gap at about Rs 295.75 crore",
+    "Tendering 24 December 2026 to 7 January 2027"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/castrol-india-open-offer-will-sebi-intervene-in-11-50-dividend-deduction-case-all-about-case-and-who-raised-it-11796732764496.html"
+    },
+    {
+     "outlet": "Lapaas Voice",
+     "url": "https://lapaasvoice.com/castrol-india-open-offer-investor-group-challenges-%E2%82%B911-50-price-cut-seeks-sebi-intervention/"
+    }
+   ]
+  }
+ ]
+}
