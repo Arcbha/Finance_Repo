@@ -102,13 +102,18 @@
    "stage": "adopted",
    "at": "2026-12-08T13:08:46Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T13:12:45Z",
+   "note": "Cover loop shot; gate 'Cover motion honest' still fails: Seedance restyles/shifts bottom band (slide 0.43, Δ19) after one re-brief; accepted"
   }
  ],
  "command": "/deepdive midday 2026-12-08",
  "pipeline": "carousel",
- "status": "open",
+ "status": "done",
  "stage": "done",
- "updated": "2026-12-08T13:08:46Z",
+ "updated": "2026-12-08T13:12:45Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

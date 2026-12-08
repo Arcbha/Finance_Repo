@@ -4524,7 +4524,8 @@
   "E383": {
    "name": "painterly illustrated clerk at a desk by a lantern",
    "aliases": [
-    "painted clerk at a desk with a lantern"
+    "painted clerk at a desk with a lantern",
+    "clerk at a desk handing a paper under lantern light"
    ],
    "concepts": [
     "clerk",
@@ -4612,7 +4613,8 @@
   "E391": {
    "name": "photo crop pair side by side",
    "aliases": [
-    "two photo crops side by side"
+    "two photo crops side by side",
+    "two photo crop cards side by side"
    ],
    "concepts": [
     "crop",
@@ -4643,7 +4645,9 @@
   },
   "E394": {
    "name": "oak barrel with whisky pouring",
-   "aliases": [],
+   "aliases": [
+    "whisky pouring into a barrel"
+   ],
    "concepts": [
     "barrel",
     "oak",
@@ -4653,7 +4657,9 @@
   },
   "E395": {
    "name": "tied paper bundle",
-   "aliases": [],
+   "aliases": [
+    "tied bundle of papers on the follow slide"
+   ],
    "concepts": [
     "bundle",
     "document",
@@ -4678,6 +4684,52 @@
     "art",
     "body",
     "headline"
+   ]
+  },
+  "E398": {
+   "name": "whisky tumbler with old clerk reading a ledger beside a lantern",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "lantern",
+    "ledger",
+    "old",
+    "read",
+    "tumbler",
+    "whisky"
+   ]
+  },
+  "E399": {
+   "name": "two stacks of paper sheets with big rupee numerals",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "numeral",
+    "rupee",
+    "sheet",
+    "stack"
+   ]
+  },
+  "E400": {
+   "name": "painterly sepia illustration world on every slide",
+   "aliases": [],
+   "concepts": [
+    "illustration",
+    "painterly",
+    "sepia",
+    "world"
+   ]
+  },
+  "E401": {
+   "name": "slip, rubber stamp and ledger standing on a counter",
+   "aliases": [],
+   "concepts": [
+    "counter",
+    "ledger",
+    "rubber",
+    "slip",
+    "stamp",
+    "stand"
    ]
   }
  },
@@ -5363,30 +5415,28 @@
   },
   "midday-2026-12-08": {
    "elements": [
-    "E384",
-    "E383",
+    "E398",
+    "E001",
     "E003",
-    "E393",
+    "E383",
+    "E401",
     "E394",
-    "E386",
+    "E399",
     "E391",
     "E395",
-    "E389",
-    "E396",
-    "E397"
+    "E400"
    ],
    "phrases": [
-    "whisky tumbler glass with ice on cover",
-    "painted clerk at a desk with a lantern",
+    "whisky tumbler with old clerk reading a ledger beside a lantern",
+    "small glow around the raised lamp",
     "glass test tube gauge with percent labels",
-    "row of three small desk props on a table",
-    "oak barrel with whisky pouring",
-    "two paper stacks as bar comparison",
-    "two photo crops side by side",
-    "tied paper bundle",
-    "single warm brick-red painted world across all slides",
-    "dark caption plates over painted art",
-    "headline top over art over body"
+    "clerk at a desk handing a paper under lantern light",
+    "slip, rubber stamp and ledger standing on a counter",
+    "whisky pouring into a barrel",
+    "two stacks of paper sheets with big rupee numerals",
+    "two photo crop cards side by side",
+    "tied bundle of papers on the follow slide",
+    "painterly sepia illustration world on every slide"
    ]
   }
  }

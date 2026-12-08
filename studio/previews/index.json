@@ -369,9 +369,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-08/01.jpg",
-     "full": "studio/carousels/midday-2026-12-08/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-08/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-08/01.jpg",
+     "full": "studio/carousels/midday-2026-12-08/out/01.mp4"
     },
     {
      "type": "image",
@@ -410,7 +411,7 @@
     }
    ],
    "caption": "India has eased customs clearance for bulk Scotch. The final duty decision can still change what Indian blenders pay for an ingredient.",
-   "rendered": "2026-12-08T12:58:54Z",
+   "rendered": "2026-12-08T13:12:44Z",
    "created": "2026-12-08T12:04:04Z",
    "postDate": "2026-12-08",
    "coverOptions": {
