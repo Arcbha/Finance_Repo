@@ -29,3 +29,27 @@ Scores out of 2 in order: useful today · fresh · balanced · sourced · safe.
 3. Slide 7: Confirm the 8 December provisional equity cash flows from two dated sources before using the numbers. The Nikkei close, direction of the rupee, intraday Brent threshold and the Fed timetable can be used.
 
 The company rows now have adequate verified daily moves for Bharat Forge Limited, BEML Limited, Bharat Electronics Limited, Adani Green Energy Limited and Adani Power Limited. The Adani Power row can describe its intraday recovery without assigning an unverified cause.
+
+## Final · 8 December 2026
+
+**Verdict · 3 fixes (loop 1)**
+
+1. Slides 5 and 6, who is in which group. Slide 5 says "its group led bidding", but notes.md says reports named the Bharat Forge-led bid as front-runner, and nowhere says Data Patterns sits in that group. Slide 6 then calls Bharat Forge the front-runner and Bharat Electronics "in the rival group". A cold reader cannot tell which group is whose. Name it on slide 5 ("the Bharat Forge-led group", only if Data Patterns' role is sourced, else say what its filing confirms: it bid, no result yet). On slide 6 use "Bharat Forge-led group named front-runner (reports)" and "Rival group with L&T" for Bharat Electronics. Also the Adani Power row ("No confirmed cause found") is not a story and breaks "Five stocks, five stories". Swap it for Adani Green Energy (+0.46%, Khavda battery storage, F13, company statement plus Moneycontrol) or BEML (+1.32%, F11), or retitle the slide "Five stocks on the move". Owner: storyteller.
+2. Slide 7, drop the 7 December flows sentence. It is a closing slide for 8 December carrying the previous day's flows, from Downstox and Wright (neither ET/Mint nor an exchange). It adds stale, thinly sourced weight to a slide the audit flags at 45% text. Keep the Fed time (F21), the rupee and Brent. Owner: storyteller.
+3. Slide 2, cold read of the headline. The cover says "slips" and the table shows Nifty +0.05% in green, with no line saying what slipped. Add one plain line under the chart: "Closed 64.65 points under 26,000, a hair above yesterday's close." Also the audit's cover-loop gate (cover is a still) still fails: shoot the loop with `poster.py loop`. Owner: storyteller, then poster-artist.
+
+**Checked and fine.** Figures on slides 2, 4, 5, 6 and 7 match notes.md F02–F15, F22, F23. The Fed time (12:30 am IST Thursday 10 December) is correct. No calendar hook has gone by. Slide 3 carries "Follow The Rupee Magazine" in the accent, and slide 8 is the solo follow with no recap slide. The source outlet is never named. Nothing reads as advice. Slide 5 correctly says "no official result yet". Nifty Auto absent, breadth held out, and the Sensex two-source figure are accepted as designed.
+
+**Macro made practical.** The defence story names Data Patterns, Bharat Forge and Bharat Electronics with their moves; the cause sits on the same slides. PASS.
+
+**Ceiling.** The cover does not beat the editor's art. It is a faithful, well-lit retro-airbrush derivative of the stage bookmark, and its one extra is the 26,000 footlight rail, which makes the level a physical line. It does not beat the best recent cover for character, because the performer is small. Not a fail.
+
+**Same artist.** Slides 1, 3, 4, 5, 7 and 8 stay in the same grainy airbrush theatre world. Slide 6 is flat type on cream (45% text, 89% flat) and slide 2 is a flat chart card. Both leave the artist's material. Slide 8's stub reads slightly CG-glossy. Taste signals only; slide 6 would be the first to give a stage-floor texture or crop.
+
+**Screenshot slide.** Slide 2 (the intraday line plus the index table) stands alone when forwarded. Slide 5 (dust-sheet reveal plus +9.61%) is the hook that reads without context.
+
+**Shape spine.** The reveal on slide 5 is the strongest "open line". Slide 7's "The Fed speaks after the close" does make the swipe to slide 8 land.
+
+Cold read: slides 2, 5 and 6 lose it, as above (fixes 1 and 3). Not PASS until fixed.
+
+Engine gates still red, not desk-owned: Cover moves, Sameness review (needs the freshness agent).

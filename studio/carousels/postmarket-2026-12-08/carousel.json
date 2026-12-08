@@ -104,6 +104,7 @@
    "copy": [
     "8 December · Close",
     "It crossed 26,000, then gave it back.",
+    "It closed 64.65 points under 26,000, a hair above Monday's close.",
     "26,142.05 high",
     "25,935.35 close",
     "Nifty 50",
@@ -114,11 +115,9 @@
     "−0.08%",
     "Nifty Bank",
     "64,155.65",
-    "−0.17%",
-    "India VIX",
-    "14.43"
+    "−0.17%"
    ],
-   "chartArea": 0.5,
+   "chartArea": 0.3,
    "art": "Intraday Nifty 5-minute closes with the 26,000 level as a band.",
    "cite": "studio/carousels/postmarket-2026-12-08/notes.md"
   },
@@ -178,15 +177,15 @@
    "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-4.png",
    "artFact": "A lit house and car on one side, a dim film reel on the other.",
    "palette": {
-    "ground": "#F8E6E0",
-    "accent": "#2F7A5B"
+    "ground": "#2E0E16",
+    "accent": "#6CC79A"
    },
    "chromeColors": {
-    "wm": "#24120E",
-    "brand": "#A3301C",
-    "swipe": "#6B4A3A"
+    "wm": "#F5E6C8",
+    "brand": "#F7B548",
+    "swipe": "#D9BFA0"
    },
-   "chromeInk": "dark",
+   "chromeInk": "light",
    "copy": [
     "Sector indices · 8 December",
     "Durables up, media down",
@@ -233,7 +232,7 @@
    "copy": [
     "Data Patterns (India) Limited",
     "+9.61%",
-    "Reports say its group led bidding to build fighter-jet prototypes. It confirmed its bid; no official result yet."
+    "Reports name a Bharat Forge-led group front-runner for fighter-jet prototypes. Data Patterns confirmed its bid; no official result yet."
    ],
    "wild": true,
    "seedreamAssets": [
@@ -266,22 +265,22 @@
    "chromeInk": "dark",
    "copy": [
     "Stocks in the news",
-    "Five stocks, five stories.",
+    "Five stocks on the move.",
     "Data Patterns",
     "+9.61%",
     "Fighter-jet bid; no result yet.",
     "Bharat Forge",
     "+6.80%",
-    "Named the bid front-runner.",
+    "Reported bid front-runner.",
     "Bharat Electronics",
     "−2.77%",
-    "In the rival group.",
+    "Reported in the rival group.",
     "Adani Power",
     "−5.47%",
-    "No confirmed cause found.",
+    "Selling eased by the close.",
     "Juniper Green Energy",
     "+3.26%",
-    "Its project is now fully online."
+    "Project now fully online."
    ],
    "art": "Typeset dispatch rows.",
    "cite": "studio/carousels/postmarket-2026-12-08/notes.md"
@@ -312,8 +311,7 @@
     "What to watch",
     "The Fed speaks after the close.",
     "The US Fed decides at 12:30 am IST on Thursday 10 December.",
-    "The rupee held near ₹92.5 a dollar; Brent traded below $90.",
-    "On 7 December, foreigners bought ₹684 crore, domestic funds ₹3,345 crore."
+    "The rupee held near ₹92.5 a dollar; Brent traded below $90."
    ],
    "seedreamAssets": [
     "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-7.png"
@@ -325,25 +323,25 @@
    "type": "end",
    "slot": "follow",
    "component": "CTA",
-   "look": "admission-stub",
+   "look": "empty-stage-stub",
    "motif": "object",
    "layout": "annotated-object",
    "medium": "editor-art",
-   "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-8.png",
+   "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-8b.png",
    "artFact": "A blank admission stub: the follow is the ticket.",
    "palette": {
-    "ground": "#F8E6E0",
-    "accent": "#A3301C"
+    "ground": "#2E0E16",
+    "accent": "#F7B548"
    },
    "chromeColors": {
-    "wm": "#24120E",
-    "brand": "#A3301C",
-    "swipe": "#6B4A3A"
+    "wm": "#F5E6C8",
+    "brand": "#F7B548",
+    "swipe": "#D9BFA0"
    },
-   "chromeInk": "dark",
+   "chromeInk": "light",
    "cite": "studio/carousels/postmarket-2026-12-08/notes.md",
    "seedreamAssets": [
-    "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-8.png"
+    "studio/carousels/postmarket-2026-12-08/assets/seedream/slide-8b.png"
    ],
    "line": "Who holds the spotlight after the Fed?",
    "cta": "Follow The Rupee Magazine for tomorrow's cue.",
@@ -352,7 +350,7 @@
     "src": "studio/carousels/postmarket-2026-12-08/build/slide-8.png",
     "frame": 0
    },
-   "art": "A torn admission stub on cream.",
+   "art": "The empty stage with one admission stub in the spotlight pool.",
    "copy": [
     "Who holds the spotlight after the Fed?",
     "Follow The Rupee Magazine for tomorrow's cue."

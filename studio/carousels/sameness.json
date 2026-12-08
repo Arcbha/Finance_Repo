@@ -53,7 +53,8 @@
     "five narrow documentary photo strips in a single horizontal band",
     "distant walking silhouette with striped floor trails and lifting objects",
     "silhouette of a man with a laptop cut out and faded into vertical streak lines",
-    "rectangular medal plaque hanging below a folded ribbon"
+    "rectangular medal plaque hanging below a folded ribbon",
+    "line chart with a threshold band"
    ],
    "concepts": [
     "frame",
@@ -2525,7 +2526,8 @@
    "name": "dark and light alternating grounds before a solid follow card",
    "aliases": [
     "alternating light and dark slides before a solid follow card",
-    "dark and light alternating slides before a solid green follow card"
+    "dark and light alternating slides before a solid green follow card",
+    "dark and light slides alternating before a solid cream follow slide"
    ],
    "concepts": [
     "alternat",
@@ -4731,6 +4733,175 @@
     "stamp",
     "stand"
    ]
+  },
+  "E402": {
+   "name": "red velvet curtains framing a stage",
+   "aliases": [],
+   "concepts": [
+    "curtain",
+    "fram",
+    "red",
+    "stage",
+    "velvet"
+   ]
+  },
+  "E403": {
+   "name": "spotlight beams on a stage floor",
+   "aliases": [],
+   "concepts": [
+    "beam",
+    "foot",
+    "spotlight",
+    "stage"
+   ]
+  },
+  "E404": {
+   "name": "woman figure standing at a stage edge",
+   "aliases": [
+    "woman at a stage edge"
+   ],
+   "concepts": [
+    "edge",
+    "figure",
+    "stage",
+    "stand"
+   ]
+  },
+  "E405": {
+   "name": "headline over chart over data table",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "data",
+    "headline",
+    "table"
+   ]
+  },
+  "E406": {
+   "name": "stage lamp close-up",
+   "aliases": [],
+   "concepts": [
+    "close-up",
+    "lamp",
+    "stage"
+   ]
+  },
+  "E407": {
+   "name": "paper ticket prop on a solid cream slide",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "document",
+    "prop",
+    "solid"
+   ]
+  },
+  "E408": {
+   "name": "ghost under a sheet on stage",
+   "aliases": [
+    "ghost under a sheet on a stage"
+   ],
+   "concepts": [
+    "ghost",
+    "sheet",
+    "stage"
+   ]
+  },
+  "E409": {
+   "name": "small dioramas in spotlight cones split in two panels",
+   "aliases": [],
+   "concepts": [
+    "con",
+    "diorama",
+    "panel",
+    "split",
+    "spotlight"
+   ]
+  },
+  "E410": {
+   "name": "ruled list of stocks with green and red deltas",
+   "aliases": [
+    "ruled stock list with green red deltas"
+   ],
+   "concepts": [
+    "delta",
+    "green",
+    "list",
+    "red",
+    "rul",
+    "stock"
+   ]
+  },
+  "E411": {
+   "name": "line chart with a threshold band",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "line",
+    "streak",
+    "threshold"
+   ]
+  },
+  "E412": {
+   "name": "plank floor strip",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "plank",
+    "strip"
+   ]
+  },
+  "E413": {
+   "name": "diorama props in spotlight cone",
+   "aliases": [],
+   "concepts": [
+    "cone",
+    "diorama",
+    "prop",
+    "spotlight"
+   ]
+  },
+  "E414": {
+   "name": "paper ticket prop in a spotlight pool",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "pool",
+    "prop",
+    "spotlight"
+   ]
+  },
+  "E415": {
+   "name": "empty stage with curtain frame",
+   "aliases": [],
+   "concepts": [
+    "curtain",
+    "empty",
+    "frame",
+    "stage"
+   ]
+  },
+  "E416": {
+   "name": "line chart with a threshold band",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "line",
+    "streak",
+    "threshold"
+   ]
+  },
+  "E417": {
+   "name": "dark slides in a row, light slide, dark slides, ending on a stage picture",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "end",
+    "light",
+    "photo",
+    "row",
+    "stage"
+   ]
   }
  },
  "posts": {
@@ -5437,6 +5608,38 @@
     "two photo crop cards side by side",
     "tied bundle of papers on the follow slide",
     "painterly sepia illustration world on every slide"
+   ]
+  },
+  "postmarket-2026-12-08": {
+   "elements": [
+    "E402",
+    "E403",
+    "E404",
+    "E416",
+    "E405",
+    "E412",
+    "E406",
+    "E408",
+    "E413",
+    "E414",
+    "E410",
+    "E415",
+    "E417"
+   ],
+   "phrases": [
+    "red velvet curtains framing a stage",
+    "spotlight beams on a stage floor",
+    "woman at a stage edge",
+    "line chart with a threshold band",
+    "headline over chart over data table",
+    "plank floor strip",
+    "stage lamp close-up",
+    "ghost under a sheet on a stage",
+    "diorama props in spotlight cone",
+    "paper ticket prop in a spotlight pool",
+    "ruled stock list with green red deltas",
+    "empty stage with curtain frame",
+    "dark slides in a row, light slide, dark slides, ending on a stage picture"
    ]
   }
  }

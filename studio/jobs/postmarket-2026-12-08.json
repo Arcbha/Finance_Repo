@@ -52,18 +52,22 @@
   {
    "stage": "render",
    "at": "2026-12-08T14:47:27Z"
+  },
+  {
+   "stage": "loop",
+   "at": "2026-12-08T14:51:58Z"
   }
  ],
  "command": "/postmarket 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render",
- "next": "freshness + desk final, cover loop",
- "updated": "2026-12-08T14:47:27Z",
+ "stage": "loop",
+ "next": "review loop strip, final render, desk",
+ "updated": "2026-12-08T14:51:58Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "reviews",
+ "progress": "cover loop",
  "heartbeat": "2026-12-08T14:44:07Z",
  "cost": {
   "session_pct": 10.0,
