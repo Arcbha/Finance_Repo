@@ -4,6 +4,9 @@
   "note": "",
   "action": "build-now-premarket",
   "added": "2026-12-08T03:23:22.264Z",
-  "status": "pending",
-  "by": "rm-inbox"
+  "status": "running",
+  "by": "rm-inbox",
+  "started": "2026-12-08T08:56:08+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
