@@ -1,0 +1,8 @@
+{
+  "slug": "midday-2026-12-08",
+  "kind": "revise",
+  "note": "Only gate failing: Cover moves. Shoot slide 1's cover loop (python3 engine/poster.py loop midday-2026-12-08-cover), put the clip on slide 1, re-render and re-audit. Keep cover option a and slides 2-8 as they are; desk-editor and freshness already PASS.",
+  "added": "2026-12-08T18:31:06+05:30",
+  "status": "pending",
+  "by": "chat"
+}
