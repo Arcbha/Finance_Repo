@@ -362,6 +362,111 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-08",
+   "kind": "carousel",
+   "title": "Tata Steel offers ₹2,301 for only a slice",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/01.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/02.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/03.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/04.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/05.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/06.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/07.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-08/08.jpg",
+     "full": "studio/carousels/evening-2026-12-08/out/08.png"
+    }
+   ],
+   "caption": "Tata Steel is offering ₹2,301.40 a share for up to 26% of APL Apollo Tubes. What you receive depends on how many shares eligible holders submit.",
+   "rendered": "2026-12-08T17:19:54Z",
+   "created": "2026-12-08T14:08:04Z",
+   "postDate": "2026-12-08",
+   "coverOptions": {
+    "poster": "evening-2026-12-08-cover",
+    "chosen": "a",
+    "why": "Cover option a",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Tata Steel offers ₹2,301 for only a slice",
+      "idea": "A porcelain loaf with its gilded slices lifted off: the offer buys a slice, not the whole.",
+      "beats": "Floats a measurable 26% where the reference floats a symbol.",
+      "src": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Tata Steel's ₹2,301 lifts only part of your stake",
+      "idea": "A stockyard crane lifts a third of a stack of steel tubes; the rest stays on the rack.",
+      "beats": "Puts the deal's own physical truth in one frame: a steelmaker lifting part of a pipe maker's stock.",
+      "src": "studio/posters/evening-2026-12-08-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 49.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 49.0,
+      "weekly_pct": 2.0,
+      "minutes": 17.9
+     }
+    },
+    "tokens": {
+     "input": 100653,
+     "output": 76178,
+     "cache_read": 6848636,
+     "cache_write": 320675,
+     "total": 7346142
+    },
+    "minutes": 17.9,
+    "failovers": 0,
+    "finished": "2026-12-08T14:19:42+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "postmarket-2026-12-08",
    "kind": "carousel",
    "title": "Nifty slips back below 26,000",
@@ -467,75 +572,6 @@
     "kind": "revise",
     "total_pct": 89.0,
     "runs": 3
-   }
-  },
-  {
-   "slug": "evening-2026-12-08",
-   "kind": "carousel",
-   "title": "Tata Steel offers ₹2,301 for only a slice",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg",
-     "full": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-08T14:19:31Z",
-   "created": "2026-12-08T14:08:04Z",
-   "coverOptions": {
-    "poster": "evening-2026-12-08-cover",
-    "chosen": "a",
-    "why": "The editor's art language (porcelain on black, one floating object) and a metaphor keep the route rotation; the loaf-and-slices acts out 26% exactly.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Tata Steel offers ₹2,301 for only a slice",
-      "idea": "A porcelain loaf with its gilded slices lifted off: the offer buys a slice, not the whole.",
-      "beats": "Floats a measurable 26% where the reference floats a symbol.",
-      "src": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Tata Steel's ₹2,301 lifts only part of your stake",
-      "idea": "A stockyard crane lifts a third of a stack of steel tubes; the rest stays on the rack.",
-      "beats": "Puts the deal's own physical truth in one frame: a steelmaker lifting part of a pipe maker's stock.",
-      "src": "studio/posters/evening-2026-12-08-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 49.0,
-    "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 49.0,
-      "weekly_pct": 2.0,
-      "minutes": 17.9
-     }
-    },
-    "tokens": {
-     "input": 100653,
-     "output": 76178,
-     "cache_read": 6848636,
-     "cache_write": 320675,
-     "total": 7346142
-    },
-    "minutes": 17.9,
-    "failovers": 0,
-    "finished": "2026-12-08T14:19:42+00:00",
-    "kind": "evening"
    }
   },
   {

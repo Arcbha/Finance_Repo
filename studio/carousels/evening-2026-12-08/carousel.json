@@ -54,9 +54,9 @@
   ],
   "mode": "reimagine",
   "artMedium": "photo",
-  "base": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-a.png",
+  "base": "studio/posters/evening-2026-12-08-cover/assets/option-a-resized.png",
   "language": {
-   "medium": "photo of a sculpture (studio)",
+   "medium": "photo",
    "kept": "matte porcelain-white sculpture on charcoal, soft top light, film grain, one object floating above the body",
    "fresh": "the stag becomes a loaf; the heart becomes the gilded slices the offer lifts"
   }
@@ -67,16 +67,16 @@
  },
  "supersample": 2,
  "insight": {
-  "line": "The offer buys 26% of the company; if every eligible holder tenders, only about 36 of every 100 tendered shares get ₹2,301.40",
+  "line": "About 36 in 100 if roughly 72% of shares are eligible and all are submitted.",
   "slide": 3
  },
  "dinnerNumber": {
-  "text": "about 36 of every 100 shares",
+  "text": "About 36 in 100",
   "slide": 3,
-  "cite": "26% offer ÷ ~72% public holding (notes.md, computed)"
+  "cite": "F4"
  },
  "rupeeMaths": {
-  "text": "Tender 100 shares: ~36 bought at ₹2,301.40 = ₹83,196; ~64 returned, worth ₹1,00,365 at ₹1,568.20 — about ₹1,835 a share (for example; not advice)",
+  "text": "Example: ≈ ₹1,832 per share if 36 sell and the market price holds.",
   "slide": 6
  },
  "screenshot": {
@@ -94,11 +94,303 @@
    "title": "Tata Steel offers ₹2,301 for only a slice",
    "slot": "signature",
    "look": "porcelain-gilt-loaf-still",
-   "layout": "stack-top-left",
+   "layout": "centered-poster",
    "medium": "photo",
    "motif": "object",
    "component": "HOOK",
-   "source": "F1–F3"
+   "source": "F1–F3",
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   }
+  },
+  {
+   "type": "clip",
+   "frame": 0,
+   "copy": [
+    "The offer tops the market price.",
+    "₹2,301.40 offer",
+    "₹1,568.20 close on 8 Dec",
+    "The gap is ₹733.20.",
+    "How many shares get bought?"
+   ],
+   "kind": "versus",
+   "layout": "annotated-object",
+   "heading": "The offer tops the market price.",
+   "look": "price-pair",
+   "art": "Architectural columns compare the offer and the close.",
+   "artFact": "Architectural columns compare the offer and the close.",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-08/assets/seedream/slide-2.png"
+   ],
+   "slot": "data",
+   "component": "BODY 1",
+   "motif": "scale",
+   "src": "studio/carousels/evening-2026-12-08/build/slide-2.png",
+   "source": "F1 F2 F3",
+   "cite": "F1 F2 F3",
+   "openLine": "How many shares get bought?",
+   "chartArea": 0.6,
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "labels": [
+    "₹2,301.40 offer",
+    "₹1,568.20 close on 8 Dec"
+   ],
+   "pays": "Compares the offer with the market close."
+  },
+  {
+   "type": "clip",
+   "frame": 0,
+   "copy": [
+    "How many shares get bought?",
+    "About 36 in 100",
+    "If roughly 72% of shares are eligible and all are submitted.",
+    "Follow The Rupee Magazine for the math behind open offers.",
+    "Why does Tata Steel want tubes?"
+   ],
+   "kind": "character",
+   "layout": "stack-top-left",
+   "heading": "How many shares get bought?",
+   "look": "loaf-overhead",
+   "art": "Gilded slices show the roughly one-third share acceptance scenario.",
+   "artFact": "Gilded slices show the roughly one-third share acceptance scenario.",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-08/assets/seedream/slide-3.png"
+   ],
+   "slot": "signature-follow",
+   "component": "REHOOK",
+   "motif": "object",
+   "src": "studio/carousels/evening-2026-12-08/build/slide-3.png",
+   "source": "F1 F4",
+   "cite": "F1 F4",
+   "openLine": "Why does Tata Steel want tubes?",
+   "pays": "How many shares get bought?",
+   "textOn": "scrim",
+   "follow": "own",
+   "coverEcho": {
+    "element": "porcelain loaf and gilt slices",
+    "cover": "slices suspended above upright loaf",
+    "s3": "loaf on its side with the heel wrapped",
+    "context": "how many shares get bought"
+   },
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "labels": [
+    "About 36 in 100"
+   ],
+   "followCarrier": "steel-blue gallery accession plaque on the plinth",
+   "followStyle": "accession plaque"
+  },
+  {
+   "type": "clip",
+   "frame": 0,
+   "copy": [
+    "Why does Tata Steel want tubes?",
+    "7.5 million tonnes a year now",
+    "Around 15.5 million tonnes possible",
+    "Tubes and coated products give Tata Steel more ways to sell steel.",
+    "How does the offer work?"
+   ],
+   "kind": "data-art",
+   "layout": "split-horizontal",
+   "heading": "Why does Tata Steel want tubes?",
+   "look": "capacity-pair",
+   "art": "Two bundles compare current and possible annual capacity.",
+   "artFact": "Two bundles compare current and possible annual capacity.",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-08/assets/seedream/slide-4.png"
+   ],
+   "slot": "data",
+   "component": "BODY 2",
+   "motif": "building",
+   "src": "studio/carousels/evening-2026-12-08/build/slide-4.png",
+   "source": "F5",
+   "cite": "F5",
+   "openLine": "How does the offer work?",
+   "pays": "Why does Tata Steel want tubes?",
+   "chartArea": 0.6,
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "labels": [
+    "7.5 million tonnes a year now",
+    "Around 15.5 million tonnes possible"
+   ]
+  },
+  {
+   "type": "clip",
+   "frame": 0,
+   "copy": [
+    "How does the offer work?",
+    "Up to 26% of share capital",
+    "Eligible public holders can submit shares.",
+    "If too many shares are submitted, everyone sells a smaller proportion.",
+    "What could 100 shares fetch?"
+   ],
+   "kind": "document",
+   "layout": "centered-poster",
+   "heading": "How does the offer work?",
+   "look": "document-center",
+   "art": "A blank contract sheet holds the participation rules.",
+   "artFact": "A blank contract sheet holds the participation rules.",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-08/assets/seedream/slide-5.png"
+   ],
+   "slot": "explainer",
+   "component": "REHOOK",
+   "motif": "document",
+   "src": "studio/carousels/evening-2026-12-08/build/slide-5.png",
+   "source": "F1 F4",
+   "cite": "F1 F4",
+   "openLine": "What could 100 shares fetch?",
+   "pays": "How does the offer work?",
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "labels": [
+    "Up to 26% of share capital"
+   ]
+  },
+  {
+   "type": "clip",
+   "frame": 0,
+   "copy": [
+    "What could 100 shares fetch?",
+    "Tata Steel’s offer for APL Apollo Tubes",
+    "36 bought × ₹2,301.40 ≈ ₹82,850",
+    "64 returned × ₹1,568.20 ≈ ₹1,00,365",
+    "Example: ≈ ₹1,832 per share if 36 sell and the market price holds."
+   ],
+   "kind": "data-art",
+   "layout": "cards-grid",
+   "heading": "What could 100 shares fetch?",
+   "look": "grid-with-ledger",
+   "art": "Gilded and white cubes illustrate the two groups of shares.",
+   "artFact": "Gilded and white cubes illustrate the two groups of shares.",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-08/assets/seedream/slide-6-refined.png"
+   ],
+   "slot": "wild",
+   "component": "BODY 3",
+   "motif": "grid",
+   "src": "studio/carousels/evening-2026-12-08/build/slide-6.png",
+   "source": "F1 F2 F4 F6",
+   "cite": "F1 F2 F4 F6",
+   "openLine": "When can holders submit shares?",
+   "pays": "What could 100 shares fetch?",
+   "chartArea": 0.6,
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "labels": [
+    "Tata Steel’s offer for APL Apollo Tubes",
+    "36 bought × ₹2,301.40 ≈ ₹82,850",
+    "64 returned × ₹1,568.20 ≈ ₹1,00,365"
+   ],
+   "wild": true
+  },
+  {
+   "type": "clip",
+   "frame": 0,
+   "copy": [
+    "The offer is due to open in January.",
+    "15–29 Jan 2027",
+    "Tentative window for submitting shares.",
+    "Returned shares are still priced by the market."
+   ],
+   "kind": "photo",
+   "layout": "frame-in-frame",
+   "heading": "The offer is due to open in January.",
+   "look": "image-with-calendar",
+   "art": "Steel tube photograph grounds the offer timetable in the company’s business.",
+   "artFact": "Steel tube photograph grounds the offer timetable in the company’s business.",
+   "medium": "photo",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-08/assets/seedream/slide-7.png"
+   ],
+   "slot": "proof",
+   "component": "CLOSING",
+   "motif": "product",
+   "src": "studio/carousels/evening-2026-12-08/build/slide-7.png",
+   "source": "F7",
+   "cite": "F7",
+   "pays": "When can holders submit shares?",
+   "photo": "studio/carousels/evening-2026-12-08/assets/apl-structural-tubes-up.png",
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "labels": [
+    "15–29 Jan 2027",
+    "Tentative window for submitting shares."
+   ]
+  },
+  {
+   "type": "end",
+   "frame": 0,
+   "copy": [
+    "Follow The Rupee Magazine",
+    "See how many shares Tata Steel buys when the offer closes."
+   ],
+   "kind": "follow",
+   "layout": "corner-stack",
+   "heading": "Follow The Rupee Magazine",
+   "look": "follow-over-plinth",
+   "art": "The porcelain loaf remains on the plinth after the gilt slices are removed.",
+   "artFact": "The porcelain loaf remains on the plinth after the gilt slices are removed.",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-08/assets/seedream/slide-8.png"
+   ],
+   "slot": "signature-return",
+   "component": "CTA",
+   "motif": "ledge",
+   "clip": {
+    "src": "studio/carousels/evening-2026-12-08/build/slide-8.png",
+    "frame": 0
+   },
+   "line": "Follow The Rupee Magazine",
+   "cta": "See how many shares Tata Steel buys when the offer closes.",
+   "follow": "own",
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "source": "F1"
   }
- ]
+ ],
+ "lens": "stock",
+ "sameArtist": true,
+ "ctaKind": "come-back",
+ "practical": {
+  "companies": [
+   "Tata Steel",
+   "APL Apollo Tubes"
+  ]
+ },
+ "caption": "Tata Steel is offering ₹2,301.40 a share for up to 26% of APL Apollo Tubes. What you receive depends on how many shares eligible holders submit.",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "REHOOK 1": 3,
+  "BODY 2": 4,
+  "REHOOK 2": 5,
+  "BODY 3": 6,
+  "CLOSING": 7,
+  "CTA": 8
+ }
 }

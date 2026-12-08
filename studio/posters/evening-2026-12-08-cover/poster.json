@@ -74,9 +74,9 @@
   ],
   "mode": "reimagine",
   "artMedium": "photo",
-  "base": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-a.png",
+  "base": "studio/posters/evening-2026-12-08-cover/assets/option-a-resized.png",
   "language": {
-   "medium": "photo of a sculpture (studio)",
+   "medium": "photo",
    "kept": "matte porcelain-white sculpture on charcoal, soft top light, film grain, one object floating above the body",
    "fresh": "the stag becomes a loaf; the heart becomes the gilded slices the offer lifts"
   }
@@ -86,7 +86,8 @@
  "motion": {
   "action": "The gilded slices drift slowly upward and back down in the air, each turning a few degrees out of step with the others, and a soft glint travels across the gold leaf.",
   "still": "The porcelain loaf, the plinth, the charcoal background and the light stay completely still; camera locked.",
-  "engine": "seedance"
+  "engine": "seedance",
+  "loop": "pingpong"
  },
  "created": "2026-12-08"
 }

@@ -5114,6 +5114,170 @@
     "rows",
     "stock"
    ]
+  },
+  "E436": {
+   "name": "porcelain loaf on a low display plinth",
+   "aliases": [],
+   "concepts": [
+    "display",
+    "loaf",
+    "low",
+    "plinth",
+    "porcelain"
+   ]
+  },
+  "E437": {
+   "name": "gold-leaf bread slices floating above a loaf",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bread",
+    "float",
+    "gold-leaf",
+    "loaf",
+    "slic"
+   ]
+  },
+  "E438": {
+   "name": "pair of upright hollow square tubes of unequal height",
+   "aliases": [],
+   "concepts": [
+    "height",
+    "hollow",
+    "pair",
+    "square",
+    "tub",
+    "unequal",
+    "upright"
+   ]
+  },
+  "E439": {
+   "name": "diagonally oriented close-up of segmented porcelain bread",
+   "aliases": [],
+   "concepts": [
+    "bread",
+    "close-up",
+    "diagonally",
+    "orient",
+    "porcelain",
+    "segment"
+   ]
+  },
+  "E440": {
+   "name": "stacks of square pipe cross sections at unequal heights",
+   "aliases": [],
+   "concepts": [
+    "cros",
+    "height",
+    "pipe",
+    "section",
+    "square",
+    "stack",
+    "unequal"
+   ]
+  },
+  "E441": {
+   "name": "curled blank sheet above a low plinth",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "blank",
+    "curl",
+    "low",
+    "plinth",
+    "sheet"
+   ]
+  },
+  "E442": {
+   "name": "regular square-tile matrix divided into two groups",
+   "aliases": [],
+   "concepts": [
+    "divid",
+    "grid",
+    "group",
+    "regular",
+    "square-tile"
+   ]
+  },
+  "E443": {
+   "name": "inset steel tube catalogue photograph over enlarged hollow section stack",
+   "aliases": [],
+   "concepts": [
+    "catalogue",
+    "enlarg",
+    "hollow",
+    "inset",
+    "photo",
+    "section",
+    "stack",
+    "steel",
+    "tube"
+   ]
+  },
+  "E444": {
+   "name": "isolated cut loaf at foot of follow slide",
+   "aliases": [],
+   "concepts": [
+    "cut",
+    "follow",
+    "foot",
+    "isolat",
+    "loaf"
+   ]
+  },
+  "E445": {
+   "name": "museum product photography with soft overhead highlights and plinth shadows",
+   "aliases": [],
+   "concepts": [
+    "highlight",
+    "museum",
+    "overhead",
+    "photography",
+    "plinth",
+    "product",
+    "shadow"
+   ]
+  },
+  "E446": {
+   "name": "full-frame object behind upper heading and lower labels with a soft edge scrim",
+   "aliases": [],
+   "concepts": [
+    "edge",
+    "full-frame",
+    "head",
+    "label",
+    "object",
+    "scrim"
+   ]
+  },
+  "E447": {
+   "name": "petite framed tile specimen with a gallery caption above and calculation below",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "below",
+    "calculation",
+    "caption",
+    "frame",
+    "gallery",
+    "petite",
+    "specimen",
+    "tile"
+   ]
+  },
+  "E448": {
+   "name": "large rectangular catalogue photograph of steel tube ends as the central exhibit",
+   "aliases": [],
+   "concepts": [
+    "catalogue",
+    "central",
+    "document",
+    "ends",
+    "photo",
+    "rectangular",
+    "steel",
+    "tube"
+   ]
   }
  },
  "posts": {
@@ -5830,6 +5994,36 @@
    "phrases": [
     "intraday line chart with a threshold line",
     "stock list rows with green and red percent"
+   ]
+  },
+  "evening-2026-12-08": {
+   "elements": [
+    "E436",
+    "E437",
+    "E438",
+    "E439",
+    "E440",
+    "E441",
+    "E442",
+    "E447",
+    "E448",
+    "E444",
+    "E445",
+    "E446"
+   ],
+   "phrases": [
+    "porcelain loaf on a low display plinth",
+    "gold-leaf bread slices floating above a loaf",
+    "pair of upright hollow square tubes of unequal height",
+    "diagonally oriented close-up of segmented porcelain bread",
+    "stacks of square pipe cross sections at unequal heights",
+    "curled blank sheet above a low plinth",
+    "regular square-tile matrix divided into two groups",
+    "petite framed tile specimen with a gallery caption above and calculation below",
+    "large rectangular catalogue photograph of steel tube ends as the central exhibit",
+    "isolated cut loaf at foot of follow slide",
+    "museum product photography with soft overhead highlights and plinth shadows",
+    "full-frame object behind upper heading and lower labels with a soft edge scrim"
    ]
   }
  }

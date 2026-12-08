@@ -31,18 +31,39 @@
    "stage": "blocked",
    "at": "2026-12-08T14:19:34Z",
    "note": "COVER OPTIONS evening-2026-12-08: two covers (a porcelain loaf + gilt slices · c steel-tube crane) in RM Inbox → Studio → Cover options; the editor picks (studio pick: a)"
+  },
+  {
+   "stage": "cover-selected",
+   "at": "2026-12-08T17:14:31Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-08T17:18:27Z"
+  },
+  {
+   "stage": "review-fixes",
+   "at": "2026-12-08T17:18:43Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-08T17:20:14Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-08T17:20:26Z",
+   "note": "No earth / noir conflicts with the saved charcoal palette. Colorist role server returned: Sol handles carousel revisions using the saved cover and palette. Desk and freshness passed the revised stills. Cover loop is pending the still audit."
   }
  ],
  "command": "/deepdive evening 2026-12-08",
  "pipeline": "carousel",
- "status": "open",
- "stage": "options-ab",
- "next": "Cover option pick → finish cover, build slides 2–8 (Seedream), render, audit, freshness, desk, loop",
- "updated": "2026-12-08T15:23:50Z",
+ "status": "blocked",
+ "stage": "desk",
+ "next": "Finish batched audit gates and motion when eligible",
+ "updated": "2026-12-08T17:20:26Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "",
+ "agent": "desk-editor",
+ "progress": "final",
  "cost": {
   "session_pct": 49.0,
   "weekly_pct": 2.0,
@@ -69,5 +90,6 @@
   "finished": "2026-12-08T14:19:42+00:00",
   "kind": "evening"
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "No earth / noir conflicts with the saved charcoal palette. Colorist role server returned: Sol handles carousel revisions using the saved cover and palette. Desk and freshness passed the revised stills. Cover loop is pending the still audit."
 }
