@@ -306,7 +306,7 @@ def record(request_id, request, directory, cost):
             receipt[field] = request[field]
     from usage_report import save_receipt
     save_receipt(ROOT, key, receipt)
-    if format_name not in {"carousel", "reel"} and not any(row.get("model") == "seedream" for row in measurements):
+    if format_name not in {"carousel", "reel"} and not any(row.get("model") in ("seedream", "seedance") for row in measurements):
         return
     ledger["runs"][key] = receipt
     path.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")

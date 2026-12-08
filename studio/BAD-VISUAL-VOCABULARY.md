@@ -68,3 +68,13 @@ Editor, verbatim: "Is it not the same 2d flat art? Where are coming back and bac
 - Checked by: gate "No SVG illustration" (poster.py + carousel.py, floor) and "Editor art kept" (base `<img>` required for keep and
   reimagine) — E-086.
 
+### V-07 · Parallax / cut-out motion on the cover loop (2026-12-08, premarket-2026-12-08 · postmarket-2026-12-07 · premarket-2026-12-07)
+Editor, verbatim: "We don't want parallax or something. We want some actual motion in the objects."
+- ✗ The ground or a reflection sliding and wobbling as a block under a still car (the oil cover: "the ground is weirdly shaking").
+- ✗ Strips of a photo sliding up while the rest stays — the person rises, half the laptop is left behind, a white gap opens.
+- ✗ A rectangle cut out of the picture and moved or darkened, showing a dark square behind the object (the closing bell).
+- ✗ Layers drifting at different speeds as "depth"; any crop of the flat picture translated.
+- Instead (SHAPES §5, E-090): the objects act. The engine idles and the body shudders, a wisp of exhaust smoke, one glint crosses the
+  windscreen; the person types and the screen light flickers; the two bell halves swing in, strike, and rebound apart. Seedance
+  animates the picture itself; code moves only parts generated on their own over a clean plate.
+
