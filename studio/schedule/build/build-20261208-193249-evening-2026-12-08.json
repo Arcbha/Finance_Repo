@@ -5,10 +5,41 @@
   "item": "2026-12-08-evening",
   "prefer": "B",
   "added": "2026-12-08T19:32:49+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-08T19:32:55+05:30",
   "started": "2026-12-08T19:36:09+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "error": "Claude sonnet fallback failed: Use artwork supplied in this post's editor-assets folder.",
+  "finished": "2026-12-08T19:49:47+05:30",
+  "cost": {
+    "session_pct": 49.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 49.0,
+        "weekly_pct": 2.0,
+        "minutes": 17.9
+      }
+    },
+    "tokens": {
+      "input": 100653,
+      "output": 76178,
+      "cache_read": 6848636,
+      "cache_write": 320675,
+      "total": 7346142
+    },
+    "minutes": 17.9,
+    "failovers": 0,
+    "finished": "2026-12-08T14:19:42+00:00",
+    "kind": "evening"
+  }
 }
