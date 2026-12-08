@@ -10,6 +10,8 @@ Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folde
 
 **Job ledger — survives usage limits (editor 2026-11-25; `studio/jobs/README.md`):** at the start `python3 engine/jobs.py start $1 "/carousel $1" --pipeline carousel` (if this chat stops — usage limit, closed tab — the job continues on GitHub by itself after 60 min without a checkpoint: `jobs.py autoqueue` → build-now `continue`; so checkpoint every stage and `jobs.py block` before any question to the editor); after every stage `python3 engine/jobs.py stage $1 <stage> --next "<the next step, one line>"` (it commits + pushes) — add `--agent <who is working: storyteller, colorist, poster-artist, director, builder, critic> --progress "slide n/m"` for RM Inbox's live bar; a long render: `python3 engine/jobs.py beat $1` about every 20 min; before any step that needs the editor (paid credits, sign-off) in a run nobody is watching: `python3 engine/jobs.py block $1 "<the question>"`; at the report `python3 engine/jobs.py done $1`.
 
+**Lessons from failed audits** (editor 2026-12-08): before the first render read `studio/LESSONS.md` (`python3 engine/audit_learn.py brief`) — the checks that keep failing on recent posts, each with the fix that cleared it before; check your post against every one. The engines record every audit run themselves (`engine/audit_learn.py`).
+
 0. **Daily News input.** If `news/inbox/$1/meta.json` has `newsSlides`, read its entries in order. Each entry is one story with
    `headline`, `content` and `visual` (`infographic` or `background`). Validate and source the copy before building. Its slots
    begin at slide 2 and end at the last entry, up to slide 8. No closing or follow card occupies a story slot.

@@ -148,6 +148,9 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 
 ## When something new goes wrong
 
+The audit learns by itself (editor 2026-12-08): `engine/audit_learn.py` records every audit run (carousel, poster, cover loop) in `studio/audit-ledger.jsonl`, writes a pre-flight lesson to `studio/LESSONS.md` for any check failing in ≥ 3 of the last 10 posts (with the change that cleared it before; retired when it stops failing), and proposes, never applies, rule changes (`studio/rule-proposals/`: a check still failing on posts the editor loved → make it taste; a check the agents can't clear → engine request). The editor accepts or rejects them in RM Inbox → More → Quality checks. Builders read LESSONS.md before the first render.
+
+
 Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`. A failure recorded only in the log will be missed again.
 
 ## References — for learning taste, never for copying (editor, 2026-11-10)

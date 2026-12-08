@@ -909,6 +909,8 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
         "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
         "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
+    import audit_learn
+    audit_learn.after_audit("loop", slug)
     print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {m['engine']} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
           + ("" if ok0 else " — the loop must open on the finished poster"))
     if delta0 is not None:
@@ -1255,6 +1257,8 @@ def cmd_render(slug, no_preview=False):
     txt, ok = audit(slug, d, spec, m, png)
     (d / "audit.txt").write_text(txt)
     print(txt.rstrip())
+    import audit_learn                               # every run is remembered and learned from (editor 2026-12-08)
+    audit_learn.after_audit("poster", slug)
     if ok and not slug.startswith("_"):              # _slugs are scratch/test posters: never in the registry or RM Inbox
         write_registry(slug, spec)
     if not no_preview and not slug.startswith("_"):

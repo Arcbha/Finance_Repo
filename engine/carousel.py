@@ -2636,6 +2636,8 @@ def audit(slug, d, spec, slides, theme, meas):
     verdict = "PASS" if not fails else f"FAIL — {fails} gate(s)"
     txt = f"{verdict}\ncarousel {slug} · {N} slides · {'colour ' + T['label'].split('· ', 1)[-1] if theme == 'post' else 'theme ' + theme} · {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n" + "\n".join(rows) + "\n"
     (d / "audit.txt").write_text(txt)
+    import audit_learn                               # every run is remembered and learned from (editor 2026-12-08)
+    audit_learn.after_audit("carousel", slug)
     return txt, not fails
 
 
