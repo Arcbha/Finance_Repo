@@ -31,6 +31,11 @@
    "stage": "blocked",
    "at": "2026-12-08T12:33:22Z",
    "note": "COVER OPTIONS postmarket-2026-12-08: two covers in RM Inbox"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-08T14:25:19Z",
+   "note": "from main into main"
   }
  ],
  "command": "/postmarket 2026-12-08",
@@ -38,7 +43,7 @@
  "status": "open",
  "stage": "cover-options",
  "next": "Resume with the selected cover and build slides 2–8",
- "updated": "2026-12-08T14:02:55Z",
+ "updated": "2026-12-08T14:25:19Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -69,6 +74,5 @@
   "failovers": 0,
   "finished": "2026-12-08T12:30:17+00:00",
   "kind": "postmarket"
- },
- "_ref": "local"
+ }
 }
