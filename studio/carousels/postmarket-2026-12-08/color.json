@@ -1,0 +1,76 @@
+{
+  "chosen_by": "colorist",
+  "signals": {
+    "move": "Nifty crossed 26,000 (high 26,142.05) and closed back below it at 25,935.35, +0.05% on the day: a give-back, not a crash; the colour must read 'reached and stepped back', never a red rout",
+    "news": "Post-market 8 December: the index gave back 206.70 points from the high; banks slipped, realty and auto led, media lagged; Data Patterns and Bharat Forge jumped on fighter-jet prototype bid reports with no official result; Fed decides after Wednesday's session",
+    "brand": "no exchange, company or defence-ministry colours; the editor's stage bookmark (20261128-191440-shots-39) lends rust curtains, warm cream boards, brass and one cool cloud-blue, re-inked here",
+    "sector": "a stage for the market: oxblood curtain ground, limelight amber for the one lit mark (the 26,000 line), vermilion for the slip and falls, cloud-blue as the cool counter, sage-jade only for the day's gainers",
+    "moment": "post-market, but no dusk sky, no sunset, no falling curtain as the clock: the light is stage light, the idea is the threshold",
+    "hook_word": "SLIPS: the limelight line at 26,000 is the only amber object; the slip back below it is the only vermilion mark on the cover"
+  },
+  "seeds": {
+    "from": "library",
+    "used": ["p0002", "p0460", "p0462"],
+    "how": "p0002 gave the drama pair: 780000 crushed to a curtain oxblood 2A1210 (second dark 3D1A14), C1121F warmed and lifted to vermilion D2462B (text-safe A3301C, glow FF6F4F on dark), its 669BBC lifted and greyed to the stage-cloud counter 8FB6C9; its FDF0D5 and 003049 dropped (no navy ground, V-04). p0460 gave the board: F3E4C9 warmed to cream F5E6C8, its 8B5E3C darkened to the soft brown 6B4A3A for secondary type. p0462 gave the light: FAB95B pushed hotter to limelight F7B548. Ink 24120E, sage-jade 2F7A5B / 6CC79A and soft-dark D9BFA0 are mine. At most 2 tokens sit within dE 6 of any one seed."
+  },
+  "theme": "limelight-oxblood-stage",
+  "accent": "#D2462B",
+  "accent_text": "#A3301C",
+  "accent_hi": "#FF6F4F",
+  "counter": "#8FB6C9",
+  "counter_hi": "#F7B548",
+  "gain": "#2F7A5B",
+  "loss": "#A3301C",
+  "ground": ["#2A1210", "#3D1A14"],
+  "base": "#2A1210",
+  "type": "#F5E6C8",
+  "type_soft": "#D9BFA0",
+  "scrim": "rgba(42,18,16,0.84)",
+  "hairline": "rgba(245,230,200,0.18)",
+  "roles": {
+    "curtain": {"hex": "#2A1210", "role": "oxblood curtain / main dark ground of the cover and dark slides (cream type 14.3:1)"},
+    "curtain2": {"hex": "#3D1A14", "role": "second dark: curtain folds, panel step on dark slides"},
+    "cream": {"hex": "#F5E6C8", "role": "type on dark; the light ground (board / paper) of data and dispatch slides"},
+    "ink": {"hex": "#24120E", "role": "warm near-black: all type on cream (14.6:1), deepest line work"},
+    "limelight": {"hex": "#F7B548", "role": "the one lit thing: the 26,000 line, the spotlight pool, the intraday high marker; on dark or ink only (9.8:1 on curtain), never small text on cream"},
+    "slip": {"hex": "#D2462B", "role": "the slip below 26,000, falls, the curtain velvet in art; art and figures >= 96 px on cream (3.7:1), never a full-slide ground (V-02)"},
+    "slip_text": {"hex": "#A3301C", "role": "falls and small loss figures on cream (5.7:1)"},
+    "slip_glow": {"hex": "#FF6F4F", "role": "falls and the close marker on dark (6.4:1 on curtain)"},
+    "cloud": {"hex": "#8FB6C9", "role": "cool counter: the Fed / what's next, secondary marks on dark (8.1:1 on curtain); art accents (stage clouds, water sheen)"},
+    "gain": {"hex": "#2F7A5B", "role": "rises on cream (realty, auto, Data Patterns, Bharat Forge): >= 32 px (4.2:1)"},
+    "gain_hi": {"hex": "#6CC79A", "role": "rises on dark (8.6:1 on curtain)"},
+    "soft": {"hex": "#6B4A3A", "role": "secondary type on cream (6.4:1)"},
+    "follow": {"hex": "#F7B548", "role": "slide-3 follow footer on dark (9.8:1, >= 30 px semibold); on cream use slip_text A3301C"}
+  },
+  "dark": {
+    "ground": ["#2A1210", "#3D1A14"],
+    "type": "#F5E6C8",
+    "type_soft": "#D9BFA0",
+    "accent": "#FF6F4F",
+    "counter": "#F7B548",
+    "gain": "#6CC79A",
+    "hairline": "rgba(245,230,200,0.18)",
+    "scrim": "rgba(42,18,16,0.84)"
+  },
+  "explainer": {
+    "ground": ["#F5E6C8", "#EEDCB8"],
+    "type": "#24120E",
+    "type_soft": "#6B4A3A",
+    "accent_role": "A3301C for falls in small type, D2462B for big loss numerals and the close marker",
+    "counter_role": "2F7A5B for rises; F7B548 only as a filled band behind ink type, never as text on cream",
+    "hairline": "rgba(36,18,14,0.18)"
+  },
+  "seedream": "Retro mid-century theatre illustration with fine grain and stipple texture, flat-shaded with soft airbrushed glows: oxblood and rust-red velvet curtains 2A1210 to D2462B, warm cream boards F5E6C8, brass and limelight-amber F7B548 only on the spotlight beams and the footlight rail, small cool stage clouds 8FB6C9; no purple, no navy wash, no sunset sky, no lettering, no numbers.",
+  "seedream_c": "Macro documentary photograph of wet dark basalt ghat steps in neutral greys, one warm limelight-amber F7B548 reflection on the water, a single vermilion D2462B painted gauge tick on the stone, faint cool sheen 8FB6C9 on the water surface; no purple, no blue glow, no sunset, no lettering, no numbers.",
+  "grade_vf": "eq=contrast=1.05:saturation=1.0:gamma=1.0,colorbalance=rs=0.012:gs=0.0:bs=-0.008:rh=0.008:gh=0.002:bh=-0.01,noise=alls=3:allf=t",
+  "slides": {
+    "1": "cover: dark curtain ground (a) or wet-stone neutrals (c); limelight F7B548 on the 26,000 mark only; slip FF6F4F on the close mark",
+    "2": "cream board, ink type; close figures ink; Nifty change in gain 2F7A5B; Nifty Bank change in slip_text A3301C",
+    "3": "dark signature art; cream story text on curtain scrim; follow footer limelight F7B548",
+    "4": "cream board; gainers gain 2F7A5B, laggards slip_text A3301C; no amber text",
+    "5": "dark wild art; cream type; Data Patterns rise gain_hi 6CC79A",
+    "6": "cream dispatches; ink type; moves gain / slip_text",
+    "7": "dark; cream type; Fed line cloud 8FB6C9; dates soft-dark D9BFA0",
+    "8": "follow: cream or dark (not the same as slide 7, and not the dark/light alternation into a solid card the freshness brief rests); one limelight mark"
+  }
+}

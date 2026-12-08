@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-08",
+   "kind": "carousel",
+   "title": "Nifty slips back below 26,000",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-08T12:33:10Z",
+   "created": "2026-12-08T12:20:21Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-08-cover",
+    "chosen": "a",
+    "why": "The footlight-rail scene carries the editor's theatre artwork into the Nifty story.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Nifty slips back below 26,000",
+      "idea": "A performer steps back behind a glowing stage rail",
+      "beats": "The performer shows the give-back with a step behind the footlight rail.",
+      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Nifty slips back below 26,000",
+      "idea": "An Indian river gauge records a retreat below its painted mark",
+      "beats": "A wet band above the stripe makes the intraday rise visible after the water recedes.",
+      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 10.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 10.0,
+      "weekly_pct": 0.0,
+      "minutes": 5.5
+     }
+    },
+    "tokens": {
+     "input": 56,
+     "output": 26267,
+     "cache_read": 2412704,
+     "cache_write": 109130,
+     "total": 2548157
+    },
+    "minutes": 5.5,
+    "failovers": 0,
+    "finished": "2026-12-08T12:30:17+00:00",
+    "kind": "postmarket"
+   }
+  },
+  {
    "slug": "midday-2026-12-08",
    "kind": "carousel",
    "title": "Bulk Scotch clears customs. Its duty bill stays open.",

@@ -1,0 +1,117 @@
+{
+  "concepts": [
+    {
+      "kind": "same-art",
+      "title": "Nifty slips back below 26,000",
+      "idea": "A performer steps back behind a glowing stage rail",
+      "beats": "The performer shows the give-back with a step behind the footlight rail.",
+      "coverTest": {
+        "claim": "Nifty slips back below 26,000",
+        "tension": "slips",
+        "typePx": 132,
+        "contrast": 7,
+        "score": 5,
+        "oneThing": "Nifty crossed 26,000 and closed below it",
+        "gap": "What gave way after the index crossed 26,000?",
+        "artwork": {
+          "offered": 106,
+          "looked": "20261128-191440-shots-39, 20261128-191440-shots-24, 20261128-191440-shots-42",
+          "chose": "bm-20261128-191440-shots-39-postmarket-2026-12-08",
+          "why": "The editor's own note on it is 'which stocks had the spotlight on them today'. The stage's footlight edge is a threshold a performer steps up to and back from: that is the 26,000 story, and the spotlights carry the defence stocks. The Capitol (24) only fits the Fed closer; the squiggle dancer (42) reads as mood, not a level.",
+          "taste": {
+            "from": [
+              "20261128-191440-shots-39",
+              "20261128-191440-shots-10"
+            ],
+            "took": "a: the stage's grainy retro airbrush, curtain-and-spotlight staging; c: shots-10's hand-close macro photography, real surface and a single saturated red mark"
+          }
+        },
+        "mode": "reimagine",
+        "focal": "A performer stepping back behind a glowing footlight rail",
+        "story": {
+          "news": "Nifty slips back below 26,000",
+          "mode": "mix",
+          "shows": "The performer steps back behind the 26,000 footlight rail",
+          "why": "The rail gives the index level a fixed physical line."
+        },
+        "world": {
+          "place": "Theatre stage",
+          "number": "26,000 is the footlight rail",
+          "props": "The chalk scuff shows the high and the performer shows the close",
+          "headline": "Nifty slips back below 26,000"
+        },
+        "route": "reimagine",
+        "lineage": "The bookmark’s front-on theatre, velvet curtains, spotlights and plank stage carry into the footlight-rail composition.",
+        "language": {
+          "medium": "retro grain airbrush illustration",
+          "kept": "front-on theatre and spotlight staging",
+          "fresh": "footlight rail acts as market threshold"
+        }
+      },
+      "motion": {
+        "action": "The spotlight drums swing slowly back toward the performer, the gown sways as she settles onto her heel, and the footlight rail glows softly.",
+        "still": "Lock the camera and keep the stage, curtains and rail fixed."
+      },
+      "artworkReference": "studio/artwork/bm-20261128-191440-shots-39-postmarket-2026-12-08/art.jpg",
+      "id": "a",
+      "html": "a.html",
+      "seedreamAsset": "studio/posters/postmarket-2026-12-08-cover/assets/seedream/option-a.png",
+      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg",
+      "slides_src": []
+    },
+    {
+      "kind": "wild",
+      "title": "Nifty slips back below 26,000",
+      "idea": "An Indian river gauge records a retreat below its painted mark",
+      "beats": "A wet band above the stripe makes the intraday rise visible after the water recedes.",
+      "coverTest": {
+        "claim": "Nifty slips back below 26,000",
+        "tension": "slips",
+        "typePx": 132,
+        "contrast": 7,
+        "score": 5,
+        "oneThing": "Nifty crossed 26,000 and closed below it",
+        "gap": "What gave way after the index crossed 26,000?",
+        "artwork": {
+          "offered": 106,
+          "looked": "20261128-191440-shots-39, 20261128-191440-shots-24, 20261128-191440-shots-42",
+          "chose": null,
+          "why": "The editor's own note on it is 'which stocks had the spotlight on them today'. The stage's footlight edge is a threshold a performer steps up to and back from: that is the 26,000 story, and the spotlights carry the defence stocks. The Capitol (24) only fits the Fed closer; the squiggle dancer (42) reads as mood, not a level.",
+          "taste": {
+            "from": [
+              "20261128-191440-shots-39",
+              "20261128-191440-shots-10"
+            ],
+            "took": "a: the stage's grainy retro airbrush, curtain-and-spotlight staging; c: shots-10's hand-close macro photography, real surface and a single saturated red mark"
+          }
+        },
+        "mode": "new",
+        "focal": "A river gauge with water just below its painted mark",
+        "story": {
+          "news": "Nifty slips back below 26,000",
+          "mode": "mix",
+          "shows": "A receding river leaves a wet line above the gauge mark",
+          "why": "The waterline separates the high from the close."
+        },
+        "world": {
+          "place": "Indian river ghat",
+          "number": "26,000 is the painted stripe",
+          "props": "The damp tide line shows the high and the waterline shows the close",
+          "headline": "Nifty slips back below 26,000"
+        },
+        "route": "new"
+      },
+      "motion": {
+        "action": "Small waves lap against the step below the stripe, a drip runs down the wet stain and the amber glint shimmers.",
+        "still": "Lock the camera and keep the steps, painted stripe, notches and stain fixed."
+      },
+      "id": "c",
+      "html": "c.html",
+      "seedreamAsset": "studio/posters/postmarket-2026-12-08-cover/assets/seedream/option-c.png",
+      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/c.jpg",
+      "slides_src": []
+    }
+  ],
+  "chosen": "a",
+  "why": "The footlight-rail scene carries the editor's theatre artwork into the Nifty story."
+}
