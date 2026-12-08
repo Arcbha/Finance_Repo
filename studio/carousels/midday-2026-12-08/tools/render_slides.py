@@ -20,8 +20,8 @@ blocks = {
     2: [(72,160,930,92,0,headings[0]), (700,408,310,56,2,"150% old duty"), (380,620,270,144,1,"75%"), (380,809,460,38,0,"Opening treaty duty"), (80,900,450,56,0,"40% by year ten"), (72,1010,930,36,0,"Bulk shipments are still under review."), (72,1115,930,40,0,"What did customs ease while it decides?")],
     3: [(72,160,930,90,0,headings[1]), (72,397,880,42,0,"India eased release of seized Scotch on 7 Dec. Importers can promise payment without a bank guarantee."), (72,1035,920,42,0,"Who still owes the bill?"), (81,1125,920,31,2,"Follow The Rupee Magazine for the costs behind Indian whisky.")],
     4: [(72,160,930,92,0,headings[2]), (72,930,275,42,0,"Temporary duty calculation"), (395,930,265,42,0,"Final customs decision"), (730,930,290,42,1,"Importer may owe extra duty and interest."), (72,1108,940,36,0,"Will customs count bulk Scotch as whisky or a blending ingredient?")],
-    5: [(72,160,930,90,0,headings[3]), (72,397,570,39,0,"United Spirits Limited uses Scotch."), (72,770,936,40,0,"Allied Blenders and Distillers Limited flagged it."), (72,910,936,43,2,"Extra duty can cut profit."), (72,1030,936,34,0,"7 Dec NSE closes: UNITDSPR up 0.61%, ABDL down 1.89%."), (72,1110,930,35,0,"How far apart are the duties?")],
-    6: [(72,160,930,92,0,headings[4]), (130,423,350,130,2,"₹150"), (600,423,360,130,1,"₹75"), (130,601,375,40,0,"Old duty"), (600,601,390,40,0,"Opening treaty duty"), (72,930,936,40,0,"Example on ₹100 of customs value, before other taxes. The final rate for disputed bulk Scotch is undecided."), (72,1120,936,38,0,"Where would a higher duty show up?")],
+    5: [(72,160,930,90,0,headings[3]), (72,397,570,39,0,"United Spirits Limited uses Scotch."), (72,770,936,40,0,"Allied Blenders and Distillers Limited told the exchange customs is probing bulk Scotch."), (72,925,936,43,2,"Extra duty leaves less profit per bottle."), (72,1030,936,34,0,"7 Dec NSE closes: UNITDSPR up 0.61%, ABDL down 1.89%."), (72,1110,930,35,0,"How far apart are the duties?")],
+    6: [(72,160,930,92,0,headings[4]), (130,423,350,130,2,"₹150"), (600,423,360,130,1,"₹75"), (120,601,375,40,0,"Old duty on eligible Scotch"), (590,601,400,40,0,"Opening treaty duty"), (72,930,936,40,0,"Example on ₹100 of customs value, before other taxes. The final rate for disputed bulk Scotch is undecided."), (72,1120,936,38,0,"Where would a higher duty show up?")],
     7: [(72,160,936,92,0,headings[5]), (72,805,420,42,1,"Customs decides which category bulk Scotch falls under."), (553,805,454,42,0,"Whisky makers report what they pay for ingredients."), (72,1070,936,44,0,"A cleared Scotch shipment can still carry an open duty bill.")],
     8: [(90,246,900,108,0,headings[6]), (85,1011,910,62,1,"Follow The Rupee Magazine"), (110,1133,860,36,0,"See which import bills reach the bottling line.")],
 }
@@ -104,6 +104,7 @@ img{object-fit:cover}
 .scrim{inset:0;background:linear-gradient(180deg,var(--ground),transparent 39%,transparent 58%,var(--ground));opacity:.91}
 p{margin:0;line-height:1.1;text-wrap:balance;text-shadow:0 3px 12px #22110A}
 #s8 p{text-align:center}
+#s6 p:nth-child(n+6){background:rgba(34,17,10,.8);padding:8px 14px}
 #s3 p:last-child{background:#22110A;padding:10px 16px;border-left:4px solid #9ED6CC;white-space:nowrap;text-wrap:nowrap}
 #s7 .archive{inset:370px 72px auto 550px;width:468px;height:364px;object-position:50% 44%;filter:sepia(.25) brightness(.7)}
 #s4 .scrim,#s5 .scrim{background:linear-gradient(180deg,var(--ground),transparent 38%,transparent 52%,var(--ground) 80%)}

@@ -25,7 +25,8 @@
   "E003": {
    "name": "dial or gauge",
    "aliases": [
-    "small striped bar meters beside sector names"
+    "small striped bar meters beside sector names",
+    "test tube vial gauge with percent"
    ],
    "concepts": [
     "dial"
@@ -4518,6 +4519,106 @@
     "pen",
     "photo"
    ]
+  },
+  "E383": {
+   "name": "painterly illustrated clerk at a desk by a lantern",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "desk",
+    "illustrat",
+    "lantern",
+    "painterly"
+   ]
+  },
+  "E384": {
+   "name": "whisky tumbler glass prop",
+   "aliases": [],
+   "concepts": [
+    "glas",
+    "prop",
+    "tumbler",
+    "whisky"
+   ]
+  },
+  "E385": {
+   "name": "oak barrel backdrop",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "barrel",
+    "oak"
+   ]
+  },
+  "E386": {
+   "name": "stacks of paper piles as bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "document",
+    "pil",
+    "stack"
+   ]
+  },
+  "E387": {
+   "name": "stamp and ledger props row",
+   "aliases": [],
+   "concepts": [
+    "ledger",
+    "prop",
+    "row",
+    "stamp"
+   ]
+  },
+  "E388": {
+   "name": "two-column big numerals side by side",
+   "aliases": [],
+   "concepts": [
+    "numeral",
+    "side",
+    "two-column"
+   ]
+  },
+  "E389": {
+   "name": "full-bleed single warm brown painted world on every slide",
+   "aliases": [],
+   "concepts": [
+    "brown",
+    "full-ble",
+    "paint",
+    "single",
+    "warm",
+    "world"
+   ]
+  },
+  "E390": {
+   "name": "serif headline top left over painting",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "paint",
+    "serif"
+   ]
+  },
+  "E391": {
+   "name": "photo crop pair side by side",
+   "aliases": [],
+   "concepts": [
+    "crop",
+    "pair",
+    "photo",
+    "side"
+   ]
+  },
+  "E392": {
+   "name": "tied parcel bundle on last slide",
+   "aliases": [],
+   "concepts": [
+    "bundle",
+    "last",
+    "parcel",
+    "tied"
+   ]
   }
  },
  "posts": {
@@ -5202,40 +5303,30 @@
   },
   "midday-2026-12-08": {
    "elements": [
-    "E365",
-    "E366",
-    "E367",
-    "E368",
-    "E369",
-    "E381",
-    "E380",
-    "E371",
-    "E372",
-    "E373",
-    "E374",
-    "E382",
-    "E376",
-    "E377",
-    "E378",
-    "E379"
+    "E383",
+    "E384",
+    "E003",
+    "E385",
+    "E386",
+    "E387",
+    "E388",
+    "E389",
+    "E390",
+    "E391",
+    "E392"
    ],
    "phrases": [
-    "whisky tumbler and ice in the foreground on a torn release slip",
-    "clerk bent over a ledger at a lamplit customs desk",
-    "big foreground prop with a seated figure beyond it",
-    "transparent measuring cylinder on a diagonal with tariff labels on its scale",
-    "bank guarantee envelope held across a counter by the assessor",
-    "head-on assessor with a lamp and casks behind the counter",
-    "three assessment stations on a counter with a slip, stamp, open ledger and small folded bill",
-    "overhead circular vat with a stream of liquid falling into its centre",
-    "nosing glass held over the vat by a hand",
-    "clipboard at the vat rim",
-    "two different heights of stacked slips with rates checked side by side",
-    "ledger and pen beside a cropped photograph of the countryside",
-    "two narrow text columns below a paired inset",
-    "string-tied packet of documents alone at the centre",
-    "gouache and pencil grain over paper",
-    "stippled pool of lamplight across a desk"
+    "painterly illustrated clerk at a desk by a lantern",
+    "whisky tumbler glass prop",
+    "test tube vial gauge with percent",
+    "oak barrel backdrop",
+    "stacks of paper piles as bars",
+    "stamp and ledger props row",
+    "two-column big numerals side by side",
+    "full-bleed single warm brown painted world on every slide",
+    "serif headline top left over painting",
+    "photo crop pair side by side",
+    "tied parcel bundle on last slide"
    ]
   }
  }

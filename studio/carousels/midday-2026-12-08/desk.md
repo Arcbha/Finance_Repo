@@ -24,3 +24,18 @@ Cold read: Slides 4 and 5 still rely on context from adjacent slides. Slide 6 ne
 3. **Slide 6.** Label the example base directly: “₹100 is the value customs taxes. The bulk rate is undecided.” Keep “before other taxes” in the example and separate the headline from the light paper stack for phone contrast. Slide 6 is the intended screenshot.
 
 Ceiling: The torn release slip and unfinished ledger make the cover's central trade-off visible in a way the reference still life did not. The storage photo on slide 7 is an archive inset; its caption should identify it as illustrative, separate from the drawn ledger and the actual seized consignments.
+
+## Final (round 3)
+
+Verdict: 3 fixes.
+
+Verified from the previous round: slide 4's closing question is now whisky vs blending ingredient (done); slide 5 has dated NSE moves 7 Dec UNITDSPR +0.61%, ABDL -1.89% (done, matches F7); slide 6 names the base, a Rs 100 customs value before other taxes, and the undecided rate (done).
+
+1. Slide 5, cold read. "Allied Blenders and Distillers Limited flagged it." does not say what was flagged or when. Change it to: "Allied Blenders and Distillers Limited told the exchange in November that customs is probing how bulk Scotch is classified." Source: F5. Also say the "how" for "Extra duty can cut profit": "Extra duty on the Scotch it buys can leave less profit on each bottle."
+2. Slide 6. The label reads "Old duty" and omits which Scotch. Change it to "Old duty on eligible Scotch". The "Old duty" and "Opening treaty duty" labels sit on the light paper stacks, so give them a scrim or move them off the paper. The caption also covers the stack edge, so it needs the same treatment.
+3. Engine gates are red. "Cover moves" fails because slide 1 is a still; shoot the cover loop with `poster.py loop`. "Sameness review" is stale, so re-run the freshness review after the edits above. No PASS until audit.txt is clean or notes.md says why a gate is waived.
+
+Ceiling: the cover is a good gouache scene (an old man with a lamp, writing, with whisky in the foreground), but it does not beat the editor's art. The painted tube on slide 2 and the barrel pour on slide 5 are the strongest pieces.
+Same artist: slides 2, 3, 5 and 6 keep the pencil/gouache surface. Slide 4's props are smaller, flatter and emptier, with a large dead zone in the middle. Slide 7's photo inset is a real photograph and leaves the series; give it the same grade or a painted treatment.
+Screenshot slide: 6 (stands alone once the base and labels are fixed).
+Cold read: slides 5 and 6 lose it (see fixes 1 and 2).

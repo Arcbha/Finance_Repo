@@ -84,18 +84,22 @@
    "stage": "adopted",
    "at": "2026-12-08T12:51:23Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "fixes",
+   "at": "2026-12-08T12:52:39Z"
   }
  ],
  "command": "/deepdive midday 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
  "stage": "fixes",
- "next": "Render second review batch and verify still gates",
- "updated": "2026-12-08T12:51:23Z",
+ "next": "carousel render, cover loop",
+ "updated": "2026-12-08T12:52:39Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "2/2",
+ "progress": "3/3",
  "heartbeat": "2026-12-08T12:11:54Z",
  "cost": {
   "session_pct": 11.0,
