@@ -572,10 +572,14 @@ def motion_spec(spec, html):
     return m, legacy
 
 
-def seedance_clip(d, slug, m, plate_rel):
-    """the Seedance take of the plate, through the Studio role server (build-now) or a local key; reused when unchanged"""
+def seedance_clip(d, slug, m, plate_rel, model=None, name="loop"):
+    """the Seedance take of the plate, through the Studio role server (build-now) or a local key; reused when unchanged.
+    Returns (path, model, takes_last_frame). Default model Pro Fast; motion.exact → 1.0 Pro (first + last frame)."""
     import os
-    request = {"poster": slug, "name": "loop", "plate": plate_rel, "action": m.get("action"), "still": m.get("still") or ""}
+    request = {"poster": slug, "name": name, "plate": plate_rel, "action": m.get("action"), "still": m.get("still") or "",
+               "exact": bool(m.get("exact"))}
+    if model:
+        request.update(model=model, strict_model=True)      # a named model (the bake-off) never falls back to another
     if os.environ.get("RM_STUDIO_ROLE_SOCKET"):
         sys.path.insert(0, str(ROOT / "engine"))
         from studio_role import call_role_server
@@ -584,7 +588,7 @@ def seedance_clip(d, slug, m, plate_rel):
         sys.path.insert(0, str(ROOT / "engine"))
         import seedance
         try:
-            reply = seedance.generate(ROOT, d, os.environ["SEEDANCE_API_KEYS"], slug.removesuffix("-cover").split("-cover")[0], request)
+            reply = seedance.generate(ROOT, d, os.environ["SEEDANCE_API_KEYS"], slug.split("-cover")[0], request)
         except seedance.ImageError as exc:
             reply = {"error": str(exc)}
     else:
@@ -594,10 +598,10 @@ def seedance_clip(d, slug, m, plate_rel):
         raise SpecError(f"Seedance: {reply['error']}")
     print(f"  seedance {reply.get('model')} → {reply['path']}" + (" (reused, nothing spent)" if reply.get("reused") else
           f" · ≈ ${(reply.get('usage') or {}).get('spend', 0):.2f}"))
-    return ROOT / reply["path"]
+    return ROOT / reply["path"], reply.get("model"), bool(reply.get("last_frame"))
 
 
-def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps):
+def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8):
     """every frame = the Seedance frame with the poster's type laid back on top (mask = full vs plate), eased into the plate at
     both ends so frame 0 is the finished poster and the loop is seamless. Returns (frame count, clip-vs-plate Δ at frame 0)."""
     import subprocess
@@ -617,7 +621,7 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps):
         raise SpecError(f"the Seedance clip has {got} frames, want ≈ {n}")
     clip_frames = np.frombuffer(raw[: got * w * h * 3], np.uint8).reshape(got, h, w, 3)
     delta0 = float(np.abs(clip_frames[0].astype(np.float32)[::4, ::4] - plate[::4, ::4]).mean())
-    head, tail = 3, 8
+    head = 3
     for k in range(n):
         f = clip_frames[min(k, got - 1)].astype(np.float32)
         wgt = min(1.0, k / head, (n - 1 - k) / tail) if k else 0.0
@@ -625,6 +629,61 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps):
         out = f * (1 - a) + full * a
         Image.fromarray(out.clip(0, 255).astype("uint8")).save(frames_dir / f"f{k:04d}.png")
     return n, delta0
+
+
+def bakeoff(d, slug, m, full, plate, w, h, seconds, fps):
+    """one-off model comparison (editor 2026-12-08: "switch to Pro Fast, test it in the mid day post"): when
+    studio/schedule/seedance-bakeoff.json names this post, take the same plate + action on every other listed model and write
+    bakeoff/loop-<model>.mp4, bakeoff/compare.jpg (one row of 6 frames per model) and bakeoff/report.json. Never fails the loop."""
+    import subprocess, tempfile
+    import numpy as np
+    from PIL import Image, ImageDraw
+    cfg_path = ROOT / "studio/schedule/seedance-bakeoff.json"
+    try:
+        cfg = json.loads(cfg_path.read_text())
+    except (OSError, ValueError):
+        return
+    if slug.split("-cover")[0] != cfg.get("post") or cfg.get("done"):
+        return
+    out_dir = d / "bakeoff"
+    out_dir.mkdir(exist_ok=True)
+    rows, report = [], {"post": cfg["post"], "action": m.get("action"), "takes": []}
+    main = d / "loop-plate.png"
+    for model in cfg.get("models", []):
+        tag = model.split("-2")[0].replace("seedance-", "").replace("dreamina-", "")
+        entry = {"model": model}
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                td = Path(td)
+                clip, used, last_frame = seedance_clip(d, slug, m, main.relative_to(ROOT).as_posix(), model=model, name=f"bake-{tag}")
+                n, delta0 = composite_clip(clip, full, plate, td, w, h, seconds, fps, tail=8 if last_frame else 15)
+                pngs = sorted(td.glob("f*.png"))
+                grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in pngs]
+                peak, mean = loop_motion(grey)
+                vid = out_dir / f"loop-{tag}.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(td / "f%04d.png"), "-vf",
+                                f"scale={w}:{h}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
+                                "-movflags", "+faststart", str(vid)], check=True)
+                picks = [pngs[round(i * (len(pngs) - 1) / 5)] for i in range(6)]
+                rows.append((tag, [Image.open(f).convert("RGB").resize((240, 300), Image.LANCZOS) for f in picks]))
+                entry.update(used=used, last_frame=last_frame, video=vid.relative_to(ROOT).as_posix(), clip_delta0=round(delta0, 1),
+                             peak=round(peak, 3), mean=round(mean, 3), rect_window=round(loop_rect_window(grey)[0], 3),
+                             band_slide=round(loop_band_slide(grey)[0], 3))
+        except (SpecError, OSError, subprocess.CalledProcessError) as exc:
+            entry["error"] = str(exc)[:300]
+        report["takes"].append(entry)
+        print(f"  bake-off {model}: " + (entry.get("error") or f"peak {entry['peak']:.0%} · Δ {entry['clip_delta0']}"))
+    if rows:
+        sheet = Image.new("RGB", (140 + 248 * 6, 308 * len(rows)), "white")
+        draw = ImageDraw.Draw(sheet)
+        for r, (tag, tiles) in enumerate(rows):
+            draw.text((8, 308 * r + 140), tag, fill="black")
+            for i, t in enumerate(tiles):
+                sheet.paste(t, (140 + 248 * i, 308 * r))
+        sheet.save(out_dir / "compare.jpg", quality=88)
+    (out_dir / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+    cfg["done"] = datetime.now(timezone.utc).isoformat()
+    cfg_path.write_text(json.dumps(cfg, indent=1) + "\n")
 
 
 def cmd_loop(slug, seconds=4.0, fps=25):
@@ -650,8 +709,11 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         if m["engine"] == "seedance":
             full, plate = td / "full.png", d / "loop-plate.png"
             asyncio.run(shoot_plate(d, spec, full, plate))
-            clip = seedance_clip(d, slug, m, plate.relative_to(ROOT).as_posix())
-            n, delta0 = composite_clip(clip, full, plate, td, w, h, seconds, fps)
+            clip, used, last_frame = seedance_clip(d, slug, m, plate.relative_to(ROOT).as_posix())
+            # a first-frame-only take (Pro Fast) does not come back to the picture by itself: ease the last ~0.6 s into the plate
+            n, delta0 = composite_clip(clip, full, plate, td, w, h, seconds, fps, tail=8 if last_frame else 15)
+            m["model_used"] = used
+            bakeoff(d, slug, m, full, plate, w, h, seconds, fps)
         else:
             if new:
                 missing = [x for x in [m.get("plate"), *(m.get("parts") or [])] if not x or not (ROOT / x).is_file()]
@@ -685,7 +747,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
     honest = not (new and (window or sliding))
     ok = ok0 and moves and not push_in and progresses and honest and aligned
     (d / "loop.json").write_text(json.dumps({
-        "engine": m["engine"], "action": m.get("action"), "peak": round(peak, 3), "mean": round(mean, 3), "frames": n,
+        "engine": m["engine"], "model": m.get("model_used"), "action": m.get("action"), "peak": round(peak, 3), "mean": round(mean, 3), "frames": n,
         "seconds": seconds, "retrace_ratio": round(retrace, 3), "rect_window": round(rect_fill, 3),
         "band_slide": {"score": round(slide[0], 3), "band": slide[1], "dx": slide[2], "dy": slide[3]},
         "clip_delta0": None if delta0 is None else round(delta0, 1), "ok": ok}) + "\n")
