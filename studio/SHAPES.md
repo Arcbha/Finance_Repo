@@ -65,13 +65,31 @@ Gate "Art carries facts". The poster-artist and the desk-editor check by eye tha
 
 ## 5. The cover loop (motion)
 
-Plan a fixed-camera story action with a visible response in another layer. Reset through a natural
-occlusion, an off-frame exit or a continuous cycle so the audience sees a clean seam. See
-`engine/prompts/art-direction.md` for examples. The loop audit also compares mirrored phases and
-fails a visible out-and-back replay, even when the movement is on one layer rather than the whole frame.
-**Every carousel's cover moves from 2026-12-01** (editor: "the initial slides needs to have motion, probably a good visible motion"; gate "Cover moves": ≥ 10 % of the frame moves at the peak, ≥ 5 % on average). A cover is a 3–5 s loop: the poster-artist writes `window.coverLoop(t)` (t 0 → 1; t = 0 draws the finished poster and the
-motion returns to it at 1: a drift, a breathing light, the character's one gesture — never text moving). **Not a close-up (editor 2026-12-04: a push-in/zoom on the finished picture became redundant):** the loop animates the subject — the character acting (a gesture, a look, a hand), the picture's own parts moving as cut-out layers at different speeds, the object doing its thing; the framing stays put. Pixels only (cut-outs, warps, shaders — never redrawn in SVG); `poster.py loop` fails a loop that a plain scale of frame 0 explains ("subject moves, not just the camera"), then
-**Shot once, last** (audit 2026-12-01): every cover fix and gate (Depth is measured on the still by `poster.py render`) happens on the still while slide 1 has no `clip`; only after the audit, freshness and desk-editor PASS run `python3 engine/poster.py loop <slug>-cover` → `studio/posters/<slug>-cover/loop.mp4` (fails if frame 0 ≠ poster.png). Slide 1:
+**Real motion in the objects, never parallax** (editor 2026-12-08, E-090, V-07: "We don't want parallax or something. We want some
+actual motion in the objects"). The picture comes from Seedream; the motion comes from **Seedance** (`engine/seedance.py`):
+`poster.py loop` renders the cover twice — finished, and with every word hidden (the plate, `loop-plate.png`) — sends the plate to
+Seedance as BOTH the first and the last frame with the camera locked, and lays the poster's type back over every frame, so the loop
+opens and ends on the finished poster and text never warps. One take a post, ≈ $0.25 (720p, 4 s); an unchanged plate + action is
+reused, never paid twice.
+
+- **The brief** (poster.json `motion`, written by the poster-artist with the cover): `action` = one or two physical verbs of the
+  objects already in the picture, in a sentence — the engine idles and the body shudders, a thin wisp of smoke curls from the
+  exhaust, one glint crosses the windscreen; the man types and the screen light flickers on his face; the two halves of the bell
+  swing in, strike, ring and rebound apart in opposite directions. `still` = what must not move (the ground, the canopy, the sky).
+  Tie it to the story. `engine` = `seedance` (default) or `code`.
+- **Never:** parallax or layers drifting at different speeds, a crop or strip of the picture sliding, a moving ground or
+  background, a zoom/push-in (2026-12-04), a rectangle that opens as a window, text moving.
+- **Code fallback** (`engine: "code"`, only when Seedance is unavailable or mangles the picture): `window.coverLoop(t)` may move ONLY
+  parts generated as their own alpha PNGs (`motion.parts`) over a clean plate without them (`motion.plate`), or add light (a glare
+  sweep, smoke, sparks). `poster.py loop` refuses it otherwise.
+- **Gates** (`poster.py loop`, posters from 2026-12-08): frame 0 = poster.png · Seedance take matches the plate · visible on a phone
+  (≥ 6 % peak, ≥ 2.5 % mean — a floor, not the aim) · not a push-in · no cut-out window · nothing slides as one piece · progression.
+  Then look at `loop-strip.jpg` at phone size and write `motion.review` = "pass: <what moves>" only if the named action reads with
+  no hole, no half-object left behind, no torn strip and no moving ground. Carousel gates "Cover moves", "Cover motion honest",
+  "Cover motion reviewed".
+
+**Every carousel's cover moves from 2026-12-01** (editor: "the initial slides needs to have motion, probably a good visible motion").
+**Shot once, last** (audit 2026-12-01): every cover fix and gate (Depth is measured on the still by `poster.py render`) happens on the still while slide 1 has no `clip`; only after the audit, freshness and desk-editor PASS run `python3 engine/poster.py loop <slug>-cover` → `studio/posters/<slug>-cover/loop.mp4`. Slide 1:
 `{"type": "cover", "poster": "<slug>-cover", "clip": {"src": "studio/posters/<slug>-cover/loop.mp4", "from": 0, "to": 4}, "hold": 2.5, …}`.
 The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundups keep still covers (07:00 runs are unattended).
 

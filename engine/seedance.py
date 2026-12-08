@@ -1,0 +1,176 @@
+"""Seedance cover-motion client (editor 2026-12-08, E-090): the cover's picture comes from Seedream, its motion from Seedance.
+
+The cover loop is a real image-to-video take of the finished art plate (the cover with its type hidden), first frame = last
+frame = the plate, camera locked, the brief a list of physical actions of the objects in the picture (the engine idles, smoke
+curls, a glint crosses the glass, the two bell halves strike and rebound). engine/poster.py composites the poster's type back
+over every frame, so text never warps. Runs inside the shared Studio role server (the BytePlus key never reaches the agent).
+"""
+import base64
+from datetime import datetime
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+from PIL import Image
+
+from seedream import LOG, ImageError, NAME
+from usage_report import IST
+
+TASKS = "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks"
+PRO = "seedance-1-0-pro-250528"          # first + last frame, camera_fixed, silent; ≈ $2.5 per M tokens (BytePlus pricing, 2026-12)
+MINI = "dreamina-seedance-2-0-mini-260615"   # fallback when 1.0 pro is not activated; ≈ $0.08 a second at 720p, 4 s minimum
+PRO_RATE = 2.52e-6
+MINI_RATE_S = 0.08
+FRAMES = 97                              # 1.0 pro takes 25 + 4n frames at 24 fps: 97 = 4.04 s
+POLL_S, WAIT_S = 6, 20 * 60
+
+
+class ModelNotOpen(ImageError):
+    pass
+
+
+def video_prompt(action, still=""):
+    """the action list + the house locks. `action` is the poster's motion.action (what moves and how); `still` names what must not."""
+    if not isinstance(action, str) or not action.strip() or len(action) > 1500:
+        raise ImageError("Give a motion action of up to 1,500 characters: what moves in the picture and how.")
+    keep = f" Everything else stays perfectly still: {still.strip().rstrip('.')}." if still and still.strip() else \
+        " Everything else stays perfectly still."
+    return (f"{action.strip().rstrip('.')}.{keep} The ground, the floor, the sky and the background never move or shake. "
+            "The camera is locked off: no zoom, no pan, no tilt, no camera shake, no parallax. "
+            "Keep the exact art style, colours, lighting and framing of the image. Nothing is cut out or slid across the frame. "
+            "No new objects, no text, no letters. The clip starts and ends on this exact picture: the action happens in the "
+            "middle and settles back to it.")
+
+
+def _call(key, url, payload=None):
+    data = json.dumps(payload).encode() if payload is not None else None
+    request = Request(url, data, {"Authorization": f"Bearer {key.strip()}", "Content-Type": "application/json"},
+                      method="POST" if payload is not None else "GET")
+    try:
+        with urlopen(request, timeout=120) as response:
+            return json.loads(response.read(4_000_000))
+    except HTTPError as exc:
+        try:
+            error = json.loads(exc.read(16_384)).get("error") or {}
+        except (OSError, ValueError, AttributeError):
+            error = {}
+        code = error.get("code") if isinstance(error.get("code"), str) else None
+        if exc.code == 404 and code == "ModelNotOpen":
+            raise ModelNotOpen(f"Seedance model {payload and payload.get('model')} is not activated in BytePlus.") from None
+        advice = {401: "check the repository secret", 403: "check model activation and project access",
+                  429: "check the project's rate limit or available quota"}
+        suffix = advice.get(exc.code) or (code if code and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", code) else None)
+        raise ImageError(f"Seedance returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
+    except URLError:
+        raise ImageError("Seedance could not be reached.") from None
+
+
+def payload(model, prompt, plate_uri):
+    frames = [{"type": "image_url", "image_url": {"url": plate_uri}, "role": role} for role in ("first_frame", "last_frame")]
+    body = {"model": model, "content": [{"type": "text", "text": prompt}, *frames], "resolution": "720p", "watermark": False}
+    if model == PRO:
+        body.update(frames=FRAMES, camera_fixed=True)
+    else:
+        body.update(duration=4, ratio="adaptive", generate_audio=False)
+    return body
+
+
+def estimate(model, tokens=None, seconds=4.04):
+    if model == PRO:
+        return round((tokens if isinstance(tokens, int) else 90_000) * PRO_RATE, 4)
+    return round(MINI_RATE_S * max(4.0, seconds), 4)
+
+
+def wait(key, task_id, sleep=time.sleep, clock=time.monotonic):
+    deadline = clock() + WAIT_S
+    while True:
+        task = _call(key, f"{TASKS}/{task_id}")
+        status = task.get("status")
+        if status == "succeeded":
+            return task
+        if status in {"failed", "expired", "cancelled"}:
+            code = (task.get("error") or {}).get("code")
+            suffix = f" ({code})" if isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", code) else ""
+            raise ImageError(f"Seedance task {status}{suffix}.")
+        if clock() > deadline:
+            raise ImageError("Seedance took longer than 20 minutes; the task is still queued at BytePlus.")
+        sleep(POLL_S)
+
+
+def download(url):
+    if not isinstance(url, str) or not url.startswith("https://"):
+        raise ImageError("Seedance returned no video URL.")
+    try:
+        with urlopen(Request(url), timeout=300) as response:
+            return response.read(300_000_000)
+    except (HTTPError, URLError):
+        raise ImageError("The Seedance video could not be downloaded.") from None
+
+
+def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
+    """spec: {"poster": <poster slug>, "name": <clip name>, "plate": <repo path>, "action": str, "still": str}.
+    Writes studio/posters/<poster>/assets/seedance/<name>.mp4 + .seedance.json. The same plate and prompt are never paid twice."""
+    if not key:
+        raise ImageError("Seedance is unavailable. Check the SEEDANCE_API_KEYS repository secret.")
+    poster, name, plate = spec.get("poster"), spec.get("name", "loop"), spec.get("plate")
+    if poster not in (slug, f"{slug}-cover") and not str(poster).startswith(f"{slug}-cover"):
+        raise ImageError("Animate this post's own cover or poster.")
+    if not isinstance(name, str) or not NAME.fullmatch(name):
+        raise ImageError("Give the clip a lowercase name with letters, digits and hyphens.")
+    folder = root / "studio/posters" / poster
+    plate_path = (root / str(plate)).resolve()
+    if not plate_path.is_relative_to(folder.resolve()) or not plate_path.is_file():
+        raise ImageError("The plate must be the poster's own rendered plate.")
+    prompt = video_prompt(spec.get("action"), spec.get("still") or "")
+    content = plate_path.read_bytes()
+    with Image.open(BytesIO(content)) as image:
+        fmt = {"PNG": "png", "JPEG": "jpeg", "WEBP": "webp"}.get(image.format)
+        w, h = image.size
+    if not fmt or not (0.4 <= w / h <= 2.5) or min(w, h) < 300:
+        raise ImageError("The plate must be a PNG/JPEG/WebP of at least 300 px, aspect 0.4–2.5.")
+    out_dir = folder / "assets/seedance"
+    out = out_dir / f"{name}.mp4"
+    meta_path = out.with_suffix(".seedance.json")
+    plate_sha, prompt_sha = sha256(content).hexdigest(), sha256(prompt.encode()).hexdigest()
+    if out.is_file() and meta_path.is_file():
+        try:
+            meta = json.loads(meta_path.read_text())
+            if (meta.get("plate_sha256"), meta.get("prompt_sha256")) == (plate_sha, prompt_sha) \
+                    and meta.get("sha256") == sha256(out.read_bytes()).hexdigest():
+                return {"model": meta["model"], "path": out.relative_to(root).as_posix(), "reused": True}
+        except (OSError, ValueError, KeyError):
+            pass
+    uri = f"data:image/{fmt};base64,{base64.b64encode(content).decode()}"
+    model, fallback = PRO, False
+    try:
+        created = _call(key, TASKS, payload(model, prompt, uri))
+    except ModelNotOpen:
+        model, fallback = MINI, True
+        created = _call(key, TASKS, payload(model, prompt, uri))
+    task_id = created.get("id")
+    if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", task_id):
+        raise ImageError("Seedance did not return a task id.")
+    task = wait(key, task_id, sleep=sleep)
+    video = download((task.get("content") or {}).get("video_url"))
+    tokens = (task.get("usage") or {}).get("completion_tokens")
+    seconds = task.get("frames", FRAMES) / 24 if task.get("frames") else float(task.get("duration") or 4)
+    receipt = {"model": "seedance", "provider_model": model, "role": "cover-motion",
+               "tokens": tokens if isinstance(tokens, int) else None, "tokens_partial": not isinstance(tokens, int),
+               "videos": 1, "seconds": round(seconds, 2), "spend": estimate(model, tokens, seconds), "currency": "USD",
+               "spend_estimated": True, "at": datetime.now(IST).isoformat()}
+    if fallback:
+        receipt["routing_reason"] = "Seedance 1.0 pro not activated"
+    with (Path(directory) / LOG).open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(receipt) + "\n")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pending = out.with_suffix(".tmp")
+    pending.write_bytes(video)
+    pending.replace(out)
+    meta_path.write_text(json.dumps({"model": model, "task": task_id, "sha256": sha256(video).hexdigest(),
+                                     "plate_sha256": plate_sha, "prompt_sha256": prompt_sha, "prompt": prompt}) + "\n")
+    return {"model": model, "path": out.relative_to(root).as_posix(), "usage": receipt}
