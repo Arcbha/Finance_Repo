@@ -441,16 +441,16 @@
     ]
    },
    "cost": {
-    "session_pct": 12.0,
-    "weekly_pct": 1.0,
+    "session_pct": 12,
+    "weekly_pct": 1,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 12.0,
-      "weekly_pct": 1.0,
+      "session_pct": 12,
+      "weekly_pct": 1,
       "minutes": 4.9
      }
     },
@@ -545,17 +545,17 @@
     ]
    },
    "cost": {
-    "session_pct": 14.0,
-    "weekly_pct": 1.0,
+    "session_pct": 14,
+    "weekly_pct": 1,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 14.0,
-      "weekly_pct": 1.0,
-      "minutes": 5.0
+      "session_pct": 14,
+      "weekly_pct": 1,
+      "minutes": 5
      }
     },
     "tokens": {
@@ -565,7 +565,7 @@
      "cache_write": 99098,
      "total": 2606009
     },
-    "minutes": 5.0,
+    "minutes": 5,
     "failovers": 0,
     "finished": "2026-12-07T14:16:12+00:00",
     "kind": "evening"
@@ -651,16 +651,16 @@
     ]
    },
    "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 1.0,
+    "session_pct": 3,
+    "weekly_pct": 1,
     "account": "B",
     "accounts": [
      "B"
     ],
     "by_account": {
      "B": {
-      "session_pct": 3.0,
-      "weekly_pct": 1.0,
+      "session_pct": 3,
+      "weekly_pct": 1,
       "minutes": 0.9
      }
     },
@@ -675,7 +675,7 @@
     "failovers": 0,
     "finished": "2026-12-07T11:42:11+00:00",
     "kind": "revise",
-    "total_pct": 13.0,
+    "total_pct": 13,
     "runs": 2
    }
   },
@@ -758,16 +758,16 @@
     ]
    },
    "cost": {
-    "session_pct": 10.0,
-    "weekly_pct": 1.0,
+    "session_pct": 10,
+    "weekly_pct": 1,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 10.0,
-      "weekly_pct": 1.0,
+      "session_pct": 10,
+      "weekly_pct": 1,
       "minutes": 4.5
      }
     },
@@ -864,16 +864,16 @@
     ]
    },
    "cost": {
-    "session_pct": 12.0,
-    "weekly_pct": 1.0,
+    "session_pct": 12,
+    "weekly_pct": 1,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 12.0,
-      "weekly_pct": 1.0,
+      "session_pct": 12,
+      "weekly_pct": 1,
       "minutes": 6.5
      }
     },
@@ -970,16 +970,16 @@
     ]
    },
    "cost": {
-    "session_pct": 9.0,
-    "weekly_pct": 1.0,
+    "session_pct": 9,
+    "weekly_pct": 1,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 9.0,
-      "weekly_pct": 1.0,
+      "session_pct": 9,
+      "weekly_pct": 1,
       "minutes": 4.5
      }
     },
@@ -994,108 +994,6 @@
     "failovers": 0,
     "finished": "2026-12-05T18:42:08+00:00",
     "kind": "carousel"
-   }
-  },
-  {
-   "slug": "carousel-20261205",
-   "kind": "carousel",
-   "title": "Jio Platforms’ $480 million software bet",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/carousel-20261205/01.jpg",
-     "full": "studio/carousels/carousel-20261205/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/carousel-20261205/02.jpg",
-     "full": "studio/carousels/carousel-20261205/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/carousel-20261205/03.jpg",
-     "full": "studio/carousels/carousel-20261205/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/carousel-20261205/04.jpg",
-     "full": "studio/carousels/carousel-20261205/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/carousel-20261205/05.jpg",
-     "full": "studio/carousels/carousel-20261205/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/carousel-20261205/06.jpg",
-     "full": "studio/carousels/carousel-20261205/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/carousel-20261205/07.jpg",
-     "full": "studio/carousels/carousel-20261205/out/07.png"
-    }
-   ],
-   "caption": "Jio Platforms and Accenture plan to build software with Reliance Industries’ businesses, then sell it to companies abroad. Watch for the first paying customer outside the group.\npainted ringmaster artwork (editor bookmark bm-20261130-173110-shots-15): studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg\nMukesh Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg\nAkash Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg\nIsha Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg",
-   "rendered": "2026-12-05T15:37:33Z",
-   "created": "2026-12-05",
-   "postDate": "2026-12-05",
-   "coverOptions": {
-    "poster": "carousel-20261205-cover",
-    "chosen": "a",
-    "why": "The cover is on the editor's art and the editor's note asks for this exact painting recast with Mukesh Ambani; a keeps the painting whole and lets its props tell the deal. c is built to the same floor (same caricatures, same palette) so it can be finished if the editor prefers the cargo idea.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The software showman",
-      "idea": "The editor's painted ringmaster, reimagined: Mukesh Ambani's caricature painted into the magician's face in the art's own brushwork, Akash and Isha Ambani as the two tightrope performers, and the two branded jars relabelled in the art's own label grammar as SOFTWARE · tested in RELIANCE (left hand) and SOFTWARE · bound for US · EUROPE (right hand). The showman presents a home-made product for sale abroad; the headline sits on ivory poster paper above the stage panel.",
-      "beats": "Better than the reference in one named way: the props now act the story (made at home, sold abroad) and the cast is the family that runs telecom and retail, so the painting itself says the deal. The magician's face is now a recognisable caricature with the same painted planes and inked contour as the rest of the picture.",
-      "src": "studio/posters/carousel-20261205-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Shipped from the stage",
-      "idea": "The same painted showman, Akash and Isha included, now rises out of a real photographed painted-plank export crate inked navy. The headline is the crate's own stencil, a vermilion consignment stamp reads Export · US · Europe. The stage act has become cargo.",
-      "beats": "Wild because the painting meets a real wood photograph: the show sits on top, the cargo below, and the type is part of the crate instead of a header. The composition is reversed from a: picture first, headline low, and the export idea becomes a physical object.",
-      "src": "studio/posters/carousel-20261205-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 19.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 19.0,
-      "weekly_pct": 1.0,
-      "minutes": 11.1
-     }
-    },
-    "tokens": {
-     "input": 108,
-     "output": 56446,
-     "cache_read": 6241283,
-     "cache_write": 149740,
-     "total": 6447577
-    },
-    "minutes": 11.1,
-    "failovers": 0,
-    "finished": "2026-12-05T15:36:41+00:00",
-    "kind": "revise",
-    "total_pct": 85.0,
-    "runs": 4
    }
   },
   {
@@ -1178,16 +1076,16 @@
     ]
    },
    "cost": {
-    "session_pct": 40.0,
-    "weekly_pct": 2.0,
+    "session_pct": 40,
+    "weekly_pct": 2,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 40.0,
-      "weekly_pct": 2.0,
+      "session_pct": 40,
+      "weekly_pct": 2,
       "minutes": 18.7
      }
     },
@@ -1284,8 +1182,8 @@
     ]
    },
    "cost": {
-    "session_pct": 51.0,
-    "weekly_pct": 3.0,
+    "session_pct": 51,
+    "weekly_pct": 3,
     "account": "main",
     "accounts": [
      "main",
@@ -1293,13 +1191,13 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 51.0,
-      "weekly_pct": 3.0,
+      "session_pct": 51,
+      "weekly_pct": 3,
       "minutes": 15.8
      },
      "B": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
+      "session_pct": 0,
+      "weekly_pct": 0,
       "minutes": 0.1
      }
     },
@@ -1314,7 +1212,7 @@
     "failovers": 2,
     "finished": "2026-12-04T14:23:39+00:00",
     "kind": "revise",
-    "total_pct": 83.0,
+    "total_pct": 83,
     "runs": 2
    }
   },
@@ -1402,8 +1300,8 @@
     ]
    },
    "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
+    "session_pct": 0,
+    "weekly_pct": 0,
     "account": "main",
     "accounts": [
      "B",
@@ -1411,13 +1309,13 @@
     ],
     "by_account": {
      "B": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.0
+      "session_pct": 0,
+      "weekly_pct": 0,
+      "minutes": 0
      },
      "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
+      "session_pct": 0,
+      "weekly_pct": 0,
       "minutes": 0.1
      }
     },
@@ -1432,7 +1330,7 @@
     "failovers": 1,
     "finished": "2026-12-04T09:16:32+00:00",
     "kind": "revise",
-    "total_pct": 35.0,
+    "total_pct": 35,
     "runs": 2
    }
   },
@@ -1533,16 +1431,16 @@
     ]
    },
    "cost": {
-    "session_pct": 20.0,
-    "weekly_pct": 2.0,
+    "session_pct": 20,
+    "weekly_pct": 2,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 20.0,
-      "weekly_pct": 2.0,
+      "session_pct": 20,
+      "weekly_pct": 2,
       "minutes": 15.8
      }
     },
@@ -1557,7 +1455,7 @@
     "failovers": 0,
     "finished": "2026-12-04T05:54:26+00:00",
     "kind": "revise",
-    "total_pct": 52.0,
+    "total_pct": 52,
     "runs": 8
    }
   },
@@ -1659,8 +1557,8 @@
     ]
    },
    "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
+    "session_pct": 2,
+    "weekly_pct": 0,
     "account": "main",
     "accounts": [
      "B",
@@ -1668,13 +1566,13 @@
     ],
     "by_account": {
      "B": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.0
+      "session_pct": 0,
+      "weekly_pct": 0,
+      "minutes": 0
      },
      "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
+      "session_pct": 2,
+      "weekly_pct": 0,
       "minutes": 0.6
      }
     },
@@ -1689,7 +1587,7 @@
     "failovers": 1,
     "finished": "2026-12-04T07:37:45+00:00",
     "kind": "revise",
-    "total_pct": 117.0,
+    "total_pct": 117,
     "runs": 39
    }
   },
@@ -1941,8 +1839,8 @@
     ]
    },
    "cost": {
-    "session_pct": 85.0,
-    "weekly_pct": 7.0,
+    "session_pct": 85,
+    "weekly_pct": 7,
     "account": "B",
     "accounts": [
      "main",
@@ -1950,13 +1848,13 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 58.0,
-      "weekly_pct": 5.0,
+      "session_pct": 58,
+      "weekly_pct": 5,
       "minutes": 31.8
      },
      "B": {
-      "session_pct": 27.0,
-      "weekly_pct": 2.0,
+      "session_pct": 27,
+      "weekly_pct": 2,
       "minutes": 17.4
      }
     },
@@ -2070,16 +1968,16 @@
     ]
    },
    "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
+    "session_pct": 3,
+    "weekly_pct": 0,
     "account": "B",
     "accounts": [
      "B"
     ],
     "by_account": {
      "B": {
-      "session_pct": 3.0,
-      "weekly_pct": 0.0,
+      "session_pct": 3,
+      "weekly_pct": 0,
       "minutes": 0.6
      }
     },
@@ -2094,7 +1992,7 @@
     "failovers": 0,
     "finished": "2026-12-02T05:37:24+00:00",
     "kind": "rate",
-    "total_pct": 82.0,
+    "total_pct": 82,
     "runs": 3
    }
   },
@@ -2195,16 +2093,16 @@
     ]
    },
    "cost": {
-    "session_pct": 30.0,
-    "weekly_pct": 2.0,
+    "session_pct": 30,
+    "weekly_pct": 2,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 30.0,
-      "weekly_pct": 2.0,
+      "session_pct": 30,
+      "weekly_pct": 2,
       "minutes": 17.4
      }
     },
@@ -2219,7 +2117,7 @@
     "failovers": 0,
     "finished": "2026-12-01T15:46:31+00:00",
     "kind": "revise",
-    "total_pct": 110.0,
+    "total_pct": 110,
     "runs": 6
    }
   },
@@ -2277,16 +2175,16 @@
    "created": "2026-12-01T07:08:58Z",
    "postDate": "2026-12-01",
    "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
+    "session_pct": 3,
+    "weekly_pct": 0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 0.0,
+      "session_pct": 3,
+      "weekly_pct": 0,
       "minutes": 0.6
      }
     },
@@ -2301,7 +2199,7 @@
     "failovers": 0,
     "finished": "2026-12-01T12:31:48+00:00",
     "kind": "rate",
-    "total_pct": 104.0,
+    "total_pct": 104,
     "runs": 2
    }
   },
@@ -2359,16 +2257,16 @@
    "created": "2026-11-30T09:15:13Z",
    "postDate": "2026-11-30",
    "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 1.0,
+    "session_pct": 3,
+    "weekly_pct": 1,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 1.0,
+      "session_pct": 3,
+      "weekly_pct": 1,
       "minutes": 0.4
      }
     },
@@ -2491,16 +2389,16 @@
    "created": "2026-11-28T19:54:15Z",
    "postDate": "2026-11-30",
    "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
+    "session_pct": 3,
+    "weekly_pct": 0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 0.0,
+      "session_pct": 3,
+      "weekly_pct": 0,
       "minutes": 0.7
      }
     },
