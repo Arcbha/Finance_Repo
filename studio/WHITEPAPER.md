@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-06 07:46 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-08 12:19 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -141,7 +141,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (77)
+### Audit gates — carousel (79)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -180,7 +180,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Wild slide | ≥ 1 `wild: true` slide in a look no other post used |
 | Palette rotation | every slide declares its palette; none repeats a recent post or reel |
 | Font rotation | one headline face per post, not used by the last 6 posts or 5 reels |
-| Cover moves | slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01) |
+| Cover moves |  |
 | Full company names | every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
 | Two real sources | every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066) |
 | Jargon explained | a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
@@ -217,6 +217,8 @@ Every carousel render runs these; one ✗ = not ready.
 | Layout rotation | every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30) |
 | Closes on the end card | end |
 | Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last |
+| Cover motion honest | `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5) |
+| Cover motion reviewed | the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090) |
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
 | Medium mix |  |
 | No SVG illustration |  |
