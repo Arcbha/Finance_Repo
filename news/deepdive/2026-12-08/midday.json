@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-08",
+  "edition": "midday",
+  "status": "menu",
+  "made": "2026-12-08T11:41:02+05:30",
+  "decide_by": "2026-12-08T12:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "Brent below $90, global tech weakness, rupee, and institutional flows",
+      "why": "8 Dec pre-market slides 1–2 and editorial brief"
+    },
+    {
+      "subject": "Federal Reserve meeting, Australian rate decision, and US labour costs",
+      "why": "8 Dec pre-market slides 3 and 7 and editorial brief"
+    },
+    {
+      "subject": "Matangi Rubber listing and Encube Ethicals IPO allotment",
+      "why": "8 Dec pre-market slides 4 and 7 and editorial brief"
+    },
+    {
+      "subject": "Gulf oil supply and Strait of Hormuz shipping risk",
+      "why": "8 Dec pre-market slide 5 and its editorial brief"
+    },
+    {
+      "subject": "Fortis Healthcare / Gleneagles stake deal; AU Small Finance Bank institutional share sale; Dilip Buildcon township contract; LG Electronics India connected-car components; Tips Films proposed delisting",
+      "why": "8 Dec pre-market slide 6 and its editorial brief"
+    },
+    {
+      "subject": "GST collections, November 2026",
+      "why": "2026-12-01 midday deep-dive subject"
+    },
+    {
+      "subject": "RBI rate hike on Friday: 25 or 50 bps",
+      "why": "2026-12-02 midday deep-dive subject"
+    },
+    {
+      "subject": "RBI's second straight hike: repo at 6%",
+      "why": "2026-12-03 midday deep-dive subject (top menu pick)"
+    },
+    {
+      "subject": "Maharashtra State Electricity Distribution Company (Mahavitaran)",
+      "why": "2026-12-04 evening deep-dive subject"
+    },
+    {
+      "subject": "KSH International",
+      "why": "2026-12-04 midday deep-dive subject"
+    },
+    {
+      "subject": "India’s fixed investment and household spending",
+      "why": "2026-12-07 evening deep-dive subject"
+    },
+    {
+      "subject": "H.G. Infra Engineering",
+      "why": "2026-12-07 midday deep-dive subject"
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "sector",
+      "subject": "Indian whisky makers and bulk Scotch customs clearance",
+      "title": "Scotch Gets Customs Relief, but Duty Risk Lingers",
+      "why_today": "India’s customs board directed provisional release of bulk Scotch while officials decide which tariff applies.",
+      "angle": "Explain how waiving bank guarantees can free up credit for Indian blenders such as United Spirits, while the final duty still determines what the imported inputs cost.",
+      "not_a_repeat": "The morning trade story concerned Gulf oil shipments. This is a separate customs decision affecting beverage makers.",
+      "figures": [
+        "150% pre-agreement duty on Scotch whisky covered by the tariff schedule",
+        "75% initial treaty tariff for eligible Scotch whisky",
+        "40% treaty tariff for eligible Scotch whisky after staged cuts over ten years"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://m.economictimes.com/news/economy/foreign-trade/cbic-eases-release-of-bulk-scotch-whisky-imports-amid-india-uk-trade-pact-dispute/articleshow/136547651.cms"
+        },
+        {
+          "outlet": "UK Department for Business and Trade",
+          "url": "https://www.business.gov.uk/export-from-uk/markets/india/trade-agreement/tariffs-and-customs-for-imports-from-and-exports-to-india/"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "stock",
+      "subject": "Adani Enterprises",
+      "title": "Adani Enterprises Puts Bond Yields to the Test",
+      "why_today": "Adani Enterprises opens its public bond offer on 9 December, putting the gap between headline yields and cash payouts in focus.",
+      "angle": "Explain how interest payment frequency changes the effective yield and why selling before maturity exposes the holder to the exchange price.",
+      "not_a_repeat": "The morning share-sale story was about AU Small Finance Bank issuing equity. This is about Adani Enterprises borrowing through bonds.",
+      "figures": [
+        "₹500 crore base issue",
+        "₹1,000 crore maximum issue including oversubscription",
+        "9.25% maximum effective annual yield"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://m.economictimes.com/markets/stocks/news/adani-enterprises-rs-1000-crore-ncd-issue-opens-tomorrow-offers-up-to-9-25-yield/articleshow/136545704.cms"
+        },
+        {
+          "outlet": "Adani Enterprises release",
+          "url": "https://www.adanienterprises.com/newsroom/media-releases/adani-enterprises-to-launch-its-4th-public-issue-of-ncds-of-1000-crore"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "Sovereign Gold Bond 2021–22 Series III redemption",
+      "title": "Gold Bond Exit Smooths Out Daily Swings",
+      "why_today": "The Reserve Bank of India set today’s payout for holders redeeming this tranche early.",
+      "angle": "Show how the central bank’s three-day average differs from the exchange price a holder can sell at, and how each holder’s purchase price changes the return.",
+      "not_a_repeat": "The morning roundup did not cover gold bond payouts; the Dec 7 midday menu mentioned early redemption as an unselected option, before this tranche’s payout became the focus.",
+      "figures": [
+        "₹12,746 premature redemption per unit",
+        "3 preceding business days of closing gold prices averaged",
+        "5 years from issue before prescribed early-redemption dates become available"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/money/personal-finance/sovereign-gold-bonds-rbi-sets-8-december-for-premature-redemption-of-sgb-2021-22-series-iii-163-gains-for-investors-11796689902679.html"
+        },
+        {
+          "outlet": "Reserve Bank of India",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64144"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "sector",
+      "subject": "Indian defence manufacturers in the global revenue rankings",
+      "title": "Indian Defence Sales Rise as Global Rivals Grow",
+      "why_today": "This week’s global arms-sales ranking includes Hindustan Aeronautics, Bharat Electronics and Mazagon Dock Shipbuilders.",
+      "angle": "Explain what counts as arms revenue and how order delivery can lift sales even when equally fast growth overseas limits gains in global market share.",
+      "not_a_repeat": "The morning roundup did not cover India’s defence manufacturers or their global sales position.",
+      "figures": [
+        "$8.0 billion combined 2025 arms revenue for the three Indian firms",
+        "7.7% real growth in their combined arms revenue",
+        "$766 billion 2025 arms revenue across the global top 100"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/companies/news/these-three-indian-defence-firms-enter-world-s-top-100-arms-producers-as-global-revenues-hit-record-766-billion-11796707364084.html"
+        },
+        {
+          "outlet": "Stockholm International Peace Research Institute",
+          "url": "https://www.sipri.org/publications/2026/sipri-fact-sheets/sipri-top-100-arms-producing-and-military-services-companies-2025"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "lens": "stock",
+      "subject": "AvenuesAI",
+      "title": "AvenuesAI’s New Contract Tests Its Payments Playbook",
+      "why_today": "AvenuesAI announced an international services contract with Quantum Minds on Monday, and Tuesday’s coverage puts the payment processor’s new business in focus.",
+      "angle": "Explain how AvenuesAI is adding transaction analysis to payment processing and what rollout milestones would turn contracted work into reported revenue.",
+      "not_a_repeat": "AvenuesAI was absent from the morning company roundup, which covered healthcare, banking, construction, auto components and delisting.",
+      "figures": [
+        "₹90 crore stated value of the initial engagement",
+        "30 months in the initial engagement"
+      ],
+      "sources": [
+        {
+          "outlet": "ETCIO, The Economic Times",
+          "url": "https://cio.economictimes.indiatimes.com/news/business-analytics/avenuesai-secures-inr-90-crore-international-ai-deal-driving-growth-beyond-payments/136546273"
+        },
+        {
+          "outlet": "AvenuesAI press release filed with BSE",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/79750a1a-b8b0-46d3-b4f6-402ecb97dad7.pdf"
+        }
+      ]
+    }
+  ]
+}
