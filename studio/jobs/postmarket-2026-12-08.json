@@ -44,18 +44,22 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-08T14:25:27Z"
+  },
+  {
+   "stage": "slides-built",
+   "at": "2026-12-08T14:42:31Z"
   }
  ],
  "command": "/postmarket 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-finish",
- "next": "finish cover a, slides 2-8",
- "updated": "2026-12-08T14:25:27Z",
+ "stage": "slides-built",
+ "next": "render, audit, freshness, desk",
+ "updated": "2026-12-08T14:42:31Z",
  "branch": "main",
  "where": "github",
  "agent": "Sonnet coordinator",
- "progress": "cover a",
+ "progress": "slides 2-8",
  "heartbeat": "2026-12-08T12:29:16Z",
  "cost": {
   "session_pct": 10.0,

@@ -54,9 +54,9 @@
       "why": "The rail gives the index level a fixed physical line."
     },
     "world": {
-      "place": "Theatre stage",
-      "number": "26,000 is the footlight rail",
-      "props": "The chalk scuff shows the high and the performer shows the close",
+      "place": "A theatre stage",
+      "number": "26,000 is the footlight rail; 26,142 the chalk scuff past it; 25,935 her heel",
+      "props": "Spotlights stand for the day's spotlight stocks",
       "headline": "Nifty slips back below 26,000"
     },
     "route": "reimagine",
@@ -65,6 +65,10 @@
       "medium": "retro grain airbrush illustration",
       "kept": "front-on theatre and spotlight staging",
       "fresh": "footlight rail acts as market threshold"
-    }
-  }
+    },
+    "base": "studio/posters/postmarket-2026-12-08-cover/assets/option-a-upscaled.png"
+  },
+  "moves": [
+    "footlight-rail-threshold"
+  ]
 }

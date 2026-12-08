@@ -113,5 +113,10 @@
     }
   ],
   "chosen": "a",
-  "why": "The footlight-rail scene carries the editor's theatre artwork into the Nifty story."
+  "why": "The footlight-rail scene carries the editor's theatre artwork into the Nifty story.",
+  "pick": {
+    "chosen": "a",
+    "by": "auto-pick",
+    "why": "no editor pick within 60 min — the studio pick (a)"
+  }
 }

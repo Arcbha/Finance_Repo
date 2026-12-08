@@ -2153,5 +2153,31 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-12-08-cover": {
+  "date": "2026-12-08",
+  "title": "Nifty slips back below 26,000",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-08",
+  "story": "postmarket-2026-12-08",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "footlight-rail-threshold"
+  ],
+  "newMove": null,
+  "palette": null,
+  "fonts": {
+   "display": "DM Serif Display",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-08/cover-bm-20261128-191440-shots-39-postmarket-2026-12-08.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-08-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
