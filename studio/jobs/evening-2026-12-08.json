@@ -18,14 +18,18 @@
   {
    "stage": "strategy",
    "at": "2026-12-08T14:17:15Z"
+  },
+  {
+   "stage": "art",
+   "at": "2026-12-08T14:18:15Z"
   }
  ],
  "command": "/deepdive evening 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
- "stage": "strategy",
- "next": "Seedream cover options a/c, concepts, options render, block",
- "updated": "2026-12-08T14:17:15Z",
+ "stage": "art",
+ "next": "concept pages a/c, poster.py concepts, carousel --options, block",
+ "updated": "2026-12-08T14:18:15Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
