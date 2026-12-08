@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-08 16:26 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-08 17:26 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -120,6 +120,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **The pictures are the editor's design taste — every post studies them, 60/40** (editor 2026-11-30: "the idea of artwork is also to give you reference of the design taste I have, so if you are not referring it it's fine, but when you are doing your own you should inspire from the design taste you have, both used and unused.
 
 #### When something new goes wrong
+- The audit learns by itself (editor 2026-12-08): `engine/audit_learn.py` records every audit run (carousel, poster, cover loop) in `studio/audit-ledger.jsonl`, writes a pre-flight lesson to `studio/LESSONS.md` for any check failing in ≥ 3 of the last 10 posts (with the change that cleared it before; retired when it stops failing), and proposes, never applies, rule changes (`studio/rule-proposals/`: a check still faili…
 - Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`.
 
 #### References — for learning taste, never for copying (editor, 2026-11-10)
@@ -446,6 +447,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 - **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending** and **Color Hunt's popular + new** palettes into the palette library, self-balanced so no source holds more or less than its share (`palette_seeds.py audit` every 3 days checks sourcing, freshness and balance; editor 2026-11-29)…
 
 #### When something new goes wrong
+- The audit learns by itself (editor 2026-12-08): `engine/audit_learn.py` records every audit run (carousel, poster, cover loop) in `studio/audit-ledger.jsonl`, writes a pre-flight lesson to `studio/LESSONS.md` for any check failing in ≥ 3 of the last 10 posts (with the change that cleared it before; retired when it stops failing), and proposes, never applies, rule changes (`studio/rule-proposals/`: a check still faili…
 - Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`.
 
 #### References — for learning taste, never for copying (editor, 2026-11-10)

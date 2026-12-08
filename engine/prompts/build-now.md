@@ -60,4 +60,6 @@ Rules for this unattended run:
 
 When done, print exactly one final line: `<slug> · <kind> · audit PASS|FAIL (<failed gates>) · <the cover line>`.
 
+**Lessons from failed audits** (editor 2026-12-08): before the first render read `studio/LESSONS.md` (`python3 engine/audit_learn.py brief`) — the checks that keep failing on recent posts, each with the fix that cleared it before; check your post against every one. The engines record every audit run themselves (`engine/audit_learn.py`).
+
 **Done = audit PASS + desk-editor PASS** (E-066): `jobs.py done` refuses a carousel otherwise. Run the desk-editor `final` in the foreground together with the freshness review (one turn), apply both sets of fixes in one round, re-run `engine/carousel.py` (max 2 rounds), and record the desk verdict in desk.md before `done`. Only when the loop limits are spent: `jobs.py done <slug> --force --note "<what is left>"`.
