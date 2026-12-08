@@ -97,13 +97,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-08T13:08:33Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-08T13:08:46Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive midday 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
  "stage": "done",
- "updated": "2026-12-08T13:08:33Z",
+ "updated": "2026-12-08T13:08:46Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
