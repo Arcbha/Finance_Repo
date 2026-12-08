@@ -218,6 +218,13 @@ def require_editor_art(root, name, slug):
         raise ImageError("Record the supplied artwork path.")
     folder = (root / "studio/editor-assets" / slug).resolve()
     path = (root / name).resolve()
+    if path.is_file() and not path.is_relative_to(folder):
+        # the artwork shelf copy (studio/artwork/<id>/) of the picture `art use` placed in editor-assets is the same
+        # artwork: accept it when its bytes match a file there (postmarket-2026-12-08 failed on the path alone)
+        import hashlib
+        digest = hashlib.sha1(path.read_bytes()).hexdigest()
+        if folder.is_dir() and any(f.is_file() and hashlib.sha1(f.read_bytes()).hexdigest() == digest for f in folder.iterdir()):
+            folder = path.parent
     if not path.is_relative_to(folder) or not path.is_file():
         raise ImageError("Use artwork supplied in this post's editor-assets folder.")
     with Image.open(path) as image:

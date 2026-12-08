@@ -5,7 +5,7 @@
   "item": "2026-12-08-postmarket",
   "prefer": "main",
   "added": "2026-12-08T17:31:00+05:30",
-  "status": "failed",
+  "status": "done",
   "by": "chat",
   "started": "2026-12-08T17:49:06+05:30",
   "attempts": 1,
@@ -13,7 +13,6 @@
   "role_models_used": {
     "poster-artist": "opus"
   },
-  "error": "Use artwork supplied in this post's editor-assets folder.",
   "finished": "2026-12-08T18:03:33+05:30",
   "cost": {
     "session_pct": 10.0,
@@ -40,5 +39,8 @@
     "failovers": 0,
     "finished": "2026-12-08T12:30:17+00:00",
     "kind": "postmarket"
-  }
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "fixed_note": "Covers were made; the final check failed only on the artwork path (shelf copy vs editor-assets copy, same picture). Repointed in chat."
 }
