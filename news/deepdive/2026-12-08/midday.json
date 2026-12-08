@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "edition": "midday",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-08T11:41:02+05:30",
   "decide_by": "2026-12-08T12:30:00+05:30",
   "excluded": [
@@ -175,5 +175,8 @@
         }
       ]
     }
-  ]
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-08T12:32:46+05:30",
+  "by": "scheduler"
 }
