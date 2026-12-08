@@ -1,86 +1,86 @@
 {
-  "id": "premarket-2026-12-08",
-  "started": "2026-12-08T03:27:47Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-08T03:27:47Z",
-      "note": "/premarket 2026-12-08"
-    },
-    {
-      "stage": "gather",
-      "at": "2026-12-08T03:27:47Z"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-08T03:27:57Z"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-08T03:30:47Z"
-    },
-    {
-      "stage": "spacing-plan",
-      "at": "2026-12-08T03:31:39Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-08T03:31:49Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-08T03:37:02Z"
-    },
-    {
-      "stage": "cover-stills",
-      "at": "2026-12-08T03:38:39Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-08T03:39:20Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-08T03:39:20Z",
-      "note": "COVER OPTIONS premarket-2026-12-08: two covers in RM Inbox"
-    }
+ "id": "premarket-2026-12-08",
+ "started": "2026-12-08T03:27:47Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-08T03:27:47Z",
+   "note": "/premarket 2026-12-08"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-08T03:27:47Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-08T03:27:57Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-08T03:30:47Z"
+  },
+  {
+   "stage": "spacing-plan",
+   "at": "2026-12-08T03:31:39Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-08T03:31:49Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-08T03:37:02Z"
+  },
+  {
+   "stage": "cover-stills",
+   "at": "2026-12-08T03:38:39Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-08T03:39:20Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-08T03:39:20Z",
+   "note": "COVER OPTIONS premarket-2026-12-08: two covers in RM Inbox"
+  }
+ ],
+ "command": "/premarket 2026-12-08",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "Studio cover selection",
+ "updated": "2026-12-08T05:23:07Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "2/2",
+ "heartbeat": "2026-12-08T03:37:49Z",
+ "cost": {
+  "session_pct": 12.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-08",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "Studio cover selection",
-  "updated": "2026-12-08T03:39:20Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "2/2",
-  "heartbeat": "2026-12-08T03:37:49Z",
-  "blocked": "COVER OPTIONS premarket-2026-12-08: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 12.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 12.0,
-        "weekly_pct": 1.0,
-        "minutes": 4.9
-      }
-    },
-    "tokens": {
-      "input": 48,
-      "output": 27649,
-      "cache_read": 2645466,
-      "cache_write": 143265,
-      "total": 2816428
-    },
-    "minutes": 4.9,
-    "failovers": 0,
-    "finished": "2026-12-08T03:36:45+00:00",
-    "kind": "premarket"
-  }
+    "minutes": 4.9
+   }
+  },
+  "tokens": {
+   "input": 48,
+   "output": 27649,
+   "cache_read": 2645466,
+   "cache_write": 143265,
+   "total": 2816428
+  },
+  "minutes": 4.9,
+  "failovers": 0,
+  "finished": "2026-12-08T03:36:45+00:00",
+  "kind": "premarket"
+ },
+ "_ref": "local"
 }
