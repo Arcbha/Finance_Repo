@@ -4,8 +4,8 @@
    "role": "copy",
    "text": "8 December · Close",
    "px": 28,
-   "l": 396.4140625,
-   "r": 683.5859375,
+   "l": 720.828125,
+   "r": 1008,
    "t": 147,
    "b": 181,
    "cite": "",
@@ -23,14 +23,14 @@
    "px": 132,
    "l": 72,
    "r": 1008,
-   "t": 993,
-   "b": 1235.875,
+   "t": 193,
+   "b": 435.875,
    "cite": "",
    "bleed": false,
    "hero": true,
    "sub": false,
    "fams": [
-    "DM Serif Display"
+    "Big Shoulders Display"
    ],
    "squeeze": 0
   },
@@ -38,10 +38,10 @@
    "role": "figure",
    "text": "26,142 high",
    "px": 28,
-   "l": 155,
-   "r": 339,
-   "t": 687,
-   "b": 735,
+   "l": 675,
+   "r": 859,
+   "t": 612,
+   "b": 660,
    "cite": "F16",
    "bleed": false,
    "hero": false,
@@ -55,10 +55,10 @@
    "role": "figure",
    "text": "26,000",
    "px": 28,
-   "l": 485,
-   "r": 613,
-   "t": 765,
-   "b": 813,
+   "l": 675,
+   "r": 803,
+   "t": 663,
+   "b": 711,
    "cite": "F01",
    "bleed": false,
    "hero": false,
@@ -72,10 +72,10 @@
    "role": "figure",
    "text": "25,935 close",
    "px": 28,
-   "l": 698,
-   "r": 902,
-   "t": 908,
-   "b": 956,
+   "l": 675,
+   "r": 879,
+   "t": 861,
+   "b": 909,
    "cite": "F02",
    "bleed": false,
    "hero": false,
@@ -89,42 +89,42 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "option-a-upscaled.png",
+   "src": "option-c-upscaled.png",
    "nat": [
-    2200,
-    2750
+    2160,
+    2700
    ],
    "shown": [
     1080,
     1350
    ],
-   "up": 0.98,
+   "up": 1,
    "ok": false
   }
  ],
  "title": [
   {
-   "l": 143.015625,
-   "r": 936.984375,
-   "t": 963,
-   "b": 1144,
-   "family": "\"DM Serif Display\"",
-   "bridge": 1
+   "l": 188.015625,
+   "r": 891.984375,
+   "t": 174,
+   "b": 332,
+   "family": "\"Big Shoulders Display\"",
+   "bridge": 5.73
   },
   {
-   "l": 194.625,
-   "r": 543,
-   "t": 1084.4375,
-   "b": 1265.4375,
-   "family": "\"DM Serif Display\"",
-   "bridge": 1
+   "l": 220.125,
+   "r": 530.5,
+   "t": 295.4375,
+   "b": 453.4375,
+   "family": "\"Big Shoulders Display\"",
+   "bridge": 5.73
   },
   {
-   "l": 543,
-   "r": 885.375,
-   "t": 1084.4375,
-   "b": 1265.4375,
-   "family": "\"DM Serif Display\"",
+   "l": 530.5,
+   "r": 859.875,
+   "t": 295.4375,
+   "b": 453.4375,
+   "family": "\"Big Shoulders Display\"",
    "bridge": null
   }
  ]

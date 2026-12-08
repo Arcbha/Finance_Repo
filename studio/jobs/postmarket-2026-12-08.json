@@ -66,17 +66,21 @@
    "stage": "adopted",
    "at": "2026-12-08T15:51:42Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "slides-build",
+   "at": "2026-12-08T16:23:19Z"
   }
  ],
  "command": "/postmarket 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
- "stage": "done",
- "updated": "2026-12-08T15:51:42Z",
+ "stage": "slides-build",
+ "updated": "2026-12-08T16:23:19Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "cover loop",
+ "progress": "cover c done; slides 2-8 on c plates",
  "heartbeat": "2026-12-08T14:44:07Z",
  "cost": {
   "session_pct": 38.0,
@@ -105,5 +109,6 @@
   "kind": "revise",
   "total_pct": 48.0,
   "runs": 2
- }
+ },
+ "next": "render slides, carousel audit, freshness, desk, loop"
 }

@@ -10,20 +10,15 @@
     1350
   ],
   "scale": 2,
-  "html": "concepts/a.html",
+  "html": "concepts/c.html",
   "fonts": {
-    "display": "DM Serif Display",
+    "display": "Big Shoulders Display",
     "body": "Inter"
   },
-  "artworkReference": "studio/editor-assets/postmarket-2026-12-08/cover-bm-20261128-191440-shots-39-postmarket-2026-12-08.jpg",
-  "seedreamAsset": "studio/posters/postmarket-2026-12-08-cover/assets/seedream/option-a.png",
-  "references": [
-    "studio/editor-assets/postmarket-2026-12-08/cover-bm-20261128-191440-shots-39-postmarket-2026-12-08.jpg"
-  ],
+  "seedreamAsset": "studio/posters/postmarket-2026-12-08-cover/assets/seedream/option-c.png",
   "motion": {
-    "action": "The two spotlight drums tilt a few degrees toward the performer as their light pools shift on the boards, and her gown sways while she settles her weight back onto her heel; the footlight rail glows softly.",
-    "still": "Locked camera, same framing, same colours and same illustration style from the first frame; stage boards, rail, curtains, proscenium and clouds stay fixed; no zoom.",
-    "review": "pass: both spotlight drums tilt toward the performer and their light pools shift across the boards while her gown sways; no hole, no torn strip, boards and rail stay put (Seedance reframes the 4:5 plate slightly, Δ19 vs the 14 limit)"
+    "action": "Small waves lap against the step just below the painted stripe, rising a finger's width and falling back; a single drip runs down the wet stain from above the stripe into the water; the amber glint on the water shimmers.",
+    "still": "The stone steps, carved notches, painted stripe and wet-stain tide line stay fixed; the camera is locked; no zoom, no drifting layers."
   },
   "coverTest": {
     "claim": "Nifty slips back below 26,000",
@@ -36,7 +31,7 @@
     "artwork": {
       "offered": 106,
       "looked": "20261128-191440-shots-39, 20261128-191440-shots-24, 20261128-191440-shots-42",
-      "chose": "bm-20261128-191440-shots-39-postmarket-2026-12-08",
+      "chose": null,
       "why": "The editor's own note on it is 'which stocks had the spotlight on them today'. The stage's footlight edge is a threshold a performer steps up to and back from: that is the 26,000 story, and the spotlights carry the defence stocks. The Capitol (24) only fits the Fed closer; the squiggle dancer (42) reads as mood, not a level.",
       "taste": {
         "from": [
@@ -46,30 +41,28 @@
         "took": "a: the stage's grainy retro airbrush, curtain-and-spotlight staging; c: shots-10's hand-close macro photography, real surface and a single saturated red mark"
       }
     },
-    "mode": "reimagine",
-    "focal": "A performer stepping back behind a glowing footlight rail",
+    "mode": "own",
+    "focal": "A river gauge with water just below its painted mark",
     "story": {
       "news": "Nifty slips back below 26,000",
       "mode": "mix",
-      "shows": "The performer steps back behind the 26,000 footlight rail",
-      "why": "The rail gives the index level a fixed physical line."
+      "shows": "A receding river leaves a wet line above the gauge mark",
+      "why": "The waterline separates the high from the close."
     },
     "world": {
-      "place": "A theatre stage",
-      "number": "26,000 is the footlight rail; 26,142 the chalk scuff past it; 25,935 her heel",
-      "props": "Spotlights stand for the day's spotlight stocks",
+      "place": "Indian river ghat",
+      "number": "26,000 is the painted stripe",
+      "props": "The damp tide line shows the high and the waterline shows the close",
       "headline": "Nifty slips back below 26,000"
     },
-    "route": "reimagine",
-    "lineage": "The bookmark’s front-on theatre, velvet curtains, spotlights and plank stage carry into the footlight-rail composition.",
-    "language": {
-      "medium": "retro grain airbrush illustration",
-      "kept": "front-on theatre and spotlight staging",
-      "fresh": "footlight rail acts as market threshold"
-    },
-    "base": "studio/posters/postmarket-2026-12-08-cover/assets/option-a-upscaled.png"
+    "route": "new",
+    "why": "Pick c: the give-back is a visible wet band above a painted gauge mark, readable in one second; a real photograph, no chart.",
+    "base": "studio/posters/postmarket-2026-12-08-cover/assets/option-c-upscaled.png"
   },
   "moves": [
-    "footlight-rail-threshold"
+    "tide-line-gauge"
+  ],
+  "references": [
+    "bookmarks/20261128-191440-shots-10/01.jpg"
   ]
 }

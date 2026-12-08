@@ -1,5 +1,5 @@
 ✓ Size: 2160×2700
-✓ Type style: DM Serif Display + Inter · no squeezed type
+✓ Type style: Big Shoulders Display + Inter · no squeezed type
 ✓ Cover typography: grid-safe headline with stable strokes at 360 px
 ✓ Picture resolution: 1 picture(s), none blown up past ×1.25
 ✓ Fonts: all loaded
@@ -9,16 +9,15 @@
 ✓ Credit: no photo
 ✓ Size 4:5: 1080×1350
 ✓ One focal point: 1 data-hero · Nifty slips back below 2
-✓ Depth (not flat): flat 16% · cinema 4.16
+✓ Depth (not flat): flat 24% · cinema 2.79
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
-◦ Cover budget: 17 words · 5 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
+◦ Cover budget: 17 words · 4 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
 ✓ Cover test: 5/5 · Nifty slips back below 26,000
-✓ Cover story: mix · shows: The performer steps back behind the 26,000 footlight rail
+✓ Cover story: mix · shows: A receding river leaves a wet line above the gauge mark
 ◦ Cover route: direct — and so were premarket-2026-12-08-cover, midday-2026-12-08-cover: make this one abstract  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side
-✓ Editor art kept: reimagine · retro grain airbrush illustration · fresh: footlight rail acts as market threshold
 ✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
 ◦ Data becomes a world: missing: no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference
-✓ Taste references: 1 (studio/editor-assets/postmarket-2026-12-08/cover-bm-20261128-191440-shots-39-postmarket-2026-12-08.jpg)
+✓ Taste references: 1 (bookmarks/20261128-191440-shots-10/01.jpg)
 ◦ New move: none declared  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
 ✓ Rotation: vs midday-2026-12-08-cover: different
