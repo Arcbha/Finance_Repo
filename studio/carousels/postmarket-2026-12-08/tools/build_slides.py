@@ -20,6 +20,7 @@ p{margin:0 0 24px}
 .art{position:absolute;left:0;width:1080px;height:1350px;object-fit:cover}
 #s2 .floor{position:absolute;left:0;top:880px;width:1080px;height:470px;background:url(@A@c-slide-4-x2.png) 0 0/2160px auto no-repeat;mask-image:linear-gradient(transparent,#000 40%);opacity:.5}
 #s2 article{z-index:2}
+.paper{position:absolute;inset:0;background:linear-gradient(rgba(248,230,224,.78),rgba(248,230,224,.78)),url(@A@c-slide-4-x2.png) 0 0/2160px auto repeat-y}
 #s2 svg{display:block;margin:44px 0 28px;overflow:visible}
 #s2 .tbl{border-top:3px solid var(--ink)}
 #s2 .row{display:flex;justify-content:space-between;align-items:baseline;height:64px;border-bottom:1.5px solid rgba(36,18,14,.2);font-size:38px}
@@ -50,6 +51,7 @@ p{margin:0 0 24px}
 #s6 li em{display:block;margin-top:16px;font-style:normal;color:#6B4A3A;font-size:34px}
 #s7 .art{top:0}
 #s7 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,14,22,0) 38%,rgba(46,14,22,.9) 56%)}
+#s7 .scrim{background:linear-gradient(90deg,rgba(46,14,22,0) 38%,rgba(46,14,22,.9) 56%),linear-gradient(0deg,rgba(46,14,22,.85) 0,rgba(46,14,22,0) 16%),linear-gradient(180deg,rgba(46,14,22,.95) 0,rgba(46,14,22,.9) 6%,rgba(46,14,22,0) 16%)}
 #s7 article{left:570px;width:438px}
 #s7 h1{font-size:64px}
 #s7 p{font-size:32px;margin-bottom:28px;line-height:1.2}
@@ -64,7 +66,7 @@ p{margin:0 0 24px}
 '''.replace('@A@',A)
 def sec(n,style,inner): return f'<section id="s{n}" style="{style}">{inner}</section>'
 cream='--ground:#F8E6E0;--ink:#24120E'; dark='--ground:#2E0E16;--ink:#F5E6C8'
-s2=sec(2,cream,f'''<div class="floor"></div><article><header data-t="kicker">8 December · Close</header><h1 data-t="heading">It crossed 26,000,<br>then gave it back.</h1><p data-t="body" style="font-size:40px">It closed 64.65 points under 26,000, a hair above Monday's close.</p>
+s2=sec(2,cream,f'''<div class="paper"></div><div class="floor"></div><article><header data-t="kicker">8 December · Close</header><h1 data-t="heading">It crossed 26,000,<br>then gave it back.</h1><p data-t="body" style="font-size:40px">It closed 64.65 points under 26,000, a hair above Monday's close.</p>
 <svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect x="0" y="{by-8:.1f}" width="{W}" height="16" fill="#F7B548"/><path d="{path}" fill="none" stroke="#24120E" stroke-width="5" stroke-linejoin="round"/><circle cx="{hx:.1f}" cy="{hy:.1f}" r="9" fill="#24120E"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="11" fill="#D2462B"/>
 <text x="{hx+22:.1f}" y="{hy-6:.1f}" font-family="Inter" font-weight="700" font-size="30" fill="#24120E" data-t="figure" data-cite="F16">26,142.05 high</text>
 <text x="{W}" y="{cy+48:.1f}" text-anchor="end" font-family="Inter" font-weight="700" font-size="30" fill="#A3301C" data-t="figure" data-cite="F02">25,935.35 close</text>
@@ -74,7 +76,7 @@ s3=sec(3,dark,f'''<img class="art" src="{A}c-slide-3-x2.png" alt=""><div class="
 s4=sec(4,dark,f'''<img class="art" src="{A}c-slide-4-x2.png" alt=""><div class="scrim"></div><article><header data-t="kicker">Sector indices · 8 December</header><h1 data-t="heading">Durables up,<br>media down</h1></article>
 <div class="cols"><div><h2>Led</h2><div class="c"><b>Consumer Durables</b><span class="up">+2.19%</span></div><div class="c"><b>Realty</b><span class="up">+2.03%</span></div></div><div><h2>Lagged</h2><div class="c"><b>Media</b><span class="dn">−0.98%</span></div><div class="c"><b>PSU Bank</b><span class="dn">−0.35%</span></div></div></div>''')
 s5=sec(5,dark,f'''<img class="art" src="{A}c-slide-5-x2.png" alt=""><div class="scrim"></div><article><header data-t="kicker">Data Patterns (India) Limited</header><h1 data-t="hero">+9.61%</h1><p>Reports name a Bharat Forge-led group front-runner for fighter-jet prototypes. Data Patterns confirmed its bid; no official result yet.</p></article>''')
-s6=sec(6,cream,f'''<div class="strip"></div><article><header data-t="kicker">Stocks in the news</header><h1 data-t="heading">Five stocks<br>on the move.</h1><ul>
+s6=sec(6,cream,f'''<div class="paper"></div><div class="strip"></div><article><header data-t="kicker">Stocks in the news</header><h1 data-t="heading">Five stocks<br>on the move.</h1><ul>
 <li><div><b>Data Patterns</b><span class="up">+9.61%</span></div><em>Fighter-jet bid; no result yet.</em></li>
 <li><div><b>Bharat Forge</b><span class="up">+6.80%</span></div><em>Reported bid front-runner.</em></li>
 <li><div><b>Bharat Electronics</b><span class="dn">−2.77%</span></div><em>Reported in the rival group.</em></li>

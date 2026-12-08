@@ -5,7 +5,9 @@
    "name": "radial glow blob in a corner",
    "aliases": [
     "concentric dotted rings centered at a glowing lamp",
-    "small glow around the raised lamp"
+    "small glow around the raised lamp",
+    "tarpaulin-covered boat with glowing lamp",
+    "dusk lamp glow warm light on water"
    ],
    "concepts": [
     "corner",
@@ -27,7 +29,9 @@
    "aliases": [
     "small striped bar meters beside sector names",
     "test tube vial gauge with percent",
-    "glass test tube gauge with percent labels"
+    "glass test tube gauge with percent labels",
+    "water-level gauge with red marker on a wall",
+    "water-level gauge marks on a stone wall with a red marker line"
    ],
    "concepts": [
     "dial"
@@ -54,7 +58,8 @@
     "distant walking silhouette with striped floor trails and lifting objects",
     "silhouette of a man with a laptop cut out and faded into vertical streak lines",
     "rectangular medal plaque hanging below a folded ribbon",
-    "line chart with a threshold band"
+    "line chart with a threshold band",
+    "intraday line chart with a threshold line"
    ],
    "concepts": [
     "frame",
@@ -321,7 +326,8 @@
     "giant numeral over body text",
     "huge numeral over body text",
     "giant numeral beside body",
-    "two big index numerals stacked under a headline"
+    "two big index numerals stacked under a headline",
+    "giant percentage numeral over body"
    ],
    "concepts": [
     "bars",
@@ -687,7 +693,9 @@
   },
   "E060": {
    "name": "stock list rows with percent changes beside a vertical photo strip (slide 6)",
-   "aliases": [],
+   "aliases": [
+    "stock list rows with green and red percent"
+   ],
    "concepts": [
     "chang",
     "list",
@@ -1536,7 +1544,9 @@
   },
   "E135": {
    "name": "headline over data rows",
-   "aliases": [],
+   "aliases": [
+    "serif headline over body over data rows"
+   ],
    "concepts": [
     "data",
     "headline",
@@ -1545,7 +1555,9 @@
   },
   "E136": {
    "name": "light yellow ground with dark plum ground alternating",
-   "aliases": [],
+   "aliases": [
+    "dark and light alternating grounds"
+   ],
    "concepts": [
     "alternat",
     "dark",
@@ -1765,7 +1777,8 @@
   "E151": {
    "name": "ruled two-column table of closes with magnitude bars",
    "aliases": [
-    "ruled two-column table of index rows with thin magnitude bars at the foot"
+    "ruled two-column table of index rows with thin magnitude bars at the foot",
+    "small stat table of index rows"
    ],
    "concepts": [
     "bars",
@@ -4919,6 +4932,188 @@
     "streak",
     "threshold"
    ]
+  },
+  "E419": {
+   "name": "river ghat stone wall photograph on every slide",
+   "aliases": [],
+   "concepts": [
+    "ghat",
+    "photo",
+    "river",
+    "stone",
+    "wall"
+   ]
+  },
+  "E420": {
+   "name": "stone steps down to water",
+   "aliases": [],
+   "concepts": [
+    "down",
+    "step",
+    "stone",
+    "water"
+   ]
+  },
+  "E421": {
+   "name": "water reflection along the foot",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "reflection",
+    "water"
+   ]
+  },
+  "E422": {
+   "name": "line chart with threshold line on a light page",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "light",
+    "line",
+    "page",
+    "threshold"
+   ]
+  },
+  "E423": {
+   "name": "paired led and lagged columns",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "lagg",
+    "led",
+    "pair"
+   ]
+  },
+  "E424": {
+   "name": "five-row stock list with percentages",
+   "aliases": [],
+   "concepts": [
+    "five-row",
+    "list",
+    "percentag",
+    "stock"
+   ]
+  },
+  "E425": {
+   "name": "follow sign plate pinned on the wall",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "pinn",
+    "plate",
+    "sign",
+    "wall"
+   ]
+  },
+  "E426": {
+   "name": "medium-size green percentage figure with small label above, left aligned, over a photo plate",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "align",
+    "figure",
+    "green",
+    "label",
+    "medium-size",
+    "percentage",
+    "photo",
+    "plate"
+   ]
+  },
+  "E427": {
+   "name": "river-gauge ghat photograph world",
+   "aliases": [],
+   "concepts": [
+    "ghat",
+    "photo",
+    "river-gauge",
+    "world"
+   ]
+  },
+  "E428": {
+   "name": "washed stone-photo texture ground behind text",
+   "aliases": [],
+   "concepts": [
+    "ground",
+    "stone-photo",
+    "text",
+    "texture",
+    "wash"
+   ]
+  },
+  "E429": {
+   "name": "stepped ghat stairs photograph",
+   "aliases": [],
+   "concepts": [
+    "ghat",
+    "photo",
+    "stair",
+    "stepp"
+   ]
+  },
+  "E430": {
+   "name": "tarp-covered boat lit by a lantern photograph",
+   "aliases": [],
+   "concepts": [
+    "boat",
+    "lantern",
+    "lit",
+    "photo",
+    "tarp-cover"
+   ]
+  },
+  "E431": {
+   "name": "cream plaque follow sign on the photo",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "follow",
+    "photo",
+    "plaque",
+    "sign"
+   ]
+  },
+  "E432": {
+   "name": "two-column led/lagged table",
+   "aliases": [],
+   "concepts": [
+    "lagg",
+    "led",
+    "table",
+    "two-column"
+   ]
+  },
+  "E433": {
+   "name": "looping video cover over a photograph",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "loop",
+    "photo",
+    "video"
+   ]
+  },
+  "E434": {
+   "name": "intraday line chart with a threshold line",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "intraday",
+    "line",
+    "threshold"
+   ]
+  },
+  "E435": {
+   "name": "stock list rows with green and red percent",
+   "aliases": [],
+   "concepts": [
+    "green",
+    "list",
+    "percent",
+    "red",
+    "rows",
+    "stock"
+   ]
   }
  },
  "posts": {
@@ -5629,34 +5824,12 @@
   },
   "postmarket-2026-12-08": {
    "elements": [
-    "E402",
-    "E403",
-    "E404",
-    "E418",
-    "E405",
-    "E412",
-    "E406",
-    "E408",
-    "E413",
-    "E414",
-    "E410",
-    "E415",
-    "E417"
+    "E434",
+    "E435"
    ],
    "phrases": [
-    "red velvet curtains framing a stage",
-    "spotlight beams on a stage floor",
-    "woman at a stage edge",
-    "line chart with a threshold band",
-    "headline over chart over data table",
-    "plank floor strip",
-    "stage lamp close-up",
-    "ghost under a sheet on a stage",
-    "diorama props in a spotlight cone",
-    "paper ticket in a spotlight pool",
-    "ruled stock list with green/red deltas",
-    "empty stage with curtain frame",
-    "dark run / one light / dark run ending on a stage picture"
+    "intraday line chart with a threshold line",
+    "stock list rows with green and red percent"
    ]
   }
  }

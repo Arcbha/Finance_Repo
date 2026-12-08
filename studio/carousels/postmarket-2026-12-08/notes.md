@@ -82,3 +82,7 @@ Full carousel audit and desk final follow the cover selection. The 8 December pr
 - Cover loop: Seedance reframed the 4:5 plate slightly (frame-0 Δ19 vs 14 limit) on two takes; the loop starts and ends on the finished poster, objects move, no hole — gate "Cover motion honest" left red.
 - Ceiling: the cover is a faithful, well-lit reimagining of the bookmark; the footlight rail makes the 26,000 level a physical line, but the performer is small — as good, not better in character.
 - Grounds: colorist moved the dark/light grounds to #2E0E16 / #F8E6E0 (earth/noir gate); art plates keep the original oxblood.
+
+## Editor override · cover option c (2026-12-08)
+
+The studio's auto-pick (a, stage) was replaced by the editor's tap: **Cover option c**, the river-gauge photograph. Cover rebuilt on `option-c.png` (upscaled), slides 3, 4, 5, 7, 8 are new Seedream 5.0 Flash plates on the same ghat (`assets/seedream/c-slide-*.png`), slides 2 and 6 sit on a washed crop of the stone. News copy and figures unchanged. Follow lines rewritten for the gauge: slide 3 "watch where the water stands next", slide 8 "Where does the water stand after the Fed?" / "Follow The Rupee Magazine for tomorrow's waterline." Cover loop: Seedance, ripples only; gate "Cover motion honest" stays red (restyled warm light mid-loop, Δ14.8 vs 14, window 0.68); reviewed as a pass by eye.

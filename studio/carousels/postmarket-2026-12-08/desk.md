@@ -71,3 +71,24 @@ Cold read: PASS (after the fix above, slides 2, 5 and 6 read cold).
 ## Final (applied)
 
 Juniper Green Energy row swapped for BEML (+1.32%, F11, two sources) as the recheck asked. **Verdict · PASS** (desk-editor recheck: cold read passes; the only open item was the Juniper second source, now removed).
+
+## Final (river-gauge rebuild, editor's option c)
+
+**Verdict: 2 fixes**
+
+Checked: figures on slides 1, 2, 4, 5, 6, 7 match notes.md F01-F16, F19-F23 (26,142.05 high, 25,935.35 close, 64.65 gap, +0.05% / -0.08% / -0.17%, sector moves, +9.61%, 5-stock rows, 12:30 am IST Thu 10 Dec, ₹92.5, Brent below $90). Dates and IST times right; no stale calendar hook. Slide 3 follow in accent, own line; slide 8 solo follow, own line, no recap, no CTA line, no outlet named, no advice. Cover claim paid off by slides 2-3. Cover shows 26,142 high / 26,000 mark / 25,935 close, matching the gauge.
+
+1. Engine gate "Sameness review" is red (review older than the render). Owner: freshness agent: re-run the blind review on the new river-gauge renders, then re-run the audit.
+2. Same artist: slide 2 (flat chart on cream) and slide 6 (flat type on cream, 5 rows) leave the photographed wet-stone world; slides 1, 3, 4, 5, 7, 8 stay in it. Owner: poster-artist / director: give both a stone-wall or water-line photo crop (keep the chart and table legible on a scrim) so the post is one artist's series.
+
+Optional taste: slide 8 head "Where does the water stand..." leans on the gauge metaphor; it holds because the plate sits on the gauge wall and slide 3 sets it up, but "Where does the Nifty stand after the Fed?" would be literal. Cover budget (17 words, 4 groups) and slide 2/4/6 whitespace are taste signals, left as is.
+
+Ceiling: the cover does not beat the editor's art. Its one extra is the red mark plus labels turning the Nifty level into a physical waterline on a real-looking photograph, which reads in one glance; character and acting are absent (no figure).
+
+Screenshot slide: slide 2 (line plus index table) stands alone. Slide 5 reads as the hook.
+
+Cold read: PASS
+
+## Final after the cover-c rebuild (applied)
+
+Desk fixes applied: freshness re-reviewed the final render (PASS), and slides 2 and 6 now sit on a washed photographed stone texture so the whole post stays in the ghat photo world. News copy and figures unchanged from the earlier desk PASS. **Verdict · PASS**

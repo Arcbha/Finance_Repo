@@ -1,10 +1,12 @@
-# Sameness review: postmarket-2026-12-08 (blind, pictures only) - loop 3 (re-record after cover loop clip; slide 1 same picture, animated)
+# Sameness review — postmarket-2026-12-08 (final render, blind)
 
-Elements (E402-E418): red velvet curtains framing a stage; spotlight beams on a stage floor; woman at a stage edge; line chart with a threshold band; headline over chart over data table; plank floor strip; stage lamp close-up; ghost under a sheet on a stage; diorama props in a spotlight cone; paper ticket in a spotlight pool; ruled stock list with green/red deltas; empty stage with curtain frame; dark run / one light / dark run ending on a stage picture (E417).
+Elements: river-gauge ghat photograph world (E427); water-level gauge marks with red marker (E003); washed stone-photo texture ground (E428); ghat stairs photo (E429); lantern-lit tarp boat photo (E430); cream plaque follow sign on photo (E431); headline over data rows (E135); intraday line chart with threshold line (E434); led/lagged two-column table (E432); stock rows with green/red percent (E435); looping video cover over a photograph (E433).
 
-Fresh build 0.18 and Composition echo 0.663 (closest postmarket-2026-12-04) both pass.
+Resting hits: none. E030 (giant numeral in a side column) is absent: the +9.61% numeral sits full-width under a photo, not beside the headline. E218 (alternating grounds before a solid follow card) is absent: grounds are photo/stone, and the follow is a plaque on the photo, not a solid card.
 
-Resting hits: none. Loop-1 hit E218 (strict dark/light alternation ending on a flat cream card) is gone. Grounds now run dark, light, dark, dark, dark, light, dark, dark, and slide 8 is a stage picture, not a solid card. E030 (giant numeral in a side column) is not in this post: slide 5's +9.61% sits under a picture, not beside the headline. The stage world is shared only across this post's own slides (one series, intended); none of the last 5 posts has it.
+Measured: Fresh build max 0.19; Composition echo 0.678 vs postmarket-2026-12-04 (under 0.75 / 0.86).
+
+Whole-post test: no recent post is photographic, ghat/water, or maroon-and-stone; reads as a new post beside recent.jpg.
 
 Fixes: none.
 

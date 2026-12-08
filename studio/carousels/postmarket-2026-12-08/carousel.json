@@ -44,7 +44,8 @@
       "headline": "Nifty slips back below 26,000"
     },
     "route": "new",
-    "why": "Pick c: the give-back is a visible wet band above a painted gauge mark, readable in one second; a real photograph, no chart."
+    "why": "Pick c: the give-back is a visible wet band above a painted gauge mark, readable in one second; a real photograph, no chart.",
+    "base": "studio/posters/postmarket-2026-12-08-cover/assets/option-c-upscaled.png"
   },
   "slides": [
     {
@@ -55,7 +56,7 @@
       "slot": "signature",
       "component": "HOOK",
       "look": "river-gauge",
-      "motif": "threshold",
+      "motif": "gauge",
       "layout": "centered-poster",
       "medium": "photo",
       "source": "studio/posters/postmarket-2026-12-08-cover/assets/option-c-upscaled.png",
@@ -71,6 +72,11 @@
         "wm": "#F5E6C8",
         "brand": "#F7B548",
         "swipe": "#D9BFA0"
+      },
+      "clip": {
+        "src": "studio/posters/postmarket-2026-12-08-cover/loop.mp4",
+        "from": 0,
+        "to": 4
       }
     },
     {
@@ -80,7 +86,7 @@
       "slot": "data",
       "component": "LOCK-IN",
       "look": "stone-floor-line",
-      "motif": "line",
+      "motif": "line-chart",
       "layout": "map-callouts",
       "medium": "chart",
       "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/c-slide-4-x2.png",
@@ -125,7 +131,7 @@
       "slot": "signature-follow",
       "component": "BODY 1",
       "look": "ghat-steps",
-      "motif": "figure",
+      "motif": "steps",
       "layout": "full-bleed-caption",
       "medium": "photo",
       "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/c-slide-3.png",
@@ -168,7 +174,7 @@
       "slot": "data",
       "component": "REHOOK",
       "look": "slab-dry-wet",
-      "motif": "pair",
+      "motif": "split-screen",
       "layout": "split-vertical",
       "medium": "texture",
       "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/c-slide-4.png",
@@ -245,7 +251,7 @@
       "slot": "explainer",
       "component": "BODY 3",
       "look": "dispatch-rows",
-      "motif": "rows",
+      "motif": "table",
       "layout": "stack-top-left",
       "medium": "texture",
       "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/c-slide-4.png",
@@ -292,9 +298,9 @@
       "slot": "proof",
       "component": "CLOSING",
       "look": "gauge-stripe",
-      "motif": "object",
+      "motif": "ruler",
       "layout": "timeline-rail",
-      "medium": "photo",
+      "medium": "texture",
       "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/c-slide-7.png",
       "artFact": "The painted gauge stripe with the water still just under it: the next level is the Fed.",
       "palette": {
@@ -324,7 +330,7 @@
       "slot": "follow",
       "component": "CTA",
       "look": "gauge-plate",
-      "motif": "object",
+      "motif": "board",
       "layout": "annotated-object",
       "medium": "photo",
       "source": "studio/carousels/postmarket-2026-12-08/assets/seedream/c-slide-8b.png",

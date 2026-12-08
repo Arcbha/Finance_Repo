@@ -70,13 +70,18 @@
   {
    "stage": "slides-build",
    "at": "2026-12-08T16:23:19Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T16:57:24Z",
+   "note": "Cover option c rebuilt; audit has one red gate, Cover motion honest (Seedance restyles light mid-loop, window 0.68, clip delta 14.8 vs 14); desk PASS, freshness PASS"
   }
  ],
  "command": "/postmarket 2026-12-08",
  "pipeline": "carousel",
- "status": "open",
- "stage": "slides-build",
- "updated": "2026-12-08T16:23:19Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-08T16:57:24Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -109,6 +114,5 @@
   "kind": "revise",
   "total_pct": 48.0,
   "runs": 2
- },
- "next": "render slides, carousel audit, freshness, desk, loop"
+ }
 }
