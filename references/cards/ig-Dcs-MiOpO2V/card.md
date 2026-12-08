@@ -1,6 +1,6 @@
 # ig-Dcs-MiOpO2V
 
-Source: https://www.instagram.com/reel/Dcs-MiOpO2V/?vrfl=MXBkMXY1d3p5cmN0MA==
+Source: instagram
 6.7s · 1920×1080 (16:9) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 1.0s, the densest window) · `metrics.json`
 

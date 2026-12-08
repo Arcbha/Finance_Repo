@@ -1,6 +1,6 @@
 # ig-DeUeBaQiYEl
 
-Source: https://www.instagram.com/reel/DeUeBaQiYEl/?obrf=Z2YxMjF2bTI1MXJu
+Source: instagram
 23.37s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 1.5s, the densest window) · `metrics.json`
 

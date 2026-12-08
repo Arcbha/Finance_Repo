@@ -1,6 +1,6 @@
 # ig-DfEBI1SFOQS
 
-Source: https://www.instagram.com/reel/DfEBI1SFOQS/?rpxt=c3I5dmI1dDh3dWN2
+Source: instagram
 74.7s · 540×960 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 68.5s, the densest window) · `metrics.json`
 

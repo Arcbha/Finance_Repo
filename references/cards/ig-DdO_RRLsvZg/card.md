@@ -1,6 +1,6 @@
 # ig-DdO_RRLsvZg
 
-Source: https://www.instagram.com/reel/DdO_RRLsvZg/?obrf=MWtuZHZ3anR6ZzJtcw==
+Source: instagram
 10.08s · 540×960 (9:16) · 24.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 4.5s, the densest window) · `metrics.json`
 

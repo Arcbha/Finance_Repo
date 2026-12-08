@@ -1,6 +1,6 @@
 # ig-DfKaOBqjUr4
 
-Source: https://www.instagram.com/p/DfKaOBqjUr4/?img_index=4&dlrf=MTQxZWV1YjExa3h3NQ== · tags: Go on the links in the post and judge and use them to connect claude code with those repos and learn and improve
+Source: instagram · tags: Go on the links in the post and judge and use them to connect claude code with those repos and learn and improve
 carousel · 14 slides (14 image, 0 video) · 4:5
 Files: `sheet.jpg` (every slide in swipe order; video slides as 3 frames) · `thumb.jpg` · `metrics.json` · slides in `references/inbox/ig-DfKaOBqjUr4/`
 

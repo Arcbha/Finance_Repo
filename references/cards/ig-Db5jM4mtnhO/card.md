@@ -1,6 +1,6 @@
 # ig-Db5jM4mtnhO
 
-Source: https://www.instagram.com/reel/Db5jM4mtnhO/?mdxt=MWhzcTNmaGhxMGpiZQ== · tags: typography
+Source: instagram · tags: typography
 19.42s · 1440×1080 (1440x1080) · 24.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 9.0s, the densest window) · `metrics.json`
 

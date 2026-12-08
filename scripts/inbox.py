@@ -27,6 +27,19 @@ QUEUE, INBOX = ROOT / "references/queue", ROOT / "references/inbox"
 SOURCES = {"twitter": "x", "instagram": "ig", "youtube": "yt"}
 FMT = "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/bv*[height<=1080]+ba/b[height<=1080]/b"
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".gif"}          # an animated GIF is studied as a video
+
+
+def public_src(url):
+    """What a committed record may say about where a reference came from (editor 2026-12-08: the repo is public, so no
+    Instagram links and no share-tracking query strings): Instagram → "instagram"; any other link loses its ?query."""
+    if not url:
+        return None
+    host = (urlparse(url).hostname or "").lower()
+    if host.endswith(("instagram.com", "instagr.am")):
+        return "instagram"
+    return url.split("?", 1)[0].split("#", 1)[0]
+
+
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".avif", ".bmp", ".tif", ".tiff"}
 MAX_SLIDES = 20
 MAX_SIDE = 2000       # pictures are stored as JPEG, longest side ≤ 2000 px (same as RM Inbox's news screenshots)
@@ -258,7 +271,7 @@ def process(stem: str, meta: dict, tmp: Path) -> str:
     kind, info = place(rid, srcs)
     originals = meta.get("names") or ([meta["name"]] if meta.get("name") else [])
     learn_for = meta.get("learn_for") or "auto"        # RM Inbox "Who learns from this?" — /study routes on it
-    rec = {"id": rid, "kind": kind, "learn_for": learn_for, "url": meta.get("url"), "file_name": originals[0] if originals else None,
+    rec = {"id": rid, "kind": kind, "learn_for": learn_for, "url": public_src(meta.get("url")), "file_name": originals[0] if originals else None,
            "file_names": originals if len(originals) > 1 else None, "note": meta.get("note", ""), "tags": meta.get("tags", []),
            "added": meta.get("added"), "action": meta.get("action"), "downloaded": datetime.now(timezone.utc).isoformat(timespec="seconds"), "queue_item": stem, **info}
     rec = {k: v for k, v in rec.items() if v is not None}

@@ -1,6 +1,6 @@
 # ig-DfTYeRAArfs
 
-Source: https://www.instagram.com/reel/DfTYeRAArfs/?xtok=MWwzNnh2a3RiZnZsYg== · tags: color
+Source: instagram · tags: color
 18.53s · 540×960 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 4.5s, the densest window) · `metrics.json`
 

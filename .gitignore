@@ -1,6 +1,23 @@
 node_modules/
 out/
 .env
+# secrets never committed (repo is public — editor 2026-12-08; engine/privacy_check.py)
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+cookies.txt
+*.cookies
+*cookies*.txt
+auth.json
+.codex/
+.claude/settings.local.json
+.npmrc
+.netrc
 reels/*/_ds/
 reels/*/qa/
 reels/*/audio/_*

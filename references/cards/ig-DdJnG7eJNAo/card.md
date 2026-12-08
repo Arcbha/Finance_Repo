@@ -1,6 +1,6 @@
 # ig-DdJnG7eJNAo
 
-Source: https://www.instagram.com/reel/DdJnG7eJNAo/?rpxt=bnNwamthZDh1N2x1 · tags: typography
+Source: instagram · tags: typography
 39.67s · 1440×1080 (1440x1080) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 31.5s, the densest window) · `metrics.json`
 

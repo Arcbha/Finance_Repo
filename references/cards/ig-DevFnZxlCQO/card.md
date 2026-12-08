@@ -1,6 +1,6 @@
 # ig-DevFnZxlCQO
 
-Source: https://www.instagram.com/p/DevFnZxlCQO/?img_index=2&cplk=N25hcTZlMndqMGJm · tags: Learn how to structure a short form script
+Source: instagram · tags: Learn how to structure a short form script
 carousel · 8 slides (6 image, 2 video) · 4:5
 Files: `sheet.jpg` (every slide in swipe order; video slides as 3 frames) · `thumb.jpg` · `clip.mp4` (5 s from slide 01 at 0.0s) · `metrics.json` · slides in `references/inbox/ig-DevFnZxlCQO/`
 

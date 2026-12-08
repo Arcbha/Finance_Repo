@@ -227,6 +227,10 @@ check("Palette audit · run in the last 7 days", _age is not None and _age <= 7,
 check("Palette audit · last result clean", bool(_pa.get("ok")),
       ("; ".join(r for r in _pa.get("rows", []) if r.startswith("✗")) or "no audit yet") if not _pa.get("ok") else
       " · ".join(f"{k} {v}" for k, v in (_pa.get("mix") or {}).items()))
+import subprocess as _sp
+_pv = _sp.run([sys.executable, str(ROOT / "engine/privacy_check.py"), "--quiet"], capture_output=True, text=True)
+check("Privacy · no secrets, personal emails or Instagram links in tracked files (public repo)", _pv.returncode == 0,
+      _pv.stdout.strip())
 from datetime import date
 hol = json.loads(read("studio/schedule/market-holidays.json") or "{}")
 today = date.today()

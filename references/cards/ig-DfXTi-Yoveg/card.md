@@ -1,6 +1,6 @@
 # ig-DfXTi-Yoveg
 
-Source: https://www.instagram.com/reel/DfXTi-Yoveg/?xtok=eHVtd3g2Mzdob2Zy · tags: color
+Source: instagram · tags: color
 17.27s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 1.5s, the densest window) · `metrics.json`
 

@@ -1,6 +1,6 @@
 # ig-DZCwPojB6lI
 
-Source: https://www.instagram.com/reel/DZCwPojB6lI/?xtok=c25xZG1yaGYzMXAz · tags: Remove the ae panel in the below and focus on main content
+Source: instagram · tags: Remove the ae panel in the below and focus on main content
 11.25s · 720×1280 (9:16) · 24.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 5.0s, the densest window) · `metrics.json`
 
