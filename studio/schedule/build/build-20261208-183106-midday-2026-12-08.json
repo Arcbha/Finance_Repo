@@ -3,9 +3,42 @@
   "kind": "revise",
   "note": "Only gate failing: Cover moves. Shoot slide 1's cover loop (python3 engine/poster.py loop midday-2026-12-08-cover), put the clip on slide 1, re-render and re-audit. Keep cover option a and slides 2-8 as they are; desk-editor and freshness already PASS.",
   "added": "2026-12-08T18:31:06+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "started": "2026-12-08T18:36:11+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "FAIL — 1 gate(s)",
+  "preview": "studio/carousels/midday-2026-12-08/contact.jpg",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude sonnet (account main) finished the work Sol started.",
+  "finished": "2026-12-08T18:42:53+05:30",
+  "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 5.0,
+        "weekly_pct": 0.0,
+        "minutes": 4.5
+      }
+    },
+    "tokens": {
+      "input": 36,
+      "output": 5925,
+      "cache_read": 808282,
+      "cache_write": 94932,
+      "total": 909175
+    },
+    "minutes": 4.5,
+    "failovers": 0,
+    "finished": "2026-12-08T13:12:48+00:00",
+    "kind": "revise",
+    "total_pct": 26.0,
+    "runs": 3
+  }
 }
