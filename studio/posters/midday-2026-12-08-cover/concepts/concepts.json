@@ -1,0 +1,145 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+   "idea": "The Scotch has arrived while a customs assessor still writes up the bill.",
+   "beats": "Turns the reference’s background reader into the person deciding what the Scotch will cost.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-08-cover/assets/seedream/option-a.png",
+   "coverTest": {
+    "claim": "Bulk Scotch clears customs. Its duty bill stays open.",
+    "tension": "open",
+    "focal": "Amber Scotch over a torn release slip",
+    "oneThing": "The cargo can clear before the final duty is settled.",
+    "gap": "What rate is at stake?",
+    "typePx": 124,
+    "contrast": 10.1,
+    "score": 5,
+    "style": "Gouache and coloured pencil",
+    "route": "heavy copy, customised",
+    "story": {
+     "news": "India eased the provisional release of bulk Scotch while the final customs classification and duty remain undecided.",
+     "shows": "A glowing whisky tumbler rests on a torn slip while an assessor writes in a ledger.",
+     "mode": "mix",
+     "why": "The Scotch has arrived while a customs assessor still writes up the bill."
+    },
+    "world": {
+     "place": "A customs assessor’s desk",
+     "number": "An unfinished duty ledger row",
+     "props": "Release slip and ledger",
+     "headline": "Bulk Scotch clears customs. Its duty bill stays open."
+    },
+    "artwork": {
+     "offered": 107,
+     "looked": [
+      "20261128-191440-shots-23",
+      "20261207-172447-shots-08"
+     ],
+     "chose": "20261128-191440-shots-23",
+     "why": "The Scotch has arrived while a customs assessor still writes up the bill.",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-23"
+      ],
+      "took": "Light through amber liquid and a quiet surrounding field."
+     }
+    },
+    "inspiration": [
+     {
+      "ref": "20261128-191440-shots-23",
+      "took": "Glowing amber in a muted print composition",
+      "ours": "The Scotch has arrived while a customs assessor still writes up the bill."
+     }
+    ],
+    "mode": "reimagine",
+    "artMedium": "illustration",
+    "base": "studio/posters/midday-2026-12-08-cover/assets/seedream/option-a.png",
+    "language": {
+     "medium": "illustration",
+     "kept": "Gouache and pencil texture, warm ground, foreground tumbler, quiet figure behind.",
+     "fresh": "The reader became a customs assessor and the base of the glass became a release slip."
+    }
+   },
+   "motion": {
+    "action": "The ice cube turns slowly in the Scotch as the assessor moves his pen along the ledger.",
+    "still": "The ground, table, glass and release slip stay still. The camera is locked."
+   },
+   "fonts": {
+    "display": "Zodiak",
+    "body": "Inter"
+   },
+   "artworkReference": "studio/editor-assets/midday-2026-12-08/cover-bm-20261128-191440-shots-23-midday-2026-12-08.jpg",
+   "src": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+   "idea": "An opened customs seal and an unfilled duty tag hang on a tank of Scotch.",
+   "beats": "Tells both halves of the news with real industrial hardware seen up close.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-08-cover/assets/seedream/option-c.png",
+   "coverTest": {
+    "claim": "Bulk Scotch clears customs. Its duty bill stays open.",
+    "tension": "open",
+    "focal": "The illuminated amber sight glass",
+    "oneThing": "The cargo can clear before the final duty is settled.",
+    "gap": "What rate is at stake?",
+    "typePx": 124,
+    "contrast": 10.1,
+    "score": 5,
+    "style": "Industrial macro photography",
+    "route": "own composition",
+    "story": {
+     "news": "India eased the provisional release of bulk Scotch while the final customs classification and duty remain undecided.",
+     "shows": "Backlit Scotch shows through a steel tank’s inspection window next to a cut seal and duty tag.",
+     "mode": "literal",
+     "why": "An opened customs seal and an unfilled duty tag hang on a tank of Scotch."
+    },
+    "world": {
+     "place": "The side of a bulk Scotch tank",
+     "number": "The blank duty amount on the tag",
+     "props": "Cut customs seal and duty tag",
+     "headline": "Bulk Scotch clears customs. Its duty bill stays open."
+    },
+    "artwork": {
+     "offered": 107,
+     "looked": [
+      "20261128-191440-shots-23",
+      "20261207-172447-shots-08"
+     ],
+     "chose": "none",
+     "why": "An opened customs seal and an unfilled duty tag hang on a tank of Scotch.",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-23"
+      ],
+      "took": "Light through amber liquid and a quiet surrounding field."
+     }
+    },
+    "inspiration": [
+     {
+      "ref": "20261128-191440-shots-23",
+      "took": "Glowing amber in a muted print composition",
+      "ours": "An opened customs seal and an unfilled duty tag hang on a tank of Scotch."
+     }
+    ]
+   },
+   "motion": {
+    "action": "Fine bubbles rise behind the sight glass and the cut customs seal swings on its cable.",
+    "still": "The steel tank, its tag and the window frame stay still. The camera is locked."
+   },
+   "fonts": {
+    "display": "Clash Display",
+    "body": "Inter"
+   },
+   "src": "studio/posters/midday-2026-12-08-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor’s art carries the arrival and the unsettled bill in one scene."
+}

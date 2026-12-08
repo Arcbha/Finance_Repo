@@ -1,0 +1,86 @@
+{
+  "id": "midday-2026-12-08",
+  "started": "2026-12-08T12:04:04Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-08T12:04:04Z",
+      "note": "/deepdive midday 2026-12-08"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-08T12:04:28Z"
+    },
+    {
+      "stage": "cue",
+      "at": "2026-12-08T12:06:02Z"
+    },
+    {
+      "stage": "freshness",
+      "at": "2026-12-08T12:06:14Z"
+    },
+    {
+      "stage": "slot-plan",
+      "at": "2026-12-08T12:06:31Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-08T12:06:55Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-08T12:12:50Z"
+    },
+    {
+      "stage": "spacing-plan",
+      "at": "2026-12-08T12:13:39Z"
+    },
+    {
+      "stage": "cover-review",
+      "at": "2026-12-08T12:15:25Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-08T12:15:58Z",
+      "note": "COVER OPTIONS midday-2026-12-08: two covers in RM Inbox"
+    }
+  ],
+  "command": "/deepdive midday 2026-12-08",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-review",
+  "next": "Review rendered cover stills before the Studio checkpoint",
+  "updated": "2026-12-08T12:15:58Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "freshness",
+  "progress": "8/8",
+  "heartbeat": "2026-12-08T12:11:54Z",
+  "blocked": "COVER OPTIONS midday-2026-12-08: two covers in RM Inbox",
+  "cost": {
+    "session_pct": 11.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 11.0,
+        "weekly_pct": 1.0,
+        "minutes": 5.5
+      }
+    },
+    "tokens": {
+      "input": 46,
+      "output": 28157,
+      "cache_read": 2027903,
+      "cache_write": 121928,
+      "total": 2178034
+    },
+    "minutes": 5.5,
+    "failovers": 0,
+    "finished": "2026-12-08T12:12:37+00:00",
+    "kind": "midday"
+  }
+}

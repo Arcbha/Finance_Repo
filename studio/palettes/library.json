@@ -341,6 +341,10 @@
     {
      "slug": "postmarket-2026-12-02",
      "date": "2026-12-02"
+    },
+    {
+     "slug": "midday-2026-12-08",
+     "date": "2026-12-08"
     }
    ],
    "last_trending": "2026-12-02",
@@ -754,7 +758,12 @@
     "Coolors: Trending"
    ],
    "likes": "22.8K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "midday-2026-12-08",
+     "date": "2026-12-08"
+    }
+   ],
    "last_trending": "2026-12-07",
    "source": {
     "name": "Coolors",

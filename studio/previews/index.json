@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-08",
+   "kind": "carousel",
+   "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "India has eased customs clearance for bulk Scotch. The final duty decision can still change what Indian blenders pay for an ingredient.",
+   "rendered": "2026-12-08T12:15:57Z",
+   "created": "2026-12-08T12:04:04Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-08-cover",
+    "chosen": "a",
+    "why": "The editor’s art carries the arrival and the unsettled bill in one scene.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+      "idea": "The Scotch has arrived while a customs assessor still writes up the bill.",
+      "beats": "Turns the reference’s background reader into the person deciding what the Scotch will cost.",
+      "src": "studio/posters/midday-2026-12-08-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+      "idea": "An opened customs seal and an unfilled duty tag hang on a tank of Scotch.",
+      "beats": "Tells both halves of the news with real industrial hardware seen up close.",
+      "src": "studio/posters/midday-2026-12-08-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 11.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 11.0,
+      "weekly_pct": 1.0,
+      "minutes": 5.5
+     }
+    },
+    "tokens": {
+     "input": 46,
+     "output": 28157,
+     "cache_read": 2027903,
+     "cache_write": 121928,
+     "total": 2178034
+    },
+    "minutes": 5.5,
+    "failovers": 0,
+    "finished": "2026-12-08T12:12:37+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "premarket-2026-12-08",
    "kind": "carousel",
    "title": "Oil falls below $90 as tech slides",
