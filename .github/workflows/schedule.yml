@@ -29,7 +29,36 @@ jobs:
       TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false }
+        # editor 2026-12-08 (Actions minutes): the repo is ~3 GB and this job reads only text/JSON, so skip every media file (blobless +
+        # sparse by extension, ~6 s instead of ~140 s). Tested: ingest / whitepaper / github-queue / autoqueue / more give the same
+        # result as a full checkout (WHITEPAPER.md byte-identical). A new media extension just stays out of this job's tree.
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !*.png
+            !*.jpg
+            !*.jpeg
+            !*.webp
+            !*.gif
+            !*.mp4
+            !*.mov
+            !*.webm
+            !*.wav
+            !*.mp3
+            !*.woff2
+            !*.ttf
+            !*.otf
+            !*.glb
+            !*.hdr
+            !*.pdf
+            !*.zip
+            !/studio/reels/
+          sparse-checkout-cone-mode: false
+          lfs: false
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Queue what is due
