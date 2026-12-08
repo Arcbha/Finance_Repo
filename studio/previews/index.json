@@ -362,6 +362,111 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-08",
+   "kind": "carousel",
+   "title": "Nifty slips back below 26,000",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-08/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-08/out/08.png"
+    }
+   ],
+   "caption": "The Nifty crossed 26,000 on 8 December and closed at 25,935.35. Swipe for the intraday line, the sector split, the fighter-bid stocks and what the Fed decision means.",
+   "rendered": "2026-12-08T14:43:50Z",
+   "created": "2026-12-08T12:20:21Z",
+   "postDate": "2026-12-08",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-08-cover",
+    "chosen": "a",
+    "why": "The footlight-rail scene carries the editor's theatre artwork into the Nifty story.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Nifty slips back below 26,000",
+      "idea": "A performer steps back behind a glowing stage rail",
+      "beats": "The performer shows the give-back with a step behind the footlight rail.",
+      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Nifty slips back below 26,000",
+      "idea": "An Indian river gauge records a retreat below its painted mark",
+      "beats": "A wet band above the stripe makes the intraday rise visible after the water recedes.",
+      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 10.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 10.0,
+      "weekly_pct": 0.0,
+      "minutes": 5.5
+     }
+    },
+    "tokens": {
+     "input": 56,
+     "output": 26267,
+     "cache_read": 2412704,
+     "cache_write": 109130,
+     "total": 2548157
+    },
+    "minutes": 5.5,
+    "failovers": 0,
+    "finished": "2026-12-08T12:30:17+00:00",
+    "kind": "postmarket"
+   }
+  },
+  {
    "slug": "evening-2026-12-08",
    "kind": "carousel",
    "title": "Tata Steel offers ₹2,301 for only a slice",
@@ -536,75 +641,6 @@
     "kind": "revise",
     "total_pct": 26.0,
     "runs": 3
-   }
-  },
-  {
-   "slug": "postmarket-2026-12-08",
-   "kind": "carousel",
-   "title": "Nifty slips back below 26,000",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg",
-     "full": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-08T12:33:10Z",
-   "created": "2026-12-08T12:20:21Z",
-   "coverOptions": {
-    "poster": "postmarket-2026-12-08-cover",
-    "chosen": "a",
-    "why": "The footlight-rail scene carries the editor's theatre artwork into the Nifty story.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Nifty slips back below 26,000",
-      "idea": "A performer steps back behind a glowing stage rail",
-      "beats": "The performer shows the give-back with a step behind the footlight rail.",
-      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Nifty slips back below 26,000",
-      "idea": "An Indian river gauge records a retreat below its painted mark",
-      "beats": "A wet band above the stripe makes the intraday rise visible after the water recedes.",
-      "src": "studio/posters/postmarket-2026-12-08-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 10.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 10.0,
-      "weekly_pct": 0.0,
-      "minutes": 5.5
-     }
-    },
-    "tokens": {
-     "input": 56,
-     "output": 26267,
-     "cache_read": 2412704,
-     "cache_write": 109130,
-     "total": 2548157
-    },
-    "minutes": 5.5,
-    "failovers": 0,
-    "finished": "2026-12-08T12:30:17+00:00",
-    "kind": "postmarket"
    }
   },
   {
