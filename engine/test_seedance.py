@@ -37,10 +37,10 @@ class SeedanceTest(unittest.TestCase):
             self.assertEqual(request.headers["Authorization"], "Bearer fixture-key")
             self.created.append(body)
             roles = [item.get("role") for item in body["content"] if item["type"] == "image_url"]
-            self.assertEqual(roles, ["first_frame", "last_frame"])
+            self.assertEqual(roles, ["first_frame", "last_frame"] if body["model"] in seedance.LAST_FRAME else ["first_frame"])
             self.assertIn("camera is locked", body["content"][0]["text"])
             self.assertIn("never move", body["content"][0]["text"])
-            if body["model"] == seedance.PRO:
+            if body["model"] in (seedance.FAST, seedance.PRO):
                 self.assertEqual(body["frames"], seedance.FRAMES)
                 self.assertTrue(body["camera_fixed"])
             else:
@@ -67,23 +67,37 @@ class SeedanceTest(unittest.TestCase):
                 self.assertNotIn("error", reply, reply)
                 self.assertEqual(reply["path"], "studio/posters/smoke-cover/assets/seedance/loop.mp4")
                 row, = seedream.measurements(self.directory)
-                self.assertEqual((row["model"], row["provider_model"], row["tokens"]), ("seedance", seedance.PRO, 88000))
-                self.assertAlmostEqual(row["spend"], 0.2218, places=3)
+                self.assertEqual((row["model"], row["provider_model"], row["tokens"]), ("seedance", seedance.FAST, 88000))
+                self.assertAlmostEqual(row["spend"], 0.088, places=3)
+                self.assertFalse(reply["usage"] is None)
                 again = studio_role.call_role_server("seedance-video", json.dumps(self.spec))
                 self.assertTrue(again["reused"])
                 self.assertEqual(len(self.created), 1)
             finally:
                 server.shutdown()
 
-    def test_falls_back_to_mini_when_pro_is_not_open(self):
+    def closed(self, *models):
         def api(request, *, timeout):
-            if request.full_url == seedance.TASKS and json.loads(request.data)["model"] == seedance.PRO:
+            if request.full_url == seedance.TASKS and json.loads(request.data)["model"] in models:
                 raise HTTPError(request.full_url, 404, "x", {}, BytesIO(b'{"error": {"code": "ModelNotOpen"}}'))
             return self.api(request, timeout=timeout)
-        with patch.object(seedance, "urlopen", side_effect=api):
+        return api
+
+    def test_fallback_chain_fast_then_pro_then_mini(self):
+        with patch.object(seedance, "urlopen", side_effect=self.closed(seedance.FAST, seedance.PRO)):
             reply = seedance.generate(self.root, self.directory, "fixture-key", "smoke", self.spec, sleep=lambda s: None)
         self.assertEqual(reply["model"], seedance.MINI)
-        self.assertEqual(seedream.measurements(self.directory)[0]["routing_reason"], "Seedance 1.0 pro not activated")
+        self.assertTrue(reply["last_frame"])
+        self.assertEqual(seedream.measurements(self.directory)[0]["routing_reason"], f"{seedance.FAST} not activated")
+
+    def test_exact_uses_pro_and_named_model_never_falls_back(self):
+        with patch.object(seedance, "urlopen", side_effect=self.api):
+            reply = seedance.generate(self.root, self.directory, "fixture-key", "smoke", {**self.spec, "exact": True, "name": "exact"})
+        self.assertEqual(reply["model"], seedance.PRO)
+        with patch.object(seedance, "urlopen", side_effect=self.closed(seedance.PRO15)), \
+                self.assertRaisesRegex(seedance.ImageError, "not activated"):
+            seedance.generate(self.root, self.directory, "k", "smoke",
+                              {**self.spec, "model": seedance.PRO15, "strict_model": True, "name": "bake-15"})
 
     def test_refuses_another_posts_plate_and_vague_action(self):
         with self.assertRaisesRegex(seedance.ImageError, "own cover"):

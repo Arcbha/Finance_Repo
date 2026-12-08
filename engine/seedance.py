@@ -1,7 +1,7 @@
 """Seedance cover-motion client (editor 2026-12-08, E-090): the cover's picture comes from Seedream, its motion from Seedance.
 
-The cover loop is a real image-to-video take of the finished art plate (the cover with its type hidden), first frame = last
-frame = the plate, camera locked, the brief a list of physical actions of the objects in the picture (the engine idles, smoke
+The cover loop is a real image-to-video take of the finished art plate (the cover with its type hidden), first frame = the
+type-free plate (and the last frame too on models that take one), camera locked, the brief a list of physical actions of the objects in the picture (the engine idles, smoke
 curls, a glint crosses the glass, the two bell halves strike and rebound). engine/poster.py composites the poster's type back
 over every frame, so text never warps. Runs inside the shared Studio role server (the BytePlus key never reaches the agent).
 """
@@ -22,10 +22,17 @@ from seedream import LOG, ImageError, NAME
 from usage_report import IST
 
 TASKS = "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks"
-PRO = "seedance-1-0-pro-250528"          # first + last frame, camera_fixed, silent; ≈ $2.5 per M tokens (BytePlus pricing, 2026-12)
-MINI = "dreamina-seedance-2-0-mini-260615"   # fallback when 1.0 pro is not activated; ≈ $0.08 a second at 720p, 4 s minimum
-PRO_RATE = 2.52e-6
-MINI_RATE_S = 0.08
+FAST = "seedance-1-0-pro-fast-251015"    # DEFAULT (editor 2026-12-08: "switch to Pro Fast"): first frame only, camera_fixed,
+                                         # silent; ≈ $1.0 per M tokens = ≈ $0.09 a 4 s 720p take. The loop's tail is eased back
+                                         # into the plate by poster.py, so the seam stays clean without a last frame.
+PRO = "seedance-1-0-pro-250528"          # motion.exact: first + last frame for out-and-back actions (the bell strike); ≈ $2.5/M
+PRO15 = "seedance-1-5-pro-251215"        # bake-off candidate only (first + last frame); ≈ $0.05 a second (resellers, unconfirmed)
+MINI = "dreamina-seedance-2-0-mini-260615"   # last fallback; ≈ $0.08 a second at 720p, 4 s minimum
+MODELS = (FAST, PRO, PRO15, MINI)
+LAST_FRAME = {PRO, PRO15, MINI}          # models that take a last frame (seamless by themselves)
+RATES = {FAST: 1.0e-6, PRO: 2.52e-6}     # per token; the others are estimated per second
+PER_SECOND = {PRO15: 0.05, MINI: 0.08}
+FALLBACK = {FAST: PRO, PRO: MINI, PRO15: None, MINI: None}
 FRAMES = 97                              # 1.0 pro takes 25 + 4n frames at 24 fps: 97 = 4.04 s
 POLL_S, WAIT_S = 6, 20 * 60
 
@@ -71,19 +78,22 @@ def _call(key, url, payload=None):
 
 
 def payload(model, prompt, plate_uri):
-    frames = [{"type": "image_url", "image_url": {"url": plate_uri}, "role": role} for role in ("first_frame", "last_frame")]
+    roles = ("first_frame", "last_frame") if model in LAST_FRAME else ("first_frame",)
+    frames = [{"type": "image_url", "image_url": {"url": plate_uri}, "role": role} for role in roles]
     body = {"model": model, "content": [{"type": "text", "text": prompt}, *frames], "resolution": "720p", "watermark": False}
-    if model == PRO:
+    if model in (FAST, PRO):
         body.update(frames=FRAMES, camera_fixed=True)
+    elif model == PRO15:
+        body.update(duration=4, generate_audio=False)
     else:
         body.update(duration=4, ratio="adaptive", generate_audio=False)
     return body
 
 
 def estimate(model, tokens=None, seconds=4.04):
-    if model == PRO:
-        return round((tokens if isinstance(tokens, int) else 90_000) * PRO_RATE, 4)
-    return round(MINI_RATE_S * max(4.0, seconds), 4)
+    if model in RATES:
+        return round((tokens if isinstance(tokens, int) else 90_000) * RATES[model], 4)
+    return round(PER_SECOND[model] * max(4.0, seconds), 4)
 
 
 def wait(key, task_id, sleep=time.sleep, clock=time.monotonic):
@@ -118,6 +128,9 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     if not key:
         raise ImageError("Seedance is unavailable. Check the SEEDANCE_API_KEYS repository secret.")
     poster, name, plate = spec.get("poster"), spec.get("name", "loop"), spec.get("plate")
+    model = spec.get("model") or (PRO if spec.get("exact") else FAST)
+    if model not in MODELS:
+        raise ImageError("Use a Studio Seedance model.")
     if poster not in (slug, f"{slug}-cover") and not str(poster).startswith(f"{slug}-cover"):
         raise ImageError("Animate this post's own cover or poster.")
     if not isinstance(name, str) or not NAME.fullmatch(name):
@@ -140,18 +153,22 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     if out.is_file() and meta_path.is_file():
         try:
             meta = json.loads(meta_path.read_text())
-            if (meta.get("plate_sha256"), meta.get("prompt_sha256")) == (plate_sha, prompt_sha) \
+            if (meta.get("plate_sha256"), meta.get("prompt_sha256"), meta.get("asked", meta.get("model"))) == (plate_sha, prompt_sha, model) \
                     and meta.get("sha256") == sha256(out.read_bytes()).hexdigest():
-                return {"model": meta["model"], "path": out.relative_to(root).as_posix(), "reused": True}
+                return {"model": meta["model"], "path": out.relative_to(root).as_posix(), "reused": True,
+                        "last_frame": meta["model"] in LAST_FRAME}
         except (OSError, ValueError, KeyError):
             pass
     uri = f"data:image/{fmt};base64,{base64.b64encode(content).decode()}"
-    model, fallback = PRO, False
-    try:
-        created = _call(key, TASKS, payload(model, prompt, uri))
-    except ModelNotOpen:
-        model, fallback = MINI, True
-        created = _call(key, TASKS, payload(model, prompt, uri))
+    asked, fallback = model, False
+    while True:
+        try:
+            created = _call(key, TASKS, payload(model, prompt, uri))
+            break
+        except ModelNotOpen:
+            if spec.get("strict_model") or not FALLBACK.get(model):
+                raise
+            model, fallback = FALLBACK[model], True
     task_id = created.get("id")
     if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", task_id):
         raise ImageError("Seedance did not return a task id.")
@@ -164,13 +181,13 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
                "videos": 1, "seconds": round(seconds, 2), "spend": estimate(model, tokens, seconds), "currency": "USD",
                "spend_estimated": True, "at": datetime.now(IST).isoformat()}
     if fallback:
-        receipt["routing_reason"] = "Seedance 1.0 pro not activated"
+        receipt["routing_reason"] = f"{asked} not activated"
     with (Path(directory) / LOG).open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(receipt) + "\n")
     out_dir.mkdir(parents=True, exist_ok=True)
     pending = out.with_suffix(".tmp")
     pending.write_bytes(video)
     pending.replace(out)
-    meta_path.write_text(json.dumps({"model": model, "task": task_id, "sha256": sha256(video).hexdigest(),
+    meta_path.write_text(json.dumps({"model": model, "asked": asked, "task": task_id, "sha256": sha256(video).hexdigest(),
                                      "plate_sha256": plate_sha, "prompt_sha256": prompt_sha, "prompt": prompt}) + "\n")
-    return {"model": model, "path": out.relative_to(root).as_posix(), "usage": receipt}
+    return {"model": model, "path": out.relative_to(root).as_posix(), "usage": receipt, "last_frame": model in LAST_FRAME}
