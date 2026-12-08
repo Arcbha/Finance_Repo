@@ -1,118 +1,118 @@
 {
- "id": "postmarket-2026-12-08",
- "started": "2026-12-08T12:20:21Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-08T12:20:21Z",
-   "note": "/postmarket 2026-12-08"
-  },
-  {
-   "stage": "gather",
-   "at": "2026-12-08T12:20:25Z"
-  },
-  {
-   "stage": "sourcing",
-   "at": "2026-12-08T12:20:40Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-08T12:24:33Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-08T12:30:20Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-08T12:33:22Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-08T12:33:22Z",
-   "note": "COVER OPTIONS postmarket-2026-12-08: two covers in RM Inbox"
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-08T14:25:19Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-08T14:25:20Z"
-  },
-  {
-   "stage": "cover-finish",
-   "at": "2026-12-08T14:25:27Z"
-  },
-  {
-   "stage": "slides-built",
-   "at": "2026-12-08T14:42:31Z"
-  },
-  {
-   "stage": "render",
-   "at": "2026-12-08T14:47:27Z"
-  },
-  {
-   "stage": "loop",
-   "at": "2026-12-08T14:51:58Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-08T14:57:46Z",
-   "note": "Cover motion honest gate red: Seedance reframes the 4:5 plate (Δ19 vs 14); loop otherwise passes. Audit and desk-editor PASS otherwise."
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-08T15:51:42Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "slides-build",
-   "at": "2026-12-08T16:23:19Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-08T16:57:24Z",
-   "note": "Cover option c rebuilt; audit has one red gate, Cover motion honest (Seedance restyles light mid-loop, window 0.68, clip delta 14.8 vs 14); desk PASS, freshness PASS"
-  }
- ],
- "command": "/postmarket 2026-12-08",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-08T16:57:24Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "cover c done; slides 2-8 on c plates",
- "heartbeat": "2026-12-08T14:44:07Z",
- "cost": {
-  "session_pct": 38.0,
-  "weekly_pct": 2.0,
-  "account": "B",
-  "accounts": [
-   "B"
+  "id": "postmarket-2026-12-08",
+  "started": "2026-12-08T12:20:21Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-08T12:20:21Z",
+      "note": "/postmarket 2026-12-08"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-08T12:20:25Z"
+    },
+    {
+      "stage": "sourcing",
+      "at": "2026-12-08T12:20:40Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-08T12:24:33Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-08T12:30:20Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-08T12:33:22Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-08T12:33:22Z",
+      "note": "COVER OPTIONS postmarket-2026-12-08: two covers in RM Inbox"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-08T14:25:19Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-08T14:25:20Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-08T14:25:27Z"
+    },
+    {
+      "stage": "slides-built",
+      "at": "2026-12-08T14:42:31Z"
+    },
+    {
+      "stage": "render",
+      "at": "2026-12-08T14:47:27Z"
+    },
+    {
+      "stage": "loop",
+      "at": "2026-12-08T14:51:58Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-08T14:57:46Z",
+      "note": "Cover motion honest gate red: Seedance reframes the 4:5 plate (Δ19 vs 14); loop otherwise passes. Audit and desk-editor PASS otherwise."
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-08T15:51:42Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "slides-build",
+      "at": "2026-12-08T16:23:19Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-08T16:57:24Z",
+      "note": "Cover option c rebuilt; audit has one red gate, Cover motion honest (Seedance restyles light mid-loop, window 0.68, clip delta 14.8 vs 14); desk PASS, freshness PASS"
+    }
   ],
-  "by_account": {
-   "B": {
-    "session_pct": 38.0,
-    "weekly_pct": 2.0,
-    "minutes": 33.2
-   }
-  },
-  "tokens": {
-   "input": 210,
-   "output": 82486,
-   "cache_read": 11525712,
-   "cache_write": 436799,
-   "total": 12045207
-  },
-  "minutes": 33.2,
-  "failovers": 0,
-  "finished": "2026-12-08T14:57:52+00:00",
-  "kind": "revise",
-  "total_pct": 48.0,
-  "runs": 2
- }
+  "command": "/postmarket 2026-12-08",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-08T16:57:24Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "cover c done; slides 2-8 on c plates",
+  "heartbeat": "2026-12-08T14:44:07Z",
+  "cost": {
+    "session_pct": 41.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 41.0,
+        "weekly_pct": 3.0,
+        "minutes": 66.3
+      }
+    },
+    "tokens": {
+      "input": 178,
+      "output": 46225,
+      "cache_read": 8803940,
+      "cache_write": 282949,
+      "total": 9133292
+    },
+    "minutes": 66.3,
+    "failovers": 0,
+    "finished": "2026-12-08T16:57:31+00:00",
+    "kind": "revise",
+    "total_pct": 89.0,
+    "runs": 3
+  }
 }
