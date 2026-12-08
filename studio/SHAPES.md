@@ -70,15 +70,15 @@ actual motion in the objects"). The picture comes from Seedream; the motion come
 `poster.py loop` renders the cover twice — finished, and with every word hidden (the plate, `loop-plate.png`) — sends the plate to
 Seedance as the first frame with the camera locked, and lays the poster's type back over every frame, so the loop opens and ends
 on the finished poster and text never warps. **Model: Seedance 1.0 Pro Fast** (editor 2026-12-08: "switch to Pro Fast"), one take
-a post, ≈ $0.09 (720p, 4 s); it takes no last frame, so the last ~0.6 s eases back into the plate. `motion.exact: true` uses 1.0 Pro
-(first + last frame, ≈ $0.22) for an out-and-back action that must land exactly (the bell halves strike and rebound). An unchanged
-plate + action is reused, never paid twice.
+a post, ≈ $0.09 (720p, 4 s); it takes no last frame, so the last ~0.6 s eases back into the plate. Pro Fast is the only model for now (editor 2026-12-08: "Lets
+just go with 1.0 flash for now and see what happens"): no other Seedance model is called. An unchanged plate + action is reused,
+never paid twice.
 
 - **The brief** (poster.json `motion`, written by the poster-artist with the cover): `action` = one or two physical verbs of the
   objects already in the picture, in a sentence — the engine idles and the body shudders, a thin wisp of smoke curls from the
   exhaust, one glint crosses the windscreen; the man types and the screen light flickers on his face; the two halves of the bell
   swing in, strike, ring and rebound apart in opposite directions. `still` = what must not move (the ground, the canopy, the sky).
-  Tie it to the story. `engine` = `seedance` (default) or `code`; `exact` = true only for an out-and-back action.
+  Tie it to the story. `engine` = `seedance` (default) or `code`.
 - **Never:** parallax or layers drifting at different speeds, a crop or strip of the picture sliding, a moving ground or
   background, a zoom/push-in (2026-12-04), a rectangle that opens as a window, text moving.
 - **Code fallback** (`engine: "code"`, only when Seedance is unavailable or mangles the picture): `window.coverLoop(t)` may move ONLY

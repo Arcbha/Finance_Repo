@@ -574,7 +574,7 @@ def motion_spec(spec, html):
 
 def seedance_clip(d, slug, m, plate_rel, model=None, name="loop"):
     """the Seedance take of the plate, through the Studio role server (build-now) or a local key; reused when unchanged.
-    Returns (path, model, takes_last_frame). Default model Pro Fast; motion.exact → 1.0 Pro (first + last frame)."""
+    Returns (path, model, takes_last_frame). Seedance 1.0 Pro Fast only (editor 2026-12-08)."""
     import os
     request = {"poster": slug, "name": name, "plate": plate_rel, "action": m.get("action"), "still": m.get("still") or "",
                "exact": bool(m.get("exact"))}
