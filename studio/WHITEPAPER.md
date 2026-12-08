@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-08 17:26 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-08 18:16 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -44,6 +44,7 @@ Saving drafts and bookmarks, choosing cover-art references, browsing, and refres
 | storyteller | GPT-6.2 Sol | Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagra… |
 | studier | GPT-6.2 Sol | Studies new references ONCE each — reels, images and carousels (pictures and/or videos). |
 | transitioner | GPT-6.2 Sol | Owns TRANSITIONS and EASING — how every scene hand-off, B-roll cut and entrance moves (duration, cubic-bezier curve, overshoot, cut vs eased). |
+| voice-coach | GPT-6.2 Sol | Owns the studio's WRITING VOICE shelf — the newspaper front pages and Instagram pages the editor uploads in RM Inbox → Saved → Voice (editor 2026-12-08). |
 
 ## Carousels
 The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one per slide with its own visual. Standalone posters use the steps in `/poster`.
@@ -142,7 +143,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (80)
+### Audit gates — carousel (81)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -162,6 +163,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Type ladder | only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md) |
 | Depth (not flat) | every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md) |
 | Plain English | explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10) |
+| Voice not copied | no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md) |
 | Shareable | every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it |
 | Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
 | Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
