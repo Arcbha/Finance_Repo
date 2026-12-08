@@ -64,6 +64,7 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - Deposit-Slip Berry [loved: midday-2026-12-02]: butter-yellow printed-slip ground (#FFF4BE/#FBE592) alternating with deep plum explainer slides, ONE hot berry-magenta spike (~5 %, lifts to hot pink on plum), a deep teal counter far on the wheel for the lender's margin, plum-ink type. Keep mode: the editor's 3D room sat on the butter ground. Warm-light ground + cool counter; a berry spike works on a warm pale ground (vs the 2026-12-01 wrong: berry on indigo/lilac). One-tap love, no words: a sector object (deposit slip) can name the ground.
 - Spruce Vault Lamp [loved: postmarket-2026-12-04]: cool deep spruce and pale glacier mint alternate, with one warm lamp-yellow spike kept to small legends and figures on the dark slides. On light slides, jade carries data and deep coral marks declines. The yellow takes over the final follow slide. Editor: "loved".
 - Brass Troupe [loved: ambani-jio-accenture-20261205]: warm cream sky and paper give way to cool sea-teal and dark ink. Brass picks out the automaton, while a small coral spike (planned at 10% of the non-ground colours) lights its carriage and marks the open doorway. Editor: "loved".
+- Engraver’s Spot Inks [loved: evening-2026-12-07]: warm chalk and kraft against cool olive ink. Small safety-orange marks identify fixed investment and deep berry marks identify household spending. The product shelf reverses the ink and paper. Editor: "loved". The saved grounds failed the No earth / noir gate. The spot-ink roles are the reusable part of this palette.
 
 ## Editor verdicts (2026-11-28, evening-2026-11-28)
 - Coloured text must read: the sage counter (#2F6B45-like) used for text labels on the oat explainer ground "is less readable"
@@ -71,7 +72,6 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
   go to the type colour, the counter stays on lines and marks.
 - The glow accent is never a full-slide ground (BAD-VISUAL-VOCABULARY V-02: the magenta slide 5, "so bad at contrast … bad colour
   choice/shade").
-
 - postmarket-2026-12-01 (2026-12-01): «wrong» (one-tap, no why; poster score 1). Lilac-fog-mulberry: deep indigo hooks + pale lilac explainer grounds, one mulberry/orchid-magenta accent (#B1249F) with a teal counter on the indigo slides. Avoid as a relationship: a violet-indigo / lilac family with a magenta-berry spike (the V-02 magenta lesson again), and alternating indigo-dark and lilac-pale slides in one hue family. No reason given, so not a bad-taste verdict. Editor 2026-12-01: "the palette I had said no via app earlier was for that artwork and not in general — it can be used in certain other way" — the shelf blocks the pair on the motocross artwork only (scope art); the relationship may come back elsewhere, used another way.
 
 ## No earth, no noir (editor 2026-12-01: "remove Earthy Noir bullshit from everywhere")
