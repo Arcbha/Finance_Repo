@@ -1,6 +1,6 @@
 # ig-DfWHoQrDbSZ
 
-Source: https://www.instagram.com/p/DfWHoQrDbSZ/?vrfl=MTZtM3UwZjRrZG0xOA==
+Source: instagram
 carousel · 8 slides (2 image, 6 video) · 4:5
 Files: `sheet.jpg` (every slide in swipe order; video slides as 3 frames) · `thumb.jpg` · `clip.mp4` (5 s from slide 01 at 0.5s) · `metrics.json` · slides in `references/inbox/ig-DfWHoQrDbSZ/`
 

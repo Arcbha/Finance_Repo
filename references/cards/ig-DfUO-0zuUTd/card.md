@@ -1,6 +1,6 @@
 # ig-DfUO-0zuUTd
 
-Source: https://www.instagram.com/reel/DfUO-0zuUTd/?mdxt=Nmh1dDQ0Z3RoYWZu
+Source: instagram
 12.43s · 540×960 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 7.0s, the densest window) · `metrics.json`
 

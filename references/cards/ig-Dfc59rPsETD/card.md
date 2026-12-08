@@ -1,6 +1,6 @@
 # ig-Dfc59rPsETD
 
-Source: https://www.instagram.com/reel/Dfc59rPsETD/?exln=aXpiYnhlMzRrYTky
+Source: instagram
 76.42s · 540×960 (9:16) · 24.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 11.5s, the densest window) · `metrics.json`
 

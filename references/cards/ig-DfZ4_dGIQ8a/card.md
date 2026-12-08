@@ -1,6 +1,6 @@
 # ig-DfZ4_dGIQ8a
 
-Source: https://www.instagram.com/reel/DfZ4_dGIQ8a/?mdxt=MmpoMHZua2NoZWRt · tags: color
+Source: instagram · tags: color
 19.4s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 12.5s, the densest window) · `metrics.json`
 

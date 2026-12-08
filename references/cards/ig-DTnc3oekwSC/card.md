@@ -1,6 +1,6 @@
 # ig-DTnc3oekwSC
 
-Source: https://www.instagram.com/reel/DTnc3oekwSC/?exln=NHdsaGU5ODcxbWdu · tags: typography
+Source: instagram · tags: typography
 40.17s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 4.5s, the densest window) · `metrics.json`
 

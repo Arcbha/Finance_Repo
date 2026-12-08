@@ -1,6 +1,6 @@
 # ig-DfTc6X5qyPJ
 
-Source: https://www.instagram.com/reel/DfTc6X5qyPJ/?obrf=MWw1Y2hsZGUyNXhwNg==
+Source: instagram
 6.73s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 0.0s, the densest window) · `metrics.json`
 

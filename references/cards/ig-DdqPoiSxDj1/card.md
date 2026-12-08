@@ -1,6 +1,6 @@
 # ig-DdqPoiSxDj1
 
-Source: https://www.instagram.com/reel/DdqPoiSxDj1/?cplk=cW12NDFhbHN5eGkz · tags: color
+Source: instagram · tags: color
 15.3s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 4.0s, the densest window) · `metrics.json`
 

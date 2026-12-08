@@ -1,6 +1,6 @@
 # ig-DfKFK7RJdjl
 
-Source: https://www.instagram.com/reel/DfKFK7RJdjl/?exln=N205NGFvenU0dXQz
+Source: instagram
 83.6s · 540×960 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 64.0s, the densest window) · `metrics.json`
 

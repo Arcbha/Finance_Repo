@@ -1,6 +1,6 @@
 # ig-DdwCXaQIHNU
 
-Source: https://www.instagram.com/reel/DdwCXaQIHNU/?psln=aWQ4M2syY3BmcjZp
+Source: instagram
 15.0s · 1920×1080 (16:9) · 60.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 9.0s, the densest window) · `metrics.json`
 

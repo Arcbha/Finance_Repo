@@ -1,6 +1,6 @@
 # ig-DEuXgyHgsCO
 
-Source: https://www.instagram.com/reel/DEuXgyHgsCO/?rpxt=M3p2azFqcGFlZmFj · tags: Instead of flower any other item related to story
+Source: instagram · tags: Instead of flower any other item related to story
 11.0s · 416×740 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 3.0s, the densest window) · `metrics.json`
 

@@ -55,6 +55,14 @@ CALIBRATION = "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, ma
 
 
 # ---------------------------------------------------------------- measurement
+def _src(meta):
+    """The reference's source as committed: never an Instagram link or a share-tracking query (editor 2026-12-08)."""
+    u = meta.get("url") or ""
+    if re.search(r"(instagram\.com|instagr\.am)/", u, re.I):
+        return "instagram"
+    return u.split("?", 1)[0] or None
+
+
 def measure(path, progress=False):
     cap = cv2.VideoCapture(str(path))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
@@ -260,7 +268,7 @@ def card_md(cid, meta, m, clip_start):
     row = lambda k, lbl, unit="", tgt="": f"| {lbl} | {m[k]}{unit} | {g.get(k, '—')}{unit if k in g else ''} | {tgt} |"
     return f"""# {cid}
 
-Source: {meta.get('url') or meta.get('file_name') or 'upload'}{note}{tags}
+Source: {_src(meta) or meta.get('file_name') or 'upload'}{note}{tags}
 {m['duration_s']}s · {m['width']}×{m['height']} ({m['aspect']}) · {m['fps']} fps{' · analysed first ' + str(MAX_ANALYSE_S) + 's' if m['truncated'] else ''}
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from {clip_start}s, the densest window) · `metrics.json`
 
@@ -375,7 +383,7 @@ def post_card_md(cid, meta, m):
     clip = f" · `clip.mp4` (5 s from slide {m['clip_slide']:02d} at {m['clip_start_s']}s)" if m.get("clip_slide") else ""
     return f"""# {cid}
 
-Source: {meta.get('url') or ', '.join(meta.get('file_names') or [meta.get('file_name') or 'upload'])}{note}{tags}
+Source: {_src(meta) or ', '.join(meta.get('file_names') or [meta.get('file_name') or 'upload'])}{note}{tags}
 {m['kind']} · {m['slide_count']} slide{'s' if m['slide_count'] != 1 else ''} ({m['image_count']} image, {m['video_count']} video) · {m['aspect']}
 Files: `sheet.jpg` (every slide in swipe order; video slides as 3 frames) · `thumb.jpg`{clip} · `metrics.json` · slides in `references/inbox/{cid}/`
 
@@ -455,7 +463,7 @@ def ingest_post(folder, force=False):
     keep = {k: entry[k] for k in ("techniques", "studied", "tags_studier") if entry and k in entry}
     mv = lambda k: main_v[k] if main_v else None
     ix["cards"] = [c for c in ix["cards"] if c["id"] != cid]
-    ix["cards"].append({"id": cid, "kind": kind, "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []), "learn_for": meta.get("learn_for", "auto"), "added": meta.get("added") or __import__("datetime").date.today().isoformat(),
+    ix["cards"].append({"id": cid, "kind": kind, "src": _src(meta) or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []), "learn_for": meta.get("learn_for", "auto"), "added": meta.get("added") or __import__("datetime").date.today().isoformat(),
                         "slides": len(slides), "images": m["image_count"], "videos": m["video_count"], "dur": m["video_s"], "aspect": m["aspect"],
                         "pan": mv("pan_frames_pct"), "rev": mv("direction_reversals_per_s"), "motion": mv("mean_motion"), "cuts": mv("hard_cuts"),
                         "ev_s": mv("events_per_s"), "gap": mv("max_gap_between_events_s"),
@@ -529,7 +537,7 @@ def ingest(video, force=False):
     entry = next((c for c in ix["cards"] if c["id"] == cid), None)
     keep = {k: entry[k] for k in ("techniques", "studied", "tags_studier") if entry and k in entry}
     ix["cards"] = [c for c in ix["cards"] if c["id"] != cid]
-    ix["cards"].append({"id": cid, "kind": "reel", "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []), "learn_for": meta.get("learn_for", "auto"), "added": meta.get("added") or __import__("datetime").date.today().isoformat(),
+    ix["cards"].append({"id": cid, "kind": "reel", "src": _src(meta) or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []), "learn_for": meta.get("learn_for", "auto"), "added": meta.get("added") or __import__("datetime").date.today().isoformat(),
                         "dur": m["duration_s"], "aspect": m["aspect"], "pan": m["pan_frames_pct"], "rev": m["direction_reversals_per_s"],
                         "motion": m["mean_motion"], "cuts": m["hard_cuts"], "ev_s": m["events_per_s"], "gap": m["max_gap_between_events_s"],
                         "techniques": keep.get("techniques", []), "studied": keep.get("studied", False), "sha256": digest})

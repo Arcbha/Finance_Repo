@@ -1,6 +1,6 @@
 # ig-DYSR3Q_oWuy
 
-Source: https://www.instagram.com/reel/DYSR3Q_oWuy/?psln=ZXM5MDU0MmNuZnJ6 · tags: Instead of fruits we can use logos or face of ceos
+Source: instagram · tags: Instead of fruits we can use logos or face of ceos
 3.8s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 0.0s, the densest window) · `metrics.json`
 

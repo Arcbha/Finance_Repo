@@ -1,6 +1,6 @@
 # ig-DfSrDF-Riau
 
-Source: https://www.instagram.com/reel/DfSrDF-Riau/?cplk=MnBhYXF6MXNrbHpk
+Source: instagram
 9.27s · 720×1280 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 2.0s, the densest window) · `metrics.json`
 

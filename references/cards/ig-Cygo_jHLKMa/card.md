@@ -1,6 +1,6 @@
 # ig-Cygo_jHLKMa
 
-Source: https://www.instagram.com/reel/Cygo_jHLKMa/?rpxt=MWo5b2Rhc2hyMnMzaw==
+Source: instagram
 13.5s · 1080×608 (16:9) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 4.0s, the densest window) · `metrics.json`
 

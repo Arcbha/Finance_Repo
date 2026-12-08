@@ -1,6 +1,6 @@
 # ig-DfQL7QTzb23
 
-Source: https://www.instagram.com/reel/DfQL7QTzb23/?vrfl=MTNuNHNoZ2NqNjMwbw==
+Source: instagram
 18.87s · 540×960 (9:16) · 30.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 1.5s, the densest window) · `metrics.json`
 

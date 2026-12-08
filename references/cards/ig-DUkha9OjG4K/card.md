@@ -1,6 +1,6 @@
 # ig-DUkha9OjG4K
 
-Source: https://www.instagram.com/reel/DUkha9OjG4K/?srtk=MXBzYjkyajFhaDhtdQ==
+Source: instagram
 8.92s · 540×960 (9:16) · 12.0 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 3.0s, the densest window) · `metrics.json`
 

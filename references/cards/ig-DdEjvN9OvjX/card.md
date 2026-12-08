@@ -1,6 +1,6 @@
 # ig-DdEjvN9OvjX
 
-Source: https://www.instagram.com/reel/DdEjvN9OvjX/?exln=MTd0YW93a3RzOTFqaA==
+Source: instagram
 7.67s · 1080×608 (16:9) · 59.94 fps
 Files: `sheet.jpg` (1 tile/s, CUT/PAN marks) · `clip.mp4` (5 s from 0.0s, the densest window) · `metrics.json`
 
