@@ -1,0 +1,181 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no fresh move today (DPS day, close 1,568.20); the tension is a split: a gilt price for a slice, the market price for the rest",
+  "news": "Tata Steel's 2,301.40 open offer covers 26% of APL Apollo Tubes; about 36 of every 100 tendered shares get it",
+  "brand": "no company colour carried (Tata blue, APL Apollo red unused); the editor's bookmark 20261130-173110-shots-32 sets the relationship: porcelain-white sculpture on charcoal black, monochrome, film grain",
+  "sector": "steel tubes: cold charcoal, tempered-steel blue as the market's colour; gilt only for the offered slice",
+  "moment": "evening deep dive, no clock world, no dusk",
+  "hook_word": "ONLY: gilt, the one warm colour on the page"
+ },
+ "seeds": {
+  "from": "editor-art + library",
+  "art": "bookmarks/20261130-173110-shots-32/01.jpg",
+  "used": [
+   "p0012",
+   "p0008"
+  ],
+  "how": "Measured off the bookmark by eye (244 px): near-black charcoal ground, porcelain-white sculpture, mid-grey shadow, no hue. p0012 gave the relationship black-navy-gold-grey: its navy desaturated to charcoal ground #141718 (the picture's own black) and step #1F2426, its gold cooled and paled to gilt leaf #E2BE6A (not amber: midday today used #F0A445), its grey warmed to porcelain #EEEDE7. p0008 gave only the counter: its sky greyed toward tempered steel #86B4CF (the market's price, the 64 returned shares) and its petrol lifted to #2F5B78 for ink on porcelain objects; its oranges dropped."
+ },
+ "theme": "porcelain-charcoal-gilt-slice",
+ "fonts_note": "route a: high-contrast serif display (Zodiak / Editorial class) 400 with 'only' in italic, a gallery-label voice for the porcelain sculpture; route c: condensed grotesk 700 (Clash Display / Anton class) for the steel yard. Body Inter 500/600. Sol checks the registry for repeats in the last 10 covers.",
+ "accent": "#E2BE6A",
+ "counter": "#86B4CF",
+ "counter_on_paper": "#2F5B78",
+ "glow": "#E2BE6A",
+ "ground": [
+  "#141718",
+  "#1F2426"
+ ],
+ "ground_step": "#1F2426",
+ "type": "#EEEDE7",
+ "type_soft": "#B9BDBC",
+ "paper": "#EEEDE7",
+ "porcelain": "#E6E4DD",
+ "ink": "#111415",
+ "plate": "#141718",
+ "plate_type": "#EEEDE7",
+ "hairline": "rgba(238,237,231,0.22)",
+ "scrim": "rgba(12,14,15,0.80)",
+ "gain": "#E2BE6A",
+ "loss": "#86B4CF",
+ "grade_vf": "eq=contrast=1.05:saturation=0.92:gamma=1.0,colorbalance=rs=-0.006:bs=0.008:rh=0.012:bh=-0.01,vignette=PI/8,noise=alls=5:allf=t",
+ "brightness_band": "every page ground sits in the charcoal band (L* 6-16). No light page grounds, no dark/light alternation (freshness E218), and the follow slide is never a solid colour card. Porcelain appears only as objects inside the pictures and on document sheets.",
+ "cover": {
+  "ground": "#141718",
+  "ground_mid": "#1F2426",
+  "headline": "#EEEDE7",
+  "tension": "#E2BE6A",
+  "sub": "#B9BDBC",
+  "mark": "#86B4CF",
+  "note": "both options: porcelain claim on charcoal about 15:1; 'only' in gilt about 10:1. Gilt lives in exactly one place in the picture: the floating slices (a) or the warm key light on the lifted bundle (c). Market-price label 1,568.20 in steel blue about 8:1. The claim never sits on the porcelain loaf or a lit steel surface."
+ },
+ "explainer": {
+  "ground": [
+   "#141718",
+   "#1F2426"
+  ],
+  "type": "#EEEDE7",
+  "accent_role": "gilt = the offer: 2,301.40, 26%, the ~36 accepted shares, 83,196",
+  "counter_role": "steel blue = the market: 1,568.20, the ~64 returned shares, 1,00,365, the unbuilt 15.5 MTPA"
+ },
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "cover, both options; claim porcelain on charcoal, 'only' in gilt; gilt lives only in the offer's slice (a) / the lifted bundle's key light (c)"
+  },
+  "2": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "versus: two prices to scale; 2,301.40 label gilt, 1,568.20 label steel blue, gap bracket hairline porcelain"
+  },
+  "3": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "signature-follow, cover echo; follow footer in steel blue 28 px (about 8:1 on charcoal), body porcelain",
+   "follow": {
+    "accent": "#86B4CF"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "capacity data-art: today's 7.5 MTPA in porcelain/steel, the 15.5 MTPA ambition labelled steel blue (not built yet)"
+  },
+  "5": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "document: offer rules typeset on a porcelain-white sheet in ink #111415; one gilt mark on '26%'"
+  },
+  "6": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "100-share data-art (screenshot slide): 36 gilt, 64 porcelain; rupee maths in porcelain type, 36 in gilt, 64 in steel blue"
+  },
+  "7": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "real photo graded to charcoal (scrim under type); dates porcelain, the window 15-29 Jan gilt, closing line porcelain"
+  },
+  "8": {
+   "palette": {
+    "ground": "#141718",
+    "accent": "#E2BE6A"
+   },
+   "ink": "#EEEDE7",
+   "counter": "#86B4CF",
+   "chromeColors": {
+    "wm": "#EEEDE7",
+    "brand": "#E2BE6A",
+    "swipe": "#B9BDBC"
+   },
+   "note": "solo follow on the same charcoal band with picture art, NOT a solid colour card (E218); follow head porcelain, sub type_soft"
+  }
+ },
+ "rejected": "Tata-blue corporate page (brand colour, generic); molten-orange furnace heat (orange loved yesterday, would echo); amber gold (midday today); a light grey studio page alternating with dark slides (E218)",
+ "scope": "one shared palette: cover poster evening-2026-12-08-cover and carousel evening-2026-12-08 (COVER-PLAYBOOK 11)"
+}

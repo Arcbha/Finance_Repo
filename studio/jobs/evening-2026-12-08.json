@@ -14,16 +14,20 @@
   {
    "stage": "facts",
    "at": "2026-12-08T14:11:08Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-08T14:17:15Z"
   }
  ],
  "command": "/deepdive evening 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "freshness brief, poster-artist cover options",
- "updated": "2026-12-08T14:11:08Z",
+ "stage": "strategy",
+ "next": "Seedream cover options a/c, concepts, options render, block",
+ "updated": "2026-12-08T14:17:15Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
+ "agent": "poster-artist",
  "progress": ""
 }
