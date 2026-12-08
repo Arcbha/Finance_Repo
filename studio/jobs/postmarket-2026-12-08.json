@@ -36,6 +36,10 @@
    "stage": "adopted",
    "at": "2026-12-08T14:25:19Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-08T14:25:20Z"
   }
  ],
  "command": "/postmarket 2026-12-08",
@@ -43,7 +47,7 @@
  "status": "open",
  "stage": "cover-options",
  "next": "Resume with the selected cover and build slides 2–8",
- "updated": "2026-12-08T14:25:19Z",
+ "updated": "2026-12-08T14:25:20Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
