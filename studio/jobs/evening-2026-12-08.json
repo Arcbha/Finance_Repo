@@ -1,73 +1,73 @@
 {
-  "id": "evening-2026-12-08",
-  "started": "2026-12-08T14:08:04Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-08T14:08:04Z",
-      "note": "/deepdive evening 2026-12-08"
-    },
-    {
-      "stage": "story",
-      "at": "2026-12-08T14:08:22Z"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-08T14:11:08Z"
-    },
-    {
-      "stage": "strategy",
-      "at": "2026-12-08T14:17:15Z"
-    },
-    {
-      "stage": "art",
-      "at": "2026-12-08T14:18:15Z"
-    },
-    {
-      "stage": "options-ab",
-      "at": "2026-12-08T14:19:34Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-08T14:19:34Z",
-      "note": "COVER OPTIONS evening-2026-12-08: two covers (a porcelain loaf + gilt slices · c steel-tube crane) in RM Inbox → Studio → Cover options; the editor picks (studio pick: a)"
-    }
+ "id": "evening-2026-12-08",
+ "started": "2026-12-08T14:08:04Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-08T14:08:04Z",
+   "note": "/deepdive evening 2026-12-08"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-08T14:08:22Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-08T14:11:08Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-08T14:17:15Z"
+  },
+  {
+   "stage": "art",
+   "at": "2026-12-08T14:18:15Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-08T14:19:34Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-08T14:19:34Z",
+   "note": "COVER OPTIONS evening-2026-12-08: two covers (a porcelain loaf + gilt slices · c steel-tube crane) in RM Inbox → Studio → Cover options; the editor picks (studio pick: a)"
+  }
+ ],
+ "command": "/deepdive evening 2026-12-08",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "options-ab",
+ "next": "Cover option pick → finish cover, build slides 2–8 (Seedream), render, audit, freshness, desk, loop",
+ "updated": "2026-12-08T15:23:50Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "",
+ "cost": {
+  "session_pct": 49.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive evening 2026-12-08",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "options-ab",
-  "next": "Cover option pick → finish cover, build slides 2–8 (Seedream), render, audit, freshness, desk, loop",
-  "updated": "2026-12-08T14:19:34Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "",
-  "blocked": "COVER OPTIONS evening-2026-12-08: two covers (a porcelain loaf + gilt slices · c steel-tube crane) in RM Inbox → Studio → Cover options; the editor picks (studio pick: a)",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 49.0,
     "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 49.0,
-        "weekly_pct": 2.0,
-        "minutes": 17.9
-      }
-    },
-    "tokens": {
-      "input": 100653,
-      "output": 76178,
-      "cache_read": 6848636,
-      "cache_write": 320675,
-      "total": 7346142
-    },
-    "minutes": 17.9,
-    "failovers": 0,
-    "finished": "2026-12-08T14:19:42+00:00",
-    "kind": "evening"
-  }
+    "minutes": 17.9
+   }
+  },
+  "tokens": {
+   "input": 100653,
+   "output": 76178,
+   "cache_read": 6848636,
+   "cache_write": 320675,
+   "total": 7346142
+  },
+  "minutes": 17.9,
+  "failovers": 0,
+  "finished": "2026-12-08T14:19:42+00:00",
+  "kind": "evening"
+ },
+ "_ref": "local"
 }
