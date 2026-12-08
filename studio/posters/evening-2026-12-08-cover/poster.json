@@ -1,0 +1,92 @@
+{
+ "title": "Tata Steel offers ₹2,301 for only a slice",
+ "story": "evening-2026-12-08",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-12-08",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/artwork/bm-20261130-173110-shots-32-evening-2026-12-08/art.jpg"
+ ],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "palette": "porcelain-charcoal-gilt-slice",
+ "fonts": {
+  "display": "Zodiak",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "Tata Steel offers ₹2,301 for only a slice",
+  "tension": "only",
+  "focal": "Gold-leaf slices floating above a porcelain loaf",
+  "oneThing": "The offer buys a slice of the company, not your whole stock.",
+  "gap": "How big is the slice?",
+  "typePx": 120,
+  "contrast": 12.0,
+  "score": 5,
+  "style": "Studio sculpture photograph",
+  "route": "heavy copy, customised",
+  "story": {
+   "news": "Tata Steel offers ₹2,301.40 a share for 26% of APL Apollo Tubes, but if every eligible holder tenders, only about 36 of every 100 tendered shares get that price; the stock closed at ₹1,568.20 on 8 Dec.",
+   "shows": "A white porcelain loaf whose gold-leaf front slices float above it",
+   "mode": "metaphor",
+   "why": "the offer buys a slice of the company, not your whole stock"
+  },
+  "world": {
+   "place": "porcelain loaf on a charcoal plinth",
+   "number": "gold slices = the 26% the offer buys; the loaf left behind = the market price",
+   "props": "none",
+   "headline": "Tata Steel offers ₹2,301 for only a slice"
+  },
+  "artwork": {
+   "offered": 105,
+   "looked": [
+    "20261130-173110-shots-32",
+    "20261130-173110-shots-33",
+    "20261207-172447-shots-22"
+   ],
+   "chose": "20261130-173110-shots-32",
+   "why": "a monochrome sculpture on black where one precious thing floats above the body: a gilt slice lifted off the whole",
+   "taste": {
+    "from": [
+     "20261130-173110-shots-32",
+     "20261130-173110-shots-33"
+    ],
+    "took": "porcelain-matte sculpture photographed on charcoal, top light, film grain, one surreal floating object"
+   }
+  },
+  "inspiration": [
+   {
+    "ref": "20261130-173110-shots-32",
+    "took": "matte porcelain sculpture on black with one precious object floating above it",
+    "ours": "a loaf with gilded slices lifted off"
+   }
+  ],
+  "mode": "reimagine",
+  "artMedium": "photo",
+  "base": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-a.png",
+  "language": {
+   "medium": "photo of a sculpture (studio)",
+   "kept": "matte porcelain-white sculpture on charcoal, soft top light, film grain, one object floating above the body",
+   "fresh": "the stag becomes a loaf; the heart becomes the gilded slices the offer lifts"
+  }
+ },
+ "seedreamAsset": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-a.png",
+ "artworkReference": "studio/artwork/bm-20261130-173110-shots-32-evening-2026-12-08/art.jpg",
+ "motion": {
+  "action": "The gilded slices drift slowly upward and back down in the air, each turning a few degrees out of step with the others, and a soft glint travels across the gold leaf.",
+  "still": "The porcelain loaf, the plinth, the charcoal background and the light stay completely still; camera locked.",
+  "engine": "seedance"
+ },
+ "created": "2026-12-08"
+}

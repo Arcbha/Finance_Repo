@@ -362,6 +362,49 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-08",
+   "kind": "carousel",
+   "title": "Tata Steel offers ₹2,301 for only a slice",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg",
+     "full": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-08T14:19:31Z",
+   "created": "2026-12-08T14:08:04Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-08-cover",
+    "chosen": "a",
+    "why": "The editor's art language (porcelain on black, one floating object) and a metaphor keep the route rotation; the loaf-and-slices acts out 26% exactly.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Tata Steel offers ₹2,301 for only a slice",
+      "idea": "A porcelain loaf with its gilded slices lifted off: the offer buys a slice, not the whole.",
+      "beats": "Floats a measurable 26% where the reference floats a symbol.",
+      "src": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Tata Steel's ₹2,301 lifts only part of your stake",
+      "idea": "A stockyard crane lifts a third of a stack of steel tubes; the rest stays on the rack.",
+      "beats": "Puts the deal's own physical truth in one frame: a steelmaker lifting part of a pipe maker's stock.",
+      "src": "studio/posters/evening-2026-12-08-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-08",
    "kind": "carousel",
    "title": "Bulk Scotch clears customs. Its duty bill stays open.",

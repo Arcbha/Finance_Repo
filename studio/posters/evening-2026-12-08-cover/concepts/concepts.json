@@ -1,0 +1,152 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Tata Steel offers ₹2,301 for only a slice",
+   "idea": "A porcelain loaf with its gilded slices lifted off: the offer buys a slice, not the whole.",
+   "beats": "Floats a measurable 26% where the reference floats a symbol.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-a.png",
+   "coverTest": {
+    "claim": "Tata Steel offers ₹2,301 for only a slice",
+    "tension": "only",
+    "focal": "Gold-leaf slices floating above a porcelain loaf",
+    "oneThing": "The offer buys a slice of the company, not your whole stock.",
+    "gap": "How big is the slice?",
+    "typePx": 106,
+    "contrast": 12.0,
+    "score": 5,
+    "style": "Studio sculpture photograph",
+    "route": "heavy copy, customised",
+    "story": {
+     "news": "Tata Steel offers ₹2,301.40 a share for 26% of APL Apollo Tubes, but if every eligible holder tenders, only about 36 of every 100 tendered shares get that price; the stock closed at ₹1,568.20 on 8 Dec.",
+     "shows": "A white porcelain loaf whose gold-leaf front slices float above it",
+     "mode": "metaphor",
+     "why": "the offer buys a slice of the company, not your whole stock"
+    },
+    "world": {
+     "place": "porcelain loaf on a charcoal plinth",
+     "number": "gold slices = the 26% the offer buys; the loaf left behind = the market price",
+     "props": "none",
+     "headline": "Tata Steel offers ₹2,301 for only a slice"
+    },
+    "artwork": {
+     "offered": 105,
+     "looked": [
+      "20261130-173110-shots-32",
+      "20261130-173110-shots-33",
+      "20261207-172447-shots-22"
+     ],
+     "chose": "20261130-173110-shots-32",
+     "why": "a monochrome sculpture on black where one precious thing floats above the body: a gilt slice lifted off the whole",
+     "taste": {
+      "from": [
+       "20261130-173110-shots-32",
+       "20261130-173110-shots-33"
+      ],
+      "took": "porcelain-matte sculpture photographed on charcoal, top light, film grain, one surreal floating object"
+     }
+    },
+    "inspiration": [
+     {
+      "ref": "20261130-173110-shots-32",
+      "took": "matte porcelain sculpture on black with one precious object floating above it",
+      "ours": "a loaf with gilded slices lifted off"
+     }
+    ],
+    "mode": "reimagine",
+    "artMedium": "photo",
+    "base": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-a.png",
+    "language": {
+     "medium": "photo of a sculpture (studio)",
+     "kept": "matte porcelain-white sculpture on charcoal, soft top light, film grain, one object floating above the body",
+     "fresh": "the stag becomes a loaf; the heart becomes the gilded slices the offer lifts"
+    }
+   },
+   "motion": {
+    "action": "The gilded slices drift slowly upward and back down in the air, each turning a few degrees out of step with the others, and a soft glint travels across the gold leaf.",
+    "still": "The porcelain loaf, the plinth, the charcoal background and the light stay completely still; camera locked."
+   },
+   "fonts": {
+    "display": "Zodiak",
+    "body": "Inter"
+   },
+   "artworkReference": "studio/artwork/bm-20261130-173110-shots-32-evening-2026-12-08/art.jpg",
+   "src": "studio/posters/evening-2026-12-08-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Tata Steel's ₹2,301 lifts only part of your stake",
+   "idea": "A stockyard crane lifts a third of a stack of steel tubes; the rest stays on the rack.",
+   "beats": "Puts the deal's own physical truth in one frame: a steelmaker lifting part of a pipe maker's stock.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-c.png",
+   "coverTest": {
+    "claim": "Tata Steel's ₹2,301 lifts only part of your stake",
+    "tension": "only",
+    "focal": "The lifted bundle of steel tubes on the crane",
+    "oneThing": "A crane lifts only a third of the stack; the rest stays on the rack.",
+    "gap": "Which part gets lifted?",
+    "typePx": 104,
+    "contrast": 11.0,
+    "score": 5,
+    "style": "Cinematic industrial photography",
+    "route": "own composition",
+    "story": {
+     "news": "Tata Steel offers ₹2,301.40 a share for 26% of APL Apollo Tubes, but if every eligible holder tenders, only about 36 of every 100 tendered shares get that price; the stock closed at ₹1,568.20 on 8 Dec.",
+     "shows": "A crane magnet lifts a third of a stack of square steel tubes in a night stockyard",
+     "mode": "literal",
+     "why": "a steelmaker's crane lifts only part of a pipe maker's stock"
+    },
+    "world": {
+     "place": "a steel-tube stockyard at night",
+     "number": "36 of 100 square tubes lifted",
+     "props": "crane magnet and chains",
+     "headline": "Tata Steel's ₹2,301 lifts only part of your stake"
+    },
+    "artwork": {
+     "offered": 105,
+     "looked": [
+      "20261130-173110-shots-32",
+      "20261130-173110-shots-33",
+      "20261207-172447-shots-22"
+     ],
+     "chose": "none",
+     "why": "a monochrome sculpture on black where one precious thing floats above the body: a gilt slice lifted off the whole",
+     "taste": {
+      "from": [
+       "20261130-173110-shots-32",
+       "20261130-173110-shots-33"
+      ],
+      "took": "porcelain-matte sculpture photographed on charcoal, top light, film grain, one surreal floating object"
+     }
+    },
+    "inspiration": [
+     {
+      "ref": "20261130-173110-shots-32",
+      "took": "one lit precious object against a dark field",
+      "ours": "the lifted bundle under the only warm light"
+     }
+    ],
+    "mode": "new",
+    "artMedium": "photo",
+    "base": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-c.png"
+   },
+   "motion": {
+    "action": "The lifted bundle of tubes sways gently on its chains and turns a few degrees, and light rain drifts through the floodlight beams.",
+    "still": "The stack on the rack, the ground, the crane rails and the sky stay still; camera locked."
+   },
+   "fonts": {
+    "display": "Clash Display",
+    "body": "Inter"
+   },
+   "src": "studio/posters/evening-2026-12-08-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor's art language (porcelain on black, one floating object) and a metaphor keep the route rotation; the loaf-and-slices acts out 26% exactly."
+}

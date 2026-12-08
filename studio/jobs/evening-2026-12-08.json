@@ -22,16 +22,20 @@
   {
    "stage": "art",
    "at": "2026-12-08T14:18:15Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-08T14:19:34Z"
   }
  ],
  "command": "/deepdive evening 2026-12-08",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art",
- "next": "concept pages a/c, poster.py concepts, carousel --options, block",
- "updated": "2026-12-08T14:18:15Z",
+ "stage": "options-ab",
+ "next": "Cover option pick → finish cover, build slides 2–8 (Seedream), render, audit, freshness, desk, loop",
+ "updated": "2026-12-08T14:19:34Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "engine",
  "progress": ""
 }

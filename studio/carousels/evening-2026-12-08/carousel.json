@@ -1,0 +1,104 @@
+{
+ "title": "Tata Steel offers ₹2,301 for only a slice",
+ "story": "evening-2026-12-08",
+ "postDate": "2026-12-08",
+ "facts": "studio/carousels/evening-2026-12-08/notes.md",
+ "shape": "your-money",
+ "shapeWhy": "the viewer is a holder deciding whether to tender; the non-obvious number is the acceptance ratio",
+ "coverTest": {
+  "claim": "Tata Steel offers ₹2,301 for only a slice",
+  "tension": "only",
+  "focal": "Gold-leaf slices floating above a porcelain loaf",
+  "oneThing": "The offer buys a slice of the company, not your whole stock.",
+  "gap": "How big is the slice?",
+  "typePx": 120,
+  "contrast": 12.0,
+  "score": 5,
+  "style": "Studio sculpture photograph",
+  "route": "heavy copy, customised",
+  "story": {
+   "news": "Tata Steel offers ₹2,301.40 a share for 26% of APL Apollo Tubes, but if every eligible holder tenders, only about 36 of every 100 tendered shares get that price; the stock closed at ₹1,568.20 on 8 Dec.",
+   "shows": "A white porcelain loaf whose gold-leaf front slices float above it",
+   "mode": "metaphor",
+   "why": "the offer buys a slice of the company, not your whole stock"
+  },
+  "world": {
+   "place": "porcelain loaf on a charcoal plinth",
+   "number": "gold slices = the 26% the offer buys; the loaf left behind = the market price",
+   "props": "none",
+   "headline": "Tata Steel offers ₹2,301 for only a slice"
+  },
+  "artwork": {
+   "offered": 105,
+   "looked": [
+    "20261130-173110-shots-32",
+    "20261130-173110-shots-33",
+    "20261207-172447-shots-22"
+   ],
+   "chose": "20261130-173110-shots-32",
+   "why": "a monochrome sculpture on black where one precious thing floats above the body: a gilt slice lifted off the whole",
+   "taste": {
+    "from": [
+     "20261130-173110-shots-32",
+     "20261130-173110-shots-33"
+    ],
+    "took": "porcelain-matte sculpture photographed on charcoal, top light, film grain, one surreal floating object"
+   }
+  },
+  "inspiration": [
+   {
+    "ref": "20261130-173110-shots-32",
+    "took": "matte porcelain sculpture on black with one precious object floating above it",
+    "ours": "a loaf with gilded slices lifted off"
+   }
+  ],
+  "mode": "reimagine",
+  "artMedium": "photo",
+  "base": "studio/posters/evening-2026-12-08-cover/assets/seedream/option-a.png",
+  "language": {
+   "medium": "photo of a sculpture (studio)",
+   "kept": "matte porcelain-white sculpture on charcoal, soft top light, film grain, one object floating above the body",
+   "fresh": "the stag becomes a loaf; the heart becomes the gilded slices the offer lifts"
+  }
+ },
+ "fonts": {
+  "head": "Zodiak",
+  "body": "Inter"
+ },
+ "supersample": 2,
+ "insight": {
+  "line": "The offer buys 26% of the company; if every eligible holder tenders, only about 36 of every 100 tendered shares get ₹2,301.40",
+  "slide": 3
+ },
+ "dinnerNumber": {
+  "text": "about 36 of every 100 shares",
+  "slide": 3,
+  "cite": "26% offer ÷ ~72% public holding (notes.md, computed)"
+ },
+ "rupeeMaths": {
+  "text": "Tender 100 shares: ~36 bought at ₹2,301.40 = ₹83,196; ~64 returned, worth ₹1,00,365 at ₹1,568.20 — about ₹1,835 a share (for example; not advice)",
+  "slide": 6
+ },
+ "screenshot": {
+  "slide": 6,
+  "why": "the 100-cube grid with the rupee maths stands alone on WhatsApp"
+ },
+ "artShelf": {
+  "bookmark": "20261130-173110-shots-32",
+  "why": "sculpture-with-a-floating-precious-object = the offer lifting a slice"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "evening-2026-12-08-cover",
+   "title": "Tata Steel offers ₹2,301 for only a slice",
+   "slot": "signature",
+   "look": "porcelain-gilt-loaf-still",
+   "layout": "stack-top-left",
+   "medium": "photo",
+   "motif": "object",
+   "component": "HOOK",
+   "source": "F1–F3"
+  }
+ ]
+}
