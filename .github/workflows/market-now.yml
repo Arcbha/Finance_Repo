@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 25
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
-      RM_CODEX_USAGE_LOG: ${{ runner.temp }}/market-model-usage.jsonl
+      RM_CODEX_USAGE_LOG: /tmp/market-model-usage.jsonl   # job-level env cannot read the runner context (the run never started)
       TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@v4
