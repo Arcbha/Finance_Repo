@@ -289,16 +289,26 @@ HIDE_TYPE_JS = """() => {
     '-webkit-text-stroke:0!important;text-decoration-color:transparent!important;caret-color:transparent!important}' +
     'svg text,svg tspan{fill:transparent!important;stroke:transparent!important}[data-static]{visibility:hidden!important}';
   document.head.appendChild(s);
+  const W = innerWidth * innerHeight;
   for (const el of document.querySelectorAll('*')) {
     const cs = getComputedStyle(el);
-    if ((cs.webkitBackgroundClip || cs.backgroundClip) === 'text') el.style.setProperty('visibility', 'hidden', 'important');
+    if ((cs.webkitBackgroundClip || cs.backgroundClip) === 'text') { el.style.setProperty('visibility', 'hidden', 'important'); continue; }
+    // editor 2026-12-08 (E-091): "black boxes for texts should be stationary" — a box that carries words (a chip, tag, label
+    // plate, pill, card) is type furniture: hidden from the plate so Seedance never animates it, laid back static by the mask
+    const r = el.getBoundingClientRect();
+    const painted = (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') ||
+      cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || cs.boxShadow !== 'none';
+    if (painted && el.tagName !== 'IMG' && el.textContent.trim() && r.width * r.height < 0.4 * W &&
+        !el.querySelector('img,video,canvas,picture'))
+      el.style.setProperty('visibility', 'hidden', 'important');
   }
 }"""
 
 
 async def shoot_plate(d, spec, full_png, plate_png):
-    """the cover at 1× twice: as finished (full_png) and with every word, and every [data-static] element, hidden (plate_png).
-    The plate is what Seedance animates; the difference between the two is the type mask laid back over every frame."""
+    """the cover at 1× twice: as finished (full_png) and with every word, every box that carries words (chips, tags, label plates)
+    and every [data-static] element hidden (plate_png). The plate is what Seedance animates; the difference between the two is
+    the type mask laid back, still, over every frame (E-091: text boxes never move)."""
     from playwright.async_api import async_playwright
     port = serve()
     w, h = spec["size"]
@@ -327,6 +337,8 @@ async def shoot_plate(d, spec, full_png, plate_png):
 # a band of the picture sliding as one piece. The floor below is only "can it be seen on a phone"; recalibrate on the first
 # Seedance loops (studio/SHAPES.md §5).
 LOOP_PEAK, LOOP_MEAN = 0.06, 0.025
+LOOP_ALIVE = 0.80                      # E-091: share of frames with visible frame-to-frame motion (the loop never goes still)
+TYPE_OVER_MOTION = 0.15                # E-091: at most this share of the motion may happen under the words and their boxes
 LOOP_SINCE = "2026-12-08"               # posters whose loop must pass the honesty gates (rect window, band slide, named action)
 
 
@@ -337,6 +349,17 @@ def loop_motion(frames):
     F = np.asarray(frames, float)
     a = (np.abs(F - F[0]) > 24).mean(axis=(1, 2))
     return float(a.max()), float(a.mean())
+
+
+def loop_alive(frames, thresh=0.004):
+    """E-091 ("the animation of water splashing is too less … else it will appear as stationary image"): share of frames whose
+    step from the frame before moves ≥ 0.4 % of the picture by > 6 levels (216×270 grey) — 1.0 = motion all the way round."""
+    import numpy as np
+    F = np.asarray(frames, float)
+    if len(F) < 3:
+        return 0.0
+    step = (np.abs(np.diff(F, axis=0)) > 6).mean(axis=(1, 2))
+    return float((step >= thresh).mean())
 
 
 def _largest_component(mask):
@@ -558,8 +581,9 @@ def cmd_concepts(slug):
 
 def motion_spec(spec, html):
     """poster.json `motion` (editor 2026-12-08, E-090): {"engine": "seedance" | "code", "action": "<the physical action: what
-    moves and how>", "still": "<what must not move>", "parts": [<alpha cut-outs>], "plate": "<clean plate>", "review": "pass: …"}.
-    Seedance is the default. "code" is the fallback for one reason only (Seedance unavailable or it mangled the picture) and moves
+    moves and how>", "still": "<what must not move>", "parts": [<alpha cut-outs>], "plate": "<clean plate>", "review": "pass: …",
+    "loop": "cycle" | "pingpong"}. Seedance is the default. loop (E-091): how the take becomes one seamless unit — cycle cuts it where
+    the repeating action comes back to its opening; pingpong plays an oscillation forward and back on an eased clock. "code" is the fallback for one reason only (Seedance unavailable or it mangled the picture) and moves
     ONLY separately generated cut-outs over a clean plate, or adds light (a glare sweep, smoke, sparks) — never a crop of the
     flat picture. Covers made before LOOP_SINCE without `motion` keep their old coverLoop(t)."""
     m = dict(spec.get("motion") or {})
@@ -569,6 +593,8 @@ def motion_spec(spec, html):
     m.setdefault("engine", "code" if legacy else "seedance")
     if m["engine"] not in ("seedance", "code"):
         raise SpecError("motion.engine: seedance | code")
+    if m.setdefault("loop", "cycle") not in LOOP_MODES:
+        raise SpecError("motion.loop: cycle (a repeating action, the default) | pingpong (an oscillation: sway, bob, flicker, tilt)")
     return m, legacy
 
 
@@ -601,34 +627,155 @@ def seedance_clip(d, slug, m, plate_rel, model=None, name="loop"):
     return ROOT / reply["path"], reply.get("model"), bool(reply.get("last_frame"))
 
 
-def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8):
-    """every frame = the Seedance frame with the poster's type laid back on top (mask = full vs plate), eased into the plate at
-    both ends so frame 0 is the finished poster and the loop is seamless. Returns (frame count, clip-vs-plate Δ at frame 0)."""
+# editor 2026-12-08 (E-091, the post-market lady and the midday Scotch): "it abruptly ends on 4 secs without coming on the initial
+# pose and from 4-8 secs is weird cutting animation … if we are able to perfectly we can just loop first 4 second again". Two
+# causes, measured on both clips: (1) Seedance 1.0 returns 832×1120 (3:4) and CENTRE-CROPS a 4:5 plate to it (≈ 42 px off each
+# side); the old code then zoomed that back up to 4:5, so every frame sat ≈ 8 % larger than the cover (clip Δ 19) and the last
+# 0.6 s dissolved back to the still as a visible jump; (2) the slide then froze for 3 s (the clip hold). Now the plate is padded
+# to Seedance's own frame (nothing cropped), every frame is registered back onto the cover, the take is cut into ONE seamless
+# unit (frame 0 = the cover, the last frame flows into frame 0) and slide 1 plays that unit back to back for COVER_SECONDS with
+# no frozen hold.
+SD_RATIO = 832 / 1120          # Seedance 1.0 portrait 720p frame (w / h)
+COVER_SECONDS = 8.0            # slide 1 = the seamless unit repeated to ≈ 8 s (engine/carousel.py), never a frozen hold
+SEAM_MAX = 2.5                 # the loop seam may be at most this many times the take's median frame-to-frame step
+LOOP_MODES = ("cycle", "pingpong")
+
+
+def seedance_plate(plate_png, out_png):
+    """the 4:5 plate padded top and bottom (mirrored picture) to Seedance's 3:4 frame, so the model crops nothing. Returns the
+    pad in plate pixels (the bands are cut off again by register_clip)."""
+    from PIL import Image
+    im = Image.open(plate_png).convert("RGB")
+    w, h = im.size
+    pad = max(0, round((w / SD_RATIO - h) / 2))
+    out = Image.new("RGB", (w, h + 2 * pad))
+    out.paste(im, (0, pad))
+    if pad:
+        out.paste(im.crop((0, 0, w, pad)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))
+        out.paste(im.crop((0, h - pad, w, h)).transpose(Image.FLIP_TOP_BOTTOM), (0, h + pad))
+    out.save(out_png)
+    return pad
+
+
+def register_clip(first, plate):
+    """the crop box (x, y, cw, ch) of the clip frame that lands on the plate: searched, so a model that crops, pads or rescales
+    is lined up whatever it did. first, plate: PIL RGB. Returns (box, Δ after alignment on a 216-px grey)."""
+    import numpy as np
+    from PIL import Image
+    W, H = first.size
+    pw, ph = plate.size
+    small = (162, round(162 * ph / pw))
+    ref = np.asarray(plate.convert("L").resize(small, Image.BILINEAR), np.float32)
+
+    def score(box):
+        x, y, cw, ch = box
+        if x < -0.5 or y < -0.5 or x + cw > W + 0.5 or y + ch > H + 0.5 or cw < 8:
+            return 1e9
+        return float(np.abs(np.asarray(first.convert("L").crop((x, y, x + cw, y + ch)).resize(small, Image.BILINEAR),
+                                       np.float32) - ref).mean())
+    cands = []
+    for fit in ("width", "height"):                         # the two ways a frame can hold the plate whole
+        cw = W if fit == "width" else H * pw / ph
+        ch = cw * ph / pw
+        if ch <= H + 0.5 and cw <= W + 0.5:
+            cands.append(((W - cw) / 2, (H - ch) / 2, cw, ch))
+    cw = H * pw / ph if W / H > pw / ph else W                # centre crop (the model cropped the plate)
+    cands.append(((W - cw) / 2, (H - cw * ph / pw) / 2, cw, cw * ph / pw))
+    best = min((score(b), b) for b in cands)
+    step = max(W, H) * 0.02
+    while step >= 0.5:                                        # local refine: position and scale
+        x, y, cw, ch = best[1]
+        moved = False
+        for dx, dy, ds in ((step, 0, 0), (-step, 0, 0), (0, step, 0), (0, -step, 0), (0, 0, step), (0, 0, -step)):
+            ncw = cw + ds
+            b = (x + dx - ds / 2, y + dy - ds * ph / pw / 2, ncw, ncw * ph / pw)
+            sc = score(b)
+            if sc < best[0] - 1e-3:
+                best, moved = (sc, b), True
+        if not moved:
+            step /= 2
+    return best[1], best[0]
+
+
+def loop_unit(frames, mode="cycle", fps=25):
+    """frames (float arrays, registered, frame 0 ≈ the plate) → (unit, seam): the frames of ONE seamless loop and its seam
+    ratio (jump from the last frame into frame 0 ÷ the median frame step; ≤ SEAM_MAX reads as continuous on a phone).
+    cycle: cut where the take comes back closest to its opening (searched in its second half) and cross-dissolve the last
+    0.32 s into the opening, so the motion keeps going through the seam. pingpong (oscillations only — a sway, a bob, a
+    flicker, a tilt, slices drifting up and back): forward and back on an eased clock, so the turn has no snap."""
+    import numpy as np
+    n = len(frames)
+    G = [f[::6, ::6].mean(2) for f in frames]
+    steps = [float(np.abs(G[k] - G[k - 1]).mean()) for k in range(1, n)]
+    med = max(0.05, float(np.median(steps)))
+    if mode == "pingpong":
+        span = n - 1
+        u = 2 * span
+        unit = []
+        for k in range(u):
+            pos = span * (1 - np.cos(2 * np.pi * k / u)) / 2
+            a, t = int(pos), pos - int(pos)
+            unit.append(frames[a] * (1 - t) + frames[min(a + 1, span)] * t)
+        seam = float(np.abs(unit[-1][::6, ::6].mean(2) - unit[0][::6, ::6].mean(2)).mean()) / med
+        return unit, seam
+    x = max(4, round(0.32 * fps))
+    lo = max(x + 2, n // 2)
+    L = min(range(lo, n), key=lambda k: float(np.abs(G[k] - G[0]).mean()) + 0.5 * float(np.abs((G[k] - G[k - 1]) - (G[1] - G[0])).mean()))
+    unit = [f.copy() for f in frames[:L]]
+    for j in range(x):                                        # the last x frames dissolve into the opening (smoothstep)
+        t = (j + 1) / (x + 1)
+        t = t * t * (3 - 2 * t)
+        k = L - x + j
+        unit[k] = frames[k] * (1 - t) + frames[0] * t
+    seam = float(np.abs(unit[-1][::6, ::6].mean(2) - unit[0][::6, ::6].mean(2)).mean()) / med
+    return unit, seam
+
+
+def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle"):
+    """every frame = the Seedance frame registered onto the plate, with the poster's type (words, their boxes, [data-static])
+    laid back on top, still; cut into one seamless loop unit (loop_unit). Frame 0 is the finished poster.
+    Returns (frame count, clip-vs-plate Δ at frame 0 after registration, seam ratio, type-over-motion share)."""
     import subprocess
     import numpy as np
     from PIL import Image, ImageFilter
     full = np.asarray(Image.open(full_png).convert("RGB").resize((w, h)), np.float32)
-    plate = np.asarray(Image.open(plate_png).convert("RGB").resize((w, h)), np.float32)
+    plate_im = Image.open(plate_png).convert("RGB").resize((w, h))
+    plate = np.asarray(plate_im, np.float32)
     mask = Image.fromarray(((np.abs(full - plate).max(2) > 10) * 255).astype("uint8"))
     mask = mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.5))
     a = (np.asarray(mask, np.float32) / 255)[..., None]
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(clip)], capture_output=True, text=True, check=True).stdout.strip().split(",")
+    W, H = int(probe[0]), int(probe[1])
     n = int(round(seconds * fps))
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-vf",
-                          f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}",
-                          "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
-    got = len(raw) // (w * h * 3)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-vf", f"fps={fps}", "-frames:v", str(n), "-f", "rawvideo",
+                          "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    got = len(raw) // (W * H * 3)
     if got < n * 0.8:
         raise SpecError(f"the Seedance clip has {got} frames, want ≈ {n}")
-    clip_frames = np.frombuffer(raw[: got * w * h * 3], np.uint8).reshape(got, h, w, 3)
-    delta0 = float(np.abs(clip_frames[0].astype(np.float32)[::4, ::4] - plate[::4, ::4]).mean())
-    head = 3
-    for k in range(n):
-        f = clip_frames[min(k, got - 1)].astype(np.float32)
-        wgt = min(1.0, k / head, (n - 1 - k) / tail) if k else 0.0
-        f = plate + (f - plate) * max(0.0, wgt)
+    clip_frames = np.frombuffer(raw[: got * W * H * 3], np.uint8).reshape(got, H, W, 3)
+    box, _ = register_clip(Image.fromarray(clip_frames[0]), plate_im)
+    x0, y0, cw, ch = box
+    x0, y0 = max(0.0, x0), max(0.0, y0)
+    cw, ch = min(cw, W - x0), min(ch, H - y0)
+    reg = [np.asarray(Image.fromarray(f).resize((w, h), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch)), np.float32)
+           for f in clip_frames]
+    delta0 = float(np.abs(reg[0][::4, ::4] - plate[::4, ::4]).mean())
+    # the opening eases from the plate into the take over 3 frames, so frame 0 is exactly the cover
+    for k in range(1, 3):
+        reg[k] = plate + (reg[k] - plate) * (k / 3)
+    reg[0] = plate.copy()
+    unit, seam = loop_unit(reg, mode, fps)
+    # type over motion (E-091: "boxes for texts should be stationary in a way that it does not overlap with animation areas"):
+    # share of the take's motion that happens under the type
+    motion = np.zeros((h, w), np.float32)
+    for f in unit[:: max(1, len(unit) // 12)]:
+        motion += np.abs(f - plate).max(2)
+    under = float((motion * a[..., 0]).sum() / max(1.0, motion.sum()))
+    for k, f in enumerate(unit):
         out = f * (1 - a) + full * a
         Image.fromarray(out.clip(0, 255).astype("uint8")).save(frames_dir / f"f{k:04d}.png")
-    return n, delta0
+    return len(unit), delta0, seam, under
 
 
 def bakeoff(d, slug, m, full, plate, w, h, seconds, fps):
@@ -648,7 +795,9 @@ def bakeoff(d, slug, m, full, plate, w, h, seconds, fps):
     out_dir = d / "bakeoff"
     out_dir.mkdir(exist_ok=True)
     rows, report = [], {"post": cfg["post"], "action": m.get("action"), "takes": []}
-    main = d / "loop-plate.png"
+    main = d / "loop-plate-sd.png"
+    if not main.exists():
+        seedance_plate(d / "loop-plate.png", main)
     for model in cfg.get("models", []):
         tag = model.split("-2")[0].replace("seedance-", "").replace("dreamina-", "")
         entry = {"model": model}
@@ -656,7 +805,7 @@ def bakeoff(d, slug, m, full, plate, w, h, seconds, fps):
             with tempfile.TemporaryDirectory() as td:
                 td = Path(td)
                 clip, used, last_frame = seedance_clip(d, slug, m, main.relative_to(ROOT).as_posix(), model=model, name=f"bake-{tag}")
-                n, delta0 = composite_clip(clip, full, plate, td, w, h, seconds, fps, tail=8 if last_frame else 15)
+                n, delta0, _seam, _under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"))
                 pngs = sorted(td.glob("f*.png"))
                 grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in pngs]
                 peak, mean = loop_motion(grey)
@@ -703,15 +852,17 @@ def cmd_loop(slug, seconds=4.0, fps=25):
                         "(the engine idles and the body shudders, a thin smoke curls from the exhaust, one glint crosses the "
                         "windscreen). Never parallax, a sliding crop, a moving ground or a zoom (E-090)")
     w, h = spec["size"]
-    delta0 = None
+    delta0, seam, under = None, None, 0.0
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         if m["engine"] == "seedance":
             full, plate = td / "full.png", d / "loop-plate.png"
             asyncio.run(shoot_plate(d, spec, full, plate))
-            clip, used, last_frame = seedance_clip(d, slug, m, plate.relative_to(ROOT).as_posix())
-            # a first-frame-only take (Pro Fast) does not come back to the picture by itself: ease the last ~0.6 s into the plate
-            n, delta0 = composite_clip(clip, full, plate, td, w, h, seconds, fps, tail=8 if last_frame else 15)
+            # Seedance's frame is 3:4: send the plate padded to it, so nothing is cropped (E-091), and register it back
+            sd_plate = d / "loop-plate-sd.png"
+            seedance_plate(plate, sd_plate)
+            clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
+            n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"))
             m["model_used"] = used
             bakeoff(d, slug, m, full, plate, w, h, seconds, fps)
         else:
@@ -729,6 +880,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         pngs = sorted(td.glob("f*.png"))
         grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in pngs]
         peak, mean = loop_motion(grey)
+        alive = loop_alive(grey)
         push_in = loop_is_push_in(grey)
         retrace = loop_retrace_ratio(grey)
         rect_fill, rect_area = loop_rect_window(grey)
@@ -742,20 +894,35 @@ def cmd_loop(slug, seconds=4.0, fps=25):
     moves = peak >= LOOP_PEAK and mean >= LOOP_MEAN
     window = rect_fill >= 0.92
     sliding = slide[0] >= 0.35 and abs(slide[2]) + abs(slide[3]) >= 4
-    aligned = delta0 is None or delta0 <= 14
-    progresses = retrace >= 0.16
+    aligned = delta0 is None or delta0 <= 9      # registered: compression + colour read ≈ 5–7; a restyled take far higher
+    pingpong = m.get("loop") == "pingpong"
+    progresses = retrace >= 0.16 or pingpong     # a pingpong is an oscillation by design (sway, bob, flicker): it may mirror
+    seamless = seam is None or seam <= SEAM_MAX
+    lively = not new or alive >= LOOP_ALIVE
+    clear = under <= TYPE_OVER_MOTION
     honest = not (new and (window or sliding))
-    ok = ok0 and moves and not push_in and progresses and honest and aligned
+    ok = ok0 and moves and not push_in and progresses and honest and aligned and seamless and lively and clear
     (d / "loop.json").write_text(json.dumps({
         "engine": m["engine"], "model": m.get("model_used"), "action": m.get("action"), "peak": round(peak, 3), "mean": round(mean, 3), "frames": n,
         "seconds": seconds, "retrace_ratio": round(retrace, 3), "rect_window": round(rect_fill, 3),
         "band_slide": {"score": round(slide[0], 3), "band": slide[1], "dx": slide[2], "dy": slide[3]},
-        "clip_delta0": None if delta0 is None else round(delta0, 1), "ok": ok}) + "\n")
+        "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
+        "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
+        "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
     print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {m['engine']} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
           + ("" if ok0 else " — the loop must open on the finished poster"))
     if delta0 is not None:
         print(f"{'✓' if aligned else '✗'} Seedance clip matches the plate · Δ {delta0:.1f}"
               + ("" if aligned else " — the take reframed or restyled the picture: re-brief (camera locked, style kept) or fall back"))
+    if seam is not None:
+        print(f"{'✓' if seamless else '✗'} seamless loop ({m.get('loop', 'cycle')}) · seam {seam:.1f}× the median frame step · unit {n / fps:.2f} s"
+              + ("" if seamless else " — the take never comes back to its opening: brief a REPEATING action (two full cycles in 4 s, "
+                 "back at the start pose at the end) and take it once more, or use loop \"pingpong\" for an oscillation (E-091)"))
+    print(f"{'✓' if lively else '✗'} moves the whole loop · {alive:.0%} of frames show visible motion · want ≥ {LOOP_ALIVE:.0%}"
+          + ("" if lively else " — the action dies out or is too small (the Scotch: only a flame flickered): the hero object "
+             "moves continuously across a real area — liquid swirls and laps, steam keeps rising, the figure keeps swaying (E-091)"))
+    print(f"{'✓' if clear else '✗'} type sits clear of the motion · {under:.0%} of the motion is under words or their boxes · want ≤ {TYPE_OVER_MOTION:.0%}"
+          + ("" if clear else " — move the text boxes off the moving object, or move the action away from them (E-091)"))
     print(f"{'✓' if moves else '✗'} visible on a phone · peak {peak:.0%} · mean {mean:.1%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.1%} mean"
           + ("" if moves else " — make the action bigger or longer: the object does its thing across a real area"))
     print(f"{'✗' if push_in else '✓'} subject moves, not just the camera"

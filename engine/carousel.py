@@ -939,6 +939,7 @@ def music_track(spec):
 def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
     """music = (path, start_in_track, cfg): this slide's stretch of the post's track, so the song runs on across the swipes"""
     src = clip_source(s["src"])
+    loops = int(s.get("_loops", 1))              # a seamless cover unit played back to back (cover_loop_clip, E-091)
     a, z = float(s.get("from", 0)), float(s.get("to", float(s.get("from", 0)) + 8))
     if not 2 <= z - a <= 60:
         raise SpecError(f"clip: window {a}–{z}s — 2 to 60 s")
@@ -959,7 +960,7 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
         vf += (f";[2:a]afade=t=in:d=0.25,afade=t=out:st={max(0, dur - .45):.3f}:d=0.45,"
                f"loudnorm=I={lufs}:TP=-1:LRA=11,volume={gain}dB,aresample=44100[a]")
         amap = ["-map", "[a]"]
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-stream_loop", str(loops - 1)] if loops > 1 else []), "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
                         "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", *(["-crf", "18"] if SCALE[0] == 1 else ["-crf", "16", "-maxrate", "6M", "-bufsize", "12M"]), "-preset", "medium" if SCALE[0] == 1 else "slow", "-tune", "film",   # ≤ 6 Mbps: Instagram re-encodes anyway; big files stall the phone share sheet (2026-11-19)
                         "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
     if r.returncode:
@@ -1173,6 +1174,25 @@ def ladder_problems(items):
 
 COVER_MOTION_SINCE = "2026-12-01T10:00:00Z"
 COVER_HONEST_SINCE = "2026-12-08T12:00:00Z"     # E-090: Seedance motion + honesty gates on the cover loop
+COVER_SEAMLESS_SINCE = "2026-12-08T18:00:00Z"   # E-091: the cover is one seamless unit played back to back, no frozen hold
+COVER_SECONDS = 8.0                             # slide 1 ≈ 8 s: the loop unit repeated (engine/poster.py COVER_SECONDS)
+SEAM_MAX = 2.5                                  # engine/poster.py SEAM_MAX
+
+
+def cover_loop(s):
+    """slide 1 that plays the poster's own seamless loop (studio/posters/<slug>/loop.mp4, engine/poster.py loop)"""
+    c = s.get("clip") if s.get("type") == "cover" and s.get("poster") else None
+    return isinstance(c, dict) and str(c.get("src", "")).startswith("studio/posters/") and str(c["src"]).endswith("/loop.mp4")
+
+
+def cover_loop_clip(s):
+    """E-091 (editor 2026-12-08: "if we are able to perfectly we can just loop first 4 second again to put it in a seamless way"):
+    the loop unit played back to back to ≈ COVER_SECONDS, never cut mid-unit, never a frozen hold. Returns (clip spec, hold)."""
+    src = clip_source(s["clip"]["src"])
+    unit = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+                                capture_output=True, text=True, check=True).stdout.strip() or 4.0)
+    reps = max(1, round(COVER_SECONDS / unit))
+    return {**s["clip"], "from": 0, "to": round(unit * reps, 3), "_loops": reps}, 0.0
 
 
 def video_motion(path, seconds=4.0):
@@ -2003,6 +2023,25 @@ def audit(slug, d, spec, slides, theme, meas):
                   review or "no motion.review",
                   "the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review \"pass: <what moves>\" — "
                   "the named action reads, no hole, no half-object left behind, no moving ground (E-090)")
+            if _created >= COVER_SEAMLESS_SINCE:
+                # E-091 (editor 2026-12-08, the lady and the Scotch): "it abruptly ends on 4 secs without coming on the initial
+                # pose and from 4-8 secs is weird cutting animation" — one seamless unit, back to back, moving all the way
+                seam, alive, under = lj.get("seam"), lj.get("alive"), lj.get("type_over_motion")
+                dur = None
+                if f1.exists():
+                    try:
+                        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                                    str(f1)], capture_output=True, text=True).stdout.strip())
+                    except ValueError:
+                        dur = None
+                good = (cover_loop(slides[0]) and seam is not None and seam <= SEAM_MAX and (alive or 0) >= 0.8
+                        and (under or 0) <= 0.15 and dur is not None and dur >= COVER_SECONDS - 1.5)
+                check("Cover loops seamlessly", good,
+                      f"seam {seam if seam is not None else '—'}× · alive {alive if alive is not None else '—'} · type over motion "
+                      f"{under if under is not None else '—'} · slide 1 {f'{dur:.1f} s' if dur else '—'}",
+                      f"slide 1 = the cover's seamless loop unit (`poster.py loop` with the seam fix) played back to back to ≈ "
+                      f"{COVER_SECONDS:.0f} s with no frozen hold; seam ≤ {SEAM_MAX}× a frame step, motion in ≥ 80 % of frames, "
+                      "≤ 15 % of the motion under the words and their boxes (E-091)")
     check("Depth (not flat)", not dp_bad, "; ".join(dp_bad) or "cinema/flat " + " · ".join(dp_seen),
           "every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)")
     # plain English on explainer / proof / data / receipt slides
@@ -2573,7 +2612,8 @@ def audit(slug, d, spec, slides, theme, meas):
                 snd.append(f"slide {i_} has sound (max {mx.group(1)} dB)")
     check("No sound", not snd, "; ".join(snd) or "video slides carry a silent track only",
           "no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them")
-    short = [str(i) for i, s in enumerate(slides, 1) if is_video(s) and float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT)) < 2.5]
+    short = [str(i) for i, s in enumerate(slides, 1) if is_video(s) and not cover_loop(s)
+             and float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT)) < 2.5]   # a seamless cover loop never holds (E-091)
     check("End hold", not short, ("hold < 2.5 s on slide " + ", ".join(short)) if short else "every video slide ends on a held last frame (≥ 2.5 s)", "Instagram loops: the full frame stays readable before the loop")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
     check("End card clean", not third, ", ".join(third) or "brand only", "no third-party marks")
@@ -2819,6 +2859,8 @@ def main():
             if is_video(s) and not a.audit:
                 src_s = s.get("clip") if s["type"] in ("cover", "end") else s
                 hold = float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT))
+                if cover_loop(s):
+                    src_s, hold = cover_loop_clip(s)
                 mus = None
                 if track:
                     mus = (track[1], m_at, track[2]); m_at += float(src_s.get("to", 8)) - float(src_s.get("from", 0)) + max(0.0, hold)

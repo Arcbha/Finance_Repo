@@ -70,7 +70,8 @@ actual motion in the objects"). The picture comes from Seedream; the motion come
 `poster.py loop` renders the cover twice — finished, and with every word hidden (the plate, `loop-plate.png`) — sends the plate to
 Seedance as the first frame with the camera locked, and lays the poster's type back over every frame, so the loop opens and ends
 on the finished poster and text never warps. **Model: Seedance 1.0 Pro Fast** (editor 2026-12-08: "switch to Pro Fast"), one take
-a post, ≈ $0.09 (720p, 4 s); it takes no last frame, so the last ~0.6 s eases back into the plate. Pro Fast is the only model for now (editor 2026-12-08: "Lets
+a post, ≈ $0.09 (720p, 4 s). Seedance's frame is 3:4, so the 4:5 plate is sent padded to 3:4 (`loop-plate-sd.png`; a bare 4:5
+plate was centre-cropped and every frame came back ≈ 8 % zoomed, E-091) and every frame is registered back onto the cover. Pro Fast is the only model for now (editor 2026-12-08: "Lets
 just go with 1.0 flash for now and see what happens"): no other Seedance model is called. An unchanged plate + action is reused,
 never paid twice.
 
@@ -79,20 +80,37 @@ never paid twice.
   exhaust, one glint crosses the windscreen; the man types and the screen light flickers on his face; the two halves of the bell
   swing in, strike, ring and rebound apart in opposite directions. `still` = what must not move (the ground, the canopy, the sky).
   Tie it to the story. `engine` = `seedance` (default) or `code`.
+- **One seamless unit, back to back** (editor 2026-12-08, E-091: "it abruptly ends on 4 secs without coming on the initial pose
+  and from 4-8 secs is weird cutting animation … if we are able to perfectly we can just loop first 4 second again"): `poster.py
+  loop` cuts the take into ONE unit whose last frame flows into frame 0 — `motion.loop` `cycle` (default: cut where the repeating
+  action comes back to its opening, last 0.32 s dissolved into it) or `pingpong` (an oscillation, forward and back on an eased
+  clock). Slide 1 plays that unit back to back to ≈ 8 s (`carousel.py`), never a frozen hold. So the action must REPEAT: two full
+  cycles in 4 s, each ending in the picture's exact pose — a sway, a bob, a flicker, a swirl, steam rising, liquid lapping; never a
+  one-off event (a single splash) that cannot loop.
+- **Moves the whole loop** (E-091, the Scotch: "the animation of water splashing is too less … else it will appear as stationary
+  image"): the hero object moves continuously across a real area — the liquid swirls and laps in the glass, not just a lantern
+  flame. Gate: motion in ≥ 80 % of frames.
+- **Type is furniture, never animated** (E-091, the lady: "some black boxes are being animated which is hovering up and down …
+  black boxes for texts should be stationary in a way that it does not overlap with animation areas"): words AND every box, chip,
+  tag or plate that carries words are hidden from the plate and laid back still; place them over still ground, off the moving
+  object (gate: ≤ 15 % of the motion under the type).
 - **Never:** parallax or layers drifting at different speeds, a crop or strip of the picture sliding, a moving ground or
   background, a zoom/push-in (2026-12-04), a rectangle that opens as a window, text moving.
 - **Code fallback** (`engine: "code"`, only when Seedance is unavailable or mangles the picture): `window.coverLoop(t)` may move ONLY
   parts generated as their own alpha PNGs (`motion.parts`) over a clean plate without them (`motion.plate`), or add light (a glare
   sweep, smoke, sparks). `poster.py loop` refuses it otherwise.
 - **Gates** (`poster.py loop`, posters from 2026-12-08): frame 0 = poster.png · Seedance take matches the plate · visible on a phone
-  (≥ 6 % peak, ≥ 2.5 % mean — a floor, not the aim) · not a push-in · no cut-out window · nothing slides as one piece · progression.
+  (≥ 6 % peak, ≥ 2.5 % mean — a floor, not the aim) · seamless loop (seam ≤ 2.5× a frame step) · moves the whole loop (≥ 80 % of
+  frames) · type clear of the motion (≤ 15 %) · not a push-in · no cut-out window · nothing slides as one piece · progression (a
+  `pingpong` oscillation may mirror).
   Then look at `loop-strip.jpg` at phone size and write `motion.review` = "pass: <what moves>" only if the named action reads with
   no hole, no half-object left behind, no torn strip and no moving ground. Carousel gates "Cover moves", "Cover motion honest",
-  "Cover motion reviewed".
+  "Cover motion reviewed", "Cover loops seamlessly".
 
 **Every carousel's cover moves from 2026-12-01** (editor: "the initial slides needs to have motion, probably a good visible motion").
 **Shot once, last** (audit 2026-12-01): every cover fix and gate (Depth is measured on the still by `poster.py render`) happens on the still while slide 1 has no `clip`; only after the audit, freshness and desk-editor PASS run `python3 engine/poster.py loop <slug>-cover` → `studio/posters/<slug>-cover/loop.mp4`. Slide 1:
-`{"type": "cover", "poster": "<slug>-cover", "clip": {"src": "studio/posters/<slug>-cover/loop.mp4", "from": 0, "to": 4}, "hold": 2.5, …}`.
+`{"type": "cover", "poster": "<slug>-cover", "clip": {"src": "studio/posters/<slug>-cover/loop.mp4"}, …}` — no `hold`, no `to`:
+carousel.py plays the seamless unit back to back to ≈ 8 s (E-091).
 The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundups keep still covers (07:00 runs are unattended).
 
 ## 6. Memorable, not only correct (quality)

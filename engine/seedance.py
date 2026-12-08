@@ -52,8 +52,9 @@ def video_prompt(action, still=""):
     return (f"{action.strip().rstrip('.')}.{keep} The ground, the floor, the sky and the background never move or shake. "
             "The camera is locked off: no zoom, no pan, no tilt, no camera shake, no parallax. "
             "Keep the exact art style, colours, lighting and framing of the image. Nothing is cut out or slid across the frame. "
-            "No new objects, no text, no letters. The clip starts and ends on this exact picture: the action happens in the "
-            "middle and settles back to it.")
+            "No new objects, no text, no letters. The action is continuous and clearly visible from the first second to the "
+            "last, and it repeats in a steady rhythm: two full cycles in four seconds, each one ending back in the exact pose "
+            "and position of this picture, so the clip loops seamlessly. It never slows to a stop.")
 
 
 def _call(key, url, payload=None):
