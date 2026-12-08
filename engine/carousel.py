@@ -1172,6 +1172,7 @@ def ladder_problems(items):
 
 
 COVER_MOTION_SINCE = "2026-12-01T10:00:00Z"
+COVER_HONEST_SINCE = "2026-12-08T12:00:00Z"     # E-090: Seedance motion + honesty gates on the cover loop
 
 
 def video_motion(path, seconds=4.0):
@@ -1968,12 +1969,40 @@ def audit(slug, d, spec, slides, theme, meas):
         _idx = json.loads((ROOT / "studio/previews/index.json").read_text())
     except (OSError, ValueError):
         _idx = {}
-    if created_of(slug, _idx, spec) >= COVER_MOTION_SINCE and not (spec.get("editorOverrides") or {}).get("stillCover"):
+    _created = created_of(slug, _idx, spec)
+    if _created >= COVER_MOTION_SINCE and not (spec.get("editorOverrides") or {}).get("stillCover"):
         f1 = d / "out" / "01.mp4"
         mv = video_motion(f1) if is_video(slides[0]) and f1.exists() else None
-        good = bool(mv) and mv[0] >= 0.10 and mv[1] >= 0.05
-        check("Cover moves", good, (f"peak {mv[0]:.0%} · mean {mv[1]:.0%} of the frame moves" if mv else "slide 1 is a still"),
-              "slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01)")
+        # editor 2026-12-08 (E-090): the share-of-pixels target is only a visibility floor now; honesty is judged below
+        honest_era = _created >= COVER_HONEST_SINCE
+        pk, mn = (0.06, 0.025) if honest_era else (0.10, 0.05)
+        good = bool(mv) and mv[0] >= pk and mv[1] >= mn
+        check("Cover moves", good, (f"peak {mv[0]:.0%} · mean {mv[1]:.1%} of the frame moves" if mv else "slide 1 is a still"),
+              f"slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ {pk:.0%} of the frame moves at the peak, ≥ {mn:.1%} on average")
+        if honest_era and is_video(slides[0]):
+            # real motion in the objects, not parallax (editor 2026-12-08: "We want some actual motion in the objects"): the
+            # loop passed poster.py's honesty gates (no cut-out window, nothing slides as one piece, a named action) and the
+            # reviewer signed the phone-size strip against that action
+            cover_slug = slides[0].get("poster") or f"{slug}-cover"
+            pdir = ROOT / "studio/posters" / cover_slug
+            try:
+                lj = json.loads((pdir / "loop.json").read_text())
+            except (OSError, ValueError):
+                lj = {}
+            try:
+                mo = json.loads((pdir / "poster.json").read_text()).get("motion") or {}
+            except (OSError, ValueError):
+                mo = {}
+            review = str(mo.get("review") or "")
+            check("Cover motion honest", bool(lj.get("ok")) and bool(lj.get("action")),
+                  f"{lj.get('engine', '?')} · action: {lj.get('action') or '—'} · window {lj.get('rect_window', '—')} · "
+                  f"slide {(lj.get('band_slide') or {}).get('score', '—')}",
+                  "`poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band "
+                  "of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)")
+            check("Cover motion reviewed", review.lower().startswith("pass") and len(review.split()) >= 5,
+                  review or "no motion.review",
+                  "the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review \"pass: <what moves>\" — "
+                  "the named action reads, no hole, no half-object left behind, no moving ground (E-090)")
     check("Depth (not flat)", not dp_bad, "; ".join(dp_bad) or "cinema/flat " + " · ".join(dp_seen),
           "every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)")
     # plain English on explainer / proof / data / receipt slides

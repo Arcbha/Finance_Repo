@@ -12,6 +12,7 @@ import sys
 import tempfile
 import urllib.error
 
+import seedance
 import seedream
 
 from studio_builder import run_builder
@@ -217,6 +218,13 @@ class RoleServer(socketserver.UnixStreamServer):
                 stream.write(json.dumps(row) + "\n")
 
     def run_role(self, role, brief):
+        if role == "seedance-video":            # the cover loop's motion (editor 2026-12-08, E-090): engine/seedance.py
+            try:
+                return seedance.generate(ROOT, self.directory, self.seedream_key, self.slug, json.loads(brief))
+            except seedance.ImageError as exc:
+                return {"error": str(exc)}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                return {"error": "Seedance could not complete the video request. Check the plate and API availability."}
         if role == "seedream-image":
             try:
                 request = json.loads(brief)

@@ -283,7 +283,51 @@ async def shoot_loop(d, spec, frames_dir, seconds, fps):
     return n
 
 
-LOOP_PEAK, LOOP_MEAN = 0.10, 0.05      # editor 2026-12-01: "the initial slides needs to have motion, probably a good visible motion"
+HIDE_TYPE_JS = """() => {
+  const s = document.createElement('style');
+  s.textContent = '*{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;' +
+    '-webkit-text-stroke:0!important;text-decoration-color:transparent!important;caret-color:transparent!important}' +
+    'svg text,svg tspan{fill:transparent!important;stroke:transparent!important}[data-static]{visibility:hidden!important}';
+  document.head.appendChild(s);
+  for (const el of document.querySelectorAll('*')) {
+    const cs = getComputedStyle(el);
+    if ((cs.webkitBackgroundClip || cs.backgroundClip) === 'text') el.style.setProperty('visibility', 'hidden', 'important');
+  }
+}"""
+
+
+async def shoot_plate(d, spec, full_png, plate_png):
+    """the cover at 1× twice: as finished (full_png) and with every word, and every [data-static] element, hidden (plate_png).
+    The plate is what Seedance animates; the difference between the two is the type mask laid back over every frame."""
+    from playwright.async_api import async_playwright
+    port = serve()
+    w, h = spec["size"]
+    async with async_playwright() as p:
+        try:
+            b = await p.chromium.launch()
+        except Exception:  # noqa: BLE001
+            import glob
+            exe = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))), None)
+            if not exe:
+                raise
+            b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+        pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
+        await pg.goto(f"http://127.0.0.1:{port}/{d.relative_to(ROOT).as_posix()}/{spec['html']}")
+        await pg.wait_for_load_state("networkidle")
+        await pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
+        await pg.screenshot(path=str(full_png), type="png")
+        await pg.evaluate(HIDE_TYPE_JS)
+        await pg.screenshot(path=str(plate_png), type="png")
+        await b.close()
+
+
+# editor 2026-12-08 (E-090): the 10 % / 5 % share-of-pixels target rewarded crude moves — sliding the whole ground, strips of the
+# photo, a window cut out of the picture — because moving a big area is the cheapest way to change pixels. The loop now has to
+# show a NAMED physical action of an object (poster.json motion.action, reviewed on loop-strip.jpg), never a moving rectangle or
+# a band of the picture sliding as one piece. The floor below is only "can it be seen on a phone"; recalibrate on the first
+# Seedance loops (studio/SHAPES.md §5).
+LOOP_PEAK, LOOP_MEAN = 0.06, 0.025
+LOOP_SINCE = "2026-12-08"               # posters whose loop must pass the honesty gates (rect window, band slide, named action)
 
 
 def loop_motion(frames):
@@ -293,6 +337,93 @@ def loop_motion(frames):
     F = np.asarray(frames, float)
     a = (np.abs(F - F[0]) > 24).mean(axis=(1, 2))
     return float(a.max()), float(a.mean())
+
+
+def _largest_component(mask):
+    """pixels of the largest 4-connected region of a small boolean mask"""
+    from collections import deque
+    import numpy as np
+    h, w = mask.shape
+    seen = np.zeros(mask.shape, bool)
+    best = []
+    for y0, x0 in zip(*np.nonzero(mask)):
+        if seen[y0, x0]:
+            continue
+        q, pts = deque([(y0, x0)]), []
+        seen[y0, x0] = True
+        while q:
+            y, x = q.popleft()
+            pts.append((y, x))
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < h and 0 <= xx < w and mask[yy, xx] and not seen[yy, xx]:
+                    seen[yy, xx] = True
+                    q.append((yy, xx))
+        if len(pts) > len(best):
+            best = pts
+    return best
+
+
+def loop_rect_window(frames):
+    """editor 2026-12-08 (the closing-bell cover: "the black square which comes behind is off"): the biggest moving region of a
+    frame is a near-perfect rectangle — a window cut out of the flat picture and moved or darkened. Returns (fill, area) of the
+    worst frame: fill = region / its bounding box. Measured 2026-12-08 on 22 loops: the bell window 1.00, honest motion ≤ 0.81."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    F = np.asarray(frames, float)
+
+    def morph(m, f):
+        return np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(f)) > 127
+    worst = (0.0, 0.0)
+    for k in range(1, len(F), 4):
+        m = (np.abs(F[k] - F[0]) > 24)[::2, ::2]
+        m = morph(morph(m, ImageFilter.MaxFilter(5)), ImageFilter.MinFilter(5))
+        m = morph(morph(m, ImageFilter.MinFilter(3)), ImageFilter.MaxFilter(3))
+        pts = _largest_component(m)
+        if not pts:
+            continue
+        ys, xs = np.array([q[0] for q in pts]), np.array([q[1] for q in pts])
+        box = (ys.max() - ys.min() + 1) * (xs.max() - xs.min() + 1)
+        area, fill = len(pts) / m.size, len(pts) / box
+        if area >= 0.05 and box / m.size < 0.9 and fill > worst[0]:
+            worst = (float(fill), float(area))
+    return worst
+
+
+def loop_band_slide(frames):
+    """editor 2026-12-08 (the oil cover: "the ground is weirdly shaking"): a horizontal third of the frame moves as ONE rigid
+    piece — a crop of the picture translated (parallax, a sliding ground or reflection). Returns the worst (score, band, dx, dy):
+    score = how much of the band's change a single shift explains. Real objects shudder by a pixel or two; a slide is ≥ 4 px here
+    (≈ 20 px on the 1080 frame). Measured 2026-12-08: the oil ground 0.42 at 10 px; idle shimmer 0."""
+    import numpy as np
+    F = np.asarray(frames, float)
+    h = F.shape[1]
+    worst = (0.0, "", 0, 0)
+    for name, (y0, y1) in {"top": (0, h // 3), "middle": (h // 3, 2 * h // 3), "bottom": (2 * h // 3, h)}.items():
+        A = F[0][y0:y1]
+        for k in range(1, len(F), 6):
+            B = F[k][y0:y1]
+            if (np.abs(B - A) > 24).mean() < 0.15:
+                continue
+            core = np.abs(B - A)[13:-13, 13:-13].mean()
+            if core < 2:
+                continue
+            err, dx, dy = min((np.abs(B[13:-13, 13:-13] - np.roll(np.roll(A, dy, 0), dx, 1)[13:-13, 13:-13]).mean(), dx, dy)
+                              for dy in range(-12, 13, 2) for dx in range(-12, 13, 2) if abs(dx) + abs(dy) >= 4)
+            score = 1 - err / core
+            if score > worst[0]:
+                worst = (float(score), name, dx, dy)
+    return worst
+
+
+def loop_strip(frames_rgb, out, n=6):
+    """loop-strip.jpg: n frames across the loop at phone size — what the reviewer signs (poster.json motion.review)"""
+    from PIL import Image
+    picks = [frames_rgb[round(i * (len(frames_rgb) - 1) / (n - 1))] for i in range(n)]
+    tiles = [Image.open(f).convert("RGB").resize((240, 300), Image.LANCZOS) for f in picks]
+    sheet = Image.new("RGB", (240 * n + 8 * (n - 1), 300), "white")
+    for i, t in enumerate(tiles):
+        sheet.paste(t, (i * 248, 0))
+    sheet.save(out, quality=88)
 
 
 def loop_is_push_in(frames):
@@ -425,41 +556,159 @@ def cmd_concepts(slug):
     return True
 
 
+def motion_spec(spec, html):
+    """poster.json `motion` (editor 2026-12-08, E-090): {"engine": "seedance" | "code", "action": "<the physical action: what
+    moves and how>", "still": "<what must not move>", "parts": [<alpha cut-outs>], "plate": "<clean plate>", "review": "pass: …"}.
+    Seedance is the default. "code" is the fallback for one reason only (Seedance unavailable or it mangled the picture) and moves
+    ONLY separately generated cut-outs over a clean plate, or adds light (a glare sweep, smoke, sparks) — never a crop of the
+    flat picture. Covers made before LOOP_SINCE without `motion` keep their old coverLoop(t)."""
+    m = dict(spec.get("motion") or {})
+    stamp = re.search(r"(20\d\d)-?(\d\d)-?(\d\d)", spec.get("_slug", ""))
+    dated = f"{stamp[1]}-{stamp[2]}-{stamp[3]}" if stamp else "9999-12-31"
+    legacy = not m and "window.coverLoop" in html and dated < LOOP_SINCE
+    m.setdefault("engine", "code" if legacy else "seedance")
+    if m["engine"] not in ("seedance", "code"):
+        raise SpecError("motion.engine: seedance | code")
+    return m, legacy
+
+
+def seedance_clip(d, slug, m, plate_rel):
+    """the Seedance take of the plate, through the Studio role server (build-now) or a local key; reused when unchanged"""
+    import os
+    request = {"poster": slug, "name": "loop", "plate": plate_rel, "action": m.get("action"), "still": m.get("still") or ""}
+    if os.environ.get("RM_STUDIO_ROLE_SOCKET"):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from studio_role import call_role_server
+        reply = call_role_server("seedance-video", json.dumps(request))
+    elif os.environ.get("SEEDANCE_API_KEYS"):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import seedance
+        try:
+            reply = seedance.generate(ROOT, d, os.environ["SEEDANCE_API_KEYS"], slug.removesuffix("-cover").split("-cover")[0], request)
+        except seedance.ImageError as exc:
+            reply = {"error": str(exc)}
+    else:
+        raise SpecError("Seedance needs the BytePlus key: run the loop inside build-now (the role server holds it), or set "
+                        "motion.engine to \"code\" only for the reasons motion_spec names")
+    if reply.get("error"):
+        raise SpecError(f"Seedance: {reply['error']}")
+    print(f"  seedance {reply.get('model')} → {reply['path']}" + (" (reused, nothing spent)" if reply.get("reused") else
+          f" · ≈ ${(reply.get('usage') or {}).get('spend', 0):.2f}"))
+    return ROOT / reply["path"]
+
+
+def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps):
+    """every frame = the Seedance frame with the poster's type laid back on top (mask = full vs plate), eased into the plate at
+    both ends so frame 0 is the finished poster and the loop is seamless. Returns (frame count, clip-vs-plate Δ at frame 0)."""
+    import subprocess
+    import numpy as np
+    from PIL import Image, ImageFilter
+    full = np.asarray(Image.open(full_png).convert("RGB").resize((w, h)), np.float32)
+    plate = np.asarray(Image.open(plate_png).convert("RGB").resize((w, h)), np.float32)
+    mask = Image.fromarray(((np.abs(full - plate).max(2) > 10) * 255).astype("uint8"))
+    mask = mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.5))
+    a = (np.asarray(mask, np.float32) / 255)[..., None]
+    n = int(round(seconds * fps))
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-vf",
+                          f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}",
+                          "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    got = len(raw) // (w * h * 3)
+    if got < n * 0.8:
+        raise SpecError(f"the Seedance clip has {got} frames, want ≈ {n}")
+    clip_frames = np.frombuffer(raw[: got * w * h * 3], np.uint8).reshape(got, h, w, 3)
+    delta0 = float(np.abs(clip_frames[0].astype(np.float32)[::4, ::4] - plate[::4, ::4]).mean())
+    head, tail = 3, 8
+    for k in range(n):
+        f = clip_frames[min(k, got - 1)].astype(np.float32)
+        wgt = min(1.0, k / head, (n - 1 - k) / tail) if k else 0.0
+        f = plate + (f - plate) * max(0.0, wgt)
+        out = f * (1 - a) + full * a
+        Image.fromarray(out.clip(0, 255).astype("uint8")).save(frames_dir / f"f{k:04d}.png")
+    return n, delta0
+
+
 def cmd_loop(slug, seconds=4.0, fps=25):
-    """studio/posters/<slug>/loop.mp4: a seamless 1080×1350 loop of the poster (cover loop). Frame 0 must match poster.png."""
+    """studio/posters/<slug>/loop.mp4: a seamless 1080×1350 loop of the poster (cover loop). Frame 0 must match poster.png.
+    Motion comes from Seedance by default (poster.json motion.action; editor 2026-12-08, E-090), coverLoop(t) only as the fallback."""
     import subprocess, tempfile
     import numpy as np
     from PIL import Image
     d, spec = load(slug)
     if not (d / "poster.png").exists():
         raise SpecError(f"render the still first: python3 engine/poster.py render {slug}")
+    html = (d / spec["html"]).read_text()
+    m, legacy = motion_spec({**spec, "_slug": slug}, html)
+    new = not legacy
+    if new and not (isinstance(m.get("action"), str) and len(m["action"].split()) >= 6):
+        raise SpecError("poster.json motion.action: name the physical action in a sentence — what moves in the picture and how "
+                        "(the engine idles and the body shudders, a thin smoke curls from the exhaust, one glint crosses the "
+                        "windscreen). Never parallax, a sliding crop, a moving ground or a zoom (E-090)")
+    w, h = spec["size"]
+    delta0 = None
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        n = asyncio.run(shoot_loop(d, spec, td, seconds, fps))
+        if m["engine"] == "seedance":
+            full, plate = td / "full.png", d / "loop-plate.png"
+            asyncio.run(shoot_plate(d, spec, full, plate))
+            clip = seedance_clip(d, slug, m, plate.relative_to(ROOT).as_posix())
+            n, delta0 = composite_clip(clip, full, plate, td, w, h, seconds, fps)
+        else:
+            if new:
+                missing = [x for x in [m.get("plate"), *(m.get("parts") or [])] if not x or not (ROOT / x).is_file()]
+                alpha = [x for x in (m.get("parts") or []) if (ROOT / x).is_file() and Image.open(ROOT / x).mode in ("RGBA", "LA")]
+                if not m.get("plate") or not m.get("parts") or missing or len(alpha) != len(m["parts"]):
+                    raise SpecError("motion.engine code moves only separately generated cut-outs: motion.plate = the clean plate "
+                                    "(the picture without the moving parts) and motion.parts = each moving part as its own PNG with "
+                                    "alpha. A crop of the flat picture never moves — it leaves a hole (E-090)")
+            n = asyncio.run(shoot_loop(d, spec, td, seconds, fps))
         a = np.asarray(Image.open(td / "f0000.png").convert("RGB").resize((216, 270)), float)
         b = np.asarray(Image.open(d / "poster.png").convert("RGB").resize((216, 270)), float)
         diff = float(np.abs(a - b).mean())
-        grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in sorted(td.glob("f*.png"))]
+        pngs = sorted(td.glob("f*.png"))
+        grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in pngs]
         peak, mean = loop_motion(grey)
         push_in = loop_is_push_in(grey)
         retrace = loop_retrace_ratio(grey)
+        rect_fill, rect_area = loop_rect_window(grey)
+        slide = loop_band_slide(grey)
+        loop_strip(pngs, d / "loop-strip.jpg")
         out = d / "loop.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(td / "f%04d.png"), "-vf",
-                        f"scale={spec['size'][0]}:{spec['size'][1]}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17",
+                        f"scale={w}:{h}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17",
                         "-preset", "slow", "-movflags", "+faststart", str(out)], check=True)
     ok0 = diff <= 8         # page grain + colour rounding read ≈ 5; a misdrawn t = 0 reads far higher
     moves = peak >= LOOP_PEAK and mean >= LOOP_MEAN
-    (d / "loop.json").write_text(json.dumps({"peak": round(peak, 3), "mean": round(mean, 3), "frames": n, "seconds": seconds, "retrace_ratio": round(retrace, 3)}) + "\n")
-    print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
-          + ("" if ok0 else " — coverLoop(0) must draw the finished poster"))
-    print(f"{'✓' if moves else '✗'} visible motion · peak {peak:.0%} of the frame moves · mean {mean:.0%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.0%} mean"
-          + ("" if moves else " — a bigger move: the hero object travels, turns, opens or the scene shifts; a small hop or shimmer is invisible on a phone"))
-    print(f"{'✗' if push_in else '✓'} subject moves, not just the camera"
-          + (" — the loop is a push-in/zoom on the finished picture (redundant, editor 2026-12-04): animate the character or the picture's own parts — a gesture, an eye or hand, layers drifting at different speeds, the object doing its thing — and keep the framing" if push_in else ""))
+    window = rect_fill >= 0.92
+    sliding = slide[0] >= 0.35 and abs(slide[2]) + abs(slide[3]) >= 4
+    aligned = delta0 is None or delta0 <= 14
     progresses = retrace >= 0.16
+    honest = not (new and (window or sliding))
+    ok = ok0 and moves and not push_in and progresses and honest and aligned
+    (d / "loop.json").write_text(json.dumps({
+        "engine": m["engine"], "action": m.get("action"), "peak": round(peak, 3), "mean": round(mean, 3), "frames": n,
+        "seconds": seconds, "retrace_ratio": round(retrace, 3), "rect_window": round(rect_fill, 3),
+        "band_slide": {"score": round(slide[0], 3), "band": slide[1], "dx": slide[2], "dy": slide[3]},
+        "clip_delta0": None if delta0 is None else round(delta0, 1), "ok": ok}) + "\n")
+    print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {m['engine']} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
+          + ("" if ok0 else " — the loop must open on the finished poster"))
+    if delta0 is not None:
+        print(f"{'✓' if aligned else '✗'} Seedance clip matches the plate · Δ {delta0:.1f}"
+              + ("" if aligned else " — the take reframed or restyled the picture: re-brief (camera locked, style kept) or fall back"))
+    print(f"{'✓' if moves else '✗'} visible on a phone · peak {peak:.0%} · mean {mean:.1%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.1%} mean"
+          + ("" if moves else " — make the action bigger or longer: the object does its thing across a real area"))
+    print(f"{'✗' if push_in else '✓'} subject moves, not just the camera"
+          + (" — a push-in/zoom on the finished picture (redundant, editor 2026-12-04)" if push_in else ""))
+    print(f"{'✗' if window and new else '✓'} no cut-out window · biggest moving region fills {rect_fill:.0%} of its box"
+          + (" — a rectangle of the picture moves or darkens: a hole with nothing behind it (the closing-bell square, E-090)" if window and new else ""))
+    print(f"{'✗' if sliding and new else '✓'} nothing slides as one piece · worst band {slide[1] or '—'} {slide[0]:.2f} at ({slide[2]}, {slide[3]})"
+          + (" — a band of the picture is translated: parallax / a shaking ground (the oil cover, E-090)" if sliding and new else ""))
     print(f"{'✓' if progresses else '✗'} action progression · mirrored movement ratio {retrace:.2f}"
           + ("" if progresses else " — the action visibly reverses; use an independent response and hide the reset"))
-    return ok0 and moves and not push_in and progresses
+    if new:
+        print(f"  review {(d / 'loop-strip.jpg').relative_to(ROOT)} at phone size: is it the named action — \"{m.get('action')}\"? "
+              "No hole, no half-object left behind, no torn strip, no moving ground? Then write poster.json motion.review "
+              "\"pass: <what you see>\" (gate \"Cover motion reviewed\")")
+    return ok
 
 
 # ---------------------------------------------------------------- audit
