@@ -441,30 +441,32 @@
     ]
    },
    "cost": {
-    "session_pct": 10.0,
-    "weekly_pct": 0.0,
-    "account": "main",
+    "session_pct": 38.0,
+    "weekly_pct": 2.0,
+    "account": "B",
     "accounts": [
-     "main"
+     "B"
     ],
     "by_account": {
-     "main": {
-      "session_pct": 10.0,
-      "weekly_pct": 0.0,
-      "minutes": 5.5
+     "B": {
+      "session_pct": 38.0,
+      "weekly_pct": 2.0,
+      "minutes": 33.2
      }
     },
     "tokens": {
-     "input": 56,
-     "output": 26267,
-     "cache_read": 2412704,
-     "cache_write": 109130,
-     "total": 2548157
+     "input": 210,
+     "output": 82486,
+     "cache_read": 11525712,
+     "cache_write": 436799,
+     "total": 12045207
     },
-    "minutes": 5.5,
+    "minutes": 33.2,
     "failovers": 0,
-    "finished": "2026-12-08T12:30:17+00:00",
-    "kind": "postmarket"
+    "finished": "2026-12-08T14:57:52+00:00",
+    "kind": "revise",
+    "total_pct": 48.0,
+    "runs": 2
    }
   },
   {
