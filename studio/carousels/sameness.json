@@ -67,7 +67,8 @@
     "line chart of a stock decline with dashed threshold lines and an orange tail",
     "row of three cardboard boxes with coloured stripes in the hand-holes",
     "headline over a full-width photo band",
-    "photo strip of three kraft boxes with coloured bands along the foot"
+    "photo strip of three kraft boxes with coloured bands along the foot",
+    "row of three kraft boxes with coloured stripes in the hand-holes"
    ],
    "concepts": [
     "frame",
@@ -194,7 +195,8 @@
     "shipping label tag",
     "front-door jamb and hanging price tag on a sidewalk poster",
     "cardboard box with a pink hang tag on a string",
-    "price tag hanging on a string from a kraft box"
+    "price tag hanging on a string from a kraft box",
+    "kraft box on orange chair with a salmon hang tag on a string"
    ],
    "concepts": [
     "price",
@@ -346,7 +348,8 @@
     "two big index numerals stacked under a headline",
     "giant percentage numeral over body",
     "giant rupee numeral over body",
-    "giant rupee numeral behind the headline"
+    "giant rupee numeral behind the headline",
+    "giant rupee numeral 169 as huge display type"
    ],
    "concepts": [
     "bars",
@@ -5109,7 +5112,8 @@
    "name": "looping video cover over a photograph",
    "aliases": [
     "looping cover video",
-    "box rocking side to side in a loop (video cover)"
+    "box rocking side to side in a loop (video cover)",
+    "looping video cover rocking a photograph"
    ],
    "concepts": [
     "cover",
@@ -5474,7 +5478,8 @@
   "E464": {
    "name": "cardboard delivery box with a cut-out handle on a glossy orange chair",
    "aliases": [
-    "real photo still life of a kraft delivery box on a glossy orange moulded chair"
+    "real photo still life of a kraft delivery box on a glossy orange moulded chair",
+    "kraft cardboard delivery box with a handle cut-out resting on a glossy orange moulded chair"
    ],
    "concepts": [
     "box",
@@ -5504,7 +5509,8 @@
   "E467": {
    "name": "split panel of cream column beside glossy orange column",
    "aliases": [
-    "split panel light text column beside an orange glossy dome"
+    "split panel light text column beside an orange glossy dome",
+    "split panel of cream text column beside glossy orange column"
    ],
    "concepts": [
     "bars",
@@ -5518,7 +5524,8 @@
   "E468": {
    "name": "stack of receipt slips on an orange pad",
    "aliases": [
-    "stack of white paper slips under an orders a day label on the orange dome"
+    "stack of white paper slips under an orders a day label on the orange dome",
+    "stack of paper receipts under an orders a day label on the orange pad"
    ],
    "concepts": [
     "document",
@@ -5573,7 +5580,8 @@
   "E473": {
    "name": "inset mini chart card in a corner",
    "aliases": [
-    "inset mini line chart callout"
+    "inset mini line chart callout",
+    "inset mini line chart callout card"
    ],
    "concepts": [
     "card",
@@ -5598,7 +5606,8 @@
   "E475": {
    "name": "box shadow cast on the wall",
    "aliases": [
-    "real photo of a kraft box tipping off a glossy orange chair with a shadow on the butter wall"
+    "real photo of a kraft box tipping off a glossy orange chair with a shadow on the butter wall",
+    "kraft box tipping off a glossy orange chair with a soft shadow on the wall"
    ],
    "concepts": [
     "box",
@@ -5623,7 +5632,8 @@
   "E482": {
    "name": "blue down arrow and orange up arrow stuck on the box face",
    "aliases": [
-    "blue down arrow and orange up arrow appliqued on the box front"
+    "blue down arrow and orange up arrow appliqued on the box front",
+    "blue down arrow and orange up arrow stitched on the box face forming a tick"
    ],
    "concepts": [
     "arrow",
@@ -5723,7 +5733,9 @@
   },
   "E490": {
    "name": "giant type only headline slide with a tiny kraft photo chip",
-   "aliases": [],
+   "aliases": [
+    "giant type-only headline slide with a tiny kraft photo chip"
+   ],
    "concepts": [
     "chip",
     "giant",
@@ -5737,7 +5749,9 @@
   },
   "E491": {
    "name": "line chart of stock decline on a torn edge paper sheet",
-   "aliases": [],
+   "aliases": [
+    "line chart of stock decline on a torn-edge paper sheet"
+   ],
    "concepts": [
     "chart",
     "decline",
@@ -6528,6 +6542,17 @@
    "elements": [
     "E464",
     "E482",
+    "E018",
+    "E095",
+    "E096",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E249",
+    "E251",
+    "E308",
+    "E317",
     "E433",
     "E030",
     "E005",
@@ -6556,25 +6581,26 @@
     "E490",
     "E491",
     "E473",
-    "E105",
+    "E474",
     "E017"
    ],
    "phrases": [
-    "real photo still life of a kraft delivery box on a glossy orange moulded chair",
-    "blue down arrow and orange up arrow appliqued on the box front",
-    "box rocking side to side in a loop (video cover)",
-    "giant rupee numeral behind the headline",
+    "kraft cardboard delivery box with a handle cut-out resting on a glossy orange moulded chair",
+    "blue down arrow and orange up arrow stitched on the box face forming a tick",
+    "looping video cover rocking a photograph",
+    "giant rupee numeral 169 as huge display type",
     "glossy orange ribbon swoosh across the slide",
-    "real photo of a kraft box tipping off a glossy orange chair with a shadow on the butter wall",
-    "split panel light text column beside an orange glossy dome",
+    "kraft box tipping off a glossy orange chair with a soft shadow on the wall",
+    "split panel of cream text column beside glossy orange column",
     "blue bar chart with rent staff delivery labels inside an open kraft box",
-    "stack of white paper slips under an orders a day label on the orange dome",
-    "giant type only headline slide with a tiny kraft photo chip",
-    "line chart of stock decline on a torn edge paper sheet",
-    "inset mini line chart callout",
-    "three column text list with rule dividers",
-    "row of three cardboard boxes with coloured stripes in the hand-holes",
-    "price tag hanging on a string from a kraft box"
+    "stack of paper receipts under an orders a day label on the orange pad",
+    "giant type-only headline slide with a tiny kraft photo chip",
+    "line chart of stock decline on a torn-edge paper sheet",
+    "inset mini line chart callout card",
+    "three-column watch list with rules above the columns",
+    "row of three kraft boxes with coloured stripes in the hand-holes",
+    "kraft box on orange chair with a salmon hang tag on a string",
+    "headline over a full-width photo band"
    ]
   }
  }

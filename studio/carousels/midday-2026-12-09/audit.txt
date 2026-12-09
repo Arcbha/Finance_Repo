@@ -1,5 +1,5 @@
 FAIL — 1 gate(s)
-carousel midday-2026-12-09 · 8 slides · colour butter-wall-swiggy-orange-seat-kraft-parcel · 2026-12-09 10:14 UTC
+carousel midday-2026-12-09 · 8 slides · colour butter-wall-swiggy-orange-seat-kraft-parcel · 2026-12-09 10:26 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -75,8 +75,8 @@ carousel midday-2026-12-09 · 8 slides · colour butter-wall-swiggy-orange-seat-
 ✓ Cover family · slides 2–8 stay in the cover's photographic world · want COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; no flat code-drawn illustration beside it (editor 2026-11-30)
 ✓ Same artist · slides 2–7 in the art's medium (photo) · editor-art · want a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
 ✓ Fresh build · max overlap 0.16 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-✓ Composition echo · closest carousel-20261205 0.665 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✓ Sameness review · PASS · 32 elements, none resting (1 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Composition echo · closest premarket-2026-12-08 0.7 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+✓ Sameness review · PASS · 43 elements, none resting (1 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

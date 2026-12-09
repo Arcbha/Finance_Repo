@@ -1,91 +1,97 @@
 {
-  "id": "midday-2026-12-09",
-  "started": "2026-12-09T07:09:25Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-09T07:09:25Z",
-      "note": "/deepdive midday 2026-12-09"
-    },
-    {
-      "stage": "copy",
-      "at": "2026-12-09T07:17:07Z"
-    },
-    {
-      "stage": "options",
-      "at": "2026-12-09T07:23:30Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-09T07:23:30Z",
-      "note": "COVER OPTIONS midday-2026-12-09: two covers in RM Inbox → Studio → Cover options. a · same art — the editor's carton photo reimagined on a cobalt seat, the printed price line dipping raspberry and ticking up cobalt (studio's pick). c · wild — a dark-store aisle whose crate stacks trace the same fall and bounce. Both 1080×1350, palette butter-wall / cobalt / raspberry. Pick one and the cover loop and slides 2–8 follow."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-09T09:32:25Z"
-    },
-    {
-      "stage": "slide-build",
-      "at": "2026-12-09T09:50:24Z"
-    },
-    {
-      "stage": "audit",
-      "at": "2026-12-09T09:59:39Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-09T10:02:31Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-09T10:13:32Z"
-    },
-    {
-      "stage": "final",
-      "at": "2026-12-09T10:15:02Z"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-09T10:15:02Z",
-      "note": "Audit FAIL 1 gate: Cover motion honest (raw Seedance take frame-0 Δ 11.6 > 9). Every honesty measure passes (window 0.80, slide 0.10, alive 92%, peak 27%); the delivered loop opens on the cover (Δ 0.4). Desk-editor PASS, freshness PASS, poster audit PASS. Loop takes spent (3)."
-    }
+ "id": "midday-2026-12-09",
+ "started": "2026-12-09T07:09:25Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-09T07:09:25Z",
+   "note": "/deepdive midday 2026-12-09"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-09T07:17:07Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-09T07:23:30Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-09T07:23:30Z",
+   "note": "COVER OPTIONS midday-2026-12-09: two covers in RM Inbox → Studio → Cover options. a · same art — the editor's carton photo reimagined on a cobalt seat, the printed price line dipping raspberry and ticking up cobalt (studio's pick). c · wild — a dark-store aisle whose crate stacks trace the same fall and bounce. Both 1080×1350, palette butter-wall / cobalt / raspberry. Pick one and the cover loop and slides 2–8 follow."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-09T09:32:25Z"
+  },
+  {
+   "stage": "slide-build",
+   "at": "2026-12-09T09:50:24Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-12-09T09:59:39Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-09T10:02:31Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-09T10:13:32Z"
+  },
+  {
+   "stage": "final",
+   "at": "2026-12-09T10:15:02Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-09T10:15:02Z",
+   "note": "Audit FAIL 1 gate: Cover motion honest (raw Seedance take frame-0 Δ 11.6 > 9). Every honesty measure passes (window 0.80, slide 0.10, alive 92%, peak 27%); the delivered loop opens on the cover (Δ 0.4). Desk-editor PASS, freshness PASS, poster audit PASS. Loop takes spent (3)."
+  },
+  {
+   "stage": "revise",
+   "at": "2026-12-09T10:26:22Z",
+   "note": "Cover option a (v2 art) rendered PASS, loop reviewed, revised still delivered as slide 1; freshness PASS; carousel audit FAIL only on the raw-take fidelity line"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-09",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "revise",
+ "updated": "2026-12-09T10:26:22Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "cover 1/1",
+ "cost": {
+  "session_pct": 4.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-09",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-09T10:15:02Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "desk-editor",
-  "progress": "desk PASS, freshness PASS",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 4.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 4.0,
-        "weekly_pct": 0.0,
-        "minutes": 1.2
-      }
-    },
-    "tokens": {
-      "input": 18,
-      "output": 6661,
-      "cache_read": 447037,
-      "cache_write": 100007,
-      "total": 553723
-    },
-    "minutes": 1.2,
-    "failovers": 0,
-    "finished": "2026-12-09T10:03:48+00:00",
-    "kind": "revise",
-    "total_pct": 21.0,
-    "runs": 2
+    "minutes": 1.2
+   }
   },
-  "_ref": "local"
+  "tokens": {
+   "input": 18,
+   "output": 6661,
+   "cache_read": 447037,
+   "cache_write": 100007,
+   "total": 553723
+  },
+  "minutes": 1.2,
+  "failovers": 0,
+  "finished": "2026-12-09T10:03:48+00:00",
+  "kind": "revise",
+  "total_pct": 21.0,
+  "runs": 2
+ },
+ "_ref": "local",
+ "next": "cover-only revision delivered"
 }
