@@ -1,4 +1,7 @@
 {
+  "primary": {"provider": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com/anthropic",
+              "note": "editor 2026-12-09: Flash coordinates and does every build step; Claude only writes the words. Sol takes over if Flash fails."},
+  "words": {"provider": "claude", "model": "sonnet", "roles": ["storyteller", "pop-wit", "voice-coach"]},
   "coordinator": "gpt-6.2-sol",
   "coordinator_fallback": {"provider": "claude", "model": "sonnet", "account_policy": "weekly-left"},
   "roles": {

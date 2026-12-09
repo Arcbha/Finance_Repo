@@ -27,8 +27,13 @@ def role_definitions():
 
 
 def role_matrix(roles):
-    config = routing()["roles"]
-    return {name: config[role["model"]] for name, role in roles.items()}
+    """role → route. The words roles (editor 2026-12-09: "Flash does the build and keep Claude only for words") run on Claude
+    whatever their frontmatter says; every other role follows its `model:` class."""
+    data = routing()
+    config, words = data["roles"], data.get("words") or {}
+    word_route = {key: value for key, value in words.items() if key != "roles"}
+    return {name: dict(word_route, words=True) if name in words.get("roles", []) else config[role["model"]]
+            for name, role in roles.items()}
 
 
 def allowed_models(route):

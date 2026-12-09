@@ -151,7 +151,7 @@ jobs:
           git lfs pull auth -I "references/inbox/*.mp4,references/inbox/*/*.mp4,references/cards/*/clip.mp4" || echo "::warning::lfs pull failed — the studier works from sheets"
           git remote remove auth
           pip install -q -r requirements.txt 2>/dev/null || true
-      - name: Studio build (Sol coordinates · Opus creative · DeepSeek builder)
+      - name: Studio build (DeepSeek Flash coordinates · Claude words + Opus creative · Sol if Flash stops)
         id: codex
         if: steps.req.outputs.slug != ''
         continue-on-error: true
@@ -165,12 +165,13 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           SEEDANCE_API_KEYS: ${{ secrets.SEEDANCE_API_KEYS }}
           GH_TOKEN: ${{ github.token }}
+          RM_RUN_START: ${{ github.run_started_at }}
           REQ: ${{ steps.req.outputs.id }}
           ITEM: ${{ steps.req.outputs.item }}
           SLUG: ${{ steps.req.outputs.slug }}
           KIND: ${{ steps.req.outputs.kind }}
           NOTE: ${{ steps.req.outputs.note }}
-        run: bash engine/codex_studio_run.sh
+        run: bash engine/studio_run.sh
       - name: Fallback — Claude Sonnet when Sol is rate-limited (most weekly usage left first)
         id: fallback
         if: always() && steps.req.outputs.slug != '' && steps.codex.outcome == 'failure'

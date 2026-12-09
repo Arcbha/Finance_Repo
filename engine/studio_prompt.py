@@ -38,7 +38,24 @@ If the existing carousel is waiting for a choice, revise the cover options and k
 for the editor instead. Report success only after the revised cover is rendered and reviewed.
 """
     matrix = Path(models_path).read_text()
-    if mode == "claude":
+    if mode == "deepseek":
+        prefix = """Run as the DeepSeek Flash coordinator (editor 2026-12-09: "Flash does the build and keep Claude only for words").
+You do every build step yourself: reading the job and request files, gathering facts, layouts, carousel.json structure, Seedream
+requests, renders, audits, fixes, spacing, freshness and desk checks, job-ledger checkpoints and the cover loop. Read studio/jobs/{{SLUG}}.json
+and continue from the last finished stage; never redo a finished stage or regenerate a finished Seedream asset.
+For named clerical roles (spacer, freshness, desk-editor, critic, director and the other `model: sonnet` agents) either do their
+playbook yourself or call them with the Agent tool by name, run_in_background false; they run on Flash like you.
+
+WORDS ARE CLAUDE'S. Every reader-facing word (the picks' wording, every headline, cover line, slide line, chart label sentence,
+closing, both follow lines, the Instagram caption) is written by the storyteller role through the role server (below), and the
+pop-culture call by pop-wit. Batch: one storyteller call writes all the lines of the post into carousel.json (give it the facts,
+the slide plan with each slot's job and word limit, and studio/VOICE.md); one more call at most fixes the lines an audit or the desk
+flags. You may cut a line to fit a length gate only by removing words, never by rewording. If the role server says Claude is
+unavailable, write the words yourself by the storyteller playbook and note it in notes.md. When a cover selection is requested,
+end at the Studio cover-options checkpoint.
+
+""".replace("{{SLUG}}", os.environ.get("SLUG", ""))
+    elif mode == "claude":
         prefix = """Run as the Claude Sonnet coordinator. Sol (the Codex coordinator) reached its usage limit partway through this
 request, so its work moved to you. Everything Sol wrote is on disk: read studio/jobs/{{SLUG}}.json and the request's
 files, continue from the last finished stage, and never redo a finished stage or regenerate a finished Seedream asset
@@ -72,9 +89,10 @@ Studio cover-options checkpoint.
                 f"`python3 engine/studio_role.py run {name} --brief '<the exact stage brief>'` "
                 "as one shell command and wait on its session if it is still running. "
                 "Preserve the slug, relevant paths and earlier decisions in the brief. "
-                "Stop with the returned error if the assigned provider cannot run.\n"
+                + ("If Claude is unavailable, write the words yourself as its error says.\n" if route.get("words")
+                   else "Stop with the returned error if the assigned provider cannot run.\n")
             )
-    who = "Sonnet" if mode == "claude" else "Sol"
+    who = {"claude": "Sonnet", "deepseek": "Flash"}.get(mode, "Sol")
     prefix += (
         "The role server handles the artist's Astra fallback automatically if the Claude account pool is rate-limited. "
         "For a carousel, Opus directs both cover options, the shared palette and each downstream slide in cover-strategy.md. "

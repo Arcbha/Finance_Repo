@@ -79,6 +79,18 @@ def opus_dominant(used):
     return total > 0 and sum(w for name, w in weight.items() if "opus" in name.lower()) >= 0.9 * total
 
 
+def family_dominant(used, family):
+    """opus_dominant for any Claude family (the words roles run on Sonnet, editor 2026-12-09)"""
+    if family == "opus":
+        return opus_dominant(used)
+    if not used:
+        return True
+    keys = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")
+    weight = {name: sum(int(row.get(key) or 0) for key in keys) for name, row in used.items()}
+    total = sum(weight.values())
+    return total > 0 and sum(w for name, w in weight.items() if family in name.lower()) >= 0.9 * total
+
+
 def run_opus(directory, slug, role, model, brief, env):
     credentials = {key: os.environ[key] for key in CLAUDE_SECRETS if key in os.environ}
     with tempfile.TemporaryDirectory(dir=directory, prefix="opus-") as work:
@@ -110,15 +122,16 @@ def run_opus(directory, slug, role, model, brief, env):
             total = close()
             COST.write_text(json.dumps({**total, "failovers": failovers}) + "\n")
         if proc.returncode == 75:
-            raise RoleFailure("Both Claude accounts are unavailable for Opus.", opus_retry_at(credentials), "claude")
+            raise RoleFailure(f"Both Claude accounts are unavailable for {model}.", opus_retry_at(credentials), "claude")
         if proc.returncode or not log.is_file():
-            raise RoleFailure(f"Claude Opus {role['name']} did not complete. Check the Claude account pool.")
+            raise RoleFailure(f"Claude {model} {role['name']} did not complete. Check the Claude account pool.")
         reply = json.loads(Path("/tmp/claude_out.json").read_text())
         used = reply.get("modelUsage") or {}
-        if not opus_dominant(used):
-            raise RoleFailure(f"Claude {role['name']} reported a model other than Opus.")
+        family = "sonnet" if "sonnet" in model else "opus"
+        if not family_dominant(used, family):
+            raise RoleFailure(f"Claude {role['name']} reported a model other than {family.title()}.")
         if not reply.get("result"):
-            raise RoleFailure(f"Claude Opus {role['name']} returned no stage result.")
+            raise RoleFailure(f"Claude {model} {role['name']} returned no stage result.")
         return reply["result"]
 
 
@@ -179,6 +192,12 @@ class RoleServer(socketserver.UnixStreamServer):
 
     def run_artist(self, role, route, brief):
         definition = self.roles[role]
+        if route.get("words"):
+            try:
+                return route["model"], run_opus(self.directory, self.slug, definition, route["model"], brief, self.env)
+            except RoleFailure as exc:
+                raise RoleFailure(f"{exc} Claude is unavailable for the words: write them yourself from the {role} role file "
+                                  "and note 'words: Flash (Claude limited)' in notes.md.", None, exc.provider) from exc
         if self.opus_retry is None or self.opus_retry <= datetime.now(timezone.utc):
             try:
                 return route["model"], run_opus(self.directory, self.slug, definition, route["model"], brief, self.env)
@@ -244,7 +263,11 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"error": "Use the registered Codex agent for that role."}
         if not isinstance(brief, str) or not brief.strip() or len(brief) > 15_000:
             return {"error": "Pass a stage brief of up to 15,000 characters."}
-        if self.carousel_job and config["provider"] == "claude":
+        if config.get("words"):         # Claude writes the words (editor 2026-12-09); one call per batch of lines
+            brief += ("\n\nYou are the words role: write or rewrite only reader-facing words (headlines, slide lines, cover line, "
+                      "follow lines, closing, caption, picks' wording) and save them where the brief says. Read studio/VOICE.md "
+                      "and studio/SCRIPT-RULEBOOK.md. Do not render, audit, build layouts or touch images.")
+        elif self.carousel_job and config["provider"] == "claude":
             if self.carousel_edit and not self.cover_only:
                 return {"error": "Sol handles carousel revisions using the saved cover and palette."}
             if role != "poster-artist":
@@ -302,7 +325,7 @@ class RoleHandler(socketserver.StreamRequestHandler):
             marker = self.server.directory / "studio-roles-result.json"
             previous = json.loads(marker.read_text()) if marker.exists() else {"failures": {}}
             failures = previous["failures"]
-            if response.get("error"):
+            if response.get("error") and not self.server.matrix[role].get("words"):   # a words miss is written by Flash, not a failed build
                 failures[role] = {key: value for key, value in response.items() if key in ("error", "retry_at", "provider")}
             else:
                 failures.pop(role, None)

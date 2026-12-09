@@ -41,7 +41,10 @@ class StudioRoutingTests(unittest.TestCase):
                          {"poster-artist", "colorist"})
         matrix = studio_models.role_matrix(definitions)
         assignments = studio_models.build_agents(self.root)
-        self.assertEqual(set(assignments), {name for name, role in definitions.items() if role["model"] == "sonnet"})
+        words = set(studio_models.routing()["words"]["roles"])      # editor 2026-12-09: Claude writes the words
+        self.assertEqual(set(assignments), {name for name, role in definitions.items() if role["model"] == "sonnet"} - words)
+        for name in words:
+            self.assertEqual(matrix[name], {"provider": "claude", "model": "sonnet", "words": True})
         self.assertEqual(set(assignments.values()), {"gpt-6.2-sol"})
         self.assertEqual({path.stem for path in (self.root / "agents").glob("*.toml")}, set(assignments))
         for name in ("poster-artist", "colorist"):
@@ -288,3 +291,15 @@ class CodexExhausted(unittest.TestCase):
     def test_fallback_is_claude_sonnet(self):
         route = studio_models.routing()["coordinator_fallback"]
         self.assertEqual((route["provider"], route["model"], route["account_policy"]), ("claude", "sonnet", "weekly-left"))
+
+
+class FlashFirstTests(unittest.TestCase):
+    def test_primary_is_flash_and_prompt_keeps_words_on_claude(self):
+        import os, studio_prompt
+        self.assertEqual(studio_models.routing()["primary"]["provider"], "deepseek")
+        req = sorted((studio_models.ROOT / "studio/schedule/build").glob("*.json"))[-1].stem
+        os.environ.update(REQ=req, SLUG="test", KIND="premarket")
+        text = studio_prompt.build("/dev/null", "deepseek")
+        self.assertIn("DeepSeek Flash coordinator", text)
+        self.assertIn("WORDS ARE CLAUDE'S", text)
+        self.assertIn("studio_role.py run storyteller", text)
