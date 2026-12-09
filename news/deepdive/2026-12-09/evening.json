@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "edition": "evening",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-09T19:10:00+05:30",
   "decide_by": "2026-12-09T19:30:00+05:30",
   "excluded": [
@@ -198,6 +198,8 @@
       "cover_claim": "Data shared, but the expiry question stays open"
     }
   ],
-  "by": "storyteller",
-  "desk": "PASS with 2 edits: order c1,c2,c3,c5,c4 (top c1; c4 demoted last — jargon title, litigant named, allegation-heavy); cover_claim added to all five (<=9 words, tension word; c4 title trimmed to 9). Lenses stock c2 / sector c1 / macro c3,c5 — balanced, and not a repeat of pre, post or the Swiggy midday dive. c1 must name 2-4 listed port/logistics names (Adani Ports, JSW Infrastructure, Concor) before the ₹ figure; c2 is the sharpest story with a live 11 Dec deadline; c3 lead with the November ETF outflow, not 'tonight's Fed', which is stale by morning; c5's RBI 7.5% projection needs the MPC statement as second source."
+  "by": "scheduler",
+  "desk": "PASS with 2 edits: order c1,c2,c3,c5,c4 (top c1; c4 demoted last — jargon title, litigant named, allegation-heavy); cover_claim added to all five (<=9 words, tension word; c4 title trimmed to 9). Lenses stock c2 / sector c1 / macro c3,c5 — balanced, and not a repeat of pre, post or the Swiggy midday dive. c1 must name 2-4 listed port/logistics names (Adani Ports, JSW Infrastructure, Concor) before the ₹ figure; c2 is the sharpest story with a live 11 Dec deadline; c3 lead with the November ETF outflow, not 'tonight's Fed', which is stale by morning; c5's RBI 7.5% projection needs the MPC statement as second source.",
+  "chosen": "c1",
+  "chosen_at": "2026-12-09T19:32:51+05:30"
 }
