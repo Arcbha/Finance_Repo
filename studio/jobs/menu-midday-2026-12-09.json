@@ -14,14 +14,17 @@
   {
    "stage": "candidates",
    "at": "2026-12-09T06:13:07Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-09T06:16:01Z"
   }
  ],
  "command": "/deepdive-menu midday 2026-12-09",
  "pipeline": "carousel",
- "status": "open",
- "stage": "candidates",
- "next": "desk-editor picks",
- "updated": "2026-12-09T06:13:07Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-09T06:16:01Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",
