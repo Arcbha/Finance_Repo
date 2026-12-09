@@ -1,6 +1,7 @@
 {
-  "primary": {"provider": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com/anthropic",
-              "note": "editor 2026-12-09: Flash coordinates and does every build step; Claude only writes the words. Sol takes over if Flash fails."},
+  "primary": {"mode": "planner", "provider": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com/anthropic",
+              "planner_order": ["claude-sonnet", "sol"],
+              "note": "editor 2026-12-09: Sonnet (Sol when Sonnet is limited, and vice versa) plans and briefs; DeepSeek Flash workers (engine/flash_agent.py, a fresh small context per stage) do the work. Flash down → the Sol coordinator; words roles stay on Claude only in that fallback."},
   "words": {"provider": "claude", "model": "sonnet", "roles": ["storyteller", "pop-wit", "voice-coach"]},
   "coordinator": "gpt-6.2-sol",
   "coordinator_fallback": {"provider": "claude", "model": "sonnet", "account_policy": "weekly-left"},

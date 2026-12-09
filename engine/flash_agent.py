@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""engine/flash_agent.py — one DeepSeek Flash work stage in a small, fresh context (editor 2026-12-09: "Claude/Codex should delegate
+jobs to Deepseek … sonnet doing minimal actual code reading … it just passes intention and plan with very well worded instructions
+to DS who actually does all the work" · "fix the re-read and re-cache … it shouldnt be consuming this much", E-093).
+
+Why not Claude Code on DeepSeek (the 2026-12-09 first try): every tool call re-sent its whole history plus the auto-loaded
+CLAUDE.md/AGENTS.md (~350 k tokens by the end; 248 calls = 86 M cached tokens, $0.52). Here a stage starts from a ~1 k-token system
+prompt + the planner's brief, tool output is capped, and old tool output is trimmed once the context passes CONTEXT_CHARS. The
+history is append-only between trims, so DeepSeek's prefix cache still hits on every call.
+
+  python3 engine/flash_agent.py --stage copy --role storyteller --brief-file /tmp/brief.md [--max-turns 40]
+  python3 engine/flash_agent.py --prompt-file /tmp/prompt.md            (a whole small job, e.g. Market Now's Top 5)
+
+Talks to engine/deepseek_proxy.py (RM_FLASH_RELAY, default http://127.0.0.1:8787), which holds the key. Prints the stage report
+(≤ 1,500 chars) and appends {stage, turns, tokens…} to $RUNNER_TEMP/flash-stages.jsonl. Exit 0 done · 1 failed · 2 relay down.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RELAY = os.environ.get("RM_FLASH_RELAY", "http://127.0.0.1:8787")
+TOOL_OUT = 6000            # chars of one tool result kept (head + tail)
+READ_LINES = 300           # most lines one read returns
+CONTEXT_CHARS = 220_000    # ≈ 55 k tokens: past this, older tool output is trimmed
+KEEP_RECENT = 8            # tool results that are never trimmed
+
+SYSTEM = """You are a DeepSeek Flash worker in The Rupee Magazine studio (repo: {root}). You do ONE stage, exactly as the planner's
+brief says, then stop. Work like a careful production engineer:
+- Read narrowly: `grep` for the section you need, then `read` that range. Never read a whole file over 300 lines; never re-read a
+  file you already read in this stage unless it changed. Prefer one command that prints a short answer over a long dump.
+- Run the checks the brief names and fix what fails (at most 3 rounds), then report.
+- House rules that always hold: colours only from the post's color.json (the colorist's); no SVG/canvas-drawn figures, faces or
+  scenes (pictures are pixels); never name or show the news source; every figure on screen has two sources in notes.md; Inter for body
+  text; checkpoint with `python3 engine/jobs.py stage …` when the brief says so; never spend paid credits except the Seedream /
+  Seedance / role calls the brief asks for.
+- Final answer (no tool call): a report of at most 12 lines: DONE or BLOCKED · files written (paths) · checks run with result ·
+  anything the planner must decide. No preamble.
+{role}"""
+
+TOOLS = [
+    {"name": "bash", "description": "Run a shell command in the repo root. Output is capped; keep it short (grep, head, python -c).",
+     "input_schema": {"type": "object", "properties": {"command": {"type": "string"}, "timeout": {"type": "integer"}},
+                      "required": ["command"]}},
+    {"name": "read", "description": f"Read lines of a file (1-based offset, at most {READ_LINES} lines).",
+     "input_schema": {"type": "object", "properties": {"path": {"type": "string"}, "offset": {"type": "integer"},
+                                                       "limit": {"type": "integer"}}, "required": ["path"]}},
+    {"name": "grep", "description": "ripgrep a pattern; returns matching lines with numbers (capped).",
+     "input_schema": {"type": "object", "properties": {"pattern": {"type": "string"}, "path": {"type": "string"},
+                                                       "glob": {"type": "string"}}, "required": ["pattern"]}},
+    {"name": "write", "description": "Create or overwrite a file with the given content.",
+     "input_schema": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}},
+                      "required": ["path", "content"]}},
+    {"name": "edit", "description": "Replace one exact, unique occurrence of old with new in a file.",
+     "input_schema": {"type": "object", "properties": {"path": {"type": "string"}, "old": {"type": "string"},
+                                                       "new": {"type": "string"}}, "required": ["path", "old", "new"]}},
+]
+
+
+def cap(text):
+    text = text if isinstance(text, str) else str(text)
+    if len(text) <= TOOL_OUT:
+        return text
+    return text[:4200] + f"\n… [{len(text) - 5700} chars cut — narrow the command] …\n" + text[-1500:]
+
+
+def inside(path):
+    p = (ROOT / path).resolve() if not os.path.isabs(path) else Path(path).resolve()
+    allowed = [ROOT, Path(os.environ.get("RUNNER_TEMP", "/tmp")).resolve(), Path("/tmp").resolve()]
+    if not any(p == a or a in p.parents for a in allowed):
+        raise ValueError(f"{path} is outside the repo and temp folders")
+    return p
+
+
+def run_tool(name, args):
+    try:
+        if name == "bash":
+            t = max(5, min(int(args.get("timeout") or 300), 900))
+            r = subprocess.run(args["command"], shell=True, cwd=ROOT, capture_output=True, text=True, timeout=t)
+            return cap(f"exit {r.returncode}\n{r.stdout}{r.stderr}")
+        if name == "read":
+            lines = inside(args["path"]).read_text(errors="replace").splitlines()
+            off = max(1, int(args.get("offset") or 1))
+            lim = max(1, min(int(args.get("limit") or READ_LINES), READ_LINES))
+            body = "\n".join(f"{i}\t{l}" for i, l in enumerate(lines[off - 1:off - 1 + lim], off))
+            more = f"\n[{len(lines)} lines total]" if off - 1 + lim < len(lines) else ""
+            return cap(body + more)
+        if name == "grep":
+            cmd = ["rg", "-n", "--no-heading", "-m", "40", args["pattern"], args.get("path") or "."]
+            if args.get("glob"):
+                cmd[1:1] = ["-g", args["glob"]]
+            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=60)
+            return cap(r.stdout or "no match")
+        if name == "write":
+            p = inside(args["path"])
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(args["content"])
+            return f"wrote {p} ({len(args['content'])} chars)"
+        if name == "edit":
+            p = inside(args["path"])
+            s = p.read_text()
+            n = s.count(args["old"])
+            if n != 1:
+                return f"edit failed: old text found {n} times (must be exactly once)"
+            p.write_text(s.replace(args["old"], args["new"]))
+            return "edited"
+        return f"unknown tool {name}"
+    except subprocess.TimeoutExpired:
+        return "timed out — split the command"
+    except Exception as exc:          # noqa: BLE001 — every tool error goes back to the model as text
+        return f"error: {type(exc).__name__}: {exc}"
+
+
+def call(messages, system, max_tokens=6000):
+    body = json.dumps({"model": "deepseek-flash", "max_tokens": max_tokens, "system": system,
+                       "tools": TOOLS, "messages": messages}).encode()
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(RELAY + "/v1/messages", data=body, headers={
+                "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay"})
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500 and exc.code != 429:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 3:
+                raise
+        time.sleep(4 * (attempt + 1))
+    raise RuntimeError("DeepSeek did not answer")
+
+
+def size(messages):
+    return sum(len(json.dumps(m["content"])) for m in messages)
+
+
+def trim(messages):
+    """blank the oldest tool results (keep the last KEEP_RECENT): breaks the cache once, keeps every later call small"""
+    results = [(i, j) for i, m in enumerate(messages) if m["role"] == "user" and isinstance(m["content"], list)
+               for j, b in enumerate(m["content"]) if b.get("type") == "tool_result"]
+    for i, j in results[:-KEEP_RECENT]:
+        b = messages[i]["content"][j]
+        if b.get("content") != "[older output trimmed]":
+            b["content"] = "[older output trimmed]"
+
+
+def role_text(role):
+    if not role:
+        return ""
+    f = ROOT / ".claude/agents" / f"{role}.md"
+    if not re.fullmatch(r"[a-z][a-z0-9-]*", role) or not f.is_file():
+        raise SystemExit(f"no agent file for role {role}")
+    body = f.read_text().split("\n---\n", 1)[-1].strip()
+    return f"\nYou act as the studio's {role}. Its playbook (follow it; read the files it names only as the brief needs):\n" + body[:9000]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", default="job")
+    ap.add_argument("--role")
+    ap.add_argument("--brief-file")
+    ap.add_argument("--prompt-file")
+    ap.add_argument("--max-turns", type=int, default=45)
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
+    system = SYSTEM.format(root=ROOT, role=role_text(a.role))
+    messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n{brief}"}]
+    used = {"input": 0, "output": 0, "cache_read": 0}
+    report, status, turns = "", "failed", 0
+    try:
+        for turns in range(1, a.max_turns + 1):
+            if size(messages) > CONTEXT_CHARS:
+                trim(messages)
+            r = call(messages, system)
+            u = r.get("usage") or {}
+            used["input"] += int(u.get("input_tokens") or 0)
+            used["output"] += int(u.get("output_tokens") or 0)
+            used["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
+            content = r.get("content") or []
+            messages.append({"role": "assistant", "content": content})
+            calls = [b for b in content if b.get("type") == "tool_use"]
+            if not calls:
+                report = "\n".join(b.get("text", "") for b in content if b.get("type") == "text").strip()
+                status = "done"
+                break
+            messages.append({"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": b["id"], "content": run_tool(b["name"], b.get("input") or {})}
+                for b in calls]})
+            if turns == a.max_turns - 2:
+                messages[-1]["content"].append({"type": "text", "text": "Two turns left: finish the essential step and report."})
+        else:
+            report = f"BLOCKED: stage {a.stage} hit {a.max_turns} turns without finishing — split it into smaller stages."
+    except (urllib.error.URLError, RuntimeError, ConnectionError) as exc:
+        print(f"Flash relay unavailable: {exc}", file=sys.stderr)
+        sys.exit(2)
+    report = report[-1500:] or "BLOCKED: no report"
+    row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, **used,
+           "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
+    with log.open("a") as f:
+        f.write(json.dumps(row) + "\n")
+    if a.out:
+        Path(a.out).write_text(report)
+    print(report)
+    print(f"[flash {a.stage}: {turns} calls · {used['input'] + used['cache_read']:,} in ({used['cache_read']:,} cached) · "
+          f"{used['output']:,} out]")
+    sys.exit(0 if status == "done" and not report.startswith("BLOCKED") else 1)
+
+
+if __name__ == "__main__":
+    main()

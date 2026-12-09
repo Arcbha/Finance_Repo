@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""engine/test_flash_agent.py — the lean Flash stage worker against a fake Anthropic-format relay (no key, no spend)."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Fake(BaseHTTPRequestHandler):
+    calls = []
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+        Fake.calls.append(body)
+        if len(Fake.calls) == 1:
+            out = {"content": [{"type": "tool_use", "id": "t1", "name": "bash", "input": {"command": "echo flash-ok"}}],
+                   "stop_reason": "tool_use", "usage": {"input_tokens": 900, "cache_read_input_tokens": 0, "output_tokens": 20}}
+        else:
+            out = {"content": [{"type": "text", "text": "DONE · nothing written · echo ran"}], "stop_reason": "end_turn",
+                   "usage": {"input_tokens": 60, "cache_read_input_tokens": 900, "output_tokens": 12}}
+        data = json.dumps(out).encode()
+        self.send_response(200); self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(data))); self.end_headers(); self.wfile.write(data)
+
+    def log_message(self, *a):
+        pass
+
+
+class FlashAgentTests(unittest.TestCase):
+    def test_tool_loop_report_and_log(self):
+        server = HTTPServer(("127.0.0.1", 0), Fake)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with tempfile.TemporaryDirectory() as tmp:
+            brief, log = Path(tmp, "brief.md"), Path(tmp, "stages.jsonl")
+            brief.write_text("Run echo and report.")
+            env = dict(os.environ, RM_FLASH_RELAY=f"http://127.0.0.1:{server.server_port}", RM_FLASH_LOG=str(log))
+            r = subprocess.run([sys.executable, str(ROOT / "engine/flash_agent.py"), "--stage", "t", "--role", "spacer",
+                                "--brief-file", str(brief)], env=env, capture_output=True, text=True, timeout=60)
+        server.shutdown()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("DONE", r.stdout)
+        second = Fake.calls[1]["messages"]
+        self.assertEqual(Fake.calls[0]["messages"], second[:1])            # append-only: the cached prefix is resent unchanged
+        self.assertIn("flash-ok", json.dumps(second[-1]))
+        self.assertIn("spacer", json.dumps(Fake.calls[0]).lower())          # the role's playbook went in with the brief
+
+    def test_trim_keeps_recent_results(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import flash_agent
+        msgs = [{"role": "user", "content": "brief"}]
+        for i in range(30):
+            msgs.append({"role": "assistant", "content": [{"type": "tool_use", "id": f"t{i}", "name": "bash", "input": {}}]})
+            msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 9000}]})
+        flash_agent.trim(msgs)
+        self.assertLess(flash_agent.size(msgs), flash_agent.CONTEXT_CHARS)
+        self.assertEqual(msgs[-1]["content"][0]["content"], "x" * 9000)
+
+
+if __name__ == "__main__":
+    unittest.main()
