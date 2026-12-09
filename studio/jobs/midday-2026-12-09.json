@@ -39,18 +39,22 @@
   {
    "stage": "desk",
    "at": "2026-12-09T10:13:32Z"
+  },
+  {
+   "stage": "final",
+   "at": "2026-12-09T10:15:02Z"
   }
  ],
  "command": "/deepdive midday 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk",
- "next": "freshness review + desk-editor final, then cover loop",
- "updated": "2026-12-09T10:13:32Z",
+ "stage": "final",
+ "next": "done",
+ "updated": "2026-12-09T10:15:02Z",
  "branch": "main",
  "where": "github",
  "agent": "desk-editor",
- "progress": "final",
+ "progress": "desk PASS, freshness PASS",
  "cost": {
   "session_pct": 17.0,
   "weekly_pct": 1.0,
