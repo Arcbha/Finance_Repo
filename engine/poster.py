@@ -1152,6 +1152,15 @@ def audit(slug, d, spec, m, png):
                       f"{sh_} SVG shapes (≤ {SVG_FURNITURE} furniture) · {cv_} 2D-canvas drawing calls",
                       "pictures are pixels: the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D (stage3d) or shaders — "
                       "no figure, character, prop or scene drawn in SVG or 2D canvas (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)")
+            # no box behind the carousel's "Swipe →" (editor 2026-12-09, E-092, midday-2026-12-09: an opaque butter plate was laid on the seat
+            # at the bottom right "not in the middle of the centre … very odd"): the footer sits on the picture, never on a made-up panel
+            if str(spec.get("created") or "") >= "2026-12-09":
+                html3_ = (POSTERS / slug / spec.get("html", "poster.html"))
+                src3_ = html3_.read_text(errors="ignore") if html3_.exists() else ""
+                box_ = re.findall(r"\.[\w-]*(?:swipe|foot)[\w-]*\s*\{[^}]*background", src3_, re.I) + re.findall(r"class=\"[^\"]*(?:swipe|foot)[\w-]*plate", src3_, re.I)
+                check("No box behind Swipe", not box_, "the footer sits on the picture" if not box_ else f"{len(box_)} panel(s) behind the Swipe → footer",
+                      "never a plate/box/pill under 'Swipe →': keep the picture's bottom-right calm in the Seedream prompt and pick a legible approved ink "
+                      "(carousel.json slide 1 chromeColors.swipe, colorist token) — COVER-PLAYBOOK §11, E-092")
             # the data becomes a world (editor 2026-11-29, on market-top5-nov26's glass ceiling: "empower our workflows that they can
             # independently create such visuals both in terms of thinking and visual independence … they were not prompted from my
             # side but it went to make it itself"): the artist writes the world it invented — COVER-PLAYBOOK §10. New covers only.

@@ -62,6 +62,7 @@ rc=0
 ANTHROPIC_BASE_URL="http://127.0.0.1:$port" ANTHROPIC_AUTH_TOKEN=relay ANTHROPIC_MODEL="$model" \
 ANTHROPIC_DEFAULT_SONNET_MODEL="$model" ANTHROPIC_DEFAULT_OPUS_MODEL="$model" ANTHROPIC_DEFAULT_HAIKU_MODEL="$model" \
 ANTHROPIC_SMALL_FAST_MODEL="$model" CLAUDE_CODE_SUBAGENT_MODEL="$model" CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=150000 CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=70 \
   timeout --kill-after=30 "$budget" claude -p "$(cat "$tmp/prompt.md")" --permission-mode acceptEdits --output-format json \
     --allowedTools Read Write Edit Glob Grep WebFetch Agent Task Skill Bash \
     > "$tmp/out.json" 2> "$tmp/err.txt" || rc=$?
