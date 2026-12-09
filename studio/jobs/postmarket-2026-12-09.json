@@ -1,61 +1,61 @@
 {
-  "id": "postmarket-2026-12-09",
-  "started": "2026-12-09T10:33:08Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-09T10:33:08Z",
-      "note": "/postmarket 2026-12-09"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-09T10:35:29Z"
-    },
-    {
-      "stage": "options",
-      "at": "2026-12-09T11:03:17Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-09T11:03:21Z",
-      "note": "COVER OPTIONS postmarket-2026-12-09: a The level scale · c Over and under in RM Inbox → Studio → Cover options"
-    }
+ "id": "postmarket-2026-12-09",
+ "started": "2026-12-09T10:33:08Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-09T10:33:08Z",
+   "note": "/postmarket 2026-12-09"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-09T10:35:29Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-09T11:03:17Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-09T11:03:21Z",
+   "note": "COVER OPTIONS postmarket-2026-12-09: a The level scale · c Over and under in RM Inbox → Studio → Cover options"
+  }
+ ],
+ "command": "/postmarket 2026-12-09",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "options",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options",
+ "updated": "2026-12-09T13:03:49Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "deepseek-flash",
+ "progress": "2 cover options published",
+ "cost": {
+  "session_pct": 10.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/postmarket 2026-12-09",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "options",
-  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
-  "updated": "2026-12-09T11:03:21Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "deepseek-flash",
-  "progress": "2 cover options published",
-  "blocked": "COVER OPTIONS postmarket-2026-12-09: a The level scale · c Over and under in RM Inbox → Studio → Cover options",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 10.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 10.0,
-        "weekly_pct": 1.0,
-        "minutes": 5.2
-      }
-    },
-    "tokens": {
-      "input": 58,
-      "output": 24798,
-      "cache_read": 2122640,
-      "cache_write": 139135,
-      "total": 2286631
-    },
-    "minutes": 5.2,
-    "failovers": 0,
-    "finished": "2026-12-09T10:51:43+00:00",
-    "kind": "postmarket"
-  }
+    "minutes": 5.2
+   }
+  },
+  "tokens": {
+   "input": 58,
+   "output": 24798,
+   "cache_read": 2122640,
+   "cache_write": 139135,
+   "total": 2286631
+  },
+  "minutes": 5.2,
+  "failovers": 0,
+  "finished": "2026-12-09T10:51:43+00:00",
+  "kind": "postmarket"
+ },
+ "_ref": "local"
 }
