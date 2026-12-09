@@ -42,8 +42,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Spacing — failed in 3 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 - **Last seen:** postmarket-2026-12-09 — slide 1: heading→hero gap 8 px < 32 — “Underneath, the money” → “split.”; slide 2: tag→heading gap 18 px < 28 — “9 December · Close” → “It touched 26,041.85 and”; slide 2: body→tag gap 21 px < 32 — “Bank Nifty” → “India VIX is 14.43, so o”;
-- **Cleared before** on premarket-2026-12-09 by changing: `slides[1].copy[0]` → Flows set up the open.; `slides[1].heading` → Flows set up the open.
 - **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+- **Cleared before** on postmarket-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 
 ## Sameness review — failed in 3 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back

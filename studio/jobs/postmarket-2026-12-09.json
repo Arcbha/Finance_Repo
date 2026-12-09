@@ -56,18 +56,22 @@
   {
    "stage": "audit-1",
    "at": "2026-12-09T12:48:30Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-09T12:51:02Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "audit-1",
+ "stage": "spacing",
  "next": "spacing, freshness, desk, cover loop",
- "updated": "2026-12-09T12:48:30Z",
+ "updated": "2026-12-09T12:51:02Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "",
+ "agent": "spacer",
+ "progress": "8 slides: kicker→heading 30, heading→body 34, rows 17, figure gap 34; spacing.py ✓",
  "cost": {
   "session_pct": 10.0,
   "weekly_pct": 1.0,
