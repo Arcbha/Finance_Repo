@@ -52,14 +52,18 @@
   {
    "stage": "slides-2-4",
    "at": "2026-12-09T21:48:32Z"
+  },
+  {
+   "stage": "slides-5-8",
+   "at": "2026-12-09T23:10:05Z"
   }
  ],
  "command": "/deepdive evening 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-2-4",
+ "stage": "slides-5-8",
  "next": "cover option c",
- "updated": "2026-12-09T21:48:32Z",
+ "updated": "2026-12-09T23:10:05Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

@@ -187,7 +187,11 @@
     "brand": "coral_hi",
     "swipe": "soft_dark"
    },
-   "chromeInk": "light"
+   "chromeInk": "light",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-09/assets/seedream/slide-5-up.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-09/build/slide-5.png"
   },
   {
    "type": "clip",
@@ -224,7 +228,11 @@
     "brand": "coral_text",
     "swipe": "soft"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-09/assets/seedream/slide-6-up.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-09/build/slide-6.png"
   },
   {
    "type": "clip",
@@ -255,7 +263,11 @@
     "brand": "coral_text",
     "swipe": "soft"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-09/assets/seedream/slide-7-up.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-09/build/slide-7.png"
   },
   {
    "type": "end",
@@ -285,7 +297,11 @@
     "brand": "coral_text",
     "swipe": "soft"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-09/assets/seedream/slide-8.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-09/build/slide-8.png"
   }
  ],
  "caption": "Sagarmala 2.0 puts ₹8,872.85 crore on the table for ten years — about ₹887 crore a year for all of India's ports. The centre pays at most half of a project, and only to states, territories and major ports that win a challenge and sign reform terms. Private terminals sit outside it.",
