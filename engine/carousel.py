@@ -2064,6 +2064,12 @@ def audit(slug, d, spec, slides, theme, meas):
         _vt = [" ".join(x["text"] for x in SHOT_TXT[i]) if i in SHOT_TXT else " ".join(str(x) for x in (s.get("copy") or []))
                for i, s in enumerate(slides)]
         _vok, _vseen = _voice.gate(slug, _vt + [_voice.post_text(slug)])
+        try:                        # the editor's saved headlines this post carries rest 30 days (voice.py headlines)
+            _vh = _voice.settle(slug, "\n".join(_vt + [_voice.post_text(slug)]))
+            if _vh:
+                _vseen += f" · editor headline(s) used: {', '.join(_vh)}"
+        except Exception:
+            pass
     except Exception as e:          # the guard is cheap and local; a crash must not pass silently
         _vok, _vseen = False, f"voice guard error: {e}"
     check("Voice not copied", _vok, _vseen,
