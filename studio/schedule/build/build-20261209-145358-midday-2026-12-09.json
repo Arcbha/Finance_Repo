@@ -3,11 +3,42 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-09T14:53:58+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-09T14:53:58+05:30",
   "started": "2026-12-09T15:00:14+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "FAIL — 1 gate(s)",
+  "preview": "studio/carousels/midday-2026-12-09/contact.jpg",
+  "finished": "2026-12-09T15:45:18+05:30",
+  "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 4.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.2
+      }
+    },
+    "tokens": {
+      "input": 18,
+      "output": 6661,
+      "cache_read": 447037,
+      "cache_write": 100007,
+      "total": 553723
+    },
+    "minutes": 1.2,
+    "failovers": 0,
+    "finished": "2026-12-09T10:03:48+00:00",
+    "kind": "revise",
+    "total_pct": 21.0,
+    "runs": 2
+  }
 }
