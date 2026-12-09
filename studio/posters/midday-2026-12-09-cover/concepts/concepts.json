@@ -5,7 +5,7 @@
    "kind": "same-art",
    "from": "editor-art",
    "title": "Swiggy hit a record low, then rallied 10%",
-   "idea": "The editor's photographed takeaway carry box, recast: it rests at the very bottom of a glossy cobalt moulded seat whose shell curves down from a high left rim to the low and back up a shorter right rim — the year's fall and today's bounce as one piece of furniture. The carton's side carries only a screen-printed price line, dipping in raspberry and ticking up in cobalt.",
+   "idea": "The editor's photographed carry box, recast as the real Swiggy parcel: a brown kraft gable-top carton resting at the very bottom of a glossy Swiggy-orange moulded seat whose shell curves down from a high left rim to the low and back up a shorter right rim — the year's fall and today's bounce as one piece of furniture. The carton's side carries only a screen-printed tick: a long cobalt stroke down with a small down-arrowhead at the low, then a shorter orange stroke up with an up-arrowhead.",
    "beats": "Same studio photo, same carton and glossy shell, same soft daylight and reflection; fresh angle: the seat's profile becomes the price chart, the box is the delivery business sitting at its record low, rocking as it bounces.",
    "html": "a.html",
    "seedreamAsset": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a.png",
@@ -16,15 +16,15 @@
      "bookmarks/20261128-191440-shots-46/01.jpg",
      "studio/artwork/bm-20261128-191440-shots-46-midday-2026-12-09/art.jpg"
     ],
-    "prompt": "Studio product photograph, the same look as the reference: a plain white cardboard gable-top takeaway carry box with a die-cut handle, matte board with soft creases, resting at the lowest point of a glossy moulded plastic seat shell. Seen from a low three-quarter side angle so the shell's profile reads as a deep curve: the left rim rises high and out of frame-left, the curve drops to the box, then climbs back up a shorter right rim. The seat is glossy saturated cobalt-sky blue with a crisp specular highlight and a soft mirror reflection of the box in the plastic. On the box's long side, screen-printed in puffy raised ink like the reference lettering: one thick simple line chart only — it slopes down from upper-left to a sharp low point in raspberry ink, then ticks upward a short way in deep cobalt ink. No letters, no numbers, no logo on the box. Background: a seamless soft pale butter-cream wall, evenly lit, out of focus, empty over the upper 42% of the frame. Soft daylight from the left, gentle contact shadow under the box, shallow depth of field, fine film grain. 4:5 portrait, 1080x1350, box centred horizontally, its top edge at about 58% of the frame height.",
-    "negative": "no text, no letters, no numbers, no logo, no HOP, no slogan, no brand orange, no green seat, no person, no hands, no food spilling, no coin, no sun, no circle motif, no flat vector, no CG plastic-toy look, no watermark",
-    "anchored": "the white gable carton and handle, the glossy moulded seat, soft studio daylight, mirror reflection, screen-print ink texture, pale seamless wall",
-    "changes": "camera lower and side-on so the seat reads as a dip; seat recoloured cobalt-sky (the colorist's token); HOP and the slogan removed; the print is a price line, not words"
+    "prompt": "Studio product photograph, the same look as the reference: a brown kraft corrugated cardboard food-delivery parcel carton like a real Swiggy delivery box — gable top, die-cut carry handle, natural kraft-brown board (around #C69A6A, darker #A97C4E in shadow, lighter #DDBB8F on the lit edge), soft creases and fold lines — resting at the lowest point of a glossy moulded plastic seat shell. Seen from a low three-quarter side angle so the shell's profile reads as a deep curve: the left rim rises high and out of frame-left, the curve drops to the box, then climbs back up a shorter right rim. The seat is glossy saturated warm orange (Swiggy orange, around #F47B20, deeper #C9560C in its shadows) with a crisp specular highlight and a soft mirror reflection of the box in the plastic. On the box's long side, screen-printed in puffy raised ink like the reference lettering: one bold tick/checkmark line only, two contrasting colours on a thin cream underbase keyline — a long stroke slanting DOWN from upper-left in deep cobalt blue (#0F4AA0) ending in a small arrowhead pointing down at the lowest point, then a shorter stroke going UP to the right in bright orange (#F47B20) ending in a small arrowhead pointing up. It reads first going down, then up. No letters, no numbers, no logo on the box. Background: a seamless soft pale butter-cream wall (#F4EDC8), evenly lit, out of focus, empty over the upper 42% of the frame. Soft daylight from the left, gentle contact shadow under the box, shallow depth of field, fine film grain. 4:5 portrait, 1080x1350, box centred horizontally, its top edge at about 58% of the frame height.",
+    "negative": "no text, no letters, no numbers, no logo, no Swiggy wordmark, no HOP, no slogan, no white box, no white carton, no blue seat, no green seat, no pink or raspberry ink, no single-colour tick, no person, no hands, no food spilling, no coin, no sun, no circle motif, no flat vector, no CG plastic-toy look, no watermark",
+    "anchored": "the gable carton and handle, the glossy moulded seat, soft studio daylight, mirror reflection, screen-print ink texture, pale seamless wall",
+    "changes": "camera lower and side-on so the seat reads as a dip; seat recoloured Swiggy orange and the carton made the real kraft-brown Swiggy parcel (editor 2026-12-09, colorist tokens); HOP and the slogan removed; the print is a two-colour tick with arrowheads (cobalt down, orange up), not words"
    },
    "coverTest": {
     "claim": "Swiggy hit a record low, then rallied 10%",
     "tension": "rallied",
-    "focal": "the white carry box at the bottom of the cobalt seat's curve",
+    "focal": "the kraft Swiggy parcel at the bottom of the orange seat's curve",
     "oneThing": "the same box that hit bottom is already rocking back up",
     "gap": "Why would the market buy a business that is shrinking its map?",
     "typePx": 124,
@@ -36,14 +36,14 @@
     "layout": "centered-top",
     "story": {
      "news": "Swiggy hit a record intraday low of ₹169 on 9 Dec 2026, then rallied up to 10% off it the same session, after reports that Instamart will exit about 10 smaller cities",
-     "shows": "a takeaway carry box resting at the lowest point of a glossy seat that curves from a high rim down and partly back up, a printed price line on its side",
+     "shows": "a kraft-brown Swiggy parcel carton resting at the lowest point of a glossy orange seat that curves from a high rim down and partly back up, a two-colour down-then-up tick printed on its side",
      "mode": "mix",
      "why": "the delivery box is the business itself; the seat's curve is the year's fall and today's bounce; the box rocking is the same-day swing"
     },
     "world": {
      "place": "a photo studio: one carry box on one moulded seat",
      "number": "the seat's profile = the price line (high left rim ≈ ₹416.50 close, the dip = ₹169, the shorter right rim = the bounce)",
-     "props": "the screen-printed line on the carton (raspberry fall, cobalt tick up)",
+     "props": "the screen-printed tick on the carton (cobalt stroke down with arrowhead, orange stroke up with arrowhead)",
      "headline": "Swiggy hit a record low, then rallied 10%"
     },
     "threeSecond": {
@@ -82,8 +82,8 @@
     "base": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a.png",
     "language": {
      "medium": "photo",
-     "kept": "white gable carton with handle, glossy moulded seat shell, soft daylight, mirror reflection, screen-print ink, pale seamless backdrop",
-     "fresh": "low side angle turns the seat into the price chart; the box sits at its record low and rocks back; seat recoloured cobalt; the slogan becomes a printed line"
+     "kept": "gable carton with handle, glossy moulded seat shell, soft daylight, mirror reflection, screen-print ink, pale seamless backdrop",
+     "fresh": "low side angle turns the seat into the price chart; the box sits at its record low and rocks back; seat recoloured Swiggy orange, carton the real kraft parcel; the slogan becomes a two-colour down-then-up tick"
     },
     "lineage": "Kept the editor's carton-on-glossy-seat studio photo and its screen-print ink; added the seat's profile as the year's price line. Note bent: HOP and the slogan go as asked, but the slogan is not kept — our claim sits on the wall in the print's own rounded heavy type (Unbounded) and the box carries only a printed line."
    },
