@@ -4,10 +4,43 @@
   "note": "Cover option a, chosen by the editor 2026-12-09. Generate with Seedream 5.5 the recoloured cover per studio/posters/midday-2026-12-09-cover/concepts/concepts.json concepts[0] (orange seat #F47B20, kraft Swiggy parcel box, tick: long cobalt stroke down with down arrowhead then shorter orange stroke up with up arrowhead, cream keyline, no letters/numbers/logos). Palette is color.json (colorist; B2C brand-colour rule in studio/COLOR.md). Save as assets/seedream/option-a-v2.png, set seedreamAsset, render cover loop, audit. Then update carousel.json wording (white box/cobalt seat) to match. Cover only.",
   "cover_only": true,
   "added": "2026-12-09T14:54:29+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "kicked_at": "2026-12-09T15:23:05+05:30",
   "started": "2026-12-09T15:49:16+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS · cover still updated",
+  "preview": "studio/previews/carousels/midday-2026-12-09/01.jpg",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude sonnet (account B) finished the work Sol started.",
+  "finished": "2026-12-09T15:57:23+05:30",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 1555,
+      "cache_read": 196382,
+      "cache_write": 50470,
+      "total": 248415
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-09T10:27:18+00:00",
+    "kind": "revise",
+    "total_pct": 22.0,
+    "runs": 3
+  }
 }
