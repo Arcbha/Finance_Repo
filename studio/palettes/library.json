@@ -903,6 +903,14 @@
     {
      "slug": "midday-2026-12-02-2",
      "date": "2026-12-02"
+    },
+    {
+     "slug": "evening-2026-12-09",
+     "date": "2026-12-09"
+    },
+    {
+     "slug": "evening-2026-12-09-cover",
+     "date": "2026-12-09"
     }
    ],
    "last_trending": "2026-12-09",
@@ -3402,7 +3410,16 @@
     "Color Hunt: Popular · this year"
    ],
    "likes": "3507",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "evening-2026-12-09",
+     "date": "2026-12-09"
+    },
+    {
+     "slug": "evening-2026-12-09-cover",
+     "date": "2026-12-09"
+    }
+   ],
    "source": {
     "name": "Color Hunt",
     "page": "Popular · this year",
@@ -3615,7 +3632,16 @@
     "Color Hunt: Popular · this year"
    ],
    "likes": "3372",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "evening-2026-12-09",
+     "date": "2026-12-09"
+    },
+    {
+     "slug": "evening-2026-12-09-cover",
+     "date": "2026-12-09"
+    }
+   ],
    "source": {
     "name": "Color Hunt",
     "page": "Popular · this year",

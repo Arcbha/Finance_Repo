@@ -1,0 +1,146 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no price story: Sagarmala 2.0 is policy capex. The colour must read 'a working harbour in clean daylight, half built, waiting for a state to earn the rest', never a green rally, never a red loss",
+  "news": "Evening deep dive 9 December 2026: Cabinet approves Sagarmala 2.0, Rs 8,872.85 crore over FY27-FY36 (about Rs 887 crore a year), 160 MTPA of new port capacity, 5 port-linked clusters, 18 island projects; the centre pays up to 50% of a project (100% for islands) and only to states, UTs, major ports and agencies that win a challenge and sign a reform MoU. Private terminals are outside the scheme",
+  "brand": "no ministry, flag, party, port-company or shipping-line colours; the editor's bookmark 20261207-172447-shots-18 (sunlit painted town square: saturated facades, flower boxes, striped awning, warm cream stone) lends the painted-gouache daylight and the coral-red flower note, re-inked for a harbour",
+  "sector": "ports and shipping: salt-bleached cream stone, sea-glass water, one coral-red the colour of harbour buoys and hull primer, one kelp-olive for the half that is funded and built",
+  "moment": "evening post, but no dusk, no sunset, no night sky, no lamps: midday harbour light. The time of day is never the idea",
+  "hook_word": "WIN: coral is the only hot colour on the cover and it sits only on what a state still has to win (the unbuilt half, the wax seal); kelp marks what the centre's half pays for"
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0043",
+   "p0464",
+   "p0471"
+  ],
+  "how": "p0043 gave the grounds: its pale lime-cream lifted and cooled to the salt board F2F0D8, its CDDFC0 sage-mint pushed toward the sea to seaglass CFE2CC; its F09E7A coral and A24B3C brick dropped. p0464 gave the spike: FF6060 deepened and warmed to coral E4553F (text-safe A8362A, glow FF8A70 on the dark); its salmon, peach and butter dropped (amber/yellow led five recent posts). p0471 gave the counter: A5AF7A sage-olive deepened and greened to kelp 4E7A3A (text 3E6630, hi B9D47A on the dark), its 82724A olive-brown sunk to the one dark ground harbour_night 262B19; its cream and apricot dropped. Ink 1F2418, soft 55573F, stone F6EEDC and soft_dark C4C6A8 are mine. At most 2 tokens sit within dE 6 of any one seed."
+ },
+ "theme": "salt-board-seaglass-coral-kelp-harbour",
+ "accent": "#E4553F",
+ "accent_text": "#A8362A",
+ "accent_hi": "#FF8A70",
+ "counter": "#4E7A3A",
+ "counter_hi": "#B9D47A",
+ "gain": "#3E6630",
+ "loss": "#A8362A",
+ "ground": [
+  "#F2F0D8",
+  "#CFE2CC"
+ ],
+ "base": "#F2F0D8",
+ "type": "#1F2418",
+ "type_soft": "#55573F",
+ "scrim": "rgba(242,240,216,0.88)",
+ "hairline": "rgba(31,36,24,0.16)",
+ "roles": {
+  "salt": {
+   "hex": "#F2F0D8",
+   "role": "main light ground: data, explainer and follow slides; the calm board under copy. Pale salt-cream with a lime lean, not tan, not blush (postmarket-2026-12-09 was blush)"
+  },
+  "seaglass": {
+   "hex": "#CFE2CC",
+   "role": "second light: the sea-glass board (slides 4 and 6 alternate with salt, never the same look side by side); also the colour of calm water in the art"
+  },
+  "stone": {
+   "hex": "#F6EEDC",
+   "role": "the quay stone, sail cloth and painted plaster in the art; card fills on seaglass"
+  },
+  "ink": {
+   "hex": "#1F2418",
+   "role": "all type on salt, seaglass and stone; deepest line work; the Swipe footer on light corners"
+  },
+  "soft": {
+   "hex": "#55573F",
+   "role": "secondary type on light grounds: dates, sources, sub-lines, 'our arithmetic' tags"
+  },
+  "harbour_night": {
+   "hex": "#262B19",
+   "role": "the one dark ground: the wild slide 5 only, and the deep shadow of the hull/bottle in option c. Olive-black with chroma, not teal, not navy, not charcoal"
+  },
+  "soft_dark": {
+   "hex": "#C4C6A8",
+   "role": "secondary type on harbour_night"
+  },
+  "coral": {
+   "hex": "#E4553F",
+   "role": "the spike, arriving last: what a state must still WIN (the unbuilt half, the scaffold, the wax seal, the 'challenge' word); big numerals >= 96 px; never a full-slide ground (V-02) Big coral marks sit on salt or stone (3.2:1); on seaglass use coral_text (4.8:1)."
+  },
+  "coral_text": {
+   "hex": "#A8362A",
+   "role": "small coral text and the challenge/condition words on salt and seaglass; the slide-3 follow footer"
+  },
+  "coral_hi": {
+   "hex": "#FF8A70",
+   "role": "coral on harbour_night (>= 32 px)"
+  },
+  "kelp": {
+   "hex": "#4E7A3A",
+   "role": "the counter: the centre's half (the built, funded stretch of quay; the 50% bar; the 160 MTPA capacity marks); big numerals >= 96 px"
+  },
+  "kelp_text": {
+   "hex": "#3E6630",
+   "role": "small kelp text on salt and seaglass"
+  },
+  "kelp_hi": {
+   "hex": "#B9D47A",
+   "role": "kelp on harbour_night"
+  },
+  "follow": {
+   "hex": "#A8362A",
+   "role": "slide-3 follow footer on salt/stone (>= 30 px semibold); on harbour_night use coral_hi FF8A70"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1F2418",
+  "swipe_option_c": "#1F2418",
+  "wordmark": "#1F2418",
+  "date": "#55573F",
+  "note": "Swipe sits straight on the picture, no plate (E-092). Both covers keep a calm light corner bottom-right (calm quay water / pale seaglass in a, the salt tabletop in c), so ink 1F2418 on both. Header contrast lesson: the top 110 px must be light, calm sky or wall, never mid-tone detail"
+ },
+ "dark": {
+  "ground": [
+   "#262B19",
+   "#262B19"
+  ],
+  "type": "#F2F0D8",
+  "type_soft": "#C4C6A8",
+  "accent": "#FF8A70",
+  "counter": "#B9D47A",
+  "gain": "#B9D47A",
+  "hairline": "rgba(242,240,216,0.18)",
+  "scrim": "rgba(38,43,25,0.84)"
+ },
+ "explainer": {
+  "ground": [
+   "#F2F0D8",
+   "#CFE2CC"
+  ],
+  "type": "#1F2418",
+  "type_soft": "#55573F",
+  "accent_role": "A8362A for conditions and what must be won in small type, E4553F for big marks",
+  "counter_role": "3E6630 for what the centre pays in small type, 4E7A3A for big marks",
+  "hairline": "rgba(31,36,24,0.16)"
+ },
+ "seedream": "Painted digital gouache illustration in the language of a sunlit editorial city painting: thick confident brushwork, saturated but clean colour, crisp cast shadows, dense small detail, warm cream quay stone F6EEDC, sea-glass green water CFE2CC deepening to kelp 4E7A3A in the shadows, coral-red E4553F only on buoys, flower boxes and the unbuilt scaffold, clear pale midday sky; no sunset, no dusk, no amber sky, no orange glow, no navy, no violet, no teal water, no lettering, no numbers, no logos, no flags.",
+ "seedream_c": "Macro studio still-life photograph, real glass and real light: soft high-key window light from the upper left, a pale salt-cream F2F0D8 seamless tabletop and wall, sea-glass green CFE2CC water, a coral-red E4553F wax seal as the only hot colour, kelp-olive 4E7A3A hull paint, deep olive-black 262B19 only in the darkest reflections, shallow depth of field, fine grain; no blue-violet, no amber, no orange glow, no sunset, no lettering, no numbers, no logos.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.02:gamma=1.0,colorbalance=rs=0.004:gs=0.004:bs=-0.006:rh=0.004:gh=0.002:bh=-0.002,noise=alls=3:allf=t",
+ "rejected": "teal or dark-green grounds (premarket-2026-12-09, postmarket-2026-12-04); amber/saffron/mustard accents and yellow end cards (five of the last seven posts); blush + jade + raspberry (postmarket-2026-12-09); orange + kraft + cobalt (midday-2026-12-09); charcoal (evening-2026-12-08); oxblood (postmarket-2026-12-08); pale aqua (premarket-2026-12-08); navy/violet (V-04); flag tricolour (it would make a policy post read as propaganda)",
+ "approved": [
+  "#1F2418",
+  "#262B19",
+  "#3E6630",
+  "#4E7A3A",
+  "#55573F",
+  "#A8362A",
+  "#B9D47A",
+  "#C4C6A8",
+  "#CFE2CC",
+  "#E4553F",
+  "#F2F0D8",
+  "#F6EEDC",
+  "#FF8A70"
+ ],
+ "for": "carousel-cover of evening-2026-12-09; the same palette as the carousel (studio/carousels/evening-2026-12-09/color.json)"
+}
