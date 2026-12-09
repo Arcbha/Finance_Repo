@@ -58,5 +58,778 @@
     }
    ]
   }
+ ],
+ "Script rulebook": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "Type ladder": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "Plain English": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "Full company names": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "Jargon explained": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "Follow slide": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "No earth / noir": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "Same artist": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:48:24Z",
+   "changed": 61,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#9C2E22",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#2F6B63",
+     "to": "#10201E"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set up the open",
+     "to": "Tuesday’s flows set up the open."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3E7C9",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
+     "to": "Fed decision. A quarter-point hike is widely expected."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
+     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
+     "to": "Follow The Rupee Magazine for the morning rupee read."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "The US rate decision lands after midnight",
+     "to": "The US rate decision lands after midnight."
+    }
+   ]
+  }
+ ],
+ "Words per slide": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:49:53Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#10201E",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "Bids open 10:00 a.m. IST. Up to ₹900 crore from new shares goes to the lender fo",
+     "to": "Up to ₹900 crore from new shares goes to the lender for small-business loans."
+    },
+    {
+     "path": "slides[5].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Power Grid Corporation of India approved ₹373.86 cr for ground wires that also c",
+     "to": "Power Grid Corporation of India approves ₹373.86 cr for ground wires."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Housing and Urban Development Corporation gives ₹5,000 cr in loan support for Dh",
+     "to": "Housing and Urban Development Corporation lends ₹5,000 cr for Dharavi redevelopm"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Godrej Properties proposes ₹10,000 cr in Telangana, ₹2,500 cr already invested.",
+     "to": "Godrej Properties plans ₹10,000 cr in Telangana."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Castrol India investors challenge the ₹11.50 dividend cut in its open offer.",
+     "to": "Castrol India investors contest its ₹11.50 dividend cut."
+    },
+    {
+     "path": "slides[6].chromeColors.brand",
+     "from": "#ECA93B",
+     "to": "#F3E7C9"
+    }
+   ]
+  }
+ ],
+ "Text contrast": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:49:53Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#10201E",
+     "to": "#CFE3DA"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "Bids open 10:00 a.m. IST. Up to ₹900 crore from new shares goes to the lender fo",
+     "to": "Up to ₹900 crore from new shares goes to the lender for small-business loans."
+    },
+    {
+     "path": "slides[5].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Power Grid Corporation of India approved ₹373.86 cr for ground wires that also c",
+     "to": "Power Grid Corporation of India approves ₹373.86 cr for ground wires."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Housing and Urban Development Corporation gives ₹5,000 cr in loan support for Dh",
+     "to": "Housing and Urban Development Corporation lends ₹5,000 cr for Dharavi redevelopm"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Godrej Properties proposes ₹10,000 cr in Telangana, ₹2,500 cr already invested.",
+     "to": "Godrej Properties plans ₹10,000 cr in Telangana."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Castrol India investors challenge the ₹11.50 dividend cut in its open offer.",
+     "to": "Castrol India investors contest its ₹11.50 dividend cut."
+    },
+    {
+     "path": "slides[6].chromeColors.brand",
+     "from": "#ECA93B",
+     "to": "#F3E7C9"
+    }
+   ]
+  }
+ ],
+ "Header contrast (pixels)": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:50:55Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#CFE3DA",
+     "to": "#F3E7C9"
+    },
+    {
+     "path": "slides[1].copy[7]",
+     "from": "Net cash-market flows, provisional, 8 Dec.",
+     "to": "What lands after midnight?"
+    },
+    {
+     "path": "slides[1].copy[8]",
+     "from": "What lands after midnight?",
+     "to": null
+    }
+   ]
+  }
+ ],
+ "Spacing": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:51:30Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:52:43Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:55:54Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Tuesday’s flows set the open.",
+     "to": "Flows set up the open."
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Tuesday’s flows set the open.",
+     "to": "Flows set up the open."
+    }
+   ]
+  }
+ ],
+ "Cover typography": [
+  {
+   "post": "premarket-2026-12-09-cover",
+   "kind": "poster",
+   "at": "2026-12-09T03:51:38Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
+ ],
+ "Poster cover": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:52:07Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
  ]
 }

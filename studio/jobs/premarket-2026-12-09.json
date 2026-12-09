@@ -60,18 +60,22 @@
   {
    "stage": "render",
    "at": "2026-12-09T03:47:54Z"
+  },
+  {
+   "stage": "loop",
+   "at": "2026-12-09T03:55:56Z"
   }
  ],
  "command": "/premarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render",
- "next": "fix audit, freshness + desk review, loop",
- "updated": "2026-12-09T03:47:54Z",
+ "stage": "loop",
+ "next": "loop review, final carousel render, freshness re-review",
+ "updated": "2026-12-09T03:55:56Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "round 1 render",
+ "progress": "cover loop",
  "heartbeat": "2026-12-09T01:46:26Z",
  "cost": {
   "session_pct": 6.0,

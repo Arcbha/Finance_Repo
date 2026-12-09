@@ -91,7 +91,7 @@
       "chromeColors": {
         "wm": "#F3E7C9",
         "brand": "#ECA93B",
-        "swipe": "#10201E"
+        "swipe": "#F3E7C9"
       },
       "seedreamAssets": [
         "studio/posters/premarket-2026-12-09-cover/assets/seedream/option-a2.png"
@@ -102,17 +102,17 @@
       "src": "studio/carousels/premarket-2026-12-09/build/slide-2.png",
       "frame": 0,
       "copy": [
-        "Tuesday’s flows set up the open.",
+        "Flows set up the open.",
         "Indian institutions bought ₹14,879 cr",
         "Foreign institutions sold ₹10,230 cr",
+        "8 Dec, provisional cash-market data.",
         "GIFT Nifty, early trade near 26,100",
         "Nifty 50 last close 25,935.35",
         "Dow +0.6% · Nasdaq +0.8%",
         "Brent $90.75 · Rupee ₹92.53 per US$",
-        "Net cash-market flows, provisional, 8 Dec.",
         "What lands after midnight?"
       ],
-      "heading": "Tuesday’s flows set up the open.",
+      "heading": "Flows set up the open.",
       "slot": "data",
       "component": "LOCK-IN",
       "look": "akhada-split-vertical",
@@ -146,7 +146,8 @@
         "Nifty 50 last close 25,935.35",
         "Dow +0.6% · Nasdaq +0.8%",
         "Brent $90.75 · Rupee ₹92.53 per US$"
-      ]
+      ],
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -155,9 +156,9 @@
       "copy": [
         "The US rate decision lands after midnight.",
         "12:30 a.m. IST",
-        "Fed decision. A quarter-point hike is widely expected.",
+        "US Federal Reserve decision. A quarter-point hike is widely expected.",
         "1:00 a.m. IST",
-        "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the rupee.",
+        "Federal Reserve Chair Kevin Warsh speaks. Hints of more hikes could press the rupee.",
         "Follow The Rupee Magazine for the morning rupee read."
       ],
       "heading": "The US rate decision lands after midnight.",
@@ -185,7 +186,7 @@
       },
       "kind": "character",
       "pays": "Answers the question the previous slide left open.",
-      "openLine": "Fed decision. A quarter-point hike is widely expected.",
+      "openLine": "US Federal Reserve decision. A quarter-point hike is widely expected.",
       "follow": "own",
       "followCarrier": "Cream-on-teal footer line under the Fed times",
       "textOn": "scrim",
@@ -203,7 +204,7 @@
       "copy": [
         "Veritas Finance IPO opens today.",
         "₹333–351 a share",
-        "Bids open 10:00 a.m. IST. Up to ₹900 crore from new shares goes to the lender for small-business loans.",
+        "Up to ₹900 crore from new shares goes to the lender for small-business loans.",
         "New shares send up to ₹900 crore to the lender.",
         "Existing holders sell the rest.",
         "India wants Canadian investment in its trade talks."
@@ -233,7 +234,8 @@
       },
       "kind": "versus",
       "pays": "Answers the question the previous slide left open.",
-      "openLine": "India wants Canadian investment in its trade talks."
+      "openLine": "India wants Canadian investment in its trade talks.",
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -282,10 +284,10 @@
       "frame": 0,
       "copy": [
         "Four stocks have fresh triggers.",
-        "Power Grid Corporation of India approved ₹373.86 cr for ground wires that also carry data.",
-        "Housing and Urban Development Corporation gives ₹5,000 cr in loan support for Dharavi redevelopment.",
-        "Godrej Properties proposes ₹10,000 cr in Telangana, ₹2,500 cr already invested.",
-        "Castrol India investors challenge the ₹11.50 dividend cut in its open offer.",
+        "Power Grid Corporation of India approves ₹373.86 cr for ground wires.",
+        "Housing and Urban Development Corporation lends ₹5,000 cr for Dharavi redevelopment.",
+        "Godrej Properties plans ₹10,000 cr in Telangana.",
+        "Castrol India investors contest its ₹11.50 dividend cut.",
         "When do today’s events land?"
       ],
       "heading": "Four stocks have fresh triggers.",
@@ -314,6 +316,7 @@
       "kind": "steps",
       "pays": "Answers the question the previous slide left open.",
       "openLine": "When do today’s events land?",
+      "chromeInk": "dark",
       "chartArea": 0.5,
       "labels": [
         "Power Grid Corporation of India",
@@ -353,7 +356,7 @@
       },
       "chromeColors": {
         "wm": "#F3E7C9",
-        "brand": "#ECA93B",
+        "brand": "#F3E7C9",
         "swipe": "#CFE3DA"
       },
       "kind": "steps",

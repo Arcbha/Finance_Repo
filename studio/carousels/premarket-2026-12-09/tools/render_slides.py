@@ -15,7 +15,7 @@ INK, CREAM, DEEP, TEAL, MIST, SUN, REDT, MARI, MUD, GAIN = (col[k] for k in
 
 # ---- copy (desk-reviewed notes.md, slide copy) ----
 H = {
- 2: "Tuesday’s flows set up the open.",
+ 2: "Flows set up the open.",
  3: "The US rate decision lands after midnight.",
  4: "Veritas Finance IPO opens today.",
  5: "India wants investment from Canada.",
@@ -42,18 +42,18 @@ def row(label, fig, fcol=INK, lcol=TEAL, chip=None):
 # 2 · split-vertical: art left, ledger of numbers right
 S[2] = dict(bg=MIST, art="slide-2g.png", html=f'''
 <div class="col" style="left:600px;top:150px;width:408px">
- <h2 style="color:{INK};font-size:78px">{e(H[2])}</h2>
- <div class="rows" style="margin-top:40px">
+ <h2 style="color:{INK};font-size:72px">{e(H[2])}</h2>
+ <div class="rows" style="margin-top:36px">
   {row("Indian institutions bought", "₹14,879 cr", INK, INK, (MARI, INK))}
   {row("Foreign institutions sold", "₹10,230 cr", REDT, REDT)}
+  <p class="sm" style="color:{TEAL};margin:32px 0 24px">8 Dec, provisional cash-market data.</p>
   {row("GIFT Nifty, early trade", "near 26,100")}
   {row("Nifty 50 last close", "25,935.35")}
   {row("Dow · Nasdaq, US close", "+0.6% · +0.8%", GAIN)}
   {row("Brent · Rupee per US$", "$90.75 · ₹92.53")}
  </div>
- <p class="sm" style="color:{TEAL};margin-top:8px">Net cash-market flows, provisional, 8 Dec.</p>
 </div>
-<div class="plate" style="left:72px;top:1120px;width:936px;background:{INK};color:{CREAM};font-weight:700;font-size:32px">{e(OPEN[2])}</div>''')
+<div class="plate" style="left:72px;top:1150px;width:936px;background:{INK};color:{CREAM};font-weight:700;font-size:32px">{e(OPEN[2])}</div>''')
 
 # 3 · full-bleed-caption: cover's defender back, waiting on the clock
 S[3] = dict(bg=DEEP, art="slide-3.png", html=f'''
@@ -62,9 +62,9 @@ S[3] = dict(bg=DEEP, art="slide-3.png", html=f'''
 </div>
 <div class="col" style="left:650px;top:625px;width:358px">
  <p class="lab2" style="color:{MARI}">12:30 a.m. IST</p>
- <p class="body" style="color:{CREAM};font-size:31px;margin-top:16px">Fed decision. A quarter-point hike is widely expected.</p>
+ <p class="body" style="color:{CREAM};font-size:31px;margin-top:16px">US Federal Reserve decision. A quarter-point hike is widely expected.</p>
  <p class="lab2" style="color:{MARI};margin-top:32px">1:00 a.m. IST</p>
- <p class="body" style="color:{CREAM};font-size:31px;margin-top:16px">Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the rupee.</p>
+ <p class="body" style="color:{CREAM};font-size:31px;margin-top:16px">Federal Reserve Chair Kevin Warsh speaks. Hints of more hikes could press the rupee.</p>
  <p class="follow" style="margin-top:40px;color:{MARI}">{e(FOLLOW3)}</p>
 </div>''')
 
@@ -73,7 +73,7 @@ S[4] = dict(bg=MIST, art="slide-4.png", html=f'''
 <div class="col" style="left:72px;top:150px;width:936px">
  <h2 style="color:{INK};font-size:96px">{e(H[4])}</h2>
  <p class="big" style="color:{INK};margin-top:40px">₹333–351 a share</p>
- <p class="body" style="color:{INK};margin-top:32px;font-size:32px">Bids open 10:00 a.m. IST. Up to ₹900 crore from new shares goes to the lender for small-business loans.</p>
+ <p class="body" style="color:{INK};margin-top:32px;font-size:32px">Up to ₹900 crore from new shares goes to the lender for small-business loans.</p>
 </div>
 <div class="plate" style="left:72px;top:990px;width:420px;background:{CREAM};color:{INK}"><b style="color:{GAIN}">New shares</b> send up to ₹900 crore to the lender.</div>
 <div class="plate" style="left:560px;top:990px;width:448px;background:{CREAM};color:{INK}"><b style="color:{REDT}">Existing holders</b> sell the rest.</div>
@@ -93,10 +93,10 @@ def card(x, y, title, text):
     return f'<div class="card" style="left:{x}px;top:{y}px"><b>{e(title)}</b>{e(text)}</div>'
 S[6] = dict(bg=MIST, art="slide-6g.png", html=f'''
 <div class="plate" style="left:0;top:120px;width:1080px;background:{CREAM};padding:20px 72px"><h2 style="color:{INK};font-size:84px">{e(H[6])}</h2></div>
-{card(72, 440, "Power Grid Corporation of India", "Approved ₹373.86 cr for ground wires that also carry data.")}
-{card(552, 440, "Housing and Urban Development Corporation", "Gives ₹5,000 cr in loan support for Dharavi redevelopment.")}
-{card(72, 850, "Godrej Properties", "Proposes ₹10,000 cr in Telangana, ₹2,500 cr already invested.")}
-{card(552, 850, "Castrol India", "Investors challenge the ₹11.50 dividend cut in its open offer.")}
+{card(72, 440, "Power Grid Corporation of India", "Approves ₹373.86 cr for ground wires.")}
+{card(552, 440, "Housing and Urban Development Corporation", "Lends ₹5,000 cr for Dharavi redevelopment.")}
+{card(72, 850, "Godrej Properties", "Plans ₹10,000 cr in Telangana.")}
+{card(552, 850, "Castrol India", "Investors contest its ₹11.50 dividend cut.")}
 <div class="plate" style="left:72px;top:1130px;width:936px;background:{CREAM};color:{REDT};font-weight:700;font-size:32px">{e(OPEN[6])}</div>''')
 
 # 7 · timeline-rail: three knotted tags carry the times
@@ -131,7 +131,7 @@ p,.row{{margin:0}}
 .open{{font-family:Inter,sans-serif;font-size:32px;font-weight:700;line-height:1.2}}
 .follow{{font-size:30px;font-weight:600;line-height:1.25}}
 .cta{{font-size:46px;font-weight:700}}
-.row{{font-family:Inter,sans-serif;font-size:44px;font-weight:600;line-height:1.15;margin-bottom:32px}}
+.row{{font-family:Inter,sans-serif;font-size:44px;font-weight:600;line-height:1.15;margin-bottom:16px}}
 .row::first-line{{font-size:28px;font-weight:500;line-height:1.15;color:var(--lab);background:var(--chip)}}
 .plate{{padding:14px 20px;font-size:30px;line-height:1.22;font-weight:500}}
 .card{{width:456px;background:{CREAM};color:{INK};padding:14px 18px;font-family:Inter,sans-serif;font-size:29px;line-height:1.2;font-weight:500}}
@@ -139,9 +139,10 @@ p,.row{{margin:0}}
 .stamp{{background:{CREAM};color:{INK};padding:14px 16px;font-family:Inter,sans-serif;font-size:26px;line-height:1.2;font-weight:500}}
 .stamp b{{display:block;font-size:44px;font-weight:700;line-height:1.1;margin-bottom:4px}}
 '''
+TOP = {n: f'<div style="position:absolute;left:0;top:0;width:1080px;height:150px;background:linear-gradient(180deg,{DEEP if n!=7 else TEAL} 0,{DEEP if n!=7 else TEAL} 70%,transparent)"></div>' for n in (5, 7, 8)}
 page = ('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">'
         f'<style>{CSS}</style>' + "".join(
-        f'<section id="s{n}" style="background:{s["bg"]}"><img src="../assets/seedream/{s["art"]}" alt="">{s["html"]}</section>'
+        f'<section id="s{n}" style="background:{s["bg"]}"><img src="../assets/seedream/{s["art"]}" alt="">{TOP.get(n,"")}{s["html"]}</section>'
         for n, s in S.items()))
 (build / "slides.html").write_text(page)
 with sync_playwright() as p:

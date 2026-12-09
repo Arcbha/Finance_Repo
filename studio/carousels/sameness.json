@@ -31,7 +31,8 @@
     "test tube vial gauge with percent",
     "glass test tube gauge with percent labels",
     "water-level gauge with red marker on a wall",
-    "water-level gauge marks on a stone wall with a red marker line"
+    "water-level gauge marks on a stone wall with a red marker line",
+    "seated figure beside a wall clock in an arched window"
    ],
    "concepts": [
     "dial"
@@ -59,7 +60,8 @@
     "silhouette of a man with a laptop cut out and faded into vertical streak lines",
     "rectangular medal plaque hanging below a folded ribbon",
     "line chart with a threshold band",
-    "intraday line chart with a threshold line"
+    "intraday line chart with a threshold line",
+    "diagonal bands of grain and spice heaped like a market"
    ],
    "concepts": [
     "frame",
@@ -72,7 +74,8 @@
    "aliases": [
     "coin grid",
     "paired harnessed horses with brass collar medallions",
-    "torn slip, rubber stamp, ledger and coins lined along one counter"
+    "torn slip, rubber stamp, ledger and coins lined along one counter",
+    "hands over a ledger book with coins"
    ],
    "concepts": [
     "coin",
@@ -81,7 +84,9 @@
   },
   "E007": {
    "name": "sun disc on a horizon",
-   "aliases": [],
+   "aliases": [
+    "red sun disc behind figures"
+   ],
    "concepts": [
     "disc",
     "horizon",
@@ -500,7 +505,8 @@
     "headline at the foot under a content block",
     "headline at the foot under a content block on a dark ground",
     "headline set at the foot under a content block on a dark slate ground (slide 7)",
-    "full-bleed room render ground behind headline and body"
+    "full-bleed room render ground behind headline and body",
+    "headline top-left over body copy"
    ],
    "concepts": [
     "block",
@@ -5278,6 +5284,91 @@
     "steel",
     "tube"
    ]
+  },
+  "E449": {
+   "name": "two wrestlers grappling illustration",
+   "aliases": [],
+   "concepts": [
+    "grappl",
+    "illustration",
+    "wrestler"
+   ]
+  },
+  "E450": {
+   "name": "ink-and-colour illustrated painting medium across all slides",
+   "aliases": [],
+   "concepts": [
+    "all",
+    "illustrat",
+    "ink-and-colour",
+    "medium",
+    "paint"
+   ]
+  },
+  "E451": {
+   "name": "four-panel comic grid of company cards",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "comic",
+    "company",
+    "four-panel",
+    "grid"
+   ]
+  },
+  "E452": {
+   "name": "timeline of cards pinned on a clothesline",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "clothesline",
+    "pinn",
+    "timeline"
+   ]
+  },
+  "E453": {
+   "name": "ornamental arch frame with peeling plaster",
+   "aliases": [],
+   "concepts": [
+    "arch",
+    "frame",
+    "ornamental",
+    "peel",
+    "plaster"
+   ]
+  },
+  "E454": {
+   "name": "data card with highlighted rows over a figure",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "data",
+    "figure",
+    "highlight",
+    "rows"
+   ]
+  },
+  "E455": {
+   "name": "hands over a ledger book with coins",
+   "aliases": [],
+   "concepts": [
+    "book",
+    "coin",
+    "hand",
+    "ledger"
+   ]
+  },
+  "E456": {
+   "name": "diagonal bands of grain and spice heaped like a market",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "grain",
+    "heap",
+    "market",
+    "spice",
+    "streak"
+   ]
   }
  },
  "posts": {
@@ -6024,6 +6115,34 @@
     "isolated cut loaf at foot of follow slide",
     "museum product photography with soft overhead highlights and plinth shadows",
     "full-frame object behind upper heading and lower labels with a soft edge scrim"
+   ]
+  },
+  "premarket-2026-12-09": {
+   "elements": [
+    "E455",
+    "E456",
+    "E007",
+    "E449",
+    "E450",
+    "E003",
+    "E451",
+    "E452",
+    "E453",
+    "E454",
+    "E041"
+   ],
+   "phrases": [
+    "hands over a ledger book with coins",
+    "diagonal bands of grain and spice heaped like a market",
+    "red sun disc behind figures",
+    "two wrestlers grappling illustration",
+    "ink-and-colour illustrated painting medium across all slides",
+    "seated figure beside a wall clock in an arched window",
+    "four-panel comic grid of company cards",
+    "timeline of cards pinned on a clothesline",
+    "ornamental arch frame with peeling plaster",
+    "data card with highlighted rows over a figure",
+    "headline top-left over body copy"
    ]
   }
  }
