@@ -13,15 +13,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 4 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** evening-2026-12-09 — 1 “The Rupee Magazi” rgb(31, 36, 24) 2.6:1; 5 “The Rupee Magazi” rgb(246, 238, 220) 1.1:1
-- **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
+- **Last seen:** evening-2026-12-09 — 1 “The Rupee Magazi” rgb(31, 36, 24) 2.6:1; 5 “The Rupee Magazi” rgb(31, 36, 24) 1.1:1
 - **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[0]` → IST; `acronyms[10]` → GQG; `acronyms[11]` → IPO; `acronyms[12]` → SEBI
+- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 
 ## Script rulebook — failed in 4 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** evening-2026-12-09 — rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: BODY 3 needs a `REHOOK 2:` before it (§1); rulebook: the `REHOOK 1` sentence isn't in th
-- **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+- **Last seen:** evening-2026-12-09 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Now the number that makes ₹887 crore small.”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “That is the grant. Multiply it by the cap.”
 - **Cleared before** on postmarket-2026-12-09 by changing: `fourS` → 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓; `slides[0].component` → HOOK; `slides[0].medium` → editor-art; `slides[0].motif` → scale
+- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 
 ## Cover moves — failed in 4 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
@@ -30,7 +30,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.frame`; `slides[0].clip.from` → 0; `slides[0].clip.to` → 4
 
 ## Spacing — failed in 4 of the last 10 posts
-- **Last seen:** evening-2026-12-09 — spacing couldn't be measured: Error Page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+- **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+- **Last seen:** evening-2026-12-09 — slide 1: heading→hero gap 0 px < 32 — “but states must” → “win it”
 - **Cleared before** on postmarket-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[4].copy[4]` → upper circuit: max daily rise; `slides[5].copy[3]` → Quick Heal share up *^about 15%* after Microsoft warning.; `slides[5].copy[4]` → Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake.; `slides[5].copy[6]` → Sky Gold share down *_2.3%_* on ₹1,701 Cr sale.
 
@@ -47,9 +48,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Text contrast — failed in 3 of the last 10 posts
 - **Needs:** WCAG AA
-- **Last seen:** evening-2026-12-09 — 5 “The Rupee Magazine” 1.3:1
-- **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+- **Last seen:** evening-2026-12-09 — 5 “The Rupee Magazine” 1.1:1
 - **Cleared before** on evening-2026-12-09 by changing: `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
+- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 
 ## Plain English — failed in 3 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -65,8 +66,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Cover typography — failed in 3 of the last 10 posts
 - **Last seen:** evening-2026-12-09 — headline occupies over 32% of the cover height; tighten the copy or type block
-- **Cleared before** on midday-2026-12-09-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-09-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → The quay is built to exactly the halfway mark in open water: finished cream ston; `concepts[0].title` → Half a quay
+- **Cleared before** on evening-2026-12-09-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Say what happened — failed in 3 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)

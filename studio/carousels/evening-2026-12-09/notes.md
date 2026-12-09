@@ -85,10 +85,11 @@ Both sources fetched and they agree to the paisa; `ClsPric` on NSE, `close` on Y
 ## Structure
 HOOK: ₹8,872 crore for ports, but states must win it
 4S: subject ✓ (Sagarmala 2.0) · stakes ✓ (the whole ten-year port grant) · simple ✓ (one crore, one rule) · superclear ✓ (who can claim it)
-LOCK-IN (number): ten years, ₹887 crore a year — ₹2.43 crore a day, our arithmetic
+LOCK-IN (contrast): ten years, ₹887 crore a year — ₹2.43 crore a day, our arithmetic
 BODY 1 — insight: the centre pays up to half of a project, only to a state, UT, major port or agency that wins a challenge and signs a reform MoU
-REHOOK 1: guess who cannot enter this challenge at all
+REHOOK 1: Now the scale check.
 BODY 2 — insight: private terminals are outside the eligible set — Adani Ports, JSW Infrastructure and CONCOR are the network around it, not claimants
+REHOOK 2: That is the grant. Multiply it by the cap.
 BODY 3 — insight: at the 50% cap, ₹887 crore a year can back at most ₹1,774 crore of project spending, if fully spent
 CLOSING: ten budgets of ₹887 crore, and one signed reform deal — the money is the lever, the challenge picks the winner
 CTA: none on slide 7 (editor 2026-12-01, no CTA line); the solo follow slide 8 carries the ask

@@ -85,7 +85,10 @@ def sources(slug):
             out.append((n, ROOT / Path(src).parent / "poster.html", None))
         elif src and "/build/slide-" in src:
             k = Path(src).stem.split("-")[-1]
-            out.append((n, d / "build/slides.html", k))
+            h = d / "build/slides.html"
+            if not re.search(rf'id="s{k}"', h.read_text()) and (d / "build/slides-5-8.html").exists():   # custom builds split over two pages
+                h = d / "build/slides-5-8.html"
+            out.append((n, h, k))
         else:
             out.append((n, None, None))
     return d, out
@@ -126,7 +129,7 @@ def measure(slug):
             pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
             sel = None
             if sec:
-                pg.evaluate(f"typeof show === 'function' && show({sec})"); sel = f"#s{sec}"
+                pg.evaluate(f"typeof show === 'function' ? show({sec}) : document.querySelectorAll('section.page').forEach(e => {{ e.hidden = e.id !== 's{sec}'; }})"); sel = f"#s{sec}"
             bl = pg.evaluate(JS, sel)
             res.append({"slide": n, "source": str(html.relative_to(ROOT)) + (f"#s{sec}" if sec else ""), "blocks": bl, "gaps": blocks_to_gaps(bl),
                         "layout": lay.get(n, "")})

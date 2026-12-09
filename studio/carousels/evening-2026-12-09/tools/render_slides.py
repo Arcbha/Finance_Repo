@@ -37,23 +37,23 @@ h1{font:600 82px/1.02 var(--head)}
 #s2 .board .ten{font:600 52px/1 var(--head);color:var(--soft)}
 #s2 .board .rule{margin:20px 0 12px}
 #s2 .board .num{font:600 132px/0.92 var(--head);letter-spacing:-2px}
-#s2 .board .yr{margin-top:16px;font:600 52px/1 var(--head)}
+#s2 .board .yr{margin-top:28px;font:600 52px/1 var(--head)}
 #s2 .note{margin-top:16px;font:400 32px/1.3 var(--body)}
 #s2 .data{margin-top:24px}
 #s2 .data .lab{font:600 23px/1.3 var(--body);color:var(--soft)}
-#s2 .data .arith{font:600 32px/1.25 var(--body);margin:14px 0 12px}
+#s2 .data .arith{font:600 32px/1.25 var(--body);margin:20px 0 20px}
 #s2 .q{margin-top:24px;font:600 32px/1.2 var(--head)}
 #s3 .head{top:150px;width:800px}
 #s3 .body{top:640px;width:700px}
 #s3 .body p+p{margin-top:15px}
-#s3 .followwrap{bottom:110px;width:936px;padding-bottom:12px}
-#s3 .followline{font:400 23px/1.3 var(--body);color:var(--soft);margin-top:9px}
+#s3 .followwrap{bottom:72px;width:936px;padding-bottom:12px}
+#s3 .followline{font:400 23px/1.3 var(--body);color:var(--soft);margin-top:32px}
 #s4 .head{top:150px;width:740px}
 #s4 .c{width:790px}
-#s4 .c1{top:636px}#s4 .c2{top:762px}#s4 .c3{top:862px}
+#s4 .c1{top:636px}#s4 .c2{top:752px}#s4 .c3{top:900px}
 #s4 .hot{color:var(--accent_text);font-weight:700}
-#s4 .lab{top:990px;width:860px;font:600 23px/1.3 var(--body);color:var(--soft)}
-#s4 .q{top:1058px;width:880px;font:600 32px/1.2 var(--head)}
+#s4 .lab{top:1030px;width:860px;font:600 23px/1.3 var(--body);color:var(--soft)}
+#s4 .q{top:1112px;width:880px;font:600 32px/1.2 var(--head)}
 """
 
 def blk(cls, inner, style=""):
@@ -88,7 +88,7 @@ pages[4] = (
     f'<img src="/{s4["seedreamAssets"][0]}" alt="{escape(s4["art"], quote=True)}">'
     + blk("head", f'<h1>{escape(s4["heading"])}</h1>')
     + blk("c c1", escape(c4[0]))
-    + blk("c c2", f'<span class="hot">Both sit outside.</span> {escape(c4[1][len("Both sit outside. "):])}')
+    + blk("c c2", escape(c4[1]))
     + blk("c c3", escape(c4[2]))
     + blk("lab", escape(s4["labels"][0]))
     + blk("q", escape(s4["openLine"]))

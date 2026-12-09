@@ -29,9 +29,11 @@ h1,p,div{margin:0}
 h1{font:600 70px/1.05 var(--head)}
 .body{font:400 31px/1.28 var(--body)}
 .lab{font:600 23px/1.35 var(--body);color:var(--soft)}
+.lab p+p{margin-top:16px}
+.body+.body{margin-top:16px}
 .q{font:600 33px/1.22 var(--head)}
 .wrap{display:flex;flex-wrap:wrap;gap:10px 26px}
-.fig{display:flex;flex-direction:column;gap:4px;min-width:190px}
+.fig{display:flex;flex-direction:column;gap:32px;min-width:190px}
 .fig b{font:600 56px/1 var(--head)}
 .fig span{font:600 21px/1.3 var(--body);color:var(--soft)}
 .rule{height:5px;background:var(--accent)}
@@ -65,9 +67,10 @@ def blk(cls, inner):
     return f'<div class="plate {cls}" data-t>{inner}</div>'
 
 pages = {}
-s5 = spec["slides"][4]; c5 = s5["copy"]
+s5 = spec["slides"][4]; c5 = [x for x in s5["copy"] if x != "That is the grant. Multiply it by the cap."]
 pages[5] = (
     f'<img src="/{s5["seedreamAssets"][0]}" alt="{escape(s5["art"], quote=True)}">'
+    + '<div style="position:absolute;left:0;top:0;width:1080px;height:150px;background:linear-gradient(#262B19 0,#262B19 62%,rgba(38,43,25,0))"></div>'
     + '<div class="flow">'
     + blk("head", f'<h1>{escape(s5["heading"])}</h1>')
     + blk("figs wrap", '<div class="fig"><b>160</b><span>MTPA target</span></div>'

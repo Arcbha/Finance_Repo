@@ -282,6 +282,44 @@
      "to": "Eternal *^+6.05%*, the top Nifty gainer."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:28:33Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[3]",
+     "from": null,
+     "to": "Now the number that makes ₹887 crore small."
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#A8362A",
+     "to": "#FF8A70"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#1F2418",
+     "to": "#F6EEDC"
+    },
+    {
+     "path": "slides[4].chromeColors.wm",
+     "from": "#1F2418",
+     "to": "#F6EEDC"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": "dark",
+     "to": "light"
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "That is the grant. Multiply it by the cap."
+    }
+   ]
   }
  ],
  "Type ladder": [
@@ -1621,6 +1659,44 @@
      "to": "#F6EEDC"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:28:33Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[3]",
+     "from": null,
+     "to": "Now the number that makes ₹887 crore small."
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#A8362A",
+     "to": "#FF8A70"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#1F2418",
+     "to": "#F6EEDC"
+    },
+    {
+     "path": "slides[4].chromeColors.wm",
+     "from": "#1F2418",
+     "to": "#F6EEDC"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": "dark",
+     "to": "light"
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "That is the grant. Multiply it by the cap."
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
@@ -1723,6 +1799,44 @@
      "path": "acronyms[6]",
      "from": null,
      "to": "FII"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:28:33Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[3]",
+     "from": null,
+     "to": "Now the number that makes ₹887 crore small."
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#A8362A",
+     "to": "#FF8A70"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#1F2418",
+     "to": "#F6EEDC"
+    },
+    {
+     "path": "slides[4].chromeColors.wm",
+     "from": "#1F2418",
+     "to": "#F6EEDC"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": "dark",
+     "to": "light"
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "That is the grant. Multiply it by the cap."
     }
    ]
   }
@@ -1918,6 +2032,17 @@
      "path": "coverTest.typePx",
      "from": "164",
      "to": "140"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-09-cover",
+   "kind": "poster",
+   "at": "2026-12-09T23:30:36Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
