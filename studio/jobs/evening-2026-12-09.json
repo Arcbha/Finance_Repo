@@ -14,16 +14,20 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-09T14:16:58Z"
+  },
+  {
+   "stage": "cover-a",
+   "at": "2026-12-09T14:33:56Z"
   }
  ],
  "command": "/deepdive evening 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy",
- "next": "Sol: Seedream options a (reimagine shots-18 harbour) + c (ship in bottle), poster.py concepts, carousel.py --options, block for editor pick",
- "updated": "2026-12-09T14:16:58Z",
+ "stage": "cover-a",
+ "next": "cover option c",
+ "updated": "2026-12-09T14:33:56Z",
  "branch": "main",
  "where": "github",
- "agent": "opus-poster-artist",
+ "agent": "flash",
  "progress": ""
 }

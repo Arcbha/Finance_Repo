@@ -1,0 +1,79 @@
+{
+ "title": "₹8,872 crore for ports, but states must win it",
+ "story": "evening-2026-12-09",
+ "carousel": "evening-2026-12-09",
+ "created": "2026-12-09",
+ "for": "carousel-cover",
+ "mode": "learn",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "html": "poster.html",
+ "fonts": {
+  "display": "Anton",
+  "body": "Inter"
+ },
+ "seedreamAsset": "studio/posters/evening-2026-12-09-cover/assets/seedream/option-a-up.png",
+ "facts": [
+  {
+   "text": "₹8,872.85 crore (Sagarmala 2.0, ten years, FY27–FY36)",
+   "cite": "two sources, notes.md #1: the Cabinet approval of 9 December reported by the PIB release and by a national daily — same outlay, same ten-year window"
+  }
+ ],
+ "coverTest": {
+  "claim": "₹8,872 crore for ports, but states must win it",
+  "tension": "win",
+  "typePx": 140,
+  "contrast": 12.1,
+  "score": 5,
+  "oneThing": "The ports money is real, but it is locked behind a condition a state has to win",
+  "gap": "Win it how — and what does a state actually get a year?",
+  "focal": "a quay that stops dead halfway in open water, a stone block hanging over the gap",
+  "build": "reference",
+  "mode": "reimagine",
+  "artMedium": "painted gouache",
+  "route": "own composition in the given visual's language",
+  "base": "studio/posters/evening-2026-12-09-cover/assets/seedream/option-a-up.png",
+  "language": {
+   "medium": "painted gouache",
+   "kept": "one-point eye-level view down a sunlit public space, dense narrow lime-washed facades with red flower boxes, one striped awning, crisp midday cast shadows, thick confident brushwork, flat colour fields with painted highlights, small busy people for scale",
+   "fresh": "the town square becomes an Indian harbour quay: the near half dressed cream stone with a kelp-green gantry crane, the far half bare timber piles and scaffolding behind a coral barrier with two coral buoys, one stone block hanging over the gap, a cargo ship waiting offshore"
+  },
+  "artwork": {
+   "offered": 104,
+   "looked": "20261207-172447-shots-18, 20261128-191440-shots-05, 20261128-191440-shots-09",
+   "chose": "20261207-172447-shots-18",
+   "why": "its sunlit painted public space carries one clear vanishing point, so a single half-built structure can hold the frame without a second focal point; shots-05's dense palace panorama has too many focal points for 4:5; shots-09 (the world-building house) has no waterfront and asks for a protect-your-land story",
+   "taste": "the loved covers give the picture the colour and keep the words one calm block (F1 garage, the dino); here the claim rests in the picture's own sky and the medium is never redrawn"
+  },
+  "story": {
+   "news": "The Cabinet approved Sagarmala 2.0 on 9 December: ₹8,872.85 crore over ten years for ports, at most half of any project (all of it only for islands), and only to states, UTs and major ports that win a challenge and sign a reform MoU",
+   "shows": "a harbour quay built exactly halfway — finished stone and a working crane up to the water, then bare piles, scaffolding and a hanging block beyond a coral barrier",
+   "mode": "mix",
+   "why": "the number is the news and the half-built quay is the condition that comes with it: the money reaches half, the state has to win the rest, and the sentence's last word sits on the horizon where the stone stops"
+  },
+  "world": {
+   "place": "an Indian harbour quay, built halfway out into sea-glass water",
+   "number": "up to 50% — the quay is finished to exactly the halfway mark",
+   "props": "the stone block hanging over the gap = the decision; the coral barrier and buoys = what a state must still win; the cargo ship offshore = the capacity waiting",
+   "headline": "₹8,872 crore for ports, but states must win it"
+  }
+ },
+ "moves": [
+  "claim-block-resting-on-the-horizon"
+ ],
+ "newMove": "claim-block-resting-on-the-horizon",
+ "references": [
+  "studio/editor-assets/evening-2026-12-09/cover-bm-20261207-172447-shots-18-any-2026-12-09.jpg"
+ ],
+ "concepts": [
+  {
+   "from": "story",
+   "id": "a",
+   "title": "Half a quay",
+   "idea": "The quay is built to exactly the halfway mark in open water: finished cream stone and a working crane up to the waterline, bare timber piles and scaffolding beyond it, one stone block hanging over the gap, a coral barrier and two buoys holding the rest back. The money stops at half; the state has to win the other half."
+  }
+ ]
+}

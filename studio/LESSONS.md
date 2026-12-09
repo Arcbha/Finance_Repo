@@ -51,3 +51,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-09 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[2].copy[1]` → Money split before the Fed.; `slides[2].copy[2]` → The Fed decides 12:30 AM IST Thursday; markets expect a quarter-point rate hike.; `slides[5].copy[1]` → Five moves.; `slides[6].copy[3]` → ₹10,153 Cr of it: US fund GQG sold one block of Adani Power shares.
+
+## Cover typography — failed in 3 of the last 10 posts
+- **Last seen:** evening-2026-12-09 — headline occupies over 32% of the cover height; tighten the copy or type block
+- **Cleared before** on midday-2026-12-09-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-09-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → The quay is built to exactly the halfway mark in open water: finished cream ston; `concepts[0].title` → Half a quay

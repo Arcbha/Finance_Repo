@@ -1796,6 +1796,39 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-09-cover",
+   "kind": "poster",
+   "at": "2026-12-09T14:33:20Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "concepts[0].from",
+     "from": null,
+     "to": "story"
+    },
+    {
+     "path": "concepts[0].id",
+     "from": null,
+     "to": "a"
+    },
+    {
+     "path": "concepts[0].idea",
+     "from": null,
+     "to": "The quay is built to exactly the halfway mark in open water: finished cream ston"
+    },
+    {
+     "path": "concepts[0].title",
+     "from": null,
+     "to": "Half a quay"
+    },
+    {
+     "path": "coverTest.typePx",
+     "from": "164",
+     "to": "140"
+    }
+   ]
   }
  ],
  "Poster cover": [
