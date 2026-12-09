@@ -3,11 +3,44 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-09T08:53:50+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-09T08:53:50+05:30",
   "started": "2026-12-09T08:57:34+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS",
+  "preview": "studio/carousels/premarket-2026-12-09/contact.jpg",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude sonnet (account B) finished the work Sol started.",
+  "finished": "2026-12-09T09:29:41+05:30",
+  "cost": {
+    "session_pct": 23.0,
+    "weekly_pct": 2.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 23.0,
+        "weekly_pct": 2.0,
+        "minutes": 30.2
+      }
+    },
+    "tokens": {
+      "input": 182,
+      "output": 81416,
+      "cache_read": 10379848,
+      "cache_write": 402208,
+      "total": 10863654
+    },
+    "minutes": 30.2,
+    "failovers": 0,
+    "finished": "2026-12-09T03:59:35+00:00",
+    "kind": "revise",
+    "total_pct": 29.0,
+    "runs": 2
+  }
 }
