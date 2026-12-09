@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-09T07:09:25Z",
    "note": "/deepdive midday 2026-12-09"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-09T07:17:07Z"
   }
  ],
  "command": "/deepdive midday 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "story",
- "updated": "2026-12-09T07:09:25Z",
+ "stage": "copy",
+ "next": "poster-artist: palette + two cover options",
+ "updated": "2026-12-09T07:17:07Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "storyteller",
+ "progress": "copy 8/8"
 }

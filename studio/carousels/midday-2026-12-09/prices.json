@@ -1,0 +1,51 @@
+{
+ "ticker": "SWIGGY.NS",
+ "currency": "INR",
+ "readAt": "2026-12-09T07:30:00Z",
+ "windowLabel": "DEC 2025 – DEC 2026",
+ "window": "2025-12-12 (52-week high) to 2026-12-08 (last close)",
+ "traded": true,
+ "corporateActions": "none in window",
+ "lastTrade": "2026-12-08 close ₹174.70; 2026-12-09 intraday low ₹169, trading ~₹188 at 12:40 IST",
+ "series": {
+  "SWIGGY": {
+   "display": "Swiggy",
+   "source": "NSE bhavcopy closes + Yahoo Finance SWIGGY.NS (both recorded in checks)",
+   "points": [
+    {"date": "2025-12-12", "close": 416.50},
+    {"date": "2026-01-30", "close": 309.75},
+    {"date": "2026-02-27", "close": 301.75},
+    {"date": "2026-03-30", "close": 260.05},
+    {"date": "2026-04-30", "close": 270.30},
+    {"date": "2026-05-29", "close": 257.90},
+    {"date": "2026-06-30", "close": 239.35},
+    {"date": "2026-07-31", "close": 284.86},
+    {"date": "2026-08-31", "close": 281.90},
+    {"date": "2026-09-30", "close": 250.10},
+    {"date": "2026-10-29", "close": 185.25},
+    {"date": "2026-11-30", "close": 178.54},
+    {"date": "2026-12-08", "close": 174.70}
+   ]
+  }
+ },
+ "checks": [
+  {"date": "2025-12-12", "nse": 416.50, "yahoo": 416.50, "note": "52-week closing high; intraday high ₹421.60 same day (NSE bhavcopy)"},
+  {"date": "2026-01-30", "nse": 309.75, "yahoo": 309.75},
+  {"date": "2026-02-27", "nse": 301.75, "yahoo": 301.75},
+  {"date": "2026-03-30", "nse": 260.05, "yahoo": 260.05},
+  {"date": "2026-04-30", "nse": 270.30, "yahoo": 270.30},
+  {"date": "2026-05-29", "nse": 257.90, "yahoo": 257.90},
+  {"date": "2026-06-30", "nse": 239.35, "yahoo": 239.35},
+  {"date": "2026-07-31", "nse": 284.86, "yahoo": 284.86},
+  {"date": "2026-08-31", "nse": 281.90, "yahoo": 281.90},
+  {"date": "2026-09-30", "nse": 250.10, "yahoo": 250.10},
+  {"date": "2026-10-29", "nse": 185.25, "yahoo": 185.25, "note": "30 Oct not used: Yahoo 176.60 vs NSE 180.65 disagreed; 29 Oct used instead"},
+  {"date": "2026-11-30", "nse": 178.54, "yahoo": 178.54},
+  {"date": "2026-12-08", "nse": 174.70, "yahoo": 174.70, "note": "last completed close"}
+ ],
+ "events": [
+  {"date": "2025-12-12", "label": "Record closing high ₹416.50"},
+  {"date": "2026-10-23", "label": "One-day fall from ₹211 to ₹176 (NSE close)"},
+  {"date": "2026-12-09", "label": "Record intraday low ₹169, then a bounce"}
+ ]
+}
