@@ -68,14 +68,19 @@
   {
    "stage": "render-2",
    "at": "2026-12-09T23:25:06Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-09T23:25:07Z",
+   "note": "Cover A + slides 2-8 built and rendered; audit still has 5 ✗ (header contrast s1/s5, rulebook structure map, spacing measurement, cover loop not yet shot) and freshness review not recorded; desk FIX copy edits applied. Resume to finish."
   }
  ],
  "command": "/deepdive evening 2026-12-09",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "render-2",
  "next": "fix: slide 1+5 header contrast (move/scrim wordmark), notes.md Structure (LOCK-IN type, REHOOK 2), Spacing measure error (custom pages), slide-3 ground stone→salt (earth gate), freshness review (split: record elements), desk re-run with fixes applied, then cover loop (poster.py loop) + final carousel.py",
- "updated": "2026-12-09T23:25:06Z",
+ "updated": "2026-12-09T23:25:07Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -112,5 +117,6 @@
   "failovers": 0,
   "finished": "2026-12-09T15:07:33+00:00",
   "kind": "evening"
- }
+ },
+ "blocked": "Cover A + slides 2-8 built and rendered; audit still has 5 ✗ (header contrast s1/s5, rulebook structure map, spacing measurement, cover loop not yet shot) and freshness review not recorded; desk FIX copy edits applied. Resume to finish."
 }
