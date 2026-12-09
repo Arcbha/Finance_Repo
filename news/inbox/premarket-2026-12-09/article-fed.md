@@ -1,0 +1,30 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-09 01:40 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/market/stock-market-news/us-fed-meeting-bets-are-high-for-a-25-bps-rate-hike-what-does-it-mean-for-the-us-stock-market-bonds-and-us-dollar-11796729401909.html
+Published: 2026-12-08T17:11:58+05:30 · updated 2026-12-08T17:11:58+05:30
+Headline: US Fed meeting: Bets are high for a 25-bps rate hike! What does it mean for the US stock market, bonds and US dollar?
+Standfirst: The Federal Reserve is widely expected to raise interest rates by 0.25 percentage points at its final meeting of the year as inflation remains above target. The move could support the dollar and Treasury yields while adding pressure to consumers, businesses and stock markets.
+
+The US Federal Reserve is set to announce its final policy decision of the year on Wednesday, with the central bank widely expected to resume interest rate hikes to bring consumer prices under control. The Fed has been trying to bring inflation back to its 2% target over the past five years, with price pressures intensifying following the imposition of tariffs and the US war with Iran. The Personal Consumption Expenditures (PCE) price index, the Fed's preferred measure of inflation, showed an annual inflation rate of 3.8% on a seasonally adjusted basis in October.
+
+The data reinforced expectations that the Fed could raise interest rates by at least 25 basis points before the end of 2026. Inflation has remained above the central bank's 2% target for around 5½ years. Several Fed officials have previously voiced support for higher interest rates to bring inflation closer to the central bank's 2% target.
+
+A day after the Fed's policy decision, the US Consumer Price Index (CPI) data will also be released. In October 2026, the CPI rose 0.4% on a seasonally adjusted basis, coming in hotter than expected, while core CPI, which excludes food and energy prices, increased 0.3%. In addition, robust economic activity this year has strengthened confidence that the US economy can withstand a prolonged period of elevated interest rates.
+
+US GDP growth was close to 2.5% on an annualised basis in the first half of the year before accelerating to 4.3% in the third quarter. However, the weaker-than-expected November jobs report released last week reinforced expectations of a quarter-percentage-point rate hike rather than a possible half-percentage-point increase. As of Monday, investors were pricing in a 94.9% probability of a quarter-percentage-point interest rate increase at the Federal Open Market Committee's (FOMC) December 8-9 meeting, according to CME Group's FedWatch tool.
+
+With a rate hike appearing increasingly likely, investors are now assessing its potential impact on the US stock market, Treasury yields, and the US dollar. Will the demand for the US dollar rise if the Fed hikes interest rates? If the Fed decides to announce another rate hike, global demand for the US dollar could increase as investors redirect funds towards US markets.
+
+Higher interest rates typically make US Treasuries, bonds, and deposits more attractive to global investors seeking better returns. Markets appear to have already factored in the possibility of a rate hike, with the US dollar hitting a multi-month high. The greenback reached its highest level in 21 months last week.
+
+Additionally, when the Fed raises interest rates faster or more aggressively than other major central banks, such as the European Central Bank (ECB) or the Reserve Bank of Australia (RBA), the yield advantage widens in favor of the US dollar, potentially attracting more foreign capital. However, the immediate reaction in the US dollar could be muted if the Fed's forward guidance signals further monetary tightening in 2027, as markets may have already priced in much of the expected policy shift. What will happen to US bond yields if the Fed announces a rate hike?
+
+A Federal Reserve rate hike could put further upward pressure on US Treasury yields, which are already hovering near multi-decade highs. Higher yields typically translate into increased borrowing costs across the economy, adding to the financial pressure on consumers already dealing with elevated energy prices and higher import costs amid ongoing trade tensions. The move could also reinforce the recent sell-off in global bonds as investors demand greater compensation for inflation risks and rising government debt levels.
+
+The impact could be particularly significant as hyperscalers announce massive spending plans to expand their artificial intelligence (AI) infrastructure. For households, the combination of higher borrowing costs and elevated energy prices could further squeeze budgets. This, in turn, could weigh on consumer demand, as households have less disposable income available for spending.
+
+Will another Fed rate hike trigger further selling in US stocks? A rate hike could potentially accelerate the sell-off in US equities, which have already come under pressure amid weakness in chipmakers and related technology stocks. Higher interest rates could affect corporate profitability, as companies may have to allocate a larger share of their earnings towards servicing debt and meeting interest payment obligations.
+
+The impact could be particularly significant for highly leveraged companies. US technology giants have already announced massive borrowing and spending plans to build AI infrastructure. In the third quarter, some companies also reported negative cash flows amid increased capital expenditure (capex) allocations.
+
+Since the US is the world's largest financial market and plays a crucial role in global investment flows, any sustained weakness in its equity markets could have a ripple effect across other major markets. This could make investors more cautious and prompt them to hold back further investments in equities. Disclaimer: We advise investors to check with certified experts before making any investment decisions.

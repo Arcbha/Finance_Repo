@@ -1,0 +1,42 @@
+{
+ "id": "premarket-2026-12-09",
+ "started": "2026-12-09T01:39:10Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-09T01:39:10Z",
+   "note": "/premarket 2026-12-09"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-09T01:39:15Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-09T01:41:57Z"
+  },
+  {
+   "stage": "picks-reviewed",
+   "at": "2026-12-09T01:43:21Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-09T01:44:29Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-09T01:47:13Z"
+  }
+ ],
+ "command": "/premarket 2026-12-09",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-strategy",
+ "next": "poster-artist: strategy + palette + two cover briefs",
+ "updated": "2026-12-09T01:47:13Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "cover options",
+ "heartbeat": "2026-12-09T01:46:26Z"
+}
