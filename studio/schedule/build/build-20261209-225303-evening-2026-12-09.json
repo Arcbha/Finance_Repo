@@ -3,11 +3,42 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-09T22:53:03+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-10T02:53:46+05:30",
   "started": "2026-12-10T02:55:48+05:30",
   "attempts": 2,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "Claude sonnet fallback failed: Use a verified Seedream source from studio/carousels/evening-2026-12-09/assets/seedream.",
+  "finished": "2026-12-10T05:11:33+05:30",
+  "cost": {
+    "session_pct": 95.0,
+    "weekly_pct": 2.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 95.0,
+        "weekly_pct": 2.0,
+        "minutes": 134.0
+      }
+    },
+    "tokens": {
+      "input": 314,
+      "output": 68350,
+      "cache_read": 13242038,
+      "cache_write": 473952,
+      "total": 13784654
+    },
+    "minutes": 134.0,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-09T23:41:32+00:00",
+    "kind": "revise",
+    "total_pct": 119.0,
+    "runs": 2
+  }
 }
