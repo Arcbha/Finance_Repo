@@ -211,8 +211,12 @@ revisions, resumes — scheduled or from Studio buttons) runs it:
 | Role | Model |
 | --- | --- |
 | Carousel cover, palette and visual strategy in one call. Standalone poster artist and colorist retain their own stages. | Claude Opus (Claude account pool; Codex Astra only if the pool is rate-limited) |
-| Carousel slides 2 onward and their visual assets, revisions, desks, directors, reviewers, storyteller and coordinator | Codex Sol |
+| **Coordinator** and every build step: slides 2 onward, their visual assets, layouts, renders, audits, revisions, desks, directors, reviewers (editor 2026-12-09: "lets do flash do build and keep claude only for words") | DeepSeek Flash (`engine/studio_run.sh` → `engine/deepseek_studio_run.sh`: Claude Code on Flash through `engine/deepseek_proxy.py`); if Flash can't start or stops, Codex Sol continues from the files on disk; Sol at its limit → the Claude Sonnet fallback |
+| **Words**: storyteller (picks' wording, every headline and slide line, follow lines, caption), pop-wit, voice-coach | Claude Sonnet via the role server (`model-routing.json` `words`); Claude limited → Flash writes them and notes it |
 | reel builder | DeepSeek Flash |
+
+How much Claude a post uses: `python3 engine/claude_share.py` (per run: Claude tokens and session % for words / Opus / other,
+Flash tokens and spend, images).
 
 Claude limit is spent only where Opus is needed. The roles come from each agent's `model:` line in `.claude/agents/`
 (`opus` → Opus route, `sonnet` → Sol, `haiku` → DeepSeek). A fresh request tries Opus again; if neither Opus nor Astra can

@@ -1,17 +1,17 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-08 18:16 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-09 03:55 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
 
 | Touchpoint | Agent or service | Model route | Work |
 |---|---|---|---|
-| Pre/post-market · midday/evening · Suggest subjects | coordinator, storyteller, desk-editor | GPT-6.2 Sol | Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline. |
-| News · Send & build now (carousel) · Daily News | coordinator, storyteller, desk-editor, poster-artist, freshness, spacer | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit | Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below. |
+| Pre/post-market · midday/evening · Suggest subjects | coordinator, storyteller, desk-editor | GPT-6.2 Sol, sonnet | Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline. |
+| News · Send & build now (carousel) · Daily News | coordinator, storyteller, desk-editor, poster-artist, freshness, spacer | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit | Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below. |
 | Studio · Choose cover · automatic cover pick · carousel Fix/Edit | coordinator, freshness, spacer, desk-editor | GPT-6.2 Sol | Uses the saved cover and palette. Sol finishes the cover, creates artwork and applies revisions; review roles run as needed. |
 | Studio · Retry or answer a blocked job | coordinator | GPT-6.2 Sol | Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model. |
 | Studio · Standalone poster | poster-artist, colorist | Claude Opus → GPT-6.2 Astra on quota limit | Develops the poster and approves its palette using the standalone poster stages. |
-| Studio · Reel build | coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit, DeepSeek Flash | Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools. |
+| Studio · Reel build | coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit, DeepSeek Flash | Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools. |
 | Studio · Reel voice pass | director | GPT-6.2 Sol for direction; ElevenLabs for speech | Re-anchors visuals to measured speech. ElevenLabs generates voice in the voice step when run. |
 | Top 5 now | coordinator | GPT-6.2 Sol | Sol writes the market brief from gathered sources. |
 | Top 5 · Make carousel | coordinator, poster-artist | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit | Turns the completed brief into a carousel using the same cover handoff and Sol slide production. |
@@ -37,14 +37,14 @@ Saving drafts and bookmarks, choosing cover-art references, browsing, and refres
 | hook-director | GPT-6.2 Sol | Section 1 (HOOK, 0 → the turn, ~3 s) of a studio reel — chooses the hook's design language, writes 3 concepts, builds the strongest as a reel-local shot that st… |
 | learner | GPT-6.2 Sol | Keeps the studio's memory. On /rate — writes the reel's journal entry, records the rating, updates PLAYBOOK evidence counts (2 confirmations = firm, contradicte… |
 | pacer | GPT-6.2 Sol | Owns the reel's PACING — rhythm of hits, beat lengths, energy arc, stop-start stillness and (after the voice) whether visual hits land on the words. |
-| pop-wit | GPT-6.2 Sol | Decides whether a post uses a pop-culture cue from the editor's shelf (RM Inbox → Artwork → Pop culture — a show, a film in trend, a trending news moment, a con… |
+| pop-wit | sonnet | Decides whether a post uses a pop-culture cue from the editor's shelf (RM Inbox → Artwork → Pop culture — a show, a film in trend, a trending news moment, a con… |
 | poster-artist | Claude Opus → GPT-6.2 Astra on quota limit | Makes single-image poster art — a 4:5 poster post, or slide 1 (the cover) of a carousel — from a story, a brief and taste references. |
 | setpiece-director | GPT-6.2 Sol | Section 3 (INDUSTRY SET PIECE, ~10–12 s → ~18–22 s) of a studio reel — invents and builds a SpaceX-level bespoke animation where the story's real data becomes t… |
 | spacer | GPT-6.2 Sol | Owns SPACING and VERTICAL RHYTHM of every carousel slide and poster — the gaps between kicker, heading, sub-heading, hero figure, caption, body, lists, rehook a… |
-| storyteller | GPT-6.2 Sol | Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagra… |
+| storyteller | sonnet | Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagra… |
 | studier | GPT-6.2 Sol | Studies new references ONCE each — reels, images and carousels (pictures and/or videos). |
 | transitioner | GPT-6.2 Sol | Owns TRANSITIONS and EASING — how every scene hand-off, B-roll cut and entrance moves (duration, cubic-bezier curve, overshoot, cut vs eased). |
-| voice-coach | GPT-6.2 Sol | Owns the studio's WRITING VOICE shelf — the newspaper front pages and Instagram pages the editor uploads in RM Inbox → Saved → Voice (editor 2026-12-08). |
+| voice-coach | sonnet | Owns the studio's WRITING VOICE shelf — the newspaper front pages and Instagram pages the editor uploads in RM Inbox → Saved → Voice (editor 2026-12-08). |
 
 ## Carousels
 The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one per slide with its own visual. Standalone posters use the steps in `/poster`.
@@ -59,10 +59,10 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | GPT-6.2 Sol | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
+| 1 | **storyteller** | sonnet | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
 | 2 | **desk-editor** | GPT-6.2 Sol | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
 | 3 | **freshness** | GPT-6.2 Sol | Checks recent posts for visual repetition and reviews the new artwork. |
-| 4 | **pop-wit** | GPT-6.2 Sol | Offers a story-relevant pop-culture cue when applicable. |
+| 4 | **pop-wit** | sonnet | Offers a story-relevant pop-culture cue when applicable. |
 | 5 | **poster-artist** | Claude Opus → GPT-6.2 Astra on quota limit | One call for slide 1 cover options, shared palette and visual strategy. Saves the handoff. |
 | 6 | **coordinator** | GPT-6.2 Sol | Finishes the selected cover and its loop. Builds slides 2 onward and their fresh artwork, then handles revisions. |
 | 7 | **spacer** | GPT-6.2 Sol | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
@@ -364,7 +364,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | GPT-6.2 Sol | Phase A: facts (two sources), the lens, the stakes and the script by the SCRIPT-RULEBOOK; automatic script check. |
+| 1 | **storyteller** | sonnet | Phase A: facts (two sources), the lens, the stakes and the script by the SCRIPT-RULEBOOK; automatic script check. |
 | 2 | **colorist** | Claude Opus → GPT-6.2 Astra on quota limit | `choose`: palette + grade before anything is built; `check` judges the render. |
 | 3 | **hook-director** | GPT-6.2 Sol | S1 HOOK (0 → ~3 s): design language, 3 concepts, builds the strongest; hook_check + hook_novelty. |
 | 4 | **explainer-director** | GPT-6.2 Sol | S2 EXPLAINER: THE TURN out of the hook, the facts, a related second design language; turn_check. |

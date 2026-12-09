@@ -12,7 +12,9 @@ umask 077
 rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-roles-result.json" \
   "$RUNNER_TEMP/codex-before.json" "$RUNNER_TEMP/codex-studio-usage.json" "$RUNNER_TEMP/codex-measurements.json" \
   "$RUNNER_TEMP/codex-studio-events.jsonl" \
-  "$RUNNER_TEMP/codex-usage-turns.jsonl" "$RUNNER_TEMP/deepseek-measurements.jsonl" "$RUNNER_TEMP/seedream-measurements.jsonl"
+  "$RUNNER_TEMP/codex-usage-turns.jsonl"
+# after a Flash run that stopped (engine/studio_run.sh), its DeepSeek and Seedream usage stays in this run's record
+[ -n "${RM_KEEP_FLASH_USAGE:-}" ] || rm -f "$RUNNER_TEMP/deepseek-measurements.jsonl" "$RUNNER_TEMP/seedream-measurements.jsonl"
 live=
 role_server=
 cleanup() {
