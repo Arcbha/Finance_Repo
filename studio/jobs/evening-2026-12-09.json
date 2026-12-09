@@ -38,10 +38,11 @@
  "status": "blocked",
  "stage": "options",
  "next": "cover option c",
- "updated": "2026-12-09T15:06:21Z",
+ "updated": "2026-12-09T15:07:30Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "",
- "blocked": "COVER OPTIONS evening-2026-12-09: two covers (a · same art, c · wild) in RM Inbox → Studio → Cover options"
+ "progress": "options ready",
+ "blocked": "COVER OPTIONS evening-2026-12-09: two covers (a · same art, c · wild) in RM Inbox → Studio → Cover options",
+ "heartbeat": "2026-12-09T15:07:30Z"
 }
