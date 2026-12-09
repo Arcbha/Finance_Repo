@@ -36,14 +36,18 @@
    "stage": "blocked",
    "at": "2026-12-09T12:10:41Z",
    "note": "Cover a finished + slides 2-3 built; slides 4-5 art made (assets/seedream/slide-4-eyedlets, slide-5-pixel-stair) but the Flash worker twice ended with no report and no carousel.json entries. Slides 4-8, audit, reviews and cover loop pending."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-09T12:14:41Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "slides-2-3",
  "next": "slides 4-5",
- "updated": "2026-12-09T12:10:41Z",
+ "updated": "2026-12-09T12:14:41Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -73,6 +77,5 @@
   "failovers": 0,
   "finished": "2026-12-09T10:51:43+00:00",
   "kind": "postmarket"
- },
- "blocked": "Cover a finished + slides 2-3 built; slides 4-5 art made (assets/seedream/slide-4-eyedlets, slide-5-pixel-stair) but the Flash worker twice ended with no report and no carousel.json entries. Slides 4-8, audit, reviews and cover loop pending."
+ }
 }

@@ -93,6 +93,91 @@
    },
    "followCarrier": "The empty left pan of the balance, open and waiting, in the plate's sightline.",
    "cite": "studio/carousels/postmarket-2026-12-09/notes.md"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-09/build/slide-4.png",
+   "frame": 0,
+   "slot": "data",
+   "component": "SECTORS",
+   "look": "eyelet-sort-board",
+   "motif": "grid",
+   "layout": "cards-grid",
+   "medium": "photo",
+   "source": "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-4-eyedlets.png",
+   "artFact": "Jade sits above and raspberry below on the same white board: Nifty IT +1.41% and Nifty PSU Bank +1.36% led, Nifty Realty −1.24% and Nifty FMCG −0.83% lagged.",
+   "palette": {
+    "ground": "#DDF1E4",
+    "accent": "#0A7356"
+   },
+   "chromeColors": {
+    "wm": "#1B2A26",
+    "brand": "#B8234A",
+    "swipe": "#1B2A26"
+   },
+   "chromeInk": "dark",
+   "copy": [
+    "9 December · Sectors",
+    "You could see the hike in four sectors.",
+    "Nifty IT",
+    "35,143.75",
+    "+1.41%",
+    "Nifty PSU Bank",
+    "9,798.65",
+    "+1.36%",
+    "Nifty Realty",
+    "942.05",
+    "−1.24%",
+    "Nifty FMCG",
+    "49,261.80",
+    "−0.83%",
+    "Traders ranked them by what a hike costs: loans for Realty, demand for FMCG, dollars for IT."
+   ],
+   "art": "Seedream macro of a pale eyelet board: rows of jade eyelets cut into the top half, rows of raspberry eyelets in the bottom half, white plaster between them and nothing mixing; the four cards read on the open mint band.",
+   "cite": "studio/carousels/postmarket-2026-12-09/notes.md",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-4-eyedlets.png"
+   ],
+   "textOn": "open-space"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-09/build/slide-5.png",
+   "frame": 0,
+   "slot": "wild",
+   "component": "STOCK STORY",
+   "wild": true,
+   "look": "pixel-stair-pine",
+   "motif": "stairs",
+   "layout": "numeral-bleed",
+   "medium": "3d",
+   "source": "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-5-pixel-stair.png",
+   "artFact": "A stair of mint-white pixels is cut into the pine block, one step at a time: NIIT Learning Systems closed at 209.89, a 20.00% upper circuit, while Q2 FY27 profit fell 20.5% to ₹37.3 Cr.",
+   "palette": {
+    "ground": "#0B3A2C",
+    "accent": "#3FD8A6"
+   },
+   "chromeColors": {
+    "wm": "#FBE7EB",
+    "brand": "#3FD8A6",
+    "swipe": "#FBE7EB"
+   },
+   "chromeInk": "light",
+   "textOn": "open-space",
+   "copy": [
+    "NIIT Learning Systems · 9 December",
+    "20% up on a buyback it hasn’t approved.",
+    "209.89",
+    "+20.00%",
+    "upper circuit",
+    "Board meets Fri 11 Dec to consider its first-ever buyback.",
+    "Q2 FY27: revenue ₹528.6 Cr, +11.1%; profit ₹37.3 Cr, −20.5%."
+   ],
+   "art": "Seedream 5.5 pixel-stair block: mint-white steps stacked in one corner of a deep pine slab, the raspberry ribbon at the foot; the giant +20% numeral bleeds off the right edge, copy in the open pine.",
+   "cite": "studio/carousels/postmarket-2026-12-09/notes.md",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-5-pixel-stair.png"
+   ]
   }
  ]
 }
