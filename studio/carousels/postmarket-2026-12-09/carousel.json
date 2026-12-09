@@ -7,6 +7,92 @@
   {
    "type": "cover",
    "poster": "postmarket-2026-12-09-cover"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-09/build/slide-2.png",
+   "frame": 0,
+   "slot": "data",
+   "component": "LOCK-IN",
+   "look": "marble-pivot-macro",
+   "motif": "beam-pivot",
+   "layout": "split-horizontal",
+   "medium": "3d",
+   "source": "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-2-pivot.png",
+   "artFact": "The beam's pivot holds dead level: the Nifty touched 26,041.85 and closed 25,963.35, +0.11%.",
+   "palette": {
+    "ground": "#FBE7EB",
+    "accent": "#B8234A"
+   },
+   "chromeColors": {
+    "wm": "#1B2A26",
+    "brand": "#B8234A",
+    "swipe": "#1B2A26"
+   },
+   "chromeInk": "dark",
+   "copy": [
+    "9 December · Close",
+    "It touched 26,041.85 and gave it back.",
+    "Nifty 50",
+    "25,963.35",
+    "+0.11%",
+    "Sensex",
+    "84,512.45",
+    "+0.13%",
+    "Bank Nifty",
+    "64,295.95",
+    "+0.22%",
+    "India VIX 14.43 · options expect small swings"
+   ],
+   "art": "Seedream 5.5 macro of the cover balance's centre pivot, beam dead level, arm stubs empty; jade and raspberry ribbons far out of focus behind; the lower band plain blush for the four figures.",
+   "cite": "studio/carousels/postmarket-2026-12-09/notes.md",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-2-pivot.png"
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-09/build/slide-3.png",
+   "frame": 0,
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "look": "tipped-beam-plinth",
+   "motif": "beam-tipped",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "source": "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-3-tipped.png",
+   "artFact": "The same balance now tips toward the pan that already holds a ribbon: the money chose its side before the Fed.",
+   "palette": {
+    "ground": "#F3D6DD",
+    "accent": "#B8234A"
+   },
+   "chromeColors": {
+    "wm": "#1B2A26",
+    "brand": "#B8234A",
+    "swipe": "#1B2A26"
+   },
+   "chromeInk": "dark",
+   "copy": [
+    "Why it moved",
+    "Money picked sides before the Fed.",
+    "The Fed decides 12:30 AM IST Thursday, after India's close; a quarter-point hike is priced.",
+    "IT +1.41% and PSU banks +1.36% rose; Realty −1.24% and FMCG −0.83% fell.",
+    "Follow The Rupee Magazine — the money chose sectors first."
+   ],
+   "art": "The cover's marble balance back in a new pose and angle: the beam tipped as the right pan takes a coiled jade ribbon, the raspberry ribbon spilled over the empty left pan onto the plinth.",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-3-tipped.png"
+   ],
+   "textOn": "plate",
+   "follow": "own",
+   "coverEcho": {
+    "element": "The dead-level white marble beam of the cover",
+    "cover": "The balance in the upper centre, beam level, both pans empty, two ribbon bundles splitting past it",
+    "s3": "A wider three-quarter view: the beam tipped, one pan holding a jade ribbon, the raspberry ribbon over the empty pan",
+    "context": "The market chose its side before the Fed decided"
+   },
+   "followCarrier": "The empty left pan of the balance, open and waiting, in the plate's sightline.",
+   "cite": "studio/carousels/postmarket-2026-12-09/notes.md"
   }
  ]
 }

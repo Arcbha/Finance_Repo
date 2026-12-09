@@ -27,18 +27,22 @@
   {
    "stage": "cover-pick",
    "at": "2026-12-09T11:56:56Z"
+  },
+  {
+   "stage": "slides-2-3",
+   "at": "2026-12-09T12:06:33Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-pick",
- "next": "copy slides 2-8",
- "updated": "2026-12-09T11:56:56Z",
+ "stage": "slides-2-3",
+ "next": "slides 4-5",
+ "updated": "2026-12-09T12:06:33Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "",
+ "progress": "3/8",
  "cost": {
   "session_pct": 10.0,
   "weekly_pct": 1.0,
