@@ -1,28 +1,47 @@
 {
   "chosen_by": "colorist",
   "signals": {
-    "move": "a record intraday low of ₹169 and a rally of up to 10% in the same session: two colours that argue, raspberry for the low and cobalt for the bounce, on one calm light ground",
+    "move": "a record intraday low of ₹169 and a rally of up to 10% in the same session: a cold cobalt fall and a hot Swiggy-orange rise that argue on one calm light ground",
     "news": "Instamart exits about 10 smaller cities; the quarter's loss was ₹895 crore; the market bought the retreat",
-    "brand": "no company colour carried: Swiggy's orange is kept off every slide (the post explains, it does not advertise); the editor's bookmark 20261128-191440-shots-46 sets the relationship — a white carry box on a glossy saturated moulded seat against a soft pale wall",
-    "sector": "quick commerce: the white takeaway carton, glossy plastic, bright studio daylight",
+    "brand": "Swiggy's orange is CARRIED (editor 2026-12-09, B2C brand-colour rule, COLOR.md): consumers tie that orange to Swiggy, so the glossy seat is a Swiggy-feel orange and the rally is orange; the carton is the real kraft-brown Swiggy parcel; the logo itself still never appears in the picture",
+    "sector": "quick commerce: the kraft-brown parcel carton with gable top and die-cut handle, glossy orange plastic, bright studio daylight",
     "moment": "midday deep dive, no clock world, no sun, no dawn or dusk",
-    "hook_word": "RALLIED: cobalt, the one cool strong colour in the headline; LOW is told by the raspberry mark in the picture"
+    "hook_word": "RALLIED: Swiggy orange (#A6420A as type, #F47B20 as the seat and the up-stroke); LOW is the cobalt down-stroke on the carton",
+    "editor_request": "2026-12-09, cover option a picked: (1) seat ORANGE not blue; (2) box = real Swiggy brown kraft carton, not white; (3) the tick on the box in two contrasting colours with small arrowheads, reading down then up; (4) new rule: B2C brands with a consumer colour identity carry that colour. Reverses the earlier 'Swiggy orange anywhere' rejection and 'no company colour carried' signal."
   },
   "seeds": {
     "from": "editor-art + library",
     "art": "bookmarks/20261128-191440-shots-46/01.jpg",
-    "used": ["p0459", "p0469"],
-    "how": "Relationship from the bookmark: white carton, one glossy saturated seat, a pale soft wall, one printed ink. The bookmark's green seat is NOT carried (the last posts were teal/green heavy). p0459 (pink · butter · sky · azure) gave the frame: its butter #F9F6C4 warmed and deepened to the wall/ground #F4EDC8 (ΔE 7.1) with a step #ECE3B4 and a paper #FBF8EA; its azure #44ACFF deepened to the glossy seat #3A93EA (ΔE 10.3, art only — paper type on it is 3.0:1, so no copy sits on the seat); its pink dropped. p0469 (navy · pink · blush) gave the inks: navy #021A54 lifted to text ink #10203E (13.7:1 on the ground) and reshaped to cobalt #0F4AA0 for the rally (7.1:1 on the ground, 7.9:1 on paper); its pink #FF85BB deepened to raspberry #A8235A for the record low (5.8:1 on the ground — figures and labels ≥ 28 px semibold only, never body); blush #FFCEE3 moved to #F6C9DA for a soft tag fill (ink on it 11.0:1). No seed has more than one token within ΔE 6 (closest: blush 4.2 to p0003, paper 2.5 to p0518 — one each)."
+    "used": [
+      "p0459",
+      "p0469",
+      "p0518"
+    ],
+    "how": "Relationship from the bookmark: one carry box, one glossy saturated seat, a pale soft wall, one printed ink; the editor's 2026-12-09 notes recolour it to Swiggy's world. p0459 (pink · butter · sky · azure) gives the frame: butter #F9F6C4 warmed to the wall/ground #F4EDC8 (ΔE 7.1), step #ECE3B4, paper #FBF8EA; its azure is dropped (the seat is orange now). p0469 (navy · pink · blush) gives the inks: navy #021A54 lifted to text ink #10203E (13.7:1) and reshaped to cobalt #0F4AA0 for the fall (7.1:1 on ground, 3.3:1 on kraft as a printed stroke); its pinks dropped. p0518 (paper · stone · graphite · flame) gives the spike: flame #EB5E28 pushed yellower and brighter to the Swiggy-feel seat orange #F47B20 (ΔE 15.5) and deepened to the type orange #A6420A (5.2:1 on ground). Kraft #C69A6A / #A97C4E / #DDBB8F and peach tag #FCD7B8 are measured from the real parcel carton idea, not from a seed. No seed has more than one token within ΔE 6."
   },
-  "theme": "butter-wall-cobalt-seat-raspberry-low",
-  "fonts_note": "route a: display Unbounded 700/800 (rounded wide geometric, matches the carton's puffy screen-print letters; a new family class after Zodiak and the condensed grotesks), body Inter 500/600 · route c: display Cabinet Grotesk 800, body Inter 500/600. Not colours, recorded for Sol.",
-  "accent": "#A8235A",
+  "theme": "butter-wall-swiggy-orange-seat-kraft-parcel",
+  "accent": "#F47B20",
+  "accent_type": "#A6420A",
   "counter": "#0F4AA0",
-  "counter_on_paper": "#0F4AA0",
-  "glow": "#3A93EA",
-  "seat": "#3A93EA",
-  "blush": "#F6C9DA",
-  "ground": ["#F4EDC8", "#ECE3B4"],
+  "seat": "#F47B20",
+  "seat_shade": "#C9560C",
+  "kraft": "#C69A6A",
+  "kraft_shade": "#A97C4E",
+  "kraft_light": "#DDBB8F",
+  "tick": {
+    "fall": "#0F4AA0",
+    "rise": "#F47B20",
+    "keyline": "#FBF8EA",
+    "how": "one screen-printed tick on the carton side: a long stroke DOWN in cobalt ending in a small arrowhead pointing down at the low, then a shorter stroke UP in Swiggy orange ending in a small arrowhead pointing up; both strokes sit on a thin cream #FBF8EA underbase keyline so the orange reads on kraft (orange vs kraft alone is 1.1:1; cobalt vs kraft 3.3:1; cobalt vs orange 3.1:1)"
+  },
+  "tag": "#FCD7B8",
+  "gain": "#A6420A",
+  "loss": "#0F4AA0",
+  "fonts_note": "route a: display Unbounded 700/800 (rounded wide geometric, matches the carton's puffy screen-print letters; a new family class after Zodiak and the condensed grotesks), body Inter 500/600 · route c: display Cabinet Grotesk 800, body Inter 500/600. Not colours, recorded for Sol.",
+  "ground": [
+    "#F4EDC8",
+    "#ECE3B4"
+  ],
   "ground_step": "#ECE3B4",
   "type": "#10203E",
   "type_soft": "#4A5675",
@@ -32,52 +51,179 @@
   "plate_type": "#10203E",
   "hairline": "rgba(16,32,62,0.18)",
   "scrim": "rgba(244,237,200,0.86)",
-  "gain": "#0F4AA0",
-  "loss": "#A8235A",
   "grade_vf": "eq=contrast=1.03:saturation=1.02:gamma=1.0,colorbalance=rs=0.008:gs=0.004:bs=-0.006:rh=0.006:bh=-0.004,noise=alls=3:allf=t",
-  "brightness_band": "every page ground sits in the light butter band (L* 88-95): ground #F4EDC8, step #ECE3B4, paper #FBF8EA. No dark page, no dark/light alternation (freshness E218 resting), no black, no earth browns. The cobalt seat is a picture object, never a page ground.",
+  "brightness_band": "every page ground sits in the light butter band (L* 88-95): ground #F4EDC8, step #ECE3B4, paper #FBF8EA. No dark page, no black. Kraft brown and the orange seat are picture objects only, never a page ground (No earth / noir).",
   "cover": {
     "ground": "#F4EDC8",
     "ground_mid": "#ECE3B4",
     "headline": "#10203E",
-    "tension": "#0F4AA0",
+    "tension": "#A6420A",
     "sub": "#4A5675",
-    "mark": "#A8235A",
-    "note": "both options: ink claim on the butter wall 13.7:1; the tension phrase 'rallied 10%' in cobalt 7.1:1. Raspberry #A8235A is the record low only (route a: the low point of the price line printed on the carton; route c: the tags on the emptied bays). Cobalt #3A93EA is route a's glossy seat; route c's shelving uprights. White carton/crates stay neutral white."
+    "seat": "#F47B20",
+    "box": "#C69A6A",
+    "mark_fall": "#0F4AA0",
+    "mark_rise": "#F47B20",
+    "note": "option a: ink claim on the butter wall 13.7:1; 'rallied 10%' in type orange #A6420A 5.2:1 (≥ 80 px, needs 3:1). Glossy Swiggy-orange seat #F47B20 (shade #C9560C); kraft-brown parcel carton #C69A6A (shade #A97C4E, lit edge #DDBB8F); the printed tick: cobalt down + arrowhead, orange up + arrowhead, cream keyline. Option c: cobalt uprights become orange #F47B20, crates kraft, the empty-bay tags cobalt (the fall)."
   },
   "explainer": {
-    "ground": ["#F4EDC8", "#ECE3B4"],
+    "ground": [
+      "#F4EDC8",
+      "#ECE3B4"
+    ],
     "type": "#10203E",
-    "accent_role": "raspberry = the fall and the loss: ₹169 record low, ₹895 crore, the exited cities, the 58% gone (#A8235A, ≥ 28 px semibold)",
-    "counter_role": "cobalt = the rally and what the market now pays for: up to 10% off the low, the smaller loss, the ₹310 attributed target (#0F4AA0)"
+    "accent_role": "Swiggy orange = the rally, the brand, what the market now pays for: up to 10% off the low, the smaller loss, the ₹310 attributed target (type #A6420A, ≥ 4.5:1 on every light ground; marks/objects #F47B20)",
+    "counter_role": "cobalt = the fall and the loss: ₹169 record low, ₹895 crore, the exited cities, the 58% gone (#0F4AA0, 6.5–7.9:1)"
   },
   "slides": {
-    "1": {"palette": {"ground": "#F4EDC8", "accent": "#0F4AA0"}, "ink": "#10203E", "counter": "#A8235A",
-      "chromeColors": {"wm": "#10203E", "brand": "#0F4AA0", "swipe": "#4A5675"},
-      "note": "cover, both options; claim ink, 'rallied 10%' cobalt, the low mark raspberry in the picture"},
-    "2": {"palette": {"ground": "#F4EDC8", "accent": "#A8235A"}, "ink": "#10203E", "counter": "#0F4AA0",
-      "chromeColors": {"wm": "#10203E", "brand": "#A8235A", "swipe": "#4A5675"},
-      "note": "numeral-bleed: ₹169 huge in raspberry, cut by today's line, the bounce stroke cobalt; ₹895 crore in ink"},
-    "3": {"palette": {"ground": "#F4EDC8", "accent": "#0F4AA0"}, "ink": "#10203E", "counter": "#A8235A",
-      "follow": {"accent": "#0F4AA0"},
-      "chromeColors": {"wm": "#10203E", "brand": "#0F4AA0", "swipe": "#4A5675"},
-      "note": "signature slide: the carton returns on the seat; follow footer in cobalt 28 px (7.1:1), body ink on the butter wall"},
-    "4": {"palette": {"ground": "#ECE3B4", "accent": "#A8235A"}, "ink": "#10203E", "counter": "#0F4AA0",
-      "chromeColors": {"wm": "#10203E", "brand": "#A8235A", "swipe": "#4A5675"},
-      "note": "split-vertical cost slide on the step: rent/staff/delivery costs raspberry (labels ≥ 28 px semibold, 5.3:1 on step — or set them on paper tags 6.5:1), orders a day cobalt"},
-    "5": {"palette": {"ground": "#F4EDC8", "accent": "#0F4AA0"}, "ink": "#10203E", "counter": "#A8235A",
-      "chromeColors": {"wm": "#10203E", "brand": "#0F4AA0", "swipe": "#4A5675"},
-      "note": "WILD statement: 'The retreat is the rally.' — 'retreat' raspberry, 'rally' cobalt, rest ink; no full-slide flood (V-02)"},
-    "6": {"palette": {"ground": "#FBF8EA", "accent": "#A8235A"}, "ink": "#10203E", "counter": "#0F4AA0",
-      "chromeColors": {"wm": "#10203E", "brand": "#A8235A", "swipe": "#4A5675"},
-      "note": "chart on paper: the year line ink, the fall segment raspberry, today's bounce tick cobalt; ₹1 lakh → ₹42,000 in ink with ₹42,000 raspberry"},
-    "7": {"palette": {"ground": "#F4EDC8", "accent": "#0F4AA0"}, "ink": "#10203E", "counter": "#A8235A",
-      "chromeColors": {"wm": "#10203E", "brand": "#0F4AA0", "swipe": "#4A5675"},
-      "note": "magazine columns; things to watch flagged cobalt, the closing line ink 600"},
-    "8": {"palette": {"ground": "#F4EDC8", "accent": "#0F4AA0"}, "ink": "#10203E", "counter": "#A8235A",
-      "chromeColors": {"wm": "#10203E", "brand": "#0F4AA0", "swipe": "#4A5675"},
-      "note": "solo follow slide on the same butter ground: its device is the carton's handle tag (blush #F6C9DA fill, ink line), 'Follow The Rupee Magazine' cobalt ≥ 56 px"}
+    "1": {
+      "palette": {
+        "ground": "#F4EDC8",
+        "accent": "#A6420A"
+      },
+      "ink": "#10203E",
+      "counter": "#0F4AA0",
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#A6420A",
+        "swipe": "#4A5675"
+      },
+      "note": "cover option a: claim ink, 'rallied 10%' orange #A6420A (5.2:1), orange seat, kraft carton, cobalt-down / orange-up tick"
+    },
+    "2": {
+      "palette": {
+        "ground": "#F4EDC8",
+        "accent": "#0F4AA0"
+      },
+      "ink": "#10203E",
+      "counter": "#F47B20",
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#0F4AA0",
+        "swipe": "#4A5675"
+      },
+      "note": "numeral-bleed: ₹169 huge in cobalt (7.1:1), cut by the orange seat-rim strip as the bounce; ₹895 crore in ink"
+    },
+    "3": {
+      "palette": {
+        "ground": "#F4EDC8",
+        "accent": "#A6420A"
+      },
+      "ink": "#10203E",
+      "counter": "#0F4AA0",
+      "follow": {
+        "accent": "#A6420A"
+      },
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#A6420A",
+        "swipe": "#4A5675"
+      },
+      "note": "signature slide: kraft carton climbing out of the orange seat; follow footer in type orange 28 px (5.2:1), body ink"
+    },
+    "4": {
+      "palette": {
+        "ground": "#ECE3B4",
+        "accent": "#0F4AA0"
+      },
+      "ink": "#10203E",
+      "counter": "#A6420A",
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#0F4AA0",
+        "swipe": "#4A5675"
+      },
+      "note": "split-vertical cost slide on the step: cost bars printed cobalt inside the kraft lid (6.5:1 on step), labels ink on peach tags #FCD7B8 (12.0:1); orders a day orange #A6420A (4.8:1, ≥ 28 px semibold)"
+    },
+    "5": {
+      "palette": {
+        "ground": "#F4EDC8",
+        "accent": "#A6420A"
+      },
+      "ink": "#10203E",
+      "counter": "#0F4AA0",
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#A6420A",
+        "swipe": "#4A5675"
+      },
+      "note": "WILD statement: 'The retreat is the rally.' — 'retreat' cobalt, 'rally' orange #A6420A, rest ink; no full-slide flood (V-02)"
+    },
+    "6": {
+      "palette": {
+        "ground": "#FBF8EA",
+        "accent": "#0F4AA0"
+      },
+      "ink": "#10203E",
+      "counter": "#A6420A",
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#0F4AA0",
+        "swipe": "#4A5675"
+      },
+      "note": "chart on paper: the year line ink, the fall segment cobalt (7.9:1), today's bounce tick orange #A6420A (5.8:1); ₹42,000 cobalt"
+    },
+    "7": {
+      "palette": {
+        "ground": "#F4EDC8",
+        "accent": "#A6420A"
+      },
+      "ink": "#10203E",
+      "counter": "#0F4AA0",
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#A6420A",
+        "swipe": "#4A5675"
+      },
+      "note": "magazine columns: three kraft cartons, lid stripes orange #F47B20, cobalt, ink; watch flags orange #A6420A"
+    },
+    "8": {
+      "palette": {
+        "ground": "#F4EDC8",
+        "accent": "#A6420A"
+      },
+      "ink": "#10203E",
+      "counter": "#0F4AA0",
+      "chromeColors": {
+        "wm": "#10203E",
+        "brand": "#A6420A",
+        "swipe": "#4A5675"
+      },
+      "note": "solo follow slide: kraft carton handle with a peach tag #FCD7B8 (ink on it 12.0:1), 'Follow The Rupee Magazine' orange #A6420A ≥ 56 px (5.2:1)"
+    }
   },
-  "rejected": "Swiggy orange anywhere (brand, and loud); the bookmark's green seat (green/teal ran through the last posts); a dark navy page (V-04 risk, E218 alternation); raspberry as a full ground (V-02)",
-  "approved": ["#F4EDC8", "#ECE3B4", "#FBF8EA", "#10203E", "#4A5675", "#0F4AA0", "#A8235A", "#3A93EA", "#F6C9DA"]
+  "rejected": "the white carton and the cobalt-sky seat (editor 2026-12-09: orange seat, kraft box); raspberry (neighbours orange, would blur fall vs rise); the bookmark's green seat; a dark navy page (V-04, E218); orange as a full page ground (V-02); kraft brown as a page ground (No earth)",
+  "approved": [
+    "#F4EDC8",
+    "#ECE3B4",
+    "#FBF8EA",
+    "#10203E",
+    "#4A5675",
+    "#0F4AA0",
+    "#A6420A",
+    "#F47B20",
+    "#C9560C",
+    "#C69A6A",
+    "#A97C4E",
+    "#DDBB8F",
+    "#FCD7B8"
+  ],
+  "contrast": {
+    "ink/ground": 13.71,
+    "type_soft/ground": 6.18,
+    "type_soft/step": 5.63,
+    "orange_type/ground": 5.23,
+    "orange_type/step": 4.76,
+    "orange_type/paper": 5.79,
+    "orange_type/peach": 4.57,
+    "cobalt/ground": 7.1,
+    "cobalt/step": 6.47,
+    "cobalt/paper": 7.86,
+    "cobalt/peach": 6.2,
+    "ink/peach": 11.98,
+    "ink/kraft": 6.34,
+    "cobalt/kraft": 3.28,
+    "cobalt/orange": 3.07,
+    "orange_seat/ground": 2.31,
+    "note": "#F47B20 is a picture/mark colour only, never text on a light ground (2.3:1); orange text is #A6420A"
+  }
 }

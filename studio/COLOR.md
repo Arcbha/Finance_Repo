@@ -28,8 +28,7 @@ Learned from 9 references: v1 set (ig-DfEBI1SFOQS hook, ig-DfTc6X5qyPJ colour-pe
 - Type: tinted off-white or ink (never #fff / #000); hero word may glow in accent. Captions on light grounds sit on a plate. [ig-DfTc6X5qyPJ, ig-DfXTi-Yoveg]
 - Encode habits: S-curve, black held at 0, contrast 1.06–1.10, saturation 1.08–1.14, vignette PI/5, temporal noise 5–8. No blur/unsharp.
 
-## Gates (color-profile.json)
-black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent share 0.7–31 % · mid chroma ≥ 10.3.
+## Gates (color-profile.json): black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent share 0.7–31 % · mid chroma ≥ 10.3.
 
 ## Mood → palette family (directions, extend freely)
 - Gain / rally / launch: an emissive spike on a deep ground; pick the hue from the sector and brand, not "green". [ig-DfEBI1SFOQS, ig-DfZ4_dGIQ8a]
@@ -37,6 +36,7 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - Scandal / tension: magenta-red on cold blue-black; counter only in the loss beat. [inference]
 - Chaptered facts: one hue per fact, hue-matched swatch chip. [ig-DfTc6X5qyPJ, ig-DdqPoiSxDj1]
 - Sober / paper: bone or sand ground, ink type, one spike ≤ 2 %. [ig-DfTc6X5qyPJ, ig-DfXTi-Yoveg]
+- **B2C brand-colour rule** (editor 2026-12-09, midday-2026-12-09): when the story's subject is a consumer (B2C) brand whose colour people tie to it — Swiggy orange, Zomato red, Blinkit yellow, a telco or FMCG pack colour — CARRY that colour so the viewer feels the brand: the hero object, the spike or the rally ink takes it (reshaped for contrast: a deep shade for type, the bright one on objects), its real packaging material stays true (Swiggy's kraft parcel, not a white box), and the counter goes far on the wheel (cobalt against Swiggy orange). Logos still stay out of the picture. B2B, banks, PSUs, conglomerates and macro stories keep the old default: brand colour is context to echo, counter or leave in the logo plate. [editor]
 
 ## Seeds & the editor's shelf (editor 2026-11-29)
 - **Palette library** (editor 2026-11-29: "everyday … download top 20 trending palettes and save it. Over time every post should choose
