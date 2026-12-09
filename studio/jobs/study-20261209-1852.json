@@ -6,13 +6,19 @@
    "stage": "start",
    "at": "2026-12-09T13:38:37Z",
    "note": "/study"
+  },
+  {
+   "stage": "voice",
+   "at": "2026-12-09T13:40:30Z"
   }
  ],
  "command": "/study",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "updated": "2026-12-09T13:38:37Z",
+ "stage": "voice",
+ "updated": "2026-12-09T13:40:30Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
 }
