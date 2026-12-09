@@ -81,3 +81,14 @@ Both sources fetched and they agree to the paisa; `ClsPric` on NSE, `close` on Y
   Do not imply a company wins this money; the win is a state's, and the listed names are the network around it.
 - No buy/sell call, no target, no "beneficiary stock" framing.
 - The number to make physical for the artist: ₹887 crore a year, ₹2.43 crore a day, 160 MTPA, 50% / 100%, 18 islands, 5 clusters.
+
+## Structure
+HOOK: ₹8,872 crore for ports, but states must win it
+4S: subject ✓ (Sagarmala 2.0) · stakes ✓ (the whole ten-year port grant) · simple ✓ (one crore, one rule) · superclear ✓ (who can claim it)
+LOCK-IN (number): ten years, ₹887 crore a year — ₹2.43 crore a day, our arithmetic
+BODY 1 — insight: the centre pays up to half of a project, only to a state, UT, major port or agency that wins a challenge and signs a reform MoU
+REHOOK 1: guess who cannot enter this challenge at all
+BODY 2 — insight: private terminals are outside the eligible set — Adani Ports, JSW Infrastructure and CONCOR are the network around it, not claimants
+BODY 3 — insight: at the 50% cap, ₹887 crore a year can back at most ₹1,774 crore of project spending, if fully spent
+CLOSING: ten budgets of ₹887 crore, and one signed reform deal — the money is the lever, the challenge picks the winner
+CTA: none on slide 7 (editor 2026-12-01, no CTA line); the solo follow slide 8 carries the ask
