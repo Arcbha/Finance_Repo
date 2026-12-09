@@ -366,16 +366,51 @@
    "kind": "carousel",
    "title": "Nifty stood still. Underneath, the money split.",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/postmarket-2026-12-09-cover/concepts/a.jpg",
-     "full": "studio/posters/postmarket-2026-12-09-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/postmarket-2026-12-09/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-09/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-09/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-09/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-09/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-09/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-09/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-09/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-09/out/08.png"
     }
    ],
    "caption": "",
-   "rendered": "2026-12-09T11:03:15Z",
+   "rendered": "2026-12-09T12:48:22Z",
    "created": "2026-12-09T10:33:08Z",
    "coverOptions": {
     "poster": "postmarket-2026-12-09-cover",

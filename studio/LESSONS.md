@@ -14,3 +14,39 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-09 — option-a2.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-
 - **Cleared before** on midday-2026-12-09-cover by changing: `coverTest.base` → studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2-up.png; `notes` → Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a 
 - **Cleared before** on postmarket-2026-12-09-cover by changing: `(no spec change: assets, page or engine)`
+
+## Header contrast (pixels) — failed in 3 of the last 10 posts
+- **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
+- **Last seen:** postmarket-2026-12-09 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.3:1; 1 “Swipe →” rgb(255, 255, 255) 1.3:1
+- **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[0]` → IST; `acronyms[10]` → GQG; `acronyms[11]` → IPO; `acronyms[12]` → SEBI
+
+## Script rulebook — failed in 3 of the last 10 posts
+- **Needs:** studio/SCRIPT-RULEBOOK.md structure
+- **Last seen:** postmarket-2026-12-09 — rulebook: structure map has no `HOOK:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `LOCK-IN:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `BODY 
+- **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+- **Cleared before** on postmarket-2026-12-09 by changing: `fourS` → 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓; `slides[0].component` → HOOK; `slides[0].medium` → editor-art; `slides[0].motif` → scale
+
+## Cover moves — failed in 3 of the last 10 posts
+- **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
+- **Last seen:** postmarket-2026-12-09 — slide 1 is a still
+- **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-09-cover/loop.mp4
+- **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-09-cover/loop.mp4
+
+## Plain English — failed in 3 of the last 10 posts
+- **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+- **Last seen:** postmarket-2026-12-09 — slide 3: % of what? 'Nifty IT rose 1.41% and PSU banks 1.36%;' | slide 6: % of what? 'Aurionpro rose about 2% on a ₹150 Cr Nag'; % of what? 'Eternal rose 6.05%, the top Nifty gainer'; % of what? 'HUDCO rose about 2% on a ₹5,000 Cr Dhara'
+- **Cleared before** on midday-2026-12-09 by changing: `artShelf.bookmark` → 20261128-191440-shots-46; `caption` → Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t; `coverTest.claim` → Swiggy Limited hit a record low, then rallied 10%; `coverTest.world.headline` → Swiggy Limited hit a record low, then rallied 10%
+- **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[15]` → NIIT; `acronyms[16]` → NIITMTS; `slides[2].copy[3]` → Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1.; `slides[5].copy[2]` → Eternal share up *^6.05%*, top Nifty gainer.
+
+## Spacing — failed in 3 of the last 10 posts
+- **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+- **Last seen:** postmarket-2026-12-09 — slide 1: heading→hero gap 8 px < 32 — “Underneath, the money” → “split.”; slide 2: tag→heading gap 18 px < 28 — “9 December · Close” → “It touched 26,041.85 and”; slide 2: body→tag gap 21 px < 32 — “Bank Nifty” → “India VIX is 14.43, so o”;
+- **Cleared before** on premarket-2026-12-09 by changing: `slides[1].copy[0]` → Flows set up the open.; `slides[1].heading` → Flows set up the open.
+- **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+
+## Sameness review — failed in 3 of the last 10 posts
+- **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+- **Last seen:** postmarket-2026-12-09 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`

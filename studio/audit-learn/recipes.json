@@ -214,6 +214,74 @@
      "to": "dark"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:45:16Z",
+   "changed": 25,
+   "changes": [
+    {
+     "path": "fourS",
+     "from": null,
+     "to": "4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓"
+    },
+    {
+     "path": "slides[0].component",
+     "from": null,
+     "to": "HOOK"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "scale"
+    },
+    {
+     "path": "slides[0].slot",
+     "from": null,
+     "to": "signature"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "3d",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].motif",
+     "from": "beam-pivot",
+     "to": "scale"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].motif",
+     "from": "beam-tipped",
+     "to": "scale"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "3d",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Eternal *^+6.05%*, top Nifty gainer.",
+     "to": "Eternal *^+6.05%*, the top Nifty gainer."
+    }
+   ]
   }
  ],
  "Type ladder": [
@@ -490,6 +558,69 @@
      "to": "Swiggy Limited hit ₹169 today, its lowest ever."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:47:27Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "acronyms[15]",
+     "from": null,
+     "to": "NIIT"
+    },
+    {
+     "path": "acronyms[16]",
+     "from": null,
+     "to": "NIITMTS"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Nifty IT rose 1.41% and PSU banks 1.36%; Realty fell 1.24% and FMCG 0.83%.",
+     "to": "Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Eternal rose 6.05%, the top Nifty gainer.",
+     "to": "Eternal share up *^6.05%*, top Nifty gainer."
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Quick Heal rose about 15%.",
+     "to": "Quick Heal share up *^about 15%*."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Ola Electric rose 8.2%; Mukul Agrawal bought 1%+.",
+     "to": "Ola Electric share up *^8.2%* on a 1%+ stake buy."
+    },
+    {
+     "path": "slides[5].copy[5]",
+     "from": "Aurionpro rose about 2% on a ₹150 Cr Nagpur order.",
+     "to": "Aurionpro share up *^about 2%* on a ₹150 Cr order."
+    },
+    {
+     "path": "slides[5].copy[6]",
+     "from": "HUDCO rose about 2% on a ₹5,000 Cr Dharavi loan.",
+     "to": "HUDCO share up *^about 2%* on a ₹5,000 Cr loan."
+    },
+    {
+     "path": "slides[5].copy[7]",
+     "from": "Sky Gold fell 2.3% on a ₹1,701 Cr share sale.",
+     "to": "Sky Gold share down *_2.3%_* on a ₹1,701 Cr sale."
+    },
+    {
+     "path": "slides[6].copy[5]",
+     "from": "Rupee 92.53 flat; Brent above $90.",
+     "to": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod."
+    },
+    {
+     "path": "slides[6].copy[6]",
+     "from": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod.",
+     "to": null
+    }
+   ]
   }
  ],
  "Full company names": [
@@ -696,6 +827,74 @@
      "path": "slides[2].heading",
      "from": "The US rate decision lands after midnight",
      "to": "The US rate decision lands after midnight."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:46:27Z",
+   "changed": 32,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IST"
+    },
+    {
+     "path": "acronyms[10]",
+     "from": null,
+     "to": "GQG"
+    },
+    {
+     "path": "acronyms[11]",
+     "from": null,
+     "to": "IPO"
+    },
+    {
+     "path": "acronyms[12]",
+     "from": null,
+     "to": "SEBI"
+    },
+    {
+     "path": "acronyms[13]",
+     "from": null,
+     "to": "HUDCO"
+    },
+    {
+     "path": "acronyms[14]",
+     "from": null,
+     "to": "QIP"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "FMCG"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "VIX"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "AM"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
     }
    ]
   }
@@ -966,6 +1165,74 @@
      "to": "The US rate decision lands after midnight."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:45:16Z",
+   "changed": 25,
+   "changes": [
+    {
+     "path": "fourS",
+     "from": null,
+     "to": "4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓"
+    },
+    {
+     "path": "slides[0].component",
+     "from": null,
+     "to": "HOOK"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "scale"
+    },
+    {
+     "path": "slides[0].slot",
+     "from": null,
+     "to": "signature"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "3d",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].motif",
+     "from": "beam-pivot",
+     "to": "scale"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].motif",
+     "from": "beam-tipped",
+     "to": "scale"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "3d",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Eternal *^+6.05%*, top Nifty gainer.",
+     "to": "Eternal *^+6.05%*, the top Nifty gainer."
+    }
+   ]
   }
  ],
  "Words per slide": [
@@ -1024,6 +1291,49 @@
      "path": "slides[6].chromeColors.brand",
      "from": "#ECA93B",
      "to": "#F3E7C9"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:48:22Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The Fed decides 12:30 AM IST Thursday, after India's close; a quarter-point hike",
+     "to": "The Fed decides 12:30 AM IST Thursday; a quarter-point hike is priced."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Six moves, one line each.",
+     "to": "Six moves."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Eternal share up *^6.05%*, top Nifty gainer.",
+     "to": "Eternal share up *^6.05%*."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Ola Electric share up *^8.2%* on a 1%+ stake buy.",
+     "to": "Ola Electric share up *^8.2%*."
+    },
+    {
+     "path": "slides[5].copy[5]",
+     "from": "Aurionpro share up *^about 2%* on a ₹150 Cr order.",
+     "to": "Aurionpro share up *^about 2%* on ₹150 Cr order."
+    },
+    {
+     "path": "slides[5].copy[6]",
+     "from": "HUDCO share up *^about 2%* on a ₹5,000 Cr loan.",
+     "to": "HUDCO share up *^about 2%* on ₹5,000 Cr loan."
+    },
+    {
+     "path": "slides[5].copy[7]",
+     "from": "Sky Gold share down *_2.3%_* on a ₹1,701 Cr sale.",
+     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
     }
    ]
   }
@@ -1178,6 +1488,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:46:27Z",
+   "changed": 32,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IST"
+    },
+    {
+     "path": "acronyms[10]",
+     "from": null,
+     "to": "GQG"
+    },
+    {
+     "path": "acronyms[11]",
+     "from": null,
+     "to": "IPO"
+    },
+    {
+     "path": "acronyms[12]",
+     "from": null,
+     "to": "SEBI"
+    },
+    {
+     "path": "acronyms[13]",
+     "from": null,
+     "to": "HUDCO"
+    },
+    {
+     "path": "acronyms[14]",
+     "from": null,
+     "to": "QIP"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "FMCG"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "VIX"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "AM"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
     }
    ]
   }
@@ -1483,6 +1861,74 @@
      "to": "Swiggy Limited hit ₹169 today, its lowest ever."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:45:16Z",
+   "changed": 25,
+   "changes": [
+    {
+     "path": "fourS",
+     "from": null,
+     "to": "4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓"
+    },
+    {
+     "path": "slides[0].component",
+     "from": null,
+     "to": "HOOK"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "scale"
+    },
+    {
+     "path": "slides[0].slot",
+     "from": null,
+     "to": "signature"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "3d",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].motif",
+     "from": "beam-pivot",
+     "to": "scale"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].motif",
+     "from": "beam-tipped",
+     "to": "scale"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "3d",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Eternal *^+6.05%*, top Nifty gainer.",
+     "to": "Eternal *^+6.05%*, the top Nifty gainer."
+    }
+   ]
   }
  ],
  "Body ≤ 25 words": [
@@ -1681,6 +2127,69 @@
      "path": "slides[7].chromeInk",
      "from": null,
      "to": "dark"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:47:27Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "acronyms[15]",
+     "from": null,
+     "to": "NIIT"
+    },
+    {
+     "path": "acronyms[16]",
+     "from": null,
+     "to": "NIITMTS"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Nifty IT rose 1.41% and PSU banks 1.36%; Realty fell 1.24% and FMCG 0.83%.",
+     "to": "Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Eternal rose 6.05%, the top Nifty gainer.",
+     "to": "Eternal share up *^6.05%*, top Nifty gainer."
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Quick Heal rose about 15%.",
+     "to": "Quick Heal share up *^about 15%*."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Ola Electric rose 8.2%; Mukul Agrawal bought 1%+.",
+     "to": "Ola Electric share up *^8.2%* on a 1%+ stake buy."
+    },
+    {
+     "path": "slides[5].copy[5]",
+     "from": "Aurionpro rose about 2% on a ₹150 Cr Nagpur order.",
+     "to": "Aurionpro share up *^about 2%* on a ₹150 Cr order."
+    },
+    {
+     "path": "slides[5].copy[6]",
+     "from": "HUDCO rose about 2% on a ₹5,000 Cr Dharavi loan.",
+     "to": "HUDCO share up *^about 2%* on a ₹5,000 Cr loan."
+    },
+    {
+     "path": "slides[5].copy[7]",
+     "from": "Sky Gold fell 2.3% on a ₹1,701 Cr share sale.",
+     "to": "Sky Gold share down *_2.3%_* on a ₹1,701 Cr sale."
+    },
+    {
+     "path": "slides[6].copy[5]",
+     "from": "Rupee 92.53 flat; Brent above $90.",
+     "to": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod."
+    },
+    {
+     "path": "slides[6].copy[6]",
+     "from": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod.",
+     "to": null
     }
    ]
   }

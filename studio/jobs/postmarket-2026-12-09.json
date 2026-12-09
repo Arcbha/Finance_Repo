@@ -52,18 +52,22 @@
   {
    "stage": "stills",
    "at": "2026-12-09T12:42:16Z"
+  },
+  {
+   "stage": "audit-1",
+   "at": "2026-12-09T12:48:30Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "stills",
- "next": "audit",
- "updated": "2026-12-09T12:42:16Z",
+ "stage": "audit-1",
+ "next": "spacing, freshness, desk, cover loop",
+ "updated": "2026-12-09T12:48:30Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "8/8",
+ "progress": "",
  "cost": {
   "session_pct": 10.0,
   "weekly_pct": 1.0,

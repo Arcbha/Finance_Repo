@@ -61,16 +61,13 @@ Post-market carousel, session of 9 December 2026 (NSE close 15:30 IST). Eight sl
 
 ## Structure
 
-| # | slot | component | the beat |
-|---|---|---|---|
-| 1 | signature | HOOK | the flat close and its one reason: nobody wanted to be long into the Fed |
-| 2 | data | LOCK-IN | the close: Nifty, Sensex, Bank Nifty, VIX |
-| 3 | signature-follow | WHY IT MOVED | the sector split already pricing the hike + Follow footer |
-| 4 | data | SECTORS | 2 leading, 2 lagging, with the rate logic |
-| 5 | wild | STOCK STORY | NIIT Learning, +20% on a buyback it has only agreed to consider |
-| 6 | explainer | STOCKS IN NEWS | six moves, one plain sentence each |
-| 7 | proof | CLOSING | the FII number is one block deal; rupee, Brent; tomorrow's Fed |
-| 8 | follow | CTA | solo follow slide, own words |
+HOOK: "Nifty stood still. Underneath, the money split."
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): "It touched 26,041.85 and gave it back." — the close, flat, against the high.
+BODY 1 — insight: the market priced the Fed hike sector by sector before the decision: "Money picked sides before the Fed."
+REHOOK 1: "20% up on a buyback it hasn’t approved."
+BODY 2 — insight: the "FII sell" of ₹10,230 Cr was mostly one GQG block in Adani Power.
+CTA: solo follow slide, own words.
 
 No summary/receipt slide.
 
