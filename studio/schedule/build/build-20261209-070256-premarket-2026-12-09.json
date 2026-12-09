@@ -5,10 +5,41 @@
   "item": "2026-12-09-premarket",
   "prefer": "main",
   "added": "2026-12-09T07:02:56+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-09T07:03:02+05:30",
   "started": "2026-12-09T07:07:44+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "opus poster-artist could not finish (JSONDecodeError).",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude sonnet (account B) finished the work Sol started.",
+  "finished": "2026-12-09T07:25:56+05:30",
+  "cost": {
+    "session_pct": 6.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 6.0,
+        "weekly_pct": 0.0,
+        "minutes": 9.3
+      }
+    },
+    "tokens": {
+      "input": 54,
+      "output": 15312,
+      "cache_read": 2520786,
+      "cache_write": 111446,
+      "total": 2647598
+    },
+    "minutes": 9.3,
+    "failovers": 0,
+    "finished": "2026-12-09T01:55:55+00:00",
+    "kind": "premarket"
+  }
 }
