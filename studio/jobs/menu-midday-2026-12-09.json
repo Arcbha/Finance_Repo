@@ -1,32 +1,58 @@
 {
- "id": "menu-midday-2026-12-09",
- "started": "2026-12-09T06:08:46Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-09T06:08:46Z",
-   "note": "/deepdive-menu midday 2026-12-09"
-  },
-  {
-   "stage": "gather",
-   "at": "2026-12-09T06:11:46Z"
-  },
-  {
-   "stage": "candidates",
-   "at": "2026-12-09T06:13:07Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-09T06:16:01Z"
+  "id": "menu-midday-2026-12-09",
+  "started": "2026-12-09T06:08:46Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-09T06:08:46Z",
+      "note": "/deepdive-menu midday 2026-12-09"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-09T06:11:46Z"
+    },
+    {
+      "stage": "candidates",
+      "at": "2026-12-09T06:13:07Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-09T06:16:01Z"
+    }
+  ],
+  "command": "/deepdive-menu midday 2026-12-09",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-09T06:16:01Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "storyteller",
+  "progress": "5/5",
+  "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 4.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.7
+      }
+    },
+    "tokens": {
+      "input": 22,
+      "output": 11067,
+      "cache_read": 529020,
+      "cache_write": 89728,
+      "total": 629837
+    },
+    "minutes": 1.7,
+    "failovers": 0,
+    "finished": "2026-12-09T06:15:49+00:00",
+    "kind": "menu"
   }
- ],
- "command": "/deepdive-menu midday 2026-12-09",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-09T06:16:01Z",
- "branch": "main",
- "where": "github",
- "agent": "storyteller",
- "progress": "5/5"
 }
