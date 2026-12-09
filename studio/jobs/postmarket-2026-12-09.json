@@ -14,16 +14,22 @@
   {
    "stage": "options",
    "at": "2026-12-09T11:03:17Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-09T11:03:21Z",
+   "note": "COVER OPTIONS postmarket-2026-12-09: a The level scale · c Over and under in RM Inbox → Studio → Cover options"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "options",
  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
- "updated": "2026-12-09T11:03:17Z",
+ "updated": "2026-12-09T11:03:21Z",
  "branch": "main",
  "where": "github",
  "agent": "deepseek-flash",
- "progress": "2 cover options published"
+ "progress": "2 cover options published",
+ "blocked": "COVER OPTIONS postmarket-2026-12-09: a The level scale · c Over and under in RM Inbox → Studio → Cover options"
 }
