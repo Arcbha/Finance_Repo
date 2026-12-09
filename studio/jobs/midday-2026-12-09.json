@@ -43,13 +43,17 @@
   {
    "stage": "final",
    "at": "2026-12-09T10:15:02Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-09T10:15:02Z",
+   "note": "Audit FAIL 1 gate: Cover motion honest (raw Seedance take frame-0 Δ 11.6 > 9). Every honesty measure passes (window 0.80, slide 0.10, alive 92%, peak 27%); the delivered loop opens on the cover (Δ 0.4). Desk-editor PASS, freshness PASS, poster audit PASS. Loop takes spent (3)."
   }
  ],
  "command": "/deepdive midday 2026-12-09",
  "pipeline": "carousel",
- "status": "open",
- "stage": "final",
- "next": "done",
+ "status": "done",
+ "stage": "done",
  "updated": "2026-12-09T10:15:02Z",
  "branch": "main",
  "where": "github",
