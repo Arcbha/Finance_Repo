@@ -40,18 +40,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-09T12:14:41Z"
+  },
+  {
+   "stage": "slides-4-5",
+   "at": "2026-12-09T12:14:41Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-2-3",
- "next": "slides 4-5",
+ "stage": "slides-4-5",
+ "next": "slides 6-8",
  "updated": "2026-12-09T12:14:41Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "3/8",
+ "progress": "5/8",
  "cost": {
   "session_pct": 10.0,
   "weekly_pct": 1.0,
