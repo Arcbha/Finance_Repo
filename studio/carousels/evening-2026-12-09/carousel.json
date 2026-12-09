@@ -40,13 +40,13 @@
     "Our arithmetic: ÷ 10 years, ÷ 365 days"
    ],
    "palette": {
-    "ground": "salt",
-    "accent": "coral"
+    "ground": "#F2F0D8",
+    "accent": "#E4553F"
    },
    "chromeColors": {
-    "wm": "ink",
-    "brand": "coral_text",
-    "swipe": "soft"
+    "wm": "#1F2418",
+    "brand": "#A8362A",
+    "swipe": "#55573F"
    },
    "chromeInk": "dark",
    "seedreamAssets": [
@@ -92,13 +92,13 @@
     "Up to 50% of project cost; up to 100% for islands"
    ],
    "palette": {
-    "ground": "stone",
-    "accent": "coral_text"
+    "ground": "#F6EEDC",
+    "accent": "#A8362A"
    },
    "chromeColors": {
-    "wm": "ink",
-    "brand": "coral_text",
-    "swipe": "soft"
+    "wm": "#1F2418",
+    "brand": "#A8362A",
+    "swipe": "#55573F"
    },
    "chromeInk": "dark",
    "seedreamAssets": [
@@ -132,13 +132,13 @@
     "Eligible: states, union territories, major ports, agencies"
    ],
    "palette": {
-    "ground": "seaglass",
-    "accent": "coral_text"
+    "ground": "#CFE2CC",
+    "accent": "#A8362A"
    },
    "chromeColors": {
-    "wm": "ink",
-    "brand": "coral_text",
-    "swipe": "soft"
+    "wm": "#1F2418",
+    "brand": "#A8362A",
+    "swipe": "#55573F"
    },
    "chromeInk": "dark",
    "seedreamAssets": [
@@ -173,19 +173,15 @@
     "18 islands, up to 100% funded",
     "Our arithmetic: ₹8,872 crore ÷ 160"
    ],
-   "chartArea": {
-    "unit": "MTPA",
-    "max": 160,
-    "steps": 5
-   },
+   "chartArea": 1.0,
    "palette": {
-    "ground": "harbour_night",
-    "accent": "coral_hi"
+    "ground": "#262B19",
+    "accent": "#FF8A70"
    },
    "chromeColors": {
-    "wm": "soft_dark",
-    "brand": "coral_hi",
-    "swipe": "soft_dark"
+    "wm": "#C4C6A8",
+    "brand": "#FF8A70",
+    "swipe": "#C4C6A8"
    },
    "chromeInk": "light",
    "seedreamAssets": [
@@ -220,13 +216,13 @@
     "Not a forecast, not advice"
    ],
    "palette": {
-    "ground": "salt",
-    "accent": "coral"
+    "ground": "#F2F0D8",
+    "accent": "#E4553F"
    },
    "chromeColors": {
-    "wm": "ink",
-    "brand": "coral_text",
-    "swipe": "soft"
+    "wm": "#1F2418",
+    "brand": "#A8362A",
+    "swipe": "#55573F"
    },
    "chromeInk": "dark",
    "seedreamAssets": [
@@ -255,13 +251,13 @@
    "artFact": "Nothing in the scheme moves to a state before it wins a challenge and signs reform commitments.",
    "closing": true,
    "palette": {
-    "ground": "stone",
-    "accent": "coral_text"
+    "ground": "#F6EEDC",
+    "accent": "#A8362A"
    },
    "chromeColors": {
-    "wm": "ink",
-    "brand": "coral_text",
-    "swipe": "soft"
+    "wm": "#1F2418",
+    "brand": "#A8362A",
+    "swipe": "#55573F"
    },
    "chromeInk": "dark",
    "seedreamAssets": [
@@ -289,13 +285,13 @@
    "art": "A porthole framing the far, finished end of the cover's quay: dressed stone, one coral buoy bobbing, a calm water band left clear for the follow lines.",
    "artFact": "The far end of the quay exists only if a state wins the challenge and signs.",
    "palette": {
-    "ground": "salt",
-    "accent": "coral_text"
+    "ground": "#F2F0D8",
+    "accent": "#A8362A"
    },
    "chromeColors": {
-    "wm": "ink",
-    "brand": "coral_text",
-    "swipe": "soft"
+    "wm": "#1F2418",
+    "brand": "#A8362A",
+    "swipe": "#55573F"
    },
    "chromeInk": "dark",
    "seedreamAssets": [
