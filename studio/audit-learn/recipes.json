@@ -1839,38 +1839,20 @@
      "to": "That is the grant. Multiply it by the cap."
     }
    ]
-  }
- ],
- "Spacing": [
+  },
   {
-   "post": "premarket-2026-12-09",
+   "post": "evening-2026-12-09",
    "kind": "carousel",
-   "at": "2026-12-09T03:52:43Z",
+   "at": "2026-12-09T23:34:17Z",
    "changed": 0,
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
     }
    ]
-  },
-  {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:55:54Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set the open.",
-     "to": "Flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set the open.",
-     "to": "Flows set up the open."
-    }
-   ]
-  },
+  }
+ ],
+ "Spacing": [
   {
    "post": "midday-2026-12-09",
    "kind": "carousel",
@@ -1975,6 +1957,55 @@
      "path": "slides[7].cta",
      "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
      "to": "Tonight's Fed decision, in plain words."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:31:26Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Adani Ports, JSW Infrastructure: private berths.",
+     "to": "Adani Ports, JSW Infrastructure: private."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland.",
+     "to": "Container Corporation of India (CONCOR) hauls boxes inland."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Now the number that makes ₹887 crore small.",
+     "to": "Now the scale check."
+    },
+    {
+     "path": "slides[3].openLine",
+     "from": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 cro",
+     "to": "Now the scale check."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "Five port clusters. Eighteen island projects.",
+     "to": "That is the grant. Multiply it by the cap."
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": "That is the grant. Multiply it by the cap.",
+     "to": null
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:34:17Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -2122,20 +2153,32 @@
      "to": "4"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:37:48Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/evening-2026-12-09-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:59:27Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-09",
    "kind": "carousel",
@@ -2183,6 +2226,55 @@
      "path": "slides[6].copy[3]",
      "from": "₹10,153 Cr of it: one GQG block of Adani Power shares.",
      "to": "₹10,153 Cr of it: US fund GQG sold one block of Adani Power shares."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:33:12Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Adani Ports, JSW Infrastructure: private.",
+     "to": "Adani Ports, JSW Infrastructure: private ports, outside the grant."
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "₹8,872 crore reaches no private terminal.",
+     "to": "Now the scale check."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Now the scale check.",
+     "to": null
+    },
+    {
+     "path": "slides[6].heading",
+     "from": "Ten years, one signature decides.",
+     "to": "Who wins? The state that signs."
+    },
+    {
+     "path": "slides[7].clip.frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[7].clip.src",
+     "from": null,
+     "to": "studio/carousels/evening-2026-12-09/build/slide-8.png"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:41:24Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -2537,6 +2629,44 @@
      "path": "slides[5].copy[0]",
      "from": "The cap is half, so a state finds the rest.",
      "to": "The cap is half, so states fund the rest."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:31:26Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Adani Ports, JSW Infrastructure: private berths.",
+     "to": "Adani Ports, JSW Infrastructure: private."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland.",
+     "to": "Container Corporation of India (CONCOR) hauls boxes inland."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Now the number that makes ₹887 crore small.",
+     "to": "Now the scale check."
+    },
+    {
+     "path": "slides[3].openLine",
+     "from": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 cro",
+     "to": "Now the scale check."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "Five port clusters. Eighteen island projects.",
+     "to": "That is the grant. Multiply it by the cap."
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": "That is the grant. Multiply it by the cap.",
+     "to": null
     }
    ]
   }
@@ -2949,6 +3079,46 @@
      "path": "slides[6].palette.ground",
      "from": "#F6EEDC",
      "to": "#CFE2CC"
+    }
+   ]
+  }
+ ],
+ "Audit read every slide": [
+  {
+   "post": "evening-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T23:33:12Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Adani Ports, JSW Infrastructure: private.",
+     "to": "Adani Ports, JSW Infrastructure: private ports, outside the grant."
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "₹8,872 crore reaches no private terminal.",
+     "to": "Now the scale check."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Now the scale check.",
+     "to": null
+    },
+    {
+     "path": "slides[6].heading",
+     "from": "Ten years, one signature decides.",
+     "to": "Who wins? The state that signs."
+    },
+    {
+     "path": "slides[7].clip.frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[7].clip.src",
+     "from": null,
+     "to": "studio/carousels/evening-2026-12-09/build/slide-8.png"
     }
    ]
   }

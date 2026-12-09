@@ -89,7 +89,6 @@ pages[4] = (
     + blk("head", f'<h1>{escape(s4["heading"])}</h1>')
     + blk("c c1", escape(c4[0]))
     + blk("c c2", escape(c4[1]))
-    + blk("c c3", escape(c4[2]))
     + blk("lab", escape(s4["labels"][0]))
     + blk("q", escape(s4["openLine"]))
 )

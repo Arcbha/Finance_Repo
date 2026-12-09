@@ -17,7 +17,12 @@
     "brand": "#A8362A",
     "swipe": "#1F2418"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "clip": {
+    "src": "studio/posters/evening-2026-12-09-cover/loop.mp4",
+    "from": 0,
+    "to": 4
+   }
   },
   {
    "type": "clip",
@@ -117,9 +122,8 @@
    "frame": 0,
    "heading": "Grant reaches states and major ports.",
    "copy": [
-    "Adani Ports, JSW Infrastructure: private.",
+    "Adani Ports, JSW Infrastructure: private ports, outside the grant.",
     "Container Corporation of India (CONCOR) hauls boxes inland.",
-    "₹8,872 crore reaches no private terminal.",
     "Now the scale check."
    ],
    "slot": "proof",
@@ -240,7 +244,7 @@
   {
    "type": "clip",
    "frame": 0,
-   "heading": "Ten years, one signature decides.",
+   "heading": "Who wins? The state that signs.",
    "copy": [
     "The money is the lever.",
     "The challenge is the plan."
@@ -304,7 +308,11 @@
    "seedreamAssets": [
     "studio/carousels/evening-2026-12-09/assets/seedream/slide-8.png"
    ],
-   "src": "studio/carousels/evening-2026-12-09/build/slide-8.png"
+   "src": "studio/carousels/evening-2026-12-09/build/slide-8.png",
+   "clip": {
+    "src": "studio/carousels/evening-2026-12-09/build/slide-8.png",
+    "frame": 0
+   }
   }
  ],
  "caption": "Sagarmala 2.0 puts ₹8,872.85 crore on the table for ten years — about ₹887 crore a year for all of India's ports. The centre pays at most half of a project, and only to states, territories and major ports that win a challenge and sign reform terms. Private terminals sit outside it.",

@@ -5,17 +5,17 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Cover motion honest — failed in 4 of the last 10 posts
+## Cover motion honest — failed in 5 of the last 10 posts
 - **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-- **Last seen:** postmarket-2026-12-09 — seedance · action: Camera completely locked, framing, colours, lighting and type unchanged. Only the two satin ribbon bundles ripple gently along their length in a slow steady wave, jade one lifting and raspberry one falling, and both pans 
+- **Last seen:** evening-2026-12-09 — seedance · action: Static tripod shot of this exact painting, identical framing and identical colours in every frame. The only motion: the water surface gently swells with soft ripples and shimmering reflections, and the crane's hanging loa
 - **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src`
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
 
 ## Header contrast (pixels) — failed in 4 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** evening-2026-12-09 — 1 “The Rupee Magazi” rgb(31, 36, 24) 2.6:1; 5 “The Rupee Magazi” rgb(31, 36, 24) 1.1:1
-- **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[0]` → IST; `acronyms[10]` → GQG; `acronyms[11]` → IPO; `acronyms[12]` → SEBI
+- **Last seen:** evening-2026-12-09 — 8 “The Rupee Magazi” rgb(31, 36, 24) 1.0:1
 - **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
+- **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 
 ## Script rulebook — failed in 4 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
@@ -26,20 +26,20 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 4 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** evening-2026-12-09 — slide 1 is a still
-- **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-09-cover/loop.mp4
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.frame`; `slides[0].clip.from` → 0; `slides[0].clip.to` → 4
+- **Cleared before** on evening-2026-12-09 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-09-cover/loop.mp4; `slides[0].clip.to` → 4
 
 ## Spacing — failed in 4 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** evening-2026-12-09 — slide 1: heading→hero gap 0 px < 32 — “but states must” → “win it”
-- **Cleared before** on postmarket-2026-12-09 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on postmarket-2026-12-09 by changing: `slides[4].copy[4]` → upper circuit: max daily rise; `slides[5].copy[3]` → Quick Heal share up *^about 15%* after Microsoft warning.; `slides[5].copy[4]` → Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake.; `slides[5].copy[6]` → Sky Gold share down *_2.3%_* on ₹1,701 Cr sale.
+- **Last seen:** evening-2026-12-09 — slide 5: tag→body gap 10 px < 24 — “million tonnes a year” → “18”
+- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[0]` → Adani Ports, JSW Infrastructure: private.; `slides[3].copy[1]` → Container Corporation of India (CONCOR) hauls boxes inland.; `slides[3].copy[3]` → Now the scale check.; `slides[3].openLine` → Now the scale check.
+- **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 
 ## Sameness review — failed in 4 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** evening-2026-12-09 — no sameness.md (freshness agent: review <slug>)
-- **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on postmarket-2026-12-09 by changing: `slides[2].copy[1]` → Money split before the Fed.; `slides[2].copy[2]` → The Fed decides 12:30 AM IST Thursday; markets expect a quarter-point rate hike.; `slides[5].copy[1]` → Five moves.; `slides[6].copy[3]` → ₹10,153 Cr of it: US fund GQG sold one block of Adani Power shares.
+- **Last seen:** evening-2026-12-09 — review is older than the latest render — review again
+- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[0]` → Adani Ports, JSW Infrastructure: private ports, outside the grant.; `slides[3].copy[2]` → Now the scale check.; `slides[3].copy[3]`; `slides[6].heading` → Who wins? The state that signs.
+- **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 
 ## Picture resolution — failed in 3 of the last 10 posts
 - **Last seen:** postmarket-2026-12-09 — option-a2.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-
@@ -80,3 +80,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-09 — 4: 'Adani Ports, JSW Infrastructure: private'
 - **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[15]` → NIIT; `acronyms[16]` → NIITMTS; `slides[2].copy[3]` → Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1.; `slides[5].copy[2]` → Eternal share up *^6.05%*, top Nifty gainer.
 - **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418
+
+## Loop clip matches plate — failed in 3 of the last 10 posts
+- **Last seen:** evening-2026-12-09 — Δ 15.1

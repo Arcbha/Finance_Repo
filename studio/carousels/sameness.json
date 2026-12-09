@@ -72,7 +72,8 @@
     "green and red silk ribbon draped across the frame",
     "marble stair with ribbon on dark slide",
     "follow card as ribbon and column art",
-    "kelp band running across the foot of the explainer slides"
+    "kelp band running across the foot of the explainer slides",
+    "red diagonal band"
    ],
    "concepts": [
     "frame",
@@ -114,7 +115,10 @@
     "faint city skyline at the end of a road",
     "stone city gate behind an object handoff",
     "skyline of rising vertical bars behind a figure",
-    "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)"
+    "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
+    "painted harbour quay scene full-bleed",
+    "painted gouache harbour scene as full-bleed background",
+    "harbour crane on a quay"
    ],
    "concepts": [
     "bars",
@@ -312,7 +316,9 @@
     "giant rupee numeral behind the headline",
     "giant rupee numeral 169 as huge display type",
     "giant numeral at the foot over small body text",
-    "giant numeral at the foot of the slide"
+    "giant numeral at the foot of the slide",
+    "giant numeral over headline over body",
+    "big numeral over body text on panel"
    ],
    "concepts": [
     "bars",
@@ -1574,7 +1580,8 @@
    "aliases": [
     "alternating light and dark slides before a solid follow card",
     "dark and light alternating slides before a solid green follow card",
-    "dark and light slides alternating before a solid cream follow slide"
+    "dark and light slides alternating before a solid cream follow slide",
+    "solid pale green follow card"
    ],
    "concepts": [
     "alternat",
@@ -3826,6 +3833,241 @@
     "streak",
     "water"
    ]
+  },
+  "E521": {
+   "name": "port crane on a pier",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "pier",
+    "port"
+   ]
+  },
+  "E522": {
+   "name": "translucent cream text panels over a painted picture",
+   "aliases": [
+    "translucent cream text panels over painted art"
+   ],
+   "concepts": [
+    "cream",
+    "paint",
+    "panel",
+    "photo",
+    "text",
+    "translucent"
+   ]
+  },
+  "E523": {
+   "name": "row of four stat tiles",
+   "aliases": [],
+   "concepts": [
+    "four",
+    "grid",
+    "row",
+    "stat"
+   ]
+  },
+  "E524": {
+   "name": "aerial coastline map crop",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "coastline",
+    "crop",
+    "map"
+   ]
+  },
+  "E525": {
+   "name": "diagonal red bar across a slide",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "diagonal",
+    "red"
+   ]
+  },
+  "E526": {
+   "name": "buoy on calm water",
+   "aliases": [],
+   "concepts": [
+    "buoy",
+    "calm",
+    "water"
+   ]
+  },
+  "E527": {
+   "name": "single dark slide among light painted slides",
+   "aliases": [],
+   "concepts": [
+    "among",
+    "dark",
+    "light",
+    "paint",
+    "single"
+   ]
+  },
+  "E528": {
+   "name": "painted harbour quay scene full-bleed",
+   "aliases": [],
+   "concepts": [
+    "full-ble",
+    "harbour",
+    "paint",
+    "quay",
+    "scene"
+   ]
+  },
+  "E529": {
+   "name": "solid pale green follow card",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "follow",
+    "green",
+    "pale",
+    "solid"
+   ]
+  },
+  "E530": {
+   "name": "red buoy in water",
+   "aliases": [],
+   "concepts": [
+    "buoy",
+    "red",
+    "water"
+   ]
+  },
+  "E531": {
+   "name": "stone jetty and timber piles",
+   "aliases": [],
+   "concepts": [
+    "jetty",
+    "pil",
+    "stone",
+    "timber"
+   ]
+  },
+  "E532": {
+   "name": "aerial coastline painting with rail line",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "coastline",
+    "line",
+    "paint",
+    "rail"
+   ]
+  },
+  "E533": {
+   "name": "dark slide with cut-out map fragments",
+   "aliases": [],
+   "concepts": [
+    "cut-out",
+    "dark",
+    "fragment",
+    "map"
+   ]
+  },
+  "E534": {
+   "name": "circular porthole frame on closing slide",
+   "aliases": [],
+   "concepts": [
+    "clos",
+    "disc",
+    "frame",
+    "porthole"
+   ]
+  },
+  "E535": {
+   "name": "painted gouache harbour scene as full-bleed background",
+   "aliases": [],
+   "concepts": [
+    "background",
+    "full-ble",
+    "gouache",
+    "harbour",
+    "paint",
+    "scene"
+   ]
+  },
+  "E536": {
+   "name": "harbour crane on a quay",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "harbour",
+    "quay"
+   ]
+  },
+  "E537": {
+   "name": "red diagonal band",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "red",
+    "streak"
+   ]
+  },
+  "E538": {
+   "name": "big numeral over body text on panel",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "numeral",
+    "panel",
+    "text"
+   ]
+  },
+  "E539": {
+   "name": "painted gouache harbour scene as full-bleed background",
+   "aliases": [],
+   "concepts": [
+    "background",
+    "full-ble",
+    "gouache",
+    "harbour",
+    "paint",
+    "scene"
+   ]
+  },
+  "E540": {
+   "name": "harbour crane on a quay",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "harbour",
+    "quay"
+   ]
+  },
+  "E541": {
+   "name": "red diagonal band",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "red",
+    "streak"
+   ]
+  },
+  "E542": {
+   "name": "big numeral over body text on panel",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "numeral",
+    "panel",
+    "text"
+   ]
+  },
+  "E543": {
+   "name": "solid pale green follow card",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "follow",
+    "green",
+    "pale",
+    "solid"
+   ]
   }
  },
  "posts": {
@@ -4695,30 +4937,33 @@
   },
   "evening-2026-12-09": {
    "elements": [
-    "E518",
-    "E519",
-    "E507",
-    "E508",
-    "E520",
-    "E510",
-    "E399",
-    "E511",
-    "E512",
-    "E002",
-    "E162",
-    "E513"
+    "E539",
+    "E540",
+    "E530",
+    "E531",
+    "E522",
+    "E532",
+    "E533",
+    "E524",
+    "E541",
+    "E534",
+    "E542",
+    "E523",
+    "E543"
    ],
    "phrases": [
-    "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
-    "painted illustration world behind the cover headline, re-cropped as an inset on slide 3",
-    "coral boat hull and coral buoys dotted through the painted water (cover)",
-    "headline set across the painted water at the foot of the cover",
-    "kelp water band running across the foot of the explainer slides",
-    "tall coral slab at the right edge beside body text (slide 3)",
-    "big stacked rupee numeral card across the top of slide 2",
-    "narrow right-hand column of small labels beside a headline-and-body stack",
-    "dark night harbour with distant lit windows and a lone boom (slide 5)",
-    "type-only follow card on seaglass with a soft diagonal wash (slide 8)"
+    "painted gouache harbour scene as full-bleed background",
+    "harbour crane on a quay",
+    "red buoy in water",
+    "stone jetty and timber piles",
+    "translucent cream text panels over painted art",
+    "aerial coastline painting with rail line",
+    "dark slide with cut-out map fragments",
+    "red diagonal band",
+    "circular porthole frame on closing slide",
+    "big numeral over body text on panel",
+    "row of four stat tiles",
+    "solid pale green follow card"
    ]
   }
  }

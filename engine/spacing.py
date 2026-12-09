@@ -78,7 +78,7 @@ def sources(slug):
     spec = json.loads((d / "carousel.json").read_text())
     out = []
     for n, s in enumerate(spec["slides"], 1):
-        src = (s.get("clip") or {}).get("src") if s["type"] in ("cover", "end") else s.get("src")
+        src = ((s.get("clip") or {}).get("src") or s.get("src")) if s["type"] in ("cover", "end") else s.get("src")
         if s.get("poster"):
             out.append((n, ROOT / "studio/posters" / s["poster"] / "poster.html", None))
         elif src and "/posters/" in src:

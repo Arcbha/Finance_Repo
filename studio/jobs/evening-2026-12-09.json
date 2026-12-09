@@ -82,14 +82,18 @@
   {
    "stage": "audit-fixes",
    "at": "2026-12-09T23:30:50Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-09T23:41:24Z",
+   "note": "Seedance take Δ15 vs plate ('Cover motion honest'); strip reviewed pass; stock moves left off slide 4"
   }
  ],
  "command": "/deepdive evening 2026-12-09",
  "pipeline": "carousel",
- "status": "blocked",
- "stage": "audit-fixes",
- "next": "freshness+desk, then cover loop",
- "updated": "2026-12-09T23:30:50Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-09T23:41:24Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
