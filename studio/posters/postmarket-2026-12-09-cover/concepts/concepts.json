@@ -1,0 +1,122 @@
+{
+ "chosen": "a",
+ "why": "Studio pick: a. The editor's bookmark is the taste (white sculpted monument, two-colour extruded ribbons) and the marble balance turns it into the day's fact: the beam is dead level while the money tears past it in opposite directions. c is finished to the same floor: the claim is literally the photograph, still on top and split underneath.",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The level scale",
+   "idea": "A white marble beam balance stands dead level on a blush plinth; thick satin ribbons split past it: jade sweeping up and away to the upper right, raspberry diving down the left edge. The still index is one object; the split is the money moving.",
+   "beats": "Beyond the reference: the Capitol becomes a level balance, the single radiating flag becomes two ribbon bundles moving in opposite directions, and the type is set in a calm blush corner that the ribbons are briefed never to cross.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/postmarket-2026-12-09-cover/assets/seedream/option-a2.png",
+   "claim": "Nifty stood still. Underneath, the money split.",
+   "tension": "split",
+   "typePx": 200,
+   "contrast": 10,
+   "score": 5,
+   "coverTest": {
+    "claim": "Nifty stood still. Underneath, the money split.",
+    "tension": "split",
+    "typePx": 200,
+    "contrast": 10,
+    "score": 5,
+    "oneThing": "The index stood still while the market split by rate sensitivity before the Fed",
+    "gap": "The index stood still — so what moved underneath?",
+    "mode": "reimagine",
+    "artMedium": "3D render",
+    "language": {
+     "medium": "glossy 3D render",
+     "kept": "low hero angle, white sculpted monument on a plinth, thick bevelled extruded ribbon bands, satin sheen, deep gaps between bands",
+     "fresh": "Capitol and one radiating flag become a dead-level marble balance and two ribbon bundles splitting in opposite directions"
+    },
+    "artwork": {
+     "offered": 127,
+     "looked": "20261128-191440-shots-24, 20261128-191440-shots-01, 20261128-191440-shots-42",
+     "chose": null,
+     "why": "Its Capitol and single radiating flag are literally the Fed and one direction; this cover needs the market's split, so the picture lends its medium and staging, not its subject.",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-24"
+      ],
+      "took": "the glossy 3D white monument on a plinth with thick bevelled two-colour satin ribbons bursting from behind it, shot low and locked off on a calm pale studio ground"
+     }
+    },
+    "focal": "A white marble beam balance, beam exactly level",
+    "story": {
+     "news": "Nifty closed 25,963.35, +0.11%, flat before the Fed; IT +1.41% and PSU Bank +1.36% led, Realty -1.24% and FMCG -0.83% lagged",
+     "mode": "metaphor",
+     "shows": "A dead-level marble balance while two ribbon bundles split past it in opposite directions",
+     "why": "The level beam is the index that did nothing; the opposite ribbons are the money already choosing sides."
+    },
+    "world": {
+     "place": "a blush studio plinth",
+     "number": "+0.11% as a dead-level beam",
+     "props": "jade ribbons up (IT, PSU banks), raspberry ribbons down (realty, FMCG)",
+     "headline": "Nifty stood still. Underneath, the money split."
+    },
+    "route": "new",
+    "why": "Pick a: a real object holds the flat line and the split in one frame, readable in a second, with no chart and no numeral.",
+    "base": "studio/posters/postmarket-2026-12-09-cover/assets/seedream/option-a2-up.png"
+   },
+   "src": "studio/posters/postmarket-2026-12-09-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Over and under",
+   "idea": "A split-level over-under photograph: a mirror-still waterline and a pale blush harbour wall on top, and beneath it clear deep water where two schools of fish swim in opposite directions. The claim is the photograph: still above, split below.",
+   "beats": "A medium no post has used (dome-port over-under photograph), and the headline is physically cut by the waterline: ink on the still wall, blush in the deep water, two schools choosing opposite directions.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/postmarket-2026-12-09-cover/assets/seedream/option-c.png",
+   "claim": "Nifty stood still. Underneath, the money split.",
+   "tension": "split",
+   "typePx": 200,
+   "contrast": 13,
+   "score": 5,
+   "coverTest": {
+    "claim": "Nifty stood still. Underneath, the money split.",
+    "tension": "split",
+    "typePx": 200,
+    "contrast": 13,
+    "score": 5,
+    "oneThing": "The index stood still while the market split by rate sensitivity before the Fed",
+    "gap": "The index stood still — so what moved underneath?",
+    "mode": "own",
+    "artMedium": "photograph",
+    "artwork": {
+     "offered": 127,
+     "looked": "20261128-191440-shots-24, 20261207-172447-shots-12",
+     "chose": null,
+     "why": "No picture offers an over-under; the taste is in the composition and the type-on-a-calm-band, so the picture is ours.",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-24",
+       "20261207-172447-shots-12"
+      ],
+      "took": "shots-24: one still hero with matter moving away from it in two opposite colours; shots-12: a real landscape photograph carrying one bold idea, heavy type set on the photo's own calm band"
+     }
+    },
+    "focal": "The flat waterline that divides the frame",
+    "story": {
+     "news": "Nifty closed 25,963.35, +0.11%, flat before the Fed; IT +1.41% and PSU Bank +1.36% led, Realty -1.24% and FMCG -0.83% lagged",
+     "mode": "metaphor",
+     "shows": "A mirror-still waterline above, two fish schools choosing opposite directions below",
+     "why": "The still surface is the index that did nothing; the two schools are the money already choosing sides."
+    },
+    "world": {
+     "place": "a harbour, over and under the waterline",
+     "number": "+0.11% as a mirror-flat waterline",
+     "props": "the rising school (IT, PSU banks), the sinking school (realty, FMCG)",
+     "headline": "Nifty stood still. Underneath, the money split."
+    },
+    "route": "new",
+    "why": "Pick c: the split is alive in the picture, not drawn on it, and the stillness is just as visible in a mirror waterline.",
+    "base": "studio/posters/postmarket-2026-12-09-cover/assets/seedream/option-c-up.png"
+   },
+   "src": "studio/posters/postmarket-2026-12-09-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ]
+}

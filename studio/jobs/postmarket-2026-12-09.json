@@ -10,16 +10,20 @@
   {
    "stage": "picks",
    "at": "2026-12-09T10:35:29Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-09T11:03:17Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "next": "storyteller picks + inbox files",
- "updated": "2026-12-09T10:35:29Z",
+ "stage": "options",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options",
+ "updated": "2026-12-09T11:03:17Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": ""
+ "agent": "deepseek-flash",
+ "progress": "2 cover options published"
 }

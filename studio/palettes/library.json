@@ -435,6 +435,14 @@
     {
      "slug": "midday-2026-12-02-2",
      "date": "2026-12-02"
+    },
+    {
+     "slug": "postmarket-2026-12-09",
+     "date": "2026-12-09"
+    },
+    {
+     "slug": "postmarket-2026-12-09-cover",
+     "date": "2026-12-09"
     }
    ],
    "last_trending": "2026-12-08",
@@ -3128,7 +3136,16 @@
     "Color Hunt: Popular · this year"
    ],
    "likes": "8321",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "postmarket-2026-12-09",
+     "date": "2026-12-09"
+    },
+    {
+     "slug": "postmarket-2026-12-09-cover",
+     "date": "2026-12-09"
+    }
+   ],
    "source": {
     "name": "Color Hunt",
     "page": "Popular · this year",
@@ -5569,7 +5586,16 @@
     "Coolors: Trending"
    ],
    "likes": "28.8K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "postmarket-2026-12-09",
+     "date": "2026-12-09"
+    },
+    {
+     "slug": "postmarket-2026-12-09-cover",
+     "date": "2026-12-09"
+    }
+   ],
    "source": {
     "name": "Coolors",
     "page": "Trending",

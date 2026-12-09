@@ -362,6 +362,49 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "title": "Nifty stood still. Underneath, the money split.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-09-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-09-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-09T11:03:15Z",
+   "created": "2026-12-09T10:33:08Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-09-cover",
+    "chosen": "a",
+    "why": "Studio pick: a. The editor's bookmark is the taste (white sculpted monument, two-colour extruded ribbons) and the marble balance turns it into the day's fact: the beam is dead level while the money tears past it in opposite directions. c is finished to the same floor: the claim is literally the photograph, still on top and split underneath.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The level scale",
+      "idea": "A white marble beam balance stands dead level on a blush plinth; thick satin ribbons split past it: jade sweeping up and away to the upper right, raspberry diving down the left edge. The still index is one object; the split is the money moving.",
+      "beats": "Beyond the reference: the Capitol becomes a level balance, the single radiating flag becomes two ribbon bundles moving in opposite directions, and the type is set in a calm blush corner that the ribbons are briefed never to cross.",
+      "src": "studio/posters/postmarket-2026-12-09-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Over and under",
+      "idea": "A split-level over-under photograph: a mirror-still waterline and a pale blush harbour wall on top, and beneath it clear deep water where two schools of fish swim in opposite directions. The claim is the photograph: still above, split below.",
+      "beats": "A medium no post has used (dome-port over-under photograph), and the headline is physically cut by the waterline: ink on the still wall, blush in the deep water, two schools choosing opposite directions.",
+      "src": "studio/posters/postmarket-2026-12-09-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-09",
    "kind": "carousel",
    "title": "Swiggy Limited hit a record low, then rallied 10%",
