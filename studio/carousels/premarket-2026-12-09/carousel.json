@@ -1,0 +1,88 @@
+{
+ "title": "Indian funds absorbed the sell-off",
+ "story": "premarket-2026-12-09",
+ "postDate": "2026-12-09",
+ "facts": "studio/carousels/premarket-2026-12-09/notes.md",
+ "fonts": {
+  "display": "Tanker",
+  "body": "Inter"
+ },
+ "coverTest": {
+  "claim": "Indian funds absorbed the sell-off",
+  "tension": "absorbed",
+  "focal": "the defender's dug-in heels and locked arms (c: the flattened spring pack under a level bed)",
+  "oneThing": "one side took the whole charge and did not move",
+  "gap": "can the hold last when the Federal Reserve speaks at 12:30 a.m. IST?",
+  "typePx": 132,
+  "contrast": 9.45,
+  "score": "pending render (3-second test scored on the finished still)",
+  "style": "ink-comic kushti poster (a) · documentary truck photograph (c)",
+  "route": "reimagine — the editor's fight poster recast as a kushti absorb; the bookmark's language fits a bout of push and hold",
+  "mode": "reimagine",
+  "artMedium": "hand-inked comic poster illustration",
+  "base": "studio/editor-assets/premarket-2026-12-09/cover-bm-20261128-191440-shots-50-premarket-2026-12-09.jpg (upscaled ×4, cleaned → Seedream reference)",
+  "language": {
+   "medium": "hand-inked comic poster illustration, flat two-tone cel shading, paper grain",
+   "kept": "ink line weight, arch frame with leaf ornaments, red disc behind the figures, marigold petals, grain",
+   "fresh": "a kushti absorb in a mud akhada with two new men instead of an MMA strike; no logos, no gloves"
+  },
+  "story": {
+   "news": "Domestic institutions bought ₹14,879 crore net as foreign institutions sold ₹10,230 crore net; the Nifty 50 closed flat ahead of the Fed",
+   "shows": "a kushti defender absorbing a full charge without giving ground",
+   "mode": "metaphor",
+   "why": "selling was the push, domestic buying the hold, the flat close the man who did not move"
+  },
+  "world": {
+   "place": "a mud akhada inside an Indian arch",
+   "number": "₹14,879 crore hold (marigold) against ₹10,230 crore push (sun red); a flat close = no ground given",
+   "props": [
+    "red disc as the pressure",
+    "pushed-up ridge of mud as the strain",
+    "marigold petals"
+   ],
+   "headline": "Indian funds absorbed the sell-off"
+  },
+  "lineage": {
+   "bookmark": "20261128-191440-shots-50",
+   "note": "Who hit your portfolio so bad / too many punches; KO",
+   "decision": "bent: the blow stays, but this time it is absorbed, no knockout",
+   "sheet": "studio/posters/premarket-2026-12-09-cover/lineage.jpg (Sol saves after render)"
+  },
+  "inspiration": [
+   {
+    "ref": "20261128-191440-shots-50",
+    "took": "ink line, arch frame, red disc, petals",
+    "ours": "kushti absorb, new men, the pose carries the data"
+   }
+  ],
+  "artwork": {
+   "offered": 106,
+   "looked": "20261128-191440-shots-50, 20261128-191440-shots-21, 20261207-172447-shots-28",
+   "chose": "bm-20261128-191440-shots-50-premarket-2026-12-09",
+   "source": "bookmarks/20261128-191440-shots-50/01.jpg",
+   "why": "the story is a bout of push and hold; the picture already holds an Indian arch, a red disc and marigold petals, so it becomes a kushti akhada with the domestic side absorbing the charge",
+   "taste": {
+    "from": [
+     "20261128-191440-shots-50",
+     "20261207-172447-shots-28"
+    ],
+    "took": "ink-comic cel shading, arch and petals (a); hard industrial steel rendered as a real photograph (c)"
+   }
+  }
+ },
+ "caption": "Indian institutions bought a net ₹14,879 crore on 8 December while foreign institutions sold a net ₹10,230 crore. The Nifty 50 ended flat. The Fed decides at 12:30 a.m. IST.",
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "premarket-2026-12-09-cover",
+   "title": "Indian funds absorbed the sell-off",
+   "slot": "signature",
+   "look": "ink-comic-kushti",
+   "layout": "stack-top-left",
+   "medium": "editor-art",
+   "motif": "figure",
+   "component": "HOOK",
+   "source": "F1–F2"
+  }
+ ]
+}

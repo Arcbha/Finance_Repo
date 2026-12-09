@@ -1,31 +1,38 @@
 {
-  "concepts": [
-    {
-      "id": "a",
-      "kind": "same-art",
-      "from": "art",
-      "title": "Holding the charge",
-      "idea": "The editor's fight poster (20261128-191440-shots-50) reimagined as a kushti bout: a wrestler in a marigold langot (domestic buying) absorbs a full shoulder-charge from a wrestler in sun red (foreign selling), heels dug into the akhada mud, not moving: the flat close.",
-      "beats": "The reference trades blows; ours makes one man take the whole force and stand still, so the pose carries the data (push vs hold). New faces, an Indian akhada instead of a cage, the same ink, arch, red disc and petals.",
-      "route": "reimagine",
-      "reference": "studio/artwork/bm-20261128-191440-shots-50-premarket-2026-12-09/art.jpg",
-      "display": "Tanker",
-      "html": "a.html"
-    },
-    {
-      "id": "c",
-      "kind": "wild",
-      "from": "story",
-      "title": "The springs took the load",
-      "idea": "Documentary photograph of an Indian goods truck stacked with sun-red crates (the selling); the rear leaf springs are pressed flat (domestic money absorbing it) and the bed stays dead level (Nifty +0.05%).",
-      "beats": "Wild because it is a real photograph of a common Indian object turned into the whole equation (load, spring, level bed) with no drawn figure; the taste sheet's hard industrial steel (20261207-172447-shots-28) becomes real steel.",
-      "route": "new",
-      "reference": null,
-      "display": "League Gothic",
-      "html": "c.html"
-    }
-  ],
-  "chosen": "a",
-  "why": "Studio pick: the cover is on the editor's art (rule: a when the cover is on editor art); recent picks 8 a / 2 c. The kushti absorb also reads in one glance with the claim.",
-  "status": "strategy only: Sol generates the plates with Seedream and writes a.html / c.html; poster.py concepts not yet run"
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "Holding the charge",
+   "idea": "The editor's fight poster (20261128-191440-shots-50) reimagined as a kushti bout: a wrestler in a marigold langot (domestic buying) absorbs a full shoulder-charge from a wrestler in sun red (foreign selling), heels dug into the akhada mud, not moving: the flat close.",
+   "beats": "The reference trades blows; ours makes one man take the whole force and stand still, so the pose carries the data (push vs hold). New faces, an Indian akhada instead of a cage, the same ink, arch, red disc and petals.",
+   "route": "reimagine",
+   "reference": "studio/artwork/bm-20261128-191440-shots-50-premarket-2026-12-09/art.jpg",
+   "display": "Tanker",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-09-cover/assets/seedream/option-a2.png",
+   "artworkReference": "studio/editor-assets/premarket-2026-12-09/cover-bm-20261128-191440-shots-50-premarket-2026-12-09-x4.png",
+   "src": "studio/posters/premarket-2026-12-09-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The springs took the load",
+   "idea": "Documentary photograph of an Indian goods truck stacked with sun-red crates (the selling); the rear leaf springs are pressed flat (domestic money absorbing it) and the bed stays dead level (Nifty +0.05%).",
+   "beats": "Wild because it is a real photograph of a common Indian object turned into the whole equation (load, spring, level bed) with no drawn figure; the taste sheet's hard industrial steel (20261207-172447-shots-28) becomes real steel.",
+   "route": "new",
+   "reference": null,
+   "display": "League Gothic",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-09-cover/assets/seedream/option-c.png",
+   "src": "studio/posters/premarket-2026-12-09-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Studio pick: the cover is on the editor's art (rule: a when the cover is on editor art); recent picks 8 a / 2 c. The kushti absorb also reads in one glance with the claim.",
+ "status": "options built"
 }

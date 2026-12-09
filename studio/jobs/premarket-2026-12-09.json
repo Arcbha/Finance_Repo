@@ -30,17 +30,21 @@
   {
    "stage": "cover-strategy-done",
    "at": "2026-12-09T01:52:02Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-09T01:55:52Z"
   }
  ],
  "command": "/premarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy-done",
- "next": "Sol: seedream cover a + c, concepts, options",
- "updated": "2026-12-09T01:52:02Z",
+ "stage": "options-ab",
+ "next": "editor picks cover a or c → build slides 2-8",
+ "updated": "2026-12-09T01:55:52Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "",
+ "progress": "cover options ready",
  "heartbeat": "2026-12-09T01:46:26Z"
 }
