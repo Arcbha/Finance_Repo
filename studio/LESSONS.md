@@ -5,10 +5,11 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Cover motion honest — failed in 3 of the last 10 posts
+## Cover motion honest — failed in 4 of the last 10 posts
 - **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-- **Last seen:** midday-2026-12-09 — seedance · action: The kraft parcel box rocks side to side in the bottom of the glossy seat, swinging a clear few degrees toward the low rim of the seat and back to its exact starting pose, and its soft reflection in the plastic rocks with 
+- **Last seen:** postmarket-2026-12-09 — seedance · action: Camera completely locked, framing, colours, lighting and type unchanged. Only the two satin ribbon bundles ripple gently along their length in a slow steady wave, jade one lifting and raspberry one falling, and both pans 
 - **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src`
+- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
 
 ## Picture resolution — failed in 3 of the last 10 posts
 - **Last seen:** postmarket-2026-12-09 — option-a2.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-
@@ -31,7 +32,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** postmarket-2026-12-09 — slide 1 is a still
 - **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-09-cover/loop.mp4
-- **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-09-cover/loop.mp4
+- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.frame`; `slides[0].clip.from` → 0; `slides[0].clip.to` → 4
 
 ## Plain English — failed in 3 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -41,12 +42,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 3 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** postmarket-2026-12-09 — slide 1: heading→hero gap 8 px < 32 — “Underneath, the money” → “split.”; slide 2: tag→heading gap 18 px < 28 — “9 December · Close” → “It touched 26,041.85 and”; slide 2: body→tag gap 21 px < 32 — “Bank Nifty” → “India VIX is 14.43, so o”;
-- **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+- **Last seen:** postmarket-2026-12-09 — slide 5: tag→body gap 13 px < 24 — “upper circuit: the most ” → “Board meets Fri 11 Dec t”
 - **Cleared before** on postmarket-2026-12-09 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-09 by changing: `slides[4].copy[4]` → upper circuit: max daily rise; `slides[5].copy[3]` → Quick Heal share up *^about 15%* after Microsoft warning.; `slides[5].copy[4]` → Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake.; `slides[5].copy[6]` → Sky Gold share down *_2.3%_* on ₹1,701 Cr sale.
 
 ## Sameness review — failed in 3 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** postmarket-2026-12-09 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** postmarket-2026-12-09 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-09 by changing: `slides[2].copy[1]` → Money split before the Fed.; `slides[2].copy[2]` → The Fed decides 12:30 AM IST Thursday; markets expect a quarter-point rate hike.; `slides[5].copy[1]` → Five moves.; `slides[6].copy[3]` → ₹10,153 Cr of it: US fund GQG sold one block of Adani Power shares.

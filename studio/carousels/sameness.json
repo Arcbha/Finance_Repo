@@ -68,7 +68,10 @@
     "row of three cardboard boxes with coloured stripes in the hand-holes",
     "headline over a full-width photo band",
     "photo strip of three kraft boxes with coloured bands along the foot",
-    "row of three kraft boxes with coloured stripes in the hand-holes"
+    "row of three kraft boxes with coloured stripes in the hand-holes",
+    "green and red silk ribbon draped across the frame",
+    "marble stair with ribbon on dark slide",
+    "follow card as ribbon and column art"
    ],
    "concepts": [
     "frame",
@@ -349,7 +352,9 @@
     "giant percentage numeral over body",
     "giant rupee numeral over body",
     "giant rupee numeral behind the headline",
-    "giant rupee numeral 169 as huge display type"
+    "giant rupee numeral 169 as huge display type",
+    "giant numeral at the foot over small body text",
+    "giant numeral at the foot of the slide"
    ],
    "concepts": [
     "bars",
@@ -433,7 +438,9 @@
     "two-by-two grid of four sector tiles in dark red and lime",
     "2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside",
     "two by two grid of stat cards",
-    "2x2 grid of stat cards"
+    "2x2 grid of stat cards",
+    "two by two stat card grid",
+    "2x2 grid of sector stat cards"
    ],
    "concepts": [
     "arrow",
@@ -1803,7 +1810,8 @@
    "name": "ruled two-column table of closes with magnitude bars",
    "aliases": [
     "ruled two-column table of index rows with thin magnitude bars at the foot",
-    "small stat table of index rows"
+    "small stat table of index rows",
+    "headline over ruled table of index rows"
    ],
    "concepts": [
     "bars",
@@ -4807,7 +4815,9 @@
   },
   "E405": {
    "name": "headline over chart over data table",
-   "aliases": [],
+   "aliases": [
+    "headline over a ruled data table"
+   ],
    "concepts": [
     "chart",
     "data",
@@ -5762,6 +5772,161 @@
     "stock",
     "torn"
    ]
+  },
+  "E492": {
+   "name": "marble scales on a white column",
+   "aliases": [
+    "marble scales of justice on a column"
+   ],
+   "concepts": [
+    "bars",
+    "marble",
+    "scal",
+    "white"
+   ]
+  },
+  "E493": {
+   "name": "green and crimson satin drape",
+   "aliases": [],
+   "concepts": [
+    "crimson",
+    "drape",
+    "green",
+    "satin"
+   ]
+  },
+  "E494": {
+   "name": "white marble slab and block",
+   "aliases": [
+    "white marble block and pearls still-life"
+   ],
+   "concepts": [
+    "block",
+    "marble",
+    "slab",
+    "white"
+   ]
+  },
+  "E495": {
+   "name": "pearl spheres",
+   "aliases": [],
+   "concepts": [
+    "pearl",
+    "spher"
+   ]
+  },
+  "E496": {
+   "name": "marble staircase",
+   "aliases": [],
+   "concepts": [
+    "marble",
+    "staircase"
+   ]
+  },
+  "E497": {
+   "name": "ruled list of six movers",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "mover",
+    "rul",
+    "six"
+   ]
+  },
+  "E498": {
+   "name": "pastel pink studio still-life world",
+   "aliases": [
+    "pastel pink and mint sculpture world"
+   ],
+   "concepts": [
+    "pastel",
+    "pink",
+    "still-life",
+    "studio",
+    "world"
+   ]
+  },
+  "E499": {
+   "name": "solid pink follow card with a repeated scales-and-column image",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "follow",
+    "photo",
+    "pink",
+    "repeat",
+    "scales-and-column",
+    "solid"
+   ]
+  },
+  "E500": {
+   "name": "giant numeral at the foot over small body text",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "foot",
+    "giant",
+    "numeral",
+    "text"
+   ]
+  },
+  "E501": {
+   "name": "pearl spheres",
+   "aliases": [],
+   "concepts": [
+    "pearl",
+    "spher"
+   ]
+  },
+  "E502": {
+   "name": "marble staircase",
+   "aliases": [],
+   "concepts": [
+    "marble",
+    "staircase"
+   ]
+  },
+  "E503": {
+   "name": "list of lines with thin rules",
+   "aliases": [],
+   "concepts": [
+    "lin",
+    "list",
+    "rul"
+   ]
+  },
+  "E504": {
+   "name": "green and red silk ribbon draped across the frame",
+   "aliases": [],
+   "concepts": [
+    "drap",
+    "frame",
+    "green",
+    "red",
+    "silk",
+    "streak"
+   ]
+  },
+  "E505": {
+   "name": "marble stair with ribbon on dark slide",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "marble",
+    "stair",
+    "streak"
+   ]
+  },
+  "E506": {
+   "name": "follow card as ribbon and column art",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bars",
+    "card",
+    "follow",
+    "streak"
+   ]
   }
  },
  "posts": {
@@ -6601,6 +6766,32 @@
     "row of three kraft boxes with coloured stripes in the hand-holes",
     "kraft box on orange chair with a salmon hang tag on a string",
     "headline over a full-width photo band"
+   ]
+  },
+  "postmarket-2026-12-09": {
+   "elements": [
+    "E492",
+    "E504",
+    "E494",
+    "E505",
+    "E498",
+    "E151",
+    "E035",
+    "E030",
+    "E503",
+    "E506"
+   ],
+   "phrases": [
+    "marble scales of justice on a column",
+    "green and red silk ribbon draped across the frame",
+    "white marble block and pearls still-life",
+    "marble stair with ribbon on dark slide",
+    "pastel pink and mint sculpture world",
+    "headline over ruled table of index rows",
+    "2x2 grid of sector stat cards",
+    "giant numeral at the foot of the slide",
+    "list of lines with thin rules",
+    "follow card as ribbon and column art"
    ]
   }
  }

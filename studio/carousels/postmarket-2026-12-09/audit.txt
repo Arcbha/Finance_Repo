@@ -1,11 +1,11 @@
-FAIL — 2 gate(s)
-carousel postmarket-2026-12-09 · 8 slides · colour blush-board-jade-raspberry-split · 2026-12-09 12:50 UTC
+FAIL — 1 gate(s)
+carousel postmarket-2026-12-09 · 8 slides · colour blush-board-jade-raspberry-split · 2026-12-09 13:01 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the postmarket format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last
 ✓ Cover headline · 7 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:10/38 2:30/50 3:49/50 4:45/50 5:37/38 6:47/50 7:48/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:10/38 2:30/50 3:49/50 4:41/50 5:35/38 6:49/50 7:47/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -23,7 +23,7 @@ carousel postmarket-2026-12-09 · 8 slides · colour blush-board-jade-raspberry-
 ◦ Font rotation · no fonts.head · taste signal — fix it or say in notes.md why the post is better without it · one headline face per post, not used by the last 6 posts or 5 reels
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✗ Cover moves · slide 1 is a still · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
-◦ Depth (not flat) · slide 3 flat 75% · cinema 1.05; slide 5 flat 56% · cinema 2.85; slide 6 flat 58% · cinema 2.03 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+◦ Depth (not flat) · slide 3 flat 76% · cinema 0.95; slide 5 flat 56% · cinema 2.85; slide 6 flat 57% · cinema 2.04 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Voice not copied · no voice pages yet · want no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md)
 ✓ Full company names · no multi-word names in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
@@ -37,7 +37,7 @@ carousel postmarket-2026-12-09 · 8 slides · colour blush-board-jade-raspberry-
 ✓ Cover drives the story · metaphor · shows: A dead-level marble balance while two ribbon bundles split past it in opposite directions · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 10 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-◦ Whitespace · slide 2: 11 lines of body text, 30% of the height is text; slide 4: 16 lines of body text, 46% of the height is text; slide 6: 14 lines of body text, 46% of the height is text; slide 7: 12 lines of body text, 48% of the height is text · taste signal — fix it or say in notes.md why the post is better without it · ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
+◦ Whitespace · slide 2: 11 lines of body text, 30% of the height is text; slide 4: 15 lines of body text, 43% of the height is text; slide 6: 13 lines of body text, 44% of the height is text; slide 7: 11 lines of body text, 45% of the height is text · taste signal — fix it or say in notes.md why the post is better without it · ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
@@ -61,8 +61,8 @@ carousel postmarket-2026-12-09 · 8 slides · colour blush-board-jade-raspberry-
 ✓ No SVG illustration · 8 slide source(s) scanned · no drawn figures · want pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only furniture (≤ 24 shapes, ≤ 40 canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)
 ✓ Same artist · slides 2–7 in the art's medium (glossy 3D render) · editor-art · want a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
 ✓ Fresh build · max overlap 0.18 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-✓ Composition echo · closest premarket-2026-12-08 0.613 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✗ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Composition echo · closest premarket-2026-12-08 0.597 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+✓ Sameness review · PASS · 10 elements, none resting (1 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

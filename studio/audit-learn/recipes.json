@@ -967,6 +967,44 @@
      "to": "The US rate decision lands after midnight."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:53:49Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[4].copy[4]",
+     "from": "upper circuit: the most a share may rise in a day",
+     "to": "upper circuit: max daily rise"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Quick Heal share up *^about 15%* after Microsoft cyber warning.",
+     "to": "Quick Heal share up *^about 15%* after Microsoft warning."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Ola Electric share up *^8.2%* as Mukul Agrawal buys 1%+.",
+     "to": "Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake."
+    },
+    {
+     "path": "slides[5].copy[6]",
+     "from": "Sky Gold share down *_2.3%_* on ₹1,701 Cr share sale (QIP).",
+     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
+     "to": "Tonight's Fed decision, in plain words."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
+     "to": "Tonight's Fed decision, in plain words."
+    }
+   ]
   }
  ],
  "No earth / noir": [
@@ -1336,6 +1374,44 @@
      "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:53:49Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[4].copy[4]",
+     "from": "upper circuit: the most a share may rise in a day",
+     "to": "upper circuit: max daily rise"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Quick Heal share up *^about 15%* after Microsoft cyber warning.",
+     "to": "Quick Heal share up *^about 15%* after Microsoft warning."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Ola Electric share up *^8.2%* as Mukul Agrawal buys 1%+.",
+     "to": "Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake."
+    },
+    {
+     "path": "slides[5].copy[6]",
+     "from": "Sky Gold share down *_2.3%_* on ₹1,701 Cr share sale (QIP).",
+     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
+     "to": "Tonight's Fed decision, in plain words."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
+     "to": "Tonight's Fed decision, in plain words."
+    }
+   ]
   }
  ],
  "Text contrast": [
@@ -1564,17 +1640,6 @@
   {
    "post": "premarket-2026-12-09",
    "kind": "carousel",
-   "at": "2026-12-09T03:51:30Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
    "at": "2026-12-09T03:52:43Z",
    "changed": 0,
    "changes": [
@@ -1669,6 +1734,44 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:53:49Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[4].copy[4]",
+     "from": "upper circuit: the most a share may rise in a day",
+     "to": "upper circuit: max daily rise"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Quick Heal share up *^about 15%* after Microsoft cyber warning.",
+     "to": "Quick Heal share up *^about 15%* after Microsoft warning."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Ola Electric share up *^8.2%* as Mukul Agrawal buys 1%+.",
+     "to": "Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake."
+    },
+    {
+     "path": "slides[5].copy[6]",
+     "from": "Sky Gold share down *_2.3%_* on ₹1,701 Cr share sale (QIP).",
+     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
+     "to": "Tonight's Fed decision, in plain words."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
+     "to": "Tonight's Fed decision, in plain words."
+    }
+   ]
   }
  ],
  "Cover typography": [
@@ -1747,6 +1850,29 @@
      "to": "studio/posters/midday-2026-12-09-cover/loop.mp4"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T12:58:07Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.frame",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    }
+   ]
   }
  ],
  "Sameness review": [
@@ -1780,6 +1906,34 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T13:01:32Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Money picked sides before the Fed.",
+     "to": "Money split before the Fed."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The Fed decides 12:30 AM IST Thursday; a quarter-point hike is priced.",
+     "to": "The Fed decides 12:30 AM IST Thursday; markets expect a quarter-point rate hike."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Six moves.",
+     "to": "Five moves."
+    },
+    {
+     "path": "slides[6].copy[3]",
+     "from": "₹10,153 Cr of it: one GQG block of Adani Power shares.",
+     "to": "₹10,153 Cr of it: US fund GQG sold one block of Adani Power shares."
     }
    ]
   }
@@ -2243,6 +2397,54 @@
     {
      "path": "slides[0].clip.src",
      "from": "studio/posters/midday-2026-12-09-cover/loop.mp4",
+     "to": null
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T13:00:14Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": "studio/posters/postmarket-2026-12-09-cover/loop.mp4",
+     "to": null
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": "4",
+     "to": null
+    }
+   ]
+  }
+ ],
+ "Grid thumbnail": [
+  {
+   "post": "postmarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T13:00:14Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": "studio/posters/postmarket-2026-12-09-cover/loop.mp4",
+     "to": null
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": "4",
      "to": null
     }
    ]

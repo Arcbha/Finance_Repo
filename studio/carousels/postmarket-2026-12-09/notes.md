@@ -80,3 +80,8 @@ Two options for the editor (a same-art, c wild), covers only — run stops at RM
 - **The clock is not the idea (E-077):** no dawn, dusk, sunset or night-sky world; the Fed lands at midnight IST but the post is about positioning, not the hour. Cover world is the flat line and the two-speed market.
 - **No buy/sell calls.** Every stock line states the move and the reason, nothing else.
 - **Two non-obvious insights:** (1) the hike was being priced sector by sector before the decision — asset-light/global up, rate-sensitive down; (2) the ₹10,230 Cr "FII sell" was mostly one GQG block in Adani Power.
+
+## Editor-facing choices (desk 2026-12-09)
+- Slide 5 (wild) keeps its dark pine ground and pixel stair: the NIIT story is the post's one wild slide; the same marble stair and jade ribbon carry the series material.
+- Dropped for the word limit: Aurionpro (Nagpur Metro order), rupee 92.53 and Brent above $90, Tablespace SEBI nod, NIITMTS Q2 revenue. All remain sourced above if a later post wants them.
+- Slide 4 states the sector split as what may reflect the expected hike, not as a sourced cause.
