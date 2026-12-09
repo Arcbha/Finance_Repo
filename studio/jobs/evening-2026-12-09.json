@@ -31,6 +31,11 @@
    "stage": "blocked",
    "at": "2026-12-09T15:06:21Z",
    "note": "COVER OPTIONS evening-2026-12-09: two covers (a · same art, c · wild) in RM Inbox → Studio → Cover options"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-09T21:27:51Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive evening 2026-12-09",
@@ -38,7 +43,7 @@
  "status": "open",
  "stage": "options",
  "next": "cover option c",
- "updated": "2026-12-09T17:23:03Z",
+ "updated": "2026-12-09T21:27:51Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -75,6 +80,5 @@
   "failovers": 0,
   "finished": "2026-12-09T15:07:33+00:00",
   "kind": "evening"
- },
- "_ref": "local"
+ }
 }
