@@ -10,16 +10,20 @@
   {
    "stage": "copy",
    "at": "2026-12-09T07:17:07Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-09T07:23:30Z"
   }
  ],
  "command": "/deepdive midday 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "next": "poster-artist: palette + two cover options",
- "updated": "2026-12-09T07:17:07Z",
+ "stage": "options",
+ "next": "editor's cover pick (auto-pick in 60 min)",
+ "updated": "2026-12-09T07:23:30Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
- "progress": "copy 8/8"
+ "agent": "poster-artist",
+ "progress": "cover options 2/2"
 }

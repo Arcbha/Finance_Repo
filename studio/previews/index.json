@@ -362,6 +362,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-09",
+   "kind": "carousel",
+   "title": "Swiggy hit a record low, then rallied 10%",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-09-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-09-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "Swiggy touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as Instamart planned to exit about 10 smaller cities. The market now seems to pay for a smaller loss, not a bigger map.",
+   "rendered": "2026-12-09T07:23:23Z",
+   "created": "2026-12-09T07:09:25Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-09-cover",
+    "chosen": "a",
+    "why": "The editor's own carton photo carries the story in one object: the delivery box sitting at the record low of a seat that curves back up, rocking with the bounce.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Swiggy hit a record low, then rallied 10%",
+      "idea": "The editor's photographed takeaway carry box, recast: it rests at the very bottom of a glossy cobalt moulded seat whose shell curves down from a high left rim to the low and back up a shorter right rim — the year's fall and today's bounce as one piece of furniture. The carton's side carries only a screen-printed price line, dipping in raspberry and ticking up in cobalt.",
+      "beats": "Same studio photo, same carton and glossy shell, same soft daylight and reflection; fresh angle: the seat's profile becomes the price chart, the box is the delivery business sitting at its record low, rocking as it bounces.",
+      "src": "studio/posters/midday-2026-12-09-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Swiggy hit a record low, then rallied 10%",
+      "idea": "A quick-commerce dark-store aisle photographed side-on, where the stock on the shelves is the chart: stacked white crates fall bay by bay from tall at the left to the two emptied bays tagged raspberry (the cities being shut, the record low), then the last bay on the right stands one crate higher — the bounce.",
+      "beats": "Wild because the data is a real place: a warehouse aisle you could walk down is Swiggy's year, and the emptied bays are the news itself (the exits) sitting at the low.",
+      "src": "studio/posters/midday-2026-12-09-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "premarket-2026-12-09",
    "kind": "carousel",
    "title": "Indian funds absorbed the sell-off",

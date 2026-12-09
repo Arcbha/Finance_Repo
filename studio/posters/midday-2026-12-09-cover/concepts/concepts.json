@@ -1,0 +1,195 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "editor-art",
+   "title": "Swiggy hit a record low, then rallied 10%",
+   "idea": "The editor's photographed takeaway carry box, recast: it rests at the very bottom of a glossy cobalt moulded seat whose shell curves down from a high left rim to the low and back up a shorter right rim — the year's fall and today's bounce as one piece of furniture. The carton's side carries only a screen-printed price line, dipping in raspberry and ticking up in cobalt.",
+   "beats": "Same studio photo, same carton and glossy shell, same soft daylight and reflection; fresh angle: the seat's profile becomes the price chart, the box is the delivery business sitting at its record low, rocking as it bounces.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a.png",
+   "seedream": {
+    "model": "Seedream 5.5 (cover)",
+    "mode": "image-to-image (reimagine)",
+    "reference": [
+     "bookmarks/20261128-191440-shots-46/01.jpg",
+     "studio/artwork/bm-20261128-191440-shots-46-midday-2026-12-09/art.jpg"
+    ],
+    "prompt": "Studio product photograph, the same look as the reference: a plain white cardboard gable-top takeaway carry box with a die-cut handle, matte board with soft creases, resting at the lowest point of a glossy moulded plastic seat shell. Seen from a low three-quarter side angle so the shell's profile reads as a deep curve: the left rim rises high and out of frame-left, the curve drops to the box, then climbs back up a shorter right rim. The seat is glossy saturated cobalt-sky blue with a crisp specular highlight and a soft mirror reflection of the box in the plastic. On the box's long side, screen-printed in puffy raised ink like the reference lettering: one thick simple line chart only — it slopes down from upper-left to a sharp low point in raspberry ink, then ticks upward a short way in deep cobalt ink. No letters, no numbers, no logo on the box. Background: a seamless soft pale butter-cream wall, evenly lit, out of focus, empty over the upper 42% of the frame. Soft daylight from the left, gentle contact shadow under the box, shallow depth of field, fine film grain. 4:5 portrait, 1080x1350, box centred horizontally, its top edge at about 58% of the frame height.",
+    "negative": "no text, no letters, no numbers, no logo, no HOP, no slogan, no brand orange, no green seat, no person, no hands, no food spilling, no coin, no sun, no circle motif, no flat vector, no CG plastic-toy look, no watermark",
+    "anchored": "the white gable carton and handle, the glossy moulded seat, soft studio daylight, mirror reflection, screen-print ink texture, pale seamless wall",
+    "changes": "camera lower and side-on so the seat reads as a dip; seat recoloured cobalt-sky (the colorist's token); HOP and the slogan removed; the print is a price line, not words"
+   },
+   "coverTest": {
+    "claim": "Swiggy hit a record low, then rallied 10%",
+    "tension": "rallied",
+    "focal": "the white carry box at the bottom of the cobalt seat's curve",
+    "oneThing": "the same box that hit bottom is already rocking back up",
+    "gap": "Why would the market buy a business that is shrinking its map?",
+    "typePx": 124,
+    "contrast": 13.7,
+    "score": 5,
+    "style": "studio product photograph, screen-printed carton, glossy moulded plastic",
+    "route": "heavy-copy",
+    "build": "reference",
+    "layout": "centered-top",
+    "story": {
+     "news": "Swiggy hit a record intraday low of ₹169 on 9 Dec 2026, then rallied up to 10% off it the same session, after reports that Instamart will exit about 10 smaller cities",
+     "shows": "a takeaway carry box resting at the lowest point of a glossy seat that curves from a high rim down and partly back up, a printed price line on its side",
+     "mode": "mix",
+     "why": "the delivery box is the business itself; the seat's curve is the year's fall and today's bounce; the box rocking is the same-day swing"
+    },
+    "world": {
+     "place": "a photo studio: one carry box on one moulded seat",
+     "number": "the seat's profile = the price line (high left rim ≈ ₹416.50 close, the dip = ₹169, the shorter right rim = the bounce)",
+     "props": "the screen-printed line on the carton (raspberry fall, cobalt tick up)",
+     "headline": "Swiggy hit a record low, then rallied 10%"
+    },
+    "threeSecond": {
+     "what": 1,
+     "who": 1,
+     "tension": 1,
+     "focal": 1,
+     "gap": 1,
+     "total": 5
+    },
+    "artwork": {
+     "offered": 105,
+     "looked": [
+      "20261128-191440-shots-46",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-02"
+     ],
+     "chose": "bm-20261128-191440-shots-46-midday-2026-12-09",
+     "why": "The photographed takeaway carry box is the delivery business itself, and its glossy moulded seat can be bent into the dip and bounce; the dancing figure (42) is a portfolio mood, the booed ghost (02) only half the story.",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-46"
+      ],
+      "took": "studio product photo of one white carton on glossy saturated plastic, puffy screen-print ink, soft daylight and mirror reflection"
+     }
+    },
+    "inspiration": [
+     {
+      "ref": "20261128-191440-shots-46",
+      "took": "the carton, the glossy shell, the light and the print texture",
+      "ours": "the seat's curve is Swiggy's year; the print is the price line; the box rocks with the bounce"
+     }
+    ],
+    "mode": "reimagine",
+    "artMedium": "photo",
+    "base": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a.png",
+    "language": {
+     "medium": "photo",
+     "kept": "white gable carton with handle, glossy moulded seat shell, soft daylight, mirror reflection, screen-print ink, pale seamless backdrop",
+     "fresh": "low side angle turns the seat into the price chart; the box sits at its record low and rocks back; seat recoloured cobalt; the slogan becomes a printed line"
+    },
+    "lineage": "Kept the editor's carton-on-glossy-seat studio photo and its screen-print ink; added the seat's profile as the year's price line. Note bent: HOP and the slogan go as asked, but the slogan is not kept — our claim sits on the wall in the print's own rounded heavy type (Unbounded) and the box carries only a printed line."
+   },
+   "motion": {
+    "action": "The carry box rocks gently side to side in the bottom of the glossy seat, tipping a few degrees toward the low rim and back, and its reflection in the plastic rocks with it.",
+    "still": "The seat shell, the butter wall and the floor stay still. The camera is locked.",
+    "loop": "pingpong",
+    "engine": "seedance"
+   },
+   "fonts": {
+    "display": "Unbounded",
+    "body": "Inter"
+   },
+   "artworkReference": "studio/artwork/bm-20261128-191440-shots-46-midday-2026-12-09/art.jpg",
+   "src": "studio/posters/midday-2026-12-09-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Swiggy hit a record low, then rallied 10%",
+   "idea": "A quick-commerce dark-store aisle photographed side-on, where the stock on the shelves is the chart: stacked white crates fall bay by bay from tall at the left to the two emptied bays tagged raspberry (the cities being shut, the record low), then the last bay on the right stands one crate higher — the bounce.",
+   "beats": "Wild because the data is a real place: a warehouse aisle you could walk down is Swiggy's year, and the emptied bays are the news itself (the exits) sitting at the low.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-c.png",
+   "seedream": {
+    "model": "Seedream 5.5 (cover)",
+    "mode": "text-to-image (new)",
+    "reference": [],
+    "prompt": "Editorial documentary photograph of a quick-commerce dark-store aisle seen straight side-on, eye level, one long run of steel shelving with cobalt-blue uprights and white shelf edges. Each bay holds a stack of identical plain white plastic grocery crates: the stacks step down from very tall at the far left, bay by bay, to two completely empty bays just right of centre with small blank raspberry tags clipped to their shelf edges, then the last bay on the right is restocked one crate higher than the empty ones. Long overhead strip lights, warm butter-cream light on the walls, clean and slightly hazy air. The lower 40% of the frame is a polished pale floor reflecting the shelving softly, empty. Shallow depth of field toward the edges, fine grain, natural colour. 4:5 portrait, 1080x1350, the shelving's top edge at about 12% and its base at about 58% of the frame height.",
+    "negative": "no text, no letters, no logos, no brand colours, no orange, no people, no faces, no products with labels, no coin, no sun, no circle motif, no flat vector, no CG render look, no watermark",
+    "anchored": "nothing (new route)",
+    "changes": "new scene from the story"
+   },
+   "coverTest": {
+    "claim": "Swiggy hit a record low, then rallied 10%",
+    "tension": "rallied",
+    "focal": "the two emptied bays at the low, and the one bay stepping back up",
+    "oneThing": "the shelves step down to empty, then one bay climbs back",
+    "gap": "Why would the market cheer empty shelves?",
+    "typePx": 124,
+    "contrast": 15.2,
+    "score": 5,
+    "style": "documentary warehouse photograph",
+    "route": "own",
+    "build": "photo",
+    "layout": "bottom-band",
+    "story": {
+     "news": "Swiggy hit a record intraday low of ₹169 on 9 Dec 2026, then rallied up to 10% off it the same session, after reports that Instamart will exit about 10 smaller cities",
+     "shows": "a dark-store aisle whose crate stacks fall bay by bay to two empty bays, then rise one crate in the last bay",
+     "mode": "mix",
+     "why": "the dark store is Instamart; stack height is the price; the empty bays are the exits at the low; the restocked bay is the rally"
+    },
+    "world": {
+     "place": "an Instamart-style dark-store aisle",
+     "number": "stack height = the year's price, from the tall left stacks to the empty bays (₹169) and one crate back up (the bounce)",
+     "props": "blank raspberry tags on the emptied bays (the cities being shut)",
+     "headline": "Swiggy hit a record low, then rallied 10%"
+    },
+    "threeSecond": {
+     "what": 1,
+     "who": 1,
+     "tension": 1,
+     "focal": 1,
+     "gap": 1,
+     "total": 5
+    },
+    "artwork": {
+     "offered": 105,
+     "looked": [
+      "20261128-191440-shots-46",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-02"
+     ],
+     "chose": null,
+     "why": "Wild option from the story alone: the dark store is Instamart's own place and the shelves can carry the chart.",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-46"
+      ],
+      "took": "clean bright product-photo light on plain white packaging against a soft pale ground"
+     }
+    },
+    "inspiration": [
+     {
+      "ref": "20261128-191440-shots-46",
+      "took": "white packaging under soft bright light",
+      "ours": "a whole aisle of crates as the price line, the emptied bays as the news"
+     }
+    ]
+   },
+   "motion": {
+    "action": "The small raspberry tags on the emptied bays swing gently on their clips and the long strip lights overhead flicker softly, while a faint haze drifts slowly through the light.",
+    "still": "The shelving, the crates, the floor and the walls stay still. The camera is locked.",
+    "loop": "cycle",
+    "engine": "seedance"
+   },
+   "fonts": {
+    "display": "Cabinet Grotesk",
+    "body": "Inter"
+   },
+   "src": "studio/posters/midday-2026-12-09-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor's own carton photo carries the story in one object: the delivery box sitting at the record low of a seat that curves back up, rocking with the bounce."
+}
