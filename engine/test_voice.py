@@ -33,6 +33,26 @@ class VoiceTest(unittest.TestCase):
         (voice.TEXT / "p1.txt").unlink()
         self.assertTrue(voice.gate("x", ["anything at all here today"])[0])
 
+    def test_unread_upload_fails_without_ocr(self):
+        p = voice.INBOX / "new"; p.mkdir(parents=True)
+        (p / "meta.json").write_text(json.dumps({"id": "new", "date": "2026-12-09", "images": ["01.jpg"]}))
+        orig = voice.ocr
+        voice.ocr = lambda ids=None: (_ for _ in ()).throw(RuntimeError("OCR unavailable"))
+        try:
+            self.assertFalse(voice.gate("x", ["anything at all here today"])[0])
+        finally:
+            voice.ocr = orig
+
+    def test_editor_headlines_offer_use_rest(self):
+        voice.HEADLINES = self.t / "headlines.json"
+        voice.HEADLINES.write_text(json.dumps({"headlines": [{"id": "h1", "text": "The rupee blinked first", "added": "2026-12-09"},
+                                                             {"id": "h2", "text": "Banks pay you to wait", "added": "2026-12-09"}]}))
+        self.assertEqual(voice.settle("post-a", "Today the rupee blinked first against the dollar"), ["h1"])
+        h1 = voice.headlines()[0]
+        self.assertTrue(voice.resting(h1, "post-b"))          # another post waits 30 days
+        self.assertIsNone(voice.resting(h1, "post-a"))        # its own post keeps it
+        self.assertFalse(voice.gate("x", ["The rupee blinked first"])[1].startswith("“"))  # our own words never trip the guard
+
 
 if __name__ == "__main__":
     unittest.main()

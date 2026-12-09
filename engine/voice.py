@@ -144,8 +144,19 @@ def post_text(arg):
     return "\n".join(out)
 
 
+def unread():
+    """uploads whose pages have not been read into text yet (the guard cannot see them)"""
+    return [j["id"] for j in items() if j.get("images") and not (TEXT / f"{j['id']}.txt").exists()]
+
+
 def gate(slug, texts=None):
-    """carousel.py gate "Voice not copied": (ok, seen) — an empty shelf passes"""
+    """carousel.py gate "Voice not copied": (ok, seen) — an empty shelf passes. Pages uploaded but not yet studied are read first
+    (editor 2026-12-09: "ensure … it doesn't start copy pasting from it"): a page the guard cannot read fails the gate."""
+    if unread():
+        try:
+            ocr(unread())
+        except RuntimeError as e:
+            return False, f"{len(unread())} voice upload(s) not read yet ({e})"
     corp = corpus()
     if not corp:
         return True, "no voice pages yet"
@@ -156,13 +167,76 @@ def gate(slug, texts=None):
     return True, f"no run of {RUN}+ words shared with {len(corp)} voice page(s)"
 
 
+# ---- the editor's own headlines (editor 2026-12-09: "a manual headline saving mechanism … where I can [save] my own headlines and it
+# can consider that also as an inventory for choosing when its applicable/contextual"). RM Inbox → Saved → Voice → My headline writes
+# studio/voice/headlines.json {"headlines": [{id, text, note, added, by, used: [{slug, at}]}]}. These are OUR words: a writer may use
+# one as it is or bend it, only when it fits the story; the copy guard never checks them. A used headline rests REST_DAYS.
+HEADLINES = V / "headlines.json"
+REST_DAYS = 30
+
+
+def headlines():
+    try:
+        return json.loads(HEADLINES.read_text()).get("headlines", [])
+    except (OSError, ValueError):
+        return []
+
+
+def _save_headlines(hs):
+    HEADLINES.write_text(json.dumps({"headlines": hs}, indent=2, ensure_ascii=False) + "\n")
+
+
+def resting(h, slug=None):
+    """the date a used headline may come back, or None when it is free (its own post may keep it)"""
+    used = [u for u in h.get("used") or [] if u.get("slug") != slug]
+    if not used:
+        return None
+    back = datetime.fromisoformat(max(u["at"] for u in used)) + timedelta(days=REST_DAYS)
+    return back if back > now_ist() else None
+
+
+def offer(slug=None):
+    hs = sorted(headlines(), key=lambda h: (bool(resting(h, slug)), len(h.get("used") or []), h.get("added", "")))
+    for h in hs:
+        r = resting(h, slug)
+        print(f"H {h['id']} · " + (f"resting until {r:%d %b}" if r else f"free · used {len(h.get('used') or [])}×") +
+              f" · “{h['text']}”" + (f" · note: {h['note']}" if h.get("note") else ""))
+    print(f"HEADLINES {len(hs)} ({sum(1 for h in hs if not resting(h, slug))} free) — the editor's own lines: take one only when it "
+          "fits this story, as it is or bent to it; never a resting one")
+
+
+def use(hid, slug):
+    hs = headlines()
+    for h in hs:
+        if h["id"] == hid:
+            if not any(u.get("slug") == slug for u in h.setdefault("used", [])):
+                h["used"].append({"slug": slug, "at": now_ist().isoformat(timespec="seconds")})
+                _save_headlines(hs)
+            print(f"USED {hid} on {slug}")
+            return
+    sys.exit(f"no headline {hid}")
+
+
+def settle(slug, text):
+    """carousel.py: record every saved headline the post carries (≥ 4 shared words, ≥ 2 of them content words, or the whole line)"""
+    ws, got = grams(words(text), RUN), []
+    for h in headlines():
+        hw = words(h["text"])
+        hit = (len(hw) < RUN and " ".join(hw) in " ".join(words(text))) or any(
+            sum(1 for x in g if x not in STOP and not x.isdigit()) >= RUN_CONTENT for g in ws & grams(hw, RUN))
+        if hit:
+            use(h["id"], slug)
+            got.append(h["id"])
+    return got
+
+
 def ocr(ids=None):
     try:
         import pytesseract
         from PIL import Image
         pytesseract.get_tesseract_version()
     except Exception:
-        sys.exit("OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract")
+        raise RuntimeError("OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract")
     TEXT.mkdir(parents=True, exist_ok=True)
     for j in items():
         if ids and j["id"] not in ids:
@@ -216,9 +290,10 @@ def status():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["pending", "ocr", "mark", "check", "synth-check", "rotate", "status"])
+    ap.add_argument("cmd", choices=["pending", "ocr", "mark", "check", "synth-check", "rotate", "status", "headlines", "use"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--card")
+    ap.add_argument("--slug")
     ap.add_argument("--days", type=int, default=ROTATE_DAYS)
     a = ap.parse_args()
     if a.cmd == "pending":
@@ -228,7 +303,14 @@ def main():
                   f"text {'yes' if (TEXT / (j['id'] + '.txt')).exists() else 'no — run ocr'}" + (f" · note: {j['note']}" if j.get("note") else ""))
         print(f"PENDING {len(p)}")
     elif a.cmd == "ocr":
-        ocr(a.args or None)
+        try:
+            ocr(a.args or None)
+        except RuntimeError as e:
+            sys.exit(str(e))
+    elif a.cmd == "headlines":
+        offer(a.slug)
+    elif a.cmd == "use":
+        use(a.args[0], a.args[1])
     elif a.cmd == "mark":
         cid = a.args[0]
         card = Path(a.card) if a.card else CARDS / f"{cid}.md"

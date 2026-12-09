@@ -131,7 +131,10 @@ lines). On FAILED or BLOCKED, write a sharper brief with what the report says an
 
 THE WORDS (copy style is the house's, not Flash's). The copy stage is `--role storyteller`; its brief carries, per slide: the slide's
 job, the one fact and figure with its source file, the angle, the word limit, and 2–3 lines quoted from studio/VOICE.md and
-studio/SCRIPT-RULEBOOK.md that matter for this post (grep them; quote, don't summarise). Then run
+studio/SCRIPT-RULEBOOK.md that matter for this post (grep them; quote, don't summarise). Run `python3 engine/voice.py headlines
+--slug {{SLUG}}` once: when one of the editor's own free headlines fits a slot, put it in that slot's brief (as it is or bent to the
+story). The cover line must stop a scroll: tension, the number, nothing a newcomer must decode. Never brief a phrase from the voice
+pages themselves. Then run
 `python3 engine/copy_lines.py {{SLUG}}` and read every line as the desk would: plain words, numbers over adjectives, one friend
 ("you"), no hype, nothing a source does not say. Rewrite weak lines yourself with one Edit to carousel.json or the cover's poster.json;
 both follow lines must pass `python3 engine/follow.py check {{SLUG}}`. Never show or name the news source.

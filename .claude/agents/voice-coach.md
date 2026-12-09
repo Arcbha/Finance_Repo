@@ -24,8 +24,12 @@ So you teach **grammar, never vocabulary**. A page is evidence of a move; the mo
    - **Moves to borrow** (2–4) and **moves to avoid** (1–2, e.g. tabloid hype, SEBI-unsafe certainty).
    No quoted run over 3 words from the page (the guard fails it). Proper nouns and numbers from the page are not needed: use slots.
    Then `python3 engine/voice.py mark <id>`.
+   **Scroll-stopping first** (editor 2026-12-09: "learns it how to make headlines that stops scrolling"): every card names, for
+   its 2–3 strongest headlines, *why* a thumb would stop — the tension device, the number's placement, the cut words, the
+   surprise — as a slotted template. Also read `python3 engine/voice.py headlines`: the editor's own saved headlines are the
+   strongest taste signal; their moves count double in VOICE.md (cite as `(editor ×n)`), their words stay theirs.
 3. Re-synthesise `studio/VOICE.md` from every **live** card (rotated-out cards no longer count): ≤ 60 lines, sections
-   Headlines · Figures · Explaining · Slide copy · Captions · Avoid. Each line a principle with its evidence count
+   Scroll-stopping headlines (first, longest) · Figures · Explaining · Slide copy · Captions · Avoid. Each line a principle with its evidence count
    (`(4 pages)`), strongest first; merge duplicates; drop a principle whose only pages rotated out. Close with one line:
    "Principles, not phrases — write each line fresh for the story; `voice.py check` fails lifted wording."
 4. `python3 engine/voice.py synth-check` must PASS. Report: `voice: <n> studied · VOICE.md <lines> lines · top move: <one line>`.
