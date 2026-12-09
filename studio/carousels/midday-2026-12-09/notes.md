@@ -35,13 +35,14 @@
 
 ## Structure
 
-HOOK: Swiggy's record low arrived with a 10% rally.
+HOOK: Swiggy Limited hit a record low, then rallied 10%.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): ₹169 low, ₹895 crore lost in the quarter.
-BODY 1 — the fall: from ₹421.60 in December to ₹169 today is the growth premium coming off.
-REHOOK 1: Why does a store in a small city lose money?
-BODY 2 — the mechanism: fixed cost per store, too few orders to cover it, so the thinnest cities go first.
-REHOOK 2: Why did the market cheer the retreat?
-BODY 3 — the insight: same news, both reactions; the market now pays for the smaller loss.
+BODY 1 — insight: one report set both the record low and the bounce; the growth premium came off.
+REHOOK 1: Why does a small-city store lose money?
+BODY 2 — insight: a small-city store pays fixed costs that too few orders do not cover, so the thinnest cities go first; the market now pays for a smaller loss.
+REHOOK 2: So why did the market cheer a retreat?
+BODY 3 — insight: fewer cities, smaller loss is what the market paid for today.
 CLOSING: ₹1 lakh at the high is ₹42,000 today; what to watch in the January quarter.
 CTA: none (the solo follow slide is the ask).
 

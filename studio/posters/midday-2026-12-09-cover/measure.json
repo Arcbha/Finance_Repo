@@ -2,12 +2,12 @@
  "texts": [
   {
    "role": "kicker",
-   "text": "NSE: SWIGGY",
-   "px": 24,
+   "text": "NSE: SWIGGY Limited",
+   "px": 28,
    "l": 72,
    "r": 1008,
    "t": 122,
-   "b": 151,
+   "b": 156,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -19,35 +19,18 @@
   },
   {
    "role": "headline",
-   "text": "Swiggy hit a record low, then rallied 10%",
+   "text": "Swiggy Limited hit a record low, then rallied 10%",
    "px": 124,
    "l": 72,
    "r": 1008,
-   "t": 170,
-   "b": 489.625,
+   "t": 186,
+   "b": 483.015625,
    "cite": "",
    "bleed": false,
    "hero": true,
    "sub": false,
    "fams": [
     "Unbounded"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "copy",
-   "text": "Same day, same news",
-   "px": 34,
-   "l": 72,
-   "r": 1008,
-   "t": 512,
-   "b": 553,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Inter"
    ],
    "squeeze": 0
   }
@@ -70,36 +53,44 @@
  ],
  "title": [
   {
-   "l": 125.59375,
-   "r": 954.40625,
-   "t": 155,
-   "b": 308,
+   "l": 75.71875,
+   "r": 1004.28125,
+   "t": 171,
+   "b": 291,
    "family": "Unbounded",
-   "bridge": 8.49
+   "bridge": 6.49
   },
   {
-   "l": 161.078125,
-   "r": 918.921875,
-   "t": 289,
-   "b": 406,
+   "l": 92.65625,
+   "r": 987.34375,
+   "t": 267.234375,
+   "b": 379.234375,
    "family": "Unbounded",
-   "bridge": 6.5
+   "bridge": 6.22
   },
   {
-   "l": 134.046875,
-   "r": 387.453125,
-   "t": 395.625,
-   "b": 495.625,
+   "l": 78.171875,
+   "r": 328.375,
+   "t": 390.46875,
+   "b": 490.46875,
    "family": "Unbounded",
    "bridge": 5.49
   },
   {
-   "l": 387.453125,
-   "r": 945.9375,
-   "t": 395.625,
-   "b": 495.625,
+   "l": 328.375,
+   "r": 658.703125,
+   "t": 390.46875,
+   "b": 490.46875,
    "family": "Unbounded",
    "bridge": 5.49
+  },
+  {
+   "l": 658.703125,
+   "r": 1001.828125,
+   "t": 347.46875,
+   "b": 500.46875,
+   "family": "Unbounded",
+   "bridge": null
   }
  ]
 }

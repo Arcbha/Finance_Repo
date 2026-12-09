@@ -1,12 +1,12 @@
 {
-  "title": "Swiggy hit a record low, then rallied 10%",
+  "title": "Swiggy Limited hit a record low, then rallied 10%",
   "story": "midday-2026-12-09",
   "postDate": "2026-12-09",
   "facts": "studio/carousels/midday-2026-12-09/notes.md",
   "shape": "zoom",
   "shapeWhy": "The year is one price line — December's high, October's break, today's ₹169 low and the bounce — and each slide zooms into one point on it.",
   "coverTest": {
-    "claim": "Swiggy hit a record low, then rallied 10%",
+    "claim": "Swiggy Limited hit a record low, then rallied 10%",
     "tension": "rallied",
     "focal": "the kraft Swiggy parcel at the bottom of the orange seat's curve",
     "oneThing": "the same box that hit bottom is already rocking back up",
@@ -28,7 +28,7 @@
       "place": "a photo studio: one kraft Swiggy parcel on one glossy orange moulded seat",
       "number": "the seat's profile = the price line (high left rim ≈ ₹416.50 close, the dip = ₹169, the shorter right rim = the bounce)",
       "props": "the screen-printed tick on the carton (cobalt stroke down, orange stroke up)",
-      "headline": "Swiggy hit a record low, then rallied 10%"
+      "headline": "Swiggy Limited hit a record low, then rallied 10%"
     },
     "threeSecond": {
       "what": 1,
@@ -77,8 +77,8 @@
     {
       "type": "cover",
       "poster": "midday-2026-12-09-cover",
-      "title": "Swiggy hit a record low, then rallied 10%",
-      "kicker": "NSE: SWIGGY",
+      "title": "Swiggy Limited hit a record low, then rallied 10%",
+      "kicker": "NSE: SWIGGY Limited",
       "slot": "signature",
       "component": "HOOK",
       "look": "studio-seat-dip-carton",
@@ -93,17 +93,18 @@
       "chromeColors": {
         "wm": "#10203E",
         "brand": "#A6420A",
-        "swipe": "#4A5675"
+        "swipe": "#10203E"
       },
-      "story": "Swiggy hit a record low, then rallied 10%"
+      "story": "Swiggy Limited hit a record low, then rallied 10%",
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-09/build/slide-2.png",
       "frame": 0,
-      "heading": "Swiggy hit ₹169 today, its lowest ever",
+      "heading": "Swiggy Limited hit ₹169 today, its lowest ever.",
       "copy": [
-        "Swiggy hit ₹169 today, its lowest ever",
+        "Swiggy Limited hit ₹169 today, its lowest ever.",
         "In its last quarter, Instamart lost ₹895 crore.",
         "Record intraday low, 9 Dec 2026",
         "Instamart's loss in one quarter",
@@ -137,16 +138,17 @@
       },
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-09/assets/seedream/slide-2.png"
-      ]
+      ],
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-09/build/slide-3.png",
       "frame": 0,
-      "heading": "From ₹421.60 to ₹169: the growth premium came off",
+      "heading": "From ₹421.60 to ₹169, the growth premium came off.",
       "copy": [
-        "From ₹421.60 to ₹169: the growth premium came off",
-        "Low and bounce came from one report. The market now pays for a smaller loss, not a bigger map.",
+        "From ₹421.60 to ₹169, the growth premium came off.",
+        "One report set both the record low and the bounce. The market now pays for a smaller loss.",
         "Follow The Rupee Magazine to read each price move one point at a time.",
         "Why does a small-city store lose money?"
       ],
@@ -183,16 +185,17 @@
       },
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-09/assets/seedream/slide-3-v2.png"
-      ]
+      ],
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-09/build/slide-4.png",
       "frame": 0,
-      "heading": "Why a small-city dark store loses money",
+      "heading": "Why does a small-city dark store lose money?",
       "copy": [
-        "Why a small-city dark store loses money",
-        "A dark store pays rent, staff and delivery cost daily. Too few orders cannot cover it. The thinnest 10 cities go first.",
+        "Why does a small-city dark store lose money?",
+        "Each store has fixed costs; too few orders cannot cover them. About 10 smaller cities exit.",
         "So why did the market cheer a retreat?"
       ],
       "slot": "explainer",
@@ -216,7 +219,7 @@
       ],
       "chartArea": 0.5,
       "palette": {
-        "ground": "#ECE3B4",
+        "ground": "#F4EDC8",
         "accent": "#0F4AA0"
       },
       "chromeColors": {
@@ -226,7 +229,8 @@
       },
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-09/assets/seedream/slide-4.png"
-      ]
+      ],
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -263,16 +267,17 @@
       },
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-09/assets/seedream/slide-5.png"
-      ]
+      ],
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-09/build/slide-6.png",
       "frame": 0,
-      "heading": "₹1 lakh at the high is about ₹42,000 now",
+      "heading": "₹1 lakh at the high is worth about ₹42,000 now.",
       "copy": [
-        "₹1 lakh at the high is about ₹42,000 now",
-        "For example, ₹1 lakh in Swiggy at the 12 Dec 2025 close of ₹416.50 is worth about ₹42,000 at the last close of ₹174.70.",
+        "₹1 lakh at the high is worth about ₹42,000 now.",
+        "₹1 lakh at the 12 Dec 2025 close of ₹416.50 is worth about ₹42,000 at the ₹174.70 last close.",
         "12 Dec 2025 close ₹416.50",
         "9 Dec 2026 low ₹169",
         "What changes in the next quarter?"
@@ -306,7 +311,8 @@
       },
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-09/assets/seedream/slide-6-paper.png"
-      ]
+      ],
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -341,7 +347,8 @@
       },
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-09/assets/seedream/slide-7.png"
-      ]
+      ],
+      "chromeInk": "dark"
     },
     {
       "type": "end",
@@ -377,10 +384,11 @@
       "clip": {
         "src": "studio/carousels/midday-2026-12-09/build/slide-8.png",
         "frame": 0
-      }
+      },
+      "chromeInk": "dark"
     }
   ],
-  "caption": "Swiggy touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as Instamart planned to exit about 10 smaller cities. The market now seems to pay for a smaller loss, not a bigger map.",
+  "caption": "Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as Instamart planned to exit about 10 smaller cities. The market now seems to pay for a smaller loss, not a bigger map.",
   "fonts": {
     "head": "Unbounded",
     "body": "Inter"
@@ -402,10 +410,11 @@
   },
   "dinnerNumber": {
     "text": "₹895 crore: Instamart's loss in one quarter",
-    "cite": "F4"
+    "cite": "F4",
+    "slide": 2
   },
   "rupeeMaths": {
-    "text": "For example, ₹1 lakh in Swiggy at the December-2025 closing high is worth about ₹42,000 at the last close.",
+    "text": "For example, ₹1 lakh in Swiggy Limited at the December-2025 closing high is worth about ₹42,000 at the last close.",
     "slide": 6
   },
   "screenshot": {
@@ -413,7 +422,7 @@
     "why": "The year in one chart with the December high and today's low: it makes sense alone when forwarded."
   },
   "artShelf": {
-    "bookmark": "bm-20261128-191440-shots-46-midday-2026-12-09",
+    "bookmark": "20261128-191440-shots-46",
     "why": "The photographed takeaway parcel is the delivery business itself; its glossy seat could be bent into the year's dip and bounce."
   },
   "practical": {

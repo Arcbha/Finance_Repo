@@ -27,18 +27,22 @@
   {
    "stage": "slide-build",
    "at": "2026-12-09T09:50:24Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-12-09T09:59:39Z"
   }
  ],
  "command": "/deepdive midday 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slide-build",
- "next": "render carousel, audit, freshness+desk review",
- "updated": "2026-12-09T09:50:24Z",
+ "stage": "audit",
+ "next": "freshness review + desk-editor final, then cover loop",
+ "updated": "2026-12-09T09:59:39Z",
  "branch": "main",
  "where": "github",
  "agent": "builder",
- "progress": "slides 2-8/8",
+ "progress": "slides 8/8, audit 2 open",
  "cost": {
   "session_pct": 17.0,
   "weekly_pct": 1.0,
