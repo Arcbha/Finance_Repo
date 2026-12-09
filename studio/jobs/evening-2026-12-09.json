@@ -60,18 +60,22 @@
   {
    "stage": "render-1",
    "at": "2026-12-09T23:11:23Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-09T23:12:32Z"
   }
  ],
  "command": "/deepdive evening 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render-1",
+ "stage": "desk",
  "next": "cover option c",
- "updated": "2026-12-09T23:11:23Z",
+ "updated": "2026-12-09T23:12:32Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "",
+ "agent": "desk-editor",
+ "progress": "final",
  "heartbeat": "2026-12-09T15:07:30Z",
  "cost": {
   "session_pct": 24.0,
