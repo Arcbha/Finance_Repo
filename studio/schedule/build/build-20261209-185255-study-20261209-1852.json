@@ -3,9 +3,40 @@
   "kind": "study",
   "note": "voice shelf: 2 upload(s) to study",
   "added": "2026-12-09T18:52:55+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-09T19:07:09+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "rendered",
+  "preview": "",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-09T19:10:42+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.4
+      }
+    },
+    "tokens": {
+      "input": 10,
+      "output": 1360,
+      "cache_read": 245350,
+      "cache_write": 44146,
+      "total": 290866
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2026-12-09T13:40:35+00:00",
+    "kind": "study"
+  }
 }

@@ -1,28 +1,54 @@
 {
- "id": "study-20261209-1852",
- "started": "2026-12-09T13:38:37Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-09T13:38:37Z",
-   "note": "/study"
-  },
-  {
-   "stage": "voice",
-   "at": "2026-12-09T13:40:30Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-09T13:40:30Z"
+  "id": "study-20261209-1852",
+  "started": "2026-12-09T13:38:37Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-09T13:38:37Z",
+      "note": "/study"
+    },
+    {
+      "stage": "voice",
+      "at": "2026-12-09T13:40:30Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-09T13:40:30Z"
+    }
+  ],
+  "command": "/study",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-09T13:40:30Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.4
+      }
+    },
+    "tokens": {
+      "input": 10,
+      "output": 1360,
+      "cache_read": 245350,
+      "cache_write": 44146,
+      "total": 290866
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2026-12-09T13:40:35+00:00",
+    "kind": "study"
   }
- ],
- "command": "/study",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-09T13:40:30Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": ""
 }
