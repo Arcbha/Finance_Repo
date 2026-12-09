@@ -52,18 +52,22 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-09T03:30:24Z"
+  },
+  {
+   "stage": "art-done",
+   "at": "2026-12-09T03:39:14Z"
   }
  ],
  "command": "/premarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-finish",
- "next": "render cover, Seedream slides 2-8",
- "updated": "2026-12-09T03:30:24Z",
+ "stage": "art-done",
+ "next": "inspect, write render_slides + carousel.json, render",
+ "updated": "2026-12-09T03:39:14Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "cover a",
+ "progress": "slide art 2-8 made",
  "heartbeat": "2026-12-09T01:46:26Z",
  "cost": {
   "session_pct": 6.0,

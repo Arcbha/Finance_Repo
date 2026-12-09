@@ -9,7 +9,7 @@
   ],
   "title": "Indian funds absorbed the sell-off",
   "dateLabel": "9 December · Open",
-  "status": "strategy — Sol builds after the editor's option pick; see studio/carousels/premarket-2026-12-09/cover-strategy.md",
+  "status": "cover a chosen — rendering",
   "fonts": {
     "display": "Tanker",
     "body": "Inter",
@@ -53,28 +53,22 @@
     "still": "The deep teal sky, the red disc, the arch frame and the akhada floor beyond their feet.",
     "loop": "pingpong"
   },
-  "motion_c": {
-    "engine": "seedance",
-    "action": "The engine idles: the leaf-spring pack and axle shiver and flex a few millimetres in a steady rhythm, the shackles rock, and a thin wisp of exhaust curls and thins under the chassis.",
-    "still": "The level truck bed, the teal side panel, the red crates, the wall and the road.",
-    "loop": "cycle"
-  },
   "coverTest": {
     "claim": "Indian funds absorbed the sell-off",
     "tension": "absorbed",
-    "focal": "the defender's dug-in heels and locked arms (c: the flattened spring pack under a level bed)",
+    "focal": "the defender's dug-in heels and locked arms",
     "oneThing": "one side took the whole charge and did not move",
     "gap": "can the hold last when the Federal Reserve speaks at 12:30 a.m. IST?",
     "typePx": 132,
     "contrast": 9.45,
-    "score": "pending render (3-second test scored on the finished still)",
-    "style": "ink-comic kushti poster (a) · documentary truck photograph (c)",
+    "score": 5,
+    "style": "ink-comic kushti poster",
     "route": "reimagine — the editor's fight poster recast as a kushti absorb; the bookmark's language fits a bout of push and hold",
     "mode": "reimagine",
     "artMedium": "hand-inked comic poster illustration",
-    "base": "studio/editor-assets/premarket-2026-12-09/cover-bm-20261128-191440-shots-50-premarket-2026-12-09.jpg (upscaled ×4, cleaned → Seedream reference)",
+    "base": "studio/posters/premarket-2026-12-09-cover/assets/option-a2-up.png",
     "language": {
-      "medium": "hand-inked comic poster illustration, flat two-tone cel shading, paper grain",
+      "medium": "hand-inked comic poster illustration",
       "kept": "ink line weight, arch frame with leaf ornaments, red disc behind the figures, marigold petals, grain",
       "fresh": "a kushti absorb in a mud akhada with two new men instead of an MMA strike; no logos, no gloves"
     },
@@ -120,7 +114,8 @@
         ],
         "took": "ink-comic cel shading, arch and petals (a); hard industrial steel rendered as a real photograph (c)"
       }
-    }
+    },
+    "artworkReference": "studio/editor-assets/premarket-2026-12-09/cover-bm-20261128-191440-shots-50-premarket-2026-12-09-x4.png"
   },
   "references": [
     "studio/artwork/bm-20261128-191440-shots-50-premarket-2026-12-09/art.jpg"
@@ -131,5 +126,6 @@
       "source": "bookmarks/20261128-191440-shots-50/01.jpg"
     }
   ],
-  "created": "2026-12-09"
+  "created": "2026-12-09",
+  "seedreamAsset": "studio/posters/premarket-2026-12-09-cover/assets/seedream/option-a2.png"
 }
