@@ -62,7 +62,11 @@
     "rectangular medal plaque hanging below a folded ribbon",
     "line chart with a threshold band",
     "intraday line chart with a threshold line",
-    "diagonal bands of grain and spice heaped like a market"
+    "diagonal bands of grain and spice heaped like a market",
+    "glossy orange ribbon swoosh across the slide",
+    "line chart of a stock decline with dashed threshold lines and an orange tail",
+    "row of three cardboard boxes with coloured stripes in the hand-holes",
+    "headline over a full-width photo band"
    ],
    "concepts": [
     "frame",
@@ -187,7 +191,8 @@
     "price tag hanging on a string",
     "hang tag on a string",
     "shipping label tag",
-    "front-door jamb and hanging price tag on a sidewalk poster"
+    "front-door jamb and hanging price tag on a sidewalk poster",
+    "cardboard box with a pink hang tag on a string"
    ],
    "concepts": [
     "price",
@@ -335,7 +340,8 @@
     "huge numeral over body text",
     "giant numeral beside body",
     "two big index numerals stacked under a headline",
-    "giant percentage numeral over body"
+    "giant percentage numeral over body",
+    "giant rupee numeral over body"
    ],
    "concepts": [
     "bars",
@@ -5457,6 +5463,301 @@
     "mint",
     "teal"
    ]
+  },
+  "E464": {
+   "name": "cardboard delivery box with a cut-out handle on a glossy orange chair",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cardboard",
+    "chair",
+    "cut-out",
+    "delivery",
+    "glossy",
+    "handle",
+    "orange"
+   ]
+  },
+  "E465": {
+   "name": "blue down arrow and orange up arrow stuck on the box face",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "blue",
+    "box",
+    "down",
+    "orange",
+    "portrait",
+    "stuck",
+    "up"
+   ]
+  },
+  "E466": {
+   "name": "cardboard box holding three blue bars of increasing height with labels",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "blue",
+    "box",
+    "cardboard",
+    "height",
+    "hold",
+    "increas",
+    "label"
+   ]
+  },
+  "E467": {
+   "name": "split panel of cream column beside glossy orange column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "cream",
+    "glossy",
+    "orange",
+    "panel",
+    "split"
+   ]
+  },
+  "E468": {
+   "name": "stack of receipt slips on an orange pad",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "orange",
+    "pad",
+    "slip",
+    "stack"
+   ]
+  },
+  "E469": {
+   "name": "tag label on the orange pad",
+   "aliases": [],
+   "concepts": [
+    "label",
+    "orange",
+    "pad",
+    "tag"
+   ]
+  },
+  "E470": {
+   "name": "giant display headline with the last word in orange",
+   "aliases": [],
+   "concepts": [
+    "display",
+    "giant",
+    "headline",
+    "last",
+    "orange",
+    "word"
+   ]
+  },
+  "E471": {
+   "name": "small inline crop of the box beside a word",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "crop",
+    "inline",
+    "word"
+   ]
+  },
+  "E472": {
+   "name": "torn-edge paper sheet card",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "document",
+    "sheet",
+    "torn-edge"
+   ]
+  },
+  "E473": {
+   "name": "inset mini chart card in a corner",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "chart",
+    "corner",
+    "inset",
+    "mini"
+   ]
+  },
+  "E474": {
+   "name": "three-column watch list with rules above the columns",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bars",
+    "list",
+    "rul",
+    "three-column",
+    "watch"
+   ]
+  },
+  "E475": {
+   "name": "box shadow cast on the wall",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cast",
+    "shadow",
+    "wall"
+   ]
+  },
+  "E476": {
+   "name": "warm tan studio ground with glossy orange surfaces",
+   "aliases": [],
+   "concepts": [
+    "glossy",
+    "ground",
+    "orange",
+    "studio",
+    "surfac",
+    "tan",
+    "warm"
+   ]
+  },
+  "E477": {
+   "name": "glossy orange ribbon swoosh across the slide",
+   "aliases": [],
+   "concepts": [
+    "glossy",
+    "orange",
+    "streak"
+   ]
+  },
+  "E478": {
+   "name": "line chart of a stock decline with dashed threshold lines and an orange tail",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "dashed",
+    "decline",
+    "lin",
+    "line",
+    "orange",
+    "stock",
+    "tail",
+    "threshold"
+   ]
+  },
+  "E479": {
+   "name": "row of three cardboard boxes with coloured stripes in the hand-holes",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cardboard",
+    "colour",
+    "hand-hol",
+    "row",
+    "streak"
+   ]
+  },
+  "E480": {
+   "name": "headline over a full-width photo band",
+   "aliases": [],
+   "concepts": [
+    "full-width",
+    "headline",
+    "photo",
+    "streak"
+   ]
+  },
+  "E481": {
+   "name": "blue down arrow and orange up arrow stuck on the box face",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "blue",
+    "box",
+    "down",
+    "orange",
+    "portrait",
+    "stuck",
+    "up"
+   ]
+  },
+  "E482": {
+   "name": "blue down arrow and orange up arrow stuck on the box face",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "blue",
+    "box",
+    "down",
+    "orange",
+    "portrait",
+    "stuck",
+    "up"
+   ]
+  },
+  "E483": {
+   "name": "orange percentage numeral set inside the headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "inside",
+    "numeral",
+    "orange",
+    "percentage",
+    "set"
+   ]
+  },
+  "E484": {
+   "name": "glossy orange ribbon swoosh across the slide",
+   "aliases": [],
+   "concepts": [
+    "glossy",
+    "orange",
+    "streak"
+   ]
+  },
+  "E485": {
+   "name": "line chart of a stock decline with dashed threshold lines and an orange tail",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "dashed",
+    "decline",
+    "lin",
+    "line",
+    "orange",
+    "stock",
+    "tail",
+    "threshold"
+   ]
+  },
+  "E486": {
+   "name": "row of three cardboard boxes with coloured stripes in the hand-holes",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cardboard",
+    "colour",
+    "hand-hol",
+    "row",
+    "streak"
+   ]
+  },
+  "E487": {
+   "name": "headline over a full-width photo band",
+   "aliases": [],
+   "concepts": [
+    "full-width",
+    "headline",
+    "photo",
+    "streak"
+   ]
+  },
+  "E488": {
+   "name": "exchange label line under the wordmark",
+   "aliases": [],
+   "concepts": [
+    "exchange",
+    "label",
+    "line",
+    "wordmark"
+   ]
   }
  },
  "posts": {
@@ -6231,6 +6532,54 @@
     "clothesline timeline with hanging cloths",
     "ornate carved arch frame on follow slide",
     "looping cover video"
+   ]
+  },
+  "midday-2026-12-09": {
+   "elements": [
+    "E464",
+    "E482",
+    "E030",
+    "E483",
+    "E484",
+    "E466",
+    "E467",
+    "E468",
+    "E469",
+    "E470",
+    "E471",
+    "E472",
+    "E485",
+    "E473",
+    "E474",
+    "E486",
+    "E017",
+    "E487",
+    "E475",
+    "E476",
+    "E488"
+   ],
+   "phrases": [
+    "cardboard delivery box with a cut-out handle on a glossy orange chair",
+    "blue down arrow and orange up arrow stuck on the box face",
+    "giant rupee numeral over body",
+    "orange percentage numeral set inside the headline",
+    "glossy orange ribbon swoosh across the slide",
+    "cardboard box holding three blue bars of increasing height with labels",
+    "split panel of cream column beside glossy orange column",
+    "stack of receipt slips on an orange pad",
+    "tag label on the orange pad",
+    "giant display headline with the last word in orange",
+    "small inline crop of the box beside a word",
+    "torn-edge paper sheet card",
+    "line chart of a stock decline with dashed threshold lines and an orange tail",
+    "inset mini chart card in a corner",
+    "three-column watch list with rules above the columns",
+    "row of three cardboard boxes with coloured stripes in the hand-holes",
+    "cardboard box with a pink hang tag on a string",
+    "headline over a full-width photo band",
+    "box shadow cast on the wall",
+    "warm tan studio ground with glossy orange surfaces",
+    "exchange label line under the wordmark"
    ]
   }
  }
