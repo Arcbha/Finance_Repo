@@ -26,17 +26,21 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-09T01:47:13Z"
+  },
+  {
+   "stage": "cover-strategy-done",
+   "at": "2026-12-09T01:52:02Z"
   }
  ],
  "command": "/premarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy",
- "next": "poster-artist: strategy + palette + two cover briefs",
- "updated": "2026-12-09T01:47:13Z",
+ "stage": "cover-strategy-done",
+ "next": "Sol: seedream cover a + c, concepts, options",
+ "updated": "2026-12-09T01:52:02Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "cover options",
+ "agent": "engine",
+ "progress": "",
  "heartbeat": "2026-12-09T01:46:26Z"
 }

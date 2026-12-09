@@ -1,0 +1,80 @@
+{
+  "chosen_by": "colorist",
+  "by_agent": "poster-artist (Opus) as colorist, carousel cover call 2026-12-09",
+  "signals": {
+    "move": "Domestic institutions bought ₹14,879 crore net while foreign institutions sold ₹10,230 crore net; Nifty 50 flat (+0.05%). One side pushed, the other held: a draw that domestic money won by standing still",
+    "news": "Pre-market 9 December: Indian funds absorbed the sell-off ahead of the Federal Reserve decision; Veritas Finance IPO opens; India wants Canadian investment; four company triggers",
+    "brand": "no fund, exchange or company colours; the editor's painted fight poster (20261128-191440-shots-50) lends the teal arch, the red sun and the marigold petals, re-inked here",
+    "sector": "an akhada (wrestling pit) and an Indian goods truck: painted teal, sun red, marigold, mud ochre, cream lime-wash. Both worlds share the same Indian painted-surface colours",
+    "moment": "pre-market without dawn: flat painted daylight, no sunrise glow, no horizon gradient; the red disc is a painted sun motif inside the arch, never a rising sun",
+    "hook_word": "ABSORBED: the foreign selling is the only sun-red mass (charger's kit / the crates); the domestic side holds in marigold; the flat close is the still level line"
+  },
+  "seeds": {
+    "from": "library",
+    "used": ["p0011", "p0525", "p0001"],
+    "how": "p0011 gave the relationship (teal + cream + gold + brick): 335C67 pulled greener to akhada teal 2F6B63 and down to deep teal 173F3A; its 9E2A2B kept close as text red 9C2E22 (the only near token, dE<6). p0525 gave the hot pair: D62828 warmed to sun red D9473A, F77F00/FCBF49 met E09F3E as marigold ECA93B; EAE2B7 warmed to lime-wash cream F3E7C9. p0001 gave the earth: 283618 turned teal-black as ink 10201E, BC6C25/DDA15E dulled to mud ochre B8875A. Gain green 1E6B45 and mist CFE3DA are mine. No seed has more than one token within dE 6 (measured)."
+  },
+  "theme": "akhada-teal-sun-marigold",
+  "accent": "#D9473A",
+  "accent_text": "#9C2E22",
+  "accent_hi": "#D9473A",
+  "counter": "#ECA93B",
+  "counter_hi": "#ECA93B",
+  "gain": "#1E6B45",
+  "loss": "#9C2E22",
+  "ground": ["#173F3A", "#F3E7C9"],
+  "base": "#F3E7C9",
+  "type": "#10201E",
+  "type_soft": "#2F6B63",
+  "scrim": "rgba(23,63,58,0.86)",
+  "hairline": "rgba(16,32,30,0.18)",
+  "roles": {
+    "ink": {"hex": "#10201E", "role": "teal-black ink: all type on cream, the illustration line work, deepest shadows (13.7:1 on cream, 12.6:1 on mist, 8.3:1 on marigold)"},
+    "deep_teal": {"hex": "#173F3A", "role": "cover upper ground behind the claim, dark slides, follow slide ground (cream type 9.45:1)"},
+    "teal": {"hex": "#2F6B63", "role": "the arch, painted truck panels, mid-tone art; secondary type on cream at >= 32 px (5.0:1); never behind cover type"},
+    "cream": {"hex": "#F3E7C9", "role": "lime-wash cream: main light ground of data slides; all type on dark ground"},
+    "mist": {"hex": "#CFE3DA", "role": "soft type on deep teal (8.7:1) and a pale panel fill"},
+    "sun": {"hex": "#D9473A", "role": "foreign selling only: the charger's kit, the red crates, the sell bar, the red disc; art and figures >= 96 px (3.5:1 on cream), never small text, never a full-slide ground (V-02)"},
+    "red_text": {"hex": "#9C2E22", "role": "foreign selling and falls in small type (6.0:1 on cream)"},
+    "marigold": {"hex": "#ECA93B", "role": "domestic buying and the hold: marigold petals, the defender's langot, the domestic bar; on deep teal or ink as type (5.7:1 / 8.3:1), never as type on cream"},
+    "mud": {"hex": "#B8875A", "role": "akhada earth, road dust, crate wood; ground texture only, ink on it 5.3:1"},
+    "gain": {"hex": "#1E6B45", "role": "rises and inflows in small type on cream (5.3:1)"},
+    "follow": {"hex": "#ECA93B", "role": "slide-3 follow footer on deep teal (5.7:1, >= 30 px semibold)"}
+  },
+  "dark": {
+    "ground": ["#173F3A", "#10201E"],
+    "type": "#F3E7C9",
+    "type_soft": "#CFE3DA",
+    "accent": "#D9473A",
+    "counter": "#ECA93B",
+    "hairline": "rgba(243,231,201,0.18)",
+    "scrim": "rgba(23,63,58,0.86)"
+  },
+  "explainer": {
+    "ground": ["#F3E7C9", "#CFE3DA"],
+    "type": "#10201E",
+    "type_soft": "#2F6B63",
+    "accent_role": "9C2E22 for foreign selling and falls in small type, D9473A for sell bars and big art masses",
+    "counter_role": "1E6B45 for rises and inflows in small type; ECA93B for domestic masses in art",
+    "hairline": "rgba(16,32,30,0.18)"
+  },
+  "seedream": "Hand-inked comic poster illustration with bold uneven black-teal line work 10201E, flat cel shading in two tones, fine paper grain and slight misregistration: deep teal sky 173F3A grading to akhada teal 2F6B63, lime-wash cream F3E7C9 walls, mud ochre B8875A earth, one sun-red D9473A only on the foreign side (the charger's kit, the red disc), marigold ECA93B only on the domestic side and the petals; warm skin in natural browns; no purple, no navy, no neon, no sunrise or sunset glow, no lettering, no logos.",
+  "seedream_c": "Documentary photograph, 35 mm lens at axle height, flat overcast Indian daylight, real paint, rust, grease and road dust: a goods truck painted deep teal 173F3A and teal 2F6B63 with marigold ECA93B border flourishes, cream F3E7C9 lime-wash wall behind, mud ochre B8875A dirt road, one sun-red D9473A only on the load crates; steel in neutral greys; no purple, no blue glow, no lettering, no number plates, no brand names.",
+  "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,colorbalance=rs=0.006:gs=0.0:bs=-0.004:rh=0.008:gh=0.004:bh=-0.006,noise=alls=3:allf=t",
+  "slides": {
+    "1": {"palette": {"ground": "#173F3A", "accent": "#D9473A"}, "ink": "#F3E7C9", "counter": "#ECA93B", "note": "a = reimagined fight poster: claim cream on the deep-teal arch sky, charger in sun red, defender in marigold; c = truck photo: claim cream on the deep-teal painted panel, crates sun red, springs steel"},
+    "2": {"palette": {"ground": "#F3E7C9", "accent": "#9C2E22"}, "ink": "#10201E", "counter": "#1E6B45", "note": "flows: domestic mass marigold with ink label, foreign mass sun red with red_text label, equal-size labels; other rows ink, falls red_text, rises gain"},
+    "3": {"palette": {"ground": "#173F3A", "accent": "#D9473A"}, "ink": "#F3E7C9", "type_soft": "#CFE3DA", "follow": "#ECA93B", "note": "signature + cover echo; copy cream on deep teal; follow footer marigold"},
+    "4": {"palette": {"ground": "#CFE3DA", "accent": "#9C2E22"}, "ink": "#10201E", "counter": "#1E6B45", "note": "offer split on mist: fresh money (to the lender) in gain/marigold art, share sale in neutral ink; price band ink"},
+    "5": {"palette": {"ground": "#10201E", "accent": "#ECA93B"}, "ink": "#F3E7C9", "type_soft": "#CFE3DA", "counter": "#D9473A", "note": "wild, darkest slide: pulses in marigold, the route line marigold, textiles/footwear accents sun red as small masses only"},
+    "6": {"palette": {"ground": "#F3E7C9", "accent": "#9C2E22"}, "ink": "#10201E", "counter": "#2F6B63", "note": "four panels on cream; figures ink, the Castrol challenge in red_text, panel frames teal"},
+    "7": {"palette": {"ground": "#B8875A", "accent": "#D9473A"}, "ink": "#10201E", "plate": "#F3E7C9", "counter": "#173F3A", "note": "timeline on mud-ochre art with cream plates for the times; ink type on the plates only (13.7:1), closing line ink on cream plate"},
+    "8": {"palette": {"ground": "#173F3A", "accent": "#ECA93B"}, "ink": "#F3E7C9", "counter": "#D9473A", "note": "follow slide: textured painted field (wall / tailboard) in deep teal; brand line cream, follow call marigold"}
+  },
+  "contrast": {
+    "cream_on_deep_teal": 9.45, "ink_on_cream": 13.7, "ink_on_mist": 12.55, "marigold_on_deep_teal": 5.7,
+    "marigold_on_ink": 8.26, "red_text_on_cream": 6.04, "gain_on_cream": 5.27, "sun_on_cream": 3.48,
+    "mist_on_deep_teal": 8.66, "ink_on_mud": 5.33, "cream_on_teal": 5.02
+  },
+  "rejected": "teal 2F6B63 behind cover type (5.0:1, under the cover's 7:1); marigold as type on cream (too light); a sunrise gradient behind the red disc (time of day as the idea)."
+}
