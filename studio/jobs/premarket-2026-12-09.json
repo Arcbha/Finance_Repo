@@ -64,14 +64,17 @@
   {
    "stage": "loop",
    "at": "2026-12-09T03:55:56Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-09T03:59:30Z"
   }
  ],
  "command": "/premarket 2026-12-09",
  "pipeline": "carousel",
- "status": "open",
- "stage": "loop",
- "next": "loop review, final carousel render, freshness re-review",
- "updated": "2026-12-09T03:55:56Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-09T03:59:30Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

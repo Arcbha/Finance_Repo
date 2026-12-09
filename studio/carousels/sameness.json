@@ -32,7 +32,8 @@
     "glass test tube gauge with percent labels",
     "water-level gauge with red marker on a wall",
     "water-level gauge marks on a stone wall with a red marker line",
-    "seated figure beside a wall clock in an arched window"
+    "seated figure beside a wall clock in an arched window",
+    "seated wrestler beside arched window with clock dial"
    ],
    "concepts": [
     "dial"
@@ -75,7 +76,8 @@
     "coin grid",
     "paired harnessed horses with brass collar medallions",
     "torn slip, rubber stamp, ledger and coins lined along one counter",
-    "hands over a ledger book with coins"
+    "hands over a ledger book with coins",
+    "open ledger book with hands and coins"
    ],
    "concepts": [
     "coin",
@@ -85,7 +87,8 @@
   "E007": {
    "name": "sun disc on a horizon",
    "aliases": [
-    "red sun disc behind figures"
+    "red sun disc behind figures",
+    "wrestlers grappling with red sun disc behind on cover"
    ],
    "concepts": [
     "disc",
@@ -1562,7 +1565,8 @@
   "E136": {
    "name": "light yellow ground with dark plum ground alternating",
    "aliases": [
-    "dark and light alternating grounds"
+    "dark and light alternating grounds",
+    "dark teal and light mint alternating grounds before a solid follow slide"
    ],
    "concepts": [
     "alternat",
@@ -5091,7 +5095,9 @@
   },
   "E433": {
    "name": "looping video cover over a photograph",
-   "aliases": [],
+   "aliases": [
+    "looping cover video"
+   ],
    "concepts": [
     "cover",
     "loop",
@@ -5307,7 +5313,9 @@
   },
   "E451": {
    "name": "four-panel comic grid of company cards",
-   "aliases": [],
+   "aliases": [
+    "four-panel comic grid of stories"
+   ],
    "concepts": [
     "card",
     "comic",
@@ -5368,6 +5376,86 @@
     "market",
     "spice",
     "streak"
+   ]
+  },
+  "E457": {
+   "name": "wrestler figure standing beside cloth-wrapped wooden posts",
+   "aliases": [],
+   "concepts": [
+    "cloth-wrapp",
+    "figure",
+    "post",
+    "stand",
+    "wooden",
+    "wrestler"
+   ]
+  },
+  "E458": {
+   "name": "diagonal road of spices and grain across the slide",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "grain",
+    "road",
+    "spic"
+   ]
+  },
+  "E459": {
+   "name": "clothesline timeline with hanging cloths",
+   "aliases": [],
+   "concepts": [
+    "cloth",
+    "clothesline",
+    "hang",
+    "timeline"
+   ]
+  },
+  "E460": {
+   "name": "ornate carved arch frame on follow slide",
+   "aliases": [],
+   "concepts": [
+    "arch",
+    "carv",
+    "follow",
+    "frame",
+    "ornate"
+   ]
+  },
+  "E461": {
+   "name": "flat data list in side column beside headline",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "flat",
+    "headline",
+    "list",
+    "side"
+   ]
+  },
+  "E462": {
+   "name": "open ledger book with hands and coins",
+   "aliases": [],
+   "concepts": [
+    "book",
+    "coin",
+    "hand",
+    "ledger",
+    "open"
+   ]
+  },
+  "E463": {
+   "name": "dark teal and light mint alternating grounds ending on a dark follow slide",
+   "aliases": [],
+   "concepts": [
+    "alternat",
+    "dark",
+    "end",
+    "follow",
+    "ground",
+    "light",
+    "mint",
+    "teal"
    ]
   }
  },
@@ -6119,30 +6207,30 @@
   },
   "premarket-2026-12-09": {
    "elements": [
-    "E455",
-    "E456",
+    "E462",
+    "E463",
+    "E461",
     "E007",
-    "E449",
-    "E450",
+    "E457",
     "E003",
+    "E458",
     "E451",
-    "E452",
-    "E453",
-    "E454",
-    "E041"
+    "E459",
+    "E460",
+    "E433"
    ],
    "phrases": [
-    "hands over a ledger book with coins",
-    "diagonal bands of grain and spice heaped like a market",
-    "red sun disc behind figures",
-    "two wrestlers grappling illustration",
-    "ink-and-colour illustrated painting medium across all slides",
-    "seated figure beside a wall clock in an arched window",
-    "four-panel comic grid of company cards",
-    "timeline of cards pinned on a clothesline",
-    "ornamental arch frame with peeling plaster",
-    "data card with highlighted rows over a figure",
-    "headline top-left over body copy"
+    "open ledger book with hands and coins",
+    "dark teal and light mint alternating grounds ending on a dark follow slide",
+    "flat data list in side column beside headline",
+    "wrestlers grappling with red sun disc behind on cover",
+    "wrestler figure standing beside cloth-wrapped wooden posts",
+    "seated wrestler beside arched window with clock dial",
+    "diagonal road of spices and grain across the slide",
+    "four-panel comic grid of stories",
+    "clothesline timeline with hanging cloths",
+    "ornate carved arch frame on follow slide",
+    "looping cover video"
    ]
   }
  }

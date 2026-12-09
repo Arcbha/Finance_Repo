@@ -366,12 +366,13 @@
    "kind": "carousel",
    "title": "Indian funds absorbed the sell-off",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-09/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-09/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-09/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-09/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/01.mp4"
     },
     {
      "type": "image",
@@ -410,7 +411,7 @@
     }
    ],
    "caption": "Indian institutions bought a net ₹14,879 crore on 8 December while foreign institutions sold a net ₹10,230 crore. The Nifty 50 ended flat. The Fed decides at 12:30 a.m. IST.\neditor bookmark 20261128-191440-shots-50 (style/composition reference, reimagined) — bookmarks/20261128-191440-shots-50/01.jpg",
-   "rendered": "2026-12-09T03:55:54Z",
+   "rendered": "2026-12-09T03:59:30Z",
    "created": "2026-12-09T01:39:10Z",
    "postDate": "2026-12-09",
    "coverOptions": {

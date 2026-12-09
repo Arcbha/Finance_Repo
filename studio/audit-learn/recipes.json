@@ -831,5 +831,33 @@
     }
    ]
   }
+ ],
+ "Cover moves": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:58:19Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/premarket-2026-12-09-cover/loop.mp4"
+    }
+   ]
+  }
+ ],
+ "Sameness review": [
+  {
+   "post": "premarket-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T03:59:27Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
  ]
 }

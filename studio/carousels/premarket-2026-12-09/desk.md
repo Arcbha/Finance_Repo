@@ -32,3 +32,13 @@ Spine/craft: insight (Fed guidance reaches the rupee through US yields) sits on 
 Ceiling: the cover does not beat the editor's fight poster; it matches its ink language and adds one idea the original lacked (the hold, not the knockout, as the story). Its best recent-post edge is the character echo (slide 2 pillars, slide 3 seated defender).
 
 Same artist: slides 2-7 stay in the hand-inked comic world. Slide 2's pale flat ground and pillars are the lightest departure from the cover's grain and arch; acceptable, no slide needs redoing.
+
+## Final (loop 2)
+
+Verdict: PASS. Fix 1: slide 2 now reads "8 Dec, provisional cash-market data." under the flow rows, so the screenshot slide stands alone when forwarded. Fix 2: slide 3 says "US Federal Reserve decision" and "Federal Reserve Chair Kevin Warsh". Fix 3: cover has a loop (01.mp4) and the top band fades in. Voice check: VOICE PASS. Figures on screen unchanged from notes.md F1-F18. Slide 3 follow line in accent; closing (7) then solo follow (8).
+
+Not mine, but open: audit.txt still shows "Sameness review" failing as stale (review older than the latest render). The freshness agent must re-run its blind review on the final render before the post ships. Taste signals (cover 18 words, whitespace on slides 2, 3 and 6, layout and motif echo) are left as they are.
+
+Advisory, unchanged: slide 6 cards state events, not the plain effect; slide 5 names no listed company and records no practical.fallback.why.
+
+Cold read: PASS

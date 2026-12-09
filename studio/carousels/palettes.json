@@ -1132,5 +1132,55 @@
    "ground": "#C9E3E8",
    "accent": "#E04A32"
   }
+ ],
+ "premarket-2026-12-09": [
+  {
+   "slide": 1,
+   "look": "ink-comic-kushti",
+   "ground": "#173F3A",
+   "accent": "#D9473A"
+  },
+  {
+   "slide": 2,
+   "look": "akhada-split-vertical",
+   "ground": "#CFE3DA",
+   "accent": "#9C2E22"
+  },
+  {
+   "slide": 3,
+   "look": "akhada-full-bleed-caption",
+   "ground": "#173F3A",
+   "accent": "#D9473A"
+  },
+  {
+   "slide": 4,
+   "look": "akhada-split-horizontal",
+   "ground": "#CFE3DA",
+   "accent": "#9C2E22"
+  },
+  {
+   "slide": 5,
+   "look": "akhada-diagonal",
+   "ground": "#173F3A",
+   "accent": "#ECA93B"
+  },
+  {
+   "slide": 6,
+   "look": "akhada-cards-grid",
+   "ground": "#CFE3DA",
+   "accent": "#9C2E22"
+  },
+  {
+   "slide": 7,
+   "look": "akhada-timeline-rail",
+   "ground": "#2F6B63",
+   "accent": "#ECA93B"
+  },
+  {
+   "slide": 8,
+   "look": "akhada-centered-poster",
+   "ground": "#173F3A",
+   "accent": "#ECA93B"
+  }
  ]
 }
