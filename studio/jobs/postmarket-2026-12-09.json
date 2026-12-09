@@ -23,18 +23,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-09T11:55:56Z"
+  },
+  {
+   "stage": "cover-pick",
+   "at": "2026-12-09T11:56:56Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
- "next": "editor picks a or c in RM Inbox → Studio → Cover options",
- "updated": "2026-12-09T11:55:56Z",
+ "stage": "cover-pick",
+ "next": "copy slides 2-8",
+ "updated": "2026-12-09T11:56:56Z",
  "branch": "main",
  "where": "github",
- "agent": "deepseek-flash",
- "progress": "2 cover options published",
+ "agent": "flash",
+ "progress": "",
  "cost": {
   "session_pct": 10.0,
   "weekly_pct": 1.0,

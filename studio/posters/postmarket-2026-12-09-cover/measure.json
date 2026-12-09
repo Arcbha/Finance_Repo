@@ -1,0 +1,80 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "9 DECEMBER · CLOSE",
+   "px": 28,
+   "l": 72,
+   "r": 398.25,
+   "t": 126,
+   "b": 160,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Nifty stood still. Underneath, the money split.",
+   "px": 200,
+   "l": 405,
+   "r": 1008,
+   "t": 820,
+   "b": 1143.65625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Anton"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a2-up.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 405,
+   "r": 812.3125,
+   "t": 805,
+   "b": 901,
+   "family": "Anton",
+   "bridge": 3
+  },
+  {
+   "l": 405,
+   "r": 1002.703125,
+   "t": 872.828125,
+   "b": 968.828125,
+   "family": "Anton",
+   "bridge": 3
+  },
+  {
+   "l": 405,
+   "r": 791.609375,
+   "t": 902.65625,
+   "b": 1203.65625,
+   "family": "Anton",
+   "bridge": 11
+  }
+ ]
+}
