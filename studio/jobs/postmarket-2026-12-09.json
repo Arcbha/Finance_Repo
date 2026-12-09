@@ -1,105 +1,114 @@
 {
- "id": "postmarket-2026-12-09",
- "started": "2026-12-09T10:33:08Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-09T10:33:08Z",
-   "note": "/postmarket 2026-12-09"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-09T10:35:29Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-09T11:03:17Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-09T11:03:21Z",
-   "note": "COVER OPTIONS postmarket-2026-12-09: a The level scale · c Over and under in RM Inbox → Studio → Cover options"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-09T11:55:56Z"
-  },
-  {
-   "stage": "cover-pick",
-   "at": "2026-12-09T11:56:56Z"
-  },
-  {
-   "stage": "slides-2-3",
-   "at": "2026-12-09T12:06:33Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-09T12:10:41Z",
-   "note": "Cover a finished + slides 2-3 built; slides 4-5 art made (assets/seedream/slide-4-eyedlets, slide-5-pixel-stair) but the Flash worker twice ended with no report and no carousel.json entries. Slides 4-8, audit, reviews and cover loop pending."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-09T12:14:41Z"
-  },
-  {
-   "stage": "slides-4-5",
-   "at": "2026-12-09T12:14:41Z"
-  },
-  {
-   "stage": "slides-6-8",
-   "at": "2026-12-09T12:26:07Z"
-  },
-  {
-   "stage": "stills",
-   "at": "2026-12-09T12:42:16Z"
-  },
-  {
-   "stage": "audit-1",
-   "at": "2026-12-09T12:48:30Z"
-  },
-  {
-   "stage": "spacing",
-   "at": "2026-12-09T12:51:02Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-09T13:01:36Z",
-   "note": "Audit: only Cover moves fails. Three Seedance cover takes drifted from the plate (Δ13.7-13.9, limit 9), so slide 1 stays a still (loop.mp4 exists). Desk-editor loop 2 asked for fuller names and slide 4 company names; word limits held back the names. Aurionpro, Brent/rupee and Tablespace dropped from the slides for the word limit."
-  }
- ],
- "command": "/postmarket 2026-12-09",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-09T13:01:36Z",
- "branch": "main",
- "where": "github",
- "agent": "spacer",
- "progress": "8 slides: kicker→heading 30, heading→body 34, rows 17, figure gap 34; spacing.py ✓",
- "cost": {
-  "session_pct": 10.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "postmarket-2026-12-09",
+  "started": "2026-12-09T10:33:08Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-09T10:33:08Z",
+      "note": "/postmarket 2026-12-09"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-09T10:35:29Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-09T11:03:17Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-09T11:03:21Z",
+      "note": "COVER OPTIONS postmarket-2026-12-09: a The level scale · c Over and under in RM Inbox → Studio → Cover options"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-09T11:55:56Z"
+    },
+    {
+      "stage": "cover-pick",
+      "at": "2026-12-09T11:56:56Z"
+    },
+    {
+      "stage": "slides-2-3",
+      "at": "2026-12-09T12:06:33Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-09T12:10:41Z",
+      "note": "Cover a finished + slides 2-3 built; slides 4-5 art made (assets/seedream/slide-4-eyedlets, slide-5-pixel-stair) but the Flash worker twice ended with no report and no carousel.json entries. Slides 4-8, audit, reviews and cover loop pending."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-09T12:14:41Z"
+    },
+    {
+      "stage": "slides-4-5",
+      "at": "2026-12-09T12:14:41Z"
+    },
+    {
+      "stage": "slides-6-8",
+      "at": "2026-12-09T12:26:07Z"
+    },
+    {
+      "stage": "stills",
+      "at": "2026-12-09T12:42:16Z"
+    },
+    {
+      "stage": "audit-1",
+      "at": "2026-12-09T12:48:30Z"
+    },
+    {
+      "stage": "spacing",
+      "at": "2026-12-09T12:51:02Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-09T13:01:36Z",
+      "note": "Audit: only Cover moves fails. Three Seedance cover takes drifted from the plate (Δ13.7-13.9, limit 9), so slide 1 stays a still (loop.mp4 exists). Desk-editor loop 2 asked for fuller names and slide 4 company names; word limits held back the names. Aurionpro, Brent/rupee and Tablespace dropped from the slides for the word limit."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 10.0,
-    "weekly_pct": 1.0,
-    "minutes": 5.2
-   }
-  },
-  "tokens": {
-   "input": 58,
-   "output": 24798,
-   "cache_read": 2122640,
-   "cache_write": 139135,
-   "total": 2286631
-  },
-  "minutes": 5.2,
-  "failovers": 0,
-  "finished": "2026-12-09T10:51:43+00:00",
-  "kind": "postmarket"
- }
+  "command": "/postmarket 2026-12-09",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-09T13:01:36Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "spacer",
+  "progress": "8 slides: kicker→heading 30, heading→body 34, rows 17, figure gap 34; spacing.py ✓",
+  "cost": {
+    "session_pct": 122.0,
+    "weekly_pct": 3.0,
+    "account": "B",
+    "accounts": [
+      "B",
+      "main"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 95.0,
+        "weekly_pct": 0.0,
+        "minutes": 15.7
+      },
+      "main": {
+        "session_pct": 27.0,
+        "weekly_pct": 3.0,
+        "minutes": 50.9
+      }
+    },
+    "tokens": {
+      "input": 230,
+      "output": 63137,
+      "cache_read": 9485228,
+      "cache_write": 447176,
+      "total": 9995771
+    },
+    "minutes": 66.6,
+    "failovers": 1,
+    "window_reset": true,
+    "finished": "2026-12-09T13:02:33+00:00",
+    "kind": "revise",
+    "total_pct": 132.0,
+    "runs": 2
+  }
 }
