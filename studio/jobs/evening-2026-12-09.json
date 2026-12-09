@@ -44,14 +44,18 @@
   {
    "stage": "copy",
    "at": "2026-12-09T21:33:34Z"
+  },
+  {
+   "stage": "copy-fix",
+   "at": "2026-12-09T21:33:52Z"
   }
  ],
  "command": "/deepdive evening 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
+ "stage": "copy-fix",
  "next": "cover option c",
- "updated": "2026-12-09T21:33:34Z",
+ "updated": "2026-12-09T21:33:52Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

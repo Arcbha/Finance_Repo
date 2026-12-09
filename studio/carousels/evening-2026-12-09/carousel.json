@@ -59,7 +59,7 @@
         "A state enters a challenge, then signs reform terms.",
         "Miss either step and the money stays.",
         "Follow The Rupee Magazine",
-        "We halve the crore before the headline does."
+        "We read each scheme's fine print before the headline does."
       ],
       "slot": "signature-follow",
       "component": "BODY 1",
@@ -75,7 +75,7 @@
       "openLine": "Guess who cannot enter this challenge at all.",
       "pays": "Names the rule the whole post turns on: up to half, won in a challenge, signed in reform terms.",
       "follow": "own",
-      "followLine": "We halve the crore before the headline does.",
+      "followLine": "We read each scheme's fine print before the headline does.",
       "followCarrier": "A printed salt strip along the finished stone edge",
       "followArrow": "up-left",
       "textOn": "scrim",
@@ -220,8 +220,8 @@
       "frame": 0,
       "heading": "Ten years, one signature decides.",
       "copy": [
-        "Ten budgets of ₹887 crore, and one signed reform deal.",
-        "The money is the lever. The challenge picks the winner."
+        "The money is not the plan.",
+        "The challenge is."
       ],
       "slot": "explainer",
       "component": "CLOSING",
@@ -249,11 +249,11 @@
     {
       "type": "end",
       "line": "Follow The Rupee Magazine",
-      "cta": "One crore figure a night, halved and divided for you.",
+      "cta": "Follow for the next scheme's fine print, in plain rupees.",
       "follow": "own",
       "copy": [
         "Follow The Rupee Magazine",
-        "One crore figure a night, halved and divided for you."
+        "Follow for the next scheme's fine print, in plain rupees."
       ],
       "slot": "end",
       "component": "CTA",
