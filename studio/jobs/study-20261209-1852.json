@@ -10,12 +10,16 @@
   {
    "stage": "voice",
    "at": "2026-12-09T13:40:30Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-09T13:40:30Z"
   }
  ],
  "command": "/study",
  "pipeline": "carousel",
- "status": "open",
- "stage": "voice",
+ "status": "done",
+ "stage": "done",
  "updated": "2026-12-09T13:40:30Z",
  "branch": "main",
  "where": "github",
