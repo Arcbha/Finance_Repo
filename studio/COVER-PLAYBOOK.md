@@ -369,3 +369,5 @@ editor's tap, or the studio's pick after 60 min — `jobs.py autoqueue`) arrives
 
 Picks are in `studio/cover-picks.jsonl`. The previous two-cover workflow was budgeted at ≈ 26% of a Claude session,
 after the older workflow used ≈ 45%. Measure the new one-call workflow against the same Claude session window.
+
+**No box behind "Swipe →"** (editor 2026-12-09, E-092): the carousel's footer sits straight on the picture. Never a plate, pill or scrim under it; keep the picture's bottom-right calm in the Seedream prompt and use the colorist's most legible approved ink for `chromeColors.swipe`. Gate "No box behind Swipe".
