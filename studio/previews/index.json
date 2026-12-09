@@ -369,9 +369,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-09/01.jpg",
-     "full": "studio/carousels/midday-2026-12-09/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-09/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-09/01.jpg",
+     "full": "studio/carousels/midday-2026-12-09/out/01.mp4"
     },
     {
      "type": "image",
@@ -410,7 +411,7 @@
     }
    ],
    "caption": "Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as Instamart planned to exit about 10 smaller cities. The market now seems to pay for a smaller loss, not a bigger map.\ncarton and composition from the editor's bookmark 20261128-191440-shots-46 (reimagined via Seedream; no text or marks carried)",
-   "rendered": "2026-12-09T09:59:33Z",
+   "rendered": "2026-12-09T10:12:29Z",
    "created": "2026-12-09T07:09:25Z",
    "postDate": "2026-12-09",
    "coverOptions": {

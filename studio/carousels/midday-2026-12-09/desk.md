@@ -32,3 +32,25 @@ Column 2 ends "Watch whether more cities go," and column 3 opens "and how Blinki
 - **Same artist:** holds — every slide 2–8 is the same photographic carton/glossy-seat/butter world with the same light and finish; the chart on 6 is a printed sheet on that same set. No slide leaves the medium.
 - **Ceiling:** the cover beats the editor's bookmark on idea — the seat's profile turned into the year's price line, with the printed down/up tick — but not on finish: the screen-printed arrows read as fuzzy rope rather than flat ink.
 - **Screenshot:** slide 6, after Fix 1.
+
+## Final: PASS (re-run after fixes)
+
+**Verdict: PASS (journalism).** All three fixes were applied and read correctly on the rendered `out/*.png` and `contact.jpg` — the changes landed as written, no new desk fix needed. The post is SEBI-clean: no buy/sell/target, no rumour-as-fact, no advice, source outlet never named, no calendar hook gone by.
+
+- **Fix 1 — slide 6 (screenshot):** heading now **"Swiggy Limited: ₹1 lakh at the high is worth about ₹42,000 now."** The slide names the company, so the forwarded screenshot stands alone; the body and the two chart labels ("12 Dec 2025 close ₹416.50", "9 Dec 2026 low ₹169") are unchanged and the maths holds.
+- **Fix 2 — slide 7 (closing):** three self-contained columns — **"The December quarter shows if Instamart's loss narrows." / "Watch whether more cities exit." / "Rivals: how Blinkit and Amazon Now react."** Each reads whole on its own and the quarter is now correct (December, Oct–Dec, results in January). Heading and closing line unchanged.
+- **Fix 3 — slide 4 (small-city explainer):** heading **"Why does a small-city store lose money?"** and body **"Fixed costs, too few orders. Instamart plans to exit about 10 smaller cities."** The plan is stated as a plan (not done), "dark store" shorthand is gone.
+- **Cold read: PASS.** Read blind from any slide, each event names who, what and when; the insight ("one report set the record low and the bounce") follows our own plain sentence; each graphic says what it shows (slide 6's chart is titled by the company now). Slide 2's "Instamart" is still a brand a first-timer must infer from "its last quarter" — see notes.
+- **Voice:** `engine/voice.py check` PASS. **Follow:** `engine/follow.py check` PASS (slide 3 footer + solo slide 8, own lines).
+- **Ceiling (unchanged):** the cover beats the editor's bookmark on idea — the seat's profile turned into the year's price line with the printed down/up tick — but not on finish: the screen-printed arrows read as fuzzy rope rather than flat ink.
+- **Screenshot slide:** slide 6 — now stands alone when forwarded (names Swiggy Limited).
+
+### Non-blocking notes (carry-over, not fixes for this pass)
+- **Slide 2:** "In its last quarter, Instamart lost ₹895 crore." — a first-timer is never told what Instamart is; one clause ("Instamart, Swiggy Limited's grocery-delivery business") would make it child-simple next time.
+- **Slide 3:** "₹421.60" is the 12 Dec 2025 intraday high while slide 6 uses the ₹416.50 close; worth labelling it intraday/close next pass.
+- **Slide 5:** the carton-handle cut-out sits after "rally" as a visible photo rectangle rather than reading as the full stop its art promises; tighten the cut when the wild slide is next touched.
+
+### Engine audit (outside desk, blocks publish)
+`audit.txt` still reads **FAIL — 2 gates**, both mechanical and outside the desk's journalism remit, so this desk PASS does not make the post ready to publish until they clear and it re-audits:
+- **Cover motion honest** (E-090): the seedance loop reports `window 0.801` — a cut-out window / band sliding as one piece rather than the named physical box-rock. Owner: poster-artist / `poster.py loop`.
+- **Sameness review:** the review is older than the latest render — re-run the freshness agent on the new build.

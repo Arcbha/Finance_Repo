@@ -1321,6 +1321,19 @@
      "to": "studio/posters/premarket-2026-12-09-cover/loop.mp4"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-09",
+   "kind": "carousel",
+   "at": "2026-12-09T10:12:26Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-09-cover/loop.mp4"
+    }
+   ]
   }
  ],
  "Sameness review": [
@@ -1635,6 +1648,21 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
+ ],
+ "Loop moves throughout": [
+  {
+   "post": "midday-2026-12-09-cover",
+   "kind": "loop",
+   "at": "2026-12-09T10:11:39Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "Only the kraft parcel box pivots a few degrees on its bottom corner, rocking gen",
+     "to": "The kraft parcel box rocks side to side in the bottom of the glossy seat, swingi"
     }
    ]
   }

@@ -102,9 +102,9 @@ c4 = pal["4"]
 section(4, c4["palette"]["ground"], f'''
   <img class="bg" src="../assets/seedream/slide-4.png" alt="An open kraft carton printed with three cobalt cost bars, and a short stack of order tickets on the orange seat.">
   <div class="scrimtop4"></div>
-  <div class="s4h"><div class="h">Why does a small-city dark store lose money?</div></div>
+  <div class="s4h"><div class="h">Why does a small-city store lose money?</div></div>
   <div class="s4tags"><span>Rent</span><span>Staff</span><span>Delivery</span><span class="rt">Orders a day</span></div>
-  <div class="s4b"><div class="b">Each store has fixed costs; too few orders cannot cover them. About 10 smaller cities exit.</div>
+  <div class="s4b"><div class="b">Fixed costs, too few orders. Instamart plans to exit about 10 smaller cities.</div>
     <div class="o">So why did the market cheer a retreat?</div></div>''')
 
 # 5 · statement (WILD) — type is the art; the carton handle is the full stop
@@ -113,7 +113,7 @@ section(5, c5["palette"]["ground"], f'''
   <div class="s5t">
     <div class="h s5l1">The</div>
     <div class="h s5l2"><span class="cb">retreat</span> is the</div>
-    <div class="h s5l3"><span class="or">rally</span></div>
+    <div class="h s5l3"><span class="or">rally</span><span class="or">.</span></div>
   </div>
   <img class="dot5" src="../assets/handle-dot.png" alt="A kraft carton's die-cut carry handle, the sentence's full stop.">
   <div class="s5b"><div class="b">Fewer cities, smaller loss: that is what the market paid for today.</div>
@@ -123,7 +123,7 @@ section(5, c5["palette"]["ground"], f'''
 c6 = pal["6"]
 section(6, c6["palette"]["ground"], f'''
   <img class="bg" src="../assets/seedream/slide-6-paper.png" alt="A soft butter-cream sheet of paper.">
-  <div class="s6h"><div class="h">₹1 lakh at the high is worth about ₹42,000 now.</div></div>
+  <div class="s6h"><div class="h">Swiggy Limited: ₹1 lakh at the high is worth about ₹42,000 now.</div></div>
   <img class="chart6" src="../assets/chart-year.png" alt="Swiggy's thirteen verified closes from December 2025's high to the last close, with today's ₹169 low.">
   <div class="s6lab"><span>12 Dec 2025 close ₹416.50</span><span>9 Dec 2026 low ₹169</span></div>
   <div class="s6b"><div class="b">₹1 lakh at the 12 Dec 2025 close of ₹416.50 is worth about ₹42,000 at the ₹174.70 last close.</div>
@@ -135,9 +135,9 @@ section(7, c7["palette"]["ground"], f'''
   <img class="band7" src="../assets/seedream/slide-7.png" alt="Three kraft cartons in a row, each lid printed with one colour stripe.">
   <div class="s7h"><div class="h">What to watch next</div></div>
   <div class="s7cols">
-    <div class="col"><div class="b">The January quarter shows if Instamart's loss narrows.</div></div>
-    <div class="col"><div class="b">Watch whether more cities go,</div></div>
-    <div class="col"><div class="b">and how Blinkit and Amazon Now react.</div></div>
+    <div class="col"><div class="b">The December quarter shows if Instamart's loss narrows.</div></div>
+    <div class="col"><div class="b">Watch whether more cities exit.</div></div>
+    <div class="col"><div class="b">Rivals: how Blinkit and Amazon Now react.</div></div>
   </div>
   <div class="s7close">A record low and a rally: one report, one new price.</div>''')
 
@@ -198,13 +198,13 @@ img.bg{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
 .s5l1{font-size:150px}
 .s5l2{font-size:112px;margin-top:20px}
 .s5l3{font-size:150px;margin-top:22px}
-.dot5{position:absolute;left:548px;top:566px;width:172px;height:93px;object-fit:cover;object-position:50% 46%;mix-blend-mode:multiply}
+.dot5{position:absolute;left:668px;top:598px;width:116px;height:63px;object-fit:cover;object-position:50% 46%;mix-blend-mode:multiply}
 .s5b{position:absolute;left:72px;right:72px;top:860px}
 .s5b .b{font-size:46px;width:900px}
 .s5b .o{font-size:44px;margin-top:44px}
 /* 6 */
 .s6h{position:absolute;left:72px;right:72px;top:150px}
-.s6h .h{font-size:72px;line-height:1.02}
+.s6h .h{font-size:66px;line-height:1.03}
 .chart6{position:absolute;left:72px;top:390px;width:936px;height:520px}
 .s6lab{position:absolute;left:72px;right:72px;top:900px;display:flex;justify-content:space-between;font-family:Inter,sans-serif;font-weight:650;font-size:28px;color:#4A5675}
 .s6b{position:absolute;left:72px;right:72px;top:962px}

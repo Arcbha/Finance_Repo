@@ -96,7 +96,10 @@
         "swipe": "#10203E"
       },
       "story": "Swiggy Limited hit a record low, then rallied 10%",
-      "chromeInk": "dark"
+      "chromeInk": "dark",
+      "clip": {
+        "src": "studio/posters/midday-2026-12-09-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -192,10 +195,10 @@
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-09/build/slide-4.png",
       "frame": 0,
-      "heading": "Why does a small-city dark store lose money?",
+      "heading": "Why does a small-city store lose money?",
       "copy": [
-        "Why does a small-city dark store lose money?",
-        "Each store has fixed costs; too few orders cannot cover them. About 10 smaller cities exit.",
+        "Why does a small-city store lose money?",
+        "Fixed costs, too few orders. Instamart plans to exit about 10 smaller cities.",
         "So why did the market cheer a retreat?"
       ],
       "slot": "explainer",
@@ -274,9 +277,9 @@
       "type": "clip",
       "src": "studio/carousels/midday-2026-12-09/build/slide-6.png",
       "frame": 0,
-      "heading": "₹1 lakh at the high is worth about ₹42,000 now.",
+      "heading": "Swiggy Limited: ₹1 lakh at the high is worth about ₹42,000 now.",
       "copy": [
-        "₹1 lakh at the high is worth about ₹42,000 now.",
+        "Swiggy Limited: ₹1 lakh at the high is worth about ₹42,000 now.",
         "₹1 lakh at the 12 Dec 2025 close of ₹416.50 is worth about ₹42,000 at the ₹174.70 last close.",
         "12 Dec 2025 close ₹416.50",
         "9 Dec 2026 low ₹169",
@@ -321,7 +324,7 @@
       "heading": "What to watch next",
       "copy": [
         "What to watch next",
-        "The January quarter shows if Instamart's loss narrows. Watch whether more cities go, and how Blinkit and Amazon Now react.",
+        "The December quarter shows if Instamart's loss narrows. Watch whether more cities exit. Rivals: how Blinkit and Amazon Now react.",
         "A record low and a rally: one report, one new price."
       ],
       "slot": "explainer",
