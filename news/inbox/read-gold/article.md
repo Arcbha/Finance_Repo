@@ -1,0 +1,32 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-09 06:09 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/market/commodities/gold-price-at-rs-1-30-lakh-ahead-of-us-fed-meeting-is-the-rally-real-or-is-a-crash-to-coming-strategy-for-investors-11796722720035.html
+Published: 2026-12-08T16:24:42+05:30 · updated 2026-12-08T16:24:42+05:30
+Headline: Gold price at ₹1.30 lakh ahead of US Fed meeting: Is the rally real or is a crash to coming? Strategy for investors
+Standfirst: Gold and silver investors face uncertainty as prices swing and US interest-rate expectations, the dollar and demand shape the outlook. DSP Mutual Fund is buying both metals in stages as prices fall, while Angel One sees scope for a short-term gold recovery but warns of deeper declines.
+
+Gold price today: Gold and silver prices have witnessed sharp swings in recent months, leaving investors divided over whether the correction has created a buying opportunity or whether prices could fall further. While both precious metals have attracted buying interest, certainty over US interest rates hike tomorrow, the dollar's movement and global demand continues to influence their trajectory. With gold trading around ₹1.30 lakh per 10 grams on MCX and silver nearing ₹1.61 lakh per kg, investors are weighing the prospects of a recovery against the risk of another correction.
+
+The US Federal Open Market Committee (FOMC) is scheduled to announce its monetary policy decision on December 9. With markets anticipating another 25 basis points (bps) rate hike, investors will closely track the Fed's commentary on inflation, interest rates and the broader economic outlook. Anindya Banerjee, Head of Commodity and Currency Research at Kotak NEO, attributed the buying interest in gold partly to continued central-bank purchases.
+
+China added 19.9 tonnes to its reserves in November, marking its 25th consecutive month of buying, after adding 26 tonnes in October. However, elevated US real yields could restrict further gains.“With the US 10-year inflation-adjusted Treasury yield at 2.89%, gold needs a stronger trigger to sustain a rally. We retain a modest upward bias in bullion but expect range-bound trading ahead of the Fed.”While, DSP Mutual Fund has turned positive on the precious metal and silver, introducing a staggered buying strategy to accumulate both as prices decline; Angel One's commodity analyst recommends caution, arguing that further US rate hikes could create selling opportunities and drag domestic gold prices lowerAngel One's technical view: Gold could rise to ₹1.37 lakhTejas Shigrekar, Chief Technical Research Analyst – Commodities and Currencies at Angel One, believes the immediate technical trend favours buying on dips rather than chasing breakouts ahead of the US Federal Reserve's policy outlook.
+
+He has identified ₹1,26,500– ₹1,24,000 as a key support zone that could offer an accumulation opportunity, provided gold sustains above ₹1,24,000 on a closing basis. If prices hold above ₹1,26,500, the next resistance levels are ₹1,32,000 and ₹1,34,000. A less hawkish Fed stance could strengthen the recovery and take gold towards an extended target of ₹1,37,000.
+
+Angel One's fundamental and long-term views: Why investors may need to waitFundamental outlook: Despite the constructive technical picture, Angel One remains cautious about gold's fundamentals. Shigrekar believes there could still be room for at least 75 basis points of further US rate hikes, with additional increases possible in 2027. He also cited slowing industrial demand for raw materials, including real estate-related commodities, as a potential headwind.
+
+Under this scenario, further rate increases could create selling opportunities in gold. Angel One has identified downside targets of ₹1,20,000, ₹1,12,000 and ₹1,07,000. Long-term strategy: For long-term investors, Angel One prefers waiting for gold to approach the psychological ₹1,00,000 level.
+
+It also recommends assessing the metal's price reaction during the 2027 festive season before taking fresh investment positions. The contrasting assessments underline the uncertainty facing bullion investors. DSP is accumulating in stages, while Angel One sees scope for both a technical recovery and a deeper fundamental correction.
+
+Investors will need to weigh their investment horizon and tolerance for volatility before deciding when to enter. DSP Mutual Fund starts buying gold and silver in tranchesDSP Mutual Fund has begun implementing a systematic accumulation strategy outlined in its November 18, 2026 report. Instead of attempting to predict the market bottom, it plans to increase its allocation at predetermined price levels as the metals decline.
+
+For silver, DSP plans to add 50 basis points, or 0.5% of its portfolio, just below $47 an ounce. It will make another 0.5% allocation for every $2 decline. Once silver falls below $42, the additions will increase to 1%, alongside a one-time purchase of another 0.5%.
+
+If silver falls from $47 to $37, cumulative additions would reach 5% of the portfolio. For gold, the fund house plans an initial 50-basis-point addition near $3,850 an ounce, followed by another 0.5% for every $100 decline. Subsequent buying levels include $3,800, $3,700 and $3,600.
+
+DSP's valuation estimates also support its positive stance. Based on data as of November 25, 2026, it estimated gold's fair price at around $4,494 an ounce, implying a 21.6% discount. Silver was trading at an estimated 38% discount to its model midpoint of $65 an ounce.
+
+The gold-silver ratio stood at around 88, which the fund house considers a potentially attractive entry zone for both metals. However, DSP is not committed to buying at any cost. It said the strategy could take its allocation towards neutral or overweight levels, but it may slow purchases or reconsider the approach if prices do not decline further.“By the time this process is completed, our weight for both Gold & Silver could rise back towards a neutral to over-weight allocation.
+
+If prices don’t fall further, we may not add aggressively or may re-think our strategy,” DSP said in its report Netra. Disclaimer: The views and recommendations made above are those of individual analysts or broking companies, and not of Mint. We advise investors to check with certified experts before making any investment decisions.
