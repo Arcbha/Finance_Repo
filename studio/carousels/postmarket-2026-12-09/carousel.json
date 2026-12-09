@@ -6,7 +6,8 @@
  "slides": [
   {
    "type": "cover",
-   "poster": "postmarket-2026-12-09-cover"
+   "poster": "postmarket-2026-12-09-cover",
+   "layout": "stack-bottom"
   },
   {
    "type": "clip",
@@ -177,6 +178,120 @@
    "cite": "studio/carousels/postmarket-2026-12-09/notes.md",
    "seedreamAssets": [
     "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-5-pixel-stair.png"
+   ]
+  },
+  {
+   "slot": "explainer",
+   "component": "STOCKS IN NEWS",
+   "look": "bead-run-board",
+   "motif": "board",
+   "layout": "magazine-columns",
+   "medium": "3d",
+   "palette": {
+    "ground": "#FBE7EB",
+    "accent": "#0A7356"
+   },
+   "chromeColors": {
+    "wm": "#1B2A26",
+    "brand": "#B8234A",
+    "swipe": "#1B2A26"
+   },
+   "chromeInk": "dark",
+   "cite": "studio/carousels/postmarket-2026-12-09/notes.md",
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-09/build/slide-6.png",
+   "frame": 0,
+   "source": "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-6-beads.png",
+   "artFact": "Five white plaster beads ride a jade ribbon up and one bead rolls down a raspberry ribbon: Eternal +6.05%, Quick Heal Technologies about +15%, Ola Electric +8.2%, Aurionpro about +2%, HUDCO about +2%, Sky Gold −2.3%.",
+   "copy": [
+    "9 December · Movers",
+    "Six moves, one line each.",
+    "Eternal *^+6.05%*, top Nifty gainer.",
+    "Quick Heal Technologies *^about +15%*.",
+    "Ola Electric *^+8.2%*, Mukul Agrawal buys 1%+.",
+    "Aurionpro *^about +2%* on a ₹150 Cr Nagpur order.",
+    "HUDCO *^about +2%* on ₹5,000 Cr Dharavi loan.",
+    "Sky Gold *_−2.3%_* on ₹1,701 Cr share sale."
+   ],
+   "art": "Seedream 5.0 Flash macro in the cover's world: six white plaster beads on the blush board, five carried up a jade extruded ribbon, the sixth rolling down the raspberry one, the ribbons crossing once; the inset sits right of the two columns, calm board left in the column gap and along the foot.",
+   "textOn": "open-space",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-6-beads.png"
+   ]
+  },
+  {
+   "slot": "proof",
+   "component": "CLOSING",
+   "look": "single-block-thread",
+   "motif": "object",
+   "layout": "annotated-object",
+   "medium": "3d",
+   "palette": {
+    "ground": "#DDF1E4",
+    "accent": "#B8234A"
+   },
+   "chromeColors": {
+    "wm": "#1B2A26",
+    "brand": "#B8234A",
+    "swipe": "#1B2A26"
+   },
+   "chromeInk": "dark",
+   "cite": "studio/carousels/postmarket-2026-12-09/notes.md",
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-09/build/slide-7.png",
+   "frame": 0,
+   "source": "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-7-block.png",
+   "artFact": "One marble cube with a single raspberry thread wound once around it: the ₹10,230 Cr FII sell of 8 December (provisional) included one GQG block of about ₹10,153 Cr in Adani Power, 56 crore shares, 2.91%; DIIs bought ₹14,879 Cr.",
+   "copy": [
+    "9 December · Flows",
+    "One block, not a sell-off.",
+    "FIIs *−₹10,230 Cr*, 8 Dec provisional.",
+    "Of it, ≈₹10,153 Cr: one GQG block, 56 crore Adani Power shares, 2.91%.",
+    "DIIs *+₹14,879 Cr*.",
+    "Rupee 92.53 flat; Brent just above $90.",
+    "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod."
+   ],
+   "art": "Seedream 5.0 Flash: a single heavy white marble cube centred on the mint board, one raspberry ribbon wound once around it and diving behind, the jade ribbon soft-focus far left; callout labels sit on the calm mint above and below the cube.",
+   "textOn": "open-space",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-09/assets/seedream/slide-7-block.png"
+   ]
+  },
+  {
+   "type": "end",
+   "slot": "follow",
+   "component": "CTA",
+   "look": "level-beam-signoff",
+   "motif": "scale",
+   "layout": "centered-poster",
+   "medium": "editor-art",
+   "source": "studio/posters/postmarket-2026-12-09-cover/assets/seedream/option-a.png",
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-09/build/slide-8.png",
+    "frame": 0
+   },
+   "art": "The cover's own white marble balance, alone and beam dead level, no ribbons in hand: the sign-off picture, on blush with the words centred under it.",
+   "artFact": "The cover's balance stands dead level with both pans empty: the index closed flat at 25,963.35 and the split was underneath it.",
+   "palette": {
+    "ground": "#FBE7EB",
+    "accent": "#B8234A"
+   },
+   "chromeColors": {
+    "wm": "#1B2A26",
+    "brand": "#B8234A",
+    "swipe": "#1B2A26"
+   },
+   "chromeInk": "dark",
+   "line": "Follow The Rupee Magazine — we read the block, not the sell-off.",
+   "cta": "Tomorrow's Fed close, in words you can repeat at the table.",
+   "follow": "own",
+   "copy": [
+    "Follow The Rupee Magazine — we read the block, not the sell-off.",
+    "Tomorrow's Fed close, in words you can repeat at the table."
+   ],
+   "cite": "studio/carousels/postmarket-2026-12-09/notes.md",
+   "seedreamAssets": [
+    "studio/posters/postmarket-2026-12-09-cover/assets/seedream/option-a.png"
    ]
   }
  ]
