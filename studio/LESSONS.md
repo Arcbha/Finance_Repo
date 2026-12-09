@@ -13,7 +13,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 4 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** evening-2026-12-09 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.5:1; 1 “Swipe →” rgb(255, 255, 255) 1.7:1; 5 “The Rupee Magazi” rgb(196, 198, 168) 1.1:1
+- **Last seen:** evening-2026-12-09 — 1 “The Rupee Magazi” rgb(31, 36, 24) 2.6:1; 5 “The Rupee Magazi” rgb(246, 238, 220) 1.1:1
 - **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[0]` → IST; `acronyms[10]` → GQG; `acronyms[11]` → IPO; `acronyms[12]` → SEBI
 
@@ -36,7 +36,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 4 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** evening-2026-12-09 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** evening-2026-12-09 — no sameness.md (freshness agent: review <slug>)
 - **Cleared before** on midday-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[2].copy[1]` → Money split before the Fed.; `slides[2].copy[2]` → The Fed decides 12:30 AM IST Thursday; markets expect a quarter-point rate hike.; `slides[5].copy[1]` → Five moves.; `slides[6].copy[3]` → ₹10,153 Cr of it: US fund GQG sold one block of Adani Power shares.
 
@@ -44,6 +44,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-09 — option-a2.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-
 - **Cleared before** on midday-2026-12-09-cover by changing: `coverTest.base` → studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2-up.png; `notes` → Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a 
 - **Cleared before** on postmarket-2026-12-09-cover by changing: `(no spec change: assets, page or engine)`
+
+## Text contrast — failed in 3 of the last 10 posts
+- **Needs:** WCAG AA
+- **Last seen:** evening-2026-12-09 — 5 “The Rupee Magazine” 1.3:1
+- **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+- **Cleared before** on evening-2026-12-09 by changing: `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 
 ## Plain English — failed in 3 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -53,9 +59,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## No earth / noir — failed in 3 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
-- **Last seen:** evening-2026-12-09 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [3, 7]
-- **Cleared before** on premarket-2026-12-09 by changing: `slides[0].chromeColors.swipe` → #10201E; `slides[1].chromeColors.brand` → #10201E; `slides[1].chromeColors.swipe` → #10201E; `slides[1].copy[0]` → Tuesday’s flows set up the open.
+- **Last seen:** evening-2026-12-09 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [3]
 - **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
+- **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418
 
 ## Cover typography — failed in 3 of the last 10 posts
 - **Last seen:** evening-2026-12-09 — headline occupies over 32% of the cover height; tighten the copy or type block
@@ -65,11 +71,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Say what happened — failed in 3 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 - **Last seen:** evening-2026-12-09 — slide 6: 'Our arithmetic, not a forecast.'; slide 7: 'The money is not the plan.'
-- **Cleared before** on midday-2026-12-09 by changing: `artShelf.bookmark` → 20261128-191440-shots-46; `caption` → Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t; `coverTest.claim` → Swiggy Limited hit a record low, then rallied 10%; `coverTest.world.headline` → Swiggy Limited hit a record low, then rallied 10%
 - **Cleared before** on postmarket-2026-12-09 by changing: `fourS` → 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓; `slides[0].component` → HOOK; `slides[0].medium` → editor-art; `slides[0].motif` → scale
+- **Cleared before** on evening-2026-12-09 by changing: `slides[1].copy[0]` → Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December 2026.; `slides[1].palette.accent` → #A8362A; `slides[2].heading` → Centre pays up to half, only to a winner.; `slides[3].copy[1]` → Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland.
 
 ## Type case — failed in 3 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 - **Last seen:** evening-2026-12-09 — 4: 'Adani Ports, JSW Infrastructure: private'
-- **Cleared before** on midday-2026-12-09 by changing: `slides[0].chromeInk` → dark; `slides[0].kicker` → NSE: SWIGGY Limited; `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark
 - **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[15]` → NIIT; `acronyms[16]` → NIITMTS; `slides[2].copy[3]` → Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1.; `slides[5].copy[2]` → Eternal share up *^6.05%*, top Nifty gainer.
+- **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418

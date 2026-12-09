@@ -71,7 +71,8 @@
     "row of three kraft boxes with coloured stripes in the hand-holes",
     "green and red silk ribbon draped across the frame",
     "marble stair with ribbon on dark slide",
-    "follow card as ribbon and column art"
+    "follow card as ribbon and column art",
+    "kelp band running across the foot of the explainer slides"
    ],
    "concepts": [
     "frame",
@@ -112,7 +113,8 @@
     "bar skyline along the foot",
     "faint city skyline at the end of a road",
     "stone city gate behind an object handoff",
-    "skyline of rising vertical bars behind a figure"
+    "skyline of rising vertical bars behind a figure",
+    "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)"
    ],
    "concepts": [
     "bars",
@@ -286,50 +288,6 @@
     "figure"
    ]
   },
-  "E027": {
-   "name": "(merged into E017) price tag hanging on a string (cover, slide 3, slide 5 tag rows, slide 8)",
-   "aliases": [],
-   "concepts": [
-    "cover",
-    "hang",
-    "price",
-    "rows",
-    "str",
-    "tag"
-   ],
-   "merged_into": "E017"
-  },
-  "E028": {
-   "name": "shopping tote bag prop drawn in code (cover, slide 3)",
-   "aliases": [
-    "shopping tote bag prop",
-    "shopping tote bag prop (cover, slide 3)",
-    "shopping tote bag with a made in india shipping label (cover, slide 3)"
-   ],
-   "concepts": [
-    "bag",
-    "cover",
-    "prop",
-    "shopp",
-    "tote"
-   ]
-  },
-  "E029": {
-   "name": "drawn arm and hand reaching in from the frame edge (cover, slide 3)",
-   "aliases": [
-    "drawn arm reaching in from the frame edge",
-    "drawn arm reaching in from the frame edge (cover, slide 3)",
-    "drawn arm reaching in from the frame edge (cover)"
-   ],
-   "concepts": [
-    "arm",
-    "cover",
-    "edge",
-    "frame",
-    "hand",
-    "reach"
-   ]
-  },
   "E030": {
    "name": "giant numeral in a side column beside the headline (slide 2)",
    "aliases": [
@@ -398,35 +356,6 @@
     "table"
    ]
   },
-  "E033": {
-   "name": "faded duotone photo of port cranes along the foot (slide 4)",
-   "aliases": [
-    "duotone port cranes photo along the foot",
-    "duotone port cranes photo along the foot (slide 4)",
-    "faded port cranes photo at the foot (slide 4)",
-    "faded duotone port-cranes photo along the foot (slide 4)"
-   ],
-   "concepts": [
-    "cran",
-    "fad",
-    "foot",
-    "photo",
-    "port"
-   ]
-  },
-  "E034": {
-   "name": "row of tags on a line as a ranking chart (slide 5)",
-   "aliases": [
-    "row of price tags on a line as a ranking chart"
-   ],
-   "concepts": [
-    "chart",
-    "line",
-    "rank",
-    "row",
-    "tags"
-   ]
-  },
   "E035": {
    "name": "2x2 grid of stock cards with up arrows and percent (slide 6)",
    "aliases": [
@@ -452,19 +381,6 @@
     "x"
    ]
   },
-  "E036": {
-   "name": "index result bar along the foot (slide 6)",
-   "aliases": [
-    "index result bar along the foot",
-    "index bar with down arrow at the foot (slide 6)"
-   ],
-   "concepts": [
-    "bars",
-    "foot",
-    "index",
-    "result"
-   ]
-  },
   "E037": {
    "name": "vertical timeline with dots (slide 7)",
    "aliases": [
@@ -484,15 +400,6 @@
     "timeline",
     "vertical"
    ]
-  },
-  "E038": {
-   "name": "(merged into E017) price tag",
-   "aliases": [],
-   "concepts": [
-    "price",
-    "tag"
-   ],
-   "merged_into": "E017"
   },
   "E039": {
    "name": "headline over a three-row list block on a light ground",
@@ -541,70 +448,6 @@
     "headline",
     "stack",
     "top-left"
-   ]
-  },
-  "E047": {
-   "name": "flat adhesive parcel label with barcode stuck on the bag (cover, slide 3, slide 8)",
-   "aliases": [
-    "flat adhesive parcel label with barcode, no string, no hang hole (cover, slide 3, slide 8)",
-    "flat adhesive parcel label with barcode (slide 3, slide 8)"
-   ],
-   "concepts": [
-    "adhesive",
-    "bag",
-    "barcode",
-    "cover",
-    "flat",
-    "label",
-    "parcel",
-    "stuck"
-   ]
-  },
-  "E048": {
-   "name": "export shipment world",
-   "aliases": [
-    "tariff percentages inked on the tote / export shipment world"
-   ],
-   "concepts": [
-    "export",
-    "shipment",
-    "world"
-   ]
-  },
-  "E049": {
-   "name": "split-flap departure board in two columns (slide 5)",
-   "aliases": [
-    "split-flap departure board of tariff rates, two columns (slide 5)"
-   ],
-   "concepts": [
-    "bars",
-    "board",
-    "departure",
-    "split-flap"
-   ]
-  },
-  "E050": {
-   "name": "split screen deal over no deal halves (slide 7)",
-   "aliases": [
-    "split screen, deal half over no-deal half (slide 7)"
-   ],
-   "concepts": [
-    "deal",
-    "halv",
-    "no",
-    "screen",
-    "split"
-   ]
-  },
-  "E051": {
-   "name": "horizontal date line with three dot stops (slide 7)",
-   "aliases": [],
-   "concepts": [
-    "date",
-    "disc",
-    "horizontal",
-    "line",
-    "stop"
    ]
   },
   "E052": {
@@ -761,76 +604,6 @@
     "value"
    ]
   },
-  "E063": {
-   "name": "motorbike rider character leaping a gap",
-   "aliases": [
-    "motorbike rider character",
-    "rider on a motorbike figure",
-    "stunt motorbike rider figure on a stepped red bar ramp"
-   ],
-   "concepts": [
-    "figure",
-    "gap",
-    "leap",
-    "motorbike",
-    "rider"
-   ]
-  },
-  "E064": {
-   "name": "line chart of two closes",
-   "aliases": [],
-   "concepts": [
-    "chart",
-    "clos",
-    "line"
-   ]
-  },
-  "E065": {
-   "name": "giant numeral over body",
-   "aliases": [],
-   "concepts": [
-    "body",
-    "giant",
-    "numeral"
-   ]
-  },
-  "E066": {
-   "name": "paper note card with stamp",
-   "aliases": [],
-   "concepts": [
-    "card",
-    "document",
-    "note",
-    "stamp"
-   ]
-  },
-  "E067": {
-   "name": "grayscale building photo",
-   "aliases": [],
-   "concepts": [
-    "build",
-    "grayscale",
-    "photo"
-   ]
-  },
-  "E068": {
-   "name": "two side-by-side bars comparison",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "comparison",
-    "side-by-side"
-   ]
-  },
-  "E069": {
-   "name": "dashed question-mark box",
-   "aliases": [],
-   "concepts": [
-    "box",
-    "dashed",
-    "question-mark"
-   ]
-  },
   "E070": {
    "name": "stepped bar staircase along the foot",
    "aliases": [
@@ -871,126 +644,6 @@
     "tile"
    ]
   },
-  "E073": {
-   "name": "duotone building photo under a big numeral",
-   "aliases": [],
-   "concepts": [
-    "build",
-    "numeral",
-    "photo"
-   ]
-  },
-  "E074": {
-   "name": "two vertical comparison bars",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "comparison",
-    "vertical"
-   ]
-  },
-  "E075": {
-   "name": "dashed road line with a step",
-   "aliases": [],
-   "concepts": [
-    "dashed",
-    "line",
-    "road",
-    "step"
-   ]
-  },
-  "E076": {
-   "name": "sector heat grid of tiles",
-   "aliases": [],
-   "concepts": [
-    "grid",
-    "heat",
-    "sector"
-   ]
-  },
-  "E077": {
-   "name": "photo of a building in a frame",
-   "aliases": [],
-   "concepts": [
-    "build",
-    "frame",
-    "photo"
-   ]
-  },
-  "E078": {
-   "name": "two bars side by side comparison",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "comparison",
-    "side"
-   ]
-  },
-  "E079": {
-   "name": "stunt rider on a motorbike cut from a print",
-   "aliases": [],
-   "concepts": [
-    "cut",
-    "motorbike",
-    "print",
-    "rider",
-    "stunt"
-   ]
-  },
-  "E080": {
-   "name": "vertical pleated ribbed curtain texture",
-   "aliases": [],
-   "concepts": [
-    "curtain",
-    "pleat",
-    "ribb",
-    "texture",
-    "vertical"
-   ]
-  },
-  "E081": {
-   "name": "red cliff-slope staircase chart on the cover",
-   "aliases": [],
-   "concepts": [
-    "chart",
-    "cliff-slope",
-    "cover",
-    "red",
-    "staircase"
-   ]
-  },
-  "E082": {
-   "name": "split panel with a red numeral block",
-   "aliases": [
-    "split panel red numeral beside white column"
-   ],
-   "concepts": [
-    "block",
-    "numeral",
-    "panel",
-    "red",
-    "split"
-   ]
-  },
-  "E083": {
-   "name": "heat-tile grid of sector cells",
-   "aliases": [],
-   "concepts": [
-    "cell",
-    "grid",
-    "heat-tile",
-    "sector"
-   ]
-  },
-  "E084": {
-   "name": "white card with a big numeral",
-   "aliases": [],
-   "concepts": [
-    "card",
-    "numeral",
-    "white"
-   ]
-  },
   "E085": {
    "name": "two-bar comparison chart",
    "aliases": [],
@@ -998,15 +651,6 @@
     "chart",
     "comparison",
     "two-bar"
-   ]
-  },
-  "E086": {
-   "name": "follow line in the corner",
-   "aliases": [],
-   "concepts": [
-    "corner",
-    "follow",
-    "line"
    ]
   },
   "E087": {
@@ -1028,17 +672,6 @@
     "numeral",
     "red",
     "short"
-   ]
-  },
-  "E089": {
-   "name": "cut-out collage strip of bike parts",
-   "aliases": [],
-   "concepts": [
-    "bike",
-    "collage",
-    "cut-out",
-    "part",
-    "strip"
    ]
   },
   "E090": {
@@ -1085,15 +718,6 @@
     "vertical"
    ]
   },
-  "E094": {
-   "name": "led dot-matrix numerals",
-   "aliases": [],
-   "concepts": [
-    "dot-matrix",
-    "led",
-    "numeral"
-   ]
-  },
   "E095": {
    "name": "board of topics list with one portrait panel",
    "aliases": [],
@@ -1118,26 +742,6 @@
     "figure",
     "halftone",
     "portrait"
-   ]
-  },
-  "E097": {
-   "name": "four-number stat grid",
-   "aliases": [],
-   "concepts": [
-    "four-number",
-    "grid",
-    "stat"
-   ]
-  },
-  "E098": {
-   "name": "giant dot-matrix word fri at the foot",
-   "aliases": [],
-   "concepts": [
-    "dot-matrix",
-    "foot",
-    "fri",
-    "giant",
-    "word"
    ]
   },
   "E099": {
@@ -1236,17 +840,6 @@
     "portrait"
    ]
   },
-  "E108": {
-   "name": "painted gouache botanical collage along the foot",
-   "aliases": [],
-   "concepts": [
-    "botanical",
-    "collage",
-    "foot",
-    "gouache",
-    "paint"
-   ]
-  },
   "E109": {
    "name": "cut-out standing figure over painted foliage",
    "aliases": [
@@ -1270,26 +863,6 @@
     "document",
     "letter-excerpt",
     "quote"
-   ]
-  },
-  "E111": {
-   "name": "waffle grid of squares filled and empty",
-   "aliases": [],
-   "concepts": [
-    "empty",
-    "fill",
-    "grid",
-    "squar",
-    "waffle"
-   ]
-  },
-  "E112": {
-   "name": "thin timeline with two end values",
-   "aliases": [],
-   "concepts": [
-    "end",
-    "timeline",
-    "valu"
    ]
   },
   "E113": {
@@ -1425,131 +998,6 @@
     "top-left"
    ]
   },
-  "E123": {
-   "name": "two-ground butter and plum alternation",
-   "aliases": [
-    "butter and plum two-ground alternation"
-   ],
-   "concepts": [
-    "alternation",
-    "butter",
-    "plum",
-    "two-ground"
-   ]
-  },
-  "E124": {
-   "name": "two-figure comparison left and right of the art",
-   "aliases": [
-    "two-figure comparison either side of the art"
-   ],
-   "concepts": [
-    "art",
-    "comparison",
-    "two-figure"
-   ]
-  },
-  "E125": {
-   "name": "room crop in a side column beside a timeline",
-   "aliases": [
-    "headline top-left over vertical timeline of three dated rows beside a side crop on a dark ground"
-   ],
-   "concepts": [
-    "bars",
-    "crop",
-    "room",
-    "side",
-    "timeline"
-   ]
-  },
-  "E126": {
-   "name": "headline at the foot under the content on plum slides",
-   "aliases": [],
-   "concepts": [
-    "content",
-    "foot",
-    "headline",
-    "plum"
-   ]
-  },
-  "E127": {
-   "name": "orange 3d render crop used as bar fill",
-   "aliases": [
-    "3d render crop strip"
-   ],
-   "concepts": [
-    "bars",
-    "crop",
-    "d",
-    "fill",
-    "orange",
-    "render",
-    "used"
-   ]
-  },
-  "E128": {
-   "name": "vertical dotted timeline list",
-   "aliases": [
-    "dotted vertical timeline list beside a 3d door"
-   ],
-   "concepts": [
-    "dashed",
-    "list",
-    "timeline",
-    "vertical"
-   ]
-  },
-  "E129": {
-   "name": "warm yellow paper ground with big left-aligned headline",
-   "aliases": [
-    "warm yellow gradient ground"
-   ],
-   "concepts": [
-    "document",
-    "ground",
-    "headline",
-    "left-align",
-    "warm",
-    "yellow"
-   ]
-  },
-  "E130": {
-   "name": "split two-number comparison 50 versus 25 around a render",
-   "aliases": [],
-   "concepts": [
-    "around",
-    "comparison",
-    "render",
-    "split",
-    "two-number",
-    "versu"
-   ]
-  },
-  "E131": {
-   "name": "three grey bars with a big negative numeral at the foot on a light ground",
-   "aliases": [
-    "top-left headline over a block of three grey bars over a numeral on a light ground",
-    "row of grey share-change bars with a big negative numeral"
-   ],
-   "concepts": [
-    "bars",
-    "foot",
-    "grey",
-    "ground",
-    "light",
-    "negative",
-    "numeral"
-   ]
-  },
-  "E132": {
-   "name": "two big numerals flanking a small room at the foot",
-   "aliases": [],
-   "concepts": [
-    "flank",
-    "foot",
-    "numeral",
-    "room"
-   ]
-  },
   "E133": {
    "name": "huge rupee numeral over small body",
    "aliases": [
@@ -1562,79 +1010,6 @@
     "rupee"
    ]
   },
-  "E134": {
-   "name": "horizontal bars filled with diorama texture",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "diorama",
-    "fill",
-    "horizontal",
-    "texture"
-   ]
-  },
-  "E135": {
-   "name": "headline over data rows",
-   "aliases": [
-    "serif headline over body over data rows"
-   ],
-   "concepts": [
-    "data",
-    "headline",
-    "rows"
-   ]
-  },
-  "E136": {
-   "name": "light yellow ground with dark plum ground alternating",
-   "aliases": [
-    "dark and light alternating grounds",
-    "dark teal and light mint alternating grounds before a solid follow slide"
-   ],
-   "concepts": [
-    "alternat",
-    "dark",
-    "ground",
-    "light",
-    "plum",
-    "yellow"
-   ]
-  },
-  "E137": {
-   "name": "stacked caption-then-bar rows under a headline on a warm light ground",
-   "aliases": [],
-   "concepts": [
-    "caption-then-bar",
-    "ground",
-    "headline",
-    "light",
-    "rows",
-    "stack",
-    "warm"
-   ]
-  },
-  "E138": {
-   "name": "black silhouette photo cutout of a standing man holding a round disc aloft on the cover",
-   "aliases": [
-    "the same silhouette figure from behind with the round disc at the right edge (slide 3)",
-    "screenprint halftone dot field with the figure printed through it, dots running through the body and a torn plate edge",
-    "printed forearm and disc with the screen running through the silhouette",
-    "black halftone silhouette of a man from behind holding a round disc aloft on the cover",
-    "screenprint halftone dot field across the whole frame",
-    "the same silhouette figure from behind with the round disc at the right edge"
-   ],
-   "concepts": [
-    "aloft",
-    "black",
-    "cover",
-    "cutout",
-    "disc",
-    "figure",
-    "hold",
-    "photo",
-    "silhouette",
-    "stand"
-   ]
-  },
   "E139": {
    "name": "halftone dot texture ground over the whole frame",
    "aliases": [],
@@ -1645,18 +1020,6 @@
     "halftone",
     "texture",
     "whole"
-   ]
-  },
-  "E140": {
-   "name": "serif headline stacked at the foot over the silhouette on the cover",
-   "aliases": [],
-   "concepts": [
-    "cover",
-    "foot",
-    "headline",
-    "serif",
-    "silhouette",
-    "stack"
    ]
   },
   "E141": {
@@ -1710,75 +1073,6 @@
     "white"
    ]
   },
-  "E144": {
-   "name": "white table card with a rupee glyph and two horizontal arrow bars (slide 7)",
-   "aliases": [],
-   "concepts": [
-    "arrow",
-    "bars",
-    "card",
-    "glyph",
-    "horizontal",
-    "rupee",
-    "table",
-    "white"
-   ]
-  },
-  "E145": {
-   "name": "white follow sticker at the foot with a black vertical post prop behind it (slide 8)",
-   "aliases": [],
-   "concepts": [
-    "black",
-    "follow",
-    "foot",
-    "it",
-    "prop",
-    "sticker",
-    "vertical",
-    "white"
-   ]
-  },
-  "E146": {
-   "name": "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)",
-   "aliases": [],
-   "concepts": [
-    "block",
-    "blue-grey",
-    "content",
-    "disc",
-    "foot",
-    "ground",
-    "headline",
-    "set",
-    "slate"
-   ]
-  },
-  "E147": {
-   "name": "a person cut out of a photo and pasted over a graphic field (cover, slide 3)",
-   "aliases": [],
-   "concepts": [
-    "cover",
-    "cut",
-    "field",
-    "figure",
-    "graphic",
-    "out",
-    "past",
-    "photo"
-   ]
-  },
-  "E148": {
-   "name": "halftone dot mountain shape rising behind the figure on the cover",
-   "aliases": [],
-   "concepts": [
-    "cover",
-    "disc",
-    "figure",
-    "halftone",
-    "mountain",
-    "ris"
-   ]
-  },
   "E149": {
    "name": "red halftone band across the upper half of the slide",
    "aliases": [
@@ -1789,21 +1083,6 @@
     "halftone",
     "red",
     "streak"
-   ]
-  },
-  "E150": {
-   "name": "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)",
-   "aliases": [],
-   "concepts": [
-    "block",
-    "blue-grey",
-    "content",
-    "disc",
-    "foot",
-    "ground",
-    "headline",
-    "set",
-    "slate"
    ]
   },
   "E151": {
@@ -1820,17 +1099,6 @@
     "rul",
     "table",
     "two-column"
-   ]
-  },
-  "E152": {
-   "name": "white text plate with the rbi sentences",
-   "aliases": [],
-   "concepts": [
-    "plate",
-    "rbi",
-    "sentenc",
-    "text",
-    "white"
    ]
   },
   "E153": {
@@ -1924,31 +1192,6 @@
     "streak"
    ]
   },
-  "E160": {
-   "name": "rotated lime sticker carrying the share price",
-   "aliases": [],
-   "concepts": [
-    "carry",
-    "lime",
-    "price",
-    "rotat",
-    "share",
-    "sticker"
-   ]
-  },
-  "E161": {
-   "name": "halftone head and shoulder silhouette bleeding off the right edge",
-   "aliases": [],
-   "concepts": [
-    "bleed",
-    "edge",
-    "halftone",
-    "head",
-    "off",
-    "shoulder",
-    "silhouette"
-   ]
-  },
   "E162": {
    "name": "night starfield ground of white dots on navy",
    "aliases": [],
@@ -1999,18 +1242,6 @@
     "red",
     "s",
     "streak"
-   ]
-  },
-  "E166": {
-   "name": "rotated lime sticker carrying the share price",
-   "aliases": [],
-   "concepts": [
-    "carry",
-    "lime",
-    "price",
-    "rotat",
-    "share",
-    "sticker"
    ]
   },
   "E167": {
@@ -2109,224 +1340,6 @@
     "sticker"
    ]
   },
-  "E176": {
-   "name": "two big numbers side by side flanking a 3d object",
-   "aliases": [],
-   "concepts": [
-    "d",
-    "flank",
-    "number",
-    "object",
-    "side"
-   ]
-  },
-  "E177": {
-   "name": "paired horizontal pill bars with big percentages",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "horizontal",
-    "pair",
-    "percentag",
-    "pill"
-   ]
-  },
-  "E178": {
-   "name": "headline over body at top then 3d object at the foot of the closing slide",
-   "aliases": [
-    "headline over body over object in lower third",
-    "headline over body over small object in lower third with follow footer"
-   ],
-   "concepts": [
-    "body",
-    "clos",
-    "d",
-    "foot",
-    "headline",
-    "object",
-    "then"
-   ]
-  },
-  "E179": {
-   "name": "warm cream ground world",
-   "aliases": [],
-   "concepts": [
-    "cream",
-    "ground",
-    "warm",
-    "world"
-   ]
-  },
-  "E180": {
-   "name": "purple dark ground for the data slides",
-   "aliases": [],
-   "concepts": [
-    "dark",
-    "data",
-    "for",
-    "ground",
-    "purple"
-   ]
-  },
-  "E181": {
-   "name": "left-aligned headline over stacked rows of pale bars like a line-by-line ledger",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "headline",
-    "ledger",
-    "left-align",
-    "line-by-line",
-    "pale",
-    "rows",
-    "stack"
-   ]
-  },
-  "E182": {
-   "name": "row of three photo crop tiles with captions",
-   "aliases": [],
-   "concepts": [
-    "caption",
-    "crop",
-    "grid",
-    "photo",
-    "row"
-   ]
-  },
-  "E183": {
-   "name": "headline at the foot",
-   "aliases": [],
-   "concepts": [
-    "foot",
-    "headline"
-   ]
-  },
-  "E184": {
-   "name": "row of three thumbnail cards",
-   "aliases": [],
-   "concepts": [
-    "card",
-    "row",
-    "thumbnail"
-   ]
-  },
-  "E185": {
-   "name": "tall 3d render beside text column",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "d",
-    "render",
-    "tall",
-    "text"
-   ]
-  },
-  "E186": {
-   "name": "claymation 3d render world",
-   "aliases": [],
-   "concepts": [
-    "claymation",
-    "d",
-    "render",
-    "world"
-   ]
-  },
-  "E187": {
-   "name": "3d house exterior crop",
-   "aliases": [],
-   "concepts": [
-    "crop",
-    "d",
-    "exterior",
-    "house"
-   ]
-  },
-  "E188": {
-   "name": "time-limited cover room box",
-   "aliases": [],
-   "concepts": [
-    "box",
-    "cover",
-    "room",
-    "time-limit"
-   ]
-  },
-  "E189": {
-   "name": "two big numerals flanking a centred object",
-   "aliases": [],
-   "concepts": [
-    "centr",
-    "flank",
-    "numeral",
-    "object"
-   ]
-  },
-  "E190": {
-   "name": "progress-bar pair comparison",
-   "aliases": [],
-   "concepts": [
-    "comparison",
-    "pair",
-    "progress-bar"
-   ]
-  },
-  "E191": {
-   "name": "three thumbnail row",
-   "aliases": [],
-   "concepts": [
-    "row",
-    "thumbnail"
-   ]
-  },
-  "E192": {
-   "name": "follow line as footer on slide 3",
-   "aliases": [],
-   "concepts": [
-    "follow",
-    "foot",
-    "line"
-   ]
-  },
-  "E193": {
-   "name": "three thumbnail row",
-   "aliases": [],
-   "concepts": [
-    "row",
-    "thumbnail"
-   ]
-  },
-  "E194": {
-   "name": "stacked big numbers down the left column",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "down",
-    "number",
-    "stack"
-   ]
-  },
-  "E195": {
-   "name": "small isometric house on plain ground",
-   "aliases": [],
-   "concepts": [
-    "ground",
-    "house",
-    "isometric",
-    "plain"
-   ]
-  },
-  "E196": {
-   "name": "warm cream page with one pink accent word",
-   "aliases": [],
-   "concepts": [
-    "accent",
-    "cream",
-    "page",
-    "pink",
-    "warm",
-    "word"
-   ]
-  },
   "E197": {
    "name": "two numbers side by side over a render",
    "aliases": [],
@@ -2376,18 +1389,6 @@
     "clos",
     "house",
     "render"
-   ]
-  },
-  "E202": {
-   "name": "full-bleed room render ground behind headline and body",
-   "aliases": [],
-   "concepts": [
-    "body",
-    "full-ble",
-    "ground",
-    "headline",
-    "render",
-    "room"
    ]
   },
   "E203": {
@@ -2667,18 +1668,6 @@
     "statue"
    ]
   },
-  "E226": {
-   "name": "diagonal rectangular crop edge behind the standing statue",
-   "aliases": [],
-   "concepts": [
-    "crop",
-    "diagonal",
-    "edge",
-    "rectangular",
-    "stand",
-    "statue"
-   ]
-  },
   "E227": {
    "name": "soft mask fading sculpture into the ground",
    "aliases": [],
@@ -2687,16 +1676,6 @@
     "ground",
     "mask",
     "sculpture"
-   ]
-  },
-  "E228": {
-   "name": "small rectangular sash close-up at the right edge",
-   "aliases": [],
-   "concepts": [
-    "close-up",
-    "edge",
-    "rectangular",
-    "sash"
    ]
   },
   "E229": {
@@ -2737,16 +1716,6 @@
     "through"
    ]
   },
-  "E232": {
-   "name": "saturated light-leak behind electrical cables",
-   "aliases": [],
-   "concepts": [
-    "cabl",
-    "electrical",
-    "light-leak",
-    "saturat"
-   ]
-  },
   "E233": {
    "name": "two text columns of financial comparison at the base of a photo",
    "aliases": [
@@ -2759,18 +1728,6 @@
     "foot",
     "photo",
     "text"
-   ]
-  },
-  "E234": {
-   "name": "outline box around two stacked use-of-proceeds clauses",
-   "aliases": [],
-   "concepts": [
-    "around",
-    "box",
-    "claus",
-    "outline",
-    "stack",
-    "use-of-proceed"
    ]
   },
   "E235": {
@@ -2911,20 +1868,6 @@
     "slant"
    ]
   },
-  "E246": {
-   "name": "network patch cables in dense parallel rows behind a headline plate",
-   "aliases": [],
-   "concepts": [
-    "cabl",
-    "dense",
-    "headline",
-    "network",
-    "parallel",
-    "patch",
-    "plate",
-    "rows"
-   ]
-  },
   "E247": {
    "name": "faded stage decoration printed underneath the lower body copy",
    "aliases": [],
@@ -2936,19 +1879,6 @@
     "print",
     "stage",
     "underneath"
-   ]
-  },
-  "E248": {
-   "name": "thin horizontal date rail broken by a short highlighted section",
-   "aliases": [],
-   "concepts": [
-    "dashed",
-    "date",
-    "highlight",
-    "horizontal",
-    "rail",
-    "section",
-    "short"
    ]
   },
   "E249": {
@@ -3080,18 +2010,6 @@
     "workshop"
    ]
   },
-  "E260": {
-   "name": "solid rectangular copy plates laid on top of illustrations",
-   "aliases": [],
-   "concepts": [
-    "copy",
-    "illustration",
-    "laid",
-    "plat",
-    "rectangular",
-    "solid"
-   ]
-  },
   "E261": {
    "name": "tiny brass automaton on a steel gantry with telegram wires",
    "aliases": [
@@ -3153,17 +2071,6 @@
     "rough"
    ]
   },
-  "E266": {
-   "name": "concert bill framed by draped fabric",
-   "aliases": [],
-   "concepts": [
-    "bill",
-    "concert",
-    "drap",
-    "fabric",
-    "frame"
-   ]
-  },
   "E267": {
    "name": "hands passing a brass automaton through a wagon window",
    "aliases": [],
@@ -3175,16 +2082,6 @@
     "pass",
     "through",
     "wagon"
-   ]
-  },
-  "E268": {
-   "name": "miniature rectangular reprise of the cover at lower right",
-   "aliases": [],
-   "concepts": [
-    "cover",
-    "miniature",
-    "rectangular",
-    "reprise"
    ]
   },
   "E269": {
@@ -3502,18 +2399,6 @@
     "rectangular"
    ]
   },
-  "E297": {
-   "name": "dark fades rising behind doubled headings at the foot",
-   "aliases": [],
-   "concepts": [
-    "dark",
-    "doubl",
-    "fad",
-    "foot",
-    "heading",
-    "ris"
-   ]
-  },
   "E298": {
    "name": "two vertically stacked rectangular photo fragments separated by a narrow gutter",
    "aliases": [
@@ -3623,29 +2508,6 @@
     "up"
    ]
   },
-  "E306": {
-   "name": "backlit side-profile laptop silhouette on the right",
-   "aliases": [],
-   "concepts": [
-    "backlit",
-    "laptop",
-    "side-profile",
-    "silhouette"
-   ]
-  },
-  "E307": {
-   "name": "staggered vertical optical slices climbing out of the figure",
-   "aliases": [],
-   "concepts": [
-    "climb",
-    "figure",
-    "optical",
-    "out",
-    "slic",
-    "stagger",
-    "vertical"
-   ]
-  },
   "E308": {
    "name": "laptop screen rim light on a face",
    "aliases": [],
@@ -3655,84 +2517,6 @@
     "portrait",
     "rim",
     "screen"
-   ]
-  },
-  "E309": {
-   "name": "paired index close rows with deltas inline below a single rule",
-   "aliases": [],
-   "concepts": [
-    "below",
-    "close",
-    "delta",
-    "index",
-    "inline",
-    "pair",
-    "rows",
-    "rule",
-    "single"
-   ]
-  },
-  "E310": {
-   "name": "reverse-print silhouette raising a laptop overhead",
-   "aliases": [],
-   "concepts": [
-    "laptop",
-    "overhead",
-    "rais",
-    "reverse-print",
-    "silhouette"
-   ]
-  },
-  "E311": {
-   "name": "short follow text on a rectangular plate across the lower-left picture",
-   "aliases": [],
-   "concepts": [
-    "follow",
-    "lower-left",
-    "photo",
-    "plate",
-    "rectangular",
-    "short",
-    "text"
-   ]
-  },
-  "E312": {
-   "name": "split-axis sector bar chart made of thin vertical slats",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "chart",
-    "made",
-    "sector",
-    "slat",
-    "split-axi",
-    "vertical"
-   ]
-  },
-  "E313": {
-   "name": "close-packed flat lay of circular gears and car parts",
-   "aliases": [],
-   "concepts": [
-    "car",
-    "close-pack",
-    "disc",
-    "flat",
-    "gear",
-    "lay",
-    "part"
-   ]
-  },
-  "E314": {
-   "name": "lines of company copy directly below the photo strip",
-   "aliases": [],
-   "concepts": [
-    "below",
-    "company",
-    "copy",
-    "directly",
-    "lin",
-    "photo",
-    "strip"
    ]
   },
   "E315": {
@@ -3749,16 +2533,6 @@
     "tooth"
    ]
   },
-  "E316": {
-   "name": "split wall-floor horizon behind a silhouette",
-   "aliases": [],
-   "concepts": [
-    "horizon",
-    "silhouette",
-    "split",
-    "wall-floor"
-   ]
-  },
   "E317": {
    "name": "laptop screen rim light on a face",
    "aliases": [],
@@ -3768,17 +2542,6 @@
     "portrait",
     "rim",
     "screen"
-   ]
-  },
-  "E318": {
-   "name": "image above a large figure followed by text",
-   "aliases": [],
-   "concepts": [
-    "above",
-    "figure",
-    "follow",
-    "photo",
-    "text"
    ]
   },
   "E319": {
@@ -3855,17 +2618,6 @@
     "dark",
     "follow",
     "text"
-   ]
-  },
-  "E325": {
-   "name": "two big index numerals stacked under a headline with small labels",
-   "aliases": [],
-   "concepts": [
-    "headline",
-    "index",
-    "label",
-    "numeral",
-    "stack"
    ]
   },
   "E326": {
@@ -4126,16 +2878,6 @@
     "totem"
    ]
   },
-  "E347": {
-   "name": "puddle with mirrored car and canopy",
-   "aliases": [],
-   "concepts": [
-    "canopy",
-    "car",
-    "mirror",
-    "puddle"
-   ]
-  },
   "E348": {
    "name": "amber rectangular pump windows in a two-by-three grid",
    "aliases": [],
@@ -4148,19 +2890,6 @@
     "two-by-three"
    ]
   },
-  "E349": {
-   "name": "heading above six equally weighted market rows",
-   "aliases": [],
-   "concepts": [
-    "above",
-    "equally",
-    "head",
-    "market",
-    "rows",
-    "six",
-    "weight"
-   ]
-  },
   "E350": {
    "name": "seated woman reading on a car bonnet",
    "aliases": [],
@@ -4170,17 +2899,6 @@
     "figure",
     "read",
     "seat"
-   ]
-  },
-  "E351": {
-   "name": "gradient between upper-left copy and bottom artwork",
-   "aliases": [],
-   "concepts": [
-    "artwork",
-    "between",
-    "copy",
-    "gradient",
-    "upper-left"
    ]
   },
   "E352": {
@@ -4214,32 +2932,6 @@
     "dark",
     "tanker",
     "water"
-   ]
-  },
-  "E355": {
-   "name": "five company dispatch lines above a repeated forecourt scene",
-   "aliases": [],
-   "concepts": [
-    "above",
-    "company",
-    "dispatch",
-    "five",
-    "forecourt",
-    "lin",
-    "repeat",
-    "scene"
-   ]
-  },
-  "E356": {
-   "name": "canopy strip with three illuminated rectangles at the foot of the agenda",
-   "aliases": [],
-   "concepts": [
-    "agenda",
-    "canopy",
-    "foot",
-    "illuminat",
-    "rectangl",
-    "strip"
    ]
   },
   "E357": {
@@ -4279,16 +2971,6 @@
     "pump",
     "read",
     "six"
-   ]
-  },
-  "E360": {
-   "name": "paper follow slip over the front wheel",
-   "aliases": [],
-   "concepts": [
-    "document",
-    "follow",
-    "slip",
-    "wheel"
    ]
   },
   "E361": {
@@ -4347,228 +3029,6 @@
     "totem"
    ]
   },
-  "E365": {
-   "name": "whisky tumbler and ice in the foreground on a torn release slip",
-   "aliases": [],
-   "concepts": [
-    "foreground",
-    "ice",
-    "release",
-    "slip",
-    "torn",
-    "tumbler",
-    "whisky"
-   ]
-  },
-  "E366": {
-   "name": "clerk bent over a ledger at a lamplit customs desk",
-   "aliases": [],
-   "concepts": [
-    "bent",
-    "clerk",
-    "custom",
-    "desk",
-    "lamplit",
-    "ledger"
-   ]
-  },
-  "E367": {
-   "name": "big foreground prop with a seated figure beyond it",
-   "aliases": [],
-   "concepts": [
-    "beyond",
-    "figure",
-    "foreground",
-    "it",
-    "prop",
-    "seat"
-   ]
-  },
-  "E368": {
-   "name": "transparent measuring cylinder on a diagonal with tariff labels on its scale",
-   "aliases": [],
-   "concepts": [
-    "cylinder",
-    "diagonal",
-    "label",
-    "measur",
-    "scale",
-    "tariff",
-    "transparent"
-   ]
-  },
-  "E369": {
-   "name": "bank guarantee envelope held toward the viewer by a uniformed clerk",
-   "aliases": [
-    "bank guarantee envelope held across a counter by the assessor"
-   ],
-   "concepts": [
-    "bank",
-    "clerk",
-    "envelope",
-    "guarantee",
-    "held",
-    "toward",
-    "uniform",
-    "viewer"
-   ]
-  },
-  "E370": {
-   "name": "head-on uniformed clerk framed within a painted border",
-   "aliases": [],
-   "concepts": [
-    "clerk",
-    "frame",
-    "head-on",
-    "paint",
-    "uniform",
-    "within"
-   ]
-  },
-  "E371": {
-   "name": "overhead circular vat with a stream of liquid falling into its centre",
-   "aliases": [],
-   "concepts": [
-    "centre",
-    "disc",
-    "fall",
-    "liquid",
-    "overhead",
-    "stream",
-    "vat"
-   ]
-  },
-  "E372": {
-   "name": "nosing glass held over the vat by a hand",
-   "aliases": [],
-   "concepts": [
-    "glas",
-    "hand",
-    "held",
-    "nos",
-    "vat"
-   ]
-  },
-  "E373": {
-   "name": "clipboard at the vat rim with the copy running over it",
-   "aliases": [
-    "clipboard at the vat rim"
-   ],
-   "concepts": [
-    "clipboard",
-    "copy",
-    "it",
-    "rim",
-    "runn",
-    "vat"
-   ]
-  },
-  "E374": {
-   "name": "two different heights of stacked slips with rates checked side by side",
-   "aliases": [],
-   "concepts": [
-    "check",
-    "different",
-    "height",
-    "rat",
-    "side",
-    "slip",
-    "stack"
-   ]
-  },
-  "E375": {
-   "name": "ledger and pen in a soft-edged inset",
-   "aliases": [],
-   "concepts": [
-    "inset",
-    "ledger",
-    "pen",
-    "soft-edg"
-   ]
-  },
-  "E376": {
-   "name": "two narrow text columns below a single inset picture",
-   "aliases": [
-    "two narrow text columns below a paired inset"
-   ],
-   "concepts": [
-    "bars",
-    "below",
-    "inset",
-    "narrow",
-    "photo",
-    "single",
-    "text"
-   ]
-  },
-  "E377": {
-   "name": "string-tied packet of documents alone at the centre",
-   "aliases": [],
-   "concepts": [
-    "alone",
-    "centre",
-    "document",
-    "packet",
-    "string-ti"
-   ]
-  },
-  "E378": {
-   "name": "gouache and pencil grain over paper",
-   "aliases": [],
-   "concepts": [
-    "document",
-    "gouache",
-    "grain",
-    "pencil"
-   ]
-  },
-  "E379": {
-   "name": "stippled pool of lamplight across a desk",
-   "aliases": [],
-   "concepts": [
-    "desk",
-    "lamplight",
-    "pool",
-    "stippl"
-   ]
-  },
-  "E380": {
-   "name": "three assessment stations on a counter with a slip, stamp, open ledger and small folded bill",
-   "aliases": [],
-   "concepts": [
-    "assessment",
-    "bill",
-    "counter",
-    "fold",
-    "ledger",
-    "open",
-    "slip",
-    "stamp",
-    "station"
-   ]
-  },
-  "E381": {
-   "name": "head-on assessor with a lamp and casks behind the counter",
-   "aliases": [],
-   "concepts": [
-    "assessor",
-    "cask",
-    "counter",
-    "head-on",
-    "lamp"
-   ]
-  },
-  "E382": {
-   "name": "ledger and pen beside a cropped photograph of the countryside",
-   "aliases": [],
-   "concepts": [
-    "countryside",
-    "cropp",
-    "ledger",
-    "pen",
-    "photo"
-   ]
-  },
   "E383": {
    "name": "painterly illustrated clerk at a desk by a lantern",
    "aliases": [
@@ -4583,81 +3043,6 @@
     "painterly"
    ]
   },
-  "E384": {
-   "name": "whisky tumbler glass prop",
-   "aliases": [
-    "whisky tumbler glass with ice on cover"
-   ],
-   "concepts": [
-    "glas",
-    "prop",
-    "tumbler",
-    "whisky"
-   ]
-  },
-  "E385": {
-   "name": "oak barrel backdrop",
-   "aliases": [],
-   "concepts": [
-    "backdrop",
-    "barrel",
-    "oak"
-   ]
-  },
-  "E386": {
-   "name": "stacks of paper piles as bars",
-   "aliases": [
-    "two paper stacks as bar comparison"
-   ],
-   "concepts": [
-    "bars",
-    "document",
-    "pil",
-    "stack"
-   ]
-  },
-  "E387": {
-   "name": "stamp and ledger props row",
-   "aliases": [],
-   "concepts": [
-    "ledger",
-    "prop",
-    "row",
-    "stamp"
-   ]
-  },
-  "E388": {
-   "name": "two-column big numerals side by side",
-   "aliases": [],
-   "concepts": [
-    "numeral",
-    "side",
-    "two-column"
-   ]
-  },
-  "E389": {
-   "name": "full-bleed single warm brown painted world on every slide",
-   "aliases": [
-    "single warm brick-red painted world across all slides"
-   ],
-   "concepts": [
-    "brown",
-    "full-ble",
-    "paint",
-    "single",
-    "warm",
-    "world"
-   ]
-  },
-  "E390": {
-   "name": "serif headline top left over painting",
-   "aliases": [],
-   "concepts": [
-    "headline",
-    "paint",
-    "serif"
-   ]
-  },
   "E391": {
    "name": "photo crop pair side by side",
    "aliases": [
@@ -4669,26 +3054,6 @@
     "pair",
     "photo",
     "side"
-   ]
-  },
-  "E392": {
-   "name": "tied parcel bundle on last slide",
-   "aliases": [],
-   "concepts": [
-    "bundle",
-    "last",
-    "parcel",
-    "tied"
-   ]
-  },
-  "E393": {
-   "name": "row of three small desk props on a table",
-   "aliases": [],
-   "concepts": [
-    "desk",
-    "prop",
-    "row",
-    "table"
    ]
   },
   "E394": {
@@ -4714,26 +3079,6 @@
     "tied"
    ]
   },
-  "E396": {
-   "name": "dark caption plates over painted art",
-   "aliases": [],
-   "concepts": [
-    "art",
-    "caption",
-    "dark",
-    "paint",
-    "plat"
-   ]
-  },
-  "E397": {
-   "name": "headline top over art over body",
-   "aliases": [],
-   "concepts": [
-    "art",
-    "body",
-    "headline"
-   ]
-  },
   "E398": {
    "name": "whisky tumbler with old clerk reading a ledger beside a lantern",
    "aliases": [],
@@ -4749,7 +3094,9 @@
   },
   "E399": {
    "name": "two stacks of paper sheets with big rupee numerals",
-   "aliases": [],
+   "aliases": [
+    "big stacked rupee numeral card across the top of slide 2"
+   ],
    "concepts": [
     "document",
     "numeral",
@@ -4780,107 +3127,6 @@
     "stand"
    ]
   },
-  "E402": {
-   "name": "red velvet curtains framing a stage",
-   "aliases": [],
-   "concepts": [
-    "curtain",
-    "fram",
-    "red",
-    "stage",
-    "velvet"
-   ]
-  },
-  "E403": {
-   "name": "spotlight beams on a stage floor",
-   "aliases": [],
-   "concepts": [
-    "beam",
-    "foot",
-    "spotlight",
-    "stage"
-   ]
-  },
-  "E404": {
-   "name": "woman figure standing at a stage edge",
-   "aliases": [
-    "woman at a stage edge"
-   ],
-   "concepts": [
-    "edge",
-    "figure",
-    "stage",
-    "stand"
-   ]
-  },
-  "E405": {
-   "name": "headline over chart over data table",
-   "aliases": [
-    "headline over a ruled data table"
-   ],
-   "concepts": [
-    "chart",
-    "data",
-    "headline",
-    "table"
-   ]
-  },
-  "E406": {
-   "name": "stage lamp close-up",
-   "aliases": [],
-   "concepts": [
-    "close-up",
-    "lamp",
-    "stage"
-   ]
-  },
-  "E407": {
-   "name": "paper ticket prop on a solid cream slide",
-   "aliases": [],
-   "concepts": [
-    "cream",
-    "document",
-    "prop",
-    "solid"
-   ]
-  },
-  "E408": {
-   "name": "ghost under a sheet on stage",
-   "aliases": [
-    "ghost under a sheet on a stage"
-   ],
-   "concepts": [
-    "ghost",
-    "sheet",
-    "stage"
-   ]
-  },
-  "E409": {
-   "name": "small dioramas in spotlight cones split in two panels",
-   "aliases": [],
-   "concepts": [
-    "con",
-    "diorama",
-    "panel",
-    "split",
-    "spotlight"
-   ]
-  },
-  "E410": {
-   "name": "ruled list of stocks with green and red deltas",
-   "aliases": [
-    "ruled stock list with green red deltas",
-    "ruled stock list with green/red deltas"
-   ],
-   "concepts": [
-    "delta",
-    "green",
-    "list",
-    "red",
-    "rul",
-    "stock"
-   ]
-  },
   "E411": {
    "name": "line chart with a threshold band",
    "aliases": [],
@@ -4889,49 +3135,6 @@
     "line",
     "streak",
     "threshold"
-   ]
-  },
-  "E412": {
-   "name": "plank floor strip",
-   "aliases": [],
-   "concepts": [
-    "foot",
-    "plank",
-    "strip"
-   ]
-  },
-  "E413": {
-   "name": "diorama props in spotlight cone",
-   "aliases": [
-    "diorama props in a spotlight cone"
-   ],
-   "concepts": [
-    "cone",
-    "diorama",
-    "prop",
-    "spotlight"
-   ]
-  },
-  "E414": {
-   "name": "paper ticket prop in a spotlight pool",
-   "aliases": [
-    "paper ticket in a spotlight pool"
-   ],
-   "concepts": [
-    "document",
-    "pool",
-    "prop",
-    "spotlight"
-   ]
-  },
-  "E415": {
-   "name": "empty stage with curtain frame",
-   "aliases": [],
-   "concepts": [
-    "curtain",
-    "empty",
-    "frame",
-    "stage"
    ]
   },
   "E416": {
@@ -4944,20 +3147,6 @@
     "threshold"
    ]
   },
-  "E417": {
-   "name": "dark slides in a row, light slide, dark slides, ending on a stage picture",
-   "aliases": [
-    "dark run / one light / dark run ending on a stage picture"
-   ],
-   "concepts": [
-    "dark",
-    "end",
-    "light",
-    "photo",
-    "row",
-    "stage"
-   ]
-  },
   "E418": {
    "name": "line chart with a threshold band",
    "aliases": [],
@@ -4966,156 +3155,6 @@
     "line",
     "streak",
     "threshold"
-   ]
-  },
-  "E419": {
-   "name": "river ghat stone wall photograph on every slide",
-   "aliases": [],
-   "concepts": [
-    "ghat",
-    "photo",
-    "river",
-    "stone",
-    "wall"
-   ]
-  },
-  "E420": {
-   "name": "stone steps down to water",
-   "aliases": [],
-   "concepts": [
-    "down",
-    "step",
-    "stone",
-    "water"
-   ]
-  },
-  "E421": {
-   "name": "water reflection along the foot",
-   "aliases": [],
-   "concepts": [
-    "foot",
-    "reflection",
-    "water"
-   ]
-  },
-  "E422": {
-   "name": "line chart with threshold line on a light page",
-   "aliases": [],
-   "concepts": [
-    "chart",
-    "light",
-    "line",
-    "page",
-    "threshold"
-   ]
-  },
-  "E423": {
-   "name": "paired led and lagged columns",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "lagg",
-    "led",
-    "pair"
-   ]
-  },
-  "E424": {
-   "name": "five-row stock list with percentages",
-   "aliases": [],
-   "concepts": [
-    "five-row",
-    "list",
-    "percentag",
-    "stock"
-   ]
-  },
-  "E425": {
-   "name": "follow sign plate pinned on the wall",
-   "aliases": [],
-   "concepts": [
-    "follow",
-    "pinn",
-    "plate",
-    "sign",
-    "wall"
-   ]
-  },
-  "E426": {
-   "name": "medium-size green percentage figure with small label above, left aligned, over a photo plate",
-   "aliases": [],
-   "concepts": [
-    "above",
-    "align",
-    "figure",
-    "green",
-    "label",
-    "medium-size",
-    "percentage",
-    "photo",
-    "plate"
-   ]
-  },
-  "E427": {
-   "name": "river-gauge ghat photograph world",
-   "aliases": [],
-   "concepts": [
-    "ghat",
-    "photo",
-    "river-gauge",
-    "world"
-   ]
-  },
-  "E428": {
-   "name": "washed stone-photo texture ground behind text",
-   "aliases": [],
-   "concepts": [
-    "ground",
-    "stone-photo",
-    "text",
-    "texture",
-    "wash"
-   ]
-  },
-  "E429": {
-   "name": "stepped ghat stairs photograph",
-   "aliases": [],
-   "concepts": [
-    "ghat",
-    "photo",
-    "stair",
-    "stepp"
-   ]
-  },
-  "E430": {
-   "name": "tarp-covered boat lit by a lantern photograph",
-   "aliases": [],
-   "concepts": [
-    "boat",
-    "lantern",
-    "lit",
-    "photo",
-    "tarp-cover"
-   ]
-  },
-  "E431": {
-   "name": "cream plaque follow sign on the photo",
-   "aliases": [],
-   "concepts": [
-    "cream",
-    "follow",
-    "photo",
-    "plaque",
-    "sign"
-   ]
-  },
-  "E432": {
-   "name": "two-column led/lagged table",
-   "aliases": [],
-   "concepts": [
-    "lagg",
-    "led",
-    "table",
-    "two-column"
    ]
   },
   "E433": {
@@ -5238,21 +3277,6 @@
     "square-tile"
    ]
   },
-  "E443": {
-   "name": "inset steel tube catalogue photograph over enlarged hollow section stack",
-   "aliases": [],
-   "concepts": [
-    "catalogue",
-    "enlarg",
-    "hollow",
-    "inset",
-    "photo",
-    "section",
-    "stack",
-    "steel",
-    "tube"
-   ]
-  },
   "E444": {
    "name": "isolated cut loaf at foot of follow slide",
    "aliases": [],
@@ -5318,26 +3342,6 @@
     "tube"
    ]
   },
-  "E449": {
-   "name": "two wrestlers grappling illustration",
-   "aliases": [],
-   "concepts": [
-    "grappl",
-    "illustration",
-    "wrestler"
-   ]
-  },
-  "E450": {
-   "name": "ink-and-colour illustrated painting medium across all slides",
-   "aliases": [],
-   "concepts": [
-    "all",
-    "illustrat",
-    "ink-and-colour",
-    "medium",
-    "paint"
-   ]
-  },
   "E451": {
    "name": "four-panel comic grid of company cards",
    "aliases": [
@@ -5349,48 +3353,6 @@
     "company",
     "four-panel",
     "grid"
-   ]
-  },
-  "E452": {
-   "name": "timeline of cards pinned on a clothesline",
-   "aliases": [],
-   "concepts": [
-    "card",
-    "clothesline",
-    "pinn",
-    "timeline"
-   ]
-  },
-  "E453": {
-   "name": "ornamental arch frame with peeling plaster",
-   "aliases": [],
-   "concepts": [
-    "arch",
-    "frame",
-    "ornamental",
-    "peel",
-    "plaster"
-   ]
-  },
-  "E454": {
-   "name": "data card with highlighted rows over a figure",
-   "aliases": [],
-   "concepts": [
-    "card",
-    "data",
-    "figure",
-    "highlight",
-    "rows"
-   ]
-  },
-  "E455": {
-   "name": "hands over a ledger book with coins",
-   "aliases": [],
-   "concepts": [
-    "book",
-    "coin",
-    "hand",
-    "ledger"
    ]
   },
   "E456": {
@@ -5502,20 +3464,6 @@
     "orange"
    ]
   },
-  "E466": {
-   "name": "cardboard box holding three blue bars of increasing height with labels",
-   "aliases": [],
-   "concepts": [
-    "bars",
-    "blue",
-    "box",
-    "cardboard",
-    "height",
-    "hold",
-    "increas",
-    "label"
-   ]
-  },
   "E467": {
    "name": "split panel of cream column beside glossy orange column",
    "aliases": [
@@ -5543,48 +3491,6 @@
     "pad",
     "slip",
     "stack"
-   ]
-  },
-  "E469": {
-   "name": "tag label on the orange pad",
-   "aliases": [],
-   "concepts": [
-    "label",
-    "orange",
-    "pad",
-    "tag"
-   ]
-  },
-  "E470": {
-   "name": "giant display headline with the last word in orange",
-   "aliases": [],
-   "concepts": [
-    "display",
-    "giant",
-    "headline",
-    "last",
-    "orange",
-    "word"
-   ]
-  },
-  "E471": {
-   "name": "small inline crop of the box beside a word",
-   "aliases": [],
-   "concepts": [
-    "box",
-    "crop",
-    "inline",
-    "word"
-   ]
-  },
-  "E472": {
-   "name": "torn-edge paper sheet card",
-   "aliases": [],
-   "concepts": [
-    "card",
-    "document",
-    "sheet",
-    "torn-edge"
    ]
   },
   "E473": {
@@ -5626,19 +3532,6 @@
     "wall"
    ]
   },
-  "E476": {
-   "name": "warm tan studio ground with glossy orange surfaces",
-   "aliases": [],
-   "concepts": [
-    "glossy",
-    "ground",
-    "orange",
-    "studio",
-    "surfac",
-    "tan",
-    "warm"
-   ]
-  },
   "E482": {
    "name": "blue down arrow and orange up arrow stuck on the box face",
    "aliases": [
@@ -5656,18 +3549,6 @@
     "up"
    ]
   },
-  "E483": {
-   "name": "orange percentage numeral set inside the headline",
-   "aliases": [],
-   "concepts": [
-    "headline",
-    "inside",
-    "numeral",
-    "orange",
-    "percentage",
-    "set"
-   ]
-  },
   "E484": {
    "name": "glossy orange ribbon swoosh across the slide",
    "aliases": [],
@@ -5675,21 +3556,6 @@
     "glossy",
     "orange",
     "streak"
-   ]
-  },
-  "E485": {
-   "name": "line chart of a stock decline with dashed threshold lines and an orange tail",
-   "aliases": [],
-   "concepts": [
-    "chart",
-    "dashed",
-    "decline",
-    "lin",
-    "line",
-    "orange",
-    "stock",
-    "tail",
-    "threshold"
    ]
   },
   "E486": {
@@ -5712,16 +3578,6 @@
     "headline",
     "photo",
     "streak"
-   ]
-  },
-  "E488": {
-   "name": "exchange label line under the wordmark",
-   "aliases": [],
-   "concepts": [
-    "exchange",
-    "label",
-    "line",
-    "wordmark"
    ]
   },
   "E489": {
@@ -5785,16 +3641,6 @@
     "white"
    ]
   },
-  "E493": {
-   "name": "green and crimson satin drape",
-   "aliases": [],
-   "concepts": [
-    "crimson",
-    "drape",
-    "green",
-    "satin"
-   ]
-  },
   "E494": {
    "name": "white marble slab and block",
    "aliases": [
@@ -5805,32 +3651,6 @@
     "marble",
     "slab",
     "white"
-   ]
-  },
-  "E495": {
-   "name": "pearl spheres",
-   "aliases": [],
-   "concepts": [
-    "pearl",
-    "spher"
-   ]
-  },
-  "E496": {
-   "name": "marble staircase",
-   "aliases": [],
-   "concepts": [
-    "marble",
-    "staircase"
-   ]
-  },
-  "E497": {
-   "name": "ruled list of six movers",
-   "aliases": [],
-   "concepts": [
-    "list",
-    "mover",
-    "rul",
-    "six"
    ]
   },
   "E498": {
@@ -5844,46 +3664,6 @@
     "still-life",
     "studio",
     "world"
-   ]
-  },
-  "E499": {
-   "name": "solid pink follow card with a repeated scales-and-column image",
-   "aliases": [],
-   "concepts": [
-    "card",
-    "follow",
-    "photo",
-    "pink",
-    "repeat",
-    "scales-and-column",
-    "solid"
-   ]
-  },
-  "E500": {
-   "name": "giant numeral at the foot over small body text",
-   "aliases": [],
-   "concepts": [
-    "body",
-    "foot",
-    "giant",
-    "numeral",
-    "text"
-   ]
-  },
-  "E501": {
-   "name": "pearl spheres",
-   "aliases": [],
-   "concepts": [
-    "pearl",
-    "spher"
-   ]
-  },
-  "E502": {
-   "name": "marble staircase",
-   "aliases": [],
-   "concepts": [
-    "marble",
-    "staircase"
    ]
   },
   "E503": {
@@ -5926,6 +3706,125 @@
     "card",
     "follow",
     "streak"
+   ]
+  },
+  "E507": {
+   "name": "coral boat hull and coral buoys dotted through the painted water (cover)",
+   "aliases": [],
+   "concepts": [
+    "boat",
+    "buoy",
+    "coral",
+    "cover",
+    "dashed",
+    "hull",
+    "paint",
+    "through",
+    "water"
+   ]
+  },
+  "E508": {
+   "name": "headline set across the painted water at the foot of the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "foot",
+    "headline",
+    "paint",
+    "set",
+    "water"
+   ]
+  },
+  "E510": {
+   "name": "tall coral slab at the right edge beside body text (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "coral",
+    "edge",
+    "slab",
+    "tall",
+    "text"
+   ]
+  },
+  "E511": {
+   "name": "narrow right-hand column of small labels beside a headline-and-body stack",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline-and-body",
+    "label",
+    "narrow",
+    "right-hand",
+    "stack"
+   ]
+  },
+  "E512": {
+   "name": "dark night harbour with distant lit windows and a lone boom (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "boom",
+    "dark",
+    "distant",
+    "frame",
+    "harbour",
+    "lit",
+    "lone",
+    "time"
+   ]
+  },
+  "E513": {
+   "name": "type-only follow card on seaglass with a soft diagonal wash (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "diagonal",
+    "follow",
+    "seaglas",
+    "type-only",
+    "wash"
+   ]
+  },
+  "E518": {
+   "name": "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "crane",
+    "full-ble",
+    "harbour",
+    "kelp",
+    "paint",
+    "panorama",
+    "quay",
+    "rigg",
+    "skyline",
+    "water"
+   ]
+  },
+  "E519": {
+   "name": "painted illustration world behind the cover headline, re-cropped as an inset on slide 3",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "illustration",
+    "inset",
+    "paint",
+    "re-cropp",
+    "world"
+   ]
+  },
+  "E520": {
+   "name": "kelp water band running across the foot of the explainer slides",
+   "aliases": [],
+   "concepts": [
+    "explainer",
+    "foot",
+    "kelp",
+    "runn",
+    "streak",
+    "water"
    ]
   }
  },
@@ -6792,6 +4691,34 @@
     "giant numeral at the foot of the slide",
     "list of lines with thin rules",
     "follow card as ribbon and column art"
+   ]
+  },
+  "evening-2026-12-09": {
+   "elements": [
+    "E518",
+    "E519",
+    "E507",
+    "E508",
+    "E520",
+    "E510",
+    "E399",
+    "E511",
+    "E512",
+    "E002",
+    "E162",
+    "E513"
+   ],
+   "phrases": [
+    "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
+    "painted illustration world behind the cover headline, re-cropped as an inset on slide 3",
+    "coral boat hull and coral buoys dotted through the painted water (cover)",
+    "headline set across the painted water at the foot of the cover",
+    "kelp water band running across the foot of the explainer slides",
+    "tall coral slab at the right edge beside body text (slide 3)",
+    "big stacked rupee numeral card across the top of slide 2",
+    "narrow right-hand column of small labels beside a headline-and-body stack",
+    "dark night harbour with distant lit windows and a lone boom (slide 5)",
+    "type-only follow card on seaglass with a soft diagonal wash (slide 8)"
    ]
   }
  }

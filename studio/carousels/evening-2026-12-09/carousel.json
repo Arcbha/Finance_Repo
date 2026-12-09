@@ -11,15 +11,21 @@
    "type": "cover",
    "poster": "evening-2026-12-09-cover",
    "title": "₹8,872 crore for ports, but states must win it",
-   "slot": "signature"
+   "slot": "signature",
+   "chromeColors": {
+    "wm": "#1F2418",
+    "brand": "#A8362A",
+    "swipe": "#1F2418"
+   },
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
    "frame": 0,
    "heading": "Ten years. ₹887 crore a year.",
    "copy": [
-    "Cabinet cleared ₹8,872.85 crore on 9 December 2026.",
-    "Spread over ten years, that is ₹887 crore a year.",
+    "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December.",
+    "Over ten years, that is ₹887 crore a year.",
     "₹2.43 crore a day. Our arithmetic."
    ],
    "slot": "data",
@@ -41,7 +47,7 @@
    ],
    "palette": {
     "ground": "#F2F0D8",
-    "accent": "#E4553F"
+    "accent": "#A8362A"
    },
    "chromeColors": {
     "wm": "#1F2418",
@@ -57,7 +63,7 @@
   {
    "type": "clip",
    "frame": 0,
-   "heading": "Centre pays half, only to a winner.",
+   "heading": "Centre pays up to half, only to a winner.",
    "copy": [
     "Grant covers up to 50% of project cost.",
     "A state enters a challenge, then signs reform terms.",
@@ -92,7 +98,7 @@
     "Up to 50% of project cost; up to 100% for islands"
    ],
    "palette": {
-    "ground": "#F6EEDC",
+    "ground": "#F2F0D8",
     "accent": "#A8362A"
    },
    "chromeColors": {
@@ -112,7 +118,7 @@
    "heading": "Grant reaches states and major ports.",
    "copy": [
     "Adani Ports, JSW Infrastructure: private berths.",
-    "Both sit outside. CONCOR hauls boxes inland.",
+    "Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland.",
     "₹8,872 crore reaches no private terminal."
    ],
    "slot": "proof",
@@ -126,14 +132,14 @@
    "cite": "F1, F8",
    "art": "A salt-board map of India's coastline; three coral pins mark private berths behind a low black rope, two kelp arrows point inland along a rail line.",
    "artFact": "The eligible list names states, union territories, major ports and government agencies — private operators are not on it.",
-   "openLine": "Now the number that makes ₹887 crore small.",
+   "openLine": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 crore small.",
    "pays": "Answers the challenge's guess: private terminals are outside, so the eligible set is states, territories, major ports, agencies.",
    "labels": [
     "Eligible: states, union territories, major ports, agencies"
    ],
    "palette": {
     "ground": "#CFE2CC",
-    "accent": "#A8362A"
+    "accent": "#3E6630"
    },
    "chromeColors": {
     "wm": "#1F2418",
@@ -179,9 +185,9 @@
     "accent": "#FF8A70"
    },
    "chromeColors": {
-    "wm": "#C4C6A8",
+    "wm": "#F6EEDC",
     "brand": "#FF8A70",
-    "swipe": "#C4C6A8"
+    "swipe": "#F6EEDC"
    },
    "chromeInk": "light",
    "seedreamAssets": [
@@ -194,9 +200,9 @@
    "frame": 0,
    "heading": "₹887 crore backs at most ₹1,774 crore.",
    "copy": [
-    "The cap is half, so a state finds the rest.",
+    "The cap is half, so states fund the rest.",
     "If fully spent, ₹1,774 crore of projects a year.",
-    "Our arithmetic, not a forecast."
+    "Our arithmetic: the most the centre backs."
    ],
    "slot": "explainer",
    "component": "BODY 3",
@@ -217,7 +223,7 @@
    ],
    "palette": {
     "ground": "#F2F0D8",
-    "accent": "#E4553F"
+    "accent": "#3E6630"
    },
    "chromeColors": {
     "wm": "#1F2418",
@@ -235,8 +241,8 @@
    "frame": 0,
    "heading": "Ten years, one signature decides.",
    "copy": [
-    "The money is not the plan.",
-    "The challenge is."
+    "The money is the lever.",
+    "The challenge is the plan."
    ],
    "slot": "explainer",
    "component": "CLOSING",
@@ -251,7 +257,7 @@
    "artFact": "Nothing in the scheme moves to a state before it wins a challenge and signs reform commitments.",
    "closing": true,
    "palette": {
-    "ground": "#F6EEDC",
+    "ground": "#CFE2CC",
     "accent": "#A8362A"
    },
    "chromeColors": {
@@ -308,7 +314,6 @@
   "BODY 1": 3,
   "REHOOK 1": 4,
   "BODY 2": 5,
-  "BODY 3": 6,
   "CLOSING": 7,
   "CTA": 8
  },
@@ -343,7 +348,8 @@
  },
  "acronyms": [
   "MTPA",
-  "CONCOR"
+  "CONCOR",
+  "JSW"
  ],
  "f1Key": "F1 = notes.md fact #1 (₹8,872.85 crore, FY27–FY36); F2 = #2 (₹887 crore a year, our arithmetic); F3 = 160 MTPA; F4 = five clusters; F5 = eighteen island projects; F6 = 50%/100% cap; F7 = challenge mode + reform MoU; F8 = eligible recipients",
  "fonts": {

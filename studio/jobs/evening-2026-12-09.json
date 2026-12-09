@@ -64,18 +64,22 @@
   {
    "stage": "desk",
    "at": "2026-12-09T23:12:32Z"
+  },
+  {
+   "stage": "render-2",
+   "at": "2026-12-09T23:25:06Z"
   }
  ],
  "command": "/deepdive evening 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk",
- "next": "cover option c",
- "updated": "2026-12-09T23:12:32Z",
+ "stage": "render-2",
+ "next": "fix: slide 1+5 header contrast (move/scrim wordmark), notes.md Structure (LOCK-IN type, REHOOK 2), Spacing measure error (custom pages), slide-3 ground stone→salt (earth gate), freshness review (split: record elements), desk re-run with fixes applied, then cover loop (poster.py loop) + final carousel.py",
+ "updated": "2026-12-09T23:25:06Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
- "progress": "final",
+ "agent": "engine",
+ "progress": "slides 1-8 built, audit 5 ✗",
  "heartbeat": "2026-12-09T15:07:30Z",
  "cost": {
   "session_pct": 24.0,

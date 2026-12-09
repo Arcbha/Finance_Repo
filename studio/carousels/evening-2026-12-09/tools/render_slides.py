@@ -30,15 +30,19 @@ h1{font:600 82px/1.02 var(--head)}
 .lead{font:600 34px/1.3 var(--body)}
 .follow{font:600 38px/1.2 var(--head);color:var(--accent_text)}
 .strip{background:var(--ground);border-top:2px solid var(--hairline);padding-top:16px}
-#s2 .tag{top:150px;width:640px}
-#s2 .board{top:452px;width:660px;padding:26px 24px 22px}
+#s2 .flow{position:absolute;left:72px;top:150px;width:936px}
+#s2 .blk{position:static;left:auto;padding:16px 20px}
+#s2 .tag{margin-top:0;font:600 26px/1.3 var(--body);color:var(--soft)}
+#s2 .board{margin-top:28px;padding:24px 24px 22px}
 #s2 .board .ten{font:600 52px/1 var(--head);color:var(--soft)}
-#s2 .board .yr{font:600 56px/1 var(--head)}
-#s2 .note{top:900px;width:600px;font:400 31px/1.3 var(--body)}
-#s2 .data{top:1000px;width:936px}
+#s2 .board .rule{margin:20px 0 12px}
+#s2 .board .num{font:600 132px/0.92 var(--head);letter-spacing:-2px}
+#s2 .board .yr{margin-top:16px;font:600 52px/1 var(--head)}
+#s2 .note{margin-top:16px;font:400 32px/1.3 var(--body)}
+#s2 .data{margin-top:24px}
 #s2 .data .lab{font:600 23px/1.3 var(--body);color:var(--soft)}
-#s2 .data .arith{font:600 33px/1.25 var(--body);margin:10px 0 8px}
-#s2 .q{top:1122px;width:760px;font:600 32px/1.2 var(--head)}
+#s2 .data .arith{font:600 32px/1.25 var(--body);margin:14px 0 12px}
+#s2 .q{margin-top:24px;font:600 32px/1.2 var(--head)}
 #s3 .head{top:150px;width:800px}
 #s3 .body{top:640px;width:700px}
 #s3 .body p+p{margin-top:15px}
@@ -59,14 +63,17 @@ pages = {}
 s2 = spec["slides"][1]; c2 = s2["copy"]
 pages[2] = (
     f'<img src="/{s2["seedreamAssets"][0]}" alt="{escape(s2["art"], quote=True)}">'
-    + blk("tag", escape(c2[0]))
-    + blk("board", '<p class="ten">Ten years.</p><div class="rule"></div>'
-                   f'<p class="num">₹887 crore</p><p class="yr">a year.</p>')
-    + blk("note", escape(c2[1]))
-    + blk("data", f'<p class="lab">{escape(s2["labels"][0])}</p>'
-                  f'<p class="arith">{escape(c2[2])}</p>'
-                  f'<p class="lab">{escape(s2["labels"][1])}</p>')
-    + blk("q", escape(s2["openLine"]))
+    + '<div class="flow">'
+    + blk("tag", f'<p data-t data-role="kicker">{escape(c2[0])}</p>')
+    + blk("board", '<p class="ten" data-t data-role="heading">Ten years.</p><div class="rule"></div>'
+                   f'<p class="num" data-t data-role="figure">₹887 crore</p>'
+                   '<p class="yr" data-t data-role="figure">a year.</p>')
+    + blk("note", f'<p data-t data-role="caption">{escape(c2[1])}</p>')
+    + blk("data", f'<p class="lab" data-t data-role="data">{escape(s2["labels"][0])}</p>'
+                  f'<p class="arith" data-t data-role="data">{escape(c2[2])}</p>'
+                  f'<p class="lab" data-t data-role="data">{escape(s2["labels"][1])}</p>')
+    + blk("q", f'<p data-t data-role="rehook">{escape(s2["openLine"])}</p>')
+    + '</div>'
 )
 s3 = spec["slides"][2]; c3 = s3["copy"]
 pages[3] = (
@@ -97,8 +104,29 @@ for n in (2, 3, 4):
     doc = doc.replace(f'src="/{spec["slides"][n-1]["seedreamAssets"][0]}"',
                       f'src="{(ROOT / spec["slides"][n-1]["seedreamAssets"][0]).as_uri()}"')
     jobs.append((doc, build / f"slide-{n}.png", False))
-asyncio.run(render_html(jobs, measure=False))
+meas = asyncio.run(render_html(jobs, measure=True))
 from PIL import Image
-for n in (2, 3, 4):
+for n, m in zip((2, 3, 4), meas):
     im = Image.open(build / f"slide-{n}.png"); im.resize((1080, 1350), Image.LANCZOS).save(build / f"slide-{n}-1x.png")
-    print(n, im.size, "->", (build / f"slide-{n}-1x.png").stat().st_size)
+    print(n, im.size, "->", (build / f"slide-{n}-1x.png").stat().st_size, f"· {len(m)} text nodes")
+
+bad = []
+for x in meas[0]:                                  # slide 2: margins, clipping, bottom safe area
+    if x["x"] < 72 - 0.5 or x["x"] + x["w"] > 1008 + 0.5:
+        bad.append(f"s2 margin '{x['text'][:24]}' x={x['x']:.0f}..{x['x'] + x['w']:.0f}")
+    if x["y"] + x["h"] > 1280 + 0.5:
+        bad.append(f"s2 past safe area '{x['text'][:24]}' bottom={x['y'] + x['h']:.0f}")
+    if x.get("over"):
+        bad.append(f"s2 clipped '{x['text'][:24]}'")
+rects = sorted((x for x in meas[0] if x["w"]), key=lambda x: x["y"])
+for a, b in zip(rects, rects[1:]):                 # no two text blocks may touch
+    if b["y"] < a["y"] + a["h"] - 1 and b["x"] < a["x"] + a["w"] - 1 and a["x"] < b["x"] + b["w"] - 1:
+        bad.append(f"s2 overlap '{a['text'][:18]}' / '{b['text'][:18]}'")
+    gap = b["y"] - (a["y"] + a["h"])               # kicker→heading 28, heading→figure 32, figure→caption 12,
+    NEED = [28, 32, 12, 12, 24, 12, 12, 24]        # caption→body 24, body→rehook 24, min 12 inside a plate
+    i = rects.index(a)
+    need = NEED[i] if i < len(NEED) else 12
+    if gap < need - 0.5:
+        bad.append(f"s2 gap {gap:.0f}<{need} '{a['text'][:18]}' / '{b['text'][:18]}'")
+print("layout:", "clean" if not bad else "\n  ".join(bad))
+print("s2 boxes:", " | ".join(f"{x['y']:.0f}+{x['h']:.0f}={x['y']+x['h']:.0f} {x['text'][:14]}" for x in rects))

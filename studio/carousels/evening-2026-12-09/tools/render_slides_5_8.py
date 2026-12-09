@@ -110,7 +110,7 @@ def vars_(n):
         return (f"--head:{HEAD};--body:{BODY};--ground:{C['harbour_night']};--ink:{C['stone']};--soft:{C['soft_dark']};"
                 f"--scrim:{C['harbour_night']};--hairline:{C['soft_dark']};--accent:{C['coral_hi']};--stone:{C['stone']};"
                 f"--night:{C['harbour_night']};--kelp_hi:{C['kelp_hi']};--coral_hi:{C['coral_hi']};--soft_dark:{C['soft_dark']}")
-    ground = {"6": C["salt"], "7": C["stone"], "8": C["salt"]}[str(n)]
+    ground = {"6": C["salt"], "7": C["seaglass"], "8": C["salt"]}[str(n)]
     return (f"--head:{HEAD};--body:{BODY};--ground:{ground};--ink:{C['type']};--soft:{C['type_soft']};--scrim:{C['scrim']};"
             f"--hairline:{C['hairline']};--accent:{C['accent']};--coral_text:{C['coral_text']};")
 head = f'<!doctype html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>{STYLE}</style>'
