@@ -48,17 +48,21 @@
   {
    "stage": "slides-6-8",
    "at": "2026-12-09T12:26:07Z"
+  },
+  {
+   "stage": "stills",
+   "at": "2026-12-09T12:42:16Z"
   }
  ],
  "command": "/postmarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-6-8",
- "next": "render+audit",
- "updated": "2026-12-09T12:26:07Z",
+ "stage": "stills",
+ "next": "audit",
+ "updated": "2026-12-09T12:42:16Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "8/8",
  "cost": {
   "session_pct": 10.0,
