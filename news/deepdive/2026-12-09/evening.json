@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-09",
+  "edition": "evening",
+  "status": "menu",
+  "made": "2026-12-09T19:10:00+05:30",
+  "decide_by": "2026-12-09T19:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "FII-DII flows and the Nifty close",
+      "why": "pre-market 2026-12-09 cover slide."
+    },
+    {
+      "subject": "US Federal Reserve decision (timing)",
+      "why": "pre-market 2026-12-09 slide; note the Fed's effect on gold is a separate, mechanism-level subject and is candidate c3."
+    },
+    {
+      "subject": "Veritas Finance IPO opens",
+      "why": "pre-market slide."
+    },
+    {
+      "subject": "India-Canada trade talks",
+      "why": "pre-market slide."
+    },
+    {
+      "subject": "Power Grid, HUDCO, Godrej Properties and one more fresh-trigger stock",
+      "why": "pre-market explainer slide."
+    },
+    {
+      "subject": "Post-market close: IT/PSU bank gainers vs realty/FMCG laggards",
+      "why": "post-market 2026-12-09 sector-split slide."
+    },
+    {
+      "subject": "NIIT Learning buyback and the six big stock moves",
+      "why": "post-market 2026-12-09 slides."
+    },
+    {
+      "subject": "Swiggy and Instamart's small-city retreat",
+      "why": "2026-12-09 midday deep dive (chosen)."
+    },
+    {
+      "subject": "Whisky makers / bulk Scotch customs",
+      "why": "2026-12-08 midday deep dive."
+    },
+    {
+      "subject": "Tata Steel and APL Apollo Tubes",
+      "why": "2026-12-08 evening deep dive."
+    },
+    {
+      "subject": "H.G. Infra Engineering",
+      "why": "2026-12-07 midday deep dive."
+    },
+    {
+      "subject": "India's fixed investment and household spending",
+      "why": "2026-12-07 evening deep dive (also why the ADB growth upgrade is framed as growth-vs-inflation, not as a spending breakdown)."
+    },
+    {
+      "subject": "KSH International",
+      "why": "2026-12-04 midday deep dive."
+    },
+    {
+      "subject": "Mahavitaran",
+      "why": "2026-12-04 evening deep dive."
+    },
+    {
+      "subject": "GST collections / repo at 6%",
+      "why": "2026-12-02 and 2026-12-03 deep dives; November GST was also a pre-market explainer."
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "sector",
+      "subject": "Sagarmala 2.0: India's ports get a ten-year plan with reform strings attached",
+      "title": "8,872 crore, ten years, and a challenge the states must win",
+      "why_today": "The Union Cabinet approved Sagarmala 2.0 this afternoon, with 8,872.85 crore for FY27 to FY36, funding up to 50% of a project's cost, and up to 100% for island projects.",
+      "angle": "Nobody's headline did the per-year maths: about 887 crore a year, against 160 MTPA of promised new port capacity. The real lever is the challenge mode and the reform MoU every state must sign, because that decides which ports actually get built, and private terminals are outside the scheme.",
+      "not_a_repeat": "Approved only today and absent from both the pre-market and post-market carousels and from every deep dive of the last seven days; this is a policy-capex read, not a price or flow read.",
+      "figures": [
+        "Total outlay 8,872.85 crore over ten years, FY 2026-27 to FY 2035-36 (about 887 crore a year)",
+        "Targets 160 MTPA of additional port capacity, five port-linked industrial clusters and 18 island development projects",
+        "Funding capped at 50% of project cost for states, UTs, major ports and government agencies; up to 100% for island development"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/industry/infrastructure/sagarmala-2-0-gets-cabinet-nod-where-will-8-872-crore-go-who-benefits-from-the-10-year-plan-5-key-pillars-explained-11796817638012.html"
+        },
+        {
+          "outlet": "PIB (Ministry of Ports, Shipping and Waterways)",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347516"
+        }
+      ],
+      "cover_claim": "₹8,872 crore for ports, but states must win it"
+    },
+    {
+      "id": "c2",
+      "lens": "stock",
+      "subject": "Tata Sons must list, and the RBI has given it until 11 December to say how",
+      "title": "The house of Tata has a listing date it never wanted",
+      "why_today": "Tata Sons will tell the RBI it plans a listing within six months of shareholder approval, after the regulator rejected its bid to give up its core-investment registration; the compliance plan is due tomorrow, 11 December.",
+      "angle": "Explains the rule that caught India's most famous unlisted company: classifying it an upper-layer NBFC in 2022 made listing compulsory, and its income is mostly dividends from the listed Tata companies it controls, so a Tata Sons IPO would sit above TCS, Titan and the rest rather than beside them.",
+      "not_a_repeat": "Neither carousel touched Tata Sons and no deep dive this week was about a listing rule; the midday edition was a quick-commerce stock story.",
+      "figures": [
+        "RBI classified Tata Sons an upper-layer NBFC in 2022; it rejected the company's September 2026 request to surrender its core investment company registration",
+        "Compliance plan on listing due to the RBI by 11 December 2026",
+        "Proposed route: list within six months of shareholder approval, not within the original three-year window"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html"
+        },
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/tata-sons-to-tell-rbi-it-will-list-within-six-months-of-shareholder-approval-sources-say/articleshow/136593188.cms"
+        },
+        {
+          "outlet": "Economic Times (RBI Governor)",
+          "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/tata-sons-row-rbi-lays-out-virtues-of-stock-market-listing-says-will-enforce-rules-as-per-laid-out-statutes/articleshow/136447112.cms"
+        }
+      ],
+      "cover_claim": "Tata Sons must list, but it never wanted to"
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "Gold holds above $3,738 while gold funds lose $1.6 billion",
+      "title": "The gold rush that is not coming from the funds",
+      "why_today": "A 25-basis-point Fed hike is 95% priced for tonight, yet gold is still near $3,756 and above its $3,738 line, even after global gold ETFs lost $1.6 billion in November, their first outflow in four months.",
+      "angle": "Everyone is writing the 'Fed decision' preview. This explains the contradiction instead: the funds that usually drive gold sold in November, and India was one of the few places still buying, so the price is being held by buyers who do not show up in ETF flows. It also explains, in one line, why a rate hike is supposed to hurt gold and why it has not yet.",
+      "not_a_repeat": "Pre-market only covered the Fed's timing; no carousel or deep dive this week explained gold demand. The angle is the demand split, not the Fed preview elsewhere in the file.",
+      "figures": [
+        "Gold near $3,756, holding above $3,738; silver around $44.96 (holding line $44.58)",
+        "Gold ETFs: $1.6 billion of outflows in November, ending four months of inflows; holdings down 21 tonnes to 4,254 tonnes, assets 7% lower at $502 billion (World Gold Council)",
+        "95% probability of a 25 bps Fed hike priced for tonight; 5% on 50 bps"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/commodities/gold-price-holds-above-3-738-despite-1-6-billion-etf-outflows-as-markets-await-feds-rate-decision-today-11796815824533.html"
+        },
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-subdued-as-us-fed-rate-decision-looms/articleshow/136577533.cms"
+        }
+      ],
+      "cover_claim": "Gold funds sold $1.6 billion, yet gold held"
+    },
+    {
+      "id": "c5",
+      "lens": "macro",
+      "subject": "ADB raises India to 7.1%, and raises its inflation forecast too",
+      "title": "Everyone is upgrading India, including the price of food",
+      "why_today": "The ADB's December outlook lifted India's FY27 growth to 7.1% from 7.0%, its third upgrade this fiscal year, and simultaneously raised its FY27 inflation forecast to 5.2% from 5.0%.",
+      "angle": "The upgrade is the headline; the inflation revision is the story. This is the first cycle in years where forecasters are lifting growth and prices together, after the RBI's 50 bps hike last week, so it explains why a 7%-plus economy can still feel expensive at the shop.",
+      "not_a_repeat": "The 7 December growth dive asked where spending comes from; this asks why growth upgrades and price upgrades now arrive in the same report. No carousel used the ADB outlook today.",
+      "figures": [
+        "ADB FY27 growth 7.1% (from 7.0% in September; 6.6% in July); FY28 held at 7.1%",
+        "India's FY27 inflation forecast raised to 5.2% from 5.0%; South Asia inflation revised up to 5.6% in 2026 and 5.1% in 2027",
+        "RBI's own FY27 growth projection is 7.5%, higher than ADB's 7.1%; repo raised 50 bps to 6% last week"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/economy/adb-india-gdp-growth-forecast-fy27-11796804588803.html"
+        },
+        {
+          "outlet": "ADB",
+          "url": "https://www.adb.org/publications/asian-development-outlook-december-2026"
+        }
+      ],
+      "cover_claim": "Growth upgraded to 7.1%, yet food got costlier"
+    },
+    {
+      "id": "c4",
+      "lens": "sector",
+      "subject": "India's index-options market after the Jane Street ruling",
+      "title": "The tribunal opens the data, but not the file",
+      "why_today": "The Securities Appellate Tribunal let Jane Street's appeal succeed in part today, ordering Sebi to hand over missing trade and order-log data plus anonymised counterparty trades, while refusing access to the wider investigation file.",
+      "angle": "The headlines said 'partial relief'. The story is the mechanism the regulator alleges - buying Bank Nifty shares and futures to hold the index up while building short index options into expiry - and what a data-sharing order means for the thousands of retail traders who trade the same expiry.",
+      "not_a_repeat": "A legal order from this morning, untouched by the day's carousels and by the Swiggy midday dive; it is about market structure, not a stock's price.",
+      "figures": [
+        "3 July 2025 interim order: 4,843 crore of alleged unlawful gains impounded and a market ban; the same amount appears as $567 million deposited with the regulator",
+        "Allegation: trades in Bank Nifty constituents in cash and futures to support the index while shorting index options",
+        "New order: Sebi to share missing trade/order logs and counterparty trades without names, broker names or PAN; the wider probe file stays closed"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/jane-street-sebi-case-jane-street-sat-appeal-11796820211441.html"
+        },
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/stocks/news/sat-orders-sebi-to-share-additional-documents-with-jane-street/articleshow/136582332.cms"
+        }
+      ],
+      "cover_claim": "Data shared, but the expiry question stays open"
+    }
+  ],
+  "by": "storyteller",
+  "desk": "PASS with 2 edits: order c1,c2,c3,c5,c4 (top c1; c4 demoted last — jargon title, litigant named, allegation-heavy); cover_claim added to all five (<=9 words, tension word; c4 title trimmed to 9). Lenses stock c2 / sector c1 / macro c3,c5 — balanced, and not a repeat of pre, post or the Swiggy midday dive. c1 must name 2-4 listed port/logistics names (Adani Ports, JSW Infrastructure, Concor) before the ₹ figure; c2 is the sharpest story with a live 11 Dec deadline; c3 lead with the November ETF outflow, not 'tonight's Fed', which is stale by morning; c5's RBI 7.5% projection needs the MPC statement as second source."
+}
