@@ -1,48 +1,80 @@
 {
- "id": "evening-2026-12-09",
- "started": "2026-12-09T14:08:26Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-09T14:08:26Z",
-   "note": "/deepdive evening 2026-12-09"
-  },
-  {
-   "stage": "story",
-   "at": "2026-12-09T14:11:37Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-09T14:16:58Z"
-  },
-  {
-   "stage": "cover-a",
-   "at": "2026-12-09T14:33:56Z"
-  },
-  {
-   "stage": "cover-c",
-   "at": "2026-12-09T15:05:55Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-09T15:06:21Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-09T15:06:21Z",
-   "note": "COVER OPTIONS evening-2026-12-09: two covers (a · same art, c · wild) in RM Inbox → Studio → Cover options"
+  "id": "evening-2026-12-09",
+  "started": "2026-12-09T14:08:26Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-09T14:08:26Z",
+      "note": "/deepdive evening 2026-12-09"
+    },
+    {
+      "stage": "story",
+      "at": "2026-12-09T14:11:37Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-09T14:16:58Z"
+    },
+    {
+      "stage": "cover-a",
+      "at": "2026-12-09T14:33:56Z"
+    },
+    {
+      "stage": "cover-c",
+      "at": "2026-12-09T15:05:55Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-09T15:06:21Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-09T15:06:21Z",
+      "note": "COVER OPTIONS evening-2026-12-09: two covers (a · same art, c · wild) in RM Inbox → Studio → Cover options"
+    }
+  ],
+  "command": "/deepdive evening 2026-12-09",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "options",
+  "next": "cover option c",
+  "updated": "2026-12-09T15:07:30Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "options ready",
+  "blocked": "COVER OPTIONS evening-2026-12-09: two covers (a · same art, c · wild) in RM Inbox → Studio → Cover options",
+  "heartbeat": "2026-12-09T15:07:30Z",
+  "cost": {
+    "session_pct": 24.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 16.0,
+        "weekly_pct": 1.0,
+        "minutes": 5.4
+      },
+      "B": {
+        "session_pct": 8.0,
+        "weekly_pct": 0.0,
+        "minutes": 59.2
+      }
+    },
+    "tokens": {
+      "input": 152,
+      "output": 40258,
+      "cache_read": 6071827,
+      "cache_write": 253354,
+      "total": 6365591
+    },
+    "minutes": 64.6,
+    "failovers": 0,
+    "finished": "2026-12-09T15:07:33+00:00",
+    "kind": "evening"
   }
- ],
- "command": "/deepdive evening 2026-12-09",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "options",
- "next": "cover option c",
- "updated": "2026-12-09T15:07:30Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "options ready",
- "blocked": "COVER OPTIONS evening-2026-12-09: two covers (a · same art, c · wild) in RM Inbox → Studio → Cover options",
- "heartbeat": "2026-12-09T15:07:30Z"
 }

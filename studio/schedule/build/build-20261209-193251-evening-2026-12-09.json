@@ -5,10 +5,47 @@
   "item": "2026-12-09-evening",
   "prefer": "B",
   "added": "2026-12-09T19:32:51+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-09T19:32:58+05:30",
   "started": "2026-12-09T19:36:46+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude sonnet (account B) finished the work Sol started.",
+  "finished": "2026-12-09T20:37:38+05:30",
+  "cost": {
+    "session_pct": 24.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 16.0,
+        "weekly_pct": 1.0,
+        "minutes": 5.4
+      },
+      "B": {
+        "session_pct": 8.0,
+        "weekly_pct": 0.0,
+        "minutes": 59.2
+      }
+    },
+    "tokens": {
+      "input": 152,
+      "output": 40258,
+      "cache_read": 6071827,
+      "cache_write": 253354,
+      "total": 6365591
+    },
+    "minutes": 64.6,
+    "failovers": 0,
+    "finished": "2026-12-09T15:07:33+00:00",
+    "kind": "evening"
+  }
 }

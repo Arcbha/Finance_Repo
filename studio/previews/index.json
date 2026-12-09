@@ -411,6 +411,38 @@
       "slides": []
      }
     ]
+   },
+   "cost": {
+    "session_pct": 24.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 16.0,
+      "weekly_pct": 1.0,
+      "minutes": 5.4
+     },
+     "B": {
+      "session_pct": 8.0,
+      "weekly_pct": 0.0,
+      "minutes": 59.2
+     }
+    },
+    "tokens": {
+     "input": 152,
+     "output": 40258,
+     "cache_read": 6071827,
+     "cache_write": 253354,
+     "total": 6365591
+    },
+    "minutes": 64.6,
+    "failovers": 0,
+    "finished": "2026-12-09T15:07:33+00:00",
+    "kind": "evening"
    }
   },
   {
