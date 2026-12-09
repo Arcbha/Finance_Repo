@@ -56,18 +56,22 @@
   {
    "stage": "art-done",
    "at": "2026-12-09T03:39:14Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-09T03:47:54Z"
   }
  ],
  "command": "/premarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art-done",
- "next": "inspect, write render_slides + carousel.json, render",
- "updated": "2026-12-09T03:39:14Z",
+ "stage": "render",
+ "next": "fix audit, freshness + desk review, loop",
+ "updated": "2026-12-09T03:47:54Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "slide art 2-8 made",
+ "progress": "round 1 render",
  "heartbeat": "2026-12-09T01:46:26Z",
  "cost": {
   "session_pct": 6.0,

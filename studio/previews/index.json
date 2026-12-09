@@ -366,17 +366,53 @@
    "kind": "carousel",
    "title": "Indian funds absorbed the sell-off",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/premarket-2026-12-09-cover/concepts/a.jpg",
-     "full": "studio/posters/premarket-2026-12-09-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/premarket-2026-12-09/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-09/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-09/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-09/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-09/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-09/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-09/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-09/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-09/out/08.png"
     }
    ],
-   "caption": "Indian institutions bought a net ₹14,879 crore on 8 December while foreign institutions sold a net ₹10,230 crore. The Nifty 50 ended flat. The Fed decides at 12:30 a.m. IST.",
-   "rendered": "2026-12-09T01:55:49Z",
+   "caption": "Indian institutions bought a net ₹14,879 crore on 8 December while foreign institutions sold a net ₹10,230 crore. The Nifty 50 ended flat. The Fed decides at 12:30 a.m. IST.\neditor bookmark 20261128-191440-shots-50 (style/composition reference, reimagined) — bookmarks/20261128-191440-shots-50/01.jpg",
+   "rendered": "2026-12-09T03:43:49Z",
    "created": "2026-12-09T01:39:10Z",
+   "postDate": "2026-12-09",
    "coverOptions": {
     "poster": "premarket-2026-12-09-cover",
     "chosen": "a",

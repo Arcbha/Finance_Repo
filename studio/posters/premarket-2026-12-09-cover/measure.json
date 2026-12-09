@@ -3,11 +3,11 @@
   {
    "role": "body",
    "text": "9 December · Open",
-   "px": 30,
+   "px": 28,
    "l": 110,
-   "r": 392,
-   "t": 118,
-   "b": 154,
+   "r": 371,
+   "t": 112,
+   "b": 146,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -20,11 +20,11 @@
   {
    "role": "headline",
    "text": "Indian funds absorbed the sell-off",
-   "px": 112,
+   "px": 118,
    "l": 110,
-   "r": 642,
-   "t": 166,
-   "b": 475.09375,
+   "r": 671,
+   "t": 174,
+   "b": 528,
    "cite": "",
    "bleed": false,
    "hero": true,
@@ -37,11 +37,11 @@
   {
    "role": "body",
    "text": "₹14,879 crore in net buying as foreign funds sold.",
-   "px": 31,
+   "px": 28,
    "l": 110,
    "r": 990,
-   "t": 498,
-   "b": 536.75,
+   "t": 540,
+   "b": 575,
    "cite": "F1",
    "bleed": false,
    "hero": false,
@@ -71,27 +71,27 @@
  "title": [
   {
    "l": 110,
-   "r": 642,
-   "t": 147,
-   "b": 288,
+   "r": 671,
+   "t": 158,
+   "b": 307,
    "family": "Tanker",
-   "bridge": 5.25
+   "bridge": 5.5
   },
   {
    "l": 110,
-   "r": 511,
-   "t": 250.03125,
-   "b": 391.03125,
+   "r": 533,
+   "t": 276,
+   "b": 425,
    "family": "Tanker",
-   "bridge": 5.25
+   "bridge": 5.5
   },
   {
    "l": 110,
-   "r": 599,
-   "t": 353.0625,
-   "b": 494.0625,
+   "r": 624,
+   "t": 394,
+   "b": 543,
    "family": "Tanker",
-   "bridge": 5.25
+   "bridge": 5.5
   }
  ]
 }
