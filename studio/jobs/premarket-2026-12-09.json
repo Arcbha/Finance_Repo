@@ -48,18 +48,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-09T03:30:02Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-09T03:30:24Z"
   }
  ],
  "command": "/premarket 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options-ab",
- "next": "editor picks cover a or c → build slides 2-8",
- "updated": "2026-12-09T03:30:02Z",
+ "stage": "cover-finish",
+ "next": "render cover, Seedream slides 2-8",
+ "updated": "2026-12-09T03:30:24Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "cover options ready",
+ "progress": "cover a",
  "heartbeat": "2026-12-09T01:46:26Z",
  "cost": {
   "session_pct": 6.0,
