@@ -170,3 +170,4 @@
 {"at": "2026-12-09T14:32:55Z", "kind": "poster", "slug": "evening-2026-12-09-cover", "run": 1, "verdict": "FAIL", "spec": "6ef5ffd79896", "fails": [{"gate": "Cover typography", "got": "headline occupies over 32% of the cover height; tighten the copy or type block", "want": ""}]}
 {"at": "2026-12-09T14:33:20Z", "kind": "poster", "slug": "evening-2026-12-09-cover", "run": 2, "verdict": "PASS", "spec": "4dc4cc7cdf59", "fails": []}
 {"at": "2026-12-09T14:33:39Z", "kind": "poster", "slug": "evening-2026-12-09-cover", "run": 3, "verdict": "PASS", "spec": "4148478ffa3e", "fails": []}
+{"at": "2026-12-09T21:28:30Z", "kind": "poster", "slug": "evening-2026-12-09-cover", "run": 4, "verdict": "PASS", "spec": "d911bc11e91f", "fails": []}
