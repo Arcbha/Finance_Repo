@@ -1,61 +1,61 @@
 {
-  "id": "midday-2026-12-09",
-  "started": "2026-12-09T07:09:25Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-09T07:09:25Z",
-      "note": "/deepdive midday 2026-12-09"
-    },
-    {
-      "stage": "copy",
-      "at": "2026-12-09T07:17:07Z"
-    },
-    {
-      "stage": "options",
-      "at": "2026-12-09T07:23:30Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-09T07:23:30Z",
-      "note": "COVER OPTIONS midday-2026-12-09: two covers in RM Inbox → Studio → Cover options. a · same art — the editor's carton photo reimagined on a cobalt seat, the printed price line dipping raspberry and ticking up cobalt (studio's pick). c · wild — a dark-store aisle whose crate stacks trace the same fall and bounce. Both 1080×1350, palette butter-wall / cobalt / raspberry. Pick one and the cover loop and slides 2–8 follow."
-    }
+ "id": "midday-2026-12-09",
+ "started": "2026-12-09T07:09:25Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-09T07:09:25Z",
+   "note": "/deepdive midday 2026-12-09"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-09T07:17:07Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-09T07:23:30Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-09T07:23:30Z",
+   "note": "COVER OPTIONS midday-2026-12-09: two covers in RM Inbox → Studio → Cover options. a · same art — the editor's carton photo reimagined on a cobalt seat, the printed price line dipping raspberry and ticking up cobalt (studio's pick). c · wild — a dark-store aisle whose crate stacks trace the same fall and bounce. Both 1080×1350, palette butter-wall / cobalt / raspberry. Pick one and the cover loop and slides 2–8 follow."
+  }
+ ],
+ "command": "/deepdive midday 2026-12-09",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "options",
+ "next": "editor's cover pick (auto-pick in 60 min)",
+ "updated": "2026-12-09T09:23:58Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "cover options 2/2",
+ "cost": {
+  "session_pct": 17.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-09",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "options",
-  "next": "editor's cover pick (auto-pick in 60 min)",
-  "updated": "2026-12-09T07:23:30Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "poster-artist",
-  "progress": "cover options 2/2",
-  "blocked": "COVER OPTIONS midday-2026-12-09: two covers in RM Inbox → Studio → Cover options. a · same art — the editor's carton photo reimagined on a cobalt seat, the printed price line dipping raspberry and ticking up cobalt (studio's pick). c · wild — a dark-store aisle whose crate stacks trace the same fall and bounce. Both 1080×1350, palette butter-wall / cobalt / raspberry. Pick one and the cover loop and slides 2–8 follow.",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 17.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 17.0,
-        "weekly_pct": 1.0,
-        "minutes": 7.0
-      }
-    },
-    "tokens": {
-      "input": 82,
-      "output": 37184,
-      "cache_read": 4008303,
-      "cache_write": 180237,
-      "total": 4225806
-    },
-    "minutes": 7.0,
-    "failovers": 0,
-    "finished": "2026-12-09T07:21:00+00:00",
-    "kind": "midday"
-  }
+    "minutes": 7.0
+   }
+  },
+  "tokens": {
+   "input": 82,
+   "output": 37184,
+   "cache_read": 4008303,
+   "cache_write": 180237,
+   "total": 4225806
+  },
+  "minutes": 7.0,
+  "failovers": 0,
+  "finished": "2026-12-09T07:21:00+00:00",
+  "kind": "midday"
+ },
+ "_ref": "local"
 }
