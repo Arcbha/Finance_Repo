@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""engine/studio_prompt.py <out> <agent-models.json> [codex|claude] — the build-now prompt for the studio coordinator.
+"""engine/studio_prompt.py <out> <agent-models.json> [codex|claude|deepseek|planner] — the build-now prompt for the studio coordinator.
 
 `codex` (default) is the Sol coordinator's prompt, unchanged from engine/codex_studio_run.sh. `claude` (editor 2026-12-07: when Sol
 hits its usage limit the same work moves to Claude Sonnet) is the same prompt for a Claude Code coordinator: every role whose
@@ -37,6 +37,8 @@ Use only the cover-specific commands. Leave slides 2 onward, their assets and ca
 If the existing carousel is waiting for a choice, revise the cover options and keep the job blocked
 for the editor instead. Report success only after the revised cover is rendered and reviewed.
 """
+    if mode == "planner":
+        return planner(prompt)
     matrix = Path(models_path).read_text()
     if mode == "deepseek":
         prefix = """Run as the DeepSeek Flash coordinator (editor 2026-12-09: "Flash does the build and keep Claude only for words").
@@ -107,6 +109,51 @@ Studio cover-options checkpoint.
     image_rules = (ROOT / "engine/prompts/seedream-art.md").read_text()
     art_direction = (ROOT / "engine/prompts/art-direction.md").read_text()
     return prefix + matrix + "\n\n" + prompt + "\n\n" + image_rules + "\n\n" + art_direction
+
+
+PLANNER = """You are the PLANNER of this studio build (editor 2026-12-09: "Claude/Codex should delegate jobs to Deepseek … doing minimal
+actual code reading/token wastage, it just passes intention and plan with very well worded instructions to DS who actually does all
+the work"). DeepSeek Flash workers do every piece of work. You decide, brief, check and keep the ledger.
+
+YOUR BUDGET. Read only: studio/jobs/{{SLUG}}.json, the request file, the one command file this kind follows (.claude/commands/<kind>.md;
+grep it for the stage you are on, never read it whole twice), the workers' reports and `python3 engine/copy_lines.py {{SLUG}}`.
+Do not open playbooks, agent files, engine code, renders or images yourself — a worker reads them, inside its own stage.
+Never print a whole file; use grep or line ranges. Keep each of your turns short.
+
+A STAGE. For each stage write a brief of 15–40 lines to /tmp/brief-<n>.md and run, as one shell command:
+  python3 engine/flash_agent.py --stage <name> [--role <agent>] --brief-file /tmp/brief-<n>.md
+--role loads that agent's playbook (storyteller, spacer, freshness, desk-editor, director, critic, pop-wit, voice-coach, …).
+A brief says: the goal in one line; the slug and the exact files to read and write; the decisions already taken (palette tokens,
+the cover option, layouts, the facts with their source file); the commands that prove it is done (render, audit, the gate names);
+what must not change; the stop condition. A stage is ≤ 40 tool calls: split big work (slides 2–4, then 5–8). Read the report (≤ 12
+lines). On FAILED or BLOCKED, write a sharper brief with what the report says and run it again — at most twice — then
+`python3 engine/jobs.py block {{SLUG}} "<one line>"` and stop. After each finished stage: `python3 engine/jobs.py stage {{SLUG}} <name> --agent flash`.
+
+THE WORDS (copy style is the house's, not Flash's). The copy stage is `--role storyteller`; its brief carries, per slide: the slide's
+job, the one fact and figure with its source file, the angle, the word limit, and 2–3 lines quoted from studio/VOICE.md and
+studio/SCRIPT-RULEBOOK.md that matter for this post (grep them; quote, don't summarise). Then run
+`python3 engine/copy_lines.py {{SLUG}}` and read every line as the desk would: plain words, numbers over adjectives, one friend
+("you"), no hype, nothing a source does not say. Rewrite weak lines yourself with one Edit to carousel.json or the cover's poster.json;
+both follow lines must pass `python3 engine/follow.py check {{SLUG}}`. Never show or name the news source.
+
+STAYS ON THE ROLE SERVER (not Flash): {{OPUS}} — run `python3 engine/studio_role.py run <role> --brief '<the exact stage brief>'`
+and wait for it; Opus directs the cover options, the shared palette and cover-strategy.md. New artwork comes from Seedream and
+motion from Seedance through a Flash stage that follows engine/prompts/seedream-art.md and engine/prompts/art-direction.md (name
+both files in the brief). Reuse finished assets: a provenance file proves an asset is done. Colour is the colorist's: briefs carry
+approved palette tokens, never a colour of your own.
+
+Continue from the last finished stage in the job file; never redo a finished stage. When a cover selection is requested, end at
+the Studio cover-options checkpoint (the workflow below says how). Finish with a 5-line report.
+
+THE WORKFLOW (for you to plan from; the workers follow the detail):
+"""
+
+
+def planner(prompt):
+    from studio_models import role_definitions, role_matrix
+    routes = role_matrix(role_definitions())
+    opus = ", ".join(sorted(name for name, route in routes.items() if route.get("model") == "opus")) or "poster-artist, colorist"
+    return PLANNER.replace("{{SLUG}}", os.environ.get("SLUG", "")).replace("{{OPUS}}", opus) + prompt
 
 
 if __name__ == "__main__":

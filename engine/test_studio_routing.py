@@ -303,3 +303,17 @@ class FlashFirstTests(unittest.TestCase):
         self.assertIn("DeepSeek Flash coordinator", text)
         self.assertIn("WORDS ARE CLAUDE'S", text)
         self.assertIn("studio_role.py run storyteller", text)
+
+    def test_planner_mode_briefs_flash_and_keeps_opus_on_the_role_server(self):
+        import os, studio_prompt
+        primary = studio_models.routing()["primary"]
+        self.assertEqual(primary["mode"], "planner")
+        self.assertEqual(primary["planner_order"], ["claude-sonnet", "sol"])     # Sonnet full → Sol, and vice versa
+        req = sorted((studio_models.ROOT / "studio/schedule/build").glob("*.json"))[-1].stem
+        os.environ.update(REQ=req, SLUG="test", KIND="premarket")
+        text = studio_prompt.build("/dev/null", "planner")
+        self.assertIn("engine/flash_agent.py --stage", text)
+        self.assertIn("copy_lines.py test", text)
+        self.assertIn("colorist, poster-artist", text)
+        self.assertNotIn(Path(studio_models.ROOT / "engine/prompts/seedream-art.md").read_text()[:200], text)  # workers read it
+        self.assertLess(len(text), 30000)

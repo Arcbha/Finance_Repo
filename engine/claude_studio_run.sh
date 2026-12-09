@@ -20,6 +20,8 @@ set -uo pipefail
 out() { [ -z "${GITHUB_OUTPUT:-}" ] || echo "$1" >> "$GITHUB_OUTPUT"; }
 reset=/tmp/codex_studio_reset
 if [ ! -f "$reset" ]; then echo "Sol did not hit a usage limit — no fallback needed."; out used=false; exit 0; fi
+# the planner run already tried Claude Sonnet and Sol and parked the build (engine/planner_studio_run.sh): nothing to retry here
+if [ -f /tmp/planner_parked ]; then echo "Planners are parked until $(cat "$reset") — no fallback."; out used=false; exit 0; fi
 out used=true
 sol_reset=$(cat "$reset")
 # the whole job stops at 150 min; the fallback needs time to work, so a late handover is parked instead (retry in 15 min)

@@ -226,7 +226,8 @@ def finish(rid, outcome):
             except ValueError:
                 retry_at = datetime.now(IST) + timedelta(hours=1)
             both = Path("/tmp/coordinator_limits").is_file()      # the Claude Sonnet fallback ran and every account was limited too
-            who = "Sol and every Claude account reached" if both else "Codex reached"
+            who = ("Claude Sonnet and Sol reached" if Path("/tmp/planner_parked").is_file() else
+                   "Sol and every Claude account reached" if both else "Codex reached")
             r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
                      error=f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
         elif cover_checkpoint(r["slug"]) and outcome == "success":
@@ -235,6 +236,10 @@ def finish(rid, outcome):
             r.update(status="done", verdict=verdict or "rendered", preview=preview)
         else:
             r.update(status="failed", error=said or f"The studio run ended ({outcome}) before completing the build stage.")
+    planned = Path("/tmp/coordinator_used_planner")
+    if planned.is_file():   # planner + Flash workers (engine/planner_studio_run.sh, editor 2026-12-09)
+        r["coordinator_used"] = "planner+flash"
+        r["coordinator_note"] = " ".join(planned.read_text().split())[:200]
     used = Path("/tmp/coordinator_used")
     if used.is_file():      # Sol hit its limit and Claude Sonnet finished the work (engine/claude_studio_run.sh)
         r["coordinator_used"] = "claude-sonnet"

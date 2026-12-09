@@ -1,7 +1,7 @@
 # RM Inbox → Plan → "Top 5 now" (editor 2026-11-25: "an easy button that launches a Claude Code instruction to fetch the
 # top 5 news / generate 5 points for the current market"). The button commits studio/schedule/now/<stem>.json; this run
 # gathers the news, runs Codex Sol headless (engine/prompts/market-now.md) and commits news/morning/<date>/brief-<HHMM>.*.
-# Runs on Codex Sol (editor 2026-12-04: Claude limit is only for Opus creative choices): the repository secret CODEX_AUTH_JSON is
+# Runs on DeepSeek Flash (engine/flash_run.sh, editor 2026-12-09), Codex Sol if Flash can't finish (editor 2026-12-04: Claude limit is only for Opus creative choices): the repository secret CODEX_AUTH_JSON is
 # the Codex login (engine/codex_run.sh). No git credentials reach the model (persist-credentials: false, GH_TOKEN unset for it).
 name: market-now
 on:
@@ -39,12 +39,13 @@ jobs:
         run: python engine/market_now.py prepare
       - name: Gather ET + Mint + Google News
         run: python engine/morning.py gather --date "${{ steps.req.outputs.date }}" --top 15
-      - name: Sol picks the top 5
+      - name: Flash picks the top 5 (Sol if Flash is down)
         id: claude
         continue-on-error: true
         timeout-minutes: 15
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           DATE: ${{ steps.req.outputs.date }}
           HHMM: ${{ steps.req.outputs.hhmm }}
@@ -60,7 +61,12 @@ jobs:
           print(t)
           PY
           rm -f "$RM_CODEX_USAGE_LOG"
-          bash engine/codex_run.sh /tmp/prompt.md /tmp/claude.txt low
+          # editor 2026-12-09: "Market Now should lead to Deepseek flash" — Sol only if Flash can't finish
+          if ! bash engine/flash_run.sh /tmp/prompt.md /tmp/claude.txt 40; then
+            echo "::warning::Flash did not finish the Top 5 — Sol takes it."
+            unset DEEPSEEK_API_KEY
+            bash engine/codex_run.sh /tmp/prompt.md /tmp/claude.txt low
+          fi
       - name: Check, render, record
         if: always()
         run: CLAUDE_LOG=/tmp/claude.txt python engine/market_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true

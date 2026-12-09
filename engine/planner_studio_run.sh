@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# engine/planner_studio_run.sh — planner + Flash workers (editor 2026-12-09: "Claude/Codex should delegate jobs to Deepseek basically
+# Sonnet to make sure its all good, while sonnet doing minimal actual code reading/token wastage, it just passes intention and plan
+# with very well worded instructions to DS who actually does all the work … if sonnet is full > Sol can work and vice versa").
+#
+#   planner  = Claude Sonnet (accounts by weekly usage left) → Codex Sol if every Claude account is limited (order in
+#              studio/model-routing.json primary.planner_order; "vice versa" = Sol limited → Sonnet). It reads the job, writes short
+#              stage briefs and reviews Flash's reports and the copy (engine/copy_lines.py). It never reads playbooks itself.
+#   workers  = DeepSeek Flash, one fresh small context per stage (engine/flash_agent.py) through engine/deepseek_proxy.py (key holder,
+#              token counter). Opus roles, Seedream and Seedance stay on the role server (engine/studio_role.py).
+#
+# Exit 0 done · 3 Flash unavailable (studio_run.sh hands the run to the old Sol coordinator) · 75 every planner limited (parked; the
+# reset is in /tmp/codex_studio_reset and /tmp/planner_parked tells the Claude fallback step to stay out) · 1 failed.
+set -uo pipefail
+: "${RUNNER_TEMP:?GitHub runner temporary directory is missing}"
+[ -n "${DEEPSEEK_API_KEY:-}" ] || { echo "DeepSeek is not configured — the Sol coordinator runs this build."; exit 3; }
+tmp="$RUNNER_TEMP/planner"; mkdir -p "$tmp/claude"; umask 077
+port=8787; role_server=; relay=; live=; snap=
+cleanup() {
+  for p in "$live" "$relay" "$role_server" "$snap"; do [ -z "$p" ] || kill "$p" 2>/dev/null || true; done
+  [ -z "${RM_STUDIO_ROLE_SOCKET:-}" ] || rm -f -- "$RM_STUDIO_ROLE_SOCKET"
+}
+trap cleanup EXIT
+python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet PyYAML
+rm -f /tmp/codex_studio_reset /tmp/claude.txt /tmp/planner_parked /tmp/flash-stages.jsonl "$RUNNER_TEMP/studio-roles-result.json"
+export RM_FLASH_LOG=/tmp/flash-stages.jsonl RM_FLASH_RELAY="http://127.0.0.1:$port"
+
+# DeepSeek balance before; the after-snapshot waits in a helper that keeps the key (planner and workers never get it)
+python3 engine/provider_usage.py deepseek "$tmp/before.json" >/dev/null 2>&1 || echo '{}' > "$tmp/before.json"
+( k="$DEEPSEEK_API_KEY"; while [ ! -f "$tmp/done" ]; do sleep 2; done
+  DEEPSEEK_API_KEY="$k" python3 engine/provider_usage.py deepseek "$tmp/after.json" >/dev/null 2>&1; touch "$tmp/after.done" ) &
+snap=$!
+
+export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-roles.sock"
+rm -f -- "$RM_STUDIO_ROLE_SOCKET"
+env -u GH_TOKEN python3 engine/studio_role.py serve "$RM_STUDIO_ROLE_SOCKET" "$SLUG" "studio/schedule/build/$REQ.json" &
+role_server=$!
+env -u GH_TOKEN DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" python3 engine/deepseek_proxy.py "$port" "$tmp/usage.json" &
+relay=$!
+unset DEEPSEEK_API_KEY SEEDANCE_API_KEYS
+for _ in $(seq 1 30); do [ -S "$RM_STUDIO_ROLE_SOCKET" ] && break; sleep 0.2; done
+[ -S "$RM_STUDIO_ROLE_SOCKET" ] || { echo 'Role server could not start.' | tee /tmp/claude.txt; exit 3; }
+ok=
+for _ in 1 2 3 4 5; do
+  code=$(curl -s -o "$tmp/preflight.json" -w '%{http_code}' -X POST "$RM_FLASH_RELAY/v1/messages" \
+    -H 'content-type: application/json' -H 'anthropic-version: 2023-06-01' \
+    -d '{"model":"deepseek-flash","max_tokens":8,"messages":[{"role":"user","content":"ok"}]}' || true)
+  [ "$code" = 200 ] && ok=1 && break; sleep 2
+done
+[ -n "$ok" ] || { echo "DeepSeek Flash did not answer (HTTP ${code:-none}) — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3; }
+
+python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner
+( while sleep 40; do bash engine/live_push.sh "$REQ"; done ) &
+live=$!
+started=$(date -d "${RM_RUN_START:-now}" +%s 2>/dev/null || date +%s)
+order=$(python3 -c 'import json;print(" ".join((json.load(open("studio/model-routing.json")).get("primary") or {}).get("planner_order",["claude-sonnet","sol"])))')
+
+rc=1; who=; resets=()
+for planner in $order; do
+  left=$(( started + 125*60 - $(date +%s) )); [ "$left" -lt 900 ] && { echo "Too little time left for another planner."; break; }
+  case "$planner" in
+    claude-sonnet)
+      [ -n "${CLAUDE_TOKEN_A:-}${CLAUDE_TOKEN_B:-}${OAUTH_SECRET:-}${KEY_SECRET:-}" ] || { echo "No Claude token — skipping Sonnet."; continue; }
+      rc=0
+      ACCOUNT_POLICY=weekly-left CLAUDE_MODEL=sonnet CLAUDE_RUN_TMP="$tmp/claude" CLAUDE_COST="$tmp/claude/cost.json" \
+      CLAUDE_RUN_NOWAIT=1 CLAUDE_RUN_BUDGET_S=$(( left - 120 )) \
+      CLAUDE_RUN_CHECK="python3 engine/build_now.py check $REQ || python3 engine/build_now.py checkpoint $SLUG" \
+        bash engine/claude_run.sh "$tmp/prompt.md" "$tmp/result.txt" Read Write Edit Glob Grep Bash || rc=$?
+      python3 - "$tmp/claude/cost.json" <<'PY' || echo 'Could not record the planner usage.'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, "engine")
+from claude_cost import COST, close, rj
+current = rj(Path(sys.argv[1]))
+if current:
+    for attempt in current["attempts"]:
+        attempt["role"] = "planner"
+    previous = rj(COST)
+    if previous:
+        current["started"] = previous["started"]
+        current["attempts"] = previous["attempts"] + current["attempts"]
+    failovers = current["failovers"] + (previous or {}).get("failovers", 0)
+    COST.write_text(json.dumps(current) + "\n")
+    total = close()
+    COST.write_text(json.dumps({**total, "failovers": failovers}) + "\n")
+PY
+      [ "$rc" -eq 75 ] && resets+=("$(python3 engine/accounts.py retry_at 2>/dev/null)")
+      ;;
+    sol)
+      [ -n "${CODEX_AUTH_JSON:-}" ] || { echo "No Codex login — skipping Sol."; continue; }
+      rc=0
+      if [ "${#resets[@]}" -gt 0 ] || [ -n "$who" ]; then
+        { cat "$tmp/prompt.md"; printf '\n\nNOTE: the Claude planner stopped (usage limit). Its work is on disk: read studio/jobs/%s.json and continue from the last finished stage; never redo a finished stage or a finished Seedream asset.\n' "$SLUG"; } > "$tmp/prompt-sol.md"
+      else cp "$tmp/prompt.md" "$tmp/prompt-sol.md"; fi
+      bash engine/codex_run.sh "$tmp/prompt-sol.md" "$tmp/result.txt" medium || rc=$?
+      [ "$rc" -eq 75 ] && resets+=("$(cat /tmp/codex_studio_reset 2>/dev/null)")
+      ;;
+  esac
+  who="$planner"
+  [ "$rc" -eq 0 ] && break
+  [ "$rc" -eq 75 ] && echo "Planner $planner is at its usage limit — trying the next planner." && continue
+  echo "Planner $planner failed (exit $rc) — trying the next planner once."
+done
+tail -c 400 "$tmp/result.txt" > /tmp/claude.txt 2>/dev/null || true
+
+# Flash usage (relay totals + per-stage log) → deepseek-measurements.jsonl, so the run's analytics show it (role "flash-workers")
+touch "$tmp/done"; for _ in $(seq 1 20); do [ -f "$tmp/after.done" ] && break; sleep 1; done
+python3 - "$tmp" "$RUNNER_TEMP/deepseek-measurements.jsonl" <<'PY' || echo 'Could not record the Flash usage.'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, "engine")
+from carousel_usage import deepseek_measurement
+tmp = Path(sys.argv[1])
+read = lambda n: json.loads((tmp / n).read_text()) if (tmp / n).is_file() else {}
+u = read("usage.json")
+stages = [json.loads(l) for l in Path("/tmp/flash-stages.jsonl").read_text().splitlines() if l.strip()] \
+    if Path("/tmp/flash-stages.jsonl").is_file() else []
+row = {**deepseek_measurement(read("before.json"), read("after.json"),
+                              sum(int(u.get(k) or 0) for k in ("input", "output", "cache_read", "cache_write")) or None),
+       "role": "flash-workers", "requests": u.get("requests"), "stages": len(stages),
+       "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")}}
+with open(sys.argv[2], "a") as f:
+    f.write(json.dumps(row) + "\n")
+print(f"Flash workers: {len(stages)} stages · {row['requests']} calls · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")
+PY
+
+if [ "$rc" -eq 75 ]; then
+  python3 - "${resets[@]}" > /tmp/codex_studio_reset <<'PY'
+import sys
+from datetime import datetime, timedelta, timezone
+times = [datetime.fromisoformat(x) for x in sys.argv[1:] if x.strip()]
+print(min(times).isoformat() if times else (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat())
+PY
+  touch /tmp/planner_parked /tmp/coordinator_limits
+  echo "Every planner (Claude Sonnet and Sol) is at its limit; parked until $(cat /tmp/codex_studio_reset)." | tee /tmp/claude.txt
+  exit 75
+fi
+if [ "$rc" -eq 0 ]; then
+  python3 engine/studio_models.py /tmp --verify-roles "$RUNNER_TEMP" "$REQ" "$KIND" || rc=1
+fi
+[ "$rc" -eq 0 ] && echo "Planner $who directed the run; DeepSeek Flash did the work." | tee /tmp/coordinator_used_planner
+exit "$rc"

@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-09 03:55 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-09 10:44 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -229,7 +229,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Same artist | a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it… |
 | Cover loops seamlessly |  |
 
-### Audit gates — poster and cover (26)
+### Audit gates — poster and cover (27)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -257,6 +257,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover route | COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row… |
 | Editor art kept | COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat |
 | No SVG illustration | pictures are pixels: the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D (stage3d) or shaders — no figure, character, prop or scene drawn in SVG or 2D canvas (editor 2026-12-01, BAD-VISUAL-VOCABULAR… |
+| No box behind Swipe | never a plate/box/pill under 'Swipe →': keep the picture's bottom-right calm in the Seedream prompt and pick a legible approved ink (carousel.json slide 1 chromeColors.swipe, colorist token) — COVER-PLAYBOOK §11, E-092 |
 | Data becomes a world | COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the othe… |
 
 ### Taste & quality (PLAYBOOK, 89)
