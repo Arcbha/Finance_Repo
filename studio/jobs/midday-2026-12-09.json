@@ -23,18 +23,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-09T09:32:25Z"
+  },
+  {
+   "stage": "slide-build",
+   "at": "2026-12-09T09:50:24Z"
   }
  ],
  "command": "/deepdive midday 2026-12-09",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
- "next": "editor's cover pick (auto-pick in 60 min)",
- "updated": "2026-12-09T09:32:25Z",
+ "stage": "slide-build",
+ "next": "render carousel, audit, freshness+desk review",
+ "updated": "2026-12-09T09:50:24Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "cover options 2/2",
+ "agent": "builder",
+ "progress": "slides 2-8/8",
  "cost": {
   "session_pct": 17.0,
   "weekly_pct": 1.0,

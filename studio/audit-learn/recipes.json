@@ -17,6 +17,24 @@
      "to": "hand-inked comic poster illustration"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-09-cover",
+   "kind": "poster",
+   "at": "2026-12-09T09:42:24Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2.png",
+     "to": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2-up.png"
+    },
+    {
+     "path": "notes",
+     "from": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a ",
+     "to": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a "
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -856,6 +874,26 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
+ ],
+ "Grid crop": [
+  {
+   "post": "midday-2026-12-09-cover",
+   "kind": "poster",
+   "at": "2026-12-09T09:42:24Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2.png",
+     "to": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2-up.png"
+    },
+    {
+     "path": "notes",
+     "from": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a ",
+     "to": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a "
     }
    ]
   }

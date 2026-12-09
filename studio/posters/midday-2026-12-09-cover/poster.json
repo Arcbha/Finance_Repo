@@ -16,12 +16,23 @@
  "concepts": [
   {
    "id": "a",
+   "from": "editor-art",
    "recipe": "Seedream 5.5 image-to-image reimagine of the editor's carton photo, type composited on the wall",
    "ground": "soft pale butter studio wall, bright and calm (colorist: #F4EDC8)",
    "display": "Unbounded 800",
-   "focal": "the white carry box at the bottom of the cobalt seat's curve",
+   "focal": "the kraft Swiggy parcel at the bottom of the orange seat's curve",
    "newMove": "a piece of furniture's profile used as the price chart — the seat's curve is the year's fall and the bounce",
    "why": "the delivery box is the business; the seat is its year; the rocking is today's swing"
+  },
+  {
+   "id": "c",
+   "from": "story",
+   "recipe": "Seedream 5.5 text-to-image: a dark-store aisle whose crate stacks are the chart",
+   "ground": "warm butter light over a polished pale floor",
+   "display": "Cabinet Grotesk 800",
+   "focal": "the two emptied bays at the low and the one bay stepping back up",
+   "newMove": "a warehouse aisle's stock levels as the price line",
+   "why": "the shelves step down to empty and climb back: the exits and the bounce in one place"
   }
  ],
  "moves": [
@@ -29,7 +40,8 @@
   "object profile as chart",
   "screen-printed data line on the hero object",
   "centered-top claim on the empty wall",
-  "rocking pingpong loop"
+  "rocking pingpong loop",
+  "a piece of furniture's profile used as the price chart — the seat's curve is the year's fall and the bounce"
  ],
  "newMove": "a piece of furniture's profile used as the price chart — the seat's curve is the year's fall and the bounce",
  "palette": "butter-wall-cobalt-seat-raspberry-low",
@@ -66,7 +78,7 @@
  "coverTest": {
   "claim": "Swiggy hit a record low, then rallied 10%",
   "tension": "rallied",
-  "focal": "the white carry box at the bottom of the cobalt seat's curve",
+  "focal": "the kraft Swiggy parcel at the bottom of the orange seat's curve",
   "oneThing": "the same box that hit bottom is already rocking back up",
   "gap": "Why would the market buy a business that is shrinking its map?",
   "typePx": 124,
@@ -78,22 +90,22 @@
   "layout": "centered-top",
   "mode": "reimagine",
   "artMedium": "photo",
-  "base": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a.png",
+  "base": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2-up.png",
   "language": {
    "medium": "photo",
-   "kept": "white gable carton with handle, glossy moulded seat shell, soft daylight, mirror reflection, screen-print ink, pale seamless backdrop",
-   "fresh": "low side angle turns the seat into the price chart; the box sits at its record low and rocks back; seat recoloured cobalt; the slogan becomes a printed line"
+   "kept": "the gable carton and die-cut handle, the glossy moulded seat shell, soft daylight from the left, mirror reflection, screen-print ink texture, pale seamless butter wall",
+   "fresh": "low side angle turns the seat's profile into the year's price line; the seat is glossy Swiggy orange; the carton is the real kraft Swiggy parcel; the slogan becomes a two-colour printed tick (cobalt down, orange up)"
   },
   "story": {
    "news": "Swiggy hit a record intraday low of ₹169 on 9 Dec 2026, then rallied up to 10% off it the same session, after reports that Instamart will exit about 10 smaller cities",
-   "shows": "a takeaway carry box resting at the lowest point of a glossy seat that curves from a high rim down and partly back up, a printed price line on its side",
+   "shows": "a brown kraft Swiggy parcel resting at the lowest point of a glossy orange seat that curves from a high rim down and partly back up, a printed cobalt-down / orange-up price line on its side",
    "mode": "mix",
    "why": "the delivery box is the business itself; the seat's curve is the year's fall and today's bounce; the box rocking is the same-day swing"
   },
   "world": {
-   "place": "a photo studio: one carry box on one moulded seat",
+   "place": "a photo studio: one kraft Swiggy parcel on one glossy orange moulded seat",
    "number": "the seat's profile = the price line (high left rim ≈ ₹416.50 close, the dip = ₹169, the shorter right rim = the bounce)",
-   "props": "the screen-printed line on the carton (raspberry fall, cobalt tick up)",
+   "props": "the screen-printed tick on the carton (cobalt stroke down, orange stroke up)",
    "headline": "Swiggy hit a record low, then rallied 10%"
   },
   "artwork": {
@@ -119,8 +131,10 @@
     "ours": "the seat's curve is Swiggy's year; the print is the price line; the box rocks with the bounce"
    }
   ],
-  "lineage": "Kept the editor's carton-on-glossy-seat studio photo and its screen-print ink; added the seat's profile as the year's price line. Note bent: HOP and the slogan go; our claim sits on the wall in the print's own rounded heavy type (Unbounded); the box carries only a printed line."
+  "lineage": "Kept the editor's carton-on-glossy-seat studio photo and its screen-print ink; recoloured the seat Swiggy orange and the carton brown kraft per the editor's 2026-12-09 note; the seat's profile is the year's price line and the printed tick reads down then up. Our claim sits on the wall in Unbounded; no letters or marks on the box.",
+  "chosen": "a"
  },
- "notes": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a white gable carry box on a glossy green moulded seat). Reimagine mode: Seedream 5.5 i2i from that photo, seat recoloured to the colorist's cobalt, no words or marks on the carton. Words never sit on the box (it rocks in the loop) — all type lives on the still wall above. Render fields are left to the engine.",
- "created": "2026-12-09"
+ "notes": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a white gable carry box on a glossy green moulded seat). Reimagine mode: Seedream 5.5 i2i from that photo; the editor (2026-12-09) asked for the seat recoloured glossy Swiggy orange, the box made the real brown kraft Swiggy parcel, and the print a two-colour tick (long cobalt stroke down with a down arrowhead, shorter orange stroke up with an up arrowhead on a cream keyline). Saved as option-a-v2.png. No letters or marks on the carton. Words never sit on the box (it rocks in the loop) — all type lives on the still wall above. Render fields are left to the engine. Upscaled to 2700×3375 with Real-ESRGAN (engine/upscale.py) so the 2× render is never soft.",
+ "created": "2026-12-09",
+ "seedreamAsset": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2.png"
 }

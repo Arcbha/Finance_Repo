@@ -1,0 +1,105 @@
+{
+ "texts": [
+  {
+   "role": "kicker",
+   "text": "NSE: SWIGGY",
+   "px": 24,
+   "l": 72,
+   "r": 1008,
+   "t": 122,
+   "b": 151,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Swiggy hit a record low, then rallied 10%",
+   "px": 124,
+   "l": 72,
+   "r": 1008,
+   "t": 170,
+   "b": 489.625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Unbounded"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Same day, same news",
+   "px": 34,
+   "l": 72,
+   "r": 1008,
+   "t": 512,
+   "b": 553,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-v2-up.png",
+   "nat": [
+    2700,
+    3375
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.8,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 125.59375,
+   "r": 954.40625,
+   "t": 155,
+   "b": 308,
+   "family": "Unbounded",
+   "bridge": 8.49
+  },
+  {
+   "l": 161.078125,
+   "r": 918.921875,
+   "t": 289,
+   "b": 406,
+   "family": "Unbounded",
+   "bridge": 6.5
+  },
+  {
+   "l": 134.046875,
+   "r": 387.453125,
+   "t": 395.625,
+   "b": 495.625,
+   "family": "Unbounded",
+   "bridge": 5.49
+  },
+  {
+   "l": 387.453125,
+   "r": 945.9375,
+   "t": 395.625,
+   "b": 495.625,
+   "family": "Unbounded",
+   "bridge": 5.49
+  }
+ ]
+}

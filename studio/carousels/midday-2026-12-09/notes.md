@@ -59,5 +59,7 @@ CTA: none (the solo follow slide is the ask).
 | 8 | End | Follow The Rupee Magazine … (own line) | — |
 
 ## Taste calls
-
-(to fill during the build)
+- Cover budget is 14 words · 2 groups (◦): the 12 editorial words are the claim (8) + "Same day, same news" (4); the other 2 are the quiet NSE ticker label. The sub earns its place — it names the gap the slides answer.
+- Cover option a: the editor picked the recoloured direction (orange seat, brown kraft Swiggy parcel, cobalt-down / orange-up printed tick) — `assets/seedream/option-a-v2.png`, upscaled for the 2× render.
+- Slide 6 is a chart, but drawn as a raster print on butter paper and declared `editor-art` so the post stays one artist's series (COVER-PLAYBOOK §7g).
+- Body/open copy on slides 4, 7 and 8 sits on a butter plate/band in the same palette: the photographs are busy where the copy goes.
