@@ -22,16 +22,20 @@
   {
    "stage": "cover-brief",
    "at": "2026-12-10T14:13:57Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-10T14:16:10Z"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-brief",
- "next": "make cover option art, concepts, --options",
- "updated": "2026-12-10T14:13:57Z",
+ "stage": "cover-art",
+ "next": "concept html + poster.py concepts + --options",
+ "updated": "2026-12-10T14:16:10Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": ""
 }
