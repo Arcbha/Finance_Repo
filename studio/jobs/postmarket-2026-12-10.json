@@ -1,0 +1,18 @@
+{
+ "id": "postmarket-2026-12-10",
+ "started": "2026-12-10T10:30:45Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-10T10:30:45Z",
+   "note": "/postmarket 2026-12-10"
+  }
+ ],
+ "command": "/postmarket 2026-12-10",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "updated": "2026-12-10T10:30:45Z",
+ "branch": "main",
+ "where": "github"
+}
