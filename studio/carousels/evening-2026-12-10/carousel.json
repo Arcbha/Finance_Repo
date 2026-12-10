@@ -14,6 +14,136 @@
    "medium": "editor-art",
    "motif": "bridge",
    "component": "HOOK"
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "layout": "frame-in-frame",
+   "motif": "window",
+   "medium": "editor-art",
+   "component": "LOCK-IN",
+   "look": "share-window",
+   "kind": "sentence",
+   "heading": "A company that only holds shares.",
+   "copy": [
+    "A core investment company mostly holds other companies' shares.",
+    "It barely trades or lends on its own.",
+    "That is why the regulator can order it to list."
+   ],
+   "source": "F04",
+   "openLine": "Then why would it want out?"
+  },
+  {
+   "type": "clip",
+   "slot": "signature-follow",
+   "layout": "split-vertical",
+   "motif": "door",
+   "medium": "editor-art",
+   "component": "BODY 1",
+   "look": "shut-door",
+   "kind": "steps",
+   "heading": "RBI said no to giving it up.",
+   "copy": [
+    "Tata Sons asked the RBI to cancel its core investment company registration.",
+    "The RBI refused.",
+    "Follow The Rupee Magazine for what the filing says."
+   ],
+   "source": "F03",
+   "follow": "own",
+   "followLine": "We read the Tata Sons filing, so you get the plain answer.",
+   "textOn": "scrim",
+   "coverEcho": {
+    "element": "the letterbox window and its waiting door",
+    "cover": "one door, one day left to knock",
+    "s3": "the same door from inside, shut and bolted"
+   },
+   "openLine": "Its own investors are split."
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "layout": "split-horizontal",
+   "motif": "ledger",
+   "medium": "editor-art",
+   "component": "REHOOK 1",
+   "look": "two-columns",
+   "kind": "document",
+   "heading": "Most want quiet. A few want out.",
+   "copy": [
+    "Most holding entities would rather stay private.",
+    "A minority want an exit.",
+    "One trustee has backed a listing."
+   ],
+   "source": "F07",
+   "openLine": "And one holder cannot even sit in the room."
+  },
+  {
+   "type": "clip",
+   "slot": "rehook",
+   "layout": "annotated-object",
+   "motif": "chair",
+   "medium": "editor-art",
+   "component": "REHOOK 2",
+   "look": "empty-chair",
+   "kind": "document",
+   "heading": "One suspended holder cannot sit down.",
+   "copy": [
+    "One holder is suspended.",
+    "Without it, the Trusts meeting cannot be convened.",
+    "So no one can stall the vote from that side."
+   ],
+   "source": "F12"
+  },
+  {
+   "type": "clip",
+   "slot": "turn",
+   "layout": "diagonal",
+   "motif": "split",
+   "medium": "editor-art",
+   "component": "STEPS",
+   "look": "forked-route",
+   "kind": "steps",
+   "heading": "New shares, or old holders selling.",
+   "copy": [
+    "The listing can come from new shares or from existing holders selling.",
+    "The six-month clock starts only after shareholders approve."
+   ],
+   "source": "F02, F13",
+   "openLine": "Which leaves one question for tomorrow."
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "layout": "statement",
+   "motif": "horizon",
+   "medium": "editor-art",
+   "component": "CLOSING",
+   "look": "dawn-line",
+   "kind": "sentence",
+   "heading": "Tomorrow answers which way, not whether.",
+   "copy": [
+    "The question is no longer whether Tata Sons lists.",
+    "It is which route: new shares, holders selling, or both."
+   ],
+   "source": "F01",
+   "closing": true
+  },
+  {
+   "type": "end",
+   "slot": "end",
+   "layout": "centered-poster",
+   "motif": "poster",
+   "medium": "editor-art",
+   "component": "CTA",
+   "look": "poster-plain",
+   "heading": "One deadline. One answer.",
+   "copy": [
+    "Follow The Rupee Magazine",
+    "The Tata Sons decision, filed and explained, in plain words."
+   ],
+   "follow": "own",
+   "followLine": "We will be there when the answer lands.",
+   "source": "F01"
   }
  ]
 }
