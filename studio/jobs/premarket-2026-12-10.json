@@ -22,14 +22,18 @@
   {
    "stage": "facts",
    "at": "2026-12-10T01:45:50Z"
+  },
+  {
+   "stage": "fresh-brief",
+   "at": "2026-12-10T01:46:35Z"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "freshness brief, cover options",
- "updated": "2026-12-10T01:45:50Z",
+ "stage": "fresh-brief",
+ "next": "poster-artist cover options",
+ "updated": "2026-12-10T01:46:35Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
