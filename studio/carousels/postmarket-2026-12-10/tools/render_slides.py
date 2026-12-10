@@ -203,17 +203,87 @@ p5 = [
     f'{escape(c5[4]).replace("₹4,279 crore", "<b>\u20b94,279 crore</b>")}</div>',
 ]
 
+# ── slide 6 · explainer / magazine-columns — four filing notices ───────────
+c6 = S[5]["copy"]
+CARDS = [   # each line split at its own number: words untouched, number is its span
+    ("Encube Ethicals listed at ", "\u20b9945", ", 44% above its issue price of \u20b9657.", "gain"),
+    ("HPL Electric closed at ", "\u20b9288.40", " a share, its 20% upper circuit.", "gain"),
+    ("Rupee closed ", "92.76", " to the dollar.", "counter"),
+    ("Brent crude was near ", "$90.35", " by midday.", "counter"),
+]
+CW, CH = 456, 348
+p6 = [div("kick soft", c6[0], "left:72px;top:128px", "kicker")]
+for i, (pre, num, suf, ck) in enumerate(CARDS):
+    x = 72 + (i % 2) * 480
+    y = 216 + (i // 2) * 376
+    p6 += [
+        f'<div class="g" style="left:{x}px;top:{y}px;width:{CW}px;height:{CH}px;'
+        f'background:{tok("paper")};border:1px solid {tok("hairline")}"></div>',
+        bar(x, y, 6, CH, T["type_soft"], 0.5),
+        div("lab soft", pre, f"left:{x + 36}px;top:{y + 28}px;width:{CW - 72}px;font-size:28px;"
+                             f"line-height:1.25", "body"),
+        div("num", num, f"left:{x + 36}px;top:{y + 112}px;font-size:64px;color:{tok(ck)}", "figure"),
+        div("lab soft", suf, f"left:{x + 36}px;top:{y + 198}px;width:{CW - 72}px;font-size:28px;"
+                             f"line-height:1.25", "body"),
+    ]
+p6 += [
+    rule(990),
+    div("head ink", c6[-1], "left:72px;top:1030px;width:936px;font-size:40px;line-height:1.25",
+        "caption"),
+]
+
+# ── slide 7 · proof / corner-stack — a departure board on petrol ───────────
+c7 = S[6]["copy"]
+DH = C["dark"]["hairline"]
+
+
+def emph(txt, spans, size, color):
+    """Escape txt, enlarging each given span in place; the string stays verbatim."""
+    out = escape(txt)
+    for s in spans:
+        out = out.replace(escape(s), f'<span style="font-size:{size}px;line-height:1;'
+                                     f'color:{color}">{escape(s)}</span>')
+    return out
+
+
+ROW1 = (c7[1].split("\u20b93,412.23 crore")[0], "\u20b93,412.23 crore",
+        c7[1].split("\u20b93,412.23 crore")[1])
+FUT1, FUT2 = c7[2].split(" and ")[0], "and " + c7[2].split(" and ")[1]
+p7 = [
+    div("kick", c7[0], f"left:72px;top:136px;color:{tok('soft_dark')}", "kicker"),
+    # board 1 — the FII inflow: the numeral alone at hero size
+    div("lead", ROW1[0], f"left:72px;top:246px;width:936px;font-size:32px;"
+                         f"color:{tok('soft_dark')}", "body"),
+    div("num", ROW1[1], f"left:72px;top:296px;font-size:112px;color:{tok('celadon')}", "figure"),
+    div("lead", ROW1[2], f"left:72px;top:436px;width:936px;font-size:32px;"
+                         f"color:{tok('soft_dark')}", "body"),
+    bar(72, 528, 936, 2, DH),
+    # board 2 — futures, one sentence over two board rows: the falls stand up
+    f'<div class="g lead" data-t data-role="body" style="left:72px;top:588px;width:936px;'
+    f'font-size:38px;line-height:76px;color:{tok("soft_dark")}">'
+    f'{emph(FUT1, ["0.8"], 64, tok("loss_hi"))}</div>',
+    f'<div class="g lead" data-t data-role="body" style="left:72px;top:666px;width:936px;'
+    f'font-size:38px;line-height:76px;color:{tok("soft_dark")}">'
+    f'{emph(FUT2, ["1.2"], 64, tok("loss_hi"))}</div>',
+    bar(72, 796, 936, 2, DH),
+    # board 3 — the closing board, widest, with the level to watch
+    f'<div class="g head" data-t data-role="caption" style="left:72px;top:884px;width:936px;'
+    f'font-size:44px;line-height:1.35;color:{tok("celadon")}">'
+    f'{emph(c7[3], ["25,700"], 64, tok("leaf_hi"))}</div>',
+    bar(72, 1112, 936, 2, DH),
+]
+
 # ── render ─────────────────────────────────────────────────────────────────
 jobs = []
 for n, parts, bg in ((2, p2, T["base"]), (3, p3, T["base"]), (4, p4, T["base"]),
-                     (5, p5, T["petrol"])):
+                     (5, p5, T["petrol"]), (6, p6, T["base"]), (7, p7, T["petrol"])):
     doc = HEAD_DOC + page("".join(parts), bg)
     doc = doc.replace(f'href="{FONT}"', f'href="{(ROOT / FONT[1:]).as_uri()}"')
     jobs.append((doc, BUILD / f"slide-{n}.png", False))
 meas = asyncio.run(render_html(jobs))
 
 SAFE_TOP, SAFE_BOT, SAFE_L, SAFE_R = 110, 1258, 72, 1008
-for n, m in zip((2, 3, 4, 5), meas):
+for n, m in zip((2, 3, 4, 5, 6, 7), meas):
     png = BUILD / f"slide-{n}.png"
     bad = []
     for x in m:
@@ -240,8 +310,8 @@ for n, m in zip((2, 3, 4, 5), meas):
 
 # ── point slides 2-5 at the rendered pixels ────────────────────────────────
 spec = json.loads((POST / "carousel.json").read_text())
-for n in (2, 3, 4, 5):
+for n in (2, 3, 4, 5, 6, 7):
     spec["slides"][n - 1]["src"] = f"studio/carousels/{SLUG}/build/slide-{n}.png"
     spec["slides"][n - 1]["frame"] = 0
 (POST / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
-print("carousel.json: slides 2, 3, 4, 5 got src + frame:0")
+print("carousel.json: slides 2-7 got src + frame:0")
