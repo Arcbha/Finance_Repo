@@ -131,8 +131,13 @@ def measure(slug):
             if sec:
                 pg.evaluate(f"typeof show === 'function' ? show({sec}) : document.querySelectorAll('section.page').forEach(e => {{ e.hidden = e.id !== 's{sec}'; }})"); sel = f"#s{sec}"
             bl = pg.evaluate(JS, sel)
+            # every picture on the page must have loaded (editor 2026-12-10: HFCL slides 2/3/4/6 shipped with a broken-image icon and
+            # a blank half — a wrong ../../ path; no gate looked at images)
+            broken = pg.evaluate("""(sel) => { const root = sel ? document.querySelector(sel) : document;
+                return [...(root ? root.querySelectorAll('img') : [])].filter(i => i.offsetParent !== null || i.getClientRects().length)
+                  .filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src') || '(no src)'); }""", sel)
             res.append({"slide": n, "source": str(html.relative_to(ROOT)) + (f"#s{sec}" if sec else ""), "blocks": bl, "gaps": blocks_to_gaps(bl),
-                        "layout": lay.get(n, "")})
+                        "layout": lay.get(n, ""), "broken": broken})
         b.close()
     srv.shutdown()
     return res

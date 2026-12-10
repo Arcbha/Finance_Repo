@@ -40,7 +40,7 @@ def measure(page, ids):
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "render"
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        import glob; b = p.chromium.launch(executable_path=sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))[0], args=["--no-sandbox"])
         page = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=DSF)
         page.goto(HTML.as_uri())
         page.wait_for_timeout(600)
