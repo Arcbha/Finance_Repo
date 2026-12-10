@@ -47,18 +47,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-10T11:00:19Z"
+  },
+  {
+   "stage": "cover-pick",
+   "at": "2026-12-10T11:00:33Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
- "updated": "2026-12-10T11:00:19Z",
+ "stage": "cover-pick",
+ "updated": "2026-12-10T11:00:33Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "planner",
  "progress": "",
- "next": "editor picks a or c",
+ "next": "finish cover a",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,
