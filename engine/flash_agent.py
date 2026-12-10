@@ -27,15 +27,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RELAY = os.environ.get("RM_FLASH_RELAY", "http://127.0.0.1:8787")
-TOOL_OUT = 6000            # chars of one tool result kept (head + tail)
+TOOL_OUT = 4000            # chars of one tool result kept (head + tail)
 READ_LINES = 300           # most lines one read returns
-CONTEXT_CHARS = 220_000    # ≈ 55 k tokens: past this, older tool output is trimmed
-KEEP_RECENT = 8            # tool results that are never trimmed
+CONTEXT_CHARS = 140_000    # ≈ 35 k tokens: past this, older tool output is trimmed
+KEEP_RECENT = 6            # tool results that are never trimmed
 
 SYSTEM = """You are a DeepSeek Flash worker in The Rupee Magazine studio (repo: {root}). You do ONE stage, exactly as the planner's
 brief says, then stop. Work like a careful production engineer:
 - Read narrowly: `grep` for the section you need, then `read` that range. Never read a whole file over 300 lines; never re-read a
   file you already read in this stage unless it changed. Prefer one command that prints a short answer over a long dump.
+- Write big files in pieces: one `edit` per slide or block, never one huge `write` (a reply is cut at 6 k tokens and the
+  write is lost). Never rewrite a whole file to change part of it.
 - Run the checks the brief names and fix what fails (at most 3 rounds), then report.
 - House rules that always hold: colours only from the post's color.json (the colorist's); no SVG/canvas-drawn figures, faces or
   scenes (pictures are pixels); never name or show the news source; every figure on screen has two sources in notes.md; Inter for body
@@ -174,7 +176,7 @@ def main():
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
     messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n{brief}"}]
     used = {"input": 0, "output": 0, "cache_read": 0}
-    report, status, turns = "", "failed", 0
+    report, status, turns, nudged = "", "failed", 0, 0
     try:
         for turns in range(1, a.max_turns + 1):
             if size(messages) > CONTEXT_CHARS:
@@ -187,6 +189,16 @@ def main():
             content = r.get("content") or []
             messages.append({"role": "assistant", "content": content})
             calls = [b for b in content if b.get("type") == "tool_use"]
+            if r.get("stop_reason") == "max_tokens" and nudged < 3:     # 2026-12-10: a cut reply lost a whole carousel.json write
+                nudged += 1
+                messages[-1]["content"] = [b for b in content if b.get("type") == "text"] or [{"type": "text", "text": "(cut)"}]
+                messages.append({"role": "user", "content": "Your reply was cut at the token limit and nothing was run. Do the same "
+                                 "work in smaller pieces: one edit per slide or block, then continue."})
+                continue
+            if not calls and not "".join(b.get("text", "") for b in content).strip() and nudged < 3:
+                nudged += 1
+                messages.append({"role": "user", "content": "Write your report now (DONE or BLOCKED, files, checks)."})
+                continue
             if not calls:
                 report = "\n".join(b.get("text", "") for b in content if b.get("type") == "text").strip()
                 status = "done"

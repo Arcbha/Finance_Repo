@@ -62,6 +62,8 @@ for planner in $order; do
     claude-sonnet)
       [ -n "${CLAUDE_TOKEN_A:-}${CLAUDE_TOKEN_B:-}${OAUTH_SECRET:-}${KEY_SECRET:-}" ] || { echo "No Claude token — skipping Sonnet."; continue; }
       rc=0
+      # stages run in the foreground (a 10-min Bash cap made the planner background and poll them: 2026-12-10, 12 % of a session)
+      BASH_DEFAULT_TIMEOUT_MS=1800000 BASH_MAX_TIMEOUT_MS=1800000 CLAUDE_RUN_NO_FAIL_RETRY=1 \
       ACCOUNT_POLICY=weekly-left CLAUDE_MODEL=sonnet CLAUDE_RUN_TMP="$tmp/claude" CLAUDE_COST="$tmp/claude/cost.json" \
       CLAUDE_RUN_NOWAIT=1 CLAUDE_RUN_BUDGET_S=$(( left - 120 )) \
       CLAUDE_RUN_CHECK="python3 engine/build_now.py check $REQ || python3 engine/build_now.py checkpoint $SLUG" \

@@ -4,7 +4,8 @@
 # plan with very well worded instructions to DS who actually does all the work … if sonnet is full > Sol can work and vice versa".
 #   primary.mode "planner" → engine/planner_studio_run.sh: Sonnet (or Sol) plans, DeepSeek Flash works stage by stage.
 #   exit 75 (every planner limited) → parked; the retry time is in /tmp/codex_studio_reset and the Claude fallback step stays out.
-#   exit 3 (Flash unavailable) or 1 (failed) → the old Sol coordinator (engine/codex_studio_run.sh) continues from the files on disk;
+#   exit 3 (Flash unavailable) → the old Sol coordinator; exit 1 (failed) → the run fails with the reason, nothing re-runs it from scratch;
+#   (old: exit 1 also went to) the old Sol coordinator (engine/codex_studio_run.sh) continues from the files on disk;
 #   Sol at its limit → the workflow's Claude Sonnet fallback step, as before.
 set -uo pipefail
 mode=$(python3 -c 'import json;print((json.load(open("studio/model-routing.json")).get("primary") or {}).get("mode",""))')
@@ -12,6 +13,10 @@ if [ "$mode" = planner ]; then
   rc=0; bash engine/planner_studio_run.sh || rc=$?
   [ "$rc" -eq 0 ] && exit 0
   [ "$rc" -eq 75 ] && exit 1
+  # a planner that ran and failed (a blocked stage, an audit gate) is not handed to a second full coordinator: on 2026-12-10 that
+  # re-ran Sol → the Claude Sonnet coordinator from scratch on a post already 8 slides in (19 % of a session). The job stays open
+  # with its reason; Retry in Studio, or the next queued run, continues it with the planner.
+  if [ "$rc" -ne 3 ]; then echo "::error::Planner + Flash stopped (exit $rc): $(tr '\n' ' ' < /tmp/claude.txt 2>/dev/null | cut -c1-300)"; exit 1; fi
   echo "::warning::Planner + Flash stopped (exit $rc: $(tr '\n' ' ' < /tmp/claude.txt 2>/dev/null | cut -c1-200)) — Sol continues from the files on disk."
   export RM_KEEP_FLASH_USAGE=1
 fi

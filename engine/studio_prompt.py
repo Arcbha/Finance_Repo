@@ -125,11 +125,11 @@ A STAGE. For each stage write a brief of 15–40 lines to /tmp/brief-<n>.md and 
 --role loads that agent's playbook (storyteller, spacer, freshness, desk-editor, director, critic, pop-wit, voice-coach, …).
 A brief says: the goal in one line; the slug and the exact files to read and write; the decisions already taken (palette tokens,
 the cover option, layouts, the facts with their source file); the commands that prove it is done (render, audit, the gate names);
-what must not change; the stop condition. A stage is ≤ 40 tool calls: split big work (slides 2–4, then 5–8). Read the report (≤ 12
+what must not change; the stop condition. Run every stage in the foreground and wait for it (never in the background, never poll or sleep). A stage is ≤ 40 tool calls: split big work (slides 2–4, then 5–8). Read the report (≤ 12
 lines). On FAILED or BLOCKED, write a sharper brief with what the report says and run it again — at most twice — then
 `python3 engine/jobs.py block {{SLUG}} "<one line>"` and stop. After each finished stage: `python3 engine/jobs.py stage {{SLUG}} <name> --agent flash`.
 
-THE WORDS (copy style is the house's, not Flash's). The copy stage is `--role storyteller`; its brief carries, per slide: the slide's
+THE WORDS (copy style is the house's, not Flash's). The copy stage is `--role storyteller`, split slides 2–4 and 5–8 (two stages); its brief carries, per slide: the slide's
 job, the one fact and figure with its source file, the angle, the word limit, and 2–3 lines quoted from studio/VOICE.md and
 studio/SCRIPT-RULEBOOK.md that matter for this post (grep them; quote, don't summarise). Run `python3 engine/voice.py headlines
 --slug {{SLUG}}` once: when one of the editor's own free headlines fits a slot, put it in that slot's brief (as it is or bent to the
