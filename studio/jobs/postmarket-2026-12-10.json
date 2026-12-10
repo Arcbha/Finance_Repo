@@ -55,18 +55,22 @@
   {
    "stage": "cover-a-finish",
    "at": "2026-12-10T11:03:48Z"
+  },
+  {
+   "stage": "copy-2-4",
+   "at": "2026-12-10T11:07:20Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-a-finish",
- "updated": "2026-12-10T11:03:48Z",
+ "stage": "copy-2-4",
+ "updated": "2026-12-10T11:07:20Z",
  "branch": "main",
  "where": "github",
- "agent": "planner",
+ "agent": "flash",
  "progress": "",
- "next": "copy 2-4",
+ "next": "copy 5-8",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,
