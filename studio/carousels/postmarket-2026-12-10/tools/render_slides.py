@@ -240,11 +240,11 @@ p5 = [
 
 # ── slide 6 · explainer / magazine-columns — four filing notices ───────────
 c6 = S[5]["copy"]
-NOTES = [   # (sentence, number, colour, width) — the sentence stays whole, the number is its span
-    (c6[1], "\u20b9945", "leaf_text", 236),
-    (c6[2], "\u20b9288.40", "leaf_text", 236),
-    (c6[3], "92.76", "slate", 212),
-    (c6[4], "$90.35", "ink", 212),
+NOTES = [   # (sentence, number, colour) — the sentence stays whole, the number an inline span
+    (c6[1], "\u20b9945", "leaf_text"),
+    (c6[2], "\u20b9288.40", "leaf_text"),
+    (c6[3], "92.76", "slate"),
+    (c6[4], "$90.35", "ink"),
 ]
 p6 = [
     f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
@@ -252,25 +252,24 @@ p6 = [
     f'center/cover no-repeat"></div>',
     div("kick", c6[0], f"left:72px;top:122px;font-size:28px;color:{tok('leaf_text')}", "kicker"),
 ]
-X6, GAP6 = 72, 16
-for i, (sent, num, ck, w) in enumerate(NOTES):
-    x = X6 + sum(n[3] + GAP6 for n in NOTES[:i])
-    y = 690 if i == 0 else 792           # the first notice is pinned higher, its number standing up
-    h = 1092 - y
-    big = ("font-size:124px;line-height:.92;display:block;margin:10px 0 6px;"
-           if i == 0 else "font-size:44px;line-height:1.1;display:block;margin:2px 0 4px;")
-    pre, post = sent.split(num, 1)
+X6, G6, CW6, CH6, Y6 = 72, 24, 456, 220, 640
+for i, (sent, num, ck) in enumerate(NOTES):
+    x = X6 + (i % 2) * (CW6 + G6)              # 2 × 2 grid of equal cards, 24px gutter
+    y = Y6 + (i // 2) * (CH6 + G6)
+    big = ("font-size:118px;line-height:.9;font-weight:600;"
+           if i == 0 else "font-size:44px;line-height:1.05;font-weight:600;")
+    pre, post = sent.split(num, 1)             # the numeral stays inline: no comma at a line start
     p6 += [
-        f'<div class="g" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;'
+        f'<div class="g" style="left:{x}px;top:{y}px;width:{CW6}px;height:{CH6}px;'
         f'background:{C["scrim"]}"></div>',
-        bar(x, y, 6, h, T["leaf_text"], 1),
-        f'<div class="g lead ink" data-t data-role="body" style="left:{x + 24}px;top:{y + 18}px;'
-        f'width:{w - 44}px;font-size:28px;line-height:1.3">'
+        bar(x, y, 6, CH6, T["leaf_text"], 1),
+        f'<div class="g lead ink" data-t data-role="body" style="left:{x + 24}px;top:{y + 16}px;'
+        f'width:{CW6 - 44}px;font-size:28px;line-height:1.3">'
         f'{escape(pre)}<span style="{big}color:{tok(ck)}">{escape(num)}</span>{escape(post)}</div>',
     ]
 p6 += [
-    plate(1118, 122, tint=C["scrim"], left=60, width=960),
-    div("lead ink", c6[5], "left:96px;top:1146px;width:888px;font-size:44px;line-height:1.25",
+    plate(1110, 136, tint=C["scrim"], left=60, width=960),
+    div("lead ink", c6[5], "left:96px;top:1128px;width:888px;font-size:44px;line-height:1.2",
         "caption"),
 ]
 
@@ -300,19 +299,15 @@ p7 = [
     f'<div class="g lead ink" data-t data-role="body" style="left:72px;top:196px;width:936px;'
     f'font-size:44px;line-height:1.25">'
     f'{sp(c7[1], [("\u20b93,412.23", HERO7), ("Wednesday 9 December", "font-weight:700")])}</div>',
-    # board 2 — the futures, one sentence over two board rows: the falls stand up
-    plate(806, 196, tint=SCR, left=60, width=960),
-    f'<div class="g lead ink" data-t data-role="body" style="left:96px;top:830px;width:888px;'
+    # board 2 — the futures: ONE plate on the clear sky band, the sentence on two lines
+    plate(556, 180, tint=SCR, left=60, width=960),
+    f'<div class="g lead ink" data-t data-role="body" style="left:96px;top:584px;width:760px;'
     f'font-size:44px;line-height:1.3">'
-    f'{sp(c7[2].split(" and ")[0] + " and", [("0.8", "color:" + tok("slate")),
-                                               ("1.2", "color:" + tok("slate"))])}</div>',
-    f'<div class="g lead ink" data-t data-role="figure" style="left:96px;top:930px;width:888px;'
-    f'font-size:44px;line-height:1.3">'
-    f'{emph(c7[2].split(" and ", 1)[1], ["1.2"], 96, tok("slate"))}</div>',
-    # board 3 — the closing line on the paper at the foot
-    plate(1068, 190, tint=SCR, left=60, width=960),
-    f'<div class="g lead ink" data-t data-role="caption" style="left:96px;top:1090px;width:888px;'
-    f'font-size:44px;line-height:1.2">'
+    f'{sp(c7[2], [("0.8", "color:" + tok("slate")), ("1.2", "color:" + tok("slate"))])}</div>',
+    # board 3 — the closing line on its own plate at the foot
+    plate(1000, 214, tint=SCR, left=60, width=960),
+    f'<div class="g lead ink" data-t data-role="caption" style="left:96px;top:1024px;width:888px;'
+    f'font-size:44px;line-height:1.25">'
     f'{sp(c7[3], [("25,700", "font-weight:700;color:" + tok("slate"))])}</div>',
 ]
 
