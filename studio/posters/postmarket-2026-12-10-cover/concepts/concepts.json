@@ -1,5 +1,5 @@
 {
-  "status": "brief — Sol generates the Seedream plates, writes a.html / c.html and runs poster.py concepts",
+  "status": "a built by cover-a stage (plate + a.html + still); c still to build",
   "strategy": "studio/carousels/postmarket-2026-12-10/cover-strategy.md",
   "concepts": [
     {
@@ -16,7 +16,12 @@
         "still": "The celadon sky, the hedge row, the rail band and the fallen fruit in the grass.",
         "loop": "pingpong"
       },
-      "html": "a.html"
+      "html": "a.html",
+      "status": "built — plate + a.html rendered, still verified",
+      "plate": "assets/seedream/option-a-2.png",
+      "plateFramed": "assets/option-a-plate.jpg",
+      "plateNote": "Seedream 5.5, reimagined from the editor art (gouache bear + tower-tree). Sky graded to token E6F0E4 (230,240,228), grain matched, 1080x1350.",
+      "layout": "date 113px left; figure line F01 32px right, both above 110px chrome. Headline Fraunces 900 120px, 3 lines from y152, block 152-498; \"paid\" vermilion D9503A on clean sky (3.45:1 large-text); \"for it.\" rests on the crown's pale top leaves (ink 4.7:1 worst decile) — deliberate depth by overlap. Crown top y387-497, bear eyes y1180-1232, bottom 92px is fur and empty of type."
     },
     {
       "id": "c",

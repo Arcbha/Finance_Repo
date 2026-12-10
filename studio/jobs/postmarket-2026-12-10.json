@@ -26,16 +26,20 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-10T10:43:38Z"
+  },
+  {
+   "stage": "cover-a",
+   "at": "2026-12-10T10:48:30Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy",
- "updated": "2026-12-10T10:43:38Z",
+ "stage": "cover-a",
+ "updated": "2026-12-10T10:48:30Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
- "next": "Sol: Seedream plates for options a+c per cover-strategy.md, a.html/c.html, poster.py concepts, carousel.py --options, then block COVER OPTIONS"
+ "next": "cover option c"
 }
