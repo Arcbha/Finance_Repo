@@ -66,18 +66,22 @@
   {
    "stage": "copy-a",
    "at": "2026-12-10T03:34:09Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-10T03:36:57Z"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-a",
- "next": "copy slides 5-8",
- "updated": "2026-12-10T03:34:09Z",
+ "stage": "copy",
+ "next": "build slides 2-8",
+ "updated": "2026-12-10T03:36:57Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "slides 2-4",
+ "progress": "",
  "cost": {
   "session_pct": 13.0,
   "weekly_pct": 1.0,

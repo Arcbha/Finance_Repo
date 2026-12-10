@@ -62,7 +62,7 @@
           "cite": "F8, F9, F10"
         }
       ],
-      "title": "The 26,000 ceiling holds: Nifty closes 36.65 short"
+      "title": "Nifty closes 36.65 points short of 26,000"
     },
     {
       "type": "figure",
@@ -87,6 +87,71 @@
       "text": "Tata Sons, the holding company behind Tata's listed firms, must tell the RBI by 11 December how it will list: sell shares to the public.",
       "note": "Two people familiar report that plan, so it is not a done deal. The other deadline in this market is oil.",
       "cite": "F12"
+    },
+    {
+      "type": "steps",
+      "slot": "wild",
+      "wild": true,
+      "look": "hormuz-oil-slick",
+      "layout": "diagonal",
+      "motif": "sea",
+      "kicker": "Strait of Hormuz",
+      "title": "Attacks on ships hold crude near $90",
+      "items": [
+        {
+          "text": "Washington says only Iranian crude is blocked."
+        },
+        {
+          "text": "Indian Oil Corporation, Bharat Petroleum, Hindustan Petroleum pay more."
+        },
+        {
+          "text": "Oil and Natural Gas Corporation earns more; rupee 92.54 lifts costs."
+        }
+      ],
+      "cite": "F8, F9, F16"
+    },
+    {
+      "type": "compare",
+      "slot": "explainer",
+      "layout": "stack-top-left",
+      "motif": "document",
+      "kicker": "Stocks in focus",
+      "title": "Two floors price the open",
+      "left": {
+        "label": "Mphasis block",
+        "value": "₹2,390",
+        "note": "Blackstone sells 1.74 crore shares worth ₹4,159 crore, 5.3% under Wednesday's ₹2,523.90. Mphasis gets none.",
+        "tone": "neg",
+        "cite": "F13"
+      },
+      "right": {
+        "label": "Steel Authority of India",
+        "value": "₹148",
+        "note": "3% of the company; Coal India a letter of award; JSW Infrastructure and Power Grid new triggers.",
+        "tone": "pos",
+        "cite": "F14, F15"
+      },
+      "vs": "·"
+    },
+    {
+      "type": "figure",
+      "slot": "explainer",
+      "layout": "numeral-bleed",
+      "motif": "numeral",
+      "kicker": "What to watch, India time",
+      "value": "7 pm",
+      "label": "US November inflation",
+      "note": "7.30 am the Mphasis order book closes; 9:15 am the SAIL floor meets the open. The Fed's hike is already in the price; tonight's number is the one that isn't.",
+      "tone": "neg",
+      "cite": "F11, F13, F14"
+    },
+    {
+      "type": "end",
+      "layout": "stack-bottom",
+      "motif": "type",
+      "line": "We tell you why Asia moved first.",
+      "cta": "Follow The Rupee Magazine for the reason behind India's open.",
+      "follow": "own"
     }
   ],
   "supersample": 1
