@@ -61,6 +61,11 @@
   {
    "stage": "unblocked",
    "at": "2026-12-10T09:40:26Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-10T09:46:28Z",
+   "note": "from claude/awesome-goodall-9mxvb1 into main"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
@@ -68,9 +73,9 @@
  "status": "open",
  "stage": "copy-7-8",
  "next": "slide art 2-4",
- "updated": "2026-12-10T09:40:27Z",
- "branch": "claude/awesome-goodall-9mxvb1",
- "where": "chat",
+ "updated": "2026-12-10T09:46:28Z",
+ "branch": "main",
+ "where": "github",
  "agent": "flash",
  "progress": "",
  "cost": {
@@ -100,6 +105,5 @@
   "kind": "revise",
   "total_pct": 19.0,
   "runs": 2
- },
- "session_url": "https://claude.ai/code/session_018j86vuxqwLb9s6mgFRpsdT"
+ }
 }
