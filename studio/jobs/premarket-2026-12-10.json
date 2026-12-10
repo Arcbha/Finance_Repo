@@ -1,83 +1,83 @@
 {
-  "id": "premarket-2026-12-10",
-  "started": "2026-12-10T01:38:17Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-10T01:38:17Z",
-      "note": "/premarket 2026-12-10"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-10T01:41:36Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-10T01:42:40Z"
-    },
-    {
-      "stage": "desk-picks",
-      "at": "2026-12-10T01:42:45Z"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-10T01:45:50Z"
-    },
-    {
-      "stage": "fresh-brief",
-      "at": "2026-12-10T01:46:35Z"
-    },
-    {
-      "stage": "options",
-      "at": "2026-12-10T02:00:05Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-10T02:00:06Z",
-      "note": "COVER OPTIONS premarket-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; pick one (studio picks after 60 min)"
-    }
-  ],
-  "command": "/premarket 2026-12-10",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "options",
-  "next": "editor picks a or c in RM Inbox → Studio",
-  "updated": "2026-12-10T02:00:06Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "poster-artist",
-  "progress": "",
-  "blocked": "COVER OPTIONS premarket-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; pick one (studio picks after 60 min)",
-  "cost": {
-    "session_pct": 13.0,
-    "weekly_pct": 1.0,
-    "account": "B",
-    "accounts": [
-      "main",
-      "B"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 10.0,
-        "weekly_pct": 1.0,
-        "minutes": 5.2
-      },
-      "B": {
-        "session_pct": 3.0,
-        "weekly_pct": 0.0,
-        "minutes": 22.3
-      }
-    },
-    "tokens": {
-      "input": 84,
-      "output": 33805,
-      "cache_read": 3365626,
-      "cache_write": 181679,
-      "total": 3581194
-    },
-    "minutes": 27.5,
-    "failovers": 0,
-    "finished": "2026-12-10T02:00:13+00:00",
-    "kind": "premarket"
+ "id": "premarket-2026-12-10",
+ "started": "2026-12-10T01:38:17Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-10T01:38:17Z",
+   "note": "/premarket 2026-12-10"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-10T01:41:36Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-10T01:42:40Z"
+  },
+  {
+   "stage": "desk-picks",
+   "at": "2026-12-10T01:42:45Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-10T01:45:50Z"
+  },
+  {
+   "stage": "fresh-brief",
+   "at": "2026-12-10T01:46:35Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-10T02:00:05Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T02:00:06Z",
+   "note": "COVER OPTIONS premarket-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; pick one (studio picks after 60 min)"
   }
+ ],
+ "command": "/premarket 2026-12-10",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "options",
+ "next": "editor picks a or c in RM Inbox → Studio",
+ "updated": "2026-12-10T03:23:41Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "",
+ "cost": {
+  "session_pct": 13.0,
+  "weekly_pct": 1.0,
+  "account": "B",
+  "accounts": [
+   "main",
+   "B"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 10.0,
+    "weekly_pct": 1.0,
+    "minutes": 5.2
+   },
+   "B": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "minutes": 22.3
+   }
+  },
+  "tokens": {
+   "input": 84,
+   "output": 33805,
+   "cache_read": 3365626,
+   "cache_write": 181679,
+   "total": 3581194
+  },
+  "minutes": 27.5,
+  "failovers": 0,
+  "finished": "2026-12-10T02:00:13+00:00",
+  "kind": "premarket"
+ },
+ "_ref": "local"
 }
