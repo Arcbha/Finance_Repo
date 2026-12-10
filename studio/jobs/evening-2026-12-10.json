@@ -10,14 +10,18 @@
   {
    "stage": "facts",
    "at": "2026-12-10T14:09:21Z"
+  },
+  {
+   "stage": "plan",
+   "at": "2026-12-10T14:10:22Z"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "fresh brief + slot plan",
- "updated": "2026-12-10T14:09:21Z",
+ "stage": "plan",
+ "next": "poster-artist cover options + palette",
+ "updated": "2026-12-10T14:10:22Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
