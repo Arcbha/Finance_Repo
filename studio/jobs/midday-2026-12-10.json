@@ -22,16 +22,22 @@
   {
    "stage": "options",
    "at": "2026-12-10T07:34:32Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T07:34:33Z",
+   "note": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "options",
  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
- "updated": "2026-12-10T07:34:32Z",
+ "updated": "2026-12-10T07:34:33Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
 }
