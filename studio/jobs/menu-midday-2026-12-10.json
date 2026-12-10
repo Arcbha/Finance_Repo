@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-10T06:07:11Z",
    "note": "/deepdive-menu midday 2026-12-10"
+  },
+  {
+   "stage": "candidates",
+   "at": "2026-12-10T06:10:11Z"
   }
  ],
  "command": "/deepdive-menu midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
+ "stage": "candidates",
  "next": "gather",
- "updated": "2026-12-10T06:07:11Z",
+ "updated": "2026-12-10T06:10:11Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "storyteller",
+ "progress": ""
 }

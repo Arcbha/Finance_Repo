@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-10",
+ "edition": "midday",
+ "status": "menu",
+ "made": "2026-12-10T11:40:12+05:30",
+ "decide_by": "2026-12-10T12:30:00+05:30",
+ "excluded": [
+  {
+   "subject": "US Fed's 25 bps hike, Asia's relief rally and the Nifty set-up",
+   "why": "pre-market 2026-12-10 signature, data and proof slides (carousel.json, meta.json picks)"
+  },
+  {
+   "subject": "Fed's 2027 dot plot and US CPI due tonight",
+   "why": "pre-market 2026-12-10 slide 3"
+  },
+  {
+   "subject": "Tata Sons' 11 December RBI listing deadline",
+   "why": "pre-market 2026-12-10 slide 4"
+  },
+  {
+   "subject": "Crude oil and the Strait of Hormuz floor",
+   "why": "pre-market 2026-12-10 slide 5"
+  },
+  {
+   "subject": "Five stocks with fresh triggers",
+   "why": "pre-market 2026-12-10 slide 6 (roundup lines)"
+  },
+  {
+   "subject": "Swiggy and Instamart's retreat from smaller cities",
+   "why": "midday deep dive 2026-12-09 (inside 7 days)"
+  },
+  {
+   "subject": "Ola Electric and Mukul Agrawal's 1.09% stake",
+   "why": "midday deep dive 2026-12-09 (inside 7 days); the 12% two-day move is the same subject"
+  },
+  {
+   "subject": "The rupee's rebound and the RBI stepping back",
+   "why": "midday deep dive 2026-12-09 (inside 7 days); today's rupee move is a pre-market line too"
+  },
+  {
+   "subject": "Gold above Rs 1.30 lakh and gold funds",
+   "why": "midday 2026-12-09 and evening 2026-12-09 deep dives (inside 7 days)"
+  },
+  {
+   "subject": "Sagarmala 2.0 and India's ports",
+   "why": "evening deep dive 2026-12-09 (inside 7 days)"
+  },
+  {
+   "subject": "Indian whisky makers and bulk Scotch customs",
+   "why": "midday deep dive 2026-12-08 (inside 7 days)"
+  },
+  {
+   "subject": "Tata Steel and APL Apollo Tubes",
+   "why": "evening deep dive 2026-12-08 (inside 7 days)"
+  },
+  {
+   "subject": "H.G. Infra Engineering",
+   "why": "midday deep dive 2026-12-07 (inside 7 days)"
+  },
+  {
+   "subject": "India's fixed investment and household spending",
+   "why": "evening deep dive 2026-12-07 (inside 7 days)"
+  },
+  {
+   "subject": "KSH International",
+   "why": "midday deep dive 2026-12-04 (inside 7 days)"
+  },
+  {
+   "subject": "Mahavitaran",
+   "why": "evening deep dive 2026-12-04 (inside 7 days)"
+  },
+  {
+   "subject": "RBI repo hike to 6%",
+   "why": "midday deep dive 2026-12-03 (inside 7 days)"
+  }
+ ],
+ "top": "c1",
+ "candidates": [
+  {
+   "id": "c1",
+   "lens": "stock",
+   "subject": "HFCL",
+   "title": "HFCL splits in two after a 163% year",
+   "why_today": "Its board approved a demerger of the EPC and system-integration business into HFCL Connectivity Systems on a 1:10 swap, and the stock had closed at its upper circuit the previous session.",
+   "angle": "Every headline sold the 163% return; the swap ratio is the number that actually decides a holder's money — one new share for every ten turns one ticket into two listings with different capital needs, and the listing is due only by Q4 FY28.",
+   "not_a_repeat": "Pre-market covered the Fed, Tata Sons and crude; no deep dive in the last seven days touched telecom equipment or HFCL.",
+   "figures": [
+    "1 HFCL Connectivity Systems share for every 10 HFCL shares held on the record date",
+    "163% gain in 2026 on NSE data; 175% over one year",
+    "listing of the new company expected by Q4 of FY28"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/hfcl-demerger-multibagger-return-of-163-in-2026-company-to-split-into-two-firms-check-share-swap-ratio-11796874187427.html"
+    },
+    {
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/hfcl-board-approves-demerger-of-epc-business-into-wholly-owned-subsidiary-shareholders-to-get-1-hcsl-share-for-every-10-shares/articleshow/136594424.cms"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lens": "stock",
+   "subject": "Hindustan Aeronautics",
+   "title": "A ₹650-crore order lifts HAL to a 52-week high",
+   "why_today": "The defence ministry signed a ₹650-crore contract to upgrade EO/IR systems on 32 Coast Guard Dornier aircraft and the stock rose 5% to a fresh 52-week high in Thursday's session.",
+   "angle": "The headline number is small against a ₹2.5-lakh-crore order book, so the move is about mix and after-sales upgrade work, not the contract size — that is the part an investor holding a defence stock needs to judge.",
+   "not_a_repeat": "Not in the pre-market picks and not a subject of any deep dive in the last seven days.",
+   "figures": [
+    "₹650 crore contract value for 32 Coast Guard Dornier aircraft",
+    "order book of about ₹2.5 lakh crore, roughly 7 years of revenue",
+    "stock's intraday high of ₹5,695 on 10 December, a 52-week high"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/hal-share-price-jumps-5-to-52-week-high-after-rs-650-crore-defence-contract-stock-up-32-in-6-months-what-lies-ahead-11796877400423.html"
+    },
+    {
+     "outlet": "Yahoo Finance",
+     "url": "https://query1.finance.yahoo.com/v8/finance/chart/HAL.NS?range=5d&interval=1d"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lens": "macro",
+   "subject": "Indian bonds and the Fed's 2027 path",
+   "title": "Bonds shrug off the Fed, then face Friday's supply",
+   "why_today": "The 10-year gave up its morning gain in Thursday's session as traders looked past the Fed hike to Friday's sale of a new 10-year note, with US CPI and India's November inflation still due.",
+   "angle": "The Fed's signal that matters is not the hike but the extra 50 basis points pencilled for 2027 — that sets the floor under Indian yields into February, and the auction cut-off on Friday is the first test of it.",
+   "not_a_repeat": "Pre-market took the Fed hike as a global-equity story; this is the domestic borrowing-cost mechanism it left out, and no bond deep dive ran in the last seven days.",
+   "figures": [
+    "another 50 basis points of Fed tightening projected for 2027",
+    "25 basis point hike to the 4.00%-4.25% range",
+    "benchmark 10-year yield around 7.25%, after a near two-week low of 7.2443%"
+   ],
+   "sources": [
+    {
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/bonds/indian-bonds-lose-steam-ahead-of-new-10-year-supply/articleshow/136611609.cms"
+    },
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/rupee-gains-bond-rally-fades-as-markets-weigh-us-fed-s-hawkish-signals-11796881128976.html"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lens": "sector",
+   "subject": "Mumbai airport slot squeeze",
+   "title": "Twelve airlines take one airport fight to Delhi",
+   "why_today": "The civil aviation ministry called a 21 December meeting with IATA and 12 affected foreign airlines — its second intervention in under three months — to head off a diplomatic row over denied Mumbai slots.",
+   "angle": "Slots, not planes, are the scarce asset: the fight is over who gets the peak-hour pairs after the Navi Mumbai shift, which is why foreign carriers are warning of reciprocal treatment for Indian airlines abroad.",
+   "not_a_repeat": "The pre-market roundup carried no aviation story and no sector deep dive in the last seven days covered airports or slots.",
+   "figures": [
+    "12 affected foreign airlines at the 21 December meeting in Delhi",
+    "second ministry intervention in less than three months",
+    "summer 2027 season is the schedule at issue in the slot cuts"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/industry/infrastructure/iata-meeting-aviation-ministry-resolve-mumbai-airport-airline-slot-squeeze-11796872905993.html"
+    },
+    {
+     "outlet": "Financial Express",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOGtWVDdsaW94VGp0Qms0N09lU0VkR2xmTC1oUC01cmRrd1ExT1hDWFdmYi0wTkRlbFBkYmMzemw3ZlpXcVpOMkxpemNMckt2eWgxQ3JIZXRoUFo5QlJhRzJINGNMUU5IOWttdDZlR2dYMFVvVVhHcjJGalBuTEdHVkRNdU1wRVp2LTdHUUFqeWNCcnBKbXV2OURCamwyRHFpNWF3RFBkWllrMW9kWFRTMlFSRDlIeURWTTRQN0xFclkyTjRJeEZSRW9ta3XSAdMBQVVfeXFMTVlVYjVjR1FSR19NRkd6VDNGWldTOGVZczkzU2ozcGpmSEpKa3Y2cVBXRnI1TlZsM01ZNm51U19sLUJxZnFfZUFScVpYU2JUY0VEd2IwR1dFemZ2VkJWWUMwemJkcUFtdkJhT0RDSF9DZWg1dnpQR2lkckVwT09fZGlROEJid0dDRG1yNDhqX2lXS29CWlN5Tm05LUFHeThiZjZEcXRnbnNTSXJ5S3haT1JZYkhtUmEtcld2MFo5c1ladHhGSzdZazRmUE4zb2lMM2hnQQ?oc=5"
+    }
+   ]
+  }
+ ]
+}
