@@ -18,14 +18,18 @@
   {
    "stage": "cover-a",
    "at": "2026-12-10T07:26:29Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-10T07:34:32Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-a",
- "next": "cover option c + options preview",
- "updated": "2026-12-10T07:26:29Z",
+ "stage": "options",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options",
+ "updated": "2026-12-10T07:34:32Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

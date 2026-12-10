@@ -362,6 +362,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-10",
+   "kind": "carousel",
+   "title": "163% up, now HFCL splits in two",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-10-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-10-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-10T07:34:24Z",
+   "created": "2026-12-10",
+   "coverOptions": {
+    "poster": "midday-2026-12-10-cover",
+    "chosen": "a",
+    "why": "Option a carries the editor's folk-lacquer art into the demerger itself: a parent doll opened, a 1-in-10 child stepping out.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "163% up, now HFCL splits in two",
+      "idea": "A folk-painted matryoshka is opened at the waist and a small lacquer-red doll steps out of the big teal one.",
+      "beats": "The editor's folk mother-and-child print becomes a doll opened at the waist giving out a 1-in-10 child — the parent's belly counts ten petals, the child one.",
+      "src": "studio/posters/midday-2026-12-10-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "163% up, now HFCL splits in two",
+      "idea": "Macro studio photograph of a stripped fibre-optic cable: ten fibre tips glowing teal, one fibre peeled off to its own connector glowing lacquer red.",
+      "beats": "A new route: the company's own product, shot as a product photo. Ten glowing fibres are the ten shares you keep, the one peeled fibre with its red tip is the one new HCSL share — the 1-for-10 ratio is physical, not written.",
+      "src": "studio/posters/midday-2026-12-10-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-10-cover",
    "kind": "poster",
    "title": "HFCL 163% up and splitting in two",

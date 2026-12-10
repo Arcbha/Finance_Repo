@@ -71,6 +71,77 @@
    },
    "src": "studio/posters/midday-2026-12-10-cover/concepts/a.jpg",
    "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "163% up, now HFCL splits in two",
+   "idea": "Macro studio photograph of a stripped fibre-optic cable: ten fibre tips glowing teal, one fibre peeled off to its own connector glowing lacquer red.",
+   "beats": "A new route: the company's own product, shot as a product photo. Ten glowing fibres are the ten shares you keep, the one peeled fibre with its red tip is the one new HCSL share — the 1-for-10 ratio is physical, not written.",
+   "html": "c.html",
+   "mode": "new",
+   "seedreamAsset": "studio/posters/midday-2026-12-10-cover/assets/seedream/option-c-macro.png",
+   "coverTest": {
+    "claim": "HFCL is up 163% this year and is now splitting: one new share for every ten held.",
+    "tension": "splits",
+    "focal": "the lone fibre peeled off at right, its tip glowing lacquer red",
+    "oneThing": "ten lit fibres stay bundled, one fibre leaves on its own",
+    "gap": "none: the fan of ten against the one red-tipped fibre carries the 10-to-1",
+    "typePx": 120,
+    "contrast": 15.3,
+    "score": 5,
+    "artwork": {
+     "offered": 0,
+     "looked": "none — new route, no reference (optional fibre-cable photo only as composition ref)",
+     "chose": "",
+     "source": "",
+     "why": "No artwork in hand shows a demerger; the cable itself is the company's product and the fan can count 10 against 1.",
+     "taste": {
+      "from": [],
+      "took": "macro product-photo language: shallow depth of field, soft top light, warm cream sweep"
+     }
+    },
+    "mode": "new",
+    "base": "studio/posters/midday-2026-12-10-cover/assets/seedream/option-c-macro-x2.png",
+    "route": "new: macro studio photo of a stripped fibre cable, ten teal tips, one red-tipped fibre peeled off",
+    "build": "new",
+    "artMedium": "macro studio photograph",
+    "language": {
+     "medium": "macro studio photograph",
+     "kept": "teal #006A78 and mint #8FD3C6 glow, shell #FBEFE0 sweep, lacquer red #B8172F as the single accent, soft top light",
+     "fresh": "the split itself is a cable fanning ten filaments with one peeled off to a new connector"
+    },
+    "story": {
+     "news": "HFCL +163% then a demerger, 1 new share per 10",
+     "shows": "ten fibres bundled, one fibre running alone to its own connector",
+     "mode": "literal",
+     "why": "HFCL makes optical fibre; a 1-in-10 split is the fan of ten minus one"
+    },
+    "world": {
+     "place": "a macro studio sweep with a stripped fibre cable fanning out",
+     "number": "ten teal tips against the one red tip",
+     "props": "the stripped cream jacket, the new connector, soft contact shadows",
+     "headline": "ten stay, one leaves"
+    }
+   },
+   "fonts": {
+    "head": "Clash Display",
+    "body": "Inter"
+   },
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#B8172F"
+   },
+   "layout": "stack-top-left",
+   "motif": "fibre-fan",
+   "motion": {
+    "action": "Pulses of light travel steadily along the ten fibres and the lone fibre, and their glowing tips brighten and dim together in an even rhythm.",
+    "still": "The cable jacket, the connectors, the studio sweep.",
+    "loop": "cycle"
+   },
+   "src": "studio/posters/midday-2026-12-10-cover/concepts/c.jpg",
+   "slides_src": [],
+   "html_art": "studio/posters/midday-2026-12-10-cover/assets/seedream/option-c-macro-x2.png"
   }
  ],
  "chosen": "a",
