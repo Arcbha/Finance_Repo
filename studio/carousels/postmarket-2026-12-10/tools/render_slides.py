@@ -205,99 +205,121 @@ p3 = [
 
 # ── slide 5 · wild / dark — the coil engraving carries the frame ───────────
 c5 = S[4]["copy"]
-R5 = with_pct(c5[3], "color:" + tok("accent_hi"))
+DSCRIM = C["dark"]["scrim"]                     # petrol at 84 %: the dark plate on the coil
+
+
+def sp(txt, pairs):
+    """Escape txt and style each run in place; the sentence itself stays verbatim."""
+    out = escape(txt)
+    for s, css in pairs:
+        out = out.replace(escape(s), f'<span style="{css}">{escape(s)}</span>')
+    return out
+
+
+C1 = sp(c5[1], [("7%", f"color:{tok('celadon')}"),
+                ("\u20b9148", f"font-size:124px;line-height:.92;color:{tok('loss_hi')}")])
+C3 = sp(c5[3], [("2.16%", f"color:{tok('loss_hi')}")])
+C4 = sp(c5[4], [("\u20b94,279 crore", f"font-weight:700;color:{tok('celadon')}")])
 p5 = [
     f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
-    f'background:url(\'{(POST / "assets/seedream/slide-5-coil-b.png").as_uri()}\') '
+    f'background:url(\'{(POST / "assets/seedream/slide-5-coil-d.png").as_uri()}\') '
     f'center/cover no-repeat"></div>',
-    band(110, 78, C["dark"]["scrim"], 0, 486),
-    div("kick", c5[0], f"left:72px;top:128px;color:{tok('soft_dark')}", "kicker"),
-    band(994, 264, T["petrol"], 0, 1080),
-    div("head", c5[1], f"left:72px;top:1002px;width:936px;font-size:54px;line-height:1.12;"
-                       f"color:{tok('celadon')}", "head"),
-    div("lead", c5[2], f"left:72px;top:1128px;width:936px;font-size:32px;line-height:1.2;"
-                       f"color:{tok('soft_dark')}", "body"),
-    f'<div class="g lead" data-t data-role="body" style="left:72px;top:1172px;width:936px;'
-    f'font-size:32px;line-height:1.2;color:{tok("celadon")}">{R5}</div>',
-    f'<div class="g lead" data-t data-role="figure" style="left:72px;top:1216px;width:936px;'
-    f'font-size:28px;letter-spacing:-.01em;line-height:1.2;color:{tok("soft_dark")}">'
-    f'{escape(c5[4]).replace("₹4,279 crore", "<b>\u20b94,279 crore</b>")}</div>',
+    plate(104, 66, tint=DSCRIM, left=60, width=470),        # the kicker gets its own plate
+    div("kick", c5[0], f"left:72px;top:122px;font-size:28px;color:{tok('celadon')}", "kicker"),
+    plate(758, 500, tint=DSCRIM, left=0, width=1080),       # the reading plate on the coil floor
+    rule(758, 72, 936),
+    f'<div class="g lead" data-t data-role="body" style="left:72px;top:776px;width:936px;'
+    f'font-size:44px;line-height:1.15;color:{tok("celadon")}">{C1}</div>',
+    div("lead", c5[2], f"left:72px;top:968px;width:936px;font-size:44px;line-height:1.2;"
+                       f"color:{tok('celadon')}", "body"),
+    f'<div class="g lead" data-t data-role="figure" style="left:72px;top:1038px;width:936px;'
+    f'font-size:44px;line-height:1.15;color:{tok("celadon")}">{C3}</div>',
+    f'<div class="g note" data-t data-role="caption" style="left:72px;top:1156px;width:936px;'
+    f'font-size:28px;line-height:1.3;color:{tok("soft_dark")}">{C4}</div>',
 ]
 
 # ── slide 6 · explainer / magazine-columns — four filing notices ───────────
 c6 = S[5]["copy"]
-CARDS = [   # each line split at its own number: words untouched, number is its span
-    ("Encube Ethicals listed at ", "\u20b9945", ", 44% above its issue price of \u20b9657.", "gain"),
-    ("HPL Electric closed at ", "\u20b9288.40", " a share, its 20% upper circuit.", "gain"),
-    ("Rupee closed ", "92.76", " to the dollar.", "counter"),
-    ("Brent crude was near ", "$90.35", " by midday.", "counter"),
+NOTES = [   # (sentence, number, colour, width) — the sentence stays whole, the number is its span
+    (c6[1], "\u20b9945", "leaf_text", 236),
+    (c6[2], "\u20b9288.40", "leaf_text", 236),
+    (c6[3], "92.76", "slate", 212),
+    (c6[4], "$90.35", "ink", 212),
 ]
-CW, CH = 456, 348
-p6 = [div("kick soft", c6[0], "left:72px;top:128px", "kicker")]
-for i, (pre, num, suf, ck) in enumerate(CARDS):
-    x = 72 + (i % 2) * 480
-    y = 216 + (i // 2) * 376
+p6 = [
+    f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
+    f'background:url(\'{(POST / "assets/seedream/slide-6-notices.png").as_uri()}\') '
+    f'center/cover no-repeat"></div>',
+    div("kick", c6[0], f"left:72px;top:122px;font-size:28px;color:{tok('leaf_text')}", "kicker"),
+]
+X6, GAP6 = 72, 16
+for i, (sent, num, ck, w) in enumerate(NOTES):
+    x = X6 + sum(n[3] + GAP6 for n in NOTES[:i])
+    y = 690 if i == 0 else 792           # the first notice is pinned higher, its number standing up
+    h = 1092 - y
+    big = ("font-size:124px;line-height:.92;display:block;margin:10px 0 6px;"
+           if i == 0 else "font-size:44px;line-height:1.1;display:block;margin:2px 0 4px;")
+    pre, post = sent.split(num, 1)
     p6 += [
-        f'<div class="g" style="left:{x}px;top:{y}px;width:{CW}px;height:{CH}px;'
-        f'background:{tok("paper")};border:1px solid {tok("hairline")}"></div>',
-        bar(x, y, 6, CH, T["type_soft"], 0.5),
-        div("lab soft", pre, f"left:{x + 36}px;top:{y + 28}px;width:{CW - 72}px;font-size:28px;"
-                             f"line-height:1.25", "body"),
-        div("num", num, f"left:{x + 36}px;top:{y + 112}px;font-size:64px;color:{tok(ck)}", "figure"),
-        div("lab soft", suf, f"left:{x + 36}px;top:{y + 198}px;width:{CW - 72}px;font-size:28px;"
-                             f"line-height:1.25", "body"),
+        f'<div class="g" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;'
+        f'background:{C["scrim"]}"></div>',
+        bar(x, y, 6, h, T["leaf_text"], 1),
+        f'<div class="g lead ink" data-t data-role="body" style="left:{x + 24}px;top:{y + 18}px;'
+        f'width:{w - 44}px;font-size:28px;line-height:1.3">'
+        f'{escape(pre)}<span style="{big}color:{tok(ck)}">{escape(num)}</span>{escape(post)}</div>',
     ]
 p6 += [
-    rule(990),
-    div("head ink", c6[-1], "left:72px;top:1030px;width:936px;font-size:40px;line-height:1.25",
+    plate(1118, 122, tint=C["scrim"], left=60, width=960),
+    div("lead ink", c6[5], "left:96px;top:1146px;width:888px;font-size:44px;line-height:1.25",
         "caption"),
 ]
 
+
+
 # ── slide 7 · proof / corner-stack — a departure board on petrol ───────────
 c7 = S[6]["copy"]
-DH = C["dark"]["hairline"]
+SCR = T["scrim"]
+HERO7 = "font-size:124px;line-height:.95;color:" + tok("leaf_text")
 
 
 def emph(txt, spans, size, color):
     """Escape txt, enlarging each given span in place; the string stays verbatim."""
     out = escape(txt)
     for s in spans:
-        out = out.replace(escape(s), f'<span style="font-size:{size}px;line-height:1;'
+        out = out.replace(escape(s), f'<span style="font-size:{size}px;line-height:.95;'
                                      f'color:{color}">{escape(s)}</span>')
     return out
 
 
-ROW1 = (c7[1].split("\u20b93,412.23 crore")[0], "\u20b93,412.23 crore",
-        c7[1].split("\u20b93,412.23 crore")[1])
-FUT1, FUT2 = c7[2].split(" and ")[0], "and " + c7[2].split(" and ")[1]
 p7 = [
-    div("kick", c7[0], f"left:72px;top:136px;color:{tok('soft_dark')}", "kicker"),
-    # board 1 — the FII inflow: the numeral alone at hero size
-    div("lead", ROW1[0], f"left:72px;top:246px;width:936px;font-size:32px;"
-                         f"color:{tok('soft_dark')}", "body"),
-    div("num", ROW1[1], f"left:72px;top:296px;font-size:112px;color:{tok('celadon')}", "figure"),
-    div("lead", ROW1[2], f"left:72px;top:436px;width:936px;font-size:32px;"
-                         f"color:{tok('soft_dark')}", "body"),
-    bar(72, 528, 936, 2, DH),
-    # board 2 — futures, one sentence over two board rows: the falls stand up
-    f'<div class="g lead" data-t data-role="body" style="left:72px;top:588px;width:936px;'
-    f'font-size:38px;line-height:76px;color:{tok("soft_dark")}">'
-    f'{emph(FUT1, ["0.8"], 64, tok("loss_hi"))}</div>',
-    f'<div class="g lead" data-t data-role="body" style="left:72px;top:666px;width:936px;'
-    f'font-size:38px;line-height:76px;color:{tok("soft_dark")}">'
-    f'{emph(FUT2, ["1.2"], 64, tok("loss_hi"))}</div>',
-    bar(72, 796, 936, 2, DH),
-    # board 3 — the closing board, widest, with the level to watch
-    f'<div class="g head" data-t data-role="caption" style="left:72px;top:884px;width:936px;'
-    f'font-size:44px;line-height:1.35;color:{tok("celadon")}">'
-    f'{emph(c7[3], ["25,700"], 64, tok("leaf_hi"))}</div>',
-    bar(72, 1112, 936, 2, DH),
+    f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
+    f'background:url(\'{(POST / "assets/seedream/slide-7-platform.png").as_uri()}\') '
+    f'center/cover no-repeat"></div>',
+    div("kick", c7[0], f"left:72px;top:122px;font-size:28px;color:{tok('slate')}", "kicker"),
+    # board 1 — the money that came back: the number standing up inside its own sentence
+    f'<div class="g lead ink" data-t data-role="body" style="left:72px;top:196px;width:936px;'
+    f'font-size:44px;line-height:1.25">'
+    f'{sp(c7[1], [("\u20b93,412.23", HERO7), ("Wednesday 9 December", "font-weight:700")])}</div>',
+    # board 2 — the futures, one sentence over two board rows: the falls stand up
+    plate(806, 196, tint=SCR, left=60, width=960),
+    f'<div class="g lead ink" data-t data-role="body" style="left:96px;top:830px;width:888px;'
+    f'font-size:44px;line-height:1.3">'
+    f'{sp(c7[2].split(" and ")[0] + " and", [("0.8", "color:" + tok("slate")),
+                                               ("1.2", "color:" + tok("slate"))])}</div>',
+    f'<div class="g lead ink" data-t data-role="figure" style="left:96px;top:930px;width:888px;'
+    f'font-size:44px;line-height:1.3">'
+    f'{emph(c7[2].split(" and ", 1)[1], ["1.2"], 96, tok("slate"))}</div>',
+    # board 3 — the closing line on the paper at the foot
+    plate(1068, 190, tint=SCR, left=60, width=960),
+    f'<div class="g lead ink" data-t data-role="caption" style="left:96px;top:1090px;width:888px;'
+    f'font-size:44px;line-height:1.2">'
+    f'{sp(c7[3], [("25,700", "font-weight:700;color:" + tok("slate"))])}</div>',
 ]
 
 # ── render ─────────────────────────────────────────────────────────────────
 jobs = []
 for n, parts, bg in ((2, p2, T["base"]), (3, p3, T["base"]), (4, p4, T["base"]),
-                     (5, p5, T["petrol"]), (6, p6, T["base"]), (7, p7, T["petrol"])):
+                     (5, p5, T["petrol"]), (6, p6, T["base"]), (7, p7, T["celadon2"])):
     doc = HEAD_DOC + page("".join(parts), bg)
     doc = doc.replace(f'href="{FONT}"', f'href="{(ROOT / FONT[1:]).as_uri()}"')
     jobs.append((doc, BUILD / f"slide-{n}.png", False))

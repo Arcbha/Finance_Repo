@@ -87,18 +87,22 @@
   {
    "stage": "gouache-2-4",
    "at": "2026-12-10T11:40:30Z"
+  },
+  {
+   "stage": "typeset-5-7",
+   "at": "2026-12-10T11:50:27Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "gouache-2-4",
- "updated": "2026-12-10T11:40:30Z",
+ "stage": "typeset-5-7",
+ "updated": "2026-12-10T11:50:27Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "gouache 5,6,7",
+ "next": "fix slides 6,7 layout",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,

@@ -181,7 +181,7 @@
    "art": "the wild slide, the only dark: petrol; celadon type; SAIL -2.16% and the Rs148 floor in loss_hi, 7% in celadon",
    "image": null,
    "seedreamAssets": [
-    "studio/carousels/postmarket-2026-12-10/assets/seedream/slide-5-coil-b.png"
+    "studio/carousels/postmarket-2026-12-10/assets/seedream/slide-5-coil-d.png"
    ],
    "palette": {
     "ground": "#17414D",
@@ -229,7 +229,10 @@
     "swipe": "#1C2E26"
    },
    "chromeInk": "dark",
-   "art": "notices: Encube and HPL in leaf_text, rupee in slate, Brent in ink"
+   "art": "notices: Encube and HPL in leaf_text, rupee in slate, Brent in ink",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-10/assets/seedream/slide-6-notices.png"
+   ]
   },
   {
    "type": "clip",
@@ -259,7 +262,10 @@
     "swipe": "#1C2E26"
    },
    "chromeInk": "dark",
-   "art": "watch list: FII 9 Dec in leaf_text, rupee and US futures in slate, 25,700 in ink hero"
+   "art": "watch list: FII 9 Dec in leaf_text, rupee and US futures in slate, 25,700 in ink hero",
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-10/assets/seedream/slide-7-platform.png"
+   ]
   },
   {
    "type": "end",
