@@ -99,17 +99,21 @@
   {
    "stage": "audit-round-1",
    "at": "2026-12-10T11:57:05Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-10T12:02:46Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "audit-round-1",
- "updated": "2026-12-10T11:57:05Z",
+ "stage": "spacing",
+ "updated": "2026-12-10T12:02:46Z",
  "branch": "main",
  "where": "github",
- "agent": "planner",
- "progress": "",
+ "agent": "spacer",
+ "progress": "6 slides 2-7 re-spaced, 0 violations",
  "next": "spacing fix then freshness+desk",
  "cost": {
   "session_pct": 14.0,

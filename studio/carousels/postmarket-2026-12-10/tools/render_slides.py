@@ -104,25 +104,26 @@ ART2 = (POST / "assets/seedream/slide-2-board.png").as_uri()
 p2 = [
     f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
     f'background:url(\'{ART2}\') center/cover no-repeat"></div>',
-    div("kick soft", c2[0], "left:72px;top:660px", "kicker"),
+    div("kick soft", c2[0], "left:72px;top:640px", "kicker"),
     div("lead ink", c2[1], "left:72px;top:700px;width:936px;font-size:44px;line-height:1.25",
         "lead"),
     # row 1 — the hero figure: the Nifty % at 118 px, the one hero size on this slide
     div("lab soft", rows[0][0], "left:72px;top:850px;font-size:28px", "data"),
-    div("num ink", rows[0][1], "left:72px;top:886px;font-size:44px", "data"),
-    div("num loss", rows[0][2], "right:72px;top:842px;font-size:118px", "figure"),
-    rule(992),
+    div("num ink", rows[0][1], "left:72px;top:908px;font-size:44px", "data"),
+    div("num loss", rows[0][2], "right:72px;top:836px;font-size:118px", "figure"),
+    rule(966),
 ]
-for top, (lab, val, pct) in zip((1004, 1062, 1120), rows[1:]):
+for top, (lab, val, pct) in zip((985, 1045, 1105), rows[1:]):
     p2 += [
-        div("lab soft", lab, f"left:72px;top:{top}px;font-size:44px", "data"),
+        div("lab soft", lab, f"left:72px;top:{top}px;font-size:44px;line-height:1", "data"),
         div("num ink", val, f"left:410px;top:{top}px;font-size:44px", "data"),
         div("num " + ("loss" if pct.startswith("\u2212") else "gain"),
             pct, f"right:72px;top:{top}px;font-size:44px", "data"),
     ]
 p2 += [
-    div("note soft", c2[-2], "left:72px;top:1182px;width:936px;font-size:28px", "caption"),
-    div("note soft", c2[-1], "left:72px;top:1218px;width:936px;font-size:28px", "caption"),
+    # the two notes are ONE block (one caption set on two lines): no gap to police inside it
+    f'<div class="g note soft" data-t data-role="caption" style="left:72px;top:1181px;width:936px;'
+    f'font-size:28px;line-height:1.3">{escape(c2[-2])}<br>{escape(c2[-1])}</div>',
 ]
 
 # ── slide 4 · data / split-horizontal — bare tree above, full tree below ───
@@ -151,7 +152,7 @@ for i, (lab, val, pct) in enumerate(losses):
     y = 200 + i * 214
     p4 += [
         div("lab soft", lab, f"left:96px;top:{y}px;font-size:28px", "data"),
-        div("num ink", val, f"left:96px;top:{y + 44}px;font-size:44px", "data"),
+        div("num ink", val, f"left:96px;top:{y + 58}px;font-size:44px", "data"),
         div("num loss", pct, f"right:96px;top:{y + (0 if i == 0 else 26)}px;"
                  f"font-size:{118 if i == 0 else 96}px",
             "figure" if i == 0 else "data"),
@@ -160,13 +161,13 @@ for i, (lab, val, pct) in enumerate(losses):
 p4 += [
     plate(700, 384),                                   # the quiet pair on the full tree
     div("lab soft", quiet[0][0], "left:96px;top:724px;font-size:28px", "data"),
-    div("num ink", quiet[0][1], "left:96px;top:768px;font-size:44px", "data"),
-    div("num leaf", quiet[0][2], "right:96px;top:768px;font-size:44px", "data"),
+    div("num ink", quiet[0][1], "left:96px;top:782px;font-size:44px", "data"),
+    div("num leaf", quiet[0][2], "right:96px;top:782px;font-size:44px", "data"),
     bar(96, 848, round(MAXW * pctnum(quiet[0][2]) / FULL), 10, T["leaf"]),
     rule(902, 96, 888),
     div("lab soft", quiet[1][0], "left:96px;top:928px;font-size:28px", "data"),
-    div("num ink", quiet[1][1], "left:96px;top:972px;font-size:44px", "data"),
-    div("num leaf", quiet[1][2], "right:96px;top:972px;font-size:44px", "data"),
+    div("num ink", quiet[1][1], "left:96px;top:986px;font-size:44px", "data"),
+    div("num leaf", quiet[1][2], "right:96px;top:986px;font-size:44px", "data"),
     bar(96, 1052, round(MAXW * pctnum(quiet[1][2]) / FULL), 10, T["leaf"]),
     plate(1140, 108),                                  # the caption plate on the lower tree
     div("lead ink", c4[-1], "left:96px;top:1168px;width:888px;font-size:44px", "caption"),
@@ -194,7 +195,7 @@ p3 = [
     f'center/cover no-repeat"></div>',
     band(150, 1104, T["scrim"], 0, 600),
     div("kick soft", c3[0], "left:72px;top:186px", "kicker"),
-    div("head ink", c3[1], "left:72px;top:238px;width:460px;font-size:64px", "head"),
+    div("head ink", c3[1], "left:72px;top:250px;width:460px;font-size:64px", "head"),
     div("lead ink", c3[2], "left:72px;top:584px;width:460px;font-size:34px;line-height:1.35", "body"),
     div("lead ink", c3[3], "left:72px;top:694px;width:460px;font-size:34px;line-height:1.35", "body"),
     f'<div class="g lead ink" data-t data-role="figure" style="left:72px;top:804px;width:460px;'
@@ -232,9 +233,9 @@ p5 = [
     f'font-size:44px;line-height:1.15;color:{tok("celadon")}">{C1}</div>',
     div("lead", c5[2], f"left:72px;top:968px;width:936px;font-size:44px;line-height:1.2;"
                        f"color:{tok('celadon')}", "body"),
-    f'<div class="g lead" data-t data-role="figure" style="left:72px;top:1038px;width:936px;'
+    f'<div class="g lead" data-t data-role="figure" style="left:72px;top:1090px;width:936px;'
     f'font-size:44px;line-height:1.15;color:{tok("celadon")}">{C3}</div>',
-    f'<div class="g note" data-t data-role="caption" style="left:72px;top:1156px;width:936px;'
+    f'<div class="g note" data-t data-role="caption" style="left:72px;top:1173px;width:936px;'
     f'font-size:28px;line-height:1.3;color:{tok("soft_dark")}">{C4}</div>',
 ]
 

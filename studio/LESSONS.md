@@ -26,8 +26,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Spacing — failed in 7 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 - **Last seen:** postmarket-2026-12-10 — slide 2: tag→body gap 4 px < 24 — “10 December · Close” → “Your Nifty gave up 243.9”; slide 2: tag→body gap 2 px < 24 — “Nifty 50” → “25,719.45”; slide 2: body→tag gap 9 px < 32 — “India VIX” → “India VIX 14.52: the mar”; slide 2: body→tag 
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[7].copy[1]` → The hike is already in the price.; `slides[7].copy[2]` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].cta` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].heading` → The hike is already in the price.
+- **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 
 ## Sameness review — failed in 7 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back

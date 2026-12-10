@@ -2456,44 +2456,6 @@
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
-   "at": "2026-12-09T23:31:26Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Adani Ports, JSW Infrastructure: private berths.",
-     "to": "Adani Ports, JSW Infrastructure: private."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland.",
-     "to": "Container Corporation of India (CONCOR) hauls boxes inland."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Now the number that makes ₹887 crore small.",
-     "to": "Now the scale check."
-    },
-    {
-     "path": "slides[3].openLine",
-     "from": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 cro",
-     "to": "Now the scale check."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "Five port clusters. Eighteen island projects.",
-     "to": "That is the grant. Multiply it by the cap."
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": "That is the grant. Multiply it by the cap.",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
    "at": "2026-12-09T23:34:17Z",
    "changed": 0,
    "changes": [
@@ -2611,6 +2573,17 @@
      "path": "slides[7].line",
      "from": "The hike is priced in. Tonight's number is not.",
      "to": "The hike is already in the price."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T12:02:08Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
