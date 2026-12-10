@@ -1,131 +1,131 @@
 {
- "id": "midday-2026-12-10",
- "started": "2026-12-10T07:07:05Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-10T07:07:05Z",
-   "note": "/deepdive midday 2026-12-10"
-  },
-  {
-   "stage": "story",
-   "at": "2026-12-10T07:09:15Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-10T07:21:39Z"
-  },
-  {
-   "stage": "cover-a",
-   "at": "2026-12-10T07:26:29Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-10T07:34:32Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-10T07:34:33Z",
-   "note": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-10T07:47:17Z"
-  },
-  {
-   "stage": "cover-finish",
-   "at": "2026-12-10T07:50:30Z"
-  },
-  {
-   "stage": "copy-2-4",
-   "at": "2026-12-10T07:53:14Z"
-  },
-  {
-   "stage": "copy-5-6",
-   "at": "2026-12-10T07:58:20Z"
-  },
-  {
-   "stage": "copy-7-8",
-   "at": "2026-12-10T08:00:39Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-10T08:00:52Z",
-   "note": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue."
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-10T09:40:05Z",
-   "note": "from main into claude/awesome-goodall-9mxvb1"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-10T09:40:26Z"
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-10T09:46:28Z",
-   "note": "from claude/awesome-goodall-9mxvb1 into main"
-  },
-  {
-   "stage": "art-2-4",
-   "at": "2026-12-10T09:53:43Z"
-  },
-  {
-   "stage": "build-2-4",
-   "at": "2026-12-10T10:00:59Z"
-  },
-  {
-   "stage": "fix-meta",
-   "at": "2026-12-10T10:14:36Z"
-  },
-  {
-   "stage": "fix-rounds",
-   "at": "2026-12-10T10:25:59Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-10T10:26:03Z",
-   "note": "Slides 2-8 rendered, art + colorist ground fix done, 10 audit gates still ✗ (chrome contrast s1/s2, type ladder s5/s7, plain English + audit-read s5, spacing s2, REHOOK structure line, Same artist s5, Sameness review); Flash hit its 45-call limit 3x on the fix stages with no change — needs the Sol coordinator or a manual fix; cover loop, freshness and desk-editor not run"
-  }
- ],
- "command": "/deepdive midday 2026-12-10",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "fix-rounds",
- "next": "remaining audit gates, freshness + desk review, cover loop",
- "updated": "2026-12-10T10:26:03Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "cost": {
-  "session_pct": 4.0,
-  "weekly_pct": 1.0,
-  "account": "B",
-  "accounts": [
-   "B"
+  "id": "midday-2026-12-10",
+  "started": "2026-12-10T07:07:05Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-10T07:07:05Z",
+      "note": "/deepdive midday 2026-12-10"
+    },
+    {
+      "stage": "story",
+      "at": "2026-12-10T07:09:15Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-10T07:21:39Z"
+    },
+    {
+      "stage": "cover-a",
+      "at": "2026-12-10T07:26:29Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-10T07:34:32Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-10T07:34:33Z",
+      "note": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-10T07:47:17Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-10T07:50:30Z"
+    },
+    {
+      "stage": "copy-2-4",
+      "at": "2026-12-10T07:53:14Z"
+    },
+    {
+      "stage": "copy-5-6",
+      "at": "2026-12-10T07:58:20Z"
+    },
+    {
+      "stage": "copy-7-8",
+      "at": "2026-12-10T08:00:39Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-10T08:00:52Z",
+      "note": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue."
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-10T09:40:05Z",
+      "note": "from main into claude/awesome-goodall-9mxvb1"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-10T09:40:26Z"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-10T09:46:28Z",
+      "note": "from claude/awesome-goodall-9mxvb1 into main"
+    },
+    {
+      "stage": "art-2-4",
+      "at": "2026-12-10T09:53:43Z"
+    },
+    {
+      "stage": "build-2-4",
+      "at": "2026-12-10T10:00:59Z"
+    },
+    {
+      "stage": "fix-meta",
+      "at": "2026-12-10T10:14:36Z"
+    },
+    {
+      "stage": "fix-rounds",
+      "at": "2026-12-10T10:25:59Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-10T10:26:03Z",
+      "note": "Slides 2-8 rendered, art + colorist ground fix done, 10 audit gates still ✗ (chrome contrast s1/s2, type ladder s5/s7, plain English + audit-read s5, spacing s2, REHOOK structure line, Same artist s5, Sameness review); Flash hit its 45-call limit 3x on the fix stages with no change — needs the Sol coordinator or a manual fix; cover loop, freshness and desk-editor not run"
+    }
   ],
-  "by_account": {
-   "B": {
-    "session_pct": 4.0,
+  "command": "/deepdive midday 2026-12-10",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "fix-rounds",
+  "next": "remaining audit gates, freshness + desk review, cover loop",
+  "updated": "2026-12-10T10:26:03Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
+    "session_pct": 10.0,
     "weekly_pct": 1.0,
-    "minutes": 13.9
-   }
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 10.0,
+        "weekly_pct": 1.0,
+        "minutes": 40.2
+      }
+    },
+    "tokens": {
+      "input": 98,
+      "output": 30341,
+      "cache_read": 3700402,
+      "cache_write": 157326,
+      "total": 3888167
+    },
+    "minutes": 40.2,
+    "failovers": 0,
+    "finished": "2026-12-10T10:26:08+00:00",
+    "kind": "continue",
+    "total_pct": 29.0,
+    "runs": 3
   },
-  "tokens": {
-   "input": 40,
-   "output": 8664,
-   "cache_read": 1406731,
-   "cache_write": 84714,
-   "total": 1500149
-  },
-  "minutes": 13.9,
-  "failovers": 0,
-  "finished": "2026-12-10T08:00:56+00:00",
-  "kind": "revise",
-  "total_pct": 19.0,
-  "runs": 2
- },
- "blocked": "Slides 2-8 rendered, art + colorist ground fix done, 10 audit gates still ✗ (chrome contrast s1/s2, type ladder s5/s7, plain English + audit-read s5, spacing s2, REHOOK structure line, Same artist s5, Sameness review); Flash hit its 45-call limit 3x on the fix stages with no change — needs the Sol coordinator or a manual fix; cover loop, freshness and desk-editor not run"
+  "blocked": "Slides 2-8 rendered, art + colorist ground fix done, 10 audit gates still ✗ (chrome contrast s1/s2, type ladder s5/s7, plain English + audit-read s5, spacing s2, REHOOK structure line, Same artist s5, Sameness review); Flash hit its 45-call limit 3x on the fix stages with no change — needs the Sol coordinator or a manual fix; cover loop, freshness and desk-editor not run"
 }
