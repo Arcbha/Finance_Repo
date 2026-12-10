@@ -2462,6 +2462,9 @@ def audit(slug, d, spec, slides, theme, meas):
     for i, s_ in enumerate(slides, 1):
         if s_.get("copy") and sp_res is not None and not read_pages.get(i):
             blind.append(f"slide {i}: copy[] but no text measured on its page")
+    broken_img = [f"slide {r['slide']}: {', '.join(r['broken'])} did not load" for r in (sp_res or []) if r.get("broken")]
+    check("Pictures load", not broken_img, "; ".join(broken_img) or "every picture on every slide page loaded",
+          "no broken-image icon or empty frame: every <img> on a slide page resolves (paths are relative to the page — build/slides.html needs ../assets/…, not ../../assets/…)")
     check("Audit read every slide", not blind, "; ".join(blind) or "every slide's text measured",
           "a gate that reads nothing fails instead of passing (E-060)")
     # claims as the sources allow (desk-editor 2026-11-28, v3 fixes): a stock move is never given a cause the notes don't hold,
@@ -2720,6 +2723,19 @@ def options_preview(slug):
     print(f"✓ cover options → RM Inbox ({len(co['options'])} options × {1 + len(cur.get('slides', []))} stills) · waiting for the editor's pick")
 
 
+def sync_index_audit(slug, ok):
+    """RM Inbox's tag comes from previews/index.json, written only by preview(); audit.txt is rewritten by every audit run. A later
+    --audit / --no-preview run left the card at FAIL while its audit file said PASS (editor 2026-12-10, postmarket-2026-12-10)."""
+    idx_p = ROOT / "studio/previews/index.json"
+    if not idx_p.exists():
+        return
+    idx = json.loads(idx_p.read_text())
+    e = next((x for x in idx.get("carousels", []) if x["slug"] == slug), None)
+    if e and e.get("audit") != "CHOOSE" and e.get("audit") != ("PASS" if ok else "FAIL"):
+        e["audit"] = "PASS" if ok else "FAIL"
+        idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+
+
 def preview(slug, d, spec, files, ok):
     from PIL import Image
     out = ROOT / "studio/previews/carousels" / slug
@@ -2901,6 +2917,7 @@ def main():
                            "ctaKind": spec.get("ctaKind"), "kinds": [s.get("kind") for s in slides[1:-1]], "version": spec.get("version", "")}
             lp.parent.mkdir(parents=True, exist_ok=True)
             lp.write_text(json.dumps(dict(sorted(led.items(), key=lambda kv: str(kv[1].get("postDate")))), indent=1, ensure_ascii=False) + "\n")
+        sync_index_audit(a.slug, ok)              # the app's PASS/FAIL tag follows the latest audit, even on --audit / --no-preview runs
         fr = freshness(a.slug, d, spec, slides)
         print(f"· freshness → {fr.relative_to(ROOT)}")
         print(txt.rstrip())
