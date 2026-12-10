@@ -1,0 +1,41 @@
+{
+  "slug": "postmarket-2026-12-10",
+  "kind": "carousel",
+  "story": "Post-market, 2026-12-10: The Fed's 2027 hikes land on India's tech stocks",
+  "date": "2026-12-10",
+  "notes": "Session close 15:30 IST. NSE's official index close file (ind_close_all_10122026.csv) and bhavcopy were not published when the picks were written (HTTP 404); closes are Yahoo prints cross-checked against The Economic Times closing bell, and every figure is listed with its sources in notes.md.",
+  "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-coal-india-sail-share-price-10-december-2026/liveblog/136608534.cms",
+  "source": "The Economic Times (economictimes.indiatimes.com); Livemint (livemint.com)",
+  "picks": [
+    {
+      "subject": "The market close",
+      "title": "Nifty ends below 25,750 as the Fed signals more hikes in 2027",
+      "what": "The Nifty 50 closed at 25,719.45, down 243.90 points or 0.94%. The Sensex closed at 83,840, down 673 points or 0.80%. Nifty Bank closed at 63,869.55, down 0.66% (Yahoo print; see notes). The US Federal Reserve had raised rates by a quarter point the previous night and its projections showed another 50 basis points of hikes through 2027.",
+      "why": "Higher US rates make safe US bonds pay more, so money that was in emerging-market shares can leave; India's technology exporters, paid in dollars by US clients, fell hardest."
+    },
+    {
+      "subject": "Sector groups",
+      "title": "Tech and metals drag; autos hold still",
+      "what": "Nifty IT fell 1.85% and Nifty Metal 1.62%, the two worst sector indices of the day. Nifty Auto fell only 0.08% and Nifty PSU Bank 0.09%. Reliance Industries and JSW Steel each fell about 4%, the two biggest single-stock drags on the Sensex.",
+      "why": "The day was a rate story, not a growth story: dollar-earning tech and globally-priced metals took the hit, while domestic-facing autos barely moved."
+    },
+    {
+      "subject": "Steel Authority of India Limited (SAIL)",
+      "title": "The government sold SAIL at a 9% discount",
+      "what": "SAIL closed 2.2% lower at ₹158.74 on the day the government's offer for sale opened: up to 7% of the company, about ₹4,279 crore, at a floor price of ₹148 a share — 9% below Wednesday's close of ₹162.25.",
+      "why": "A big new block of shares was offered below the market price, so the price came down to meet it; existing shareholders were diluted at a discount."
+    },
+    {
+      "subject": "Other company moves",
+      "title": "Encube Ethicals' 44% debut, HPL Electric's 20% circuit",
+      "what": "Encube Ethicals listed at ₹945 on the NSE and ₹950 on the BSE against an issue price of ₹657 (up 43.8% and 44.6%) and touched ₹970, a 47.6% gain. HPL Electric & Power locked at a 20% upper circuit to ₹288.40. PC Jeweller fell 3% as gold and silver slid after the Fed. NSE shares hit a record and the exchange's market value crossed ₹6 lakh crore.",
+      "why": "On a falling index, the day's money went to new listings and to stocks with their own story rather than to the index."
+    },
+    {
+      "subject": "Flows, the world and tomorrow",
+      "title": "The rupee slips to 92.76, Asia rallies, Friday watches 25,700",
+      "what": "The rupee closed at about 92.76 per dollar, 0.25% weaker than Wednesday's 92.53. Brent's February contract traded at $89 in the morning and about $90.35 later in the day, up 0.7%. US index futures fell (S&P 500 futures 0.8%, Nasdaq 100 futures 1.2%) while Asia rose: KOSPI +1.71%, Nikkei 225 +0.77%.",
+      "why": "A stronger dollar and higher US yields pull money home; on Friday the same three forces — US rates, tech earnings, the rupee — decide whether the Nifty holds 25,700."
+    }
+  ]
+}
