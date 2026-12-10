@@ -5,11 +5,17 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
+## Cover motion honest — failed in 5 of the last 10 posts
+- **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
+- **Last seen:** premarket-2026-12-10 — seedance · action: The jade ribbons on the right of the marble rotunda climb steadily upward, sliding past the level oxblood ribbon, then settle back to the same height, two even cycles. The picture keeps its exact brightness and exposure —
+- **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src`
+- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
+
 ## Header contrast (pixels) — failed in 5 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 - **Last seen:** premarket-2026-12-10 — 1 “Swipe →” rgb(27, 22, 64) 1.3:1
-- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 - **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
 
 ## Script rulebook — failed in 5 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
@@ -20,8 +26,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 5 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** premarket-2026-12-10 — slide 1 is a still
-- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.frame`; `slides[0].clip.from` → 0; `slides[0].clip.to` → 4
 - **Cleared before** on evening-2026-12-09 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-09-cover/loop.mp4; `slides[0].clip.to` → 4
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
 
 ## Spacing — failed in 5 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -35,12 +41,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[3].note` → Two people familiar report that plan, so it is not a done deal. Tata Sons is unl; `slides[5].cite` → F13, F14; `slides[5].left.note` → Blackstone sells up to 1.74 crore Mphasis shares in a block deal, about ₹4,159 c; `slides[5].left.tone`
 
-## Cover motion honest — failed in 4 of the last 10 posts
-- **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-- **Last seen:** evening-2026-12-09 — seedance · action: Static tripod shot of this exact painting, identical framing and identical colours in every frame. The only motion: the water surface gently swells with soft ripples and shimmering reflections, and the crane's hanging loa
-- **Cleared before** on midday-2026-12-09 by changing: `slides[0].clip.src`
-- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
-
 ## Picture resolution — failed in 4 of the last 10 posts
 - **Last seen:** premarket-2026-12-10 — option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
 - **Cleared before** on postmarket-2026-12-09-cover by changing: `(no spec change: assets, page or engine)`
@@ -48,9 +48,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Text contrast — failed in 4 of the last 10 posts
 - **Needs:** WCAG AA
-- **Last seen:** premarket-2026-12-10 — 1 “The Rupee Magazine” 2.3:1; 1 “Swipe →” 2.3:1; 3 “The Rupee Magazine” 2.3:1; 5 “The Rupee Magazine” 2.3:1
-- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
+- **Last seen:** premarket-2026-12-10 — 1 “Swipe →” 1.1:1
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].chromeInk` → dark; `slides[2].copy[0]` → Here is the bill for the tone.; `slides[2].copy[2]` → The Fed has pencilled in two more quarter-point rises for 2027.
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipeBg` → #17463B
 
 ## Plain English — failed in 4 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -63,6 +63,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** premarket-2026-12-10 — 6: '3% of the company; Coal India a letter o'; 7: '7.30 am the Mphasis order book closes; 9'; 7: '7.30 am the Mphasis order book closes; 9'
 - **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418
 - **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
+
+## Loop clip matches plate — failed in 4 of the last 10 posts
+- **Last seen:** premarket-2026-12-10 — Δ 12.5
 
 ## Words per slide — failed in 3 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
@@ -92,6 +95,3 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-09 — slide 6: 'Our arithmetic, not a forecast.'; slide 7: 'The money is not the plan.'
 - **Cleared before** on postmarket-2026-12-09 by changing: `fourS` → 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓; `slides[0].component` → HOOK; `slides[0].medium` → editor-art; `slides[0].motif` → scale
 - **Cleared before** on evening-2026-12-09 by changing: `slides[1].copy[0]` → Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December 2026.; `slides[1].palette.accent` → #A8362A; `slides[2].heading` → Centre pays up to half, only to a winner.; `slides[3].copy[1]` → Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland.
-
-## Loop clip matches plate — failed in 3 of the last 10 posts
-- **Last seen:** evening-2026-12-09 — Δ 15.1

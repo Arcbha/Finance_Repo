@@ -1624,64 +1624,6 @@
  ],
  "Text contrast": [
   {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:49:53Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#10201E",
-     "to": "#CFE3DA"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "Bids open 10:00 a.m. IST. Up to ₹900 crore from new shares goes to the lender fo",
-     "to": "Up to ₹900 crore from new shares goes to the lender for small-business loans."
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Power Grid Corporation of India approved ₹373.86 cr for ground wires that also c",
-     "to": "Power Grid Corporation of India approves ₹373.86 cr for ground wires."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Housing and Urban Development Corporation gives ₹5,000 cr in loan support for Dh",
-     "to": "Housing and Urban Development Corporation lends ₹5,000 cr for Dharavi redevelopm"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Godrej Properties proposes ₹10,000 cr in Telangana, ₹2,500 cr already invested.",
-     "to": "Godrej Properties plans ₹10,000 cr in Telangana."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Castrol India investors challenge the ₹11.50 dividend cut in its open offer.",
-     "to": "Castrol India investors contest its ₹11.50 dividend cut."
-    },
-    {
-     "path": "slides[6].chromeColors.brand",
-     "from": "#ECA93B",
-     "to": "#F3E7C9"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T09:58:16Z",
@@ -1852,32 +1794,22 @@
      "to": "dark"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:25:39Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#17463B"
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:50:55Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#F3E7C9"
-    },
-    {
-     "path": "slides[1].copy[7]",
-     "from": "Net cash-market flows, provisional, 8 Dec.",
-     "to": "What lands after midnight?"
-    },
-    {
-     "path": "slides[1].copy[8]",
-     "from": "What lands after midnight?",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-09",
    "kind": "carousel",
@@ -2003,6 +1935,24 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:23:14Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F3E3E0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/premarket-2026-12-10-cover/loop.mp4"
     }
    ]
   }
@@ -2264,19 +2214,6 @@
  ],
  "Cover moves": [
   {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:58:19Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/premarket-2026-12-09-cover/loop.mp4"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T10:12:26Z",
@@ -2345,6 +2282,24 @@
      "path": "slides[0].clip.to",
      "from": null,
      "to": "4"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:23:14Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F3E3E0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/premarket-2026-12-10-cover/loop.mp4"
     }
    ]
   }

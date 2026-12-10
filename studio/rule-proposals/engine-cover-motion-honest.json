@@ -2,13 +2,14 @@
  "id": "engine-cover-motion-honest",
  "kind": "engine",
  "gate": "Cover motion honest",
- "why": "'Cover motion honest' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-09, evening-2026-12-09): the agents can't clear it, so the engine or the check likely needs a fix. Last: seedance · action: Static tripod shot of this exact painting, identical framing and identical colours in every frame. The only motion: the water surface gently ",
+ "why": "'Cover motion honest' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-09, evening-2026-12-09, premarket-2026-12-10): the agents can't clear it, so the engine or the check likely needs a fix. Last: seedance · action: The jade ribbons on the right of the marble rotunda climb steadily upward, sliding past the level oxblood ribbon, then settle back to the sam",
  "posts": [
   "midday-2026-12-09",
-  "evening-2026-12-09"
+  "evening-2026-12-09",
+  "premarket-2026-12-10"
  ],
  "status": "pending",
  "created": "2026-12-09T23:41:24Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-10T04:19:34Z"
+ "updated": "2026-12-10T04:26:55Z"
 }

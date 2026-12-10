@@ -369,9 +369,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-10/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-10/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-10/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-10/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-10/out/01.mp4"
     },
     {
      "type": "image",
@@ -410,7 +411,7 @@
     }
    ],
    "caption": "",
-   "rendered": "2026-12-10T04:19:34Z",
+   "rendered": "2026-12-10T04:26:59Z",
    "created": "2026-12-10T01:38:17Z",
    "postDate": "2026-12-10",
    "coverOptions": {

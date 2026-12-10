@@ -2,7 +2,7 @@
  "id": "engine-loop-clip-matches-plate",
  "kind": "engine",
  "gate": "Loop clip matches plate",
- "why": "'Loop clip matches plate' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-09, postmarket-2026-12-09, evening-2026-12-09): the agents can't clear it, so the engine or the check likely needs a fix. Last: Δ 15.1",
+ "why": "'Loop clip matches plate' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-09, postmarket-2026-12-09, evening-2026-12-09): the agents can't clear it, so the engine or the check likely needs a fix. Last: Δ 12.5",
  "posts": [
   "midday-2026-12-09",
   "postmarket-2026-12-09",
@@ -11,5 +11,5 @@
  "status": "pending",
  "created": "2026-12-09T12:59:29Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-10T04:19:34Z"
+ "updated": "2026-12-10T04:26:55Z"
 }

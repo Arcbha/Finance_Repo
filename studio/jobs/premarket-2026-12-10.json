@@ -82,14 +82,18 @@
   {
    "stage": "audit-1",
    "at": "2026-12-10T04:19:41Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-10T04:27:02Z",
+   "note": "audit FAIL 5: Type ladder + slide-2 text fit (built-in steps/compare/statement CSS sizes, engine-side, no per-slide field); cover loop exposure ~7% darker than plate so Cover motion honest + Grid thumbnail fail; sameness review stale after last render (was PASS); desk-editor FAIL on content (listed Tata/oil stock moves not sourced; slide 3 ribbon over +50 bps) only partly applied"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
- "stage": "audit-1",
- "next": "cover loop",
- "updated": "2026-12-10T04:19:41Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-10T04:27:02Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
