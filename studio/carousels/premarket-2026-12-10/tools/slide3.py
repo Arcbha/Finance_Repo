@@ -11,7 +11,7 @@ html = f'''<!doctype html><meta charset="utf-8">
 #s3 .k{{position:absolute;left:64px;top:198px;font:600 27px Inter;letter-spacing:0;color:{SOFT}}}
 #s3 .hero{{position:absolute;left:64px;top:264px;font:600 180px Archivo;letter-spacing:0;line-height:1;color:{INK}}}
 #s3 .lab{{position:absolute;left:64px;top:478px;width:700px;font:600 47px Inter;line-height:1.12;color:{INK}}}
-#s3 .note{{position:absolute;left:64px;top:620px;width:720px;font:400 31px Inter;line-height:1.36;color:{INK}}}
+#s3 .note{{position:absolute;left:64px;top:668px;width:720px;font:400 31px Inter;line-height:1.36;color:{INK}}}
 #s3 .rule{{position:absolute;left:64px;top:1035px;width:200px;height:3px;background:{OX}}}
 #s3 .phr{{position:absolute;left:64px;top:1075px;font:600 37px Inter;color:{OX}}}
 #s3 .flw{{position:absolute;left:64px;top:1155px;width:880px;font:400 31px Inter;line-height:1.3;color:{INK}}}
@@ -20,10 +20,10 @@ html = f'''<!doctype html><meta charset="utf-8">
  <img src="../assets/seedream/slide-3.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px;object-fit:cover">
  <div style="position:absolute;left:0;top:0;width:1080px;height:350px;background:linear-gradient(180deg,{PORC} 0%,rgba(243,227,224,.96) 58%,rgba(243,227,224,0) 100%)"></div>
  <div style="position:absolute;left:0;top:590px;width:1080px;height:760px;background:linear-gradient(180deg,rgba(243,227,224,0) 0%,rgba(243,227,224,.93) 22%,{PORC} 46%,{PORC} 100%)"></div>
- <div class="k">The bill for the tone</div>
+ <div class="k">Here is the bill for the tone.</div>
  <div class="hero">+50 bps</div>
- <div class="lab">pencilled in for 2027 — two more quarter-point Fed rises</div>
- <div class="note">This week's rise took rates to 4.00-4.25%; the 10-year closed at 4.92%; November US inflation lands 7 pm tonight.</div>
+ <div class="lab">The Fed has pencilled in two more quarter-point rises for 2027.</div>
+ <div class="note">The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.92 per cent. US November inflation lands at 7 pm tonight.</div>
  <div class="rule"></div>
  <div class="phr">Follow The Rupee Magazine</div>
  <div class="flw">We track what the Fed plans, not what it just did.</div>

@@ -73,7 +73,8 @@
     "marble stair with ribbon on dark slide",
     "follow card as ribbon and column art",
     "kelp band running across the foot of the explainer slides",
-    "red diagonal band"
+    "red diagonal band",
+    "green 3d ribbon sweeping across a capitol dome building"
    ],
    "concepts": [
     "frame",
@@ -399,7 +400,9 @@
     "vertical timeline with dots and dated rows",
     "vertical timeline list with dots",
     "vertical dot timeline",
-    "vertical timeline list"
+    "vertical timeline list",
+    "numbered list card with circle badges",
+    "two rounded stat cards side by side"
    ],
    "concepts": [
     "disc",
@@ -3869,7 +3872,9 @@
   },
   "E524": {
    "name": "aerial coastline map crop",
-   "aliases": [],
+   "aliases": [
+    "aerial map photo crop at slide foot"
+   ],
    "concepts": [
     "aerial",
     "coastline",
@@ -4067,6 +4072,67 @@
     "green",
     "pale",
     "solid"
+   ]
+  },
+  "E544": {
+   "name": "solid follow slide with avatar badge",
+   "aliases": [],
+   "concepts": [
+    "avatar",
+    "badge",
+    "follow",
+    "solid"
+   ]
+  },
+  "E545": {
+   "name": "one flat pale ground on every slide",
+   "aliases": [],
+   "concepts": [
+    "flat",
+    "ground",
+    "pale"
+   ]
+  },
+  "E546": {
+   "name": "big text-only headline slide",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "text-only"
+   ]
+  },
+  "E547": {
+   "name": "green 3d ribbon sweeping across a capitol dome building",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "capitol",
+    "d",
+    "dome",
+    "green",
+    "streak",
+    "sweep"
+   ]
+  },
+  "E548": {
+   "name": "numbered list card with circle badges",
+   "aliases": [],
+   "concepts": [
+    "badg",
+    "card",
+    "disc",
+    "list",
+    "number"
+   ]
+  },
+  "E549": {
+   "name": "two rounded stat cards side by side",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "disc",
+    "side",
+    "stat"
    ]
   }
  },
@@ -4964,6 +5030,18 @@
     "big numeral over body text on panel",
     "row of four stat tiles",
     "solid pale green follow card"
+   ]
+  },
+  "premarket-2026-12-10": {
+   "elements": [
+    "E547",
+    "E548",
+    "E549"
+   ],
+   "phrases": [
+    "green 3d ribbon sweeping across a capitol dome building",
+    "numbered list card with circle badges",
+    "two rounded stat cards side by side"
    ]
   }
  }

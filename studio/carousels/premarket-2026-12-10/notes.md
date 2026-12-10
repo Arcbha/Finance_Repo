@@ -70,15 +70,15 @@ The Fed's hike is already in the price. Tonight's number is the one that isn't.
 ## Structure (carousel map, SCRIPT-RULEBOOK §8–9)
 ```
 ## Structure
-HOOK: The Fed raised rates. Asia bought anyway.
+HOOK: The Fed hiked. Asia bought anyway.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast): The 25 basis points were priced in weeks ago. What moved markets this morning was the tone.
 BODY 1 — insight: A hike everyone expected is not the story; the Fed's 2027 plan and tonight's inflation print are, because they decide the next one. (slide 3)
   proof: US 10-year 4.92%, +50 bps pencilled in for 2027, US CPI 7 pm IST. (slide 4 sits with India macro: Tata Sons' 11 December RBI deadline)
-REHOOK 1: That Indian deadline is this week — and the other deadline in this market is oil. (end of slide 4)
+REHOOK 1: The other deadline in this market is oil.
 BODY 2 — insight: Crude's floor is a rupee and inflation story before it is an oil story — and it has named companies on both sides. (slide 5)
   proof: Mphasis block at ₹2,390, SAIL's ₹148 floor — the day's price-makers before 9:15. (slide 6)
-REHOOK 2: The open is already priced by those two; the day is re-priced at 7 pm. (end of slide 6)
+REHOOK 2: Two floors price the open.
 BODY 3 — insight: Three times decide today, and only one of them is in India. (slide 7: 7.30 am, 9:15 am, 7 pm IST)
 CLOSING: The Fed's hike is already in the price. Tonight's number is the one that isn't. (slide 7)
 CTA: none on screen — slide 8 is the solo follow slide (the one ask).

@@ -46,6 +46,19 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10-cover",
+   "kind": "poster",
+   "at": "2026-12-10T04:12:26Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "seedreamAsset",
+     "from": "studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a.png",
+     "to": "studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a-x1.71875.png"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -318,6 +331,59 @@
      "path": "slides[4].copy[3]",
      "from": null,
      "to": "That is the grant. Multiply it by the cap."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:19:34Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "structure.BODY 1[0]",
+     "from": null,
+     "to": "3"
+    },
+    {
+     "path": "structure.BODY 2[0]",
+     "from": null,
+     "to": "5"
+    },
+    {
+     "path": "structure.BODY 3[0]",
+     "from": null,
+     "to": "7"
+    },
+    {
+     "path": "structure.CLOSING",
+     "from": null,
+     "to": "7"
+    },
+    {
+     "path": "structure.CTA",
+     "from": null,
+     "to": "8"
+    },
+    {
+     "path": "structure.HOOK",
+     "from": null,
+     "to": "1"
+    },
+    {
+     "path": "structure.LOCK-IN",
+     "from": null,
+     "to": "2"
+    },
+    {
+     "path": "structure.REHOOK 1",
+     "from": null,
+     "to": "4"
+    },
+    {
+     "path": "structure.REHOOK 2",
+     "from": null,
+     "to": "6"
     }
    ]
   }
@@ -657,6 +723,29 @@
      "path": "slides[6].copy[6]",
      "from": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod.",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T03:56:45Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[1].layout",
+     "from": "cards-grid",
+     "to": "stack-top-left"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf",
+     "to": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4."
+    },
+    {
+     "path": "slides[2].note",
+     "from": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf",
+     "to": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4."
     }
    ]
   }
@@ -1518,6 +1607,19 @@
      "to": "Tonight's Fed decision, in plain words."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:19:05Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[5].right.note",
+     "from": "The government sells 3% in an offer for sale, a stake sale on the exchange, at a",
+     "to": "The government sells 3% in an offer for sale, an exchange stake sale, at a ₹148 "
+    }
+   ]
   }
  ],
  "Text contrast": [
@@ -1697,6 +1799,59 @@
      "to": "That is the grant. Multiply it by the cap."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T03:55:59Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The bill for the tone",
+     "to": "Here is the bill for the tone."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "pencilled in for 2027 — two more quarter-point Fed rises",
+     "to": "The Fed has pencilled in two more quarter-point rises for 2027."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "This week's rise took rates to 4.00-4.25%; the 10-year closed at 4.92%; November",
+     "to": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf"
+    },
+    {
+     "path": "slides[2].kicker",
+     "from": "The bill for the tone",
+     "to": "Here is the bill for the tone."
+    },
+    {
+     "path": "slides[2].label",
+     "from": "pencilled in for 2027 — two more quarter-point Fed rises",
+     "to": "The Fed has pencilled in two more quarter-point rises for 2027."
+    },
+    {
+     "path": "slides[2].note",
+     "from": "This week's rise took rates to 4.00-4.25%; the 10-year closed at 4.92%; November",
+     "to": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": null,
+     "to": "dark"
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
@@ -1854,64 +2009,6 @@
  ],
  "Spacing": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:58:16Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY LIMITED",
-     "to": "NSE: SWIGGY Limited"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#ECE3B4",
-     "to": "#F4EDC8"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[6].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[7].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:50:48Z",
@@ -2008,6 +2105,17 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:14:06Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Cover typography": [
@@ -2087,6 +2195,69 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:13:09Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "slides[0].coverTest.artwork.chose",
+     "from": null,
+     "to": "20261128-191440-shots-24"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.looked",
+     "from": null,
+     "to": "20261128-191440-shots-24, 20261128-191440-shots-26, 20261130-173110-shots-01"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.offered",
+     "from": null,
+     "to": "103"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "20261128-191440-shots-24"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.took",
+     "from": null,
+     "to": "the oxblood ribbon over a white marble render: one level focus band, everything "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.why",
+     "from": null,
+     "to": "the marble dome with one level band while the jade bands climb carries a priced-"
+    },
+    {
+     "path": "slides[0].layout",
+     "from": null,
+     "to": "corner-stack"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "building"
+    },
+    {
+     "path": "slides[0].slot",
+     "from": null,
+     "to": "signature"
+    },
+    {
+     "path": "slides[4].heading",
+     "from": null,
+     "to": "Attacks on ships hold crude near $90"
+    },
+    {
+     "path": "slides[4].title",
+     "from": "Attacks on ships hold crude near $90",
+     "to": null
     }
    ]
   }
@@ -2182,17 +2353,6 @@
   {
    "post": "midday-2026-12-09",
    "kind": "carousel",
-   "at": "2026-12-09T10:14:47Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
    "at": "2026-12-09T10:26:01Z",
    "changed": 0,
    "changes": [
@@ -2275,6 +2435,49 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:18:08Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[3].note",
+     "from": "Two people familiar report that plan, so it is not a done deal. The other deadli",
+     "to": "Two people familiar report that plan, so it is not a done deal. Tata Sons is unl"
+    },
+    {
+     "path": "slides[5].cite",
+     "from": null,
+     "to": "F13, F14"
+    },
+    {
+     "path": "slides[5].left.note",
+     "from": "Blackstone sells 1.74 crore shares worth ₹4,159 crore, 5.3% under Wednesday's ₹2",
+     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, about ₹4,159 c"
+    },
+    {
+     "path": "slides[5].left.tone",
+     "from": "neg",
+     "to": ""
+    },
+    {
+     "path": "slides[5].right.note",
+     "from": "3% of the company; Coal India a letter of award; JSW Infrastructure and Power Gr",
+     "to": "The government sells 3% of the company in an offer for sale, a stake sale on the"
+    },
+    {
+     "path": "slides[5].right.tone",
+     "from": "pos",
+     "to": ""
+    },
+    {
+     "path": "slides[5].source",
+     "from": "F13, F14, F15",
+     "to": "F13, F14"
     }
    ]
   }
@@ -3304,6 +3507,84 @@
     {
      "path": "slides[2].followPointer",
      "from": "the ratchet's pawl cable pulled taut from the dome's drum up to the wordmark at ",
+     "to": null
+    }
+   ]
+  }
+ ],
+ "Figures cited": [
+  {
+   "post": "premarket-2026-12-10-cover",
+   "kind": "poster",
+   "at": "2026-12-10T04:12:43Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
+ ],
+ "Artwork 60/40": [
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:13:09Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "slides[0].coverTest.artwork.chose",
+     "from": null,
+     "to": "20261128-191440-shots-24"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.looked",
+     "from": null,
+     "to": "20261128-191440-shots-24, 20261128-191440-shots-26, 20261130-173110-shots-01"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.offered",
+     "from": null,
+     "to": "103"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "20261128-191440-shots-24"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.took",
+     "from": null,
+     "to": "the oxblood ribbon over a white marble render: one level focus band, everything "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.why",
+     "from": null,
+     "to": "the marble dome with one level band while the jade bands climb carries a priced-"
+    },
+    {
+     "path": "slides[0].layout",
+     "from": null,
+     "to": "corner-stack"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "building"
+    },
+    {
+     "path": "slides[0].slot",
+     "from": null,
+     "to": "signature"
+    },
+    {
+     "path": "slides[4].heading",
+     "from": null,
+     "to": "Attacks on ships hold crude near $90"
+    },
+    {
+     "path": "slides[4].title",
+     "from": "Attacks on ships hold crude near $90",
      "to": null
     }
    ]

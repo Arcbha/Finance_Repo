@@ -3,11 +3,11 @@
   {
    "role": "date-label",
    "text": "10 December · Open",
-   "px": 30,
+   "px": 28,
    "l": 72,
-   "r": 368,
+   "r": 345,
    "t": 110,
-   "b": 146,
+   "b": 144,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -23,8 +23,8 @@
    "px": 124,
    "l": 72,
    "r": 851.640625,
-   "t": 166,
-   "b": 515.640625,
+   "t": 176,
+   "b": 562.859375,
    "cite": "",
    "bleed": false,
    "hero": true,
@@ -37,12 +37,12 @@
   {
    "role": "sub",
    "text": "Nifty 50 closed 36.65 points under 26,000.",
-   "px": 34,
+   "px": 44,
    "l": 72,
-   "r": 632,
-   "t": 590,
-   "b": 672.9375,
-   "cite": "",
+   "r": 712,
+   "t": 596,
+   "b": 703.34375,
+   "cite": "F6 · NSE close file, Yahoo ^NSEI",
    "bleed": false,
    "hero": false,
    "sub": false,
@@ -55,16 +55,16 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "option-a.png",
+   "src": "option-a-x1.71875.png",
    "nat": [
-    1280,
-    1600
+    2200,
+    2750
    ],
    "shown": [
     1080,
     1350
    ],
-   "up": 1.69,
+   "up": 0.98,
    "ok": false
   }
  ],
@@ -72,24 +72,24 @@
   {
    "l": 72,
    "r": 851.640625,
-   "t": 156,
-   "b": 291,
+   "t": 172,
+   "b": 307,
    "family": "Archivo",
    "bridge": 5
   },
   {
    "l": 72,
    "r": 716.375,
-   "t": 272.546875,
-   "b": 407.546875,
+   "t": 300.953125,
+   "b": 435.953125,
    "family": "Archivo",
    "bridge": 5
   },
   {
    "l": 72,
    "r": 510.328125,
-   "t": 389.09375,
-   "b": 524.09375,
+   "t": 429.90625,
+   "b": 564.90625,
    "family": "Archivo",
    "bridge": 5
   }

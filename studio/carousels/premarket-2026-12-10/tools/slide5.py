@@ -23,7 +23,7 @@ html = f'''<!doctype html><meta charset="utf-8">
  <div style="position:absolute;left:0;top:1190px;width:1080px;height:160px;background:linear-gradient(180deg,rgba(243,227,224,0) 0%,rgba(243,227,224,.92) 55%,{PORC} 100%)"></div>
  <div class="k">{KICKER}</div>
  <div class="t">{TITLE}</div>
-''' + "".join(f' <div class="li" style="top:{480 + i * 124}px">{t}</div>\n' for i, t in enumerate(ITEMS)) + '''</section>'''
+''' + "".join(f' <div class="li" style="top:{488 + i * 124}px">{t}</div>\n' for i, t in enumerate(ITEMS)) + '''</section>'''
 (B / "slides-5-8.html").write_text(html)
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--no-sandbox"]); t = b.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=2)
