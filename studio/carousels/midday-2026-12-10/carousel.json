@@ -24,7 +24,8 @@
    "chromeInk": "dark",
    "slot": "signature",
    "layout": "stack-top-left",
-   "motif": "petal-ring"
+   "motif": "object",
+   "source": "Seedream editorial illustration"
   },
   {
    "type": "clip",
@@ -35,12 +36,12 @@
    "kind": "data-art",
    "layout": "cards-grid",
    "motif": "grid",
-   "medium": "illustration",
+   "medium": "editor-art",
    "look": "folk-lacquer-dolls-swap",
    "heading": "You keep 1,450 and add 145.",
    "copy": [
-    "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
-    "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd (HCSL) share per 10 held adds 145 — 10% more shares.",
+    "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares.",
+    "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more.",
     "What does HCSL own?"
    ],
    "openLine": "What does HCSL own?",
@@ -72,12 +73,12 @@
    "kind": "character",
    "layout": "split-vertical",
    "motif": "figure",
-   "medium": "illustration",
+   "medium": "editor-art",
    "look": "folk-lacquer-child-at-site",
    "heading": "The new company builds the projects.",
    "copy": [
-    "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and defence communication networks, project by project.",
-    "Projects tie up working capital: cash goes out before it comes in.",
+    "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks, built site by site.",
+    "Cash goes out before it comes in.",
     "Follow The Rupee Magazine for the record date and HCSL's listing.",
     "Who keeps what?"
    ],
@@ -106,7 +107,8 @@
     "wm": "#1B1A2E",
     "brand": "#006A78",
     "swipe": "#5A5566"
-   }
+   },
+   "followCarrier": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted on its face"
   },
   {
    "type": "clip",
@@ -115,15 +117,15 @@
    "slot": "proof",
    "component": "body",
    "kind": "versus",
-   "layout": "split-vertical",
+   "layout": "corner-stack",
    "motif": "split-screen",
-   "medium": "illustration",
+   "medium": "editor-art",
    "look": "folk-lacquer-split-two",
    "heading": "One makes the gear. One builds the sites.",
    "copy": [
-    "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and defence equipment.",
-    "HCSL takes the projects: public and defence builds, plus system integration.",
-    "One invests in factories; the other funds each site.",
+    "HFCL Ltd keeps the products: fibre, cables, defence gear.",
+    "HCSL takes the projects: public builds, integration.",
+    "One funds factories, the other sites.",
     "So who prices the two halves?"
    ],
    "openLine": "So who prices the two halves?",
@@ -152,10 +154,10 @@
    "component": "body",
    "kind": "chart",
    "layout": "numeral-bleed",
-   "motif": "chart",
+   "motif": "area-chart",
    "medium": "chart",
-   "kicker": "Nifty 50, same months: −0.6%",
-   "title": "HFCL Ltd sits 35.8% under its 21 October high.",
+   "kicker": "Nifty 50 fell 0.6% over the same months.",
+   "title": "HFCL Ltd closed 35.8% below its ₹282.25 high of 21 October.",
    "series": {
     "file": "studio/carousels/midday-2026-12-10/prices.json",
     "key": "HFCL",
@@ -164,8 +166,8 @@
    "from": "2026-01-01",
    "to": "2026-12-09",
    "copy": [
-    "Nifty 50, same months: −0.6%",
-    "HFCL Ltd sits 35.8% under its 21 October high."
+    "Nifty 50 fell 0.6% over the same months.",
+    "HFCL Ltd closed 35.8% below its ₹282.25 high of 21 October."
    ],
    "openLine": "So when does the HCSL share land in an account?",
    "pays": "Slide 6: the company's own date for the listing, and the record date still open.",
@@ -194,7 +196,7 @@
    "kind": "document",
    "layout": "frame-in-frame",
    "motif": "document",
-   "medium": "document",
+   "medium": "editor-art",
    "look": "folk-lacquer-filing-frame",
    "heading": "HFCL Ltd expects the listing by Q4 FY28, its filing says.",
    "copy": [
@@ -230,8 +232,8 @@
    "slot": "signature-return",
    "component": "CLOSING",
    "kicker": "What the split sets",
-   "text": "The split is *arithmetic*: it sets how many shares you hold, never what they are worth.",
-   "note": "HFCL counts what you hold on the record date and issues HCSL in that proportion. A buyer sets the price, and only after HCSL trades — a listing HFCL Ltd's filing expects by Q4 FY28.",
+   "text": "The split sets how many shares you hold: *arithmetic*. A buyer sets what each is worth.",
+   "note": "The record date fixes your HCSL count. Price comes only after HCSL lists, expected by Q4 FY28.",
    "layout": "statement",
    "motif": "type",
    "medium": "type",
@@ -248,7 +250,8 @@
     "wm": "#1B1A2E",
     "brand": "#006A78",
     "swipe": "#5A5566"
-   }
+   },
+   "source": "typeset"
   },
   {
    "type": "end",
@@ -274,7 +277,26 @@
     "wm": "#1B1A2E",
     "brand": "#006A78",
     "swipe": "#5A5566"
-   }
+   },
+   "source": "Seedream editorial illustration"
   }
- ]
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3
+  ],
+  "REHOOK 1": 4,
+  "BODY 2": [
+   5,
+   6
+  ],
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "artShelf": {
+  "bookmark": "20261128-191440-shots-48",
+  "why": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk-doll art whose shell body opens, so the demerger is one body holding a second; round faces and petal ornament carry the 10-to-1 count"
+ }
 }

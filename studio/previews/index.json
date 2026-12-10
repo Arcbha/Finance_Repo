@@ -366,17 +366,53 @@
    "kind": "carousel",
    "title": "163% up, now HFCL splits in two",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-10-cover/concepts/a.jpg",
-     "full": "studio/posters/midday-2026-12-10-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-10/01.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-10/02.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-10/03.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-10/04.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-10/05.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-10/06.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-10/07.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-10/08.jpg",
+     "full": "studio/carousels/midday-2026-12-10/out/08.png"
     }
    ],
    "caption": "",
-   "rendered": "2026-12-10T07:34:24Z",
+   "rendered": "2026-12-10T10:07:00Z",
    "created": "2026-12-10",
+   "postDate": "2026-12-10",
    "coverOptions": {
     "poster": "midday-2026-12-10-cover",
     "chosen": "a",

@@ -74,14 +74,18 @@
   {
    "stage": "build-2-4",
    "at": "2026-12-10T10:00:59Z"
+  },
+  {
+   "stage": "fix-meta",
+   "at": "2026-12-10T10:14:36Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "build-2-4",
- "next": "slide 6 still, render, audit",
- "updated": "2026-12-10T10:00:59Z",
+ "stage": "fix-meta",
+ "next": "html sync, render, reviews",
+ "updated": "2026-12-10T10:14:36Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
