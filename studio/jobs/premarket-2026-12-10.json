@@ -44,18 +44,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-10T03:27:45Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-10T03:27:52Z"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
- "next": "editor picks a or c in RM Inbox → Studio",
- "updated": "2026-12-10T03:27:45Z",
+ "stage": "copy",
+ "next": "copy",
+ "updated": "2026-12-10T03:27:52Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "",
+ "agent": "storyteller",
+ "progress": "slides 2-8",
  "cost": {
   "session_pct": 13.0,
   "weekly_pct": 1.0,
