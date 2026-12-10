@@ -25,7 +25,10 @@
    "slot": "signature",
    "layout": "stack-top-left",
    "motif": "object",
-   "source": "Seedream editorial illustration"
+   "source": "Seedream editorial illustration",
+   "chromeColors": {
+    "swipe": "#FFF7F5"
+   }
   },
   {
    "type": "clip",
@@ -40,8 +43,8 @@
    "look": "folk-lacquer-dolls-swap",
    "heading": "You keep 1,450 and add 145.",
    "copy": [
-    "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares.",
-    "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more.",
+    "₹1 lakh at ₹68.92 on 1 January bought about 1,450 shares.",
+    "Each 10 held add 1 new-company (HCSL) share: 145 more.",
     "What does HCSL own?"
    ],
    "openLine": "What does HCSL own?",
@@ -55,13 +58,14 @@
    "cite": "notes #1 (swap ratio 1:10 — S1 and S2), #2 (board approval 2026-12-09 — S1 and S2), #3/prices.json (1 Jan 2026 close ₹68.92 — NSE bhavcopy and Yahoo HFCL.NS), #9 (record date not announced — S1 and S2), prices.json figures.swaps_per_lakh",
    "textOn": "ground",
    "palette": {
-    "ground": "#FBEFE0",
+    "ground": "#FCEEEA",
     "accent": "#B8172F"
    },
    "chromeColors": {
     "wm": "#1B1A2E",
     "brand": "#B8172F",
-    "swipe": "#5A5566"
+    "swipe": "#5A5566",
+    "wmBg": "#FCEEEA"
    }
   },
   {
@@ -100,13 +104,14 @@
     "context": "The child company leaves the opened parent to do the building work"
    },
    "palette": {
-    "ground": "#F3E1CC",
+    "ground": "#F8E5E0",
     "accent": "#B8172F"
    },
    "chromeColors": {
     "wm": "#1B1A2E",
     "brand": "#006A78",
-    "swipe": "#5A5566"
+    "swipe": "#5A5566",
+    "wmBg": "#FCEEEA"
    },
    "followCarrier": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted on its face"
   },
@@ -125,10 +130,10 @@
    "copy": [
     "HFCL Ltd keeps the products: fibre, cables, defence gear.",
     "HCSL takes the projects: public builds, integration.",
-    "One funds factories, the other sites.",
-    "So who prices the two halves?"
+    "One funds factories, one sites.",
+    "Who prices each half?"
    ],
-   "openLine": "So who prices the two halves?",
+   "openLine": "Who prices each half?",
    "pays": "Slide 5: how the HFCL Ltd share has already moved.",
    "art": "A shared shell ground split down the middle: left, a big teal folk doll holding a cable drum; right, the red doll beside a folk-painted tower.",
    "artFact": "The two dolls stand on one ground, each holding only its own half of the business.",
@@ -139,13 +144,14 @@
    "cite": "notes #6 (HFCL Ltd keeps optical fibre and cables, optical connectivity solutions, telecom and defence equipment — S1 and S2), #7 (HCSL takes EPC and system integration, project-based and working-capital intensive — S1 and S2)",
    "textOn": "ground",
    "palette": {
-    "ground": "#FBEFE0",
+    "ground": "#FCEEEA",
     "accent": "#006A78"
    },
    "chromeColors": {
     "wm": "#1B1A2E",
     "brand": "#006A78",
-    "swipe": "#5A5566"
+    "swipe": "#5A5566",
+    "wmBg": "#FCEEEA"
    }
   },
   {
@@ -156,7 +162,7 @@
    "layout": "numeral-bleed",
    "motif": "area-chart",
    "medium": "chart",
-   "kicker": "Nifty 50 fell 0.6% over the same months.",
+   "kicker": "Nifty 50 fell 0.6% from 1 January to 9 December.",
    "title": "HFCL Ltd closed 35.8% below its ₹282.25 high of 21 October.",
    "series": {
     "file": "studio/carousels/midday-2026-12-10/prices.json",
@@ -166,19 +172,19 @@
    "from": "2026-01-01",
    "to": "2026-12-09",
    "copy": [
-    "Nifty 50 fell 0.6% over the same months.",
+    "Nifty 50 fell 0.6% from 1 January to 9 December.",
     "HFCL Ltd closed 35.8% below its ₹282.25 high of 21 October."
    ],
    "openLine": "So when does the HCSL share land in an account?",
    "pays": "Slide 6: the company's own date for the listing, and the record date still open.",
-   "art": "The chart on paper #FFF8EE: one teal line from ₹68.92 up to ₹181.34 with a mint fill under it, and the gap down from the ₹282.25 high marked in red.",
+   "art": "The chart on paper #FFF7F5: one teal line from ₹68.92 up to ₹181.34 with a mint fill under it, and the gap down from the ₹282.25 high marked in red.",
    "artFact": "The line's two ends are the NSE closes — ₹68.92 on 1 January 2026, ₹181.34 on 9 December 2026 — and the 35.8% gap to ₹282.25 stays red.",
    "chartArea": 0.5,
    "source": "NSE bhavcopy closes checked against Yahoo Finance (HFCL.NS, ^NSEI)",
    "cite": "notes #3 (HFCL +163% in 2026 — S1 and S2), #10 (52-week high ₹282.25 on 21 Oct 2026 — S2 and Yahoo Finance), #11 (close ₹181.34 on 9 Dec 2026 — S1 and S2); Nifty 50 −0.6% and the 35.8% drawdown from prices.json figures (nifty_same_window, below_52w_high), every close agreed by NSE bhavcopy and Yahoo within 0.1%",
    "textOn": "ground",
    "palette": {
-    "ground": "#FFF8EE",
+    "ground": "#FFF7F5",
     "accent": "#006A78"
    },
    "chromeColors": {
@@ -212,19 +218,20 @@
    ],
    "openLine": "So what actually moves each half's price?",
    "pays": "Slide 7: the split is arithmetic; the market prices the two halves later.",
-   "art": "A folk-painted lacquer frame on the step ground holds a typeset page on paper #FFF8EE: the scheme's lines set plain in Inter, 'Q4 FY28' and 'not yet announced' underlined in lacquer red.",
+   "art": "A folk-painted lacquer frame on the step ground holds a typeset page on paper #FFF7F5: the scheme's lines set plain in Inter, 'Q4 FY28' and 'not yet announced' underlined in lacquer red.",
    "artFact": "The page's two dates are the fact: the listing expected by Q4 FY28, the record date still blank — the wait sits between them.",
    "source": "Seedream editorial illustration",
    "cite": "notes #1 (1 HCSL share per 10 HFCL shares — S1 and S2), #4 (separate listing on BSE and NSE, subject to statutory and regulatory approvals — S1 and S2), #5 (listing expected by Q4 FY2028 — S1 only, the company's own filing, so the slide attributes it: 'its filing says'), #8 (shares issued in proportion to the holding on the record date — S1 and S2), #9 (record date not announced — S1 and S2); 145 shares from prices.json figures.swaps_per_lakh (₹1,00,000 at ₹68.92 — NSE bhavcopy and Yahoo HFCL.NS)",
    "textOn": "plate",
    "palette": {
-    "ground": "#F3E1CC",
+    "ground": "#F8E5E0",
     "accent": "#B8172F"
    },
    "chromeColors": {
     "wm": "#1B1A2E",
     "brand": "#B8172F",
-    "swipe": "#5A5566"
+    "swipe": "#5A5566",
+    "wmBg": "#F8E5E0"
    }
   },
   {
@@ -243,7 +250,7 @@
    "cite": "notes #1 (1 HCSL share per 10 HFCL shares — S1 and S2), #4 (separate listing on BSE and NSE, subject to approvals — S1 and S2), #5 (listing expected by Q4 FY2028 — S1 only, the company's own filing, so the slide attributes it), #8 (shares issued in proportion to the holding on the record date — S1 and S2), #9 (record date not announced — S1 and S2); 145 from prices.json figures.swaps_per_lakh",
    "textOn": "ground",
    "palette": {
-    "ground": "#FBEFE0",
+    "ground": "#FCEEEA",
     "accent": "#B8172F"
    },
    "chromeColors": {
@@ -270,7 +277,7 @@
    "cite": "no new figures — notes #1 (1 for 10, S1 and S2), #5 (listing expected by Q4 FY2028, company filing), #9 (record date not announced, S1 and S2); the follow words are ours",
    "textOn": "ground",
    "palette": {
-    "ground": "#FBEFE0",
+    "ground": "#FCEEEA",
     "accent": "#B8172F"
    },
    "chromeColors": {

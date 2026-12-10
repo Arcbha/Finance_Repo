@@ -114,64 +114,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:58:16Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY LIMITED",
-     "to": "NSE: SWIGGY Limited"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#ECE3B4",
-     "to": "#F4EDC8"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[6].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[7].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:45:16Z",
@@ -395,6 +337,74 @@
      "path": "slides[5].copy[3]",
      "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:15:32Z",
+   "changed": 34,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261128-191440-shots-48"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "petal-ring",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "Seedream editorial illustration"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
+     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
+     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
+     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Projects tie up working capital: cash goes out before it comes in.",
+     "to": "Cash goes out before it comes in."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
+     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
   }
@@ -1508,6 +1518,59 @@
      "to": "The cap is half, so states fund the rest."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:17:57Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FBEFE0",
+     "to": "#FCEEEA"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#F3E1CC",
+     "to": "#F8E5E0"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#FBEFE0",
+     "to": "#FCEEEA"
+    },
+    {
+     "path": "slides[4].art",
+     "from": "The chart on paper #FFF8EE: one teal line from ₹68.92 up to ₹181.34 with a mint ",
+     "to": "The chart on paper #FFF7F5: one teal line from ₹68.92 up to ₹181.34 with a mint "
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": "#FFF8EE",
+     "to": "#FFF7F5"
+    },
+    {
+     "path": "slides[5].art",
+     "from": "A folk-painted lacquer frame on the step ground holds a typeset page on paper #F",
+     "to": "A folk-painted lacquer frame on the step ground holds a typeset page on paper #F"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#F3E1CC",
+     "to": "#F8E5E0"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": "#FBEFE0",
+     "to": "#FCEEEA"
+    },
+    {
+     "path": "slides[7].palette.ground",
+     "from": "#FBEFE0",
+     "to": "#FCEEEA"
+    }
+   ]
   }
  ],
  "Same artist": [
@@ -1650,64 +1713,6 @@
  ],
  "Words per slide": [
   {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:49:53Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#10201E",
-     "to": "#CFE3DA"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "Bids open 10:00 a.m. IST. Up to ₹900 crore from new shares goes to the lender fo",
-     "to": "Up to ₹900 crore from new shares goes to the lender for small-business loans."
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Power Grid Corporation of India approved ₹373.86 cr for ground wires that also c",
-     "to": "Power Grid Corporation of India approves ₹373.86 cr for ground wires."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Housing and Urban Development Corporation gives ₹5,000 cr in loan support for Dh",
-     "to": "Housing and Urban Development Corporation lends ₹5,000 cr for Dharavi redevelopm"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Godrej Properties proposes ₹10,000 cr in Telangana, ₹2,500 cr already invested.",
-     "to": "Godrej Properties plans ₹10,000 cr in Telangana."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Castrol India investors challenge the ₹11.50 dividend cut in its open offer.",
-     "to": "Castrol India investors contest its ₹11.50 dividend cut."
-    },
-    {
-     "path": "slides[6].chromeColors.brand",
-     "from": "#ECA93B",
-     "to": "#F3E7C9"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:48:22Z",
@@ -1826,6 +1831,74 @@
      "path": "slides[2].label",
      "from": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled ",
      "to": "Two more quarter-point Fed rises are pencilled in for 2027."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:15:32Z",
+   "changed": 34,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261128-191440-shots-48"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "petal-ring",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "Seedream editorial illustration"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
+     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
+     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
+     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Projects tie up working capital: cash goes out before it comes in.",
+     "to": "Cash goes out before it comes in."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
+     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
   }
@@ -2720,74 +2793,6 @@
  ],
  "Say what happened": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:56:15Z",
-   "changed": 22,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": "bm-20261128-191440-shots-46-midday-2026-12-09",
-     "to": "20261128-191440-shots-46"
-    },
-    {
-     "path": "caption",
-     "from": "Swiggy touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as",
-     "to": "Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "coverTest.world.headline",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "dinnerNumber.slide",
-     "from": null,
-     "to": "2"
-    },
-    {
-     "path": "rupeeMaths.text",
-     "from": "For example, ₹1 lakh in Swiggy at the December-2025 closing high is worth about ",
-     "to": "For example, ₹1 lakh in Swiggy Limited at the December-2025 closing high is wort"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5675",
-     "to": "#10203E"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY",
-     "to": "NSE: SWIGGY LIMITED"
-    },
-    {
-     "path": "slides[0].story",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:45:16Z",
@@ -2983,6 +2988,74 @@
      "to": "The hike is already in the price."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:15:32Z",
+   "changed": 34,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261128-191440-shots-48"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "petal-ring",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "Seedream editorial illustration"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
+     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
+     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
+     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Projects tie up working capital: cash goes out before it comes in.",
+     "to": "Cash goes out before it comes in."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
+     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
+    }
+   ]
   }
  ],
  "Body ≤ 25 words": [
@@ -3159,6 +3232,74 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:22:07Z",
+   "changed": 12,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#FFF7F5"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": null,
+     "to": "#FCEEEA"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares.",
+     "to": "₹1 lakh at ₹68.92 on 1 January bought about 1,450 shares."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more.",
+     "to": "Each 10 held add 1 new-company (HCSL) share: 145 more."
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#FCEEEA"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": null,
+     "to": "#FCEEEA"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "One funds factories, the other sites.",
+     "to": "One funds factories, one sites."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "So who prices the two halves?",
+     "to": "Who prices each half?"
+    },
+    {
+     "path": "slides[3].openLine",
+     "from": "So who prices the two halves?",
+     "to": "Who prices each half?"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Nifty 50 fell 0.6% over the same months.",
+     "to": "Nifty 50 fell 0.6% from 1 January to 9 December."
+    },
+    {
+     "path": "slides[4].kicker",
+     "from": "Nifty 50 fell 0.6% over the same months.",
+     "to": "Nifty 50 fell 0.6% from 1 January to 9 December."
+    },
+    {
+     "path": "slides[5].chromeColors.wmBg",
+     "from": null,
+     "to": "#F8E5E0"
+    }
+   ]
   }
  ],
  "Artwork shelf": [
@@ -3227,6 +3368,74 @@
      "path": "slides[1].heading",
      "from": "Swiggy hit ₹169 today, its lowest ever",
      "to": "Swiggy Limited hit ₹169 today, its lowest ever."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:15:32Z",
+   "changed": 34,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261128-191440-shots-48"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "petal-ring",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "Seedream editorial illustration"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
+     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
+     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
+     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Projects tie up working capital: cash goes out before it comes in.",
+     "to": "Cash goes out before it comes in."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
+     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
   }
@@ -3813,6 +4022,74 @@
      "to": "#F2A65A"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:15:32Z",
+   "changed": 34,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261128-191440-shots-48"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "petal-ring",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "Seedream editorial illustration"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
+     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
+     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
+     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Projects tie up working capital: cash goes out before it comes in.",
+     "to": "Cash goes out before it comes in."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
+     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
+    }
+   ]
   }
  ],
  "Audit read every slide": [
@@ -3901,6 +4178,74 @@
      "path": "slides[2].followPointer",
      "from": "the ratchet's pawl cable pulled taut from the dome's drum up to the wordmark at ",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T10:15:32Z",
+   "changed": 34,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261128-191440-shots-48"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "petal-ring",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "Seedream editorial illustration"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
+     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
+     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
+     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Projects tie up working capital: cash goes out before it comes in.",
+     "to": "Cash goes out before it comes in."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "illustration",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
+     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
   }

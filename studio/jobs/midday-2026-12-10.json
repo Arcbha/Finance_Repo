@@ -78,14 +78,18 @@
   {
    "stage": "fix-meta",
    "at": "2026-12-10T10:14:36Z"
+  },
+  {
+   "stage": "fix-rounds",
+   "at": "2026-12-10T10:25:59Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-meta",
- "next": "html sync, render, reviews",
- "updated": "2026-12-10T10:14:36Z",
+ "stage": "fix-rounds",
+ "next": "remaining audit gates, freshness + desk review, cover loop",
+ "updated": "2026-12-10T10:25:59Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
