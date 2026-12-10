@@ -3,20 +3,21 @@
 
 A 9:16 looping reel: one Sankey-family chart (where the money goes · a split of one total · a rank flow
 between two years) with dash particles drifting along every band, on paper, in the reference house look.
-Spec: engine/FLOWVIZ.md. Runtime: engine/runtime/flowviz/ (HTML canvas) · capture: engine/flowviz_capture.cjs.
+Spec: engine/FLOWVIZ.md. Runtime: engine/runtime/flowviz/ (HTML canvas) · capture: engine/flowviz_capture.py.
 
     python3 engine/flowviz.py new <slug> --look A|B|C            scaffold studio/flowviz/<slug>/ (flow.json + color.json)
     python3 engine/flowviz.py check <slug|dir>                   spec + figures + layout gates (no render)
     python3 engine/flowviz.py stills <slug|dir> [0,60]           PNG frames → <dir>/stills/
     python3 engine/flowviz.py render <slug|dir>                  check → colour gate → MP4 → loop gate → <dir>/out/<slug>.mp4
-    python3 engine/flowviz.py compare <slug|dir> <ref.mp4> [sec] side by side (reference | ours) → <dir>/compare.png (+ compare.mp4)
+    python3 engine/flowviz.py compare <slug|dir> <ref.mp4> [sec] side by side (reference | ours) → <dir>/compare.jpg (+ compare.mp4)
+    python3 engine/flowviz.py topics [--add <slug>]              topic rotation: last 30 days, which side is due / record a post
 """
 import json, subprocess, sys, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "studio" / "flowviz"
-CAPTURE = ROOT / "engine" / "flowviz_capture.cjs"
+CAPTURE = ROOT / "engine" / "flowviz_capture.py"
 LOOKS = json.loads((BASE / "looks.json").read_text()) if (BASE / "looks.json").exists() else {}
 
 
@@ -109,7 +110,7 @@ def layout_gate(d, layout):
 
 # ---------------------------------------------------------------- capture
 def capture(d, outdir, mode, arg):
-    r = subprocess.run(["node", str(CAPTURE), str(d / "flow.json"), str(outdir), mode, arg], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(CAPTURE), str(d / "flow.json"), str(outdir), mode, arg], cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit("✗ capture failed:\n" + r.stderr[-2000:])
     return json.loads(r.stdout.strip().splitlines()[-1])
@@ -147,8 +148,51 @@ def render(d):
     info = capture(d, d / "stills", "video", str(mp4))
     lay = layout_gate(d, json.loads((d / "stills" / "layout.json").read_text()))
     lp = loop_gate(d, info["frames"])
+    verdict = "PASS" if lay and lp else "FAIL"
+    (d / "audit.txt").write_text(f"{verdict} · flowviz · look {s.get('look', '?')} · checks ✓ · colour gate ✓ · layout {'✓' if lay else '✗'} · loop {'✓' if lp else '✗'}\n")
     print(f"{'✓' if lay and lp else '✗'} render → {mp4}  ({s['seconds']} s loop, 1080×1920, silent track)")
+    if not str(d).startswith(str(BASE / "calibration")): preview(d, mp4, verdict)
     return mp4
+
+
+def preview(d, mp4, verdict):
+    """phone-size copy + one entry in studio/previews/index.json (RM Inbox → Studio → Reels), same contract as engine/preview.py"""
+    from datetime import datetime, timezone
+    s, slug, out = load(d), d.name, ROOT / "studio/previews"
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "24",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(out / f"{slug}.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2", "-i", str(mp4), "-frames:v", "1", "-vf", "scale=360:640", "-q:v", "4", str(out / f"{slug}.jpg")], check=True)
+    entry = {"slug": slug, "title": s["title"]["text"].replace("\n", " ").replace("**", "").replace("__", ""), "angle": s.get("about", ""),
+             "theme": "flowviz", "captions": "none", "moves": 0, "duration": s["seconds"], "timing": "loop",
+             "audit": verdict, "critic": "—", "mp4": f"studio/previews/{slug}.mp4", "poster": f"studio/previews/{slug}.jpg",
+             "mb": round((out / f"{slug}.mp4").stat().st_size / 1e6, 1), "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    p = out / "index.json"
+    idx = json.loads(p.read_text()) if p.exists() else {"version": 1, "reels": []}
+    idx["reels"] = [e for e in idx["reels"] if e["slug"] != slug] + [entry]
+    idx["reels"].sort(key=lambda e: e["rendered"], reverse=True)
+    p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    print(f"✓ preview → studio/previews/{slug}.mp4 ({entry['mb']} MB) · RM Inbox → Studio")
+
+
+def topics(add=None):
+    """topic rotation (FLOWVIZ §2): no subject twice in 30 days, company and macro alternate"""
+    from datetime import date, timedelta
+    p = BASE / "topics.json"
+    led = json.loads(p.read_text()) if p.exists() else {"about": "flowviz topic ledger — engine/flowviz.py topics", "posts": []}
+    if add:
+        s = load(resolve(add))
+        t = s.get("topic", {})
+        led["posts"] = [x for x in led["posts"] if x["slug"] != add] + [{"slug": add, "date": add[-10:], "subject": t.get("subject", s["id"]), "side": t.get("side", "company"), "look": s.get("look", "?")}]
+        p.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
+        print(f"✓ topics: {add} recorded"); return
+    cut = (date.today() - timedelta(days=30)).isoformat()
+    recent = [x for x in led["posts"] if x["date"] >= cut]
+    for x in recent: print(f"  {x['date']} · {x['side']:7} · look {x['look']} · {x['subject']}")
+    last = recent[-1]["side"] if recent else "macro"
+    looks = [x["look"] for x in recent[-2:]]
+    print(f"due: {'macro' if last == 'company' else 'company'} (last was {last}) · rested subjects: {', '.join(x['subject'] for x in recent) or 'none'}"
+          + (f" · look {looks[-1]} ran last — prefer another" if looks else ""))
 
 
 def compare(d, ref, sec="2"):
@@ -176,7 +220,7 @@ def new(slug, look):
     d.mkdir(parents=True)
     L = LOOKS[look]
     tpl = json.loads((BASE / L["template"]).read_text())
-    tpl.update({"id": slug, "about": "", "calibration": False, "sources": [], "brand": dict(L.get("brand", {"x": 548, "y": 1034, "r": 16}), lines=["The Rupee", "Magazine"], letter="R")})
+    tpl.update({"id": slug, "look": look, "topic": {"subject": "", "side": "company|macro"}, "about": "", "calibration": False, "sources": [], "brand": dict(L.get("brand", {"x": 548, "y": 1034, "r": 16}), lines=["The Rupee", "Magazine"], letter="R")})
     tpl.pop("calibration", None)
     (d / "flow.json").write_text(json.dumps(tpl, indent=1, ensure_ascii=False))
     write_color(d, look)
@@ -207,6 +251,7 @@ def main():
     elif cmd == "render": render(resolve(a[1]))
     elif cmd == "compare": compare(resolve(a[1]), a[2], a[3] if len(a) > 3 else "2")
     elif cmd == "color": write_color(resolve(a[1]), a[2])
+    elif cmd == "topics": topics(a[a.index("--add") + 1] if "--add" in a else None)
     else: sys.exit(__doc__)
 
 

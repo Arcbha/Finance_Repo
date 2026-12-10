@@ -36,12 +36,12 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 Q = ROOT / "studio/schedule/build"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "revise", "rate", "resume", "study", "continue")   # menu/midday/evening: studio/schedule/DEEPDIVE.md   # study: /study on new references (queued by the hourly scheduler)
+KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "flowviz", "revise", "rate", "resume", "study", "continue")   # menu/midday/evening: studio/schedule/DEEPDIVE.md   # study: /study on new references (queued by the hourly scheduler)
 
 
 # the old preferred Claude account per kind — recorded on the request only; accounts.py order now ignores it and starts on
 # the account with the most weekly usage left (editor 2026-11-29, studio/schedule/DEEPDIVE.md §6)
-PREFER = {"premarket": "main", "postmarket": "main", "menu": "main", "midday": "B", "evening": "B"}   # main = Account Google (audit 2026-11-27: "A" named no account)
+PREFER = {"premarket": "main", "postmarket": "main", "menu": "main", "midday": "B", "evening": "B", "flowviz": "main"}   # main = Account Google (audit 2026-11-27: "A" named no account)
 
 
 def now():
@@ -181,6 +181,12 @@ def output_of(kind, slug, since=None, ok=False):
         # slide 1 is out/01.mp4 when the cover loops (deep dives, SHAPES §5): reading only 01.png called every finished deep dive
         # "no render", so claude_run.sh failed it over and finish() queued a retry — midday-2026-12-01 ran 3× (audit 2026-12-01)
         return first_slide(d) is not None, verdict, f"studio/carousels/{slug}/contact.jpg"
+    if kind == "flowviz":                                # the 11:00 daily flow chart reel (engine/FLOWVIZ.md)
+        d = ROOT / "studio/flowviz" / slug
+        mp4 = d / "out" / f"{slug}.mp4"
+        a = d / "audit.txt"
+        verdict = a.read_text().splitlines()[0] if a.exists() else ""
+        return mp4.exists(), verdict, f"studio/previews/{slug}.mp4"
     if kind == "poster":
         d = ROOT / "studio/posters" / slug
         a = d / "audit.txt"

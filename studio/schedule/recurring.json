@@ -1,5 +1,5 @@
 {
-  "about": "Recurring runs, started on GitHub by .github/workflows/schedule.yml (exact timers at 07:00 and 15:20 IST, plus hourly at :45) → build-now (editor 2026-11-27: 'each time on 7 AM and 3:20 PM Claude will auto kick the pre-market and post-market carousel and start building by taking an artwork'). premarket = 07:00 before the 9:15 open; postmarket = 15:20, the session just before the 15:30 close. Switches: RM Inbox → Pre & Post. Deep dives (editor 2026-11-27, studio/schedule/DEEPDIVE.md): a menu at 11:30 / 18:30 (RM Inbox → Pre & Post, choose one), the build at 12:30 / 19:30 — the editor's pick, else the menu's top pick. `account` = the preferred Claude account (engine/accounts.py order). The midday/evening switches in the app turn the menu and its build on/off together. Midday menu + deep dive run every day, weekends and NSE holidays included (editor 2026-11-29: '10:30 → 11:30, 11:30 → 12:30; for leave days the midday 2 posts continue'); the other four are market days only.",
+  "about": "Recurring runs, started on GitHub by .github/workflows/schedule.yml (exact timers at 07:00 and 15:20 IST, plus hourly at :45) → build-now (editor 2026-11-27: 'each time on 7 AM and 3:20 PM Claude will auto kick the pre-market and post-market carousel and start building by taking an artwork'). premarket = 07:00 before the 9:15 open; postmarket = 15:20, the session just before the 15:30 close. Switches: RM Inbox → Pre & Post. Deep dives (editor 2026-11-27, studio/schedule/DEEPDIVE.md): a menu at 11:30 / 18:30 (RM Inbox → Pre & Post, choose one), the build at 12:30 / 19:30 — the editor's pick, else the menu's top pick. `account` = the preferred Claude account (engine/accounts.py order). The midday/evening switches in the app turn the menu and its build on/off together. Midday menu + deep dive run every day, weekends and NSE holidays included (editor 2026-11-29: '10:30 → 11:30, 11:30 → 12:30; for leave days the midday 2 posts continue'); the other four are market days only. Daily flow chart (editor 2026-12-10: 'Fifth daily slot at 11 AM'): a 9:16 looping Sankey reel on one large-cap company or one Indian macro topic, every day — engine/FLOWVIZ.md, .claude/commands/flowviz.md.",
   "runs": [
     {
       "id": "premarket",
@@ -17,6 +17,19 @@
       ],
       "enabled": true,
       "account": "main"
+    },
+    {
+      "id": "flowviz",
+      "kind": "flowviz",
+      "at": "11:00",
+      "late_after_min": 120,
+      "slug_pattern": "flow-{date}",
+      "account": "main",
+      "days": "mon,tue,wed,thu,fri,sat,sun",
+      "market_days": false,
+      "tz": "Asia/Kolkata",
+      "output": "reel",
+      "enabled": true
     },
     {
       "id": "postmarket",
