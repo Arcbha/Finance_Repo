@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Typeset slides 2-4 of postmarket-2026-12-10 as HTML pages, render them to PNG.
+
+Everything on screen is a string from carousel.json copy[]; every colour is a
+color.json token; the top 110 px and the bottom 92 px belong to the chrome.
+Run: python3 studio/carousels/postmarket-2026-12-10/tools/render_slides.py
+"""
+import asyncio
+import json
+import sys
+from html import escape
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+ROOT = HERE.parents[4]        # <root>/studio/carousels/<slug>/tools/render_slides.py
+sys.path.insert(0, str(ROOT / "engine"))
+from carousel import render_html  # noqa: E402
+
+SLUG = "postmarket-2026-12-10"
+POST = ROOT / "studio" / "carousels" / SLUG
+BUILD = POST / "build"
+BUILD.mkdir(parents=True, exist_ok=True)
+FONT = "/engine/runtime/fonts/library.css"
+
+spec = json.loads((POST / "carousel.json").read_text())
+C = json.loads((POST / "color.json").read_text())
+# flat colour table: the roles' hex values (celadon, celadon2, paper, ink, soft, loss_text …)
+# plus the top-level string tokens (base, type, type_soft, accent, accent_text, gain, loss, counter,
+# hairline, scrim). `ground` is a list, so it is skipped. Nothing else may be used as a colour.
+T = {k: v["hex"] for k, v in C["roles"].items()}
+T.update({k: v for k, v in C.items() if isinstance(v, str)})
+S = spec["slides"]
+
+HEAD = "Archivo"   # the post's headline face: sturdy, wide, has ₹ (studio/type/roster.json)
+BODY = "Inter"
+
+
+def tok(name):
+    return T[name]
+
+
+CSS = f"""
+*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{width:1080px;height:1350px}}
+body{{font-family:'{BODY}',sans-serif;color:{tok('ink')};-webkit-font-smoothing:antialiased;
+  font-kerning:normal;font-variant-numeric:tabular-nums lining-nums}}
+.page{{position:relative;width:1080px;height:1350px;overflow:hidden}}
+.g{{position:absolute}}
+.band{{position:absolute}}
+.hair{{position:absolute;background:{tok('hairline')}}}
+.bar{{position:absolute;border-radius:0}}
+.ink{{color:{tok('ink')}}}
+.soft{{color:{tok('soft')}}}
+.loss{{color:{tok('loss_text')}}}
+.gain{{color:{tok('gain')}}}
+.leaf{{color:{tok('leaf_text')}}}
+.kick{{font-size:30px;font-weight:600;line-height:1.2;letter-spacing:.01em}}
+.lead{{font-weight:500;line-height:1.2}}
+.head{{font-weight:600;line-height:1.2}}
+.lab{{font-weight:600;line-height:1.2}}
+.num{{font-family:'{HEAD}',sans-serif;font-weight:600;line-height:1;
+  font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;letter-spacing:-.02em}}
+.note{{font-weight:500;line-height:1.3}}
+"""
+
+
+def div(cls, txt, style, role=""):
+    r = f' data-role="{role}"' if role else ""
+    return f'<div class="g {cls}" data-t{r} style="{style}">{escape(str(txt))}</div>'
+
+
+def rule(top, left=72, width=936, h=2):
+    return f'<div class="hair" style="left:{left}px;top:{top}px;width:{width}px;height:{h}px"></div>'
+
+
+def band(top, height, color, left=0, width=1080):
+    return (f'<div class="band" style="left:{left}px;top:{top}px;'
+            f'width:{width}px;height:{height}px;background:{color}"></div>')
+
+
+def bar(left, top, w, h, color, op=1):
+    return (f'<div class="bar" style="left:{left}px;top:{top}px;width:{max(w, 6)}px;'
+            f'height:{h}px;background:{color};opacity:{op}"></div>')
+
+
+def pctnum(s):
+    return abs(float(s.replace("\u2212", "-").replace("+", "").replace("%", "").strip()))
+
+
+def page(inner, bg):
+    return f'<div class="page" style="background:{bg}">{inner}</div>'
+
+
+HEAD_DOC = (f'<!doctype html><html lang="en"><meta charset="utf-8">'
+            f'<link rel="stylesheet" href="{FONT}"><style>{CSS}</style>')
+
+# ── slide 2 · data / stack-bottom ──────────────────────────────────────────
+c2 = S[1]["copy"]
+rows = [(c2[2], c2[3], c2[4]), (c2[5], c2[6], c2[7]),
+        (c2[8], c2[9], c2[10]), (c2[11], c2[12], c2[13])]
+
+p2 = [
+    band(772, 368, T["celadon2"]),                     # the depth band behind the register
+    div("kick soft", c2[0], "left:72px;top:580px", "kicker"),
+    div("lead ink", c2[1], "left:72px;top:626px;width:936px;font-size:52px", "lead"),
+    # row 1 — the hero figure: the Nifty % at 148 px, the one hero size on this slide
+    div("lab soft", rows[0][0], "left:72px;top:792px;font-size:28px", "data"),
+    div("num ink", rows[0][1], "left:72px;top:832px;font-size:44px", "data"),
+    div("num loss", rows[0][2], "right:72px;top:776px;font-size:148px", "figure"),
+    rule(930), rule(998), rule(1066),
+]
+for top, (lab, val, pct) in zip((946, 1014, 1082), rows[1:]):
+    p2 += [
+        div("lab soft", lab, f"left:72px;top:{top}px;font-size:34px", "data"),
+        div("num ink", val, f"left:340px;top:{top}px;font-size:34px", "data"),
+        div("num " + ("loss" if pct.startswith("\u2212") else "gain"),
+            pct, f"right:72px;top:{top}px;font-size:34px", "data"),
+    ]
+p2 += [
+    div("note soft", c2[-2], "left:72px;top:1156px;width:936px;font-size:28px", "caption"),
+    div("note soft", c2[-1], "left:72px;top:1200px;width:936px;font-size:28px", "caption"),
+]
+
+# ── slide 4 · data / split-horizontal ──────────────────────────────────────
+c4 = S[3]["copy"]
+losses = [(c4[2], c4[3], c4[4]), (c4[5], c4[6], c4[7])]
+quiet = [(c4[8], c4[9], c4[10]), (c4[11], c4[12], c4[13])]
+MAXW = 440
+FULL = pctnum(losses[0][2])                            # 1.85 % is the full bar length
+
+p4 = [
+    band(0, 675, T["celadon2"]),                       # hard split at y = 675
+    div("head ink", c4[1], "left:72px;top:124px;width:936px;font-size:52px", "head"),
+]
+for i, (lab, val, pct) in enumerate(losses):
+    x = 72 + i * 496
+    p4 += [
+        div("lab soft", lab, f"left:{x}px;top:300px;font-size:28px", "data"),
+        div("num loss", pct, f"left:{x}px;top:344px;font-size:112px", "figure"),
+        div("num ink", val, f"left:{x}px;top:492px;font-size:40px", "data"),
+        bar(x, 560, round(MAXW * pctnum(pct) / FULL), 14, T["loss"]),
+    ]
+for i, (lab, val, pct) in enumerate(quiet):
+    x = 72 + i * 496
+    p4 += [
+        div("lab soft", lab, f"left:{x}px;top:986px;font-size:28px", "data"),
+        div("num soft", pct, f"left:{x}px;top:1024px;font-size:56px", "data"),
+        div("num soft", val, f"left:{x}px;top:1096px;font-size:30px", "data"),
+        bar(x, 1140, round(MAXW * pctnum(pct) / FULL), 10, T["type_soft"], 0.55),
+    ]
+p4.append(div("head ink", c4[-1], "left:72px;top:1166px;width:936px;font-size:34px", "caption"))
+
+# ── render ─────────────────────────────────────────────────────────────────
+jobs = []
+for n, parts in ((2, p2), (4, p4)):
+    doc = HEAD_DOC + page("".join(parts), T["base"])
+    doc = doc.replace(f'href="{FONT}"', f'href="{(ROOT / FONT[1:]).as_uri()}"')
+    jobs.append((doc, BUILD / f"slide-{n}.png", False))
+meas = asyncio.run(render_html(jobs))
+
+SAFE_TOP, SAFE_BOT, SAFE_L, SAFE_R = 110, 1258, 72, 1008
+for n, m in zip((2, 4), meas):
+    png = BUILD / f"slide-{n}.png"
+    bad = []
+    for x in m:
+        if x["x"] < SAFE_L - 0.5 or x["x"] + x["w"] > SAFE_R + 0.5:
+            bad.append(f"margin '{x['text'][:20]}' {x['x']:.0f}..{x['x'] + x['w']:.0f}")
+        if x["y"] < SAFE_TOP - 0.5:
+            bad.append(f"top chrome '{x['text'][:20]}' y={x['y']:.0f}")
+        if x["y"] + x["h"] > SAFE_BOT + 0.5:
+            bad.append(f"bottom chrome '{x['text'][:20]}' {x['y'] + x['h']:.0f}")
+        if x["size"] < 27.5:
+            bad.append(f"under 28px '{x['text'][:20]}' {x['size']:.0f}")
+        if x.get("over"):
+            bad.append(f"clipped '{x['text'][:20]}'")
+    rects = sorted(m, key=lambda x: x["y"])
+    for i, a in enumerate(rects):
+        for b in rects[i + 1:]:
+            if (b["y"] < a["y"] + a["h"] - 1 and b["x"] < a["x"] + a["w"] - 1
+                    and a["x"] < b["x"] + b["w"] - 1 and a["y"] < b["y"] + b["h"] - 1):
+                bad.append(f"overlap '{a['text'][:16]}' / '{b['text'][:16]}'")
+    print(f"slide-{n}.png {png.stat().st_size // 1024}kb · {len(m)} text nodes · "
+          + ("clean" if not bad else " / ".join(bad)))
+    print("   " + " | ".join(f"{x['y']:.0f}+{x['h']:.0f} {x['size']:.0f}px {x['text'][:16]}"
+                             for x in rects))
+
+# ── point slides 2 and 4 at the rendered pixels ────────────────────────────
+spec = json.loads((POST / "carousel.json").read_text())
+for n in (2, 4):
+    spec["slides"][n - 1]["src"] = f"studio/carousels/{SLUG}/build/slide-{n}.png"
+    spec["slides"][n - 1]["frame"] = 0
+(POST / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
+print("carousel.json: slides 2, 4 got src + frame:0")
