@@ -2367,5 +2367,44 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-12-10-cover": {
+  "date": "2026-12-10",
+  "title": "The Fed raised. India's close paid for it.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": "The Fed held rates but its tone stiffened; India's close paid for it — Nifty 50 shut at 25,719.45, down 0.94%, as the Fed's signal cost the most leveraged end of the index.",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   {
+    "move": "the market as a folk orchard where the fall is selective — two bare branches on one tree, the rest of the crown still full",
+    "why": "the index number alone cannot say who paid; the empty branches do, in one glance, without a chart"
+   },
+   {
+    "move": "the mythic animal as the reader's stand-in: the beast's head cropped by the bottom edge, eyes level with the falling fruit",
+    "why": "the editor's wolf put a watcher in the frame; the bear makes the viewer look up at the same branches the headline names"
+   },
+   {
+    "move": "the loss set as a lone tabular figure on the sky, the level carried in the title attribute and the notes",
+    "why": "12-word cover budget: one token for the move keeps the claim's words intact and lets the number act"
+   }
+  ],
+  "newMove": "selective fall as bare branches on one folk tree — the orchard shows which side of the index paid while the crown stays full (no chart, no arrows)",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-07-postmarket-2026-12-10.jpg",
+   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-44-postmarket-2026-12-10.jpg",
+   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-02-postmarket-2026-12-10.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-10-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

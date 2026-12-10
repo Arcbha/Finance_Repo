@@ -378,6 +378,114 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "title": "The Fed raised. India's close paid for it.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-10/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-10/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-10/out/08.png"
+    }
+   ],
+   "caption": "The index drifted lower and the tape was mostly red, but money still found its own stories: a 44 per cent listing pop and a 20 per cent circuit. You can read it as a warning to look stock by stock. Watch 25,700 on the Nifty tomorrow. Follow The Rupee Magazine. Not investment advice.",
+   "rendered": "2026-12-10T12:15:55Z",
+   "created": "2026-12-10T10:30:45Z",
+   "postDate": "2026-12-10",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-10-cover",
+    "chosen": "a",
+    "why": "the cover sits on the editor's art (bookmark 20261128-191440-shots-07, its note asks for the bear) and tells the selective fall in one glance",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The Fed raised. India's close paid for it.",
+      "idea": "Folk gouache orchard: a charcoal-grey bear rises over the bottom edge and looks up at the market's tower-tree, whose two left branches stand bare, their vermilion fruit fallen in the grass; the rest of the crown stays full.",
+      "beats": "the editor's wolf recast as the bear (bookmark note); the selective fall shown as two bare branches; moon and ochre sky dropped for a celadon daylight wash",
+      "src": "studio/posters/postmarket-2026-12-10-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The Fed raised. India's close paid for it.",
+      "idea": "Photographed cut paper: a celadon paper staircase carrying slate-blue dots climbs to 2027; its shadow falls on India's printed closing page, from which two columns (IT, metal) are torn and curl up.",
+      "beats": "cause and cost in one physical object; the paper does the maths; first photographed-craft cover in the last five posts",
+      "src": "studio/posters/postmarket-2026-12-10-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 19.0,
+    "weekly_pct": 2.0,
+    "account": "B",
+    "accounts": [
+     "B"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 19.0,
+      "weekly_pct": 2.0,
+      "minutes": 76.5
+     }
+    },
+    "tokens": {
+     "input": 170,
+     "output": 51919,
+     "cache_read": 10828175,
+     "cache_write": 167789,
+     "total": 11048053
+    },
+    "minutes": 76.5,
+    "failovers": 0,
+    "finished": "2026-12-10T12:16:34+00:00",
+    "kind": "revise",
+    "total_pct": 33.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "midday-2026-12-10",
    "kind": "carousel",
    "title": "163% up, now HFCL splits in two",

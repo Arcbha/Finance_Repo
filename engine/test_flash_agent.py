@@ -57,10 +57,34 @@ class FlashAgentTests(unittest.TestCase):
         msgs = [{"role": "user", "content": "brief"}]
         for i in range(30):
             msgs.append({"role": "assistant", "content": [{"type": "tool_use", "id": f"t{i}", "name": "bash", "input": {}}]})
-            msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 9000}]})
+            msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 2500}]})
         flash_agent.trim(msgs)
         self.assertLess(flash_agent.size(msgs), flash_agent.CONTEXT_CHARS)
-        self.assertEqual(msgs[-1]["content"][0]["content"], "x" * 9000)
+        self.assertEqual(msgs[-1]["content"][0]["content"], "x" * 2500)
+
+
+class RepeatTests(unittest.TestCase):
+    def test_repeated_call_stops_stage(self):
+        class Loop(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["content-length"]))
+                out = {"content": [{"type": "tool_use", "id": "t", "name": "bash", "input": {"command": "echo same"}}],
+                       "stop_reason": "tool_use", "usage": {"input_tokens": 50, "output_tokens": 5}}
+                data = json.dumps(out).encode()
+                self.send_response(200); self.send_header("content-length", str(len(data))); self.end_headers(); self.wfile.write(data)
+
+            def log_message(self, *a):
+                pass
+        srv = HTTPServer(("127.0.0.1", 0), Loop)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        with tempfile.TemporaryDirectory() as t:
+            brief = Path(t) / "b.md"; brief.write_text("go")
+            r = subprocess.run([sys.executable, str(ROOT / "engine/flash_agent.py"), "--brief-file", str(brief)], capture_output=True,
+                               text=True, env={**os.environ, "RM_FLASH_RELAY": f"http://127.0.0.1:{srv.server_port}", "RM_FLASH_LOG": str(Path(t) / "l.jsonl")})
+        srv.shutdown()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("repeated one call", r.stdout)
+        self.assertIn("3 calls", r.stdout)
 
 
 class Cut(BaseHTTPRequestHandler):

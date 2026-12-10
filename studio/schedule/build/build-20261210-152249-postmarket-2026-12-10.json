@@ -5,7 +5,50 @@
   "item": "2026-12-10-postmarket",
   "prefer": "main",
   "added": "2026-12-10T15:22:49+05:30",
-  "status": "pending",
+  "status": "done",
   "by": "scheduler",
-  "kicked_at": "2026-12-10T15:22:53+05:30"
+  "kicked_at": "2026-12-10T15:22:53+05:30",
+  "started": "2026-12-10T15:59:14+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-10T16:21:42+05:30",
+  "cost": {
+    "session_pct": 14.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 10.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.2
+      },
+      "B": {
+        "session_pct": 4.0,
+        "weekly_pct": 0.0,
+        "minutes": 21.1
+      }
+    },
+    "tokens": {
+      "input": 104,
+      "output": 29872,
+      "cache_read": 4054469,
+      "cache_write": 169159,
+      "total": 4253604
+    },
+    "minutes": 25.3,
+    "failovers": 0,
+    "finished": "2026-12-10T10:51:35+00:00",
+    "kind": "postmarket"
+  }
 }
