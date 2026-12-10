@@ -1,59 +1,91 @@
 {
- "id": "postmarket-2026-12-10",
- "started": "2026-12-10T10:30:45Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-10T10:30:45Z",
-   "note": "/postmarket 2026-12-10"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-10T10:34:06Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-10T10:37:15Z"
-  },
-  {
-   "stage": "desk-picks",
-   "at": "2026-12-10T10:37:20Z"
-  },
-  {
-   "stage": "prep",
-   "at": "2026-12-10T10:39:39Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-10T10:43:38Z"
-  },
-  {
-   "stage": "cover-a",
-   "at": "2026-12-10T10:48:30Z"
-  },
-  {
-   "stage": "cover-c",
-   "at": "2026-12-10T10:51:05Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-10T10:51:28Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-10T10:51:28Z",
-   "note": "COVER OPTIONS postmarket-2026-12-10: two covers in RM Inbox"
+  "id": "postmarket-2026-12-10",
+  "started": "2026-12-10T10:30:45Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-10T10:30:45Z",
+      "note": "/postmarket 2026-12-10"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-10T10:34:06Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-10T10:37:15Z"
+    },
+    {
+      "stage": "desk-picks",
+      "at": "2026-12-10T10:37:20Z"
+    },
+    {
+      "stage": "prep",
+      "at": "2026-12-10T10:39:39Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-10T10:43:38Z"
+    },
+    {
+      "stage": "cover-a",
+      "at": "2026-12-10T10:48:30Z"
+    },
+    {
+      "stage": "cover-c",
+      "at": "2026-12-10T10:51:05Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-10T10:51:28Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-10T10:51:28Z",
+      "note": "COVER OPTIONS postmarket-2026-12-10: two covers in RM Inbox"
+    }
+  ],
+  "command": "/postmarket 2026-12-10",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "options",
+  "updated": "2026-12-10T10:51:28Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "next": "editor picks a or c",
+  "blocked": "COVER OPTIONS postmarket-2026-12-10: two covers in RM Inbox",
+  "cost": {
+    "session_pct": 14.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 10.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.2
+      },
+      "B": {
+        "session_pct": 4.0,
+        "weekly_pct": 0.0,
+        "minutes": 21.1
+      }
+    },
+    "tokens": {
+      "input": 104,
+      "output": 29872,
+      "cache_read": 4054469,
+      "cache_write": 169159,
+      "total": 4253604
+    },
+    "minutes": 25.3,
+    "failovers": 0,
+    "finished": "2026-12-10T10:51:35+00:00",
+    "kind": "postmarket"
   }
- ],
- "command": "/postmarket 2026-12-10",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "options",
- "updated": "2026-12-10T10:51:28Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "",
- "next": "editor picks a or c",
- "blocked": "COVER OPTIONS postmarket-2026-12-10: two covers in RM Inbox"
 }
