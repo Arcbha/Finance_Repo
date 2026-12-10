@@ -95,61 +95,82 @@ def page(inner, bg):
 HEAD_DOC = (f'<!doctype html><html lang="en"><meta charset="utf-8">'
             f'<link rel="stylesheet" href="{FONT}"><style>{CSS}</style>')
 
-# ── slide 2 · data / stack-bottom ──────────────────────────────────────────
+# ── slide 2 · data / stack-bottom — the folk market board, register below ──
 c2 = S[1]["copy"]
 rows = [(c2[2], c2[3], c2[4]), (c2[5], c2[6], c2[7]),
         (c2[8], c2[9], c2[10]), (c2[11], c2[12], c2[13])]
+ART2 = (POST / "assets/seedream/slide-2-board.png").as_uri()
 
 p2 = [
-    band(772, 368, T["celadon2"]),                     # the depth band behind the register
-    div("kick soft", c2[0], "left:72px;top:580px", "kicker"),
-    div("lead ink", c2[1], "left:72px;top:626px;width:936px;font-size:52px", "lead"),
-    # row 1 — the hero figure: the Nifty % at 148 px, the one hero size on this slide
-    div("lab soft", rows[0][0], "left:72px;top:792px;font-size:28px", "data"),
-    div("num ink", rows[0][1], "left:72px;top:832px;font-size:44px", "data"),
-    div("num loss", rows[0][2], "right:72px;top:776px;font-size:148px", "figure"),
-    rule(930), rule(998), rule(1066),
+    f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
+    f'background:url(\'{ART2}\') center/cover no-repeat"></div>',
+    div("kick soft", c2[0], "left:72px;top:660px", "kicker"),
+    div("lead ink", c2[1], "left:72px;top:700px;width:936px;font-size:44px;line-height:1.25",
+        "lead"),
+    # row 1 — the hero figure: the Nifty % at 118 px, the one hero size on this slide
+    div("lab soft", rows[0][0], "left:72px;top:850px;font-size:28px", "data"),
+    div("num ink", rows[0][1], "left:72px;top:886px;font-size:44px", "data"),
+    div("num loss", rows[0][2], "right:72px;top:842px;font-size:118px", "figure"),
+    rule(992),
 ]
-for top, (lab, val, pct) in zip((946, 1014, 1082), rows[1:]):
+for top, (lab, val, pct) in zip((1004, 1062, 1120), rows[1:]):
     p2 += [
-        div("lab soft", lab, f"left:72px;top:{top}px;font-size:34px", "data"),
-        div("num ink", val, f"left:340px;top:{top}px;font-size:34px", "data"),
+        div("lab soft", lab, f"left:72px;top:{top}px;font-size:44px", "data"),
+        div("num ink", val, f"left:410px;top:{top}px;font-size:44px", "data"),
         div("num " + ("loss" if pct.startswith("\u2212") else "gain"),
-            pct, f"right:72px;top:{top}px;font-size:34px", "data"),
+            pct, f"right:72px;top:{top}px;font-size:44px", "data"),
     ]
 p2 += [
-    div("note soft", c2[-2], "left:72px;top:1156px;width:936px;font-size:28px", "caption"),
-    div("note soft", c2[-1], "left:72px;top:1200px;width:936px;font-size:28px", "caption"),
+    div("note soft", c2[-2], "left:72px;top:1182px;width:936px;font-size:28px", "caption"),
+    div("note soft", c2[-1], "left:72px;top:1218px;width:936px;font-size:28px", "caption"),
 ]
 
-# ── slide 4 · data / split-horizontal ──────────────────────────────────────
+# ── slide 4 · data / split-horizontal — bare tree above, full tree below ───
 c4 = S[3]["copy"]
 losses = [(c4[2], c4[3], c4[4]), (c4[5], c4[6], c4[7])]
 quiet = [(c4[8], c4[9], c4[10]), (c4[11], c4[12], c4[13])]
-MAXW = 440
+MAXW = 380
 FULL = pctnum(losses[0][2])                            # 1.85 % is the full bar length
+ART4 = (POST / "assets/seedream/slide-4-two-trees.png").as_uri()
+SCRIM = T["celadon"] + "EB"                            # celadon at 92 %: a light plate on the art
+
+
+def plate(top, h, tint=SCRIM, left=60, width=960):
+    return (f'<div class="g" style="left:{left}px;top:{top}px;width:{width}px;height:{h}px;'
+            f'background:{tint}"></div>')
+
 
 p4 = [
-    band(0, 675, T["celadon2"]),                       # hard split at y = 675
-    div("head ink", c4[1], "left:72px;top:124px;width:936px;font-size:52px", "head"),
+    f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
+    f'background:url(\'{ART4}\') center/cover no-repeat"></div>',
+    plate(106, 64, left=60, width=430),                 # a small plate under the kicker
+    div("kick soft", c4[0], "left:96px;top:122px", "kicker"),
+    plate(180, 452),                                   # the loss pair sits on the bare tree
 ]
 for i, (lab, val, pct) in enumerate(losses):
-    x = 72 + i * 496
+    y = 200 + i * 214
     p4 += [
-        div("lab soft", lab, f"left:{x}px;top:300px;font-size:28px", "data"),
-        div("num loss", pct, f"left:{x}px;top:344px;font-size:112px", "figure"),
-        div("num ink", val, f"left:{x}px;top:492px;font-size:40px", "data"),
-        bar(x, 560, round(MAXW * pctnum(pct) / FULL), 14, T["loss"]),
+        div("lab soft", lab, f"left:96px;top:{y}px;font-size:28px", "data"),
+        div("num ink", val, f"left:96px;top:{y + 44}px;font-size:44px", "data"),
+        div("num loss", pct, f"right:96px;top:{y + (0 if i == 0 else 26)}px;"
+                 f"font-size:{118 if i == 0 else 96}px",
+            "figure" if i == 0 else "data"),
+        bar(96, y + 132, round(MAXW * pctnum(pct) / FULL), 12 if i == 0 else 9, T["loss"]),
     ]
-for i, (lab, val, pct) in enumerate(quiet):
-    x = 72 + i * 496
-    p4 += [
-        div("lab soft", lab, f"left:{x}px;top:986px;font-size:28px", "data"),
-        div("num soft", pct, f"left:{x}px;top:1024px;font-size:56px", "data"),
-        div("num soft", val, f"left:{x}px;top:1096px;font-size:30px", "data"),
-        bar(x, 1140, round(MAXW * pctnum(pct) / FULL), 10, T["type_soft"], 0.55),
-    ]
-p4.append(div("head ink", c4[-1], "left:72px;top:1166px;width:936px;font-size:34px", "caption"))
+p4 += [
+    plate(700, 384),                                   # the quiet pair on the full tree
+    div("lab soft", quiet[0][0], "left:96px;top:724px;font-size:28px", "data"),
+    div("num ink", quiet[0][1], "left:96px;top:768px;font-size:44px", "data"),
+    div("num leaf", quiet[0][2], "right:96px;top:768px;font-size:44px", "data"),
+    bar(96, 848, round(MAXW * pctnum(quiet[0][2]) / FULL), 10, T["leaf"]),
+    rule(902, 96, 888),
+    div("lab soft", quiet[1][0], "left:96px;top:928px;font-size:28px", "data"),
+    div("num ink", quiet[1][1], "left:96px;top:972px;font-size:44px", "data"),
+    div("num leaf", quiet[1][2], "right:96px;top:972px;font-size:44px", "data"),
+    bar(96, 1052, round(MAXW * pctnum(quiet[1][2]) / FULL), 10, T["leaf"]),
+    plate(1140, 108),                                  # the caption plate on the lower tree
+    div("lead ink", c4[-1], "left:96px;top:1168px;width:888px;font-size:44px", "caption"),
+]
 
 # ── slide 3 · signature-follow / full-bleed-caption ────────────────────────
 c3 = S[2]["copy"]
