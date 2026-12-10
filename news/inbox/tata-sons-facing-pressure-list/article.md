@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-10 13:09 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-10 13:11 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://economictimes.indiatimes.com/news/company/corporate-trends/why-is-indias-tata-sons-facing-pressure-to-list-on-stock-markets-tata-ipo-noel-tata-chandrasekaran-problems-rbi-listing-rules-deadline/articleshow/136616949.cms
 Published: 2026-12-10T14:46:00+05:30 · updated 2026-12-10T14:46:00+05:30
 Headline: Why is Tata Sons facing pressure to list?

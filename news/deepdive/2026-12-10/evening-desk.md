@@ -1,0 +1,1 @@
+PASS (planner): 4 candidates c2,c1,c5,c4 (stock/stock/macro/sector); c3 Fed dropped as a pre-market repeat; one pre-market overlap (Tata Sons) with reason in not_a_repeat. Flash desk stage hit its turn cap before writing a note.

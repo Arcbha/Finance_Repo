@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-10 13:09 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-10 13:10 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://www.livemint.com/market/stock-market-news/elite-entry-nse-enters-rs-6-lakh-crore-m-cap-club-9th-most-valuable-company-now-top-10-list-up-38-from-ipo-price-11796894070475.html
 Published: 2026-12-10T14:55:45+05:30 · updated 2026-12-10T14:55:45+05:30
 Headline: Elite entry! NSE enters ₹6 lakh crore m-cap club; 9th most valuable company now - Top 10 list; up 38% from IPO price

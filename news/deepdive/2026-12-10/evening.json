@@ -1,136 +1,132 @@
 {
- "date": "2026-12-10",
- "edition": "evening",
- "status": "menu",
- "made": "2026-12-10T18:05:00+05:30",
- "decide_by": "2026-12-10T19:30:00+05:30",
- "excluded": [
-  {
-   "subject": "US Fed's 25 bps hike and the Fed-day market set-up",
-   "why": "pre-market 2026-12-10 signature, data and proof slides (carousel.json, meta.json picks); post-market carousel lead slide too"
-  },
-  {
-   "subject": "Gold and silver price forecast after the Fed hike",
-   "why": "post-market 2026-12-10 carousel proof slide"
-  },
-  {
-   "subject": "Tata Sons 11 December RBI listing deadline mechanics",
-   "why": "pre-market and post-market 2026-12-10 carousels both carried the deadline as a proof slide"
-  },
-  {
-   "subject": "HFCL demerger and the 163% year",
-   "why": "news/deepdive/2026-12-10/midday.json chosen = c1"
-  },
-  {
-   "subject": "Hindustan Aeronautics (HAL)",
-   "why": "midday 2026-12-10 candidate c2; not repeated in the same day's evening menu"
-  },
-  {
-   "subject": "Tata Sons may list; the board meets Monday",
-   "why": "deep-dive subject 2026-11-29 (chosen), inside the seven-day window"
-  },
-  {
-   "subject": "Gold fell 30 percent while Kalyan Jewellers rose 85 percent",
-   "why": "deep-dive subject 2026-11-29 (chosen), inside the seven-day window"
-  }
- ],
- "top": "c1",
- "candidates": [
-  {
-   "id": "c1",
-   "lens": "stock",
-   "subject": "NSE (National Stock Exchange, listed September 2026)",
-   "title": "NSE joins the 6 lakh crore club, and it earns like a toll booth",
-   "why_today": "NSE's market capitalisation crossed 6 lakh crore rupees on Thursday, making it the ninth most valuable listed company in India, about 38 percent above its 1,785 rupee IPO price after a flat listing in September.",
-   "angle": "Every headline ran the club entry and the target price. The number nobody unpacked is what NSE actually sells: a fee on every trade and every clearing leg, which means a 6 lakh crore valuation is a bet on retail trading volume holding up, not on companies listing.",
-   "not_a_repeat": "Today's carousels covered the Fed, Tata Sons, crude and gold; no deep dive in the last seven days touched an exchange or market infrastructure.",
-   "figures": [
-    "6.02 lakh crore rupee market cap on Thursday, ninth most valuable listed company (Mint)",
-    "38 percent above the 1,785 rupee IPO price; 4.4 lakh crore at listing (Mint)",
-    "All-time high 2,460 rupees intraday on Thursday (Mint)"
-   ],
-   "sources": [
+  "date": "2026-12-10",
+  "edition": "evening",
+  "status": "menu",
+  "made": "2026-12-10T18:41:58+05:30",
+  "decide_by": "2026-12-10T19:30:00+05:30",
+  "excluded": [
     {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/elite-entry-nse-enters-rs-6-lakh-crore-m-cap-club-9th-most-valuable-company-now-top-10-list-up-38-from-ipo-price-11796894070475.html"
+      "subject": "US Fed's 25 bps hike and the Fed-day market set-up",
+      "why": "pre-market 2026-12-10 signature, data and proof slides (carousel.json, meta.json picks); post-market carousel lead slide too"
     },
     {
-     "outlet": "The Economic Times",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/nse-enters-rs-6-lakh-crore-market-cap-club/articleshow/136617335.cms"
-    }
-   ]
-  },
-  {
-   "id": "c2",
-   "lens": "stock",
-   "subject": "Tata Sons",
-   "title": "Tata Sons has one day to answer RBI",
-   "why_today": "The holding company's 11 December deadline to tell the RBI how it will list falls on Friday, with the group's own chairman having said an IPO could come within six months.",
-   "angle": "The headlines argued about whether the group will or will not list. The real question is procedural: the RBI's rule asks a core investment company to be listed once it crosses the size bar, so tomorrow's filing is about which route and which exchange, not about whether to go.",
-   "not_a_repeat": "Carousels used the deadline as a one-line proof slide, not as the story; no deep dive in the last seven days took Tata Sons.",
-   "figures": [
-    "11 December 2026: deadline to inform the RBI of the listing plan (ET, pre-market proof)",
-    "IPO possible within six months, per the group chairman (ET)",
-    "Tata Sons is an unlisted core investment company holding the group's stakes (ET)"
-   ],
-   "sources": [
-    {
-     "outlet": "The Economic Times",
-     "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/why-is-indias-tata-sons-facing-pressure-to-list-on-stock-markets-tata-ipo-noel-tata-chandrasekaran-problems-rbi-listing-rules-deadline/articleshow/136616949.cms"
+      "subject": "Gold and silver price forecast after the Fed hike",
+      "why": "post-market 2026-12-10 carousel proof slide"
     },
     {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/tata-sons-ipo-listing-deadline-rbi-tata-chemicals-tata-investment-shares-11796880000000.html"
-    }
-   ]
-  },
-  {
-   "id": "c3",
-   "lens": "macro",
-   "subject": "US Fed rate path and India's cost of capital",
-   "title": "The Fed priced a 2027 hike, and India pays for it",
-   "why_today": "Today's Fed decision did not stop at a hike: the dot plot pencilled further increases into the next two years, which is the part that sets the price of foreign money for India.",
-   "angle": "The market wires reported the 25 basis point move and the Nifty's relief. The mechanism worth understanding is the two-step: a higher US policy path lifts the dollar and Treasury yields, which raises the return a foreign fund demands before it buys Indian risk, so India's borrowing cost and rupee move before any Indian data does.",
-   "not_a_repeat": "This is the day's big story, allowed once: the carousels reported the decision and the rally, this deep dive explains the 2027 dots.",
-   "figures": [
-    "25 basis point rate increase decided at this meeting (ET)",
-    "Additional increases projected further out, per the Fed's own projections (ET)",
-    "Indian equities' foreign flows and the rupee were the day's transmission channel (ET)"
-   ],
-   "sources": [
-    {
-     "outlet": "The Economic Times",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/fed-rate-hike-february-2027-dot-plot-fii-flows-rupee-nifty/articleshow/136617335.cms"
+      "subject": "Tata Sons 11 December RBI listing deadline mechanics",
+      "why": "pre-market and post-market 2026-12-10 carousels both carried the deadline as a proof slide"
     },
     {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/fed-meeting-live-updates-fomc-powell-rate-cut-decision-fed-dot-plot-2027-market-reaction-nifty-sensex-11796860000000.html"
-    }
-   ]
-  },
-  {
-   "id": "c4",
-   "lens": "sector",
-   "subject": "Electrical equipment and power-capex makers (HPL Electric & Power)",
-   "title": "A 20 percent circuit hides the power-capex trade",
-   "why_today": "HPL Electric & Power locked at its 20 percent upper circuit on Thursday and has gained 326 percent over five years, a clean window into what the market is paying for power-capex suppliers.",
-   "angle": "The move was reported as a rally to chase. The sector logic is narrower: these firms sell metering and switchgear into a distribution-upgrade cycle, so their order books, not their share price, decide who survives the cycle.",
-   "not_a_repeat": "No deep dive in the last seven days covered electrical equipment or the power-capex supply chain; today's carousels did not touch it.",
-   "figures": [
-    "20 percent upper circuit on Thursday (Mint)",
-    "326 percent gain over five years (Mint)",
-    "HPL is a metering and switchgear supplier to power distribution (company filings)"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/hpl-electric-power-share-price-hits-20-upper-circuit-stock-gains-326-in-5-years-whats-driving-the-rally-key-11796883184201.html"
+      "subject": "HFCL demerger and the 163% year",
+      "why": "news/deepdive/2026-12-10/midday.json chosen = c1"
     },
     {
-     "outlet": "NSE price and circuit data",
-     "url": "https://www.nseindia.com/get-quotes/equity?symbol=HPL"
+      "subject": "Hindustan Aeronautics (HAL)",
+      "why": "midday 2026-12-10 candidate c2; not repeated in the same day's evening menu"
+    },
+    {
+      "subject": "Tata Sons may list; the board meets Monday",
+      "why": "deep-dive subject 2026-11-29 (chosen), inside the seven-day window"
+    },
+    {
+      "subject": "Gold fell 30 percent while Kalyan Jewellers rose 85 percent",
+      "why": "deep-dive subject 2026-11-29 (chosen), inside the seven-day window"
     }
-   ]
-  }
- ]
+  ],
+  "top": "c2",
+  "candidates": [
+    {
+      "id": "c2",
+      "lens": "stock",
+      "subject": "Tata Sons",
+      "title": "Tata Sons has one day to answer RBI",
+      "why_today": "The holding company's 11 December deadline to tell the RBI how it will list falls on Friday, with the group's own chairman having said an IPO could come within six months.",
+      "angle": "The headlines argued about whether the group will or will not list. The real question is procedural: the RBI's rule asks a core investment company to be listed once it crosses the size bar, so tomorrow's filing is about which route and which exchange, not about whether to go.",
+      "not_a_repeat": "Carousels used the deadline as a one-line proof slide, not as the story; no deep dive in the last seven days took Tata Sons.",
+      "figures": [
+        "11 December 2026: deadline to inform the RBI of the listing plan (ET, pre-market proof)",
+        "IPO possible within six months, per the group chairman (ET)",
+        "Tata Sons is an unlisted core investment company holding the group's stakes (ET)"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/why-is-indias-tata-sons-facing-pressure-to-list-on-stock-markets-tata-ipo-noel-tata-chandrasekaran-problems-rbi-listing-rules-deadline/articleshow/136616949.cms"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html"
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "NSE (National Stock Exchange, listed September 2026)",
+      "title": "NSE joins the 6 lakh crore club, and it earns like a toll booth",
+      "why_today": "NSE's market capitalisation crossed 6 lakh crore rupees on Thursday, making it the ninth most valuable listed company in India, about 38 percent above its 1,785 rupee IPO price after a flat listing in September.",
+      "angle": "Every headline ran the club entry and the target price. The number nobody unpacked is what NSE actually sells: a fee on every trade and every clearing leg, which means a 6 lakh crore valuation is a bet on retail trading volume holding up, not on companies listing.",
+      "not_a_repeat": "Today's carousels covered the Fed, Tata Sons, crude and gold; no deep dive in the last seven days touched an exchange or market infrastructure.",
+      "figures": [
+        "6.02 lakh crore rupee market cap on Thursday, ninth most valuable listed company (Mint)",
+        "38 percent above the 1,785 rupee IPO price; 4.4 lakh crore at listing (Mint)",
+        "All-time high 2,460 rupees intraday on Thursday (Mint)"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/elite-entry-nse-enters-rs-6-lakh-crore-m-cap-club-9th-most-valuable-company-now-top-10-list-up-38-from-ipo-price-11796894070475.html"
+        },
+        {
+          "outlet": "NSE (primary: listing market-cap and price page for symbol NSE)",
+          "url": "https://www.nseindia.com/get-quotes/equity?symbol=NSE"
+        }
+      ]
+    },
+    {
+      "lens": "macro",
+      "subject": "India–Canada trade deal: what a USD 50 billion target by 2030 means for listed exporters",
+      "title": "Canada wants a US alternative. India is on the shortlist",
+      "why_today": "Canada’s PM visit put the India–Canada trade deal back in focus today; both sides target about USD 50 billion of goods trade by 2030, from roughly USD 14 billion now, and services trade is already near USD 14 billion in 2025.",
+      "angle": "One subject, in depth: how a trade deal is built (tariff lines, pulses and auto, uranium and critical minerals) and which listed companies feel it first — metals, autos, agri-processing — with the P&L line each one moves.",
+      "not_a_repeat": "Not in today’s pre- or post-market carousel and not the midday subject (HFCL); a geopolitics/trade macro read, not the Fed.",
+      "figures": [],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/canada-wants-a-us-alternative-is-india-the-answer-modi-visit-puts-trade-deal-in-focus/articleshow/136615718.cms"
+        },
+        {
+          "outlet": "PIB / Commerce Ministry release on India–Canada trade talks (primary, to be opened at build)",
+          "url": ""
+        }
+      ],
+      "id": "c5"
+    },
+    {
+      "id": "c4",
+      "lens": "sector",
+      "subject": "Electrical equipment and power-capex makers (HPL Electric & Power)",
+      "title": "A 20 percent circuit hides the power-capex trade",
+      "why_today": "HPL Electric & Power locked at its 20 percent upper circuit on Thursday and has gained 326 percent over five years, a clean window into what the market is paying for power-capex suppliers.",
+      "angle": "The move was reported as a rally to chase. The sector logic is narrower: these firms sell metering and switchgear into a distribution-upgrade cycle, so their order books, not their share price, decide who survives the cycle.",
+      "not_a_repeat": "No deep dive in the last seven days covered electrical equipment or the power-capex supply chain; today's carousels did not touch it.",
+      "figures": [
+        "20 percent upper circuit on Thursday (Mint)",
+        "326 percent gain over five years (Mint)",
+        "HPL is a metering and switchgear supplier to power distribution (company filings)"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/hpl-electric-power-share-price-hits-20-upper-circuit-stock-gains-326-in-5-years-whats-driving-the-rally-key-11796883184201.html"
+        },
+        {
+          "outlet": "NSE price and circuit data",
+          "url": "https://www.nseindia.com/get-quotes/equity?symbol=HPL"
+        }
+      ]
+    }
+  ]
 }
