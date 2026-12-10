@@ -93,6 +93,70 @@
     "Your IT fund paid; the money left the index, not the market."
    ],
    "cite": "studio/carousels/postmarket-2026-12-10/notes.md F05, F06, F07, F08"
+  },
+  {
+   "type": "clip",
+   "slot": "wild",
+   "component": "BODY 2",
+   "layout": "annotated-object",
+   "motif": "object",
+   "medium": "engraving",
+   "copy": [
+    "10 December · SAIL",
+    "The government offered up to 7% of SAIL at ₹148.",
+    "That is 9% under Wednesday's close of ₹162.25.",
+    "SAIL closed ₹158.74, down 2.16%.",
+    "The offer is worth about ₹4,279 crore; SAIL's books get none of it."
+   ],
+   "cite": "studio/carousels/postmarket-2026-12-10/notes.md F09, F10"
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "component": "BODY 3",
+   "layout": "magazine-columns",
+   "motif": "document",
+   "medium": "document",
+   "copy": [
+    "10 December · Stocks",
+    "Encube Ethicals listed at ₹945, 44% above its issue price of ₹657.",
+    "HPL Electric closed at ₹288.40 a share, its 20% upper circuit.",
+    "Rupee closed 92.76 to the dollar.",
+    "Brent crude was near $90.35 by midday.",
+    "Money left the index and found its own stories."
+   ],
+   "cite": "studio/carousels/postmarket-2026-12-10/notes.md F11, F12, F18, F19"
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "component": "CLOSING",
+   "layout": "corner-stack",
+   "motif": "board",
+   "medium": "type",
+   "copy": [
+    "10 December · Watch",
+    "Foreign institutional investors bought a net ₹3,412.23 crore of shares on Wednesday 9 December.",
+    "S&P 500 futures fell 0.8 per cent and Nasdaq futures 1.2 per cent.",
+    "The rupee at 92.76 and the Fed's 2027 dots decide whether the Nifty holds 25,700 tomorrow."
+   ],
+   "cite": "studio/carousels/postmarket-2026-12-10/notes.md F22, F20, F18, F23"
+  },
+  {
+   "type": "end",
+   "slot": "follow",
+   "component": "CTA",
+   "layout": "centered-poster",
+   "motif": "type",
+   "medium": "type",
+   "line": "One Nifty number hides what your money did.",
+   "cta": "Follow The Rupee Magazine — the dots, the fall, and where the money went.",
+   "follow": "own",
+   "copy": [
+    "One Nifty number hides what your money did.",
+    "Follow The Rupee Magazine — the dots, the fall, and where the money went."
+   ],
+   "cite": "studio/carousels/postmarket-2026-12-10/notes.md (follow slide: no figures)"
   }
  ]
 }

@@ -59,18 +59,22 @@
   {
    "stage": "copy-2-4",
    "at": "2026-12-10T11:07:20Z"
+  },
+  {
+   "stage": "copy-5-8",
+   "at": "2026-12-10T11:10:14Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-2-4",
- "updated": "2026-12-10T11:07:20Z",
+ "stage": "copy-5-8",
+ "updated": "2026-12-10T11:10:14Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "copy 5-8",
+ "next": "art + build",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,
