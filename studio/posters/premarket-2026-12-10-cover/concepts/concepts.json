@@ -1,0 +1,40 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The Fed hiked. Asia bought anyway.",
+   "idea": "Level dome, climbing ribbons",
+   "beats": "One oxblood ribbon runs dead level behind the marble dome while four jade ribbons sweep up past it, so the priced-in hike and Asia's buying are the same picture.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a.png",
+   "reference": "studio/editor-assets/premarket-2026-12-10/cover-bm-20261128-191440-shots-24-premarket-2026-12-10-x4-clean.png",
+   "artworkRoute": "reimagine",
+   "fonts": {
+    "display": "Archivo",
+    "body": "Inter"
+   },
+   "src": "studio/posters/premarket-2026-12-10-cover/concepts/a.jpg",
+   "slides_src": [],
+   "artworkReference": "studio/editor-assets/premarket-2026-12-10/cover-bm-20261128-191440-shots-24-premarket-2026-12-10-x4-clean.png"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The Fed hiked. Asia bought anyway.",
+   "idea": "The waterline",
+   "beats": "A tanker bow's draft bars become the index: the tide rose overnight and still laps 36.65 points under the painted 26,000 mark.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-10-cover/assets/seedream/option-c.png",
+   "artworkRoute": "new",
+   "fonts": {
+    "display": "Big Shoulders Display",
+    "body": "Inter"
+   },
+   "src": "studio/posters/premarket-2026-12-10-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor's dome picture already sets the Fed against the money that moved; the level band against the climbing jade ribbons says it in one look."
+}

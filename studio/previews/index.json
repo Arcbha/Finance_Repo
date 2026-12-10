@@ -362,6 +362,49 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-10",
+   "kind": "carousel",
+   "title": "The Fed hiked. Asia bought anyway.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-10-cover/concepts/a.jpg",
+     "full": "studio/posters/premarket-2026-12-10-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-10T02:00:03Z",
+   "created": "2026-12-10T01:38:17Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-10-cover",
+    "chosen": "a",
+    "why": "The editor's dome picture already sets the Fed against the money that moved; the level band against the climbing jade ribbons says it in one look.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The Fed hiked. Asia bought anyway.",
+      "idea": "Level dome, climbing ribbons",
+      "beats": "One oxblood ribbon runs dead level behind the marble dome while four jade ribbons sweep up past it, so the priced-in hike and Asia's buying are the same picture.",
+      "src": "studio/posters/premarket-2026-12-10-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The Fed hiked. Asia bought anyway.",
+      "idea": "The waterline",
+      "beats": "A tanker bow's draft bars become the index: the tide rose overnight and still laps 36.65 points under the painted 26,000 mark.",
+      "src": "studio/posters/premarket-2026-12-10-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "evening-2026-12-09",
    "kind": "carousel",
    "title": "₹8,872 crore for ports, but states must win it",

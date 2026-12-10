@@ -1,0 +1,79 @@
+{
+  "chosen_by": "colorist",
+  "by_agent": "poster-artist (Opus) as colorist, carousel cover call 2026-12-10",
+  "signals": {
+    "move": "The Fed raised 25 bps to 4.00-4.25%, fully priced in; Asia rallied (Kospi +3.5%) while Wall Street closed flat; Nifty 25,963.35 sits 36.65 points under 26,000",
+    "news": "Pre-market 10 December: the hike was the ticket price, the tone moved markets; US November inflation at 7 pm IST; Tata Sons tells the RBI by 11 December; Hormuz keeps Brent near $90; Mphasis block, SAIL offer for sale",
+    "brand": "no central-bank, exchange or company colours; the editor's 3D dome bookmark (20261128-191440-shots-24) lends white marble and extruded bevelled ribbons, its red-white-blue is NOT carried over (V-04 navy wash risk, and it is an election palette)",
+    "sector": "marble, porcelain and painted steel: white stone and lacquered ribbons for option a, a painted ship's hull with an oxblood antifouling band for option c",
+    "moment": "pre-market without dawn: flat even daylight, no sunrise glow, no horizon gradient, no clock",
+    "hook_word": "ANYWAY: the hike is the one oxblood mass that lies level and still; Asia's buying is jade and climbs past it"
+  },
+  "seeds": {
+    "from": "library",
+    "used": ["p0458", "p0019", "p0025"],
+    "how": "p0458 gave the relationship (oxblood + pale paper + deep maroon): 810B38 lifted and cooled to oxblood 8E1537, F1E2D1 pulled off the earth band toward rose to porcelain F3E3E0 (F1E2D1 itself fails No earth), 541A1A deepened to oxblood ink 3A0B1C, DCC3AA rose-shifted to blush E8C9C4. p0019 gave the far counter: 226F54 cleaned to jade 1F6F55 and darkened to deep jade 17463B for small gain text and dark panels. p0025 gave the warm spot: F4A261 lifted to apricot F2A65A (art highlights and crude only, never text on porcelain). Rose-taupe 8A4F5C and marble FBF7F4 are mine. Check: palette_seeds.py check."
+  },
+  "theme": "porcelain-oxblood-jade",
+  "accent": "#8E1537",
+  "accent_text": "#8E1537",
+  "accent_hi": "#8E1537",
+  "counter": "#1F6F55",
+  "counter_hi": "#1F6F55",
+  "gain": "#17463B",
+  "loss": "#8E1537",
+  "ground": ["#F3E3E0", "#F3E3E0"],
+  "base": "#F3E3E0",
+  "type": "#3A0B1C",
+  "type_soft": "#8A4F5C",
+  "scrim": "rgba(243,227,224,0.90)",
+  "hairline": "rgba(58,11,28,0.16)",
+  "roles": {
+    "porcelain": {"hex": "#F3E3E0", "role": "THE one ground for all 8 slides and the cover's calm upper band (fresh brief: E218 rests, no dark/light alternation)"},
+    "ink": {"hex": "#3A0B1C", "role": "oxblood ink: every headline and body line on porcelain (13.6:1), shadows in the art"},
+    "oxblood": {"hex": "#8E1537", "role": "the spike: the Fed, the hike, the 2027 bill and the 7 pm number; the one level ribbon on cover a, the hull's antifouling band on cover c; type on porcelain at any size (7.3:1); never a full-slide ground (V-02)"},
+    "jade": {"hex": "#1F6F55", "role": "the counter: Asia's buying and rises; climbing ribbons, bars; text on porcelain only at >= 32 px (4.9:1)"},
+    "deep_jade": {"hex": "#17463B", "role": "gain figures in small type (8.5:1), dark panels/plates (porcelain type on it 8.5:1), cover c's upper hull"},
+    "apricot": {"hex": "#F2A65A", "role": "warm art spot: crude, bevel highlights, one glint; type only on deep jade or ink (5.3:1 / 8.3:1), never type on porcelain"},
+    "rose_taupe": {"hex": "#8A4F5C", "role": "secondary type, labels, sources line on porcelain (5.0:1)"},
+    "blush": {"hex": "#E8C9C4", "role": "panel / card fill and ribbon mid-tone on porcelain; ink on it 10.9:1"},
+    "marble": {"hex": "#FBF7F4", "role": "white marble and painted draft marks; type on oxblood or deep jade"},
+    "follow": {"hex": "#8E1537", "role": "slide-3 follow footer on porcelain (7.3:1, >= 30 px semibold); on a deep-jade art area use apricot"}
+  },
+  "explainer": {
+    "ground": ["#F3E3E0", "#F3E3E0"],
+    "type": "#3A0B1C",
+    "type_soft": "#8A4F5C",
+    "accent_role": "8E1537 for the Fed, falls and deadlines at any size",
+    "counter_role": "17463B for rises in small type; 1F6F55 for bars and big figures >= 32 px",
+    "hairline": "rgba(58,11,28,0.16)"
+  },
+  "seedream": "Glossy 3D CG render, studio-lit like a product shot: white marble FBF7F4 with soft veining, extruded bevelled lacquer ribbons in jade 1F6F55 and deep jade 17463B with apricot F2A65A edge highlights, ONE oxblood 8E1537 ribbon, shadow gaps in oxblood ink 3A0B1C (never pure black), seamless porcelain-rose F3E3E0 backdrop; soft even daylight, crisp ambient occlusion, faint film grain; no red-white-blue, no navy, no purple, no sunrise or sunset glow, no lettering, no logos, no flags.",
+  "seedream_c": "Documentary photograph, 50 mm, flat overcast daylight, real paint, rust streaks, rivets and salt: a ship's hull painted deep jade 17463B above the waterline and oxblood 8E1537 antifouling below it, white FBF7F4 painted draft bars, grey-green real sea water with white foam, pale overcast sky close to porcelain F3E3E0; no purple, no blue glow, no sunrise, no lettering, no numerals, no ship name, no brand marks.",
+  "grade_vf": "eq=contrast=1.03:saturation=1.02:gamma=1.0,colorbalance=rs=0.004:gs=-0.002:bs=0.0:rh=0.006:gh=0.0:bh=-0.004,noise=alls=3:allf=t",
+  "slides": {
+    "1": {"palette": {"ground": "#F3E3E0", "accent": "#8E1537"}, "ink": "#3A0B1C", "counter": "#1F6F55", "note": "a = marble dome + ribbons on porcelain, claim ink on the calm porcelain band; c = full-bleed hull photo, claim marble/porcelain on the deep-jade upper hull (8.5:1+)"},
+    "2": {"palette": {"ground": "#F3E3E0", "accent": "#8E1537"}, "ink": "#3A0B1C", "counter": "#17463B", "note": "set-up data: Asia jade to scale, Wall Street flat, Nifty vs 26,000 in oxblood"},
+    "3": {"palette": {"ground": "#F3E3E0", "accent": "#8E1537"}, "ink": "#3A0B1C", "type_soft": "#8A4F5C", "follow": "#8E1537", "note": "signature + cover echo; follow footer oxblood semibold over still porcelain"},
+    "4": {"palette": {"ground": "#F3E3E0", "accent": "#8E1537"}, "ink": "#3A0B1C", "counter": "#17463B", "note": "Tata Sons / RBI deadline; 11 December in oxblood"},
+    "5": {"palette": {"ground": "#F3E3E0", "accent": "#F2A65A"}, "ink": "#3A0B1C", "counter": "#8E1537", "note": "wild: crude as the apricot spot in the art (never text); the wild changes form, not ground"},
+    "6": {"palette": {"ground": "#F3E3E0", "accent": "#8E1537"}, "ink": "#3A0B1C", "counter": "#17463B", "note": "four objects; Mphasis discount oxblood, gains deep jade"},
+    "7": {"palette": {"ground": "#F3E3E0", "accent": "#8E1537"}, "ink": "#3A0B1C", "counter": "#1F6F55", "note": "three times; 7 pm in oxblood, the two Indian times in ink"},
+    "8": {"palette": {"ground": "#F3E3E0", "accent": "#8E1537"}, "ink": "#3A0B1C", "counter": "#1F6F55", "note": "quiet follow slide on the same porcelain; brand line ink, follow call oxblood"}
+  },
+  "contrast": {
+    "ink_on_porcelain": 13.56,
+    "oxblood_on_porcelain": 7.3,
+    "deep_jade_on_porcelain": 8.54,
+    "jade_on_porcelain": 4.87,
+    "rose_taupe_on_porcelain": 5.03,
+    "ink_on_blush": 10.91,
+    "porcelain_on_deep_jade": 8.54,
+    "marble_on_deep_jade": 9.98,
+    "marble_on_oxblood": 8.52,
+    "apricot_on_deep_jade": 5.25,
+    "apricot_on_ink": 8.34
+  },
+  "rejected": "F1E2D1 straight from p0458 as the ground (ground_family = earth); the bookmark's red-white-blue (election palette, navy wash V-04); alternating dark and light slides (E218 resting); apricot as type on porcelain (1.6:1); jade for small text (4.9:1, use deep jade).",
+  "approved": ["#3A0B1C", "#8E1537", "#1F6F55", "#17463B", "#F2A65A", "#8A4F5C", "#E8C9C4", "#F3E3E0", "#FBF7F4"]
+}
