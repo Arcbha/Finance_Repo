@@ -5,10 +5,44 @@
   "item": "2026-12-10-midday",
   "prefer": "B",
   "added": "2026-12-10T12:32:58+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-10T12:33:05+05:30",
   "started": "2026-12-10T12:35:26+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "Claude sonnet fallback failed: Use a verified Seedream source from studio/posters/midday-2026-12-10-cover/assets/seedream.",
+  "finished": "2026-12-10T13:05:23+05:30",
+  "cost": {
+    "session_pct": 15.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 10.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.4
+      },
+      "B": {
+        "session_pct": 5.0,
+        "weekly_pct": 0.0,
+        "minutes": 28.4
+      }
+    },
+    "tokens": {
+      "input": 112,
+      "output": 32199,
+      "cache_read": 4423901,
+      "cache_write": 222917,
+      "total": 4679129
+    },
+    "minutes": 32.8,
+    "failovers": 0,
+    "finished": "2026-12-10T07:35:18+00:00",
+    "kind": "midday"
+  }
 }
