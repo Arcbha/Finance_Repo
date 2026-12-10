@@ -4,9 +4,40 @@
   "note": "Cover option a",
   "action": "studio-cover-pick",
   "added": "2026-12-10T07:43:17.129Z",
-  "status": "running",
+  "status": "limited",
   "by": "rm-inbox",
   "started": "2026-12-10T13:15:41+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "retry_at": "2026-12-13T00:01:14+05:30",
+  "error": "Claude Sonnet and Sol reached a usage limit. Work is saved. Retry after 00:01 IST.",
+  "finished": "2026-12-10T13:31:11+05:30",
+  "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 4.0,
+        "weekly_pct": 1.0,
+        "minutes": 13.9
+      }
+    },
+    "tokens": {
+      "input": 40,
+      "output": 8664,
+      "cache_read": 1406731,
+      "cache_write": 84714,
+      "total": 1500149
+    },
+    "minutes": 13.9,
+    "failovers": 0,
+    "finished": "2026-12-10T08:00:56+00:00",
+    "kind": "revise",
+    "total_pct": 19.0,
+    "runs": 2
+  }
 }
