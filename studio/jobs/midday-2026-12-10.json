@@ -43,14 +43,18 @@
   {
    "stage": "copy-5-6",
    "at": "2026-12-10T07:58:20Z"
+  },
+  {
+   "stage": "copy-7-8",
+   "at": "2026-12-10T08:00:39Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-5-6",
- "next": "copy 7-8",
- "updated": "2026-12-10T07:58:20Z",
+ "stage": "copy-7-8",
+ "next": "slide art 2-4",
+ "updated": "2026-12-10T08:00:39Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

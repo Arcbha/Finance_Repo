@@ -215,6 +215,57 @@
     "brand": "#B8172F",
     "swipe": "#5A5566"
    }
+  },
+  {
+   "type": "statement",
+   "slot": "signature-return",
+   "component": "CLOSING",
+   "kicker": "What the split sets",
+   "text": "The split is *arithmetic*: it sets how many shares you hold, never what they are worth.",
+   "note": "HFCL counts what you hold on the record date and issues HCSL in that proportion. A buyer sets the price, and only after HCSL trades — a listing HFCL Ltd's filing expects by Q4 FY28.",
+   "layout": "statement",
+   "motif": "type",
+   "medium": "type",
+   "look": "folk-lacquer-two-rules",
+   "art": "Type only on the shell ground: the sentence in Fraunces, one lacquer-red hairline under it, the folk world resting.",
+   "artFact": "Nothing is drawn for a price because no price exists yet; the single hairline is the arithmetic, ten held to one added.",
+   "cite": "notes #1 (1 HCSL share per 10 HFCL shares — S1 and S2), #4 (separate listing on BSE and NSE, subject to approvals — S1 and S2), #5 (listing expected by Q4 FY2028 — S1 only, the company's own filing, so the slide attributes it), #8 (shares issued in proportion to the holding on the record date — S1 and S2), #9 (record date not announced — S1 and S2); 145 from prices.json figures.swaps_per_lakh",
+   "textOn": "ground",
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#B8172F"
+   },
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   }
+  },
+  {
+   "type": "end",
+   "slot": "end",
+   "component": "CTA",
+   "follow": "own",
+   "kind": "follow",
+   "layout": "stack-bottom",
+   "line": "Count arrives on the record date. Price arrives with the listing.",
+   "cta": "Follow The Rupee Magazine for what buyers pay once HCSL trades.",
+   "motif": "type",
+   "medium": "engraving",
+   "look": "folk-lacquer-two-papers",
+   "art": "Two folk-painted share papers side by side on the shell ground: the broad parent's paper with ten petals cut across it, the small child's paper holding one, no price written on either.",
+   "artFact": "Ten petals cut from one paper into another is the 10-to-1 split; the blank corner on both papers is the price the market has not set yet.",
+   "cite": "no new figures — notes #1 (1 for 10, S1 and S2), #5 (listing expected by Q4 FY2028, company filing), #9 (record date not announced, S1 and S2); the follow words are ours",
+   "textOn": "ground",
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#B8172F"
+   },
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   }
   }
  ]
 }
