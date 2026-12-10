@@ -2930,6 +2930,74 @@
      "to": "The cap is half, so states fund the rest."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T03:50:48Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "JSW"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "slides[4].art",
+     "from": null,
+     "to": "An engraved copperplate plate seen straight down onto the Strait of Hormuz: two "
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": null,
+     "to": "Strait of Hormuz"
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": null,
+     "to": "Attacks on ships hold crude near $90"
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": null,
+     "to": "Washington says only Iranian crude is blocked."
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "Indian Oil Corporation, Bharat Petroleum, Hindustan Petroleum pay more."
+    },
+    {
+     "path": "slides[4].copy[4]",
+     "from": null,
+     "to": "Oil and Natural Gas Corporation earns more; rupee 92.54 lifts costs."
+    },
+    {
+     "path": "slides[4].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[4].look",
+     "from": "hormuz-oil-slick",
+     "to": "engraved-strait-pinch"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": null,
+     "to": "engraving"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#F2A65A"
+    }
+   ]
   }
  ],
  "Follow accent": [
@@ -3079,6 +3147,74 @@
      "path": "slides[6].palette.ground",
      "from": "#F6EEDC",
      "to": "#CFE2CC"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T03:50:48Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "JSW"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "slides[4].art",
+     "from": null,
+     "to": "An engraved copperplate plate seen straight down onto the Strait of Hormuz: two "
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": null,
+     "to": "Strait of Hormuz"
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": null,
+     "to": "Attacks on ships hold crude near $90"
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": null,
+     "to": "Washington says only Iranian crude is blocked."
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "Indian Oil Corporation, Bharat Petroleum, Hindustan Petroleum pay more."
+    },
+    {
+     "path": "slides[4].copy[4]",
+     "from": null,
+     "to": "Oil and Natural Gas Corporation earns more; rupee 92.54 lifts costs."
+    },
+    {
+     "path": "slides[4].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[4].look",
+     "from": "hormuz-oil-slick",
+     "to": "engraved-strait-pinch"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": null,
+     "to": "engraving"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#F2A65A"
     }
    ]
   }

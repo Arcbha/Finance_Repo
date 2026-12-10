@@ -133,10 +133,10 @@
    "art": "Type as the document: the Tata Sons letter set as a printed sheet on porcelain, the 11 December RBI deadline in oxblood, two named people familiar with the plan beneath it."
   },
   {
-   "type": "steps",
+   "type": "clip",
    "slot": "wild",
    "wild": true,
-   "look": "hormuz-oil-slick",
+   "look": "engraved-strait-pinch",
    "layout": "diagonal",
    "motif": "sea",
    "kicker": "Strait of Hormuz",
@@ -152,7 +152,26 @@
      "text": "Oil and Natural Gas Corporation earns more; rupee 92.54 lifts costs."
     }
    ],
-   "cite": "F8, F9, F16"
+   "cite": "F8, F9, F16",
+   "src": "studio/carousels/premarket-2026-12-10/build/slide-5.png",
+   "frame": 0,
+   "medium": "engraving",
+   "art": "An engraved copperplate plate seen straight down onto the Strait of Hormuz: two pale porcelain rock walls pinch one narrow jade channel, an apricot crude slick running through the gap and flaring toward the bottom edge, one small tanker in the narrows. Ink hatching in oxblood for shadow; no sky, no clock, no lettering.",
+   "palette": {
+    "ground": "#F3E3E0",
+    "accent": "#F2A65A"
+   },
+   "source": "F8, F9, F16",
+   "copy": [
+    "Strait of Hormuz",
+    "Attacks on ships hold crude near $90",
+    "Washington says only Iranian crude is blocked.",
+    "Indian Oil Corporation, Bharat Petroleum, Hindustan Petroleum pay more.",
+    "Oil and Natural Gas Corporation earns more; rupee 92.54 lifts costs."
+   ],
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-10/assets/seedream/slide-5.png"
+   ]
   },
   {
    "type": "compare",
@@ -175,7 +194,15 @@
     "tone": "pos",
     "cite": "F14, F15"
    },
-   "vs": "·"
+   "vs": "·",
+   "look": "two-floor-price-plinths",
+   "medium": "document",
+   "palette": {
+    "ground": "#F3E3E0",
+    "accent": "#8E1537"
+   },
+   "source": "F13, F14, F15",
+   "art": "Two printed price floors on porcelain, each set as a dealer slip: the Mphasis block at ₹2,390 with its 5.3% discount cut in oxblood, the Steel Authority of India floor at ₹148 in jade, a hairline rule between them."
   },
   {
    "type": "figure",
@@ -187,7 +214,15 @@
    "label": "US November inflation",
    "note": "7.30 am the Mphasis order book closes; 9:15 am the SAIL floor meets the open. The Fed's hike is already in the price; tonight's number is the one that isn't.",
    "tone": "neg",
-   "cite": "F11, F13, F14"
+   "cite": "F11, F13, F14",
+   "look": "seven-pm-numeral-bleed",
+   "medium": "type",
+   "palette": {
+    "ground": "#F3E3E0",
+    "accent": "#8E1537"
+   },
+   "source": "F11, F13, F14",
+   "art": "7 pm set as a bleed numeral on still porcelain, the note hanging off its right shoulder in ink, the 7.30 am and 9:15 am deadlines stacked beneath in jade."
   },
   {
    "type": "end",
@@ -195,8 +230,21 @@
    "motif": "type",
    "line": "We tell you why Asia moved first.",
    "cta": "Follow The Rupee Magazine for the reason behind India's open.",
-   "follow": "own"
+   "follow": "own",
+   "look": "porcelain-rule-follow",
+   "medium": "type",
+   "palette": {
+    "ground": "#F3E3E0",
+    "accent": "#8E1537"
+   },
+   "slot": "end",
+   "source": "—",
+   "art": "The closing line on still porcelain, one oxblood hairline above it and the follow prompt set as the only oxblood element in the lower band."
   }
  ],
- "supersample": 1
+ "supersample": 1,
+ "acronyms": [
+  "JSW",
+  "SAIL"
+ ]
 }

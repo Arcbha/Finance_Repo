@@ -74,18 +74,22 @@
   {
    "stage": "build-b",
    "at": "2026-12-10T03:45:51Z"
+  },
+  {
+   "stage": "build-c",
+   "at": "2026-12-10T03:51:27Z"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "build-b",
- "next": "build 5-8",
- "updated": "2026-12-10T03:45:51Z",
+ "stage": "build-c",
+ "next": "audit round 1",
+ "updated": "2026-12-10T03:51:27Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "slides 1-4 rendered",
+ "progress": "all 8 built",
  "cost": {
   "session_pct": 13.0,
   "weekly_pct": 1.0,

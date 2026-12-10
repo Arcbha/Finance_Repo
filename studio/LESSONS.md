@@ -7,7 +7,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 5 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** premarket-2026-12-10 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.4:1; 1 “Swipe →” rgb(255, 255, 255) 1.5:1; 3 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1
+- **Last seen:** premarket-2026-12-10 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.4:1; 1 “Swipe →” rgb(255, 255, 255) 1.5:1; 3 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1; 5 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1
 - **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 - **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 
@@ -25,7 +25,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 5 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** premarket-2026-12-10 — slide 1: tag→hero gap 20 px < 28 — “10 December · Open” → “The Fed hiked.”; slide 1: lines overlap (-10 px) “Asia bought” / “anyway.”
+- **Last seen:** premarket-2026-12-10 — slide 1: tag→hero gap 20 px < 28 — “10 December · Open” → “The Fed hiked.”; slide 1: lines overlap (-10 px) “Asia bought” / “anyway.”; slide 5: heading→body gap 30 px < 32 — “Attacks on ships hold cr” → “Washington says only Ira”
 - **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[0]` → Adani Ports, JSW Infrastructure: private.; `slides[3].copy[1]` → Container Corporation of India (CONCOR) hauls boxes inland.; `slides[3].copy[3]` → Now the scale check.; `slides[3].openLine` → Now the scale check.
 - **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 
@@ -48,7 +48,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Text contrast — failed in 4 of the last 10 posts
 - **Needs:** WCAG AA
-- **Last seen:** premarket-2026-12-10 — 1 “The Rupee Magazine” 2.3:1; 1 “Swipe →” 2.3:1; 3 “The Rupee Magazine” 2.3:1
+- **Last seen:** premarket-2026-12-10 — 1 “The Rupee Magazine” 2.3:1; 1 “Swipe →” 2.3:1; 3 “The Rupee Magazine” 2.3:1; 5 “The Rupee Magazine” 2.3:1
 - **Cleared before** on evening-2026-12-09 by changing: `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 - **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[3]` → Now the number that makes ₹887 crore small.; `slides[4].chromeColors.brand` → #FF8A70; `slides[4].chromeColors.swipe` → #F6EEDC; `slides[4].chromeColors.wm` → #F6EEDC
 
@@ -61,8 +61,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Type case — failed in 4 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 - **Last seen:** premarket-2026-12-10 — 6: '3% of the company; Coal India a letter o'; 7: '7.30 am the Mphasis order book closes; 9'; 7: '7.30 am the Mphasis order book closes; 9'
-- **Cleared before** on postmarket-2026-12-09 by changing: `acronyms[15]` → NIIT; `acronyms[16]` → NIITMTS; `slides[2].copy[3]` → Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1.; `slides[5].copy[2]` → Eternal share up *^6.05%*, top Nifty gainer.
 - **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418
+- **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
 
 ## Type ladder — failed in 3 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)

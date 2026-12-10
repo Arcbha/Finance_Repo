@@ -11,10 +11,10 @@ Compared with the last post: **premarket-2026-12-09**. Written by engine/carouse
 | Slide 2 | `akhada-split-vertical` #CFE3DA / #9C2E22 | `nifty-card-grid` #F3E3E0 / #8E1537 | ✓ ground ΔE 14 · accent ΔE 22 |
 | Slide 3 | `akhada-full-bleed-caption` #173F3A / #D9473A | `dome-ratchet-bill` #F3E3E0 / #8E1537 | ✓ ground ΔE 71 · accent ΔE 34 |
 | Slide 4 | `akhada-split-horizontal` #CFE3DA / #9C2E22 | `tata-rbi-sheet` #F3E3E0 / #8E1537 | ✓ ground ΔE 14 · accent ΔE 22 |
-| Slide 5 | `akhada-diagonal` #173F3A / #ECA93B | `hormuz-oil-slick` () | ✓  |
-| Slide 6 | `akhada-cards-grid` #CFE3DA / #9C2E22 | `None` () | ✓  |
-| Slide 7 | `akhada-timeline-rail` #2F6B63 / #ECA93B | `None` () | ✓  |
-| Slide 8 | `akhada-centered-poster` #173F3A / #ECA93B | `None` () | ✓  |
+| Slide 5 | `akhada-diagonal` #173F3A / #ECA93B | `engraved-strait-pinch` #F3E3E0 / #F2A65A | ✓ ground ΔE 71 · accent ΔE 15 |
+| Slide 6 | `akhada-cards-grid` #CFE3DA / #9C2E22 | `two-floor-price-plinths` #F3E3E0 / #8E1537 | ✓ ground ΔE 14 · accent ΔE 22 |
+| Slide 7 | `akhada-timeline-rail` #2F6B63 / #ECA93B | `seven-pm-numeral-bleed` #F3E3E0 / #8E1537 | ✓ ground ΔE 57 · accent ΔE 75 |
+| Slide 8 | `akhada-centered-poster` #173F3A / #ECA93B | `porcelain-rule-follow` #F3E3E0 / #8E1537 | ✓ ground ΔE 71 · accent ΔE 75 |
 
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |
@@ -22,7 +22,7 @@ Compared with the last post: **premarket-2026-12-09**. Written by engine/carouse
 | 1 → 2 | `marble-dome-ribbons` | `nifty-card-grid` | photo | — |
 | 2 → 3 | `nifty-card-grid` | `dome-ratchet-bill` | 0 | 0 |
 | 3 → 4 | `dome-ratchet-bill` | `tata-rbi-sheet` | 0 | 0 |
-| 4 → 5 | `tata-rbi-sheet` | `hormuz-oil-slick` | photo | — |
-| 5 → 6 | `hormuz-oil-slick` | `None` | photo | — |
-| 6 → 7 | `None` | `None` | photo | — |
-| 7 → 8 | `None` | `None` | photo | — |
+| 4 → 5 | `tata-rbi-sheet` | `engraved-strait-pinch` | 0 | 64 |
+| 5 → 6 | `engraved-strait-pinch` | `two-floor-price-plinths` | 0 | 64 |
+| 6 → 7 | `two-floor-price-plinths` | `seven-pm-numeral-bleed` | 0 | 0 |
+| 7 → 8 | `seven-pm-numeral-bleed` | `porcelain-rule-follow` | 0 | 0 |
