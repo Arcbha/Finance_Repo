@@ -57,6 +57,11 @@
   {
    "stage": "unblocked",
    "at": "2026-12-10T03:32:09Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-10T03:32:20Z",
+   "note": "from main into main"
   }
  ],
  "command": "/premarket 2026-12-10",
@@ -64,7 +69,7 @@
  "status": "open",
  "stage": "copy",
  "next": "copy",
- "updated": "2026-12-10T03:32:09Z",
+ "updated": "2026-12-10T03:32:20Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",
