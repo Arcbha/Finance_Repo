@@ -80,7 +80,8 @@
     "green and burgundy ribbon sweep across the frame",
     "capitol dome with ribbon swoosh across the cover",
     "capitol dome on a ribbon swoosh cover",
-    "green and maroon ribbon sweeping across the frame"
+    "green and maroon ribbon sweeping across the frame",
+    "solid magenta highlight band behind the headline words"
    ],
    "concepts": [
     "frame",
@@ -453,7 +454,10 @@
     "headline at the foot under a content block on a dark ground",
     "headline set at the foot under a content block on a dark slate ground (slide 7)",
     "full-bleed room render ground behind headline and body",
-    "headline top-left over body copy"
+    "headline top-left over body copy",
+    "type-only slides on a pale lavender paper ground, headline upper-left with body beneath",
+    "every slide on the same pale lavender paper ground",
+    "top-left headline stack over body beneath"
    ],
    "concepts": [
     "block",
@@ -4432,6 +4436,223 @@
     "sentence",
     "set"
    ]
+  },
+  "E576": {
+   "name": "full-bleed duotone photograph of a bound ledger page",
+   "aliases": [],
+   "concepts": [
+    "bound",
+    "full-ble",
+    "ledger",
+    "page",
+    "photo"
+   ]
+  },
+  "E577": {
+   "name": "short magenta rule under the headline on four body slides",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "four",
+    "headline",
+    "magenta",
+    "rule",
+    "short"
+   ]
+  },
+  "E578": {
+   "name": "empty hairline-framed panel filling the right column of slide two",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "empty",
+    "fill",
+    "hairline-fram",
+    "panel"
+   ]
+  },
+  "E579": {
+   "name": "hairline box enclosing the bottom half of the frame with type inside",
+   "aliases": [
+    "hairline box enclosing the top half of the frame",
+    "hairline box enclosing the bottom half of the frame"
+   ],
+   "concepts": [
+    "box",
+    "enclos",
+    "frame",
+    "hairline",
+    "inside",
+    "type"
+   ]
+  },
+  "E580": {
+   "name": "small magenta tick in the left text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "magenta",
+    "text",
+    "tick"
+   ]
+  },
+  "E581": {
+   "name": "centred follow card with a small magenta square marker",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "centr",
+    "follow",
+    "magenta",
+    "marker",
+    "square"
+   ]
+  },
+  "E582": {
+   "name": "solid magenta highlight band behind the headline words",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "highlight",
+    "magenta",
+    "solid",
+    "streak",
+    "word"
+   ]
+  },
+  "E583": {
+   "name": "solid magenta highlight band behind the headline words",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "highlight",
+    "magenta",
+    "solid",
+    "streak",
+    "word"
+   ]
+  },
+  "E584": {
+   "name": "every slide on the same pale lavender paper ground",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "ground",
+    "lavender",
+    "pale",
+    "same"
+   ]
+  },
+  "E585": {
+   "name": "flock of birds streaming across the page",
+   "aliases": [],
+   "concepts": [
+    "bird",
+    "flock",
+    "page",
+    "stream"
+   ]
+  },
+  "E586": {
+   "name": "cloud island with a walled town in the corner",
+   "aliases": [],
+   "concepts": [
+    "cloud",
+    "corner",
+    "island",
+    "town",
+    "wall"
+   ]
+  },
+  "E587": {
+   "name": "wall of hanging keys in a cabinet beside a text card",
+   "aliases": [],
+   "concepts": [
+    "cabinet",
+    "card",
+    "hang",
+    "keys",
+    "text",
+    "wall"
+   ]
+  },
+  "E588": {
+   "name": "woman in a saree seen from behind on a rooftop",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "rooftop",
+    "saree",
+    "seen"
+   ]
+  },
+  "E589": {
+   "name": "row of lockers or boxes along the foot",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "foot",
+    "locker",
+    "row"
+   ]
+  },
+  "E590": {
+   "name": "winding road through clouds",
+   "aliases": [],
+   "concepts": [
+    "cloud",
+    "road",
+    "through",
+    "wind"
+   ]
+  },
+  "E591": {
+   "name": "suspension bridge over a canyon",
+   "aliases": [],
+   "concepts": [
+    "bridge",
+    "canyon",
+    "suspension"
+   ]
+  },
+  "E592": {
+   "name": "text on a pale panel over illustration",
+   "aliases": [
+    "pale single-hue storybook gouache illustration world under pale text panels, same rhythm as the post before"
+   ],
+   "concepts": [
+    "illustration",
+    "pale",
+    "panel",
+    "text"
+   ]
+  },
+  "E593": {
+   "name": "illustration in the lower half under a headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "illustration"
+   ]
+  },
+  "E594": {
+   "name": "single-hue purple tinted world",
+   "aliases": [],
+   "concepts": [
+    "purple",
+    "single-hue",
+    "tint",
+    "world"
+   ]
+  },
+  "E595": {
+   "name": "plain solid follow slide",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "plain",
+    "solid"
+   ]
   }
  },
  "posts": {
@@ -5379,6 +5600,14 @@
     "dark ground with a soft glowing mass filling the right of the frame",
     "two-line note block at the foot over the picture",
     "enlarged rupee figure set inline inside the body sentence"
+   ]
+  },
+  "evening-2026-12-10": {
+   "elements": [
+    "E592"
+   ],
+   "phrases": [
+    "pale single-hue storybook gouache illustration world under pale text panels, same rhythm as the post before"
    ]
   }
  }

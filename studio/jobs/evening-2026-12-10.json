@@ -68,14 +68,18 @@
   {
    "stage": "audit",
    "at": "2026-12-10T16:18:09Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-10T16:25:33Z",
+   "note": "audit: only Sameness review fails (same-day echo of postmarket-2026-12-10 gouache/pale panel look); desk: fixes applied, no clean PASS after 2 rounds; cover loop motion loosens mid-cycle"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
- "stage": "audit",
- "next": "freshness + desk final, cover loop",
- "updated": "2026-12-10T16:18:09Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-10T16:25:33Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

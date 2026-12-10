@@ -2,13 +2,13 @@
  "id": "engine-text-contrast",
  "kind": "engine",
  "gate": "Text contrast",
- "why": "'Text contrast' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-10): the agents can't clear it, so the engine or the check likely needs a fix. Last: 1 “The Rupee Magazine” 1.5:1",
+ "why": "'Text contrast' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, evening-2026-12-10): the agents can't clear it, so the engine or the check likely needs a fix. Last: 4 “The Rupee Magazine” 2.5:1; 6 “The Rupee Magazine” 2.5:1",
  "posts": [
   "midday-2026-12-10",
-  "postmarket-2026-12-10"
+  "evening-2026-12-10"
  ],
  "status": "pending",
  "created": "2026-12-10T11:55:51Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-10T11:55:59Z"
+ "updated": "2026-12-10T16:21:31Z"
 }

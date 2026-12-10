@@ -2218,59 +2218,6 @@
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
-   "at": "2026-12-10T03:55:59Z",
-   "changed": 9,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "The bill for the tone",
-     "to": "Here is the bill for the tone."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "pencilled in for 2027 — two more quarter-point Fed rises",
-     "to": "The Fed has pencilled in two more quarter-point rises for 2027."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "This week's rise took rates to 4.00-4.25%; the 10-year closed at 4.92%; November",
-     "to": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf"
-    },
-    {
-     "path": "slides[2].kicker",
-     "from": "The bill for the tone",
-     "to": "Here is the bill for the tone."
-    },
-    {
-     "path": "slides[2].label",
-     "from": "pencilled in for 2027 — two more quarter-point Fed rises",
-     "to": "The Fed has pencilled in two more quarter-point rises for 2027."
-    },
-    {
-     "path": "slides[2].note",
-     "from": "This week's rise took rates to 4.00-4.25%; the 10-year closed at 4.92%; November",
-     "to": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
    "at": "2026-12-10T04:25:39Z",
    "changed": 1,
    "changes": [
@@ -2389,47 +2336,27 @@
      "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:21:59Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[5].chromeInk",
+     "from": null,
+     "to": "dark"
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:28:33Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[3]",
-     "from": null,
-     "to": "Now the number that makes ₹887 crore small."
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#A8362A",
-     "to": "#FF8A70"
-    },
-    {
-     "path": "slides[4].chromeColors.swipe",
-     "from": "#1F2418",
-     "to": "#F6EEDC"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#1F2418",
-     "to": "#F6EEDC"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": "dark",
-     "to": "light"
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "That is the grant. Multiply it by the cap."
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
@@ -2517,6 +2444,24 @@
      "path": "slides[2].followPointer",
      "from": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:21:59Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[5].chromeInk",
+     "from": null,
+     "to": "dark"
     }
    ]
   }
@@ -2826,19 +2771,6 @@
  ],
  "Cover moves": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T10:24:31Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/midday-2026-12-09-cover/loop.mp4"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:58:07Z",
@@ -2917,6 +2849,29 @@
      "path": "slides[0].clip.src",
      "from": null,
      "to": "studio/posters/postmarket-2026-12-10-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:23:52Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/evening-2026-12-10-cover/loop.mp4"
     },
     {
      "path": "slides[0].clip.to",

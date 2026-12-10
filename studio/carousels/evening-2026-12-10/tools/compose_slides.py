@@ -94,13 +94,13 @@ def build(n, sl):
               f'background:{HAIR}"></div>')
         inner = (f'<div style="position:absolute;left:{M}px;top:210px;width:400px">'
                  f'{head(sl,70)}{openln(sl,40)}{body(dict(sl,copy=[c for c in sl.get("copy",[]) if not c.startswith("Follow")][:3]),38,1.3)}</div>'
-                 f'<div style="position:absolute;left:{M-12}px;top:1090px;width:398px;height:170px;'
+                 f'<div style="position:absolute;left:{M-12}px;top:1050px;width:440px;height:236px;'
                  f'background:{GROUND[1]};border:1px solid {HAIR};transform:rotate(-1.2deg)">'
-                 f'<div style="position:absolute;left:16px;top:78px;width:12px;height:12px;'
+                 f'<div style="position:absolute;left:16px;top:110px;width:12px;height:12px;'
                  f'border-radius:50%;background:{PAPER};border:1px solid {HAIR}"></div>'
-                 f'<div style="position:absolute;left:40px;top:0;width:1px;height:170px;'
+                 f'<div style="position:absolute;left:40px;top:0;width:1px;height:236px;'
                  f'background:{HAIR}"></div>'
-                 f'<p style="position:absolute;left:56px;top:38px;width:318px;font-family:{BODY_FONT};'
+                 f'<p style="position:absolute;left:56px;top:22px;width:370px;font-family:{BODY_FONT};'
                  f'font-weight:600;font-size:28px;line-height:1.3;color:{PLUM};margin:0">'
                  f'Follow The Rupee Magazine<br><span style="font-weight:500;color:{INK}">{esc(sl.get("followLine",""))}</span></p></div>')
     elif n == 4:    # split-horizontal — paper band across the top, table art below
@@ -116,9 +116,9 @@ def build(n, sl):
               f'<div style="position:absolute;left:{M+40}px;top:836px;width:14px;height:14px;'
               f'border-radius:50%;background:{PLUM}"></div>')
         inner = (f'<div style="position:absolute;left:{M}px;top:176px;width:{W-2*M}px">'
-                 f'{head(sl,78)}<div style="display:flex;gap:48px">'
-                 f'<div style="width:460px">{openln(sl,42)}</div>'
-                 f'<div style="width:440px">{body(sl,40)}</div></div></div>')
+                 f'{head(sl,70)}<div style="display:flex;gap:40px">'
+                 f'<div style="width:340px">{openln(sl,38)}</div>'
+                 f'<div style="width:560px">{body(sl,36,1.3)}</div></div></div>')
     elif n == 6:    # diagonal — slanted paper plate carrying the route type
         bg = (f'<div style="position:absolute;inset:0;background:{PAPER};'
               f'clip-path:polygon(0 780px,1080px 600px,1080px 1350px,0 1350px)"></div>'
@@ -128,12 +128,13 @@ def build(n, sl):
         inner = (f'<div style="position:absolute;left:{M}px;top:860px;width:{W-2*M}px">'
                  f'{head(sl,84)}{body(sl,44)}</div>')
     elif n == 7:    # statement — type dominant on the clean centre, scrim only under the small copy
-        bg = (f'<div style="position:absolute;left:{M-24}px;top:940px;width:{W-2*M+48}px;'
-              f'height:190px;background:{SCRIM}"></div>')
-        inner = (f'<div style="position:absolute;left:{M+16}px;top:430px;width:{W-2*M-32}px">'
+        bg = (f'<div style="{plate(0,150,1080,430)}"></div>'
+              f'<div style="position:absolute;left:{M-24}px;top:700px;width:{W-2*M+48}px;'
+              f'height:210px;background:{SCRIM}"></div>')
+        inner = (f'<div style="position:absolute;left:{M+16}px;top:210px;width:{W-2*M-32}px">'
                  f'<h2 style="font-family:{HEAD_FONT};font-weight:800;font-size:96px;line-height:1.02;'
                  f'letter-spacing:-0.03em;color:{INK};margin:0">{acc(sl["heading"], ACCENT[7])}</h2></div>'
-                 f'<div style="position:absolute;left:{M+16}px;top:978px;width:{W-2*M-32}px">'
+                 f'<div style="position:absolute;left:{M+16}px;top:728px;width:{W-2*M-32}px">'
                  f'{body(sl,44,1.3)}</div>')
     else:           # 8 centered-poster — wordmark centred, follow line under it
         line = sl.get("line") or "Follow The Rupee Magazine"
@@ -148,6 +149,8 @@ def build(n, sl):
                  f'color:{INK};margin:0 0 36px">{esc(line)}</p>'
                  f'<p style="font-family:{BODY_FONT};font-weight:600;font-size:30px;line-height:1.3;'
                  f'color:{SOFT};margin:0">{esc(cta)}</p></div>')
+    if n in (4, 6):
+        bg = f'<div style="position:absolute;left:0;top:0;width:{W}px;height:132px;background:{PAPER}"></div>' + bg
     return page(sl, inner, bg)
 
 
@@ -174,8 +177,13 @@ def main():
                 'h1,h2,h3,p{margin:0}</style></head><body>' + "".join(SEC) +
                 "<script>function show(k){var p=document.querySelectorAll('.page');"
                 "for(var i=0;i<p.length;i++){p[i].hidden=(p[i].id!=='s'+k);}}</script></body></html>")
-            pg.set_content(html)
-            pg.wait_for_timeout(400)
+            FONTS = (ROOT.parents[2] / "engine/runtime/fonts/library.css").as_uri()
+            fh = html.replace('<head><meta charset="utf-8">', f'<head><meta charset="utf-8"><link rel="stylesheet" href="{FONTS}">', 1)
+            fh = fh.replace('src="/studio/', 'src="' + ROOT.parents[2].as_uri() + '/studio/')
+            (ROOT / "build" / f"_render-{n}.html").write_text(fh)
+            pg.goto((ROOT / "build" / f"_render-{n}.html").as_uri())
+            pg.evaluate("document.fonts.ready.then(()=>1)")
+            pg.wait_for_timeout(600)
             out = ROOT / "build" / f"slide-{n}.png"
             pg.screenshot(path=str(out))
             from PIL import Image

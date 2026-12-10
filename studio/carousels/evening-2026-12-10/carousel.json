@@ -19,6 +19,11 @@
     "wm": "#231A33",
     "brand": "#8A1F6B",
     "swipe": "#5D5470"
+   },
+   "clip": {
+    "src": "studio/posters/evening-2026-12-10-cover/loop.mp4",
+    "from": 0,
+    "to": 4
    }
   },
   {
@@ -37,7 +42,7 @@
     "That is why the regulator can order it to list."
    ],
    "source": "F04",
-   "openLine": "Then why would it want out?",
+   "openLine": "So why can the RBI force it?",
    "frame": 0,
    "src": "studio/carousels/evening-2026-12-10/build/slide-2.png",
    "art": "assets/seedream/slide-2.png",
@@ -115,7 +120,7 @@
    "kind": "document",
    "heading": "Most want quiet. A few want out.",
    "copy": [
-    "Most holding entities would rather stay private.",
+    "Most of its owners would rather stay private.",
     "A minority want an exit.",
     "One trustee has backed a listing.",
     "And one holder cannot even sit in the room."
@@ -135,11 +140,11 @@
     }
    ],
    "spacing": "loose",
-   "chromeInk": "dark",
    "palette": {
     "ground": "#EEE8F6",
     "accent": "#8A1F6B"
-   }
+   },
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -153,7 +158,7 @@
    "heading": "One suspended holder cannot sit down.",
    "copy": [
     "One holder is suspended.",
-    "Without it, the Trusts meeting cannot be convened.",
+    "While it is, the Trusts cannot call their meeting.",
     "So the vote moves without that holder."
    ],
    "source": "F12",
@@ -206,11 +211,11 @@
     }
    ],
    "spacing": "loose",
-   "chromeInk": "dark",
    "palette": {
     "ground": "#E3DAF0",
     "accent": "#E39A2D"
-   }
+   },
+   "chromeInk": "dark"
   },
   {
    "type": "clip",

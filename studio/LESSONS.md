@@ -7,9 +7,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 8 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** evening-2026-12-10 — 1 “The Rupee Magazi” rgb(74, 59, 224) 2.7:1
-- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
+- **Last seen:** evening-2026-12-10 — 4 “The Rupee Magazi” rgb(255, 255, 255) 1.1:1; 6 “The Rupee Magazi” rgb(255, 255, 255) 2.3:1
 - **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeColors.brand` → #8A1F6B; `slides[0].chromeColors.swipe` → #5D5470; `slides[0].chromeColors.wm` → #231A33; `slides[2].followPointer`
+- **Cleared before** on evening-2026-12-10 by changing: `slides[3].chromeInk` → dark; `slides[5].chromeInk` → dark
 
 ## Script rulebook — failed in 8 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
@@ -20,8 +20,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 8 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** evening-2026-12-10 — slide 1 is a still
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-10-cover/loop.mp4; `slides[0].clip.to` → 4
+- **Cleared before** on evening-2026-12-10 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-10-cover/loop.mp4; `slides[0].clip.to` → 4
 
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -31,15 +31,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 8 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** evening-2026-12-10 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** evening-2026-12-10 — review verdict is not PASS
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 
 ## Text contrast — failed in 7 of the last 10 posts
 - **Needs:** WCAG AA
-- **Last seen:** evening-2026-12-10 — 1 “The Rupee Magazine” 2.5:1; 1 “Swipe →” 2.5:1
-- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #1C2E26; `slides[0].chromeInk` → dark
+- **Last seen:** evening-2026-12-10 — 4 “The Rupee Magazine” 2.5:1; 6 “The Rupee Magazine” 2.5:1
 - **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].followCarrier` → a small paper ticket stub tied to the courier's plum ribbon; `slides[2].followPointer` → the courier's returned scroll, its plum ribbon pointing toward the footer ticket
+- **Cleared before** on evening-2026-12-10 by changing: `slides[3].chromeInk` → dark; `slides[5].chromeInk` → dark
 
 ## Say what happened — failed in 7 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)

@@ -385,9 +385,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-10/01.jpg",
-     "full": "studio/carousels/evening-2026-12-10/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-10/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-10/01.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/01.mp4"
     },
     {
      "type": "image",
@@ -426,7 +427,7 @@
     }
    ],
    "caption": "",
-   "rendered": "2026-12-10T16:18:02Z",
+   "rendered": "2026-12-10T16:25:33Z",
    "created": "2026-12-10T14:07:51Z",
    "coverOptions": {
     "poster": "evening-2026-12-10-cover",

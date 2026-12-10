@@ -58,7 +58,7 @@
   "tension": "one day",
   "focal": "the gap at the unfinished end of the bird bridge",
   "oneThing": "the bridge to the market isn't finished and the deadline is tomorrow",
-  "gap": "which way will it cross \u2014 slide 2 starts with why the RBI can force it",
+  "gap": "which way will it cross — slide 2 starts with why the RBI can force it",
   "typePx": 120,
   "contrast": 13.8,
   "style": "grainy gouache storybook spread",
@@ -102,13 +102,14 @@
     "took": "storybook gouache grain and vignette spreads"
    }
   },
-  "lineage": "bookmark bridge-of-birds spread \u2192 bridge two-thirds built to a market; note taken (several graphics, same manner)",
+  "lineage": "bookmark bridge-of-birds spread → bridge two-thirds built to a market; note taken (several graphics, same manner)",
   "score": 5
  },
  "motion": {
   "action": "The magpies forming the bridge beat their wings in a steady rhythm along its whole length, and the plum ribbon on the courier's scroll flutters.",
   "still": "the cloud bank, the sky, the garden walls, the keeper's body, the town",
   "loop": "cycle",
-  "engine": "seedance"
+  "engine": "seedance",
+  "review": "pass: the whole magpie flock ripples along the bridge, the courier bird and its plum ribbon stream out and return; the flock loosens mid-cycle (frames 4–5) more than a steady wing-beat but no hole or torn strip is left and the last frame matches the first"
  }
 }
