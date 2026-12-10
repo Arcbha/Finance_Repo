@@ -3122,5 +3122,55 @@
     }
    ]
   }
+ ],
+ "No follow arrow": [
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T03:45:39Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].chromeColors.count",
+     "from": null,
+     "to": "#3A0B1C"
+    },
+    {
+     "path": "slides[2].chromeColors.wordmark",
+     "from": null,
+     "to": "#3A0B1C"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": "the ratchet's pawl cable pulled taut from the dome's drum up to the wordmark at ",
+     "to": null
+    }
+   ]
+  }
+ ],
+ "Follow on slide 3": [
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T03:45:39Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].chromeColors.count",
+     "from": null,
+     "to": "#3A0B1C"
+    },
+    {
+     "path": "slides[2].chromeColors.wordmark",
+     "from": null,
+     "to": "#3A0B1C"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": "the ratchet's pawl cable pulled taut from the dome's drum up to the wordmark at ",
+     "to": null
+    }
+   ]
+  }
  ]
 }

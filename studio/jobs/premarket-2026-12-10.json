@@ -70,18 +70,22 @@
   {
    "stage": "copy",
    "at": "2026-12-10T03:36:57Z"
+  },
+  {
+   "stage": "build-b",
+   "at": "2026-12-10T03:45:51Z"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "next": "build slides 2-8",
- "updated": "2026-12-10T03:36:57Z",
+ "stage": "build-b",
+ "next": "build 5-8",
+ "updated": "2026-12-10T03:45:51Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "",
+ "progress": "slides 1-4 rendered",
  "cost": {
   "session_pct": 13.0,
   "weekly_pct": 1.0,

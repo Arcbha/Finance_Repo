@@ -1,0 +1,97 @@
+{
+ "texts": [
+  {
+   "role": "date-label",
+   "text": "10 December · Open",
+   "px": 30,
+   "l": 72,
+   "r": 368,
+   "t": 110,
+   "b": 146,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The Fed hiked. Asia bought anyway.",
+   "px": 124,
+   "l": 72,
+   "r": 851.640625,
+   "t": 166,
+   "b": 515.640625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "sub",
+   "text": "Nifty 50 closed 36.65 points under 26,000.",
+   "px": 34,
+   "l": 72,
+   "r": 632,
+   "t": 590,
+   "b": 672.9375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1.69,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 851.640625,
+   "t": 156,
+   "b": 291,
+   "family": "Archivo",
+   "bridge": 5
+  },
+  {
+   "l": 72,
+   "r": 716.375,
+   "t": 272.546875,
+   "b": 407.546875,
+   "family": "Archivo",
+   "bridge": 5
+  },
+  {
+   "l": 72,
+   "r": 510.328125,
+   "t": 389.09375,
+   "b": 524.09375,
+   "family": "Archivo",
+   "bridge": 5
+  }
+ ]
+}
