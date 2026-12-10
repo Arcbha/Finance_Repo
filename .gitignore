@@ -58,3 +58,7 @@ studio/usage.json
 
 # palette seeds: Coolors pages cached per day (engine/palette_seeds.py)
 studio/palettes/cache/
+
+# flowviz (daily flow chart reel): stills are scratch; the MP4 in out/ is the post
+studio/flowviz/**/stills/
+!studio/flowviz/**/out/

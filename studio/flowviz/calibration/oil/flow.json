@@ -1,0 +1,961 @@
+{
+ "id": "calibration-oil",
+ "about": "Calibration replica of reference C (which country pumps the most oil, 2014 vs 2024). Their figures, only to prove the engine matches; never published.",
+ "theme": "lora",
+ "grammar": "rank",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 8.66,
+ "scale": 9.5,
+ "bandAlpha": 0.78,
+ "palette": {
+  "bg": "#f9f4ef",
+  "ink": "#1a1514",
+  "marker": "#f7d353",
+  "red": {
+   "bar": "#de4a3d",
+   "band": "#d98a83",
+   "dash": "#bf5e57"
+  },
+  "blue": {
+   "bar": "#3d72d0",
+   "band": "#8aa8e2",
+   "dash": "#5a7fc6"
+  },
+  "pale": {
+   "bar": "#b5c7ee",
+   "band": "#d3dbf3",
+   "dash": "#8ea3d6"
+  }
+ },
+ "styles": {
+  "cname": {
+   "f": "FV Lora",
+   "w": 700,
+   "s": 11.5,
+   "lh": 1.05
+  },
+  "valSm": {
+   "f": "FV Lora",
+   "w": 500,
+   "s": 12.5,
+   "lh": 1.1
+  },
+  "valBig": {
+   "f": "FV Lora",
+   "w": 600,
+   "s": 16,
+   "lh": 1.1
+  },
+  "axis": {
+   "f": "FV Lora",
+   "w": 700,
+   "s": 18.5
+  },
+  "subtitle": {
+   "f": "FV Lora",
+   "w": 400,
+   "s": 14.5,
+   "i": 1,
+   "lh": 1.3
+  },
+  "takeaway": {
+   "f": "FV Lora",
+   "w": 700,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Lora",
+   "w": 400,
+   "s": 10,
+   "i": 1
+  }
+ },
+ "title": {
+  "text": "Which country pumps the\n**most oil**?",
+  "x": 44,
+  "y": 200,
+  "o": {
+   "s": 50.5,
+   "lh": 1.0
+  },
+  "hlFrom": 58,
+  "hlTo": 96
+ },
+ "subtitle": {
+  "text": "Million barrels of oil a day,\n10 biggest producers · 2014 vs 2024",
+  "x": 44,
+  "y": 306
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 103,
+   "thick": 9,
+   "align": "end",
+   "end": 1013,
+   "gap": 4.4,
+   "header": {
+    "text": "2014",
+    "gap": 9
+   }
+  },
+  {
+   "id": "R",
+   "pos": 604,
+   "thick": 9,
+   "align": "end",
+   "end": 1013,
+   "gap": 4,
+   "header": {
+    "text": "2024",
+    "gap": 9
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "id": "Lus",
+   "col": "L",
+   "value": 11.8,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "US",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/us.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "11.8m",
+        "s": "valBig"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lsa",
+   "col": "L",
+   "value": 11.5,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "Saudi<br>Arabia",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/sa.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "11.5m",
+        "s": "valBig"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lru",
+   "col": "L",
+   "value": 10.9,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Russia",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/ru.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "10.9m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lca",
+   "col": "L",
+   "value": 4.3,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Canada",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/ca.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "4.3m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lcn",
+   "col": "L",
+   "value": 4.2,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "China",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/cn.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "4.2m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lir",
+   "col": "L",
+   "value": 3.7,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Iran",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/ir.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "3.7m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lae",
+   "col": "L",
+   "value": 3.6,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "UAE",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/ae.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "3.6m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Liq",
+   "col": "L",
+   "value": 3.2,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Iraq",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/iq.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "3.2m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lkw",
+   "col": "L",
+   "value": 3.1,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Kuwait",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/kw.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "3.1m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Lmx",
+   "col": "L",
+   "value": 2.8,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Mexico",
+      "s": "cname",
+      "o": {
+       "lh": 1.05
+      }
+     },
+     {
+      "img": "flags/mx.png",
+      "size": 12.5,
+      "gap": 5
+     }
+    ]
+   ],
+   "labelSide": "left",
+   "labelGap": 6,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "2.8m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "right",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rus",
+   "col": "R",
+   "value": 20.1,
+   "color": "red",
+   "label": [
+    [
+     {
+      "img": "flags/us.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "US",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "20.1m",
+        "s": "valBig"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rsa",
+   "col": "R",
+   "value": 10.9,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "img": "flags/sa.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "Saudi<br>Arabia",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "10.9m",
+        "s": "valBig"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rru",
+   "col": "R",
+   "value": 10.8,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/ru.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "Russia",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "10.8m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rca",
+   "col": "R",
+   "value": 5.9,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/ca.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "Canada",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "5.9m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rir",
+   "col": "R",
+   "value": 5.1,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/ir.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "Iran",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "5.1m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Riq",
+   "col": "R",
+   "value": 4.4,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/iq.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "Iraq",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "4.4m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rcn",
+   "col": "R",
+   "value": 4.3,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/cn.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "China",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "4.3m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rae",
+   "col": "R",
+   "value": 4.0,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/ae.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "UAE",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "4.0m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rbr",
+   "col": "R",
+   "value": 3.5,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/br.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "Brazil",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "3.5m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  },
+  {
+   "id": "Rkw",
+   "col": "R",
+   "value": 2.7,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "img": "flags/kw.png",
+      "size": 12.5,
+      "gap": 0
+     },
+     {
+      "t": "Kuwait",
+      "s": "cname",
+      "gap": 5,
+      "o": {
+       "lh": 1.05
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9,
+   "labels": [
+    {
+     "label": [
+      [
+       {
+        "t": "2.7m",
+        "s": "valSm"
+       }
+      ]
+     ],
+     "side": "inside-left",
+     "gap": 9
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "Lus",
+   "to": "Rus",
+   "value": 11.8,
+   "valueTo": 20.1
+  },
+  {
+   "from": "Lsa",
+   "to": "Rsa",
+   "value": 11.5,
+   "valueTo": 10.9
+  },
+  {
+   "from": "Lru",
+   "to": "Rru",
+   "value": 10.9,
+   "valueTo": 10.8
+  },
+  {
+   "from": "Lca",
+   "to": "Rca",
+   "value": 4.3,
+   "valueTo": 5.9
+  },
+  {
+   "from": "Lcn",
+   "to": "Rcn",
+   "value": 4.2,
+   "valueTo": 4.3
+  },
+  {
+   "from": "Lir",
+   "to": "Rir",
+   "value": 3.7,
+   "valueTo": 5.1
+  },
+  {
+   "from": "Lae",
+   "to": "Rae",
+   "value": 3.6,
+   "valueTo": 4.0
+  },
+  {
+   "from": "Liq",
+   "to": "Riq",
+   "value": 3.2,
+   "valueTo": 4.4
+  },
+  {
+   "from": "Lkw",
+   "to": "Rkw",
+   "value": 3.1,
+   "valueTo": 2.7
+  }
+ ],
+ "particles": {
+  "speed": 40,
+  "len": 10,
+  "thick": 2.4,
+  "density": 1.5
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "The US pumps 71% more than in 2014; Saudi Arabia, 6% less",
+  "source": "Source: Energy Institute Statistical Review of World Energy 2025 · crude, shale, oil sands and gas liquids",
+  "x": 44,
+  "y": 1026,
+  "sourceDy": 34
+ },
+ "brand": {
+  "show": false
+ }
+}

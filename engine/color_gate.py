@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HEX = re.compile(r"(?:#|\b0x)([0-9a-fA-F]{6}|(?<=#)[0-9a-fA-F]{3})\b")
 PROSE = {"signals", "why", "notes", "rejected", "replaced", "history", "previous", "reads", "seeds"}   # words, not approvals (seeds: Coolors raw material, engine/palette_seeds.py)
 RGB = re.compile(r"rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})")
-SRC_NAMES = {"index.html", "shotlist.json", "carousel.json", "reel.json", "Reel.tsx", "poster.html", "poster.json"}
+SRC_NAMES = {"index.html", "shotlist.json", "carousel.json", "reel.json", "Reel.tsx", "poster.html", "poster.json", "flow.json"}
 SKIP = re.compile(r"^v\d+[a-z]?\.html$")
 
 
@@ -46,7 +46,7 @@ def neutral(h):
 def resolve(arg):
     p = Path(arg)
     if p.is_dir(): return p.resolve()
-    for base in ("studio/reels", "studio/carousels", "studio/posters", "reels"):
+    for base in ("studio/reels", "studio/carousels", "studio/posters", "studio/flowviz", "reels"):
         q = ROOT / base / arg
         if q.is_dir(): return q
     sys.exit(f"✗ color gate: no folder {arg}")
