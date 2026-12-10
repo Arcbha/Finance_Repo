@@ -1,0 +1,39 @@
+{
+  "status": "brief — Sol generates the Seedream plates, writes a.html / c.html and runs poster.py concepts",
+  "strategy": "studio/carousels/postmarket-2026-12-10/cover-strategy.md",
+  "concepts": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "mode": "reimagine",
+      "from": "editor-art",
+      "title": "The Fed raised. India's close paid for it.",
+      "idea": "Folk gouache orchard: a charcoal-grey bear rises over the bottom edge and looks up at the market's tower-tree, whose two left branches stand bare, their vermilion fruit fallen in the grass; the rest of the crown stays full.",
+      "beats": "the editor's wolf recast as the bear (bookmark note); the selective fall shown as two bare branches; moon and ochre sky dropped for a celadon daylight wash",
+      "artworkReference": "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-07-postmarket-2026-12-10.jpg",
+      "motion": {
+        "action": "The whole tree crown sways slowly left and right in a breeze, its leaves and hanging fruit rocking on their stems, while the bear's head rises and settles as it breathes and its eyes track along the bare branches.",
+        "still": "The celadon sky, the hedge row, the rail band and the fallen fruit in the grass.",
+        "loop": "pingpong"
+      },
+      "html": "a.html"
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "mode": "new",
+      "from": "story",
+      "title": "The Fed raised. India's close paid for it.",
+      "idea": "Photographed cut paper: a celadon paper staircase carrying slate-blue dots climbs to 2027; its shadow falls on India's printed closing page, from which two columns (IT, metal) are torn and curl up.",
+      "beats": "cause and cost in one physical object; the paper does the maths; first photographed-craft cover in the last five posts",
+      "motion": {
+        "action": "The two torn paper strips curl and uncurl in a slow draft, their tips lifting and settling, and their thin shadows stretch and shrink on the page.",
+        "still": "The staircase, the slate discs, the page and the celadon table.",
+        "loop": "pingpong"
+      },
+      "html": "c.html"
+    }
+  ],
+  "chosen": "a",
+  "why": "the cover sits on the editor's art (bookmark 20261128-191440-shots-07, its note asks for the bear) and tells the selective fall in one glance"
+}

@@ -405,6 +405,14 @@
     {
      "slug": "premarket-2026-12-08",
      "date": "2026-12-08"
+    },
+    {
+     "slug": "postmarket-2026-12-10",
+     "date": "2026-12-10"
+    },
+    {
+     "slug": "postmarket-2026-12-10-cover",
+     "date": "2026-12-10"
     }
    ],
    "last_trending": "2026-12-10",
@@ -927,6 +935,14 @@
     {
      "slug": "evening-2026-12-09-cover",
      "date": "2026-12-09"
+    },
+    {
+     "slug": "postmarket-2026-12-10",
+     "date": "2026-12-10"
+    },
+    {
+     "slug": "postmarket-2026-12-10-cover",
+     "date": "2026-12-10"
     }
    ],
    "last_trending": "2026-12-10",
@@ -5103,7 +5119,16 @@
     "Coolors: Trending"
    ],
    "likes": "28.4K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "postmarket-2026-12-10",
+     "date": "2026-12-10"
+    },
+    {
+     "slug": "postmarket-2026-12-10-cover",
+     "date": "2026-12-10"
+    }
+   ],
    "source": {
     "name": "Coolors",
     "page": "Trending",

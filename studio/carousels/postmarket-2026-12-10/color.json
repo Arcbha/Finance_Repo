@@ -1,0 +1,92 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty 25,719.45, -0.94%; IT -1.85% and Metal -1.62% carried the fall, Nifty Bank -0.66%, Auto and PSU Bank flat. A selective red day: one warm loss colour on a calm cool board, never a red wash",
+  "news": "Post-market 10 December: the Fed's higher 2027 dots reached India's close; dollar earners and metal paid, banks hardly moved; the government's 7% SAIL offer for sale at Rs148; the money went to Encube's 44% listing and HPL's 20% circuit",
+  "brand": "no exchange, Fed, company or flag colours; the editor's bookmark 20261128-191440-shots-07 (folk gouache orchard, grey wolf) lends sage-leaf greens, a dry-brush grey beast and round fruit; its ochre sky is replaced by a cool celadon wash (No earth / noir) and its moon and stars are dropped (no night world)",
+  "sector": "the fruit that fell (IT, metal) is vermilion; what held (banks, auto) is leaf green; the rupee and the US side get the one cool counter, slate blue",
+  "moment": "post-market, no dusk, no night, no moon: flat even daylight on a gouache wash",
+  "hook_word": "PAID: vermilion is the only hot colour on the cover and it sits only on the fallen fruit and the loss figure"
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0015", "p0523", "p0043"],
+  "how": "p0015 gave the orchard: 6A994E leaf deepened to leaf 4E8A47 / leaf_text 2F6B34, BC4749 brick warmed and lifted toward EE6C4D to vermilion D9503A (text A8352A); its F2E8CF cream and 386641 forest dropped (cream ground is the earth band; forest is too near yesterday's pine). p0523 gave the cool: 3D5A80 turned greener to slate 3D6A8C, 98C1D9 lifted to sky_hi 9CCBE3 for the one dark slide, 293241 shifted to petrol 17414D. p0043 gave the ground: CBDFBD paled and cooled to celadon E6F0E4 (second light D5E6D3), F6F4D2 bleached to the paper white F6F4E8 used only inside art. Ink 1C2E26 and soft 4F5F57 are mine. No more than 2 tokens within dE 6 of any one seed."
+ },
+ "theme": "celadon-orchard-vermilion-fall",
+ "accent": "#D9503A",
+ "accent_text": "#A8352A",
+ "accent_hi": "#FF8A70",
+ "counter": "#3D6A8C",
+ "counter_hi": "#9CCBE3",
+ "gain": "#2F6B34",
+ "loss": "#A8352A",
+ "ground": ["#E6F0E4", "#D5E6D3"],
+ "base": "#E6F0E4",
+ "type": "#1C2E26",
+ "type_soft": "#4F5F57",
+ "scrim": "rgba(230,240,228,0.88)",
+ "hairline": "rgba(28,46,38,0.16)",
+ "roles": {
+  "celadon": {"hex": "#E6F0E4", "role": "main light ground and the gouache sky wash of option a; ink 12.2:1, soft 5.8:1, loss_text 5.6:1, leaf_text 5.5:1, slate 4.9:1"},
+  "celadon2": {"hex": "#D5E6D3", "role": "second light: panels, bands, the hedge-row tone behind the tree; ink 11.0:1"},
+  "paper": {"hex": "#F6F4E8", "role": "paper white of option c's cut paper and printed page, and card faces; never a whole-slide ground (keeps off the cream/earth band); ink 13.0:1"},
+  "petrol": {"hex": "#17414D", "role": "the one dark ground (the wild slide 5 only); celadon type 9.5:1, sky_hi 6.4:1, loss_hi 4.8:1 (>= 32 px)"},
+  "ink": {"hex": "#1C2E26", "role": "all type on celadon and paper; wordmark; Swipe footer"},
+  "soft": {"hex": "#4F5F57", "role": "secondary type on light grounds: date label, sources, sub-lines (5.8:1)"},
+  "soft_dark": {"hex": "#B9CBC4", "role": "secondary type on petrol (6.5:1)"},
+  "vermilion": {"hex": "#D9503A", "role": "what fell: the fallen fruit, loss bars, big loss numerals >= 96 px (3.5:1); never a full-slide ground (V-02)"},
+  "loss_text": {"hex": "#A8352A", "role": "loss figures and small loss text on celadon and paper (5.6:1)"},
+  "loss_hi": {"hex": "#FF8A70", "role": "loss figures on petrol (>= 32 px)"},
+  "leaf": {"hex": "#4E8A47", "role": "what held: leaves still on the branch, hold/gain bars, big gain numerals >= 96 px (3.6:1)"},
+  "leaf_text": {"hex": "#2F6B34", "role": "gain / held figures in small type on light grounds (5.5:1)"},
+  "leaf_hi": {"hex": "#9BD18C", "role": "gain figures on petrol (6.3:1)"},
+  "slate": {"hex": "#3D6A8C", "role": "the cool counter: the rupee, US futures, the Fed line; small text >= 28 px semibold on celadon (4.9:1)"},
+  "sky_hi": {"hex": "#9CCBE3", "role": "counter on petrol (6.4:1); slide-3 follow footer when its ground is dark"},
+  "follow": {"hex": "#A8352A", "role": "slide-3 follow footer on celadon (5.6:1, >= 30 px semibold); on petrol use sky_hi 9CCBE3"}
+ },
+ "chromeColors": {
+  "swipe": "#1C2E26",
+  "swipe_option_c": "#1C2E26",
+  "wordmark": "#1C2E26",
+  "date": "#4F5F57",
+  "note": "Swipe sits straight on the picture, no plate (E-092). Option a's bottom-right is the bear's grey fur: if the measured patch is darker than L* 55 Sol uses celadon E6F0E4 there instead (both approved). Option c's bottom-right is the paper page: ink."
+ },
+ "dark": {
+  "ground": ["#17414D", "#17414D"],
+  "type": "#E6F0E4",
+  "type_soft": "#B9CBC4",
+  "accent": "#FF8A70",
+  "counter": "#9CCBE3",
+  "gain": "#9BD18C",
+  "hairline": "rgba(230,240,228,0.18)",
+  "scrim": "rgba(23,65,77,0.84)"
+ },
+ "explainer": {
+  "ground": ["#E6F0E4", "#D5E6D3"],
+  "type": "#1C2E26",
+  "type_soft": "#4F5F57",
+  "accent_role": "A8352A for falls in small type, D9503A for big loss numerals and the fallen-fruit marks",
+  "counter_role": "2F6B34 for what held in small type; 3D6A8C for the rupee / US side",
+  "hairline": "rgba(28,46,38,0.16)"
+ },
+ "seedream": "Hand-painted gouache folk illustration, matte opaque paint with visible dry-brush strokes and fine pencil hatching, flat even daylight, a pale cool celadon-green sky wash E6F0E4 (not ochre, not sand, not sunset), sage and leaf-green foliage 4E8A47 and D5E6D3, round vermilion fruit D9503A, a charcoal-grey dry-brushed animal; slight paper grain; no moon, no stars, no night, no amber, no navy, no lettering, no numbers.",
+ "seedream_c": "Studio photograph of handmade cut-paper craft: thick matte paper white F6F4E8 and pale celadon card E6F0E4 and D5E6D3, a few pieces of vermilion paper D9503A and slate-blue paper 3D6A8C, real fibre edges, soft creases, crisp contact shadows from one soft daylight key from upper left, shallow depth of field, fine grain; no amber, no navy, no sunset light, no lettering, no numbers.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.02:gamma=1.0,colorbalance=rs=0.004:gs=0.004:bs=-0.002:rh=0.006:gh=0.0:bh=-0.002,noise=alls=3:allf=t",
+ "slides": {
+  "2": {"palette": {"ground": "#E6F0E4", "accent": "#A8352A"}, "note": "closing register on celadon: index names ink, falls loss_text, VIX in soft"},
+  "3": {"palette": {"ground": "#D5E6D3", "accent": "#A8352A"}, "note": "signature art (cover's world, new pose) on celadon2; story text on a celadon scrim over still ground; follow footer A8352A"},
+  "4": {"palette": {"ground": "#F6F4E8", "accent": "#A8352A"}, "note": "split on a paper card filling the slide over a celadon edge: IT and Metal loss_text, Auto and PSU Bank leaf_text"},
+  "5": {"palette": {"ground": "#17414D", "accent": "#FF8A70"}, "note": "the wild slide, the only dark: petrol; celadon type; SAIL -2.16% and the Rs148 floor in loss_hi, 7% in celadon"},
+  "6": {"palette": {"ground": "#E6F0E4", "accent": "#2F6B34"}, "note": "notices: Encube and HPL in leaf_text, rupee in slate, Brent in ink"},
+  "7": {"palette": {"ground": "#D5E6D3", "accent": "#3D6A8C"}, "note": "watch list: FII 9 Dec in leaf_text, rupee and US futures in slate, 25,700 in ink hero"},
+  "8": {"palette": {"ground": "#E6F0E4", "accent": "#A8352A"}, "note": "solo follow on celadon with picture art from the cover's world; not a solid colour card"}
+ },
+ "rhythm": "1 cover picture · 2 celadon · 3 celadon2 picture · 4 paper card · 5 petrol (the only dark) · 6 celadon · 7 celadon2 · 8 celadon picture follow",
+ "rejected": "yesterday's blush/jade/raspberry and pine (postmarket-2026-12-09); amber/saffron (overused); teal (premarket-2026-12-09); pale aqua (premarket-2026-12-08); oxblood; charcoal/noir and ochre/cream/tan grounds (No earth / noir, though the bookmark's sky is ochre); navy/violet ground (V-04); magenta (V-02); terminal red-vs-green pair (vermilion vs leaf is softened and gouache-toned, and leaf is 'held', not 'rose')",
+ "approved": [
+  "#17414D", "#1C2E26", "#2F6B34", "#3D6A8C", "#4E8A47", "#4F5F57", "#9BD18C", "#9CCBE3",
+  "#A8352A", "#B9CBC4", "#D5E6D3", "#D9503A", "#E6F0E4", "#F6F4E8", "#FF8A70",
+  "rgba(230,240,228,0.88)", "rgba(23,65,77,0.84)", "rgba(28,46,38,0.16)", "rgba(230,240,228,0.18)"
+ ]
+}
