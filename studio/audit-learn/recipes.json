@@ -1875,44 +1875,6 @@
  ],
  "Words per slide": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:53:49Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[4].copy[4]",
-     "from": "upper circuit: the most a share may rise in a day",
-     "to": "upper circuit: max daily rise"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Quick Heal share up *^about 15%* after Microsoft cyber warning.",
-     "to": "Quick Heal share up *^about 15%* after Microsoft warning."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Ola Electric share up *^8.2%* as Mukul Agrawal buys 1%+.",
-     "to": "Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake."
-    },
-    {
-     "path": "slides[5].copy[6]",
-     "from": "Sky Gold share down *_2.3%_* on ₹1,701 Cr share sale (QIP).",
-     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
-    },
-    {
-     "path": "slides[7].copy[1]",
-     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
-     "to": "Tonight's Fed decision, in plain words."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
-     "to": "Tonight's Fed decision, in plain words."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:19:05Z",
@@ -2086,6 +2048,29 @@
      "path": "slides[1].chromeColors.brand",
      "from": "#A8352A",
      "to": "#1C2E26"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T12:10:16Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Each dot is one official's forecast for the US rate.",
+     "to": "Each dot is an official's forecast for US rates."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Higher dots mean US rates stay high for longer, which pressures money flowing in",
+     "to": "Higher dots keep US rates high and pressure money flowing into India."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Nifty IT lost 1.85% of its value; Nifty Metal, 1.62%.",
+     "to": "IT lost 1.85% of its value; Metal, 1.62%."
     }
    ]
   }

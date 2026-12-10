@@ -111,18 +111,22 @@
   {
    "stage": "desk",
    "at": "2026-12-10T12:08:24Z"
+  },
+  {
+   "stage": "audit-round-2",
+   "at": "2026-12-10T12:10:20Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk",
- "updated": "2026-12-10T12:08:24Z",
+ "stage": "audit-round-2",
+ "updated": "2026-12-10T12:10:20Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
- "progress": "final",
- "next": "freshness+desk",
+ "agent": "planner",
+ "progress": "",
+ "next": "cover loop",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,

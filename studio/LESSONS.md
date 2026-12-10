@@ -31,7 +31,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 7 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** postmarket-2026-12-10 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** postmarket-2026-12-10 — review is older than the latest render — review again
 - **Cleared before** on premarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 
@@ -55,9 +55,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Words per slide — failed in 5 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** postmarket-2026-12-10 — 3:51>50 · words/limit per slide 1:12/38 2:47/50 3:51/50 4:42/50 5:39/50 6:48/50 7:47/50 8:21/38
-- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
+- **Last seen:** postmarket-2026-12-10 — 3:55>50 · words/limit per slide 1:12/38 2:47/50 3:55/50 4:34/50 5:48/50 6:48/50 7:47/50 8:21/38
 - **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
+- **Cleared before** on postmarket-2026-12-10 by changing: `slides[2].copy[2]` → Each dot is an official's forecast for US rates.; `slides[2].copy[3]` → Higher dots keep US rates high and pressure money flowing into India.; `slides[2].copy[4]` → IT lost 1.85% of its value; Metal, 1.62%.
 
 ## Type ladder — failed in 5 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)

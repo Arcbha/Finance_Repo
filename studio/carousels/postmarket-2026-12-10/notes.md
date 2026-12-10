@@ -51,9 +51,12 @@ HOOK — slide 1: "The Fed raised. India's close paid for it."
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast) — slide 2: the close — Nifty −0.94%, Sensex −0.64%, Nifty Bank −0.66%, VIX 14.52.
 BODY 1 — insight: the loss was selective; two sectors carried it and the banks hardly moved.
-REHOOK 1: IT lost 1.85% of its value and metal 1.62%; PSU banks and autos hardly moved.
+REHOOK 1: Your IT and metal holdings took the fall; PSU banks and autos hardly moved.
 BODY 2 — insight: the government put a 7% block of SAIL on the market below the ruling price; the price fell to meet supply, and the company took in nothing.
 REHOOK 2: Money left the index and found its own stories.
 BODY 3 — insight: it went into stocks with their own story: a 44% listing pop, a 20% circuit, a record exchange.
 CLOSING: the rupee, US yields and the Fed's 2027 dots decide whether the Nifty holds 25,700 on Friday.
 CTA: Follow The Rupee Magazine.
+
+
+Slide 3 claim source: Livemint 10 Dec 11:27 and ET (Fed's hawkish rate outlook raises concerns over FII flows into India), listed in news/inbox/postmarket-2026-12-10/article.md.

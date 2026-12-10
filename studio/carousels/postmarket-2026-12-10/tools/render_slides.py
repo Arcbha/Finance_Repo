@@ -128,8 +128,8 @@ p2 += [
 
 # ── slide 4 · data / split-horizontal — bare tree above, full tree below ───
 c4 = S[3]["copy"]
-losses = [(c4[2], c4[3], c4[4]), (c4[5], c4[6], c4[7])]
-quiet = [(c4[8], c4[9], c4[10]), (c4[11], c4[12], c4[13])]
+losses = [(c4[1], c4[2], c4[3]), (c4[4], c4[5], c4[6])]
+quiet = [(c4[7], c4[8], c4[9]), (c4[10], c4[11], c4[12])]
 MAXW = 380
 FULL = pctnum(losses[0][2])                            # 1.85 % is the full bar length
 ART4 = (POST / "assets/seedream/slide-4-two-trees.png").as_uri()
@@ -169,8 +169,8 @@ p4 += [
     div("num ink", quiet[1][1], "left:96px;top:986px;font-size:44px", "data"),
     div("num leaf", quiet[1][2], "right:96px;top:986px;font-size:44px", "data"),
     bar(96, 1052, round(MAXW * pctnum(quiet[1][2]) / FULL), 10, T["leaf"]),
-    plate(1140, 108),                                  # the caption plate on the lower tree
-    div("lead ink", c4[-1], "left:96px;top:1168px;width:888px;font-size:44px", "caption"),
+    plate(1100, 150),                                  # the caption plate on the lower tree
+    div("lead ink", c4[-1], "left:96px;top:1124px;width:888px;font-size:44px", "caption"),
 ]
 
 # ── slide 3 · signature-follow / full-bleed-caption ────────────────────────
@@ -198,7 +198,7 @@ p3 = [
     div("head ink", c3[1], "left:72px;top:250px;width:460px;font-size:64px", "head"),
     div("lead ink", c3[2], "left:72px;top:584px;width:460px;font-size:34px;line-height:1.35", "body"),
     div("lead ink", c3[3], "left:72px;top:694px;width:460px;font-size:34px;line-height:1.35", "body"),
-    f'<div class="g lead ink" data-t data-role="figure" style="left:72px;top:804px;width:460px;'
+    f'<div class="g lead ink" data-t data-role="figure" style="left:72px;top:904px;width:460px;'
     f'font-size:36px;line-height:1.3">{R4}</div>',
     div("note", c3[5], f"left:72px;top:1118px;width:460px;font-size:34px;font-weight:600;"
                        f"color:{tok('accent_text')}", "follow"),
