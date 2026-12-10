@@ -276,44 +276,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:28:33Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[3]",
-     "from": null,
-     "to": "Now the number that makes ₹887 crore small."
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#A8362A",
-     "to": "#FF8A70"
-    },
-    {
-     "path": "slides[4].chromeColors.swipe",
-     "from": "#1F2418",
-     "to": "#F6EEDC"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#1F2418",
-     "to": "#F6EEDC"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": "dark",
-     "to": "light"
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "That is the grant. Multiply it by the cap."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:19:34Z",
@@ -567,6 +529,24 @@
      "path": "slides[1].chromeColors.brand",
      "from": null,
      "to": "#A8352A"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:18:02Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[3]",
+     "from": null,
+     "to": "Its own investors are split."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": null,
+     "to": "And one holder cannot even sit in the room."
     }
    ]
   }
@@ -841,6 +821,29 @@
      "path": "slides[1].chromeColors.brand",
      "from": null,
      "to": "#A8352A"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:09Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small paper ticket stub tied to the courier's plum ribbon"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
     }
    ]
   }
@@ -2213,44 +2216,6 @@
  ],
  "Text contrast": [
   {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:28:33Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[3]",
-     "from": null,
-     "to": "Now the number that makes ₹887 crore small."
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#A8362A",
-     "to": "#FF8A70"
-    },
-    {
-     "path": "slides[4].chromeColors.swipe",
-     "from": "#1F2418",
-     "to": "#F6EEDC"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#1F2418",
-     "to": "#F6EEDC"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": "dark",
-     "to": "light"
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "That is the grant. Multiply it by the cap."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T03:55:59Z",
@@ -2401,77 +2366,32 @@
      "to": "dark"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:09Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small paper ticket stub tied to the courier's plum ribbon"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:46:27Z",
-   "changed": 32,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "IST"
-    },
-    {
-     "path": "acronyms[10]",
-     "from": null,
-     "to": "GQG"
-    },
-    {
-     "path": "acronyms[11]",
-     "from": null,
-     "to": "IPO"
-    },
-    {
-     "path": "acronyms[12]",
-     "from": null,
-     "to": "SEBI"
-    },
-    {
-     "path": "acronyms[13]",
-     "from": null,
-     "to": "HUDCO"
-    },
-    {
-     "path": "acronyms[14]",
-     "from": null,
-     "to": "QIP"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "FMCG"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "VIX"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "AM"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
@@ -2571,20 +2491,37 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:42Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#5D5470"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#231A33"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket",
+     "to": null
+    }
+   ]
   }
  ],
  "Spacing": [
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:34:17Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
@@ -2705,6 +2642,29 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:09Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small paper ticket stub tied to the courier's plum ribbon"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
     }
    ]
   }
@@ -4058,6 +4018,29 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:09Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small paper ticket stub tied to the courier's plum ribbon"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
+    }
+   ]
   }
  ],
  "Loop moves throughout": [
@@ -4647,6 +4630,19 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:17:33Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].openLine",
+     "from": "How does the money actually reach the market?",
+     "to": "So how would it actually list?"
+    }
+   ]
   }
  ],
  "No follow arrow": [
@@ -4669,6 +4665,34 @@
     {
      "path": "slides[2].followPointer",
      "from": "the ratchet's pawl cable pulled taut from the dome's drum up to the wordmark at ",
+     "to": null
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:42Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#5D5470"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#231A33"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket",
      "to": null
     }
    ]
@@ -4763,6 +4787,34 @@
      "path": "slides[3].copy[0]",
      "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
      "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:42Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#5D5470"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#231A33"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket",
+     "to": null
     }
    ]
   }
@@ -4961,6 +5013,29 @@
      "path": "slides[7].line",
      "from": "The hike is priced in. Tonight's number is not.",
      "to": "The hike is already in the price."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:16:09Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small paper ticket stub tied to the courier's plum ribbon"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
     }
    ]
   }

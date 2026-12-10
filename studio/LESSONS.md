@@ -7,15 +7,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 8 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** evening-2026-12-10 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.1:1; 1 “Swipe →” rgb(255, 255, 255) 1.8:1
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
+- **Last seen:** evening-2026-12-10 — 1 “The Rupee Magazi” rgb(74, 59, 224) 2.7:1
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
+- **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeColors.brand` → #8A1F6B; `slides[0].chromeColors.swipe` → #5D5470; `slides[0].chromeColors.wm` → #231A33; `slides[2].followPointer`
 
 ## Script rulebook — failed in 8 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** evening-2026-12-10 — rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9)
-- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
+- **Last seen:** evening-2026-12-10 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Its own investors are split.”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “And one holder cannot even sit in the room.”
 - **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
+- **Cleared before** on evening-2026-12-10 by changing: `slides[2].copy[3]` → Its own investors are split.; `slides[3].copy[3]` → And one holder cannot even sit in the room.
 
 ## Cover moves — failed in 8 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
@@ -26,8 +26,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 - **Last seen:** evening-2026-12-10 — spacing couldn't be measured: FileNotFoundError [Errno 2] No such file or directory: '/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-10/bu
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[7].copy[1]` → The hike is already in the price.; `slides[7].copy[2]` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].cta` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].heading` → The hike is already in the price.
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].followCarrier` → a small paper ticket stub tied to the courier's plum ribbon; `slides[2].followPointer` → the courier's returned scroll, its plum ribbon pointing toward the footer ticket
 
 ## Sameness review — failed in 8 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
@@ -38,8 +38,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Text contrast — failed in 7 of the last 10 posts
 - **Needs:** WCAG AA
 - **Last seen:** evening-2026-12-10 — 1 “The Rupee Magazine” 2.5:1; 1 “Swipe →” 2.5:1
-- **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #1C2E26; `slides[0].chromeInk` → dark
+- **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].followCarrier` → a small paper ticket stub tied to the courier's plum ribbon; `slides[2].followPointer` → the courier's returned scroll, its plum ribbon pointing toward the footer ticket
 
 ## Say what happened — failed in 7 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -50,8 +50,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Type ladder — failed in 6 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 - **Last seen:** evening-2026-12-10 — slide 1: 38px 'Deadline 11 December'
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].art` → Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain; `slides[1].chromeInk` → dark; `slides[1].copy[0]` → Nifty 50 · 9 December close; `slides[1].copy[1]` → Nifty closed 36.65 points under 26,000
 - **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
+- **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].followCarrier` → a small paper ticket stub tied to the courier's plum ribbon; `slides[2].followPointer` → the courier's returned scroll, its plum ribbon pointing toward the footer ticket
 
 ## Plain English — failed in 6 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -104,6 +104,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 
+## Audit read every slide — failed in 4 of the last 10 posts
+- **Needs:** a gate that reads nothing fails instead of passing (E-060)
+- **Last seen:** evening-2026-12-10 — slide 2: copy[] but no text measured on its page; slide 3: copy[] but no text measured on its page; slide 4: copy[] but no text measured on its page; slide 5: copy[] but no text measured on its page; slide 6: copy[] but no text measured on 
+- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
+- **Cleared before** on evening-2026-12-10 by changing: `slides[4].openLine` → So how would it actually list?
+
 ## Carousel chrome zones — failed in 3 of the last 10 posts
 - **Last seen:** postmarket-2026-12-10 — text in the bar/footer zone: −0.94%  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
 - **Cleared before** on midday-2026-12-10-cover by changing: `(no spec change: assets, page or engine)`
@@ -137,14 +143,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[0]` → Adani Ports, JSW Infrastructure: private.; `slides[3].copy[1]` → Container Corporation of India (CONCOR) hauls boxes inland.; `slides[3].copy[3]` → Now the scale check.; `slides[3].openLine` → Now the scale check.
 - **Cleared before** on midday-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #FFF7F5; `slides[1].chromeColors.wmBg` → #FCEEEA; `slides[1].copy[0]` → ₹1 lakh at ₹68.92 on 1 January bought about 1,450 shares.; `slides[1].copy[1]` → Each 10 held add 1 new-company (HCSL) share: 145 more.
 
-## Audit read every slide — failed in 3 of the last 10 posts
-- **Needs:** a gate that reads nothing fails instead of passing (E-060)
-- **Last seen:** postmarket-2026-12-10 — slide 8: copy[] but no text measured on its page
-- **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[0]` → Adani Ports, JSW Infrastructure: private ports, outside the grant.; `slides[3].copy[2]` → Now the scale check.; `slides[3].copy[3]`; `slides[6].heading` → Who wins? The state that signs.
-- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
-
 ## Follow on slide 3 — failed in 3 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
-- **Last seen:** evening-2026-12-10 — slide 3 has no `followCarrier` (the object the "Follow The Rupee Magazine" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[2].chromeColors.count` → #3A0B1C; `slides[2].chromeColors.wordmark` → #3A0B1C; `slides[2].followPointer`
+- **Last seen:** evening-2026-12-10 — slide 3 draws an arrow/pointer to Instagram's Follow — retired 2026-11-28 (editor: 'stop showing arrow in 3rd slide'): remove followPointer and the drawn arrow; the accent follow line alone
 - **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
+- **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeColors.brand` → #8A1F6B; `slides[0].chromeColors.swipe` → #5D5470; `slides[0].chromeColors.wm` → #231A33; `slides[2].followPointer`

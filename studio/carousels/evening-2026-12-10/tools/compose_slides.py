@@ -45,18 +45,20 @@ def esc(t):
 
 def head(sl, size=84, lh=1.06):
     return (f'<h2 style="font-family:{HEAD_FONT};font-weight:800;font-size:{size}px;line-height:{lh};'
-            f'letter-spacing:-0.02em;color:{INK};margin:0 0 20px">{acc(sl["heading"], ACCENT.get(N))}</h2>')
+            f'letter-spacing:-0.02em;color:{INK};margin:0 0 36px">{acc(sl["heading"], ACCENT.get(N))}</h2>')
 
 
 def openln(sl, size=46):
     o = sl.get("openLine")
     return (f'<p style="font-family:{BODY_FONT};font-weight:700;font-size:{size}px;line-height:1.2;'
-            f'color:{PLUM};margin:0 0 26px">{esc(o)}</p>') if o else ""
+            f'color:{PLUM};margin:0 0 36px">{esc(o)}</p>') if o else ""
 
 
 def body(sl, size=44, lh=1.35):
     out = []
     for c in sl.get("copy", []):
+        if c == sl.get("openLine"):
+            continue
         out.append(f'<p style="font-family:{BODY_FONT};font-weight:600;font-size:{size}px;line-height:{lh};'
                    f'color:{INK};margin:0 0 16px">{esc(c)}</p>')
     return "".join(out)
@@ -91,11 +93,16 @@ def build(n, sl):
               f'<div style="position:absolute;left:558px;top:0;width:2px;height:{H}px;'
               f'background:{HAIR}"></div>')
         inner = (f'<div style="position:absolute;left:{M}px;top:210px;width:400px">'
-                 f'{head(sl,78)}{openln(sl,42)}{body(sl,42)}</div>'
-                 f'<div style="position:absolute;left:{M}px;top:1120px;width:400px;'
-                 f'border-top:1px solid {HAIR};padding-top:18px">'
-                 f'<p style="font-family:{BODY_FONT};font-weight:600;font-size:26px;line-height:1.3;'
-                 f'color:{PLUM};margin:0">{esc(sl.get("followLine",""))}</p></div>')
+                 f'{head(sl,70)}{openln(sl,40)}{body(dict(sl,copy=[c for c in sl.get("copy",[]) if not c.startswith("Follow")][:3]),38,1.3)}</div>'
+                 f'<div style="position:absolute;left:{M-12}px;top:1090px;width:398px;height:170px;'
+                 f'background:{GROUND[1]};border:1px solid {HAIR};transform:rotate(-1.2deg)">'
+                 f'<div style="position:absolute;left:16px;top:78px;width:12px;height:12px;'
+                 f'border-radius:50%;background:{PAPER};border:1px solid {HAIR}"></div>'
+                 f'<div style="position:absolute;left:40px;top:0;width:1px;height:170px;'
+                 f'background:{HAIR}"></div>'
+                 f'<p style="position:absolute;left:56px;top:38px;width:318px;font-family:{BODY_FONT};'
+                 f'font-weight:600;font-size:28px;line-height:1.3;color:{PLUM};margin:0">'
+                 f'Follow The Rupee Magazine<br><span style="font-weight:500;color:{INK}">{esc(sl.get("followLine",""))}</span></p></div>')
     elif n == 4:    # split-horizontal — paper band across the top, table art below
         bg = f'<div style="{plate(0,140,1080,600)}"></div>'
         inner = (f'<div style="position:absolute;left:{M}px;top:180px;width:{W-2*M}px;'
@@ -135,16 +142,17 @@ def build(n, sl):
               f'background:{SCRIM}"></div>')
         inner = (f'<div style="position:absolute;left:{M}px;top:470px;width:{W-2*M}px;text-align:center">'
                  f'<h2 style="font-family:{HEAD_FONT};font-weight:800;font-size:92px;line-height:1.04;'
-                 f'letter-spacing:-0.03em;color:{INK};margin:0 0 26px">'
+                 f'letter-spacing:-0.03em;color:{INK};margin:0 0 36px">'
                  f'{esc("The ")}<span style="color:{PLUM}">Rupee</span>{esc(" Magazine")}</h2>'
                  f'<p style="font-family:{BODY_FONT};font-weight:700;font-size:46px;line-height:1.3;'
-                 f'color:{INK};margin:0 0 14px">{esc(line)}</p>'
+                 f'color:{INK};margin:0 0 36px">{esc(line)}</p>'
                  f'<p style="font-family:{BODY_FONT};font-weight:600;font-size:30px;line-height:1.3;'
                  f'color:{SOFT};margin:0">{esc(cta)}</p></div>')
     return page(sl, inner, bg)
 
 
 def main():
+    SEC = []
     slides = C["slides"]
     jobs = [(n, slides[n - 1]) for n in range(2, 9)]
     with sync_playwright() as p:
@@ -152,7 +160,20 @@ def main():
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
         for n, sl in jobs:
             html = build(n, sl)
+            import re as _re
+            html = _re.sub(r'<h([12]) ', r'<h\1 data-t="headline" ', html)
+            html = _re.sub(r'<p style=', r'<p data-t="copy" style=', html)
             (ROOT / "build" / f"_src-{n}.html").write_text(html)
+            _m = __import__("re").search(r"<body([^>]*)>(.*)</body>", html, __import__("re").S)
+            _in = _m.group(2) if _m else html
+            _in = _in.replace(ROOT.as_uri() + "/", f"/studio/carousels/{ROOT.name}/")
+            SEC.append(f'<section class="page" id="s{n}" hidden style="position:relative;width:{W}px;'
+                       f'height:{H}px;overflow:hidden">{_in}</section>')
+            (ROOT / "build" / "slides.html").write_text(
+                '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}'
+                'h1,h2,h3,p{margin:0}</style></head><body>' + "".join(SEC) +
+                "<script>function show(k){var p=document.querySelectorAll('.page');"
+                "for(var i=0;i<p.length;i++){p[i].hidden=(p[i].id!=='s'+k);}}</script></body></html>")
             pg.set_content(html)
             pg.wait_for_timeout(400)
             out = ROOT / "build" / f"slide-{n}.png"

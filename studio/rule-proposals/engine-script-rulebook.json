@@ -1,0 +1,14 @@
+{
+ "id": "engine-script-rulebook",
+ "kind": "engine",
+ "gate": "Script rulebook",
+ "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, evening-2026-12-10): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Its own investors are split.”; rulebook: the `REHOOK 2` sentence isn't in the narration",
+ "posts": [
+  "midday-2026-12-10",
+  "evening-2026-12-10"
+ ],
+ "status": "pending",
+ "created": "2026-12-10T16:16:09Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-10T16:17:33Z"
+}

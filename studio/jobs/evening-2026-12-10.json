@@ -64,14 +64,18 @@
   {
    "stage": "wire-5-8",
    "at": "2026-12-10T16:13:59Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-12-10T16:18:09Z"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "wire-5-8",
- "next": "fix gates: s1 chrome, s3 follow, spacing html",
- "updated": "2026-12-10T16:13:59Z",
+ "stage": "audit",
+ "next": "freshness + desk final, cover loop",
+ "updated": "2026-12-10T16:18:09Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

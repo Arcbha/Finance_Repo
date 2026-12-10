@@ -13,7 +13,13 @@
    "slot": "signature",
    "medium": "editor-art",
    "motif": "bridge",
-   "component": "HOOK"
+   "component": "HOOK",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#231A33",
+    "brand": "#8A1F6B",
+    "swipe": "#5D5470"
+   }
   },
   {
    "type": "clip",
@@ -64,7 +70,8 @@
    "copy": [
     "Tata Sons asked the RBI to cancel its core investment company registration.",
     "The RBI refused.",
-    "Follow The Rupee Magazine for what the filing says."
+    "Follow The Rupee Magazine for what the filing says.",
+    "Its own investors are split."
    ],
    "source": "F03",
    "follow": "own",
@@ -94,7 +101,8 @@
    "palette": {
     "ground": "#E3DAF0",
     "accent": "#8A1F6B"
-   }
+   },
+   "followCarrier": "a small paper ticket stub tied to the courier's plum ribbon"
   },
   {
    "type": "clip",
@@ -109,7 +117,8 @@
    "copy": [
     "Most holding entities would rather stay private.",
     "A minority want an exit.",
-    "One trustee has backed a listing."
+    "One trustee has backed a listing.",
+    "And one holder cannot even sit in the room."
    ],
    "source": "F07",
    "openLine": "And one holder cannot even sit in the room.",
@@ -162,7 +171,7 @@
    ],
    "spacing": "loose",
    "chromeInk": "dark",
-   "openLine": "How does the money actually reach the market?",
+   "openLine": "So how would it actually list?",
    "palette": {
     "ground": "#FAF7FD",
     "accent": "#8A1F6B"
