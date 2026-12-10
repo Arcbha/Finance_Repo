@@ -5,35 +5,47 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Header contrast (pixels) — failed in 6 of the last 10 posts
+## Header contrast (pixels) — failed in 7 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** midday-2026-12-10 — 1 “Swipe →” rgb(255, 247, 245) 1.1:1; 2 “The Rupee Magazi” rgb(27, 26, 46) 2.6:1
+- **Last seen:** postmarket-2026-12-10 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.1:1; 1 “Swipe →” rgb(217, 80, 58) 1.9:1; 2 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1; 3 “The Rupee Magazi” rgb(255, 255, 255) 1.0:1; 4 “The Rupee Magazi” rgb(255, 255, 255) 1.3:1; 5 “The Rupee Mag
 - **Cleared before** on evening-2026-12-09 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
 
-## Script rulebook — failed in 6 of the last 10 posts
+## Script rulebook — failed in 7 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** midday-2026-12-10 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “So who prices the two halves?”
+- **Last seen:** postmarket-2026-12-10 — rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “two sectors took the fall
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 - **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
 
-## Cover moves — failed in 6 of the last 10 posts
+## Cover moves — failed in 7 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
-- **Last seen:** midday-2026-12-10 — slide 1 is a still
+- **Last seen:** postmarket-2026-12-10 — slide 1 is a still
 - **Cleared before** on evening-2026-12-09 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-09-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
 
-## Spacing — failed in 6 of the last 10 posts
+## Spacing — failed in 7 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** midday-2026-12-10 — slide 2: text outside the safe area (0–478 px of 1080) — “What does HCSL own?”: rewrap or shorten; slide 2: blocks overlap (-11 px) — “What does HCSL own?” / “The Rupee Magazine”
+- **Last seen:** postmarket-2026-12-10 — spacing couldn't be measured: FileNotFoundError [Errno 2] No such file or directory: '/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-10
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[7].copy[1]` → The hike is already in the price.; `slides[7].copy[2]` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].cta` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].heading` → The hike is already in the price.
 
-## Sameness review — failed in 6 of the last 10 posts
+## Sameness review — failed in 7 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** midday-2026-12-10 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** postmarket-2026-12-10 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[2].copy[2]` → Two more quarter-point Fed rises, half a percentage point in all, are pencilled ; `slides[2].label` → Two more quarter-point Fed rises, half a percentage point in all, are pencilled 
 - **Cleared before** on premarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
+
+## Plain English — failed in 6 of the last 10 posts
+- **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+- **Last seen:** postmarket-2026-12-10 — slide 3: % of what? 'Nifty IT fell 1.85%; Nifty Metal fell 1.' | slide 4: % of what? 'IT fell 1.85%, metal 1.62%; PSU banks an' | slide 5: % of what? 'SAIL closed ₹158.74, down 2.16%.'
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].layout` → stack-top-left; `slides[2].copy[3]` → The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.; `slides[2].note` → The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
+
+## Say what happened — failed in 6 of the last 10 posts
+- **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
+- **Last seen:** postmarket-2026-12-10 — slide 4: 'Your IT fund paid; the money left the index,'
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[7].copy[1]` → The hike is already in the price.; `slides[7].copy[2]` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].cta` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].heading` → The hike is already in the price.
+- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
 
 ## Text contrast — failed in 5 of the last 10 posts
 - **Needs:** WCAG AA
@@ -41,17 +53,17 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].chromeInk` → dark; `slides[2].copy[0]` → Here is the bill for the tone.; `slides[2].copy[2]` → The Fed has pencilled in two more quarter-point rises for 2027.
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipeBg` → #17463B
 
-## Plain English — failed in 5 of the last 10 posts
-- **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-- **Last seen:** midday-2026-12-10 — slide 5: % of what? 'Nifty 50 fell 0.6% from 1 January to 9 D'
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].layout` → stack-top-left; `slides[2].copy[3]` → The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.; `slides[2].note` → The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
+## Type ladder — failed in 5 of the last 10 posts
+- **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+- **Last seen:** postmarket-2026-12-10 — slide 1: 52px '−0.94%'
+- **Cleared before** on midday-2026-12-09 by changing: `artShelf.bookmark` → 20261128-191440-shots-46; `caption` → Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t; `coverTest.claim` → Swiggy Limited hit a record low, then rallied 10%; `coverTest.world.headline` → Swiggy Limited hit a record low, then rallied 10%
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].art` → Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain; `slides[1].chromeInk` → dark; `slides[1].copy[0]` → Nifty 50 · 9 December close; `slides[1].copy[1]` → Nifty closed 36.65 points under 26,000
 
-## Say what happened — failed in 5 of the last 10 posts
-- **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-- **Last seen:** midday-2026-12-10 — slide 2: 'Those stay. On a record date not yet announc'; slide 7: 'The split is arithmetic: it sets how many sh'
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[7].copy[1]` → The hike is already in the price.; `slides[7].copy[2]` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].cta` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].heading` → The hike is already in the price.
-- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
+## Type case — failed in 5 of the last 10 posts
+- **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
+- **Last seen:** postmarket-2026-12-10 — 2: 'India VIX'; 2: 'India VIX 14.52: the market's worry mete'; 5: '10 December · SAIL'; 5: 'The government offered up to 7% of SAIL '; 5: 'SAIL closed ₹158.74, down 2.16%.'
+- **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418
+- **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
 
 ## Picture resolution — failed in 4 of the last 10 posts
 - **Last seen:** premarket-2026-12-10 — option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
@@ -64,23 +76,17 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[2].copy[0]` → Half a point more, pencilled in by the Fed.; `slides[2].copy[2]` → Two more quarter-point Fed rises are pencilled in for 2027.; `slides[2].kicker` → Half a point more, pencilled in by the Fed.; `slides[2].label` → Two more quarter-point Fed rises are pencilled in for 2027.
 - **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
 
-## Type ladder — failed in 4 of the last 10 posts
-- **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-- **Last seen:** midday-2026-12-10 — slide 5: 62px 'HFCL Ltd closed 35.8% be'; slide 7: 92px 'The split sets how many '
-- **Cleared before** on midday-2026-12-09 by changing: `artShelf.bookmark` → 20261128-191440-shots-46; `caption` → Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t; `coverTest.claim` → Swiggy Limited hit a record low, then rallied 10%; `coverTest.world.headline` → Swiggy Limited hit a record low, then rallied 10%
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].art` → Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain; `slides[1].chromeInk` → dark; `slides[1].copy[0]` → Nifty 50 · 9 December close; `slides[1].copy[1]` → Nifty closed 36.65 points under 26,000
-
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
 - **Last seen:** midday-2026-12-10 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [2, 3, 4, 5, 6, 7, 8]
 - **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418
 - **Cleared before** on midday-2026-12-10 by changing: `slides[1].palette.ground` → #FCEEEA; `slides[2].palette.ground` → #F8E5E0; `slides[3].palette.ground` → #FCEEEA; `slides[4].art` → The chart on paper #FFF7F5: one teal line from ₹68.92 up to ₹181.34 with a mint 
 
-## Type case — failed in 4 of the last 10 posts
-- **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-- **Last seen:** premarket-2026-12-10 — 6: '3% of the company; Coal India a letter o'; 7: '7.30 am the Mphasis order book closes; 9'; 7: '7.30 am the Mphasis order book closes; 9'
-- **Cleared before** on evening-2026-12-09 by changing: `acronyms[2]` → JSW; `slides[0].chromeColors.brand` → #A8362A; `slides[0].chromeColors.swipe` → #1F2418; `slides[0].chromeColors.wm` → #1F2418
-- **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
+## Same artist — failed in 4 of the last 10 posts
+- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
+- **Last seen:** postmarket-2026-12-10 — slide(s) 2:chart, 3:photo, 4:chart, 5:engraving, 6:document leave the cover art's medium (folk gouache illustration on paper)
+- **Cleared before** on premarket-2026-12-09 by changing: `slides[0].chromeColors.swipe` → #10201E; `slides[1].chromeColors.brand` → #10201E; `slides[1].chromeColors.swipe` → #10201E; `slides[1].copy[0]` → Tuesday’s flows set up the open.
+- **Cleared before** on postmarket-2026-12-09 by changing: `fourS` → 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓; `slides[0].component` → HOOK; `slides[0].medium` → editor-art; `slides[0].motif` → scale
 
 ## Loop clip matches plate — failed in 4 of the last 10 posts
 - **Last seen:** premarket-2026-12-10 — Δ 12.5
@@ -91,6 +97,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** premarket-2026-12-10 — seedance · action: The jade ribbons on the right of the marble rotunda climb steadily upward, sliding past the level oxblood ribbon, then settle back to the same height, two even cycles. The picture keeps its exact brightness and exposure —
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
+
+## Colour plan followed — failed in 4 of the last 10 posts
+- **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
+- **Last seen:** postmarket-2026-12-10 — slide 2: no palette.ground; slide 2: no palette.accent; slide 4: no palette.ground; slide 4: no palette.accent; slide 6: no palette.ground; slide 6: no palette.accent; slide 7: no palette.ground; slide 7: no palette.accent; slide 8: no pale
+- **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
+- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
 
 ## Carousel chrome zones — failed in 3 of the last 10 posts
 - **Last seen:** postmarket-2026-12-10 — text in the bar/footer zone: −0.94%  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
@@ -103,12 +115,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[4].copy[4]` → upper circuit: max daily rise; `slides[5].copy[3]` → Quick Heal share up *^about 15%* after Microsoft warning.; `slides[5].copy[4]` → Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake.; `slides[5].copy[6]` → Sky Gold share down *_2.3%_* on ₹1,701 Cr sale.
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[7].copy[1]` → The hike is already in the price.; `slides[7].copy[2]` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].cta` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].heading` → The hike is already in the price.
 
-## Same artist — failed in 3 of the last 10 posts
-- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
-- **Last seen:** midday-2026-12-10 — slide(s) 5:chart leave the cover art's medium (folk gouache illustration)
-- **Cleared before** on premarket-2026-12-09 by changing: `slides[0].chromeColors.swipe` → #10201E; `slides[1].chromeColors.brand` → #10201E; `slides[1].chromeColors.swipe` → #10201E; `slides[1].copy[0]` → Tuesday’s flows set up the open.
-- **Cleared before** on postmarket-2026-12-09 by changing: `fourS` → 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓; `slides[0].component` → HOOK; `slides[0].medium` → editor-art; `slides[0].motif` → scale
-
 ## Cover typography — failed in 3 of the last 10 posts
 - **Last seen:** evening-2026-12-09 — headline occupies over 32% of the cover height; tighten the copy or type block
 - **Cleared before** on evening-2026-12-09-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → The quay is built to exactly the halfway mark in open water: finished cream ston; `concepts[0].title` → Half a quay
@@ -119,9 +125,3 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-10 — slide 2: 30, slide 4: 28
 - **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[0]` → Adani Ports, JSW Infrastructure: private.; `slides[3].copy[1]` → Container Corporation of India (CONCOR) hauls boxes inland.; `slides[3].copy[3]` → Now the scale check.; `slides[3].openLine` → Now the scale check.
 - **Cleared before** on midday-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #FFF7F5; `slides[1].chromeColors.wmBg` → #FCEEEA; `slides[1].copy[0]` → ₹1 lakh at ₹68.92 on 1 January bought about 1,450 shares.; `slides[1].copy[1]` → Each 10 held add 1 new-company (HCSL) share: 145 more.
-
-## Colour plan followed — failed in 3 of the last 10 posts
-- **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
-- **Last seen:** midday-2026-12-10 — slide 8 accent #B8172F ≠ plan #006A78
-- **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
-- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration

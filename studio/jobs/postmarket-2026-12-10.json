@@ -79,18 +79,22 @@
   {
    "stage": "build-6-7",
    "at": "2026-12-10T11:34:20Z"
+  },
+  {
+   "stage": "audit-1",
+   "at": "2026-12-10T11:35:19Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "build-6-7",
- "updated": "2026-12-10T11:34:20Z",
+ "stage": "audit-1",
+ "updated": "2026-12-10T11:35:19Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
- "progress": "slides 2-7/8",
- "next": "render+audit",
+ "agent": "planner",
+ "progress": "",
+ "next": "gouache plates 2,4 then 5,6,7",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,
