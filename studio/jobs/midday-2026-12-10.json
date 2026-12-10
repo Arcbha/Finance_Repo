@@ -47,14 +47,19 @@
   {
    "stage": "copy-7-8",
    "at": "2026-12-10T08:00:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T08:00:52Z",
+   "note": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue."
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "copy-7-8",
  "next": "slide art 2-4",
- "updated": "2026-12-10T08:00:39Z",
+ "updated": "2026-12-10T08:00:52Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -90,5 +95,6 @@
   "failovers": 0,
   "finished": "2026-12-10T07:35:18+00:00",
   "kind": "midday"
- }
+ },
+ "blocked": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue."
 }
