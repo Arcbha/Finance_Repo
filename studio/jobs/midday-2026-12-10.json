@@ -1,96 +1,102 @@
 {
-  "id": "midday-2026-12-10",
-  "started": "2026-12-10T07:07:05Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-10T07:07:05Z",
-      "note": "/deepdive midday 2026-12-10"
-    },
-    {
-      "stage": "story",
-      "at": "2026-12-10T07:09:15Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-10T07:21:39Z"
-    },
-    {
-      "stage": "cover-a",
-      "at": "2026-12-10T07:26:29Z"
-    },
-    {
-      "stage": "options",
-      "at": "2026-12-10T07:34:32Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-10T07:34:33Z",
-      "note": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-10T07:47:17Z"
-    },
-    {
-      "stage": "cover-finish",
-      "at": "2026-12-10T07:50:30Z"
-    },
-    {
-      "stage": "copy-2-4",
-      "at": "2026-12-10T07:53:14Z"
-    },
-    {
-      "stage": "copy-5-6",
-      "at": "2026-12-10T07:58:20Z"
-    },
-    {
-      "stage": "copy-7-8",
-      "at": "2026-12-10T08:00:39Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-10T08:00:52Z",
-      "note": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue."
-    }
+ "id": "midday-2026-12-10",
+ "started": "2026-12-10T07:07:05Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-10T07:07:05Z",
+   "note": "/deepdive midday 2026-12-10"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-10T07:09:15Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-10T07:21:39Z"
+  },
+  {
+   "stage": "cover-a",
+   "at": "2026-12-10T07:26:29Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-10T07:34:32Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T07:34:33Z",
+   "note": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-10T07:47:17Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-10T07:50:30Z"
+  },
+  {
+   "stage": "copy-2-4",
+   "at": "2026-12-10T07:53:14Z"
+  },
+  {
+   "stage": "copy-5-6",
+   "at": "2026-12-10T07:58:20Z"
+  },
+  {
+   "stage": "copy-7-8",
+   "at": "2026-12-10T08:00:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T08:00:52Z",
+   "note": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue."
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-10T09:40:05Z",
+   "note": "from main into claude/awesome-goodall-9mxvb1"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-10",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "copy-7-8",
+ "next": "slide art 2-4",
+ "updated": "2026-12-10T09:40:06Z",
+ "branch": "claude/awesome-goodall-9mxvb1",
+ "where": "chat",
+ "agent": "flash",
+ "progress": "",
+ "cost": {
+  "session_pct": 4.0,
+  "weekly_pct": 1.0,
+  "account": "B",
+  "accounts": [
+   "B"
   ],
-  "command": "/deepdive midday 2026-12-10",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "copy-7-8",
-  "next": "slide art 2-4",
-  "updated": "2026-12-10T08:00:52Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "cost": {
+  "by_account": {
+   "B": {
     "session_pct": 4.0,
     "weekly_pct": 1.0,
-    "account": "B",
-    "accounts": [
-      "B"
-    ],
-    "by_account": {
-      "B": {
-        "session_pct": 4.0,
-        "weekly_pct": 1.0,
-        "minutes": 13.9
-      }
-    },
-    "tokens": {
-      "input": 40,
-      "output": 8664,
-      "cache_read": 1406731,
-      "cache_write": 84714,
-      "total": 1500149
-    },
-    "minutes": 13.9,
-    "failovers": 0,
-    "finished": "2026-12-10T08:00:56+00:00",
-    "kind": "revise",
-    "total_pct": 19.0,
-    "runs": 2
+    "minutes": 13.9
+   }
   },
-  "blocked": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue."
+  "tokens": {
+   "input": 40,
+   "output": 8664,
+   "cache_read": 1406731,
+   "cache_write": 84714,
+   "total": 1500149
+  },
+  "minutes": 13.9,
+  "failovers": 0,
+  "finished": "2026-12-10T08:00:56+00:00",
+  "kind": "revise",
+  "total_pct": 19.0,
+  "runs": 2
+ },
+ "blocked": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue.",
+ "session_url": "https://claude.ai/code/session_018j86vuxqwLb9s6mgFRpsdT"
 }
