@@ -30,16 +30,22 @@
   {
    "stage": "options",
    "at": "2026-12-10T14:42:58Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T14:42:59Z",
+   "note": "COVER OPTIONS evening-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; the editor picks, or the studio picks after 60 min"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "options",
  "next": "concept html + poster.py concepts + --options",
- "updated": "2026-12-10T14:42:58Z",
+ "updated": "2026-12-10T14:42:59Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS evening-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; the editor picks, or the studio picks after 60 min"
 }
