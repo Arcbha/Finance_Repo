@@ -30,16 +30,20 @@
   {
    "stage": "cover-a",
    "at": "2026-12-10T10:48:30Z"
+  },
+  {
+   "stage": "cover-c",
+   "at": "2026-12-10T10:51:05Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-a",
- "updated": "2026-12-10T10:48:30Z",
+ "stage": "cover-c",
+ "updated": "2026-12-10T10:51:05Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "cover option c"
+ "next": "concepts + options"
 }

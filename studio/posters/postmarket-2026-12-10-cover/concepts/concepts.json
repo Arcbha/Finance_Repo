@@ -1,44 +1,50 @@
 {
-  "status": "a built by cover-a stage (plate + a.html + still); c still to build",
-  "strategy": "studio/carousels/postmarket-2026-12-10/cover-strategy.md",
-  "concepts": [
-    {
-      "id": "a",
-      "kind": "same-art",
-      "mode": "reimagine",
-      "from": "editor-art",
-      "title": "The Fed raised. India's close paid for it.",
-      "idea": "Folk gouache orchard: a charcoal-grey bear rises over the bottom edge and looks up at the market's tower-tree, whose two left branches stand bare, their vermilion fruit fallen in the grass; the rest of the crown stays full.",
-      "beats": "the editor's wolf recast as the bear (bookmark note); the selective fall shown as two bare branches; moon and ochre sky dropped for a celadon daylight wash",
-      "artworkReference": "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-07-postmarket-2026-12-10.jpg",
-      "motion": {
-        "action": "The whole tree crown sways slowly left and right in a breeze, its leaves and hanging fruit rocking on their stems, while the bear's head rises and settles as it breathes and its eyes track along the bare branches.",
-        "still": "The celadon sky, the hedge row, the rail band and the fallen fruit in the grass.",
-        "loop": "pingpong"
-      },
-      "html": "a.html",
-      "status": "built — plate + a.html rendered, still verified",
-      "plate": "assets/seedream/option-a-2.png",
-      "plateFramed": "assets/option-a-plate.jpg",
-      "plateNote": "Seedream 5.5, reimagined from the editor art (gouache bear + tower-tree). Sky graded to token E6F0E4 (230,240,228), grain matched, 1080x1350.",
-      "layout": "date 113px left; figure line F01 32px right, both above 110px chrome. Headline Fraunces 900 120px, 3 lines from y152, block 152-498; \"paid\" vermilion D9503A on clean sky (3.45:1 large-text); \"for it.\" rests on the crown's pale top leaves (ink 4.7:1 worst decile) — deliberate depth by overlap. Crown top y387-497, bear eyes y1180-1232, bottom 92px is fur and empty of type."
-    },
-    {
-      "id": "c",
-      "kind": "wild",
-      "mode": "new",
-      "from": "story",
-      "title": "The Fed raised. India's close paid for it.",
-      "idea": "Photographed cut paper: a celadon paper staircase carrying slate-blue dots climbs to 2027; its shadow falls on India's printed closing page, from which two columns (IT, metal) are torn and curl up.",
-      "beats": "cause and cost in one physical object; the paper does the maths; first photographed-craft cover in the last five posts",
-      "motion": {
-        "action": "The two torn paper strips curl and uncurl in a slow draft, their tips lifting and settling, and their thin shadows stretch and shrink on the page.",
-        "still": "The staircase, the slate discs, the page and the celadon table.",
-        "loop": "pingpong"
-      },
-      "html": "c.html"
-    }
-  ],
-  "chosen": "a",
-  "why": "the cover sits on the editor's art (bookmark 20261128-191440-shots-07, its note asks for the bear) and tells the selective fall in one glance"
+ "status": "a and c built (plate + html + still each); planner to run poster.py concepts and carousel.py",
+ "strategy": "studio/carousels/postmarket-2026-12-10/cover-strategy.md",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "mode": "reimagine",
+   "from": "editor-art",
+   "title": "The Fed raised. India's close paid for it.",
+   "idea": "Folk gouache orchard: a charcoal-grey bear rises over the bottom edge and looks up at the market's tower-tree, whose two left branches stand bare, their vermilion fruit fallen in the grass; the rest of the crown stays full.",
+   "beats": "the editor's wolf recast as the bear (bookmark note); the selective fall shown as two bare branches; moon and ochre sky dropped for a celadon daylight wash",
+   "artworkReference": "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-07-postmarket-2026-12-10.jpg",
+   "motion": {
+    "action": "The whole tree crown sways slowly left and right in a breeze, its leaves and hanging fruit rocking on their stems, while the bear's head rises and settles as it breathes and its eyes track along the bare branches.",
+    "still": "The celadon sky, the hedge row, the rail band and the fallen fruit in the grass.",
+    "loop": "pingpong"
+   },
+   "html": "a.html",
+   "status": "built — plate + a.html rendered, still verified",
+   "plate": "assets/seedream/option-a-2.png",
+   "plateFramed": "assets/option-a-plate.jpg",
+   "plateNote": "Seedream 5.5, reimagined from the editor art (gouache bear + tower-tree). Sky graded to token E6F0E4 (230,240,228), grain matched, 1080x1350.",
+   "layout": "date 113px left; figure line F01 32px right, both above 110px chrome. Headline Fraunces 900 120px, 3 lines from y152, block 152-498; \"paid\" vermilion D9503A on clean sky (3.45:1 large-text); \"for it.\" rests on the crown's pale top leaves (ink 4.7:1 worst decile) — deliberate depth by overlap. Crown top y387-497, bear eyes y1180-1232, bottom 92px is fur and empty of type."
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "mode": "new",
+   "from": "story",
+   "title": "The Fed raised. India's close paid for it.",
+   "idea": "Photographed cut paper: a celadon paper staircase carrying slate-blue dots climbs to 2027; its shadow falls on India's printed closing page, from which two columns (IT, metal) are torn and curl up.",
+   "beats": "cause and cost in one physical object; the paper does the maths; first photographed-craft cover in the last five posts",
+   "motion": {
+    "action": "The two torn paper strips curl and uncurl in a slow draft, their tips lifting and settling, and their thin shadows stretch and shrink on the page.",
+    "still": "The staircase, the slate discs, the page and the celadon table.",
+    "loop": "pingpong"
+   },
+   "html": "c.html",
+   "status": "built — plate + c.html rendered, still verified (c.png)",
+   "plate": "assets/seedream/option-c-2.png",
+   "seedreamAsset": "studio/posters/postmarket-2026-12-10-cover/assets/seedream/option-c-2.png",
+   "plateFramed": "assets/option-c-plate.jpg",
+   "plateNote": "Seedream 5.5, new from the story (no --ref: the editor's gouache bookmark would have pulled the medium back to gouache; the taste-sheet bookmarks were grammar only). First pass (option-c.png) came back dark/sage with a heavy shadow mass; second pass set the table to pale celadon card. Measured on the framed plate: empty upper-left x72-650 y110-560 mean 228,237,226 std 5-7 (token E6F0E4), date band 230,237,229, figure band 226,234,225; five stair edges land at y 140/209/307/419/530, slate discs x672-1015 y97-530, vermilion strip x660 y756-958. No lettering, no signature in the plate; graded white point to 250, light unsharp, 1080x1350.",
+   "layout": "date Inter 600 29px soft at 72/113; headline Bodoni Moda 800 124px, opsz 96, 3 lines y156-506, right edge 985 (95px from the side), 'paid' vermilion D9503A at 3.4:1 on the pale card (>=96px); hairline rule rgba(28,46,38,.16) at y706 and the figure line F01 Inter 600 32px ink at 72/730, set as the printed page's top margin, loss in A8352A 6.6:1; everything above top 110 and clear of the bottom 92."
+  }
+ ],
+ "chosen": "a",
+ "why": "the cover sits on the editor's art (bookmark 20261128-191440-shots-07, its note asks for the bear) and tells the selective fall in one glance"
 }
