@@ -3,8 +3,11 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-10T08:53:41+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "auto-pick",
-  "why": "no editor pick within 60 min \u2014 the studio's pick",
-  "kicked_at": "2026-12-10T08:53:41+05:30"
+  "why": "no editor pick within 60 min — the studio's pick",
+  "kicked_at": "2026-12-10T08:53:41+05:30",
+  "started": "2026-12-10T08:55:58+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
