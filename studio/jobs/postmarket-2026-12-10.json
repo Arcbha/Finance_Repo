@@ -103,18 +103,22 @@
   {
    "stage": "spacing",
    "at": "2026-12-10T12:02:46Z"
+  },
+  {
+   "stage": "spacing-fix",
+   "at": "2026-12-10T12:02:52Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "spacing",
- "updated": "2026-12-10T12:02:46Z",
+ "stage": "spacing-fix",
+ "updated": "2026-12-10T12:02:52Z",
  "branch": "main",
  "where": "github",
- "agent": "spacer",
- "progress": "6 slides 2-7 re-spaced, 0 violations",
- "next": "spacing fix then freshness+desk",
+ "agent": "flash",
+ "progress": "",
+ "next": "freshness+desk",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,
