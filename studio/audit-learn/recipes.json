@@ -2732,19 +2732,6 @@
   {
    "post": "midday-2026-12-09",
    "kind": "carousel",
-   "at": "2026-12-09T10:12:26Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/midday-2026-12-09-cover/loop.mp4"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
    "at": "2026-12-09T10:24:31Z",
    "changed": 1,
    "changes": [
@@ -2818,63 +2805,32 @@
      "to": "studio/posters/premarket-2026-12-10-cover/loop.mp4"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T12:14:07Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/postmarket-2026-12-10-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:41:24Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:18:08Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[3].note",
-     "from": "Two people familiar report that plan, so it is not a done deal. The other deadli",
-     "to": "Two people familiar report that plan, so it is not a done deal. Tata Sons is unl"
-    },
-    {
-     "path": "slides[5].cite",
-     "from": null,
-     "to": "F13, F14"
-    },
-    {
-     "path": "slides[5].left.note",
-     "from": "Blackstone sells 1.74 crore shares worth ₹4,159 crore, 5.3% under Wednesday's ₹2",
-     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, about ₹4,159 c"
-    },
-    {
-     "path": "slides[5].left.tone",
-     "from": "neg",
-     "to": ""
-    },
-    {
-     "path": "slides[5].right.note",
-     "from": "3% of the company; Coal India a letter of award; JSW Infrastructure and Power Gr",
-     "to": "The government sells 3% of the company in an offer for sale, a stake sale on the"
-    },
-    {
-     "path": "slides[5].right.tone",
-     "from": "pos",
-     "to": ""
-    },
-    {
-     "path": "slides[5].source",
-     "from": "F13, F14, F15",
-     "to": "F13, F14"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
@@ -2908,6 +2864,28 @@
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T12:06:59Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T12:15:14Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T12:16:22Z",
    "changed": 0,
    "changes": [
     {

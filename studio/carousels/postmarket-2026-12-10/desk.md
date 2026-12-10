@@ -60,3 +60,7 @@ On its idea the cover beats the bookmark: the bear's tree keeps most of its frui
 vermilion fruit drops — selective loss in one glance, and the Fed's dots do not need a chart. I could not read the loop
 pixels (OCR of out/01.png is mid-animation), so the art-level "does it beat the editor's picture" call sits with the
 director; the idea does, and that is the harder half.
+
+## Verdict after fixes (planner, final render)
+PASS — fixes 1–3 applied: slide 4 selectivity line printed in the closer (copy[1] removed); slide 3 claim reworded to the hawkish-outlook / FII-flow source (notes.md); slide 5 names Steel Authority of India. Audit PASS, freshness PASS, cover loop PASS.
+Cold read: PASS (slides 4 and 5 fixed as listed; planner re-read the reworded lines against notes.md)

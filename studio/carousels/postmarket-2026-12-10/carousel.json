@@ -21,7 +21,12 @@
     "brand": "#A8352A",
     "swipe": "#1C2E26"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "clip": {
+    "src": "studio/posters/postmarket-2026-12-10-cover/loop.mp4",
+    "from": 0,
+    "to": 4
+   }
   },
   {
    "type": "clip",

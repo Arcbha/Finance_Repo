@@ -115,18 +115,21 @@
   {
    "stage": "audit-round-2",
    "at": "2026-12-10T12:10:20Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-10T12:16:29Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
- "stage": "audit-round-2",
- "updated": "2026-12-10T12:10:20Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-10T12:16:29Z",
  "branch": "main",
  "where": "github",
  "agent": "planner",
  "progress": "",
- "next": "cover loop",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,

@@ -20,8 +20,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 7 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** postmarket-2026-12-10 — slide 1 is a still
-- **Cleared before** on evening-2026-12-09 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-09-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
+- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-10-cover/loop.mp4; `slides[0].clip.to` → 4
 
 ## Spacing — failed in 7 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -32,7 +32,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 7 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** postmarket-2026-12-10 — review is older than the latest render — review again
-- **Cleared before** on premarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 
 ## Text contrast — failed in 6 of the last 10 posts

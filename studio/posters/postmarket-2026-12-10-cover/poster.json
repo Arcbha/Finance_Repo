@@ -3,7 +3,10 @@
  "story": "The Fed held rates but its tone stiffened; India's close paid for it — Nifty 50 shut at 25,719.45, down 0.94%, as the Fed's signal cost the most leveraged end of the index.",
  "mode": "learn",
  "for": "carousel-cover",
- "size": [1080, 1350],
+ "size": [
+  1080,
+  1350
+ ],
  "scale": 1,
  "references": [
   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-07-postmarket-2026-12-10.jpg",
@@ -11,24 +14,40 @@
   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-02-postmarket-2026-12-10.jpg"
  ],
  "concepts": [
-  {"id": "c", "kind": "wild", "from": "story",
-   "idea": "Photographed cut paper: a celadon paper staircase carrying slate-blue dots climbs to 2027; its shadow falls on India's printed closing page, from which two columns (IT, metal) are torn and curl up — cause and cost in one physical object."}
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "idea": "Photographed cut paper: a celadon paper staircase carrying slate-blue dots climbs to 2027; its shadow falls on India's printed closing page, from which two columns (IT, metal) are torn and curl up — cause and cost in one physical object."
+  }
  ],
  "moves": [
-  {"move": "the market as a folk orchard where the fall is selective — two bare branches on one tree, the rest of the crown still full",
-   "why": "the index number alone cannot say who paid; the empty branches do, in one glance, without a chart"},
-  {"move": "the mythic animal as the reader's stand-in: the beast's head cropped by the bottom edge, eyes level with the falling fruit",
-   "why": "the editor's wolf put a watcher in the frame; the bear makes the viewer look up at the same branches the headline names"},
-  {"move": "the loss set as a lone tabular figure on the sky, the level carried in the title attribute and the notes",
-   "why": "12-word cover budget: one token for the move keeps the claim's words intact and lets the number act"}
+  {
+   "move": "the market as a folk orchard where the fall is selective — two bare branches on one tree, the rest of the crown still full",
+   "why": "the index number alone cannot say who paid; the empty branches do, in one glance, without a chart"
+  },
+  {
+   "move": "the mythic animal as the reader's stand-in: the beast's head cropped by the bottom edge, eyes level with the falling fruit",
+   "why": "the editor's wolf put a watcher in the frame; the bear makes the viewer look up at the same branches the headline names"
+  },
+  {
+   "move": "the loss set as a lone tabular figure on the sky, the level carried in the title attribute and the notes",
+   "why": "12-word cover budget: one token for the move keeps the claim's words intact and lets the number act"
+  }
  ],
  "newMove": "selective fall as bare branches on one folk tree — the orchard shows which side of the index paid while the crown stays full (no chart, no arrows)",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
- "fonts": {"display": "Fraunces", "body": "Inter"},
+ "fonts": {
+  "display": "Fraunces",
+  "body": "Inter"
+ },
  "layers": [],
  "html": "poster.html",
  "facts": [
-  {"text": "Nifty 50 closed 25,719.45, down 0.94% on 10 December 2026 — Yahoo ^NSEI 15:30 close + NSE api/allIndices 15:30 close", "cite": "F01"}
+  {
+   "text": "Nifty 50 closed 25,719.45, down 0.94% on 10 December 2026 — Yahoo ^NSEI 15:30 close + NSE api/allIndices 15:30 close",
+   "cite": "F01"
+  }
  ],
  "credits": [],
  "caption": "The Fed raised. India's close paid for it. Nifty 50 shut at 25,719.45, down 0.94% (Yahoo ^NSEI + NSE api/allIndices, 10 December).",
@@ -55,7 +74,11 @@
    "source": "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-07-postmarket-2026-12-10.jpg",
    "why": "the editor's own bookmark for this post (its note asks for the bear): a beast cropped by the bottom edge, a slim folk tree with a tower trunk, dry-brush gouache on paper",
    "taste": {
-    "from": ["20261128-191440-shots-07", "20261128-191440-shots-44", "20261128-191440-shots-02"],
+    "from": [
+     "20261128-191440-shots-07",
+     "20261128-191440-shots-44",
+     "20261128-191440-shots-02"
+    ],
     "took": "grammar only: low camera on the beast's eye-line, head cropped by the bottom edge, hedge row of stylised trees, tower-as-trunk silhouette, dry-brush gouache on paper with visible paper grain"
    }
   },
@@ -78,6 +101,7 @@
  "motion": {
   "action": "The whole tree crown sways slowly left and right in a breeze, its leaves and hanging fruit rocking on their stems, while the bear's head rises and settles as it breathes and its eyes track along the bare branches.",
   "still": "The celadon sky, the hedge row, the rail band and the fallen fruit in the grass.",
-  "loop": "pingpong"
+  "loop": "pingpong",
+  "review": "pass: the bear's head rises over the bottom edge and settles back while the tree crown and hanging fruit sway; headline and figure stay still; no hole or half-object in the strip"
  }
 }

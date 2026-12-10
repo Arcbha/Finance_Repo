@@ -1,7 +1,8 @@
-# Sameness review — postmarket-2026-12-10
+# Sameness review — postmarket-2026-12-10 (re-run on final render)
 
-Method: blind, pictures only (contact.jpg + out/01–08 renders + recent.jpg), read at
-picture level — no carousel.json, storyboard, notes or look names opened.
+Method: blind, pictures only (contact.jpg + out/02–08 + recent.jpg) — no carousel.json,
+storyboard, notes or look names opened. Art unchanged since the first review; slides 3/4/5
+copy/layout re-checked, slide 1 now the loop clip.
 
 ## Elements of this post (recorded)
 | el | phrase | where |
@@ -17,26 +18,22 @@ picture level — no carousel.json, storyboard, notes or look names opened.
 | E575 | enlarged rupee figure set inline inside the body sentence | 7 |
 
 ## Resting check
-- Resting list for this post: **E218** only (dark and light alternating grounds before a
-  solid follow card; carousel-20261205, postmarket-2026-12-04).
-- Grounds here: pale, pale, pale, pale, **dark (5)**, pale, pale, follow card. One dark
-  slide inside pale ones is not an alternating rhythm, and nothing before the follow card
-  flips dark/light/dark — E218 not present. No other recorded element is resting.
-- E030 (giant numeral beside the headline) appears in carousel-20261205 and
-  postmarket-2026-12-09: used once inside the last-5 window, so it is not resting —
-  flagged below as a watch item, not a fail.
+- Resting list: **E218** only (dark/light alternating grounds before a solid follow card,
+  postmarket-2026-12-04, carousel-20261205). Grounds here: pale, pale, pale, pale,
+  **dark (5)**, pale, pale, follow card — one dark slide inside pale ones, not an
+  alternating rhythm before the follow card. E218 not present; no recorded element resting.
 
-## Measurements
-- Composition echo: worst post 0.672 (premarket-2026-12-09), best slide pair 0.715
-  (my 4 ≈ their 4) — under the fail line.
-- Fresh build: page structure not copied; only my follow card ≈ previous follow cards
-  (0.81), which is the fixed chrome.
+## Measurements (engine, no words)
+- Composition echo: worst post 0.668 (premarket-2026-12-09), best slide pair 0.738
+  (my 4 ≈ their 4) — under the fail lines 0.75 / 0.86.
+- Fresh build: 0.11 worst page-structure overlap (premarket-2026-12-09); only the fixed
+  follow card matches, that is chrome.
 
 ## Fixes
-None for this post. Watch items for the next one (not fails today):
-1. Every slide sits on a painted wash ground — E569 is now in the ledger; break it on the
-   next post with at least two flat, panel-only slides.
+None for this post. Watch items for the next one:
+1. Every slide sits on a painted wash ground — E569 is now in the ledger; break it next
+   with at least two flat, panel-only slides.
 2. E030 giant numeral beside the headline has run in two of the last four posts; retire it
-   for one edition.
+   one edition.
 
 Verdict: PASS
