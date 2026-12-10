@@ -57,14 +57,18 @@
    "stage": "adopted",
    "at": "2026-12-10T09:40:05Z",
    "note": "from main into claude/awesome-goodall-9mxvb1"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-10T09:40:26Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "copy-7-8",
  "next": "slide art 2-4",
- "updated": "2026-12-10T09:40:06Z",
+ "updated": "2026-12-10T09:40:27Z",
  "branch": "claude/awesome-goodall-9mxvb1",
  "where": "chat",
  "agent": "flash",
@@ -97,6 +101,5 @@
   "total_pct": 19.0,
   "runs": 2
  },
- "blocked": "Flash relay returned HTTP 402 (payment required) at slide art 2-4. Cover a finished, copy for slides 2-8 written; art, render, audit, desk review still to do. Top up DeepSeek credit or let the Sol coordinator continue.",
  "session_url": "https://claude.ai/code/session_018j86vuxqwLb9s6mgFRpsdT"
 }
