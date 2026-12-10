@@ -40,19 +40,22 @@
    "stage": "adopted",
    "at": "2026-12-10T16:02:39Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-10T16:02:40Z"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "options",
  "next": "concept html + poster.py concepts + --options",
- "updated": "2026-12-10T16:02:39Z",
+ "updated": "2026-12-10T16:02:40Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
  "progress": "",
- "blocked": "COVER OPTIONS evening-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; the editor picks, or the studio picks after 60 min",
  "cost": {
   "session_pct": 19.0,
   "weekly_pct": 2.0,
