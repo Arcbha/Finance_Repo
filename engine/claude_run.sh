@@ -83,6 +83,8 @@ try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none c
     echo "── account $L: the run failed ($why)"
     python3 engine/accounts.py failed "$L" "$why"
     if [ "$fail_retries" -ge 1 ]; then echo "── already retried once on another account — giving up"; return 1; fi
+    # the planner blocks a job on purpose (a stage that failed twice): another account would only repeat it (2026-12-10)
+    if [ -n "${CLAUDE_RUN_NO_FAIL_RETRY:-}" ]; then echo "── no retry on another account for this run"; return 1; fi
     if [ "$BUDGET" -gt 0 ] && [ $((BUDGET - SECONDS)) -lt "$MIN_RETRY" ]; then echo "── no time left in this run for a retry"; return 1; fi
     fail_retries=1; echo "── retrying once on the next account"
     continue_note "it failed: $why"

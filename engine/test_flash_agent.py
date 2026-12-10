@@ -63,5 +63,34 @@ class FlashAgentTests(unittest.TestCase):
         self.assertEqual(msgs[-1]["content"][0]["content"], "x" * 9000)
 
 
+class Cut(BaseHTTPRequestHandler):
+    calls = []
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+        Cut.calls.append(body)
+        out = ({"content": [{"type": "text", "text": "writing"}], "stop_reason": "max_tokens", "usage": {}} if len(Cut.calls) == 1
+               else {"content": [{"type": "text", "text": "DONE · in pieces"}], "stop_reason": "end_turn", "usage": {}})
+        data = json.dumps(out).encode()
+        self.send_response(200); self.send_header("content-length", str(len(data))); self.end_headers(); self.wfile.write(data)
+
+    def log_message(self, *a):
+        pass
+
+
+class CutReplyTests(unittest.TestCase):
+    def test_cut_reply_is_retried_in_pieces(self):
+        server = HTTPServer(("127.0.0.1", 0), Cut)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "b.md").write_text("Write the slides.")
+            env = dict(os.environ, RM_FLASH_RELAY=f"http://127.0.0.1:{server.server_port}", RM_FLASH_LOG=str(Path(tmp, "l")))
+            r = subprocess.run([sys.executable, str(ROOT / "engine/flash_agent.py"), "--brief-file", str(Path(tmp, "b.md"))],
+                               env=env, capture_output=True, text=True, timeout=60)
+        server.shutdown()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("smaller pieces", json.dumps(Cut.calls[1]["messages"][-1]))
+
+
 if __name__ == "__main__":
     unittest.main()
