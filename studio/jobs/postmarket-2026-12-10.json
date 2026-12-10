@@ -1,165 +1,161 @@
 {
- "id": "postmarket-2026-12-10",
- "started": "2026-12-10T10:30:45Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-10T10:30:45Z",
-   "note": "/postmarket 2026-12-10"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-10T10:34:06Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-10T10:37:15Z"
-  },
-  {
-   "stage": "desk-picks",
-   "at": "2026-12-10T10:37:20Z"
-  },
-  {
-   "stage": "prep",
-   "at": "2026-12-10T10:39:39Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-10T10:43:38Z"
-  },
-  {
-   "stage": "cover-a",
-   "at": "2026-12-10T10:48:30Z"
-  },
-  {
-   "stage": "cover-c",
-   "at": "2026-12-10T10:51:05Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-10T10:51:28Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-10T10:51:28Z",
-   "note": "COVER OPTIONS postmarket-2026-12-10: two covers in RM Inbox"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-10T11:00:19Z"
-  },
-  {
-   "stage": "cover-pick",
-   "at": "2026-12-10T11:00:33Z"
-  },
-  {
-   "stage": "cover-a-finish",
-   "at": "2026-12-10T11:03:48Z"
-  },
-  {
-   "stage": "copy-2-4",
-   "at": "2026-12-10T11:07:20Z"
-  },
-  {
-   "stage": "copy-5-8",
-   "at": "2026-12-10T11:10:14Z"
-  },
-  {
-   "stage": "art-3-5",
-   "at": "2026-12-10T11:18:36Z"
-  },
-  {
-   "stage": "build-2-4",
-   "at": "2026-12-10T11:25:45Z"
-  },
-  {
-   "stage": "build-3-5",
-   "at": "2026-12-10T11:30:29Z"
-  },
-  {
-   "stage": "build-6-7",
-   "at": "2026-12-10T11:34:20Z"
-  },
-  {
-   "stage": "audit-1",
-   "at": "2026-12-10T11:35:19Z"
-  },
-  {
-   "stage": "gouache-2-4",
-   "at": "2026-12-10T11:40:30Z"
-  },
-  {
-   "stage": "typeset-5-7",
-   "at": "2026-12-10T11:50:27Z"
-  },
-  {
-   "stage": "fix-6-7",
-   "at": "2026-12-10T11:52:58Z"
-  },
-  {
-   "stage": "audit-round-1",
-   "at": "2026-12-10T11:57:05Z"
-  },
-  {
-   "stage": "spacing",
-   "at": "2026-12-10T12:02:46Z"
-  },
-  {
-   "stage": "spacing-fix",
-   "at": "2026-12-10T12:02:52Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-10T12:08:24Z"
-  },
-  {
-   "stage": "audit-round-2",
-   "at": "2026-12-10T12:10:20Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-10T12:16:29Z"
-  }
- ],
- "command": "/postmarket 2026-12-10",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-10T12:16:29Z",
- "branch": "main",
- "where": "github",
- "agent": "planner",
- "progress": "",
- "cost": {
-  "session_pct": 14.0,
-  "weekly_pct": 1.0,
-  "account": "B",
-  "accounts": [
-   "main",
-   "B"
+  "id": "postmarket-2026-12-10",
+  "started": "2026-12-10T10:30:45Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-10T10:30:45Z",
+      "note": "/postmarket 2026-12-10"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-10T10:34:06Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-10T10:37:15Z"
+    },
+    {
+      "stage": "desk-picks",
+      "at": "2026-12-10T10:37:20Z"
+    },
+    {
+      "stage": "prep",
+      "at": "2026-12-10T10:39:39Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-10T10:43:38Z"
+    },
+    {
+      "stage": "cover-a",
+      "at": "2026-12-10T10:48:30Z"
+    },
+    {
+      "stage": "cover-c",
+      "at": "2026-12-10T10:51:05Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-10T10:51:28Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-10T10:51:28Z",
+      "note": "COVER OPTIONS postmarket-2026-12-10: two covers in RM Inbox"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-10T11:00:19Z"
+    },
+    {
+      "stage": "cover-pick",
+      "at": "2026-12-10T11:00:33Z"
+    },
+    {
+      "stage": "cover-a-finish",
+      "at": "2026-12-10T11:03:48Z"
+    },
+    {
+      "stage": "copy-2-4",
+      "at": "2026-12-10T11:07:20Z"
+    },
+    {
+      "stage": "copy-5-8",
+      "at": "2026-12-10T11:10:14Z"
+    },
+    {
+      "stage": "art-3-5",
+      "at": "2026-12-10T11:18:36Z"
+    },
+    {
+      "stage": "build-2-4",
+      "at": "2026-12-10T11:25:45Z"
+    },
+    {
+      "stage": "build-3-5",
+      "at": "2026-12-10T11:30:29Z"
+    },
+    {
+      "stage": "build-6-7",
+      "at": "2026-12-10T11:34:20Z"
+    },
+    {
+      "stage": "audit-1",
+      "at": "2026-12-10T11:35:19Z"
+    },
+    {
+      "stage": "gouache-2-4",
+      "at": "2026-12-10T11:40:30Z"
+    },
+    {
+      "stage": "typeset-5-7",
+      "at": "2026-12-10T11:50:27Z"
+    },
+    {
+      "stage": "fix-6-7",
+      "at": "2026-12-10T11:52:58Z"
+    },
+    {
+      "stage": "audit-round-1",
+      "at": "2026-12-10T11:57:05Z"
+    },
+    {
+      "stage": "spacing",
+      "at": "2026-12-10T12:02:46Z"
+    },
+    {
+      "stage": "spacing-fix",
+      "at": "2026-12-10T12:02:52Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-10T12:08:24Z"
+    },
+    {
+      "stage": "audit-round-2",
+      "at": "2026-12-10T12:10:20Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-10T12:16:29Z"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 10.0,
-    "weekly_pct": 1.0,
-    "minutes": 4.2
-   },
-   "B": {
-    "session_pct": 4.0,
-    "weekly_pct": 0.0,
-    "minutes": 21.1
-   }
-  },
-  "tokens": {
-   "input": 104,
-   "output": 29872,
-   "cache_read": 4054469,
-   "cache_write": 169159,
-   "total": 4253604
-  },
-  "minutes": 25.3,
-  "failovers": 0,
-  "finished": "2026-12-10T10:51:35+00:00",
-  "kind": "postmarket"
- }
+  "command": "/postmarket 2026-12-10",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-10T12:16:29Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "planner",
+  "progress": "",
+  "cost": {
+    "session_pct": 19.0,
+    "weekly_pct": 2.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 19.0,
+        "weekly_pct": 2.0,
+        "minutes": 76.5
+      }
+    },
+    "tokens": {
+      "input": 170,
+      "output": 51919,
+      "cache_read": 10828175,
+      "cache_write": 167789,
+      "total": 11048053
+    },
+    "minutes": 76.5,
+    "failovers": 0,
+    "finished": "2026-12-10T12:16:34+00:00",
+    "kind": "revise",
+    "total_pct": 33.0,
+    "runs": 2
+  }
 }

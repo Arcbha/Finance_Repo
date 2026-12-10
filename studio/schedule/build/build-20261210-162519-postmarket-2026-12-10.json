@@ -4,9 +4,42 @@
   "note": "Cover option a",
   "action": "studio-cover-pick",
   "added": "2026-12-10T10:55:19.280Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-10T16:28:40+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS",
+  "preview": "studio/carousels/postmarket-2026-12-10/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-10T17:46:37+05:30",
+  "cost": {
+    "session_pct": 19.0,
+    "weekly_pct": 2.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 19.0,
+        "weekly_pct": 2.0,
+        "minutes": 76.5
+      }
+    },
+    "tokens": {
+      "input": 170,
+      "output": 51919,
+      "cache_read": 10828175,
+      "cache_write": 167789,
+      "total": 11048053
+    },
+    "minutes": 76.5,
+    "failovers": 0,
+    "finished": "2026-12-10T12:16:34+00:00",
+    "kind": "revise",
+    "total_pct": 33.0,
+    "runs": 2
+  }
 }

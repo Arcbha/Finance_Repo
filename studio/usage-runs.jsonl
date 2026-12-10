@@ -108,3 +108,4 @@
 {"at": "2026-12-10T08:00:56+00:00", "kind": "revise", "slug": "midday-2026-12-10", "account": "B", "accounts": ["B"], "session_pct": 4.0, "weekly_pct": 1.0, "tokens": 1500149, "minutes": 13.9, "status": "limited"}
 {"at": "2026-12-10T10:26:08+00:00", "kind": "continue", "slug": "midday-2026-12-10", "account": "B", "accounts": ["B"], "session_pct": 10.0, "weekly_pct": 1.0, "tokens": 3888167, "minutes": 40.2, "status": "done"}
 {"at": "2026-12-10T10:51:35+00:00", "kind": "postmarket", "slug": "postmarket-2026-12-10", "account": "B", "accounts": ["main", "B"], "session_pct": 14.0, "weekly_pct": 1.0, "tokens": 4253604, "minutes": 25.3, "status": "done"}
+{"at": "2026-12-10T12:16:34+00:00", "kind": "revise", "slug": "postmarket-2026-12-10", "account": "B", "accounts": ["B"], "session_pct": 19.0, "weekly_pct": 2.0, "tokens": 11048053, "minutes": 76.5, "status": "done"}
