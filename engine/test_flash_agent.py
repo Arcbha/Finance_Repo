@@ -116,5 +116,35 @@ class CutReplyTests(unittest.TestCase):
         self.assertIn("smaller pieces", json.dumps(Cut.calls[1]["messages"][-1]))
 
 
+class PackTests(unittest.TestCase):
+    """E-096: the context pack goes at the top of the first message, and the stage row records calls, tools and spend"""
+    def test_pack_in_brief_and_stage_row(self):
+        Fake.calls = []
+        server = HTTPServer(("127.0.0.1", 0), Fake)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with tempfile.TemporaryDirectory() as tmp:
+            brief, log = Path(tmp, "brief.md"), Path(tmp, "stages.jsonl")
+            brief.write_text("Fix slide 2.")
+            env = dict(os.environ, RM_FLASH_RELAY=f"http://127.0.0.1:{server.server_port}", RM_FLASH_LOG=str(log))
+            car = sorted((ROOT / "studio/carousels").glob("*/carousel.json"))[-1].parent.name
+            r = subprocess.run([sys.executable, str(ROOT / "engine/flash_agent.py"), "--stage", "t", "--slug", car,
+                                "--brief-file", str(brief)], env=env, capture_output=True, text=True, timeout=60)
+            row = json.loads(log.read_text().splitlines()[-1])
+        server.shutdown()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        first = Fake.calls[0]["messages"][0]["content"]
+        self.assertIn(f"Context pack · {car}", first)
+        self.assertLess(first.index("Context pack"), first.index("Fix slide 2."))
+        self.assertLess(len(first), 6000)
+        self.assertEqual((row["turns"], row["tools"]), (2, 1))
+        self.assertGreater(row["pack_chars"], 0)
+        self.assertIn("est_usd", row)
+
+    def test_pack_unknown_slug_is_empty(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from flash_pack import pack
+        self.assertEqual(pack("no-such-post-xyz"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

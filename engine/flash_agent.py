@@ -34,6 +34,9 @@ KEEP_RECENT = 4            # tool results that are never trimmed
 
 SYSTEM = """You are a DeepSeek Flash worker in The Rupee Magazine studio (repo: {root}). You do ONE stage, exactly as the planner's
 brief says, then stop. Work like a careful production engineer:
+- Every call re-sends this whole conversation, so calls are the cost. Start from the context pack at the top of the brief (folder,
+  files, colour tokens, slides, failing gates: never re-discover them). Put independent reads/greps/commands in ONE reply as
+  several tool calls, and chain shell steps with && in one command, instead of one call per step.
 - Read narrowly: `grep` for the section you need, then `read` that range. Never read a whole file over 300 lines; never re-read a
   file you already read in this stage unless it changed. Prefer one command that prints a short answer over a long dump.
 - Audit output: never read audit.txt; run `python3 engine/audit_digest.py <slug>` (only the failing gates, one line each).
@@ -173,11 +176,22 @@ def main():
     ap.add_argument("--max-turns", type=int, default=25)
     ap.add_argument("--budget-usd", type=float, default=0.04)   # one stage never spends more than this (estimate)
     ap.add_argument("--out")
+    ap.add_argument("--slug", default=os.environ.get("SLUG", ""))   # context pack (engine/flash_pack.py); --slug '' turns it off
     a = ap.parse_args()
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
-    messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n{brief}"}]
+    ctx = ""
+    if a.slug and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", a.slug):
+        try:
+            sys.path.insert(0, str(ROOT / "engine"))
+            from flash_pack import pack
+            ctx = pack(a.slug)
+        except Exception as exc:      # noqa: BLE001 — a missing pack never stops a stage
+            ctx = ""
+            print(f"(no context pack: {exc})", file=sys.stderr)
+    messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n" + (ctx + "\n\n## Brief\n" if ctx else "") + brief}]
     used = {"input": 0, "output": 0, "cache_read": 0}
+    thinking, tools_run = 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
     seen = {}
     try:
@@ -190,6 +204,7 @@ def main():
             used["output"] += int(u.get("output_tokens") or 0)
             used["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
             content = r.get("content") or []
+            thinking += sum(len(b.get("thinking") or "") for b in content if b.get("type") == "thinking")
             messages.append({"role": "assistant", "content": content})
             calls = [b for b in content if b.get("type") == "tool_use"]
             if r.get("stop_reason") == "max_tokens" and nudged < 3:     # 2026-12-10: a cut reply lost a whole carousel.json write
@@ -207,6 +222,7 @@ def main():
                 status = "done"
                 break
             results = []
+            tools_run += len(calls)
             for b in calls:
                 out = run_tool(b["name"], b.get("input") or {})
                 key = (b["name"], json.dumps(b.get("input") or {}, sort_keys=True), out)
@@ -227,7 +243,9 @@ def main():
         print(f"Flash relay unavailable: {exc}", file=sys.stderr)
         sys.exit(2)
     report = report[-1500:] or "BLOCKED: no report"
-    row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, **used,
+    est = round((used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6, 4)
+    row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
+           "thinking_chars": thinking, "pack_chars": len(ctx), "blocked": report.startswith("BLOCKED"),
            "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
     with log.open("a") as f:

@@ -123,9 +123,14 @@ Never print a whole file; use grep or line ranges. Keep each of your turns short
 A STAGE. For each stage write a brief of 15–40 lines to /tmp/brief-<n>.md and run, as one shell command:
   python3 engine/flash_agent.py --stage <name> [--role <agent>] --brief-file /tmp/brief-<n>.md
 --role loads that agent's playbook (storyteller, spacer, freshness, desk-editor, director, critic, pop-wit, voice-coach, …).
+flash_agent.py puts the post's context pack (engine/flash_pack.py: folder, files, colour tokens, one line per slide, failing gates,
+commands) at the top of every brief by itself, so a brief never repeats file lists, tokens or gate text: it says what to change.
+Every Flash call re-sends its stage's history, so fewer calls and fewer stages is the saving: plan at most 8 Flash stages a run,
+give one stage a whole related job (all slides' layout fixes together, not one stage per gate), and run plain commands yourself
+(a render, `carousel.py --audit`, `audit_digest.py`, `jobs.py`): a stage only to run a command and report costs ~10 calls.
 A brief says: the goal in one line; the slug and the exact files to read and write; the decisions already taken (palette tokens,
 the cover option, layouts, the facts with their source file); the commands that prove it is done (render, audit, the gate names);
-what must not change; the stop condition. Run every stage in the foreground and wait for it (never in the background, never poll or sleep). A stage is ≤ 40 tool calls: split big work (slides 2–4, then 5–8). Read the report (≤ 12
+what must not change; the stop condition. Run every stage in the foreground and wait for it (never in the background, never poll or sleep). A stage is ≤ 25 tool calls: split big work (slides 2–4, then 5–8). Read the report (≤ 12
 lines). Flash's whole budget for the run is $0.20 (a relay cap: past it every call is refused and you or Sol finish the rest) — give each stage a narrow slice and use `python3 engine/audit_digest.py {{SLUG}}` (failing gates only) in fix briefs, never the whole audit. On FAILED or BLOCKED because it repeated itself or changed no file, do NOT re-run it with the same approach: do the fix yourself or `jobs.py block`. On other failures write a sharper brief and run it again — at most once — then
 `python3 engine/jobs.py block {{SLUG}} "<one line>"` and stop. After each finished stage: `python3 engine/jobs.py stage {{SLUG}} <name> --agent flash`.
 
