@@ -313,13 +313,16 @@ p7 = [
 
 # ── render ─────────────────────────────────────────────────────────────────
 jobs = []
+SECTIONS = []
 for n, parts, bg in ((2, p2, T["base"]), (3, p3, T["base"]), (4, p4, T["base"]),
                      (5, p5, T["petrol"]), (6, p6, T["base"]), (7, p7, T["celadon2"])):
     doc = HEAD_DOC + page("".join(parts), bg)
     doc = doc.replace(f'href="{FONT}"', f'href="{(ROOT / FONT[1:]).as_uri()}"')
     jobs.append((doc, BUILD / f"slide-{n}.png", False))
+    SECTIONS.append(f'<section class="page" id="s{n}" style="background:{bg}">{"".join(parts)}</section>')
 meas = asyncio.run(render_html(jobs))
 
+(BUILD / "slides.html").write_text((HEAD_DOC + "<style>.page[hidden]{display:none}</style>" + "".join(SECTIONS)).replace(f'href="{FONT}"', f'href="{(ROOT / FONT[1:]).as_uri()}"'))
 SAFE_TOP, SAFE_BOT, SAFE_L, SAFE_R = 110, 1258, 72, 1008
 for n, m in zip((2, 3, 4, 5, 6, 7), meas):
     png = BUILD / f"slide-{n}.png"

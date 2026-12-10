@@ -140,74 +140,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:45:16Z",
-   "changed": 25,
-   "changes": [
-    {
-     "path": "fourS",
-     "from": null,
-     "to": "4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓"
-    },
-    {
-     "path": "slides[0].component",
-     "from": null,
-     "to": "HOOK"
-    },
-    {
-     "path": "slides[0].medium",
-     "from": null,
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "scale"
-    },
-    {
-     "path": "slides[0].slot",
-     "from": null,
-     "to": "signature"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "3d",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[1].motif",
-     "from": "beam-pivot",
-     "to": "scale"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "photo",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].motif",
-     "from": "beam-tipped",
-     "to": "scale"
-    },
-    {
-     "path": "slides[3].medium",
-     "from": "photo",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[4].medium",
-     "from": "3d",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Eternal *^+6.05%*, top Nifty gainer.",
-     "to": "Eternal *^+6.05%*, the top Nifty gainer."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T23:28:33Z",
@@ -433,6 +365,74 @@
      "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:53:25Z",
+   "changed": 94,
+   "changes": [
+    {
+     "path": "fonts.body",
+     "from": null,
+     "to": "Inter"
+    },
+    {
+     "path": "fonts.head",
+     "from": null,
+     "to": "Archivo"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "figure"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#D9503A"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    }
+   ]
   }
  ],
  "Type ladder": [
@@ -639,77 +639,77 @@
      "to": null
     }
    ]
-  }
- ],
- "Plain English": [
+  },
   {
-   "post": "premarket-2026-12-09",
+   "post": "postmarket-2026-12-10",
    "kind": "carousel",
-   "at": "2026-12-09T03:48:24Z",
-   "changed": 61,
+   "at": "2026-12-10T11:53:25Z",
+   "changed": 94,
    "changes": [
     {
+     "path": "fonts.body",
+     "from": null,
+     "to": "Inter"
+    },
+    {
+     "path": "fonts.head",
+     "from": null,
+     "to": "Archivo"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    },
+    {
      "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#10201E"
+     "from": null,
+     "to": "#E6F0E4"
     },
     {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#9C2E22",
-     "to": "#10201E"
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#1C2E26"
     },
     {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#2F6B63",
-     "to": "#10201E"
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
     },
     {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "chart",
+     "path": "slides[0].medium",
+     "from": null,
      "to": "editor-art"
     },
     {
-     "path": "slides[1].palette.ground",
-     "from": "#F3E7C9",
-     "to": "#CFE3DA"
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "figure"
     },
     {
-     "path": "slides[2].copy[0]",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#D9503A"
     },
     {
-     "path": "slides[2].copy[2]",
-     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
-     "to": "Fed decision. A quarter-point hike is widely expected."
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#E6F0E4"
     },
     {
-     "path": "slides[2].copy[4]",
-     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
-     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+     "path": "slides[1].art",
+     "from": null,
+     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
     },
     {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
-     "to": "Follow The Rupee Magazine for the morning rupee read."
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
     }
    ]
-  },
+  }
+ ],
+ "Plain English": [
   {
    "post": "midday-2026-12-09",
    "kind": "carousel",
@@ -929,6 +929,74 @@
      "path": "slides[5].copy[3]",
      "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:54:30Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "VIX"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "S&P"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "HPL"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#E6F0E4",
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#A8352A",
+     "to": "#1C2E26"
     }
    ]
   }
@@ -1735,52 +1803,77 @@
      "to": "Eternal *^+6.05%*, the top Nifty gainer."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:53:25Z",
+   "changed": 94,
+   "changes": [
+    {
+     "path": "fonts.body",
+     "from": null,
+     "to": "Inter"
+    },
+    {
+     "path": "fonts.head",
+     "from": null,
+     "to": "Archivo"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "figure"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#D9503A"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    }
+   ]
   }
  ],
  "Words per slide": [
-  {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:48:22Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The Fed decides 12:30 AM IST Thursday, after India's close; a quarter-point hike",
-     "to": "The Fed decides 12:30 AM IST Thursday; a quarter-point hike is priced."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Six moves, one line each.",
-     "to": "Six moves."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Eternal share up *^6.05%*, top Nifty gainer.",
-     "to": "Eternal share up *^6.05%*."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Ola Electric share up *^8.2%* on a 1%+ stake buy.",
-     "to": "Ola Electric share up *^8.2%*."
-    },
-    {
-     "path": "slides[5].copy[5]",
-     "from": "Aurionpro share up *^about 2%* on a ₹150 Cr order.",
-     "to": "Aurionpro share up *^about 2%* on ₹150 Cr order."
-    },
-    {
-     "path": "slides[5].copy[6]",
-     "from": "HUDCO share up *^about 2%* on a ₹5,000 Cr loan.",
-     "to": "HUDCO share up *^about 2%* on ₹5,000 Cr loan."
-    },
-    {
-     "path": "slides[5].copy[7]",
-     "from": "Sky Gold share down *_2.3%_* on a ₹1,701 Cr sale.",
-     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
@@ -1927,90 +2020,77 @@
      "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:54:30Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "VIX"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "S&P"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "HPL"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#E6F0E4",
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#A8352A",
+     "to": "#1C2E26"
+    }
+   ]
   }
  ],
  "Text contrast": [
-  {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:58:16Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY LIMITED",
-     "to": "NSE: SWIGGY Limited"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#ECE3B4",
-     "to": "#F4EDC8"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[6].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[7].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:25:01Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#A8362A",
-     "to": "#FF8A70"
-    },
-    {
-     "path": "slides[4].chromeColors.swipe",
-     "from": "#C4C6A8",
-     "to": "#F6EEDC"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#1F2418",
-     "to": "#F6EEDC"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
@@ -2114,20 +2194,95 @@
      "to": "#17463B"
     }
    ]
-  }
- ],
- "Header contrast (pixels)": [
+  },
   {
-   "post": "midday-2026-12-09",
+   "post": "postmarket-2026-12-10",
    "kind": "carousel",
-   "at": "2026-12-09T09:59:33Z",
-   "changed": 0,
+   "at": "2026-12-10T11:54:30Z",
+   "changed": 17,
    "changes": [
     {
-     "path": "(no spec change: assets, page or engine)"
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "VIX"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "S&P"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "HPL"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#E6F0E4",
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#A8352A",
+     "to": "#1C2E26"
     }
    ]
   },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:56:27Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#E6F0E4",
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "light",
+     "to": "dark"
+    }
+   ]
+  }
+ ],
+ "Header contrast (pixels)": [
   {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
@@ -2260,6 +2415,39 @@
      "path": "slides[0].clip.src",
      "from": null,
      "to": "studio/posters/premarket-2026-12-10-cover/loop.mp4"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:55:17Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#1C2E26",
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": "#D9503A",
+     "to": null
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#E6F0E4",
+     "to": null
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "One Nifty number hides what your money did.",
+     "to": null
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": "Follow The Rupee Magazine — the dots, the fall, and where the money went.",
+     "to": null
     }
    ]
   }
@@ -2569,6 +2757,17 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:57:02Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Cover moves": [
@@ -2819,74 +3018,6 @@
  ],
  "Say what happened": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:45:16Z",
-   "changed": 25,
-   "changes": [
-    {
-     "path": "fourS",
-     "from": null,
-     "to": "4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓"
-    },
-    {
-     "path": "slides[0].component",
-     "from": null,
-     "to": "HOOK"
-    },
-    {
-     "path": "slides[0].medium",
-     "from": null,
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "scale"
-    },
-    {
-     "path": "slides[0].slot",
-     "from": null,
-     "to": "signature"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "3d",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[1].motif",
-     "from": "beam-pivot",
-     "to": "scale"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "photo",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].motif",
-     "from": "beam-tipped",
-     "to": "scale"
-    },
-    {
-     "path": "slides[3].medium",
-     "from": "photo",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[4].medium",
-     "from": "3d",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Eternal *^+6.05%*, top Nifty gainer.",
-     "to": "Eternal *^+6.05%*, the top Nifty gainer."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T23:20:34Z",
@@ -3080,6 +3211,74 @@
      "path": "slides[3].copy[0]",
      "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
      "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:53:25Z",
+   "changed": 94,
+   "changes": [
+    {
+     "path": "fonts.body",
+     "from": null,
+     "to": "Inter"
+    },
+    {
+     "path": "fonts.head",
+     "from": null,
+     "to": "Archivo"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "figure"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#D9503A"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
     }
    ]
   }
@@ -3723,6 +3922,74 @@
      "to": "#F2A65A"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:54:30Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "VIX"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "S&P"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "HPL"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#E6F0E4",
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#A8352A",
+     "to": "#1C2E26"
+    }
+   ]
   }
  ],
  "Follow accent": [
@@ -4116,6 +4383,74 @@
      "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:53:25Z",
+   "changed": 94,
+   "changes": [
+    {
+     "path": "fonts.body",
+     "from": null,
+     "to": "Inter"
+    },
+    {
+     "path": "fonts.head",
+     "from": null,
+     "to": "Archivo"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#1C2E26"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "figure"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#D9503A"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8352A"
+    }
+   ]
   }
  ],
  "Audit read every slide": [
@@ -4154,6 +4489,39 @@
      "path": "slides[7].clip.src",
      "from": null,
      "to": "studio/carousels/evening-2026-12-09/build/slide-8.png"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T11:55:17Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#1C2E26",
+     "to": "#E6F0E4"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": "#D9503A",
+     "to": null
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#E6F0E4",
+     "to": null
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "One Nifty number hides what your money did.",
+     "to": null
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": "Follow The Rupee Magazine — the dots, the fall, and where the money went.",
+     "to": null
     }
    ]
   }
@@ -4523,6 +4891,19 @@
      "path": "layers[0].photo",
      "from": "assets/seedream/option-a.png",
      "to": null
+    }
+   ]
+  }
+ ],
+ "No box behind Swipe": [
+  {
+   "post": "postmarket-2026-12-10-cover",
+   "kind": "poster",
+   "at": "2026-12-10T11:56:34Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
