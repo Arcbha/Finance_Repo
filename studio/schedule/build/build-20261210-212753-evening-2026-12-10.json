@@ -3,10 +3,41 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-10T21:27:53+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "started": "2026-12-10T21:30:57+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "Record the Seedream artwork path before finishing.",
+  "finished": "2026-12-10T21:55:43+05:30",
+  "cost": {
+    "session_pct": 22.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 22.0,
+        "weekly_pct": 1.0,
+        "minutes": 23.6
+      }
+    },
+    "tokens": {
+      "input": 182,
+      "output": 45812,
+      "cache_read": 8549191,
+      "cache_write": 235963,
+      "total": 8831148
+    },
+    "minutes": 23.6,
+    "failovers": 0,
+    "finished": "2026-12-10T16:25:41+00:00",
+    "kind": "revise",
+    "total_pct": 41.0,
+    "runs": 2
+  }
 }

@@ -1,119 +1,115 @@
 {
- "id": "evening-2026-12-10",
- "started": "2026-12-10T14:07:51Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-10T14:07:51Z",
-   "note": "/deepdive evening 2026-12-10"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-10T14:09:21Z"
-  },
-  {
-   "stage": "plan",
-   "at": "2026-12-10T14:10:22Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-10T14:13:41Z"
-  },
-  {
-   "stage": "cover-brief",
-   "at": "2026-12-10T14:13:57Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-10T14:16:10Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-10T14:42:58Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-10T14:42:59Z",
-   "note": "COVER OPTIONS evening-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; the editor picks, or the studio picks after 60 min"
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-10T16:02:39Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-10T16:02:40Z"
-  },
-  {
-   "stage": "cover-final",
-   "at": "2026-12-10T16:04:10Z"
-  },
-  {
-   "stage": "copy",
-   "at": "2026-12-10T16:05:28Z"
-  },
-  {
-   "stage": "art-2-4",
-   "at": "2026-12-10T16:07:53Z"
-  },
-  {
-   "stage": "art-5-8",
-   "at": "2026-12-10T16:10:08Z"
-  },
-  {
-   "stage": "wire-5-8",
-   "at": "2026-12-10T16:13:59Z"
-  },
-  {
-   "stage": "audit",
-   "at": "2026-12-10T16:18:09Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-10T16:25:33Z",
-   "note": "audit: only Sameness review fails (same-day echo of postmarket-2026-12-10 gouache/pale panel look); desk: fixes applied, no clean PASS after 2 rounds; cover loop motion loosens mid-cycle"
-  }
- ],
- "command": "/deepdive evening 2026-12-10",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-10T16:25:33Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "",
- "cost": {
-  "session_pct": 19.0,
-  "weekly_pct": 2.0,
-  "account": "B",
-  "accounts": [
-   "main",
-   "B"
+  "id": "evening-2026-12-10",
+  "started": "2026-12-10T14:07:51Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-10T14:07:51Z",
+      "note": "/deepdive evening 2026-12-10"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-10T14:09:21Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-10T14:10:22Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-10T14:13:41Z"
+    },
+    {
+      "stage": "cover-brief",
+      "at": "2026-12-10T14:13:57Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-10T14:16:10Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-10T14:42:58Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-10T14:42:59Z",
+      "note": "COVER OPTIONS evening-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; the editor picks, or the studio picks after 60 min"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-10T16:02:39Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-10T16:02:40Z"
+    },
+    {
+      "stage": "cover-final",
+      "at": "2026-12-10T16:04:10Z"
+    },
+    {
+      "stage": "copy",
+      "at": "2026-12-10T16:05:28Z"
+    },
+    {
+      "stage": "art-2-4",
+      "at": "2026-12-10T16:07:53Z"
+    },
+    {
+      "stage": "art-5-8",
+      "at": "2026-12-10T16:10:08Z"
+    },
+    {
+      "stage": "wire-5-8",
+      "at": "2026-12-10T16:13:59Z"
+    },
+    {
+      "stage": "audit",
+      "at": "2026-12-10T16:18:09Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-10T16:25:33Z",
+      "note": "audit: only Sameness review fails (same-day echo of postmarket-2026-12-10 gouache/pale panel look); desk: fixes applied, no clean PASS after 2 rounds; cover loop motion loosens mid-cycle"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 11.0,
+  "command": "/deepdive evening 2026-12-10",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-10T16:25:33Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "cost": {
+    "session_pct": 22.0,
     "weekly_pct": 1.0,
-    "minutes": 3.4
-   },
-   "B": {
-    "session_pct": 8.0,
-    "weekly_pct": 1.0,
-    "minutes": 35.6
-   }
-  },
-  "tokens": {
-   "input": 114,
-   "output": 34834,
-   "cache_read": 4550600,
-   "cache_write": 177535,
-   "total": 4763083
-  },
-  "minutes": 39.0,
-  "failovers": 0,
-  "finished": "2026-12-10T14:43:05+00:00",
-  "kind": "evening"
- }
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 22.0,
+        "weekly_pct": 1.0,
+        "minutes": 23.6
+      }
+    },
+    "tokens": {
+      "input": 182,
+      "output": 45812,
+      "cache_read": 8549191,
+      "cache_write": 235963,
+      "total": 8831148
+    },
+    "minutes": 23.6,
+    "failovers": 0,
+    "finished": "2026-12-10T16:25:41+00:00",
+    "kind": "revise",
+    "total_pct": 41.0,
+    "runs": 2
+  }
 }

@@ -111,3 +111,4 @@
 {"at": "2026-12-10T12:16:34+00:00", "kind": "revise", "slug": "postmarket-2026-12-10", "account": "B", "accounts": ["B"], "session_pct": 19.0, "weekly_pct": 2.0, "tokens": 11048053, "minutes": 76.5, "status": "done"}
 {"at": "2026-12-10T13:12:04+00:00", "kind": "menu", "slug": "menu-evening-2026-12-10", "account": "B", "accounts": ["B"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 608584, "minutes": 3.5, "status": "done"}
 {"at": "2026-12-10T14:43:05+00:00", "kind": "evening", "slug": "evening-2026-12-10", "account": "B", "accounts": ["main", "B"], "session_pct": 19.0, "weekly_pct": 2.0, "tokens": 4763083, "minutes": 39.0, "status": "failed"}
+{"at": "2026-12-10T16:25:41+00:00", "kind": "revise", "slug": "evening-2026-12-10", "account": "B", "accounts": ["B"], "session_pct": 22.0, "weekly_pct": 1.0, "tokens": 8831148, "minutes": 23.6, "status": "failed"}
