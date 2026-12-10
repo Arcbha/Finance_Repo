@@ -362,6 +362,49 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "title": "The Fed raised. India's close paid for it.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-10-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-10-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-10T10:51:27Z",
+   "created": "2026-12-10T10:30:45Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-10-cover",
+    "chosen": "a",
+    "why": "the cover sits on the editor's art (bookmark 20261128-191440-shots-07, its note asks for the bear) and tells the selective fall in one glance",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The Fed raised. India's close paid for it.",
+      "idea": "Folk gouache orchard: a charcoal-grey bear rises over the bottom edge and looks up at the market's tower-tree, whose two left branches stand bare, their vermilion fruit fallen in the grass; the rest of the crown stays full.",
+      "beats": "the editor's wolf recast as the bear (bookmark note); the selective fall shown as two bare branches; moon and ochre sky dropped for a celadon daylight wash",
+      "src": "studio/posters/postmarket-2026-12-10-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The Fed raised. India's close paid for it.",
+      "idea": "Photographed cut paper: a celadon paper staircase carrying slate-blue dots climbs to 2027; its shadow falls on India's printed closing page, from which two columns (IT, metal) are torn and curl up.",
+      "beats": "cause and cost in one physical object; the paper does the maths; first photographed-craft cover in the last five posts",
+      "src": "studio/posters/postmarket-2026-12-10-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-10",
    "kind": "carousel",
    "title": "163% up, now HFCL splits in two",

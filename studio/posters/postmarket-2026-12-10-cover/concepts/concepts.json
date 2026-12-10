@@ -21,7 +21,9 @@
    "plate": "assets/seedream/option-a-2.png",
    "plateFramed": "assets/option-a-plate.jpg",
    "plateNote": "Seedream 5.5, reimagined from the editor art (gouache bear + tower-tree). Sky graded to token E6F0E4 (230,240,228), grain matched, 1080x1350.",
-   "layout": "date 113px left; figure line F01 32px right, both above 110px chrome. Headline Fraunces 900 120px, 3 lines from y152, block 152-498; \"paid\" vermilion D9503A on clean sky (3.45:1 large-text); \"for it.\" rests on the crown's pale top leaves (ink 4.7:1 worst decile) — deliberate depth by overlap. Crown top y387-497, bear eyes y1180-1232, bottom 92px is fur and empty of type."
+   "layout": "date 113px left; figure line F01 32px right, both above 110px chrome. Headline Fraunces 900 120px, 3 lines from y152, block 152-498; \"paid\" vermilion D9503A on clean sky (3.45:1 large-text); \"for it.\" rests on the crown's pale top leaves (ink 4.7:1 worst decile) — deliberate depth by overlap. Crown top y387-497, bear eyes y1180-1232, bottom 92px is fur and empty of type.",
+   "src": "studio/posters/postmarket-2026-12-10-cover/concepts/a.jpg",
+   "slides_src": []
   },
   {
    "id": "c",
@@ -42,7 +44,9 @@
    "seedreamAsset": "studio/posters/postmarket-2026-12-10-cover/assets/seedream/option-c-2.png",
    "plateFramed": "assets/option-c-plate.jpg",
    "plateNote": "Seedream 5.5, new from the story (no --ref: the editor's gouache bookmark would have pulled the medium back to gouache; the taste-sheet bookmarks were grammar only). First pass (option-c.png) came back dark/sage with a heavy shadow mass; second pass set the table to pale celadon card. Measured on the framed plate: empty upper-left x72-650 y110-560 mean 228,237,226 std 5-7 (token E6F0E4), date band 230,237,229, figure band 226,234,225; five stair edges land at y 140/209/307/419/530, slate discs x672-1015 y97-530, vermilion strip x660 y756-958. No lettering, no signature in the plate; graded white point to 250, light unsharp, 1080x1350.",
-   "layout": "date Inter 600 29px soft at 72/113; headline Bodoni Moda 800 124px, opsz 96, 3 lines y156-506, right edge 985 (95px from the side), 'paid' vermilion D9503A at 3.4:1 on the pale card (>=96px); hairline rule rgba(28,46,38,.16) at y706 and the figure line F01 Inter 600 32px ink at 72/730, set as the printed page's top margin, loss in A8352A 6.6:1; everything above top 110 and clear of the bottom 92."
+   "layout": "date Inter 600 29px soft at 72/113; headline Bodoni Moda 800 124px, opsz 96, 3 lines y156-506, right edge 985 (95px from the side), 'paid' vermilion D9503A at 3.4:1 on the pale card (>=96px); hairline rule rgba(28,46,38,.16) at y706 and the figure line F01 Inter 600 32px ink at 72/730, set as the printed page's top margin, loss in A8352A 6.6:1; everything above top 110 and clear of the bottom 92.",
+   "src": "studio/posters/postmarket-2026-12-10-cover/concepts/c.jpg",
+   "slides_src": []
   }
  ],
  "chosen": "a",
