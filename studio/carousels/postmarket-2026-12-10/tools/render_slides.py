@@ -7,6 +7,7 @@ Run: python3 studio/carousels/postmarket-2026-12-10/tools/render_slides.py
 """
 import asyncio
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -150,16 +151,69 @@ for i, (lab, val, pct) in enumerate(quiet):
     ]
 p4.append(div("head ink", c4[-1], "left:72px;top:1166px;width:936px;font-size:34px", "caption"))
 
+# ── slide 3 · signature-follow / full-bleed-caption ────────────────────────
+c3 = S[2]["copy"]
+
+
+def with_pct(txt, style):
+    """Escape txt, wrapping each number% run in a coloured span; the string stays verbatim."""
+    out = []
+    for part in re.split(r"(\d[\d,]*(?:\.\d+)?%)", txt):
+        if part and re.fullmatch(r"\d[\d,]*(?:\.\d+)?%", part):
+            out.append(f'<span style="{style}">{escape(part)}</span>')
+        else:
+            out.append(escape(part or ""))
+    return "".join(out)
+
+
+R4 = with_pct(c3[4], "color:" + tok("loss_text"))
+p3 = [
+    f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
+    f'background:url(\'{(POST / "assets/seedream/slide-3-watcher-b.png").as_uri()}\') '
+    f'center/cover no-repeat"></div>',
+    band(150, 1104, T["scrim"], 0, 600),
+    div("kick soft", c3[0], "left:72px;top:186px", "kicker"),
+    div("head ink", c3[1], "left:72px;top:238px;width:460px;font-size:64px", "head"),
+    div("lead ink", c3[2], "left:72px;top:584px;width:460px;font-size:34px;line-height:1.35", "body"),
+    div("lead ink", c3[3], "left:72px;top:694px;width:460px;font-size:34px;line-height:1.35", "body"),
+    f'<div class="g lead ink" data-t data-role="figure" style="left:72px;top:804px;width:460px;'
+    f'font-size:36px;line-height:1.3">{R4}</div>',
+    div("note", c3[5], f"left:72px;top:1118px;width:460px;font-size:34px;font-weight:600;"
+                       f"color:{tok('accent_text')}", "follow"),
+]
+
+# ── slide 5 · wild / dark — the coil engraving carries the frame ───────────
+c5 = S[4]["copy"]
+R5 = with_pct(c5[3], "color:" + tok("accent_hi"))
+p5 = [
+    f'<div class="g" style="left:0;top:0;width:1080px;height:1350px;'
+    f'background:url(\'{(POST / "assets/seedream/slide-5-coil-b.png").as_uri()}\') '
+    f'center/cover no-repeat"></div>',
+    band(110, 78, C["dark"]["scrim"], 0, 486),
+    div("kick", c5[0], f"left:72px;top:128px;color:{tok('soft_dark')}", "kicker"),
+    band(994, 264, T["petrol"], 0, 1080),
+    div("head", c5[1], f"left:72px;top:1002px;width:936px;font-size:54px;line-height:1.12;"
+                       f"color:{tok('celadon')}", "head"),
+    div("lead", c5[2], f"left:72px;top:1128px;width:936px;font-size:32px;line-height:1.2;"
+                       f"color:{tok('soft_dark')}", "body"),
+    f'<div class="g lead" data-t data-role="body" style="left:72px;top:1172px;width:936px;'
+    f'font-size:32px;line-height:1.2;color:{tok("celadon")}">{R5}</div>',
+    f'<div class="g lead" data-t data-role="figure" style="left:72px;top:1216px;width:936px;'
+    f'font-size:28px;letter-spacing:-.01em;line-height:1.2;color:{tok("soft_dark")}">'
+    f'{escape(c5[4]).replace("₹4,279 crore", "<b>\u20b94,279 crore</b>")}</div>',
+]
+
 # ── render ─────────────────────────────────────────────────────────────────
 jobs = []
-for n, parts in ((2, p2), (4, p4)):
-    doc = HEAD_DOC + page("".join(parts), T["base"])
+for n, parts, bg in ((2, p2, T["base"]), (3, p3, T["base"]), (4, p4, T["base"]),
+                     (5, p5, T["petrol"])):
+    doc = HEAD_DOC + page("".join(parts), bg)
     doc = doc.replace(f'href="{FONT}"', f'href="{(ROOT / FONT[1:]).as_uri()}"')
     jobs.append((doc, BUILD / f"slide-{n}.png", False))
 meas = asyncio.run(render_html(jobs))
 
 SAFE_TOP, SAFE_BOT, SAFE_L, SAFE_R = 110, 1258, 72, 1008
-for n, m in zip((2, 4), meas):
+for n, m in zip((2, 3, 4, 5), meas):
     png = BUILD / f"slide-{n}.png"
     bad = []
     for x in m:
@@ -184,10 +238,10 @@ for n, m in zip((2, 4), meas):
     print("   " + " | ".join(f"{x['y']:.0f}+{x['h']:.0f} {x['size']:.0f}px {x['text'][:16]}"
                              for x in rects))
 
-# ── point slides 2 and 4 at the rendered pixels ────────────────────────────
+# ── point slides 2-5 at the rendered pixels ────────────────────────────────
 spec = json.loads((POST / "carousel.json").read_text())
-for n in (2, 4):
+for n in (2, 3, 4, 5):
     spec["slides"][n - 1]["src"] = f"studio/carousels/{SLUG}/build/slide-{n}.png"
     spec["slides"][n - 1]["frame"] = 0
 (POST / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
-print("carousel.json: slides 2, 4 got src + frame:0")
+print("carousel.json: slides 2, 3, 4, 5 got src + frame:0")

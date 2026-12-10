@@ -71,18 +71,22 @@
   {
    "stage": "build-2-4",
    "at": "2026-12-10T11:25:45Z"
+  },
+  {
+   "stage": "build-3-5",
+   "at": "2026-12-10T11:30:29Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "build-2-4",
- "updated": "2026-12-10T11:25:45Z",
+ "stage": "build-3-5",
+ "updated": "2026-12-10T11:30:29Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "slides 2,4/8",
- "next": "slides 3,5",
+ "progress": "slides 2-5/8",
+ "next": "slides 6-8",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,
