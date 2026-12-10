@@ -20,9 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTE = json.loads((ROOT / "studio/model-routing.json").read_text())["primary"]
 TARGET = urllib.parse.urlparse(ROUTE.get("base_url", "https://api.deepseek.com/anthropic"))
 KEY = os.environ.pop("DEEPSEEK_API_KEY", "").strip()
+PRICE = ROUTE.get("price_per_m") or {"input": 0.20, "cache_read": 0.02, "output": 0.30}
+BUDGET = float(os.environ.get("RM_FLASH_BUDGET_USD") or ROUTE.get("budget_usd") or 0.20)   # editor 2026-12-10: Flash was planned at $0.20 a post, runs cost $0.60-0.68
 LOCK = threading.Lock()
 USAGE = {"requests": 0, "input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "model": ROUTE["model"]}
 HOP = {"host", "connection", "keep-alive", "transfer-encoding", "content-length", "authorization", "x-api-key", "accept-encoding"}
+
+
+def spent():
+    """estimated USD so far (uncached input + cached input + output at the routing file's per-million prices)"""
+    return (USAGE["input"] * PRICE["input"] + USAGE["cache_read"] * PRICE["cache_read"] + USAGE["output"] * PRICE["output"]) / 1e6
 
 
 def add(usage):
@@ -33,6 +40,7 @@ def add(usage):
         USAGE["output"] += int(usage.get("output_tokens") or 0)
         USAGE["cache_read"] += int(usage.get("cache_read_input_tokens") or 0)
         USAGE["cache_write"] += int(usage.get("cache_creation_input_tokens") or 0)
+        USAGE["est_usd"] = round(spent(), 4)
         OUT.write_text(json.dumps(USAGE) + "\n")
 
 
@@ -66,7 +74,15 @@ class Relay(BaseHTTPRequestHandler):
             except ValueError:
                 pass
             with LOCK:
-                USAGE["requests"] += 1
+                over = spent() >= BUDGET
+                if not over:
+                    USAGE["requests"] += 1
+            if over:                               # hard cap: the run's Flash budget is spent — workers exit 2, the Sol coordinator takes over
+                msg = json.dumps({"type": "error", "error": {"type": "budget_exceeded", "message":
+                                  f"Flash budget ${BUDGET:.2f} spent (est ${spent():.2f})"}}).encode()
+                self.send_response(402); self.send_header("content-type", "application/json")
+                self.send_header("content-length", str(len(msg))); self.end_headers(); self.wfile.write(msg)
+                return
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
         headers.update({"x-api-key": KEY, "authorization": f"Bearer {KEY}", "content-length": str(len(body))})
         conn = HTTPSConnection(TARGET.hostname, TARGET.port or 443, timeout=600)

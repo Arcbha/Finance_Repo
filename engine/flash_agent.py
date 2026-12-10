@@ -27,15 +27,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RELAY = os.environ.get("RM_FLASH_RELAY", "http://127.0.0.1:8787")
-TOOL_OUT = 4000            # chars of one tool result kept (head + tail)
-READ_LINES = 300           # most lines one read returns
-CONTEXT_CHARS = 140_000    # ≈ 35 k tokens: past this, older tool output is trimmed
-KEEP_RECENT = 6            # tool results that are never trimmed
+TOOL_OUT = 2500            # chars of one tool result kept (head + tail)
+READ_LINES = 150           # most lines one read returns
+CONTEXT_CHARS = 40_000     # ≈ 10 k tokens: past this, older tool output is trimmed (was 140 k: runs averaged 25 k tokens a call, $0.60-0.68 a post)
+KEEP_RECENT = 4            # tool results that are never trimmed
 
 SYSTEM = """You are a DeepSeek Flash worker in The Rupee Magazine studio (repo: {root}). You do ONE stage, exactly as the planner's
 brief says, then stop. Work like a careful production engineer:
 - Read narrowly: `grep` for the section you need, then `read` that range. Never read a whole file over 300 lines; never re-read a
   file you already read in this stage unless it changed. Prefer one command that prints a short answer over a long dump.
+- Audit output: never read audit.txt; run `python3 engine/audit_digest.py <slug>` (only the failing gates, one line each).
 - Write big files in pieces: one `edit` per slide or block, never one huge `write` (a reply is cut at 6 k tokens and the
   write is lost). Never rewrite a whole file to change part of it.
 - Run the checks the brief names and fix what fails (at most 3 rounds), then report.
@@ -70,7 +71,7 @@ def cap(text):
     text = text if isinstance(text, str) else str(text)
     if len(text) <= TOOL_OUT:
         return text
-    return text[:4200] + f"\n… [{len(text) - 5700} chars cut — narrow the command] …\n" + text[-1500:]
+    return text[:1700] + f"\n… [{len(text) - 2500} chars cut — narrow the command] …\n" + text[-800:]
 
 
 def inside(path):
@@ -160,7 +161,7 @@ def role_text(role):
     if not re.fullmatch(r"[a-z][a-z0-9-]*", role) or not f.is_file():
         raise SystemExit(f"no agent file for role {role}")
     body = f.read_text().split("\n---\n", 1)[-1].strip()
-    return f"\nYou act as the studio's {role}. Its playbook (follow it; read the files it names only as the brief needs):\n" + body[:9000]
+    return f"\nYou act as the studio's {role}. Its playbook (follow it; read the files it names only as the brief needs):\n" + body[:4500]
 
 
 def main():
@@ -169,7 +170,8 @@ def main():
     ap.add_argument("--role")
     ap.add_argument("--brief-file")
     ap.add_argument("--prompt-file")
-    ap.add_argument("--max-turns", type=int, default=45)
+    ap.add_argument("--max-turns", type=int, default=25)
+    ap.add_argument("--budget-usd", type=float, default=0.04)   # one stage never spends more than this (estimate)
     ap.add_argument("--out")
     a = ap.parse_args()
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
@@ -177,6 +179,7 @@ def main():
     messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n{brief}"}]
     used = {"input": 0, "output": 0, "cache_read": 0}
     report, status, turns, nudged = "", "failed", 0, 0
+    seen = {}
     try:
         for turns in range(1, a.max_turns + 1):
             if size(messages) > CONTEXT_CHARS:
@@ -203,9 +206,19 @@ def main():
                 report = "\n".join(b.get("text", "") for b in content if b.get("type") == "text").strip()
                 status = "done"
                 break
-            messages.append({"role": "user", "content": [
-                {"type": "tool_result", "tool_use_id": b["id"], "content": run_tool(b["name"], b.get("input") or {})}
-                for b in calls]})
+            results = []
+            for b in calls:
+                out = run_tool(b["name"], b.get("input") or {})
+                key = (b["name"], json.dumps(b.get("input") or {}, sort_keys=True), out)
+                seen[key] = seen.get(key, 0) + 1
+                results.append({"type": "tool_result", "tool_use_id": b["id"], "content": out})
+            messages.append({"role": "user", "content": results})
+            spend = (used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6
+            if max(seen.values()) >= 3 or spend >= a.budget_usd:     # the same call with the same result 3 times, or the stage budget is gone
+                report = (f"BLOCKED: stage {a.stage} stopped after {turns} calls (~${spend:.3f}): "
+                          + ("it repeated one call with the same result — the brief needs a different approach, not another run."
+                             if max(seen.values()) >= 3 else "stage budget spent."))
+                break
             if turns == a.max_turns - 2:
                 messages[-1]["content"].append({"type": "text", "text": "Two turns left: finish the essential step and report."})
         else:
