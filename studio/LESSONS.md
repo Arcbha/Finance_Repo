@@ -5,12 +5,6 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Cover motion honest — failed in 5 of the last 10 posts
-- **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-- **Last seen:** premarket-2026-12-10 — seedance · action: The jade ribbons on the right of the marble rotunda climb steadily upward, sliding past the level oxblood ribbon, then settle back to the same height, two even cycles. The picture keeps its exact brightness and exposure —
-- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
-
 ## Header contrast (pixels) — failed in 5 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 - **Last seen:** premarket-2026-12-10 — 1 “Swipe →” rgb(27, 22, 64) 1.3:1
@@ -73,6 +67,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Loop clip matches plate — failed in 4 of the last 10 posts
 - **Last seen:** premarket-2026-12-10 — Δ 12.5
 - **Cleared before** on premarket-2026-12-10-cover by changing: `motion.review` → pass: the six strip frames run the same thing — the jade ribbons on the right cl
+
+## Cover motion honest — failed in 4 of the last 10 posts
+- **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
+- **Last seen:** premarket-2026-12-10 — seedance · action: The jade ribbons on the right of the marble rotunda climb steadily upward, sliding past the level oxblood ribbon, then settle back to the same height, two even cycles. The picture keeps its exact brightness and exposure —
+- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 
 ## Words per slide — failed in 3 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12

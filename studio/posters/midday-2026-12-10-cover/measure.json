@@ -1,0 +1,89 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "163% up, now HFCL splits in two",
+   "px": 124,
+   "l": 72,
+   "r": 872,
+   "t": 140,
+   "b": 504.546875,
+   "cite": "F1",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Inter",
+    "Fraunces"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "sub",
+   "text": "1 new share per 10",
+   "px": 40,
+   "l": 72,
+   "r": 872,
+   "t": 536,
+   "b": 582,
+   "cite": "F2",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    2560,
+    3200
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 524.125,
+   "t": 124,
+   "b": 277,
+   "family": "Fraunces",
+   "bridge": 2.73
+  },
+  {
+   "l": 72,
+   "r": 628.125,
+   "t": 245.515625,
+   "b": 398.515625,
+   "family": "Fraunces",
+   "bridge": 2.73
+  },
+  {
+   "l": 72,
+   "r": 346.84375,
+   "t": 367.03125,
+   "b": 520.03125,
+   "family": "Fraunces",
+   "bridge": 2.73
+  },
+  {
+   "l": 346.84375,
+   "r": 672.828125,
+   "t": 367.03125,
+   "b": 520.03125,
+   "family": "Fraunces",
+   "bridge": 2.73
+  }
+ ]
+}

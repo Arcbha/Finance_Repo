@@ -1,0 +1,92 @@
+{
+ "slug": "midday-2026-12-10-cover",
+ "for": "carousel-cover",
+ "created": "2026-12-10",
+ "date": "2026-12-10",
+ "title": "HFCL 163% up and splitting in two",
+ "headline": "163% up, now HFCL splits in two",
+ "sub": "1 new share per 10",
+ "palette": "shell-ground-lacquer-red-teal-parent",
+ "fonts": {
+  "display": "Fraunces",
+  "body": "Inter"
+ },
+ "size": [
+  1080,
+  1350
+ ],
+ "html": "poster.html",
+ "layers": [],
+ "facts": [
+  {
+   "id": "F1",
+   "text": "163% gain in 2026: NSE close 68.92 on 1 Jan 2026 to 181.34 on 9 Dec 2026",
+   "cite": "NSE bhavcopy + Yahoo HFCL.NS"
+  },
+  {
+   "id": "F2",
+   "text": "1 HCSL share for every 10 HFCL shares held; record date 17 Dec 2026",
+   "cite": "company exchange filing + BSE notice"
+  }
+ ],
+ "references": [
+  "studio/editor-assets/midday-2026-12-10/cover-bm-20261128-191440-shots-48-any-2026-12-10-x4-clean.png"
+ ],
+ "moves": [
+  "the parent doll's ornament counts the ratio: ten petals on the opened belly, one on the child"
+ ],
+ "newMove": "the parent doll's ornament counts the ratio: ten petals on the opened belly, one on the child",
+ "concepts": [
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "idea": "ten glowing fibre ends, one peeled away in its own red connector"
+  }
+ ],
+ "coverTest": {
+  "claim": "HFCL is up 163% this year and is now splitting: one new share for every ten held.",
+  "tension": "splits",
+  "focal": "the lacquer-red child doll half out of the teal parent",
+  "oneThing": "one folk doll opens and a smaller red doll comes out",
+  "gap": "none: dolls carry the split, ornament counts 10 to 1",
+  "typePx": 124,
+  "contrast": 15.0,
+  "score": 5,
+  "artwork": {
+   "offered": 1,
+   "looked": "bookmark shots-48 (midday shelf)",
+   "chose": "bm-20261128-191440-shots-48-any-2026-12-10",
+   "source": "studio/editor-assets/midday-2026-12-10/cover-bm-20261128-191440-shots-48-any-2026-12-10.jpg",
+   "why": "It is already folk-doll art whose body is a shell that opens; the demerger is one body holding a second.",
+   "taste": {
+    "from": [
+     "20261128-191440-shots-48"
+    ],
+    "took": "round folk faces, petal ornament, lacquer red and shell field"
+   }
+  },
+  "mode": "reimagine",
+  "base": "studio/posters/midday-2026-12-10-cover/assets/seedream/option-a.png",
+  "route": "reimagine: opened matryoshka re-cut as parent and spun-off child",
+  "build": "reference",
+  "artMedium": "folk gouache illustration",
+  "language": {
+   "medium": "folk gouache illustration",
+   "kept": "folk doll body, round face with almond eyes and rosy cheeks, petal/sunburst ornament, lacquer red on warm shell, flat even light",
+   "fresh": "the doll is opened at the waist and a small red matryoshka steps out; the parent's belly ornament counts ten petals against the child's one"
+  },
+  "story": {
+   "news": "HFCL +163% then a demerger",
+   "shows": "one body opening into a second smaller body",
+   "mode": "metaphor",
+   "why": "a matryoshka is the company structure itself: one shell holding another share"
+  },
+  "world": {
+   "place": "the doll's plain shell ground",
+   "number": "ten petals on the parent, one on the child",
+   "props": "teal parent, red child, mustard/mint/blush folk ornament",
+   "headline": "10 to 1"
+  }
+ }
+}
