@@ -382,16 +382,51 @@
    "kind": "carousel",
    "title": "Tata Sons has one day to answer the RBI",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/evening-2026-12-10-cover/concepts/a.jpg",
-     "full": "studio/posters/evening-2026-12-10-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/evening-2026-12-10/01.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-10/02.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-10/03.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-10/04.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-10/05.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-10/06.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-10/07.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-10/08.jpg",
+     "full": "studio/carousels/evening-2026-12-10/out/08.png"
     }
    ],
    "caption": "",
-   "rendered": "2026-12-10T14:42:56Z",
+   "rendered": "2026-12-10T16:13:43Z",
    "created": "2026-12-10T14:07:51Z",
    "coverOptions": {
     "poster": "evening-2026-12-10-cover",

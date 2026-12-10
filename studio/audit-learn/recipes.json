@@ -3063,64 +3063,6 @@
  ],
  "Say what happened": [
   {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:20:34Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Cabinet cleared ₹8,872.85 crore on 9 December 2026.",
-     "to": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December 2026."
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": "#E4553F",
-     "to": "#A8362A"
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "Centre pays half, only to a winner.",
-     "to": "Centre pays up to half, only to a winner."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Both sit outside. CONCOR hauls boxes inland.",
-     "to": "Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland."
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": "#A8362A",
-     "to": "#3E6630"
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Our arithmetic, not a forecast.",
-     "to": "Our arithmetic: the most the centre can back."
-    },
-    {
-     "path": "slides[5].palette.accent",
-     "from": "#E4553F",
-     "to": "#3E6630"
-    },
-    {
-     "path": "slides[6].copy[0]",
-     "from": "The money is not the plan.",
-     "to": "The money is the lever."
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "The challenge is.",
-     "to": "The challenge is the plan."
-    },
-    {
-     "path": "slides[6].palette.ground",
-     "from": "#F6EEDC",
-     "to": "#CFE2CC"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:36:13Z",
@@ -3324,6 +3266,74 @@
      "path": "slides[1].chromeColors.brand",
      "from": null,
      "to": "#A8352A"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:13:42Z",
+   "changed": 30,
+   "changes": [
+    {
+     "path": "slides[1].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#FAF7FD"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the cover's courier carried the RBI's demand out; here the answer comes back ref"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#E3DAF0"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "So no one can stall the vote from that side.",
+     "to": "So the vote moves without that holder."
     }
    ]
   }
@@ -4494,6 +4504,74 @@
      "path": "slides[1].chromeColors.brand",
      "from": null,
      "to": "#A8352A"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T16:13:42Z",
+   "changed": 30,
+   "changes": [
+    {
+     "path": "slides[1].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#FAF7FD"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the cover's courier carried the RBI's demand out; here the answer comes back ref"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#E3DAF0"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#8A1F6B"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": "on-plate",
+     "to": "dark"
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "So no one can stall the vote from that side.",
+     "to": "So the vote moves without that holder."
     }
    ]
   }

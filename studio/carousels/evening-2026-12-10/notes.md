@@ -57,3 +57,15 @@ A retail investor who owns Tata group shares in his demat but has never owned a 
 
 ## CTA, SEBI
 No buy/sell call anywhere. "Route" is described, not recommended. No price target, no issue size, no valuation (none is in either source).
+
+## Structure
+HOOK: Tata Sons has one day to answer the RBI
+4S: subject ✓ (Tata Sons) · stakes ✓ (the 11 December filing deadline) · simple ✓ (one question: list how) · superclear ✓ (who must answer whom)
+LOCK-IN (contrast): a company that only holds shares — and why that lets the regulator order it to list
+BODY 1 — insight: the RBI refused Tata Sons' request to give up its registration, so the listing duty stands
+REHOOK 1: Its own investors are split.
+BODY 2 — insight: most holding entities want to stay private, a minority want out, one trustee backs a listing (words only)
+REHOOK 2: And one holder cannot even sit in the room.
+BODY 3 — insight: one suspended holder means the Trusts meeting cannot be convened, so the vote moves on
+CLOSING: tomorrow's answer is which way — new shares, holders selling, or both — not whether
+CTA: none on slide 7 (no CTA line); the solo follow slide 8 carries the ask

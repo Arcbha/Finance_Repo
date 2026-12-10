@@ -5,53 +5,59 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Header contrast (pixels) — failed in 7 of the last 10 posts
+## Header contrast (pixels) — failed in 8 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** postmarket-2026-12-10 — 1 “Swipe →” rgb(28, 46, 38) 1.3:1
+- **Last seen:** evening-2026-12-10 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.1:1; 1 “Swipe →” rgb(255, 255, 255) 1.8:1
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
 
-## Script rulebook — failed in 7 of the last 10 posts
+## Script rulebook — failed in 8 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** postmarket-2026-12-10 — rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “two sectors took the fall
+- **Last seen:** evening-2026-12-10 — rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9)
 - **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
 - **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 
-## Cover moves — failed in 7 of the last 10 posts
+## Cover moves — failed in 8 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
-- **Last seen:** postmarket-2026-12-10 — slide 1 is a still
+- **Last seen:** evening-2026-12-10 — slide 1 is a still
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #F3E3E0; `slides[0].clip.src` → studio/posters/premarket-2026-12-10-cover/loop.mp4
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-10-cover/loop.mp4; `slides[0].clip.to` → 4
 
-## Spacing — failed in 7 of the last 10 posts
+## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** postmarket-2026-12-10 — slide 2: tag→body gap 4 px < 24 — “10 December · Close” → “Your Nifty gave up 243.9”; slide 2: tag→body gap 2 px < 24 — “Nifty 50” → “25,719.45”; slide 2: body→tag gap 9 px < 32 — “India VIX” → “India VIX 14.52: the mar”; slide 2: body→tag 
+- **Last seen:** evening-2026-12-10 — spacing couldn't be measured: FileNotFoundError [Errno 2] No such file or directory: '/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-10/bu
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[7].copy[1]` → The hike is already in the price.; `slides[7].copy[2]` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].cta` → Follow The Rupee Magazine for tonight's 7 pm inflation read.; `slides[7].heading` → The hike is already in the price.
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 
-## Sameness review — failed in 7 of the last 10 posts
+## Sameness review — failed in 8 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** postmarket-2026-12-10 — review is older than the latest render — review again
+- **Last seen:** evening-2026-12-10 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 
-## Text contrast — failed in 6 of the last 10 posts
+## Text contrast — failed in 7 of the last 10 posts
 - **Needs:** WCAG AA
-- **Last seen:** postmarket-2026-12-10 — 1 “The Rupee Magazine” 1.5:1
+- **Last seen:** evening-2026-12-10 — 1 “The Rupee Magazine” 2.5:1; 1 “Swipe →” 2.5:1
 - **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #1C2E26; `slides[0].chromeInk` → dark
+
+## Say what happened — failed in 7 of the last 10 posts
+- **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
+- **Last seen:** evening-2026-12-10 — slide 5: 'So no one can stall the vote from that side.'
+- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
+- **Cleared before** on evening-2026-12-10 by changing: `slides[1].chromeInk` → dark; `slides[1].palette.accent` → #8A1F6B; `slides[1].palette.ground` → #FAF7FD; `slides[2].chromeInk` → dark
+
+## Type ladder — failed in 6 of the last 10 posts
+- **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+- **Last seen:** evening-2026-12-10 — slide 1: 38px 'Deadline 11 December'
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].art` → Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain; `slides[1].chromeInk` → dark; `slides[1].copy[0]` → Nifty 50 · 9 December close; `slides[1].copy[1]` → Nifty closed 36.65 points under 26,000
+- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 
 ## Plain English — failed in 6 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 - **Last seen:** postmarket-2026-12-10 — slide 3: % of what? 'From Wednesday's close, Nifty IT fell 1.' | slide 4: % of what? 'IT fell 1.85% and metal 1.62% from Wedne' | slide 5: % of what? 'SAIL closed ₹158.74, down 2.16% from ₹16'; % of what? 'That is 9% under Wednesday's close
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 - **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
-
-## Say what happened — failed in 6 of the last 10 posts
-- **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-- **Last seen:** postmarket-2026-12-10 — slide 4: 'Your IT fund paid; the money left the index,'
-- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
-- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 
 ## Picture resolution — failed in 5 of the last 10 posts
 - **Last seen:** evening-2026-12-10 — a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only 
@@ -64,17 +70,17 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[2].copy[2]` → Each dot is an official's forecast for US rates.; `slides[2].copy[3]` → Higher dots keep US rates high and pressure money flowing into India.; `slides[2].copy[4]` → IT lost 1.85% of its value; Metal, 1.62%.
 
-## Type ladder — failed in 5 of the last 10 posts
-- **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-- **Last seen:** postmarket-2026-12-10 — slide 1: 52px '−0.94%'
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].art` → Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain; `slides[1].chromeInk` → dark; `slides[1].copy[0]` → Nifty 50 · 9 December close; `slides[1].copy[1]` → Nifty closed 36.65 points under 26,000
-- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
-
 ## Type case — failed in 5 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 - **Last seen:** postmarket-2026-12-10 — 2: 'India VIX'; 2: 'India VIX 14.52: the market's worry mete'; 5: '10 December · SAIL'; 5: 'The government offered up to 7% of SAIL '; 5: 'SAIL closed ₹158.74, down 2.16% from ₹16'
 - **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
 - **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
+
+## Colour plan followed — failed in 5 of the last 10 posts
+- **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
+- **Last seen:** evening-2026-12-10 — slide 2: no palette.ground; slide 2: no palette.accent; slide 3: no palette.ground; slide 3: no palette.accent; slide 4: no palette.ground; slide 4: no palette.accent; slide 5: no palette.ground; slide 5: no palette.accent; slide 6: no pale
+- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
+- **Cleared before** on evening-2026-12-10 by changing: `slides[1].chromeInk` → dark; `slides[1].palette.accent` → #8A1F6B; `slides[1].palette.ground` → #FAF7FD; `slides[2].chromeInk` → dark
 
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
@@ -97,12 +103,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** premarket-2026-12-10 — seedance · action: The jade ribbons on the right of the marble rotunda climb steadily upward, sliding past the level oxblood ribbon, then settle back to the same height, two even cycles. The picture keeps its exact brightness and exposure —
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
-
-## Colour plan followed — failed in 4 of the last 10 posts
-- **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
-- **Last seen:** postmarket-2026-12-10 — slide 2: no palette.ground; slide 2: no palette.accent; slide 4: no palette.ground; slide 4: no palette.accent; slide 6: no palette.ground; slide 6: no palette.accent; slide 7: no palette.ground; slide 7: no palette.accent; slide 8: no pale
-- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
-- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 
 ## Carousel chrome zones — failed in 3 of the last 10 posts
 - **Last seen:** postmarket-2026-12-10 — text in the bar/footer zone: −0.94%  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
@@ -142,3 +142,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-10 — slide 8: copy[] but no text measured on its page
 - **Cleared before** on evening-2026-12-09 by changing: `slides[3].copy[0]` → Adani Ports, JSW Infrastructure: private ports, outside the grant.; `slides[3].copy[2]` → Now the scale check.; `slides[3].copy[3]`; `slides[6].heading` → Who wins? The state that signs.
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
+
+## Follow on slide 3 — failed in 3 of the last 10 posts
+- **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
+- **Last seen:** evening-2026-12-10 — slide 3 has no `followCarrier` (the object the "Follow The Rupee Magazine" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[2].chromeColors.count` → #3A0B1C; `slides[2].chromeColors.wordmark` → #3A0B1C; `slides[2].followPointer`
+- **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
