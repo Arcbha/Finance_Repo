@@ -106,15 +106,9 @@
   "score": 5
  },
  "motion": {
-  "a": {
-   "action": "The magpies forming the bridge beat their wings in a steady rhythm along its whole length, and the plum ribbon on the courier's scroll flutters.",
-   "still": "the cloud bank, the sky, the garden walls, the keeper's body, the town",
-   "loop": "cycle"
-  },
-  "c": {
-   "action": "The flaps of the TATA SONS row flip continuously in a steady rhythm without settling, and the hanging lamps sway gently.",
-   "still": "the board frame and other rows, the arches, the floor, the haze",
-   "loop": "cycle"
-  }
+  "action": "The magpies forming the bridge beat their wings in a steady rhythm along its whole length, and the plum ribbon on the courier's scroll flutters.",
+  "still": "the cloud bank, the sky, the garden walls, the keeper's body, the town",
+  "loop": "cycle",
+  "engine": "seedance"
  }
 }
