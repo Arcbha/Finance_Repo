@@ -35,6 +35,11 @@
    "stage": "blocked",
    "at": "2026-12-10T02:00:06Z",
    "note": "COVER OPTIONS premarket-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio; pick one (studio picks after 60 min)"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-10T03:27:43Z",
+   "note": "from main into main"
   }
  ],
  "command": "/premarket 2026-12-10",
@@ -42,7 +47,7 @@
  "status": "open",
  "stage": "options",
  "next": "editor picks a or c in RM Inbox → Studio",
- "updated": "2026-12-10T03:23:41Z",
+ "updated": "2026-12-10T03:27:43Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
@@ -78,6 +83,5 @@
   "failovers": 0,
   "finished": "2026-12-10T02:00:13+00:00",
   "kind": "premarket"
- },
- "_ref": "local"
+ }
 }
