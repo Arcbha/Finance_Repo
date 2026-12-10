@@ -40,6 +40,10 @@
    "stage": "adopted",
    "at": "2026-12-10T03:27:43Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-10T03:27:45Z"
   }
  ],
  "command": "/premarket 2026-12-10",
@@ -47,7 +51,7 @@
  "status": "open",
  "stage": "options",
  "next": "editor picks a or c in RM Inbox → Studio",
- "updated": "2026-12-10T03:27:43Z",
+ "updated": "2026-12-10T03:27:45Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
