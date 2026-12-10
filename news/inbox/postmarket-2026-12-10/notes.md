@@ -10,24 +10,33 @@ NSE's published close files for 2026-12-10 were **not yet up** when these picks 
 `niftyindices.com` historical API → no data. So the price beat uses **Yahoo Finance prints cross-checked
 against the two published closing reports (ET and Livemint)**, as the brief allows. Recorded here, per file.
 
+**Desk update, 10 Dec evening.** The CSV is still 404, but `nseindia.com/api/allIndices` now answers with the
+**10-Dec-2026 15:40** snapshot: Nifty 50 25,719.45 (−243.90, −0.94%), **Nifty Bank 63,869.55 (prev 64,295.95,
+−426.40, −0.66%)**, **India VIX 14.52 (prev 14.45, +0.48%)**, and every sector index below to the paisa. NSE is
+therefore the **second source** for those figures, not Yahoo. The CSV column below stays "not published".
+
 ## Index checks
 
 | symbol | date | NSE file | Yahoo print | published second source | used |
 |---|---|---|---|---|---|
 | ^NSEI (Nifty 50) | 2026-12-10 | not published (404) | 25,719.45 (−243.90, −0.94%) | ET closing bell: "Nifty 25,719.45 −243.9"; "Nifty lost 244 points to end below 25,750" | 25,719.45 / −0.94% |
-| ^BSESN (Sensex) | 2026-12-10 | not published (404) | 83,968.29 (stale — see note) | ET closing bell: "Sensex declines 673 pts to end the session at 83,840" (headline: 694 pts) | 83,840 / −673 / −0.80% |
-| ^NSEBANK (Nifty Bank) | 2026-12-10 | not published (404) | 63,869.55, prev 64,295.95, −0.66% | **none captured** (ET closing bell gave no Bank Nifty print) | 63,869.55 / −0.66% — one source, flag for artwork |
-| ^INDIAVIX | 2026-12-10 | not published (404) | 14.52, prev 14.45, +0.48% | ET intraday only ("India VIX eases 2%" at 12:38) — contradicts the close | kept OFF screen; level is Yahoo-only |
+| ^BSESN (Sensex) | 2026-12-10 | not published (404) | 83,968.29, prev 84,512.45, −544.16, −0.64% | **TradingView BSE:SENSEX** — closes 83,968.29 / −544.16 / −0.6439%, identical to Yahoo. ET's closing lines (copy "673 pts to 83,840", headline "694 pts") conflict with both feeds and with each other → **ET print off screen** | **83,968.29 / −544 / −0.64%** (desk-fixed; see Sensex note) |
+| ^NSEBANK (Nifty Bank) | 2026-12-10 | not published (404) | 63,869.55, prev 64,295.95, −426.40, −0.66% | **NSE `api/allIndices`, 10-Dec-2026 15:40**: same level, same −426.40, same −0.66% | 63,869.55 / −426.40 / −0.66% — **two sources, cleared for screen** |
+| ^INDIAVIX | 2026-12-10 | not published (404) | 14.52, prev 14.45, +0.48% | **NSE `api/allIndices`, 15:40**: 14.52 / +0.48% — same print. (ET's "VIX eases 2%" at 12:38 is an intraday line, not the close) | **14.52 / +0.48% — two sources, cleared for screen** |
 
-**Sensex note.** Yahoo's own 10 Dec ^BSESN print (83,968.29) does not reconcile with either published
-figure: ET's 673-point fall implies 83,839.45 from Wed's 84,512.45 (= 83,840) and a 694-point fall implies
-83,818. Exact arithmetic favours ET (84,512.45 − 673 = 83,839.45 ≈ 83,840) and the Nifty's −0.94% is
-identical on both feeds, so the picks use **83,840 / −0.80% from ET** with Yahoo's 84,512.45 previous close.
-If NSE's file turns up before artwork, take 83,839.45 and keep the −0.80%.
+**Sensex note (desk-fixed).** Three prints for one close: ET's copy says 83,840 / −673 / −0.80%, ET's own
+headline says −694, and two independent feeds (Yahoo ^BSESN and TradingView BSE:SENSEX) both say
+**83,968.29 / −544.16 / −0.64%** off Wednesday's 84,512.45. The feeds win here: they reproduce NSE's official
+Nifty (25,719.45) and Nifty Bank (63,869.55) **to the paisa**, so they are not lagging today, and an outlet that
+disagrees with itself by 21 points in the same report is the weaker source. On screen: **Sensex 83,968.29,
+−544 points, −0.64%**. ET's 83,840 / −673 / −0.80% is **off screen** and must not be mixed with the feed print;
+if the editor prefers the outlet line, that is a one-line swap, not a rebuild.
 
 ## Sector indices (Nifty industry indices, 2026-12-10 close)
 
-Computed from Yahoo sector-index prints (prev close → close); NSE's official sector closes were unpublished.
+Second source for **every row**: **NSE `api/allIndices`, 10-Dec-2026 15:40** — it returns these same closes to
+the paisa (IT 34,495.10 / Metal 11,744.85 / Auto 28,235.90 / PSU Bank 9,790.10), so the percentages are no longer
+Yahoo-only and are **cleared for screen**. The ET lines in the last column corroborate direction and the names.
 
 | index | 09 Dec | 10 Dec | change | second source |
 |---|---|---|---|---|
@@ -39,8 +48,8 @@ Computed from Yahoo sector-index prints (prev close → close); NSE's official s
 | ^CNXAUTO (Nifty Auto) | 28,259.00 | 28,235.90 | −0.08% (best) | — |
 | ^CNXPHARMA | 30,392.10 | 30,259.00 | −0.44% | — |
 
-Sector figures are Yahoo-only percentages, corroborated in words (not numbers) by ET. Flag for the critic:
-if a numeric sector second source is required, wait for NSE's `ind_close_all` file and recompute.
+Each percentage above = (10 Dec − 09 Dec) ÷ 09 Dec, computed once and checked against NSE's snapshot. ET's
+12:xx line ("Nifty IT dropped more than 2% to trade at 34,330") is intraday and is **not** the close — do not mix.
 
 ## Company figures
 
@@ -62,9 +71,15 @@ if a numeric sector second source is required, wait for NSE's `ind_close_all` fi
 - **NSE (unlisted)**: shares at a record, market value crossed ₹6 lakh crore, ninth most valuable listed company.
   - Livemint 14:55, "Elite entry! NSE enters ₹6 lakh crore m-cap club".
   - ET live blog 10 Dec ("NSE shares hit lifetime high; mcap crosses Rs 6 lakh crore").
-- **Reliance Industries / JSW Steel**: each fell about 4% (ET closing headline); Yahoo RELIANCE.NS and JSWSTEEL.NS
-  print smaller falls on their own series (Yahoo's Indian single-stock closes were lagging intraday on 10 Dec),
-  so the picks say "about 4%" attributed to ET's closing report, not a precise Yahoo percentage.
+- **Reliance Industries / JSW Steel (desk-fixed)**: the two feeds agree exactly — Yahoo RELIANCE.NS and JSWSTEEL.NS
+  and TradingView NSE:RELIANCE / NSE:JSWSTEEL all give **Reliance ₹1,278.80 (−3.48%)** and **JSW Steel ₹1,315.00
+  (−3.21%)**. ET's closing headline says "fall 4% each". Two agreeing feeds beat one outlet line → on screen
+  **−3.5% and −3.2%**; ET's "about 4%" is off screen.
+- **Mphasis / Coforge (the named dollar-earners for the why-slide)**: Mphasis ₹2,459.00 **−2.57%**, Coforge ₹2,235.00
+  **−1.89%** — Yahoo and TradingView identical. These are the 2–4 listed companies the macro rule needs on the slide
+  that says why tech fell; ET's live blog names the same two as top IT losers.
+- **Confirming the other company figures on the two feeds**: SAIL ₹158.74 (−2.16%), HPL Electric ₹288.40 (+20.0%),
+  PC Jeweller ₹15.03 (−2.97%) — Yahoo and TradingView identical, so each is now feed + outlet.
 
 ## Macro figures
 
@@ -80,14 +95,25 @@ if a numeric sector second source is required, wait for NSE's `ind_close_all` fi
 - **Asia**: KOSPI 5,355.56 +1.80% (ET live blog) / 5,351.09 +1.71% (Yahoo ^KS11); Nikkei 225 +0.77% (Yahoo ^N225);
   "Asian shares rose" also in the ET 10 Dec wrap.
 - **10-year G-sec yield 7.27%**: Livemint 11:27 only — **single source, kept off screen**.
-- **FII/DII provisional**: NSE's 10 Dec provisional flows were not published at write time (`/api/fiidiiTradeReact`
-  unreachable). No flow number is claimed on screen; the story is told through the rupee, the Fed and the sector
-  moves. The latest two-sourced flow print remains 9 December — for the desk's morning pull.
+- **FII/DII provisional — no 10 December number exists.** NSE's `/api/fiidiiTradeReact` now answers, but its newest
+  row is **09-Dec-2026**: FII/FPI net **+₹3,412.23 Cr**, DII net **−₹654.44 Cr**. The 10 December row is absent, so
+  **no 10 Dec flow figure may appear on screen** — not "FIIs sold today", not a blank with a guess.
+  The 9 December print is now **two-sourced** (NSE endpoint + niftytrader.in "FII Cash +₹3,412 Cr · DII Cash −₹654 Cr",
+  cited in `studio/carousels/premarket-2026-12-10/notes.md` CUTS #2, where the desk held it for want of NSE) and may
+  go on slide 7 **only labelled "Wednesday 9 December"**, with the line that today's provisional numbers were not out
+  at the close. Preferred: say it in words and put the day's real flow evidence on the rupee (92.76) instead.
+- **Breadth — numbers OFF screen.** Two different universes: NSE's 15:40 snapshot header says advances 2,625 /
+  declines 6,947 / unchanged 6 (whole exchange), while ET's intraday line says 1,500 / 964 / 157 (cash-EQ, mid-session
+  and not the close). Neither has a second source at the same universe and time, so no ratio goes on screen; slide 2
+  may say in words only "more NSE stocks fell than rose" (NSE file), and must not print a count.
 
 ## Rule checks for the planner
 
-- Story names no outlet on screen; no buy/sell call anywhere; every figure above carries two sources or is
-  explicitly flagged single-source (Bank Nifty %, VIX level, 10-year yield).
+- Story names no outlet on screen; no buy/sell call anywhere. Every figure on screen is two-sourced after the desk
+  pass: Nifty, Nifty Bank, India VIX and the four sector percentages (Yahoo/TradingView + NSE 15:40), Sensex
+  (Yahoo + TradingView), Reliance, JSW Steel, Mphasis, Coforge, SAIL, Encube, HPL Electric, PC Jeweller, rupee, Brent, US futures, Asia (feed + outlet).
+  **Off screen:** ET's 83,840 / −673 / −0.80% Sensex print, any breadth count, the 10-year G-sec 7.27%,
+  and any 10 December FII/DII figure.
 - Picks map to the 8 slides: cover verdict → pick 1 · close → pick 1 · why it moved → pick 1 `why` ·
   sectors → pick 2 · stock story → pick 3 · stocks in the news → pick 4 · flows/world/tomorrow → pick 5 ·
   solo follow → pick 5 `why` (the 25,700 line).
