@@ -234,3 +234,6 @@
 {"at": "2026-12-10T07:25:44Z", "kind": "poster", "slug": "midday-2026-12-10-cover", "run": 2, "verdict": "PASS", "spec": "5932fde4eef6", "fails": []}
 {"at": "2026-12-10T07:25:52Z", "kind": "poster", "slug": "midday-2026-12-10-cover", "run": 3, "verdict": "PASS", "spec": "5932fde4eef6", "fails": []}
 {"at": "2026-12-10T07:26:18Z", "kind": "poster", "slug": "midday-2026-12-10-cover", "run": 4, "verdict": "PASS", "spec": "5932fde4eef6", "fails": []}
+{"at": "2026-12-10T07:48:06Z", "kind": "poster", "slug": "midday-2026-12-10-cover", "run": 5, "verdict": "PASS", "spec": "5932fde4eef6", "fails": []}
+{"at": "2026-12-10T07:50:08Z", "kind": "poster", "slug": "midday-2026-12-10-cover", "run": 6, "verdict": "FAIL", "spec": "c7007845f433", "fails": [{"gate": "Credit", "got": "credits travel to the carousel caption/receipt  → credits [\"Photo: <source>\"] (any source — licences are held, P12) and a data-t=\"credit\" line (or creditIn: \"caption\")", "want": ""}]}
+{"at": "2026-12-10T07:50:22Z", "kind": "poster", "slug": "midday-2026-12-10-cover", "run": 7, "verdict": "PASS", "spec": "c9f33b78a6bd", "fails": []}

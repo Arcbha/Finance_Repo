@@ -31,14 +31,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-10T07:47:17Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-10T07:50:30Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
- "next": "editor picks a or c in RM Inbox → Studio → Cover options",
- "updated": "2026-12-10T07:47:17Z",
+ "stage": "cover-finish",
+ "next": "slides 2-4 copy",
+ "updated": "2026-12-10T07:50:30Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

@@ -2347,8 +2347,10 @@
   "for": "carousel-cover",
   "carousel": null,
   "story": null,
-  "recipe": null,
-  "recipes": [],
+  "recipe": "ground-wash",
+  "recipes": [
+   "ground-wash"
+  ],
   "moves": [
    "the parent doll's ornament counts the ratio: ten petals on the opened belly, one on the child"
   ],

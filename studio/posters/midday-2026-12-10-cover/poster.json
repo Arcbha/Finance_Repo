@@ -16,7 +16,21 @@
   1350
  ],
  "html": "poster.html",
- "layers": [],
+ "layers": [
+  {
+   "recipe": "ground-wash",
+   "out": "ground-wash.png",
+   "tops": "#FFF8EE",
+   "mid": "#FBEFE0",
+   "bots": "#F3E1CC",
+   "alpha": 0.92,
+   "amp": 0.085,
+   "blotch": 260,
+   "seed": 1210,
+   "mid_at": 0.42,
+   "art": "assets/seedream/option-a.png"
+  }
+ ],
  "facts": [
   {
    "id": "F1",
@@ -88,5 +102,10 @@
    "props": "teal parent, red child, mustard/mint/blush folk ornament",
    "headline": "10 to 1"
   }
+ },
+ "motion": {
+  "action": "The small red doll rocks gently side to side on its round base, and the lifted top half of the big doll rocks in counter-time on its rim, both returning to the exact starting pose.",
+  "still": "The big doll's lower half, the mustard ground strip, the fan sunburst and the plain field.",
+  "loop": "pingpong"
  }
 }

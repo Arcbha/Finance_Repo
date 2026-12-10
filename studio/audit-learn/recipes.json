@@ -4115,5 +4115,45 @@
     }
    ]
   }
+ ],
+ "Credit": [
+  {
+   "post": "midday-2026-12-10-cover",
+   "kind": "poster",
+   "at": "2026-12-10T07:50:22Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "layers[0].alpha",
+     "from": "0.8",
+     "to": "0.92"
+    },
+    {
+     "path": "layers[0].amp",
+     "from": "0.055",
+     "to": "0.085"
+    },
+    {
+     "path": "layers[0].art",
+     "from": null,
+     "to": "assets/seedream/option-a.png"
+    },
+    {
+     "path": "layers[0].blotch",
+     "from": "300",
+     "to": "260"
+    },
+    {
+     "path": "layers[0].mid_at",
+     "from": "0.55",
+     "to": "0.42"
+    },
+    {
+     "path": "layers[0].photo",
+     "from": "assets/seedream/option-a.png",
+     "to": null
+    }
+   ]
+  }
  ]
 }
