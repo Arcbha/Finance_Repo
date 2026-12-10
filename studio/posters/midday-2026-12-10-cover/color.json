@@ -1,0 +1,212 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "HFCL up 163% in 2026 (₹68.92 → ₹181.34), then a 1:10 demerger: one company becomes a parent and a child, still 35.8% below the ₹282.25 October high",
+  "news": "the board approved demerging the EPC and system-integration business into HFCL Connectivity Systems (HCSL); 1 HCSL share for every 10 HFCL shares; listing guided for Q4 FY28",
+  "brand": "HFCL has no consumer colour identity (B2B telecom gear): nothing carried; the logo never appears in the picture",
+  "sector": "optical fibre (cable jackets, lit fibre ends) and project sites (towers, trenches); the cover world is folk-painted lacquer wood",
+  "moment": "midday deep dive, no clock world, no sun, no dawn or dusk",
+  "hook_word": "SPLITS: lacquer red #B8172F as type (5.8:1 on the shell ground) = the new child company; the parent is deep teal #006A78",
+  "editor_request": null
+ },
+ "seeds": {
+  "from": "editor-art + library",
+  "art": "bookmarks/20261128-191440-shots-48/01.jpg",
+  "used": [
+   "p0002",
+   "p0041",
+   "p0462"
+  ],
+  "how": "Relationship from the bookmark: a big warm mother figure holding a small one, saturated folk lacquer (red-pink, mustard, mint, green) on one warm plain field. p0002 (oxblood · red · cream · navy · steel) gives the frame and the spike: cream #FDF0D5 pinked to the shell ground #FBEFE0, step #F3E1CC; red #C1121F cooled and deepened to lacquer #B8172F (the child, the new company, the tension word); oxblood and steel dropped. p0041 (cerulean · teal · ivory · peach · coral) gives the counter: cerulean #0081A7 greened and deepened to parent teal #006A78 (5.6:1); its peach kept as a picture-only blush #F6C7A8; coral dropped. p0462 (navy · steel · amber · stone) gives the ink and the gold: navy #1A3263 pushed darker to ink #1B1A2E (15:1); amber #FAB95B deepened to folk mustard #E9A92C (picture/ornament only, never type on the ground). Mint #8FD3C6 is the bookmark's own mint, picture only. No seed has more than two tokens within ΔE 6."
+ },
+ "theme": "shell-ground-lacquer-red-child-teal-parent",
+ "accent": "#B8172F",
+ "accent_type": "#B8172F",
+ "counter": "#006A78",
+ "mustard": "#E9A92C",
+ "mint": "#8FD3C6",
+ "blush": "#F6C7A8",
+ "gain": "#006A78",
+ "loss": "#B8172F",
+ "ground": [
+  "#FBEFE0",
+  "#F3E1CC"
+ ],
+ "ground_step": "#F3E1CC",
+ "type": "#1B1A2E",
+ "type_soft": "#5A5566",
+ "paper": "#FFF8EE",
+ "ink": "#1B1A2E",
+ "plate": "#FFF8EE",
+ "plate_type": "#1B1A2E",
+ "hairline": "rgba(27,26,46,0.16)",
+ "scrim": "rgba(251,239,224,0.88)",
+ "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,colorbalance=rs=0.006:gs=0.0:bs=-0.006:rh=0.004:bh=-0.004,noise=alls=3:allf=t",
+ "brightness_band": "every page ground sits in the light shell band (L* 92-95): ground #FBEFE0, step #F3E1CC, paper #FFF8EE. No dark page, no black page, no alternating dark/light grounds (E218 rests). Teal, red and mustard are picture objects or type, never a full page ground; the follow slide stays on the shell ground too.",
+ "roles": {
+  "lacquer red #B8172F": "the child: HFCL Connectivity Systems (HCSL), the 1 in 1:10, the EPC/projects half, the tension word; also loss/drawdown marks",
+  "teal #006A78": "the parent: HFCL that stays (fibre, cables, defence gear), the 10 in 1:10, the 2026 gain line",
+  "mustard #E9A92C": "folk ornament and the lit tips of light/fibre; never text on the ground (1.8:1)",
+  "mint #8FD3C6": "folk ornament, cable jacket shadows, chart fill under the teal line (with teal stroke)",
+  "ink #1B1A2E": "headlines and body"
+ },
+ "fonts_note": "route a: display Fraunces 900 (SOFT 100, WONK on — a warm folk-carved soft serif to sit with lacquered dolls; not used in the last 10 covers), body Inter 500/600 · route c: display Clash Display 600, body Inter 500/600. Not colours, recorded for Sol.",
+ "cover": {
+  "ground": "#FBEFE0",
+  "ground_mid": "#F3E1CC",
+  "headline": "#1B1A2E",
+  "tension": "#B8172F",
+  "sub": "#5A5566",
+  "parent_doll": "#006A78",
+  "child_doll": "#B8172F",
+  "ornament": [
+   "#E9A92C",
+   "#8FD3C6",
+   "#F6C7A8",
+   "#FFF8EE"
+  ],
+  "note": "option a: big teal-bodied folk matryoshka (parent HFCL) opened at the waist, the small lacquer-red doll (HCSL) stepping out; mustard/mint/blush ornament on both, shell ground. Claim in ink 15:1, 'splits' in lacquer red 5.8:1. Option c: pale shell studio sweep, a cream-jacketed fibre cable whose ten fibre ends glow teal and one split-off fibre in its own connector glows lacquer red; mustard only as specular glints."
+ },
+ "explainer": {
+  "ground": [
+   "#FBEFE0",
+   "#F3E1CC"
+  ],
+  "type": "#1B1A2E",
+  "accent_role": "lacquer red = the new company HCSL and what it takes (EPC, projects, working capital) and the drawdown from ₹282.25 (type #B8172F ≥ 5.1:1 on both grounds)",
+  "counter_role": "teal = HFCL that stays (fibre, cables, defence gear) and the 163% run (#006A78 ≥ 4.9:1 on both grounds)"
+ },
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#B8172F"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#006A78",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#B8172F",
+    "swipe": "#5A5566"
+   },
+   "note": "cover, see cover{}"
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#B8172F"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#006A78",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#B8172F",
+    "swipe": "#5A5566"
+   },
+   "note": "data-art, the swap maths: ten teal dolls in a row + one small red doll; '1,450 shares → keep 1,450 + get 145' figures in ink, the 145 in red"
+  },
+  "3": {
+   "palette": {
+    "ground": "#F3E1CC",
+    "accent": "#B8172F"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#006A78",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   },
+   "note": "signature-follow: the red child doll in a new pose at a project site; follow footer in teal #006A78 (contrasting accent, 4.9:1 on step)"
+  },
+  "4": {
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#006A78"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#B8172F",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   },
+   "note": "versus: left half teal (HFCL keeps fibre, cables, defence gear), right half red (HCSL takes EPC, projects); shared ground, the colours live in the objects and headers"
+  },
+  "5": {
+   "palette": {
+    "ground": "#FFF8EE",
+    "accent": "#006A78"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#B8172F",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   },
+   "note": "chart: HFCL 2026 line teal with mint fill, Nifty hairline in type_soft; the gap down from the ₹282.25 high marked in red"
+  },
+  "6": {
+   "palette": {
+    "ground": "#F3E1CC",
+    "accent": "#B8172F"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#006A78",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#B8172F",
+    "swipe": "#5A5566"
+   },
+   "note": "document: the filing typeset on paper #FFF8EE, 'Q4 FY28' and 'record date: not announced' underlined in red"
+  },
+  "7": {
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#B8172F"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#006A78",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#B8172F",
+    "swipe": "#5A5566"
+   },
+   "note": "closing sentence slide, no CTA line; one red word"
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#006A78"
+   },
+   "ink": "#1B1A2E",
+   "counter": "#B8172F",
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   },
+   "note": "solo follow slide on the same shell ground (no solid colour follow card: E218 rests); follow line ink, handle teal"
+  }
+ },
+ "rejected": [
+  "butter ground (midday-2026-12-09 used it)",
+  "dark navy/violet ground (V-04; shelf wrong evening-2026-11-29-v3)",
+  "alternating dark/light slides before a solid follow card (E218 resting)",
+  "copying the bookmark's hot magenta-red field as a page ground (V-02 full-bleed hot magenta)"
+ ],
+ "approved": [],
+ "contrast": {
+  "ink on ground": 15.01,
+  "ink on step": 13.34,
+  "red on ground": 5.79,
+  "red on step": 5.14,
+  "teal on ground": 5.56,
+  "teal on step": 4.94,
+  "type_soft on ground": 6.33,
+  "mustard on ground": 1.82,
+  "mint on ground": 1.51,
+  "red vs teal": 1.04
+ }
+}

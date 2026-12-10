@@ -10,16 +10,20 @@
   {
    "stage": "story",
    "at": "2026-12-10T07:09:15Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-10T07:21:39Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "story",
- "next": "colorist + cover options",
- "updated": "2026-12-10T07:09:15Z",
+ "stage": "cover-strategy",
+ "next": "build cover options a and c",
+ "updated": "2026-12-10T07:21:39Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist",
  "progress": ""
 }
