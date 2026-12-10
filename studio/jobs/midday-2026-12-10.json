@@ -1,75 +1,78 @@
 {
-  "id": "midday-2026-12-10",
-  "started": "2026-12-10T07:07:05Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-10T07:07:05Z",
-      "note": "/deepdive midday 2026-12-10"
-    },
-    {
-      "stage": "story",
-      "at": "2026-12-10T07:09:15Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-10T07:21:39Z"
-    },
-    {
-      "stage": "cover-a",
-      "at": "2026-12-10T07:26:29Z"
-    },
-    {
-      "stage": "options",
-      "at": "2026-12-10T07:34:32Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-10T07:34:33Z",
-      "note": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
-    }
-  ],
-  "command": "/deepdive midday 2026-12-10",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "options",
-  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
-  "updated": "2026-12-10T07:34:33Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "blocked": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one",
-  "cost": {
-    "session_pct": 15.0,
-    "weekly_pct": 1.0,
-    "account": "B",
-    "accounts": [
-      "main",
-      "B"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 10.0,
-        "weekly_pct": 1.0,
-        "minutes": 4.4
-      },
-      "B": {
-        "session_pct": 5.0,
-        "weekly_pct": 0.0,
-        "minutes": 28.4
-      }
-    },
-    "tokens": {
-      "input": 112,
-      "output": 32199,
-      "cache_read": 4423901,
-      "cache_write": 222917,
-      "total": 4679129
-    },
-    "minutes": 32.8,
-    "failovers": 0,
-    "finished": "2026-12-10T07:35:18+00:00",
-    "kind": "midday"
+ "id": "midday-2026-12-10",
+ "started": "2026-12-10T07:07:05Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-10T07:07:05Z",
+   "note": "/deepdive midday 2026-12-10"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-10T07:09:15Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-10T07:21:39Z"
+  },
+  {
+   "stage": "cover-a",
+   "at": "2026-12-10T07:26:29Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-10T07:34:32Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T07:34:33Z",
+   "note": "COVER OPTIONS midday-2026-12-10: two covers (a same-art, c wild) in RM Inbox → Studio → Cover options; pick one"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-10T07:47:17Z"
   }
+ ],
+ "command": "/deepdive midday 2026-12-10",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "options",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options",
+ "updated": "2026-12-10T07:47:17Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "cost": {
+  "session_pct": 15.0,
+  "weekly_pct": 1.0,
+  "account": "B",
+  "accounts": [
+   "main",
+   "B"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 10.0,
+    "weekly_pct": 1.0,
+    "minutes": 4.4
+   },
+   "B": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "minutes": 28.4
+   }
+  },
+  "tokens": {
+   "input": 112,
+   "output": 32199,
+   "cache_read": 4423901,
+   "cache_write": 222917,
+   "total": 4679129
+  },
+  "minutes": 32.8,
+  "failovers": 0,
+  "finished": "2026-12-10T07:35:18+00:00",
+  "kind": "midday"
+ }
 }
