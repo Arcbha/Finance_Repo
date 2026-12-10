@@ -32,8 +32,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 7 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** postmarket-2026-12-10 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[2].copy[2]` → Two more quarter-point Fed rises, half a percentage point in all, are pencilled ; `slides[2].label` → Two more quarter-point Fed rises, half a percentage point in all, are pencilled 
 - **Cleared before** on premarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
 
 ## Text contrast — failed in 6 of the last 10 posts
 - **Needs:** WCAG AA

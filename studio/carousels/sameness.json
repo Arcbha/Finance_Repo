@@ -7,7 +7,8 @@
     "concentric dotted rings centered at a glowing lamp",
     "small glow around the raised lamp",
     "tarpaulin-covered boat with glowing lamp",
-    "dusk lamp glow warm light on water"
+    "dusk lamp glow warm light on water",
+    "dark ground with a soft glowing mass filling the right of the frame"
    ],
    "concepts": [
     "corner",
@@ -324,7 +325,8 @@
     "giant numeral at the foot over small body text",
     "giant numeral at the foot of the slide",
     "giant numeral over headline over body",
-    "big numeral over body text on panel"
+    "big numeral over body text on panel",
+    "giant percentage numeral at the right edge beside the first stat"
    ],
    "concepts": [
     "bars",
@@ -4346,6 +4348,90 @@
     "streak",
     "sweep"
    ]
+  },
+  "E569": {
+   "name": "soft-wash painted ground filling the whole frame behind all the copy",
+   "aliases": [],
+   "concepts": [
+    "all",
+    "copy",
+    "fill",
+    "frame",
+    "ground",
+    "paint",
+    "soft-wash",
+    "whole"
+   ]
+  },
+  "E570": {
+   "name": "pale translucent rectangle over the picture behind the left text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "pale",
+    "photo",
+    "rectangle",
+    "text",
+    "translucent"
+   ]
+  },
+  "E571": {
+   "name": "two pale rectangles floating over the picture in the lower half",
+   "aliases": [],
+   "concepts": [
+    "float",
+    "pale",
+    "photo",
+    "rectangl"
+   ]
+  },
+  "E572": {
+   "name": "hairline rule over three stacked market data rows",
+   "aliases": [],
+   "concepts": [
+    "data",
+    "hairline",
+    "market",
+    "rows",
+    "rule",
+    "stack"
+   ]
+  },
+  "E573": {
+   "name": "kicker line above a two-line headline in the upper left",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "headline",
+    "kicker",
+    "line",
+    "two-line"
+   ]
+  },
+  "E574": {
+   "name": "two-line note block at the foot over the picture",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "foot",
+    "note",
+    "photo",
+    "two-line"
+   ]
+  },
+  "E575": {
+   "name": "enlarged rupee figure set inline inside the body sentence",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "enlarg",
+    "figure",
+    "inline",
+    "inside",
+    "rupee",
+    "sentence",
+    "set"
+   ]
   }
  },
  "posts": {
@@ -5269,6 +5355,30 @@
     "stepped podium block",
     "single pale pink ground on every slide",
     "headline over body text layout"
+   ]
+  },
+  "postmarket-2026-12-10": {
+   "elements": [
+    "E569",
+    "E570",
+    "E571",
+    "E572",
+    "E030",
+    "E001",
+    "E573",
+    "E574",
+    "E575"
+   ],
+   "phrases": [
+    "soft-wash painted ground filling the whole frame behind all the copy",
+    "pale translucent rectangle over the picture behind the left text column",
+    "two pale rectangles floating over the picture in the lower half",
+    "hairline rule over three stacked market data rows",
+    "giant percentage numeral at the right edge beside the first stat",
+    "dark ground with a soft glowing mass filling the right of the frame",
+    "kicker line above a two-line headline in the upper left",
+    "two-line note block at the foot over the picture",
+    "enlarged rupee figure set inline inside the body sentence"
    ]
   }
  }

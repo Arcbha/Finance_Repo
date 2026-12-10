@@ -107,17 +107,21 @@
   {
    "stage": "spacing-fix",
    "at": "2026-12-10T12:02:52Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-10T12:08:24Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "spacing-fix",
- "updated": "2026-12-10T12:02:52Z",
+ "stage": "desk",
+ "updated": "2026-12-10T12:08:24Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
- "progress": "",
+ "agent": "desk-editor",
+ "progress": "final",
  "next": "freshness+desk",
  "cost": {
   "session_pct": 14.0,

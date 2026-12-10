@@ -2839,44 +2839,6 @@
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
-   "at": "2026-12-09T23:33:12Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Adani Ports, JSW Infrastructure: private.",
-     "to": "Adani Ports, JSW Infrastructure: private ports, outside the grant."
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "₹8,872 crore reaches no private terminal.",
-     "to": "Now the scale check."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Now the scale check.",
-     "to": null
-    },
-    {
-     "path": "slides[6].heading",
-     "from": "Ten years, one signature decides.",
-     "to": "Who wins? The state that signs."
-    },
-    {
-     "path": "slides[7].clip.frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[7].clip.src",
-     "from": null,
-     "to": "studio/carousels/evening-2026-12-09/build/slide-8.png"
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
    "at": "2026-12-09T23:41:24Z",
    "changed": 0,
    "changes": [
@@ -2950,6 +2912,17 @@
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:42:46Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T12:06:59Z",
    "changed": 0,
    "changes": [
     {
