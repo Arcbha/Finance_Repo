@@ -48,14 +48,19 @@
   {
    "stage": "copy",
    "at": "2026-12-10T03:27:52Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T03:31:42Z",
+   "note": "Flash copy stage (storyteller, slides 2-8) returned no report and wrote nothing twice (34 then 19 calls, ~16k output each); cover option a is chosen, slides 2-8 still to build"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "copy",
  "next": "copy",
- "updated": "2026-12-10T03:27:52Z",
+ "updated": "2026-12-10T03:31:42Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",
@@ -91,5 +96,6 @@
   "failovers": 0,
   "finished": "2026-12-10T02:00:13+00:00",
   "kind": "premarket"
- }
+ },
+ "blocked": "Flash copy stage (storyteller, slides 2-8) returned no report and wrote nothing twice (34 then 19 calls, ~16k output each); cover option a is chosen, slides 2-8 still to build"
 }
