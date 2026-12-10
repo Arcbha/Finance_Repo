@@ -31,16 +31,37 @@
     "That is why the regulator can order it to list."
    ],
    "source": "F04",
-   "openLine": "Then why would it want out?"
+   "openLine": "Then why would it want out?",
+   "frame": 0,
+   "src": "build/slide-2.png",
+   "art": "assets/seedream/slide-2.png",
+   "seedreamAssets": [
+    {
+     "slide_number": 2,
+     "path": "assets/seedream/slide-2.png",
+     "model": "dola-seedream-5-5-261028",
+     "role": "slide",
+     "size": "1280x1600"
+    }
+   ],
+   "spacing": "loose",
+   "chromeColors": {
+    "ink": "#231A33",
+    "soft": "#5D5470",
+    "accent": "#8A1F6B",
+    "plate": "rgba(238,232,246,0.88)",
+    "hairline": "rgba(35,26,51,0.16)"
+   },
+   "chromeInk": "on-plate"
   },
   {
    "type": "clip",
    "slot": "signature-follow",
    "layout": "split-vertical",
-   "motif": "door",
+   "motif": "bridge",
    "medium": "editor-art",
    "component": "BODY 1",
-   "look": "shut-door",
+   "look": "returned-scroll",
    "kind": "steps",
    "heading": "RBI said no to giving it up.",
    "copy": [
@@ -53,11 +74,32 @@
    "followLine": "We read the Tata Sons filing, so you get the plain answer.",
    "textOn": "scrim",
    "coverEcho": {
-    "element": "the letterbox window and its waiting door",
-    "cover": "one door, one day left to knock",
-    "s3": "the same door from inside, shut and bolted"
+    "element": "the courier with the plum-ribboned scroll",
+    "cover": "the courier at the start of the magpie bridge, scroll in hand",
+    "s3": "the same courier walking back down the bridge, scroll returned, garden gate shut behind"
    },
-   "openLine": "Its own investors are split."
+   "openLine": "Its own investors are split.",
+   "frame": 0,
+   "src": "build/slide-3.png",
+   "art": "assets/seedream/slide-3.png",
+   "seedreamAssets": [
+    {
+     "slide_number": 3,
+     "path": "assets/seedream/slide-3.png",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "size": "1280x1600"
+    }
+   ],
+   "spacing": "loose",
+   "chromeColors": {
+    "ink": "#231A33",
+    "soft": "#5D5470",
+    "accent": "#8A1F6B",
+    "plate": "rgba(238,232,246,0.88)",
+    "hairline": "rgba(35,26,51,0.16)"
+   },
+   "chromeInk": "on-plate"
   },
   {
    "type": "clip",
@@ -75,7 +117,28 @@
     "One trustee has backed a listing."
    ],
    "source": "F07",
-   "openLine": "And one holder cannot even sit in the room."
+   "openLine": "And one holder cannot even sit in the room.",
+   "frame": 0,
+   "src": "build/slide-4.png",
+   "art": "assets/seedream/slide-4.png",
+   "seedreamAssets": [
+    {
+     "slide_number": 4,
+     "path": "assets/seedream/slide-4.png",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "size": "1280x1600"
+    }
+   ],
+   "spacing": "loose",
+   "chromeColors": {
+    "ink": "#231A33",
+    "soft": "#5D5470",
+    "accent": "#8A1F6B",
+    "plate": "rgba(238,232,246,0.88)",
+    "hairline": "rgba(35,26,51,0.16)"
+   },
+   "chromeInk": "on-plate"
   },
   {
    "type": "clip",

@@ -52,14 +52,18 @@
   {
    "stage": "copy",
    "at": "2026-12-10T16:05:28Z"
+  },
+  {
+   "stage": "art-2-4",
+   "at": "2026-12-10T16:07:53Z"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "next": "slide art 2-4",
- "updated": "2026-12-10T16:05:28Z",
+ "stage": "art-2-4",
+ "next": "slide art 5-8",
+ "updated": "2026-12-10T16:07:53Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
