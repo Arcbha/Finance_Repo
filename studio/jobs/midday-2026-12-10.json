@@ -35,14 +35,18 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-10T07:50:30Z"
+  },
+  {
+   "stage": "copy-2-4",
+   "at": "2026-12-10T07:53:14Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-finish",
- "next": "slides 2-4 copy",
- "updated": "2026-12-10T07:50:30Z",
+ "stage": "copy-2-4",
+ "next": "copy 5-8",
+ "updated": "2026-12-10T07:53:14Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

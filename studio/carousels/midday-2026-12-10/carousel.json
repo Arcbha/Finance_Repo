@@ -3,10 +3,16 @@
  "story": "midday-2026-12-10",
  "postDate": "2026-12-10",
  "created": "2026-12-10",
- "fonts": {"head": "Fraunces", "body": "Inter"},
+ "fonts": {
+  "head": "Fraunces",
+  "body": "Inter"
+ },
  "caption": "",
  "supersample": 1,
- "acronyms": ["HFCL", "HCSL"],
+ "acronyms": [
+  "HFCL",
+  "HCSL"
+ ],
  "slides": [
   {
    "type": "cover",
@@ -19,6 +25,117 @@
    "slot": "signature",
    "layout": "stack-top-left",
    "motif": "petal-ring"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-12-10/build/slide-2.png",
+   "frame": 0,
+   "slot": "data",
+   "component": "body",
+   "kind": "data-art",
+   "layout": "cards-grid",
+   "motif": "grid",
+   "medium": "illustration",
+   "look": "folk-lacquer-dolls-swap",
+   "heading": "You keep 1,450 and add 145.",
+   "copy": [
+    "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
+    "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd (HCSL) share per 10 held adds 145 — 10% more shares.",
+    "What does HCSL own?"
+   ],
+   "openLine": "What does HCSL own?",
+   "pays": "Slide 3: what the new company takes over.",
+   "art": "Ten teal folk dolls in a row on the shell ground, one small red doll stepping out in front of them, all to scale.",
+   "artFact": "The count is the ratio: ten dolls held, one small red doll added.",
+   "source": "Seedream editorial illustration",
+   "cite": "notes #1 (swap ratio 1:10 — S1 and S2), #2 (board approval 2026-12-09 — S1 and S2), #3/prices.json (1 Jan 2026 close ₹68.92 — NSE bhavcopy and Yahoo HFCL.NS), #9 (record date not announced — S1 and S2), prices.json figures.swaps_per_lakh",
+   "textOn": "ground",
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#B8172F"
+   },
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#B8172F",
+    "swipe": "#5A5566"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-12-10/build/slide-3.png",
+   "frame": 0,
+   "slot": "signature-follow",
+   "component": "body",
+   "kind": "character",
+   "layout": "split-vertical",
+   "motif": "figure",
+   "medium": "illustration",
+   "look": "folk-lacquer-child-at-site",
+   "heading": "The new company builds the projects.",
+   "copy": [
+    "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and defence communication networks, project by project.",
+    "Projects tie up working capital: cash goes out before it comes in.",
+    "Follow The Rupee Magazine for the record date and HCSL's listing.",
+    "Who keeps what?"
+   ],
+   "openLine": "Who keeps what?",
+   "pays": "Slide 4: which half stays with HFCL Ltd.",
+   "art": "The small red folk doll, new pose: a hard hat on, a coil of cable over its shoulder, walking toward a folk-painted telecom tower on the step ground.",
+   "artFact": "The red doll carries the cable and the tower: the project half is HCSL's.",
+   "source": "Seedream editorial illustration",
+   "cite": "notes #6 and #7 (what HCSL takes: EPC/system-integration, public and defence projects, working-capital intensive — S1 and S2), #1 (1:10 — S1 and S2), #9 (record date not announced — S1 and S2)",
+   "textOn": "plate",
+   "follow": "own",
+   "coverEcho": {
+    "element": "Folk-doll pair, teal parent and small red child",
+    "cover": "The parent doll opened at the waist, the small red doll stepping out",
+    "s3": "The red doll alone, hard hat on, cable on its shoulder, walking to a tower",
+    "context": "The child company leaves the opened parent to do the building work"
+   },
+   "palette": {
+    "ground": "#F3E1CC",
+    "accent": "#B8172F"
+   },
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-12-10/build/slide-4.png",
+   "frame": 0,
+   "slot": "proof",
+   "component": "body",
+   "kind": "versus",
+   "layout": "split-vertical",
+   "motif": "split-screen",
+   "medium": "illustration",
+   "look": "folk-lacquer-split-two",
+   "heading": "One makes the gear. One builds the sites.",
+   "copy": [
+    "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and defence equipment.",
+    "HCSL takes the projects: public and defence builds, plus system integration.",
+    "One invests in factories; the other funds each site.",
+    "So who prices the two halves?"
+   ],
+   "openLine": "So who prices the two halves?",
+   "pays": "Slide 5: how the HFCL Ltd share has already moved.",
+   "art": "A shared shell ground split down the middle: left, a big teal folk doll holding a cable drum; right, the red doll beside a folk-painted tower.",
+   "artFact": "The two dolls stand on one ground, each holding only its own half of the business.",
+   "source": "Seedream editorial illustration",
+   "cite": "notes #6 (HFCL Ltd keeps optical fibre and cables, optical connectivity solutions, telecom and defence equipment — S1 and S2), #7 (HCSL takes EPC and system integration, project-based and working-capital intensive — S1 and S2)",
+   "textOn": "ground",
+   "palette": {
+    "ground": "#FBEFE0",
+    "accent": "#006A78"
+   },
+   "chromeColors": {
+    "wm": "#1B1A2E",
+    "brand": "#006A78",
+    "swipe": "#5A5566"
+   }
   }
  ]
 }
