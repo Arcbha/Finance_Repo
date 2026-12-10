@@ -56,14 +56,18 @@
   {
    "stage": "art-2-4",
    "at": "2026-12-10T16:07:53Z"
+  },
+  {
+   "stage": "art-5-8",
+   "at": "2026-12-10T16:10:08Z"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art-2-4",
- "next": "slide art 5-8",
- "updated": "2026-12-10T16:07:53Z",
+ "stage": "art-5-8",
+ "next": "wire s5-8 fields, render",
+ "updated": "2026-12-10T16:10:08Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

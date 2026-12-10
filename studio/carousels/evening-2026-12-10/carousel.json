@@ -144,10 +144,10 @@
    "type": "clip",
    "slot": "rehook",
    "layout": "annotated-object",
-   "motif": "chair",
+   "motif": "object",
    "medium": "editor-art",
    "component": "REHOOK 2",
-   "look": "empty-chair",
+   "look": "seven-chests",
    "kind": "document",
    "heading": "One suspended holder cannot sit down.",
    "copy": [
@@ -155,13 +155,34 @@
     "Without it, the Trusts meeting cannot be convened.",
     "So no one can stall the vote from that side."
    ],
-   "source": "F12"
+   "source": "F12",
+   "frame": 0,
+   "src": "build/slide-5.png",
+   "art": "assets/seedream/slide-5.png",
+   "seedreamAssets": [
+    {
+     "slide_number": 5,
+     "path": "assets/seedream/slide-5.png",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "size": "1280x1600"
+    }
+   ],
+   "spacing": "loose",
+   "chromeColors": {
+    "ink": "#231A33",
+    "soft": "#5D5470",
+    "accent": "#8A1F6B",
+    "plate": "rgba(238,232,246,0.88)",
+    "hairline": "rgba(35,26,51,0.16)"
+   },
+   "chromeInk": "on-plate"
   },
   {
    "type": "clip",
    "slot": "turn",
    "layout": "diagonal",
-   "motif": "split",
+   "motif": "route",
    "medium": "editor-art",
    "component": "STEPS",
    "look": "forked-route",
@@ -172,16 +193,37 @@
     "The six-month clock starts only after shareholders approve."
    ],
    "source": "F02, F13",
-   "openLine": "Which leaves one question for tomorrow."
+   "openLine": "Which leaves one question for tomorrow.",
+   "frame": 0,
+   "src": "build/slide-6.png",
+   "art": "assets/seedream/slide-6.png",
+   "seedreamAssets": [
+    {
+     "slide_number": 6,
+     "path": "assets/seedream/slide-6.png",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "size": "1280x1600"
+    }
+   ],
+   "spacing": "loose",
+   "chromeColors": {
+    "ink": "#231A33",
+    "soft": "#5D5470",
+    "accent": "#8A1F6B",
+    "plate": "rgba(238,232,246,0.88)",
+    "hairline": "rgba(35,26,51,0.16)"
+   },
+   "chromeInk": "on-plate"
   },
   {
    "type": "clip",
    "slot": "explainer",
    "layout": "statement",
-   "motif": "horizon",
+   "motif": "sky",
    "medium": "editor-art",
    "component": "CLOSING",
-   "look": "dawn-line",
+   "look": "empty-bridge",
    "kind": "sentence",
    "heading": "Tomorrow answers which way, not whether.",
    "copy": [
@@ -189,13 +231,34 @@
     "It is which route: new shares, holders selling, or both."
    ],
    "source": "F01",
-   "closing": true
+   "closing": true,
+   "frame": 0,
+   "src": "build/slide-7.png",
+   "art": "assets/seedream/slide-7.png",
+   "seedreamAssets": [
+    {
+     "slide_number": 7,
+     "path": "assets/seedream/slide-7.png",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "size": "1280x1600"
+    }
+   ],
+   "spacing": "loose",
+   "chromeColors": {
+    "ink": "#231A33",
+    "soft": "#5D5470",
+    "accent": "#8A1F6B",
+    "plate": "rgba(238,232,246,0.88)",
+    "hairline": "rgba(35,26,51,0.16)"
+   },
+   "chromeInk": "on-plate"
   },
   {
    "type": "end",
    "slot": "end",
    "layout": "centered-poster",
-   "motif": "poster",
+   "motif": "texture",
    "medium": "editor-art",
    "component": "CTA",
    "look": "poster-plain",
@@ -206,7 +269,28 @@
    ],
    "follow": "own",
    "followLine": "We will be there when the answer lands.",
-   "source": "F01"
+   "source": "F01",
+   "frame": 0,
+   "src": "build/slide-8.png",
+   "art": "assets/seedream/slide-8.png",
+   "seedreamAssets": [
+    {
+     "slide_number": 8,
+     "path": "assets/seedream/slide-8.png",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "size": "1280x1600"
+    }
+   ],
+   "spacing": "loose",
+   "chromeColors": {
+    "ink": "#231A33",
+    "soft": "#5D5470",
+    "accent": "#8A1F6B",
+    "plate": "rgba(238,232,246,0.88)",
+    "hairline": "rgba(35,26,51,0.16)"
+   },
+   "chromeInk": "on-plate"
   }
  ]
 }
