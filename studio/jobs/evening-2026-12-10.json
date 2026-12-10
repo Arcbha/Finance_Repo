@@ -14,16 +14,20 @@
   {
    "stage": "plan",
    "at": "2026-12-10T14:10:22Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-10T14:13:41Z"
   }
  ],
  "command": "/deepdive evening 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "plan",
- "next": "poster-artist cover options + palette",
- "updated": "2026-12-10T14:10:22Z",
+ "stage": "cover-strategy",
+ "next": "Sol: Seedream art for options a and c, poster.py concepts, carousel.py --options, block for editor pick",
+ "updated": "2026-12-10T14:13:41Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist",
  "progress": ""
 }
