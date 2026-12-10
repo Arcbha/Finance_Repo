@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-10T07:07:05Z",
    "note": "/deepdive midday 2026-12-10"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-10T07:09:15Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "story",
- "updated": "2026-12-10T07:07:05Z",
+ "stage": "story",
+ "next": "colorist + cover options",
+ "updated": "2026-12-10T07:09:15Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
 }
