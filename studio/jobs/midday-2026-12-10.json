@@ -82,14 +82,19 @@
   {
    "stage": "fix-rounds",
    "at": "2026-12-10T10:25:59Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-10T10:26:03Z",
+   "note": "Slides 2-8 rendered, art + colorist ground fix done, 10 audit gates still ✗ (chrome contrast s1/s2, type ladder s5/s7, plain English + audit-read s5, spacing s2, REHOOK structure line, Same artist s5, Sameness review); Flash hit its 45-call limit 3x on the fix stages with no change — needs the Sol coordinator or a manual fix; cover loop, freshness and desk-editor not run"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "fix-rounds",
  "next": "remaining audit gates, freshness + desk review, cover loop",
- "updated": "2026-12-10T10:25:59Z",
+ "updated": "2026-12-10T10:26:03Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -121,5 +126,6 @@
   "kind": "revise",
   "total_pct": 19.0,
   "runs": 2
- }
+ },
+ "blocked": "Slides 2-8 rendered, art + colorist ground fix done, 10 audit gates still ✗ (chrome contrast s1/s2, type ladder s5/s7, plain English + audit-read s5, spacing s2, REHOOK structure line, Same artist s5, Sameness review); Flash hit its 45-call limit 3x on the fix stages with no change — needs the Sol coordinator or a manual fix; cover loop, freshness and desk-editor not run"
 }
