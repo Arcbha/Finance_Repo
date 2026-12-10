@@ -1,0 +1,111 @@
+{
+  "story": "Pre-market, 2026-12-10: The Fed hiked, and Asia exhaled",
+  "headline": "The Fed hiked, and Asia exhaled",
+  "kind": "carousel",
+  "source": "Mint, Economic Times, BusinessLine, Al Jazeera",
+  "source_aliases": [
+    "LiveMint",
+    "Livemint",
+    "Economic Times",
+    "ET Markets",
+    "ETMarkets",
+    "BusinessLine",
+    "The Hindu BusinessLine",
+    "Al Jazeera"
+  ],
+  "images": [],
+  "notes": "Picks stage only. 5 picks + what-to-watch. Fed direction verified: 25 bps HIKE to 4.00-4.25%, unanimous (Mint + ET, both 'hike'); the candidates' 'hike' wording is correct for this date. US CPI tonight has one source so far - see notes.md open item.",
+  "picks": [
+    {
+      "slot": "signature / cover",
+      "pick": "The Fed hiked a quarter point, and Asia rallied anyway",
+      "what": "On the night of 9 December US time the Federal Reserve raised its policy rate by 25 basis points to a 4.00%-4.25% range, unanimously, its second hike this year. Chair Kevin Warsh called the economy 'strong, and durably so' and policymakers pencilled in another 50 basis points of hikes for 2027. Asia opened higher on 10 December: the region's benchmark outside Japan up about 1%, South Korea up as much as 3.5%, Taiwan 2.4%, Japan 1.8%. Wall Street ended flat: S&P 500 7,258.07, Nasdaq Composite 24,063.38, Dow 50,735.17.",
+      "why": "The hike was priced in, so the market is trading the tone, not the rate. Warsh sounded less hawkish than feared, which is why chip and rate-sensitive stocks got the bid into India's open.",
+      "sources": [
+        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html",
+        "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-fed-seen-less-hawkish-nvidia-gains/articleshow/136608046.cms",
+        "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-10-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cue-11796863440292.html",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=5d&interval=1d",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=5d&interval=1d"
+      ]
+    },
+    {
+      "slot": "data",
+      "pick": "The set-up in numbers",
+      "what": "Nifty 50 closed at 25,963.35 on 9 December, up 28.00 points or 0.11%, a fourth straight gain. The rupee closed at 92.53 per dollar against 92.54 the day before. Brent traded around $89 a barrel. Overnight the Dow lost 3.63 points to 50,735.17, the S&P 500 added 0.99 points to 7,258.07 and the Nasdaq Composite gained 37.28 points to 24,063.38.",
+      "why": "India's own move was small and the global move was smaller; the open is being set by Asia's relief rally against a flat Wall Street, so the index has to clear 26,000 on its own buying, not on a gift from abroad.",
+      "sources": [
+        "https://nsearchives.nseindia.com/content/indices/ind_close_all_09122026.csv",
+        "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-10-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cue-11796863440292.html",
+        "https://economictimes.indiatimes.com/forexreturn.cms?currencypair=USD%2FINR",
+        "https://query1.finance.yahoo.com/v8/finance/chart/INR%3DX?range=5d&interval=1d",
+        "https://tradingeconomics.com/commodity/brent-crude-oil",
+        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=5d&interval=1d",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=5d&interval=1d",
+        "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d"
+      ]
+    },
+    {
+      "slot": "signature-follow",
+      "pick": "The Fed's 2027 bill, and US inflation due tonight",
+      "what": "The Fed's projections point to at least another 50 basis points of hikes in 2027, and the 10-year US Treasury yield was steady near 4.96% after falling 7 basis points the previous session. US consumer price data for November is due tonight, a day after the Fed met, and is expected to show inflation still above target.",
+      "why": "A higher US 10-year yield pulls foreign money toward US bonds and away from emerging markets like India, and it sets the rupee's floor. Tonight's inflation number decides whether the next hike (futures price a 74.6% chance of 25 basis points in late January) stays on the table.",
+      "sources": [
+        "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-fed-seen-less-hawkish-nvidia-gains/articleshow/136608046.cms",
+        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html"
+      ]
+    },
+    {
+      "slot": "proof",
+      "pick": "Tata Sons has until 11 December to tell RBI how it will list",
+      "what": "Tata Sons will tell the Reserve Bank of India this week that it plans to list its shares within six months of shareholder approval, two people familiar with the matter said. The RBI had rejected in September its application to give up registration as a core investment company, and has asked for a listing-compliance plan by 11 December. Tata Sons has been an upper-layer non-banking finance company since 2022, a category that must list. Listed group companies Tata Investment Corporation and Tata Chemicals are the ones the market trades on this news.",
+      "why": "A listing plan is a supply event for the group: it changes how investors value the listed Tata companies that hold a slice of the parent, and the 11 December deadline means news can land inside the next session or two.",
+      "sources": [
+        "https://economictimes.indiatimes.com/news/company/corporate-trends/tata-sons-to-tell-rbi-it-will-list-within-six-months-of-shareholder-approval-sources-say/articleshow/136593188.cms",
+        "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html"
+      ]
+    },
+    {
+      "slot": "wild",
+      "pick": "Hormuz is still the floor under crude prices",
+      "what": "Washington says it is protecting global oil shipments through the Strait of Hormuz while only Iranian oil is blocked, and that economic pressure on Iran will continue for the foreseeable future. Attacks on commercial shipping in the strait kept a floor under oil even as a larger-than-expected build in US crude and fuel inventories pushed prices down on 9 December.",
+      "why": "Crude is India's biggest import bill, so a Hormuz risk premium is a rupee and inflation story before it is an oil story. Any escalation lifts oil marketers' costs and hurts the rupee; any de-escalation does the opposite.",
+      "sources": [
+        "https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue",
+        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html"
+      ]
+    },
+    {
+      "slot": "explainer",
+      "pick": "Five stocks with fresh triggers",
+      "what": "Mphasis: Blackstone is selling up to 1.74 crore shares (up to 9% of the company) in a block deal today at a floor of ₹2,390 a share, about ₹4,159 crore, a 5.3% discount to Wednesday's NSE close of ₹2,523.90; the order book closes around 7.30 am and Mphasis gets none of the money. SAIL: the government's offer for sale at a floor price of ₹148 a share is for 3% of the company (11.46 crore shares, about ₹2,140 crore), with another 3% through a greenshoe, taking it to about ₹4,279 crore. Coal India: it won a letter of award to build a 975 MW solar project with 2,540 MWh of battery storage at Pugal Solar Park in Bikaner, Rajasthan, at tariffs of ₹3.54 and ₹3.42 per kWh. JSW Infrastructure: it won the letter of award for Ramayapatnam Port in Andhra Pradesh on a design-build-finance-operate-transfer basis, planned at about 138.5 million tonnes a year. Power Grid Corporation: the Ministry of Power approved its interstate transmission scheme to carry 7.5 GW of renewable power from Leh, a project estimated at ₹31,427.54 crore.",
+      "why": "Each of these is a supply or order event that prices today, not an opinion: a discount block in an IT name, a government stake sale at a fixed floor, and three order-book winners.",
+      "sources": [
+        "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-coal-india-ntpc-green-energy-power-grid-mphasis-sail-and-jsw-infrastructure/articleshow/136602027.cms",
+        "https://www.thehindubusinessline.com/markets/stock-markets/blackstone-to-sell-up-to-4159-crore-of-mphasis-stake-in-block-deal/article71795570.ece"
+      ]
+    },
+    {
+      "slot": "watch",
+      "pick": "What to watch, with IST times",
+      "what": "7.30 am: the Mphasis block-deal order book is expected to close. 9.15 am: the NSE opens with the Nifty at 25,963.35 and 26,000 as the level it has failed at for four sessions. During the day: the SAIL offer for sale at a ₹148 floor and the Tata group's response to the RBI's 11 December listing deadline. 7.00 pm: US November consumer inflation. Overnight: the US government's funding runs out after Friday midnight, and Congress has not finished its spending bill.",
+      "why": "The day's direction is set before 9:15 by the block deal and the SAIL floor, and re-set at 7 pm by US inflation. Nothing in between is scheduled to move the index.",
+      "sources": [
+        "https://www.thehindubusinessline.com/markets/stock-markets/blackstone-to-sell-up-to-4159-crore-of-mphasis-stake-in-block-deal/article71795570.ece",
+        "https://nsearchives.nseindia.com/content/indices/ind_close_all_09122026.csv",
+        "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-coal-india-ntpc-green-energy-power-grid-mphasis-sail-and-jsw-infrastructure/articleshow/136602027.cms",
+        "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html",
+        "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-fed-seen-less-hawkish-nvidia-gains/articleshow/136608046.cms",
+        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html"
+      ]
+    }
+  ],
+  "leads": [
+    "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-fed-seen-less-hawkish-nvidia-gains/articleshow/136608046.cms",
+    "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html",
+    "https://www.thehindubusinessline.com/markets/stock-markets/blackstone-to-sell-up-to-4159-crore-of-mphasis-stake-in-block-deal/article71795570.ece",
+    "https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue"
+  ]
+}
