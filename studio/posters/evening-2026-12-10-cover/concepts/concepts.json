@@ -1,0 +1,138 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "story",
+   "title": "The bridge two-thirds built",
+   "idea": "Storybook sky: private walled garden on a cloud, lantern town far below, a magpie bridge two-thirds across; a courier with a plum-ribboned scroll at its start.",
+   "beats": "reimagine of the editor's gouache myth spread; the gap is the deadline",
+   "html": "a.html",
+   "coverTest": {
+    "claim": "Tata Sons has one day to answer the RBI",
+    "tension": "one day",
+    "focal": "the gap at the unfinished end of the bird bridge",
+    "oneThing": "the bridge to the market isn't finished and the deadline is tomorrow",
+    "gap": "which way will it cross — slide 2 starts with why the RBI can force it",
+    "typePx": 120,
+    "contrast": 13.8,
+    "style": "grainy gouache storybook spread",
+    "mode": "reimagine",
+    "route": "reimagine: the editor's picture's medium and language, a new scene for this story",
+    "artMedium": "gouache/riso children's-book illustration",
+    "base": "studio/posters/evening-2026-12-10-cover/art/a-x2.png",
+    "language": {
+     "medium": "gouache/riso children's-book illustration",
+     "kept": "speckled clouds, patterned robes, dark magpie silhouettes forming a bridge, soft even light",
+     "fresh": "the bridge is two-thirds built toward a lantern market; a courier carries the regulator's scroll"
+    },
+    "story": {
+     "news": "RBI refused Tata Sons' registration surrender; it must file its listing plan by 11 December",
+     "shows": "a private garden whose bridge to the market is two-thirds built, the regulator's scroll waiting",
+     "mode": "metaphor",
+     "why": "the question is the route across, not whether; the gap reads as the day left"
+    },
+    "world": {
+     "place": "a walled private garden on one cloud, a lantern market on another",
+     "number": "11 December: the bridge is two-thirds built",
+     "props": "the magpie bridge, the plum-ribboned scroll, the courier bird",
+     "headline": "the gap in the bridge is the deadline"
+    },
+    "inspiration": [
+     {
+      "ref": "bookmarks/20261126-173349-shots/01.jpg",
+      "took": "medium, grain, bird-bridge grammar, two-sides-of-the-sky composition",
+      "ours": "the market town, the unfinished gap, the courier and scroll, the keeper with the ledger"
+     }
+    ],
+    "artwork": {
+     "offered": 13,
+     "looked": "20261126-173349-shots, 20261126-214040-shots, 20261128-191440-shots-02",
+     "chose": "bm-20261126-173349-shots-evening-2026-12-10",
+     "why": "its bridge-between-two-sides myth is the story's shape; the editor's note (several graphics in one artwork) becomes a page per slide",
+     "taste": {
+      "from": [
+       "20261126-173349-shots"
+      ],
+      "took": "storybook gouache grain and vignette spreads"
+     }
+    },
+    "lineage": "bookmark bridge-of-birds spread → bridge two-thirds built to a market; note taken (several graphics, same manner)",
+    "score": 5
+   },
+   "palette": {
+    "ground": "#E3DAF0",
+    "accent": "#8A1F6B"
+   },
+   "src": "studio/posters/evening-2026-12-10-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The row that never settles",
+   "idea": "Photographic old station concourse; split-flap board lists the listed group companies; the TATA SONS row keeps flipping.",
+   "beats": "wild: a cinematic photo world instead of the storybook; data becomes a place",
+   "html": "c.html",
+   "coverTest": {
+    "claim": "Tata Sons has one day to answer the RBI",
+    "tension": "one day",
+    "focal": "the TATA SONS row of the board that keeps flipping",
+    "oneThing": "the bridge to the market isn't finished and the deadline is tomorrow",
+    "gap": "which way will it cross — slide 2 starts with why the RBI can force it",
+    "typePx": 120,
+    "contrast": 13.8,
+    "style": "grainy gouache storybook spread",
+    "mode": "new",
+    "route": "reimagine: the editor's picture's medium and language, a new scene for this story",
+    "artMedium": "photograph",
+    "base": "studio/posters/evening-2026-12-10-cover/art/c-x2.png",
+    "language": {
+     "medium": "gouache + riso grain illustration",
+     "kept": "speckled clouds, patterned robes, dark magpie silhouettes forming a bridge, soft even light",
+     "fresh": "the bridge is two-thirds built toward a lantern market; a courier carries the regulator's scroll"
+    },
+    "story": {
+     "news": "RBI refused Tata Sons' registration surrender; it must file its listing plan by 11 December",
+     "shows": "a private garden whose bridge to the market is two-thirds built, the regulator's scroll waiting",
+     "mode": "metaphor",
+     "why": "the question is the route across, not whether; the gap reads as the day left"
+    },
+    "world": {
+     "place": "a station concourse where the group's companies are departures",
+     "number": "11 December",
+     "props": "split-flap board, lamps, one waiting row",
+     "headline": "one row never settles"
+    },
+    "inspiration": [
+     {
+      "ref": "bookmarks/20261126-173349-shots/01.jpg",
+      "took": "medium, grain, bird-bridge grammar, two-sides-of-the-sky composition",
+      "ours": "the market town, the unfinished gap, the courier and scroll, the keeper with the ledger"
+     }
+    ],
+    "artwork": {
+     "offered": 13,
+     "looked": "20261126-173349-shots, 20261126-214040-shots, 20261128-191440-shots-02",
+     "chose": "bm-20261126-173349-shots-evening-2026-12-10",
+     "why": "its bridge-between-two-sides myth is the story's shape; the editor's note (several graphics in one artwork) becomes a page per slide",
+     "taste": {
+      "from": [
+       "20261126-173349-shots"
+      ],
+      "took": "storybook gouache grain and vignette spreads"
+     }
+    },
+    "lineage": "bookmark bridge-of-birds spread → bridge two-thirds built to a market; note taken (several graphics, same manner)",
+    "score": 5
+   },
+   "palette": {
+    "ground": "#E3DAF0",
+    "accent": "#8A1F6B"
+   },
+   "src": "studio/posters/evening-2026-12-10-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ]
+}

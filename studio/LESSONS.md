@@ -53,6 +53,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-10 by changing: `artShelf.bookmark` → 20261128-191440-shots-48; `artShelf.why` → the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk; `slides[0].motif` → object; `slides[0].source` → Seedream editorial illustration
 - **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 
+## Picture resolution — failed in 5 of the last 10 posts
+- **Last seen:** evening-2026-12-10 — a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only 
+- **Cleared before** on premarket-2026-12-10-cover by changing: `seedreamAsset` → studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a-x1.71875.png
+- **Cleared before** on evening-2026-12-10-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → Storybook sky: private walled garden on a cloud, lantern town far below, a magpi; `concepts[0].kind` → same-art
+
 ## Words per slide — failed in 5 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 - **Last seen:** postmarket-2026-12-10 — 3:55>50 · words/limit per slide 1:12/38 2:47/50 3:55/50 4:34/50 5:48/50 6:48/50 7:47/50 8:21/38
@@ -70,11 +75,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-10 — 2: 'India VIX'; 2: 'India VIX 14.52: the market's worry mete'; 5: '10 December · SAIL'; 5: 'The government offered up to 7% of SAIL '; 5: 'SAIL closed ₹158.74, down 2.16% from ₹16'
 - **Cleared before** on premarket-2026-12-10 by changing: `acronyms[0]` → JSW; `acronyms[1]` → SAIL; `slides[4].art` → An engraved copperplate plate seen straight down onto the Strait of Hormuz: two ; `slides[4].copy[0]` → Strait of Hormuz
 - **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
-
-## Picture resolution — failed in 4 of the last 10 posts
-- **Last seen:** premarket-2026-12-10 — option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
-- **Cleared before** on postmarket-2026-12-09-cover by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on premarket-2026-12-10-cover by changing: `seedreamAsset` → studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a-x1.71875.png
 
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
@@ -108,6 +108,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-10 — text in the bar/footer zone: −0.94%  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
 - **Cleared before** on midday-2026-12-10-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-10-cover by changing: `coverTest.base` → assets/option-a-plate.jpg
+
+## Editor art kept — failed in 3 of the last 10 posts
+- **Last seen:** evening-2026-12-10 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086); reimagine changed the medium (gouache/riso children's-book illustration → 
+- **Cleared before** on postmarket-2026-12-10-cover by changing: `coverTest.base` → assets/option-a-plate.jpg
+- **Cleared before** on evening-2026-12-10-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → Storybook sky: private walled garden on a cloud, lantern town far below, a magpi; `concepts[0].kind` → same-art
 
 ## Follow slide — failed in 3 of the last 10 posts
 - **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)

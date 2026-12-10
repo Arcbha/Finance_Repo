@@ -1188,7 +1188,7 @@ def audit(slug, d, spec, m, png):
         bad = [r for r in refs if r not in known and not (ROOT / r).exists() and not (d / r).exists()]
         check("Taste references", refs and not bad, f"{len(refs)} ({', '.join(refs[:3])})" if refs and not bad else ("none" if not refs else "unknown: " + ", ".join(bad)),
               "learn mode starts from ≥ 1 studied reference card (references/index.json, tag poster) or an image path")
-        used = {mv for e in reg.values() for mv in e.get("moves", [])}
+        used = {(mv if isinstance(mv, str) else json.dumps(mv, sort_keys=True)) for e in reg.values() for mv in e.get("moves", [])}
         nm = spec.get("newMove", "")
         check("New move", bool(nm) and nm not in used and nm in spec.get("moves", []), nm or "none declared",
               "every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]")

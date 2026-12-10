@@ -1,0 +1,120 @@
+{
+ "slug": "evening-2026-12-10-cover",
+ "for": "carousel-cover",
+ "created": "2026-12-10",
+ "date": "2026-12-10",
+ "title": "Tata Sons has one day to answer the RBI",
+ "headline": "Tata Sons has one day to answer the RBI",
+ "sub": "Deadline 11 December",
+ "palette": "lilac-storybook-sky-plum-ribbon-saffron-lantern",
+ "fonts": {
+  "display": "Fraunces",
+  "body": "Inter"
+ },
+ "size": [
+  1080,
+  1350
+ ],
+ "html": "poster.html",
+ "layers": [
+  {
+   "recipe": "ground-wash",
+   "out": "ground-wash.png",
+   "tops": "#EEE8F6",
+   "mid": "#E3DAF0",
+   "bots": "#E3DAF0",
+   "alpha": 0.92,
+   "amp": 0.085,
+   "blotch": 260,
+   "seed": 1210,
+   "mid_at": 0.42,
+   "art": "assets/seedream/cover-option-a.png"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "text": "11 December 2026: deadline for Tata Sons to tell the RBI its plan to list within six months of shareholder approval",
+   "cite": "ET + Mint, 10 Dec 2026"
+  }
+ ],
+ "references": [
+  "studio/editor-assets/evening-2026-12-10/cover-bm-20261126-173349-shots-evening-2026-12-10.jpg"
+ ],
+ "moves": [
+  "Storybook sky: private walled garden on a cloud, lantern town far below, a magpie bridge two-thirds across; a courier with a plum-ribboned scroll at its start."
+ ],
+ "newMove": "Storybook sky: private walled garden on a cloud, lantern town far below, a magpie bridge two-thirds across; a courier with a plum-ribboned scroll at its start.",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "story",
+   "idea": "Storybook sky: private walled garden on a cloud, lantern town far below, a magpie bridge two-thirds across; a courier with a plum-ribboned scroll at its start."
+  }
+ ],
+ "coverTest": {
+  "claim": "Tata Sons has one day to answer the RBI",
+  "tension": "one day",
+  "focal": "the gap at the unfinished end of the bird bridge",
+  "oneThing": "the bridge to the market isn't finished and the deadline is tomorrow",
+  "gap": "which way will it cross \u2014 slide 2 starts with why the RBI can force it",
+  "typePx": 120,
+  "contrast": 13.8,
+  "style": "grainy gouache storybook spread",
+  "mode": "reimagine",
+  "route": "reimagine: the editor's picture's medium and language, a new scene for this story",
+  "artMedium": "gouache/riso children's-book illustration",
+  "base": "studio/posters/evening-2026-12-10-cover/art/a-x2.png",
+  "language": {
+   "medium": "gouache/riso children's-book illustration",
+   "kept": "speckled clouds, patterned robes, dark magpie silhouettes forming a bridge, soft even light",
+   "fresh": "the bridge is two-thirds built toward a lantern market; a courier carries the regulator's scroll"
+  },
+  "story": {
+   "news": "RBI refused Tata Sons' registration surrender; it must file its listing plan by 11 December",
+   "shows": "a private garden whose bridge to the market is two-thirds built, the regulator's scroll waiting",
+   "mode": "metaphor",
+   "why": "the question is the route across, not whether; the gap reads as the day left"
+  },
+  "world": {
+   "place": "a walled private garden on one cloud, a lantern market on another",
+   "number": "11 December: the bridge is two-thirds built",
+   "props": "the magpie bridge, the plum-ribboned scroll, the courier bird",
+   "headline": "the gap in the bridge is the deadline"
+  },
+  "inspiration": [
+   {
+    "ref": "bookmarks/20261126-173349-shots/01.jpg",
+    "took": "medium, grain, bird-bridge grammar, two-sides-of-the-sky composition",
+    "ours": "the market town, the unfinished gap, the courier and scroll, the keeper with the ledger"
+   }
+  ],
+  "artwork": {
+   "offered": 13,
+   "looked": "20261126-173349-shots, 20261126-214040-shots, 20261128-191440-shots-02",
+   "chose": "bm-20261126-173349-shots-evening-2026-12-10",
+   "why": "its bridge-between-two-sides myth is the story's shape; the editor's note (several graphics in one artwork) becomes a page per slide",
+   "taste": {
+    "from": [
+     "20261126-173349-shots"
+    ],
+    "took": "storybook gouache grain and vignette spreads"
+   }
+  },
+  "lineage": "bookmark bridge-of-birds spread \u2192 bridge two-thirds built to a market; note taken (several graphics, same manner)",
+  "score": 5
+ },
+ "motion": {
+  "a": {
+   "action": "The magpies forming the bridge beat their wings in a steady rhythm along its whole length, and the plum ribbon on the courier's scroll flutters.",
+   "still": "the cloud bank, the sky, the garden walls, the keeper's body, the town",
+   "loop": "cycle"
+  },
+  "c": {
+   "action": "The flaps of the TATA SONS row flip continuously in a steady rhythm without settling, and the hanging lamps sway gently.",
+   "still": "the board frame and other rows, the arches, the floor, the haze",
+   "loop": "cycle"
+  }
+ }
+}

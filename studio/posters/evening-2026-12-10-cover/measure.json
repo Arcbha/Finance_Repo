@@ -1,0 +1,89 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Tata Sons has one day to answer the RBI",
+   "px": 122,
+   "l": 72,
+   "r": 872,
+   "t": 800,
+   "b": 1158.640625,
+   "cite": "F1",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Inter",
+    "Fraunces"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "sub",
+   "text": "Deadline 11 December",
+   "px": 38,
+   "l": 72,
+   "r": 872,
+   "t": 1210,
+   "b": 1256,
+   "cite": "F1",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "a-x2.png",
+   "nat": [
+    2700,
+    3375
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.8,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 759.21875,
+   "t": 784,
+   "b": 934,
+   "family": "Fraunces",
+   "bridge": 2.47
+  },
+  {
+   "l": 72,
+   "r": 454.203125,
+   "t": 903.546875,
+   "b": 1053.546875,
+   "family": "Fraunces",
+   "bridge": 2.47
+  },
+  {
+   "l": 454.203125,
+   "r": 570.71875,
+   "t": 903.546875,
+   "b": 1053.546875,
+   "family": "Fraunces",
+   "bridge": 2.47
+  },
+  {
+   "l": 72,
+   "r": 856.390625,
+   "t": 1023.09375,
+   "b": 1173.09375,
+   "family": "Fraunces",
+   "bridge": 2.47
+  }
+ ]
+}

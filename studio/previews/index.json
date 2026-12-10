@@ -378,6 +378,66 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-10",
+   "kind": "carousel",
+   "title": "Tata Sons has one day to answer the RBI",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/evening-2026-12-10-cover/concepts/a.jpg",
+     "full": "studio/posters/evening-2026-12-10-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-10T14:42:56Z",
+   "created": "2026-12-10T14:07:51Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-10-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The bridge two-thirds built",
+      "idea": "Storybook sky: private walled garden on a cloud, lantern town far below, a magpie bridge two-thirds across; a courier with a plum-ribboned scroll at its start.",
+      "beats": "reimagine of the editor's gouache myth spread; the gap is the deadline",
+      "src": "studio/posters/evening-2026-12-10-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The row that never settles",
+      "idea": "Photographic old station concourse; split-flap board lists the listed group companies; the TATA SONS row keeps flipping.",
+      "beats": "wild: a cinematic photo world instead of the storybook; data becomes a place",
+      "src": "studio/posters/evening-2026-12-10-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
+   "slug": "evening-2026-12-10-cover",
+   "kind": "poster",
+   "title": "Tata Sons has one day to answer the RBI",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/evening-2026-12-10-cover.jpg",
+     "full": "studio/posters/evening-2026-12-10-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-10T14:33:22Z",
+   "created": "2026-12-10"
+  },
+  {
    "slug": "postmarket-2026-12-10",
    "kind": "carousel",
    "title": "The Fed raised. India's close paid for it.",
