@@ -18,16 +18,20 @@
   {
    "stage": "desk-picks",
    "at": "2026-12-10T10:37:20Z"
+  },
+  {
+   "stage": "prep",
+   "at": "2026-12-10T10:39:39Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk-picks",
- "updated": "2026-12-10T10:37:20Z",
+ "stage": "prep",
+ "updated": "2026-12-10T10:39:39Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "artwork + cover strategy"
+ "next": "cover options (poster-artist)"
 }
