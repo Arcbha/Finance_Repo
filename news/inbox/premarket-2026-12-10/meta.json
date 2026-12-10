@@ -50,11 +50,13 @@
     {
       "slot": "signature-follow",
       "pick": "The Fed's 2027 bill, and US inflation due tonight",
-      "what": "The Fed's projections point to at least another 50 basis points of hikes in 2027, and the 10-year US Treasury yield was steady near 4.96% after falling 7 basis points the previous session. US consumer price data for November is due tonight, a day after the Fed met, and is expected to show inflation still above target.",
-      "why": "A higher US 10-year yield pulls foreign money toward US bonds and away from emerging markets like India, and it sets the rupee's floor. Tonight's inflation number decides whether the next hike (futures price a 74.6% chance of 25 basis points in late January) stays on the table.",
+      "what": "The Fed's projections point to at least another 50 basis points of hikes in 2027, and the 10-year US Treasury yield was steady near 4.96% after falling 7 basis points the previous session. US consumer price data for November is due tonight at 8.30 am Washington time, 7 pm IST, a day after the Fed met, and is expected to show inflation still above target.",
+      "why": "A higher US 10-year yield pulls foreign money toward US bonds and away from emerging markets like India, and it sets the rupee's floor. Tonight's inflation number decides whether the January meeting has to price another hike at all.",
       "sources": [
         "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-fed-seen-less-hawkish-nvidia-gains/articleshow/136608046.cms",
-        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html"
+        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html",
+        "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+        "https://www.newsquawk.com/content/research_sheets/production/original/000/042/823/Week_in_Focus__December_7_11th_2026___Highlights_Include__FOMC__US_CPI__RBA__RBNZ__SNB__BoC_and_UK_GDP__1_.pdf#page=1"
       ]
     },
     {
@@ -71,7 +73,7 @@
       "slot": "wild",
       "pick": "Hormuz is still the floor under crude prices",
       "what": "Washington says it is protecting global oil shipments through the Strait of Hormuz while only Iranian oil is blocked, and that economic pressure on Iran will continue for the foreseeable future. Attacks on commercial shipping in the strait kept a floor under oil even as a larger-than-expected build in US crude and fuel inventories pushed prices down on 9 December.",
-      "why": "Crude is India's biggest import bill, so a Hormuz risk premium is a rupee and inflation story before it is an oil story. Any escalation lifts oil marketers' costs and hurts the rupee; any de-escalation does the opposite.",
+      "why": "Crude is India's biggest import bill, so a Hormuz risk premium is a rupee and inflation story before it is an oil story. Indian Oil Corporation, Bharat Petroleum and Hindustan Petroleum buy most of India's crude, so a higher Brent means a bigger raw-material cost and more working capital tied up, and a weaker rupee makes that bill dearer; Oil and Natural Gas Corporation, which sells the crude it produces, earns more when the price rises.",
       "sources": [
         "https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue",
         "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html"
@@ -98,7 +100,9 @@
         "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-coal-india-ntpc-green-energy-power-grid-mphasis-sail-and-jsw-infrastructure/articleshow/136602027.cms",
         "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html",
         "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-fed-seen-less-hawkish-nvidia-gains/articleshow/136608046.cms",
-        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html"
+        "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html",
+        "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+        "https://www.newsquawk.com/content/research_sheets/production/original/000/042/823/Week_in_Focus__December_7_11th_2026___Highlights_Include__FOMC__US_CPI__RBA__RBNZ__SNB__BoC_and_UK_GDP__1_.pdf#page=1"
       ]
     }
   ],
@@ -107,5 +111,6 @@
     "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html",
     "https://www.thehindubusinessline.com/markets/stock-markets/blackstone-to-sell-up-to-4159-crore-of-mphasis-stake-in-block-deal/article71795570.ece",
     "https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue"
-  ]
+  ],
+  "second_sources_todo": "Slide 2 (data) must also carry GIFT Nifty vs Wednesday's close and yesterday's FII/DII net, each with two sources (NSE IX / nseix.com for GIFT Nifty, NSE provisional FII-DII file + one more for flows) before render. The US government funding deadline in pick 7 needs a source or it comes off. CPI release date/time: BLS schedule + week-ahead calendar added."
 }

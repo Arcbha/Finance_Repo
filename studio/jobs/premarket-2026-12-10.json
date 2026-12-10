@@ -10,16 +10,20 @@
   {
    "stage": "picks",
    "at": "2026-12-10T01:41:36Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-10T01:42:40Z"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
+ "stage": "desk",
  "next": "desk picks, artwork, carousel",
- "updated": "2026-12-10T01:41:36Z",
+ "updated": "2026-12-10T01:42:40Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
- "progress": ""
+ "agent": "desk-editor",
+ "progress": "picks"
 }
