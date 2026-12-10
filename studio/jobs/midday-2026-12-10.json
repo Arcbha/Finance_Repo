@@ -66,14 +66,18 @@
    "stage": "adopted",
    "at": "2026-12-10T09:46:28Z",
    "note": "from claude/awesome-goodall-9mxvb1 into main"
+  },
+  {
+   "stage": "art-2-4",
+   "at": "2026-12-10T09:53:43Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-7-8",
- "next": "slide art 2-4",
- "updated": "2026-12-10T09:46:28Z",
+ "stage": "art-2-4",
+ "next": "render, audit, freshness + desk",
+ "updated": "2026-12-10T09:53:43Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
