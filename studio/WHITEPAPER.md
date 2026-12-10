@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-09 10:44 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-10 15:57 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -143,7 +143,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (81)
+### Audit gates — carousel (82)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -168,6 +168,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
 | Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
 | Spacing | no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent) |
+| Pictures load | no broken-image icon or empty frame: every <img> on a slide page resolves (paths are relative to the page — build/slides.html needs ../assets/…, not ../../assets/…) |
 | Audit read every slide | a gate that reads nothing fails instead of passing (E-060) |
 | Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
 | No sound | no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them |
