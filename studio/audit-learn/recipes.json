@@ -103,74 +103,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:48:24Z",
-   "changed": 61,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#9C2E22",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#2F6B63",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "chart",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#F3E7C9",
-     "to": "#CFE3DA"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
-     "to": "Fed decision. A quarter-point hike is widely expected."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
-     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
-     "to": "Follow The Rupee Magazine for the morning rupee read."
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T09:58:16Z",
@@ -386,6 +318,74 @@
      "to": "6"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:34:30Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Nifty 50 · 9 December close",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. "
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $",
+     "to": null
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Tata Sons · RBI",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Two people familiar say it plans to list within six months of shareholder approv"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "Two people familiar say it plans to list within six months of shareholder approv",
+     "to": null
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Stocks in focus",
+     "to": "Two floors price the open."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Two sales set the open",
+     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal. The floor, its"
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, floor ₹2,390, ",
+     "to": "The government sells 3% of Steel Authority of India in an exchange stake sale, w"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
+     "to": null
+    }
+   ]
   }
  ],
  "Type ladder": [
@@ -522,6 +522,74 @@
      "path": "slides[1].heading",
      "from": "Swiggy hit ₹169 today, its lowest ever",
      "to": "Swiggy Limited hit ₹169 today, its lowest ever."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:32:16Z",
+   "changed": 90,
+   "changes": [
+    {
+     "path": "slides[1].art",
+     "from": "Four porcelain cards in a 2x2 grid on the still porcelain ground: the Nifty's 25",
+     "to": "Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": null,
+     "to": "Nifty 50 · 9 December close"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Nifty closed 36.65 points under 26,000"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": null,
+     "to": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $"
+    },
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": null,
+     "to": "Nifty closed 36.65 points under 26,000"
+    },
+    {
+     "path": "slides[1].items[0].cite",
+     "from": "F5, F6",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[0].text",
+     "from": "Nifty closed up 28 points, 36.65 under 26,000",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[0].value",
+     "from": "25,963.35",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[1].cite",
+     "from": "F7",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[1].text",
+     "from": "Sensex, up 105.51",
+     "to": null
     }
    ]
   }
@@ -746,6 +814,74 @@
      "path": "slides[2].note",
      "from": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf",
      "to": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:34:30Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Nifty 50 · 9 December close",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. "
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $",
+     "to": null
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Tata Sons · RBI",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Two people familiar say it plans to list within six months of shareholder approv"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "Two people familiar say it plans to list within six months of shareholder approv",
+     "to": null
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Stocks in focus",
+     "to": "Two floors price the open."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Two sales set the open",
+     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal. The floor, its"
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, floor ₹2,390, ",
+     "to": "The government sells 3% of Steel Authority of India in an exchange stake sale, w"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
+     "to": null
     }
    ]
   }
@@ -1130,6 +1266,39 @@
      "path": "slides[7].cta",
      "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
      "to": "Tonight's Fed decision, in plain words."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:39:06Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[7].copy[1]",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].copy[2]",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
     }
    ]
   }
@@ -1620,6 +1789,34 @@
      "to": "The government sells 3% in an offer for sale, an exchange stake sale, at a ₹148 "
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:41:41Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": "What the Fed has pencilled in next.",
+     "to": "Half a point more, pencilled in by the Fed."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled ",
+     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
+    },
+    {
+     "path": "slides[2].kicker",
+     "from": "What the Fed has pencilled in next.",
+     "to": "Half a point more, pencilled in by the Fed."
+    },
+    {
+     "path": "slides[2].label",
+     "from": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled ",
+     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
+    }
+   ]
   }
  ],
  "Text contrast": [
@@ -1959,55 +2156,6 @@
  ],
  "Spacing": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:50:48Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:53:49Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[4].copy[4]",
-     "from": "upper circuit: the most a share may rise in a day",
-     "to": "upper circuit: max daily rise"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Quick Heal share up *^about 15%* after Microsoft cyber warning.",
-     "to": "Quick Heal share up *^about 15%* after Microsoft warning."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Ola Electric share up *^8.2%* as Mukul Agrawal buys 1%+.",
-     "to": "Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake."
-    },
-    {
-     "path": "slides[5].copy[6]",
-     "from": "Sky Gold share down *_2.3%_* on ₹1,701 Cr share sale (QIP).",
-     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
-    },
-    {
-     "path": "slides[7].copy[1]",
-     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
-     "to": "Tonight's Fed decision, in plain words."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
-     "to": "Tonight's Fed decision, in plain words."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T23:31:26Z",
@@ -2064,6 +2212,107 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:34:30Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Nifty 50 · 9 December close",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. "
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $",
+     "to": null
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Tata Sons · RBI",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Two people familiar say it plans to list within six months of shareholder approv"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "Two people familiar say it plans to list within six months of shareholder approv",
+     "to": null
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Stocks in focus",
+     "to": "Two floors price the open."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Two sales set the open",
+     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal. The floor, its"
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, floor ₹2,390, ",
+     "to": "The government sells 3% of Steel Authority of India in an exchange stake sale, w"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
+     "to": null
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:39:06Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[7].copy[1]",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].copy[2]",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
     }
    ]
   }
@@ -2306,45 +2555,6 @@
  ],
  "Sameness review": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T10:26:01Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T13:01:32Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Money picked sides before the Fed.",
-     "to": "Money split before the Fed."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The Fed decides 12:30 AM IST Thursday; a quarter-point hike is priced.",
-     "to": "The Fed decides 12:30 AM IST Thursday; markets expect a quarter-point rate hike."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Six moves.",
-     "to": "Five moves."
-    },
-    {
-     "path": "slides[6].copy[3]",
-     "from": "₹10,153 Cr of it: one GQG block of Adani Power shares.",
-     "to": "₹10,153 Cr of it: US fund GQG sold one block of Adani Power shares."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T23:33:12Z",
@@ -2433,6 +2643,35 @@
      "path": "slides[5].source",
      "from": "F13, F14, F15",
      "to": "F13, F14"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:40:39Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Two more quarter-point Fed rises are pencilled in for 2027.",
+     "to": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled "
+    },
+    {
+     "path": "slides[2].label",
+     "from": "Two more quarter-point Fed rises are pencilled in for 2027.",
+     "to": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled "
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:42:46Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -2649,6 +2888,77 @@
      "path": "slides[6].palette.ground",
      "from": "#F6EEDC",
      "to": "#CFE2CC"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:36:13Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The Fed has pencilled in two more quarter-point rises for 2027.",
+     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.",
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Follow The Rupee Magazine",
+     "to": null
+    },
+    {
+     "path": "slides[2].label",
+     "from": "The Fed has pencilled in two more quarter-point rises for 2027.",
+     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
+    },
+    {
+     "path": "slides[2].note",
+     "from": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.",
+     "to": null
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Two people familiar say it plans to list within six months of shareholder approv",
+     "to": "Two people familiar say it plans to list within six months of shareholder approv"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:39:06Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[7].copy[1]",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].copy[2]",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
     }
    ]
   }
@@ -3222,6 +3532,74 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:34:30Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Nifty 50 · 9 December close",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. "
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $",
+     "to": null
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Nifty closed 36.65 points under 26,000",
+     "to": "Nifty closed 36.65 points under 26,000."
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Tata Sons · RBI",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Two people familiar say it plans to list within six months of shareholder approv"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "Two people familiar say it plans to list within six months of shareholder approv",
+     "to": null
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Tata Sons answers the RBI on 11 December",
+     "to": "Tata Sons answers the RBI on 11 December."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Stocks in focus",
+     "to": "Two floors price the open."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Two sales set the open",
+     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal. The floor, its"
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, floor ₹2,390, ",
+     "to": "The government sells 3% of Steel Authority of India in an exchange stake sale, w"
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
+     "to": null
+    }
+   ]
   }
  ],
  "Grid thumbnail": [
@@ -3245,6 +3623,44 @@
      "path": "slides[0].clip.to",
      "from": "4",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:36:13Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The Fed has pencilled in two more quarter-point rises for 2027.",
+     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.",
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Follow The Rupee Magazine",
+     "to": null
+    },
+    {
+     "path": "slides[2].label",
+     "from": "The Fed has pencilled in two more quarter-point rises for 2027.",
+     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
+    },
+    {
+     "path": "slides[2].note",
+     "from": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.",
+     "to": null
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Two people familiar say it plans to list within six months of shareholder approv",
+     "to": "Two people familiar say it plans to list within six months of shareholder approv"
     }
    ]
   }
@@ -3541,6 +3957,126 @@
      "path": "slides[4].title",
      "from": "Attacks on ships hold crude near $90",
      "to": null
+    }
+   ]
+  }
+ ],
+ "Text fits its box": [
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:32:16Z",
+   "changed": 90,
+   "changes": [
+    {
+     "path": "slides[1].art",
+     "from": "Four porcelain cards in a 2x2 grid on the still porcelain ground: the Nifty's 25",
+     "to": "Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": null,
+     "to": "Nifty 50 · 9 December close"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Nifty closed 36.65 points under 26,000"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": null,
+     "to": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $"
+    },
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": null,
+     "to": "Nifty closed 36.65 points under 26,000"
+    },
+    {
+     "path": "slides[1].items[0].cite",
+     "from": "F5, F6",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[0].text",
+     "from": "Nifty closed up 28 points, 36.65 under 26,000",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[0].value",
+     "from": "25,963.35",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[1].cite",
+     "from": "F7",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[1].text",
+     "from": "Sensex, up 105.51",
+     "to": null
+    }
+   ]
+  }
+ ],
+ "Loop clip matches plate": [
+  {
+   "post": "premarket-2026-12-10-cover",
+   "kind": "loop",
+   "at": "2026-12-10T04:33:29Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.review",
+     "from": "pass: the six strip frames run the same jade ribbons climbing and settling past ",
+     "to": "pass: the six strip frames run the same thing — the jade ribbons on the right cl"
+    }
+   ]
+  }
+ ],
+ "Follow visible": [
+  {
+   "post": "premarket-2026-12-10",
+   "kind": "carousel",
+   "at": "2026-12-10T04:39:06Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[7].copy[1]",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].copy[2]",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
+     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "The hike is priced in. Tonight's number is not.",
+     "to": "The hike is already in the price."
     }
    ]
   }

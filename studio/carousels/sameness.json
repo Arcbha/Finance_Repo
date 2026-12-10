@@ -74,7 +74,12 @@
     "follow card as ribbon and column art",
     "kelp band running across the foot of the explainer slides",
     "red diagonal band",
-    "green 3d ribbon sweeping across a capitol dome building"
+    "green 3d ribbon sweeping across a capitol dome building",
+    "capitol dome 3d render with ribbon",
+    "green and burgundy ribbon sweep across the frame",
+    "capitol dome with ribbon swoosh across the cover",
+    "capitol dome on a ribbon swoosh cover",
+    "green and maroon ribbon sweeping across the frame"
    ],
    "concepts": [
     "frame",
@@ -998,7 +1003,8 @@
   "E122": {
    "name": "headline top-left over art at the foot",
    "aliases": [
-    "headline top-left over paragraph over art bleeding bottom-right"
+    "headline top-left over paragraph over art bleeding bottom-right",
+    "headline over body over art at the foot"
    ],
    "concepts": [
     "art",
@@ -1215,7 +1221,10 @@
   },
   "E163": {
    "name": "pale pink dotted ground",
-   "aliases": [],
+   "aliases": [
+    "one pale pink ground on every slide",
+    "single pale pink ground on every slide"
+   ],
    "concepts": [
     "dashed",
     "ground",
@@ -3873,7 +3882,9 @@
   "E524": {
    "name": "aerial coastline map crop",
    "aliases": [
-    "aerial map photo crop at slide foot"
+    "aerial map photo crop at slide foot",
+    "marble veined river aerial map",
+    "aerial marble river map"
    ],
    "concepts": [
     "aerial",
@@ -4133,6 +4144,207 @@
     "disc",
     "side",
     "stat"
+   ]
+  },
+  "E550": {
+   "name": "3d bar columns rising on a plinth",
+   "aliases": [
+    "bar columns rising from a marble plinth"
+   ],
+   "concepts": [
+    "bars",
+    "d",
+    "plinth",
+    "ris"
+   ]
+  },
+  "E551": {
+   "name": "marble plinth along the foot of the slide",
+   "aliases": [
+    "marble plinth with a prop on it (envelope, slabs, ingot, red block) along the foot",
+    "envelope on a marble plinth",
+    "marble plinth along the foot"
+   ],
+   "concepts": [
+    "foot",
+    "marble",
+    "plinth"
+   ]
+  },
+  "E552": {
+   "name": "marble column capital",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "capital",
+    "marble"
+   ]
+  },
+  "E553": {
+   "name": "burgundy envelope on a plinth",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "envelope",
+    "plinth"
+   ]
+  },
+  "E554": {
+   "name": "stacked marble slabs",
+   "aliases": [
+    "stacked marble slabs with metal ingot"
+   ],
+   "concepts": [
+    "marble",
+    "slab",
+    "stack"
+   ]
+  },
+  "E555": {
+   "name": "lacquer box on marble steps",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "lacquer",
+    "marble",
+    "step"
+   ]
+  },
+  "E556": {
+   "name": "pale blush studio backdrop with soft floor light",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "blush",
+    "foot",
+    "light",
+    "pale",
+    "studio"
+   ]
+  },
+  "E557": {
+   "name": "capitol dome 3d render with ribbon",
+   "aliases": [],
+   "concepts": [
+    "capitol",
+    "d",
+    "dome",
+    "render",
+    "streak"
+   ]
+  },
+  "E558": {
+   "name": "green and burgundy ribbon sweep across the frame",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "frame",
+    "green",
+    "streak",
+    "sweep"
+   ]
+  },
+  "E559": {
+   "name": "bar chart of green bars on a marble plinth",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chart",
+    "green",
+    "marble",
+    "plinth"
+   ]
+  },
+  "E560": {
+   "name": "green and orange marble river aerial texture",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "green",
+    "marble",
+    "orange",
+    "river",
+    "texture"
+   ]
+  },
+  "E561": {
+   "name": "fragment of classical column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "classical",
+    "fragment"
+   ]
+  },
+  "E562": {
+   "name": "headline over body text layout",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "headline",
+    "layout",
+    "text"
+   ]
+  },
+  "E563": {
+   "name": "capitol dome with ribbon swoosh across the cover",
+   "aliases": [],
+   "concepts": [
+    "capitol",
+    "cover",
+    "dome",
+    "streak"
+   ]
+  },
+  "E564": {
+   "name": "fallen marble column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "fallen",
+    "marble"
+   ]
+  },
+  "E565": {
+   "name": "stepped podium block",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "podium",
+    "stepp"
+   ]
+  },
+  "E566": {
+   "name": "green and burgundy ribbon sweep across the frame",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "frame",
+    "green",
+    "streak",
+    "sweep"
+   ]
+  },
+  "E567": {
+   "name": "capitol dome 3d render with ribbon",
+   "aliases": [],
+   "concepts": [
+    "capitol",
+    "d",
+    "dome",
+    "render",
+    "streak"
+   ]
+  },
+  "E568": {
+   "name": "green and burgundy ribbon sweep across the frame",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "frame",
+    "green",
+    "streak",
+    "sweep"
    ]
   }
  },
@@ -5034,14 +5246,29 @@
   },
   "premarket-2026-12-10": {
    "elements": [
-    "E547",
-    "E548",
-    "E549"
+    "E567",
+    "E568",
+    "E550",
+    "E564",
+    "E551",
+    "E524",
+    "E533",
+    "E554",
+    "E565",
+    "E163",
+    "E562"
    ],
    "phrases": [
-    "green 3d ribbon sweeping across a capitol dome building",
-    "numbered list card with circle badges",
-    "two rounded stat cards side by side"
+    "capitol dome 3d render with ribbon",
+    "green and burgundy ribbon sweep across the frame",
+    "bar columns rising from a marble plinth",
+    "fallen marble column",
+    "envelope on a marble plinth",
+    "aerial marble river map",
+    "stacked marble slabs with metal ingot",
+    "stepped podium block",
+    "single pale pink ground on every slide",
+    "headline over body text layout"
    ]
   }
  }

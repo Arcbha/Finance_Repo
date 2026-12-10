@@ -92,13 +92,18 @@
    "stage": "adopted",
    "at": "2026-12-10T04:28:04Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-10T04:42:49Z",
+   "note": "cover option a; slides 2-8 rebuilt as Seedream marble art; audit PASS, freshness PASS, desk PASS; engine: cover-loop exposure gain + grid-thumbnail last-frame check"
   }
  ],
  "command": "/premarket 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
+ "status": "done",
  "stage": "done",
- "updated": "2026-12-10T04:28:04Z",
+ "updated": "2026-12-10T04:42:49Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

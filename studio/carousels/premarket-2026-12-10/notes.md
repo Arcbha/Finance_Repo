@@ -75,7 +75,7 @@ HOOK: The Fed hiked. Asia bought anyway.
 LOCK-IN (contrast): The 25 basis points were priced in weeks ago. What moved markets this morning was the tone.
 BODY 1 — insight: A hike everyone expected is not the story; the Fed's 2027 plan and tonight's inflation print are, because they decide the next one. (slide 3)
   proof: US 10-year 4.92%, +50 bps pencilled in for 2027, US CPI 7 pm IST. (slide 4 sits with India macro: Tata Sons' 11 December RBI deadline)
-REHOOK 1: The other deadline in this market is oil.
+REHOOK 1: A listing would change that.
 BODY 2 — insight: Crude's floor is a rupee and inflation story before it is an oil story — and it has named companies on both sides. (slide 5)
   proof: Mphasis block at ₹2,390, SAIL's ₹148 floor — the day's price-makers before 9:15. (slide 6)
 REHOOK 2: Two floors price the open.

@@ -2331,7 +2331,7 @@ def audit(slug, d, spec, slides, theme, meas):
         def fr(args):
             raw = subprocess.run(["ffmpeg", "-v", "error", *args, "-i", str(f1), "-frames:v", "1", "-vf", "scale=108:135", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
             return np.frombuffer(raw, np.uint8).astype(float)
-        a_, b_ = fr([]), fr(["-sseof", "-0.3"])
+        a_, b_ = fr([]), fr(["-sseof", "-0.05" if cover_loop(slides[0]) else "-0.3"])   # a seamless cover loop ends on its first pose: judge the very last frame, not 0.3 s before the wrap (E-092)
         if a_.size and b_.size and np.abs(a_ - b_).mean() > 12:
             g_bad = f"slide 1 is a video whose first frame differs from its finished cover (Δ {np.abs(a_ - b_).mean():.0f}): the grid shows an unfinished frame"
     # the grid crops 4:5 to 3:4 (34 px a side on 1080): burnt-in cover text must sit ≥ 72 px in from the left/right edges (COVER-PLAYBOOK §7)

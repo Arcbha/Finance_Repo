@@ -760,6 +760,11 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
     cw, ch = min(cw, W - x0), min(ch, H - y0)
     reg = [np.asarray(Image.fromarray(f).resize((w, h), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch)), np.float32)
            for f in clip_frames]
+    # exposure match: a video model's take can come back a flat shade darker/lighter than the plate (E-092); one per-channel gain
+    # from the first frame onto the plate, applied to every frame, keeps "the picture keeps its exact brightness" true
+    gain = (plate[::4, ::4].reshape(-1, 3).mean(0) + 1) / (reg[0][::4, ::4].reshape(-1, 3).mean(0) + 1)
+    if 0.8 < gain.min() and gain.max() < 1.25:
+        reg = [(f * gain).clip(0, 255) for f in reg]
     delta0 = float(np.abs(reg[0][::4, ::4] - plate[::4, ::4]).mean())
     # the opening eases from the plate into the take over 3 frames, so frame 0 is exactly the cover
     for k in range(1, 3):
