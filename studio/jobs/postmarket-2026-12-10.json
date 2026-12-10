@@ -51,18 +51,22 @@
   {
    "stage": "cover-pick",
    "at": "2026-12-10T11:00:33Z"
+  },
+  {
+   "stage": "cover-a-finish",
+   "at": "2026-12-10T11:03:48Z"
   }
  ],
  "command": "/postmarket 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-pick",
- "updated": "2026-12-10T11:00:33Z",
+ "stage": "cover-a-finish",
+ "updated": "2026-12-10T11:03:48Z",
  "branch": "main",
  "where": "github",
  "agent": "planner",
  "progress": "",
- "next": "finish cover a",
+ "next": "copy 2-4",
  "cost": {
   "session_pct": 14.0,
   "weekly_pct": 1.0,

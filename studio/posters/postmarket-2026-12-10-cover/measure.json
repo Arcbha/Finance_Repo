@@ -1,0 +1,105 @@
+{
+ "texts": [
+  {
+   "role": "date-label",
+   "text": "10 December · Close",
+   "px": 29,
+   "l": 72,
+   "r": 363.515625,
+   "t": 113,
+   "b": 148,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "figure",
+   "text": "−0.94%",
+   "px": 52,
+   "l": 806.546875,
+   "r": 1008,
+   "t": 118,
+   "b": 181,
+   "cite": "F01",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The Fed raised. India's close paid for it.",
+   "px": 120,
+   "l": 72,
+   "r": 822.609375,
+   "t": 152,
+   "b": 497.5625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-plate.jpg",
+   "nat": [
+    1080,
+    1350
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 822.609375,
+   "t": 135,
+   "b": 283,
+   "family": "Fraunces",
+   "bridge": 2.49
+  },
+  {
+   "l": 72,
+   "r": 670.921875,
+   "t": 250.1875,
+   "b": 398.1875,
+   "family": "Fraunces",
+   "bridge": 2.49
+  },
+  {
+   "l": 72,
+   "r": 288.375,
+   "t": 365.375,
+   "b": 513.375,
+   "family": "Fraunces",
+   "bridge": 2.49
+  },
+  {
+   "l": 288.375,
+   "r": 567.109375,
+   "t": 365.375,
+   "b": 513.375,
+   "family": "Fraunces",
+   "bridge": 2.49
+  }
+ ]
+}

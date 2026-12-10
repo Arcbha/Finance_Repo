@@ -1,19 +1,18 @@
 <!doctype html>
-<html><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><title>The Fed raised. India's close paid for it.</title>
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
-<script src="/engine/runtime/poster-kit.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
-</style></head>
-<body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
-</div>
-<script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
-</script>
+*{box-sizing:border-box} html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{position:relative;background:#E6F0E4;color:#1C2E26;font-family:'Inter',sans-serif}
+.art{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
+.date{position:absolute;left:72px;top:113px;margin:0;font-weight:600;font-size:29px;letter-spacing:.01em;color:#4F5F57}
+.fig{position:absolute;right:72px;top:118px;margin:0;font-family:'Inter',sans-serif;font-weight:700;font-size:52px;letter-spacing:-.005em;color:#A8352A;white-space:nowrap;font-variant-numeric:tabular-nums}
+h1{position:absolute;left:72px;top:152px;margin:0;font-family:'Fraunces',serif;font-weight:900;font-size:120px;line-height:.96;letter-spacing:-.018em;font-variation-settings:'SOFT' 0,'WONK' 1}
+h1 span{display:block;white-space:nowrap}
+h1 em{font-style:normal;color:#D9503A}
+</style></head><body>
+<img class="art" src="assets/option-a-plate.jpg" alt="A charcoal-grey gouache bear lifts its head over the bottom edge and looks up at a slim folk tree whose two left branches are bare, their vermilion fruit fallen in the grass; the trunk is a small arched tower">
+<p class="date" data-t="date-label">10 December · Close</p>
+<p class="fig" data-t="figure" data-cite="F01" title="Nifty 50 closed 25,719.45, down 0.94%">−0.94%</p>
+<h1 data-t="headline" data-hero><span>The Fed raised.</span><span>India's close</span><span><em>paid</em> for it.</span></h1>
 </body></html>

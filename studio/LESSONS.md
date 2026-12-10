@@ -92,6 +92,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 
+## Carousel chrome zones — failed in 3 of the last 10 posts
+- **Last seen:** postmarket-2026-12-10 — text in the bar/footer zone: −0.94%  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
+- **Cleared before** on midday-2026-12-10-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-10-cover by changing: `coverTest.base` → assets/option-a-plate.jpg
+
 ## Follow slide — failed in 3 of the last 10 posts
 - **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
 - **Last seen:** premarket-2026-12-10 — 27 words (≤ 24: one line + the follow)
