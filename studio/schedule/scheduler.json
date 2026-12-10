@@ -7,6 +7,12 @@
       "cron": "CRON_TZ=Asia/Kolkata 2 7 * * 1-5"
     },
     {
+      "trigger_id": "trig_01LLrR1Fe4HK22ksSBGpZW7w",
+      "name": "RM kick · 11:00 daily flow chart",
+      "cron": "CRON_TZ=Asia/Kolkata 2 11 * * *",
+      "why": "editor 2026-12-10: 'Fifth daily slot at 11 AM' — the daily flowviz reel (engine/FLOWVIZ.md), every day; fresh session per fire"
+    },
+    {
       "trigger_id": "trig_016wSFcJ3hRDP9UHMBhQpUef",
       "name": "RM kick · midday deep dive 11:32 12:32 (every day)",
       "cron": "CRON_TZ=Asia/Kolkata 32 11,12 * * *",
@@ -29,7 +35,7 @@
       "why": "editor 2026-11-28: \"make chat runs restart automatically too\" — every day, so a chat job stopped by a usage limit (or a closed chat) is handed to build-now within ~2 h of going silent; also catches any post the timed kicks missed"
     }
   ],
-  "runs": "each fires the message \"kick\" into the clock session, which runs `bash engine/kick.sh` (queue what is due → claude/ branch → automerge → build-now). GitHub's schedule.yml timers (07:03, 11:33, 12:33 every day, 15:23, 18:33, 19:33, hourly :47) are the first clock; both are idempotent.",
+  "runs": "each fires the message \"kick\" into the clock session, which runs `bash engine/kick.sh` (queue what is due → claude/ branch → automerge → build-now). GitHub's schedule.yml timers (07:03, 11:03 every day, 11:33, 12:33 every day, 15:23, 18:33, 19:33, hourly :47) are the first clock; both are idempotent.",
   "run_due": "reels and custom items (/run-due) have no clock of their own now; carousel kinds — every recurring post — go through the kick + GitHub.",
   "clock_session": {
     "session_id": "session_016sHFEGeT4bpcXW2wc2fskS",

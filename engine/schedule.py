@@ -53,8 +53,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SCH, ART = ROOT / "studio/schedule", ROOT / "studio/artwork"
 ITEMS, RUNS = SCH / "items", SCH / "runs"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ["carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "custom"]
-GITHUB_KINDS = {"carousel", "poster", "premarket", "postmarket", "menu", "midday", "evening"}   # menu/midday/evening: studio/schedule/DEEPDIVE.md     # run on GitHub by the hourly scheduler, not by /run-due
+KINDS = ["carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "flowviz", "custom"]
+GITHUB_KINDS = {"carousel", "poster", "premarket", "postmarket", "menu", "midday", "evening", "flowviz"}   # flowviz: the 11:00 daily flow chart reel, engine/FLOWVIZ.md
+   # menu/midday/evening: studio/schedule/DEEPDIVE.md     # run on GitHub by the hourly scheduler, not by /run-due
 DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".heic", ".heif", ".avif", ".tif", ".tiff", ".psd", ".mp4", ".m4v", ".mov", ".webm", ".pdf"}
 

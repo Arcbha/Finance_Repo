@@ -11,6 +11,7 @@ on:
     - cron: '17 * * * *'            # :47 IST hourly catch-up
     - cron: '33 1 * * 1-5'          # 07:03 IST Mon–Fri — the pre-market carousel (run at 07:00)
     - cron: '53 9 * * 1-5'          # 15:23 IST Mon–Fri — the post-market carousel (run at 15:20)
+    - cron: '33 5 * * *'           # 11:03 IST every day — the daily flow chart reel (run at 11:00, editor 2026-12-10)
     - cron: '3 6,7 * * *'           # 11:33 / 12:33 IST every day — midday deep-dive menu and build (also weekends/holidays, editor 2026-11-29)
     - cron: '3 13,14 * * 1-5'       # 18:33 / 19:33 IST Mon–Fri — evening deep-dive menu and build (studio/schedule/DEEPDIVE.md)
   workflow_dispatch:
