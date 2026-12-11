@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-11T01:42:54Z",
    "note": "/premarket 2026-12-11"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-11T01:46:01Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "gather",
- "updated": "2026-12-11T01:42:54Z",
+ "stage": "picks",
+ "next": "desk picks, colorist, cover options",
+ "updated": "2026-12-11T01:46:01Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
 }
