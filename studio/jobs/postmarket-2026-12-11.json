@@ -18,16 +18,20 @@
   {
    "stage": "strategy",
    "at": "2026-12-11T10:10:22Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-11T10:10:41Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
  "stage": "strategy",
- "updated": "2026-12-11T10:10:22Z",
+ "updated": "2026-12-11T10:10:41Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
  "progress": "",
- "next": "Sol: cover option stills a/c from cover-strategy.md, poster.py concepts, carousel.py --options"
+ "next": "cover option art a/c"
 }
