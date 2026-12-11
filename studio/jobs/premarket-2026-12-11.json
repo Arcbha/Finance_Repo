@@ -18,16 +18,22 @@
   {
    "stage": "strategy",
    "at": "2026-12-11T01:51:23Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-11T01:52:07Z",
+   "note": "Picks, notes.md, palette (color.json) and cover-strategy.md done. Cover option stills a/c, carousel.json and --options not built: Flash hit 25 turns with no file written, the poster-artist role stops at strategy. Needs the Sol coordinator."
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "strategy",
  "next": "cover option stills a/c",
- "updated": "2026-12-11T01:51:23Z",
+ "updated": "2026-12-11T01:52:07Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": ""
+ "progress": "",
+ "blocked": "Picks, notes.md, palette (color.json) and cover-strategy.md done. Cover option stills a/c, carousel.json and --options not built: Flash hit 25 turns with no file written, the poster-artist role stops at strategy. Needs the Sol coordinator."
 }
