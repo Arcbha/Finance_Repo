@@ -32,17 +32,21 @@
    "stage": "adopted",
    "at": "2026-12-11T09:30:30Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "copy-2-4",
+   "at": "2026-12-11T09:31:43Z"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
+ "stage": "copy-2-4",
  "next": "editor picks a or c; Sol builds slides 2-8",
- "updated": "2026-12-11T09:30:30Z",
+ "updated": "2026-12-11T09:31:43Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
  "cost": {
   "session_pct": 29.0,
