@@ -1,0 +1,87 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "the new 10-year cleared at 7.21% vs ~7.22% expected; old benchmark ~7.22%; repo 6.00% after a 50 bp hike; CPI 6.09%, polled ~6.30%",
+  "news": "India sold a new 10-year government bond on Fri 11 Dec 2026 at a 7.21% cut-off (₹34,000 cr), a hair under what the market demanded; the squeeze (repo hike, sticky inflation, Fed 4.00-4.25%) is the story",
+  "brand": "no RBI seal colour, no exchange identity; RBI named in words only",
+  "sector": "sovereign debt / rates; cover world a cel-shaded duel at eye level (option a) or a household standing on a glass floor of the 10-year rate (option c)",
+  "moment": "evening deep dive; no clock world, no dusk, no sun or moon",
+  "hook_word": "BLINKS: oxblood #8B1A1E as type, 8.2:1 on the butter ground",
+  "editor_request": null
+ },
+ "seeds": {
+  "from": "editor-art + library",
+  "art": "bookmarks/20261128-191440-shots-28/01.jpg",
+  "used": ["p0038", "p0037", "p0462"],
+  "how": "Relationship from the bookmark: warm cel-shaded skin, a dark oxblood void behind the face, one cold steel blade with a white glint. p0038 (oxblood · ochre · espresso · rust · butter) gives the ground and the spike: butter #FFE6A7 lifted and cleared to page butter #FBF0CF (step #F3E1AC, paper #FFFAEA); oxblood #6F1D1B brightened toward p0037's #9D0208 to #8B1A1E (the tension, the blade's edge of the rate); ochre, espresso and rust dropped (no earth grounds). p0462 (navy · steel · amber · linen) gives the counter: steel #547792 deepened to #3F6283 (the state's side, the government's paper); light blade steel #A9B8C6 as picture-only metal. Ink is a neutral near-black #1F1A1C. No token sits within ΔE 6 of a seed colour; butter is reshaped by lightness and chroma."
+ },
+ "theme": "butter-page-oxblood-edge-blade-steel",
+ "accent": "#8B1A1E",
+ "accent_type": "#8B1A1E",
+ "counter": "#3F6283",
+ "blade": "#A9B8C6",
+ "gain": "#3F6283",
+ "loss": "#8B1A1E",
+ "ground": ["#FBF0CF", "#F3E1AC"],
+ "ground_mid": "#F3E1AC",
+ "ground_step": "#F3E1AC",
+ "type": "#1F1A1C",
+ "type_soft": "#5A4F4C",
+ "paper": "#FFFAEA",
+ "ink": "#1F1A1C",
+ "plate": "#FFFAEA",
+ "plate_type": "#1F1A1C",
+ "hairline": "rgba(31,26,28,0.16)",
+ "scrim": "rgba(251,240,207,0.90)",
+ "grade_vf": "eq=contrast=1.05:saturation=1.03:gamma=0.99,colorbalance=rs=0.006:gs=0.0:bs=-0.004,noise=alls=4:allf=t",
+ "brightness_band": "every page ground is light butter (hue ~45, L*95, chroma kept clear of tan/stone so 'No earth / noir' holds). No dark page grounds, no navy (V-04), no full-bleed oxblood slide. Oxblood and steel live in the picture and in type; the cover art's dark void stays inside the picture, the type sits on the butter band.",
+ "roles": {
+  "oxblood #8B1A1E": "the tension and the squeeze: 'blinks', the cut-off edge, the one number that bites on each slide (repo, CPI); type ≥ 7.1:1 on both grounds",
+  "steel #3F6283": "the state's side and the bond itself (the government's paper, 7.21% cleared); type ≥ 4.9:1, use at ≥ 44 px on the step ground",
+  "blade #A9B8C6": "metal, glass, glints in the picture; never type on butter",
+  "ink #1F1A1C": "headlines, body, the art's line work",
+  "soft #5A4F4C": "kickers, sub lines, swipe (6.1:1 on step)"
+ },
+ "fonts_note": "display: a sharp, high-contrast condensed serif or brush-cut display in the manga title class (check registry; not Fraunces, not Oswald/Bebas used recently); body Inter 500/600. Recorded for Sol.",
+ "cover": {
+  "ground": "#FBF0CF",
+  "ground_mid": "#F3E1AC",
+  "headline": "#1F1A1C",
+  "tension": "#8B1A1E",
+  "sub": "#5A4F4C",
+  "ornament": ["#3F6283", "#A9B8C6", "#FFFAEA"],
+  "note": "option a: cel-shaded painted duel, the void behind the face oxblood-dark (picture only), skin warm, the blade steel with one paper-white glint; headline ink on the still butter band. Option c: photographic glass floor, the living room warm butter light above, the auction hall below cool steel; '7.21%' etched in the glass reads steel, the tension word oxblood on the butter band."
+ },
+ "explainer": {
+  "ground": ["#FBF0CF", "#F3E1AC"],
+  "type": "#1F1A1C",
+  "accent_role": "oxblood = the squeeze (repo 6.00%, CPI 6.09% → ~6.30%, the Fed)",
+  "counter_role": "steel = the government's bond and what cleared (7.21%, ₹34,000 cr, ₹15.99 lakh crore)"
+ },
+ "slides": {
+  "1": {"palette": {"ground": "#FBF0CF", "accent": "#8B1A1E"}, "ink": "#1F1A1C", "counter": "#3F6283", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "cover, see cover{}; chrome over the butter band, never over the art's dark void"},
+  "2": {"palette": {"ground": "#FFFAEA", "accent": "#8B1A1E"}, "ink": "#1F1A1C", "counter": "#3F6283", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "what happened: 7.21% cut-off in steel, ~7.22% expected in ink"},
+  "3": {"palette": {"ground": "#F3E1AC", "accent": "#8B1A1E"}, "ink": "#1F1A1C", "counter": "#3F6283", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "signature-follow: the duelist in a new pose; follow footer oxblood 7.1:1 on step"},
+  "4": {"palette": {"ground": "#FBF0CF", "accent": "#8B1A1E"}, "ink": "#1F1A1C", "counter": "#3F6283", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "explainer: coupon vs cut-off, price and yield opposite"},
+  "5": {"palette": {"ground": "#FFFAEA", "accent": "#8B1A1E"}, "ink": "#1F1A1C", "counter": "#3F6283", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "the squeeze: three pressures in oxblood"},
+  "6": {"palette": {"ground": "#F3E1AC", "accent": "#3F6283"}, "ink": "#1F1A1C", "counter": "#8B1A1E", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "wild: the floor under your loans; borrowing ₹15.99 lakh crore in steel"},
+  "7": {"palette": {"ground": "#FBF0CF", "accent": "#8B1A1E"}, "ink": "#1F1A1C", "counter": "#3F6283", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "closing: what to watch (14 Dec CPI)"},
+  "8": {"palette": {"ground": "#FFFAEA", "accent": "#8B1A1E"}, "ink": "#1F1A1C", "counter": "#3F6283", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}, "note": "solo follow on butter paper"}
+ },
+ "contrast": {
+  "ink/ground": 15.1, "ink/step": 13.2, "ink/paper": 16.4,
+  "soft/ground": 6.9, "soft/step": 6.1, "soft/paper": 7.6,
+  "oxblood/ground": 8.2, "oxblood/step": 7.1, "oxblood/paper": 8.9,
+  "steel/ground": 5.6, "steel/step": 4.9, "steel/paper": 6.1,
+  "blade/ink": 8.5
+ },
+ "rejected": [
+  "pale blue / ice grounds (midday-2026-12-11, premarket-2026-12-08)",
+  "sage/green grounds (postmarket-2026-12-10)",
+  "teal ground + orange (premarket-2026-12-09)",
+  "navy + yellow (carousel-20261205; V-04 navy velvet)",
+  "lilac + plum (evening-2026-12-10)",
+  "dark oxblood page ground (gate 'No earth / noir'; it stays inside the picture)"
+ ],
+ "approved": ["#1F1A1C", "#5A4F4C", "#8B1A1E", "#3F6283", "#A9B8C6", "#FBF0CF", "#F3E1AC", "#FFFAEA"]
+}

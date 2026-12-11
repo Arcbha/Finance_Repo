@@ -806,7 +806,12 @@
     "Coolors: Trending"
    ],
    "likes": "28.6K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "evening-2026-12-11-cover",
+     "date": "2026-12-11"
+    }
+   ],
    "last_trending": "2026-12-11",
    "source": {
     "name": "Coolors",
@@ -841,6 +846,10 @@
     {
      "slug": "midday-2026-12-08",
      "date": "2026-12-08"
+    },
+    {
+     "slug": "evening-2026-12-11-cover",
+     "date": "2026-12-11"
     }
    ],
    "last_trending": "2026-12-11",
@@ -3432,6 +3441,10 @@
     {
      "slug": "midday-2026-12-10",
      "date": "2026-12-10"
+    },
+    {
+     "slug": "evening-2026-12-11-cover",
+     "date": "2026-12-11"
     }
    ],
    "source": {
