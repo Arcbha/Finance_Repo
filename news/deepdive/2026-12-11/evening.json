@@ -1,149 +1,149 @@
 {
- "date": "2026-12-11",
- "edition": "evening",
- "status": "menu",
- "made": "2026-12-11T18:42:00+05:30",
- "decide_by": "2026-12-11 19:30",
- "excluded": [
-  "premarket 2026-12-11: Tata Sons/RBI listing deadline, gold and the Fed hike, S2 (Sensex/Nifty round number), DeepSeek $250bn IPO, Oyo anchor book",
-  "postmarket 2026-12-11: Nifty 0.87% close and bank-led rally, crude's slide to a four-month low, Swiggy, Eicher, AU SFB QIP, RIL, Caterpillar (dropped for sourcing)",
-  "midday 2026-12-11 chosen: jewellery retailers after the gold slide; other midday candidates: IndiGo vs SpiceJet momentum, Sterlite, RIL KG-D6, bitcoin",
-  "last 7 days deep dives: Mahavitaran (12-04), KSH International (12-04), India fixed investment/household spending (12-07), H.G. Infra (12-07), Tata Steel/APL Apollo (12-08), Indian whisky and Scotch (12-08), Sagarmala ports (12-09), Swiggy/Instamart (12-09), HFCL (12-10), Tata Sons (12-10)"
- ],
- "top": "c1",
- "candidates": [
-  {
-   "id": "c1",
-   "lens": "macro",
-   "subject": "India's benchmark 10-year government bond and Friday's new 10-year sale",
-   "title": "India's new 10-year bond has to clear 7.22%",
-   "cover_claim": "New 10-year bond, 7.22% — who blinks first",
-   "why_today": "Friday's session left the benchmark 6.94% 2036 yield 3 basis points lower at 7.2264% even after the Fed hiked, and the government sold a fresh 10-year paper (about Rs 34,000 crore) to replace the Rs 2.72-trillion benchmark, with November CPI polled near 6.30% against 6.09%.",
-   "angle": "Every headline called it a bond rally riding US Treasuries. The story nobody told is the cutoff: the coupon India agrees to pay is the floor under home-loan rates, corporate borrowing and the fiscal math, and an auction that clears 7.2% while inflation is expected at 6.3% is a verdict on whether buyers still trust the glide path.",
-   "not_a_repeat": "No deep dive in the last seven days touched rates, G-secs or the auction calendar (12-07 was capex, 12-09 ports); the pre-market and post-market both stayed on equities, gold and crude.",
-   "figures": [
-    "Benchmark 6.94% 2036 yield fell 3 bps to 7.2264% on Friday (ET)",
-    "Fresh 10-year sale of about Rs 34,000 crore replaces the Rs 2.72-trillion 2036 benchmark (ET)",
-    "10-year US Treasury at 4.89%, a two-week low; November CPI polled at 6.30% vs 6.09% (ET)"
-   ],
-   "sources": [
+  "date": "2026-12-11",
+  "edition": "evening",
+  "status": "auto",
+  "made": "2026-12-11T18:42:00+05:30",
+  "decide_by": "2026-12-11 19:30",
+  "excluded": [
+    "premarket 2026-12-11: Tata Sons/RBI listing deadline, gold and the Fed hike, S2 (Sensex/Nifty round number), DeepSeek $250bn IPO, Oyo anchor book",
+    "postmarket 2026-12-11: Nifty 0.87% close and bank-led rally, crude's slide to a four-month low, Swiggy, Eicher, AU SFB QIP, RIL, Caterpillar (dropped for sourcing)",
+    "midday 2026-12-11 chosen: jewellery retailers after the gold slide; other midday candidates: IndiGo vs SpiceJet momentum, Sterlite, RIL KG-D6, bitcoin",
+    "last 7 days deep dives: Mahavitaran (12-04), KSH International (12-04), India fixed investment/household spending (12-07), H.G. Infra (12-07), Tata Steel/APL Apollo (12-08), Indian whisky and Scotch (12-08), Sagarmala ports (12-09), Swiggy/Instamart (12-09), HFCL (12-10), Tata Sons (12-10)"
+  ],
+  "top": "c1",
+  "candidates": [
     {
-     "outlet": "ET",
-     "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-ride-treasury-rally-before-new-10-year-sale/articleshow/136645142.cms"
+      "id": "c1",
+      "lens": "macro",
+      "subject": "India's benchmark 10-year government bond and Friday's new 10-year sale",
+      "title": "India's new 10-year bond has to clear 7.22%",
+      "cover_claim": "New 10-year bond, 7.22% — who blinks first",
+      "why_today": "Friday's session left the benchmark 6.94% 2036 yield 3 basis points lower at 7.2264% even after the Fed hiked, and the government sold a fresh 10-year paper (about Rs 34,000 crore) to replace the Rs 2.72-trillion benchmark, with November CPI polled near 6.30% against 6.09%.",
+      "angle": "Every headline called it a bond rally riding US Treasuries. The story nobody told is the cutoff: the coupon India agrees to pay is the floor under home-loan rates, corporate borrowing and the fiscal math, and an auction that clears 7.2% while inflation is expected at 6.3% is a verdict on whether buyers still trust the glide path.",
+      "not_a_repeat": "No deep dive in the last seven days touched rates, G-secs or the auction calendar (12-07 was capex, 12-09 ports); the pre-market and post-market both stayed on equities, gold and crude.",
+      "figures": [
+        "Benchmark 6.94% 2036 yield fell 3 bps to 7.2264% on Friday (ET)",
+        "Fresh 10-year sale of about Rs 34,000 crore replaces the Rs 2.72-trillion 2036 benchmark (ET)",
+        "10-year US Treasury at 4.89%, a two-week low; November CPI polled at 6.30% vs 6.09% (ET)"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-ride-treasury-rally-before-new-10-year-sale/articleshow/136645142.cms"
+        },
+        {
+          "outlet": "ET (weekly wrap)",
+          "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-notch-first-weekly-gain-in-three-as-oil-us-yields-slide/articleshow/136654962.cms"
+        }
+      ],
+      "sources_note": "Both bond texts are ET; the second source must be the RBI auction result / CCIL 10-year yield page before scripting — flagged, not yet verified."
     },
     {
-     "outlet": "ET (weekly wrap)",
-     "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-notch-first-weekly-gain-in-three-as-oil-us-yields-slide/articleshow/136654962.cms"
-    }
-   ],
-   "sources_note": "Both bond texts are ET; the second source must be the RBI auction result / CCIL 10-year yield page before scripting — flagged, not yet verified."
-  },
-  {
-   "id": "c2",
-   "lens": "stock",
-   "subject": "SpiceJet after BSE's trading suspension",
-   "title": "SpiceJet's shares can't be sold where you bought them",
-   "cover_claim": "SpiceJet is suspended, and its silence costs holders",
-   "why_today": "This afternoon SpiceJet called BSE's trading suspension a 'death knell' and moved the Securities Appellate Tribunal against it, days after its auditor quit mid-audit and after NSE had already stopped trading in the stock in 2023.",
-   "angle": "The wires framed it as a legal fight between an airline and an exchange. The retail question is simpler and untouched: with no exit on either exchange, what does a shareholder actually own, and why does a suspension for un-audited numbers freeze the money without freezing the company?",
-   "not_a_repeat": "Midday weighed IndiGo's high against SpiceJet's wounds as a momentum read and the editor passed on it; this is the holder-side mechanics after this afternoon's BSE/SAT news, and no deep dive in seven days took aviation.",
-   "figures": [
-    "SpiceJet moved SAT against BSE's trading suspension, calling it a 'death knell' (Mint, today)",
-    "Auditor resigned mid-audit; auditor's remarks list small-vendor payments overdue and unpaid salaries (Mint)",
-    "NSE stopped trading in the stock in 2023, so the suspension removes the last live venue (Mint)"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/companies/news/spicejet-calls-bse-trading-suspension-a-death-knell-moves-sat-11796984331890.html"
+      "id": "c2",
+      "lens": "stock",
+      "subject": "SpiceJet after BSE's trading suspension",
+      "title": "SpiceJet's shares can't be sold where you bought them",
+      "cover_claim": "SpiceJet is suspended, and its silence costs holders",
+      "why_today": "This afternoon SpiceJet called BSE's trading suspension a 'death knell' and moved the Securities Appellate Tribunal against it, days after its auditor quit mid-audit and after NSE had already stopped trading in the stock in 2023.",
+      "angle": "The wires framed it as a legal fight between an airline and an exchange. The retail question is simpler and untouched: with no exit on either exchange, what does a shareholder actually own, and why does a suspension for un-audited numbers freeze the money without freezing the company?",
+      "not_a_repeat": "Midday weighed IndiGo's high against SpiceJet's wounds as a momentum read and the editor passed on it; this is the holder-side mechanics after this afternoon's BSE/SAT news, and no deep dive in seven days took aviation.",
+      "figures": [
+        "SpiceJet moved SAT against BSE's trading suspension, calling it a 'death knell' (Mint, today)",
+        "Auditor resigned mid-audit; auditor's remarks list small-vendor payments overdue and unpaid salaries (Mint)",
+        "NSE stopped trading in the stock in 2023, so the suspension removes the last live venue (Mint)"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/companies/news/spicejet-calls-bse-trading-suspension-a-death-knell-moves-sat-11796984331890.html"
+        },
+        {
+          "outlet": "Mint (IndiGo/Sensex context)",
+          "url": "https://www.livemint.com/market/stock-market-news/indigo-shares-close-to-52-week-high-despite-spicejet-crisis-is-airbus-expansion-11796980012345.html"
+        }
+      ],
+      "sources_note": "The SAT/BSE status needs a second, primary source (SAT cause list or BSE notice) plus the FY26 loss and revenue figures re-read from the auditor's remarks; both flagged for the script stage."
     },
     {
-     "outlet": "Mint (IndiGo/Sensex context)",
-     "url": "https://www.livemint.com/market/stock-market-news/indigo-shares-close-to-52-week-high-despite-spicejet-crisis-is-airbus-expansion-11796980012345.html"
-    }
-   ],
-   "sources_note": "The SAT/BSE status needs a second, primary source (SAT cause list or BSE notice) plus the FY26 loss and revenue figures re-read from the auditor's remarks; both flagged for the script stage."
-  },
-  {
-   "id": "c3",
-   "lens": "stock",
-   "subject": "Vedanta and its dividend-first balance sheet",
-   "title": "Vedanta pays you first, and its debt waits",
-   "cover_claim": "Vedanta's dividend arrives before its debt answers",
-   "why_today": "Anil Agarwal told Mint he 'always wants' Vedanta to be a dividend-paying company, the same week the board cleared another interim payout while the group's borrowing costs and parent-level obligations stay in focus.",
-   "angle": "Coverage treats the payout as a yield story for income investors. The read worth a weekend is the order of payments: cash leaves the listed company to shareholders and the parent before the balance sheet is repaired, so the dividend is a promise about the parent, not a signal about the mines.",
-   "not_a_repeat": "No deep dive in seven days took Vedanta or metals payouts (12-08 was steel demand via Tata Steel/APL Apollo); it did not appear in today's pre-market or post-market picks.",
-   "figures": [
-    "Chairman Anil Agarwal: he always wants Vedanta to be a dividend-paying company (Mint, today)",
-    "Board cleared a further interim dividend for FY27 (Mint, today)",
-    "Per-share amount and record date to be taken from the exchange filing at script stage (not yet verified)"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/did-you-buy-vedanta-shares-for-dividend-income-chairman-anil-agarwal-says-always-want-my-company-to-be-dividendpaying-11796984141872.html"
+      "id": "c3",
+      "lens": "stock",
+      "subject": "Vedanta and its dividend-first balance sheet",
+      "title": "Vedanta pays you first, and its debt waits",
+      "cover_claim": "Vedanta's dividend arrives before its debt answers",
+      "why_today": "Anil Agarwal told Mint he 'always wants' Vedanta to be a dividend-paying company, the same week the board cleared another interim payout while the group's borrowing costs and parent-level obligations stay in focus.",
+      "angle": "Coverage treats the payout as a yield story for income investors. The read worth a weekend is the order of payments: cash leaves the listed company to shareholders and the parent before the balance sheet is repaired, so the dividend is a promise about the parent, not a signal about the mines.",
+      "not_a_repeat": "No deep dive in seven days took Vedanta or metals payouts (12-08 was steel demand via Tata Steel/APL Apollo); it did not appear in today's pre-market or post-market picks.",
+      "figures": [
+        "Chairman Anil Agarwal: he always wants Vedanta to be a dividend-paying company (Mint, today)",
+        "Board cleared a further interim dividend for FY27 (Mint, today)",
+        "Per-share amount and record date to be taken from the exchange filing at script stage (not yet verified)"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/did-you-buy-vedanta-shares-for-dividend-income-chairman-anil-agarwal-says-always-want-my-company-to-be-dividendpaying-11796984141872.html"
+        },
+        {
+          "outlet": "Vedanta exchange filing (pending)",
+          "url": ""
+        }
+      ],
+      "sources_note": "Weakest sourcing of the five: the dividend amount, record date and parent debt numbers still need the BSE/NSE filing plus one more outlet — do not script until closed."
     },
     {
-     "outlet": "Vedanta exchange filing (pending)",
-     "url": ""
-    }
-   ],
-   "sources_note": "Weakest sourcing of the five: the dividend amount, record date and parent debt numbers still need the BSE/NSE filing plus one more outlet — do not script until closed."
-  },
-  {
-   "id": "c4",
-   "lens": "macro",
-   "subject": "The rupee at 92.42 to the dollar",
-   "title": "The rupee gained while everything else burned",
-   "cover_claim": "Cheap oil holds the rupee up, for now",
-   "why_today": "The rupee firmed about 0.4% on Friday and 0.6% over the week to 92.42, with Brent sliding under $90 a barrel and AI-driven selling abroad pushing money toward markets like India.",
-   "angle": "The headline was a stronger rupee. The mechanism is worth understanding: the rupee's week was bought with a crude import bill and a global rotation, both borrowed, not earned — so the same two forces that lifted it can take it back the moment oil or the AI trade reverses.",
-   "not_a_repeat": "Today's post-market used crude's slide as one proof slide for the index close; the currency itself was not the story at pre-market, post-market or midday, and no deep dive in seven days took the rupee.",
-   "figures": [
-    "Rupee ended at 92.42 to the dollar, up 0.4% on Friday and 0.6% on the week (ET)",
-    "Brent below $90 a barrel, its lowest since August (ET)",
-    "Foreign flows seen returning on the AI rotation (ET) — figure needs a named forecaster at script stage"
-   ],
-   "sources": [
-    {
-     "outlet": "ET",
-     "url": "https://economictimes.indiatimes.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/articleshow/136651307.cms"
+      "id": "c4",
+      "lens": "macro",
+      "subject": "The rupee at 92.42 to the dollar",
+      "title": "The rupee gained while everything else burned",
+      "cover_claim": "Cheap oil holds the rupee up, for now",
+      "why_today": "The rupee firmed about 0.4% on Friday and 0.6% over the week to 92.42, with Brent sliding under $90 a barrel and AI-driven selling abroad pushing money toward markets like India.",
+      "angle": "The headline was a stronger rupee. The mechanism is worth understanding: the rupee's week was bought with a crude import bill and a global rotation, both borrowed, not earned — so the same two forces that lifted it can take it back the moment oil or the AI trade reverses.",
+      "not_a_repeat": "Today's post-market used crude's slide as one proof slide for the index close; the currency itself was not the story at pre-market, post-market or midday, and no deep dive in seven days took the rupee.",
+      "figures": [
+        "Rupee ended at 92.42 to the dollar, up 0.4% on Friday and 0.6% on the week (ET)",
+        "Brent below $90 a barrel, its lowest since August (ET)",
+        "Foreign flows seen returning on the AI rotation (ET) — figure needs a named forecaster at script stage"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/forex/rupee-gains-on-week-as-oil-prices-drop-ai-worries-draw-foreign-flows/articleshow/136651307.cms"
+        },
+        {
+          "outlet": "RBI reference rate / Yahoo USDINR (pending)",
+          "url": ""
+        }
+      ],
+      "sources_note": "Second source for 92.42 must be the RBI reference-rate page or Yahoo USD-INR close; the flow forecast must be attributed to a named house before it goes on screen."
     },
     {
-     "outlet": "RBI reference rate / Yahoo USDINR (pending)",
-     "url": ""
+      "id": "c5",
+      "lens": "sector",
+      "subject": "Specialty fluorochemicals and the refrigerant-gas cycle",
+      "title": "The quiet chemical trade behind 93% and a stock split",
+      "cover_claim": "A cooling-gas cycle, not a bull market",
+      "why_today": "Navin Fluorine announced a stock split after a 93% rally in 2026, which puts the refrigerant-gas and fluorochemical cycle in front of retail investors who mostly see the split, not the reason.",
+      "angle": "Every headline explained the split and the record date. The story is why the shares ran: refrigerant quotas and a global cooling demand cycle raise the value of the right to make a gas — and a split changes the ticket size, not the business.",
+      "not_a_repeat": "No deep dive in seven days took chemicals or fluorochemicals (nearest were steel 12-08 and ports 12-09); the stock was not in today's pre-market or post-market picks.",
+      "figures": [
+        "Navin Fluorine up 93% so far in 2026 (Mint, today)",
+        "Company announced a stock split with a record date to follow (Mint, today)",
+        "Split ratio and peer set (SRF, Gujarat Fluorochemicals) to be confirmed from the filing before scripting"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/93-rally-in-2026-so-far-navin-fluorine-international-announces-stock-split-check-ratio-record-date-other-details-11796980568146.html"
+        },
+        {
+          "outlet": "Company exchange filing (pending)",
+          "url": ""
+        }
+      ],
+      "sources_note": "The 93% move must be re-based on NSE/Yahoo closes and the split ratio read from the filing; peer names need a second source — flagged."
     }
-   ],
-   "sources_note": "Second source for 92.42 must be the RBI reference-rate page or Yahoo USD-INR close; the flow forecast must be attributed to a named house before it goes on screen."
-  },
-  {
-   "id": "c5",
-   "lens": "sector",
-   "subject": "Specialty fluorochemicals and the refrigerant-gas cycle",
-   "title": "The quiet chemical trade behind 93% and a stock split",
-   "cover_claim": "A cooling-gas cycle, not a bull market",
-   "why_today": "Navin Fluorine announced a stock split after a 93% rally in 2026, which puts the refrigerant-gas and fluorochemical cycle in front of retail investors who mostly see the split, not the reason.",
-   "angle": "Every headline explained the split and the record date. The story is why the shares ran: refrigerant quotas and a global cooling demand cycle raise the value of the right to make a gas — and a split changes the ticket size, not the business.",
-   "not_a_repeat": "No deep dive in seven days took chemicals or fluorochemicals (nearest were steel 12-08 and ports 12-09); the stock was not in today's pre-market or post-market picks.",
-   "figures": [
-    "Navin Fluorine up 93% so far in 2026 (Mint, today)",
-    "Company announced a stock split with a record date to follow (Mint, today)",
-    "Split ratio and peer set (SRF, Gujarat Fluorochemicals) to be confirmed from the filing before scripting"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/93-rally-in-2026-so-far-navin-fluorine-international-announces-stock-split-check-ratio-record-date-other-details-11796980568146.html"
-    },
-    {
-     "outlet": "Company exchange filing (pending)",
-     "url": ""
-    }
-   ],
-   "sources_note": "The 93% move must be re-based on NSE/Yahoo closes and the split ratio read from the filing; peer names need a second source — flagged."
-  }
- ],
- "chosen": null,
- "chosen_at": null,
- "by": "storyteller"
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-11T19:32:55+05:30",
+  "by": "scheduler"
 }
