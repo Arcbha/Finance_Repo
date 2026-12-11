@@ -27,17 +27,21 @@
   {
    "stage": "unblocked",
    "at": "2026-12-11T15:29:38Z"
+  },
+  {
+   "stage": "cover-still",
+   "at": "2026-12-11T15:36:55Z"
   }
  ],
  "command": "/deepdive evening 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
- "next": "editor picks a or c in RM Inbox → Studio → Cover options",
- "updated": "2026-12-11T15:29:38Z",
+ "stage": "cover-still",
+ "next": "slides 2-8 copy + art",
+ "updated": "2026-12-11T15:36:55Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "engine",
  "progress": "",
  "cost": {
   "session_pct": 28.0,

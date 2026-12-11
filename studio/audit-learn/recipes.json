@@ -1,24 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "midday-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T09:42:24Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2.png",
-     "to": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2-up.png"
-    },
-    {
-     "path": "notes",
-     "from": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a ",
-     "to": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a "
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09-cover",
    "kind": "poster",
    "at": "2026-12-09T11:56:35Z",
@@ -122,6 +104,24 @@
      "to": "assets/seedream/option-a2-x2.png"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-11T15:36:47Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evenin",
+     "to": "studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": "cel-shaded manga painting",
+     "to": "cel-shaded painted manga illustration"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -177,6 +177,24 @@
      "path": "coverTest.base",
      "from": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
      "to": "assets/seedream/option-a2.png"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-11T15:36:47Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evenin",
+     "to": "studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": "cel-shaded manga painting",
+     "to": "cel-shaded painted manga illustration"
     }
    ]
   }
@@ -291,6 +309,19 @@
      "path": "coverTest.base",
      "from": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
      "to": "assets/seedream/option-a2.png"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-11T15:36:54Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png",
+     "to": "assets/seedream/option-a-x1.71875.png"
     }
    ]
   }
@@ -2858,6 +2889,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-11T15:30:51Z",
+   "changed": 45,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "",
+     "to": "India paid 7.21% for ten years. Who blinks next?"
+    },
+    {
+     "path": "concepts[0].from",
+     "from": null,
+     "to": "story"
+    },
+    {
+     "path": "concepts[0].id",
+     "from": null,
+     "to": "a"
+    },
+    {
+     "path": "coverTest.artMedium",
+     "from": null,
+     "to": "cel-shaded painted manga illustration"
+    },
+    {
+     "path": "coverTest.artwork.chose",
+     "from": null,
+     "to": "bm-20261128-191440-shots-28-evening-2026-12-11"
+    },
+    {
+     "path": "coverTest.artwork.looked",
+     "from": null,
+     "to": "20261128-191440-shots-28, 20261128-191440-shots-34, 20261128-191440-shots-31"
+    },
+    {
+     "path": "coverTest.artwork.offered",
+     "from": null,
+     "to": "98"
+    },
+    {
+     "path": "coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "20261128-191440-shots-24"
+    },
+    {
+     "path": "coverTest.artwork.taste.from[1]",
+     "from": null,
+     "to": "20261128-191440-shots-25"
+    },
+    {
+     "path": "coverTest.artwork.taste.took",
+     "from": null,
+     "to": "for c: one object, hard light, big quiet ground"
+    },
+    {
+     "path": "coverTest.artwork.why",
+     "from": null,
+     "to": "a stare over a blade = who blinks first at 7.22%"
+    },
+    {
+     "path": "coverTest.base",
+     "from": null,
+     "to": "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evenin"
     }
    ]
   }

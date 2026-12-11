@@ -1,5 +1,5 @@
 {
- "title": "",
+ "title": "India paid 7.21% for ten years. Who blinks next?",
  "story": "evening-2026-12-11",
  "mode": "learn",
  "for": "carousel-cover",
@@ -9,37 +9,83 @@
   1350
  ],
  "scale": 2,
- "references": [],
- "concepts": [],
- "moves": [],
- "newMove": "",
+ "references": [
+  "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evening-2026-12-11.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "a",
+   "from": "story"
+  }
+ ],
+ "moves": [
+  "the state's eyes reflected in the blade"
+ ],
+ "newMove": "the state's eyes reflected in the blade",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "",
+  "display": "Archivo",
   "body": "Inter"
  },
  "layers": [],
  "html": "poster.html",
- "facts": [],
+ "facts": [
+  {
+   "text": "7.21% cut-off",
+   "cite": "news/inbox/evening-2026-12-11/article.md"
+  }
+ ],
  "credits": [],
- "caption": "",
+ "caption": "India paid 7.21% for ten years. Who blinks next?",
  "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": "",
-  "story": {
-   "news": "",
-   "shows": "",
-   "mode": "",
-   "why": ""
+  "claim": "India paid 7.21% for ten years. Who blinks next?",
+  "tension": "blinks",
+  "focal": "the dealer's eyes over the blade",
+  "oneThing": "a standoff at the rate",
+  "gap": "who blinked: lenders or the state?",
+  "typePx": 128,
+  "contrast": 15.1,
+  "mode": "reimagine",
+  "artMedium": "cel-shaded painted manga illustration",
+  "route": "reimagine — editor art as Seedream i2i base",
+  "base": "assets/seedream/option-a-x1.71875.png",
+  "language": {
+   "medium": "cel-shaded painted manga illustration",
+   "kept": "crop, glare to lens, horizontal blade, hard key, cel planes, dark void",
+   "fresh": "bond dealer recast, ₹ guard, the state's eyes reflected in the blade"
   },
-  "inspiration": []
+  "story": {
+   "news": "new 10-year cleared at 7.21% vs ~7.22% demanded, amid a repo hike and sticky inflation",
+   "shows": "a dealer and the state staring each other down over a blade",
+   "mode": "metaphor",
+   "why": "the auction was a standoff over one hundredth of a point"
+  },
+  "world": {
+   "place": "a duel at eye level",
+   "number": "7.21%",
+   "props": "₹ guard, reflected eyes, auction digits in the void",
+   "headline": "who blinks next"
+  },
+  "artwork": {
+   "offered": 98,
+   "looked": "20261128-191440-shots-28, 20261128-191440-shots-34, 20261128-191440-shots-31",
+   "chose": "bm-20261128-191440-shots-28-evening-2026-12-11",
+   "why": "a stare over a blade = who blinks first at 7.22%",
+   "taste": {
+    "from": [
+     "20261128-191440-shots-24",
+     "20261128-191440-shots-25"
+    ],
+    "took": "for c: one object, hard light, big quiet ground"
+   }
+  },
+  "lineage": "shots-28 reimagined: same hand, same crop, the duel given an opponent",
+  "score": 5
  },
- "created": "2026-12-11"
+ "created": "2026-12-11",
+ "motion": {
+  "action": "the glint slides along the blade from guard to tip and back, the blade tilts a few degrees as his grip tightens, and his eyes narrow and widen slightly",
+  "still": "the void, the hair outline, the butter band and all type",
+  "loop": "pingpong"
+ }
 }

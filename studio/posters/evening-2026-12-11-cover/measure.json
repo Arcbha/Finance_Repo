@@ -1,0 +1,79 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "India paid 7.21% for ten years. Who blinks next?",
+   "px": 78,
+   "l": 72,
+   "r": 1008,
+   "t": 972,
+   "b": 1198.96875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x1.71875.png",
+   "nat": [
+    2200,
+    2750
+   ],
+   "shown": [
+    1080,
+    1035
+   ],
+   "up": 0.98,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 411.140625,
+   "t": 967,
+   "b": 1051,
+   "family": "Archivo",
+   "bridge": 3.22
+  },
+  {
+   "l": 411.140625,
+   "r": 618.296875,
+   "t": 967,
+   "b": 1051,
+   "family": "Archivo",
+   "bridge": null
+  },
+  {
+   "l": 72,
+   "r": 672.953125,
+   "t": 1042.65625,
+   "b": 1126.65625,
+   "family": "Archivo",
+   "bridge": 3.22
+  },
+  {
+   "l": 72,
+   "r": 272.984375,
+   "t": 1118.3125,
+   "b": 1202.3125,
+   "family": "Archivo",
+   "bridge": 3.42
+  },
+  {
+   "l": 272.984375,
+   "r": 477.96875,
+   "t": 1118.3125,
+   "b": 1202.3125,
+   "family": "Archivo",
+   "bridge": 3.22
+  }
+ ]
+}

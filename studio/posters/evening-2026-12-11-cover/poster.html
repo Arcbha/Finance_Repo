@@ -1,19 +1,49 @@
 <!doctype html>
-<html><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>evening-2026-12-11-cover · a · same-art</title>
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
-<script src="/engine/runtime/poster-kit.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
-</style></head>
-<body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
+  :root{
+    --ground-0:#FBF0CF; --ground-1:#F3E1AC;
+    --type:#1F1A1C; --type-soft:#5A4F4C;
+    --accent:#8B1A1E;
+    --hairline:rgba(31,26,28,0.16);
+    --pad:72px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--ground-0)}
+  .page{position:relative;width:1080px;height:1350px;background:linear-gradient(var(--ground-0),var(--ground-1))}
+
+  /* art: the editor's manga hand, kept — full-bleed club top, band below */
+  .art{position:absolute;left:0;top:0;width:1080px;height:900px;overflow:hidden}
+  .art img{display:block;width:1080px;height:1035px;object-fit:cover;object-position:50% 38%}
+
+  .band{position:absolute;left:0;top:900px;width:1080px;height:450px;
+        background:linear-gradient(var(--ground-0),var(--ground-1));
+        border-top:2px solid var(--hairline)}
+
+  .kicker{position:absolute;left:var(--pad);top:24px;
+          font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:23px;
+          letter-spacing:.16em;text-transform:uppercase;color:var(--type-soft)}
+
+  h1{position:absolute;left:var(--pad);top:70px;width:936px;
+     font-family:'Archivo','Inter',system-ui,sans-serif;font-weight:700;
+     font-stretch:92%;font-size:78px;line-height:.97;letter-spacing:-0.015em;
+     color:var(--type);}
+  h1 span.l{display:block}
+  h1 .n{white-space:nowrap}
+  h1 em{font-style:italic;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="page" data-concept="a" data-kind="same-art">
+  <div class="art"><img src="assets/seedream/option-a-x1.71875.png" alt="Anonymous bond dealer glaring over a blade whose guard is a rupee sign, a second pair of eyes reflected in the steel"></div>
+  <div class="band">
+    <div class="kicker">11 December · Evening</div>
+    <h1 data-t="headline"><span class="l">India paid <span class="n">7.21%</span></span><span class="l">for ten years. Who</span><span class="l"><em>blinks</em> next?</span></h1>
+  </div>
 </div>
-<script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
-</script>
-</body></html>
+</body>
+</html>

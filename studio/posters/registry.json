@@ -2464,5 +2464,31 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2026-12-11-cover": {
+  "date": "2026-12-11",
+  "title": "India paid 7.21% for ten years. Who blinks next?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-11",
+  "story": "evening-2026-12-11",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "the state's eyes reflected in the blade"
+  ],
+  "newMove": "the state's eyes reflected in the blade",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evening-2026-12-11.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
