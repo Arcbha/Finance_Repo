@@ -3,11 +3,42 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-11T14:54:06+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-11T14:54:06+05:30",
   "started": "2026-12-11T14:58:33+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "Slide 6 needs its Seedream artwork sources in seedreamAssets.",
+  "finished": "2026-12-11T15:29:25+05:30",
+  "cost": {
+    "session_pct": 20.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 20.0,
+        "weekly_pct": 2.0,
+        "minutes": 29.4
+      }
+    },
+    "tokens": {
+      "input": 206,
+      "output": 49704,
+      "cache_read": 10462911,
+      "cache_write": 340046,
+      "total": 10852867
+    },
+    "minutes": 29.4,
+    "failovers": 0,
+    "finished": "2026-12-11T09:59:18+00:00",
+    "kind": "revise",
+    "total_pct": 49.0,
+    "runs": 2
+  }
 }
