@@ -27,6 +27,11 @@
   {
    "stage": "unblocked",
    "at": "2026-12-11T09:30:10Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-11T09:30:30Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
@@ -34,7 +39,7 @@
  "status": "open",
  "stage": "options",
  "next": "editor picks a or c; Sol builds slides 2-8",
- "updated": "2026-12-11T09:30:10Z",
+ "updated": "2026-12-11T09:30:30Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
@@ -64,6 +69,5 @@
   "failovers": 0,
   "finished": "2026-12-11T07:23:11+00:00",
   "kind": "midday"
- },
- "_ref": "local"
+ }
 }
