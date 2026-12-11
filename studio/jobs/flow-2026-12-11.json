@@ -1,22 +1,48 @@
 {
- "id": "flow-2026-12-11",
- "started": "2026-12-11T06:01:36Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-11T06:01:36Z",
-   "note": "/flowviz flow-2026-12-11"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-11T06:15:51Z"
+  "id": "flow-2026-12-11",
+  "started": "2026-12-11T06:01:36Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-11T06:01:36Z",
+      "note": "/flowviz flow-2026-12-11"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-11T06:15:51Z"
+    }
+  ],
+  "command": "/flowviz flow-2026-12-11",
+  "pipeline": "flowviz",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-11T06:15:51Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 6.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 6.0,
+        "weekly_pct": 1.0,
+        "minutes": 14.6
+      }
+    },
+    "tokens": {
+      "input": 56,
+      "output": 11459,
+      "cache_read": 1669995,
+      "cache_write": 121401,
+      "total": 1802911
+    },
+    "minutes": 14.6,
+    "failovers": 0,
+    "finished": "2026-12-11T06:15:56+00:00",
+    "kind": "flowviz"
   }
- ],
- "command": "/flowviz flow-2026-12-11",
- "pipeline": "flowviz",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-11T06:15:51Z",
- "branch": "main",
- "where": "github"
 }

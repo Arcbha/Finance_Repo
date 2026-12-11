@@ -5,9 +5,40 @@
   "item": "2026-12-11-flowviz",
   "prefer": "main",
   "added": "2026-12-11T11:27:16+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-11T11:30:08+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS · flowviz · look B · checks ✓ · colour gate ✓ · layout ✓ · loop ✓",
+  "preview": "studio/previews/flow-2026-12-11.mp4",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-11T11:46:02+05:30",
+  "cost": {
+    "session_pct": 6.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 6.0,
+        "weekly_pct": 1.0,
+        "minutes": 14.6
+      }
+    },
+    "tokens": {
+      "input": 56,
+      "output": 11459,
+      "cache_read": 1669995,
+      "cache_write": 121401,
+      "total": 1802911
+    },
+    "minutes": 14.6,
+    "failovers": 0,
+    "finished": "2026-12-11T06:15:56+00:00",
+    "kind": "flowviz"
+  }
 }
