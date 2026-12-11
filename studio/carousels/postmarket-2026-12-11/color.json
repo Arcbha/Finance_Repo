@@ -1,0 +1,68 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Up day: Nifty +0.87% to 25,941.95, Nifty Bank +1.14%; Brent -6.5% to $84.30 (four-month low); Swiggy +12.55%. The warm spotlight gold carries the gains and the star; green only for small positive figures",
+  "news": "Post-market 11 Dec: India's banks led the market up while the Fed hiked again; crude slid; a delivery stock was the day's star",
+  "brand": "no bank, Fed, Swiggy or flag colours (Swiggy orange avoided: the rider's bag is curtain red and cream). Editor bookmark 20261128-191440-shots-39 (gilded theatre, two spotlights; note 'Which stocks had the spotlight on them today') lends the stage world; its navy night sky becomes an oxblood house (V-04: no navy/violet velvet ground)",
+  "sector": "gold = spotlight, gains, the star; teal = the Fed and the dollar (cool, outside the light); curtain red = the theatre itself, never a loss signal on the cover; loss only for small falls inside slides",
+  "moment": "post-market with no dusk or sunset: theatre house dark and two follow-spots, no sky light",
+  "hook_word": "NO: the banks refuse the Fed's script, centre stage in the gold spot"
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0002", "p0542"],
+  "how": "p0002 780000 deepened to oxblood 4A0D14 (house dark), C1121F cooled to curtain B3162A, FDF0D5 lifted to stage cream FBF0D9; its navy 003049 and steel 669BBC dropped (V-04). p0542 FFC857 warmed to spotlight gold FFC24A, 177E89 deepened to teal 12707A; its DB3A34 and charcoal dropped. cream2 F4E2BC, oxblood2 5E1219, ink 1A1416, soft 5B4F4C, gain 1A6B40, gain_hi 8FD9A8, loss A3172A, gold_text 8A5A00, counter_text 0F5F68 are mine. At most 2 tokens near any one seed."
+ },
+ "theme": "oxblood-house-gold-spotlight",
+ "accent": "#FFC24A",
+ "accent_text": "#8A5A00",
+ "accent_hi": "#FFC24A",
+ "counter": "#12707A",
+ "counter_text": "#0F5F68",
+ "counter_hi": "#12707A",
+ "gain": "#1A6B40",
+ "gain_hi": "#8FD9A8",
+ "loss": "#A3172A",
+ "ground": ["#FBF0D9", "#F4E2BC"],
+ "ground_dark": ["#4A0D14", "#5E1219"],
+ "base": "#FBF0D9",
+ "type": "#1A1416",
+ "type_soft": "#5B4F4C",
+ "type_on_dark": "#FBF0D9",
+ "scrim": "rgba(251,240,217,0.92)",
+ "scrim_dark": "rgba(74,13,20,0.88)",
+ "hairline": "rgba(26,20,22,0.16)",
+ "roles": {
+  "oxblood": {"hex": "#4A0D14", "role": "the theatre house: cover ground above and around the proscenium, slide 3 and slide 5 dark grounds; cream type 13.7:1, gold 9.6:1, gain_hi about 9:1"},
+  "oxblood2": {"hex": "#5E1219", "role": "second dark: curtain shadow, dark scrims"},
+  "curtain": {"hex": "#B3162A", "role": "curtains, the rider's bag, velvet details in the art; as text only on cream >= 28 px (6.1:1); never a full-slide ground (V-02)"},
+  "cream": {"hex": "#FBF0D9", "role": "main light ground (data slides, follow slide); type on oxblood; ink 16.1:1, soft 7.0:1, teal 5.1:1, loss 6.8:1"},
+  "cream2": {"hex": "#F4E2BC", "role": "second light: cards, scrims over pictures, slide 6/7 grounds; ink 14.2:1, counter_text 5.6:1, gain 5.4:1"},
+  "gold": {"hex": "#FFC24A", "role": "the follow-spot light; gains, the star and the date label on dark grounds (9.6:1 on oxblood); on light grounds only as light or fill, never text"},
+  "gold_text": {"hex": "#8A5A00", "role": "gold-side small text on cream (5.2:1)"},
+  "teal": {"hex": "#12707A", "role": "the Fed and the dollar: the cold side-light outside the spot, lines and marks; text on cream >= 24 px (5.1:1)"},
+  "counter_text": {"hex": "#0F5F68", "role": "small cool text and the follow footer on light grounds; on an oxblood slide 3 the footer uses gold"},
+  "ink": {"hex": "#1A1416", "role": "all type on light grounds; wordmark and Swipe on light"},
+  "soft": {"hex": "#5B4F4C", "role": "secondary type on light (>= 6.2:1)"},
+  "gain": {"hex": "#1A6B40", "role": "small positive figures on light"},
+  "gain_hi": {"hex": "#8FD9A8", "role": "positive figures on oxblood"},
+  "loss": {"hex": "#A3172A", "role": "small falls on light (Asian tech, gold metal, Brent as a price)"}
+ },
+ "chromeColors": {
+  "swipe": "#FBF0D9",
+  "wordmark": "#FBF0D9",
+  "date": "#FFC24A",
+  "note": "Cover: wordmark and Swipe in cream, date label in gold, all on the dark house (Header contrast lesson: chrome never sits on the lit stage or a beam). Light slides: chrome in ink/soft."
+ },
+ "explainer": {
+  "ground": ["#FBF0D9", "#F4E2BC"],
+  "type": "#1A1416",
+  "type_soft": "#5B4F4C",
+  "accent_role": "gold as light or fill, gold_text 8A5A00 in small type",
+  "counter_role": "teal 12707A lines / 0F5F68 small text for the Fed and dollar",
+  "hairline": "rgba(26,20,22,0.16)"
+ },
+ "seedream": "Mid-century gig-poster illustration printed on textured paper, flat-shaded shapes with soft risograph grain and gentle gradients, gilded theatre interior: deep oxblood 4A0D14 house, curtain-red B3162A velvet curtains with cream FBF0D9 highlights, warm spotlight-gold FFC24A beams, one cool teal 12707A side light; no navy, no night sky, no sunset, no lettering, no numbers, no logos.",
+ "seedream_c": "Hyperreal editorial studio photograph, medium-format, shallow depth: polished steel and brass bank-vault hardware against an oxblood 4A0D14 lacquered wall, one warm spotlight-gold FFC24A pool of light, a cool teal 12707A edge light, fine film grain; no lettering, no numbers, no logos, no navy.",
+ "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,noise=alls=3:allf=t"
+}
