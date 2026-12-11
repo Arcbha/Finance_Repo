@@ -424,12 +424,13 @@
    "kind": "carousel",
    "title": "Gold got cheaper. Jewellers' shelves lost value.",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-11/01.jpg",
-     "full": "studio/carousels/midday-2026-12-11/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-11/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-11/01.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/01.mp4"
     },
     {
      "type": "image",
@@ -468,7 +469,7 @@
     }
    ],
    "caption": "\neditor bookmark 20261128-191440-shots-18 (photo, reimagined) — bookmarks/20261128-191440-shots-18/01.jpg",
-   "rendered": "2026-12-11T09:51:12Z",
+   "rendered": "2026-12-11T09:59:10Z",
    "created": "2026-12-11T07:08:38Z",
    "coverOptions": {
     "poster": "midday-2026-12-11-cover",

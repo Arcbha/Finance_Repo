@@ -1,6 +1,6 @@
-# Sameness review midday-2026-12-11 (blind)
-Elements: hand-held gold tin photo cover; serif italic headline cover; headline-over-body on pale page; photo strip faded at foot; gold bangle/coin close-ups; framed jeweller portrait beside text; red price-tag props; text-only closing slide.
-Resting hits: none (E218, E030 not present). Fresh build 0.17, Composition echo 0.716 (< 0.75).
-Note: slide 6 portrait overlaps body text (Titan line) - fix before final (spacer/builder).
-Fixes: 1) slide 6 body text collides with price-tag props, move props clear of text.
+# Sameness review (blind, latest render)
+Elements: hands holding open tin of gold rings (photo cover); serif gold headline on cover; blue knit texture; photo strips fading into the slide foot (ring, coins, jewellery heap, ledger book); framed portrait beside text; plain pale-paper slides, headline over body; plain follow slide.
+Resting hits: none (E218 dark/light alternation and E030 numeral column absent; slide 6 now has no tag art).
+Echo: composition 0.716 vs premarket-2026-12-09 (under 0.75); Fresh build 0.17.
+Fixes: none required. Watch: slides 2-5 repeat the same foot-photo strip rhythm; vary one next time.
 Verdict: PASS

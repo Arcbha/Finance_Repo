@@ -23,7 +23,10 @@
     "brand": "#EEF1F6",
     "swipe": "#EEF1F6"
    },
-   "source": "notes.md facts table"
+   "source": "notes.md facts table",
+   "clip": {
+    "src": "studio/posters/midday-2026-12-11-cover/loop.mp4"
+   }
   },
   {
    "type": "clip",
@@ -183,9 +186,9 @@
     "source": "Wikimedia Commons: T.S_Kalyanaraman.webp (en.wikipedia.org/wiki/T._S._Kalyanaraman), upscaled x4"
    },
    "copy": [
-    "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today.",
+    "Kalyan Jewellers' share price: down more than 6%, from ₹710.60 on Thursday to a ₹666.30 low.",
     "P.C. Jeweller's share price: about 6% below Thursday's close.",
-    "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
+    "Titan Company's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
    ],
    "source": "notes.md facts table",
    "src": "studio/carousels/midday-2026-12-11/build/slide-6.png",
@@ -216,7 +219,7 @@
     "Wedding-season buying: December orders decide the till.",
     "Gold-lease rates: cheaper metal, but the interest still runs.",
     "Q3 inventory days: how long the shop's money sits as stock.",
-    "Gold's fall is a discount at the counter and a markdown in the vault — and the customer knows it."
+    "Gold's fall is a discount at the counter and a markdown in the vault."
    ],
    "src": "studio/carousels/midday-2026-12-11/build/slide-7.png",
    "frame": 0,

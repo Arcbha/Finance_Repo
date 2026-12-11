@@ -2710,39 +2710,6 @@
  ],
  "Spacing": [
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:39:06Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[7].copy[1]",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].copy[2]",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].heading",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T12:02:08Z",
@@ -2808,6 +2775,17 @@
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:49:32Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:59:06Z",
    "changed": 0,
    "changes": [
     {
@@ -2973,29 +2951,6 @@
  ],
  "Cover moves": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:58:07Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].clip.frame",
-     "from": "0",
-     "to": null
-    },
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T23:37:48Z",
@@ -3081,20 +3036,22 @@
      "to": "4"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:57:39Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-11-cover/loop.mp4"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:42:46Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -3148,6 +3105,29 @@
      "path": "slides[6].copy[3]",
      "from": "Q3 inventory days: how long your money sits as stock.",
      "to": "Q3 inventory days: how long the shop's money sits as stock."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:58:35Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today.",
+     "to": "Kalyan Jewellers' share price: down more than 6%, from ₹710.60 on Thursday to a "
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
+     "to": "Titan Company's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
+    },
+    {
+     "path": "slides[6].copy[4]",
+     "from": "Gold's fall is a discount at the counter and a markdown in the vault — and the c",
+     "to": "Gold's fall is a discount at the counter and a markdown in the vault."
     }
    ]
   }
@@ -5401,6 +5381,19 @@
    "post": "postmarket-2026-12-10-cover",
    "kind": "poster",
    "at": "2026-12-10T11:56:34Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
+ ],
+ "Loop type clear": [
+  {
+   "post": "midday-2026-12-11-cover",
+   "kind": "loop",
+   "at": "2026-12-11T09:57:11Z",
    "changed": 0,
    "changes": [
     {

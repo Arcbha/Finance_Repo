@@ -8,3 +8,6 @@ Shape/craft: screenshot slide = 5 (Cheaper tomorrow. Costlier today.), stands al
 Ceiling: cover (hands holding a tin of bangles, bold type) is strong and concrete, but not above the best recent post; 41 words and 4 text groups crowd it (taste).
 Same artist: slides 2-5 and 7 keep the photographed-craft look; slide 6 is a cut-out portrait plus a CG-looking red/blue tag cluster that leaves the series; slide 8 is plain type. Fold tags into the photograph on 6.
 Cold read: slide 6 lost it (Titan line cut off, graphic doesn't say what it shows); rest PASS.
+
+## Final (loop 2)
+PASS: slide 6 full names +  0x0p+0dded, slide 7 closing shortened, slide 4 wording fixed, tickers on cover skipped as taste. Audit 0 failing gates; freshness PASS.

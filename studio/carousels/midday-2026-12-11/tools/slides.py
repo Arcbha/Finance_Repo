@@ -43,7 +43,7 @@ SL = {
  7: sec(7, "What to watch", D[6]["heading"], [(540, cp(7)[1], "b"), (680, cp(7)[2], "b"), (820, cp(7)[3], "b"), (950, cp(7)[4], "s")], art_top=1080),
 }
 if face:  # peers as right-half cards
-    SL[6] = SL[6].replace("</section>", "".join(f'<div class="b" style="left:520px;width:480px;top:{y}px;font-size:38px">{e(x)}</div>' for y, x in zip((560, 760, 960), cp(6))) + "</section>")
+    SL[6] = SL[6].replace("</section>", "".join(f'<div class="b" style="left:500px;width:520px;top:{y}px;font-size:36px">{e(x)}</div>' for y, x in zip((540, 790, 1000), cp(6))) + "</section>")
 else:
     SL[6] = SL[6].replace('<div class="b" style="top:560px"></div>', "").replace("</section>", "".join(f'<div class="b" style="top:{y}px">{e(x)}</div>' for y, x in zip((560, 700, 840), cp(6))) + "</section>")
 (B / "slides.html").write_text(HEAD + f"<style>{CSS}</style>\n" + "\n".join(SL.values()))

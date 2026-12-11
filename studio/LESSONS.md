@@ -20,21 +20,20 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** midday-2026-12-11 — slide 1 is a still
-- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-10-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on evening-2026-12-10 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-10-cover/loop.mp4; `slides[0].clip.to` → 4
+- **Cleared before** on midday-2026-12-11 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-11-cover/loop.mp4
 
 ## Spacing — failed in 9 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** midday-2026-12-11 — slide 3: tag→heading gap 22 px < 28 — “11 December · Midday” → “Buyers wait for cheaper ”
-- **Cleared before** on midday-2026-12-11 by changing: `slides[2].copy[2]` → Follow The Rupee Magazine for the next shelf check.; `slides[2].follow` → Follow The Rupee Magazine for the next shelf check.; `slides[2].kicker` → 11 December · Midday; `slides[3].heading` → A fall marks down
-the shelf's stock.
+- **Last seen:** midday-2026-12-11 — slide 6: lines overlap (-17 px) “Kalyan Jewellers' share ” / “P.C. Jeweller's share pr”
+- **Cleared before** on midday-2026-12-11 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-11 by changing: `(no spec change: assets, page or engine)`
 
 ## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** midday-2026-12-11 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
-- **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
+- **Last seen:** midday-2026-12-11 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-11 by changing: `slides[3].copy[2]` → Buyers wait a month for a lower price. The shop keeps holding gold it already pa; `slides[5].seedreamAssets[0]`; `slides[6].copy[3]` → Q3 inventory days: how long the shop's money sits as stock.
+- **Cleared before** on midday-2026-12-11 by changing: `slides[5].copy[0]` → Kalyan Jewellers' share price: down more than 6%, from ₹710.60 on Thursday to a ; `slides[5].copy[2]` → Titan Company's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower.; `slides[6].copy[4]` → Gold's fall is a discount at the counter and a markdown in the vault.
 
 ## Text contrast — failed in 8 of the last 10 posts
 - **Needs:** WCAG AA

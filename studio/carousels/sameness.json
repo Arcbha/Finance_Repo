@@ -82,7 +82,8 @@
     "capitol dome on a ribbon swoosh cover",
     "green and maroon ribbon sweeping across the frame",
     "solid magenta highlight band behind the headline words",
-    "photo strip faded along the foot of slide"
+    "photo strip faded along the foot of slide",
+    "photo strip fading into the foot of the slide"
    ],
    "concepts": [
     "frame",
@@ -98,7 +99,9 @@
     "torn slip, rubber stamp, ledger and coins lined along one counter",
     "hands over a ledger book with coins",
     "open ledger book with hands and coins",
-    "gold bangle and coin stack close-up photos"
+    "gold bangle and coin stack close-up photos",
+    "gold coins photo strip",
+    "open ledger book photo at the foot"
    ],
    "concepts": [
     "coin",
@@ -226,7 +229,8 @@
    "name": "framed duotone portrait beside a quote",
    "aliases": [
     "small portrait beside a news quote",
-    "framed portrait of jeweller ceo beside text"
+    "framed portrait of jeweller ceo beside text",
+    "framed portrait photo beside text"
    ],
    "concepts": [
     "frame",
@@ -460,7 +464,8 @@
     "headline top-left over body copy",
     "type-only slides on a pale lavender paper ground, headline upper-left with body beneath",
     "every slide on the same pale lavender paper ground",
-    "top-left headline stack over body beneath"
+    "top-left headline stack over body beneath",
+    "plain pale paper slide with headline over body"
    ],
    "concepts": [
     "block",
@@ -4661,7 +4666,9 @@
   },
   "E596": {
    "name": "hands holding open tin of gold chains photo cover",
-   "aliases": [],
+   "aliases": [
+    "photo of hands holding an open tin of gold rings"
+   ],
    "concepts": [
     "chain",
     "cover",
@@ -4685,7 +4692,9 @@
   },
   "E598": {
    "name": "serif italic headline on cover",
-   "aliases": [],
+   "aliases": [
+    "gold serif headline over photo cover"
+   ],
    "concepts": [
     "cover",
     "headline",
@@ -4722,6 +4731,48 @@
     "gold",
     "photo",
     "stack"
+   ]
+  },
+  "E602": {
+   "name": "blue knit cloth texture",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cloth",
+    "knit",
+    "texture"
+   ]
+  },
+  "E603": {
+   "name": "follow slide with brand lockup and plain headline",
+   "aliases": [],
+   "concepts": [
+    "brand",
+    "follow",
+    "headline",
+    "lockup",
+    "plain"
+   ]
+  },
+  "E604": {
+   "name": "photo strip fading into the foot of the slide",
+   "aliases": [],
+   "concepts": [
+    "fad",
+    "foot",
+    "photo",
+    "strip"
+   ]
+  },
+  "E605": {
+   "name": "open ledger book photo at the foot",
+   "aliases": [],
+   "concepts": [
+    "book",
+    "foot",
+    "ledger",
+    "open",
+    "photo"
    ]
   }
  },
@@ -5682,12 +5733,12 @@
   },
   "midday-2026-12-11": {
    "elements": [
-    "E600",
-    "E601"
+    "E604",
+    "E605"
    ],
    "phrases": [
-    "photo strip faded along the foot of slide",
-    "gold bangle and coin stack close-up photos"
+    "photo strip fading into the foot of the slide",
+    "open ledger book photo at the foot"
    ]
   }
  }
