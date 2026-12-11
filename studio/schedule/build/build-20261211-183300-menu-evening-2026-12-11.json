@@ -5,7 +5,10 @@
   "item": "2026-12-11-evening-menu",
   "prefer": "main",
   "added": "2026-12-11T18:33:00+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "scheduler",
-  "kicked_at": "2026-12-11T18:33:05+05:30"
+  "kicked_at": "2026-12-11T18:33:05+05:30",
+  "started": "2026-12-11T18:38:20+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
