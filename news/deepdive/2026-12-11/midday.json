@@ -1,0 +1,115 @@
+{
+  "status": "menu",
+  "date": "2026-12-11",
+  "edition": "midday",
+  "made": "2026-12-11T11:51:33+05:30",
+  "decide_by": "2026-12-11T12:30:00+05:30",
+  "top": "c1",
+  "excluded": [
+    {"subject": "Tata Sons 180-day listing deadline (today)", "why": "premarket-2026-12-11 lead 1/5 today and the evening deep dive of 2026-12-10"},
+    {"subject": "Gold slide to $3,683 and the Fed killing the rate-cut trade", "why": "premarket-2026-12-11 leads 2 and 3; gold was also a midday candidate on 2026-12-09"},
+    {"subject": "DeepSeek's $250 billion IPO", "why": "premarket-2026-12-11 lead 4"},
+    {"subject": "Nifty 25,719 / GIFT Nifty / Dow -3.13% roundup", "why": "premarket-2026-12-11 lead 3; roundup material, not a deep dive"},
+    {"subject": "HFCL", "why": "deep dive chosen 2026-12-10 midday (inside 7 days)"},
+    {"subject": "Tata Sons (holding-company structure)", "why": "deep dive chosen 2026-12-10 evening (inside 7 days)"},
+    {"subject": "Swiggy and Instamart's small-city retreat", "why": "deep dive chosen 2026-12-09 midday (inside 7 days)"},
+    {"subject": "Sagarmala 2.0 ports plan", "why": "deep dive chosen 2026-12-09 evening (inside 7 days)"},
+    {"subject": "Indian whisky makers and bulk Scotch clearance", "why": "deep dive chosen 2026-12-08 midday (inside 7 days)"},
+    {"subject": "Tata Steel and APL Apollo Tubes", "why": "deep dive chosen 2026-12-08 evening (inside 7 days)"},
+    {"subject": "India's fixed investment and household spending", "why": "deep dive chosen 2026-12-07 evening (inside 7 days)"},
+    {"subject": "H.G. Infra Engineering", "why": "deep dive chosen 2026-12-07 midday (inside 7 days)"},
+    {"subject": "Mahavitaran (MSEDCL)", "why": "deep dive chosen 2026-12-04 evening (7 days back)"},
+    {"subject": "KSH International", "why": "deep dive chosen 2026-12-04 midday (7 days back)"},
+    {"subject": "Nasdaq 23x7 digital trading", "why": "global market-structure story with no Indian money in play today; today's session is already the Fed/gap-down story"},
+    {"subject": "IMD weather forecast for 11 December", "why": "not a money story"},
+    {"subject": "InDrive IPO in early 2027", "why": "not listed in India, nothing trades on it today"}
+  ],
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "sector",
+      "subject": "Jewellery retailers (Titan, Kalyan Jewellers, PC Jeweller, Lalithaa) after the gold and silver crash",
+      "title": "Gold's crash hits jewellers where the wedding money sits",
+      "why_today": "Jewellery counters fell up to 5% in today's session as gold and silver crashed, hours after the Fed decision; the move is on screen right now and the festive/wedding demand window is the variable.",
+      "angle": "Every headline calls it a 'gold price fall'. Nobody explains that a jeweller's shop is a gold inventory book: falling prices cut the value of stock on the shelf and of gold taken on lease, and it flips the customer from buying-on-dip to waiting — so the same fall that helps margins on paper can stall the till. What the market is repricing is inventory and lease costs, not taste for gold.",
+      "not_a_repeat": "The premarket posts covered the metal (spot gold at $3,683, the Fed). This is about the retailers' inventory and lease economics — the people who hold the metal, not the price of it.",
+      "figures": [
+        {"value": "up to 5%", "what": "fall in jewellery stocks today (Titan, Kalyan, PC Jeweller, Lalithaa)"},
+        {"value": "spot gold $3,683/oz", "what": "the level gold slid to on the Fed hike"},
+        {"value": "silver also down in the same session", "what": "the second leg of the crash, quoted alongside gold"}
+      ],
+      "sources": [
+        {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/titan-kalyan-jewellers-pc-jeweller-to-lalithaa-jewellery-stocks-dip-up-to-5-as-gold-silver-rate-crash-buy-or-wait-11796962402627.html"},
+        {"outlet": "Mint (gold price level, same desk)", "url": "https://www.livemint.com/market/commodities"}
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "stock",
+      "subject": "IndiGo vs a wounded SpiceJet",
+      "title": "IndiGo nears a 52-week high while its rival burns",
+      "why_today": "IndiGo is trading close to its 52-week high in a falling market, in the same week SpiceJet's troubles dominate the aviation pages — a live divergence, not a forecast.",
+      "angle": "The headline is 'is the Airbus expansion behind the rally'. The real question is capacity: when a rival's fleet shrinks, the surviving airline's slots and fares rise without it buying a single new plane, so the gain shows up in yield before it shows up in aircraft count. That is what a 52-week high in a red market is telling you.",
+      "not_a_repeat": "Neither today's premarket leads nor the last week of deep dives touched aviation; SpiceJet's crisis has been a news item, never a subject.",
+      "figures": [
+        {"value": "close to a 52-week high", "what": "where IndiGo shares are trading today"},
+        {"value": "Nifty at 25,719 (premarket)", "what": "the weak tape the stock is outperforming"}
+      ],
+      "sources": [
+        {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/indigo-shares-close-to-52-week-high-despite-spicejet-crisis-is-airbus-expansion-behind-this-rally-11796962402627.html"},
+        {"outlet": "NSE (primary price page)", "url": "https://www.nseindia.com/get-quotes/equity?symbol=INDIGO"}
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "stock",
+      "subject": "Sterlite Technologies after a 30% three-month slide",
+      "title": "Sterlite's 30% slide asks what an order book is worth",
+      "why_today": "The stock's three-month fall is being written up as a 'multibagger that plunged' in today's session, with the usual what-should-investors-do framing.",
+      "angle": "The unexplored part is the gap between orders won and cash collected: optical-fibre and cable order books in India are long-dated government and telco contracts, so revenue is booked years before payment, and a 30% derating is the market asking who funds that wait. Order value is not the same as money.",
+      "not_a_repeat": "Not in today's premarket leads and no deep dive in the last seven days covered telecom equipment.",
+      "figures": [
+        {"value": "down 30%", "what": "the stock's fall over three months"},
+        {"value": "three months", "what": "the window the fall happened in"}
+      ],
+      "sources": [
+        {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/multibagger-stock-sterlite-technologies-shares-plunge-30-in-3-months-whats-behind-fall-and-what-should-investors-do-11796964517581.html"},
+        {"outlet": "NSE (primary price page)", "url": "https://www.nseindia.com/get-quotes/equity?symbol=STLTECH"}
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "macro",
+      "subject": "Reliance and the government settling the KG-D6 gas dispute through mediation",
+      "title": "A $2.8 billion gas fight ends, the output question stays",
+      "why_today": "The settlement went through mediation and is live in today's markets coverage; Reliance is a heavyweight the index leans on.",
+      "angle": "The coverage treats it as a company win. The macro story is the contract: India's ageing gas fields have been stuck in cost-recovery fights for a decade, and every such fight pauses the drilling that a gas-short country needs. If the template now is mediation instead of arbitration, the money at stake is future domestic gas supply and LNG imports, not this one cheque.",
+      "not_a_repeat": "Reliance as a KG-D6 settlement is not in today's premarket leads and was not a deep dive in the last seven days.",
+      "figures": [
+        {"value": "$2.8 billion", "what": "size of the KG-D6 dispute being settled"},
+        {"value": "mediation, not arbitration", "what": "the route the settlement took"}
+      ],
+      "sources": [
+        {"outlet": "Mint", "url": "https://www.livemint.com/companies/news/reliance-kg-d6-gas-dispute-settlement-mediation"},
+        {"outlet": "NSE (primary price page)", "url": "https://www.nseindia.com/get-quotes/equity?symbol=RELIANCE"}
+      ]
+    },
+    {
+      "id": "c5",
+      "lens": "macro",
+      "subject": "Bitcoin failing to hold its rebound at $46,000 as AI fears spread",
+      "title": "Bitcoin fails at $46,000 and the AI trade is the reason",
+      "why_today": "Crypto is quoted down to $46,000 in today's session while AI valuations wobble and the Fed has just tightened — three macro wires pulling one asset.",
+      "angle": "The explainer angle nobody takes: bitcoin is being sold as a risk asset, not as digital gold. When the Fed hikes, the cheapest collateral in the system — momentum trades like AI stocks and crypto — is what gets sold first, so the two falling together is the market telling you which bucket it files bitcoin in. That matters to an Indian investor holding both, because it is one bet, not two.",
+      "not_a_repeat": "The AI/valuation angle is not in today's premarket leads (which stopped at the Fed and gold) and crypto has not been a deep dive subject this week.",
+      "figures": [
+        {"value": "$46,000", "what": "the bitcoin level it slipped back to today"},
+        {"value": "Fed hiked in December", "what": "the policy move that started the risk-off leg"}
+      ],
+      "sources": [
+        {"outlet": "Mint", "url": "https://www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html"},
+        {"outlet": "CoinGecko (primary price page)", "url": "https://www.coingecko.com/en/coins/bitcoin"}
+      ]
+    }
+  ]
+}
