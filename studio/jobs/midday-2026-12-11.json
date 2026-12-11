@@ -40,18 +40,22 @@
   {
    "stage": "copy",
    "at": "2026-12-11T09:33:01Z"
+  },
+  {
+   "stage": "slide-build",
+   "at": "2026-12-11T09:36:42Z"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "next": "editor picks a or c; Sol builds slides 2-8",
- "updated": "2026-12-11T09:33:01Z",
+ "stage": "slide-build",
+ "next": "render + audit",
+ "updated": "2026-12-11T09:36:42Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
- "progress": "",
+ "agent": "engine",
+ "progress": "7/8",
  "cost": {
   "session_pct": 29.0,
   "weekly_pct": 2.0,

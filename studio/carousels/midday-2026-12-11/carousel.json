@@ -16,7 +16,7 @@
    "component": "HOOK"
   },
   {
-   "type": "chart",
+   "type": "clip",
    "slot": "data",
    "layout": "centered-poster",
    "medium": "chart",
@@ -28,12 +28,17 @@
     "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold about 2%, at $3,670 an ounce.",
     "The counter fell hardest. The metal fell least."
    ],
-   "look": "tin-of-gold",
+   "look": "bangle-on-knit",
    "artFact": "Four tin lids on the counter, each stamped with its fall, gold's lid the shallowest dent.",
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "src": "studio/carousels/midday-2026-12-11/build/slide-2.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-11/assets/seedream/slide-2.png"
+   ]
   },
   {
-   "type": "statement",
+   "type": "clip",
    "slot": "signature-follow",
    "layout": "stack-bottom",
    "medium": "photo",
@@ -48,7 +53,7 @@
    "followStyle": "accent-rule",
    "textOn": "scrim",
    "tone": "neg",
-   "look": "tin-of-gold",
+   "look": "counter-tin",
    "coverEcho": {
     "element": "tin",
     "cover": "the open tin of gold on cover",
@@ -56,10 +61,15 @@
     "context": "buyers wait"
    },
    "artFact": "The cover's tin of gold shut and waiting on the counter, a small brass till beside it.",
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "src": "studio/carousels/midday-2026-12-11/build/slide-3.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-11/assets/seedream/slide-3.png"
+   ]
   },
   {
-   "type": "statement",
+   "type": "clip",
    "slot": "explainer",
    "layout": "stack-top-left",
    "medium": "photo",
@@ -72,13 +82,18 @@
     "You wait a month for a cheaper price. The shop carries gold it already paid for.",
     "Titan leases some gold from banks and fixes the price only at the sale."
    ],
-   "look": "tin-of-gold",
+   "look": "velvet-grid",
    "artFact": "A brass till on the counter with a stock ledger open beside it, one column struck through.",
    "cite": "Titan annual report FY2025-26 p.208",
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "src": "studio/carousels/midday-2026-12-11/build/slide-4.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-11/assets/seedream/slide-4.png"
+   ]
   },
   {
-   "type": "statement",
+   "type": "clip",
    "slot": "wild",
    "layout": "stack-bottom",
    "medium": "photo",
@@ -91,15 +106,14 @@
     "The gold already on the shelf is worth less today.",
     "Same metal. Same hour. Both true."
    ],
-   "palette": {
-    "ground": "#EEF1F6",
-    "accent": "#B3261E",
-    "type": "#0E1E3F",
-    "type_soft": "#4A5670"
-   }
+   "src": "studio/carousels/midday-2026-12-11/build/slide-5.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-11/assets/seedream/slide-5.png"
+   ]
   },
   {
-   "type": "data",
+   "type": "clip",
    "slot": "data",
    "layout": "centered-poster",
    "medium": "photo",
@@ -110,8 +124,8 @@
    "leaderFace": {
     "person": "T.S. Kalyanaraman",
     "slide": 6,
-    "photo": "",
-    "source": ""
+    "photo": "studio/carousels/midday-2026-12-11/assets/kalyanaraman-x4.png",
+    "source": "Wikimedia Commons: T.S_Kalyanaraman.webp (en.wikipedia.org/wiki/T._S._Kalyanaraman), upscaled x4"
    },
    "copy": [
     "Kalyan: ₹710.60 Thursday, ₹666.30 low today.",
@@ -119,15 +133,14 @@
     "Titan: ₹4,813.70 to about ₹4,749, about 1%."
    ],
    "source": "notes.md facts: NSE bhavcopy 10-Dec-2026; Yahoo Finance live 11-Dec-2026 midday",
-   "palette": {
-    "ground": "#DBE3F0",
-    "accent": "#1F4FA8",
-    "type": "#0E1E3F",
-    "type_soft": "#4A5670"
-   }
+   "src": "studio/carousels/midday-2026-12-11/build/slide-6.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-11/assets/seedream/slide-6.png"
+   ]
   },
   {
-   "type": "statement",
+   "type": "clip",
    "slot": "explainer",
    "layout": "stack-top-left",
    "medium": "photo",
@@ -141,12 +154,11 @@
     "Q3 inventory days: how long your money sits as stock.",
     "Gold's fall is a discount at the counter and a markdown in the vault — and the customer knows it."
    ],
-   "palette": {
-    "ground": "#DBE3F0",
-    "accent": "#1F4FA8",
-    "type": "#0E1E3F",
-    "type_soft": "#4A5670"
-   }
+   "src": "studio/carousels/midday-2026-12-11/build/slide-7.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-11/assets/seedream/slide-7.png"
+   ]
   },
   {
    "type": "end",
