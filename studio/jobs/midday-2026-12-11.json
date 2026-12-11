@@ -14,14 +14,18 @@
   {
    "stage": "strategy",
    "at": "2026-12-11T07:16:25Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-11T07:23:05Z"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "strategy",
- "next": "cover option stills a/c",
- "updated": "2026-12-11T07:16:25Z",
+ "stage": "options",
+ "next": "editor picks a or c; Sol builds slides 2-8",
+ "updated": "2026-12-11T07:23:05Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",

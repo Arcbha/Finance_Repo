@@ -420,6 +420,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-11",
+   "kind": "carousel",
+   "title": "Gold got cheaper. Jewellers' shelves lost value.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-11-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-11-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-11T07:23:03Z",
+   "created": "2026-12-11T07:08:38Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-11-cover",
+    "chosen": null,
+    "why": "editor art (bookmark 18) is the 60/40 base; last 10 picks all a",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The tin of gold",
+      "idea": "The editor's red tin photo reimagined: peeled open and packed tight with gold bangles and chains — a jeweller's stock, already paid for, sitting still.",
+      "beats": "Same photographed tin, hands and cobalt knit with hard warm light; new content (gold instead of fish), headline in a flared serif echoing the tin's litho lettering. Gold falls, the packed stock loses value.",
+      "src": "studio/posters/midday-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "A warehouse with a till",
+      "idea": "A jeweller's shop that is really a vast warehouse: aisles of red velvet trays of gold, red price tags on every shelf, one tiny brass till at the front.",
+      "beats": "Literal side of the cover alternation: the stock dwarfs the sales. Cinematic photograph, cool light, heavy grotesk headline with the tension word in lacquer red.",
+      "src": "studio/posters/midday-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "evening-2026-12-10",
    "kind": "carousel",
    "title": "Tata Sons has one day to answer the RBI",

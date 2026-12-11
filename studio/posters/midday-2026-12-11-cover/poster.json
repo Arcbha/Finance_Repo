@@ -1,0 +1,126 @@
+{
+ "title": "Gold got cheaper. Jewellers' shelves lost value.",
+ "story": "",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/editor-assets/midday-2026-12-11/cover-bm-20261128-191440-shots-18-midday-2026-12-11.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "a",
+   "lead": "Seedream 5.5 image-to-image on the upscaled bookmark photo (reimagine)",
+   "ground": "cobalt rib-knit",
+   "display": "Fraunces",
+   "focal": "the open tin packed with gold",
+   "newMove": "the sector's stock acted as a tin of gold: packed, paid for, motionless",
+   "why": "a jeweller's shelf is gold already bought"
+  }
+ ],
+ "moves": [
+  "reimagine editor photo",
+  "stock as a packed tin",
+  "type on still knit",
+  "pingpong tilt loop"
+ ],
+ "newMove": "the jeweller's inventory shown as a sardine tin packed with gold",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "fonts": {
+  "display": "Fraunces",
+  "body": "Inter",
+  "display_c": "Satoshi"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Kalyan Jewellers low ₹666.30 vs ₹710.60 Thursday close, 11 December",
+   "cite": "Mint · NSE bhavcopy + Yahoo Finance KALYANKJIL.NS (notes.md)"
+  },
+  {
+   "text": "Spot gold about $3,670/oz, about 2% down",
+   "cite": "api.gold-api.com XAU · Mint COMEX quote (notes.md)"
+  }
+ ],
+ "credits": [
+  "editor bookmark 20261128-191440-shots-18 (photo, reimagined) — bookmarks/20261128-191440-shots-18/01.jpg"
+ ],
+ "caption": "",
+ "slug": "midday-2026-12-11-cover",
+ "carousel": "midday-2026-12-11",
+ "created": "2026-12-11",
+ "dateLabel": "11 December · Midday",
+ "status": "cover options a/c rendered",
+ "seedreamAsset": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
+ "artworkReference": "studio/editor-assets/midday-2026-12-11/cover-bm-20261128-191440-shots-18-midday-2026-12-11-x4.png",
+ "motion": {
+  "engine": "seedance",
+  "action": "the two hands slowly tilt the open tin toward the light and back, and the packed gold bangles inside shift slightly and glint as a highlight sweeps across the gold",
+  "still": "the cobalt knit background and the upper knit where the headline sits",
+  "loop": "pingpong"
+ },
+ "coverTest": {
+  "claim": "Gold got cheaper. Jewellers' shelves lost value.",
+  "tension": "lost",
+  "focal": "the open tin packed with gold bangles",
+  "oneThing": "stock bought at the old price is now worth less",
+  "gap": "And the till is the bigger worry.",
+  "typePx": 130,
+  "score": 5,
+  "style": "product photograph with flared-serif headline",
+  "route": "reimagine — the editor's tin photo, new content",
+  "mode": "reimagine",
+  "artMedium": "photograph",
+  "base": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
+  "language": {
+   "medium": "photograph",
+   "kept": "hands, red lacquer tin, cobalt knit, hard warm light, gold border",
+   "fresh": "packed with gold bangles and chains instead of fish; lid left blank"
+  },
+  "story": {
+   "news": "Kalyan Jewellers fell over 6% to ₹666.30 as gold slid to about $3,670 an ounce",
+   "shows": "a tin of gold bangles in two hands, the jeweller's stock packed and carried",
+   "mode": "mix",
+   "why": "the shop is a container of gold you already paid for"
+  },
+  "world": {
+   "place": "the jeweller's stock as a tin",
+   "number": "Kalyan −6% to ₹666.30",
+   "props": [
+    "packed bangles = inventory",
+    "open lid = goods waiting to sell"
+   ],
+   "headline": "Gold got cheaper. Jewellers' shelves lost value."
+  },
+  "lineage": {
+   "bookmark": "20261128-191440-shots-18",
+   "note": "replace the text with the headline you want, same font style",
+   "decision": "kept the tin, hands and knit; gold inside; headline in a flared serif echoing the tin's lettering"
+  },
+  "inspiration": [
+   {
+    "ref": "20261128-191440-shots-18",
+    "took": "tin, hands, cobalt knit, hard light",
+    "ours": "gold bangles inside, jeweller's stock"
+   }
+  ],
+  "artwork": {
+   "offered": 126,
+   "looked": "20261128-191440-shots-18",
+   "chose": "bm-20261128-191440-shots-18-midday-2026-12-11",
+   "source": "bookmarks/20261128-191440-shots-18/01.jpg",
+   "why": "a red tin full of gold turns a jeweller's inventory into one object",
+   "taste": {
+    "from": [
+     "20261128-191440-shots-18"
+    ],
+    "took": "red lacquer tin on cobalt knit under hard warm light (a); cool warehouse photograph in the same product-shoot finish (c)"
+   }
+  }
+ }
+}
