@@ -6,13 +6,20 @@
    "stage": "start",
    "at": "2026-12-11T10:04:10Z",
    "note": "/postmarket 2026-12-11"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-11T10:04:14Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "updated": "2026-12-11T10:04:10Z",
+ "stage": "gather",
+ "updated": "2026-12-11T10:04:14Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "engine",
+ "progress": "",
+ "next": "picks"
 }
