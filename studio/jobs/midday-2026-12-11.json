@@ -48,14 +48,18 @@
   {
    "stage": "cover",
    "at": "2026-12-11T09:43:09Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-11T09:51:12Z"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover",
- "next": "render + audit",
- "updated": "2026-12-11T09:43:09Z",
+ "stage": "review",
+ "next": "cover loop",
+ "updated": "2026-12-11T09:51:12Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

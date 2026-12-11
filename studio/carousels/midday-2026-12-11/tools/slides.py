@@ -12,12 +12,19 @@ CSS = f"""html,body{{margin:0}}section{{position:relative;width:1080px;height:13
 .t{{position:absolute;left:64px;top:250px;width:940px;font:600 96px Inter;line-height:1.04;color:{INK}}}
 .b{{position:absolute;left:64px;width:880px;font:400 44px Inter;line-height:1.14;color:{INK}}}
 .s{{position:absolute;left:64px;width:880px;font:400 36px Inter;line-height:1.2;color:{SOFT}}}
-.f{{position:absolute;left:64px;top:660px;width:900px;font:600 34px Inter;color:{RED}}}"""
+.f{{position:absolute;left:40px;top:1196px;width:952px;padding:14px 24px;background:{G};font:800 46px Inter;color:{RED}}}"""
 def e(x): return html.escape(x).replace("\n", "<br>")
+def sec3():
+    k=D[2]["kicker"]; t=D[2]["copy"][0]
+    return (f'<section id="s3">\n <img src="../assets/seedream/slide-3.png" style="position:absolute;left:0;top:110px;width:1080px;height:300px;object-fit:cover">\n'
+      f' <div style="position:absolute;left:0;top:290px;width:1080px;height:110px;background:linear-gradient(180deg,{rgba(G,0)} 0%,{G} 100%)"></div>\n'
+      f' <div style="position:absolute;left:0;top:400px;width:1080px;height:950px;background:{G}"></div>\n'
+      f' <div class="k" style="top:440px">{e(k)}</div><div class="t" style="top:506px;font-size:84px">{e(t)}</div>\n'
+      f' <div class="b" style="top:760px">{e(cp(3)[1])}</div>\n <div class="f" style="top:1210px;padding:0 24px;left:40px">{e(D[2]["follow"])}</div>\n</section>')
 def sec(n, k, t, bs, art_top=830, flw=None, pic=None, **_):
-    s = f'<section id="s{n}">\n <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:{art_top}px;width:1080px;height:{1350-art_top}px;object-fit:cover">\n'
-    s += f' <div style="position:absolute;left:0;top:0;width:1080px;height:{art_top+110}px;background:linear-gradient(180deg,{G} 0%,{G} {int(100*art_top/(art_top+110))}%,{rgba(G,0)} 100%)"></div>\n'
-    s += f' <div style="position:absolute;left:0;top:1230px;width:1080px;height:120px;background:linear-gradient(180deg,{rgba(G,0)} 0%,{G} 70%)"></div>\n'
+    s = f'<section id="s{n}">\n' + ('' if pic else f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:{art_top}px;width:1080px;height:{1350-art_top}px;object-fit:cover">\n')
+    if not pic: s += f' <div style="position:absolute;left:0;top:0;width:1080px;height:{art_top+110}px;background:linear-gradient(180deg,{G} 0%,{G} {int(100*art_top/(art_top+110))}%,{rgba(G,0)} 100%)"></div>\n'
+    if not pic: s += f' <div style="position:absolute;left:0;top:1230px;width:1080px;height:120px;background:linear-gradient(180deg,{rgba(G,0)} 0%,{G} 70%)"></div>\n'
     if pic: s += pic
     s += f' <div class="k">{e(k)}</div><div class="t">{e(t)}</div>\n'
     for y, x, c in bs: s += f' <div class="{c}" style="top:{y}px">{e(x)}</div>\n'
@@ -29,11 +36,11 @@ pic6 = (f' <img src="../../../../{face}" style="position:absolute;left:0;top:520
         f' <div style="position:absolute;left:0;top:520px;width:470px;height:700px;background:{rgba(RED,.28)};mix-blend-mode:screen"></div>\n') if face else None
 SL = {
  2: sec(2, D[1]["kicker"], D[1]["heading"], [(560, cp(2)[1], "b"), (840, cp(2)[2], "s")], art_top=900),
- 3: sec(3, D[2]["kicker"], D[2]["copy"][0], [(500, cp(3)[1], "b")], art_top=780, flw=D[2]["follow"]),
- 4: sec(4, D[3]["kicker"], D[3]["heading"], [(500, cp(4)[1], "b"), (640, cp(4)[2], "b"), (840, cp(4)[3], "s")], art_top=960),
- 5: sec(5, "The margin illusion", D[4]["heading"], [(560, cp(5)[0], "b"), (700, cp(5)[1], "b"), (840, cp(5)[2], "s")], art_top=920),
+ 3: sec3(),
+ 4: sec(4, D[3]["kicker"], D[3]["heading"], [(570, cp(4)[1], "b"), (730, cp(4)[2], "b"), (900, cp(4)[3], "s")], art_top=1000),
+ 5: sec(5, "The margin illusion", D[4]["heading"], [(560, cp(5)[1], "b"), (700, cp(5)[2], "b"), (840, cp(5)[3], "s")], art_top=920),
  6: sec(6, "11 December · Midday", D[5]["heading"], [(560, cp(6)[0], "b") if not face else (560, "", "b")] , pic=pic6),
- 7: sec(7, "What to watch", D[6]["heading"], [(540, cp(7)[0], "b"), (680, cp(7)[1], "b"), (820, cp(7)[2], "b"), (950, cp(7)[3], "s")], art_top=1080),
+ 7: sec(7, "What to watch", D[6]["heading"], [(540, cp(7)[1], "b"), (680, cp(7)[2], "b"), (820, cp(7)[3], "b"), (950, cp(7)[4], "s")], art_top=1080),
 }
 if face:  # peers as right-half cards
     SL[6] = SL[6].replace("</section>", "".join(f'<div class="b" style="left:520px;width:480px;top:{y}px;font-size:38px">{e(x)}</div>' for y, x in zip((560, 760, 960), cp(6))) + "</section>")

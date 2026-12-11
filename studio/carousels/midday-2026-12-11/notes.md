@@ -73,3 +73,22 @@ gone before lunch on the same metal it sells.
 - No outlet name in any line that can reach the screen.
 - No buy/sell/hold language; mechanism, not recommendation.
 - Ledger: hook must avoid "if you own" (used 2026-11-10); closing-line pattern is new.
+
+## Structure
+HOOK: Gold got cheaper. Jewellers' shelves lost value.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): The metal fell about 2%; the shops that sell it fell more than 6%. (slide 2)
+BODY 1 — insight: A jeweller is a gold warehouse with a till; buyers wait for cheaper gold while the shelf is already paid for. (slide 3)
+  proof: ₹1 crore of stock, a 5% fall, ₹5 lakh off; Titan fixes lease prices only at sale. (slide 4)
+REHOOK 1: Cheaper tomorrow. Costlier today.
+BODY 2 — insight: Inventory-heavy jewellers fell most; Titan fell about 1%. (slide 6)
+  proof: Kalyan ₹710.60 to ₹666.30 low; Titan ₹4,813.70 to about ₹4,749. (slide 6)
+REHOOK 2: Three things to watch.
+BODY 3 — insight: wedding-season buying, gold-lease rates, Q3 inventory days. (slide 7)
+CLOSING: Gold's fall is a discount at the counter and a markdown in the vault — and the customer knows it.
+CTA: Follow The Rupee Magazine for inventory days, lease rates and who is waiting at jewellers. (slide 8)
+
+## Narration
+Cheaper tomorrow. Costlier today.
+Three things to watch.
+

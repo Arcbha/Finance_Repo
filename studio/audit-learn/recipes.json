@@ -299,59 +299,6 @@
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
-   "at": "2026-12-10T04:19:34Z",
-   "changed": 9,
-   "changes": [
-    {
-     "path": "structure.BODY 1[0]",
-     "from": null,
-     "to": "3"
-    },
-    {
-     "path": "structure.BODY 2[0]",
-     "from": null,
-     "to": "5"
-    },
-    {
-     "path": "structure.BODY 3[0]",
-     "from": null,
-     "to": "7"
-    },
-    {
-     "path": "structure.CLOSING",
-     "from": null,
-     "to": "7"
-    },
-    {
-     "path": "structure.CTA",
-     "from": null,
-     "to": "8"
-    },
-    {
-     "path": "structure.HOOK",
-     "from": null,
-     "to": "1"
-    },
-    {
-     "path": "structure.LOCK-IN",
-     "from": null,
-     "to": "2"
-    },
-    {
-     "path": "structure.REHOOK 1",
-     "from": null,
-     "to": "4"
-    },
-    {
-     "path": "structure.REHOOK 2",
-     "from": null,
-     "to": "6"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
    "at": "2026-12-10T04:34:30Z",
    "changed": 17,
    "changes": [
@@ -570,77 +517,62 @@
      "to": "And one holder cannot even sit in the room."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:46:42Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "slides[4].copy[0]",
+     "from": "New gold costs the shop less today.",
+     "to": "Cheaper tomorrow. Costlier today."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "The gold already on the shelf is worth less today.",
+     "to": "New gold costs the shop less today."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "Same metal. Same hour. Both true.",
+     "to": "The gold already on the shelf is worth less today."
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "Same metal. Same hour. Both true."
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "Wedding-season buying: December orders decide the till.",
+     "to": "Three things to watch."
+    },
+    {
+     "path": "slides[6].copy[1]",
+     "from": "Gold-lease rates: cheaper metal, but the interest still runs.",
+     "to": "Wedding-season buying: December orders decide the till."
+    },
+    {
+     "path": "slides[6].copy[2]",
+     "from": "Q3 inventory days: how long your money sits as stock.",
+     "to": "Gold-lease rates: cheaper metal, but the interest still runs."
+    },
+    {
+     "path": "slides[6].copy[3]",
+     "from": "Gold's fall is a discount at the counter and a markdown in the vault — and the c",
+     "to": "Q3 inventory days: how long your money sits as stock."
+    },
+    {
+     "path": "slides[6].copy[4]",
+     "from": null,
+     "to": "Gold's fall is a discount at the counter and a markdown in the vault — and the c"
+    }
+   ]
   }
  ],
  "Type ladder": [
-  {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:48:24Z",
-   "changed": 61,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#9C2E22",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#2F6B63",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "chart",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#F3E7C9",
-     "to": "#CFE3DA"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
-     "to": "Fed decision. A quarter-point hike is widely expected."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
-     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
-     "to": "Follow The Rupee Magazine for the morning rupee read."
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-09",
    "kind": "carousel",
@@ -867,77 +799,77 @@
      "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
     }
    ]
-  }
- ],
- "Plain English": [
+  },
   {
-   "post": "midday-2026-12-09",
+   "post": "midday-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-09T09:56:15Z",
-   "changed": 22,
+   "at": "2026-12-11T09:44:28Z",
+   "changed": 87,
    "changes": [
     {
-     "path": "artShelf.bookmark",
-     "from": "bm-20261128-191440-shots-46-midday-2026-12-09",
-     "to": "20261128-191440-shots-46"
-    },
-    {
-     "path": "caption",
-     "from": "Swiggy touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as",
-     "to": "Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "coverTest.world.headline",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "dinnerNumber.slide",
+     "path": "slides[0].chromeColors.brand",
      "from": null,
-     "to": "2"
-    },
-    {
-     "path": "rupeeMaths.text",
-     "from": "For example, ₹1 lakh in Swiggy at the December-2025 closing high is worth about ",
-     "to": "For example, ₹1 lakh in Swiggy Limited at the December-2025 closing high is wort"
+     "to": "#B3261E"
     },
     {
      "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5675",
-     "to": "#10203E"
+     "from": null,
+     "to": "#4A5670"
     },
     {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY",
-     "to": "NSE: SWIGGY LIMITED"
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
     },
     {
-     "path": "slides[0].story",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
+     "path": "slides[0].motif",
+     "from": "tin",
+     "to": "object"
     },
     {
-     "path": "slides[0].title",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3261E"
     },
     {
-     "path": "slides[1].copy[0]",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#EEF1F6"
     },
     {
-     "path": "slides[1].heading",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
+     "path": "slides[0].source",
+     "from": null,
+     "to": "notes.md facts table"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
+     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The counter fell hardest. The metal fell least.",
+     "to": "The shops fell harder than the metal they sell."
     }
    ]
-  },
+  }
+ ],
+ "Plain English": [
   {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
@@ -1157,6 +1089,69 @@
      "path": "slides[1].chromeColors.brand",
      "from": "#A8352A",
      "to": "#1C2E26"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:45:09Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B3261E",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#4A5670",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#0E1E3F",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
+     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "A fall marks down the gold on the shelf",
+     "to": "A gold fall marks down the shelf's stock."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
+     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
+     "to": "Titan leases some gold and fixes its price at the sale."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "A fall marks down\nthe gold on the shelf",
+     "to": "A gold fall marks down\nthe shelf's stock."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
+     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "P.C. Jeweller: about 6% below Thursday's close.",
+     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
+     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
     }
    ]
   }
@@ -1574,6 +1569,74 @@
      "path": "slides[7].line",
      "from": "The hike is priced in. Tonight's number is not.",
      "to": "The hike is already in the price."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:44:28Z",
+   "changed": 87,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "tin",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "notes.md facts table"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
+     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The counter fell hardest. The metal fell least.",
+     "to": "The shops fell harder than the metal they sell."
     }
    ]
   }
@@ -2031,50 +2094,77 @@
      "to": "#A8352A"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:44:28Z",
+   "changed": 87,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "tin",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "notes.md facts table"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
+     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The counter fell hardest. The metal fell least.",
+     "to": "The shops fell harder than the metal they sell."
+    }
+   ]
   }
  ],
  "Words per slide": [
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:19:05Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[5].right.note",
-     "from": "The government sells 3% in an offer for sale, a stake sale on the exchange, at a",
-     "to": "The government sells 3% in an offer for sale, an exchange stake sale, at a ₹148 "
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:41:41Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].copy[0]",
-     "from": "What the Fed has pencilled in next.",
-     "to": "Half a point more, pencilled in by the Fed."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled ",
-     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
-    },
-    {
-     "path": "slides[2].kicker",
-     "from": "What the Fed has pencilled in next.",
-     "to": "Half a point more, pencilled in by the Fed."
-    },
-    {
-     "path": "slides[2].label",
-     "from": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled ",
-     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-10",
    "kind": "carousel",
@@ -2233,22 +2323,85 @@
      "to": "IT lost 1.85% of its value; Metal, 1.62%."
     }
    ]
-  }
- ],
- "Text contrast": [
+  },
   {
-   "post": "premarket-2026-12-10",
+   "post": "midday-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-10T04:25:39Z",
-   "changed": 1,
+   "at": "2026-12-11T09:45:09Z",
+   "changed": 11,
    "changes": [
     {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#17463B"
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B3261E",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#4A5670",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#0E1E3F",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
+     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "A fall marks down the gold on the shelf",
+     "to": "A gold fall marks down the shelf's stock."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
+     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
+     "to": "Titan leases some gold and fixes its price at the sale."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "A fall marks down\nthe gold on the shelf",
+     "to": "A gold fall marks down\nthe shelf's stock."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
+     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "P.C. Jeweller: about 6% below Thursday's close.",
+     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
+     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
     }
    ]
   },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:51:11Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[3].copy[2]",
+     "from": "Buyers wait a month for a lower price. The shop keeps holding gold it already pa",
+     "to": "Buyers wait a month. The shop keeps holding gold it already paid for."
+    }
+   ]
+  }
+ ],
+ "Text contrast": [
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -2375,38 +2528,32 @@
      "to": "dark"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:45:39Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[4].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[5].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[6].chromeInk",
+     "from": null,
+     "to": "dark"
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:34:17Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:23:14Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F3E3E0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/premarket-2026-12-10-cover/loop.mp4"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -2485,88 +2632,83 @@
      "to": "dark"
     }
    ]
-  }
- ],
- "Spacing": [
+  },
   {
-   "post": "premarket-2026-12-10",
+   "post": "midday-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-10T04:14:06Z",
+   "at": "2026-12-11T09:45:09Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B3261E",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#4A5670",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#0E1E3F",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
+     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "A fall marks down the gold on the shelf",
+     "to": "A gold fall marks down the shelf's stock."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
+     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
+     "to": "Titan leases some gold and fixes its price at the sale."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "A fall marks down\nthe gold on the shelf",
+     "to": "A gold fall marks down\nthe shelf's stock."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
+     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "P.C. Jeweller: about 6% below Thursday's close.",
+     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
+     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:49:32Z",
    "changed": 0,
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
     }
    ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:34:30Z",
-   "changed": 17,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Nifty 50 · 9 December close",
-     "to": "Nifty closed 36.65 points under 26,000."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Nifty closed 36.65 points under 26,000",
-     "to": "Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. "
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $",
-     "to": null
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Nifty closed 36.65 points under 26,000",
-     "to": "Nifty closed 36.65 points under 26,000."
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Tata Sons · RBI",
-     "to": "Tata Sons answers the RBI on 11 December."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Tata Sons answers the RBI on 11 December",
-     "to": "Two people familiar say it plans to list within six months of shareholder approv"
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "Two people familiar say it plans to list within six months of shareholder approv",
-     "to": null
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Tata Sons answers the RBI on 11 December",
-     "to": "Tata Sons answers the RBI on 11 December."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Stocks in focus",
-     "to": "Two floors price the open."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Two sales set the open",
-     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal. The floor, its"
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, floor ₹2,390, ",
-     "to": "The government sells 3% of Steel Authority of India in an exchange stake sale, w"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
-     "to": null
-    }
-   ]
-  },
+  }
+ ],
+ "Spacing": [
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
@@ -2631,6 +2773,45 @@
      "path": "slides[2].followPointer",
      "from": null,
      "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:46:08Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Follow The Rupee Magazine for what those shelves are worth next.",
+     "to": "Follow The Rupee Magazine for the next shelf check."
+    },
+    {
+     "path": "slides[2].follow",
+     "from": "Follow The Rupee Magazine for what those shelves are worth next.",
+     "to": "Follow The Rupee Magazine for the next shelf check."
+    },
+    {
+     "path": "slides[2].kicker",
+     "from": "Buyers wait for cheaper gold",
+     "to": "11 December · Midday"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "A gold fall marks down\nthe shelf's stock.",
+     "to": "A fall marks down\nthe shelf's stock."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:49:32Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -2906,24 +3087,6 @@
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
-   "at": "2026-12-10T04:40:39Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Two more quarter-point Fed rises are pencilled in for 2027.",
-     "to": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled "
-    },
-    {
-     "path": "slides[2].label",
-     "from": "Two more quarter-point Fed rises are pencilled in for 2027.",
-     "to": "Two more quarter-point Fed rises, half a percentage point in all, are pencilled "
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
    "at": "2026-12-10T04:42:46Z",
    "changed": 0,
    "changes": [
@@ -2964,6 +3127,29 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:50:48Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[3].copy[2]",
+     "from": "You wait a month for a cheaper price. The shop carries gold it already paid for.",
+     "to": "Buyers wait a month for a lower price. The shop keeps holding gold it already pa"
+    },
+    {
+     "path": "slides[5].seedreamAssets[0]",
+     "from": "studio/carousels/midday-2026-12-11/assets/seedream/slide-6.png",
+     "to": null
+    },
+    {
+     "path": "slides[6].copy[3]",
+     "from": "Q3 inventory days: how long your money sits as stock.",
+     "to": "Q3 inventory days: how long the shop's money sits as stock."
+    }
+   ]
   }
  ],
  "Grid crop": [
@@ -2998,44 +3184,6 @@
   }
  ],
  "Say what happened": [
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:36:13Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The Fed has pencilled in two more quarter-point rises for 2027.",
-     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.",
-     "to": "Follow The Rupee Magazine"
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Follow The Rupee Magazine",
-     "to": null
-    },
-    {
-     "path": "slides[2].label",
-     "from": "The Fed has pencilled in two more quarter-point rises for 2027.",
-     "to": "Two more quarter-point Fed rises are pencilled in for 2027."
-    },
-    {
-     "path": "slides[2].note",
-     "from": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4.",
-     "to": null
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Two people familiar say it plans to list within six months of shareholder approv",
-     "to": "Two people familiar say it plans to list within six months of shareholder approv"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
@@ -3270,6 +3418,69 @@
      "path": "slides[4].copy[2]",
      "from": "So no one can stall the vote from that side.",
      "to": "So the vote moves without that holder."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:45:09Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B3261E",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#4A5670",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#0E1E3F",
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
+     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "A fall marks down the gold on the shelf",
+     "to": "A gold fall marks down the shelf's stock."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
+     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
+    },
+    {
+     "path": "slides[3].copy[3]",
+     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
+     "to": "Titan leases some gold and fixes its price at the sale."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "A fall marks down\nthe gold on the shelf",
+     "to": "A gold fall marks down\nthe shelf's stock."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
+     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "P.C. Jeweller: about 6% below Thursday's close.",
+     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
+    },
+    {
+     "path": "slides[5].copy[2]",
+     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
+     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
     }
    ]
   }
@@ -3658,64 +3869,6 @@
  ],
  "Type case": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:58:16Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY LIMITED",
-     "to": "NSE: SWIGGY Limited"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#ECE3B4",
-     "to": "#F4EDC8"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[6].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[7].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:47:27Z",
@@ -3981,6 +4134,74 @@
      "to": "#1C2E26"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:44:28Z",
+   "changed": 87,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "tin",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "notes.md facts table"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
+     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The counter fell hardest. The metal fell least.",
+     "to": "The shops fell harder than the metal they sell."
+    }
+   ]
   }
  ],
  "Follow accent": [
@@ -4015,6 +4236,34 @@
      "path": "slides[2].followPointer",
      "from": null,
      "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:49:58Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#EEF1F6",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#EEF1F6",
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": "#EEF1F6",
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
     }
    ]
   }
@@ -4204,64 +4453,6 @@
   }
  ],
  "Colour plan followed": [
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:20:34Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Cabinet cleared ₹8,872.85 crore on 9 December 2026.",
-     "to": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December 2026."
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": "#E4553F",
-     "to": "#A8362A"
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "Centre pays half, only to a winner.",
-     "to": "Centre pays up to half, only to a winner."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Both sit outside. CONCOR hauls boxes inland.",
-     "to": "Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland."
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": "#A8362A",
-     "to": "#3E6630"
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Our arithmetic, not a forecast.",
-     "to": "Our arithmetic: the most the centre can back."
-    },
-    {
-     "path": "slides[5].palette.accent",
-     "from": "#E4553F",
-     "to": "#3E6630"
-    },
-    {
-     "path": "slides[6].copy[0]",
-     "from": "The money is not the plan.",
-     "to": "The money is the lever."
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "The challenge is.",
-     "to": "The challenge is the plan."
-    },
-    {
-     "path": "slides[6].palette.ground",
-     "from": "#F6EEDC",
-     "to": "#CFE2CC"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
@@ -4533,6 +4724,74 @@
      "to": "So the vote moves without that holder."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:44:28Z",
+   "changed": 87,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "tin",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "notes.md facts table"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
+     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The counter fell hardest. The metal fell least.",
+     "to": "The shops fell harder than the metal they sell."
+    }
+   ]
   }
  ],
  "Audit read every slide": [
@@ -4791,6 +5050,74 @@
      "path": "slides[2].followPointer",
      "from": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-11T09:44:28Z",
+   "changed": 87,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": "tin",
+     "to": "object"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#EEF1F6"
+    },
+    {
+     "path": "slides[0].source",
+     "from": null,
+     "to": "notes.md facts table"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#4A5670"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#0E1E3F"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
+     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The counter fell hardest. The metal fell least.",
+     "to": "The shops fell harder than the metal they sell."
     }
    ]
   }

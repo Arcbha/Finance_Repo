@@ -81,7 +81,8 @@
     "capitol dome with ribbon swoosh across the cover",
     "capitol dome on a ribbon swoosh cover",
     "green and maroon ribbon sweeping across the frame",
-    "solid magenta highlight band behind the headline words"
+    "solid magenta highlight band behind the headline words",
+    "photo strip faded along the foot of slide"
    ],
    "concepts": [
     "frame",
@@ -96,7 +97,8 @@
     "paired harnessed horses with brass collar medallions",
     "torn slip, rubber stamp, ledger and coins lined along one counter",
     "hands over a ledger book with coins",
-    "open ledger book with hands and coins"
+    "open ledger book with hands and coins",
+    "gold bangle and coin stack close-up photos"
    ],
    "concepts": [
     "coin",
@@ -223,7 +225,8 @@
   "E018": {
    "name": "framed duotone portrait beside a quote",
    "aliases": [
-    "small portrait beside a news quote"
+    "small portrait beside a news quote",
+    "framed portrait of jeweller ceo beside text"
    ],
    "concepts": [
     "frame",
@@ -4284,7 +4287,9 @@
   },
   "E562": {
    "name": "headline over body text layout",
-   "aliases": [],
+   "aliases": [
+    "headline over body text on pale grey-white page"
+   ],
    "concepts": [
     "body",
     "headline",
@@ -4652,6 +4657,71 @@
     "follow",
     "plain",
     "solid"
+   ]
+  },
+  "E596": {
+   "name": "hands holding open tin of gold chains photo cover",
+   "aliases": [],
+   "concepts": [
+    "chain",
+    "cover",
+    "gold",
+    "hand",
+    "hold",
+    "open",
+    "photo",
+    "tin"
+   ]
+  },
+  "E597": {
+   "name": "red price tag props",
+   "aliases": [],
+   "concepts": [
+    "price",
+    "prop",
+    "red",
+    "tag"
+   ]
+  },
+  "E598": {
+   "name": "serif italic headline on cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "italic",
+    "serif"
+   ]
+  },
+  "E599": {
+   "name": "plain text-only closing slide",
+   "aliases": [],
+   "concepts": [
+    "clos",
+    "plain",
+    "text-only"
+   ]
+  },
+  "E600": {
+   "name": "photo strip faded along the foot of slide",
+   "aliases": [],
+   "concepts": [
+    "fad",
+    "foot",
+    "photo",
+    "strip"
+   ]
+  },
+  "E601": {
+   "name": "gold bangle and coin stack close-up photos",
+   "aliases": [],
+   "concepts": [
+    "bangle",
+    "close-up",
+    "coin",
+    "gold",
+    "photo",
+    "stack"
    ]
   }
  },
@@ -5608,6 +5678,16 @@
    ],
    "phrases": [
     "pale single-hue storybook gouache illustration world under pale text panels, same rhythm as the post before"
+   ]
+  },
+  "midday-2026-12-11": {
+   "elements": [
+    "E600",
+    "E601"
+   ],
+   "phrases": [
+    "photo strip faded along the foot of slide",
+    "gold bangle and coin stack close-up photos"
    ]
   }
  }
