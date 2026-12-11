@@ -23,6 +23,10 @@
    "stage": "blocked",
    "at": "2026-12-11T07:23:05Z",
    "note": "COVER OPTIONS midday-2026-12-11: two covers in RM Inbox → Studio → Cover options (a: tin of gold, c: warehouse with a till); studio pick is a after 60 min"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-11T09:30:10Z"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
@@ -30,7 +34,7 @@
  "status": "open",
  "stage": "options",
  "next": "editor picks a or c; Sol builds slides 2-8",
- "updated": "2026-12-11T09:24:06Z",
+ "updated": "2026-12-11T09:30:10Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
