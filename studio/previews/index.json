@@ -420,6 +420,58 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-11",
+   "kind": "carousel",
+   "title": "India paid 7.21% for ten years. Who blinks next?",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg",
+     "full": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-11T14:17:24Z",
+   "created": "2026-12-11T14:08:56Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-11-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The stare",
+      "idea": "The editor's manga dealer stays, but the blade under him becomes the argument: a rupee-sign guard and the state's second pair of eyes reflected in the steel.",
+      "beats": [
+       "dealer glaring over a horizontal blade",
+       "rupee guard",
+       "state's eyes in the blade"
+      ],
+      "src": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The glass floor",
+      "idea": "A living room stands on a slab of glass; below it the state's bond dealing floor: the rate is the floor under your life.",
+      "beats": [
+       "Indian living room above a glass floor slab",
+       "bond dealing floor seen through the glass",
+       "one oxblood screen glow = the squeeze",
+       "headline names the floor under every loan"
+      ],
+      "src": "studio/posters/evening-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-11",
    "kind": "carousel",
    "title": "Gold got cheaper. Jewellers' shelves lost value.",
