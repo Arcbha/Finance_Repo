@@ -2598,6 +2598,23 @@ def audit(slug, d, spec, slides, theme, meas):
             pj_ = ROOT / "studio/posters" / slides[0]["poster"] / "poster.json"
             if pj_.exists():
                 ct_ = {**(json.loads(pj_.read_text()).get("coverTest") or {}), **ct_}
+        # famous business with public-facing leaders → their real faces on the post (editor 2026-12-11, COVER-PLAYBOOK §7h, E-095)
+        m_ = re.search(r"(\d{4})-(\d{2})-(\d{2})", slug)
+        if m_ and m_.group(0) >= "2026-12-11" and (ROOT / "studio/leaders.json").exists():
+            blob_ = ((d / "carousel.json").read_text(errors="ignore") + ((d / "notes.md").read_text(errors="ignore") if (d / "notes.md").exists() else "")).lower()
+            hit_ = [g_ for g_ in json.loads((ROOT / "studio/leaders.json").read_text())["groups"] if any(re.search(r"\b" + re.escape(k_.strip()) + r"\b", blob_) for k_ in g_["match"])]
+            if hit_:
+                lf_ = (json.loads((d / "carousel.json").read_text()).get("leaderFace") or {})
+                if lf_.get("none"):
+                    ok_ = len(str(lf_["none"]).split()) >= 8
+                    seen_ = "no leader face, reason given" if ok_ else "leaderFace.none needs a reason of ≥ 8 words"
+                else:
+                    ph_ = lf_.get("photo") or ""
+                    ok_ = bool(lf_.get("person")) and bool(lf_.get("source")) and bool(ph_) and (d / ph_).exists()
+                    seen_ = f"{lf_.get('person')} · slide {lf_.get('slide', 1)}" if ok_ else "leaderFace {person, slide, photo (file in the post's assets/), source URL} missing or the file is absent"
+                check("Business face", ok_, f"{', '.join(g_['name'] for g_ in hit_)}: {seen_}",
+                      "the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, "
+                      "from the story's context, any web source, upscaled) — or `leaderFace.none` with a real reason. Never a stand-in scene (cows, a garden keeper) for a story whose leaders are the face (editor 2026-12-11)")
         if ct_.get("mode") in ("keep", "reimagine") and str(ct_.get("artMedium", "")).lower() == "photo":
             drawn_ = [str(i) for i, s_ in enumerate(slides[1:], 2) if s_.get("medium") in ("code-illustration", "isometric")]
             check("Cover family", not drawn_, f"slides 2–{len(slides)} stay in the cover's photographic world" if not drawn_ else

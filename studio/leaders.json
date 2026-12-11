@@ -1,0 +1,19 @@
+{
+  "_note": "Famous businesses with public-facing founders/leaders (editor 2026-12-11). Seed list: add more freely. A post whose story names one of `match` must show a leader's real photo (COVER-PLAYBOOK §7h, gate 'Business face'). People are examples of faces to source, verify the current office-holder in the story's own facts.",
+  "groups": [
+    {"name": "Tata", "match": ["tata"], "faces": ["Noel Tata", "N Chandrasekaran", "Ratan Tata (archive)"]},
+    {"name": "Reliance", "match": ["reliance", "jio", "mukesh ambani"], "faces": ["Mukesh Ambani", "Isha Ambani", "Akash Ambani", "Anant Ambani"]},
+    {"name": "Aditya Birla", "match": ["birla", "hindalco", "ultratech", "grasim"], "faces": ["Kumar Mangalam Birla"]},
+    {"name": "Adani", "match": ["adani"], "faces": ["Gautam Adani", "Karan Adani"]},
+    {"name": "Mahindra", "match": ["mahindra"], "faces": ["Anand Mahindra", "Anish Shah"]},
+    {"name": "Zomato / Eternal", "match": ["zomato", "eternal", "blinkit"], "faces": ["Deepinder Goyal"]},
+    {"name": "Swiggy", "match": ["swiggy"], "faces": ["Sriharsha Majety"]},
+    {"name": "Paytm", "match": ["paytm", "one97"], "faces": ["Vijay Shekhar Sharma"]},
+    {"name": "Infosys", "match": ["infosys"], "faces": ["Salil Parekh", "Nandan Nilekani", "N R Narayana Murthy"]},
+    {"name": "Bajaj", "match": ["bajaj"], "faces": ["Rajiv Bajaj", "Sanjiv Bajaj"]},
+    {"name": "Kotak", "match": ["kotak"], "faces": ["Uday Kotak"]},
+    {"name": "Nykaa", "match": ["nykaa", "fsn"], "faces": ["Falguni Nayar"]},
+    {"name": "Ola / Ola Electric", "match": ["ola electric", "ola "], "faces": ["Bhavish Aggarwal"]},
+    {"name": "Zerodha", "match": ["zerodha"], "faces": ["Nithin Kamath"]}
+  ]
+}

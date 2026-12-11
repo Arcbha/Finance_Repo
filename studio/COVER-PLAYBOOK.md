@@ -273,6 +273,22 @@ colours); never the picture's brand, copy or signature. Gate "Editor art kept" (
 cleaned picture is an `<img>` in the poster; `reimagine` → `language.kept` + `language.fresh` written and `language.medium` =
 `artMedium`, and a photo picture still reaches the poster as an `<img>`.
 
+## 7h. Famous business, public-facing leaders → their real faces (editor 2026-12-11, FIRM, E-097)
+Editor: when the news is about a famous business with public-facing founders, CEOs or board members (Tata, Reliance, Birla, Zomato, Adani,
+Mahindra, Paytm, Infosys…), the post uses their faces and is made around them. On evening-2026-12-10 (Tata Sons v. RBI) the cover was a
+storybook garden keeper with "no real person, no likeness" and cows; Noel Tata or N Chandrasekaran was the obvious face. The rule existed
+only in chat, so no agent, brief or gate carried it.
+- **Who:** `studio/leaders.json` lists the groups and example faces; the leader that fits THIS story's facts (Noel Tata for the Trusts and the
+  listing fight, Chandrasekaran for the operating group). Verify the current office-holder in notes.md.
+- **Where:** the cover, or at least one slide, carries a real leader photo, sourced from any website, upscaled (`engine/upscale.py`), signature
+  and watermark removed. The story is built around them: the cover's picture and claim are about what that person decides or faces.
+- **How:** a real photo, cut-out, duotone, collage, engraving or riso pass of the photo (§7b: pixels, never a code-drawn face). Never an AI
+  fake of a real person, never shown doing what they didn't (§7d still holds); the quote or position is only what the sources say.
+- **Style still free:** an editor-art cover (keep / reimagine) may place the real face in its world; the photo is a creative layer, not a fence.
+- **Record:** `carousel.json` → `leaderFace {person, slide, photo, source}` or `leaderFace {none: "<≥ 8-word reason>"}` (no public leader fits the
+  story: a sector, a commodity, a regulator). Gate "Business face" (carousel.py) fails a post dated 2026-12-11 or later that names a listed
+  group without one. Strategy files must name the face before any option is built.
+
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
 but make things basis the news that follows." Refined the same day, on the green-bull cover (`market-rally-nov25`): "not necessary all

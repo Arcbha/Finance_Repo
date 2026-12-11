@@ -117,6 +117,7 @@ contrast, score, style). Leave the top 110 px and bottom 92 px empty (the carous
 from the sides, ≤ 12 words in ≤ 3 groups. The audit checks all of it; `/carousel` re-checks it as gate "Poster cover".
 
 ## Rules
+- **Business face (editor 2026-12-11, COVER-PLAYBOOK §7h):** if the story is about a famous business with public-facing leaders (`studio/leaders.json`), name the face in cover-strategy.md first and build the cover/slide around a real photo of that leader (any web source, upscaled). No "no real person" cover for these; record `leaderFace` in carousel.json.
 - Learn mode: never reuse a reference's words, layout, characters, exact palette or look; one lesson transformed per poster.
 - Replicate mode: match the reference in detail; never carry over its brand name, logo, copy text or person/character.
 - Never edit `studio/POSTERS.md` (the learner owns it); propose rules in notes.md under `## Lessons`.
