@@ -1,0 +1,19 @@
+{
+ "id": "menu-midday-2026-12-11",
+ "started": "2026-12-11T06:20:35Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-11T06:20:35Z",
+   "note": "/deepdive-menu midday 2026-12-11"
+  }
+ ],
+ "command": "/deepdive-menu midday 2026-12-11",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "gather",
+ "updated": "2026-12-11T06:20:35Z",
+ "branch": "main",
+ "where": "github"
+}
