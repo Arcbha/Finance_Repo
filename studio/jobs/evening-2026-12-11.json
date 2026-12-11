@@ -31,17 +31,21 @@
   {
    "stage": "cover-still",
    "at": "2026-12-11T15:36:55Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-11T15:38:15Z"
   }
  ],
  "command": "/deepdive evening 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-still",
- "next": "slides 2-8 copy + art",
- "updated": "2026-12-11T15:36:55Z",
+ "stage": "copy",
+ "next": "slide art via seedream",
+ "updated": "2026-12-11T15:38:15Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "flash",
  "progress": "",
  "cost": {
   "session_pct": 28.0,

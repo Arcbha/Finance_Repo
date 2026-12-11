@@ -5,13 +5,138 @@
  "date": "2026-12-11",
  "story": "evening-2026-12-11",
  "slides": [
-  {"type": "cover", "poster": "evening-2026-12-11-cover", "layout": "stack-bottom", "title": "India paid 7.21% for ten years. Who blinks next?", "slot": "signature", "medium": "editor-art", "component": "HOOK", "chromeInk": "dark", "chromeColors": {"wm": "#1F1A1C", "brand": "#8B1A1E", "swipe": "#5A4F4C"}},
-  {"type": "plan", "layout": "split-horizontal", "slot": "data", "note": "What happened: 7.21% cut-off vs about 7.22% expected; ₹34,000 crore sold (cover-strategy.md §2)"},
-  {"type": "plan", "layout": "frame-in-frame", "slot": "signature", "note": "Signature + follow footer, cover character in a new pose (§3)"},
-  {"type": "plan", "layout": "annotated-object", "slot": "explainer", "note": "Coupon vs cut-off yield; price down, yield up (§4)"},
-  {"type": "plan", "layout": "split-vertical", "slot": "wild", "note": "The squeeze: repo 6.00%, CPI 6.09% / 6.30% polled, Fed 4.00–4.25% (§5)"},
-  {"type": "plan", "layout": "diagonal", "slot": "explainer", "note": "Same lenders feed ₹15.99 lakh crore of state borrowing and your long loans (§6)"},
-  {"type": "plan", "layout": "statement", "slot": "closing", "note": "Bond cleared, squeeze stays; November CPI on 14 Dec (§7)"},
-  {"type": "end", "layout": "centered-poster", "note": "Solo follow, own line (§8)"}
+  {
+   "type": "cover",
+   "poster": "evening-2026-12-11-cover",
+   "layout": "stack-bottom",
+   "title": "India paid 7.21% for ten years. Who blinks next?",
+   "slot": "signature",
+   "medium": "editor-art",
+   "component": "HOOK",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#1F1A1C",
+    "brand": "#8B1A1E",
+    "swipe": "#5A4F4C"
+   }
+  },
+  {
+   "type": "plan",
+   "layout": "split-horizontal",
+   "slot": "data",
+   "note": "What happened: 7.21% cut-off vs about 7.22% expected; ₹34,000 crore sold (cover-strategy.md §2)",
+   "heading": "The new bond stopped at 7.21%",
+   "copy": [
+    "The market expected about 7.22%.",
+    "India sold ₹34,000 crore of it.",
+    "A hundredth of a point is the whole gap."
+   ],
+   "textOn": "India's ten-year bond stopped at 7.21 percent",
+   "cite": "notes.md (7.21% cut-off, 7.22% expected, ₹34,000 crore)",
+   "art": "Manga hand: a butter-lit auction hall, a dealer's palm flat on a closed register, a steel rate meter at the edge, anonymous crowd backs",
+   "artFact": "The cut-off rate that cleared the ₹34,000 crore sale was 7.21 percent.",
+   "motif": "closed register"
+  },
+  {
+   "type": "plan",
+   "layout": "frame-in-frame",
+   "slot": "signature-follow",
+   "note": "Signature + follow footer, cover character in a new pose (§3)",
+   "heading": "The sale cleared. The squeeze did not.",
+   "copy": [
+    "The dealer sheathes the blade, but keeps his eyes on you.",
+    "Follow The Rupee Magazine: we watch the next auction so you don't have to."
+   ],
+   "follow": "own",
+   "coverEcho": "The cover dealer lowers the blade to half-sheathed, hand still on the hilt.",
+   "textOn": "The dealer sheathed the blade halfway",
+   "cite": "cover-strategy.md (cover option a; signature-follow)",
+   "art": "Manga hand: same anonymous dealer, blade pushed halfway back into its sheath, oxblood hilt, butter ground, half-lit face turned away",
+   "artFact": "The sale cleared, but the rate pressure did not ease.",
+   "motif": "half-sheathed blade",
+   "followLine": "We watch the next auction so you don't have to."
+  },
+  {
+   "type": "plan",
+   "layout": "annotated-object",
+   "slot": "explainer",
+   "note": "Coupon vs cut-off yield; price down, yield up (§4)",
+   "heading": "Coupon versus yield",
+   "copy": [
+    "A coupon is the interest the bond promises to pay.",
+    "The yield is the price the market made it pay.",
+    "When the price falls, the yield rises."
+   ],
+   "textOn": "Coupon versus yield",
+   "cite": "notes.md (coupon and yield definitions)",
+   "art": "Manga hand: one bond certificate pinned under a magnifier, a small steel price tag swinging below it, annotations as blank label plates",
+   "artFact": "A bond's coupon is fixed; its yield moves opposite to its price.",
+   "motif": "magnified certificate"
+  },
+  {
+   "type": "plan",
+   "layout": "split-vertical",
+   "slot": "wild",
+   "note": "The squeeze: repo 6.00%, CPI 6.09% / 6.30% polled, Fed 4.00–4.25% (§5)",
+   "heading": "Three weights on the yield",
+   "copy": [
+    "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
+    "Consumer price index (CPI) 6.09%; economists polled expect 6.30%, due 14 Dec",
+    "US Federal Reserve 4.00–4.25%"
+   ],
+   "textOn": "Three weights on the yield",
+   "cite": "notes.md (repo 6.00%, CPI 6.09% vs 6.30% polled, Fed 4.00–4.25%)",
+   "art": "Manga hand: three iron weights stacked on a butter table, each weight a plain blank plate, a steel chain running off-frame",
+   "artFact": "Repo at 6.00%, CPI at 6.09% against 6.30% polled, and the Fed at 4.00–4.25% all pull the ten-year yield.",
+   "motif": "three weights"
+  },
+  {
+   "type": "plan",
+   "layout": "diagonal",
+   "slot": "explainer",
+   "note": "Same lenders feed ₹15.99 lakh crore of state borrowing and your long loans (§6)",
+   "heading": "The same lenders reach your loan",
+   "copy": [
+    "The lenders who buy the ₹15.99 lakh crore of state borrowing also fund your long loans.",
+    "When they demand more, your loan can cost more."
+   ],
+   "textOn": "The same lenders reach your loan",
+   "cite": "notes.md (₹15.99 lakh crore state borrowing)",
+   "art": "Manga hand: a river of coins forks from a state treasury into two channels, one to a bank vault, one to a small house door",
+   "artFact": "₹15.99 lakh crore of state borrowing is bought by the same lenders who fund household loans.",
+   "motif": "forked coin river"
+  },
+  {
+   "type": "plan",
+   "layout": "statement",
+   "slot": "statement",
+   "note": "Bond cleared, squeeze stays; November CPI on 14 Dec (§7)",
+   "text": "Bond cleared. The squeeze stays.",
+   "copy": [
+    "November consumer price index lands on 14 December."
+   ],
+   "textOn": "Bond cleared. The squeeze stays.",
+   "cite": "notes.md (CPI due 14 Dec)",
+   "art": "Manga hand: a half-sheathed blade laid flat on a blank butter poster, single long shadow, oxblood edge",
+   "artFact": "The bond sale cleared but rate pressure remains until the 14 December CPI print.",
+   "motif": "blade at rest"
+  },
+  {
+   "type": "end",
+   "layout": "centered-poster",
+   "note": "Solo follow, own line (§8)",
+   "slot": "end",
+   "line": "One auction cleared. The next is already booked.",
+   "follow": "own",
+   "copy": [
+    "Follow The Rupee Magazine",
+    "We read every auction so you read one page."
+   ],
+   "cite": "notes.md (CPI due 14 Dec)",
+   "artFact": "The next dated event in this story is the November CPI release on 14 December.",
+   "motif": "dealer walks out",
+   "cta": "Follow The Rupee Magazine",
+   "followLine": "We read every auction so you read one page."
+  }
  ]
 }
