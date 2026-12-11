@@ -43,14 +43,18 @@
   {
    "stage": "art-6-8",
    "at": "2026-12-11T15:41:45Z"
+  },
+  {
+   "stage": "compose",
+   "at": "2026-12-11T15:44:04Z"
   }
  ],
  "command": "/deepdive evening 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art-6-8",
- "next": "slide art via seedream",
- "updated": "2026-12-11T15:41:45Z",
+ "stage": "compose",
+ "next": "audit round 1",
+ "updated": "2026-12-11T15:44:04Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
