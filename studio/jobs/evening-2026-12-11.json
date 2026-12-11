@@ -23,6 +23,10 @@
    "stage": "blocked",
    "at": "2026-12-11T14:17:26Z",
    "note": "COVER OPTIONS evening-2026-12-11: two covers in RM Inbox (a · the stare, c · glass floor)"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-11T15:29:38Z"
   }
  ],
  "command": "/deepdive evening 2026-12-11",
@@ -30,7 +34,7 @@
  "status": "open",
  "stage": "options",
  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
- "updated": "2026-12-11T15:23:52Z",
+ "updated": "2026-12-11T15:29:38Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
