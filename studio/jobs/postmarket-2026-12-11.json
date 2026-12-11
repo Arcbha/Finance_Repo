@@ -22,16 +22,20 @@
   {
    "stage": "strategy",
    "at": "2026-12-11T10:10:41Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-11T10:14:38Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "strategy",
- "updated": "2026-12-11T10:10:41Z",
+ "stage": "cover-art",
+ "updated": "2026-12-11T10:14:38Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
- "next": "cover option art a/c"
+ "next": "Sol: redo option a art per cover-strategy (theatre), regenerate c without portrait; poster.py new + concepts + carousel --options"
 }
