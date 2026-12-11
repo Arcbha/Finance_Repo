@@ -460,6 +460,32 @@
       "slides": []
      }
     ]
+   },
+   "cost": {
+    "session_pct": 29.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 29.0,
+      "weekly_pct": 2.0,
+      "minutes": 19.7
+     }
+    },
+    "tokens": {
+     "input": 150,
+     "output": 45344,
+     "cache_read": 6883304,
+     "cache_write": 219989,
+     "total": 7148787
+    },
+    "minutes": 19.7,
+    "failovers": 0,
+    "finished": "2026-12-11T07:23:11+00:00",
+    "kind": "midday"
    }
   },
   {

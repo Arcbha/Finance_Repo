@@ -1,39 +1,65 @@
 {
- "id": "midday-2026-12-11",
- "started": "2026-12-11T07:08:38Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-11T07:08:38Z",
-   "note": "/deepdive midday 2026-12-11"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-11T07:11:24Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-11T07:16:25Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-11T07:23:05Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-11T07:23:05Z",
-   "note": "COVER OPTIONS midday-2026-12-11: two covers in RM Inbox → Studio → Cover options (a: tin of gold, c: warehouse with a till); studio pick is a after 60 min"
+  "id": "midday-2026-12-11",
+  "started": "2026-12-11T07:08:38Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-11T07:08:38Z",
+      "note": "/deepdive midday 2026-12-11"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-11T07:11:24Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-11T07:16:25Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-11T07:23:05Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-11T07:23:05Z",
+      "note": "COVER OPTIONS midday-2026-12-11: two covers in RM Inbox → Studio → Cover options (a: tin of gold, c: warehouse with a till); studio pick is a after 60 min"
+    }
+  ],
+  "command": "/deepdive midday 2026-12-11",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "options",
+  "next": "editor picks a or c; Sol builds slides 2-8",
+  "updated": "2026-12-11T07:23:05Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "poster-artist",
+  "progress": "",
+  "blocked": "COVER OPTIONS midday-2026-12-11: two covers in RM Inbox → Studio → Cover options (a: tin of gold, c: warehouse with a till); studio pick is a after 60 min",
+  "cost": {
+    "session_pct": 29.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 29.0,
+        "weekly_pct": 2.0,
+        "minutes": 19.7
+      }
+    },
+    "tokens": {
+      "input": 150,
+      "output": 45344,
+      "cache_read": 6883304,
+      "cache_write": 219989,
+      "total": 7148787
+    },
+    "minutes": 19.7,
+    "failovers": 0,
+    "finished": "2026-12-11T07:23:11+00:00",
+    "kind": "midday"
   }
- ],
- "command": "/deepdive midday 2026-12-11",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "options",
- "next": "editor picks a or c; Sol builds slides 2-8",
- "updated": "2026-12-11T07:23:05Z",
- "branch": "main",
- "where": "github",
- "agent": "poster-artist",
- "progress": "",
- "blocked": "COVER OPTIONS midday-2026-12-11: two covers in RM Inbox → Studio → Cover options (a: tin of gold, c: warehouse with a till); studio pick is a after 60 min"
 }
