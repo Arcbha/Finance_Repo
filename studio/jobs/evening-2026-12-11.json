@@ -18,16 +18,22 @@
   {
    "stage": "options",
    "at": "2026-12-11T14:17:26Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-11T14:17:26Z",
+   "note": "COVER OPTIONS evening-2026-12-11: two covers in RM Inbox (a · the stare, c · glass floor)"
   }
  ],
  "command": "/deepdive evening 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "options",
  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
  "updated": "2026-12-11T14:17:26Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS evening-2026-12-11: two covers in RM Inbox (a · the stare, c · glass floor)"
 }
