@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-10 15:57 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-11 17:04 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -143,7 +143,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (82)
+### Audit gates — carousel (83)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -229,6 +229,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover family | COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; no flat code-drawn illustration beside it (editor 2026-11-30) |
 | Same artist | a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it… |
 | Cover loops seamlessly |  |
+| Business face | the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real rea… |
 
 ### Audit gates — poster and cover (27)
 | gate | wants |
@@ -433,6 +434,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 
 #### Visual rules
 - **Bad visual vocabulary** (editor 2026-11-27): `studio/BAD-VISUAL-VOCABULARY.md` lists the looks the editor called bad taste: never used again, not even modified.
+- **Famous business, public-facing leaders → their real faces** (editor 2026-12-11, FIRM, E-097: "when news is about famous business especially having public facing founders, we will use their CEO Board etc faces … Tatas Reliance Birlas Zomato"): the cover or a slide carries a real photo of a leader that fits the story (any web source, upscaled, marks removed), the post built around them; `studio/leaders.json`, COVER-P…
 - **No signatures or licence marks in any image** (editor 2026-11-27: "remove the artist signature from the statue neck.
 - **Colour comes from the colorist** (`reels/<slug>/color.json`, iron gate above): canvas, accent and plate choices included.
 - **Background: `<ReelCanvas>` always.** One canvas (white/paper/grey/black/ink/navy) + one pattern for the whole reel, plus one *new* background move per reel (`layers` prop: two cell sizes of the same grid, etc.).
