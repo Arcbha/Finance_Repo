@@ -5,10 +5,41 @@
   "item": "2026-12-11-evening-menu",
   "prefer": "main",
   "added": "2026-12-11T18:33:00+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-11T18:33:05+05:30",
   "started": "2026-12-11T18:38:20+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "5 candidates",
+  "preview": "",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-11T18:42:38+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.8
+      }
+    },
+    "tokens": {
+      "input": 14,
+      "output": 2336,
+      "cache_read": 361182,
+      "cache_write": 62345,
+      "total": 425877
+    },
+    "minutes": 2.8,
+    "failovers": 0,
+    "finished": "2026-12-11T13:12:31+00:00",
+    "kind": "menu"
+  }
 }
