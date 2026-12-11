@@ -5,6 +5,9 @@
   "item": "2026-12-11-flowviz",
   "prefer": "main",
   "added": "2026-12-11T11:27:16+05:30",
-  "status": "pending",
-  "by": "scheduler"
+  "status": "running",
+  "by": "scheduler",
+  "started": "2026-12-11T11:30:08+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
