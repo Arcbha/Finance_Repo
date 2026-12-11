@@ -1,0 +1,34 @@
+# premarket-2026-12-11 · notes
+Source detail: news/inbox/premarket-2026-12-11/article.md (URLs there). Never name the outlet on screen. No buy/sell, no targets.
+
+## Facts used (two sources = OK on slide; one source = headline-barred, soft wording "reported")
+| figure | value | src1 | src2 | status |
+|---|---|---|---|---|
+| Nifty 50 close 10 Dec | 25,719.45, −243.90 (−0.94%) | NSE ind_close_all_10122026 | outlook piece | OK |
+| Dow / S&P / Nasdaq 10 Dec | 49,148.59 −3.13% · 7,046.57 −2.91% · 23,334.34 −3.03% | outlook piece | Yahoo ^DJI ^GSPC ^IXIC | OK |
+| Rupee | ~92.5/USD | Yahoo INR=X 92.50 | ECB ref 92.78 | OK as "about 92.5" |
+| Gold | ~$3,683/oz, ~−4% Thursday, silver −8% | gold piece | dollar piece (+0.9% index) | OK as "about" |
+| Fed | 25 bp hike Wed | gold piece | dollar piece | OK |
+| Tata Sons → RBI: list within 180 days of shareholder approval; listing-plan date 11 Dec | 180 days | Mint | ET | OK |
+| Tata Trusts (SRTT 23.56%) oppose; Bombay HC | 23.56% | Mint roadmap | ET | OK |
+| New 10-yr bond sale | ₹34,000 cr | ET bonds | — | ONE source: "reported" |
+| GIFT Nifty ~25,620 (~100 pts below cash) | | outlook piece | — | ONE: soft "pointing lower" only |
+| FII +₹4,985.56 cr / DII +₹3,944.39 cr 10 Dec | | NSE provisional | — | ONE: DROP number from headlines |
+| Brent ~$89.4 | | Yahoo BZ=F | — | ONE: DROP |
+| DeepSeek $250 bn IPO target, Feb 2027 filing | | Mint | — | ONE: "reported", our read labelled |
+
+## Lens / stake / last line
+Lens: the US AI trade cracked overnight and a Fed hike is repricing money; India opens into it. Stake: the open is a gap-down pencilled in overnight, and one Tata clock expires today. Last line: the open is no mystery; the afternoon is the question.
+
+## Slide map (8)
+1 cover — claim ≤ 9 words, tension word (e.g. "Wall Street cracked. India opens into it."); label "11 December · Open".
+2 data/lock-in — Nifty 25,719 (−0.94%), Dow −3.13%, Nasdaq −3.03%, rupee ~92.5, GIFT "pointing lower".
+3 signature-follow — global: Fed hike, gold −4% to ~$3,683, dollar +0.9%; DeepSeek $250 bn as reported, AI-cost worry reaches Indian IT (our read, labelled); follow line in accent, no arrow.
+4 proof — India today: Tata Sons listing plan due to RBI (180 days of shareholder nod; SRTT 23.56% opposes); ₹34,000 cr 10-yr note sale (reported).
+5 wild — geopolitics/AI-trade line → Indian IT valuation worry; one line.
+6 explainer — stocks in focus: Tata group names (TCS, Tata Motors, Titan, Tata Steel, Tata Power) on the deadline; Oyo IPO (reported), Fibe IPO (reported); no tips.
+7 explainer, closing — watch: 09:15 open (lower base case), Tata Sons deadline through the day, 10-yr auction, 20:00 IST US open. No CTA line.
+8 end+follow — post's own follow head+sub from today's set-up; no figures.
+
+## Structure
+hook: slide 1 · lock-in: slide 2 · body 1: slides 3–4 · rehook: slide 5 ("one more thing reaches your IT stocks") · body 2: slides 6–7 · closing: slide 7 last line · follow: slide 8 (no CTA line, no summary slide).

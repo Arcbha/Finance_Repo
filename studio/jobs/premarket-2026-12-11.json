@@ -10,16 +10,20 @@
   {
    "stage": "picks",
    "at": "2026-12-11T01:46:01Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-11T01:47:03Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "next": "desk picks, colorist, cover options",
- "updated": "2026-12-11T01:46:01Z",
+ "stage": "facts",
+ "next": "poster-artist cover options + colour",
+ "updated": "2026-12-11T01:47:03Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "planner",
  "progress": ""
 }
