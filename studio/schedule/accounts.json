@@ -1,7 +1,9 @@
 {
  "accounts": {
   "main": {
-   "last_ok": "2026-12-11T10:10:35+00:00"
+   "last_ok": "2026-12-11T10:10:35+00:00",
+   "last_fail_at": "2026-12-11T10:14:44+00:00",
+   "last_fail": "finished without the post: no output for postmarket postmarket-2026-12-11 "
   },
   "B": {
    "last_ok": "2026-12-10T16:25:41+00:00",

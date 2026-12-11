@@ -1,47 +1,73 @@
 {
- "id": "postmarket-2026-12-11",
- "started": "2026-12-11T10:04:10Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-11T10:04:10Z",
-   "note": "/postmarket 2026-12-11"
-  },
-  {
-   "stage": "gather",
-   "at": "2026-12-11T10:04:14Z"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-11T10:06:24Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-11T10:10:22Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-11T10:10:41Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-11T10:14:38Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-11T10:14:39Z",
-   "note": "Picks, notes, color.json, cover-strategy.md done. Flash hit 25 turns on 3 stages (budget). Seedream art exists but option a (origami still life) ignores the theatre strategy and option c shows a banknote portrait; no poster.json, concepts.json, a/c pages or --options yet. Needs the Sol coordinator."
+  "id": "postmarket-2026-12-11",
+  "started": "2026-12-11T10:04:10Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-11T10:04:10Z",
+      "note": "/postmarket 2026-12-11"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-11T10:04:14Z"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-11T10:06:24Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-11T10:10:22Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-11T10:10:41Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-11T10:14:38Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-11T10:14:39Z",
+      "note": "Picks, notes, color.json, cover-strategy.md done. Flash hit 25 turns on 3 stages (budget). Seedream art exists but option a (origami still life) ignores the theatre strategy and option c shows a banknote portrait; no poster.json, concepts.json, a/c pages or --options yet. Needs the Sol coordinator."
+    }
+  ],
+  "command": "/postmarket 2026-12-11",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-art",
+  "updated": "2026-12-11T10:14:39Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "next": "Sol: redo option a art per cover-strategy (theatre), regenerate c without portrait; poster.py new + concepts + carousel --options",
+  "blocked": "Picks, notes, color.json, cover-strategy.md done. Flash hit 25 turns on 3 stages (budget). Seedream art exists but option a (origami still life) ignores the theatre strategy and option c shows a banknote portrait; no poster.json, concepts.json, a/c pages or --options yet. Needs the Sol coordinator.",
+  "cost": {
+    "session_pct": 19.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 19.0,
+        "weekly_pct": 2.0,
+        "minutes": 14.8
+      }
+    },
+    "tokens": {
+      "input": 84,
+      "output": 28285,
+      "cache_read": 3241631,
+      "cache_write": 173021,
+      "total": 3443021
+    },
+    "minutes": 14.8,
+    "failovers": 0,
+    "finished": "2026-12-11T10:14:44+00:00",
+    "kind": "postmarket"
   }
- ],
- "command": "/postmarket 2026-12-11",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "cover-art",
- "updated": "2026-12-11T10:14:39Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "next": "Sol: redo option a art per cover-strategy (theatre), regenerate c without portrait; poster.py new + concepts + carousel --options",
- "blocked": "Picks, notes, color.json, cover-strategy.md done. Flash hit 25 turns on 3 stages (budget). Seedream art exists but option a (origami still life) ignores the theatre strategy and option c shows a banknote portrait; no poster.json, concepts.json, a/c pages or --options yet. Needs the Sol coordinator."
 }
