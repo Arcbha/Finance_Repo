@@ -44,18 +44,22 @@
   {
    "stage": "slide-build",
    "at": "2026-12-11T09:36:42Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-12-11T09:43:09Z"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slide-build",
+ "stage": "cover",
  "next": "render + audit",
- "updated": "2026-12-11T09:36:42Z",
+ "updated": "2026-12-11T09:43:09Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "7/8",
+ "progress": "",
  "cost": {
   "session_pct": 29.0,
   "weekly_pct": 2.0,

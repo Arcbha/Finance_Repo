@@ -1,24 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "premarket-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T03:36:39Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/editor-assets/premarket-2026-12-09/cover-bm-20261128-191440-shots-50-prem",
-     "to": "studio/posters/premarket-2026-12-09-cover/assets/option-a2-up.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "hand-inked comic poster illustration, flat two-tone cel shading, paper grain",
-     "to": "hand-inked comic poster illustration"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-09-cover",
    "kind": "poster",
    "at": "2026-12-09T09:42:24Z",
@@ -127,6 +109,19 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-11T09:43:07Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "assets/seedream/option-a2.png",
+     "to": "assets/seedream/option-a2-x2.png"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -169,6 +164,19 @@
      "path": "coverTest.base",
      "from": "studio/posters/postmarket-2026-12-10-cover/assets/option-a-plate.jpg",
      "to": "assets/option-a-plate.jpg"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-11T09:37:02Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
+     "to": "assets/seedream/option-a2.png"
     }
    ]
   }
@@ -270,6 +278,19 @@
      "path": "coverTest.world.props[0]",
      "from": "magpie bridge",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-11T09:37:02Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
+     "to": "assets/seedream/option-a2.png"
     }
    ]
   }

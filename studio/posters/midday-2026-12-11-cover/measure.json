@@ -1,0 +1,122 @@
+{
+ "texts": [
+  {
+   "role": "body",
+   "text": "11 DECEMBER · MIDDAY",
+   "px": 22,
+   "l": 73,
+   "r": 349.40625,
+   "t": 122,
+   "b": 148,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Gold got cheaper. Jewellers' shelves lost value.",
+   "px": 118,
+   "l": 72,
+   "r": 1008,
+   "t": 176,
+   "b": 494.5625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "body",
+   "text": "Kalyan Jewellers fell over 6% to ₹666.30 by midday, from ₹710.60 on Thursday, as gold slid to about $3,670 an ounce.",
+   "px": 30,
+   "l": 105,
+   "r": 984,
+   "t": 456,
+   "b": 529.1875,
+   "cite": "notes.md #1,#2 notes.md #6",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "body",
+   "text": "And the till is the bigger worry.",
+   "px": 20,
+   "l": 105,
+   "r": 984,
+   "t": 537.1875,
+   "b": 563.1875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a2-x2.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 929.921875,
+   "t": 156,
+   "b": 301,
+   "family": "Fraunces",
+   "bridge": 2.5
+  },
+  {
+   "l": 72,
+   "r": 928.140625,
+   "t": 262.1875,
+   "b": 407.1875,
+   "family": "Fraunces",
+   "bridge": 2.5
+  },
+  {
+   "l": 72,
+   "r": 251.921875,
+   "t": 368.375,
+   "b": 513.375,
+   "family": "Fraunces",
+   "bridge": 13.53
+  },
+  {
+   "l": 251.921875,
+   "r": 556.546875,
+   "t": 368.375,
+   "b": 513.375,
+   "family": "Fraunces",
+   "bridge": 2.5
+  }
+ ]
+}

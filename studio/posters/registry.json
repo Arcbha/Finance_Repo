@@ -2434,5 +2434,35 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-11-cover": {
+  "date": "2026-12-11",
+  "title": "Gold got cheaper. Jewellers' shelves lost value.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-11",
+  "story": "",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "reimagine editor photo",
+   "stock as a packed tin",
+   "type on still knit",
+   "pingpong tilt loop"
+  ],
+  "newMove": "the jeweller's inventory shown as a sardine tin packed with gold",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Inter",
+   "display_c": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-11/cover-bm-20261128-191440-shots-18-midday-2026-12-11.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

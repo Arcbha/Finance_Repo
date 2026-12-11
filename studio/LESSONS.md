@@ -47,6 +47,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 - **Cleared before** on evening-2026-12-10 by changing: `slides[1].chromeInk` → dark; `slides[1].palette.accent` → #8A1F6B; `slides[1].palette.ground` → #FAF7FD; `slides[2].chromeInk` → dark
 
+## Picture resolution — failed in 6 of the last 10 posts
+- **Last seen:** midday-2026-12-11 — option-a2.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-
+- **Cleared before** on evening-2026-12-10-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → Storybook sky: private walled garden on a cloud, lantern town far below, a magpi; `concepts[0].kind` → same-art
+- **Cleared before** on midday-2026-12-11-cover by changing: `coverTest.base` → assets/seedream/option-a2-x2.png
+
 ## Type ladder — failed in 6 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 - **Last seen:** evening-2026-12-10 — slide 1: 38px 'Deadline 11 December'
@@ -58,11 +63,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-10 — slide 3: % of what? 'From Wednesday's close, Nifty IT fell 1.' | slide 4: % of what? 'IT fell 1.85% and metal 1.62% from Wedne' | slide 5: % of what? 'SAIL closed ₹158.74, down 2.16% from ₹16'; % of what? 'That is 9% under Wednesday's close
 - **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 - **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
-
-## Picture resolution — failed in 5 of the last 10 posts
-- **Last seen:** evening-2026-12-10 — a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only 
-- **Cleared before** on premarket-2026-12-10-cover by changing: `seedreamAsset` → studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a-x1.71875.png
-- **Cleared before** on evening-2026-12-10-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → Storybook sky: private walled garden on a cloud, lantern town far below, a magpi; `concepts[0].kind` → same-art
 
 ## Words per slide — failed in 5 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
@@ -81,6 +81,16 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-10 — slide 2: no palette.ground; slide 2: no palette.accent; slide 3: no palette.ground; slide 3: no palette.accent; slide 4: no palette.ground; slide 4: no palette.accent; slide 5: no palette.ground; slide 5: no palette.accent; slide 6: no pale
 - **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 - **Cleared before** on evening-2026-12-10 by changing: `slides[1].chromeInk` → dark; `slides[1].palette.accent` → #8A1F6B; `slides[1].palette.ground` → #FAF7FD; `slides[2].chromeInk` → dark
+
+## Carousel chrome zones — failed in 4 of the last 10 posts
+- **Last seen:** midday-2026-12-11 — own chrome: The Rupee Magazine, Swipe →; text in the bar/footer zone: The Rupee Magazine, 11 DECEMBER · MIDDAY, Swipe →  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
+- **Cleared before** on postmarket-2026-12-10-cover by changing: `coverTest.base` → assets/option-a-plate.jpg
+- **Cleared before** on midday-2026-12-11-cover by changing: `coverTest.base` → assets/seedream/option-a2.png
+
+## Editor art kept — failed in 4 of the last 10 posts
+- **Last seen:** midday-2026-12-11 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same me
+- **Cleared before** on evening-2026-12-10-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → Storybook sky: private walled garden on a cloud, lantern town far below, a magpi; `concepts[0].kind` → same-art
+- **Cleared before** on midday-2026-12-11-cover by changing: `coverTest.base` → assets/seedream/option-a2.png
 
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
@@ -109,16 +119,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-10 — slide 2: copy[] but no text measured on its page; slide 3: copy[] but no text measured on its page; slide 4: copy[] but no text measured on its page; slide 5: copy[] but no text measured on its page; slide 6: copy[] but no text measured on 
 - **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
 - **Cleared before** on evening-2026-12-10 by changing: `slides[4].openLine` → So how would it actually list?
-
-## Carousel chrome zones — failed in 3 of the last 10 posts
-- **Last seen:** postmarket-2026-12-10 — text in the bar/footer zone: −0.94%  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
-- **Cleared before** on midday-2026-12-10-cover by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on postmarket-2026-12-10-cover by changing: `coverTest.base` → assets/option-a-plate.jpg
-
-## Editor art kept — failed in 3 of the last 10 posts
-- **Last seen:** evening-2026-12-10 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086); reimagine changed the medium (gouache/riso children's-book illustration → 
-- **Cleared before** on postmarket-2026-12-10-cover by changing: `coverTest.base` → assets/option-a-plate.jpg
-- **Cleared before** on evening-2026-12-10-cover by changing: `concepts[0].from` → story; `concepts[0].id` → a; `concepts[0].idea` → Storybook sky: private walled garden on a cloud, lantern town far below, a magpi; `concepts[0].kind` → same-art
 
 ## Follow slide — failed in 3 of the last 10 posts
 - **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
