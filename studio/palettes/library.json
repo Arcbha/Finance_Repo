@@ -302,6 +302,10 @@
     {
      "slug": "premarket-2026-12-09",
      "date": "2026-12-09"
+    },
+    {
+     "slug": "midday-2026-12-11",
+     "date": "2026-12-11"
     }
    ],
    "last_trending": "2026-12-11",
@@ -467,6 +471,10 @@
     {
      "slug": "evening-2026-12-10",
      "date": "2026-12-10"
+    },
+    {
+     "slug": "midday-2026-12-11",
+     "date": "2026-12-11"
     }
    ],
    "last_trending": "2026-12-08",
@@ -603,7 +611,12 @@
     "Coolors: Trending"
    ],
    "likes": "24.5K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "midday-2026-12-11",
+     "date": "2026-12-11"
+    }
+   ],
    "last_trending": "2026-12-11",
    "source": {
     "name": "Coolors",

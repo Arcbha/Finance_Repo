@@ -1,0 +1,72 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Kalyan Jewellers over 6% lower intraday (low ₹666.30 vs ₹710.60 Thursday close); PC Jeweller ~6% lower; Titan ~1% lower; spot gold ~$3,670/oz, about 2% down",
+  "news": "gold slid after a hawkish Fed repricing; a jeweller's shop is a gold warehouse with a till — the fall marks down the shelf and stalls the till",
+  "brand": "no brand colour carried (Kalyan, Titan, PC Jeweller all appear; none owns the post); logos never in the picture",
+  "sector": "jewellery retail: gold bangles and chains, lacquered tins, red velvet trays, brass tills",
+  "moment": "midday deep dive; no clock world, no sun",
+  "hook_word": "FELL / MARKDOWN: tin-lacquer red #B3261E as type (5.8:1 on the mist ground)",
+  "editor_request": null
+ },
+ "seeds": {
+  "from": "editor-art + library",
+  "art": "bookmarks/20261128-191440-shots-18/01.jpg",
+  "used": ["p0028", "p0011", "p0016"],
+  "how": "Relationship from the bookmark: a warm red-and-gold lithographed tin held against a cobalt knit, hard warm light. p0028 (navy · gold) gives the ink and the gold: #001D3D pushed to knit navy #0E1E3F (14.5:1 on the ground), #FFC300 deepened to tin gold #E8B021 (picture and ornament only; as type #F2C230 only on navy or knit, 7.2–9.8:1). p0011 (teal · butter · ochre · brick · oxblood) gives the spike: brick #9E2A2B brightened to tin-lacquer red #B3261E (the tension word and every loss mark); butter, ochre, oxblood dropped. p0016 (pink · yellow · mint · blue · deep teal) gives the counter: #118AB2 deepened and shifted to knit cobalt #1F4FA8 (the till, the buyer's cash, any small/steady move); the rest dropped. Grounds are new: a cool silver-mist #EEF1F6 / #DBE3F0 read as polished display glass, outside the earth band (hue ~255). No seed has more than two tokens within ΔE 6."
+ },
+ "theme": "silver-mist-ground-tin-red-knit-navy-gold-picture",
+ "accent": "#B3261E",
+ "accent_type": "#B3261E",
+ "counter": "#1F4FA8",
+ "gold": "#E8B021",
+ "gold_type": "#F2C230",
+ "gain": "#1F4FA8",
+ "loss": "#B3261E",
+ "ground": ["#EEF1F6", "#DBE3F0"],
+ "ground_step": "#DBE3F0",
+ "ground_mid": "#DBE3F0",
+ "type": "#0E1E3F",
+ "type_soft": "#4A5670",
+ "paper": "#FAFBFD",
+ "ink": "#0E1E3F",
+ "plate": "#FAFBFD",
+ "plate_type": "#0E1E3F",
+ "hairline": "rgba(14,30,63,0.16)",
+ "scrim": "rgba(238,241,246,0.88)",
+ "grade_vf": "eq=contrast=1.05:saturation=1.04:gamma=1.0,colorbalance=rs=0.008:gs=0.0:bs=-0.004:rh=0.006:bh=-0.006,noise=alls=3:allf=t",
+ "brightness_band": "every page ground is light and cool: #EEF1F6 (L*95, hue ~255) and #DBE3F0; outside the earth band and never noir. No dark page anywhere, follow slide included (E218 resting: no dark/light alternation before a solid follow card).",
+ "roles": {
+  "tin-lacquer red #B3261E": "the markdown: the tension word, every fall (Kalyan −6%, PC Jeweller −6%, the ₹5 lakh markdown), the tin lacquer and velvet trays in the picture",
+  "knit cobalt #1F4FA8": "the till and the buyer: cash at the counter, the waiting customer, Titan's smaller move; the knit / steel racking in the picture",
+  "knit navy #0E1E3F": "all type, rules, deep knit shadows",
+  "tin gold #E8B021": "gold itself, in the picture only (bangles, tin rim, embossing); never type on a light ground (1.7:1)",
+  "gold type #F2C230": "headline type only where it sits on the navy/cobalt knit of a photo (cover a): 7.2:1 on knit, 9.8:1 on navy",
+  "silver-mist #EEF1F6 / #DBE3F0": "page grounds: polished display glass, cool against the gold"
+ },
+ "fonts_note": "route a: display = a chunky flared/wedge serif echoing the tin's gold litho lettering (Sol picks a heavy serif from engine/runtime/fonts/library.css not used in the last 10 covers), body Inter 500/600 · route c: display a heavy grotesk (Cabinet/Clash class), body Inter. Not colours, recorded for Sol.",
+ "cover": {
+  "a": {"ground": "photo (cobalt knit)", "headline": "#F2C230", "tension": "#F2C230 with a #B3261E rule under it, or #FAFBFD", "sub": "#FAFBFD on a #0E1E3F plate", "tin": "#B3261E", "gold": "#E8B021", "chromeColors": {"wm": "#FAFBFD", "brand": "#F2C230", "swipe": "#FAFBFD"}, "note": "reimagined tin photo: hands, red-gold oval tin peeled open, packed with gold bangles, cobalt knit; type on the still knit above the tin"},
+  "c": {"ground": "#EEF1F6 pale band over the photo top", "headline": "#0E1E3F", "tension": "#B3261E", "sub": "#4A5670", "racks": "#1F4FA8 steel racking", "velvet": "#B3261E trays", "gold": "#E8B021", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#0E1E3F"}, "note": "photographic gold warehouse with a small brass till; headline on the pale top band"}
+ },
+ "explainer": {"ground": ["#EEF1F6", "#DBE3F0"], "type": "#0E1E3F", "accent_role": "red = the shelf markdown and the share falls", "counter_role": "cobalt = the till / the waiting buyer / Titan's milder move"},
+ "slides": {
+  "1": {"palette": {"ground": "#EEF1F6", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "cover, see cover{} for the per-option chrome"},
+  "2": {"palette": {"ground": "#EEF1F6", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "data lock-in: four movers, red falls, cobalt Titan; no giant numeral in a side column (E030 resting)"},
+  "3": {"palette": {"ground": "#DBE3F0", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "context + follow; the cover's object returns (coverEcho); follow footer in #B3261E"},
+  "4": {"palette": {"ground": "#EEF1F6", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "mechanism: ₹1 crore shelf → ₹5 lakh markdown; red markdown, cobalt till"},
+  "5": {"palette": {"ground": "#DBE3F0", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "WILD: the margin illusion; red old shelf vs cobalt new purchase; changes form, not the ground colour"},
+  "6": {"palette": {"ground": "#EEF1F6", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "peers + leaderFace (T.S. Kalyanaraman photo); red Kalyan/PC Jeweller, cobalt Titan"},
+  "7": {"palette": {"ground": "#DBE3F0", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "what to watch + closing line"},
+  "8": {"palette": {"ground": "#EEF1F6", "accent": "#B3261E"}, "ink": "#0E1E3F", "counter": "#1F4FA8", "chromeColors": {"wm": "#0E1E3F", "brand": "#B3261E", "swipe": "#4A5670"}, "note": "solo follow on the light mist ground, never a solid dark card (E218)"}
+ },
+ "rejected": [
+  "warm cream/beige gold-shop ground (earth band, gate 'No earth / noir')",
+  "dark navy/black showroom page grounds (noir; E218 alternation)",
+  "violet-blue indigo ground (shelf wrong, evening-2026-11-29-v3)",
+  "gold as text on a light ground (1.7:1)",
+  "the tin's full red field as a slide ground (an accent stays an accent, V-02 spirit)"
+ ],
+ "approved": ["#0E1E3F", "#4A5670", "#B3261E", "#1F4FA8", "#E8B021", "#F2C230", "#EEF1F6", "#DBE3F0", "#FAFBFD", "rgba(14,30,63,0.16)", "rgba(238,241,246,0.88)"],
+ "contrast": {"ink on ground": 14.53, "ink on step": 12.7, "red on ground": 5.77, "red on step": 5.04, "cobalt on ground": 6.76, "cobalt on step": 5.9, "type_soft on ground": 6.49, "gold on ground": 1.74, "gold_type on navy": 9.82, "gold_type on knit #1B3270": 7.22, "paper on red": 6.31}
+}
