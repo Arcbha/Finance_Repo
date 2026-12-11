@@ -1,294 +1,299 @@
 {
-  "slug": "evening-2026-12-11",
-  "kind": "evening",
-  "title": "India paid 7.21% for ten years. Who blinks next?",
-  "date": "2026-12-11",
-  "story": "evening-2026-12-11",
-  "slides": [
+ "slug": "evening-2026-12-11",
+ "kind": "evening",
+ "title": "India paid 7.21% for ten years. Who blinks next?",
+ "date": "2026-12-11",
+ "story": "evening-2026-12-11",
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "evening-2026-12-11-cover",
+   "layout": "stack-bottom",
+   "title": "India paid 7.21% for ten years. Who blinks next?",
+   "slot": "signature",
+   "medium": "editor-art",
+   "component": "HOOK",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#1F1A1C",
+    "brand": "#8B1A1E",
+    "swipe": "#5A4F4C"
+   }
+  },
+  {
+   "type": "clip",
+   "medium": "editor-art",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#FBF0CF",
+    "accent": "#8B1A1E",
+    "counter": "#3F6283",
+    "type": "#1F1A1C",
+    "paper": "#FFFAEA"
+   },
+   "spacing": "loose",
+   "kind": "sentence",
+   "look": "share-window",
+   "component": "LOCK-IN",
+   "motif": "window",
+   "frame": 0,
+   "art": "assets/seedream/slide-2.png",
+   "layout": "split-horizontal",
+   "slot": "data",
+   "note": "What happened: 7.21% cut-off vs about 7.22% expected; ₹34,000 crore sold (cover-strategy.md §2)",
+   "heading": "The new bond stopped at 7.21%",
+   "copy": [
+    "The market expected about 7.22%.",
+    "India sold ₹34,000 crore of it.",
+    "A hundredth of a point is the whole gap."
+   ],
+   "cite": "notes.md (7.21% cut-off, 7.22% expected, ₹34,000 crore)",
+   "artFact": "The cut-off rate that cleared the ₹34,000 crore sale was 7.21 percent.",
+   "src": "studio/carousels/evening-2026-12-11/build/slide-2.png",
+   "seedreamAssets": [
     {
-      "type": "cover",
-      "poster": "evening-2026-12-11-cover",
-      "layout": "stack-bottom",
-      "title": "India paid 7.21% for ten years. Who blinks next?",
-      "slot": "signature",
-      "medium": "editor-art",
-      "component": "HOOK",
-      "chromeInk": "dark",
-      "chromeColors": {
-        "wm": "#1F1A1C",
-        "brand": "#8B1A1E",
-        "swipe": "#5A4F4C"
-      }
-    },
-    {
-      "type": "clip",
-      "medium": "editor-art",
-      "chromeInk": "dark",
-      "palette": {
-        "ground": "#FBF0CF",
-        "accent": "#8B1A1E",
-        "counter": "#3F6283",
-        "type": "#1F1A1C",
-        "paper": "#FFFAEA"
-      },
-      "spacing": "loose",
-      "kind": "sentence",
-      "look": "share-window",
-      "component": "LOCK-IN",
-      "motif": "window",
-      "frame": 0,
-      "art": "assets/seedream/slide-2.png",
-      "layout": "split-horizontal",
-      "slot": "data",
-      "note": "What happened: 7.21% cut-off vs about 7.22% expected; ₹34,000 crore sold (cover-strategy.md §2)",
-      "heading": "The new bond stopped at 7.21%",
-      "copy": [
-        "The market expected about 7.22%.",
-        "India sold ₹34,000 crore of it.",
-        "A hundredth of a point is the whole gap."
-      ],
-      "cite": "notes.md (7.21% cut-off, 7.22% expected, ₹34,000 crore)",
-      "artFact": "The cut-off rate that cleared the ₹34,000 crore sale was 7.21 percent.",
-      "src": "build/slide-2.png",
-      "seedreamAssets": [
-        {
-          "model": "dola-seedream-5-5-261028",
-          "sha256": "8226b5b67cf8a4266a3045420a147f12ed1026630f4e17205a0cc9b3dc1e1c65",
-          "slide_number": 2
-        }
-      ]
-    },
-    {
-      "type": "clip",
-      "medium": "editor-art",
-      "chromeInk": "dark",
-      "palette": {
-        "ground": "#FBF0CF",
-        "accent": "#8B1A1E",
-        "counter": "#3F6283",
-        "type": "#1F1A1C",
-        "paper": "#FFFAEA"
-      },
-      "textOn": "scrim",
-      "spacing": "loose",
-      "kind": "steps",
-      "look": "returned-scroll",
-      "component": "BODY 1",
-      "motif": "bridge",
-      "frame": 0,
-      "art": "assets/seedream/slide-3.png",
-      "layout": "frame-in-frame",
-      "slot": "signature-follow",
-      "note": "Signature + follow footer, cover character in a new pose (§3)",
-      "heading": "The sale cleared. The squeeze did not.",
-      "copy": [
-        "The dealer sheathes the blade, but keeps his eyes on you.",
-        "Follow The Rupee Magazine: we watch the next auction so you don't have to."
-      ],
-      "follow": "own",
-      "coverEcho": "The cover dealer lowers the blade to half-sheathed, hand still on the hilt.",
-      "cite": "cover-strategy.md (cover option a; signature-follow)",
-      "artFact": "The sale cleared, but the rate pressure did not ease.",
-      "followLine": "We watch the next auction so you don't have to.",
-      "src": "build/slide-3.png",
-      "seedreamAssets": [
-        {
-          "model": "dola-seedream-5-0-flash-260915",
-          "sha256": "0ed4c52e1f9595e71aa88fd1964ceb95e9e9773bf8bf467c9cd960889660bad1",
-          "slide_number": 3
-        }
-      ]
-    },
-    {
-      "type": "clip",
-      "medium": "editor-art",
-      "chromeInk": "dark",
-      "palette": {
-        "ground": "#FBF0CF",
-        "accent": "#8B1A1E",
-        "counter": "#3F6283",
-        "type": "#1F1A1C",
-        "paper": "#FFFAEA"
-      },
-      "spacing": "loose",
-      "kind": "document",
-      "look": "two-columns",
-      "component": "REHOOK 1",
-      "motif": "ledger",
-      "frame": 0,
-      "art": "assets/seedream/slide-4.png",
-      "layout": "annotated-object",
-      "slot": "explainer",
-      "note": "Coupon vs cut-off yield; price down, yield up (§4)",
-      "heading": "Coupon versus yield",
-      "copy": [
-        "A coupon is the interest the bond promises to pay.",
-        "The yield is the price the market made it pay.",
-        "When the price falls, the yield rises."
-      ],
-      "cite": "notes.md (coupon and yield definitions)",
-      "artFact": "A bond's coupon is fixed; its yield moves opposite to its price.",
-      "src": "build/slide-4.png",
-      "seedreamAssets": [
-        {
-          "model": "dola-seedream-5-5-261028",
-          "sha256": "d7614dca67088aea4acde87ed5f0078d69dda97105e19f52bc5a86cfa14bb7ea",
-          "slide_number": 4,
-          "source": "slide-4-fix.png",
-          "refine": "blank label plates, no pseudo-text"
-        }
-      ]
-    },
-    {
-      "type": "clip",
-      "medium": "editor-art",
-      "chromeInk": "dark",
-      "palette": {
-        "ground": "#FBF0CF",
-        "accent": "#8B1A1E",
-        "counter": "#3F6283",
-        "type": "#1F1A1C",
-        "paper": "#FFFAEA"
-      },
-      "spacing": "loose",
-      "kind": "document",
-      "look": "seven-chests",
-      "component": "REHOOK 2",
-      "motif": "object",
-      "frame": 0,
-      "art": "assets/seedream/slide-5.png",
-      "layout": "split-vertical",
-      "slot": "wild",
-      "note": "The squeeze: repo 6.00%, CPI 6.09% / 6.30% polled, Fed 4.00–4.25% (§5)",
-      "heading": "Three weights on the yield",
-      "copy": [
-        "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
-        "Consumer price index (CPI) 6.09%; economists polled expect 6.30%, due 14 Dec",
-        "US Federal Reserve 4.00–4.25%"
-      ],
-      "cite": "notes.md (repo 6.00%, CPI 6.09% vs 6.30% polled, Fed 4.00–4.25%)",
-      "artFact": "Repo at 6.00%, CPI at 6.09% against 6.30% polled, and the Fed at 4.00–4.25% all pull the ten-year yield.",
-      "src": "build/slide-5.png",
-      "seedreamAssets": [
-        {
-          "model": "dola-seedream-5-0-flash-260915",
-          "sha256": "34891ec5def646f9624690fe1f30accef13dd209459bc7b8b38fcef3a6871087",
-          "slide_number": 5
-        }
-      ]
-    },
-    {
-      "type": "clip",
-      "medium": "editor-art",
-      "chromeInk": "dark",
-      "palette": {
-        "ground": "#FBF0CF",
-        "accent": "#8B1A1E",
-        "counter": "#3F6283",
-        "type": "#1F1A1C",
-        "paper": "#FFFAEA"
-      },
-      "spacing": "loose",
-      "kind": "steps",
-      "look": "forked-route",
-      "component": "STEPS",
-      "motif": "route",
-      "frame": 0,
-      "art": "assets/seedream/slide-6.png",
-      "layout": "diagonal",
-      "slot": "explainer",
-      "note": "Same lenders feed ₹15.99 lakh crore of state borrowing and your long loans (§6)",
-      "heading": "The same lenders reach your loan",
-      "copy": [
-        "The lenders who buy the ₹15.99 lakh crore of state borrowing also fund your long loans.",
-        "When they demand more, your loan can cost more."
-      ],
-      "cite": "notes.md (₹15.99 lakh crore state borrowing)",
-      "artFact": "₹15.99 lakh crore of state borrowing is bought by the same lenders who fund household loans.",
-      "src": "build/slide-6.png",
-      "seedreamAssets": [
-        {
-          "model": "dola-seedream-5-0-flash-260915",
-          "sha256": "605db9ef7bc35b62fc47eb6888d062fc5ba8c900827449a7cd925118d541011f",
-          "slide_number": 6
-        }
-      ]
-    },
-    {
-      "type": "clip",
-      "medium": "editor-art",
-      "chromeInk": "dark",
-      "palette": {
-        "ground": "#FBF0CF",
-        "accent": "#8B1A1E",
-        "counter": "#3F6283",
-        "type": "#1F1A1C",
-        "paper": "#FFFAEA"
-      },
-      "spacing": "loose",
-      "kind": "sentence",
-      "look": "empty-bridge",
-      "component": "CLOSING",
-      "motif": "sky",
-      "frame": 0,
-      "art": "assets/seedream/slide-7.png",
-      "layout": "statement",
-      "slot": "statement",
-      "note": "Bond cleared, squeeze stays; November CPI on 14 Dec (§7)",
-      "text": "Bond cleared. The squeeze stays.",
-      "copy": [
-        "November consumer price index lands on 14 December."
-      ],
-      "cite": "notes.md (CPI due 14 Dec)",
-      "artFact": "The bond sale cleared but rate pressure remains until the 14 December CPI print.",
-      "src": "build/slide-7.png",
-      "seedreamAssets": [
-        {
-          "model": "dola-seedream-5-0-flash-260915",
-          "sha256": "54c0e387584ca9d6f63b75e3a91dc85d3d75ab58d61e5d19361cffe788e2b91d",
-          "slide_number": 7
-        }
-      ]
-    },
-    {
-      "type": "end",
-      "medium": "editor-art",
-      "chromeInk": "dark",
-      "palette": {
-        "ground": "#FBF0CF",
-        "accent": "#8B1A1E",
-        "counter": "#3F6283",
-        "type": "#1F1A1C",
-        "paper": "#FFFAEA"
-      },
-      "spacing": "loose",
-      "kind": "sentence",
-      "look": "poster-plain",
-      "component": "CTA",
-      "motif": "texture",
-      "frame": 0,
-      "art": "assets/seedream/slide-8.png",
-      "layout": "centered-poster",
-      "note": "Solo follow, own line (§8)",
-      "slot": "end",
-      "line": "The bond cleared. The squeeze stays.",
-      "follow": "own",
-      "copy": [
-        "Follow The Rupee Magazine",
-        "We read every bond auction so you read one page."
-      ],
-      "cite": "notes.md (CPI due 14 Dec)",
-      "artFact": "The next dated event in this story is the November CPI release on 14 December.",
-      "cta": "Follow The Rupee Magazine",
-      "followLine": "We read every bond auction so you read one page.",
-      "src": "build/slide-8.png",
-      "seedreamAssets": [
-        {
-          "model": "dola-seedream-5-0-flash-260915",
-          "sha256": "c23c8c522f254928bc1f856d60b270fce0b47a5213b57ffcfeadcc6c7fc3b312",
-          "slide_number": 8
-        }
-      ]
+     "model": "dola-seedream-5-5-261028",
+     "sha256": "8226b5b67cf8a4266a3045420a147f12ed1026630f4e17205a0cc9b3dc1e1c65",
+     "slide_number": 2
     }
-  ]
+   ]
+  },
+  {
+   "type": "clip",
+   "medium": "editor-art",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#FBF0CF",
+    "accent": "#8B1A1E",
+    "counter": "#3F6283",
+    "type": "#1F1A1C",
+    "paper": "#FFFAEA"
+   },
+   "textOn": "scrim",
+   "spacing": "loose",
+   "kind": "steps",
+   "look": "returned-scroll",
+   "component": "BODY 1",
+   "motif": "bridge",
+   "frame": 0,
+   "art": "assets/seedream/slide-3.png",
+   "layout": "frame-in-frame",
+   "slot": "signature-follow",
+   "note": "Signature + follow footer, cover character in a new pose (§3)",
+   "heading": "The sale cleared. The squeeze did not.",
+   "copy": [
+    "The dealer sheathes the blade, but keeps his eyes on you.",
+    "Follow The Rupee Magazine: we watch the next auction so you don't have to."
+   ],
+   "follow": "own",
+   "coverEcho": {
+    "element": "the anonymous bond dealer",
+    "cover": "glaring at you over a horizontal blade",
+    "s3": "sheathing the blade halfway while still watching",
+    "context": "the sale cleared but the squeeze stays: he stands down, not out"
+   },
+   "cite": "cover-strategy.md (cover option a; signature-follow)",
+   "artFact": "The sale cleared, but the rate pressure did not ease.",
+   "followLine": "We watch the next auction so you don't have to.",
+   "src": "studio/carousels/evening-2026-12-11/build/slide-3.png",
+   "seedreamAssets": [
+    {
+     "model": "dola-seedream-5-0-flash-260915",
+     "sha256": "0ed4c52e1f9595e71aa88fd1964ceb95e9e9773bf8bf467c9cd960889660bad1",
+     "slide_number": 3
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "medium": "editor-art",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#FBF0CF",
+    "accent": "#8B1A1E",
+    "counter": "#3F6283",
+    "type": "#1F1A1C",
+    "paper": "#FFFAEA"
+   },
+   "spacing": "loose",
+   "kind": "document",
+   "look": "two-columns",
+   "component": "REHOOK 1",
+   "motif": "ledger",
+   "frame": 0,
+   "art": "assets/seedream/slide-4.png",
+   "layout": "annotated-object",
+   "slot": "explainer",
+   "note": "Coupon vs cut-off yield; price down, yield up (§4)",
+   "heading": "Coupon versus yield",
+   "copy": [
+    "A coupon is the interest the bond promises to pay.",
+    "The yield is the price the market made it pay.",
+    "When the price falls, the yield rises."
+   ],
+   "cite": "notes.md (coupon and yield definitions)",
+   "artFact": "A bond's coupon is fixed; its yield moves opposite to its price.",
+   "src": "studio/carousels/evening-2026-12-11/build/slide-4.png",
+   "seedreamAssets": [
+    {
+     "model": "dola-seedream-5-5-261028",
+     "sha256": "d7614dca67088aea4acde87ed5f0078d69dda97105e19f52bc5a86cfa14bb7ea",
+     "slide_number": 4,
+     "source": "slide-4-fix.png",
+     "refine": "blank label plates, no pseudo-text"
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "medium": "editor-art",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#FBF0CF",
+    "accent": "#8B1A1E",
+    "counter": "#3F6283",
+    "type": "#1F1A1C",
+    "paper": "#FFFAEA"
+   },
+   "spacing": "loose",
+   "kind": "document",
+   "look": "seven-chests",
+   "component": "REHOOK 2",
+   "motif": "object",
+   "frame": 0,
+   "art": "assets/seedream/slide-5.png",
+   "layout": "split-vertical",
+   "slot": "wild",
+   "note": "The squeeze: repo 6.00%, CPI 6.09% / 6.30% polled, Fed 4.00–4.25% (§5)",
+   "heading": "Three weights on the yield",
+   "copy": [
+    "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
+    "Consumer price index (CPI) 6.09%; economists polled expect 6.30%, due 14 Dec",
+    "US Federal Reserve 4.00–4.25%"
+   ],
+   "cite": "notes.md (repo 6.00%, CPI 6.09% vs 6.30% polled, Fed 4.00–4.25%)",
+   "artFact": "Repo at 6.00%, CPI at 6.09% against 6.30% polled, and the Fed at 4.00–4.25% all pull the ten-year yield.",
+   "src": "studio/carousels/evening-2026-12-11/build/slide-5.png",
+   "seedreamAssets": [
+    {
+     "model": "dola-seedream-5-0-flash-260915",
+     "sha256": "34891ec5def646f9624690fe1f30accef13dd209459bc7b8b38fcef3a6871087",
+     "slide_number": 5
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "medium": "editor-art",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#FBF0CF",
+    "accent": "#8B1A1E",
+    "counter": "#3F6283",
+    "type": "#1F1A1C",
+    "paper": "#FFFAEA"
+   },
+   "spacing": "loose",
+   "kind": "steps",
+   "look": "forked-route",
+   "component": "STEPS",
+   "motif": "route",
+   "frame": 0,
+   "art": "assets/seedream/slide-6.png",
+   "layout": "diagonal",
+   "slot": "explainer",
+   "note": "Same lenders feed ₹15.99 lakh crore of state borrowing and your long loans (§6)",
+   "heading": "The same lenders reach your loan",
+   "copy": [
+    "The lenders who buy the ₹15.99 lakh crore of state borrowing also fund your long loans.",
+    "When they demand more, your loan can cost more."
+   ],
+   "cite": "notes.md (₹15.99 lakh crore state borrowing)",
+   "artFact": "₹15.99 lakh crore of state borrowing is bought by the same lenders who fund household loans.",
+   "src": "studio/carousels/evening-2026-12-11/build/slide-6.png",
+   "seedreamAssets": [
+    {
+     "model": "dola-seedream-5-0-flash-260915",
+     "sha256": "605db9ef7bc35b62fc47eb6888d062fc5ba8c900827449a7cd925118d541011f",
+     "slide_number": 6
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "medium": "editor-art",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#FBF0CF",
+    "accent": "#8B1A1E",
+    "counter": "#3F6283",
+    "type": "#1F1A1C",
+    "paper": "#FFFAEA"
+   },
+   "spacing": "loose",
+   "kind": "sentence",
+   "look": "empty-bridge",
+   "component": "CLOSING",
+   "motif": "sky",
+   "frame": 0,
+   "art": "assets/seedream/slide-7.png",
+   "layout": "statement",
+   "slot": "statement",
+   "note": "Bond cleared, squeeze stays; November CPI on 14 Dec (§7)",
+   "text": "Bond cleared. The squeeze stays.",
+   "copy": [
+    "November consumer price index lands on 14 December."
+   ],
+   "cite": "notes.md (CPI due 14 Dec)",
+   "artFact": "The bond sale cleared but rate pressure remains until the 14 December CPI print.",
+   "src": "studio/carousels/evening-2026-12-11/build/slide-7.png",
+   "seedreamAssets": [
+    {
+     "model": "dola-seedream-5-0-flash-260915",
+     "sha256": "54c0e387584ca9d6f63b75e3a91dc85d3d75ab58d61e5d19361cffe788e2b91d",
+     "slide_number": 7
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "medium": "editor-art",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#FBF0CF",
+    "accent": "#8B1A1E",
+    "counter": "#3F6283",
+    "type": "#1F1A1C",
+    "paper": "#FFFAEA"
+   },
+   "spacing": "loose",
+   "kind": "sentence",
+   "look": "poster-plain",
+   "component": "CTA",
+   "motif": "texture",
+   "frame": 0,
+   "art": "assets/seedream/slide-8.png",
+   "layout": "centered-poster",
+   "note": "Solo follow, own line (§8)",
+   "slot": "end",
+   "line": "The bond cleared. The squeeze stays.",
+   "follow": "own",
+   "copy": [
+    "Follow The Rupee Magazine",
+    "We read every bond auction so you read one page."
+   ],
+   "cite": "notes.md (CPI due 14 Dec)",
+   "artFact": "The next dated event in this story is the November CPI release on 14 December.",
+   "cta": "Follow The Rupee Magazine",
+   "followLine": "We read every bond auction so you read one page.",
+   "src": "studio/carousels/evening-2026-12-11/build/slide-8.png",
+   "seedreamAssets": [
+    {
+     "model": "dola-seedream-5-0-flash-260915",
+     "sha256": "c23c8c522f254928bc1f856d60b270fce0b47a5213b57ffcfeadcc6c7fc3b312",
+     "slide_number": 8
+    }
+   ]
+  }
+ ]
 }

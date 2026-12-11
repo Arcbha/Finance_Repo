@@ -424,20 +424,55 @@
    "kind": "carousel",
    "title": "India paid 7.21% for ten years. Who blinks next?",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg",
-     "full": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/evening-2026-12-11/01.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/02.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/03.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/04.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/05.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/06.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/07.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/08.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/08.png"
     }
    ],
    "caption": "",
-   "rendered": "2026-12-11T14:17:24Z",
+   "rendered": "2026-12-11T15:44:44Z",
    "created": "2026-12-11T14:08:56Z",
    "coverOptions": {
     "poster": "evening-2026-12-11-cover",
-    "chosen": null,
+    "chosen": "a",
     "why": "",
     "editor_pick": null,
     "options": [
