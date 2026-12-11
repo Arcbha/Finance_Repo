@@ -1,99 +1,101 @@
 {
- "id": "evening-2026-12-11",
- "started": "2026-12-11T14:08:56Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-11T14:08:56Z",
-   "note": "/deepdive evening 2026-12-11"
-  },
-  {
-   "stage": "story",
-   "at": "2026-12-11T14:11:03Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-11T14:14:59Z"
-  },
-  {
-   "stage": "options",
-   "at": "2026-12-11T14:17:26Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-11T14:17:26Z",
-   "note": "COVER OPTIONS evening-2026-12-11: two covers in RM Inbox (a · the stare, c · glass floor)"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-11T15:29:38Z"
-  },
-  {
-   "stage": "cover-still",
-   "at": "2026-12-11T15:36:55Z"
-  },
-  {
-   "stage": "copy",
-   "at": "2026-12-11T15:38:15Z"
-  },
-  {
-   "stage": "art-2-5",
-   "at": "2026-12-11T15:40:33Z"
-  },
-  {
-   "stage": "art-6-8",
-   "at": "2026-12-11T15:41:45Z"
-  },
-  {
-   "stage": "compose",
-   "at": "2026-12-11T15:44:04Z"
-  },
-  {
-   "stage": "audit-1",
-   "at": "2026-12-11T15:44:53Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-11T15:44:53Z",
-   "note": "Cover a (still, passes poster audit) + slides 2-8 composed and rendered; 12 audit gates still failing (s5 text overlap, dark art grounds s4/s5 vs no-earth/noir + colour plan, header contrast s1/2/5/6, followCarrier s3, structure map, type ladder, plain English s2, Say-what-happened s3, voice-copy s5, spacing build file missing, cover loop, sameness). Flash hit 25-call cap on 3 stages; needs the Sol coordinator. Freshness, desk-editor, cover loop not run."
-  }
- ],
- "command": "/deepdive evening 2026-12-11",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "audit-1",
- "next": "fix round: s5 text overlap, dark art grounds (s4,s5), header contrast, followCarrier, structure map, then freshness+desk, loop",
- "updated": "2026-12-11T15:44:53Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "",
- "cost": {
-  "session_pct": 28.0,
-  "weekly_pct": 2.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "evening-2026-12-11",
+  "started": "2026-12-11T14:08:56Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-11T14:08:56Z",
+      "note": "/deepdive evening 2026-12-11"
+    },
+    {
+      "stage": "story",
+      "at": "2026-12-11T14:11:03Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-11T14:14:59Z"
+    },
+    {
+      "stage": "options",
+      "at": "2026-12-11T14:17:26Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-11T14:17:26Z",
+      "note": "COVER OPTIONS evening-2026-12-11: two covers in RM Inbox (a · the stare, c · glass floor)"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-11T15:29:38Z"
+    },
+    {
+      "stage": "cover-still",
+      "at": "2026-12-11T15:36:55Z"
+    },
+    {
+      "stage": "copy",
+      "at": "2026-12-11T15:38:15Z"
+    },
+    {
+      "stage": "art-2-5",
+      "at": "2026-12-11T15:40:33Z"
+    },
+    {
+      "stage": "art-6-8",
+      "at": "2026-12-11T15:41:45Z"
+    },
+    {
+      "stage": "compose",
+      "at": "2026-12-11T15:44:04Z"
+    },
+    {
+      "stage": "audit-1",
+      "at": "2026-12-11T15:44:53Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-11T15:44:53Z",
+      "note": "Cover a (still, passes poster audit) + slides 2-8 composed and rendered; 12 audit gates still failing (s5 text overlap, dark art grounds s4/s5 vs no-earth/noir + colour plan, header contrast s1/2/5/6, followCarrier s3, structure map, type ladder, plain English s2, Say-what-happened s3, voice-copy s5, spacing build file missing, cover loop, sameness). Flash hit 25-call cap on 3 stages; needs the Sol coordinator. Freshness, desk-editor, cover loop not run."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 28.0,
-    "weekly_pct": 2.0,
-    "minutes": 12.6
-   }
+  "command": "/deepdive evening 2026-12-11",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "audit-1",
+  "next": "fix round: s5 text overlap, dark art grounds (s4,s5), header contrast, followCarrier, structure map, then freshness+desk, loop",
+  "updated": "2026-12-11T15:44:53Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "cost": {
+    "session_pct": 8.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 8.0,
+        "weekly_pct": 1.0,
+        "minutes": 15.6
+      }
+    },
+    "tokens": {
+      "input": 74,
+      "output": 15718,
+      "cache_read": 3012188,
+      "cache_write": 107664,
+      "total": 3135644
+    },
+    "minutes": 15.6,
+    "failovers": 0,
+    "finished": "2026-12-11T15:44:59+00:00",
+    "kind": "revise",
+    "total_pct": 36.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 110,
-   "output": 27927,
-   "cache_read": 4277211,
-   "cache_write": 171720,
-   "total": 4476968
-  },
-  "minutes": 12.6,
-  "failovers": 0,
-  "finished": "2026-12-11T14:17:32+00:00",
-  "kind": "evening"
- },
- "_ref": "local",
- "blocked": "Cover a (still, passes poster audit) + slides 2-8 composed and rendered; 12 audit gates still failing (s5 text overlap, dark art grounds s4/s5 vs no-earth/noir + colour plan, header contrast s1/2/5/6, followCarrier s3, structure map, type ladder, plain English s2, Say-what-happened s3, voice-copy s5, spacing build file missing, cover loop, sameness). Flash hit 25-call cap on 3 stages; needs the Sol coordinator. Freshness, desk-editor, cover loop not run."
+  "_ref": "local",
+  "blocked": "Cover a (still, passes poster audit) + slides 2-8 composed and rendered; 12 audit gates still failing (s5 text overlap, dark art grounds s4/s5 vs no-earth/noir + colour plan, header contrast s1/2/5/6, followCarrier s3, structure map, type ladder, plain English s2, Say-what-happened s3, voice-copy s5, spacing build file missing, cover loop, sameness). Flash hit 25-call cap on 3 stages; needs the Sol coordinator. Freshness, desk-editor, cover loop not run."
 }
