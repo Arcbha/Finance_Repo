@@ -3,6 +3,8 @@
   "recurring": "premarket",
   "date": "2026-12-11",
   "slug": "premarket-2026-12-11",
-  "status": "started",
-  "started": "2026-12-11T07:12:54+05:30"
+  "status": "failed",
+  "started": "2026-12-11T07:12:54+05:30",
+  "finished": "2026-12-11T07:22:07+05:30",
+  "error": "stopped after strategy; cover stills + slides need Sol"
 }

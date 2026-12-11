@@ -5,10 +5,48 @@
   "item": "2026-12-11-premarket",
   "prefer": "main",
   "added": "2026-12-11T07:02:57+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "scheduler",
   "kicked_at": "2026-12-11T07:03:02+05:30",
   "started": "2026-12-11T07:11:17+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "retry_at": "2026-12-13T00:01:14+05:30",
+  "error": "Claude Sonnet and Sol reached a usage limit. Work is saved. Retry after 00:01 IST.",
+  "finished": "2026-12-11T07:22:31+05:30",
+  "cost": {
+    "session_pct": 12.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 8.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.0
+      },
+      "B": {
+        "session_pct": 4.0,
+        "weekly_pct": 0.0,
+        "minutes": 9.7
+      }
+    },
+    "tokens": {
+      "input": 92,
+      "output": 32166,
+      "cache_read": 3210426,
+      "cache_write": 177636,
+      "total": 3420320
+    },
+    "minutes": 13.7,
+    "failovers": 0,
+    "finished": "2026-12-11T01:52:13+00:00",
+    "kind": "premarket"
+  }
 }
