@@ -36,14 +36,18 @@
   {
    "stage": "copy-2-4",
    "at": "2026-12-11T09:31:43Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-11T09:33:01Z"
   }
  ],
  "command": "/deepdive midday 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-2-4",
+ "stage": "copy",
  "next": "editor picks a or c; Sol builds slides 2-8",
- "updated": "2026-12-11T09:31:43Z",
+ "updated": "2026-12-11T09:33:01Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
