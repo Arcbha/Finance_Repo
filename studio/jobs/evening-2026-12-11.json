@@ -51,11 +51,16 @@
   {
    "stage": "audit-1",
    "at": "2026-12-11T15:44:53Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-11T15:44:53Z",
+   "note": "Cover a (still, passes poster audit) + slides 2-8 composed and rendered; 12 audit gates still failing (s5 text overlap, dark art grounds s4/s5 vs no-earth/noir + colour plan, header contrast s1/2/5/6, followCarrier s3, structure map, type ladder, plain English s2, Say-what-happened s3, voice-copy s5, spacing build file missing, cover loop, sameness). Flash hit 25-call cap on 3 stages; needs the Sol coordinator. Freshness, desk-editor, cover loop not run."
   }
  ],
  "command": "/deepdive evening 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "audit-1",
  "next": "fix round: s5 text overlap, dark art grounds (s4,s5), header contrast, followCarrier, structure map, then freshness+desk, loop",
  "updated": "2026-12-11T15:44:53Z",
@@ -89,5 +94,6 @@
   "finished": "2026-12-11T14:17:32+00:00",
   "kind": "evening"
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "Cover a (still, passes poster audit) + slides 2-8 composed and rendered; 12 audit gates still failing (s5 text overlap, dark art grounds s4/s5 vs no-earth/noir + colour plan, header contrast s1/2/5/6, followCarrier s3, structure map, type ladder, plain English s2, Say-what-happened s3, voice-copy s5, spacing build file missing, cover loop, sameness). Flash hit 25-call cap on 3 stages; needs the Sol coordinator. Freshness, desk-editor, cover loop not run."
 }
