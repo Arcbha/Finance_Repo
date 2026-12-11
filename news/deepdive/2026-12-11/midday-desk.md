@@ -1,0 +1,1 @@
+Desk picks (planner, 2026-12-11): c1 gold-jewellers sector, c2/c3/c4 stock, c5 macro (bitcoin/Fed) balance lenses. Figures normalised to strings. Second sources are quote pages: the deep dive build must re-confirm each figure in two sources. No buy/sell calls. PASS with that condition.
