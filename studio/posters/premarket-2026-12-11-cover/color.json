@@ -1,0 +1,78 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Gap-down set-up: Nifty closed 25,719.45 (-0.94%) on 10 Dec; Dow -3.13%, Nasdaq -3.03% overnight; GIFT pointing lower. One hot loss colour, used only on the crack and the falls",
+  "news": "Pre-market 11 Dec: the US AI trade cracked and a Fed hike reprices money; gold -4%, dollar +0.9%, rupee about 92.5; Tata Sons' listing plan due to the RBI today",
+  "brand": "no exchange, Fed, Tata or flag colours. Editor bookmark 20261128-191440-shots-06 (studio portrait, visor, acid rim light on black) lends the photographic studio language; its black ground becomes a lemon paper sweep (No earth / noir) and its acid-green rim a cerulean rim",
+  "sector": "signal red = what cracked or fell (US indices, gold, Nifty); cerulean = the cool money side (Fed, dollar, rupee, bond sale); green only for small positive figures",
+  "moment": "pre-market, no dawn, no sun: flat bright studio light on a coloured paper sweep",
+  "hook_word": "CRACKED: signal red sits only on the visor crack and the loss figures"
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0464", "p0007", "p0008"],
+  "how": "p0464 FBEF76 cooled and deepened to the lemon sweep F3EC7A, lifted to lemon2 FAF6C8; its corals dropped (they would fight the loss red). p0007 E63946 pushed warmer to signal E23A2E (text B3261E); F1FAEE/A8DADC met as ice E3F0F5; its navy 1D3557 dropped (V-04). p0008 219EBC deepened to cerulean 1C76A8 (text 155E87); its amber/orange dropped (overused). Ink 16181C, soft 4A4E57, gain 1F6E45, paper FBFBF6 are mine. At most 2 tokens near any one seed."
+ },
+ "theme": "lemon-sweep-signal-crack",
+ "accent": "#E23A2E",
+ "accent_text": "#B3261E",
+ "accent_hi": "#E23A2E",
+ "counter": "#1C76A8",
+ "counter_text": "#155E87",
+ "counter_hi": "#1C76A8",
+ "gain": "#1F6E45",
+ "loss": "#B3261E",
+ "ground": ["#F3EC7A", "#FAF6C8"],
+ "base": "#F3EC7A",
+ "type": "#16181C",
+ "type_soft": "#4A4E57",
+ "scrim": "rgba(250,246,200,0.90)",
+ "hairline": "rgba(22,24,28,0.16)",
+ "roles": {
+  "lemon": {"hex": "#F3EC7A", "role": "main ground: the studio paper sweep of option a; riso yellow ink of option c. ink 14.5:1, soft 6.8:1, loss_text 5.3:1, counter_text 5.7:1, gain 5.1:1"},
+  "lemon2": {"hex": "#FAF6C8", "role": "second light: slide 3 sweep, cards, scrims over photos; ink 16.2:1, counter_text 6.4:1"},
+  "ice": {"hex": "#E3F0F5", "role": "cool light ground: data and watch slides, the wild macro's highlights; ink 15.3:1, loss_text 5.6:1, counter_text 6.1:1"},
+  "paper": {"hex": "#FBFBF6", "role": "paper white: proof slide sweep, follow slide, option c's riso stock; ink 17.1:1"},
+  "ink": {"hex": "#16181C", "role": "all type, wordmark, Swipe; the figure's matte black clothing in option a"},
+  "soft": {"hex": "#4A4E57", "role": "secondary type: date label, sources, sub-lines (>= 6.8:1)"},
+  "signal": {"hex": "#E23A2E", "role": "the crack, the visor's reflected falling line, big loss numerals >= 72 px (3.5:1 on lemon); never a full-slide ground (V-02)"},
+  "loss_text": {"hex": "#B3261E", "role": "loss figures and small loss text on any light ground (>= 5.3:1)"},
+  "cerulean": {"hex": "#1C76A8", "role": "rim light in option a, riso blue in option c, Fed/dollar/rupee marks and lines; as text only >= 28 px semibold (4.1:1 on lemon)"},
+  "counter_text": {"hex": "#155E87", "role": "small cool-side text (rupee, Fed, bond sale) and the slide-3 follow footer (6.4:1 on lemon2)"},
+  "gain": {"hex": "#1F6E45", "role": "small positive figures only (FII/DII if used); never a ground"}
+ },
+ "chromeColors": {
+  "swipe": "#16181C",
+  "wordmark": "#16181C",
+  "date": "#4A4E57",
+  "note": "Swipe sits on the picture with no plate (E-092). If the bottom-right falls on the figure's black clothing, Sol uses lemon2 FAF6C8 there (approved)."
+ },
+ "explainer": {
+  "ground": ["#E3F0F5", "#FBFBF6"],
+  "type": "#16181C",
+  "type_soft": "#4A4E57",
+  "accent_role": "B3261E for falls in small type, E23A2E for cracks and big loss numerals",
+  "counter_role": "155E87 small text / 1C76A8 lines for the Fed, dollar, rupee, bond sale",
+  "hairline": "rgba(22,24,28,0.16)"
+ },
+ "seedream": "Editorial studio photograph, medium-format look: a seamless matte lemon-yellow paper sweep F3EC7A (not cream, not mustard, not gold), subjects in matte black and chrome, one soft white key light from front-left, a hard cerulean 1C76A8 rim light from behind, crisp contact shadows, fine film grain; signal red E23A2E only as a thin reflected line or a hairline crack; no black or dark background, no sunset or dawn light, no lettering, no numbers, no logos.",
+ "seedream_c": "Risograph print on uncoated paper FBFBF6 in three inks: fluorescent signal red E23A2E, cerulean blue 1C76A8 and riso yellow F3EC7A; halftone dots, slight mis-registration, ink grain and paper tooth, archive architectural photographs screened into halftone; no black ground, no lettering, no numbers, no logos.",
+ "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "#F3EC7A", "accent": "#E23A2E"}, "note": "cover: a = visor figure on the lemon sweep, red crack in the visor; c = riso collage on paper with lemon/red/cerulean inks"},
+  "2": {"palette": {"ground": "#E3F0F5", "accent": "#B3261E"}, "note": "lock-in board on ice: falls loss_text, rupee counter_text, GIFT in soft; data art fills >= half; no giant numeral side column (E030 resting)"},
+  "3": {"palette": {"ground": "#FAF6C8", "accent": "#155E87"}, "note": "signature art: the cover's figure back in a new pose on lemon2; story text on a lemon2 scrim over still ground; follow footer counter_text"},
+  "4": {"palette": {"ground": "#FBFBF6", "accent": "#B3261E"}, "note": "Tata Sons proof on paper: 180 days and 23.56% in ink; the reported bond sale in counter_text"},
+  "5": {"palette": {"ground": "#E3F0F5", "accent": "#E23A2E"}, "note": "the wild slide: full-bleed macro of the crack in cerulean light; one line in ink on an ice scrim"},
+  "6": {"palette": {"ground": "#F3EC7A", "accent": "#B3261E"}, "note": "stocks in focus on the lemon sweep; names in ink, reported IPOs in soft"},
+  "7": {"palette": {"ground": "#E3F0F5", "accent": "#155E87"}, "note": "watch list on ice; the lower base case in loss_text, US open and bond auction in counter_text"},
+  "8": {"palette": {"ground": "#FBFBF6", "accent": "#B3261E"}, "note": "solo follow on paper with picture art from the cover's world; not a solid colour card"}
+ },
+ "rhythm": "1 lemon picture · 2 ice · 3 lemon2 picture · 4 paper · 5 ice macro (wild) · 6 lemon · 7 ice · 8 paper picture follow. All light, no dark slide, so no light/dark alternation before a solid follow card (E218 resting).",
+ "rejected": "the bookmark's black ground and acid-green rim (No earth / noir; green repeats celadon 12-10 and teal 12-09); navy/violet (V-04); magenta (V-02); amber/saffron (overused); pale aqua as main ground (12-08); cream/tan (earth band)",
+ "approved": [
+  "#16181C", "#4A4E57", "#E23A2E", "#B3261E", "#1C76A8", "#155E87", "#1F6E45",
+  "#F3EC7A", "#FAF6C8", "#E3F0F5", "#FBFBF6",
+  "rgba(250,246,200,0.90)", "rgba(22,24,28,0.16)"
+ ]
+}

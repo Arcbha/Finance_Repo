@@ -14,16 +14,20 @@
   {
    "stage": "facts",
    "at": "2026-12-11T01:47:03Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-11T01:51:23Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "poster-artist cover options + colour",
- "updated": "2026-12-11T01:47:03Z",
+ "stage": "strategy",
+ "next": "cover option stills a/c",
+ "updated": "2026-12-11T01:51:23Z",
  "branch": "main",
  "where": "github",
- "agent": "planner",
+ "agent": "poster-artist",
  "progress": ""
 }
