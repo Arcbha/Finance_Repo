@@ -91,14 +91,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-12T21:03:07Z"
+  },
+  {
+   "stage": "fix-all",
+   "at": "2026-12-12T21:07:20Z"
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-rounds",
+ "stage": "fix-all",
  "next": "remaining audit gates, freshness + desk review, cover loop",
- "updated": "2026-12-12T21:03:07Z",
+ "updated": "2026-12-12T21:07:20Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

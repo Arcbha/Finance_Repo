@@ -705,7 +705,7 @@ def slide_html(s, n, N, T, transparent=False):
         s["_computed"] = txt
         body = f'''{kick}<div style="display:flex;align-items:baseline;gap:30px">
   <div class="hero m {tone}" data-t data-bg="{bg}" data-hero>{txt}</div>{tx("tag", label)}</div>
-  {tx("h2", s.get("title"), st("margin-top:22px;font-size:62px"))}
+  {tx("h2", s.get("title"), st("margin-top:22px;font-size:96px"))}
   <div style="margin-top:40px">{chart_svg(pts, T, tone)}</div>
   <div style="display:flex;justify-content:space-between;margin-top:8px">
     <div class="tag" data-t data-bg="{bg}">{fmt_date(pts[0]['date'])} · {indian(pts[0]['close'])}</div>
@@ -719,7 +719,7 @@ def slide_html(s, n, N, T, transparent=False):
           {tx("body sub", c.get("note"), st("font-size:34px"), b=surf)}</div>'''
         body = f'{kick}{tx("h2", s.get("title"), st("margin-bottom:44px"))}<div class="cols">{col(s["left"])}<div class="vs" data-t data-bg="{bg}">{html.escape(s.get("vs", "vs"))}</div>{col(s["right"])}</div>'
     elif t == "statement":
-        body = f'{kick}{tx("h1", s["text"], st("font-size:92px;line-height:1.04"))}{tx("body sub", s.get("note"), st("margin-top:40px"))}'
+        body = f'{kick}{tx("h1", s["text"], st("font-size:96px;line-height:1.04"))}{tx("body sub", s.get("note"), st("margin-top:40px"))}'
     elif t == "news":
         visual = (ROOT / s["image"]).resolve().as_uri()
         headline = tx("h2", s["title"], st("font-size:64px"))
@@ -1055,7 +1055,7 @@ def palette_history(slug, n_posts=5, n_reels=5):
 
 def font_history(slug, n_posts=6, n_reels=5):
     reg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
-    used = [(k, v["head"]) for k, v in [kv for kv in reg.items() if not same_post(kv[0], slug)][-n_posts:]]
+    used = [(k, v.get("head","")) for k, v in [kv for kv in reg.items() if not same_post(kv[0], slug)][-n_posts:]]
     reels = sorted((p for p in (ROOT / "studio/reels").iterdir() if (p / "shots").is_dir()), key=lambda q: q.stat().st_mtime)[-n_reels:]
     for r in reels:
         if r.name.startswith(slug.split("-")[0]) and "carousel" in r.name:
