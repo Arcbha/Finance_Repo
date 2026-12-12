@@ -40,13 +40,17 @@
   {
    "stage": "cover-art2",
    "at": "2026-12-12T21:27:19Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-12T21:31:27Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "blocked",
- "stage": "cover-art2",
- "updated": "2026-12-12T21:27:19Z",
+ "stage": "cover-options",
+ "updated": "2026-12-12T21:31:27Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

@@ -420,6 +420,49 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "title": "Banks said no to the Fed.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-11-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-11-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-12T21:31:25Z",
+   "created": "2026-12-11T10:04:10Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-11-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The house said no",
+      "idea": null,
+      "beats": "The vault door answers the reference: the same paper-craft theatre, but the refusal is now a shut wheel lit from the side, not a lit facade — acting in the metal, idea in the closed round.",
+      "src": "studio/posters/postmarket-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The vault door",
+      "idea": null,
+      "beats": "The vault door answers the reference: the same paper-craft theatre, but the refusal is now a shut wheel lit from the side, not a lit facade — acting in the metal, idea in the closed round.",
+      "src": "studio/posters/postmarket-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "premarket-2026-12-11",
    "kind": "carousel",
    "title": "Wall Street cracked. India opens into it.",

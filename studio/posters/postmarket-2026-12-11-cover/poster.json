@@ -1,0 +1,39 @@
+{
+ "slug": "postmarket-2026-12-11-cover",
+ "title": "Banks said no to the Fed",
+ "date": "2026-12-11",
+ "kind": "cover",
+ "for": "carousel-cover",
+ "mode": "learn",
+ "build": "code",
+ "face": "outside",
+ "coverTest": {
+  "world": "place = a gilded theatre after the show \u00b7 number = Nifty +0.87%, carried by the bank star in the main spot \u00b7 props = the Fed's discarded script, the rider in the second spot, the barrel rolling into the pit \u00b7 headline = the claim.",
+  "story": {
+   "news": "India's banks voted against the Fed: Nifty +0.87% to 25,941.95 while Brent \u22126.5% to $84.30.",
+   "shows": "the banks as the show's star refusing the Fed's script, which a stranger reads as banks beat the Fed today.",
+   "mode": "metaphor",
+   "why": "The gilded house and the star in the spot make a refusal a public event, not a bank note."
+  },
+  "route": "reimagine",
+  "routeWhy": "The editor's theatre stage becomes a curtain call where each prop is one story of the session; the claim refuses the Fed's script.",
+  "artwork": {
+   "chose": "bm-20261128-191440-shots-39",
+   "taste": "gilded theatre stage, two huge spotlight lamps, a performer \u2014 warm gold light in a dark house",
+   "why": "The editor's bookmark: 'which stocks had the spotlight on them today'."
+  },
+  "base": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
+  "typePx": 128,
+  "contrast": 15.2,
+  "score": 9
+ },
+ "chosen": "a",
+ "motion": {
+  "action": "The two spotlight beams sweep a slow arc across the boards, the dust in the light drifts and the curtain ropes ripple.",
+  "still": "the dark house, the marquee wall, the footlights, the headline area",
+  "loop": "pingpong"
+ },
+ "carousel": "postmarket-2026-12-11",
+ "html": "poster.html",
+ "created": "2026-12-11"
+}
