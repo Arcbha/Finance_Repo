@@ -1,156 +1,159 @@
 {
- "date": "2026-12-12",
- "edition": "midday",
- "status": "menu",
- "made": "2026-12-12T11:55:00+05:30",
- "decide_by": "2026-12-12T12:30:00+05:30",
- "excluded": [
-  {
-   "subject": "Jewellery retailers after the gold crash",
-   "why": "midday deep dive 2026-12-11"
-  },
-  {
-   "subject": "India's new 10-year bond",
-   "why": "evening deep dive 2026-12-11"
-  },
-  {
-   "subject": "Tata Sons, HFCL, Swiggy/Instamart, Sagarmala, whisky/Scotch, Tata Steel/APL Apollo, HG Infra, Mahavitaran, KSH",
-   "why": "deep dives of the last 7 days"
-  },
-  {
-   "subject": "Gold and silver weekly loss, Fed rate hike",
-   "why": "premarket and postmarket 2026-12-11 lead stories; jewellers covered yesterday"
-  },
-  {
-   "subject": "Wall Street week ahead (Oracle, Micron), STOXX 600, Anthropic in Nasdaq 100, Nvidia chip-smuggling probe",
-   "why": "roundup or global material with no Indian money in play on a Saturday"
-  },
-  {
-   "subject": "Best stocks to buy lists, GAIL interim dividend, Shreeji/Mittal bonus and reverse split dates",
-   "why": "tips or small corporate actions, not deep-dive subjects"
-  }
- ],
- "top": "c1",
- "candidates": [
-  {
-   "id": "c1",
-   "lens": "stock",
-   "subject": "SAIL and the government's share sale (OFS)",
-   "title": "Retail skipped SAIL's sale. Big funds didn't.",
-   "why_today": "Retail bids closed Friday at 16.5% of the reserved quota while non-retail demand ran 6.74 times on day one.",
-   "angle": "How an offer for sale is priced and who it is built for: why the government sells at a discount, why institutions fill it first and what a thin retail book says.",
-   "not_a_repeat": "Not in any pre/post-market slide of 11 Dec or a deep dive in the last 7 days.",
-   "figures": [
-    "Retail 47.83 lakh shares bid vs 2.89 crore reserved",
-    "Non-retail 2.22 crore shares bid, 6.74 times subscribed",
-    "Issue 16.5% subscribed in the retail window"
-   ],
-   "sources": [
+  "date": "2026-12-12",
+  "edition": "midday",
+  "status": "auto",
+  "made": "2026-12-12T11:55:00+05:30",
+  "decide_by": "2026-12-12T12:30:00+05:30",
+  "excluded": [
     {
-     "outlet": "ET",
-     "url": "https://economictimes.indiatimes.com/markets/stocks/news/retail-investors-give-sail-ofs-a-miss-issue-subscribed-16-5/articleshow/136672203.cms"
+      "subject": "Jewellery retailers after the gold crash",
+      "why": "midday deep dive 2026-12-11"
     },
     {
-     "outlet": "NSE OFS bid data (primary)",
-     "url": "https://www.nseindia.com/market-data/offer-for-sale"
-    }
-   ]
-  },
-  {
-   "id": "c2",
-   "lens": "macro",
-   "subject": "India-Canada trade, a $70 billion target by 2030",
-   "title": "India and Canada want $70 billion of trade",
-   "why_today": "Modi's Canada visit set the $70 billion by 2030 goal while the CEPA pact is still being finalised.",
-   "angle": "What $70 billion means against today's trade, which Indian sectors sell to Canada and buy from it, and why a pact after strained ties matters for exporters.",
-   "not_a_repeat": "Not in pre/post-market of 11 Dec; no trade-deal deep dive in 7 days.",
-   "figures": [
-    "$70 billion bilateral trade target by 2030",
-    "CEPA still to be finalised",
-    "today's trade base (from the commerce ministry)"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/news/india/pm-modi-says-india-canada-expect-70-billion-in-trade-by-2030-as-two-sides-work-to-finalise-cepa-amid-strained-relations-11797051044932.html"
+      "subject": "India's new 10-year bond",
+      "why": "evening deep dive 2026-12-11"
     },
     {
-     "outlet": "Ministry of Commerce (primary)",
-     "url": "https://commerce.gov.in"
-    }
-   ]
-  },
-  {
-   "id": "c3",
-   "lens": "stock",
-   "subject": "SpiceJet and the SEBI probe",
-   "title": "SEBI is reading SpiceJet's books",
-   "why_today": "A Mint report says SEBI is examining the airline's accounts and use of company funds from the past couple of years.",
-   "angle": "What a preliminary SEBI look at accounts is and isn't, how an airline's cash really moves, and what shareholders can read from filings today.",
-   "not_a_repeat": "IndiGo vs SpiceJet was only a candidate on 11 Dec midday and never built.",
-   "figures": [
-    "Probe at a preliminary stage, no findings made",
-    "Scope: accounts and results of the past couple of years, use of funds",
-    "SpiceJet's latest reported loss and debt (from its filings)"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/companies/death-knell-for-spicejet-sebi-deepens-probe-as-airline-fights-for-survival-over-disclosure-violation-says-report-11797052529318.html"
+      "subject": "Tata Sons, HFCL, Swiggy/Instamart, Sagarmala, whisky/Scotch, Tata Steel/APL Apollo, HG Infra, Mahavitaran, KSH",
+      "why": "deep dives of the last 7 days"
     },
     {
-     "outlet": "BSE/NSE filings (primary)",
-     "url": "https://www.bseindia.com"
-    }
-   ]
-  },
-  {
-   "id": "c4",
-   "lens": "sector",
-   "subject": "Microfinance lenders and Svatantra Microfin's IPO",
-   "title": "Microfinance's ₹2,115 crore test opens Wednesday",
-   "why_today": "Svatantra Microfin set a ₹104-110 band; the issue runs 16-18 December, about ₹750 crore of it an offer for sale.",
-   "angle": "What a small-loan lender earns and risks per rupee lent, and how to read a microfinance IPO: fresh issue vs the sellers' share.",
-   "not_a_repeat": "IPO opens next week; not in pre/post-market of 11 Dec or recent deep dives.",
-   "figures": [
-    "₹2,115 crore IPO, band ₹104-110",
-    "Opens 16 Dec, closes 18 Dec",
-    "About ₹750 crore is an offer for sale"
-   ],
-   "sources": [
-    {
-     "outlet": "ET",
-     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ananya-birla-led-svatantra-microfin-announces-price-band-for-rs-2115-crore-ipo-check-details/articleshow/136671939.cms"
+      "subject": "Gold and silver weekly loss, Fed rate hike",
+      "why": "premarket and postmarket 2026-12-11 lead stories; jewellers covered yesterday"
     },
     {
-     "outlet": "Company RHP (primary)",
-     "url": "https://www.sebi.gov.in"
-    }
-   ]
-  },
-  {
-   "id": "c5",
-   "lens": "stock",
-   "subject": "Oyo parent PRISM's IPO book",
-   "title": "Who put ₹800 crore into Oyo on day one?",
-   "why_today": "Day 1: 40% subscribed, ₹800 crore of bids, employees 3.06 times, QIB 51%, retail 47%.",
-   "angle": "How to read a day-one book: why employees lead, why the last day matters and what the ₹3,350 crore is for.",
-   "not_a_repeat": "Pre-market of 11 Dec had the Oyo anchor book as one slide; this reads the open book. Weakest on repeat, ranked last.",
-   "figures": [
-    "₹3,350 crore IPO",
-    "40% subscribed on day one, bids over ₹800 crore",
-    "Employees 3.06x, QIB 51%, retail 47%"
-   ],
-   "sources": [
-    {
-     "outlet": "ET",
-     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/oyo-parent-prisms-ipo-attracts-bids-worth-over-rs-800-crore-on-day-1-employee-portion-subscribed-3-06-times/articleshow/136673179.cms"
+      "subject": "Wall Street week ahead (Oracle, Micron), STOXX 600, Anthropic in Nasdaq 100, Nvidia chip-smuggling probe",
+      "why": "roundup or global material with no Indian money in play on a Saturday"
     },
     {
-     "outlet": "NSE IPO bidding data (primary)",
-     "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      "subject": "Best stocks to buy lists, GAIL interim dividend, Shreeji/Mittal bonus and reverse split dates",
+      "why": "tips or small corporate actions, not deep-dive subjects"
     }
-   ]
-  }
- ]
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "SAIL and the government's share sale (OFS)",
+      "title": "Retail skipped SAIL's sale. Big funds didn't.",
+      "why_today": "Retail bids closed Friday at 16.5% of the reserved quota while non-retail demand ran 6.74 times on day one.",
+      "angle": "How an offer for sale is priced and who it is built for: why the government sells at a discount, why institutions fill it first and what a thin retail book says.",
+      "not_a_repeat": "Not in any pre/post-market slide of 11 Dec or a deep dive in the last 7 days.",
+      "figures": [
+        "Retail 47.83 lakh shares bid vs 2.89 crore reserved",
+        "Non-retail 2.22 crore shares bid, 6.74 times subscribed",
+        "Issue 16.5% subscribed in the retail window"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/stocks/news/retail-investors-give-sail-ofs-a-miss-issue-subscribed-16-5/articleshow/136672203.cms"
+        },
+        {
+          "outlet": "NSE OFS bid data (primary)",
+          "url": "https://www.nseindia.com/market-data/offer-for-sale"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "macro",
+      "subject": "India-Canada trade, a $70 billion target by 2030",
+      "title": "India and Canada want $70 billion of trade",
+      "why_today": "Modi's Canada visit set the $70 billion by 2030 goal while the CEPA pact is still being finalised.",
+      "angle": "What $70 billion means against today's trade, which Indian sectors sell to Canada and buy from it, and why a pact after strained ties matters for exporters.",
+      "not_a_repeat": "Not in pre/post-market of 11 Dec; no trade-deal deep dive in 7 days.",
+      "figures": [
+        "$70 billion bilateral trade target by 2030",
+        "CEPA still to be finalised",
+        "today's trade base (from the commerce ministry)"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/india/pm-modi-says-india-canada-expect-70-billion-in-trade-by-2030-as-two-sides-work-to-finalise-cepa-amid-strained-relations-11797051044932.html"
+        },
+        {
+          "outlet": "Ministry of Commerce (primary)",
+          "url": "https://commerce.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "stock",
+      "subject": "SpiceJet and the SEBI probe",
+      "title": "SEBI is reading SpiceJet's books",
+      "why_today": "A Mint report says SEBI is examining the airline's accounts and use of company funds from the past couple of years.",
+      "angle": "What a preliminary SEBI look at accounts is and isn't, how an airline's cash really moves, and what shareholders can read from filings today.",
+      "not_a_repeat": "IndiGo vs SpiceJet was only a candidate on 11 Dec midday and never built.",
+      "figures": [
+        "Probe at a preliminary stage, no findings made",
+        "Scope: accounts and results of the past couple of years, use of funds",
+        "SpiceJet's latest reported loss and debt (from its filings)"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/companies/death-knell-for-spicejet-sebi-deepens-probe-as-airline-fights-for-survival-over-disclosure-violation-says-report-11797052529318.html"
+        },
+        {
+          "outlet": "BSE/NSE filings (primary)",
+          "url": "https://www.bseindia.com"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "sector",
+      "subject": "Microfinance lenders and Svatantra Microfin's IPO",
+      "title": "Microfinance's ₹2,115 crore test opens Wednesday",
+      "why_today": "Svatantra Microfin set a ₹104-110 band; the issue runs 16-18 December, about ₹750 crore of it an offer for sale.",
+      "angle": "What a small-loan lender earns and risks per rupee lent, and how to read a microfinance IPO: fresh issue vs the sellers' share.",
+      "not_a_repeat": "IPO opens next week; not in pre/post-market of 11 Dec or recent deep dives.",
+      "figures": [
+        "₹2,115 crore IPO, band ₹104-110",
+        "Opens 16 Dec, closes 18 Dec",
+        "About ₹750 crore is an offer for sale"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ananya-birla-led-svatantra-microfin-announces-price-band-for-rs-2115-crore-ipo-check-details/articleshow/136671939.cms"
+        },
+        {
+          "outlet": "Company RHP (primary)",
+          "url": "https://www.sebi.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "lens": "stock",
+      "subject": "Oyo parent PRISM's IPO book",
+      "title": "Who put ₹800 crore into Oyo on day one?",
+      "why_today": "Day 1: 40% subscribed, ₹800 crore of bids, employees 3.06 times, QIB 51%, retail 47%.",
+      "angle": "How to read a day-one book: why employees lead, why the last day matters and what the ₹3,350 crore is for.",
+      "not_a_repeat": "Pre-market of 11 Dec had the Oyo anchor book as one slide; this reads the open book. Weakest on repeat, ranked last.",
+      "figures": [
+        "₹3,350 crore IPO",
+        "40% subscribed on day one, bids over ₹800 crore",
+        "Employees 3.06x, QIB 51%, retail 47%"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/oyo-parent-prisms-ipo-attracts-bids-worth-over-rs-800-crore-on-day-1-employee-portion-subscribed-3-06-times/articleshow/136673179.cms"
+        },
+        {
+          "outlet": "NSE IPO bidding data (primary)",
+          "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+        }
+      ]
+    }
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-12T12:33:17+05:30",
+  "by": "scheduler"
 }
