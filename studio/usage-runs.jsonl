@@ -124,3 +124,4 @@
 {"at": "2026-12-12T06:11:53+00:00", "kind": "flowviz", "slug": "flow-2026-12-12", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 619789, "minutes": 2.1, "status": "failed"}
 {"at": "2026-12-12T06:20:42+00:00", "kind": "menu", "slug": "menu-midday-2026-12-12", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 860791, "minutes": 1.1, "status": "done"}
 {"at": "2026-12-12T07:18:46+00:00", "kind": "midday", "slug": "midday-2026-12-12", "account": "main", "accounts": ["main"], "session_pct": 113.0, "weekly_pct": 2.0, "tokens": 4105646, "minutes": 14.6, "status": "done"}
+{"at": "2026-12-12T09:54:33+00:00", "kind": "revise", "slug": "midday-2026-12-12", "account": "main", "accounts": ["main"], "session_pct": 22.0, "weekly_pct": 2.0, "tokens": 10117683, "minutes": 25.7, "status": "failed"}

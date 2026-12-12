@@ -1,145 +1,146 @@
 {
- "id": "midday-2026-12-12",
- "started": "2026-12-12T07:08:13Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-12T07:08:13Z",
-   "note": "/deepdive midday 2026-12-12"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-12T07:09:49Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-12T07:13:28Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-12T07:13:44Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-12T07:17:44Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T07:18:42Z",
-   "note": "Facts (notes.md, 10 two-source ET figures), colorist palette + cover-strategy.md and both cover arts (art-a papercraft forklift, art-c hot coil; viewed, both good) are done. Flash hit 25 turns with no file written on the cover-pages stage (poster.json, concepts a/c, concepts.json, carousel --options not built). Needs the Sol coordinator: build those, run poster.py concepts + carousel.py --options, stop at COVER OPTIONS. Caution: only ET sources reached; 16.5% retail figure is single-source."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-12T07:20:28Z"
-  },
-  {
-   "stage": "cover-poster-spec",
-   "at": "2026-12-12T07:20:28Z"
-  },
-  {
-   "stage": "cover-concept-metadata",
-   "at": "2026-12-12T07:22:05Z"
-  },
-  {
-   "stage": "cover-options-manifest",
-   "at": "2026-12-12T07:22:55Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-12T07:22:55Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T07:22:55Z",
-   "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T07:23:10Z",
-   "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T07:23:19Z",
-   "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
-  },
-  {
-   "stage": "cover-final",
-   "at": "2026-12-12T09:30:35Z"
-  },
-  {
-   "stage": "copy-2-4",
-   "at": "2026-12-12T09:32:00Z"
-  },
-  {
-   "stage": "copy-5-8",
-   "at": "2026-12-12T09:33:22Z"
-  },
-  {
-   "stage": "slides-2-3",
-   "at": "2026-12-12T09:36:04Z"
-  },
-  {
-   "stage": "slides-2-3",
-   "at": "2026-12-12T09:36:15Z"
-  },
-  {
-   "stage": "slides-4-5",
-   "at": "2026-12-12T09:38:19Z"
-  },
-  {
-   "stage": "slides-6-7",
-   "at": "2026-12-12T09:40:19Z"
-  },
-  {
-   "stage": "fix-1",
-   "at": "2026-12-12T09:42:54Z"
-  },
-  {
-   "stage": "fix-2",
-   "at": "2026-12-12T09:49:31Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-12T09:54:29Z",
-   "note": "Audit: only the cover loop gates fail (alive 0.798 vs 0.80 after the one allowed retake; cover motion honest follows). Desk fixes applied verbatim; freshness PASS."
-  }
- ],
- "command": "/deepdive midday 2026-12-12",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-12T09:54:29Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "",
- "cost": {
-  "session_pct": 113.0,
-  "weekly_pct": 2.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-12",
+  "started": "2026-12-12T07:08:13Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-12T07:08:13Z",
+      "note": "/deepdive midday 2026-12-12"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-12T07:09:49Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-12T07:13:28Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-12T07:13:44Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-12T07:17:44Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:18:42Z",
+      "note": "Facts (notes.md, 10 two-source ET figures), colorist palette + cover-strategy.md and both cover arts (art-a papercraft forklift, art-c hot coil; viewed, both good) are done. Flash hit 25 turns with no file written on the cover-pages stage (poster.json, concepts a/c, concepts.json, carousel --options not built). Needs the Sol coordinator: build those, run poster.py concepts + carousel.py --options, stop at COVER OPTIONS. Caution: only ET sources reached; 16.5% retail figure is single-source."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-12T07:20:28Z"
+    },
+    {
+      "stage": "cover-poster-spec",
+      "at": "2026-12-12T07:20:28Z"
+    },
+    {
+      "stage": "cover-concept-metadata",
+      "at": "2026-12-12T07:22:05Z"
+    },
+    {
+      "stage": "cover-options-manifest",
+      "at": "2026-12-12T07:22:55Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-12T07:22:55Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:22:55Z",
+      "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:23:10Z",
+      "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:23:19Z",
+      "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
+    },
+    {
+      "stage": "cover-final",
+      "at": "2026-12-12T09:30:35Z"
+    },
+    {
+      "stage": "copy-2-4",
+      "at": "2026-12-12T09:32:00Z"
+    },
+    {
+      "stage": "copy-5-8",
+      "at": "2026-12-12T09:33:22Z"
+    },
+    {
+      "stage": "slides-2-3",
+      "at": "2026-12-12T09:36:04Z"
+    },
+    {
+      "stage": "slides-2-3",
+      "at": "2026-12-12T09:36:15Z"
+    },
+    {
+      "stage": "slides-4-5",
+      "at": "2026-12-12T09:38:19Z"
+    },
+    {
+      "stage": "slides-6-7",
+      "at": "2026-12-12T09:40:19Z"
+    },
+    {
+      "stage": "fix-1",
+      "at": "2026-12-12T09:42:54Z"
+    },
+    {
+      "stage": "fix-2",
+      "at": "2026-12-12T09:49:31Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-12T09:54:29Z",
+      "note": "Audit: only the cover loop gates fail (alive 0.798 vs 0.80 after the one allowed retake; cover motion honest follows). Desk fixes applied verbatim; freshness PASS."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 113.0,
+  "command": "/deepdive midday 2026-12-12",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-12T09:54:29Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "cost": {
+    "session_pct": 22.0,
     "weekly_pct": 2.0,
-    "minutes": 14.6
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 22.0,
+        "weekly_pct": 2.0,
+        "minutes": 25.7
+      }
+    },
+    "tokens": {
+      "input": 238,
+      "output": 62767,
+      "cache_read": 9662351,
+      "cache_write": 392327,
+      "total": 10117683
+    },
+    "minutes": 25.7,
+    "failovers": 0,
+    "finished": "2026-12-12T09:54:33+00:00",
+    "kind": "revise",
+    "total_pct": 135.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 100,
-   "output": 29074,
-   "cache_read": 3906195,
-   "cache_write": 170277,
-   "total": 4105646
-  },
-  "minutes": 14.6,
-  "failovers": 0,
-  "window_reset": true,
-  "finished": "2026-12-12T07:18:46+00:00",
-  "kind": "midday"
- },
- "_ref": "local"
+  "_ref": "local"
 }

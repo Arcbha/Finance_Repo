@@ -3,11 +3,42 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-12T14:54:05+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-12T14:54:05+05:30",
   "started": "2026-12-12T14:57:30+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "Use a verified Seedream source from studio/carousels/midday-2026-12-12/assets/seedream.",
+  "finished": "2026-12-12T15:24:40+05:30",
+  "cost": {
+    "session_pct": 22.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 22.0,
+        "weekly_pct": 2.0,
+        "minutes": 25.7
+      }
+    },
+    "tokens": {
+      "input": 238,
+      "output": 62767,
+      "cache_read": 9662351,
+      "cache_write": 392327,
+      "total": 10117683
+    },
+    "minutes": 25.7,
+    "failovers": 0,
+    "finished": "2026-12-12T09:54:33+00:00",
+    "kind": "revise",
+    "total_pct": 135.0,
+    "runs": 2
+  }
 }
