@@ -1,0 +1,79 @@
+{
+  "title": "Wall Street cracked. India opens into it.",
+  "story": "premarket-2026-12-11",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-11",
+  "size": [
+    1080,
+    1350
+  ],
+  "scale": 2,
+  "references": [],
+  "concepts": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "from": "art/a.png"
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "from": "art/c.png"
+    }
+  ],
+  "moves": [],
+  "newMove": "The headline rides the empty top of the picture as one tight condensed block, so the art's single still area carries the words and the figure keeps its face.",
+  "fonts": {
+    "display": "Anton",
+    "body": "Inter"
+  },
+  "layers": [],
+  "html": "poster.html",
+  "facts": [],
+  "credits": [],
+  "caption": "",
+  "coverTest": {
+    "route": "reimagine",
+    "world": "the same lemon paper world as a.png: a flat lemon sweep, one visor figure and a red line, photographed as a print; option c is the same idea cut as a riso collage",
+    "claim": "Wall Street cracked overnight; India opens into the gap.",
+    "tension": "A crack in one market is an opening in another.",
+    "focal": "the visor figure's face, with the headline block above it on empty lemon",
+    "oneThing": "cracked opens",
+    "gap": "no link drawn between the Wall Street crack and India's opening price",
+    "typePx": 126,
+    "contrast": 8,
+    "score": 8,
+    "style": "condensed heavy grotesk in ink on flat lemon, one signal red word",
+    "base": "art/a.png",
+    "story": {
+      "news": "Wall Street's overnight crack sets India's opening print.",
+      "shows": "A visor figure holding still under a headline on empty lemon, a red line running behind.",
+      "mode": "learn",
+      "why": "The picture is still and the type is loud, so the crack is read as a hinge, not a crash."
+    },
+    "newMove": "Headline as one tight condensed block on the art's empty quarter, never a band over the face.",
+    "artwork": {
+      "offered": [
+        "bm-20261128-191440-shots-06-premarket-2026-12-11"
+      ],
+      "looked": "one studio plate: lemon sweep, single visor figure, one red line at frame right",
+      "chose": "a.png kept as drawn, upscaled; c.png recut as a riso collage of the same plate",
+      "why": "The plate's empty top is the only still field wide enough for 126px type without covering the visor.",
+      "taste": "flat lemon, printed ink, one accent — the house premarket surface"
+    },
+    "inspiration": []
+  },
+  "motion": {
+    "action": "a thin wisp of paper dust settles out of the crack and the red line glides a few pixels along the sweep",
+    "still": "the ground, the lemon field and the visor figure",
+    "loop": "cycle"
+  },
+  "created": "2026-12-11",
+  "leaderFace": {
+    "person": "Noel Tata",
+    "slide": 3,
+    "photo": "studio/carousels/premarket-2026-12-11/assets/noel-tata.jpg",
+    "source": "Tata Trusts official portrait (tatatrusts.org/about-tatatrusts/noel-n-tata), cropped from the site banner"
+  }
+}

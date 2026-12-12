@@ -420,6 +420,54 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-11",
+   "kind": "carousel",
+   "title": "Wall Street cracked. India opens into it.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg",
+     "full": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-12T21:19:35Z",
+   "created": "2026-12-11T01:42:54Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-11-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": null,
+      "idea": null,
+      "beats": null,
+      "src": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": null,
+      "idea": null,
+      "beats": [
+       "a hairline crack parts across the lemon paper",
+       "a thin wisp of dust lifts off the parting line",
+       "the visor figure turns its head to the opening",
+       "the red line runs through the gap and settles"
+      ],
+      "src": "studio/posters/premarket-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-12",
    "kind": "carousel",
    "title": "The seller set a ₹148 floor. Big funds piled in.",

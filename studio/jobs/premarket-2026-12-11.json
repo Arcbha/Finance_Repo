@@ -35,14 +35,18 @@
   {
    "stage": "cover-art",
    "at": "2026-12-12T21:16:06Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-12T21:19:43Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-art",
+ "stage": "cover-options",
  "next": "cover option stills a/c",
- "updated": "2026-12-12T21:16:06Z",
+ "updated": "2026-12-12T21:19:43Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
