@@ -86,9 +86,10 @@
    }
   },
   {
-   "type": "text",
+   "type": "clip",
    "slot": "explainer",
    "layout": "timeline-rail",
+   "medium": "editor-art",
    "motif": "reserve",
    "kicker": "How an OFS works",
    "heading": "Why sell\nbelow the\nmarket?",
@@ -97,25 +98,32 @@
     "A discount lets one seller clear 28.91 crore shares × ₹148 ≈ ₹4,279 crore in one session — *calculated*.",
     "Do it on the exchange and the price falls on every share sold."
    ],
-   "cite": "F3, F4 (B, C); notes: OFS explained",
+   "look": "forklift-full-shelf",
+   "artFact": "Seedream papercraft diorama: a queue of steel blue-grey paper coils on a paper conveyor, all passing through one burnt-orange paper gate arch.",
+   "chromeInk": "dark",
+   "src": "studio/carousels/midday-2026-12-12/build/slide-4.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-12/assets/seedream/slide-4.png"
+   ],
    "palette": {
-    "ink": "#13284A",
-    "soft": "#4B5873",
-    "accent": "#B23F0C",
-    "counter": "#00708F",
-    "hairline": "rgba(19,40,74,0.16)",
-    "scrim": "rgba(251,227,218,0.88)",
     "ground": "#FBE3DA",
-    "surface": "#FBE3DA"
-   }
+    "accent": "#B23F0C"
+   },
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "cite": "F3, F4 (B, C); notes: OFS explained",
+   "source": "notes.md facts table"
   },
   {
-   "type": "text",
+   "type": "clip",
    "slot": "wild",
-   "wild": true,
    "layout": "numeral-bleed",
+   "medium": "editor-art",
    "motif": "numeral",
-   "hero": "6.74x",
    "kicker": "What the book says",
    "heading": "6.74x\nwas the\nbook",
    "copy": [
@@ -123,17 +131,26 @@
     "Retail bids only on Friday.",
     "By the time you can bid, the book is public — *you read the answer after the pros wrote it*."
    ],
-   "cite": "F6, F9 (A, C)",
+   "look": "forklift-full-shelf",
+   "artFact": "Seedream papercraft diorama seen from outside: a teal paper crowd-block seated behind a wide paper window, a steel blue-grey paper trolley waiting by a blank notice board.",
+   "chromeInk": "dark",
+   "src": "studio/carousels/midday-2026-12-12/build/slide-5.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-12/assets/seedream/slide-5.png"
+   ],
    "palette": {
-    "ink": "#13284A",
-    "soft": "#4B5873",
-    "accent": "#B23F0C",
-    "counter": "#00708F",
-    "hairline": "rgba(19,40,74,0.16)",
-    "scrim": "rgba(251,227,218,0.88)",
     "ground": "#F5CFC2",
-    "surface": "#F5CFC2"
-   }
+    "accent": "#B23F0C"
+   },
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "cite": "F6, F9 (A, C)",
+   "source": "notes.md facts table",
+   "hero": "6.74x"
   },
   {
    "type": "text",
