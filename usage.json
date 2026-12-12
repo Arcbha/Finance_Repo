@@ -1,0 +1,29 @@
+{
+ "updated": "2026-12-12T10:41:25+00:00",
+ "accounts": [
+  {
+   "label": "main",
+   "ok": true,
+   "session": {
+    "left": 68,
+    "resets_at": "2026-12-12T12:10:00+00:00"
+   },
+   "weekly": {
+    "left": 90,
+    "resets_at": "2026-12-18T04:00:00+00:00"
+   }
+  },
+  {
+   "label": "B",
+   "ok": true,
+   "session": {
+    "left": 100,
+    "resets_at": "2026-12-12T15:40:00+00:00"
+   },
+   "weekly": {
+    "left": 3,
+    "resets_at": "2026-12-12T20:00:00+00:00"
+   }
+  }
+ ]
+}
