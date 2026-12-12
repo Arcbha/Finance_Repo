@@ -3,6 +3,8 @@
   "recurring": "flowviz",
   "date": "2026-12-12",
   "slug": "flow-2026-12-12",
-  "status": "started",
-  "started": "2026-12-12T11:40:06+05:30"
+  "status": "failed",
+  "started": "2026-12-12T11:40:06+05:30",
+  "finished": "2026-12-12T11:44:56+05:30",
+  "error": "Flowviz source gate failed after two Flash attempts; two independent sources are still required."
 }

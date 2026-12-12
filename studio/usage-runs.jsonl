@@ -121,3 +121,4 @@
 {"at": "2026-12-11T13:12:31+00:00", "kind": "menu", "slug": "menu-evening-2026-12-11", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 425877, "minutes": 2.8, "status": "done"}
 {"at": "2026-12-11T14:17:32+00:00", "kind": "evening", "slug": "evening-2026-12-11", "account": "main", "accounts": ["main"], "session_pct": 28.0, "weekly_pct": 2.0, "tokens": 4476968, "minutes": 12.6, "status": "done"}
 {"at": "2026-12-11T15:44:59+00:00", "kind": "revise", "slug": "evening-2026-12-11", "account": "main", "accounts": ["main"], "session_pct": 8.0, "weekly_pct": 1.0, "tokens": 3135644, "minutes": 15.6, "status": "failed"}
+{"at": "2026-12-12T06:11:53+00:00", "kind": "flowviz", "slug": "flow-2026-12-12", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 619789, "minutes": 2.1, "status": "failed"}

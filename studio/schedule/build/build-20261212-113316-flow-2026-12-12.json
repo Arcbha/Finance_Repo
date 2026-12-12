@@ -5,10 +5,40 @@
   "item": "2026-12-12-flowviz",
   "prefer": "main",
   "added": "2026-12-12T11:33:16+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-12T11:33:22+05:30",
   "started": "2026-12-12T11:38:21+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "flow-2026-12-12 · flowviz · audit FAIL (two independent sources still required after both Flash attempts reached their tool-call limits) · cover line unverified",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-12T11:45:08+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.1
+      }
+    },
+    "tokens": {
+      "input": 22,
+      "output": 3025,
+      "cache_read": 552766,
+      "cache_write": 63976,
+      "total": 619789
+    },
+    "minutes": 2.1,
+    "failovers": 0,
+    "finished": "2026-12-12T06:11:53+00:00",
+    "kind": "flowviz"
+  }
 }
