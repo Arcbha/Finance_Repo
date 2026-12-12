@@ -26,8 +26,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 10 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** midday-2026-12-12 — slide 1 is a still
-- **Cleared before** on evening-2026-12-10 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-10-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on midday-2026-12-11 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-11-cover/loop.mp4
+- **Cleared before** on midday-2026-12-12 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-12-cover/loop.mp4
 
 ## Spacing — failed in 10 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -37,9 +37,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** midday-2026-12-12 — review verdict is not PASS; measured close to midday-2026-12-11 (top-3 0.726) but the review names nothing they share — look again at slide 06 vs midday-2026-12-11 07
-- **Cleared before** on midday-2026-12-11 by changing: `slides[5].copy[0]` → Kalyan Jewellers' share price: down more than 6%, from ₹710.60 on Thursday to a ; `slides[5].copy[2]` → Titan Company's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower.; `slides[6].copy[4]` → Gold's fall is a discount at the counter and a markdown in the vault.
+- **Last seen:** midday-2026-12-12 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-12 by changing: `slides[2].chromeColors.brand` → #FDF4EF; `slides[2].chromeColors.swipe` → #FDF4EF; `slides[2].chromeColors.wm` → #FDF4EF; `slides[2].chromeInk`
+- **Cleared before** on midday-2026-12-12 by changing: `slides[1].copy[0]` → The government set SAIL's share-sale floor at ₹148 a share.; `slides[2].copy[0]` → Only big funds (institutions) could bid on Thursday.; `slides[3].copy[1]` → A discount lets one seller sell 28.91 crore shares, about ₹4,279 crore at ₹148 (; `slides[4].heading` → Big funds bid
+6.74 times
+the first slice.
 
 ## Text contrast — failed in 8 of the last 10 posts
 - **Needs:** WCAG AA
@@ -88,6 +90,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
 - **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
 
+## Cover motion honest — failed in 5 of the last 10 posts
+- **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
+- **Last seen:** midday-2026-12-12 — seedance · action: The teal paper forklift keeps lifting its steel coil up and lowering it down in one continuous smooth rhythm with no pause, the coil swaying slightly on the forks the whole time, while the small paper price tag on the coi
+- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
+- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
+
 ## Carousel chrome zones — failed in 5 of the last 10 posts
 - **Last seen:** midday-2026-12-12 — text in the bar/footer zone: The seller set a ₹14  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
 - **Cleared before** on evening-2026-12-11-cover by changing: `coverTest.base` → studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png; `coverTest.language.medium` → cel-shaded painted manga illustration
@@ -107,12 +115,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Loop clip matches plate — failed in 4 of the last 10 posts
 - **Last seen:** premarket-2026-12-10 — Δ 12.5
 - **Cleared before** on premarket-2026-12-10-cover by changing: `motion.review` → pass: the six strip frames run the same thing — the jade ribbons on the right cl
-
-## Cover motion honest — failed in 4 of the last 10 posts
-- **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-- **Last seen:** premarket-2026-12-10 — seedance · action: The jade ribbons on the right of the marble rotunda climb steadily upward, sliding past the level oxblood ribbon, then settle back to the same height, two even cycles. The picture keeps its exact brightness and exposure —
-- **Cleared before** on postmarket-2026-12-09 by changing: `slides[0].clip.from`; `slides[0].clip.src`; `slides[0].clip.to`
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[1].copy[0]` → Nifty closed 36.65 points under 26,000.; `slides[1].copy[1]` → Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. ; `slides[1].copy[2]`; `slides[1].heading` → Nifty closed 36.65 points under 26,000.
 
 ## Same artist — failed in 4 of the last 10 posts
 - **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)

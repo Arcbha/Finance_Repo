@@ -427,9 +427,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-12/01.jpg",
-     "full": "studio/carousels/midday-2026-12-12/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-12/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-12/01.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/01.mp4"
     },
     {
      "type": "image",
@@ -468,7 +469,7 @@
     }
    ],
    "caption": "SAIL offer for sale: the floor was ₹148, 8.8% under the previous close, and institutional bids covered the book.\nT\nR\nM\ng\nz\n·\nm\ny\n2\n0\n6\n-",
-   "rendered": "2026-12-12T09:49:30Z",
+   "rendered": "2026-12-12T09:54:25Z",
    "created": "2026-12-12T07:08:13Z",
    "coverOptions": {
     "poster": "midday-2026-12-12-cover",

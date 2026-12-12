@@ -91,7 +91,8 @@
     "photo band across the top of a slide with text below",
     "art band across the top fading into text",
     "art band along the foot fading into text",
-    "headline plus body text block with a photo band dissolving at the foot, on slide 6"
+    "headline plus body text block with a photo band dissolving at the foot, on slide 6",
+    "headline over body text"
    ],
    "concepts": [
     "frame",
@@ -4789,7 +4790,8 @@
   "E606": {
    "name": "toy forklift and steel coil miniature diorama photo on cover",
    "aliases": [
-    "miniature toy forklift and steel coils diorama photographed on pink ground"
+    "miniature toy forklift and steel coils diorama photographed on pink ground",
+    "toy forklift and steel coils miniature diorama photo"
    ],
    "concepts": [
     "coil",
@@ -4922,7 +4924,9 @@
   },
   "E618": {
    "name": "full-bleed photo with a frosted text card over it",
-   "aliases": [],
+   "aliases": [
+    "frosted text card over a photo"
+   ],
    "concepts": [
     "card",
     "frost",
@@ -4957,6 +4961,54 @@
    "aliases": [],
    "concepts": [
     "e"
+   ]
+  },
+  "E622": {
+   "name": "art column along one side beside text",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bars",
+    "side",
+    "text"
+   ]
+  },
+  "E623": {
+   "name": "crowd of small figurines in a row",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "figurin",
+    "row"
+   ]
+  },
+  "E624": {
+   "name": "orange handle arch prop",
+   "aliases": [],
+   "concepts": [
+    "arch",
+    "handle",
+    "orange",
+    "prop"
+   ]
+  },
+  "E625": {
+   "name": "solo follow slide with logo badge",
+   "aliases": [],
+   "concepts": [
+    "badge",
+    "follow",
+    "logo",
+    "solo"
+   ]
+  },
+  "E626": {
+   "name": "headline over body text",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "headline",
+    "text"
    ]
   }
  },
@@ -5927,10 +5979,10 @@
   },
   "midday-2026-12-12": {
    "elements": [
-    "E005"
+    "E626"
    ],
    "phrases": [
-    "photo strip fading into the foot of the slide"
+    "headline over body text"
    ]
   }
  }

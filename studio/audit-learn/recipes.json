@@ -3133,29 +3133,6 @@
  ],
  "Cover moves": [
   {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:37:48Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/evening-2026-12-09-cover/loop.mp4"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:23:14Z",
@@ -3231,20 +3208,22 @@
      "to": "studio/posters/midday-2026-12-11-cover/loop.mp4"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:53:17Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-12-cover/loop.mp4"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T12:15:14Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -3327,6 +3306,34 @@
      "path": "slides[2].chromeInk",
      "from": "dark",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:54:22Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "SAIL set its share-sale floor at ₹148 a share.",
+     "to": "The government set SAIL's share-sale floor at ₹148 a share."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Only institutions could bid on Thursday.",
+     "to": "Only big funds (institutions) could bid on Thursday."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "A discount lets one seller sell 28.91 crore shares, about ₹4,279 crore at ₹148 (",
+     "to": "A discount lets one seller sell 28.91 crore shares, about ₹4,279 crore at ₹148 ("
+    },
+    {
+     "path": "slides[4].heading",
+     "from": "Big funds bid\n6.74 times\nthe offer.",
+     "to": "Big funds bid\n6.74 times\nthe first slice."
     }
    ]
   }

@@ -16,7 +16,10 @@
     "brand": "#13284A",
     "swipe": "#13284A"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "clip": {
+    "src": "studio/posters/midday-2026-12-12-cover/loop.mp4"
+   }
   },
   {
    "type": "clip",
@@ -27,7 +30,7 @@
    "kicker": "12 December · Midday",
    "heading": "The floor sat\n8.8% below\nthe market.",
    "copy": [
-    "SAIL set its share-sale floor at ₹148 a share.",
+    "The government set SAIL's share-sale floor at ₹148 a share.",
     "The floor is 8.8% below Wednesday's close of ₹162.25 (calculated)."
    ],
    "look": "steel-coil-stacks",
@@ -59,7 +62,7 @@
    "kicker": "Thursday · 10 December",
    "heading": "The book filled\nbefore you\nwoke up.",
    "copy": [
-    "Only institutions could bid on Thursday.",
+    "Only big funds (institutions) could bid on Thursday.",
     "They bid 6.74 times the first slice of shares.",
     "The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148.",
     "Follow The Rupee Magazine for the next stake sale's floor and who bid."
@@ -104,7 +107,7 @@
    "heading": "Why sell\nbelow the\nmarket?",
    "copy": [
     "The floor is the lowest price the seller will accept.",
-    "A discount lets one seller sell 28.91 crore shares, about ₹4,279 crore at ₹148 (calculated), in one session.",
+    "A discount lets one seller sell 28.91 crore shares, about ₹4,279 crore at ₹148 (calculated), in one sale.",
     "On the exchange, the price would fall with every share sold."
    ],
    "look": "forklift-full-shelf",
@@ -134,7 +137,7 @@
    "medium": "editor-art",
    "motif": "numeral",
    "kicker": "What the book says",
-   "heading": "Big funds bid\n6.74 times\nthe offer.",
+   "heading": "Big funds bid\n6.74 times\nthe first slice.",
    "copy": [
     "SAIL's book, the list of bids, was full on Thursday before retail could bid.",
     "Retail could bid only on Friday, so you read the answer after the pros wrote it."
