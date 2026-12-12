@@ -81,6 +81,13 @@ def pack(slug):
         gates, count = lines[:-1], lines[-1:] or ["[audit unreadable]"]
         out.append("Failing gates (last audit; re-run the digest after a render, never read audit.txt): " + count[0])
         out += ["  " + l[:200] for l in gates[:14]] + (["  …"] if len(gates) > 14 else [])
+    try:
+        from leaders import need_line
+        face = need_line(slug)
+        if face:
+            out.append(face)
+    except Exception:          # noqa: BLE001 — a missing list never stops a stage
+        pass
     out.append(f"Commands: render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
                f"failing gates `python3 engine/audit_digest.py {slug}` · checkpoint `python3 engine/jobs.py stage {slug} <name> --agent flash`")
     text = "\n".join(out)
