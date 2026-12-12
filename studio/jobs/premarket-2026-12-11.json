@@ -1,92 +1,92 @@
 {
-  "id": "premarket-2026-12-11",
-  "started": "2026-12-11T01:42:54Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-11T01:42:54Z",
-      "note": "/premarket 2026-12-11"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-11T01:46:01Z"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-11T01:47:03Z"
-    },
-    {
-      "stage": "strategy",
-      "at": "2026-12-11T01:51:23Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-11T01:52:07Z",
-      "note": "Picks, notes.md, palette (color.json) and cover-strategy.md done. Cover option stills a/c, carousel.json and --options not built: Flash hit 25 turns with no file written, the poster-artist role stops at strategy. Needs the Sol coordinator."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-12T21:12:31Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-12T21:15:48Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-12T21:16:06Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-12T21:19:43Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-12T21:19:54Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-12T21:19:54Z",
-      "note": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
-    }
+ "id": "premarket-2026-12-11",
+ "started": "2026-12-11T01:42:54Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-11T01:42:54Z",
+   "note": "/premarket 2026-12-11"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-11T01:46:01Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-11T01:47:03Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-11T01:51:23Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-11T01:52:07Z",
+   "note": "Picks, notes.md, palette (color.json) and cover-strategy.md done. Cover option stills a/c, carousel.json and --options not built: Flash hit 25 turns with no file written, the poster-artist role stops at strategy. Needs the Sol coordinator."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-12T21:12:31Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-12T21:15:48Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-12T21:16:06Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-12T21:19:43Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-12T21:19:54Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T21:19:54Z",
+   "note": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
+  }
+ ],
+ "command": "/premarket 2026-12-11",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options; then Sol builds slides 2–8",
+ "updated": "2026-12-12T23:24:10Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "cost": {
+  "session_pct": 3.0,
+  "weekly_pct": 0.0,
+  "account": "B",
+  "accounts": [
+   "B"
   ],
-  "command": "/premarket 2026-12-11",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "editor picks a or c in RM Inbox → Studio → Cover options; then Sol builds slides 2–8",
-  "updated": "2026-12-12T21:19:54Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "cost": {
+  "by_account": {
+   "B": {
     "session_pct": 3.0,
     "weekly_pct": 0.0,
-    "account": "B",
-    "accounts": [
-      "B"
-    ],
-    "by_account": {
-      "B": {
-        "session_pct": 3.0,
-        "weekly_pct": 0.0,
-        "minutes": 7.8
-      }
-    },
-    "tokens": {
-      "input": 30,
-      "output": 7108,
-      "cache_read": 1062687,
-      "cache_write": 68870,
-      "total": 1138695
-    },
-    "minutes": 7.8,
-    "failovers": 0,
-    "finished": "2026-12-12T21:20:00+00:00",
-    "kind": "premarket",
-    "total_pct": 15.0,
-    "runs": 2
+    "minutes": 7.8
+   }
   },
-  "blocked": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
+  "tokens": {
+   "input": 30,
+   "output": 7108,
+   "cache_read": 1062687,
+   "cache_write": 68870,
+   "total": 1138695
+  },
+  "minutes": 7.8,
+  "failovers": 0,
+  "finished": "2026-12-12T21:20:00+00:00",
+  "kind": "premarket",
+  "total_pct": 15.0,
+  "runs": 2
+ },
+ "_ref": "local"
 }
