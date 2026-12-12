@@ -43,11 +43,16 @@
   {
    "stage": "cover-options",
    "at": "2026-12-12T21:19:54Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T21:19:54Z",
+   "note": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
  "next": "editor picks a or c in RM Inbox → Studio → Cover options; then Sol builds slides 2–8",
  "updated": "2026-12-12T21:19:54Z",
@@ -86,5 +91,6 @@
   "failovers": 0,
   "finished": "2026-12-11T01:52:13+00:00",
   "kind": "premarket"
- }
+ },
+ "blocked": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
 }
