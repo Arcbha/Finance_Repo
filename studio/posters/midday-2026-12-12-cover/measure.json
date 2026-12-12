@@ -1,0 +1,88 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "The seller set a ₹148 floor. Big funds piled in.",
+   "px": 112,
+   "l": 56,
+   "r": 996,
+   "t": 140,
+   "b": 462.546875,
+   "cite": "₹148 floor: sale notice B + C (notes.md fact 1)",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter Tight"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "sub",
+   "text": "A reserve price, not a sale price: the bids decided what buyers actually paid.",
+   "px": 34,
+   "l": 56,
+   "r": 896,
+   "t": 432,
+   "b": 519.03125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "art-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    999
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 56,
+   "r": 802.609375,
+   "t": 131,
+   "b": 256,
+   "family": "\"Inter Tight\"",
+   "bridge": 4.49
+  },
+  {
+   "l": 56,
+   "r": 298.1875,
+   "t": 238.515625,
+   "b": 363.515625,
+   "family": "\"Inter Tight\"",
+   "bridge": null
+  },
+  {
+   "l": 298.1875,
+   "r": 771.484375,
+   "t": 238.515625,
+   "b": 363.515625,
+   "family": "\"Inter Tight\"",
+   "bridge": 4.49
+  },
+  {
+   "l": 56,
+   "r": 756.265625,
+   "t": 346.03125,
+   "b": 471.03125,
+   "family": "\"Inter Tight\"",
+   "bridge": 4.49
+  }
+ ]
+}

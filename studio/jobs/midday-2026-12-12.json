@@ -62,18 +62,22 @@
    "stage": "blocked",
    "at": "2026-12-12T07:23:19Z",
    "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
+  },
+  {
+   "stage": "cover-final",
+   "at": "2026-12-12T09:30:35Z"
   }
  ],
  "command": "/deepdive midday 2026-12-12",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "updated": "2026-12-12T09:24:05Z",
+ "stage": "cover-final",
+ "updated": "2026-12-12T09:30:35Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "2/2",
- "next": "Editor chooses cover A or C in RM Inbox",
+ "agent": "flash",
+ "progress": "cover 1/8",
+ "next": "slides 2-8 copy",
  "cost": {
   "session_pct": 113.0,
   "weekly_pct": 2.0,

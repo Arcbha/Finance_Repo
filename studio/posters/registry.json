@@ -2490,5 +2490,47 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-12-cover": {
+  "date": "2026-12-12",
+  "title": "The seller set a ₹148 floor. Big funds piled in.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-12",
+  "story": "SAIL offer for sale: floor price, discount to market, who showed up",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "two approved stills, one packaging",
+   "headline lives in the top band over the scrim, never over the focal object",
+   "one figure on screen at most; the other numbers stay in the notes"
+  ],
+  "newMove": "print-poster packaging of a finished Seedream still, type treated as an editorial masthead block, not a caption",
+  "palette": {
+   "file": "color.json",
+   "chosen_by": "colorist",
+   "accent": "#B23F0C",
+   "counter": "#00708F",
+   "gain": "#00708F",
+   "loss": "#B23F0C",
+   "ground": [
+    "#FBE3DA",
+    "#F5CFC2"
+   ],
+   "type": "#13284A",
+   "type_soft": "#4B5873",
+   "scrim": "rgba(251,227,218,0.88)",
+   "hairline": "rgba(19,40,74,0.16)",
+   "rule": "only these tokens; art A carries its own warm paper and molten orange inside the still"
+  },
+  "fonts": {
+   "display": "Inter Tight, tight tracking, 900 weight",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/midday-2026-12-12-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

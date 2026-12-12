@@ -201,24 +201,6 @@
  ],
  "Editor art kept": [
   {
-   "post": "premarket-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T03:36:39Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/editor-assets/premarket-2026-12-09/cover-bm-20261128-191440-shots-50-prem",
-     "to": "studio/posters/premarket-2026-12-09-cover/assets/option-a2-up.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "hand-inked comic poster illustration, flat two-tone cel shading, paper grain",
-     "to": "hand-inked comic poster illustration"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10-cover",
    "kind": "poster",
    "at": "2026-12-10T11:03:45Z",
@@ -322,6 +304,74 @@
      "path": "coverTest.base",
      "from": "studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png",
      "to": "assets/seedream/option-a-x1.71875.png"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12-cover",
+   "kind": "poster",
+   "at": "2026-12-12T09:30:31Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "facts[0].cite",
+     "from": null,
+     "to": "ET + Mint sale notice: floor ₹148 (notes.md fact 1, sources B/C)"
+    },
+    {
+     "path": "facts[0].label",
+     "from": "floor price per share (a reserve, not an offer price)",
+     "to": null
+    },
+    {
+     "path": "facts[0].sources[0]",
+     "from": "source B",
+     "to": null
+    },
+    {
+     "path": "facts[0].sources[1]",
+     "from": "source C",
+     "to": null
+    },
+    {
+     "path": "facts[0].text",
+     "from": null,
+     "to": "₹148"
+    },
+    {
+     "path": "facts[0].value",
+     "from": "₹148",
+     "to": null
+    },
+    {
+     "path": "facts[0].where",
+     "from": "notes.md figure 1",
+     "to": null
+    },
+    {
+     "path": "facts[1].label",
+     "from": "stake sold, 28.91 crore shares",
+     "to": null
+    },
+    {
+     "path": "facts[1].sources[0]",
+     "from": "source B",
+     "to": null
+    },
+    {
+     "path": "facts[1].sources[1]",
+     "from": "source C",
+     "to": null
+    },
+    {
+     "path": "facts[1].value",
+     "from": "7%",
+     "to": null
+    },
+    {
+     "path": "facts[1].where",
+     "from": "notes.md figure 4",
+     "to": null
     }
    ]
   }
@@ -5210,6 +5260,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12-cover",
+   "kind": "poster",
+   "at": "2026-12-12T09:30:31Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "facts[0].cite",
+     "from": null,
+     "to": "ET + Mint sale notice: floor ₹148 (notes.md fact 1, sources B/C)"
+    },
+    {
+     "path": "facts[0].label",
+     "from": "floor price per share (a reserve, not an offer price)",
+     "to": null
+    },
+    {
+     "path": "facts[0].sources[0]",
+     "from": "source B",
+     "to": null
+    },
+    {
+     "path": "facts[0].sources[1]",
+     "from": "source C",
+     "to": null
+    },
+    {
+     "path": "facts[0].text",
+     "from": null,
+     "to": "₹148"
+    },
+    {
+     "path": "facts[0].value",
+     "from": "₹148",
+     "to": null
+    },
+    {
+     "path": "facts[0].where",
+     "from": "notes.md figure 1",
+     "to": null
+    },
+    {
+     "path": "facts[1].label",
+     "from": "stake sold, 28.91 crore shares",
+     "to": null
+    },
+    {
+     "path": "facts[1].sources[0]",
+     "from": "source B",
+     "to": null
+    },
+    {
+     "path": "facts[1].sources[1]",
+     "from": "source C",
+     "to": null
+    },
+    {
+     "path": "facts[1].value",
+     "from": "7%",
+     "to": null
+    },
+    {
+     "path": "facts[1].where",
+     "from": "notes.md figure 4",
+     "to": null
     }
    ]
   }
