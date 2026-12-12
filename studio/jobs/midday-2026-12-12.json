@@ -22,16 +22,22 @@
   {
    "stage": "cover-art",
    "at": "2026-12-12T07:17:44Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T07:18:42Z",
+   "note": "Facts (notes.md, 10 two-source ET figures), colorist palette + cover-strategy.md and both cover arts (art-a papercraft forklift, art-c hot coil; viewed, both good) are done. Flash hit 25 turns with no file written on the cover-pages stage (poster.json, concepts a/c, concepts.json, carousel --options not built). Needs the Sol coordinator: build those, run poster.py concepts + carousel.py --options, stop at COVER OPTIONS. Caution: only ET sources reached; 16.5% retail figure is single-source."
   }
  ],
  "command": "/deepdive midday 2026-12-12",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-art",
- "updated": "2026-12-12T07:17:44Z",
+ "updated": "2026-12-12T07:18:42Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "poster.json + concepts + --options"
+ "next": "poster.json + concepts + --options",
+ "blocked": "Facts (notes.md, 10 two-source ET figures), colorist palette + cover-strategy.md and both cover arts (art-a papercraft forklift, art-c hot coil; viewed, both good) are done. Flash hit 25 turns with no file written on the cover-pages stage (poster.json, concepts a/c, concepts.json, carousel --options not built). Needs the Sol coordinator: build those, run poster.py concepts + carousel.py --options, stop at COVER OPTIONS. Caution: only ET sources reached; 16.5% retail figure is single-source."
 }
