@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-12T06:10:06Z",
    "note": "/flowviz 2026-12-12"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T06:11:49Z",
+   "note": "Axis Bank (look A) chosen, but the standalone P&L is incomplete: interest earned, interest expended, opex and tax are missing, and the BSE/NSE filing is unreachable. Needs the Q2FY27 filing, or a substitute company with a fetchable P&L."
   }
  ],
  "command": "/flowviz 2026-12-12",
  "pipeline": "reel",
- "status": "open",
+ "status": "blocked",
  "stage": "start",
  "next": "topic",
- "updated": "2026-12-12T06:10:06Z",
+ "updated": "2026-12-12T06:11:49Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "blocked": "Axis Bank (look A) chosen, but the standalone P&L is incomplete: interest earned, interest expended, opex and tax are missing, and the BSE/NSE filing is unreachable. Needs the Q2FY27 filing, or a substitute company with a fetchable P&L."
 }
