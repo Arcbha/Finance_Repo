@@ -1,13 +1,114 @@
 {
- "slug": "postmarket-2026-12-11",
- "kind": "postmarket",
- "title": "Banks said no to the Fed.",
- "date": "2026-12-11",
- "story": "postmarket-2026-12-11",
- "slides": [
-  {
-   "type": "cover",
-   "poster": "postmarket-2026-12-11-cover"
-  }
- ]
+  "slug": "postmarket-2026-12-11",
+  "kind": "postmarket",
+  "title": "Banks said no to the Fed.",
+  "date": "2026-12-11",
+  "story": "postmarket-2026-12-11",
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "postmarket-2026-12-11-cover"
+    },
+    {
+      "type": "data",
+      "slot": "the close",
+      "layout": "split-horizontal",
+      "kind": "lock-in",
+      "heading": "Banks did the lifting.",
+      "copy": [
+        "Nifty closed 25,941.95, up 222.50 points.",
+        "That is +0.87% on the day.",
+        "Nifty Bank closed 64,599.55, up 1.14%.",
+        "Banks carried the index higher."
+      ],
+      "figures": [
+        {
+          "value": "25,941.95",
+          "label": "Nifty 50 close",
+          "note": "+222.50 points, +0.87%",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        },
+        {
+          "value": "64,599.55",
+          "label": "Nifty Bank close",
+          "note": "+1.14% on the day",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Two gilded theatre balconies face each other, Nifty box raised 0.87, Nifty Bank box 1.14, brass rails on cream.",
+      "artFact": "Box heights drawn to scale: 0.87 and 1.14.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "palette": "cream",
+      "look": "gold on cream, no side-column numeral",
+      "motif": "balcony",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md"
+    },
+    {
+      "type": "signature-follow",
+      "slot": "the driver",
+      "layout": "centered-poster",
+      "kind": "why",
+      "heading": "Two forces, opposite signs.",
+      "copy": [
+        "Brent crude fell 6.5% to $84.30.",
+        "That is a four-month low.",
+        "The Fed raised rates again.",
+        "It signalled more increases may come.",
+        "Cheap oil helps India. Costlier money does not.",
+        "Follow The Rupee Magazine"
+      ],
+      "figures": [
+        {
+          "value": "$84.30",
+          "label": "Brent crude close",
+          "note": "-6.5%, four-month low",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Backstage: the cover's bank-facade character, doors open a crack onto gold light; an oil drum on a hoist rises away.",
+      "artFact": "Oil drum on the hoist labelled -6.5%; doors drawn ajar, no arrow.",
+      "coverEcho": "The bank facade from the cover, now backstage.",
+      "follow": {
+        "text": "Follow The Rupee Magazine",
+        "note": "the stage stays open on the numbers"
+      },
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "palette": "oxblood",
+      "look": "gold type on oxblood, oil drum rising away",
+      "motif": "vault-door",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md"
+    },
+    {
+      "type": "data",
+      "slot": "sectors",
+      "layout": "split-vertical",
+      "kind": "sectors",
+      "heading": "Autos up, tech down.",
+      "copy": [
+        "Autos rose. Eicher Motors hit a new high.",
+        "EICHERMOT closed +0.9%.",
+        "Tech fell on an Asian AI selloff.",
+        "Sellers moved out of chip and AI names overnight."
+      ],
+      "figures": [
+        {
+          "value": "+0.9%",
+          "label": "EICHERMOT close",
+          "note": "new high",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Stage floor plan: a motorcycle in a gold pool of light, server racks in a teal pool opposite.",
+      "artFact": "Gold pool holds the motorcycle; teal pool holds the server racks.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "palette": "cream2",
+      "look": "gold and teal pools on cream2",
+      "motif": "stage-floor",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md"
+    }
+  ]
 }

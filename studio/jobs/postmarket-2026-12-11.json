@@ -58,13 +58,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-12T23:29:50Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T23:33:16Z",
+   "note": "Cover a chosen and finished as a still (concepts/a.jpg, passes). Flash copy stages copy-2-4 and copy-2-4-cont each hit the 50-call cap having only read files, wrote nothing to carousel.json (slides 2-8 absent). Needs the Sol coordinator: write slides 2-8 from notes.md + cover-strategy.md, Seedream art, render, audit, freshness+desk, cover loop."
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
- "updated": "2026-12-12T23:29:50Z",
+ "updated": "2026-12-12T23:33:16Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -97,5 +102,6 @@
   "kind": "postmarket",
   "total_pct": 23.0,
   "runs": 2
- }
+ },
+ "blocked": "Cover a chosen and finished as a still (concepts/a.jpg, passes). Flash copy stages copy-2-4 and copy-2-4-cont each hit the 50-call cap having only read files, wrote nothing to carousel.json (slides 2-8 absent). Needs the Sol coordinator: write slides 2-8 from notes.md + cover-strategy.md, Seedream art, render, audit, freshness+desk, cover loop."
 }

@@ -1,3 +1,15 @@
+## Structure
+| # | beat | line |
+|---|---|---|
+| 1 | hook (cover) | Banks said no to the Fed. |
+| 2 | lock-in | Banks did the lifting: Nifty 25,941.95, +0.87%; Nifty Bank 64,599.55, +1.14%. |
+| 3 | body, REHOOK | Two forces, opposite signs: Brent -6.5% to $84.30 against a Fed that hiked again. |
+| 4 | body | Autos up, tech down: EICHERMOT +0.9% new high, Asian AI selloff hits tech. |
+| 5 | body | the stock story of the day (next stage) |
+| 6 | body | stocks in the news (next stage) |
+| 7 | closing | flows, the world, tomorrow (next stage) |
+| 8 | CTA | Follow The Rupee Magazine (next stage) |
+
 # Post-market, 2026-12-11 — picks, figures, sources
 
 Session close 15:30 IST, Friday 11-Dec-2026. Eight slides, two sources per on-screen figure.
