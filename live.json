@@ -1,0 +1,242 @@
+{
+ "updated": "2026-12-12T15:24:47+05:30",
+ "runs": [
+  {
+   "id": "build-20261212-145405-midday-2026-12-12",
+   "attempt": 1,
+   "phase": "cover-selection",
+   "action": "auto-pick-cover-selection",
+   "reference_actions": [],
+   "slug": "midday-2026-12-12",
+   "kind": "revise",
+   "status": "failed",
+   "started": "2026-12-12T14:57:30+05:30",
+   "account": "",
+   "stage": "done",
+   "agent": "engine",
+   "progress": "",
+   "next": "",
+   "heartbeat": "2026-12-12T09:54:29Z",
+   "trail": [
+    "copy-5-8",
+    "slides-2-3",
+    "slides-2-3",
+    "slides-4-5",
+    "slides-6-7",
+    "fix-1",
+    "fix-2",
+    "done"
+   ],
+   "error": "Use a verified Seedream source from studio/carousels/midday-2026-12-12/assets/seedream.",
+   "measurements": [
+    {
+     "model": "sonnet",
+     "tokens": 10117683,
+     "session_pct": 22.0,
+     "allocated": false,
+     "role": "planner"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 1809128,
+     "spend": 0.11,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 151,
+     "stages": 6,
+     "detail": {
+      "input": 394490,
+      "output": 73070,
+      "cache_read": 1341568,
+      "cache_write": 0
+     },
+     "per_stage": [
+      {
+       "stage": "cover-final",
+       "role": "poster-artist",
+       "status": "failed",
+       "turns": 25,
+       "tools": 42,
+       "est_usd": 0.0141,
+       "output": 6025,
+       "thinking_chars": 6258,
+       "pack_chars": 1125,
+       "blocked": true
+      },
+      {
+       "stage": "copy-2-4",
+       "role": "storyteller",
+       "status": "failed",
+       "turns": 25,
+       "tools": 31,
+       "est_usd": 0.0178,
+       "output": 9282,
+       "thinking_chars": 19841,
+       "pack_chars": 1059,
+       "blocked": true
+      },
+      {
+       "stage": "copy-5-8",
+       "role": "storyteller",
+       "status": "failed",
+       "turns": 25,
+       "tools": 41,
+       "est_usd": 0.0194,
+       "output": 11335,
+       "thinking_chars": 21187,
+       "pack_chars": 1301,
+       "blocked": true
+      },
+      {
+       "stage": "slides-2-3",
+       "role": "builder",
+       "status": "done",
+       "turns": 25,
+       "tools": 32,
+       "est_usd": 0.0273,
+       "output": 17129,
+       "thinking_chars": 37439,
+       "pack_chars": 1595,
+       "blocked": false
+      },
+      {
+       "stage": "slides-4-5",
+       "role": "builder",
+       "status": "failed",
+       "turns": 25,
+       "tools": 34,
+       "est_usd": 0.0257,
+       "output": 14967,
+       "thinking_chars": 32092,
+       "pack_chars": 1733,
+       "blocked": true
+      },
+      {
+       "stage": "slides-6-7",
+       "role": "builder",
+       "status": "failed",
+       "turns": 25,
+       "tools": 34,
+       "est_usd": 0.0233,
+       "output": 14324,
+       "thinking_chars": 29551,
+       "pack_chars": 1831,
+       "blocked": true
+      }
+     ]
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.028,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:04:31.394368+05:30",
+     "slide_number": 2
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:04:46.928794+05:30",
+     "slide_number": 3
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:06:56.099221+05:30",
+     "slide_number": 4
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:07:10.798627+05:30",
+     "slide_number": 5
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:08:58.278339+05:30",
+     "slide_number": 6
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:09:15.019956+05:30",
+     "slide_number": 7
+    },
+    {
+     "model": "seedance",
+     "provider_model": "seedance-1-0-pro-fast-251015",
+     "role": "cover-motion",
+     "tokens": 88270,
+     "tokens_partial": false,
+     "videos": 1,
+     "seconds": 4.0,
+     "spend": 0.0883,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:20:01.132868+05:30"
+    },
+    {
+     "model": "seedance",
+     "provider_model": "seedance-1-0-pro-fast-251015",
+     "role": "cover-motion",
+     "tokens": 88270,
+     "tokens_partial": false,
+     "videos": 1,
+     "seconds": 4.0,
+     "spend": 0.0883,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-12T15:21:45.613748+05:30"
+    }
+   ]
+  }
+ ],
+ "queue": []
+}
