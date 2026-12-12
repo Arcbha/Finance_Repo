@@ -1,0 +1,137 @@
+{
+  "title": "The seller set a ₹148 floor. Big funds piled in.",
+  "story": "SAIL offer for sale: floor price, discount to market, who showed up",
+  "carousel": "midday-2026-12-12",
+  "created": "2026-12-12",
+  "for": "carousel-cover",
+  "mode": "learn",
+  "size": [
+    1080,
+    1350
+  ],
+  "scale": 1,
+  "html": "concepts/a.html",
+  "show": "The Rupee Magazine",
+  "strategy": "../carousels/midday-2026-12-12/cover-strategy.md",
+  "notes": "../carousels/midday-2026-12-12/notes.md",
+  "palette": {
+    "file": "color.json",
+    "chosen_by": "colorist",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "gain": "#00708F",
+    "loss": "#B23F0C",
+    "ground": [
+      "#FBE3DA",
+      "#F5CFC2"
+    ],
+    "type": "#13284A",
+    "type_soft": "#4B5873",
+    "scrim": "rgba(251,227,218,0.88)",
+    "hairline": "rgba(19,40,74,0.16)",
+    "rule": "only these tokens; art A carries its own warm paper and molten orange inside the still"
+  },
+  "fonts": {
+    "display": "Inter Tight, tight tracking, 900 weight",
+    "body": "Inter"
+  },
+  "kicker": "SAIL offer for sale · \u20b9148 floor",
+  "concepts": [
+    {
+      "id": "a",
+      "from": "editor art",
+      "headline": "The seller set a ₹148 floor. Big funds piled in.",
+      "sub": "\u20b9148 floor \u00b7 7% stake on the block",
+      "art": "art-a.png",
+      "display": "rounded paper",
+      "lead": "the papercraft forklift, six tonnes of card, lifting a pale block",
+      "ground": "warm off-white cyclorama, soft shadow, desk light top left",
+      "focal": "left third, forklift small against a tall page-white field",
+      "newMove": "the deal reads as crates being moved: weight, paper, no market screen anywhere",
+      "why": "says cheap and loading up with physical weight instead of a chart",
+      "artwork": {
+        "base": "art-a.png",
+        "copy": "assets/seedream/art-a.png",
+        "provenance": "assets/seedream/art-a.seedream.json",
+        "model": "dola-seedream-5-5-261028",
+        "sha256": "2237b0c9acf1c4d0c77a1dc883825144d7162f06f8b582b9879ff2784a994bb7",
+        "status": "approved still, untouched"
+      }
+    },
+    {
+      "id": "c",
+      "from": "editor art, angle drawn from the story",
+      "headline": "The government sold SAIL 8.8% cheaper. Retail walked past.",
+      "sub": "\u20b9148 floor \u00b7 8.8% under Wednesday's close",
+      "art": "art-c.png",
+      "display": "condensed grotesk",
+      "lead": "the hot steel coil, banded, glowing at the edge of a cold room",
+      "ground": "dark steel blue-grey interior, single raking light",
+      "focal": "right half, coil edge burning into the frame corner",
+      "newMove": "the cheap price is heat: the asset is visibly worth more than the room around it",
+      "why": "carries the gap between the floor and the market without a second figure on screen",
+      "artwork": {
+        "base": "art-c.png",
+        "copy": "assets/seedream/art-c.png",
+        "provenance": "assets/seedream/art-c.seedream.json",
+        "model": "dola-seedream-5-5-261028",
+        "sha256": "dcb01f2e9cc2d61ed0174d59ceb0c134da32474e410d90b1982f9e65efcecee0",
+        "status": "approved still, untouched"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "value": "\u20b9148",
+      "label": "floor price per share (a reserve, not an offer price)",
+      "sources": [
+        "source B",
+        "source C"
+      ],
+      "where": "notes.md figure 1"
+    },
+    {
+      "value": "7%",
+      "label": "stake sold, 28.91 crore shares",
+      "sources": [
+        "source B",
+        "source C"
+      ],
+      "where": "notes.md figure 4"
+    },
+    {
+      "value": "8.8%",
+      "label": "\u20b9148 floor against the 2026-12-09 close of \u20b9162.25 (arithmetic on sourced prices)",
+      "sources": [
+        "source C",
+        "source B"
+      ],
+      "where": "notes.md figure 7"
+    }
+  ],
+  "excluded": [
+    {
+      "value": "16.5%",
+      "reason": "retail bid against quota is single-source (source A only); never used in cover copy"
+    }
+  ],
+  "coverTest": {
+    "claim": "The seller set a ₹148 floor. Big funds piled in.",
+    "tension": "cheap",
+    "focal": "one lit object, nothing else competing",
+    "oneThing": "\u20b9148 floor",
+    "gap": "a sale priced under the market, so the discount is the story",
+    "typePx": 124,
+    "score": 5,
+    "style": "papercraft still, editorial, no screen and no chart anywhere",
+    "readAt": "phone thumbnail: headline plus one bright object"
+  },
+  "moves": [
+    "two approved stills, one packaging",
+    "headline lives in the top band over the scrim, never over the focal object",
+    "one figure on screen at most; the other numbers stay in the notes"
+  ],
+  "newMove": "print-poster packaging of a finished Seedream still, type treated as an editorial masthead block, not a caption",
+  "caption": "SAIL offer for sale: the floor was \u20b9148, 8.8% under the previous close, and institutional bids covered the book while retail stayed away.",
+  "credits": "The Rupee Magazine \u00b7 midday 2026-12-12"
+}

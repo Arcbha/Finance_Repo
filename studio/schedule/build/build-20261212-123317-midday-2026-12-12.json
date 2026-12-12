@@ -5,10 +5,45 @@
   "item": "2026-12-12-midday",
   "prefer": "B",
   "added": "2026-12-12T12:33:17+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-12T12:33:22+05:30",
   "started": "2026-12-12T12:36:36+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-12T12:53:31+05:30",
+  "cost": {
+    "session_pct": 113.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 113.0,
+        "weekly_pct": 2.0,
+        "minutes": 14.6
+      }
+    },
+    "tokens": {
+      "input": 100,
+      "output": 29074,
+      "cache_read": 3906195,
+      "cache_write": 170277,
+      "total": 4105646
+    },
+    "minutes": 14.6,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-12T07:18:46+00:00",
+    "kind": "midday"
+  }
 }

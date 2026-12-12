@@ -3,6 +3,8 @@
   "recurring": "midday",
   "date": "2026-12-12",
   "slug": "midday-2026-12-12",
-  "status": "started",
-  "started": "2026-12-12T12:38:15+05:30"
+  "status": "failed",
+  "started": "2026-12-12T12:38:15+05:30",
+  "finished": "2026-12-12T12:48:42+05:30",
+  "error": "cover options not built: Flash cap, needs Sol"
 }

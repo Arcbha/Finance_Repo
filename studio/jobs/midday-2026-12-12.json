@@ -1,43 +1,105 @@
 {
- "id": "midday-2026-12-12",
- "started": "2026-12-12T07:08:13Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-12T07:08:13Z",
-   "note": "/deepdive midday 2026-12-12"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-12T07:09:49Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-12T07:13:28Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-12T07:13:44Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-12T07:17:44Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T07:18:42Z",
-   "note": "Facts (notes.md, 10 two-source ET figures), colorist palette + cover-strategy.md and both cover arts (art-a papercraft forklift, art-c hot coil; viewed, both good) are done. Flash hit 25 turns with no file written on the cover-pages stage (poster.json, concepts a/c, concepts.json, carousel --options not built). Needs the Sol coordinator: build those, run poster.py concepts + carousel.py --options, stop at COVER OPTIONS. Caution: only ET sources reached; 16.5% retail figure is single-source."
+  "id": "midday-2026-12-12",
+  "started": "2026-12-12T07:08:13Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-12T07:08:13Z",
+      "note": "/deepdive midday 2026-12-12"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-12T07:09:49Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-12T07:13:28Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-12T07:13:44Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-12T07:17:44Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:18:42Z",
+      "note": "Facts (notes.md, 10 two-source ET figures), colorist palette + cover-strategy.md and both cover arts (art-a papercraft forklift, art-c hot coil; viewed, both good) are done. Flash hit 25 turns with no file written on the cover-pages stage (poster.json, concepts a/c, concepts.json, carousel --options not built). Needs the Sol coordinator: build those, run poster.py concepts + carousel.py --options, stop at COVER OPTIONS. Caution: only ET sources reached; 16.5% retail figure is single-source."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-12T07:20:28Z"
+    },
+    {
+      "stage": "cover-poster-spec",
+      "at": "2026-12-12T07:20:28Z"
+    },
+    {
+      "stage": "cover-concept-metadata",
+      "at": "2026-12-12T07:22:05Z"
+    },
+    {
+      "stage": "cover-options-manifest",
+      "at": "2026-12-12T07:22:55Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-12T07:22:55Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:22:55Z",
+      "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:23:10Z",
+      "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T07:23:19Z",
+      "note": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox"
+    }
+  ],
+  "command": "/deepdive midday 2026-12-12",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-options",
+  "updated": "2026-12-12T07:23:19Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "2/2",
+  "next": "Editor chooses cover A or C in RM Inbox",
+  "blocked": "COVER OPTIONS midday-2026-12-12: two covers in RM Inbox",
+  "cost": {
+    "session_pct": 113.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 113.0,
+        "weekly_pct": 2.0,
+        "minutes": 14.6
+      }
+    },
+    "tokens": {
+      "input": 100,
+      "output": 29074,
+      "cache_read": 3906195,
+      "cache_write": 170277,
+      "total": 4105646
+    },
+    "minutes": 14.6,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-12T07:18:46+00:00",
+    "kind": "midday"
   }
- ],
- "command": "/deepdive midday 2026-12-12",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "cover-art",
- "updated": "2026-12-12T07:18:42Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "next": "poster.json + concepts + --options",
- "blocked": "Facts (notes.md, 10 two-source ET figures), colorist palette + cover-strategy.md and both cover arts (art-a papercraft forklift, art-c hot coil; viewed, both good) are done. Flash hit 25 turns with no file written on the cover-pages stage (poster.json, concepts a/c, concepts.json, carousel --options not built). Needs the Sol coordinator: build those, run poster.py concepts + carousel.py --options, stop at COVER OPTIONS. Caution: only ET sources reached; 16.5% retail figure is single-source."
 }
