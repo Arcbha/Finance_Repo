@@ -5,9 +5,40 @@
   "item": "2026-12-12-midday-menu",
   "prefer": "main",
   "added": "2026-12-12T11:33:16+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-12T11:48:20+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "5 candidates",
+  "preview": "",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-12T11:50:50+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.1
+      }
+    },
+    "tokens": {
+      "input": 26,
+      "output": 6932,
+      "cache_read": 795103,
+      "cache_write": 58730,
+      "total": 860791
+    },
+    "minutes": 1.1,
+    "failovers": 0,
+    "finished": "2026-12-12T06:20:42+00:00",
+    "kind": "menu"
+  }
 }
