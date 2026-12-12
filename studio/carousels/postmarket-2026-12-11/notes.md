@@ -5,10 +5,10 @@
 | 2 | lock-in | Banks did the lifting: Nifty 25,941.95, +0.87%; Nifty Bank 64,599.55, +1.14%. |
 | 3 | body, REHOOK | Two forces, opposite signs: Brent -6.5% to $84.30 against a Fed that hiked again. |
 | 4 | body | Autos up, tech down: EICHERMOT +0.9% new high, Asian AI selloff hits tech. |
-| 5 | body | the stock story of the day (next stage) |
-| 6 | body | stocks in the news (next stage) |
-| 7 | closing | flows, the world, tomorrow (next stage) |
-| 8 | CTA | Follow The Rupee Magazine (next stage) |
+| 5 | body | Swiggy closed ₹217.00, up 12.55% today and 24% in three sessions. |
+| 6 | body | Five reasons money moved: Swiggy, Eicher, AU SFB QIP, Reliance, OYO IPO. |
+| 7 | closing | The Fed hiked, Asian tech and gold slid, and Saturday has no session. |
+| 8 | CTA | Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money words. |
 
 # Post-market, 2026-12-11 — picks, figures, sources
 
