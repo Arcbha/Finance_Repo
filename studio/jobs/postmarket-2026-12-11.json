@@ -44,6 +44,11 @@
   {
    "stage": "cover-options",
    "at": "2026-12-12T21:31:27Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T21:31:27Z",
+   "note": "COVER OPTIONS postmarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · theatre same-art, c · vault wild)"
   }
  ],
  "command": "/postmarket 2026-12-11",
@@ -56,7 +61,7 @@
  "agent": "flash",
  "progress": "",
  "next": "Sol: redo option a art per cover-strategy (theatre), regenerate c without portrait; poster.py new + concepts + carousel --options",
- "blocked": "Picks, notes, color.json, cover-strategy.md done. Flash hit 25 turns on 3 stages (budget). Seedream art exists but option a (origami still life) ignores the theatre strategy and option c shows a banknote portrait; no poster.json, concepts.json, a/c pages or --options yet. Needs the Sol coordinator.",
+ "blocked": "COVER OPTIONS postmarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · theatre same-art, c · vault wild)",
  "cost": {
   "session_pct": 19.0,
   "weekly_pct": 2.0,
