@@ -39,14 +39,18 @@
   {
    "stage": "cover-options",
    "at": "2026-12-12T21:19:43Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-12T21:19:54Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-options",
- "next": "cover option stills a/c",
- "updated": "2026-12-12T21:19:43Z",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options; then Sol builds slides 2–8",
+ "updated": "2026-12-12T21:19:54Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
