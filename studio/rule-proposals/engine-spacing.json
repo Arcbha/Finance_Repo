@@ -2,13 +2,13 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, midday-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 6: lines overlap (-17 px) “Kalyan Jewellers' share ” / “P.C. Jeweller's share pr”",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, midday-2026-12-12): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 5: tag→figure gap 20 px < 28 — “What the book says” → “6.74x”",
  "posts": [
   "midday-2026-12-10",
-  "midday-2026-12-11"
+  "midday-2026-12-12"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-11T09:58:35Z"
+ "updated": "2026-12-12T09:43:45Z"
 }

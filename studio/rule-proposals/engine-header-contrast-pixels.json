@@ -2,13 +2,13 @@
  "id": "engine-header-contrast-pixels",
  "kind": "engine",
  "gate": "Header contrast (pixels)",
- "why": "'Header contrast (pixels)' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, midday-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: 3 “The Rupee Magazi” rgb(238, 241, 246) 1.5:1",
+ "why": "'Header contrast (pixels)' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, midday-2026-12-12): the agents can't clear it, so the engine or the check likely needs a fix. Last: 6 “The Rupee Magazi” rgb(178, 63, 12) 3.0:1",
  "posts": [
   "midday-2026-12-10",
-  "midday-2026-12-11"
+  "midday-2026-12-12"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-11T09:48:30Z"
+ "updated": "2026-12-12T09:49:04Z"
 }

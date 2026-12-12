@@ -94,18 +94,22 @@
   {
    "stage": "fix-1",
    "at": "2026-12-12T09:42:54Z"
+  },
+  {
+   "stage": "fix-2",
+   "at": "2026-12-12T09:49:31Z"
   }
  ],
  "command": "/deepdive midday 2026-12-12",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-1",
- "updated": "2026-12-12T09:42:54Z",
+ "stage": "fix-2",
+ "updated": "2026-12-12T09:49:31Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
  "progress": "",
- "next": "render, audit",
+ "next": "cover loop",
  "cost": {
   "session_pct": 113.0,
   "weekly_pct": 2.0,

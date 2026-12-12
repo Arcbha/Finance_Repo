@@ -1,0 +1,14 @@
+{
+ "id": "engine-plain-english",
+ "kind": "engine",
+ "gate": "Plain English",
+ "why": "'Plain English' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, midday-2026-12-12): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 6: % of what? 'Thursday's close was ₹158.74, so the flo'; % of what? 'Wednesday's close was ₹162.25, so the pr'",
+ "posts": [
+  "midday-2026-12-10",
+  "midday-2026-12-12"
+ ],
+ "status": "pending",
+ "created": "2026-12-12T09:43:14Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-12T09:45:29Z"
+}

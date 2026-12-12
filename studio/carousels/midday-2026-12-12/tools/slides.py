@@ -34,21 +34,34 @@ def follow_line(i):
 CSS2 = f"""
 .col{{position:absolute;left:72px;top:190px;width:880px;display:flex;flex-direction:column}}
 .col .k{{position:static;font:600 28px Inter;letter-spacing:0}}
-.col .t{{position:static;width:880px;font:600 96px Inter;line-height:1.04;letter-spacing:-.012em;margin-top:26px}}
-.col .b{{position:static;width:880px;font:400 44px Inter;line-height:1.16;margin-top:22px}}
+.col .t{{position:static;width:100%;font:600 96px Inter;line-height:1.04;letter-spacing:-.012em;margin-top:32px}}
+.col .b{{position:static;width:100%;font:400 44px Inter;line-height:1.16;margin-top:22px}}
 .col .t+.b{{margin-top:34px}}
-.col .n{{position:static;font:600 320px/0.82 Inter;margin-top:20px;letter-spacing:-.035em}}
+.col .n{{position:static;font:600 320px/0.82 Inter;margin-top:38px;letter-spacing:-.035em}}
 .tag{{position:absolute;left:72px;top:1196px;width:870px;box-sizing:border-box;padding:18px 34px 18px 70px;border-radius:12px;background:#FDF4EF;font:600 30px Inter;color:{ACC};box-shadow:0 6px 18px rgba(19,40,74,.18)}}
 .tag:before{{content:"";position:absolute;left:28px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:{gnd(3)};box-shadow:inset 0 2px 4px rgba(19,40,74,.35)}}
 """
-def sec(n, art_top, hero=None, follow=None, heading=None):
+def sec(n, art_top, hero=None, follow=None, heading=None, top=False, mode=None):
     s0 = D[n - 1]; G = gnd(n); h = 1350 - art_top
     hd = heading if heading is not None else s0["heading"]
     s = f'<section id="s{n}" style="background:{G}">\n'
-    s += f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:{art_top}px;width:1080px;height:{h}px;object-fit:cover">\n'
-    s += f' <div style="position:absolute;left:0;top:0;width:1080px;height:{art_top+120}px;background:linear-gradient(180deg,{G} 0%,{G} {int(100*art_top/(art_top+120))}%,{rgba(G,0)} 100%)"></div>\n'
+    if mode == 'full':
+        s += f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px;object-fit:cover">\n'
+    elif mode == 'sideL':
+        s += f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:0;width:400px;height:1350px;object-fit:cover">\n'
+    elif mode == 'side':
+        s += f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:640px;top:0;width:440px;height:1350px;object-fit:cover">\n'
+    elif top:
+        s += f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:0;width:1080px;height:{art_top}px;object-fit:cover">\n'
+        s += f' <div style="position:absolute;left:0;top:{art_top-120}px;width:1080px;height:{1350-art_top+120}px;background:linear-gradient(180deg,{rgba(G,0)} 0%,{G} {int(100*120/(1350-art_top+120))}%,{G} 100%)"></div>\n'
+    else:
+        s += f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:{art_top}px;width:1080px;height:{h}px;object-fit:cover">\n'
+        s += f' <div style="position:absolute;left:0;top:0;width:1080px;height:{art_top+120}px;background:linear-gradient(180deg,{G} 0%,{G} {int(100*art_top/(art_top+120))}%,{rgba(G,0)} 100%)"></div>\n'
     body = s0["copy"][:-1] if follow else s0["copy"]
-    s += ' <div class="col">'
+    if mode == 'full': s += f' <div class="col" style="left:40px;top:170px;width:1000px;box-sizing:border-box;padding:36px 44px 44px;background:{rgba(G,.93)};border-radius:26px">'
+    elif mode == 'side': s += ' <div class="col" style="width:540px">'
+    elif mode == 'sideL': s += ' <div class="col" style="left:440px;width:580px">'
+    else: s += f' <div class="col" style="top:{art_top+10}px">' if top else ' <div class="col">'
     s += f'<div class="k">{e(s0["kicker"])}</div>'
     if hero: s += f'<div class="n">{e(hero)}</div>'
     s += f'<div class="t">{e(hd)}</div>'
@@ -59,12 +72,12 @@ def sec(n, art_top, hero=None, follow=None, heading=None):
 CSS += CSS2
 NUM5 = D[4].get("hero") or "6.74x"
 SL = {
- 2: sec(2, 960),
- 3: sec(3, 1000, follow=follow_line(3)),
- 4: sec(4, 1000),
- 5: sec(5, 1060, hero=NUM5, heading=D[4]["heading"].replace(NUM5, "", 1).strip("\n ")),
- 6: sec(6, 980),
- 7: sec(7, 1000),
+ 2: sec(2, 960, mode='side'),
+ 3: sec(3, 1000, follow=follow_line(3), mode='full'),
+ 4: sec(4, 380, top=True),
+ 5: sec(5, 380, top=True),
+ 6: sec(6, 980, mode='sideL'),
+ 7: sec(7, 1000, mode='full'),
 }
 B.mkdir(parents=True, exist_ok=True)
 (B / "slides.html").write_text(HEAD + f"<style>{CSS}</style>\n" + "\n".join(SL.values()))

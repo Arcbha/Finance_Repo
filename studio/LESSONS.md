@@ -7,15 +7,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 10 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** midday-2026-12-12 — 1 “The Rupee Magazi” rgb(178, 63, 12) 2.9:1
-- **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #EEF1F6; `slides[0].chromeColors.swipe` → #EEF1F6; `slides[0].chromeColors.wm` → #EEF1F6; `slides[1].copy[1]` → Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. 
-- **Cleared before** on midday-2026-12-11 by changing: `(no spec change: assets, page or engine)`
+- **Last seen:** midday-2026-12-12 — 6 “The Rupee Magazi” rgb(178, 63, 12) 3.0:1
+- **Cleared before** on midday-2026-12-12 by changing: `slides[3].chromeColors.brand` → #13284A; `slides[3].chromeColors.swipe` → #13284A; `slides[3].chromeColors.wm` → #13284A; `slides[3].chromeInk` → dark
+- **Cleared before** on midday-2026-12-12 by changing: `slides[5].chromeColors.brand` → #13284A; `slides[5].chromeColors.swipe` → #13284A
 
 ## Script rulebook — failed in 10 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** midday-2026-12-12 — rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: the `HOOK` sentence isn't in the narration word for word: “The government sold SAIL chea
-- **Cleared before** on evening-2026-12-10 by changing: `slides[2].copy[3]` → Its own investors are split.; `slides[3].copy[3]` → And one holder cannot even sit in the room.
+- **Last seen:** midday-2026-12-12 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “By the time you can bid, the book is public.”
 - **Cleared before** on midday-2026-12-11 by changing: `slides[4].copy[0]` → Cheaper tomorrow. Costlier today.; `slides[4].copy[1]` → New gold costs the shop less today.; `slides[4].copy[2]` → The gold already on the shelf is worth less today.; `slides[4].copy[3]` → Same metal. Same hour. Both true.
+- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeInk` → dark; `slides[1].copy[1]` → So the floor is 8.8% below the ₹162.25 close (calculated).; `slides[4].copy[1]` → By the time you can bid, the book is public.
 
 ## Say what happened — failed in 10 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -31,21 +31,21 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 10 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** midday-2026-12-12 — slide 4: body→body gap 10 px < 16 — “The floor is a reserve: ” → “A discount lets one sell”; slide 5: text outside the safe area (-6–788 px of 1080) — “6.74x”: rewrap or shorten; slide 5: blocks overlap (-30 px) — “What the book says” / “6.
+- **Last seen:** midday-2026-12-12 — slide 5: tag→figure gap 20 px < 28 — “What the book says” → “6.74x”
 - **Cleared before** on midday-2026-12-11 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on midday-2026-12-11 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-12 by changing: `slides[1].copy[0]` → SAIL set its share-sale floor at ₹148 a share.; `slides[1].copy[1]` → The floor is 8.8% below Wednesday's close of ₹162.25 (calculated).
 
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** midday-2026-12-12 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
-- **Cleared before** on midday-2026-12-11 by changing: `slides[3].copy[2]` → Buyers wait a month for a lower price. The shop keeps holding gold it already pa; `slides[5].seedreamAssets[0]`; `slides[6].copy[3]` → Q3 inventory days: how long the shop's money sits as stock.
+- **Last seen:** midday-2026-12-12 — review verdict is not PASS; measured close to midday-2026-12-11 (top-3 0.726) but the review names nothing they share — look again at slide 06 vs midday-2026-12-11 07
 - **Cleared before** on midday-2026-12-11 by changing: `slides[5].copy[0]` → Kalyan Jewellers' share price: down more than 6%, from ₹710.60 on Thursday to a ; `slides[5].copy[2]` → Titan Company's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower.; `slides[6].copy[4]` → Gold's fall is a discount at the counter and a markdown in the vault.
+- **Cleared before** on midday-2026-12-12 by changing: `slides[2].chromeColors.brand` → #FDF4EF; `slides[2].chromeColors.swipe` → #FDF4EF; `slides[2].chromeColors.wm` → #FDF4EF; `slides[2].chromeInk`
 
 ## Text contrast — failed in 8 of the last 10 posts
 - **Needs:** WCAG AA
 - **Last seen:** midday-2026-12-12 — 1 “The Rupee Magazine” 1.4:1; 1 “Swipe →” 1.4:1
-- **Cleared before** on evening-2026-12-10 by changing: `slides[3].chromeInk` → dark; `slides[5].chromeInk` → dark
 - **Cleared before** on midday-2026-12-11 by changing: `slides[4].chromeInk` → dark; `slides[5].chromeInk` → dark; `slides[6].chromeInk` → dark
+- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeInk` → dark; `slides[1].copy[1]` → So the floor is 8.8% below the ₹162.25 close (calculated).; `slides[4].copy[1]` → By the time you can bid, the book is public.
 
 ## Type ladder — failed in 8 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
@@ -55,9 +55,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Plain English — failed in 8 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-- **Last seen:** midday-2026-12-12 — slide 2: % of what? 'The floor is 8.8% below that close (₹148' | slide 6: % of what? 'Floor ₹148. Wednesday's close ₹162.25. T'; % of what? 'Thursday's close ₹158.74. The floor is 6'
-- **Cleared before** on postmarket-2026-12-10 by changing: `acronyms[0]` → VIX; `acronyms[1]` → SAIL; `acronyms[2]` → IT; `acronyms[3]` → PSU
-- **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #EEF1F6; `slides[0].chromeColors.swipe` → #EEF1F6; `slides[0].chromeColors.wm` → #EEF1F6; `slides[1].copy[1]` → Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. 
+- **Last seen:** midday-2026-12-12 — slide 6: % of what? 'Thursday's close was ₹158.74, so the flo'; % of what? 'Wednesday's close was ₹162.25, so the pr'
+- **Cleared before** on midday-2026-12-12 by changing: `slides[1].copy[0]` → SAIL set its share-sale floor at ₹148 a share.; `slides[1].copy[1]` → The floor is 8.8% below Wednesday's close of ₹162.25 (calculated).
+- **Cleared before** on midday-2026-12-12 by changing: `slides[2].copy[1]` → They bid 6.74 times the first slice of shares.; `slides[2].copy[2]` → The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148.; `slides[3].chromeColors.brand` → #FDF4EF; `slides[3].chromeColors.swipe` → #FDF4EF
 
 ## Type case — failed in 7 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
@@ -78,15 +78,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Words per slide — failed in 6 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** midday-2026-12-12 — 3:53>50 · words/limit per slide 1:10/38 2:25/50 3:53/50 4:40/50 5:33/38 6:36/50 7:36/50 8:24/50
-- **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #EEF1F6; `slides[0].chromeColors.swipe` → #EEF1F6; `slides[0].chromeColors.wm` → #EEF1F6; `slides[1].copy[1]` → Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. 
-- **Cleared before** on midday-2026-12-11 by changing: `slides[3].copy[2]` → Buyers wait a month. The shop keeps holding gold it already paid for.
+- **Last seen:** midday-2026-12-12 — 3:57>50 · words/limit per slide 1:7/38 2:20/50 3:57/50 4:40/50 5:30/38 6:39/50 7:34/50 8:24/50
+- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
+- **Cleared before** on midday-2026-12-12 by changing: `slides[2].copy[1]` → They bid 6.74 times the first slice of shares.; `slides[2].copy[2]` → The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148.; `slides[3].chromeColors.brand` → #FDF4EF; `slides[3].chromeColors.swipe` → #FDF4EF
 
 ## Follow on slide 3 — failed in 6 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
 - **Last seen:** midday-2026-12-12 — slide 3 `followStyle: accent-rule` repeats midday-2026-12-11 — invent a new follow form for this post; slide 3's follow carrier "a thin burnt-orange rule under the story text, the" echoes midday-2026-12-11 ("a thin red rule on the mist grou
-- **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeColors.brand` → #8A1F6B; `slides[0].chromeColors.swipe` → #5D5470; `slides[0].chromeColors.wm` → #231A33; `slides[2].followPointer`
 - **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
+- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
 
 ## Carousel chrome zones — failed in 5 of the last 10 posts
 - **Last seen:** midday-2026-12-12 — text in the bar/footer zone: The seller set a ₹14  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
@@ -152,5 +152,5 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Poster cover — failed in 3 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 - **Last seen:** midday-2026-12-12 — ✗ Carousel chrome zones: text in the bar/footer zone: The seller set a ₹14  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
-- **Cleared before** on premarket-2026-12-10 by changing: `slides[0].coverTest.artwork.chose` → 20261128-191440-shots-24; `slides[0].coverTest.artwork.looked` → 20261128-191440-shots-24, 20261128-191440-shots-26, 20261130-173110-shots-01; `slides[0].coverTest.artwork.offered` → 103; `slides[0].coverTest.artwork.taste.from[0]` → 20261128-191440-shots-24
 - **Cleared before** on postmarket-2026-12-10 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.

@@ -371,74 +371,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:34:30Z",
-   "changed": 17,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Nifty 50 · 9 December close",
-     "to": "Nifty closed 36.65 points under 26,000."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Nifty closed 36.65 points under 26,000",
-     "to": "Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. "
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $",
-     "to": null
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Nifty closed 36.65 points under 26,000",
-     "to": "Nifty closed 36.65 points under 26,000."
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Tata Sons · RBI",
-     "to": "Tata Sons answers the RBI on 11 December."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Tata Sons answers the RBI on 11 December",
-     "to": "Two people familiar say it plans to list within six months of shareholder approv"
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "Two people familiar say it plans to list within six months of shareholder approv",
-     "to": null
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Tata Sons answers the RBI on 11 December",
-     "to": "Tata Sons answers the RBI on 11 December."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Stocks in focus",
-     "to": "Two floors price the open."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Two sales set the open",
-     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal. The floor, its"
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, floor ₹2,390, ",
-     "to": "The government sells 3% of Steel Authority of India in an exchange stake sale, w"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T10:15:32Z",
@@ -642,6 +574,29 @@
      "path": "slides[6].copy[4]",
      "from": null,
      "to": "Gold's fall is a discount at the counter and a markdown in the vault — and the c"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:43:45Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "So the floor is 8.8% below Wednesday's close (calculated).",
+     "to": "So the floor is 8.8% below the ₹162.25 close (calculated)."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Retail could bid only on Friday, so you read the answer after the pros wrote it.",
+     "to": "By the time you can bid, the book is public."
     }
    ]
   }
@@ -945,92 +900,6 @@
  ],
  "Plain English": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:47:27Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "acronyms[15]",
-     "from": null,
-     "to": "NIIT"
-    },
-    {
-     "path": "acronyms[16]",
-     "from": null,
-     "to": "NIITMTS"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Nifty IT rose 1.41% and PSU banks 1.36%; Realty fell 1.24% and FMCG 0.83%.",
-     "to": "Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Eternal rose 6.05%, the top Nifty gainer.",
-     "to": "Eternal share up *^6.05%*, top Nifty gainer."
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Quick Heal rose about 15%.",
-     "to": "Quick Heal share up *^about 15%*."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Ola Electric rose 8.2%; Mukul Agrawal bought 1%+.",
-     "to": "Ola Electric share up *^8.2%* on a 1%+ stake buy."
-    },
-    {
-     "path": "slides[5].copy[5]",
-     "from": "Aurionpro rose about 2% on a ₹150 Cr Nagpur order.",
-     "to": "Aurionpro share up *^about 2%* on a ₹150 Cr order."
-    },
-    {
-     "path": "slides[5].copy[6]",
-     "from": "HUDCO rose about 2% on a ₹5,000 Cr Dharavi loan.",
-     "to": "HUDCO share up *^about 2%* on a ₹5,000 Cr loan."
-    },
-    {
-     "path": "slides[5].copy[7]",
-     "from": "Sky Gold fell 2.3% on a ₹1,701 Cr share sale.",
-     "to": "Sky Gold share down *_2.3%_* on a ₹1,701 Cr sale."
-    },
-    {
-     "path": "slides[6].copy[5]",
-     "from": "Rupee 92.53 flat; Brent above $90.",
-     "to": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod."
-    },
-    {
-     "path": "slides[6].copy[6]",
-     "from": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod.",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T03:56:45Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[1].layout",
-     "from": "cards-grid",
-     "to": "stack-top-left"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf",
-     "to": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4."
-    },
-    {
-     "path": "slides[2].note",
-     "from": "The new rate band is 4.00-4.25%. The US 10-year closed at 4.92%. US November inf",
-     "to": "The Fed's rate band is now 4.00-4.25 per cent. The US 10-year yield closed at 4."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:34:30Z",
@@ -1226,6 +1095,92 @@
      "path": "slides[5].copy[2]",
      "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
      "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:44:12Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25.",
+     "to": "SAIL set its share-sale floor at ₹148 a share."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "So the floor is 8.8% below the ₹162.25 close (calculated).",
+     "to": "The floor is 8.8% below Wednesday's close of ₹162.25 (calculated)."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:46:02Z",
+   "changed": 13,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the shares in the first slice of the sale.",
+     "to": "They bid 6.74 times the first slice of shares."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The government also sold the extra 3.5% it had held back, so up to 7% of SAIL, a",
+     "to": "The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148."
+    },
+    {
+     "path": "slides[3].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#4B5873",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[3].chromeColors.wm",
+     "from": "#13284A",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": "dark",
+     "to": null
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#4B5873",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[4].chromeColors.wm",
+     "from": "#13284A",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": "dark",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Thursday's close was ₹158.74, so the floor is 6.8% below it (calculated).",
+     "to": "The floor of ₹148 is 6.8% below Thursday's close of ₹158.74 (calculated)."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Wednesday's close was ₹162.25, so the price fell 2.2% in one session (calculated",
+     "to": "Thursday's close was 2.2% below Wednesday's close of ₹162.25 (calculated)."
     }
    ]
   }
@@ -2240,142 +2195,6 @@
  ],
  "Words per slide": [
   {
-   "post": "midday-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T10:15:32Z",
-   "changed": 34,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261128-191440-shots-48"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "petal-ring",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "Seedream editorial illustration"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
-     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
-     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
-     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Projects tie up working capital: cash goes out before it comes in.",
-     "to": "Cash goes out before it comes in."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
-     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:54:30Z",
-   "changed": 17,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "VIX"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "SAIL"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "S&P"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "HPL"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#E6F0E4",
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#A8352A",
-     "to": "#1C2E26"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T12:10:16Z",
@@ -2473,77 +2292,145 @@
      "to": "Buyers wait a month. The shop keeps holding gold it already paid for."
     }
    ]
-  }
- ],
- "Text contrast": [
+  },
   {
-   "post": "postmarket-2026-12-10",
+   "post": "midday-2026-12-12",
    "kind": "carousel",
-   "at": "2026-12-10T11:54:30Z",
-   "changed": 17,
+   "at": "2026-12-12T09:43:14Z",
+   "changed": 13,
    "changes": [
     {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "VIX"
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#13284A"
     },
     {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "SAIL"
+     "path": "slides[0].title",
+     "from": "The seller set a ₹148 floor. Big funds piled in.",
+     "to": "Seller set a ₹148 floor. Big funds piled in."
     },
     {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "IT"
+     "path": "slides[1].copy[1]",
+     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
+     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
     },
     {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the shares on offer in the base sale.",
+     "to": "They bid 6.74 times the shares in the base sale."
     },
     {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "NSE"
+     "path": "slides[2].copy[2]",
+     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
+     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
     },
     {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "FII"
+     "path": "slides[2].followCarrier",
+     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
+     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
     },
     {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "US"
+     "path": "slides[2].followStyle",
+     "from": "accent-rule",
+     "to": "hang-tag"
     },
     {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "S&P"
+     "path": "slides[4].copy[0]",
+     "from": "Institutions bid 6.74 times the base size on Thursday.",
+     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
     },
     {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "HPL"
+     "path": "slides[4].copy[1]",
+     "from": "Retail bids only on Friday.",
+     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
     },
     {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "BSE"
+     "path": "slides[4].copy[2]",
+     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
+     "to": null
     },
     {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#E6F0E4",
-     "to": "#1C2E26"
+     "path": "slides[5].copy[0]",
+     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
+     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
     },
     {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#A8352A",
-     "to": "#1C2E26"
+     "path": "slides[5].copy[1]",
+     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
+     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
     }
    ]
   },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:46:02Z",
+   "changed": 13,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the shares in the first slice of the sale.",
+     "to": "They bid 6.74 times the first slice of shares."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The government also sold the extra 3.5% it had held back, so up to 7% of SAIL, a",
+     "to": "The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148."
+    },
+    {
+     "path": "slides[3].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#4B5873",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[3].chromeColors.wm",
+     "from": "#13284A",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": "dark",
+     "to": null
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#4B5873",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[4].chromeColors.wm",
+     "from": "#13284A",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": "dark",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Thursday's close was ₹158.74, so the floor is 6.8% below it (calculated).",
+     "to": "The floor of ₹148 is 6.8% below Thursday's close of ₹158.74 (calculated)."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Wednesday's close was ₹162.25, so the price fell 2.2% in one session (calculated",
+     "to": "Thursday's close was 2.2% below Wednesday's close of ₹162.25 (calculated)."
+    }
+   ]
+  }
+ ],
+ "Text contrast": [
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -2625,88 +2512,32 @@
      "to": "dark"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:43:45Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "So the floor is 8.8% below Wednesday's close (calculated).",
+     "to": "So the floor is 8.8% below the ₹162.25 close (calculated)."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Retail could bid only on Friday, so you read the answer after the pros wrote it.",
+     "to": "By the time you can bid, the book is public."
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:55:17Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#1C2E26",
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": "#D9503A",
-     "to": null
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": "#E6F0E4",
-     "to": null
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "One Nifty number hides what your money did.",
-     "to": null
-    },
-    {
-     "path": "slides[7].copy[1]",
-     "from": "Follow The Rupee Magazine — the dots, the fall, and where the money went.",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:16:42Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#5D5470"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#231A33"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:21:59Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
@@ -2780,20 +2611,143 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
-  }
- ],
- "Spacing": [
+  },
   {
-   "post": "postmarket-2026-12-10",
+   "post": "midday-2026-12-12",
    "kind": "carousel",
-   "at": "2026-12-10T12:02:08Z",
-   "changed": 0,
+   "at": "2026-12-12T09:43:14Z",
+   "changed": 13,
    "changes": [
     {
-     "path": "(no spec change: assets, page or engine)"
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "The seller set a ₹148 floor. Big funds piled in.",
+     "to": "Seller set a ₹148 floor. Big funds piled in."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
+     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the shares on offer in the base sale.",
+     "to": "They bid 6.74 times the shares in the base sale."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
+     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
+     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": "accent-rule",
+     "to": "hang-tag"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Institutions bid 6.74 times the base size on Thursday.",
+     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Retail bids only on Friday.",
+     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
+     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
+     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
     }
    ]
   },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:46:23Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[3].chromeColors.brand",
+     "from": "#FDF4EF",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#FDF4EF",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[3].chromeColors.wm",
+     "from": "#FDF4EF",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#FDF4EF",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#FDF4EF",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[4].chromeColors.wm",
+     "from": "#FDF4EF",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": null,
+     "to": "dark"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:49:30Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[5].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[5].chromeColors.swipe",
+     "from": "#4B5873",
+     "to": "#13284A"
+    }
+   ]
+  }
+ ],
+ "Spacing": [
   {
    "post": "evening-2026-12-10",
    "kind": "carousel",
@@ -2864,6 +2818,24 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:44:12Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25.",
+     "to": "SAIL set its share-sale floor at ₹148 a share."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "So the floor is 8.8% below the ₹162.25 close (calculated).",
+     "to": "The floor is 8.8% below Wednesday's close of ₹162.25 (calculated)."
     }
    ]
   }
@@ -3089,6 +3061,74 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:43:14Z",
+   "changed": 13,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "The seller set a ₹148 floor. Big funds piled in.",
+     "to": "Seller set a ₹148 floor. Big funds piled in."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
+     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the shares on offer in the base sale.",
+     "to": "They bid 6.74 times the shares in the base sale."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
+     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
+     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": "accent-rule",
+     "to": "hang-tag"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Institutions bid 6.74 times the base size on Thursday.",
+     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Retail bids only on Friday.",
+     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
+     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
+     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
+    }
+   ]
   }
  ],
  "Cover moves": [
@@ -3197,17 +3237,6 @@
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
-   "at": "2026-12-10T12:06:59Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
    "at": "2026-12-10T12:15:14Z",
    "changed": 0,
    "changes": [
@@ -3270,6 +3299,34 @@
      "path": "slides[6].copy[4]",
      "from": "Gold's fall is a discount at the counter and a markdown in the vault — and the c",
      "to": "Gold's fall is a discount at the counter and a markdown in the vault."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:49:04Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#4B5873",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": "#13284A",
+     "to": "#FDF4EF"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": "dark",
+     "to": null
     }
    ]
   }
@@ -5282,6 +5339,74 @@
      "to": "The shops fell harder than the metal they sell."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:43:14Z",
+   "changed": 13,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "The seller set a ₹148 floor. Big funds piled in.",
+     "to": "Seller set a ₹148 floor. Big funds piled in."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
+     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the shares on offer in the base sale.",
+     "to": "They bid 6.74 times the shares in the base sale."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
+     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
+     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": "accent-rule",
+     "to": "hang-tag"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Institutions bid 6.74 times the base size on Thursday.",
+     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Retail bids only on Friday.",
+     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
+     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
+     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
+    }
+   ]
   }
  ],
  "Figures cited": [
@@ -5648,6 +5773,76 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
+ ],
+ "Cover headline": [
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:43:14Z",
+   "changed": 13,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#B23F0C",
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "The seller set a ₹148 floor. Big funds piled in.",
+     "to": "Seller set a ₹148 floor. Big funds piled in."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
+     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the shares on offer in the base sale.",
+     "to": "They bid 6.74 times the shares in the base sale."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
+     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
+     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": "accent-rule",
+     "to": "hang-tag"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Institutions bid 6.74 times the base size on Thursday.",
+     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Retail bids only on Friday.",
+     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
+     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
+     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
     }
    ]
   }

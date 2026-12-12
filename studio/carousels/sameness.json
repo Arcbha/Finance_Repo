@@ -83,7 +83,15 @@
     "green and maroon ribbon sweeping across the frame",
     "solid magenta highlight band behind the headline words",
     "photo strip faded along the foot of slide",
-    "photo strip fading into the foot of the slide"
+    "photo strip fading into the foot of the slide",
+    "photo strip fading along the foot of each slide",
+    "art band across the top of a slide with text below",
+    "art band along the foot of a slide with text above",
+    "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+    "photo band across the top of a slide with text below",
+    "art band across the top fading into text",
+    "art band along the foot fading into text",
+    "headline plus body text block with a photo band dissolving at the foot, on slide 6"
    ],
    "concepts": [
     "frame",
@@ -334,7 +342,8 @@
     "giant numeral at the foot of the slide",
     "giant numeral over headline over body",
     "big numeral over body text on panel",
-    "giant percentage numeral at the right edge beside the first stat"
+    "giant percentage numeral at the right edge beside the first stat",
+    "giant numeral over headline over body (slide 5)"
    ],
    "concepts": [
     "bars",
@@ -465,7 +474,8 @@
     "type-only slides on a pale lavender paper ground, headline upper-left with body beneath",
     "every slide on the same pale lavender paper ground",
     "top-left headline stack over body beneath",
-    "plain pale paper slide with headline over body"
+    "plain pale paper slide with headline over body",
+    "headline over body text stack"
    ],
    "concepts": [
     "block",
@@ -1071,7 +1081,8 @@
    "name": "two stacked giant percentage numerals over a red dot ground (slide 3)",
    "aliases": [
     "two stacked giant percentages on hatch red",
-    "two stacked giant percentage numerals over a red dot ground"
+    "two stacked giant percentage numerals over a red dot ground",
+    "stacked grey coil rings"
    ],
    "concepts": [
     "disc",
@@ -4774,6 +4785,179 @@
     "open",
     "photo"
    ]
+  },
+  "E606": {
+   "name": "toy forklift and steel coil miniature diorama photo on cover",
+   "aliases": [
+    "miniature toy forklift and steel coils diorama photographed on pink ground"
+   ],
+   "concepts": [
+    "coil",
+    "cover",
+    "diorama",
+    "forklift",
+    "miniature",
+    "photo",
+    "steel",
+    "toy"
+   ]
+  },
+  "E607": {
+   "name": "crowd of small teal figures",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "figure",
+    "teal"
+   ]
+  },
+  "E608": {
+   "name": "follow pill banner over the picture on slide 3",
+   "aliases": [],
+   "concepts": [
+    "banner",
+    "follow",
+    "photo",
+    "pill"
+   ]
+  },
+  "E609": {
+   "name": "solo follow slide with avatar",
+   "aliases": [],
+   "concepts": [
+    "avatar",
+    "follow",
+    "solo"
+   ]
+  },
+  "E610": {
+   "name": "photo strip fading along the foot of each slide",
+   "aliases": [],
+   "concepts": [
+    "fad",
+    "foot",
+    "photo",
+    "strip"
+   ]
+  },
+  "E611": {
+   "name": "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dissolv",
+    "foot",
+    "headline",
+    "photo",
+    "plus",
+    "streak",
+    "text"
+   ]
+  },
+  "E612": {
+   "name": "paper-craft clay forklift and steel coil props photographed on a pink backdrop",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "clay",
+    "coil",
+    "forklift",
+    "paper-craft",
+    "photo",
+    "pink",
+    "prop",
+    "steel"
+   ]
+  },
+  "E613": {
+   "name": "toy shopping cart prop",
+   "aliases": [
+    "shopping cart toy prop"
+   ],
+   "concepts": [
+    "cart",
+    "prop",
+    "shopp",
+    "toy"
+   ]
+  },
+  "E614": {
+   "name": "orange loop prop",
+   "aliases": [],
+   "concepts": [
+    "loop",
+    "orange",
+    "prop"
+   ]
+  },
+  "E615": {
+   "name": "crowd of blue figures",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "crowd",
+    "figure"
+   ]
+  },
+  "E616": {
+   "name": "follow pill footer on slide 3",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "foot",
+    "pill"
+   ]
+  },
+  "E617": {
+   "name": "art as a right-hand column crop beside the headline",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bars",
+    "crop",
+    "headline",
+    "right-hand"
+   ]
+  },
+  "E618": {
+   "name": "full-bleed photo with a frosted text card over it",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "frost",
+    "full-ble",
+    "it",
+    "photo",
+    "text"
+   ]
+  },
+  "E619": {
+   "name": "art band across the top fading into text",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "fad",
+    "streak",
+    "text"
+   ]
+  },
+  "E620": {
+   "name": "stacked grey coil rings",
+   "aliases": [],
+   "concepts": [
+    "coil",
+    "disc",
+    "grey",
+    "stack"
+   ]
+  },
+  "E621": {
+   "name": "e611",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
   }
  },
  "posts": {
@@ -5739,6 +5923,14 @@
    "phrases": [
     "photo strip fading into the foot of the slide",
     "open ledger book photo at the foot"
+   ]
+  },
+  "midday-2026-12-12": {
+   "elements": [
+    "E005"
+   ],
+   "phrases": [
+    "photo strip fading into the foot of the slide"
    ]
   }
  }
