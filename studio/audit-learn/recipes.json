@@ -1,17 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "postmarket-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T11:56:35Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10-cover",
    "kind": "poster",
    "at": "2026-12-10T04:12:26Z",
@@ -122,6 +111,74 @@
      "to": "cel-shaded painted manga illustration"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-12T23:57:41Z",
+   "changed": 12,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
+     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
+    },
+    {
+     "path": "coverTest.claim",
+     "from": null,
+     "to": "Banks said no to the Fed."
+    },
+    {
+     "path": "coverTest.focal",
+     "from": null,
+     "to": "bank facade in the main spotlight"
+    },
+    {
+     "path": "coverTest.gap",
+     "from": null,
+     "to": "headline sits on dark house above arch, clear of beams"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "the bank facade standing in the main spotlight, refusing the Fed's script"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "the gilded theatre, its dark house and the two spotlight beams"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "photograph"
+    },
+    {
+     "path": "coverTest.mode",
+     "from": null,
+     "to": "reimagine"
+    },
+    {
+     "path": "coverTest.oneThing",
+     "from": null,
+     "to": "banks refuse the Fed's script"
+    },
+    {
+     "path": "coverTest.tension",
+     "from": null,
+     "to": "no"
+    },
+    {
+     "path": "moves[0]",
+     "from": null,
+     "to": "market session staged as a curtain call, each prop one story"
+    },
+    {
+     "path": "seedreamAsset",
+     "from": null,
+     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -193,19 +250,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "postmarket-2026-12-10-cover",
-   "kind": "poster",
-   "at": "2026-12-10T11:03:45Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/postmarket-2026-12-10-cover/assets/option-a-plate.jpg",
-     "to": "assets/option-a-plate.jpg"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-10-cover",
    "kind": "poster",
@@ -365,6 +409,74 @@
      "path": "facts[1].where",
      "from": "notes.md figure 4",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-12T23:57:41Z",
+   "changed": 12,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
+     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
+    },
+    {
+     "path": "coverTest.claim",
+     "from": null,
+     "to": "Banks said no to the Fed."
+    },
+    {
+     "path": "coverTest.focal",
+     "from": null,
+     "to": "bank facade in the main spotlight"
+    },
+    {
+     "path": "coverTest.gap",
+     "from": null,
+     "to": "headline sits on dark house above arch, clear of beams"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "the bank facade standing in the main spotlight, refusing the Fed's script"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "the gilded theatre, its dark house and the two spotlight beams"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "photograph"
+    },
+    {
+     "path": "coverTest.mode",
+     "from": null,
+     "to": "reimagine"
+    },
+    {
+     "path": "coverTest.oneThing",
+     "from": null,
+     "to": "banks refuse the Fed's script"
+    },
+    {
+     "path": "coverTest.tension",
+     "from": null,
+     "to": "no"
+    },
+    {
+     "path": "moves[0]",
+     "from": null,
+     "to": "market session staged as a curtain call, each prop one story"
+    },
+    {
+     "path": "seedreamAsset",
+     "from": null,
+     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
     }
    ]
   }
@@ -2842,17 +2954,6 @@
  ],
  "Cover typography": [
   {
-   "post": "premarket-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T03:51:38Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-09-cover",
    "kind": "poster",
    "at": "2026-12-09T09:55:39Z",
@@ -2972,6 +3073,74 @@
      "path": "coverTest.base",
      "from": null,
      "to": "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evenin"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-12T23:57:41Z",
+   "changed": 12,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
+     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
+    },
+    {
+     "path": "coverTest.claim",
+     "from": null,
+     "to": "Banks said no to the Fed."
+    },
+    {
+     "path": "coverTest.focal",
+     "from": null,
+     "to": "bank facade in the main spotlight"
+    },
+    {
+     "path": "coverTest.gap",
+     "from": null,
+     "to": "headline sits on dark house above arch, clear of beams"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "the bank facade standing in the main spotlight, refusing the Fed's script"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "the gilded theatre, its dark house and the two spotlight beams"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "photograph"
+    },
+    {
+     "path": "coverTest.mode",
+     "from": null,
+     "to": "reimagine"
+    },
+    {
+     "path": "coverTest.oneThing",
+     "from": null,
+     "to": "banks refuse the Fed's script"
+    },
+    {
+     "path": "coverTest.tension",
+     "from": null,
+     "to": "no"
+    },
+    {
+     "path": "moves[0]",
+     "from": null,
+     "to": "market session staged as a curtain call, each prop one story"
+    },
+    {
+     "path": "seedreamAsset",
+     "from": null,
+     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
     }
    ]
   }
