@@ -70,18 +70,22 @@
   {
    "stage": "copy-2-4",
    "at": "2026-12-12T09:32:00Z"
+  },
+  {
+   "stage": "copy-5-8",
+   "at": "2026-12-12T09:33:22Z"
   }
  ],
  "command": "/deepdive midday 2026-12-12",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-2-4",
- "updated": "2026-12-12T09:32:00Z",
+ "stage": "copy-5-8",
+ "updated": "2026-12-12T09:33:22Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "slides 4/8",
- "next": "copy 5-8",
+ "progress": "copy 8/8",
+ "next": "art + render",
  "cost": {
   "session_pct": 113.0,
   "weekly_pct": 2.0,

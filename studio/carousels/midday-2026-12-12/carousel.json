@@ -83,6 +83,114 @@
     "ground": "#FBE3DA",
     "surface": "#FBE3DA"
    }
+  },
+  {
+   "type": "text",
+   "slot": "wild",
+   "wild": true,
+   "layout": "numeral-bleed",
+   "motif": "numeral",
+   "hero": "6.74x",
+   "kicker": "What the book says",
+   "heading": "6.74x\nwas the\nbook",
+   "copy": [
+    "Institutions bid 6.74 times the base size on Thursday.",
+    "Retail bids only on Friday.",
+    "By the time you can bid, the book is public — *you read the answer after the pros wrote it*."
+   ],
+   "cite": "F6, F9 (A, C)",
+   "palette": {
+    "ink": "#13284A",
+    "soft": "#4B5873",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "hairline": "rgba(19,40,74,0.16)",
+    "scrim": "rgba(251,227,218,0.88)",
+    "ground": "#F5CFC2",
+    "surface": "#F5CFC2"
+   }
+  },
+  {
+   "type": "text",
+   "slot": "data",
+   "layout": "stack-top-left",
+   "motif": "scale",
+   "kicker": "The discount",
+   "heading": "The floor\nsat 8.8%\nbelow",
+   "copy": [
+    "Floor ₹148. Wednesday's close ₹162.25 — 8.8% lower, *calculated*.",
+    "Thursday's close ₹158.74 — 6.8% lower, *calculated*.",
+    "The stock slid toward the floor before the sale ended."
+   ],
+   "cite": "F1, F7, F8 (B, C); Yahoo SAIL.NS",
+   "palette": {
+    "ink": "#13284A",
+    "soft": "#4B5873",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "hairline": "rgba(19,40,74,0.16)",
+    "scrim": "rgba(251,227,218,0.88)",
+    "ground": "#FBE3DA",
+    "surface": "#FBE3DA"
+   }
+  },
+  {
+   "type": "text",
+   "slot": "explainer",
+   "layout": "centered-poster",
+   "motif": "signpost",
+   "kicker": "What to watch",
+   "heading": "Where SAIL\ntrades next",
+   "copy": [
+    "Watch where SAIL trades against ₹148 after the sale.",
+    "The sale added up to 28.91 crore shares to the market.",
+    "A reserve fixes the seller's price, not your price."
+   ],
+   "cite": "F1, F3 (B, C)",
+   "palette": {
+    "ink": "#13284A",
+    "soft": "#4B5873",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "hairline": "rgba(19,40,74,0.16)",
+    "scrim": "rgba(251,227,218,0.88)",
+    "ground": "#F5CFC2",
+    "surface": "#F5CFC2"
+   }
+  },
+  {
+   "type": "end",
+   "slot": "signature-follow",
+   "follow": "own",
+   "layout": "statement",
+   "motif": "type",
+   "line": "Follow The Rupee Magazine — we read the book before you bid.",
+   "cta": "Next stake sale: the floor price, who bid, and what it cost them.",
+   "cite": "—",
+   "palette": {
+    "ink": "#13284A",
+    "soft": "#4B5873",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "hairline": "rgba(19,40,74,0.16)",
+    "scrim": "rgba(251,227,218,0.88)",
+    "ground": "#FBE3DA",
+    "surface": "#FBE3DA"
+   }
   }
- ]
+ ],
+ "structure": {
+  "hook": "Slide 1 — the seller set a ₹148 floor; big funds piled in.",
+  "lock-in": "Slide 2 — SAIL's floor is ₹148 a share, Wednesday closed at ₹162.25.",
+  "BODY 1": "Slide 3 — only institutions could bid on Thursday.",
+  "BODY 2": "Slide 6 — the floor sat 8.8% below Wednesday's close, 6.8% below Thursday's.",
+  "PROOF": "Slide 6 — floor ₹148 vs ₹162.25 = 8.8%, vs ₹158.74 = 6.8%, calculated.",
+  "REHOOK 1": "Slide 5 — 6.74x was the book; retail bids only on Friday.",
+  "CLOSING": "Slide 7 — a reserve fixes the seller's price, not your price.",
+  "CTA": "Slide 8 — Follow The Rupee Magazine, the floor price, who bid, and what it cost them.",
+  "body": "Slides 3, 5, 6 — Thursday's institutional book, then the discount.",
+  "rehook": "Slide 5 — 6.74x was the book; retail bids only on Friday.",
+  "closing": "Slide 7 — a reserve fixes the seller's price, not your price.",
+  "cta": "Slide 8 — Follow The Rupee Magazine, the floor price, who bid, and what it cost them."
+ }
 }

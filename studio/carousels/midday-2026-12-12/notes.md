@@ -47,3 +47,12 @@ Derived for carousel (label as arithmetic, not sourced): ₹148 is 8.8% under th
 ## Next-stage cautions
 - No source naming on screen (use "the offer", "the exchange filing"), no buy/sell language, no "subscribe/skip".
 - Colours from the post's color.json only; no drawn charts.
+
+## Structure
+Hook: slide 1 — the seller set a ₹148 floor, big funds piled in.
+Lock-in: slide 2 — SAIL's floor is ₹148 a share; Wednesday closed at ₹162.25 (8.8% under, calculated).
+Body 1: slide 3 — only institutions could bid on Thursday; they bid 6.74 times the base size (F9).
+Body 2 / proof: slide 6 — the discount in two lines: ₹148 vs ₹162.25 = 8.8%, vs ₹158.74 = 6.8% (both calculated, F7/F8).
+Rehook: slide 5 — retail bids only on Friday, so the 6.74x book is public before you can act; you are the second reader.
+Closing: slide 7 — what to watch (SAIL against ₹148; up to 28.91 crore shares added) and the takeaway: a reserve fixes the seller's price, not your price. No prediction, no advice.
+CTA: slide 8 — solo follow slide, own line tied to this story (Follow The Rupee Magazine).
