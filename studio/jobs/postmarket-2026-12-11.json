@@ -67,18 +67,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-12T23:33:22Z"
+  },
+  {
+   "stage": "copy-2-4",
+   "at": "2026-12-12T23:33:22Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
+ "stage": "copy-2-4",
  "updated": "2026-12-12T23:33:22Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "Sol: redo option a art per cover-strategy (theatre), regenerate c without portrait; poster.py new + concepts + carousel --options",
+ "next": "copy 5-8",
  "cost": {
   "session_pct": 4.0,
   "weekly_pct": 1.0,
