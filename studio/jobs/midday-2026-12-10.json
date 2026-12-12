@@ -95,14 +95,19 @@
   {
    "stage": "fix-all",
    "at": "2026-12-12T21:07:20Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T21:07:21Z",
+   "note": "Slides 2-8 built; 10 audit gates still failing (chrome/header contrast s1/s2, type ladder s5/s7, plain English + audit-read + Same artist s5, spacing s2, sameness); Flash hit its 50-call cap on two more fix stages with partial, unverified edits (engine/carousel.py, carousel.json, notes.md REHOOK line changed, no re-render confirmed). Cover loop, freshness, desk-editor not run. Needs the Sol coordinator."
   }
  ],
  "command": "/deepdive midday 2026-12-10",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "fix-all",
  "next": "remaining audit gates, freshness + desk review, cover loop",
- "updated": "2026-12-12T21:07:20Z",
+ "updated": "2026-12-12T21:07:21Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -134,5 +139,6 @@
   "kind": "continue",
   "total_pct": 29.0,
   "runs": 3
- }
+ },
+ "blocked": "Slides 2-8 built; 10 audit gates still failing (chrome/header contrast s1/s2, type ladder s5/s7, plain English + audit-read + Same artist s5, spacing s2, sameness); Flash hit its 50-call cap on two more fix stages with partial, unverified edits (engine/carousel.py, carousel.json, notes.md REHOOK line changed, no re-render confirmed). Cover loop, freshness, desk-editor not run. Needs the Sol coordinator."
 }
