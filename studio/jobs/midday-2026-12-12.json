@@ -14,16 +14,20 @@
   {
    "stage": "strategy",
    "at": "2026-12-12T07:13:28Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-12T07:13:44Z"
   }
  ],
  "command": "/deepdive midday 2026-12-12",
  "pipeline": "carousel",
  "status": "open",
  "stage": "strategy",
- "updated": "2026-12-12T07:13:28Z",
+ "updated": "2026-12-12T07:13:44Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
  "progress": "",
- "next": "Sol: cover option stills a/c from cover-strategy.md, poster.json, concepts, carousel --options, then block for the editor's pick"
+ "next": "cover art a/c"
 }
