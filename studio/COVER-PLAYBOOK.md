@@ -287,7 +287,7 @@ only in chat, so no agent, brief or gate carried it.
 - **Style still free:** an editor-art cover (keep / reimagine) may place the real face in its world; the photo is a creative layer, not a fence.
 - **Record:** `carousel.json` → `leaderFace {person, slide, photo, source}` or `leaderFace {none: "<≥ 8-word reason>"}` (no public leader fits the
   story: a sector, a commodity, a regulator). Gate "Business face" (carousel.py) fails a post dated 2026-12-11 or later that names a listed
-  group without one. Strategy files must name the face before any option is built.
+  group without one. Strategy files must name the face before any option is built: `poster.py concepts` stops a carousel cover whose cover-strategy.md names neither a leader from the list nor a line `No leader face: <≥ 8-word reason>` (`engine/leaders.py strategy`, E-098).
 
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided

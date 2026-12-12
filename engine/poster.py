@@ -514,6 +514,16 @@ def cmd_concepts(slug):
         probs.append(f"{len(items)} concepts, want {len(want)}")
     if sorted(kinds) != sorted(want) and not legacy:
         probs.append(f"kinds {kinds}, want one each of {', '.join(want)} (COVER-PLAYBOOK §11)")
+    # a famous business's leader is named BEFORE any option is drawn (COVER-PLAYBOOK §7h, E-098): the gate used to fire only at the
+    # final carousel audit, after the editor had already picked an abstract cover
+    if spec.get("for") == "carousel-cover" or slug.endswith("-cover"):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import leaders as leaders_
+        pd_ = leaders_.post_dir(slug)
+        if pd_ and leaders_.applies(slug):
+            lok_, lwhy_ = leaders_.strategy(pd_)
+            if not lok_:
+                probs.append(lwhy_)
     pal_ok = set((json.loads((d / "color.json").read_text()).get("options") or {}).keys()) if (d / "color.json").exists() else set()
     for c in items:
         if c.get("kind") in ("push", "wild") and len(str(c.get("beats", "")).split()) < 4:

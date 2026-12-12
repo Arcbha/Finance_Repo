@@ -8,7 +8,7 @@ CLAUDE.md/AGENTS.md (~350 k tokens by the end; 248 calls = 86 M cached tokens, $
 prompt + the planner's brief, tool output is capped, and old tool output is trimmed once the context passes CONTEXT_CHARS. The
 history is append-only between trims, so DeepSeek's prefix cache still hits on every call.
 
-  python3 engine/flash_agent.py --stage copy --role storyteller --brief-file /tmp/brief.md [--max-turns 40]
+  python3 engine/flash_agent.py --stage copy --role storyteller --brief-file /tmp/brief.md [--max-turns 50]
   python3 engine/flash_agent.py --prompt-file /tmp/prompt.md            (a whole small job, e.g. Market Now's Top 5)
 
 Talks to engine/deepseek_proxy.py (RM_FLASH_RELAY, default http://127.0.0.1:8787), which holds the key. Prints the stage report
@@ -173,8 +173,10 @@ def main():
     ap.add_argument("--role")
     ap.add_argument("--brief-file")
     ap.add_argument("--prompt-file")
-    ap.add_argument("--max-turns", type=int, default=25)
-    ap.add_argument("--budget-usd", type=float, default=0.04)   # one stage never spends more than this (estimate)
+    # E-098 (2026-12-12): at 25 calls 42 of 54 stages stopped unfinished at ~$0.017 each and the Sonnet planner redid the work;
+    # the dollar budget is the real cap, the call count only a runaway guard
+    ap.add_argument("--max-turns", type=int, default=50)
+    ap.add_argument("--budget-usd", type=float, default=0.06)   # one stage never spends more than this (estimate)
     ap.add_argument("--out")
     ap.add_argument("--slug", default=os.environ.get("SLUG", ""))   # context pack (engine/flash_pack.py); --slug '' turns it off
     a = ap.parse_args()
@@ -194,6 +196,7 @@ def main():
     thinking, tools_run = 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
     seen = {}
+    touched = []          # files the stage wrote or edited: the hand-over when it stops at the cap
     try:
         for turns in range(1, a.max_turns + 1):
             if size(messages) > CONTEXT_CHARS:
@@ -225,6 +228,8 @@ def main():
             tools_run += len(calls)
             for b in calls:
                 out = run_tool(b["name"], b.get("input") or {})
+                if b["name"] in ("write", "edit") and not out.startswith("edit failed"):
+                    touched.append(str((b.get("input") or {}).get("path", "")))
                 key = (b["name"], json.dumps(b.get("input") or {}, sort_keys=True), out)
                 seen[key] = seen.get(key, 0) + 1
                 results.append({"type": "tool_result", "tool_use_id": b["id"], "content": out})
@@ -238,7 +243,12 @@ def main():
             if turns == a.max_turns - 2:
                 messages[-1]["content"].append({"type": "text", "text": "Two turns left: finish the essential step and report."})
         else:
-            report = f"BLOCKED: stage {a.stage} hit {a.max_turns} turns without finishing — split it into smaller stages."
+            last = next((b.get("text", "") for m in reversed(messages) if m["role"] == "assistant"
+                         for b in m["content"] if isinstance(b, dict) and b.get("type") == "text" and b.get("text", "").strip()), "")
+            files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
+            report = (f"BLOCKED: stage {a.stage} hit {a.max_turns} turns without finishing. CONTINUE: run one stage "
+                      f"\"{a.stage}-cont\" with this hand-over (do not redo the work yourself). Files changed: {files}. "
+                      f"Last note: {last.strip()[:500]}")
     except (urllib.error.URLError, RuntimeError, ConnectionError) as exc:
         print(f"Flash relay unavailable: {exc}", file=sys.stderr)
         sys.exit(2)
