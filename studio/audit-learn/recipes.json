@@ -126,24 +126,6 @@
  ],
  "Carousel chrome zones": [
   {
-   "post": "premarket-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T03:36:39Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/editor-assets/premarket-2026-12-09/cover-bm-20261128-191440-shots-50-prem",
-     "to": "studio/posters/premarket-2026-12-09-cover/assets/option-a2-up.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "hand-inked comic poster illustration, flat two-tone cel shading, paper grain",
-     "to": "hand-inked comic poster illustration"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-10-cover",
    "kind": "poster",
    "at": "2026-12-10T07:25:44Z",
@@ -195,6 +177,17 @@
      "path": "coverTest.language.medium",
      "from": "cel-shaded manga painting",
      "to": "cel-shaded painted manga illustration"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12-cover",
+   "kind": "poster",
+   "at": "2026-12-12T09:42:47Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -655,74 +648,6 @@
  ],
  "Type ladder": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:56:15Z",
-   "changed": 22,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": "bm-20261128-191440-shots-46-midday-2026-12-09",
-     "to": "20261128-191440-shots-46"
-    },
-    {
-     "path": "caption",
-     "from": "Swiggy touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as",
-     "to": "Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "coverTest.world.headline",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "dinnerNumber.slide",
-     "from": null,
-     "to": "2"
-    },
-    {
-     "path": "rupeeMaths.text",
-     "from": "For example, ₹1 lakh in Swiggy at the December-2025 closing high is worth about ",
-     "to": "For example, ₹1 lakh in Swiggy Limited at the December-2025 closing high is wort"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5675",
-     "to": "#10203E"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY",
-     "to": "NSE: SWIGGY LIMITED"
-    },
-    {
-     "path": "slides[0].story",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:32:16Z",
@@ -946,6 +871,74 @@
      "path": "slides[1].copy[2]",
      "from": "The counter fell hardest. The metal fell least.",
      "to": "The shops fell harder than the metal they sell."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:42:09Z",
+   "changed": 55,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IST"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "OFS"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B23F0C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "The government sold SAIL cheap. Big funds loaded up.",
+     "to": "The seller set a ₹148 floor. Big funds piled in."
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
+     "to": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "That is 8.8% under the market — *calculated*.",
+     "to": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated)."
+    },
+    {
+     "path": "slides[2].art",
+     "from": null,
+     "to": "The cover's teal paper forklift from behind, sliding the last steel coil onto a "
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the base size.",
+     "to": "They bid 6.74 times the shares on offer in the base sale."
     }
    ]
   }
@@ -3314,39 +3307,6 @@
  ],
  "Say what happened": [
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:39:06Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[7].copy[1]",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].copy[2]",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].heading",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T10:15:32Z",
@@ -3610,6 +3570,74 @@
      "path": "slides[5].copy[2]",
      "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
      "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:42:09Z",
+   "changed": 55,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IST"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "OFS"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B23F0C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "The government sold SAIL cheap. Big funds loaded up.",
+     "to": "The seller set a ₹148 floor. Big funds piled in."
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
+     "to": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "That is 8.8% under the market — *calculated*.",
+     "to": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated)."
+    },
+    {
+     "path": "slides[2].art",
+     "from": null,
+     "to": "The cover's teal paper forklift from behind, sliding the last steel coil onto a "
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the base size.",
+     "to": "They bid 6.74 times the shares on offer in the base sale."
     }
    ]
   }
@@ -3998,69 +4026,6 @@
  ],
  "Type case": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:47:27Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "acronyms[15]",
-     "from": null,
-     "to": "NIIT"
-    },
-    {
-     "path": "acronyms[16]",
-     "from": null,
-     "to": "NIITMTS"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Nifty IT rose 1.41% and PSU banks 1.36%; Realty fell 1.24% and FMCG 0.83%.",
-     "to": "Nifty IT and PSU Bank share prices rose 1.41% and 1.36%; Realty and FMCG fell 1."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Eternal rose 6.05%, the top Nifty gainer.",
-     "to": "Eternal share up *^6.05%*, top Nifty gainer."
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Quick Heal rose about 15%.",
-     "to": "Quick Heal share up *^about 15%*."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Ola Electric rose 8.2%; Mukul Agrawal bought 1%+.",
-     "to": "Ola Electric share up *^8.2%* on a 1%+ stake buy."
-    },
-    {
-     "path": "slides[5].copy[5]",
-     "from": "Aurionpro rose about 2% on a ₹150 Cr Nagpur order.",
-     "to": "Aurionpro share up *^about 2%* on a ₹150 Cr order."
-    },
-    {
-     "path": "slides[5].copy[6]",
-     "from": "HUDCO rose about 2% on a ₹5,000 Cr Dharavi loan.",
-     "to": "HUDCO share up *^about 2%* on a ₹5,000 Cr loan."
-    },
-    {
-     "path": "slides[5].copy[7]",
-     "from": "Sky Gold fell 2.3% on a ₹1,701 Cr share sale.",
-     "to": "Sky Gold share down *_2.3%_* on a ₹1,701 Cr sale."
-    },
-    {
-     "path": "slides[6].copy[5]",
-     "from": "Rupee 92.53 flat; Brent above $90.",
-     "to": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod."
-    },
-    {
-     "path": "slides[6].copy[6]",
-     "from": "Fed decides 12:30 AM IST Thu; Tablespace's ₹800 Cr IPO: SEBI nod.",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T23:24:20Z",
@@ -4329,6 +4294,74 @@
      "path": "slides[1].copy[2]",
      "from": "The counter fell hardest. The metal fell least.",
      "to": "The shops fell harder than the metal they sell."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-12",
+   "kind": "carousel",
+   "at": "2026-12-12T09:42:09Z",
+   "changed": 55,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IST"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "OFS"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "SAIL"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#B23F0C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#13284A"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "The government sold SAIL cheap. Big funds loaded up.",
+     "to": "The seller set a ₹148 floor. Big funds piled in."
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
+     "to": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "That is 8.8% under the market — *calculated*.",
+     "to": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated)."
+    },
+    {
+     "path": "slides[2].art",
+     "from": null,
+     "to": "The cover's teal paper forklift from behind, sliding the last steel coil onto a "
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "They bid 6.74 times the base size.",
+     "to": "They bid 6.74 times the shares on offer in the base sale."
     }
    ]
   }

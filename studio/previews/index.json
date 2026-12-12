@@ -424,20 +424,55 @@
    "kind": "carousel",
    "title": "The seller set a ₹148 floor. Big funds piled in.",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-12-cover/concepts/a.jpg",
-     "full": "studio/posters/midday-2026-12-12-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-12/01.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/02.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/03.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/04.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/05.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/06.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/07.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/08.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/08.png"
     }
    ],
-   "caption": "SAIL offer for sale: the floor was ₹148, 8.8% under the previous close, and institutional bids covered the book.",
-   "rendered": "2026-12-12T07:23:19Z",
+   "caption": "SAIL offer for sale: the floor was ₹148, 8.8% under the previous close, and institutional bids covered the book.\nT\nR\nM\ng\nz\n·\nm\ny\n2\n0\n6\n-",
+   "rendered": "2026-12-12T09:42:09Z",
    "created": "2026-12-12T07:08:13Z",
    "coverOptions": {
     "poster": "midday-2026-12-12-cover",
-    "chosen": null,
+    "chosen": "a",
     "why": "",
     "editor_pick": null,
     "options": [

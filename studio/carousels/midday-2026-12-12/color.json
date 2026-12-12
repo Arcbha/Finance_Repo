@@ -12,7 +12,10 @@
  "seeds": {
   "from": "editor-art + library",
   "art": "bookmarks/20261128-191440-shots-08/01.jpg",
-  "used": ["p0012", "p0041"],
+  "used": [
+   "p0012",
+   "p0041"
+  ],
   "how": "Relationship from the bookmark: soft faceted paper figures on a warm blush paper mat under soft studio light. The mat is sampled and pulled cooler and pinker so it stays out of the tan band: blush #FBE3DA, step #F5CFC2, paper #FDF4EF. p0012 (black, navy, orange, grey, white) gives the ink and the heat: navy #14213D shifted to steel navy #13284A (12:1 on blush) and orange #FCA311 reddened to molten orange #F28A1A (picture only: the glowing coil edge, the sale tag string). The type version is burnt orange #B23F0C. Black, grey and white are dropped. p0041 (teal, aqua, cream, peach, coral) gives the counter: #0081A7 is deepened to institution teal #00708F (the big funds and their full book); aqua, cream and coral are dropped (the coral sits too close to the spike). No more than one token sits within ΔE 6 of any seed."
  },
  "theme": "blush-paper-mat-molten-orange-steel-navy-institution-teal",
@@ -23,7 +26,10 @@
  "gain": "#00708F",
  "loss": "#B23F0C",
  "steel": "#6E7F99",
- "ground": ["#FBE3DA", "#F5CFC2"],
+ "ground": [
+  "#FBE3DA",
+  "#F5CFC2"
+ ],
  "ground_step": "#F5CFC2",
  "ground_mid": "#F5CFC2",
  "type": "#13284A",
@@ -46,18 +52,171 @@
  },
  "fonts_note": "route a: display = a soft, round geometric sans with paper-cut weight (Sol picks a heavy rounded or geometric face from engine/runtime/fonts/library.css not used in the last 10 covers), body Inter 500/600 · route c: display = a condensed industrial grotesk, stencil-adjacent but not stencil, body Inter. Not colours, recorded for Sol.",
  "cover": {
-  "a": {"ground": "#FBE3DA paper mat (the art's own ground)", "headline": "#13284A", "tension": "#B23F0C", "sub": "#4B5873", "forklifts": "#00708F", "coil": "#6E7F99 with a #F28A1A rim", "trolley": "#6E7F99", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#13284A"}, "note": "papercraft trio reimagined: two teal paper forklifts lift steel coils from a ₹148-tagged stack; one empty blue-grey paper trolley; type on the still blush mat above"},
-  "c": {"ground": "photo: a cool steel coil yard, pale haze in the upper third", "headline": "#13284A on a #FDF4EF plate, or #FDF4EF straight on the darker lower wall", "tension": "#B23F0C on the plate / #F28A1A only if the type sits on the dark steel", "sub": "#13284A on #FDF4EF plate", "coil": "#F28A1A molten rim", "tag": "#FDF4EF paper tag, #B23F0C figure", "chromeColors": {"wm": "#FDF4EF", "brand": "#F28A1A", "swipe": "#FDF4EF"}, "note": "photographic coil yard; one red-hot coil hangs from the crane hook wearing a paper sale tag; check header contrast on the actual pixels and swap chrome to #13284A if the top band reads light"}
+  "a": {
+   "ground": "#FBE3DA paper mat (the art's own ground)",
+   "headline": "#13284A",
+   "tension": "#B23F0C",
+   "sub": "#4B5873",
+   "forklifts": "#00708F",
+   "coil": "#6E7F99 with a #F28A1A rim",
+   "trolley": "#6E7F99",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#13284A"
+   },
+   "note": "papercraft trio reimagined: two teal paper forklifts lift steel coils from a ₹148-tagged stack; one empty blue-grey paper trolley; type on the still blush mat above"
+  },
+  "c": {
+   "ground": "photo: a cool steel coil yard, pale haze in the upper third",
+   "headline": "#13284A on a #FDF4EF plate, or #FDF4EF straight on the darker lower wall",
+   "tension": "#B23F0C on the plate / #F28A1A only if the type sits on the dark steel",
+   "sub": "#13284A on #FDF4EF plate",
+   "coil": "#F28A1A molten rim",
+   "tag": "#FDF4EF paper tag, #B23F0C figure",
+   "chromeColors": {
+    "wm": "#FDF4EF",
+    "brand": "#F28A1A",
+    "swipe": "#FDF4EF"
+   },
+   "note": "photographic coil yard; one red-hot coil hangs from the crane hook wearing a paper sale tag; check header contrast on the actual pixels and swap chrome to #13284A if the top band reads light"
+  }
  },
- "explainer": {"ground": ["#FBE3DA", "#F5CFC2"], "type": "#13284A", "accent_role": "orange = the price on sale (floor, discount, shrinking gap)", "counter_role": "teal = the institutions and their full book"},
+ "explainer": {
+  "ground": [
+   "#FBE3DA",
+   "#F5CFC2"
+  ],
+  "type": "#13284A",
+  "accent_role": "orange = the price on sale (floor, discount, shrinking gap)",
+  "counter_role": "teal = the institutions and their full book"
+ },
  "slides": {
-  "1": {"palette": {"ground": "#FBE3DA", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#13284A"}, "note": "cover, see cover{} for the per-option chrome"},
-  "2": {"palette": {"ground": "#FBE3DA", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#4B5873"}, "note": "lock-in: ₹162.25 close vs ₹148 floor, drawn to scale; orange for the floor and the 8.8% gap; no giant numeral in a side column (E030 resting)"},
-  "3": {"palette": {"ground": "#F5CFC2", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#4B5873"}, "note": "what happened + follow; the cover's forklift returns (coverEcho); follow footer in #B23F0C"},
-  "4": {"palette": {"ground": "#FBE3DA", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#4B5873"}, "note": "mechanism: two loading days; teal day 1 for institutions, blue-grey day 2 for retail, orange floor line through both"},
-  "5": {"palette": {"ground": "#F5CFC2", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#4B5873"}, "note": "WILD rehook: by retail's day the gap had shrunk from 8.8% to 6.8%; orange gap, steel blue-grey for the price that slid"},
-  "6": {"palette": {"ground": "#FBE3DA", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#4B5873"}, "note": "evidence: two books; teal institutional 6.74 times, blue-grey thin retail book, green shoe in teal"},
-  "7": {"palette": {"ground": "#F5CFC2", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#4B5873"}, "note": "what to watch: the ₹148 floor as the level in orange; closing line in navy"},
-  "8": {"palette": {"ground": "#FBE3DA", "accent": "#B23F0C"}, "ink": "#13284A", "counter": "#00708F", "chromeColors": {"wm": "#13284A", "brand": "#B23F0C", "swipe": "#4B5873"}, "note": "solo follow on the blush mat; follow line in navy, one orange word"}
- }
+  "1": {
+   "palette": {
+    "ground": "#FBE3DA",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#13284A"
+   },
+   "note": "cover, see cover{} for the per-option chrome"
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBE3DA",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "note": "lock-in: ₹162.25 close vs ₹148 floor, drawn to scale; orange for the floor and the 8.8% gap; no giant numeral in a side column (E030 resting)"
+  },
+  "3": {
+   "palette": {
+    "ground": "#F5CFC2",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "note": "what happened + follow; the cover's forklift returns (coverEcho); follow footer in #B23F0C"
+  },
+  "4": {
+   "palette": {
+    "ground": "#FBE3DA",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "note": "mechanism: two loading days; teal day 1 for institutions, blue-grey day 2 for retail, orange floor line through both"
+  },
+  "5": {
+   "palette": {
+    "ground": "#F5CFC2",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "note": "WILD rehook: by retail's day the gap had shrunk from 8.8% to 6.8%; orange gap, steel blue-grey for the price that slid"
+  },
+  "6": {
+   "palette": {
+    "ground": "#FBE3DA",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "note": "evidence: two books; teal institutional 6.74 times, blue-grey thin retail book, green shoe in teal"
+  },
+  "7": {
+   "palette": {
+    "ground": "#F5CFC2",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "note": "what to watch: the ₹148 floor as the level in orange; closing line in navy"
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBE3DA",
+    "accent": "#B23F0C"
+   },
+   "ink": "#13284A",
+   "counter": "#00708F",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "note": "solo follow on the blush mat; follow line in navy, one orange word"
+  }
+ },
+ "approved": [
+  "#00708F",
+  "#0081A7",
+  "#13284A",
+  "#14213D",
+  "#4B5873",
+  "#6E7F99",
+  "#B23F0C",
+  "#F28A1A",
+  "#F5CFC2",
+  "#FBE3DA",
+  "#FCA311",
+  "#FDF4EF"
+ ]
 }

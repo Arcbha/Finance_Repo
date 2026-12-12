@@ -49,10 +49,11 @@ Derived for carousel (label as arithmetic, not sourced): ₹148 is 8.8% under th
 - Colours from the post's color.json only; no drawn charts.
 
 ## Structure
-Hook: slide 1 — the seller set a ₹148 floor, big funds piled in.
-Lock-in: slide 2 — SAIL's floor is ₹148 a share; Wednesday closed at ₹162.25 (8.8% under, calculated).
-Body 1: slide 3 — only institutions could bid on Thursday; they bid 6.74 times the base size (F9).
-Body 2 / proof: slide 6 — the discount in two lines: ₹148 vs ₹162.25 = 8.8%, vs ₹158.74 = 6.8% (both calculated, F7/F8).
-Rehook: slide 5 — retail bids only on Friday, so the 6.74x book is public before you can act; you are the second reader.
-Closing: slide 7 — what to watch (SAIL against ₹148; up to 28.91 crore shares added) and the takeaway: a reserve fixes the seller's price, not your price. No prediction, no advice.
-CTA: slide 8 — solo follow slide, own line tied to this story (Follow The Rupee Magazine).
+HOOK: Seller set a ₹148 floor. Big funds piled in.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25.
+BODY 1 — insight: the institutional book was full on Thursday, before retail could bid.
+BODY 2 — insight: the discount is how one seller clears a big stake in one session.
+REHOOK 1: By the time you can bid, the book is public.
+CLOSING: A reserve price sets what the seller accepts. You still decide what you pay.
+CTA: Follow The Rupee Magazine for the next stake sale's floor and who bid.

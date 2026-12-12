@@ -9,8 +9,13 @@
   {
    "type": "cover",
    "poster": "midday-2026-12-12-cover",
-   "title": "The government sold SAIL cheap. Big funds loaded up.",
-   "slot": "signature"
+   "title": "Seller set a ₹148 floor. Big funds piled in.",
+   "slot": "signature",
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#13284A",
+    "swipe": "#13284A"
+   }
   },
   {
    "type": "clip",
@@ -21,8 +26,8 @@
    "kicker": "12 December · Midday",
    "heading": "The floor sat\n8.8% below\nthe market.",
    "copy": [
-    "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
-    "That is 8.8% under the market — *calculated*."
+    "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25.",
+    "So the floor is 8.8% below Wednesday's close (calculated)."
    ],
    "look": "steel-coil-stacks",
    "artFact": "Two stacks of paper steel coils on the blush mat, the close taller than the floor; a burnt-orange tape band marks the step between them, a blank hang-tag on the short stack.",
@@ -54,8 +59,9 @@
    "heading": "The book filled\nbefore you\nwoke up.",
    "copy": [
     "Only institutions could bid on Thursday.",
-    "They bid 6.74 times the base size.",
-    "The 3.5% green shoe was used: up to 7% — about ₹4,279 crore at ₹148."
+    "They bid 6.74 times the shares in the base sale.",
+    "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 crore at ₹148.",
+    "Follow The Rupee Magazine for the next stake sale's floor and who bid."
    ],
    "look": "forklift-full-shelf",
    "artFact": "The cover's teal paper forklift from behind, sliding the last coil onto a shelf already packed; an empty blue-grey trolley waits far back, out of focus.",
@@ -76,14 +82,17 @@
    },
    "cite": "F9, F3, F4 (A, B, C)",
    "source": "notes.md facts table",
-   "follow": "own",
-   "followStyle": "accent-rule",
+   "follow": "Follow The Rupee Magazine for the next stake sale's floor and who bid.",
+   "followStyle": "hang-tag",
    "textOn": "scrim",
    "coverEcho": {
     "element": "forklift",
     "cover": "the teal paper forklift on the cover",
-    "shows": "the forklift back, loading the last coil onto a full shelf"
-   }
+    "s3": "the forklift from behind, loading the last coil onto a full shelf",
+    "context": "the institutional book was full on Thursday"
+   },
+   "art": "The cover's teal paper forklift from behind, sliding the last steel coil onto a paper shelf already packed with coils; a small blue-grey empty trolley waits far back, out of focus, on the blush mat.",
+   "followCarrier": "a cream paper hang-tag strip with a punched hole at the page foot, the follow line printed on it in the accent"
   },
   {
    "type": "clip",
@@ -94,9 +103,9 @@
    "kicker": "How an OFS works",
    "heading": "Why sell\nbelow the\nmarket?",
    "copy": [
-    "The floor is a reserve: the seller won't take a rupee less.",
-    "A discount lets one seller clear 28.91 crore shares × ₹148 ≈ ₹4,279 crore in one session — *calculated*.",
-    "Do it on the exchange and the price falls on every share sold."
+    "The floor is the lowest price the seller will accept.",
+    "A discount lets one seller sell 28.91 crore shares, about ₹4,279 crore at ₹148 (calculated), in one session.",
+    "On the exchange, the price would fall with every share sold."
    ],
    "look": "forklift-full-shelf",
    "artFact": "Seedream papercraft diorama: a queue of steel blue-grey paper coils on a paper conveyor, all passing through one burnt-orange paper gate arch.",
@@ -127,9 +136,8 @@
    "kicker": "What the book says",
    "heading": "6.74x\nwas the\nbook",
    "copy": [
-    "Institutions bid 6.74 times the base size on Thursday.",
-    "Retail bids only on Friday.",
-    "By the time you can bid, the book is public — *you read the answer after the pros wrote it*."
+    "Institutions bid 6.74 times the shares on offer on Thursday.",
+    "Retail could bid only on Friday, so you read the answer after the pros wrote it."
    ],
    "look": "forklift-full-shelf",
    "artFact": "Seedream papercraft diorama seen from outside: a teal paper crowd-block seated behind a wide paper window, a steel blue-grey paper trolley waiting by a blank notice board.",
@@ -160,9 +168,9 @@
    "kicker": "The discount",
    "heading": "The floor\nsat 8.8%\nbelow",
    "copy": [
-    "Floor ₹148. Wednesday's close ₹162.25 — 8.8% lower, *calculated*.",
-    "Thursday's close ₹158.74 — 6.8% lower, *calculated*.",
-    "The stock slid toward the floor before the sale ended."
+    "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated).",
+    "It is 6.8% below Thursday's close of ₹158.74 (calculated).",
+    "SAIL's price had already slid toward the floor before the sale ended."
    ],
    "cite": "F1, F7, F8 (B, C); Yahoo SAIL.NS",
    "palette": {
@@ -180,7 +188,15 @@
    "textOn": "scrim",
    "seedreamAssets": [
     "../assets/seedream/slide-6.png"
-   ]
+   ],
+   "src": "studio/carousels/midday-2026-12-12/build/slide-6.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -190,9 +206,9 @@
    "kicker": "What to watch",
    "heading": "Where SAIL\ntrades next",
    "copy": [
-    "Watch where SAIL trades against ₹148 after the sale.",
-    "The sale added up to 28.91 crore shares to the market.",
-    "A reserve fixes the seller's price, not your price."
+    "After the sale, watch where SAIL trades against ₹148.",
+    "The sale put up to 28.91 crore shares into the market.",
+    "A reserve price sets what the seller accepts. You still decide what you pay."
    ],
    "cite": "F1, F3 (B, C)",
    "palette": {
@@ -210,7 +226,15 @@
    "textOn": "scrim",
    "seedreamAssets": [
     "../assets/seedream/slide-7.png"
-   ]
+   ],
+   "src": "studio/carousels/midday-2026-12-12/build/slide-7.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "chromeInk": "dark"
   },
   {
    "type": "end",
@@ -234,17 +258,19 @@
   }
  ],
  "structure": {
-  "hook": "Slide 1 — the seller set a ₹148 floor; big funds piled in.",
-  "lock-in": "Slide 2 — SAIL's floor is ₹148 a share, Wednesday closed at ₹162.25.",
-  "BODY 1": "Slide 3 — only institutions could bid on Thursday.",
-  "BODY 2": "Slide 6 — the floor sat 8.8% below Wednesday's close, 6.8% below Thursday's.",
-  "PROOF": "Slide 6 — floor ₹148 vs ₹162.25 = 8.8%, vs ₹158.74 = 6.8%, calculated.",
-  "REHOOK 1": "Slide 5 — 6.74x was the book; retail bids only on Friday.",
-  "CLOSING": "Slide 7 — a reserve fixes the seller's price, not your price.",
-  "CTA": "Slide 8 — Follow The Rupee Magazine, the floor price, who bid, and what it cost them.",
-  "body": "Slides 3, 5, 6 — Thursday's institutional book, then the discount.",
-  "rehook": "Slide 5 — 6.74x was the book; retail bids only on Friday.",
-  "closing": "Slide 7 — a reserve fixes the seller's price, not your price.",
-  "cta": "Slide 8 — Follow The Rupee Magazine, the floor price, who bid, and what it cost them."
- }
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY1": 3,
+  "BODY1b": 4,
+  "REHOOK": 5,
+  "BODY2": 6,
+  "CLOSING": 7,
+  "FOLLOW": 8
+ },
+ "acronyms": [
+  "IST",
+  "NSE",
+  "OFS",
+  "SAIL"
+ ]
 }
