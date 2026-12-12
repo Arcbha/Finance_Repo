@@ -11,6 +11,78 @@
    "poster": "midday-2026-12-12-cover",
    "title": "The government sold SAIL cheap. Big funds loaded up.",
    "slot": "signature"
+  },
+  {
+   "type": "text",
+   "slot": "data",
+   "layout": "diagonal",
+   "motif": "axis",
+   "kicker": "12 December · Midday",
+   "heading": "The floor sat\n8.8% below\nthe market.",
+   "copy": [
+    "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
+    "That is 8.8% under the market — *calculated*."
+   ],
+   "cite": "F7 (B, C)",
+   "palette": {
+    "ink": "#13284A",
+    "soft": "#4B5873",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "hairline": "rgba(19,40,74,0.16)",
+    "scrim": "rgba(251,227,218,0.88)",
+    "ground": "#FBE3DA",
+    "surface": "#FBE3DA"
+   }
+  },
+  {
+   "type": "text",
+   "slot": "signature-follow",
+   "layout": "stack-bottom",
+   "motif": "book",
+   "kicker": "Thursday · 10 December",
+   "heading": "The book filled\nbefore you\nwoke up.",
+   "copy": [
+    "Only institutions could bid on Thursday.",
+    "They bid 6.74 times the base size.",
+    "The 3.5% green shoe was used: up to 7% — about ₹4,279 crore at ₹148."
+   ],
+   "follow": "Next OFS, you get the floor, the bids, and who blinked.",
+   "cite": "F9, F3, F4 (A, B, C)",
+   "palette": {
+    "ink": "#13284A",
+    "soft": "#4B5873",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "hairline": "rgba(19,40,74,0.16)",
+    "scrim": "rgba(251,227,218,0.88)",
+    "ground": "#F5CFC2",
+    "surface": "#F5CFC2"
+   }
+  },
+  {
+   "type": "text",
+   "slot": "explainer",
+   "layout": "timeline-rail",
+   "motif": "reserve",
+   "kicker": "How an OFS works",
+   "heading": "Why sell\nbelow the\nmarket?",
+   "copy": [
+    "The floor is a reserve: the seller won't take a rupee less.",
+    "A discount lets one seller clear 28.91 crore shares × ₹148 ≈ ₹4,279 crore in one session — *calculated*.",
+    "Do it on the exchange and the price falls on every share sold."
+   ],
+   "cite": "F3, F4 (B, C); notes: OFS explained",
+   "palette": {
+    "ink": "#13284A",
+    "soft": "#4B5873",
+    "accent": "#B23F0C",
+    "counter": "#00708F",
+    "hairline": "rgba(19,40,74,0.16)",
+    "scrim": "rgba(251,227,218,0.88)",
+    "ground": "#FBE3DA",
+    "surface": "#FBE3DA"
+   }
   }
  ]
 }
