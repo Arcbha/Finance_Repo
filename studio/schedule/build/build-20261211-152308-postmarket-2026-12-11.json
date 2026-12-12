@@ -5,7 +5,7 @@
   "item": "2026-12-11-postmarket",
   "prefer": "main",
   "added": "2026-12-11T15:23:08+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-11T15:23:14+05:30",
   "started": "2026-12-13T02:53:28+05:30",
@@ -15,31 +15,34 @@
     "poster-artist": "opus"
   },
   "retry_at": "2026-12-13T00:01:14+05:30",
-  "finished": "2026-12-11T15:45:01+05:30",
+  "finished": "2026-12-13T03:01:41+05:30",
   "cost": {
-    "session_pct": 19.0,
-    "weekly_pct": 2.0,
-    "account": "main",
+    "session_pct": 4.0,
+    "weekly_pct": 1.0,
+    "account": "B",
     "accounts": [
-      "main"
+      "B"
     ],
     "by_account": {
-      "main": {
-        "session_pct": 19.0,
-        "weekly_pct": 2.0,
-        "minutes": 14.8
+      "B": {
+        "session_pct": 4.0,
+        "weekly_pct": 1.0,
+        "minutes": 6.8
       }
     },
     "tokens": {
-      "input": 84,
-      "output": 28285,
-      "cache_read": 3241631,
-      "cache_write": 173021,
-      "total": 3443021
+      "input": 46,
+      "output": 7610,
+      "cache_read": 1767793,
+      "cache_write": 76247,
+      "total": 1851696
     },
-    "minutes": 14.8,
+    "minutes": 6.8,
     "failovers": 0,
-    "finished": "2026-12-11T10:14:44+00:00",
-    "kind": "postmarket"
-  }
+    "finished": "2026-12-12T21:31:33+00:00",
+    "kind": "postmarket",
+    "total_pct": 23.0,
+    "runs": 2
+  },
+  "error": "Record the Seedream artwork path before finishing."
 }
