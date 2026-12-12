@@ -153,7 +153,7 @@
    "hero": "6.74x"
   },
   {
-   "type": "text",
+   "type": "clip",
    "slot": "data",
    "layout": "stack-top-left",
    "motif": "scale",
@@ -174,10 +174,16 @@
     "scrim": "rgba(251,227,218,0.88)",
     "ground": "#FBE3DA",
     "surface": "#FBE3DA"
-   }
+   },
+   "medium": "editor-art",
+   "look": "steel-coil-ramp",
+   "textOn": "scrim",
+   "seedreamAssets": [
+    "../assets/seedream/slide-6.png"
+   ]
   },
   {
-   "type": "text",
+   "type": "clip",
    "slot": "explainer",
    "layout": "centered-poster",
    "motif": "signpost",
@@ -198,7 +204,13 @@
     "scrim": "rgba(251,227,218,0.88)",
     "ground": "#F5CFC2",
     "surface": "#F5CFC2"
-   }
+   },
+   "medium": "editor-art",
+   "look": "floor-line-empty",
+   "textOn": "scrim",
+   "seedreamAssets": [
+    "../assets/seedream/slide-7.png"
+   ]
   },
   {
    "type": "end",

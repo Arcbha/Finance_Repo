@@ -86,18 +86,22 @@
   {
    "stage": "slides-4-5",
    "at": "2026-12-12T09:38:19Z"
+  },
+  {
+   "stage": "slides-6-7",
+   "at": "2026-12-12T09:40:19Z"
   }
  ],
  "command": "/deepdive midday 2026-12-12",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-4-5",
- "updated": "2026-12-12T09:38:19Z",
+ "stage": "slides-6-7",
+ "updated": "2026-12-12T09:40:19Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "slides 5/8",
- "next": "art + render",
+ "progress": "slides 8/8",
+ "next": "audit",
  "cost": {
   "session_pct": 113.0,
   "weekly_pct": 2.0,

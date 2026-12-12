@@ -49,11 +49,25 @@ NUM5 = (D[4].get("hero") or "6.74x")
 RAIL4 = ' <div class="rail" style="top:596px;height:364px"></div>\n' + "".join(
     f' <div class="dot" style="top:{y - 7}px"></div>\n' for y in (611, 723, 871))
 NUMDIV5 = f' <div class="n" style="top:192px;left:-6px">{e(NUM5)}</div>\n'
+def poster(n, kicker, heading, body, art_top):
+    G = gnd(n); h = 1350 - art_top
+    A = globals().get("ACC", "#B23F0C"); I = globals().get("INK", "#13284A"); S = globals().get("SOFT", "#4B5873")
+    s = f'<section id="s{n}" style="background:{G}">\n'
+    s += f' <img src="../assets/seedream/slide-{n}.png" style="position:absolute;left:0;top:{art_top}px;width:1080px;height:{h}px;object-fit:cover">\n'
+    s += f' <div style="position:absolute;left:0;top:0;width:1080px;height:{art_top+120}px;background:linear-gradient(180deg,{G} 0%,{G} {int(100*art_top/(art_top+120))}%,{rgba(G,0)} 100%)"></div>\n'
+    s += f' <div style="position:absolute;left:485px;top:470px;width:110px;height:4px;background:{rgba(I,.16)}"></div>\n'
+    s += f' <div style="position:absolute;left:64px;top:506px;width:952px;text-align:center;font:600 30px Inter;letter-spacing:.02em;color:{A}">{e(kicker)}</div>\n'
+    s += f' <div style="position:absolute;left:64px;top:556px;width:952px;text-align:center;font:600 88px Inter;line-height:1.04;letter-spacing:-.012em;color:{I}">{e(heading)}</div>\n'
+    for y, x, fs in body:
+        s += f' <div style="position:absolute;left:90px;top:{y}px;width:900px;text-align:center;font:400 {fs}px Inter;line-height:1.2;color:{S}">{e(x)}</div>\n'
+    return s + "</section>"
 SL = {
  2: sec(2, D[1]["kicker"], D[1]["heading"], [(600, cp(2)[0], "b"), (760, cp(2)[1], "s")], art_top=900),
  3: sec(3, D[2]["kicker"], D[2]["heading"], [(590, cp(3)[0], "b"), (688, cp(3)[1], "b"), (800, cp(3)[2], "s")], art_top=980, follow=follow_line(3)),
  4: sec(4, D[3]["kicker"], D[3]["heading"], [(600, cp(4)[0], "b"), (712, cp(4)[1], "s"), (860, cp(4)[2], "s")], art_top=980, extra=RAIL4),
  5: sec(5, D[4]["kicker"], D[4]["heading"].replace(NUM5, "", 1).strip("\n "), [(682, cp(5)[0], "b"), (792, cp(5)[1], "s"), (841, cp(5)[2], "s")], art_top=1000, head_top=470, extra=NUMDIV5),
+ 6: sec(6, D[5]["kicker"], D[5]["heading"], [(600, cp(6)[0], "b"), (712, cp(6)[1], "s"), (820, cp(6)[2], "s")], art_top=940),
+ 7: poster(7, D[6]["kicker"], D[6]["heading"], [(780, cp(7)[0], 34), (836, cp(7)[1], 34), (892, cp(7)[2], 34)], art_top=960),
 }
 B.mkdir(parents=True, exist_ok=True)
 (B / "slides.html").write_text(HEAD + f"<style>{CSS}</style>\n" + "\n".join(SL.values()))
