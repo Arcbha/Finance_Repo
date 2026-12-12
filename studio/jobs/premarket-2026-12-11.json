@@ -27,17 +27,21 @@
   {
    "stage": "unblocked",
    "at": "2026-12-12T21:12:31Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-12T21:15:48Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "strategy",
+ "stage": "cover-art",
  "next": "cover option stills a/c",
- "updated": "2026-12-12T21:12:31Z",
+ "updated": "2026-12-12T21:15:48Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
  "cost": {
   "session_pct": 12.0,
