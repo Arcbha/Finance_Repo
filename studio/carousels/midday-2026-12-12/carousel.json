@@ -13,9 +13,10 @@
    "slot": "signature"
   },
   {
-   "type": "text",
+   "type": "clip",
    "slot": "data",
    "layout": "diagonal",
+   "medium": "editor-art",
    "motif": "axis",
    "kicker": "12 December · Midday",
    "heading": "The floor sat\n8.8% below\nthe market.",
@@ -23,22 +24,31 @@
     "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
     "That is 8.8% under the market — *calculated*."
    ],
-   "cite": "F7 (B, C)",
+   "look": "steel-coil-stacks",
+   "artFact": "Two stacks of paper steel coils on the blush mat, the close taller than the floor; a burnt-orange tape band marks the step between them, a blank hang-tag on the short stack.",
+   "chromeInk": "dark",
+   "src": "studio/carousels/midday-2026-12-12/build/slide-2.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-12/assets/seedream/slide-2.png"
+   ],
    "palette": {
-    "ink": "#13284A",
-    "soft": "#4B5873",
-    "accent": "#B23F0C",
-    "counter": "#00708F",
-    "hairline": "rgba(19,40,74,0.16)",
-    "scrim": "rgba(251,227,218,0.88)",
     "ground": "#FBE3DA",
-    "surface": "#FBE3DA"
-   }
+    "accent": "#B23F0C"
+   },
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "cite": "F7 (B, C)",
+   "source": "notes.md facts table"
   },
   {
-   "type": "text",
+   "type": "clip",
    "slot": "signature-follow",
    "layout": "stack-bottom",
+   "medium": "editor-art",
    "motif": "book",
    "kicker": "Thursday · 10 December",
    "heading": "The book filled\nbefore you\nwoke up.",
@@ -47,17 +57,32 @@
     "They bid 6.74 times the base size.",
     "The 3.5% green shoe was used: up to 7% — about ₹4,279 crore at ₹148."
    ],
-   "follow": "Next OFS, you get the floor, the bids, and who blinked.",
-   "cite": "F9, F3, F4 (A, B, C)",
+   "look": "forklift-full-shelf",
+   "artFact": "The cover's teal paper forklift from behind, sliding the last coil onto a shelf already packed; an empty blue-grey trolley waits far back, out of focus.",
+   "chromeInk": "dark",
+   "src": "studio/carousels/midday-2026-12-12/build/slide-3.png",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-12/assets/seedream/slide-3.png"
+   ],
    "palette": {
-    "ink": "#13284A",
-    "soft": "#4B5873",
-    "accent": "#B23F0C",
-    "counter": "#00708F",
-    "hairline": "rgba(19,40,74,0.16)",
-    "scrim": "rgba(251,227,218,0.88)",
     "ground": "#F5CFC2",
-    "surface": "#F5CFC2"
+    "accent": "#B23F0C"
+   },
+   "chromeColors": {
+    "wm": "#13284A",
+    "brand": "#B23F0C",
+    "swipe": "#4B5873"
+   },
+   "cite": "F9, F3, F4 (A, B, C)",
+   "source": "notes.md facts table",
+   "follow": "own",
+   "followStyle": "accent-rule",
+   "textOn": "scrim",
+   "coverEcho": {
+    "element": "forklift",
+    "cover": "the teal paper forklift on the cover",
+    "shows": "the forklift back, loading the last coil onto a full shelf"
    }
   },
   {
