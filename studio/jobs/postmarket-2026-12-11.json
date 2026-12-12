@@ -49,13 +49,18 @@
    "stage": "blocked",
    "at": "2026-12-12T21:31:27Z",
    "note": "COVER OPTIONS postmarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · theatre same-art, c · vault wild)"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-12T23:29:50Z",
+   "note": "from main into main"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-options",
- "updated": "2026-12-12T23:24:10Z",
+ "updated": "2026-12-12T23:29:50Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -88,6 +93,5 @@
   "kind": "postmarket",
   "total_pct": 23.0,
   "runs": 2
- },
- "_ref": "local"
+ }
 }
