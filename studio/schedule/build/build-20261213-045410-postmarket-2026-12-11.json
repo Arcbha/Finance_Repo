@@ -3,11 +3,43 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-13T04:54:10+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-13T04:54:10+05:30",
   "started": "2026-12-13T04:58:21+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "postmarket-2026-12-11 · revise · audit FAIL (no audit report: Flash hit its call limit before composing slides 2–8, and desk review remains pending) · Banks said no to the Fed",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-13T05:43:36+05:30",
+  "cost": {
+    "session_pct": 7.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 7.0,
+        "weekly_pct": 0.0,
+        "minutes": 39.6
+      }
+    },
+    "tokens": {
+      "input": 64,
+      "output": 18194,
+      "cache_read": 2783856,
+      "cache_write": 111678,
+      "total": 2913792
+    },
+    "minutes": 39.6,
+    "failovers": 0,
+    "finished": "2026-12-13T00:08:58+00:00",
+    "kind": "revise",
+    "total_pct": 30.0,
+    "runs": 3
+  }
 }
