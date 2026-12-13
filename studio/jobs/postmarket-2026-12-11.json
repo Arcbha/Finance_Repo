@@ -91,13 +91,17 @@
   {
    "stage": "art-2-5",
    "at": "2026-12-13T00:04:52Z"
+  },
+  {
+   "stage": "art-6-8",
+   "at": "2026-12-13T00:06:19Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art-2-5",
- "updated": "2026-12-13T00:04:52Z",
+ "stage": "art-6-8",
+ "updated": "2026-12-13T00:06:19Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
