@@ -1,0 +1,63 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Wall Street cracked. India opens into it.",
+   "px": 126.397,
+   "l": 64,
+   "r": 1016,
+   "t": 110,
+   "b": 347.59375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "a-2x.png",
+   "nat": [
+    2700,
+    3375
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.8,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 64,
+   "r": 589.40625,
+   "t": 93,
+   "b": 245,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.47
+  },
+  {
+   "l": 589.40625,
+   "r": 992.34375,
+   "t": 93,
+   "b": 245,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.47
+  },
+  {
+   "l": 64,
+   "r": 907.328125,
+   "t": 211.796875,
+   "b": 363.796875,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.47
+  }
+ ]
+}

@@ -1,19 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "premarket-2026-12-10-cover",
-   "kind": "poster",
-   "at": "2026-12-10T04:12:26Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "seedreamAsset",
-     "from": "studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a.png",
-     "to": "studio/posters/premarket-2026-12-10-cover/assets/seedream/option-a-x1.71875.png"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-10-cover",
    "kind": "poster",
    "at": "2026-12-10T14:33:22Z",
@@ -179,6 +166,24 @@
      "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-13T00:29:44Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "concepts[0].from",
+     "from": "art/a.png",
+     "to": "art/a-2x.png"
+    },
+    {
+     "path": "coverTest.base",
+     "from": "art/a.png",
+     "to": "art/a-2x.png"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -250,74 +255,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "evening-2026-12-10-cover",
-   "kind": "poster",
-   "at": "2026-12-10T14:33:22Z",
-   "changed": 15,
-   "changes": [
-    {
-     "path": "concepts[0].from",
-     "from": null,
-     "to": "story"
-    },
-    {
-     "path": "concepts[0].id",
-     "from": null,
-     "to": "a"
-    },
-    {
-     "path": "concepts[0].idea",
-     "from": null,
-     "to": "Storybook sky: private walled garden on a cloud, lantern town far below, a magpi"
-    },
-    {
-     "path": "concepts[0].kind",
-     "from": null,
-     "to": "same-art"
-    },
-    {
-     "path": "coverTest.base",
-     "from": "studio/editor-assets/evening-2026-12-10/cover-bm-20261126-173349-shots-evening-2",
-     "to": "studio/posters/evening-2026-12-10-cover/art/a-x2.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "gouache + riso grain illustration",
-     "to": "gouache/riso children's-book illustration"
-    },
-    {
-     "path": "coverTest.score",
-     "from": null,
-     "to": "5"
-    },
-    {
-     "path": "coverTest.world.headline",
-     "from": "Tata Sons has one day to answer the RBI",
-     "to": "the gap in the bridge is the deadline"
-    },
-    {
-     "path": "coverTest.world.number",
-     "from": "one day = the last third of the bridge",
-     "to": "11 December: the bridge is two-thirds built"
-    },
-    {
-     "path": "coverTest.world.place",
-     "from": "a storybook sky between a private garden and a market town",
-     "to": "a walled private garden on one cloud, a lantern market on another"
-    },
-    {
-     "path": "coverTest.world.props",
-     "from": null,
-     "to": "the magpie bridge, the plum-ribboned scroll, the courier bird"
-    },
-    {
-     "path": "coverTest.world.props[0]",
-     "from": "magpie bridge",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-11-cover",
    "kind": "poster",
@@ -477,6 +414,54 @@
      "path": "seedreamAsset",
      "from": null,
      "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-13T00:21:12Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "coverTest.artMedium",
+     "from": null,
+     "to": "photo"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "the words sit above the head on still lemon, two lines, the break word in signal"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "photo"
+    },
+    {
+     "path": "coverTest.mode",
+     "from": null,
+     "to": "reimagine"
+    },
+    {
+     "path": "coverTest.story.mode",
+     "from": "learn",
+     "to": "mix"
+    },
+    {
+     "path": "coverTest.story.news",
+     "from": "Wall Street's overnight crack sets India's opening print.",
+     "to": "Wall Street's overnight 3% fall sets India's open"
+    },
+    {
+     "path": "coverTest.story.shows",
+     "from": "A visor figure holding still under a headline on empty lemon, a red line running",
+     "to": "a cracked AI visor with one red falling line"
     }
    ]
   }
@@ -2954,17 +2939,6 @@
  ],
  "Cover typography": [
   {
-   "post": "midday-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T09:55:39Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-09-cover",
    "kind": "poster",
    "at": "2026-12-09T14:33:20Z",
@@ -3141,6 +3115,54 @@
      "path": "seedreamAsset",
      "from": null,
      "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-13T00:21:12Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "coverTest.artMedium",
+     "from": null,
+     "to": "photo"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "the words sit above the head on still lemon, two lines, the break word in signal"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "photo"
+    },
+    {
+     "path": "coverTest.mode",
+     "from": null,
+     "to": "reimagine"
+    },
+    {
+     "path": "coverTest.story.mode",
+     "from": "learn",
+     "to": "mix"
+    },
+    {
+     "path": "coverTest.story.news",
+     "from": "Wall Street's overnight crack sets India's opening print.",
+     "to": "Wall Street's overnight 3% fall sets India's open"
+    },
+    {
+     "path": "coverTest.story.shows",
+     "from": "A visor figure holding still under a headline on empty lemon, a red line running",
+     "to": "a cracked AI visor with one red falling line"
     }
    ]
   }

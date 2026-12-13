@@ -14,7 +14,7 @@
     {
       "id": "a",
       "kind": "same-art",
-      "from": "art/a.png"
+      "from": "art/a-2x.png"
     },
     {
       "id": "c",
@@ -35,7 +35,12 @@
   "caption": "",
   "coverTest": {
     "route": "reimagine",
-    "world": "the same lemon paper world as a.png: a flat lemon sweep, one visor figure and a red line, photographed as a print; option c is the same idea cut as a riso collage",
+    "world": {
+      "place": "a photo studio with a lemon paper sweep",
+      "number": "the overnight 3% US fall, shown as one red line falling across a cracked AI visor",
+      "props": "the visor figure, the crack, the red line",
+      "headline": "Wall Street cracked. India opens into it."
+    },
     "claim": "Wall Street cracked overnight; India opens into the gap.",
     "tension": "A crack in one market is an opening in another.",
     "focal": "the visor figure's face, with the headline block above it on empty lemon",
@@ -45,11 +50,11 @@
     "contrast": 8,
     "score": 8,
     "style": "condensed heavy grotesk in ink on flat lemon, one signal red word",
-    "base": "art/a.png",
+    "base": "art/a-2x.png",
     "story": {
-      "news": "Wall Street's overnight crack sets India's opening print.",
-      "shows": "A visor figure holding still under a headline on empty lemon, a red line running behind.",
-      "mode": "learn",
+      "news": "Wall Street's overnight 3% fall sets India's open",
+      "shows": "a cracked AI visor with one red falling line",
+      "mode": "mix",
       "why": "The picture is still and the type is loud, so the crack is read as a hinge, not a crash."
     },
     "newMove": "Headline as one tight condensed block on the art's empty quarter, never a band over the face.",
@@ -62,7 +67,14 @@
       "why": "The plate's empty top is the only still field wide enough for 126px type without covering the visor.",
       "taste": "flat lemon, printed ink, one accent — the house premarket surface"
     },
-    "inspiration": []
+    "inspiration": [],
+    "mode": "reimagine",
+    "artMedium": "photo",
+    "language": {
+      "medium": "photo",
+      "kept": "the editor's cracked-visor photograph: same lemon ground, same shallow focus, same black matte surface and single light",
+      "fresh": "the words sit above the head on still lemon, two lines, the break word in signal red"
+    }
   },
   "motion": {
     "action": "a thin wisp of paper dust settles out of the crack and the red line glides a few pixels along the sweep",

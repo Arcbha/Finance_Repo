@@ -52,14 +52,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-13T00:19:09Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-13T00:29:50Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "next": "editor picks a or c in RM Inbox → Studio → Cover options; then Sol builds slides 2–8",
- "updated": "2026-12-13T00:19:09Z",
+ "stage": "cover-finish",
+ "next": "copy slides 2-8",
+ "updated": "2026-12-13T00:29:50Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
