@@ -91,14 +91,19 @@
   {
    "stage": "art-2-4",
    "at": "2026-12-13T08:22:25Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T08:22:26Z",
+   "note": "Seedream art for slides 2-4 done and caption/cover title fixed; Flash twice hit 50 calls composing build/slide-2..4.png with nothing written (carousel.py fails: slide 2 clip 'src' is required). Needs the Sol coordinator to compose slides 2-4, then render, audit, freshness, desk-editor, cover loop."
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "art-2-4",
  "next": "Sol: compose slides 2-4 (build/slides.html + render script → build/slide-N.png, set src+frame), render, audit, freshness+desk, cover loop",
- "updated": "2026-12-13T08:22:25Z",
+ "updated": "2026-12-13T08:22:26Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -131,5 +136,6 @@
   "total_pct": 18.0,
   "runs": 3
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "Seedream art for slides 2-4 done and caption/cover title fixed; Flash twice hit 50 calls composing build/slide-2..4.png with nothing written (carousel.py fails: slide 2 clip 'src' is required). Needs the Sol coordinator to compose slides 2-4, then render, audit, freshness, desk-editor, cover loop."
 }
