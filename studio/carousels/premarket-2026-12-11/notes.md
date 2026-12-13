@@ -31,7 +31,13 @@ Lens: the US AI trade cracked overnight and a Fed hike is repricing money; India
 8 end+follow — post's own follow head+sub from today's set-up; no figures.
 
 ## Structure
-hook: slide 1 · lock-in: slide 2 · body 1: slides 3–4 · rehook: slide 5 ("one more thing reaches your IT stocks") · body 2: slides 6–7 · closing: slide 7 last line · follow: slide 8 (no CTA line, no summary slide).
+HOOK: Wall Street cracked. India opens into it.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): Wall Street cracked overnight while Nifty closed Thursday at 25,719.45. (slide 2)
+BODY 1 — insight: a Fed hike reprices money, and one Tata deadline lands today. (slides 3-4)
+REHOOK 1: A dearer dollar taxes every import.
+BODY 2 — insight: cheap AI caps what India charges, so watch the open, the clock and the auction. (slides 6-7)
+CTA: none on screen; slide 8 is the solo follow slide, the one ask.
 
 ## Slides 5–8 copy (copy-5-8-cont, editor order 2026-11-27: consequence first, fact second)
 

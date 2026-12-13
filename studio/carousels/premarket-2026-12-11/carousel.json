@@ -14,7 +14,9 @@
   {
    "type": "cover",
    "poster": "premarket-2026-12-11-cover",
-   "title": "Wall Street cracked. India opens into it."
+   "title": "Wall Street cracked. India opens into it.",
+   "chromeInk": "dark",
+   "swipe": false
   },
   {
    "type": "clip",
@@ -27,11 +29,11 @@
    "heading": "Wall Street cracked overnight.",
    "copy": [
     "Wall Street cracked overnight.",
-    "Dow −3.13%, at 49,148.59.",
-    "S&P 500 −2.91%, at 7,046.57.",
-    "Nasdaq −3.03%, at 23,334.34.",
-    "Nifty 50 −0.94%, at 25,719.45, Thursday's close.",
-    "GIFT Nifty, the pre-open signal for Nifty, points lower."
+    "The Dow lost 3.13% of its value, to 49,148.59.",
+    "The S&P 500 lost 2.91% of its value, to 7,046.57.",
+    "The Nasdaq lost 3.03% of its value, to 23,334.34.",
+    "Nifty 50 lost 0.94% of its value, to 25,719.45.",
+    "Pre-open Nifty futures point lower."
    ],
    "cite": "notes: Dow / S&P 500 / Nasdaq 10 Dec close · Nifty 50 10 Dec close · GIFT Nifty pre-open",
    "medium": "photo",
@@ -40,7 +42,7 @@
     "ground": "#E3F0F5",
     "accent": "#B3261E"
    },
-   "chromeInk": "#16181C",
+   "chromeInk": "dark",
    "art": "Four cracked matte-black slabs standing on one ice sheet, split down the middle of the frame: the three Wall Street slabs left, the Nifty slab right. Crack depth drawn to scale with each fall, small typeset labels at each slab's foot; no stacked numerals, no drawn chart. Real stone and ice.",
    "artFact": "Close-to-close, 10 Dec: Dow −3.13% (49,148.59), S&P 500 −2.91% (7,046.57), Nasdaq −3.03% (23,334.34), Nifty 50 −0.94% (25,719.45).",
    "seedreamAssets": [
@@ -56,14 +58,14 @@
    "layout": "split-vertical",
    "motif": "object",
    "look": "C",
-   "kicker": "THE FED",
+   "kicker": "The Fed",
    "heading": "A Fed hike reprices money.",
    "copy": [
     "A Fed hike reprices money.",
     "A 25 bp hike on Wednesday.",
-    "Gold fell about 4%, to near $3,683 an ounce.",
-    "The dollar index rose 0.9% on the day.",
-    "DeepSeek's reported $250 bn IPO target may spook Indian IT: our read, not a fact.",
+    "Gold lost about 4% of its price, near $3,683.",
+    "The dollar index gained 0.9% of its value.",
+    "DeepSeek's reported IPO may spook Indian IT: our read.",
     "Follow The Rupee Magazine before the next global shake reaches your open."
    ],
    "cite": "notes: Fed 25 bp Wednesday · gold 10 Dec · dollar index 10 Dec · DeepSeek target (reported, our read)",
@@ -73,7 +75,7 @@
     "ground": "#FAF6C8",
     "accent": "#155E87"
    },
-   "chromeInk": "#16181C",
+   "chromeInk": "dark",
    "leaderFace": "Noel Tata",
    "coverEcho": {
     "element": "the visor figure",
@@ -102,7 +104,7 @@
    "layout": "stack-top-left",
    "motif": "object",
    "look": "A",
-   "kicker": "TATA SONS",
+   "kicker": "Tata Sons",
    "heading": "One Tata clock runs out today.",
    "copy": [
     "One Tata clock runs out today.",
@@ -118,7 +120,7 @@
     "ground": "#FBFBF6",
     "accent": "#B3261E"
    },
-   "chromeInk": "#16181C",
+   "chromeInk": "dark",
    "art": "A cream paper file open on the lemon desk, one page sliding out under a red tab; a date stamp reads 11 DEC. A thin strip of bond paper lies beside it. Real paper and ink, no drawn figures.",
    "artFact": "Listing plan due 11 Dec; 180 days from approval; SRTT holds 23.56% and opposes; ₹34,000 cr 10-year bond sale reported.",
    "seedreamAssets": [
@@ -147,7 +149,8 @@
    "copy": [
     "A dearer dollar taxes every import",
     "The rupee trades near 92.5 to the dollar, so the same crude, chips and parts now cost more rupees. Import-heavy businesses feel it first."
-   ]
+   ],
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -167,9 +170,10 @@
    "frame": 0,
    "heading": "Cheap AI caps what India charges",
    "copy": [
-    "Cheap AI caps what India charges",
-    "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight and a Chinese lab is reported to be chasing a listing. Cheaper models would put at risk the premium Indian IT charges for AI work."
-   ]
+    "Cheap AI caps what India charges.",
+    "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its value overnight and a Chinese lab is reported to be chasing a listing. Cheaper models would put at risk the premium Indian IT charges for AI work."
+   ],
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -190,8 +194,9 @@
    "heading": "Watch the open, the clock, the auction",
    "copy": [
     "Watch the open, the clock, the auction",
-    "If the Tata deadline passes without a listing plan, group stocks reprice at 09:15. A new 10-year auction that goes cheap pushes yields up and borrowing dearer."
-   ]
+    "If the Tata deadline passes without a listing plan, group stocks reprice at 09:15. A cheap 10-year auction lifts yields (the return on bonds) and makes borrowing dearer."
+   ],
+   "chromeInk": "dark"
   },
   {
    "type": "end",
@@ -215,7 +220,7 @@
     "ground": "#FBFBF6",
     "accent": "#B3261E"
    },
-   "chromeInk": "#16181C",
+   "chromeInk": "dark",
    "cite": "—",
    "art": "A tight crop of the cover's visor figure on the paper ground, scrim behind the type.",
    "artFact": "No figure cited on the end card.",

@@ -468,74 +468,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:53:25Z",
-   "changed": 94,
-   "changes": [
-    {
-     "path": "fonts.body",
-     "from": null,
-     "to": "Inter"
-    },
-    {
-     "path": "fonts.head",
-     "from": null,
-     "to": "Archivo"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].medium",
-     "from": null,
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "figure"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#D9503A"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[1].art",
-     "from": null,
-     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T16:18:02Z",
@@ -649,6 +581,39 @@
      "path": "slides[0].chromeInk",
      "from": "light",
      "to": "dark"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:35:04Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Dow lost 3.13% of its value on the day, to 49,148.59.",
+     "to": "The Dow lost 3.13% of its value, to 49,148.59."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45.",
+     "to": "Nifty 50 lost 0.94% of its value, to 25,719.45."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold lost about 4% of its price, near $3,683 an ounce.",
+     "to": "Gold lost about 4% of its price, near $3,683."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Cheap AI caps what India charges",
+     "to": "Cheap AI caps what India charges."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
+     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
     }
    ]
   }
@@ -952,69 +917,6 @@
  ],
  "Plain English": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:45:09Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#B3261E",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5670",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": "#0E1E3F",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
-     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "A fall marks down the gold on the shelf",
-     "to": "A gold fall marks down the shelf's stock."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
-     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
-     "to": "Titan leases some gold and fixes its price at the sale."
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "A fall marks down\nthe gold on the shelf",
-     "to": "A gold fall marks down\nthe shelf's stock."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
-     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "P.C. Jeweller: about 6% below Thursday's close.",
-     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
-     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:44:12Z",
@@ -1213,6 +1115,39 @@
      "path": "slides[7].copy[0]",
      "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
      "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:35:04Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Dow lost 3.13% of its value on the day, to 49,148.59.",
+     "to": "The Dow lost 3.13% of its value, to 49,148.59."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45.",
+     "to": "Nifty 50 lost 0.94% of its value, to 25,719.45."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold lost about 4% of its price, near $3,683 an ounce.",
+     "to": "Gold lost about 4% of its price, near $3,683."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Cheap AI caps what India charges",
+     "to": "Cheap AI caps what India charges."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
+     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
     }
    ]
   }
@@ -1522,6 +1457,54 @@
      "path": "slides[4].copy[0]",
      "from": "RBI repo rate 6.00% after a 50 basis point hike",
      "to": "RBI repo rate (what it charges banks) 6.00% after a 50 basis point hike"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:34:06Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[0].swipe",
+     "from": null,
+     "to": "False"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Dow fell 3.13% on the day, to 49,148.59.",
+     "to": "The Dow lost 3.13% of its value on the day, to 49,148.59."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The S&P 500 fell 2.91% on the day, to 7,046.57.",
+     "to": "The S&P 500 lost 2.91% of its value, to 7,046.57."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The Nasdaq fell 3.03% on the day, to 23,334.34.",
+     "to": "The Nasdaq lost 3.03% of its value, to 23,334.34."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Nifty 50 fell 0.94% on Thursday, to 25,719.45.",
+     "to": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold fell about 4% in a day, near $3,683 an ounce.",
+     "to": "Gold lost about 4% of its price, near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The dollar index rose 0.9% in a day.",
+     "to": "The dollar index gained 0.9% of its value."
+    },
+    {
+     "path": "slides[6].copy[1]",
+     "from": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1",
+     "to": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1"
     }
    ]
   }
@@ -2324,22 +2307,77 @@
      "to": "The shops fell harder than the metal they sell."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:31:50Z",
+   "changed": 73,
+   "changes": [
+    {
+     "path": "slides[1].component",
+     "from": "lock",
+     "to": "data"
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "GIFT Nifty points lower.",
+     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "split-vertical",
+     "to": "centered-poster"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": "#E23A2E",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FAF6C8",
+     "to": "#E3F0F5"
+    },
+    {
+     "path": "slides[1].slot",
+     "from": "lock-in",
+     "to": "data"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold about −4%, near $3,683 an ounce.",
+     "to": "Gold fell about 4%, to near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Dollar index +0.9%.",
+     "to": "The dollar index rose 0.9% on the day."
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": "#E23A2E",
+     "to": "#155E87"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#F3EC7A",
+     "to": "#FAF6C8"
+    }
+   ]
   }
  ],
  "Words per slide": [
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:51:11Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[3].copy[2]",
-     "from": "Buyers wait a month for a lower price. The shop keeps holding gold it already pa",
-     "to": "Buyers wait a month. The shop keeps holding gold it already paid for."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -2506,32 +2544,42 @@
      "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:35:04Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Dow lost 3.13% of its value on the day, to 49,148.59.",
+     "to": "The Dow lost 3.13% of its value, to 49,148.59."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45.",
+     "to": "Nifty 50 lost 0.94% of its value, to 25,719.45."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold lost about 4% of its price, near $3,683 an ounce.",
+     "to": "Gold lost about 4% of its price, near $3,683."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Cheap AI caps what India charges",
+     "to": "Cheap AI caps what India charges."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
+     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
+    }
+   ]
   }
  ],
  "Text contrast": [
-  {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:16:09Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a small paper ticket stub tied to the courier's plum ribbon"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-10",
    "kind": "carousel",
@@ -2616,6 +2664,74 @@
      "path": "slides[0].chromeInk",
      "from": "light",
      "to": "dark"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:31:50Z",
+   "changed": 73,
+   "changes": [
+    {
+     "path": "slides[1].component",
+     "from": "lock",
+     "to": "data"
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "GIFT Nifty points lower.",
+     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "split-vertical",
+     "to": "centered-poster"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": "#E23A2E",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FAF6C8",
+     "to": "#E3F0F5"
+    },
+    {
+     "path": "slides[1].slot",
+     "from": "lock-in",
+     "to": "data"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold about −4%, near $3,683 an ounce.",
+     "to": "Gold fell about 4%, to near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Dollar index +0.9%.",
+     "to": "The dollar index rose 0.9% on the day."
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": "#E23A2E",
+     "to": "#155E87"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#F3EC7A",
+     "to": "#FAF6C8"
     }
    ]
   }
@@ -2794,34 +2910,6 @@
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-11T09:46:08Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Follow The Rupee Magazine for what those shelves are worth next.",
-     "to": "Follow The Rupee Magazine for the next shelf check."
-    },
-    {
-     "path": "slides[2].follow",
-     "from": "Follow The Rupee Magazine for what those shelves are worth next.",
-     "to": "Follow The Rupee Magazine for the next shelf check."
-    },
-    {
-     "path": "slides[2].kicker",
-     "from": "Buyers wait for cheaper gold",
-     "to": "11 December · Midday"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "A gold fall marks down\nthe shelf's stock.",
-     "to": "A fall marks down\nthe shelf's stock."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
    "at": "2026-12-11T09:49:32Z",
    "changed": 0,
    "changes": [
@@ -2867,6 +2955,54 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:34:06Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[0].swipe",
+     "from": null,
+     "to": "False"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Dow fell 3.13% on the day, to 49,148.59.",
+     "to": "The Dow lost 3.13% of its value on the day, to 49,148.59."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The S&P 500 fell 2.91% on the day, to 7,046.57.",
+     "to": "The S&P 500 lost 2.91% of its value, to 7,046.57."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The Nasdaq fell 3.03% on the day, to 23,334.34.",
+     "to": "The Nasdaq lost 3.03% of its value, to 23,334.34."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Nifty 50 fell 0.94% on Thursday, to 25,719.45.",
+     "to": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold fell about 4% in a day, near $3,683 an ounce.",
+     "to": "Gold lost about 4% of its price, near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The dollar index rose 0.9% in a day.",
+     "to": "The dollar index gained 0.9% of its value."
+    },
+    {
+     "path": "slides[6].copy[1]",
+     "from": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1",
+     "to": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1"
     }
    ]
   }
@@ -4291,74 +4427,6 @@
  ],
  "Type case": [
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T03:50:48Z",
-   "changed": 36,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "JSW"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "SAIL"
-    },
-    {
-     "path": "slides[4].art",
-     "from": null,
-     "to": "An engraved copperplate plate seen straight down onto the Strait of Hormuz: two "
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": null,
-     "to": "Strait of Hormuz"
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": null,
-     "to": "Attacks on ships hold crude near $90"
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": null,
-     "to": "Washington says only Iranian crude is blocked."
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "Indian Oil Corporation, Bharat Petroleum, Hindustan Petroleum pay more."
-    },
-    {
-     "path": "slides[4].copy[4]",
-     "from": null,
-     "to": "Oil and Natural Gas Corporation earns more; rupee 92.54 lifts costs."
-    },
-    {
-     "path": "slides[4].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[4].look",
-     "from": "hormuz-oil-slick",
-     "to": "engraved-strait-pinch"
-    },
-    {
-     "path": "slides[4].medium",
-     "from": null,
-     "to": "engraving"
-    },
-    {
-     "path": "slides[4].palette.accent",
-     "from": null,
-     "to": "#F2A65A"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T11:54:30Z",
@@ -4607,6 +4675,74 @@
      "path": "slides[7].copy[0]",
      "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
      "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:32:53Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": "#16181C",
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Dow −3.13%, at 49,148.59.",
+     "to": "The Dow fell 3.13% on the day, to 49,148.59."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "S&P 500 −2.91%, at 7,046.57.",
+     "to": "The S&P 500 fell 2.91% on the day, to 7,046.57."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "Nasdaq −3.03%, at 23,334.34.",
+     "to": "The Nasdaq fell 3.03% on the day, to 23,334.34."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Nifty 50 −0.94%, at 25,719.45, Thursday's close.",
+     "to": "Nifty 50 fell 0.94% on Thursday, to 25,719.45."
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "GIFT Nifty, the pre-open signal for Nifty, points lower.",
+     "to": "Pre-open Nifty futures point lower."
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": "#16181C",
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold fell about 4%, to near $3,683 an ounce.",
+     "to": "Gold fell about 4% in a day, near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The dollar index rose 0.9% on the day.",
+     "to": "The dollar index rose 0.9% in a day."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "DeepSeek's reported $250 bn IPO target may spook Indian IT: our read, not a fact",
+     "to": "DeepSeek's reported IPO may spook Indian IT: our read."
+    },
+    {
+     "path": "slides[2].kicker",
+     "from": "THE FED",
+     "to": "The Fed"
     }
    ]
   }
@@ -4913,74 +5049,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:53:25Z",
-   "changed": 94,
-   "changes": [
-    {
-     "path": "fonts.body",
-     "from": null,
-     "to": "Inter"
-    },
-    {
-     "path": "fonts.head",
-     "from": null,
-     "to": "Archivo"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].medium",
-     "from": null,
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "figure"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#D9503A"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[1].art",
-     "from": null,
-     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T16:13:42Z",
@@ -5206,6 +5274,74 @@
      "to": "scrim"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:31:50Z",
+   "changed": 73,
+   "changes": [
+    {
+     "path": "slides[1].component",
+     "from": "lock",
+     "to": "data"
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "GIFT Nifty points lower.",
+     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "split-vertical",
+     "to": "centered-poster"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": "#E23A2E",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FAF6C8",
+     "to": "#E3F0F5"
+    },
+    {
+     "path": "slides[1].slot",
+     "from": "lock-in",
+     "to": "data"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold about −4%, near $3,683 an ounce.",
+     "to": "Gold fell about 4%, to near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Dollar index +0.9%.",
+     "to": "The dollar index rose 0.9% on the day."
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": "#E23A2E",
+     "to": "#155E87"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#F3EC7A",
+     "to": "#FAF6C8"
+    }
+   ]
   }
  ],
  "Audit read every slide": [
@@ -5290,6 +5426,74 @@
      "path": "slides[4].openLine",
      "from": "How does the money actually reach the market?",
      "to": "So how would it actually list?"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:31:50Z",
+   "changed": 73,
+   "changes": [
+    {
+     "path": "slides[1].component",
+     "from": "lock",
+     "to": "data"
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "GIFT Nifty points lower.",
+     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "split-vertical",
+     "to": "centered-poster"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": "#E23A2E",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FAF6C8",
+     "to": "#E3F0F5"
+    },
+    {
+     "path": "slides[1].slot",
+     "from": "lock-in",
+     "to": "data"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold about −4%, near $3,683 an ounce.",
+     "to": "Gold fell about 4%, to near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Dollar index +0.9%.",
+     "to": "The dollar index rose 0.9% on the day."
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": "#E23A2E",
+     "to": "#155E87"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#F3EC7A",
+     "to": "#FAF6C8"
     }
    ]
   }
@@ -6217,6 +6421,76 @@
      "path": "slides[2].textOn",
      "from": null,
      "to": "scrim"
+    }
+   ]
+  }
+ ],
+ "Carousel framework": [
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:31:50Z",
+   "changed": 73,
+   "changes": [
+    {
+     "path": "slides[1].component",
+     "from": "lock",
+     "to": "data"
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "GIFT Nifty points lower.",
+     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "split-vertical",
+     "to": "centered-poster"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": "#E23A2E",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FAF6C8",
+     "to": "#E3F0F5"
+    },
+    {
+     "path": "slides[1].slot",
+     "from": "lock-in",
+     "to": "data"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold about −4%, near $3,683 an ounce.",
+     "to": "Gold fell about 4%, to near $3,683 an ounce."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Dollar index +0.9%.",
+     "to": "The dollar index rose 0.9% on the day."
+    },
+    {
+     "path": "slides[2].medium",
+     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": "#E23A2E",
+     "to": "#155E87"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#F3EC7A",
+     "to": "#FAF6C8"
     }
    ]
   }

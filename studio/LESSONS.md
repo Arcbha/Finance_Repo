@@ -7,15 +7,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 10 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** premarket-2026-12-11 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.4:1; 2 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1; 3 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1; 4 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1
+- **Last seen:** premarket-2026-12-11 — 1 “The Rupee Magazi” rgb(27, 22, 64) 2.5:1
 - **Cleared before** on midday-2026-12-12 by changing: `slides[5].chromeColors.brand` → #13284A; `slides[5].chromeColors.swipe` → #13284A
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #8B1A1E; `slides[0].chromeColors.wm` → #1F1A1C; `slides[0].chromeInk` → dark
 
 ## Script rulebook — failed in 10 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** premarket-2026-12-11 — rulebook: structure map has no `HOOK:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `LOCK-IN:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `BODY 
-- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeInk` → dark; `slides[1].copy[1]` → So the floor is 8.8% below the ₹162.25 close (calculated).; `slides[4].copy[1]` → By the time you can bid, the book is public.
+- **Last seen:** premarket-2026-12-11 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “A dearer dollar taxes every import (slide 5)”
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #8B1A1E; `slides[0].chromeColors.wm` → #1F1A1C; `slides[0].chromeInk` → dark
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].copy[1]` → The Dow lost 3.13% of its value, to 49,148.59.; `slides[1].copy[4]` → Nifty 50 lost 0.94% of its value, to 25,719.45.; `slides[2].copy[2]` → Gold lost about 4% of its price, near $3,683.; `slides[5].copy[0]` → Cheap AI caps what India charges.
 
 ## Cover moves — failed in 10 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
@@ -25,9 +25,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 10 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** premarket-2026-12-11 — slide 2: tag→heading gap 14 px < 28 — “Today's pre-market news” → “Wall Street cracked over”; slide 3: tag→heading gap 14 px < 28 — “The Fed” → “A Fed hike reprices mone”; slide 3: tag→tag gap 12 px < 16 — “A 25 bp hike on Wednesda” → “Gold
-- **Cleared before** on midday-2026-12-12 by changing: `slides[1].copy[0]` → SAIL set its share-sale floor at ₹148 a share.; `slides[1].copy[1]` → The floor is 8.8% below Wednesday's close of ₹162.25 (calculated).
+- **Last seen:** premarket-2026-12-11 — slide 4: heading→tag gap 16 px < 24 — “One Tata clock runs out ” → “Tata Sons' listing plan ”; slide 5: heading→tag gap 22 px < 24 — “A dearer dollar taxes ev” → “The rupee trades near 92”; slide 6: heading→tag gap 22 px < 24 — “Cheap AI ca
 - **Cleared before** on evening-2026-12-11 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[0].swipe` → False; `slides[1].copy[1]` → The Dow lost 3.13% of its value on the day, to 49,148.59.; `slides[1].copy[2]` → The S&P 500 lost 2.91% of its value, to 7,046.57.; `slides[1].copy[3]` → The Nasdaq lost 3.03% of its value, to 23,334.34.
 
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
@@ -38,8 +38,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Text contrast — failed in 10 of the last 10 posts
 - **Needs:** WCAG AA
 - **Last seen:** premarket-2026-12-11 — 5 “THE RUPEE” 3.9:1; 6 “THE AI TRADE” 3.9:1; 7 “WATCH” 3.9:1
-- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeInk` → dark; `slides[1].copy[1]` → So the floor is 8.8% below the ₹162.25 close (calculated).; `slides[4].copy[1]` → By the time you can bid, the book is public.
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #8B1A1E; `slides[0].chromeColors.wm` → #1F1A1C; `slides[0].chromeInk` → dark
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].component` → data; `slides[1].copy[5]` → GIFT Nifty, the pre-open signal for Nifty, points lower.; `slides[1].layout` → centered-poster; `slides[1].medium` → photo
 
 ## Say what happened — failed in 9 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -50,26 +50,26 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Colour plan followed — failed in 9 of the last 10 posts
 - **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 - **Last seen:** premarket-2026-12-11 — slide 2 ground #FAF6C8 ≠ plan #E3F0F5; slide 2 accent #E23A2E ≠ plan #B3261E; slide 3 ground #F3EC7A ≠ plan #FAF6C8; slide 3 accent #E23A2E ≠ plan #155E87; slide 4 ground #FAF6C8 ≠ plan #FBFBF6; slide 5: no palette.ground; slide 5: no palet
-- **Cleared before** on evening-2026-12-11 by changing: `slides[0].palette.accent` → #8B1A1E; `slides[0].palette.ground` → #FBF0CF; `slides[1].copy[0]` → Bond buyers had priced the ten-year yield near 7.22%.; `slides[1].palette.ground` → #FFFAEA
 - **Cleared before** on postmarket-2026-12-11 by changing: `leaderFace.photo` → assets/sriharsha-majety-upscaled.jpg; `slides[2].followCarrier` → a hairline gold rule printed on the oxblood ground, the follow line set directly; `slides[2].textOn` → scrim
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].component` → data; `slides[1].copy[5]` → GIFT Nifty, the pre-open signal for Nifty, points lower.; `slides[1].layout` → centered-poster; `slides[1].medium` → photo
 
 ## Plain English — failed in 8 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-- **Last seen:** premarket-2026-12-11 — slide 3: % of what? 'Dollar index +0.9%.'; % of what? 'Gold about −4%, near $3,683 an ounce.' | slide 4: % of what? 'Tata Trusts' 23.56% stake opposes.'
-- **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
+- **Last seen:** premarket-2026-12-11 — slide 6: % of what? 'An AI trade is money betting on chipmake'; not a full sentence: 'Cheap AI caps what India charges'
 - **Cleared before** on postmarket-2026-12-11 by changing: `acronyms[0]` → OYO; `acronyms[1]` → AU; `slides[1].copy[1]` → That is a rise of 0.87% from yesterday's close.; `slides[1].copy[3]` → That is a rise of 1.14% from yesterday's close.
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].copy[1]` → The Dow lost 3.13% of its value, to 49,148.59.; `slides[1].copy[4]` → Nifty 50 lost 0.94% of its value, to 25,719.45.; `slides[2].copy[2]` → Gold lost about 4% of its price, near $3,683.; `slides[5].copy[0]` → Cheap AI caps what India charges.
 
 ## Words per slide — failed in 8 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** premarket-2026-12-11 — 5:39>38, 6:52>50, 7:39>38 · words/limit per slide 1:7/38 2:29/38 3:48/50 4:35/50 5:39/38 6:52/50 7:39/38 8:13/38
-- **Cleared before** on evening-2026-12-11 by changing: `slides[4].copy[2]` → US Fed interest rate 4.00–4.25%: lenders ask more of India; `slides[4].copy[3]`
+- **Last seen:** premarket-2026-12-11 — 2:52>50, 3:51>50 · words/limit per slide 1:7/38 2:52/50 3:51/50 4:39/50 5:30/38 6:45/50 7:36/38 8:13/38
 - **Cleared before** on postmarket-2026-12-11 by changing: `slides[7].line` → Follow The Rupee Magazine — banks, the Fed and a delivery app.
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].copy[1]` → The Dow lost 3.13% of its value, to 49,148.59.; `slides[1].copy[4]` → Nifty 50 lost 0.94% of its value, to 25,719.45.; `slides[2].copy[2]` → Gold lost about 4% of its price, near $3,683.; `slides[5].copy[0]` → Cheap AI caps what India charges.
 
 ## Type case — failed in 7 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-- **Last seen:** premarket-2026-12-11 — 5: 'THE RUPEE'; 6: 'THE AI TRADE'; 7: 'WATCH'; 2: 'GIFT Nifty points lower.'; 3: 'THE FED'
-- **Cleared before** on midday-2026-12-12 by changing: `acronyms[0]` → IST; `acronyms[1]` → NSE; `acronyms[2]` → OFS; `acronyms[3]` → SAIL
+- **Last seen:** premarket-2026-12-11 — 2: 'GIFT Nifty, the pre-open signal for Nift'; 3: 'THE FED'; 4: 'TATA SONS'
 - **Cleared before** on postmarket-2026-12-11 by changing: `acronyms[0]` → OYO; `acronyms[1]` → AU; `slides[1].copy[1]` → That is a rise of 0.87% from yesterday's close.; `slides[1].copy[3]` → That is a rise of 1.14% from yesterday's close.
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].copy[1]` → The Dow fell 3.13% on the day, to 49,148.59.; `slides[1].copy[2]` → The S&P 500 fell 2.91% on the day, to 7,046.57.
 
 ## Type ladder — failed in 7 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
@@ -91,8 +91,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Audit read every slide — failed in 6 of the last 10 posts
 - **Needs:** a gate that reads nothing fails instead of passing (E-060)
 - **Last seen:** premarket-2026-12-11 — slide 8: copy[] but no text measured on its page
-- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
 - **Cleared before** on evening-2026-12-10 by changing: `slides[4].openLine` → So how would it actually list?
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].component` → data; `slides[1].copy[5]` → GIFT Nifty, the pre-open signal for Nifty, points lower.; `slides[1].layout` → centered-poster; `slides[1].medium` → photo
 
 ## Picture resolution — failed in 6 of the last 10 posts
 - **Last seen:** premarket-2026-12-11 — a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only 
@@ -107,8 +107,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Same artist — failed in 5 of the last 10 posts
 - **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
 - **Last seen:** premarket-2026-12-11 — slide(s) 2:photograph of matte-black stone slabs frozen into an ice sheet, 3:photograph: a figure in a visor, in profile, head bowed over a small gold bar, 4:photograph of a cream paper file folder open on a lemon desk, 5:None, 6:None, 7:No
-- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
 - **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].component` → data; `slides[1].copy[5]` → GIFT Nifty, the pre-open signal for Nifty, points lower.; `slides[1].layout` → centered-poster; `slides[1].medium` → photo
 
 ## Cover typography — failed in 4 of the last 10 posts
 - **Last seen:** premarket-2026-12-11 — headline ink needs at least 54 px on each side for the grid crop

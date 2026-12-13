@@ -108,14 +108,18 @@
   {
    "stage": "compose-5-8",
    "at": "2026-12-13T09:31:10Z"
+  },
+  {
+   "stage": "audit-r1",
+   "at": "2026-12-13T09:35:05Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "compose-5-8",
- "next": "audit fixes, freshness+desk, cover loop",
- "updated": "2026-12-13T09:31:10Z",
+ "stage": "audit-r1",
+ "next": "freshness+desk, cover loop",
+ "updated": "2026-12-13T09:35:05Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
