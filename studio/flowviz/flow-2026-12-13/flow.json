@@ -6,7 +6,7 @@
  "orientation": "h",
  "fps": 30,
  "seconds": 11.5,
- "scale": 6.58,
+ "scale": 5.27,
  "palette": {
   "bg": "#f8f1ea",
   "ink": "#1d1b19",
@@ -167,7 +167,7 @@
     ],
     [
      {
-      "t": "what it buys in, net of stock",
+      "t": "ingredients and goods, net of stock change",
       "s": "note"
      }
     ]
@@ -195,7 +195,7 @@
     ],
     [
      {
-      "t": "power, freight, ads, farm sourcing",
+      "t": "all other running expenses",
       "s": "note"
      }
     ]
@@ -301,7 +301,7 @@
     ],
     [
      {
-      "t": "₹4,168 cr to shareholders",
+      "t": "₹4,168 cr is the owners’ share",
       "s": "note"
      }
     ]
@@ -359,7 +359,9 @@
  "paperOpacity": 0.85,
  "footer": {
   "takeaway": "Profit: ₹20.28 of every ₹100, or ₹4,229 crore",
-  "source": "Source: ITC Q2 FY2027 consolidated results · Jul–Sep 2026"
+  "source": "Source: ITC Q2 FY2027 consolidated results · Jul–Sep 2026",
+  "x": 44,
+  "y": 1028
  },
  "brand": {
   "x": 548,
