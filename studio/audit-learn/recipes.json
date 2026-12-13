@@ -952,74 +952,6 @@
  ],
  "Plain English": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:54:30Z",
-   "changed": 17,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "VIX"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "SAIL"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "S&P"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "HPL"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#E6F0E4",
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#A8352A",
-     "to": "#1C2E26"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:45:09Z",
@@ -1233,6 +1165,54 @@
      "path": "slides[3].palette.paper",
      "from": "#FFFAEA",
      "to": "#FFFDF6"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T08:10:51Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "OYO"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "AU"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "That is up 0.87% from yesterday's close.",
+     "to": "That is a rise of 0.87% from yesterday's close."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "That is up 1.14% from yesterday's close.",
+     "to": "That is a rise of 1.14% from yesterday's close."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Brent crude fell 6.5% from yesterday's close to $84.30.",
+     "to": "Brent crude lost 6.5% of its value from yesterday's close to $84.30."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Eicher Motors closed up 0.9% from yesterday.",
+     "to": "Eicher Motors' share price closed up 0.9% from yesterday."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Swiggy, a food-delivery app, closed at ₹217.00, up 12.55% from yesterday's ₹192.",
+     "to": "Swiggy's share closed at ₹217.00, up 12.55% from yesterday's ₹192.80."
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
+     "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
     }
    ]
   }
@@ -2350,69 +2330,6 @@
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-11T09:45:09Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#B3261E",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5670",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": "#0E1E3F",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
-     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "A fall marks down the gold on the shelf",
-     "to": "A gold fall marks down the shelf's stock."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
-     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
-     "to": "Titan leases some gold and fixes its price at the sale."
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "A fall marks down\nthe gold on the shelf",
-     "to": "A gold fall marks down\nthe shelf's stock."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
-     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "P.C. Jeweller: about 6% below Thursday's close.",
-     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
-     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
    "at": "2026-12-11T09:51:11Z",
    "changed": 1,
    "changes": [
@@ -2574,6 +2491,19 @@
      "path": "slides[4].copy[3]",
      "from": "Higher rates abroad make lenders ask more of India's bond.",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T08:11:16Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
+     "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
     }
    ]
   }
@@ -3642,74 +3572,6 @@
  ],
  "Say what happened": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:53:25Z",
-   "changed": 94,
-   "changes": [
-    {
-     "path": "fonts.body",
-     "from": null,
-     "to": "Inter"
-    },
-    {
-     "path": "fonts.head",
-     "from": null,
-     "to": "Archivo"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].medium",
-     "from": null,
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "figure"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#D9503A"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[1].art",
-     "from": null,
-     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T16:13:42Z",
@@ -3973,6 +3835,74 @@
      "path": "slides[5].palette.ground",
      "from": "#FBF0CF",
      "to": "#F3E1AC"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T08:10:07Z",
+   "changed": 29,
+   "changes": [
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "That is +0.87% on the day.",
+     "to": "That is up 0.87% from yesterday's close."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "Nifty Bank closed 64,599.55, up 1.14%.",
+     "to": "Nifty Bank closed 64,599.55."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "Banks carried the index higher.",
+     "to": "That is up 1.14% from yesterday's close."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": null,
+     "to": "Banks carried the index higher."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Brent crude fell 6.5% to $84.30.",
+     "to": "Brent crude fell 6.5% from yesterday's close to $84.30."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "That is a four-month low.",
+     "to": "That was a four-month low."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Cheap oil helps India. Costlier money does not.",
+     "to": "Cheap oil lowers India's import bill. Dearer money raises borrowing costs."
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "EICHERMOT closed +0.9%.",
+     "to": "Eicher Motors closed up 0.9% from yesterday."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Its stock closed at ₹217.00, up 12.55% today.",
+     "to": "Its stock closed at ₹217.00, up 12.55% from yesterday's ₹192.80."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "Yesterday it closed at ₹192.80.",
+     "to": "Nifty Bank rose 1.14% on the same day."
     }
    ]
   }
@@ -4361,74 +4291,6 @@
  ],
  "Type case": [
   {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:24:20Z",
-   "changed": 14,
-   "changes": [
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "JSW"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8362A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#1F2418"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1F2418"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December 2026.",
-     "to": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Spread over ten years, that is ₹887 crore a year.",
-     "to": "Over ten years, that is ₹887 crore a year."
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#F6EEDC",
-     "to": "#F2F0D8"
-    },
-    {
-     "path": "slides[3].openLine",
-     "from": "Now the number that makes ₹887 crore small.",
-     "to": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 cro"
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#FF8A70",
-     "to": "#A8362A"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#C4C6A8",
-     "to": "#1F2418"
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "The cap is half, so a state finds the rest.",
-     "to": "The cap is half, so states fund the rest."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T03:50:48Z",
@@ -4697,6 +4559,54 @@
      "path": "slides[2].copy[1]",
      "from": "They bid 6.74 times the base size.",
      "to": "They bid 6.74 times the shares on offer in the base sale."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T08:10:51Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "OYO"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "AU"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "That is up 0.87% from yesterday's close.",
+     "to": "That is a rise of 0.87% from yesterday's close."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "That is up 1.14% from yesterday's close.",
+     "to": "That is a rise of 1.14% from yesterday's close."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Brent crude fell 6.5% from yesterday's close to $84.30.",
+     "to": "Brent crude lost 6.5% of its value from yesterday's close to $84.30."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Eicher Motors closed up 0.9% from yesterday.",
+     "to": "Eicher Motors' share price closed up 0.9% from yesterday."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "Swiggy, a food-delivery app, closed at ₹217.00, up 12.55% from yesterday's ₹192.",
+     "to": "Swiggy's share closed at ₹217.00, up 12.55% from yesterday's ₹192.80."
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
+     "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
     }
    ]
   }
@@ -5003,74 +4913,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "midday-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T10:15:32Z",
-   "changed": 34,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261128-191440-shots-48"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "petal-ring",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "Seedream editorial illustration"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
-     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
-     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
-     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Projects tie up working capital: cash goes out before it comes in.",
-     "to": "Cash goes out before it comes in."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
-     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T11:53:25Z",
@@ -5339,6 +5181,29 @@
      "path": "slides[5].palette.ground",
      "from": "#FBF0CF",
      "to": "#F3E1AC"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T08:12:14Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "leaderFace.photo",
+     "from": "studio/carousels/postmarket-2026-12-11/assets/sriharsha-majety.jpg",
+     "to": "assets/sriharsha-majety-upscaled.jpg"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a hairline gold rule printed on the oxblood ground, the follow line set directly"
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": null,
+     "to": "scrim"
     }
    ]
   }
@@ -6327,6 +6192,31 @@
      "path": "motion.action",
      "from": "the glint slides along the blade from guard to tip and back, the blade tilts a f",
      "to": "the glint slides along the blade from guard to tip and back while the blade stay"
+    }
+   ]
+  }
+ ],
+ "Business face": [
+  {
+   "post": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T08:12:14Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "leaderFace.photo",
+     "from": "studio/carousels/postmarket-2026-12-11/assets/sriharsha-majety.jpg",
+     "to": "assets/sriharsha-majety-upscaled.jpg"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a hairline gold rule printed on the oxblood ground, the follow line set directly"
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": null,
+     "to": "scrim"
     }
    ]
   }

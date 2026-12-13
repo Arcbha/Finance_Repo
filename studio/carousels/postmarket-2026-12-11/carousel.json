@@ -19,8 +19,9 @@
       "heading": "Banks did the lifting.",
       "copy": [
         "Nifty closed 25,941.95, up 222.50 points.",
-        "That is +0.87% on the day.",
-        "Nifty Bank closed 64,599.55, up 1.14%.",
+        "That is a rise of 0.87% from yesterday's close.",
+        "Nifty Bank closed 64,599.55.",
+        "That is a rise of 1.14% from yesterday's close.",
         "Banks carried the index higher."
       ],
       "figures": [
@@ -46,10 +47,15 @@
       ],
       "artFact": "Box heights drawn to scale: 0.87 and 1.14.",
       "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
-      "palette": "cream",
+      "palette": {
+        "ground": "#FBF0D9",
+        "accent": "#8A5A00"
+      },
       "look": "gold on cream, no side-column numeral",
       "motif": "balcony",
-      "src": "studio/carousels/postmarket-2026-12-11/build/slide-2.png"
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-2.png",
+      "frame": 0,
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -58,11 +64,11 @@
       "kind": "why",
       "heading": "Two forces, opposite signs.",
       "copy": [
-        "Brent crude fell 6.5% to $84.30.",
-        "That is a four-month low.",
+        "Brent crude lost 6.5% of its value from yesterday's close to $84.30.",
+        "That was a four-month low.",
         "The Fed raised rates again.",
         "It signalled more increases may come.",
-        "Cheap oil helps India. Costlier money does not.",
+        "Cheap oil lowers India's import bill. Dearer money raises borrowing costs.",
         "Follow The Rupee Magazine"
       ],
       "figures": [
@@ -80,16 +86,27 @@
         "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-3.png"
       ],
       "artFact": "Oil drum on the hoist labelled -6.5%; doors drawn ajar, no arrow.",
-      "coverEcho": "The bank facade from the cover, now backstage.",
+      "coverEcho": {
+        "element": "the bank facade",
+        "cover": "the bank facade stands shut on the cover as the banks say no to the Fed",
+        "s3": "the same facade seen backstage, with the oil price falling beside the rate hike",
+        "context": "cheap oil helps India while costlier money does not, so the facade is the bank side of that tension"
+      },
       "follow": {
         "text": "Follow The Rupee Magazine",
         "note": "the stage stays open on the numbers"
       },
       "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
-      "palette": "oxblood",
+      "palette": {
+        "ground": "#4A0D14",
+        "accent": "#FFC24A"
+      },
       "look": "gold type on oxblood, oil drum rising away",
       "motif": "vault-door",
-      "src": "studio/carousels/postmarket-2026-12-11/build/slide-3.png"
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-3.png",
+      "frame": 0,
+      "textOn": "scrim",
+      "followCarrier": "a hairline gold rule printed on the oxblood ground, the follow line set directly beneath it"
     },
     {
       "type": "clip",
@@ -99,7 +116,7 @@
       "heading": "Autos up, tech down.",
       "copy": [
         "Autos rose. Eicher Motors hit a new high.",
-        "EICHERMOT closed +0.9%.",
+        "Eicher Motors' share price closed up 0.9% from yesterday.",
         "Tech fell on an Asian AI selloff.",
         "Sellers moved out of chip and AI names overnight."
       ],
@@ -119,40 +136,45 @@
       ],
       "artFact": "Gold pool holds the motorcycle; teal pool holds the server racks.",
       "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
-      "palette": "cream2",
+      "palette": {
+        "ground": "#F4E2BC",
+        "accent": "#8A5A00"
+      },
       "look": "gold and teal pools on cream2",
       "motif": "stage-floor",
-      "src": "studio/carousels/postmarket-2026-12-11/build/slide-4.png"
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-4.png",
+      "frame": 0,
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
       "slot": "wild",
       "layout": "centered-poster",
       "kind": "stock",
-      "palette": "oxblood",
+      "palette": {
+        "ground": "#4A0D14",
+        "accent": "#FFC24A"
+      },
       "heading": "Swiggy ran 12.55% in one session.",
       "copy": [
         "Swiggy delivers food and groceries to your door.",
-        "Its stock closed at ₹217.00, up 12.55% today.",
-        "Three sessions ago it traded at ₹192.80.",
-        "That is a 24% gain in three sessions.",
+        "Its stock closed at ₹217.00, up 12.55% from yesterday's ₹192.80.",
         "Nifty Bank rose 1.14% on the same day.",
-        "So a delivery app outran every bank.",
-        "The money moved on hopes of more orders."
+        "So a delivery app outran every bank."
       ],
       "rehook": "Two forces, opposite signs: Brent -6.5% to $84.30 against a Fed that hiked again.",
       "figures": [
         {
           "value": "₹217.00",
           "label": "Swiggy close",
-          "note": "+12.55% today, +24% in three sessions",
+          "note": "+12.55% in one session",
           "tone": "pos",
           "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
         },
         {
           "value": "₹192.80",
-          "label": "Swiggy, three sessions ago",
-          "note": "start of the run",
+          "label": "Swiggy, previous close",
+          "note": "before the jump",
           "tone": "pos",
           "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
         }
@@ -167,27 +189,25 @@
       "look": "gilded oval portrait on oxblood, rider rising in three steps",
       "motif": "stage-door portrait",
       "src": "studio/carousels/postmarket-2026-12-11/build/slide-5.png",
-      "wild": true
+      "wild": true,
+      "frame": 0
     },
     {
       "type": "clip",
       "slot": "explainer",
       "layout": "split-vertical",
       "kind": "explainer",
-      "palette": "cream",
-      "heading": "Five reasons money moved.",
+      "palette": {
+        "ground": "#FBF0D9",
+        "accent": "#8A5A00"
+      },
+      "heading": "Four reasons money moved.",
       "copy": [
-        "Swiggy, a food-delivery app, closed at ₹217.00, up 12.55%.",
-        "Eicher Motors, the motorcycle maker, closed at a new high.",
+        "Swiggy's share closed at ₹217.00, up 12.55% from yesterday's ₹192.80.",
+        "Eicher Motors closed at a new high.",
         "AU Small Finance Bank will raise ₹6,000 crore in a QIP.",
-        "A QIP is a fast sale of new shares to big funds.",
-        "Reliance Industries closed at ₹1,284.70, up 0.46%.",
-        "That is about 9% below its November high.",
-        "OYO's ₹3,350 crore IPO is open for bids.",
-        "An IPO is a company's first share sale to the public.",
-        "₹1,507 crore came early from anchor funds.",
-        "Anchor funds buy big blocks before the public does.",
-        "Navi has filed draft papers for a public issue."
+        "A QIP is a fast share sale to big funds.",
+        "OYO's ₹3,350 crore IPO is open for bids."
       ],
       "figures": [
         {
@@ -235,14 +255,19 @@
       "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
       "look": "ink line on cream, seat backs as ruled columns",
       "motif": "seat row",
-      "src": "studio/carousels/postmarket-2026-12-11/build/slide-6.png"
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-6.png",
+      "frame": 0,
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
       "slot": "proof",
       "layout": "split-horizontal",
       "kind": "proof",
-      "palette": "cream2",
+      "palette": {
+        "ground": "#F4E2BC",
+        "accent": "#8A5A00"
+      },
       "heading": "The world moved too.",
       "copy": [
         "The Fed raised rates again and signalled more.",
@@ -261,18 +286,23 @@
       "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
       "look": "single ghost light on dark boards, gold bulb",
       "motif": "ghost light",
-      "src": "studio/carousels/postmarket-2026-12-11/build/slide-7.png"
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-7.png",
+      "frame": 0,
+      "chromeInk": "dark"
     },
     {
       "type": "end",
       "slot": "follow",
       "layout": "empty-right",
       "kind": "follow",
-      "palette": "cream",
-      "line": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money words.",
+      "palette": {
+        "ground": "#FBF0D9",
+        "accent": "#8A5A00"
+      },
+      "line": "Follow The Rupee Magazine — banks, the Fed and a delivery app.",
       "cta": "Does Swiggy's run hold on Monday?",
       "copy": [
-        "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money words.",
+        "Follow The Rupee Magazine — banks, the Fed and a delivery app.",
         "Does Swiggy's run hold on Monday?"
       ],
       "figures": [],
@@ -291,7 +321,11 @@
   "leaderFace": {
     "person": "Sriharsha Majety",
     "slide": 5,
-    "photo": "studio/carousels/postmarket-2026-12-11/assets/sriharsha-majety.jpg",
+    "photo": "assets/sriharsha-majety-upscaled.jpg",
     "source": "studio/carousels/postmarket-2026-12-11/notes.md"
-  }
+  },
+  "acronyms": [
+    "OYO",
+    "AU"
+  ]
 }

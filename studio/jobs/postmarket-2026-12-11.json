@@ -126,18 +126,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-13T08:04:49Z"
+  },
+  {
+   "stage": "fix-1",
+   "at": "2026-12-13T08:12:18Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "compose-2-5",
- "updated": "2026-12-13T08:04:49Z",
+ "stage": "fix-1",
+ "updated": "2026-12-13T08:12:18Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "",
- "next": "Sol: compose slides 2-8 (build/slides.html + tools/render_slides.py, pattern premarket-2026-12-10), convert to clip shape, carousel.py, audit, freshness+desk, cover loop",
+ "progress": "slides 2-8 composed, 11 gates failing",
+ "next": "Sol/colorist: re-ground slides off earth (cream/oxblood trip the gate), re-gen Seedream art, spacing s2, s3 follow carrier, s8 contrast, Same artist, freshness+desk, cover loop",
  "cost": {
   "session_pct": 7.0,
   "weekly_pct": 0.0,

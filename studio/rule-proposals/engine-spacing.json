@@ -2,13 +2,13 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, evening-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 5: tag→figure gap 20 px < 28 — “What the book says” → “6.74x”",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: tag→heading gap 16 px < 28 — “Act II · The close” → “Banks did the lifting.”; slide 2: heading→figure gap 30 px < 32 — “Banks did the lifting.” → “25,9",
  "posts": [
   "midday-2026-12-10",
-  "evening-2026-12-11"
+  "postmarket-2026-12-11"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-13T07:45:32Z"
+ "updated": "2026-12-13T08:12:14Z"
 }

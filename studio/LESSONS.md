@@ -5,53 +5,53 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Header contrast (pixels) — failed in 8 of the last 10 posts
+## Header contrast (pixels) — failed in 9 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** midday-2026-12-12 — 6 “The Rupee Magazi” rgb(178, 63, 12) 3.0:1
+- **Last seen:** postmarket-2026-12-11 — 8 “The Rupee Magazi” rgb(255, 194, 74) 1.4:1; 8 “The Rupee Magazi” rgb(255, 194, 74) 1.3:1
 - **Cleared before** on midday-2026-12-12 by changing: `slides[5].chromeColors.brand` → #13284A; `slides[5].chromeColors.swipe` → #13284A
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #8B1A1E; `slides[0].chromeColors.wm` → #1F1A1C; `slides[0].chromeInk` → dark
 
-## Script rulebook — failed in 8 of the last 10 posts
+## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** midday-2026-12-12 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “By the time you can bid, the book is public.”
+- **Last seen:** postmarket-2026-12-11 — rulebook: structure map has no `HOOK:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `LOCK-IN:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `BODY 
 - **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeInk` → dark; `slides[1].copy[1]` → So the floor is 8.8% below the ₹162.25 close (calculated).; `slides[4].copy[1]` → By the time you can bid, the book is public.
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #8B1A1E; `slides[0].chromeColors.wm` → #1F1A1C; `slides[0].chromeInk` → dark
 
-## Say what happened — failed in 8 of the last 10 posts
+## Say what happened — failed in 9 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-- **Last seen:** midday-2026-12-12 — slide 4: 'The floor is a reserve: the seller won't tak'; slide 7: 'A reserve fixes the seller's price, not your'
-- **Cleared before** on midday-2026-12-12 by changing: `acronyms[0]` → IST; `acronyms[1]` → NSE; `acronyms[2]` → OFS; `acronyms[3]` → SAIL
+- **Last seen:** postmarket-2026-12-11 — slide 3: 'Cheap oil helps India. Costlier money does n'
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].palette.accent` → #8B1A1E; `slides[0].palette.ground` → #FBF0CF; `slides[1].copy[0]` → Bond buyers had priced the ten-year yield near 7.22%.; `slides[1].palette.ground` → #FFFAEA
+- **Cleared before** on postmarket-2026-12-11 by changing: `slides[1].chromeInk` → dark; `slides[1].copy[1]` → That is up 0.87% from yesterday's close.; `slides[1].copy[2]` → Nifty Bank closed 64,599.55.; `slides[1].copy[3]` → That is up 1.14% from yesterday's close.
 
-## Cover moves — failed in 8 of the last 10 posts
+## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
-- **Last seen:** midday-2026-12-12 — slide 1 is a still
+- **Last seen:** postmarket-2026-12-11 — slide 1 is a still
 - **Cleared before** on midday-2026-12-12 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-12-cover/loop.mp4
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-11-cover/loop.mp4; `slides[0].clip.to` → 4; `slides[0].swipe` → False
 
-## Spacing — failed in 8 of the last 10 posts
+## Spacing — failed in 9 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** midday-2026-12-12 — slide 5: tag→figure gap 20 px < 28 — “What the book says” → “6.74x”
+- **Last seen:** postmarket-2026-12-11 — slide 2: tag→heading gap 16 px < 28 — “Act II · The close” → “Banks did the lifting.”; slide 2: heading→figure gap 30 px < 32 — “Banks did the lifting.” → “25,941.95”; slide 2: figure→tag gap 10 px < 12 — “25,941.95” → “Nifty 50 close · +22
 - **Cleared before** on midday-2026-12-12 by changing: `slides[1].copy[0]` → SAIL set its share-sale floor at ₹148 a share.; `slides[1].copy[1]` → The floor is 8.8% below Wednesday's close of ₹162.25 (calculated).
 - **Cleared before** on evening-2026-12-11 by changing: `(no spec change: assets, page or engine)`
 
-## Sameness review — failed in 8 of the last 10 posts
+## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** midday-2026-12-12 — review is older than the latest render — review again
+- **Last seen:** postmarket-2026-12-11 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
 - **Cleared before** on evening-2026-12-11 by changing: `slides[1].copy[0]` → Bond buyers had priced a yield (the interest they demand) of about 7.22%.; `slides[4].copy[0]` → RBI repo rate 6.00% after a 50 basis point hike; `slides[4].copy[2]` → US Fed interest rate 4.00–4.25%; `slides[4].copy[3]` → Higher rates abroad make lenders ask more of India's bond.
 - **Cleared before** on evening-2026-12-11 by changing: `slides[1].heading` → India's new 10-year bond stopped at 7.21%; `slides[5].artFact` → ₹15.99 lakh crore of the Centre's borrowing is bought by the same lenders who fu; `slides[5].cite` → notes.md (₹15.99 lakh crore the Centre's borrowing)
 
-## Text contrast — failed in 8 of the last 10 posts
+## Text contrast — failed in 9 of the last 10 posts
 - **Needs:** WCAG AA
-- **Last seen:** midday-2026-12-12 — 1 “The Rupee Magazine” 1.4:1; 1 “Swipe →” 1.4:1
+- **Last seen:** postmarket-2026-12-11 — 8 “The Rupee Magazine” 1.3:1; 8 “The Rupee Magazine” 1.3:1
 - **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeInk` → dark; `slides[1].copy[1]` → So the floor is 8.8% below the ₹162.25 close (calculated).; `slides[4].copy[1]` → By the time you can bid, the book is public.
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #8B1A1E; `slides[0].chromeColors.wm` → #1F1A1C; `slides[0].chromeInk` → dark
 
-## Colour plan followed — failed in 7 of the last 10 posts
+## Colour plan followed — failed in 8 of the last 10 posts
 - **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
-- **Last seen:** evening-2026-12-11 — slide 3 ground #FBF0CF ≠ plan #F3E1AC; slide 6 ground #FBF0CF ≠ plan #F3E1AC; slide 6 accent #8B1A1E ≠ plan #3F6283
-- **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
+- **Last seen:** postmarket-2026-12-11 — color.json has no per-slide plan ("slides": {"2": {"palette": {"ground", "accent"}}, …}) — colorist `choose` writes it
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].palette.accent` → #8B1A1E; `slides[0].palette.ground` → #FBF0CF; `slides[1].copy[0]` → Bond buyers had priced the ten-year yield near 7.22%.; `slides[1].palette.ground` → #FFFAEA
+- **Cleared before** on postmarket-2026-12-11 by changing: `leaderFace.photo` → assets/sriharsha-majety-upscaled.jpg; `slides[2].followCarrier` → a hairline gold rule printed on the oxblood ground, the follow line set directly; `slides[2].textOn` → scrim
 
 ## Type ladder — failed in 7 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
@@ -59,39 +59,45 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-12 by changing: `acronyms[0]` → IST; `acronyms[1]` → NSE; `acronyms[2]` → OFS; `acronyms[3]` → SAIL
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
 
+## Plain English — failed in 7 of the last 10 posts
+- **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+- **Last seen:** postmarket-2026-12-11 — slide 2: % of what? 'That is up 0.87% from yesterday's close.'; % of what? 'That is up 1.14% from yesterday's close.' | slide 3: % of what? 'Brent crude fell 6.5% from yesterday's c' | slide 4: % of what? 'Eicher Motors closed up 0.9% from 
+- **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
+- **Cleared before** on postmarket-2026-12-11 by changing: `acronyms[0]` → OYO; `acronyms[1]` → AU; `slides[1].copy[1]` → That is a rise of 0.87% from yesterday's close.; `slides[1].copy[3]` → That is a rise of 1.14% from yesterday's close.
+
+## Follow on slide 3 — failed in 7 of the last 10 posts
+- **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
+- **Last seen:** postmarket-2026-12-11 — slide 3's follow carrier "a hairline gold rule printed on the oxblood ground" echoes premarket-2026-12-10 ("a hairline oxblood rule printed on the porcelain b") — make one of this post's own world
+- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
+- **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
+
+## Words per slide — failed in 7 of the last 10 posts
+- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+- **Last seen:** postmarket-2026-12-11 — 8:line 15w · words/limit per slide 1:6/38 2:33/50 3:43/50 4:33/50 5:33/38 6:46/50 7:40/50 8:21/38
+- **Cleared before** on evening-2026-12-11 by changing: `slides[4].copy[2]` → US Fed interest rate 4.00–4.25%: lenders ask more of India; `slides[4].copy[3]`
+- **Cleared before** on postmarket-2026-12-11 by changing: `slides[7].line` → Follow The Rupee Magazine — banks, the Fed and a delivery app.
+
 ## Editor art kept — failed in 7 of the last 10 posts
 - **Last seen:** premarket-2026-12-11 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086); coverTest.mode missing: "keep" (the picture itself + our words) or "reimag
 - **Cleared before** on postmarket-2026-12-11-cover by changing: `coverTest.base` → studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11; `coverTest.claim` → Banks said no to the Fed.; `coverTest.focal` → bank facade in the main spotlight; `coverTest.gap` → headline sits on dark house above arch, clear of beams
 - **Cleared before** on premarket-2026-12-11-cover by changing: `coverTest.artMedium` → photo; `coverTest.language.fresh` → the words sit above the head on still lemon, two lines, the break word in signal; `coverTest.language.kept` → the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa; `coverTest.language.medium` → photo
+
+## Type case — failed in 6 of the last 10 posts
+- **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
+- **Last seen:** postmarket-2026-12-11 — 6: 'AU Small Finance Bank will raise ₹6,000 '; 6: 'OYO's ₹3,350 crore IPO is open for bids.'; 7: 'The weekend watch: OYO's book and Navi's'
+- **Cleared before** on midday-2026-12-12 by changing: `acronyms[0]` → IST; `acronyms[1]` → NSE; `acronyms[2]` → OFS; `acronyms[3]` → SAIL
+- **Cleared before** on postmarket-2026-12-11 by changing: `acronyms[0]` → OYO; `acronyms[1]` → AU; `slides[1].copy[1]` → That is a rise of 0.87% from yesterday's close.; `slides[1].copy[3]` → That is a rise of 1.14% from yesterday's close.
 
 ## Picture resolution — failed in 6 of the last 10 posts
 - **Last seen:** premarket-2026-12-11 — a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only 
 - **Cleared before** on postmarket-2026-12-11-cover by changing: `coverTest.base` → studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11; `coverTest.claim` → Banks said no to the Fed.; `coverTest.focal` → bank facade in the main spotlight; `coverTest.gap` → headline sits on dark house above arch, clear of beams
 - **Cleared before** on premarket-2026-12-11-cover by changing: `concepts[0].from` → art/a-2x.png; `coverTest.base` → art/a-2x.png
 
-## Plain English — failed in 6 of the last 10 posts
-- **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-- **Last seen:** midday-2026-12-12 — slide 6: % of what? 'Thursday's close was ₹158.74, so the flo'; % of what? 'Wednesday's close was ₹162.25, so the pr'
-- **Cleared before** on midday-2026-12-12 by changing: `slides[2].copy[1]` → They bid 6.74 times the first slice of shares.; `slides[2].copy[2]` → The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148.; `slides[3].chromeColors.brand` → #FDF4EF; `slides[3].chromeColors.swipe` → #FDF4EF
-- **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
-
-## Follow on slide 3 — failed in 6 of the last 10 posts
-- **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
-- **Last seen:** midday-2026-12-12 — slide 3 `followStyle: accent-rule` repeats midday-2026-12-11 — invent a new follow form for this post; slide 3's follow carrier "a thin burnt-orange rule under the story text, the" echoes midday-2026-12-11 ("a thin red rule on the mist grou
-- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
-- **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
-
-## Words per slide — failed in 6 of the last 10 posts
-- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** midday-2026-12-12 — 3:57>50 · words/limit per slide 1:7/38 2:20/50 3:57/50 4:40/50 5:30/38 6:39/50 7:34/50 8:24/50
-- **Cleared before** on midday-2026-12-12 by changing: `slides[2].copy[1]` → They bid 6.74 times the first slice of shares.; `slides[2].copy[2]` → The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148.; `slides[3].chromeColors.brand` → #FDF4EF; `slides[3].chromeColors.swipe` → #FDF4EF
-- **Cleared before** on evening-2026-12-11 by changing: `slides[4].copy[2]` → US Fed interest rate 4.00–4.25%: lenders ask more of India; `slides[4].copy[3]`
-
-## Type case — failed in 5 of the last 10 posts
-- **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-- **Last seen:** midday-2026-12-12 — 1: 'The government sold SAIL cheap. Big fund'; 2: 'SAIL's floor: ₹148 a share. Wednesday cl'; 7: 'Watch where SAIL trades against ₹148 aft'
-- **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
-- **Cleared before** on midday-2026-12-12 by changing: `acronyms[0]` → IST; `acronyms[1]` → NSE; `acronyms[2]` → OFS; `acronyms[3]` → SAIL
+## Audit read every slide — failed in 5 of the last 10 posts
+- **Needs:** a gate that reads nothing fails instead of passing (E-060)
+- **Last seen:** postmarket-2026-12-11 — slide 8: copy[] but no text measured on its page
+- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
+- **Cleared before** on evening-2026-12-10 by changing: `slides[4].openLine` → So how would it actually list?
 
 ## Carousel chrome zones — failed in 5 of the last 10 posts
 - **Last seen:** midday-2026-12-12 — text in the bar/footer zone: The seller set a ₹14  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
@@ -103,11 +109,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-11-cover by changing: `coverTest.base` → studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11; `coverTest.claim` → Banks said no to the Fed.; `coverTest.focal` → bank facade in the main spotlight; `coverTest.gap` → headline sits on dark house above arch, clear of beams
 - **Cleared before** on premarket-2026-12-11-cover by changing: `coverTest.artMedium` → photo; `coverTest.language.fresh` → the words sit above the head on still lemon, two lines, the break word in signal; `coverTest.language.kept` → the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa; `coverTest.language.medium` → photo
 
-## Audit read every slide — failed in 4 of the last 10 posts
-- **Needs:** a gate that reads nothing fails instead of passing (E-060)
-- **Last seen:** evening-2026-12-10 — slide 2: copy[] but no text measured on its page; slide 3: copy[] but no text measured on its page; slide 4: copy[] but no text measured on its page; slide 5: copy[] but no text measured on its page; slide 6: copy[] but no text measured on 
-- **Cleared before** on postmarket-2026-12-10 by changing: `slides[0].chromeColors.swipe` → #E6F0E4; `slides[0].palette.accent`; `slides[0].palette.ground`; `slides[7].copy[0]`
-- **Cleared before** on evening-2026-12-10 by changing: `slides[4].openLine` → So how would it actually list?
+## No earth / noir — failed in 4 of the last 10 posts
+- **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
+- **Last seen:** postmarket-2026-12-11 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [2, 3, 4, 5, 6, 7, 8]
+- **Cleared before** on midday-2026-12-10 by changing: `slides[1].palette.ground` → #FCEEEA; `slides[2].palette.ground` → #F8E5E0; `slides[3].palette.ground` → #FCEEEA; `slides[4].art` → The chart on paper #FFF7F5: one teal line from ₹68.92 up to ₹181.34 with a mint 
+- **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
 
 ## Poster cover — failed in 4 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
@@ -115,11 +121,17 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #8B1A1E; `slides[0].chromeColors.wm` → #1F1A1C; `slides[0].chromeInk` → dark
 
-## No earth / noir — failed in 3 of the last 10 posts
-- **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
-- **Last seen:** evening-2026-12-11 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [1, 2, 4, 5, 7, 8]
-- **Cleared before** on midday-2026-12-10 by changing: `slides[1].palette.ground` → #FCEEEA; `slides[2].palette.ground` → #F8E5E0; `slides[3].palette.ground` → #FCEEEA; `slides[4].art` → The chart on paper #FFF7F5: one teal line from ₹68.92 up to ₹181.34 with a mint 
-- **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
+## Same artist — failed in 4 of the last 10 posts
+- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
+- **Last seen:** postmarket-2026-12-11 — slide(s) 2:None, 3:None, 4:None, 5:None, 6:None, 7:None leave the cover art's medium (photograph)
+- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
+- **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
+
+## Follow accent — failed in 4 of the last 10 posts
+- **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
+- **Last seen:** postmarket-2026-12-11 — slide 3: "Follow The Rupee Magazine" not found on the render
+- **Cleared before** on midday-2026-12-11 by changing: `slides[2].chromeColors.brand` → #B3261E; `slides[2].chromeColors.swipe` → #4A5670; `slides[2].chromeColors.wm` → #0E1E3F; `slides[2].chromeInk` → dark
+- **Cleared before** on evening-2026-12-11 by changing: `(no spec change: assets, page or engine)`
 
 ## Cover motion honest — failed in 3 of the last 10 posts
 - **Needs:** `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
@@ -137,16 +149,4 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
 - **Last seen:** evening-2026-12-11 — slide 3: "Follow The Rupee Magazine" not visible on the render
 - **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].followCarrier` → a small paper ticket stub tied to the courier's plum ribbon; `slides[2].followPointer` → the courier's returned scroll, its plum ribbon pointing toward the footer ticket
-- **Cleared before** on evening-2026-12-11 by changing: `(no spec change: assets, page or engine)`
-
-## Same artist — failed in 3 of the last 10 posts
-- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
-- **Last seen:** midday-2026-12-11 — slide(s) 2:chart, 3:photo, 4:photo, 5:photo, 6:photo, 7:photo leave the cover art's medium (photograph)
-- **Cleared before** on postmarket-2026-12-10 by changing: `fonts.body` → Inter; `fonts.head` → Archivo; `slides[0].chromeColors.brand` → #A8352A; `slides[0].chromeColors.swipe` → #E6F0E4
-- **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
-
-## Follow accent — failed in 3 of the last 10 posts
-- **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
-- **Last seen:** evening-2026-12-11 — slide 3: "Follow The Rupee Magazine" not found on the render
-- **Cleared before** on midday-2026-12-11 by changing: `slides[2].chromeColors.brand` → #B3261E; `slides[2].chromeColors.swipe` → #4A5670; `slides[2].chromeColors.wm` → #0E1E3F; `slides[2].chromeInk` → dark
 - **Cleared before** on evening-2026-12-11 by changing: `(no spec change: assets, page or engine)`
