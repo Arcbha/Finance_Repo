@@ -131,3 +131,4 @@
 {"at": "2026-12-13T00:08:58+00:00", "kind": "revise", "slug": "postmarket-2026-12-11", "account": "B", "accounts": ["B"], "session_pct": 7.0, "weekly_pct": 0.0, "tokens": 2913792, "minutes": 39.6, "status": "failed"}
 {"at": "2026-12-13T00:32:42+00:00", "kind": "revise", "slug": "premarket-2026-12-11", "account": "B", "accounts": ["B"], "session_pct": 3.0, "weekly_pct": 1.0, "tokens": 1027430, "minutes": 13.9, "status": "failed"}
 {"at": "2026-12-13T06:30:51+00:00", "kind": "flowviz", "slug": "flow-2026-12-13", "account": "B", "accounts": ["B"], "session_pct": 5.0, "weekly_pct": 0.0, "tokens": 1386433, "minutes": 26.6, "status": "done"}
+{"at": "2026-12-13T06:42:26+00:00", "kind": "menu", "slug": "menu-midday-2026-12-13", "account": "B", "accounts": ["B"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 657833, "minutes": 7.2, "status": "done"}
