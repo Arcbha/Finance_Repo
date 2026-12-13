@@ -87,18 +87,22 @@
   {
    "stage": "art-2-5",
    "at": "2026-12-13T00:04:42Z"
+  },
+  {
+   "stage": "art-2-5",
+   "at": "2026-12-13T00:04:52Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
  "stage": "art-2-5",
- "updated": "2026-12-13T00:04:42Z",
+ "updated": "2026-12-13T00:04:52Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "slide art 2-5",
+ "next": "art 6-8",
  "cost": {
   "session_pct": 4.0,
   "weekly_pct": 1.0,
