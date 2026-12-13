@@ -5,5 +5,8 @@
   "by": "stall-retry",
   "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage compose-2-5 with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Cover A still and slide art are saved. Flash reached its call caps: first continuation wrote tools/render_slides.py, second wrote no files. Slides 2–8 still need composition and audit/desk review; verify the inconsistent Swiggy three-session gain before approval.",
   "added": "2026-12-13T12:59:15+05:30",
-  "status": "pending"
+  "status": "running",
+  "started": "2026-12-13T13:33:12+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
