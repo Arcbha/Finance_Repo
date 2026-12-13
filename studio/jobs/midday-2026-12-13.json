@@ -1,0 +1,19 @@
+{
+ "id": "midday-2026-12-13",
+ "started": "2026-12-13T07:09:21Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-13T07:09:21Z",
+   "note": "/deepdive midday 2026-12-13"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-13",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "story",
+ "updated": "2026-12-13T07:09:21Z",
+ "branch": "main",
+ "where": "github"
+}
