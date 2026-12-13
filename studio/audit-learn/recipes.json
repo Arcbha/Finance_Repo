@@ -2381,74 +2381,6 @@
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
-   "at": "2026-12-12T09:43:14Z",
-   "changed": 13,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "The seller set a ₹148 floor. Big funds piled in.",
-     "to": "Seller set a ₹148 floor. Big funds piled in."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
-     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "They bid 6.74 times the shares on offer in the base sale.",
-     "to": "They bid 6.74 times the shares in the base sale."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
-     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
-     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
-    },
-    {
-     "path": "slides[2].followStyle",
-     "from": "accent-rule",
-     "to": "hang-tag"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Institutions bid 6.74 times the base size on Thursday.",
-     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Retail bids only on Friday.",
-     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
-     "to": null
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
-     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
-     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
    "at": "2026-12-12T09:46:02Z",
    "changed": 13,
    "changes": [
@@ -2575,6 +2507,24 @@
      "path": "slides[5].copy[1]",
      "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
      "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:37:24Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[5].copy[1]",
+     "from": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu",
+     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
+    },
+    {
+     "path": "slides[6].copy[1]",
+     "from": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may",
+     "to": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may"
     }
    ]
   }
@@ -3524,29 +3474,6 @@
  ],
  "Sameness review": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:58:35Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today.",
-     "to": "Kalyan Jewellers' share price: down more than 6%, from ₹710.60 on Thursday to a "
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
-     "to": "Titan Company's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
-    },
-    {
-     "path": "slides[6].copy[4]",
-     "from": "Gold's fall is a discount at the counter and a markdown in the vault — and the c",
-     "to": "Gold's fall is a discount at the counter and a markdown in the vault."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:49:04Z",
@@ -3660,6 +3587,44 @@
      "path": "slides[5].cite",
      "from": "notes.md (₹15.99 lakh crore state borrowing)",
      "to": "notes.md (₹15.99 lakh crore the Centre's borrowing)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T09:36:36Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Gold lost about 4% of its price, near $3,683.",
+     "to": "Gold lost about 4% of its price."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "DeepSeek's reported IPO may spook Indian IT: our read.",
+     "to": "DeepSeek's reported IPO may cut what clients pay Indian IT: our read."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Tata Sons' listing plan is due to the RBI.",
+     "to": "Tata Sons, the group's parent company, owes the RBI a listing plan today."
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "180 days from shareholder approval to list.",
+     "to": "The rule: list within 180 days of shareholder approval."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu",
+     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
+    },
+    {
+     "path": "slides[6].copy[1]",
+     "from": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1",
+     "to": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may"
     }
    ]
   }

@@ -112,14 +112,19 @@
   {
    "stage": "audit-r1",
    "at": "2026-12-13T09:35:05Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T09:37:56Z",
+   "note": "Slides 2-8 composed (5-8 are crops of the slide 2-4 photos), audit down to 2 gates + desk fixes applied. Remaining: cover loop (Seedance HTTP 403 — model activation/project access, Seedream also 403 all run) and cover header contrast (date label crowds wordmark, 2.5:1). Needs Seedance/Seedream access restored, then poster.py loop premarket-2026-12-11-cover, clip on slide 1, carousel.py, desk re-check."
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "audit-r1",
  "next": "freshness+desk, cover loop",
- "updated": "2026-12-13T09:35:05Z",
+ "updated": "2026-12-13T09:37:56Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -153,5 +158,6 @@
   "total_pct": 70.0,
   "runs": 4
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "Slides 2-8 composed (5-8 are crops of the slide 2-4 photos), audit down to 2 gates + desk fixes applied. Remaining: cover loop (Seedance HTTP 403 — model activation/project access, Seedream also 403 all run) and cover header contrast (date label crowds wordmark, 2.5:1). Needs Seedance/Seedream access restored, then poster.py loop premarket-2026-12-11-cover, clip on slide 1, carousel.py, desk re-check."
 }

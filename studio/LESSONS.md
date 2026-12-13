@@ -31,9 +31,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** premarket-2026-12-11 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
-- **Cleared before** on evening-2026-12-11 by changing: `slides[1].copy[0]` → Bond buyers had priced a yield (the interest they demand) of about 7.22%.; `slides[4].copy[0]` → RBI repo rate 6.00% after a 50 basis point hike; `slides[4].copy[2]` → US Fed interest rate 4.00–4.25%; `slides[4].copy[3]` → Higher rates abroad make lenders ask more of India's bond.
+- **Last seen:** premarket-2026-12-11 — review is older than the latest render — review again
 - **Cleared before** on evening-2026-12-11 by changing: `slides[1].heading` → India's new 10-year bond stopped at 7.21%; `slides[5].artFact` → ₹15.99 lakh crore of the Centre's borrowing is bought by the same lenders who fu; `slides[5].cite` → notes.md (₹15.99 lakh crore the Centre's borrowing)
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[2].copy[2]` → Gold lost about 4% of its price.; `slides[2].copy[4]` → DeepSeek's reported IPO may cut what clients pay Indian IT: our read.; `slides[3].copy[1]` → Tata Sons, the group's parent company, owes the RBI a listing plan today.; `slides[3].copy[2]` → The rule: list within 180 days of shareholder approval.
 
 ## Text contrast — failed in 10 of the last 10 posts
 - **Needs:** WCAG AA
@@ -61,9 +61,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Words per slide — failed in 8 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** premarket-2026-12-11 — 2:52>50, 3:51>50 · words/limit per slide 1:7/38 2:52/50 3:51/50 4:39/50 5:30/38 6:45/50 7:36/38 8:13/38
-- **Cleared before** on postmarket-2026-12-11 by changing: `slides[7].line` → Follow The Rupee Magazine — banks, the Fed and a delivery app.
+- **Last seen:** premarket-2026-12-11 — 6:51>50, 7:40>38 · words/limit per slide 1:7/38 2:47/50 3:50/50 4:45/50 5:30/38 6:51/50 7:40/38 8:13/38
 - **Cleared before** on premarket-2026-12-11 by changing: `slides[1].copy[1]` → The Dow lost 3.13% of its value, to 49,148.59.; `slides[1].copy[4]` → Nifty 50 lost 0.94% of its value, to 25,719.45.; `slides[2].copy[2]` → Gold lost about 4% of its price, near $3,683.; `slides[5].copy[0]` → Cheap AI caps what India charges.
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[5].copy[1]` → An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu; `slides[6].copy[1]` → If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may
 
 ## Type case — failed in 7 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
