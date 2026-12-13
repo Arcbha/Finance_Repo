@@ -462,6 +462,118 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-11",
+   "kind": "carousel",
+   "title": "Wall Street cracked. India opens into it.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/08.png"
+    }
+   ],
+   "caption": "Wall Street cracked overnight, and India opens straight into it.\n\nA Fed hike, a dearer dollar, a 3% Nasdaq drop, and one Tata deadline that ends today. Here is what to watch before 9:15.\n\nFollow The Rupee Magazine for the next one before the bell.\n\nFor education, not advice.",
+   "rendered": "2026-12-13T09:29:46Z",
+   "created": "2026-12-11T01:42:54Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-11-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": null,
+      "idea": null,
+      "beats": null,
+      "src": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": null,
+      "idea": null,
+      "beats": [
+       "a hairline crack parts across the lemon paper",
+       "a thin wisp of dust lifts off the parting line",
+       "the visor figure turns its head to the opening",
+       "the red line runs through the gap and settles"
+      ],
+      "src": "studio/posters/premarket-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 52.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+     "B"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 52.0,
+      "weekly_pct": 1.0,
+      "minutes": 5.7
+     }
+    },
+    "tokens": {
+     "input": 34,
+     "output": 6734,
+     "cache_read": 1113196,
+     "cache_write": 60943,
+     "total": 1180907
+    },
+    "minutes": 5.7,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-13T08:22:30+00:00",
+    "kind": "resume",
+    "total_pct": 70.0,
+    "runs": 4
+   }
+  },
+  {
    "slug": "postmarket-2026-12-11",
    "kind": "carousel",
    "title": "Banks said no to the Fed.",
@@ -681,83 +793,6 @@
     "kind": "resume",
     "total_pct": 53.0,
     "runs": 3
-   }
-  },
-  {
-   "slug": "premarket-2026-12-11",
-   "kind": "carousel",
-   "title": "Wall Street cracked. India opens into it.",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg",
-     "full": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-12T21:19:54Z",
-   "created": "2026-12-11T01:42:54Z",
-   "coverOptions": {
-    "poster": "premarket-2026-12-11-cover",
-    "chosen": "a",
-    "why": "",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": null,
-      "idea": null,
-      "beats": null,
-      "src": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": null,
-      "idea": null,
-      "beats": [
-       "a hairline crack parts across the lemon paper",
-       "a thin wisp of dust lifts off the parting line",
-       "the visor figure turns its head to the opening",
-       "the red line runs through the gap and settles"
-      ],
-      "src": "studio/posters/premarket-2026-12-11-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 52.0,
-    "weekly_pct": 1.0,
-    "account": "B",
-    "accounts": [
-     "B"
-    ],
-    "by_account": {
-     "B": {
-      "session_pct": 52.0,
-      "weekly_pct": 1.0,
-      "minutes": 5.7
-     }
-    },
-    "tokens": {
-     "input": 34,
-     "output": 6734,
-     "cache_read": 1113196,
-     "cache_write": 60943,
-     "total": 1180907
-    },
-    "minutes": 5.7,
-    "failovers": 0,
-    "window_reset": true,
-    "finished": "2026-12-13T08:22:30+00:00",
-    "kind": "resume",
-    "total_pct": 70.0,
-    "runs": 4
    }
   },
   {

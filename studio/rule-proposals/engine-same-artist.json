@@ -2,7 +2,7 @@
  "id": "engine-same-artist",
  "kind": "engine",
  "gate": "Same artist",
- "why": "'Same artist' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide(s) 2:None, 3:None, 4:None, 5:None, 6:None, 7:None leave the cover art's medium (photograph)",
+ "why": "'Same artist' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide(s) 2:photograph of matte-black stone slabs frozen into an ice sheet, 3:photograph: a figure in a visor, in profile, head bowed over a small gold bar, 4:ph",
  "posts": [
   "midday-2026-12-10",
   "postmarket-2026-12-11"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-13T08:10:51Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-13T08:12:14Z"
+ "updated": "2026-12-13T09:29:45Z"
 }

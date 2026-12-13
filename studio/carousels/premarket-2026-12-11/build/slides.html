@@ -4,14 +4,14 @@
 body{background:#16181C}
 .page{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--lemon);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kick{font-size:22px;letter-spacing:.20em;text-transform:uppercase;font-weight:600;color:var(--soft)}
+.kick{font-size:22px;font-weight:600;color:var(--soft)}
 h1{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.03;letter-spacing:-.01em}
 .copy{font-size:28px;line-height:1.4}
 .copy b{font-weight:600}
 .neg{color:var(--loss);font-weight:600}
 /* s2 */
 #s2 .top{position:absolute;left:72px;right:72px;top:158px}
-#s2 h1{font-size:84px;margin-top:14px}
+#s2 h1{font-size:84px;margin-top:30px}
 #s2 .panel{position:absolute;left:0;right:0;top:830px;height:350px;background:var(--scrim);padding:26px 72px}
 #s2 .row{display:flex;justify-content:space-between;border-top:1px solid var(--hair);padding:8px 0;font-size:30px}
 #s2 .row:first-child{border-top:0}
@@ -19,13 +19,25 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.03;letter-sp
 #s2 .note{font-size:24px;color:var(--soft);margin-top:10px}
 /* s3 */
 #s3 .col{position:absolute;left:72px;top:158px;width:440px}
-#s3 h1{font-size:68px;margin:14px 0 24px}
-#s3 .copy{font-size:25px;margin-bottom:12px}
+#s3 h1{font-size:68px;margin:30px 0 26px}
+#s3 .copy{font-size:25px;margin-bottom:18px}
 #s3 .fol{position:absolute;left:72px;width:440px;top:1060px;font-size:24px;line-height:1.3;font-weight:600;color:var(--loss);background:var(--scrim);padding:10px 14px}
 /* s4 */
 #s4 .panel{position:absolute;left:0;right:0;top:770px;height:410px;background:var(--scrim);padding:22px 72px}
-#s4 h1{font-size:64px;margin:10px 0 14px}
+#s4 h1{font-size:64px;margin:30px 0 16px}
 #s4 .copy{font-size:26px;margin-bottom:6px}
+
+/* s5-s8 */
+#s5 .blk{position:absolute;left:72px;right:72px;top:158px}
+#s5 h1,#s6 h1,#s7 h1{font-size:72px;margin:30px 0 22px}
+#s5 .panel,#s6 .panel,#s7 .panel{position:absolute;left:0;right:0;background:var(--scrim);padding:26px 72px}
+#s5 .panel{top:790px;height:390px}
+#s6 .panel{top:150px;height:520px}
+#s7 .panel{top:150px;height:400px}
+#s5 .copy,#s6 .copy,#s7 .copy{font-size:30px;line-height:1.4}
+#s8 .panel{position:absolute;left:0;right:0;top:640px;height:540px;background:rgba(251,251,246,0.94);padding:40px 72px}
+#s8 h1{font-size:80px;margin:30px 0 24px}
+#s8 .fol{font-size:34px;font-weight:600;color:var(--loss);line-height:1.3}
 </style></head><body>
 <section class="page" id="s2"><img class="bg" src="../assets/seedream/slide-2.png">
 <div class="top"><div class="kick">Today's pre-market news</div><h1>Wall Street cracked overnight.</h1></div>
@@ -34,18 +46,31 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.03;letter-sp
 <div class="row"><span>S&amp;P 500</span><span class="neg">−2.91% · 7,046.57</span></div>
 <div class="row"><span>Nasdaq</span><span class="neg">−3.03% · 23,334.34</span></div>
 <div class="row"><span>Nifty 50, Thursday's close</span><span class="neg">−0.94% · 25,719.45</span></div>
-<div class="note">GIFT Nifty points lower.</div></div></section>
+<div class="note">GIFT Nifty, the pre-open signal for Nifty, points lower.</div></div></section>
 <section class="page" id="s3"><img class="bg" src="../assets/seedream/slide-3.png">
 <div class="col"><div class="kick">The Fed</div><h1>A Fed hike reprices money.</h1>
 <p class="copy">A 25 bp hike on Wednesday.</p>
-<p class="copy">Gold <span class="neg">about −4%</span>, near $3,683 an ounce.</p>
-<p class="copy">Dollar index <b>+0.9%</b>.</p>
+<p class="copy">Gold <span class="neg">fell about 4%</span>, to near $3,683 an ounce.</p>
+<p class="copy">The dollar index <b>rose 0.9%</b> on the day.</p>
 <p class="copy">DeepSeek's reported $250 bn IPO target may spook Indian IT: our read, not a fact.</p></div>
 <div class="fol">Follow The Rupee Magazine before the next global shake reaches your open.</div></section>
 <section class="page" id="s4"><img class="bg" src="../assets/seedream/slide-4.png">
 <div class="panel"><div class="kick">Tata Sons</div><h1>One Tata clock runs out today.</h1>
 <p class="copy">Tata Sons' listing plan is due to the RBI.</p>
 <p class="copy">180 days from shareholder approval to list.</p>
-<p class="copy">Tata Trusts' 23.56% stake opposes.</p>
+<p class="copy">Tata Trusts hold 23.56% of Tata Sons and oppose.</p>
 <p class="copy">A ₹34,000 cr 10-year bond sale is reported.</p></div></section>
+
+<section class="page" id="s5" style="background:#E3F0F5"><img class="bg" src="../assets/seedream/crop-5.png">
+<div class="panel"><div class="kick">The rupee</div><h1>A dearer dollar taxes every import</h1>
+<p class="copy">The rupee trades near 92.5 to the dollar, so the same crude, chips and parts now cost more rupees. Import-heavy businesses feel it first.</p></div></section>
+<section class="page" id="s6"><img class="bg" src="../assets/seedream/crop-6.png">
+<div class="panel"><div class="kick">The AI trade</div><h1>Cheap AI caps what India charges</h1>
+<p class="copy">An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight and a Chinese lab is reported to be chasing a listing. Cheaper models would put at risk the premium Indian IT charges for AI work.</p></div></section>
+<section class="page" id="s7" style="background:#E3F0F5"><img class="bg" src="../assets/seedream/crop-7.png">
+<div class="panel"><div class="kick">Watch</div><h1>Watch the open, the clock, the auction</h1>
+<p class="copy">If the Tata deadline passes without a listing plan, group stocks reprice at 09:15. A new 10-year auction that goes cheap pushes yields up and borrowing dearer.</p></div></section>
+<section class="page" id="s8" style="background:#FBFBF6"><img class="bg" src="../assets/seedream/crop-8.png">
+<div class="panel"><div class="kick">The Rupee Magazine</div><h1>Tata's clock has hours left.</h1>
+<p class="fol">Follow The Rupee Magazine before the India open.</p></div></section>
 </body></html>

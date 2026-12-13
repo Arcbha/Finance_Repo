@@ -18,9 +18,9 @@
   },
   {
    "type": "clip",
-   "slot": "lock-in",
-   "component": "lock",
-   "layout": "split-vertical",
+   "slot": "data",
+   "component": "data",
+   "layout": "centered-poster",
    "motif": "object",
    "look": "B",
    "kicker": "Today's pre-market news",
@@ -31,14 +31,14 @@
     "S&P 500 −2.91%, at 7,046.57.",
     "Nasdaq −3.03%, at 23,334.34.",
     "Nifty 50 −0.94%, at 25,719.45, Thursday's close.",
-    "GIFT Nifty points lower."
+    "GIFT Nifty, the pre-open signal for Nifty, points lower."
    ],
    "cite": "notes: Dow / S&P 500 / Nasdaq 10 Dec close · Nifty 50 10 Dec close · GIFT Nifty pre-open",
-   "medium": "photograph of matte-black stone slabs frozen into an ice sheet",
+   "medium": "photo",
    "textOn": "scrim",
    "palette": {
-    "ground": "#FAF6C8",
-    "accent": "#E23A2E"
+    "ground": "#E3F0F5",
+    "accent": "#B3261E"
    },
    "chromeInk": "#16181C",
    "art": "Four cracked matte-black slabs standing on one ice sheet, split down the middle of the frame: the three Wall Street slabs left, the Nifty slab right. Crack depth drawn to scale with each fall, small typeset labels at each slab's foot; no stacked numerals, no drawn chart. Real stone and ice.",
@@ -61,26 +61,31 @@
    "copy": [
     "A Fed hike reprices money.",
     "A 25 bp hike on Wednesday.",
-    "Gold about −4%, near $3,683 an ounce.",
-    "Dollar index +0.9%.",
+    "Gold fell about 4%, to near $3,683 an ounce.",
+    "The dollar index rose 0.9% on the day.",
     "DeepSeek's reported $250 bn IPO target may spook Indian IT: our read, not a fact.",
     "Follow The Rupee Magazine before the next global shake reaches your open."
    ],
    "cite": "notes: Fed 25 bp Wednesday · gold 10 Dec · dollar index 10 Dec · DeepSeek target (reported, our read)",
-   "medium": "photograph: a figure in a visor, in profile, visor lifted, holding a cracked gold bar",
+   "medium": "photo",
    "textOn": "scrim",
    "palette": {
-    "ground": "#F3EC7A",
-    "accent": "#E23A2E"
+    "ground": "#FAF6C8",
+    "accent": "#155E87"
    },
    "chromeInk": "#16181C",
    "leaderFace": "Noel Tata",
-   "coverEcho": "The cover's visor figure returns in profile, visor lifted, holding a cracked gold bar.",
+   "coverEcho": {
+    "element": "the visor figure",
+    "cover": "faces the viewer, visor down, a crack across the visor",
+    "s3": "in profile, head bowed over a small gold bar held in both hands",
+    "context": "the Fed hike and gold's fall: the same figure now inspects the safe-haven that fell 4%"
+   },
    "follow": "Follow The Rupee Magazine before the next global shake reaches your open.",
    "followLine": "Follow The Rupee Magazine before the next global shake reaches your open.",
    "followStyle": "ice-etch",
    "followCarrier": "a frosted shelf along the base of the frame carrying the line",
-   "art": "The cover's visor figure in profile, visor lifted, a cracked gold bar held low; the gold shows one clean split. Lemon ground, scrim behind the type. Real photograph, no drawn faces.",
+   "art": "The cover's visor figure in profile, head bowed over a small gold bar held low. Lemon ground, scrim behind the type. Real photograph, no drawn faces.",
    "artFact": "Fed hiked 25 bp on Wednesday; gold about −4% near $3,683 an ounce; dollar index +0.9%; DeepSeek's $250 bn IPO target is reported.",
    "line": "Follow The Rupee Magazine.",
    "cta": "Before the next global shake reaches your open.",
@@ -103,14 +108,14 @@
     "One Tata clock runs out today.",
     "Tata Sons' listing plan is due to the RBI.",
     "180 days from shareholder approval to list.",
-    "Tata Trusts' 23.56% stake opposes.",
+    "Tata Trusts hold 23.56% of Tata Sons and oppose.",
     "A ₹34,000 cr 10-year bond sale is reported."
    ],
    "cite": "notes: Tata Sons listing plan due 11 Dec · 180 days · SRTT 23.56% · ₹34,000 cr bond (reported)",
-   "medium": "photograph of a cream paper file folder open on a lemon desk",
+   "medium": "photo",
    "textOn": "scrim",
    "palette": {
-    "ground": "#FAF6C8",
+    "ground": "#FBFBF6",
     "accent": "#B3261E"
    },
    "chromeInk": "#16181C",
@@ -123,36 +128,78 @@
    "frame": 0
   },
   {
-   "type": "statement",
+   "type": "clip",
    "slot": "wild",
-   "kicker": "THE RUPEE",
+   "kicker": "The rupee",
    "text": "A dearer dollar taxes every import",
-   "note": "Your import bill grew before the bell. The rupee trades near 92.5 to the dollar, so the same crude, chips and parts now cost more rupees — import-heavy businesses feel it first.",
-   "cite": "Yahoo FX INR=X 92.50 (10 Dec) · ECB reference 92.78 (10 Dec)"
+   "cite": "Yahoo FX INR=X 92.50 (10 Dec) · ECB reference 92.78 (10 Dec)",
+   "layout": "stack-bottom",
+   "palette": {
+    "ground": "#E3F0F5",
+    "accent": "#E23A2E"
+   },
+   "medium": "photo",
+   "motif": "object",
+   "textOn": "scrim",
+   "src": "studio/carousels/premarket-2026-12-11/build/slide-5.png",
+   "frame": 0,
+   "heading": "A dearer dollar taxes every import",
+   "copy": [
+    "A dearer dollar taxes every import",
+    "The rupee trades near 92.5 to the dollar, so the same crude, chips and parts now cost more rupees. Import-heavy businesses feel it first."
+   ]
   },
   {
-   "type": "statement",
+   "type": "clip",
    "slot": "explainer",
-   "kicker": "THE AI TRADE",
+   "kicker": "The AI trade",
    "text": "Cheap AI caps what India charges",
-   "note": "An AI trade is money betting on chipmakers. Overnight the Nasdaq lost about 3% and a Chinese lab is reported to be chasing a listing. If the models get cheaper, the premium Indian IT charges for AI work is the thing at risk.",
-   "cite": "Outlook 11 Dec (Nasdaq −3.03%, 10 Dec) · Yahoo ^IXIC close 10 Dec · DeepSeek IPO reported by Mint, single outlet — no figure used"
+   "cite": "Outlook 11 Dec (Nasdaq −3.03%, 10 Dec) · Yahoo ^IXIC close 10 Dec · DeepSeek IPO reported by Mint, single outlet — no figure used",
+   "layout": "centered-poster",
+   "palette": {
+    "ground": "#F3EC7A",
+    "accent": "#B3261E"
+   },
+   "medium": "photo",
+   "motif": "object",
+   "textOn": "scrim",
+   "src": "studio/carousels/premarket-2026-12-11/build/slide-6.png",
+   "frame": 0,
+   "heading": "Cheap AI caps what India charges",
+   "copy": [
+    "Cheap AI caps what India charges",
+    "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight and a Chinese lab is reported to be chasing a listing. Cheaper models would put at risk the premium Indian IT charges for AI work."
+   ]
   },
   {
-   "type": "statement",
+   "type": "clip",
    "slot": "watch",
-   "kicker": "WATCH",
+   "kicker": "Watch",
    "text": "Watch the open, the clock, the auction",
-   "note": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:15. If the new 10-year auction goes cheap, yields rise and borrowing gets dearer across the market.",
-   "cite": "Outlook 11 Dec watch box (09:15 open, Tata Sons 180-day deadline, 10-yr auction) · NSE bhavcopy 10 Dec"
+   "cite": "Outlook 11 Dec watch box (09:15 open, Tata Sons 180-day deadline, 10-yr auction) · NSE bhavcopy 10 Dec",
+   "layout": "stack-top-left",
+   "palette": {
+    "ground": "#E3F0F5",
+    "accent": "#155E87"
+   },
+   "medium": "photo",
+   "motif": "object",
+   "textOn": "scrim",
+   "src": "studio/carousels/premarket-2026-12-11/build/slide-7.png",
+   "frame": 0,
+   "heading": "Watch the open, the clock, the auction",
+   "copy": [
+    "Watch the open, the clock, the auction",
+    "If the Tata deadline passes without a listing plan, group stocks reprice at 09:15. A new 10-year auction that goes cheap pushes yields up and borrowing dearer."
+   ]
   },
   {
    "type": "end",
    "slot": "end",
    "component": "end",
    "layout": "stack-bottom",
-   "motif": "type",
-   "medium": "type",
+   "motif": "object",
+   "medium": "photo",
    "line": "Tata's clock has hours left.",
    "cta": "Follow The Rupee Magazine before the India open.",
    "heading": "Tata's clock has hours left.",
@@ -165,14 +212,41 @@
    ],
    "textOn": "scrim",
    "palette": {
-    "ground": "#F3EC7A",
-    "accent": "#E23A2E"
+    "ground": "#FBFBF6",
+    "accent": "#B3261E"
    },
    "chromeInk": "#16181C",
    "cite": "—",
-   "art": "Type-only end card on the lemon ground: the follow line set large, a hairline rule above it, the visor figure left as an outline watermark.",
-   "artFact": "No figure cited on the end card."
+   "art": "A tight crop of the cover's visor figure on the paper ground, scrim behind the type.",
+   "artFact": "No figure cited on the end card.",
+   "src": "studio/carousels/premarket-2026-12-11/build/slide-8.png",
+   "frame": 0
   }
  ],
- "caption": "Wall Street cracked overnight, and India opens straight into it.\n\nA Fed hike, a dearer dollar, a 3% Nasdaq drop, and one Tata deadline that ends today. Here is what to watch before 9:15.\n\nFollow The Rupee Magazine for the next one before the bell.\n\nFor education, not advice."
+ "caption": "Wall Street cracked overnight, and India opens straight into it.\n\nA Fed hike, a dearer dollar, a 3% Nasdaq drop, and one Tata deadline that ends today. Here is what to watch before 9:15.\n\nFollow The Rupee Magazine for the next one before the bell.\n\nFor education, not advice.",
+ "structure": {
+  "hook": [
+   1
+  ],
+  "lock-in": [
+   2
+  ],
+  "body 1": [
+   3,
+   4
+  ],
+  "rehook": [
+   5
+  ],
+  "body 2": [
+   6,
+   7
+  ],
+  "closing": [
+   7
+  ],
+  "follow": [
+   8
+  ]
+ }
 }
