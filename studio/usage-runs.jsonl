@@ -135,3 +135,4 @@
 {"at": "2026-12-13T07:17:35+00:00", "kind": "midday", "slug": "midday-2026-12-13", "account": "main", "accounts": ["main", "B"], "session_pct": 14.0, "weekly_pct": 1.0, "tokens": 4257755, "minutes": 13.0, "status": "failed"}
 {"at": "2026-12-13T07:57:26+00:00", "kind": "resume", "slug": "evening-2026-12-11", "account": "B", "accounts": ["B"], "session_pct": 17.0, "weekly_pct": 1.0, "tokens": 7020198, "minutes": 23.4, "status": "failed"}
 {"at": "2026-12-13T08:01:13+00:00", "kind": "resume", "slug": "flow-2026-12-12", "account": "B", "accounts": ["B"], "session_pct": 1.0, "weekly_pct": 0.0, "tokens": 428468, "minutes": 0.5, "status": "done"}
+{"at": "2026-12-13T08:12:25+00:00", "kind": "resume", "slug": "postmarket-2026-12-11", "account": "B", "accounts": ["B"], "session_pct": 4.0, "weekly_pct": 0.0, "tokens": 1808045, "minutes": 8.2, "status": "done"}
