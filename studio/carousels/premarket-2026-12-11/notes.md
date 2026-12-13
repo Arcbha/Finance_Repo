@@ -32,3 +32,10 @@ Lens: the US AI trade cracked overnight and a Fed hike is repricing money; India
 
 ## Structure
 hook: slide 1 · lock-in: slide 2 · body 1: slides 3–4 · rehook: slide 5 ("one more thing reaches your IT stocks") · body 2: slides 6–7 · closing: slide 7 last line · follow: slide 8 (no CTA line, no summary slide).
+
+## Slides 5–8 copy (copy-5-8-cont, editor order 2026-11-27: consequence first, fact second)
+
+- **s5 · wild · THE RUPEE** — "A dearer dollar taxes every import". Fact: rupee ≈92.5/USD. Sources: Yahoo FX `INR=X` 92.50 (10 Dec close) + ECB euro reference rate 92.78 (10 Dec) — both say ~92.5–92.8, so we do NOT call it a record low. Implication stated as consequence (crude/chips/parts cost more rupees, importers feel it first), no buy/sell call.
+- **s6 · explainer · THE AI TRADE** — "Cheap AI caps what India charges". Fact on screen: Nasdaq ≈ −3% overnight (outlook Pick 2 `us_close` list + Yahoo `^IXIC` close 10 Dec, agreed). DeepSeek listing is **reported, single outlet (Mint)** → carried as "reported", no $250 bn figure on screen. Terms spelled out: "AI trade" = money betting on chipmakers; "listing" = selling shares. The IT-premium line is labelled as the risk, not asserted data.
+- **s7 · watch** — conditional, from the dated brief's watch box: Tata Sons 180-day deadline today, 09:15 IST open, new 10-yr auction (reported size ₹34,000 cr, single outlet → figure kept off screen) at 10:30–11:30. No recap of s2–s5.
+- **s8 · end** — the existing branded follow slide moved from position 5 to 8, line and follow CTA unchanged, kept story-specific ("Tata's clock has hours left."). Body copy = 31/43/30 words → slide totals 37/49/37, inside 38 normal / 50 explain limits.

@@ -3,10 +3,42 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-13T04:54:10+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "started": "2026-12-13T05:47:42+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "arousel audit pending · Wall Street cracked. India opens into it. Cover option a is selected and passed its poster audit. Draft copy for slides 5–8 is on disk, and the follow check passed. Flash hit its call limit twice. The job is marked blocked at copy review. Claims and citations on slides 5–7, slide artwork, rendering, freshness and desk reviews, and the cover loop remain pending.",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-13T06:07:16+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 3.0,
+        "weekly_pct": 1.0,
+        "minutes": 13.9
+      }
+    },
+    "tokens": {
+      "input": 28,
+      "output": 7634,
+      "cache_read": 952628,
+      "cache_write": 67140,
+      "total": 1027430
+    },
+    "minutes": 13.9,
+    "failovers": 0,
+    "finished": "2026-12-13T00:32:42+00:00",
+    "kind": "revise",
+    "total_pct": 18.0,
+    "runs": 3
+  }
 }

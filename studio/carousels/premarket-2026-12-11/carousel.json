@@ -107,6 +107,30 @@
    "artFact": "Listing plan due 11 Dec; 180 days from approval; SRTT holds 23.56% and opposes; ₹34,000 cr 10-year bond sale reported."
   },
   {
+   "type": "statement",
+   "slot": "wild",
+   "kicker": "THE RUPEE",
+   "text": "A dearer dollar taxes every import",
+   "note": "Your import bill grew before the bell. The rupee trades near 92.5 to the dollar, so the same crude, chips and parts now cost more rupees — import-heavy businesses feel it first.",
+   "cite": "Yahoo FX INR=X 92.50 (10 Dec) · ECB reference 92.78 (10 Dec)"
+  },
+  {
+   "type": "statement",
+   "slot": "explainer",
+   "kicker": "THE AI TRADE",
+   "text": "Cheap AI caps what India charges",
+   "note": "An AI trade is money betting on chipmakers. Overnight the Nasdaq lost about 3% and a Chinese lab is reported to be chasing a listing. If the models get cheaper, the premium Indian IT charges for AI work is the thing at risk.",
+   "cite": "Outlook 11 Dec (Nasdaq −3.03%, 10 Dec) · Yahoo ^IXIC close 10 Dec · DeepSeek IPO reported by Mint, single outlet — no figure used"
+  },
+  {
+   "type": "statement",
+   "slot": "watch",
+   "kicker": "WATCH",
+   "text": "Watch the open, the clock, the auction",
+   "note": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:15. If the new 10-year auction goes cheap, yields rise and borrowing gets dearer across the market.",
+   "cite": "Outlook 11 Dec watch box (09:15 open, Tata Sons 180-day deadline, 10-yr auction) · NSE bhavcopy 10 Dec"
+  },
+  {
    "type": "end",
    "slot": "end",
    "component": "end",
