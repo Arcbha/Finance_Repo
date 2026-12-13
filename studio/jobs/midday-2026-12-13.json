@@ -14,16 +14,22 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-13T07:16:22Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T07:17:30Z",
+   "note": "Cover options not built: facts, palette and cover-strategy.md are done, but the Flash cover-options stage used 50 calls and changed no files. Needs the Sol coordinator to make cover a and c stills (poster.py concepts, carousel.py --options)."
   }
  ],
  "command": "/deepdive midday 2026-12-13",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-strategy",
  "next": "cover options a,c stills",
- "updated": "2026-12-13T07:16:22Z",
+ "updated": "2026-12-13T07:17:30Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": ""
+ "progress": "",
+ "blocked": "Cover options not built: facts, palette and cover-strategy.md are done, but the Flash cover-options stage used 50 calls and changed no files. Needs the Sol coordinator to make cover a and c stills (poster.py concepts, carousel.py --options)."
 }
