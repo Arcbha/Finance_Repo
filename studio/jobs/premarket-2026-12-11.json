@@ -48,6 +48,10 @@
    "stage": "blocked",
    "at": "2026-12-12T21:19:54Z",
    "note": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-13T00:19:09Z"
   }
  ],
  "command": "/premarket 2026-12-11",
@@ -55,7 +59,7 @@
  "status": "open",
  "stage": "cover-options",
  "next": "editor picks a or c in RM Inbox → Studio → Cover options; then Sol builds slides 2–8",
- "updated": "2026-12-12T23:24:10Z",
+ "updated": "2026-12-13T00:19:09Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
