@@ -393,11 +393,25 @@
       addText(`<div style="position:static;${styleCss("source")}color:${color(f.sourceColor || PAL.ink)};white-space:pre;opacity:0.85;">${f.source}</div>`, `left:${f.x}px;top:${f.y + (f.sourceDy || 34)}px;`);
     }
     if (SPEC.brand && SPEC.brand.show !== false) {
-      const b = SPEC.brand, r = b.r || 13;
-      addText(`<div style="position:static;display:flex;align-items:center;gap:6px;">
-        <div style="position:static;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${PAL.ink};display:flex;align-items:center;justify-content:center;">
-          <span style="${styleCss("brandL", { s: r * 1.25 })}color:${PAL.bg};">${b.letter || "R"}</span></div>
-        <div style="position:static;${styleCss("brandA")}color:${PAL.ink};white-space:pre;">${(b.lines || ["The Rupee", "Magazine"]).join("\n")}</div></div>`, `left:${b.x}px;top:${b.y}px;`);
+      const b = SPEC.brand, L = SPEC.brandLogo;
+      if (L) {
+        // the editor's logo in small (editor 2026-12-13): red disc, ₹, a white rule, two lines of serif caps — centred where the
+        // old "R" badge + wordmark sat, nothing else on the frame moves
+        const R = b.logoR || 30, cx = b.x + 50, cy = b.y + (b.r || 13);
+        const lines = (L.lines || ["THE RUPEE", "MAGAZINE"]).join("<br>");
+        addText(`<div style="position:static;width:${2 * R}px;height:${2 * R}px;border-radius:50%;background:${L.bg};display:flex;
+          flex-direction:column;align-items:center;justify-content:center;gap:${R * 0.07}px;">
+          <span style="position:static;font-family:'FV Times',serif;font-weight:700;font-size:${R * 0.5}px;line-height:1;color:${L.ink};">${L.symbol || "₹"}</span>
+          <span style="position:static;display:block;width:${R * 1.3}px;height:${Math.max(1, R * 0.035)}px;background:${L.ink};"></span>
+          <span style="position:static;font-family:'FV Logo','FV Times',serif;font-weight:400;font-size:${R * 0.235}px;line-height:0.98;
+            letter-spacing:-0.01em;text-align:center;color:${L.ink};">${lines}</span></div>`, `left:${cx - R}px;top:${cy - R}px;`);
+      } else {
+        const r = b.r || 13;
+        addText(`<div style="position:static;display:flex;align-items:center;gap:6px;">
+          <div style="position:static;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${PAL.ink};display:flex;align-items:center;justify-content:center;">
+            <span style="${styleCss("brandL", { s: r * 1.25 })}color:${PAL.bg};">${b.letter || "R"}</span></div>
+          <div style="position:static;${styleCss("brandA")}color:${PAL.ink};white-space:pre;">${(b.lines || ["The Rupee", "Magazine"]).join("\n")}</div></div>`, `left:${b.x}px;top:${b.y}px;`);
+      }
     }
   }
 
