@@ -130,13 +130,18 @@
   {
    "stage": "fix-1",
    "at": "2026-12-13T08:12:18Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T08:12:19Z",
+   "note": "Slides 2-8 composed and copy fixed (Swiggy gain corrected to one session +12.55%). 11 gates still fail; main blocker: the colorist's cream/oxblood grounds all trip 'No earth/noir' (hue 50-110), needs a colorist re-ground plus re-shot Seedream art; also spacing s2, s3 follow carrier (echoes premarket-12-10), s8 chrome contrast, Same artist, freshness, desk, cover loop not run."
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "fix-1",
- "updated": "2026-12-13T08:12:18Z",
+ "updated": "2026-12-13T08:12:19Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -169,5 +174,6 @@
   "kind": "revise",
   "total_pct": 30.0,
   "runs": 3
- }
+ },
+ "blocked": "Slides 2-8 composed and copy fixed (Swiggy gain corrected to one session +12.55%). 11 gates still fail; main blocker: the colorist's cream/oxblood grounds all trip 'No earth/noir' (hue 50-110), needs a colorist re-ground plus re-shot Seedream art; also spacing s2, s3 follow carrier (echoes premarket-12-10), s8 chrome contrast, Same artist, freshness, desk, cover loop not run."
 }
