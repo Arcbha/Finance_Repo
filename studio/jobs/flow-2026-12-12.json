@@ -1,67 +1,69 @@
 {
- "id": "flow-2026-12-12",
- "started": "2026-12-12T06:10:06Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-12T06:10:06Z",
-   "note": "/flowviz 2026-12-12"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T06:11:49Z",
-   "note": "Axis Bank (look A) chosen, but the standalone P&L is incomplete: interest earned, interest expended, opex and tax are missing, and the BSE/NSE filing is unreachable. Needs the Q2FY27 filing, or a substitute company with a fetchable P&L."
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T06:14:54Z",
-   "note": "Two Flash attempts hit their tool-call limits; flowviz check still requires two independent sources for the figures."
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-13T08:01:08Z",
-   "note": "Axis Bank Q2FY27 standalone P&L still incomplete (interest earned/expended, opex, tax missing) and web fetch/search was denied in this run. Needs the filing figures pasted, or a substitute subject. flow.json is still the Ryanair template."
-  },
-  {
-   "stage": "topic",
-   "at": "2026-12-13T08:01:08Z"
-  }
- ],
- "command": "/flowviz 2026-12-12",
- "pipeline": "reel",
- "status": "blocked",
- "stage": "topic",
- "next": "topic",
- "updated": "2026-12-13T08:01:08Z",
- "branch": "main",
- "where": "github",
- "blocked": "Axis Bank Q2FY27 standalone P&L still incomplete (interest earned/expended, opex, tax missing) and web fetch/search was denied in this run. Needs the filing figures pasted, or a substitute subject. flow.json is still the Ryanair template.",
- "cost": {
-  "session_pct": 2.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "flow-2026-12-12",
+  "started": "2026-12-12T06:10:06Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-12T06:10:06Z",
+      "note": "/flowviz 2026-12-12"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T06:11:49Z",
+      "note": "Axis Bank (look A) chosen, but the standalone P&L is incomplete: interest earned, interest expended, opex and tax are missing, and the BSE/NSE filing is unreachable. Needs the Q2FY27 filing, or a substitute company with a fetchable P&L."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T06:14:54Z",
+      "note": "Two Flash attempts hit their tool-call limits; flowviz check still requires two independent sources for the figures."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T08:01:08Z",
+      "note": "Axis Bank Q2FY27 standalone P&L still incomplete (interest earned/expended, opex, tax missing) and web fetch/search was denied in this run. Needs the filing figures pasted, or a substitute subject. flow.json is still the Ryanair template."
+    },
+    {
+      "stage": "topic",
+      "at": "2026-12-13T08:01:08Z"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 2.0,
+  "command": "/flowviz 2026-12-12",
+  "pipeline": "reel",
+  "status": "blocked",
+  "stage": "topic",
+  "next": "topic",
+  "updated": "2026-12-13T08:01:08Z",
+  "branch": "main",
+  "where": "github",
+  "blocked": "Axis Bank Q2FY27 standalone P&L still incomplete (interest earned/expended, opex, tax missing) and web fetch/search was denied in this run. Needs the filing figures pasted, or a substitute subject. flow.json is still the Ryanair template.",
+  "cost": {
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "minutes": 2.1
-   }
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.5
+      }
+    },
+    "tokens": {
+      "input": 16,
+      "output": 1572,
+      "cache_read": 379778,
+      "cache_write": 47102,
+      "total": 428468
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-13T08:01:13+00:00",
+    "kind": "resume",
+    "total_pct": 3.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 22,
-   "output": 3025,
-   "cache_read": 552766,
-   "cache_write": 63976,
-   "total": 619789
-  },
-  "minutes": 2.1,
-  "failovers": 0,
-  "finished": "2026-12-12T06:11:53+00:00",
-  "kind": "flowviz"
- },
- "agent": "planner",
- "progress": ""
+  "agent": "planner",
+  "progress": ""
 }
