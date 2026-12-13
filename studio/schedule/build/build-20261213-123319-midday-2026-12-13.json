@@ -5,10 +5,49 @@
   "item": "2026-12-13-midday",
   "prefer": "B",
   "added": "2026-12-13T12:33:19+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-13T12:33:25+05:30",
   "started": "2026-12-13T12:37:50+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "error": "midday-2026-12-13 · midday · audit FAIL (audit and desk review could not run because `poster.json` and `carousel.json` were missing) · cover line unavailable",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-13T12:48:19+05:30",
+  "cost": {
+    "session_pct": 14.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 11.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.4
+      },
+      "B": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 8.6
+      }
+    },
+    "tokens": {
+      "input": 100,
+      "output": 33045,
+      "cache_read": 4047910,
+      "cache_write": 176700,
+      "total": 4257755
+    },
+    "minutes": 13.0,
+    "failovers": 0,
+    "finished": "2026-12-13T07:17:35+00:00",
+    "kind": "midday"
+  }
 }

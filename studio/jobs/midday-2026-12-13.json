@@ -1,35 +1,72 @@
 {
- "id": "midday-2026-12-13",
- "started": "2026-12-13T07:09:21Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-13T07:09:21Z",
-   "note": "/deepdive midday 2026-12-13"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-13T07:11:40Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-13T07:16:22Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-13T07:17:30Z",
-   "note": "Cover options not built: facts, palette and cover-strategy.md are done, but the Flash cover-options stage used 50 calls and changed no files. Needs the Sol coordinator to make cover a and c stills (poster.py concepts, carousel.py --options)."
+  "id": "midday-2026-12-13",
+  "started": "2026-12-13T07:09:21Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-13T07:09:21Z",
+      "note": "/deepdive midday 2026-12-13"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-13T07:11:40Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-13T07:16:22Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T07:17:30Z",
+      "note": "Cover options not built: facts, palette and cover-strategy.md are done, but the Flash cover-options stage used 50 calls and changed no files. Needs the Sol coordinator to make cover a and c stills (poster.py concepts, carousel.py --options)."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T07:18:07Z",
+      "note": "Cover options a and c remain blocked after Flash hit 50 calls without edits. The cover poster.json and carousel.json are missing, so the approved strategy cannot render or reach audit."
+    }
+  ],
+  "command": "/deepdive midday 2026-12-13",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-strategy",
+  "next": "cover options a,c stills",
+  "updated": "2026-12-13T07:18:07Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "poster-artist",
+  "progress": "",
+  "blocked": "Cover options a and c remain blocked after Flash hit 50 calls without edits. The cover poster.json and carousel.json are missing, so the approved strategy cannot render or reach audit.",
+  "cost": {
+    "session_pct": 14.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 11.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.4
+      },
+      "B": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 8.6
+      }
+    },
+    "tokens": {
+      "input": 100,
+      "output": 33045,
+      "cache_read": 4047910,
+      "cache_write": 176700,
+      "total": 4257755
+    },
+    "minutes": 13.0,
+    "failovers": 0,
+    "finished": "2026-12-13T07:17:35+00:00",
+    "kind": "midday"
   }
- ],
- "command": "/deepdive midday 2026-12-13",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "cover-strategy",
- "next": "cover options a,c stills",
- "updated": "2026-12-13T07:17:30Z",
- "branch": "main",
- "where": "github",
- "agent": "poster-artist",
- "progress": "",
- "blocked": "Cover options not built: facts, palette and cover-strategy.md are done, but the Flash cover-options stage used 50 calls and changed no files. Needs the Sol coordinator to make cover a and c stills (poster.py concepts, carousel.py --options)."
 }
