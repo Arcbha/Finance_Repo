@@ -1,0 +1,425 @@
+{
+ "id": "flow-2026-12-13",
+ "about": "Look A breakdown of ITC's September-quarter P&L into cost buckets and profit, per ₹100 of money in.",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 6.58,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "ITC keeps a fifth of every\n₹100 it takes in",
+  "x": 44,
+  "y": 204
+ },
+ "subtitle": {
+  "text": "Where the money went last quarter · ITC, consolidated, July–September 2026",
+  "x": 44,
+  "y": 291
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "L",
+   "value": 97.22,
+   "color": "green",
+   "label": [
+    {
+     "t": "₹97.22",
+     "s": "valueL"
+    },
+    [
+     {
+      "t": "Net sales",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "after excise & GST cess",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "otherinc",
+   "col": "L",
+   "value": 2.78,
+   "color": "green",
+   "label": [
+    {
+     "t": "₹2.78",
+     "s": "valueL"
+    },
+    [
+     {
+      "t": "Other income",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "treasury and JV share",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "ITC took in",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "materials",
+   "col": "R",
+   "value": 44.2,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹44.20",
+      "s": "valueXL",
+      "c": "red",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Raw materials & goods",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "what it buys in, net of stock",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "otherexp",
+   "col": "R",
+   "value": 16.9,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹16.90",
+      "s": "valueXL",
+      "c": "blue",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Running costs",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "power, freight, ads, farm sourcing",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "emp",
+   "col": "R",
+   "value": 9.05,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹9.05",
+      "s": "valueXL",
+      "c": "blue",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Employees",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "salaries and benefits",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "depfin",
+   "col": "R",
+   "value": 2.54,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹2.54",
+      "s": "valueXL",
+      "c": "blue",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Depreciation & interest",
+      "s": "nameXL"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "tax",
+   "col": "R",
+   "value": 7.03,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹7.03",
+      "s": "valueXL",
+      "c": "yellow",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Tax",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "26% of pre-tax profit",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "profit",
+   "col": "R",
+   "value": 20.28,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹20.28",
+      "s": "valueXL",
+      "c": "green",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Profit",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹4,168 cr to shareholders",
+      "s": "note"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 97.22
+  },
+  {
+   "from": "otherinc",
+   "to": "hub",
+   "value": 2.78
+  },
+  {
+   "from": "hub",
+   "to": "materials",
+   "value": 44.2
+  },
+  {
+   "from": "hub",
+   "to": "otherexp",
+   "value": 16.9
+  },
+  {
+   "from": "hub",
+   "to": "emp",
+   "value": 9.05
+  },
+  {
+   "from": "hub",
+   "to": "depfin",
+   "value": 2.54
+  },
+  {
+   "from": "hub",
+   "to": "tax",
+   "value": 7.03
+  },
+  {
+   "from": "hub",
+   "to": "profit",
+   "value": 20.28
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Profit: ₹20.28 of every ₹100, or ₹4,229 crore",
+  "source": "Source: ITC Q2 FY2027 consolidated results · Jul–Sep 2026"
+ },
+ "brand": {
+  "x": 548,
+  "y": 1034,
+  "r": 16,
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ],
+  "letter": "R"
+ },
+ "look": "A",
+ "topic": "ITC Q2 FY27: where every ₹100 of revenue goes",
+ "sources": [
+  {
+   "name": "ITC Ltd — Q2 FY2027 consolidated results statement (quarter ended 30 Sep 2026)",
+   "url": "https://www.itcportal.com/content/dam/itc-corporate/pdfs/financial-result/quarterly-results-2026-2027/september-2026/ITC-Financial-Result-Q2-FY2027-cfs.xlsx",
+   "figures": [
+    "Revenue from operations 30,578.40",
+    "Excise duty 10,309.77",
+    "Cost of materials consumed 7,729.01",
+    "Purchases of stock-in-trade 1,666.59",
+    "Changes in inventories -180.69",
+    "Employee benefits 1,886.52",
+    "Other expenses 3,522.37",
+    "Finance costs 38.27",
+    "Depreciation 490.60",
+    "Other income 507.36",
+    "Share of profit of associates 96.96",
+    "Exceptional item -25.66",
+    "Profit before tax 5,694.62",
+    "Tax expense 1,465.29",
+    "Profit for the period 4,229.33",
+    "Profit attributable to owners 4,168.40"
+   ]
+  },
+  {
+   "name": "Screener.in — ITC consolidated quarterly results",
+   "url": "https://www.screener.in/company/ITC/consolidated/",
+   "figures": [
+    "Sales 20,269",
+    "Expenses 14,624",
+    "Operating profit 5,645",
+    "Other income 579",
+    "Interest 38",
+    "Depreciation 491",
+    "Profit before tax 5,695",
+    "Tax 26%",
+    "Net profit 4,229",
+    "EPS 3.33"
+   ]
+  },
+  {
+   "name": "StockAnalysis — ITC quarterly income statement (NSE, INR million)",
+   "url": "https://stockanalysis.com/quote/nse/ITC/financials/?p=quarterly",
+   "figures": [
+    "Revenue 202,686 (=20,268.6 cr)",
+    "Gross profit 110,537 (=> cost of revenue 92,149 = 9,214.9 cr)",
+    "Net income 41,684 (=4,168.4 cr)"
+   ]
+  }
+ ]
+}
