@@ -100,17 +100,21 @@
   {
    "stage": "unblocked",
    "at": "2026-12-13T09:27:57Z"
+  },
+  {
+   "stage": "compose-2-4",
+   "at": "2026-12-13T09:28:42Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art-2-4",
- "next": "Sol: compose slides 2-4 (build/slides.html + render script → build/slide-N.png, set src+frame), render, audit, freshness+desk, cover loop",
- "updated": "2026-12-13T09:27:57Z",
+ "stage": "compose-2-4",
+ "next": "render, audit, freshness+desk, cover loop",
+ "updated": "2026-12-13T09:28:42Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
  "cost": {
   "session_pct": 52.0,
