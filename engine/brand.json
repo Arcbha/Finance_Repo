@@ -40,5 +40,18 @@
    "us-stocks-3-risks"
   ],
   "handle": "@rupeemechanics"
+ },
+ "logo": {
+  "bg": "#9b222b",
+  "ink": "#ffffff",
+  "symbol": "₹",
+  "lines": [
+   "THE RUPEE",
+   "MAGAZINE"
+  ],
+  "font": "DM Serif Display",
+  "chosen_by": "editor",
+  "source": "the editor's logo (red disc, ₹, white rule, serif caps), shared in chat 2026-12-13; bg sampled from it",
+  "note": "editor 2026-12-13: the flow-chart reels' footer mark 'should mimic the logo'. The logo's own colours are the editor's palette, not a post colour: injected at render (engine/flowviz_capture.py), never written into a post's sources."
  }
 }

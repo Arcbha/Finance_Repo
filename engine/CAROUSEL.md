@@ -16,7 +16,7 @@ preview (Studio tab → Carousels, with a Share / Save button for the full-size 
   "_no_theme": "no `theme` from 2026-11-30 (editor: away from the noir/earthy tags) — the colorist's color.json tokens drive every engine-drawn part; gate \"Theme tag retired\"",
   "facts": "<where the two-source facts live, e.g. studio/reels/<slug>/notes.md>",
   "slides": [ … 3–10 slides … ],
-  "caption": "<the Instagram post caption>"
+  "caption": "<the Instagram post caption — see § Caption>"
 }
 ```
 Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (one per line).
@@ -26,7 +26,7 @@ Every slide also declares `"motif"`: the main SHAPE of its picture, one word fro
 |---|---|---|
 | `cover` | `title` (≤ 9 words), `kicker`, `sub`, optional `figure` + `figureLabel` + `cite` | slide 1, always. The hook: stakes in the viewer's money. |
 | `cover` + `clip` | as `cover`, plus `clip` {`src`, `frame`, `y`}: **a still of the companion reel's finished poster** (the default, E-041), or {`src`, `from`, `to`, `y`}: a video cover, allowed only when its FIRST frame is already the finished poster. Copy is burnt into the shot (the fields still feed the audit) | the slide 1 signature shot. Instagram's grid shows slide 1's first frame and can't be changed after posting (audit "Grid thumbnail"). Chrome is overlaid; `"swipe": false` when the shot carries its own action pill. |
-| `cover` + `poster` | as `cover`, plus `poster`: a `studio/posters/<slug>` poster built by the **poster-artist** in carousel-cover mode (`engine/poster.py`, editor 2026-11-24). The poster carries its own `coverTest` (inherited) and passes its own audit (grid crop, chrome zones, cover budget); its photo credits are added to the caption. Copy fields still feed the audit | slide 1 as poster art: the default cover when no companion reel frame is stronger. Gate "Poster cover". |
+| `cover` + `poster` | as `cover`, plus `poster`: a `studio/posters/<slug>` poster built by the **poster-artist** in carousel-cover mode (`engine/poster.py`, editor 2026-11-24). The poster carries its own `coverTest` (inherited) and passes its own audit (grid crop, chrome zones, cover budget); its photo credits stay in poster.json, never in the caption (editor 2026-12-13). Copy fields still feed the audit | slide 1 as poster art: the default cover when no companion reel frame is stronger. Gate "Poster cover". |
 | `figure` | `value`, `label`, `note`, `kicker`, `tone` pos/neg, **`cite`** | one hero number and what it means |
 | `chart` | `series` {`file`, `key`, `label`} (a prices.json) or {`points`, `label`}, `from`, `to`, `title`, `kicker` | the % is **computed** from the first and last point (never typed); tone follows the sign |
 | `steps` | `title`, `items` [2–4 × {`text`, `value`, **`cite`** when `value` is a figure}] | a worked example, a process, a list |
@@ -246,3 +246,11 @@ per entry, in order. Include the usual slide metadata (`art`, `source`, `medium`
 citations for claims). The engine takes headline and body from the submitted entries. Its review checks the post's palette,
 visual freshness, type, sourcing and readability. The Daily News story format replaces the standard slot mix, slide 3 footer,
 and final follow card. The last slide carries the last news story.
+
+## Caption (editor 2026-12-13: "remove the source context images etc. Just good nice caption first sentence intriguing the viewer")
+- **First sentence = the hook**, ≤ 125 characters (what shows before Instagram's "more"): the tension or the number, talking to you,
+  never a label ("SAIL offer for sale: …") or a summary of the slides. Then the story in 2–4 plain short paragraphs, the save/share
+  nudge, and the one-line disclaimer ("For education, not advice.").
+- **Never in the caption:** news sources, image/artwork/photo credits, licence notes, file paths, links, production notes. Credits stay
+  in poster.json / notes.md. `engine/caption.py` strips such lines when caption.txt is written; gate "Caption" (posts from 2026-12-13)
+  fails a weak hook. `python3 engine/caption.py check studio/carousels/<slug>/carousel.json`.

@@ -2609,6 +2609,16 @@ def audit(slug, d, spec, slides, theme, meas):
                     check("Business face", ok_, seen_,
                           "the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, "
                           "from the story's context, any web source, upscaled) — or `leaderFace.none` with a real reason. Never a stand-in scene (cows, a garden keeper) for a story whose leaders are the face (editor 2026-12-11)")
+        # the caption: an intriguing first sentence, words for the reader only (editor 2026-12-13, engine/caption.py)
+        m2_ = re.search(r"\d{4}-\d{2}-\d{2}", slug)
+        if not m2_ or m2_.group(0) >= "2026-12-13":
+            sys.path.insert(0, str(ROOT / "engine"))
+            import caption as caption_
+            cp_ = caption_.problems(spec.get("caption", ""))
+            check("Caption", not cp_, "; ".join(cp_) or "hook: " + caption_.first_sentence(spec.get("caption", "")),
+                  "carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, "
+                  "you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, "
+                  "licence notes, paths or links (editor 2026-12-13)")
         if ct_.get("mode") in ("keep", "reimagine") and str(ct_.get("artMedium", "")).lower() == "photo":
             drawn_ = [str(i) for i, s_ in enumerate(slides[1:], 2) if s_.get("medium") in ("code-illustration", "isometric")]
             check("Cover family", not drawn_, f"slides 2–{len(slides)} stay in the cover's photographic world" if not drawn_ else
@@ -2895,12 +2905,13 @@ def main():
         meas = asyncio.run(render_html(pages))
         track = music_track(spec)
         m_at = float(track[2].get("start", 0)) if track else 0.0
-        if track and track[0].get("credit") and track[0]["license"] in ("by", "by-sa") and track[0]["credit"] not in spec.get("caption", ""):
-            spec["caption"] = spec.get("caption", "").rstrip() + "\n\n" + track[0]["credit"]          # CC BY: the credit travels with the post
-        if slides[0].get("poster"):                  # the poster cover's photo credits travel with the post too
-            for c in json.loads((poster_dir(slides[0]) / "poster.json").read_text()).get("credits", []):
-                if c not in spec.get("caption", ""):
-                    spec["caption"] = spec.get("caption", "").rstrip() + "\n" + c
+        # no credits, sources or paths in the caption (editor 2026-12-13: "remove the source context images etc."): poster and music
+        # credits stay recorded in poster.json / notes.md; the 2026-12-12 caption came out a letter per line because a poster's
+        # `credits` was a string and was looped over character by character
+        sys.path.insert(0, str(ROOT / "engine"))
+        import caption as caption_
+        if spec.get("caption"):
+            spec["caption"] = caption_.clean(spec["caption"])
         for (doc, png, transparent), f, s in zip(pages, files, slides):
             if is_video(s) and not a.audit:
                 src_s = s.get("clip") if s["type"] in ("cover", "end") else s
