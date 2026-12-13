@@ -278,10 +278,55 @@ def autoqueue(jobs):
         print(f"CONTINUE {j['id']} from {j['branch']} (stage {j.get('stage')}, last checkpoint {j.get('updated')}) → {stem}")
         n += 1
     n += cover_pick_fallback(jobs, reqs)
+    n += worker_stall_retry(jobs, reqs)
     return n
 
 
 PICK_WAIT_MIN = 60
+STALL_RETRY_MIN = 30          # a GitHub job blocked by a worker limit waits this long, then is retried
+STALL_RETRY_DAYS = 2          # older posts are news gone stale: left for the editor
+WORKER_STALL = re.compile(r"call.?cap|call limit|\bturns\b|tool-call limit|budget|Sol coordinator|no report|without a completion|"
+                          r"rate.?limit|usage limit|needs the Sol", re.I)
+EDITOR_ASK = re.compile(r"COVER OPTIONS|\?\s*$|editor (to|must|should)|credits|sign-?off|which ", re.I)
+
+
+def worker_stall_retry(jobs, reqs):
+    """E-098 (2026-12-12): premarket/postmarket-2026-12-11 blocked at the strategy stage on Flash's call cap, BEFORE the cover options
+    existed, so the 60-min cover auto-pick never fired and autoqueue (chat jobs only) never looked: they sat 35 h. A GitHub job
+    (where github) blocked by a worker limit, not by a question for the editor, is queued once per checkpoint as a build-now
+    "resume" with the hand-over, at most MAX_CONTINUES times, only while the post is ≤ STALL_RETRY_DAYS old."""
+    from zoneinfo import ZoneInfo
+    now = datetime.now(timezone.utc)
+    n = 0
+    for j in jobs.values():
+        why = str(j.get("blocked", ""))
+        if j.get("status") != "blocked" or j.get("where") != "github" or not WORKER_STALL.search(why) or EDITOR_ASK.search(why):
+            continue
+        if ts(j.get("updated", "")) >= now - timedelta(minutes=STALL_RETRY_MIN):
+            continue
+        m = re.search(r"\d{4}-\d{2}-\d{2}", j["id"])
+        if not m or datetime.fromisoformat(m.group(0)).replace(tzinfo=timezone.utc) < now - timedelta(days=STALL_RETRY_DAYS + 1):
+            continue
+        mine = [r for r in reqs if r.get("slug") == j["id"] and r.get("by") == "stall-retry"]
+        if any(r.get("status") in ("pending", "running", "limited", "retry") for r in mine) or \
+           any(r.get("from_updated") == j.get("updated") for r in mine):
+            continue
+        if any(r.get("slug") == j["id"] and r.get("status") in ("pending", "running", "limited", "retry") for r in reqs):
+            continue                                   # something else is already working on it
+        if len(mine) >= MAX_CONTINUES:
+            print(f"SKIP {j['id']}: retried {len(mine)} times after worker limits — needs a look (RM Inbox / /resume)")
+            continue
+        ist = datetime.now(ZoneInfo("Asia/Kolkata"))
+        stem = f"build-{ist:%Y%m%d-%H%M%S}-resume-{j['id']}"[:90]
+        BUILD.mkdir(parents=True, exist_ok=True)
+        (BUILD / f"{stem}.json").write_text(json.dumps({
+            "slug": j["id"], "kind": "resume", "from_updated": j.get("updated"), "by": "stall-retry",
+            "note": (f"Not an editor question: the workers stopped at a limit. Continue the job from stage {j.get('stage')} with the "
+                     f"hand-over and finish the post (keep the chosen cover and palette). Hand-over: {why[:600]}"),
+            "added": ist.isoformat(timespec="seconds"), "status": "pending"}, indent=2, ensure_ascii=False) + "\n")
+        print(f"RESUME {j['id']} (blocked by a worker limit at {j.get('stage')}, {j.get('updated')}) → {stem}")
+        n += 1
+    return n
 
 
 def cover_pick_fallback(jobs, reqs):

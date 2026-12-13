@@ -280,6 +280,12 @@ storybook garden keeper with "no real person, no likeness" and cows; Noel Tata o
 only in chat, so no agent, brief or gate carried it.
 - **Who:** `studio/leaders.json` lists the groups and example faces; the leader that fits THIS story's facts (Noel Tata for the Trusts and the
   listing fight, Chandrasekaran for the operating group). Verify the current office-holder in notes.md.
+- **One face or several (editor 2026-12-13: "a company has two faces or more, like an Ambani story with scions — make choices
+  accordingly"):** pick by what the story is about. A business line → the person who runs it (Jio → Akash, Retail → Isha, new energy →
+  Anant, the group/results → Mukesh). A story about them together (succession, heirs, a family split, a handover) → two to four faces
+  in one considered frame (a row of portraits, a family-tree crop, a passing-the-baton pair), each a real photo. `python3 engine/leaders.py
+  need <slug>` prints the suggestion from `studio/leaders.json` (`role`, `for` words); the artist decides. Several faces are recorded as a
+  list: `leaderFace: [{person, slide, photo, source}, …]`.
 - **Where:** the cover, or at least one slide, carries a real leader photo, sourced from any website, upscaled (`engine/upscale.py`), signature
   and watermark removed. The story is built around them: the cover's picture and claim are about what that person decides or faces.
 - **How:** a real photo, cut-out, duotone, collage, engraving or riso pass of the photo (§7b: pixels, never a code-drawn face). Never an AI

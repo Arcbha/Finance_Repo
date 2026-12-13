@@ -58,9 +58,17 @@ class FlashAgentTests(unittest.TestCase):
         for i in range(30):
             msgs.append({"role": "assistant", "content": [{"type": "tool_use", "id": f"t{i}", "name": "bash", "input": {}}]})
             msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 2500}]})
+        for i in range(30, 60):
+            msgs.append({"role": "assistant", "content": [{"type": "tool_use", "id": f"t{i}", "name": "bash", "input": {}}]})
+            msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 2500}]})
         flash_agent.trim(msgs)
-        self.assertLess(flash_agent.size(msgs), flash_agent.CONTEXT_CHARS)
+        self.assertLessEqual(flash_agent.size(msgs), flash_agent.TRIM_TO)
         self.assertEqual(msgs[-1]["content"][0]["content"], "x" * 2500)
+        self.assertEqual(msgs[-19]["content"][0]["content"], "x" * 2500)          # the last 10 results stay whole
+        self.assertTrue(msgs[2]["content"][0]["content"].startswith("x" * 160))   # an old one keeps its head
+        before = json.dumps(msgs)
+        flash_agent.trim(msgs)
+        self.assertEqual(json.dumps(msgs), before)                                # under the line: no second cut, cache intact
 
 
 class RepeatTests(unittest.TestCase):
