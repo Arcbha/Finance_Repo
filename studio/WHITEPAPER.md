@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-11 17:04 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-13 20:14 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -143,7 +143,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (83)
+### Audit gates — carousel (84)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -226,6 +226,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
 | Medium mix |  |
 | No SVG illustration |  |
+| Caption | carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/ar… |
 | Cover family | COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; no flat code-drawn illustration beside it (editor 2026-11-30) |
 | Same artist | a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it… |
 | Cover loops seamlessly |  |
@@ -241,7 +242,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Text roles | mark every text element data-t="headline|copy|figure|object|credit|chrome" |
 | Text in frame | only display type marked data-bleed may run off the frame |
 | Figures cited | data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md) |
-| Credit | credits ["Photo: <source>"] (any source — licences are held, P12) and a data-t="credit" line (or creditIn: "caption") |
+| Credit | credits ["Photo: <source>"] in poster.json (any source — licences are held, P12); never in the post caption |
 | Size 4:5 | 1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27) |
 | One focal point | one data-hero at most |
 | Cover typography |  |
