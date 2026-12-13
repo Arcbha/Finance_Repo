@@ -466,12 +466,13 @@
    "kind": "carousel",
    "title": "India paid 7.21% for ten years. Who blinks next?",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/01.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-11/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-11/01.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/01.mp4"
     },
     {
      "type": "image",
@@ -510,7 +511,7 @@
     }
    ],
    "caption": "",
-   "rendered": "2026-12-13T07:46:05Z",
+   "rendered": "2026-12-13T07:57:14Z",
    "created": "2026-12-11T14:08:56Z",
    "coverOptions": {
     "poster": "evening-2026-12-11-cover",

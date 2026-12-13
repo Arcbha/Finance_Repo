@@ -26,8 +26,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 8 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** midday-2026-12-12 — slide 1 is a still
-- **Cleared before** on midday-2026-12-11 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-11-cover/loop.mp4
 - **Cleared before** on midday-2026-12-12 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-12-cover/loop.mp4
+- **Cleared before** on evening-2026-12-11 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/evening-2026-12-11-cover/loop.mp4; `slides[0].clip.to` → 4; `slides[0].swipe` → False
 
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -38,10 +38,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 8 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** midday-2026-12-12 — review is older than the latest render — review again
-- **Cleared before** on midday-2026-12-12 by changing: `slides[2].chromeColors.brand` → #FDF4EF; `slides[2].chromeColors.swipe` → #FDF4EF; `slides[2].chromeColors.wm` → #FDF4EF; `slides[2].chromeInk`
-- **Cleared before** on midday-2026-12-12 by changing: `slides[1].copy[0]` → The government set SAIL's share-sale floor at ₹148 a share.; `slides[2].copy[0]` → Only big funds (institutions) could bid on Thursday.; `slides[3].copy[1]` → A discount lets one seller sell 28.91 crore shares, about ₹4,279 crore at ₹148 (; `slides[4].heading` → Big funds bid
-6.74 times
-the first slice.
+- **Cleared before** on evening-2026-12-11 by changing: `slides[1].copy[0]` → Bond buyers had priced a yield (the interest they demand) of about 7.22%.; `slides[4].copy[0]` → RBI repo rate 6.00% after a 50 basis point hike; `slides[4].copy[2]` → US Fed interest rate 4.00–4.25%; `slides[4].copy[3]` → Higher rates abroad make lenders ask more of India's bond.
+- **Cleared before** on evening-2026-12-11 by changing: `slides[1].heading` → India's new 10-year bond stopped at 7.21%; `slides[5].artFact` → ₹15.99 lakh crore of the Centre's borrowing is bought by the same lenders who fu; `slides[5].cite` → notes.md (₹15.99 lakh crore the Centre's borrowing)
 
 ## Text contrast — failed in 8 of the last 10 posts
 - **Needs:** WCAG AA
@@ -83,17 +81,17 @@ the first slice.
 - **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
 - **Cleared before** on evening-2026-12-11 by changing: `slides[0].chromeColors.brand` → #FFFDF6; `slides[0].chromeColors.wm` → #FFFDF6; `slides[0].chromeInk` → light; `slides[0].palette.ground` → #FDF0B8
 
+## Words per slide — failed in 6 of the last 10 posts
+- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+- **Last seen:** midday-2026-12-12 — 3:57>50 · words/limit per slide 1:7/38 2:20/50 3:57/50 4:40/50 5:30/38 6:39/50 7:34/50 8:24/50
+- **Cleared before** on midday-2026-12-12 by changing: `slides[2].copy[1]` → They bid 6.74 times the first slice of shares.; `slides[2].copy[2]` → The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148.; `slides[3].chromeColors.brand` → #FDF4EF; `slides[3].chromeColors.swipe` → #FDF4EF
+- **Cleared before** on evening-2026-12-11 by changing: `slides[4].copy[2]` → US Fed interest rate 4.00–4.25%: lenders ask more of India; `slides[4].copy[3]`
+
 ## Type case — failed in 5 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 - **Last seen:** midday-2026-12-12 — 1: 'The government sold SAIL cheap. Big fund'; 2: 'SAIL's floor: ₹148 a share. Wednesday cl'; 7: 'Watch where SAIL trades against ₹148 aft'
 - **Cleared before** on midday-2026-12-11 by changing: `slides[0].chromeColors.brand` → #B3261E; `slides[0].chromeColors.swipe` → #4A5670; `slides[0].chromeColors.wm` → #0E1E3F; `slides[0].motif` → object
 - **Cleared before** on midday-2026-12-12 by changing: `acronyms[0]` → IST; `acronyms[1]` → NSE; `acronyms[2]` → OFS; `acronyms[3]` → SAIL
-
-## Words per slide — failed in 5 of the last 10 posts
-- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** midday-2026-12-12 — 3:57>50 · words/limit per slide 1:7/38 2:20/50 3:57/50 4:40/50 5:30/38 6:39/50 7:34/50 8:24/50
-- **Cleared before** on midday-2026-12-12 by changing: `slides[0].chromeColors.brand` → #13284A; `slides[0].title` → Seller set a ₹148 floor. Big funds piled in.; `slides[1].copy[1]` → So the floor is 8.8% below Wednesday's close (calculated).; `slides[2].copy[1]` → They bid 6.74 times the shares in the base sale.
-- **Cleared before** on midday-2026-12-12 by changing: `slides[2].copy[1]` → They bid 6.74 times the first slice of shares.; `slides[2].copy[2]` → The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148.; `slides[3].chromeColors.brand` → #FDF4EF; `slides[3].chromeColors.swipe` → #FDF4EF
 
 ## Carousel chrome zones — failed in 5 of the last 10 posts
 - **Last seen:** midday-2026-12-12 — text in the bar/footer zone: The seller set a ₹14  → the carousel overlays the wordmark (top 110 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands

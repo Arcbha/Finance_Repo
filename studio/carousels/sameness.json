@@ -110,7 +110,8 @@
     "open ledger book with hands and coins",
     "gold bangle and coin stack close-up photos",
     "gold coins photo strip",
-    "open ledger book photo at the foot"
+    "open ledger book photo at the foot",
+    "river of coins through a courtyard"
    ],
    "concepts": [
     "coin",
@@ -239,7 +240,9 @@
    "aliases": [
     "small portrait beside a news quote",
     "framed portrait of jeweller ceo beside text",
-    "framed portrait photo beside text"
+    "framed portrait photo beside text",
+    "portrait picture beside a text column",
+    "chain and padlock portrait beside text column"
    ],
    "concepts": [
     "frame",
@@ -427,7 +430,8 @@
     "vertical dot timeline",
     "vertical timeline list",
     "numbered list card with circle badges",
-    "two rounded stat cards side by side"
+    "two rounded stat cards side by side",
+    "white rounded text card over a cream ground"
    ],
    "concepts": [
     "disc",
@@ -774,7 +778,13 @@
     "halftone portrait of a man on the cover",
     "black and white halftone portrait cut-out on the cover",
     "cutout portrait photo of an elderly man over a painted brush-stroke collage",
-    "halftone triangle shape behind the figure on the cover"
+    "halftone triangle shape behind the figure on the cover",
+    "menacing close-up face of a man with a blade across the eyes",
+    "illustrated painterly portrait character",
+    "chained man portrait",
+    "stern man's face cropped tight at the eyes, same painted character on every slide",
+    "silver rupee symbol blade across the face on cover",
+    "cover clip loop of the face"
    ],
    "concepts": [
     "disc",
@@ -1098,7 +1108,8 @@
   "E143": {
    "name": "white text panel card floating over the red ground with a lime follow line under it (slide 3)",
    "aliases": [
-    "white text panel floating over the red ground with a lime follow line under it"
+    "white text panel floating over the red ground with a lime follow line under it",
+    "follow card overlapping the text card"
    ],
    "concepts": [
     "card",
@@ -1463,7 +1474,8 @@
   "E205": {
    "name": "creature peeking eyes cropped at the foot of slides",
    "aliases": [
-    "creature eyes peeking cropped at the foot"
+    "creature eyes peeking cropped at the foot",
+    "eyes strip cropped at the foot"
    ],
    "concepts": [
     "creature",
@@ -4925,7 +4937,8 @@
   "E618": {
    "name": "full-bleed photo with a frosted text card over it",
    "aliases": [
-    "frosted text card over a photo"
+    "frosted text card over a photo",
+    "picture banner above a rounded text card"
    ],
    "concepts": [
     "card",
@@ -5009,6 +5022,176 @@
     "body",
     "headline",
     "text"
+   ]
+  },
+  "E627": {
+   "name": "magnifying glass over a tag diagram",
+   "aliases": [],
+   "concepts": [
+    "diagram",
+    "glas",
+    "magnify",
+    "tag"
+   ]
+  },
+  "E628": {
+   "name": "cream paper background",
+   "aliases": [],
+   "concepts": [
+    "background",
+    "cream",
+    "document"
+   ]
+  },
+  "E629": {
+   "name": "framed painted illustration card at the top of slides 2, 3, 6",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "frame",
+    "illustration",
+    "paint"
+   ]
+  },
+  "E630": {
+   "name": "magnifier over a coupon tag diagram beside headline",
+   "aliases": [],
+   "concepts": [
+    "coupon",
+    "diagram",
+    "headline",
+    "magnifier",
+    "tag"
+   ]
+  },
+  "E631": {
+   "name": "cream paper ground with warm yellow tint",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "document",
+    "ground",
+    "tint",
+    "warm",
+    "yellow"
+   ]
+  },
+  "E632": {
+   "name": "closing slide headline over follow badge",
+   "aliases": [],
+   "concepts": [
+    "badge",
+    "clos",
+    "follow",
+    "headline"
+   ]
+  },
+  "E633": {
+   "name": "stern man's face cropped tight at the eyes, same painted character on every slide",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "eyes",
+    "figure",
+    "paint",
+    "portrait",
+    "s",
+    "same",
+    "stern",
+    "tight"
+   ]
+  },
+  "E634": {
+   "name": "silver rupee symbol blade across the face on cover",
+   "aliases": [],
+   "concepts": [
+    "blade",
+    "cover",
+    "portrait",
+    "rupee",
+    "silver",
+    "symbol"
+   ]
+  },
+  "E635": {
+   "name": "cover clip loop of the face",
+   "aliases": [],
+   "concepts": [
+    "clip",
+    "cover",
+    "loop",
+    "portrait"
+   ]
+  },
+  "E636": {
+   "name": "chain and padlock portrait beside text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chain",
+    "padlock",
+    "portrait",
+    "text"
+   ]
+  },
+  "E637": {
+   "name": "stern man's face cropped tight at the eyes, same painted character on every slide",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "eyes",
+    "figure",
+    "paint",
+    "portrait",
+    "s",
+    "same",
+    "stern",
+    "tight"
+   ]
+  },
+  "E638": {
+   "name": "silver rupee symbol blade across the face on cover",
+   "aliases": [],
+   "concepts": [
+    "blade",
+    "cover",
+    "portrait",
+    "rupee",
+    "silver",
+    "symbol"
+   ]
+  },
+  "E639": {
+   "name": "cover clip loop of the face",
+   "aliases": [],
+   "concepts": [
+    "clip",
+    "cover",
+    "loop",
+    "portrait"
+   ]
+  },
+  "E640": {
+   "name": "chain and padlock portrait beside text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chain",
+    "padlock",
+    "portrait",
+    "text"
+   ]
+  },
+  "E641": {
+   "name": "white rounded text card over a cream ground",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "cream",
+    "disc",
+    "ground",
+    "text",
+    "white"
    ]
   }
  },
@@ -5983,6 +6166,30 @@
    ],
    "phrases": [
     "headline over body text"
+   ]
+  },
+  "evening-2026-12-11": {
+   "elements": [
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E629",
+    "E641",
+    "E630",
+    "E631",
+    "E632"
+   ],
+   "phrases": [
+    "stern man's face cropped tight at the eyes, same painted character on every slide",
+    "silver rupee symbol blade across the face on cover",
+    "cover clip loop of the face",
+    "chain and padlock portrait beside text column",
+    "framed painted illustration card at the top of slides 2, 3, 6",
+    "white rounded text card over a cream ground",
+    "magnifier over a coupon tag diagram beside headline",
+    "cream paper ground with warm yellow tint",
+    "closing slide headline over follow badge"
    ]
   }
  }

@@ -1276,5 +1276,55 @@
    "ground": "#EEF1F6",
    "accent": "#B3261E"
   }
+ ],
+ "evening-2026-12-11": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#FDF0B8",
+   "accent": "#8B1A1E"
+  },
+  {
+   "slide": 2,
+   "look": "share-window",
+   "ground": "#FFFDF6",
+   "accent": "#8B1A1E"
+  },
+  {
+   "slide": 3,
+   "look": "returned-scroll",
+   "ground": "#F3E1AC",
+   "accent": "#8B1A1E"
+  },
+  {
+   "slide": 4,
+   "look": "two-columns",
+   "ground": "#FDF0B8",
+   "accent": "#8B1A1E"
+  },
+  {
+   "slide": 5,
+   "look": "seven-chests",
+   "ground": "#FFFDF6",
+   "accent": "#8B1A1E"
+  },
+  {
+   "slide": 6,
+   "look": "forked-route",
+   "ground": "#F3E1AC",
+   "accent": "#3F6283"
+  },
+  {
+   "slide": 7,
+   "look": "empty-bridge",
+   "ground": "#FDF0B8",
+   "accent": "#8B1A1E"
+  },
+  {
+   "slide": 8,
+   "look": "poster-plain",
+   "ground": "#FFFDF6",
+   "accent": "#8B1A1E"
+  }
  ]
 }

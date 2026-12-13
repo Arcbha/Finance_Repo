@@ -1511,6 +1511,39 @@
      "to": "FII"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:54:50Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/evening-2026-12-11-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    },
+    {
+     "path": "slides[0].swipe",
+     "from": null,
+     "to": "False"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "RBI repo rate 6.00% after a 50 basis point hike",
+     "to": "RBI repo rate (what it charges banks) 6.00% after a 50 basis point hike"
+    }
+   ]
   }
  ],
  "Follow slide": [
@@ -2315,29 +2348,6 @@
  ],
  "Words per slide": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T12:10:16Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Each dot is one official's forecast for the US rate.",
-     "to": "Each dot is an official's forecast for US rates."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Higher dots mean US rates stay high for longer, which pressures money flowing in",
-     "to": "Higher dots keep US rates high and pressure money flowing into India."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Nifty IT lost 1.85% of its value; Nifty Metal, 1.62%.",
-     "to": "IT lost 1.85% of its value; Metal, 1.62%."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:45:09Z",
@@ -2546,6 +2556,24 @@
      "path": "slides[5].copy[1]",
      "from": "Wednesday's close was ₹162.25, so the price fell 2.2% in one session (calculated",
      "to": "Thursday's close was 2.2% below Wednesday's close of ₹162.25 (calculated)."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:55:44Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[4].copy[2]",
+     "from": "US Fed interest rate 4.00–4.25%",
+     "to": "US Fed interest rate 4.00–4.25%: lenders ask more of India"
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": "Higher rates abroad make lenders ask more of India's bond.",
+     "to": null
     }
    ]
   }
@@ -3323,24 +3351,6 @@
  ],
  "Cover moves": [
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:23:14Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F3E3E0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/premarket-2026-12-10-cover/loop.mp4"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T12:14:07Z",
@@ -3411,43 +3421,42 @@
      "to": "studio/posters/midday-2026-12-12-cover/loop.mp4"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:54:50Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/evening-2026-12-11-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    },
+    {
+     "path": "slides[0].swipe",
+     "from": null,
+     "to": "False"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "RBI repo rate 6.00% after a 50 basis point hike",
+     "to": "RBI repo rate (what it charges banks) 6.00% after a 50 basis point hike"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T12:16:22Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:50:48Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[3].copy[2]",
-     "from": "You wait a month for a cheaper price. The shop carries gold it already paid for.",
-     "to": "Buyers wait a month for a lower price. The shop keeps holding gold it already pa"
-    },
-    {
-     "path": "slides[5].seedreamAssets[0]",
-     "from": "studio/carousels/midday-2026-12-11/assets/seedream/slide-6.png",
-     "to": null
-    },
-    {
-     "path": "slides[6].copy[3]",
-     "from": "Q3 inventory days: how long your money sits as stock.",
-     "to": "Q3 inventory days: how long the shop's money sits as stock."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
@@ -3524,6 +3533,67 @@
      "path": "slides[4].heading",
      "from": "Big funds bid\n6.74 times\nthe offer.",
      "to": "Big funds bid\n6.74 times\nthe first slice."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:47:31Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Bond buyers had priced a yield of about 7.22%.",
+     "to": "Bond buyers had priced a yield (the interest they demand) of about 7.22%."
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "RBI repo rate 6.00% after a 50 basis point (bps) hike",
+     "to": "RBI repo rate 6.00% after a 50 basis point hike"
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "US Federal Reserve 4.00–4.25%",
+     "to": "US Fed interest rate 4.00–4.25%"
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "Higher rates abroad make lenders ask more of India's bond."
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "The lenders who buy the ₹15.99 lakh crore of state borrowing also fund your long",
+     "to": "The lenders who buy the Centre's ₹15.99 lakh crore FY27 borrowing also fund your"
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "November consumer price index lands on 14 December.",
+     "to": "Next to blink: the November consumer price index, due 14 December."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:57:11Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[1].heading",
+     "from": "The new bond stopped at 7.21%",
+     "to": "India's new 10-year bond stopped at 7.21%"
+    },
+    {
+     "path": "slides[5].artFact",
+     "from": "₹15.99 lakh crore of state borrowing is bought by the same lenders who fund hous",
+     "to": "₹15.99 lakh crore of the Centre's borrowing is bought by the same lenders who fu"
+    },
+    {
+     "path": "slides[5].cite",
+     "from": "notes.md (₹15.99 lakh crore state borrowing)",
+     "to": "notes.md (₹15.99 lakh crore the Centre's borrowing)"
     }
    ]
   }
@@ -4717,6 +4787,24 @@
      "path": "motion.action",
      "from": "Only the kraft parcel box pivots a few degrees on its bottom corner, rocking gen",
      "to": "The kraft parcel box rocks side to side in the bottom of the glossy seat, swingi"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "loop",
+   "at": "2026-12-13T07:54:07Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "the glint slides along the blade from guard to tip and back while the blade stay",
+     "to": "the glint slides along the blade from guard to tip and back, the blade tilts a f"
+    },
+    {
+     "path": "motion.review",
+     "from": null,
+     "to": "pass: glint travels guard to tip and back, his eyes narrow and widen, grip tight"
     }
    ]
   }
@@ -6224,6 +6312,21 @@
      "path": "slides[5].palette.ground",
      "from": "#FBF0CF",
      "to": "#F3E1AC"
+    }
+   ]
+  }
+ ],
+ "Loop gates": [
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "loop",
+   "at": "2026-12-13T07:51:55Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "the glint slides along the blade from guard to tip and back, the blade tilts a f",
+     "to": "the glint slides along the blade from guard to tip and back while the blade stay"
     }
    ]
   }

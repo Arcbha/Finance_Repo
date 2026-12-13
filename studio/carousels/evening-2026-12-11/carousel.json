@@ -22,7 +22,13 @@
    "palette": {
     "ground": "#FDF0B8",
     "accent": "#8B1A1E"
-   }
+   },
+   "clip": {
+    "src": "studio/posters/evening-2026-12-11-cover/loop.mp4",
+    "from": 0,
+    "to": 4
+   },
+   "swipe": false
   },
   {
    "type": "clip",
@@ -45,9 +51,9 @@
    "layout": "split-horizontal",
    "slot": "data",
    "note": "What happened: 7.21% cut-off vs about 7.22% expected; ₹34,000 crore sold (cover-strategy.md §2)",
-   "heading": "The new bond stopped at 7.21%",
+   "heading": "India's new 10-year bond stopped at 7.21%",
    "copy": [
-    "Bond buyers had priced a yield of about 7.22%.",
+    "Bond buyers had priced a yield (the interest they demand) of about 7.22%.",
     "India sold ₹34,000 crore of it.",
     "A hundredth of a point is the whole gap."
    ],
@@ -173,9 +179,9 @@
    "note": "The squeeze: repo 6.00%, CPI 6.09% / 6.30% polled, Fed 4.00–4.25% (§5)",
    "heading": "Three weights on the yield",
    "copy": [
-    "RBI repo rate 6.00% after a 50 basis point (bps) hike",
+    "RBI repo rate (what it charges banks) 6.00% after a 50 basis point hike",
     "Consumer price index (CPI) 6.09%; economists polled expect 6.30%, due 14 Dec",
-    "US Federal Reserve 4.00–4.25%"
+    "US Fed interest rate 4.00–4.25%: lenders ask more of India"
    ],
    "cite": "notes.md (repo 6.00%, CPI 6.09% vs 6.30% polled, Fed 4.00–4.25%)",
    "artFact": "Repo at 6.00%, CPI at 6.09% against 6.30% polled, and the Fed at 4.00–4.25% all pull the ten-year yield.",
@@ -211,11 +217,11 @@
    "note": "Same lenders feed ₹15.99 lakh crore of state borrowing and your long loans (§6)",
    "heading": "The same lenders reach your loan",
    "copy": [
-    "The lenders who buy the ₹15.99 lakh crore of state borrowing also fund your long loans.",
+    "The lenders who buy the Centre's ₹15.99 lakh crore FY27 borrowing also fund your long loans.",
     "When they demand more, your loan can cost more."
    ],
-   "cite": "notes.md (₹15.99 lakh crore state borrowing)",
-   "artFact": "₹15.99 lakh crore of state borrowing is bought by the same lenders who fund household loans.",
+   "cite": "notes.md (₹15.99 lakh crore the Centre's borrowing)",
+   "artFact": "₹15.99 lakh crore of the Centre's borrowing is bought by the same lenders who fund household loans.",
    "src": "studio/carousels/evening-2026-12-11/build/slide-6.png",
    "seedreamAssets": [
     {
@@ -248,7 +254,7 @@
    "note": "Bond cleared, squeeze stays; November CPI on 14 Dec (§7)",
    "text": "Bond cleared. The squeeze stays.",
    "copy": [
-    "November consumer price index lands on 14 December."
+    "Next to blink: the November consumer price index, due 14 December."
    ],
    "cite": "notes.md (CPI due 14 Dec)",
    "artFact": "The bond sale cleared but rate pressure remains until the 14 December CPI print.",

@@ -64,14 +64,18 @@
   {
    "stage": "fix-1",
    "at": "2026-12-13T07:46:05Z"
+  },
+  {
+   "stage": "loop",
+   "at": "2026-12-13T07:57:17Z"
   }
  ],
  "command": "/deepdive evening 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-1",
+ "stage": "loop",
  "next": "freshness + desk, cover loop",
- "updated": "2026-12-13T07:46:05Z",
+ "updated": "2026-12-13T07:57:17Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
