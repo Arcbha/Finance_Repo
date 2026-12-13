@@ -142,7 +142,7 @@ story). The cover line must stop a scroll: tension, the number, nothing a newcom
 pages themselves. Then run
 `python3 engine/copy_lines.py {{SLUG}}` and read every line as the desk would: plain words, numbers over adjectives, one friend
 ("you"), no hype, nothing a source does not say. Rewrite weak lines yourself with one Edit to carousel.json or the cover's poster.json;
-both follow lines must pass `python3 engine/follow.py check {{SLUG}}`. Never show or name the news source.
+both follow lines must pass `python3 engine/follow.py check {{SLUG}}`. The Instagram caption (carousel.json `caption`) follows engine/CAROUSEL.md § Caption: an intriguing first sentence ≤ 125 chars, words for the reader only, never sources or image credits — check with `python3 engine/caption.py check studio/carousels/{{SLUG}}/carousel.json`. Never show or name the news source.
 
 STAYS ON THE ROLE SERVER (not Flash): {{OPUS}} — run `python3 engine/studio_role.py run <role> --brief '<the exact stage brief>'`
 and wait for it; Opus directs the cover options, the shared palette and cover-strategy.md. New artwork comes from Seedream and

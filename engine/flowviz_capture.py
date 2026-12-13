@@ -42,6 +42,11 @@ def main():
     arg = sys.argv[4] if len(sys.argv) > 4 else "0"
     spec = json.loads(Path(spec_path).read_text())
     fix_paths(spec, Path(spec_path).resolve().parent)
+    # the footer mark is the editor's logo (editor 2026-12-13: "It should mimic the logo at the footer"), colours from engine/brand.json
+    try:
+        spec["brandLogo"] = json.loads((Path(__file__).resolve().parent / "brand.json").read_text()).get("logo")
+    except (OSError, ValueError):
+        pass
     outdir.mkdir(parents=True, exist_ok=True)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -54,7 +59,7 @@ def main():
         info = page.evaluate("""async (s) => {
             await document.fonts.ready;
             for (const f of ['700 20px "FV Times"', 'italic 400 20px "FV Times"', '400 20px "FV Times"', '700 20px "FV Lora"',
-                             '400 20px "FV Lora"', 'italic 400 20px "FV Lora"', '700 20px "FV Inter"', '400 20px "FV Inter"']) await document.fonts.load(f);
+                             '400 20px "FV Lora"', 'italic 400 20px "FV Lora"', '700 20px "FV Inter"', '400 20px "FV Inter"', '400 20px "FV Logo"']) await document.fonts.load(f);
             return window.flowviz.init(s); }""", spec)
         page.wait_for_timeout(150)
         if errors:
