@@ -122,11 +122,15 @@
    "stage": "adopted",
    "at": "2026-12-13T08:04:49Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-13T08:04:49Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "compose-2-5",
  "updated": "2026-12-13T08:04:49Z",
  "branch": "main",
@@ -161,6 +165,5 @@
   "kind": "revise",
   "total_pct": 30.0,
   "runs": 3
- },
- "blocked": "Cover A still and slide art are saved. Flash reached its call caps: first continuation wrote tools/render_slides.py, second wrote no files. Slides 2–8 still need composition and audit/desk review; verify the inconsistent Swiggy three-session gain before approval."
+ }
 }
