@@ -52,3 +52,16 @@ India's new 10-year bond: who blinks first. Every on-screen figure below carries
   quoted number — the gate blocks unsourced numbers.
 - DROP the ₹2.72 trn benchmark-size figure and the OIS number entirely.
 - No buy/sell call anywhere; no source named on screen.
+
+## Structure
+HOOK: India paid 7.21% for ten years. Who blinks next?
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): The new ten-year bond stopped at 7.21%; buyers had priced about 7.22%. (slide 2)
+BODY 1 — insight: The sale cleared, but the rate pressure behind it did not ease. (slide 3)
+  proof: ₹34,000 crore sold at a 7.21% cut-off.
+REHOOK 1: When the price falls, the yield rises.
+BODY 2 — insight: Repo, inflation and the Fed all weigh on the yield. (slide 5)
+  proof: repo 6.00%, CPI 6.09% against 6.30% polled, Fed 4.00–4.25%. (slides 5–6)
+REHOOK 2: When they demand more, your loan can cost more.
+CLOSING: Bond cleared. The squeeze stays; November CPI lands 14 December. (slide 7)
+CTA: none on screen — slide 8 is the solo follow slide (the one ask).

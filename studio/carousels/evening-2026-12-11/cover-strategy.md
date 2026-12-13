@@ -17,7 +17,7 @@ for c: the clean 3D/photographic still lifes in the shelf (shots-24 capitol dome
 a big quiet ground.
 
 ## Palette (colorist, `color.json` in both folders, gate ✓)
-Butter page `#FBF0CF` · step `#F3E1AC` · paper `#FFFAEA` · ink `#1F1A1C` · soft `#5A4F4C` · **oxblood `#8B1A1E`** (tension:
+Butter page `#FDF0B8` · step `#F3E1AC` · paper `#FFFDF6` · ink `#1F1A1C` · soft `#5A4F4C` · **oxblood `#8B1A1E`** (tension:
 the squeeze, "blinks", repo/CPI) · **steel `#3F6283`** (the state's bond, what cleared: 7.21%, ₹34,000 crore) · blade `#A9B8C6`
 (metal and glass in the picture only). Seeds p0038 · p0037 · p0462 reshaped. The dark oxblood void lives **inside the picture only**.
 Page grounds stay butter (gate "No earth / noir"). Chrome sits on butter, never on the art's dark void (LESSONS: header contrast).

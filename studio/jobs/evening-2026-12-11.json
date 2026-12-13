@@ -60,17 +60,21 @@
   {
    "stage": "unblocked",
    "at": "2026-12-13T07:34:19Z"
+  },
+  {
+   "stage": "fix-1",
+   "at": "2026-12-13T07:46:05Z"
   }
  ],
  "command": "/deepdive evening 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "audit-1",
- "next": "fix round: s5 text overlap, dark art grounds (s4,s5), header contrast, followCarrier, structure map, then freshness+desk, loop",
- "updated": "2026-12-13T07:34:19Z",
+ "stage": "fix-1",
+ "next": "freshness + desk, cover loop",
+ "updated": "2026-12-13T07:46:05Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "flash",
  "progress": "",
  "cost": {
   "session_pct": 8.0,

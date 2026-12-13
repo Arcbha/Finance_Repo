@@ -188,17 +188,6 @@
  ],
  "Carousel chrome zones": [
   {
-   "post": "midday-2026-12-10-cover",
-   "kind": "poster",
-   "at": "2026-12-10T07:25:44Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10-cover",
    "kind": "poster",
    "at": "2026-12-10T11:03:45Z",
@@ -246,6 +235,17 @@
    "post": "midday-2026-12-12-cover",
    "kind": "poster",
    "at": "2026-12-12T09:42:47Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-13T07:44:35Z",
    "changed": 0,
    "changes": [
     {
@@ -468,74 +468,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "midday-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T10:15:32Z",
-   "changed": 34,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261128-191440-shots-48"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "petal-ring",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "Seedream editorial illustration"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
-     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
-     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
-     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Projects tie up working capital: cash goes out before it comes in.",
-     "to": "Cash goes out before it comes in."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
-     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T11:53:25Z",
@@ -696,77 +628,32 @@
      "to": "By the time you can bid, the book is public."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:45:25Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#FFFDF6",
+     "to": "#8B1A1E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#FFFDF6",
+     "to": "#1F1A1C"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "light",
+     "to": "dark"
+    }
+   ]
   }
  ],
  "Type ladder": [
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:32:16Z",
-   "changed": 90,
-   "changes": [
-    {
-     "path": "slides[1].art",
-     "from": "Four porcelain cards in a 2x2 grid on the still porcelain ground: the Nifty's 25",
-     "to": "Four jade lacquer columns on a marble plinth, heights to scale for the Asia gain"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": null,
-     "to": "Nifty 50 · 9 December close"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": null,
-     "to": "Nifty closed 36.65 points under 26,000"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": null,
-     "to": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $"
-    },
-    {
-     "path": "slides[1].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[1].heading",
-     "from": null,
-     "to": "Nifty closed 36.65 points under 26,000"
-    },
-    {
-     "path": "slides[1].items[0].cite",
-     "from": "F5, F6",
-     "to": null
-    },
-    {
-     "path": "slides[1].items[0].text",
-     "from": "Nifty closed up 28 points, 36.65 under 26,000",
-     "to": null
-    },
-    {
-     "path": "slides[1].items[0].value",
-     "from": "25,963.35",
-     "to": null
-    },
-    {
-     "path": "slides[1].items[1].cite",
-     "from": "F7",
-     "to": null
-    },
-    {
-     "path": "slides[1].items[1].text",
-     "from": "Sensex, up 105.51",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -993,77 +880,77 @@
      "to": "They bid 6.74 times the shares on offer in the base sale."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:44:16Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#8B1A1E",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#1F1A1C",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "dark",
+     "to": "light"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Bond buyers had priced the ten-year yield near 7.22%.",
+     "to": "Bond buyers had priced a yield of about 7.22%."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[1].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "The sale cleared at 7.21%, but the rate pressure stayed.",
+     "to": "The sale cleared at a yield of 7.21%, but the rate pressure stayed."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[3].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    }
+   ]
   }
  ],
  "Plain English": [
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:34:30Z",
-   "changed": 17,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Nifty 50 · 9 December close",
-     "to": "Nifty closed 36.65 points under 26,000."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Nifty closed 36.65 points under 26,000",
-     "to": "Sensex closed at 84,512.45. Wall Street was flat, with the S&P 500 at 7,258.07. "
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "Sensex 84,512.45. Wall Street flat: S&P 500 7,258.07. Rupee 92.54, Brent about $",
-     "to": null
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Nifty closed 36.65 points under 26,000",
-     "to": "Nifty closed 36.65 points under 26,000."
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Tata Sons · RBI",
-     "to": "Tata Sons answers the RBI on 11 December."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Tata Sons answers the RBI on 11 December",
-     "to": "Two people familiar say it plans to list within six months of shareholder approv"
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "Two people familiar say it plans to list within six months of shareholder approv",
-     "to": null
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Tata Sons answers the RBI on 11 December",
-     "to": "Tata Sons answers the RBI on 11 December."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Stocks in focus",
-     "to": "Two floors price the open."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Two sales set the open",
-     "to": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal. The floor, its"
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Blackstone sells up to 1.74 crore Mphasis shares in a block deal, floor ₹2,390, ",
-     "to": "The government sells 3% of Steel Authority of India in an exchange stake sale, w"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -1278,6 +1165,74 @@
      "path": "slides[5].copy[1]",
      "from": "Wednesday's close was ₹162.25, so the price fell 2.2% in one session (calculated",
      "to": "Thursday's close was 2.2% below Wednesday's close of ₹162.25 (calculated)."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:44:16Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#8B1A1E",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#1F1A1C",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "dark",
+     "to": "light"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Bond buyers had priced the ten-year yield near 7.22%.",
+     "to": "Bond buyers had priced a yield of about 7.22%."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[1].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "The sale cleared at 7.21%, but the rate pressure stayed.",
+     "to": "The sale cleared at a yield of 7.21%, but the rate pressure stayed."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[3].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
     }
    ]
   }
@@ -2014,6 +1969,74 @@
      "to": "#FCEEEA"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:44:16Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#8B1A1E",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#1F1A1C",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "dark",
+     "to": "light"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Bond buyers had priced the ten-year yield near 7.22%.",
+     "to": "Bond buyers had priced a yield of about 7.22%."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[1].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "The sale cleared at 7.21%, but the rate pressure stayed.",
+     "to": "The sale cleared at a yield of 7.21%, but the rate pressure stayed."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[3].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    }
+   ]
   }
  ],
  "Same artist": [
@@ -2529,24 +2552,6 @@
  ],
  "Text contrast": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:56:27Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#E6F0E4",
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": "light",
-     "to": "dark"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T16:16:09Z",
@@ -2632,72 +2637,32 @@
      "to": "By the time you can bid, the book is public."
     }
    ]
-  }
- ],
- "Header contrast (pixels)": [
+  },
   {
-   "post": "midday-2026-12-11",
+   "post": "evening-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-11T09:45:09Z",
-   "changed": 11,
+   "at": "2026-12-13T07:45:25Z",
+   "changed": 3,
    "changes": [
     {
      "path": "slides[0].chromeColors.brand",
-     "from": "#B3261E",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5670",
-     "to": "#EEF1F6"
+     "from": "#FFFDF6",
+     "to": "#8B1A1E"
     },
     {
      "path": "slides[0].chromeColors.wm",
-     "from": "#0E1E3F",
-     "to": "#EEF1F6"
+     "from": "#FFFDF6",
+     "to": "#1F1A1C"
     },
     {
-     "path": "slides[1].copy[1]",
-     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
-     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "A fall marks down the gold on the shelf",
-     "to": "A gold fall marks down the shelf's stock."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
-     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
-     "to": "Titan leases some gold and fixes its price at the sale."
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "A fall marks down\nthe gold on the shelf",
-     "to": "A gold fall marks down\nthe shelf's stock."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
-     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "P.C. Jeweller: about 6% below Thursday's close.",
-     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
-     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
+     "path": "slides[0].chromeInk",
+     "from": "light",
+     "to": "dark"
     }
    ]
-  },
+  }
+ ],
+ "Header contrast (pixels)": [
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
@@ -2842,32 +2807,32 @@
      "to": "#13284A"
     }
    ]
-  }
- ],
- "Spacing": [
+  },
   {
-   "post": "evening-2026-12-10",
+   "post": "evening-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-10T16:16:09Z",
+   "at": "2026-12-13T07:45:25Z",
    "changed": 3,
    "changes": [
     {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#FFFDF6",
+     "to": "#8B1A1E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#FFFDF6",
+     "to": "#1F1A1C"
+    },
+    {
      "path": "slides[0].chromeInk",
-     "from": null,
+     "from": "light",
      "to": "dark"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a small paper ticket stub tied to the courier's plum ribbon"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
     }
    ]
-  },
+  }
+ ],
+ "Spacing": [
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
@@ -2933,6 +2898,17 @@
      "path": "slides[1].copy[1]",
      "from": "So the floor is 8.8% below the ₹162.25 close (calculated).",
      "to": "The floor is 8.8% below Wednesday's close of ₹162.25 (calculated)."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:46:05Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3320,6 +3296,29 @@
      "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:45:25Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#FFFDF6",
+     "to": "#8B1A1E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#FFFDF6",
+     "to": "#1F1A1C"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "light",
+     "to": "dark"
+    }
+   ]
   }
  ],
  "Cover moves": [
@@ -3558,77 +3557,20 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11-cover",
+   "kind": "poster",
+   "at": "2026-12-13T07:44:35Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Say what happened": [
-  {
-   "post": "midday-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T10:15:32Z",
-   "changed": 34,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261128-191440-shots-48"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "petal-ring",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "Seedream editorial illustration"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
-     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
-     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
-     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Projects tie up working capital: cash goes out before it comes in.",
-     "to": "Cash goes out before it comes in."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
-     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -3893,6 +3835,74 @@
      "path": "slides[2].copy[1]",
      "from": "They bid 6.74 times the base size.",
      "to": "They bid 6.74 times the shares on offer in the base sale."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:39:22Z",
+   "changed": 21,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#8B1A1E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#FBF0CF"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "The market expected about 7.22%.",
+     "to": "Bond buyers had priced the ten-year yield near 7.22%."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FFFAEA"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Follow The Rupee Magazine: we watch the next auction so you don't have to.",
+     "to": "The sale cleared at 7.21%, but the rate pressure stayed."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a paper tag tied to the dealer's sheathed blade"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the sheathed blade points down to the Follow button"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#F3E1AC"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
+     "to": "RBI repo rate 6.00% after a 50 basis point (bps) hike"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FFFAEA"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": "#8B1A1E",
+     "to": "#3F6283"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#F3E1AC"
     }
    ]
   }
@@ -4683,6 +4693,17 @@
      "to": "dark"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:41:59Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Loop moves throughout": [
@@ -4867,77 +4888,32 @@
      "to": "Two people familiar say it plans to list within six months of shareholder approv"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:45:25Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#FFFDF6",
+     "to": "#8B1A1E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#FFFDF6",
+     "to": "#1F1A1C"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "light",
+     "to": "dark"
+    }
+   ]
   }
  ],
  "Colour plan followed": [
-  {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T03:50:48Z",
-   "changed": 36,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "JSW"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "SAIL"
-    },
-    {
-     "path": "slides[4].art",
-     "from": null,
-     "to": "An engraved copperplate plate seen straight down onto the Strait of Hormuz: two "
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": null,
-     "to": "Strait of Hormuz"
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": null,
-     "to": "Attacks on ships hold crude near $90"
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": null,
-     "to": "Washington says only Iranian crude is blocked."
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "Indian Oil Corporation, Bharat Petroleum, Hindustan Petroleum pay more."
-    },
-    {
-     "path": "slides[4].copy[4]",
-     "from": null,
-     "to": "Oil and Natural Gas Corporation earns more; rupee 92.54 lifts costs."
-    },
-    {
-     "path": "slides[4].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[4].look",
-     "from": "hormuz-oil-slick",
-     "to": "engraved-strait-pinch"
-    },
-    {
-     "path": "slides[4].medium",
-     "from": null,
-     "to": "engraving"
-    },
-    {
-     "path": "slides[4].palette.accent",
-     "from": null,
-     "to": "#F2A65A"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-10",
    "kind": "carousel",
@@ -5209,6 +5185,74 @@
      "to": "The shops fell harder than the metal they sell."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:39:22Z",
+   "changed": 21,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#8B1A1E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#FBF0CF"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "The market expected about 7.22%.",
+     "to": "Bond buyers had priced the ten-year yield near 7.22%."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FFFAEA"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Follow The Rupee Magazine: we watch the next auction so you don't have to.",
+     "to": "The sale cleared at 7.21%, but the rate pressure stayed."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a paper tag tied to the dealer's sheathed blade"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the sheathed blade points down to the Follow button"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#F3E1AC"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
+     "to": "RBI repo rate 6.00% after a 50 basis point (bps) hike"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FFFAEA"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": "#8B1A1E",
+     "to": "#3F6283"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#F3E1AC"
+    }
+   ]
   }
  ],
  "Audit read every slide": [
@@ -5348,32 +5392,22 @@
      "to": null
     }
    ]
-  }
- ],
- "Follow on slide 3": [
+  },
   {
-   "post": "premarket-2026-12-10",
+   "post": "evening-2026-12-11",
    "kind": "carousel",
-   "at": "2026-12-10T03:45:39Z",
-   "changed": 3,
+   "at": "2026-12-13T07:40:09Z",
+   "changed": 1,
    "changes": [
     {
-     "path": "slides[2].chromeColors.count",
-     "from": null,
-     "to": "#3A0B1C"
-    },
-    {
-     "path": "slides[2].chromeColors.wordmark",
-     "from": null,
-     "to": "#3A0B1C"
-    },
-    {
      "path": "slides[2].followPointer",
-     "from": "the ratchet's pawl cable pulled taut from the dome's drum up to the wordmark at ",
+     "from": "the sheathed blade points down to the Follow button",
      "to": null
     }
    ]
-  },
+  }
+ ],
+ "Follow on slide 3": [
   {
    "post": "midday-2026-12-10",
    "kind": "carousel",
@@ -5603,6 +5637,74 @@
      "path": "slides[5].copy[1]",
      "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
      "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:44:16Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#8B1A1E",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#1F1A1C",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": "dark",
+     "to": "light"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Bond buyers had priced the ten-year yield near 7.22%.",
+     "to": "Bond buyers had priced a yield of about 7.22%."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[1].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "The sale cleared at 7.21%, but the rate pressure stayed.",
+     "to": "The sale cleared at a yield of 7.21%, but the rate pressure stayed."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FDF0B8"
+    },
+    {
+     "path": "slides[3].palette.paper",
+     "from": "#FFFAEA",
+     "to": "#FFFDF6"
     }
    ]
   }
@@ -5894,6 +5996,17 @@
      "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:41:59Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Type style": [
@@ -6041,6 +6154,76 @@
      "path": "slides[5].copy[1]",
      "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
      "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
+    }
+   ]
+  }
+ ],
+ "Voice not copied": [
+  {
+   "post": "evening-2026-12-11",
+   "kind": "carousel",
+   "at": "2026-12-13T07:39:22Z",
+   "changed": 21,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#8B1A1E"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#FBF0CF"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "The market expected about 7.22%.",
+     "to": "Bond buyers had priced the ten-year yield near 7.22%."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FFFAEA"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Follow The Rupee Magazine: we watch the next auction so you don't have to.",
+     "to": "The sale cleared at 7.21%, but the rate pressure stayed."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a paper tag tied to the dealer's sheathed blade"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "the sheathed blade points down to the Follow button"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#F3E1AC"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
+     "to": "RBI repo rate 6.00% after a 50 basis point (bps) hike"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#FFFAEA"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": "#8B1A1E",
+     "to": "#3F6283"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#FBF0CF",
+     "to": "#F3E1AC"
     }
    ]
   }

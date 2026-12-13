@@ -1,0 +1,14 @@
+{
+ "id": "engine-type-ladder",
+ "kind": "engine",
+ "gate": "Type ladder",
+ "why": "'Type ladder' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, evening-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: 112px 'The seller set a ₹148 fl', 34px 'A reserve price, not a s'",
+ "posts": [
+  "midday-2026-12-10",
+  "evening-2026-12-11"
+ ],
+ "status": "pending",
+ "created": "2026-12-13T07:40:09Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-13T07:43:35Z"
+}

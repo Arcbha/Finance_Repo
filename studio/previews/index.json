@@ -462,6 +462,121 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-11",
+   "kind": "carousel",
+   "title": "India paid 7.21% for ten years. Who blinks next?",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/01.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/02.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/03.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/04.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/05.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/06.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/07.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/08.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/08.png"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-13T07:46:05Z",
+   "created": "2026-12-11T14:08:56Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-11-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The stare",
+      "idea": "The editor's manga dealer stays, but the blade under him becomes the argument: a rupee-sign guard and the state's second pair of eyes reflected in the steel.",
+      "beats": [
+       "dealer glaring over a horizontal blade",
+       "rupee guard",
+       "state's eyes in the blade"
+      ],
+      "src": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The glass floor",
+      "idea": "A living room stands on a slab of glass; below it the state's bond dealing floor: the rate is the floor under your life.",
+      "beats": [
+       "Indian living room above a glass floor slab",
+       "bond dealing floor seen through the glass",
+       "one oxblood screen glow = the squeeze",
+       "headline names the floor under every loan"
+      ],
+      "src": "studio/posters/evening-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 8.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 8.0,
+      "weekly_pct": 1.0,
+      "minutes": 15.6
+     }
+    },
+    "tokens": {
+     "input": 74,
+     "output": 15718,
+     "cache_read": 3012188,
+     "cache_write": 107664,
+     "total": 3135644
+    },
+    "minutes": 15.6,
+    "failovers": 0,
+    "finished": "2026-12-11T15:44:59+00:00",
+    "kind": "revise",
+    "total_pct": 36.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "postmarket-2026-12-11",
    "kind": "carousel",
    "title": "Banks said no to the Fed.",
@@ -720,121 +835,6 @@
     "finished": "2026-12-12T09:54:33+00:00",
     "kind": "revise",
     "total_pct": 135.0,
-    "runs": 2
-   }
-  },
-  {
-   "slug": "evening-2026-12-11",
-   "kind": "carousel",
-   "title": "India paid 7.21% for ten years. Who blinks next?",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/01.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/02.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/03.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/04.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/05.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/06.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/07.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-11/08.jpg",
-     "full": "studio/carousels/evening-2026-12-11/out/08.png"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-11T15:44:44Z",
-   "created": "2026-12-11T14:08:56Z",
-   "coverOptions": {
-    "poster": "evening-2026-12-11-cover",
-    "chosen": "a",
-    "why": "",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The stare",
-      "idea": "The editor's manga dealer stays, but the blade under him becomes the argument: a rupee-sign guard and the state's second pair of eyes reflected in the steel.",
-      "beats": [
-       "dealer glaring over a horizontal blade",
-       "rupee guard",
-       "state's eyes in the blade"
-      ],
-      "src": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The glass floor",
-      "idea": "A living room stands on a slab of glass; below it the state's bond dealing floor: the rate is the floor under your life.",
-      "beats": [
-       "Indian living room above a glass floor slab",
-       "bond dealing floor seen through the glass",
-       "one oxblood screen glow = the squeeze",
-       "headline names the floor under every loan"
-      ],
-      "src": "studio/posters/evening-2026-12-11-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 8.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 8.0,
-      "weekly_pct": 1.0,
-      "minutes": 15.6
-     }
-    },
-    "tokens": {
-     "input": 74,
-     "output": 15718,
-     "cache_read": 3012188,
-     "cache_write": 107664,
-     "total": 3135644
-    },
-    "minutes": 15.6,
-    "failovers": 0,
-    "finished": "2026-12-11T15:44:59+00:00",
-    "kind": "revise",
-    "total_pct": 36.0,
     "runs": 2
    }
   },

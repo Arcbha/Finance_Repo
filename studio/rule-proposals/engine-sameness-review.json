@@ -2,13 +2,14 @@
  "id": "engine-sameness-review",
  "kind": "engine",
  "gate": "Sameness review",
- "why": "'Sameness review' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, evening-2026-12-10): the agents can't clear it, so the engine or the check likely needs a fix. Last: review is older than the latest render — review again",
+ "why": "'Sameness review' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-10, evening-2026-12-10, evening-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: review is older than the latest render — review again",
  "posts": [
   "midday-2026-12-10",
-  "evening-2026-12-10"
+  "evening-2026-12-10",
+  "evening-2026-12-11"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-13T00:29:44Z"
+ "updated": "2026-12-13T07:46:05Z"
 }
