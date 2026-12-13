@@ -15,6 +15,7 @@ Talks to engine/deepseek_proxy.py (RM_FLASH_RELAY, default http://127.0.0.1:8787
 (≤ 1,500 chars) and appends {stage, turns, tokens…} to $RUNNER_TEMP/flash-stages.jsonl. Exit 0 done · 1 failed · 2 relay down.
 """
 import argparse
+import collections
 import json
 import os
 import re
@@ -29,8 +30,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RELAY = os.environ.get("RM_FLASH_RELAY", "http://127.0.0.1:8787")
 TOOL_OUT = 2500            # chars of one tool result kept (head + tail)
 READ_LINES = 150           # most lines one read returns
-CONTEXT_CHARS = 40_000     # ≈ 10 k tokens: past this, older tool output is trimmed (was 140 k: runs averaged 25 k tokens a call, $0.60-0.68 a post)
-KEEP_RECENT = 4            # tool results that are never trimmed
+CONTEXT_CHARS = 100_000    # ≈ 25 k tokens: past this, older tool output is cut back to TRIM_TO in ONE pass
+TRIM_TO = 55_000           # (E-098: at 40 k with a cut every call the worker kept only its last 4 results, forgot what it had read,
+                           # re-read it until the call cap, and every cut broke the prefix cache; cached input costs 1/10)
+KEEP_RECENT = 10            # tool results that are never trimmed
 
 SYSTEM = """You are a DeepSeek Flash worker in The Rupee Magazine studio (repo: {root}). You do ONE stage, exactly as the planner's
 brief says, then stop. Work like a careful production engineer:
@@ -148,13 +151,22 @@ def size(messages):
 
 
 def trim(messages):
-    """blank the oldest tool results (keep the last KEEP_RECENT): breaks the cache once, keeps every later call small"""
+    """cut the oldest tool results down to a short head (keep the last KEEP_RECENT whole) until the history is back under TRIM_TO:
+    one cut per CONTEXT_CHARS − TRIM_TO of new work, so the cache breaks rarely and the worker still sees what each old call was"""
     results = [(i, j) for i, m in enumerate(messages) if m["role"] == "user" and isinstance(m["content"], list)
                for j, b in enumerate(m["content"]) if b.get("type") == "tool_result"]
+    total = size(messages)
     for i, j in results[:-KEEP_RECENT]:
+        if total <= TRIM_TO:
+            break
         b = messages[i]["content"][j]
-        if b.get("content") != "[older output trimmed]":
-            b["content"] = "[older output trimmed]"
+        old = b.get("content") if isinstance(b.get("content"), str) else json.dumps(b.get("content"))
+        if old.endswith("[older output trimmed]"):
+            continue
+        new = old[:160] + " … [older output trimmed]"
+        if len(new) < len(old):
+            b["content"] = new
+            total -= len(old) - len(new)
 
 
 def role_text(role):
@@ -196,6 +208,7 @@ def main():
     thinking, tools_run = 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
     seen = {}
+    trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
     touched = []          # files the stage wrote or edited: the hand-over when it stops at the cap
     try:
         for turns in range(1, a.max_turns + 1):
@@ -228,6 +241,8 @@ def main():
             tools_run += len(calls)
             for b in calls:
                 out = run_tool(b["name"], b.get("input") or {})
+                inp = b.get("input") or {}
+                trail.append(f"{b['name']}: {str(inp.get('command') or inp.get('path') or inp.get('pattern') or '')[:70]}")
                 if b["name"] in ("write", "edit") and not out.startswith("edit failed"):
                     touched.append(str((b.get("input") or {}).get("path", "")))
                 key = (b["name"], json.dumps(b.get("input") or {}, sort_keys=True), out)
@@ -255,7 +270,8 @@ def main():
     report = report[-1500:] or "BLOCKED: no report"
     est = round((used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6, 4)
     row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
-           "thinking_chars": thinking, "pack_chars": len(ctx), "blocked": report.startswith("BLOCKED"),
+           "thinking_chars": thinking, "pack_chars": len(ctx),
+           "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:], "blocked": report.startswith("BLOCKED"),
            "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
     with log.open("a") as f:

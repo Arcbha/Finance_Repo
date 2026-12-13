@@ -123,7 +123,7 @@ row = {**deepseek_measurement(read("before.json"), read("after.json"),
        "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")},
        # one compact row per stage (2026-12-10: only run totals were kept, so nobody could see which stage burned the tokens)
        "per_stage": [{k: s.get(k) for k in ("stage", "role", "status", "turns", "tools", "est_usd", "output", "thinking_chars",
-                                           "pack_chars", "blocked")} for s in stages]}
+                                           "pack_chars", "blocked", "repeats", "last_calls")} for s in stages]}
 with open(sys.argv[2], "a") as f:
     f.write(json.dumps(row) + "\n")
 print(f"Flash workers: {len(stages)} stages · {row['requests']} calls · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")

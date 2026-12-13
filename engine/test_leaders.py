@@ -40,6 +40,28 @@ class LeaderTests(unittest.TestCase):
         (d / "assets").mkdir(); (d / "assets/k.jpg").write_bytes(b"x")
         self.assertTrue(leaders.check(d)[1])
 
+    def reliance(self):
+        return next(g for g in leaders.groups() if g["name"] == "Reliance")
+
+    def test_succession_story_suggests_the_family_together(self):
+        pick, together = leaders.suggest("Reliance succession: Mukesh Ambani's three children take board seats", self.reliance())
+        self.assertTrue(together)
+        self.assertEqual(set(pick), {"Mukesh Ambani", "Isha Ambani", "Akash Ambani", "Anant Ambani"})
+
+    def test_business_line_picks_the_scion_who_runs_it(self):
+        self.assertEqual(leaders.suggest("Jio raises tariffs by 12%", self.reliance()), (["Akash Ambani"], False))
+        self.assertEqual(leaders.suggest("Reliance Retail buys a beauty brand", self.reliance())[0], ["Isha Ambani"])
+        self.assertEqual(leaders.suggest("Reliance Q3 profit", self.reliance())[0], ["Mukesh Ambani"])
+
+    def test_several_faces_recorded_pass_the_gate(self):
+        d = self.post("Reliance succession", car={"leaderFace": [
+            {"person": "Mukesh Ambani", "slide": 1, "photo": "assets/m.jpg", "source": "https://x"},
+            {"person": "Isha Ambani", "slide": 1, "photo": "assets/i.jpg", "source": "https://y"}]})
+        (d / "assets").mkdir(); (d / "assets/m.jpg").write_bytes(b"x")
+        self.assertFalse(leaders.check(d)[1])                     # Isha's photo file is missing
+        (d / "assets/i.jpg").write_bytes(b"x")
+        self.assertIn("Mukesh Ambani · slide 1 + Isha Ambani", leaders.check(d)[2])
+
 
 if __name__ == "__main__":
     unittest.main()
