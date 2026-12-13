@@ -374,7 +374,10 @@
   "letter": "R"
  },
  "look": "A",
- "topic": "ITC Q2 FY27: where every ₹100 of revenue goes",
+ "topic": {
+  "subject": "ITC Q2 FY27 — where every ₹100 of revenue goes",
+  "side": "company"
+ },
  "sources": [
   {
    "name": "ITC Ltd — Q2 FY2027 consolidated results statement (quarter ended 30 Sep 2026)",
