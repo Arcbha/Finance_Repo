@@ -1,163 +1,162 @@
 {
- "id": "premarket-2026-12-11",
- "started": "2026-12-11T01:42:54Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-11T01:42:54Z",
-   "note": "/premarket 2026-12-11"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-11T01:46:01Z"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-11T01:47:03Z"
-  },
-  {
-   "stage": "strategy",
-   "at": "2026-12-11T01:51:23Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-11T01:52:07Z",
-   "note": "Picks, notes.md, palette (color.json) and cover-strategy.md done. Cover option stills a/c, carousel.json and --options not built: Flash hit 25 turns with no file written, the poster-artist role stops at strategy. Needs the Sol coordinator."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-12T21:12:31Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-12T21:15:48Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-12T21:16:06Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-12T21:19:43Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-12T21:19:54Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-12T21:19:54Z",
-   "note": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-13T00:19:09Z"
-  },
-  {
-   "stage": "cover-finish",
-   "at": "2026-12-13T00:29:50Z"
-  },
-  {
-   "stage": "copy-2-4",
-   "at": "2026-12-13T00:32:36Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-13T00:32:36Z",
-   "note": "Cover a finished (poster audit PASS, 0 failed). Copy for slides 2-4 written and follow check passes (carousel.json; provisional end slide at index 5 must be replaced). Flash hit its call caps on 2 stages and its budget is nearly spent: slides 5-8 copy, Seedream art for slides 2-8, composition, audit, freshness, desk-editor and cover loop still need the Sol coordinator."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-13T00:33:05Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-13T00:36:55Z",
-   "note": "Cover a remains selected and its poster audit passed. Flash copy-5-8 and its continuation both exhausted 50 turns without saving copy; resume with a coordinator from copy-2-4. Slides 5–8, slide art, composition, desk and freshness reviews, carousel audit and cover loop remain pending."
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-13T00:37:02Z",
-   "note": "Cover a poster audit passed. Both Flash copy stages reached 50 turns without a completion report. Draft slides 5–8 are on disk and follow check passes. Resume at copy review: verify claims and citations on slides 5–7, then finish slide art, composition, freshness and desk reviews, carousel audit and cover loop."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-13T08:17:05Z"
-  },
-  {
-   "stage": "art-2-4",
-   "at": "2026-12-13T08:20:00Z"
-  },
-  {
-   "stage": "art-2-4",
-   "at": "2026-12-13T08:22:25Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-13T08:22:26Z",
-   "note": "Seedream art for slides 2-4 done and caption/cover title fixed; Flash twice hit 50 calls composing build/slide-2..4.png with nothing written (carousel.py fails: slide 2 clip 'src' is required). Needs the Sol coordinator to compose slides 2-4, then render, audit, freshness, desk-editor, cover loop."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-13T09:27:57Z"
-  },
-  {
-   "stage": "compose-2-4",
-   "at": "2026-12-13T09:28:42Z"
-  },
-  {
-   "stage": "compose-5-8",
-   "at": "2026-12-13T09:31:10Z"
-  },
-  {
-   "stage": "audit-r1",
-   "at": "2026-12-13T09:35:05Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-13T09:37:56Z",
-   "note": "Slides 2-8 composed (5-8 are crops of the slide 2-4 photos), audit down to 2 gates + desk fixes applied. Remaining: cover loop (Seedance HTTP 403 — model activation/project access, Seedream also 403 all run) and cover header contrast (date label crowds wordmark, 2.5:1). Needs Seedance/Seedream access restored, then poster.py loop premarket-2026-12-11-cover, clip on slide 1, carousel.py, desk re-check."
-  }
- ],
- "command": "/premarket 2026-12-11",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "audit-r1",
- "next": "freshness+desk, cover loop",
- "updated": "2026-12-13T09:37:56Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "",
- "cost": {
-  "session_pct": 52.0,
-  "weekly_pct": 1.0,
-  "account": "B",
-  "accounts": [
-   "B"
+  "id": "premarket-2026-12-11",
+  "started": "2026-12-11T01:42:54Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-11T01:42:54Z",
+      "note": "/premarket 2026-12-11"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-11T01:46:01Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-11T01:47:03Z"
+    },
+    {
+      "stage": "strategy",
+      "at": "2026-12-11T01:51:23Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-11T01:52:07Z",
+      "note": "Picks, notes.md, palette (color.json) and cover-strategy.md done. Cover option stills a/c, carousel.json and --options not built: Flash hit 25 turns with no file written, the poster-artist role stops at strategy. Needs the Sol coordinator."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-12T21:12:31Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-12T21:15:48Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-12T21:16:06Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-12T21:19:43Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-12T21:19:54Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-12T21:19:54Z",
+      "note": "COVER OPTIONS premarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · same-art, c · wild)"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-13T00:19:09Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-13T00:29:50Z"
+    },
+    {
+      "stage": "copy-2-4",
+      "at": "2026-12-13T00:32:36Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T00:32:36Z",
+      "note": "Cover a finished (poster audit PASS, 0 failed). Copy for slides 2-4 written and follow check passes (carousel.json; provisional end slide at index 5 must be replaced). Flash hit its call caps on 2 stages and its budget is nearly spent: slides 5-8 copy, Seedream art for slides 2-8, composition, audit, freshness, desk-editor and cover loop still need the Sol coordinator."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-13T00:33:05Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T00:36:55Z",
+      "note": "Cover a remains selected and its poster audit passed. Flash copy-5-8 and its continuation both exhausted 50 turns without saving copy; resume with a coordinator from copy-2-4. Slides 5–8, slide art, composition, desk and freshness reviews, carousel audit and cover loop remain pending."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T00:37:02Z",
+      "note": "Cover a poster audit passed. Both Flash copy stages reached 50 turns without a completion report. Draft slides 5–8 are on disk and follow check passes. Resume at copy review: verify claims and citations on slides 5–7, then finish slide art, composition, freshness and desk reviews, carousel audit and cover loop."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-13T08:17:05Z"
+    },
+    {
+      "stage": "art-2-4",
+      "at": "2026-12-13T08:20:00Z"
+    },
+    {
+      "stage": "art-2-4",
+      "at": "2026-12-13T08:22:25Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T08:22:26Z",
+      "note": "Seedream art for slides 2-4 done and caption/cover title fixed; Flash twice hit 50 calls composing build/slide-2..4.png with nothing written (carousel.py fails: slide 2 clip 'src' is required). Needs the Sol coordinator to compose slides 2-4, then render, audit, freshness, desk-editor, cover loop."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-13T09:27:57Z"
+    },
+    {
+      "stage": "compose-2-4",
+      "at": "2026-12-13T09:28:42Z"
+    },
+    {
+      "stage": "compose-5-8",
+      "at": "2026-12-13T09:31:10Z"
+    },
+    {
+      "stage": "audit-r1",
+      "at": "2026-12-13T09:35:05Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-13T09:37:56Z",
+      "note": "Slides 2-8 composed (5-8 are crops of the slide 2-4 photos), audit down to 2 gates + desk fixes applied. Remaining: cover loop (Seedance HTTP 403 — model activation/project access, Seedream also 403 all run) and cover header contrast (date label crowds wordmark, 2.5:1). Needs Seedance/Seedream access restored, then poster.py loop premarket-2026-12-11-cover, clip on slide 1, carousel.py, desk re-check."
+    }
   ],
-  "by_account": {
-   "B": {
-    "session_pct": 52.0,
+  "command": "/premarket 2026-12-11",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "audit-r1",
+  "next": "freshness+desk, cover loop",
+  "updated": "2026-12-13T09:37:56Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "cost": {
+    "session_pct": 11.0,
     "weekly_pct": 1.0,
-    "minutes": 5.7
-   }
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 11.0,
+        "weekly_pct": 1.0,
+        "minutes": 10.3
+      }
+    },
+    "tokens": {
+      "input": 114,
+      "output": 34888,
+      "cache_read": 4208066,
+      "cache_write": 233025,
+      "total": 4476093
+    },
+    "minutes": 10.3,
+    "failovers": 0,
+    "finished": "2026-12-13T09:38:02+00:00",
+    "kind": "resume",
+    "total_pct": 81.0,
+    "runs": 5
   },
-  "tokens": {
-   "input": 34,
-   "output": 6734,
-   "cache_read": 1113196,
-   "cache_write": 60943,
-   "total": 1180907
-  },
-  "minutes": 5.7,
-  "failovers": 0,
-  "window_reset": true,
-  "finished": "2026-12-13T08:22:30+00:00",
-  "kind": "resume",
-  "total_pct": 70.0,
-  "runs": 4
- },
- "_ref": "local",
- "blocked": "Slides 2-8 composed (5-8 are crops of the slide 2-4 photos), audit down to 2 gates + desk fixes applied. Remaining: cover loop (Seedance HTTP 403 — model activation/project access, Seedream also 403 all run) and cover header contrast (date label crowds wordmark, 2.5:1). Needs Seedance/Seedream access restored, then poster.py loop premarket-2026-12-11-cover, clip on slide 1, carousel.py, desk re-check."
+  "_ref": "local",
+  "blocked": "Slides 2-8 composed (5-8 are crops of the slide 2-4 photos), audit down to 2 gates + desk fixes applied. Remaining: cover loop (Seedance HTTP 403 — model activation/project access, Seedream also 403 all run) and cover header contrast (date label crowds wordmark, 2.5:1). Needs Seedance/Seedream access restored, then poster.py loop premarket-2026-12-11-cover, clip on slide 1, carousel.py, desk re-check."
 }
