@@ -60,11 +60,16 @@
   {
    "stage": "copy-2-4",
    "at": "2026-12-13T00:32:36Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T00:32:36Z",
+   "note": "Cover a finished (poster audit PASS, 0 failed). Copy for slides 2-4 written and follow check passes (carousel.json; provisional end slide at index 5 must be replaced). Flash hit its call caps on 2 stages and its budget is nearly spent: slides 5-8 copy, Seedream art for slides 2-8, composition, audit, freshness, desk-editor and cover loop still need the Sol coordinator."
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "copy-2-4",
  "next": "Sol: copy slides 5-8 (replace the provisional end slide 5), Seedream art 2-8, compose, audit, freshness+desk, cover loop",
  "updated": "2026-12-13T00:32:36Z",
@@ -100,5 +105,6 @@
   "total_pct": 15.0,
   "runs": 2
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "Cover a finished (poster audit PASS, 0 failed). Copy for slides 2-4 written and follow check passes (carousel.json; provisional end slide at index 5 must be replaced). Flash hit its call caps on 2 stages and its budget is nearly spent: slides 5-8 copy, Seedream art for slides 2-8, composition, audit, freshness, desk-editor and cover loop still need the Sol coordinator."
 }
