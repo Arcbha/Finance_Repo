@@ -103,11 +103,16 @@
   {
    "stage": "compose-2-5",
    "at": "2026-12-13T00:08:53Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T00:08:53Z",
+   "note": "Cover a finished + audit-clean as a still; copy slides 2-8 written (follow check passes); Seedream art for slides 2-8 generated (assets/seedream/slide-N.png). Flash compose-2-5 hit the 50-call cap writing nothing (Flash budget ~$0.22 of 0.40 spent). Left for the Sol coordinator: compose slides 2-8 as build/slides.html + tools/render_slides.py (pattern premarket-2026-12-10), convert carousel.json slides 2-8 to clip shape (engine rejects current shape: slide 1 needs title), run carousel.py, one batched audit/freshness/desk round, then poster.py loop and final render."
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "compose-2-5",
  "updated": "2026-12-13T00:08:53Z",
  "branch": "main",
@@ -142,5 +147,6 @@
   "kind": "postmarket",
   "total_pct": 23.0,
   "runs": 2
- }
+ },
+ "blocked": "Cover a finished + audit-clean as a still; copy slides 2-8 written (follow check passes); Seedream art for slides 2-8 generated (assets/seedream/slide-N.png). Flash compose-2-5 hit the 50-call cap writing nothing (Flash budget ~$0.22 of 0.40 spent). Left for the Sol coordinator: compose slides 2-8 as build/slides.html + tools/render_slides.py (pattern premarket-2026-12-10), convert carousel.json slides 2-8 to clip shape (engine rejects current shape: slide 1 needs title), run carousel.py, one batched audit/freshness/desk round, then poster.py loop and final render."
 }
