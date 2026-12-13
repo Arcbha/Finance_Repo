@@ -1,161 +1,166 @@
 {
-  "id": "postmarket-2026-12-11",
-  "started": "2026-12-11T10:04:10Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-11T10:04:10Z",
-      "note": "/postmarket 2026-12-11"
-    },
-    {
-      "stage": "gather",
-      "at": "2026-12-11T10:04:14Z"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-11T10:06:24Z"
-    },
-    {
-      "stage": "strategy",
-      "at": "2026-12-11T10:10:22Z"
-    },
-    {
-      "stage": "strategy",
-      "at": "2026-12-11T10:10:41Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-11T10:14:38Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-11T10:14:39Z",
-      "note": "Picks, notes, color.json, cover-strategy.md done. Flash hit 25 turns on 3 stages (budget). Seedream art exists but option a (origami still life) ignores the theatre strategy and option c shows a banknote portrait; no poster.json, concepts.json, a/c pages or --options yet. Needs the Sol coordinator."
-    },
-    {
-      "stage": "adopted",
-      "at": "2026-12-12T21:25:14Z",
-      "note": "from main into main"
-    },
-    {
-      "stage": "cover-art2",
-      "at": "2026-12-12T21:27:19Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-12T21:31:27Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-12T21:31:27Z",
-      "note": "COVER OPTIONS postmarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · theatre same-art, c · vault wild)"
-    },
-    {
-      "stage": "adopted",
-      "at": "2026-12-12T23:29:50Z",
-      "note": "from main into main"
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-12T23:29:50Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-12T23:33:16Z",
-      "note": "Cover a chosen and finished as a still (concepts/a.jpg, passes). Flash copy stages copy-2-4 and copy-2-4-cont each hit the 50-call cap having only read files, wrote nothing to carousel.json (slides 2-8 absent). Needs the Sol coordinator: write slides 2-8 from notes.md + cover-strategy.md, Seedream art, render, audit, freshness+desk, cover loop."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-12T23:33:22Z"
-    },
-    {
-      "stage": "copy-2-4",
-      "at": "2026-12-12T23:33:22Z"
-    },
-    {
-      "stage": "copy-5-8",
-      "at": "2026-12-12T23:35:11Z"
-    },
-    {
-      "stage": "copy-fix",
-      "at": "2026-12-12T23:35:22Z"
-    },
-    {
-      "stage": "cover-fix",
-      "at": "2026-12-12T23:58:00Z"
-    },
-    {
-      "stage": "art-2-5",
-      "at": "2026-12-13T00:04:42Z"
-    },
-    {
-      "stage": "art-2-5",
-      "at": "2026-12-13T00:04:52Z"
-    },
-    {
-      "stage": "art-6-8",
-      "at": "2026-12-13T00:06:19Z"
-    },
-    {
-      "stage": "art-6-8",
-      "at": "2026-12-13T00:06:49Z"
-    },
-    {
-      "stage": "compose-2-5",
-      "at": "2026-12-13T00:08:53Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-13T00:08:53Z",
-      "note": "Cover a finished + audit-clean as a still; copy slides 2-8 written (follow check passes); Seedream art for slides 2-8 generated (assets/seedream/slide-N.png). Flash compose-2-5 hit the 50-call cap writing nothing (Flash budget ~$0.22 of 0.40 spent). Left for the Sol coordinator: compose slides 2-8 as build/slides.html + tools/render_slides.py (pattern premarket-2026-12-10), convert carousel.json slides 2-8 to clip shape (engine rejects current shape: slide 1 needs title), run carousel.py, one batched audit/freshness/desk round, then poster.py loop and final render."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-13T00:09:17Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-13T00:13:25Z",
-      "note": "Cover A still and slide art are saved. Flash reached its call caps: first continuation wrote tools/render_slides.py, second wrote no files. Slides 2–8 still need composition and audit/desk review; verify the inconsistent Swiggy three-session gain before approval."
-    }
+ "id": "postmarket-2026-12-11",
+ "started": "2026-12-11T10:04:10Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-11T10:04:10Z",
+   "note": "/postmarket 2026-12-11"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-11T10:04:14Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-11T10:06:24Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-11T10:10:22Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-11T10:10:41Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-11T10:14:38Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-11T10:14:39Z",
+   "note": "Picks, notes, color.json, cover-strategy.md done. Flash hit 25 turns on 3 stages (budget). Seedream art exists but option a (origami still life) ignores the theatre strategy and option c shows a banknote portrait; no poster.json, concepts.json, a/c pages or --options yet. Needs the Sol coordinator."
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-12T21:25:14Z",
+   "note": "from main into main"
+  },
+  {
+   "stage": "cover-art2",
+   "at": "2026-12-12T21:27:19Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-12T21:31:27Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T21:31:27Z",
+   "note": "COVER OPTIONS postmarket-2026-12-11: two covers in RM Inbox → Studio → Cover options (a · theatre same-art, c · vault wild)"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-12T23:29:50Z",
+   "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-12T23:29:50Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-12T23:33:16Z",
+   "note": "Cover a chosen and finished as a still (concepts/a.jpg, passes). Flash copy stages copy-2-4 and copy-2-4-cont each hit the 50-call cap having only read files, wrote nothing to carousel.json (slides 2-8 absent). Needs the Sol coordinator: write slides 2-8 from notes.md + cover-strategy.md, Seedream art, render, audit, freshness+desk, cover loop."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-12T23:33:22Z"
+  },
+  {
+   "stage": "copy-2-4",
+   "at": "2026-12-12T23:33:22Z"
+  },
+  {
+   "stage": "copy-5-8",
+   "at": "2026-12-12T23:35:11Z"
+  },
+  {
+   "stage": "copy-fix",
+   "at": "2026-12-12T23:35:22Z"
+  },
+  {
+   "stage": "cover-fix",
+   "at": "2026-12-12T23:58:00Z"
+  },
+  {
+   "stage": "art-2-5",
+   "at": "2026-12-13T00:04:42Z"
+  },
+  {
+   "stage": "art-2-5",
+   "at": "2026-12-13T00:04:52Z"
+  },
+  {
+   "stage": "art-6-8",
+   "at": "2026-12-13T00:06:19Z"
+  },
+  {
+   "stage": "art-6-8",
+   "at": "2026-12-13T00:06:49Z"
+  },
+  {
+   "stage": "compose-2-5",
+   "at": "2026-12-13T00:08:53Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T00:08:53Z",
+   "note": "Cover a finished + audit-clean as a still; copy slides 2-8 written (follow check passes); Seedream art for slides 2-8 generated (assets/seedream/slide-N.png). Flash compose-2-5 hit the 50-call cap writing nothing (Flash budget ~$0.22 of 0.40 spent). Left for the Sol coordinator: compose slides 2-8 as build/slides.html + tools/render_slides.py (pattern premarket-2026-12-10), convert carousel.json slides 2-8 to clip shape (engine rejects current shape: slide 1 needs title), run carousel.py, one batched audit/freshness/desk round, then poster.py loop and final render."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-13T00:09:17Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-13T00:13:25Z",
+   "note": "Cover A still and slide art are saved. Flash reached its call caps: first continuation wrote tools/render_slides.py, second wrote no files. Slides 2–8 still need composition and audit/desk review; verify the inconsistent Swiggy three-session gain before approval."
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-13T08:04:49Z",
+   "note": "from main into main"
+  }
+ ],
+ "command": "/postmarket 2026-12-11",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "compose-2-5",
+ "updated": "2026-12-13T08:04:49Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "next": "Sol: compose slides 2-8 (build/slides.html + tools/render_slides.py, pattern premarket-2026-12-10), convert to clip shape, carousel.py, audit, freshness+desk, cover loop",
+ "cost": {
+  "session_pct": 7.0,
+  "weekly_pct": 0.0,
+  "account": "B",
+  "accounts": [
+   "B"
   ],
-  "command": "/postmarket 2026-12-11",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "compose-2-5",
-  "updated": "2026-12-13T00:13:25Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "next": "Sol: compose slides 2-8 (build/slides.html + tools/render_slides.py, pattern premarket-2026-12-10), convert to clip shape, carousel.py, audit, freshness+desk, cover loop",
-  "cost": {
+  "by_account": {
+   "B": {
     "session_pct": 7.0,
     "weekly_pct": 0.0,
-    "account": "B",
-    "accounts": [
-      "B"
-    ],
-    "by_account": {
-      "B": {
-        "session_pct": 7.0,
-        "weekly_pct": 0.0,
-        "minutes": 39.6
-      }
-    },
-    "tokens": {
-      "input": 64,
-      "output": 18194,
-      "cache_read": 2783856,
-      "cache_write": 111678,
-      "total": 2913792
-    },
-    "minutes": 39.6,
-    "failovers": 0,
-    "finished": "2026-12-13T00:08:58+00:00",
-    "kind": "revise",
-    "total_pct": 30.0,
-    "runs": 3
+    "minutes": 39.6
+   }
   },
-  "blocked": "Cover A still and slide art are saved. Flash reached its call caps: first continuation wrote tools/render_slides.py, second wrote no files. Slides 2–8 still need composition and audit/desk review; verify the inconsistent Swiggy three-session gain before approval."
+  "tokens": {
+   "input": 64,
+   "output": 18194,
+   "cache_read": 2783856,
+   "cache_write": 111678,
+   "total": 2913792
+  },
+  "minutes": 39.6,
+  "failovers": 0,
+  "finished": "2026-12-13T00:08:58+00:00",
+  "kind": "revise",
+  "total_pct": 30.0,
+  "runs": 3
+ },
+ "blocked": "Cover A still and slide art are saved. Flash reached its call caps: first continuation wrote tools/render_slides.py, second wrote no files. Slides 2–8 still need composition and audit/desk review; verify the inconsistent Swiggy three-session gain before approval."
 }
