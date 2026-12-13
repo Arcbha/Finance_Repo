@@ -83,14 +83,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-13T08:17:05Z"
+  },
+  {
+   "stage": "art-2-4",
+   "at": "2026-12-13T08:20:00Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-2-4",
+ "stage": "art-2-4",
  "next": "Sol: copy slides 5-8 (replace the provisional end slide 5), Seedream art 2-8, compose, audit, freshness+desk, cover loop",
- "updated": "2026-12-13T08:17:05Z",
+ "updated": "2026-12-13T08:20:00Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
