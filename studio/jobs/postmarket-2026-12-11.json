@@ -99,18 +99,22 @@
   {
    "stage": "art-6-8",
    "at": "2026-12-13T00:06:49Z"
+  },
+  {
+   "stage": "compose-2-5",
+   "at": "2026-12-13T00:08:53Z"
   }
  ],
  "command": "/postmarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art-6-8",
- "updated": "2026-12-13T00:06:49Z",
+ "stage": "compose-2-5",
+ "updated": "2026-12-13T00:08:53Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "compose slides",
+ "next": "Sol: compose slides 2-8 (build/slides.html + tools/render_slides.py, pattern premarket-2026-12-10), convert to clip shape, carousel.py, audit, freshness+desk, cover loop",
  "cost": {
   "session_pct": 4.0,
   "weekly_pct": 1.0,
