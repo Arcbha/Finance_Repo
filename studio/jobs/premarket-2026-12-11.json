@@ -87,14 +87,18 @@
   {
    "stage": "art-2-4",
    "at": "2026-12-13T08:20:00Z"
+  },
+  {
+   "stage": "art-2-4",
+   "at": "2026-12-13T08:22:25Z"
   }
  ],
  "command": "/premarket 2026-12-11",
  "pipeline": "carousel",
  "status": "open",
  "stage": "art-2-4",
- "next": "Sol: copy slides 5-8 (replace the provisional end slide 5), Seedream art 2-8, compose, audit, freshness+desk, cover loop",
- "updated": "2026-12-13T08:20:00Z",
+ "next": "Sol: compose slides 2-4 (build/slides.html + render script → build/slide-N.png, set src+frame), render, audit, freshness+desk, cover loop",
+ "updated": "2026-12-13T08:22:25Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
