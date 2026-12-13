@@ -14,13 +14,17 @@
   {
    "stage": "render",
    "at": "2026-12-13T06:25:20Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-13T06:25:21Z"
   }
  ],
  "command": "/flowviz 2026-12-13",
  "pipeline": "flowviz",
- "status": "open",
- "stage": "render",
- "updated": "2026-12-13T06:25:20Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-13T06:25:21Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
