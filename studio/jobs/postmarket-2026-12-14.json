@@ -14,13 +14,17 @@
   {
    "stage": "picks",
    "at": "2026-12-14T10:03:46Z"
+  },
+  {
+   "stage": "desk-picks",
+   "at": "2026-12-14T10:03:48Z"
   }
  ],
  "command": "/postmarket 2026-12-14",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "updated": "2026-12-14T10:03:46Z",
+ "stage": "desk-picks",
+ "updated": "2026-12-14T10:03:48Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
