@@ -5,6 +5,9 @@
   "item": "2026-12-14-midday-menu",
   "prefer": "main",
   "added": "2026-12-14T11:33:11+05:30",
-  "status": "pending",
-  "by": "scheduler"
+  "status": "running",
+  "by": "scheduler",
+  "started": "2026-12-14T11:49:52+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
