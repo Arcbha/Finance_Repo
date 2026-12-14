@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "edition": "evening",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-14T18:55:00+05:30",
   "decide_by": "2026-12-14T19:30:00+05:30",
   "excluded": [
@@ -166,5 +166,8 @@
       ],
       "sources_note": "India Infoline (8 Dec, 726 words, fetched) and ET (8 Dec, https://economictimes.indiatimes.com/markets/stocks/news/data-patterns-bharat-forge-beml-shares-rally-up-to-10-after-winning-rs-15000-crore-stealth-fighter-jet-project/articleshow/136547229.cms) both carry the Rs 15,000-crore AMCA figure, the five prototypes and one test specimen; India Infoline carries the 50/30/20 split. Livemint (14 Dec, 49 words readable) is the reason it is today's story, its body is paywalled. The 14 Dec close (Rs 4,660, Yahoo Finance) had no NSE bhavcopy confirmation (403), so no price figure ships."
     }
-  ]
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-14T19:33:10+05:30",
+  "by": "scheduler"
 }
