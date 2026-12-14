@@ -14,9 +14,11 @@ Editor: "a similar one for post market: what happened during the day — stocks,
 | 3 | `signature-follow` | why it moved | the driver of the day (policy, global, flows, a heavyweight) + **Follow The Rupee Magazine** in the accent |
 | 4 | `data` | sectors | the 2 leading and 2 lagging sectors with their moves |
 | 5 | `wild` | the stock story of the day | the single biggest company move and why |
-| 6 | `explainer` | stocks in the news (4–6) | results, orders, deals, block deals, regulatory action — one plain sentence each, with the day's move |
-| 7 | `proof` | flows, the world and tomorrow (closing) | FII/DII provisional, rupee, Brent, US futures / Asia, tomorrow's calendar (results, data, IPOs) + one closing line — no CTA line (editor 2026-12-01: the "Come back in January / see it this month" tag is gone; the solo follow slide is the one ask) |
+| 6 | `explainer` · **`block: numbered`** (permanent, editor 2026-12-14) | the day's moves / stocks in the news (3–5) | results, orders, deals, block deals, regulatory action — each a figure + one plain line, numbered 01–05, the picture in its own zone (the 11 December "Four reasons money moved" slide; studio/SLIDE-GRAMMAR.md §6) |
+| 7 | `proof` · **`block: bullets`** (permanent, editor 2026-12-14) | flows, the world and tomorrow (closing) | 3–5 bullets, each a bold lead + one clause (the 11 December "The world moved too" slide): FII/DII provisional, rupee, Brent, US futures / Asia, tomorrow's calendar (results, data, IPOs) + one closing line — no CTA line (editor 2026-12-01: the "Come back in January / see it this month" tag is gone; the solo follow slide is the one ask) |
 | 8 | `end` + `follow` | the solo follow slide | the post's own follow head + sub, written from today's session (`follow.py check`, never a library or recent line), "Follow The Rupee Magazine", no figures |
+
+**Slide grammar (editor 2026-12-14, FIRM, studio/SLIDE-GRAMMAR.md):** every headline + its `dek` (1–2 child-simple sentences), one body `block` per slide (slide 2's closes as `rows`, one index a row: Nifty 50, Sensex, Nifty Bank never in one paragraph), text and picture in separate zones, nothing above 124 px but the wordmark; gate "Close format".
 
 **Date label, always (editor 2026-11-27):** the cover shows `<D Month> · Close` (e.g. "28 November · Close"); gate "Date label". Slide 3's follow is a subtle footer + the arrow to Instagram's Follow button, not a bold CTA (engine/CAROUSEL.md § Slide 3 nudge).
 

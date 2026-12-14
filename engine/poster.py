@@ -38,7 +38,7 @@ REGISTRY = POSTERS / "registry.json"
 RECIPES = ROOT / "engine/poster_recipes"
 INDEX = ROOT / "references/index.json"
 GRID_EDGE, GRID_AIM = 54, 72          # carousel grid crop (4:5 → 3:4 takes 34 px a side): text ≥ 54 px from the side edges, aim 72
-COVER_BAR, COVER_FOOT = 110, 92       # a carousel cover leaves the top bar (wordmark) and the footer (Swipe →) to the carousel chrome
+COVER_BAR, COVER_FOOT = 124, 92       # (124 = engine/grammar.py HEADER, E-101) a carousel cover leaves the top bar (wordmark) and the footer (Swipe →) to the carousel chrome
 
 
 class SpecError(Exception):
@@ -1082,13 +1082,15 @@ def audit(slug, d, spec, m, png):
         # the editor's plain sub-heading under the claim (editor 2026-11-29: "mentioned below in sub-heading that Kalyan rose xx% vs xx%
         # of gold … spell it out clearly as explaining to a 10-year-old"): only with editorOverrides.coverSub (the editor's words,
         # verbatim); one data-sub copy line, body size (≤ 48 px), ≤ 30 words, kept out of the 12-word claim budget but still a group
-        sub_ovr = (spec.get("editorOverrides") or {}).get("coverSub")
+        # from 2026-12-14 every cover carries its dek (editor: "The headline should be followed with a sub tagline which explains the
+        # context in one-two sentence max … explaining to the child", studio/SLIDE-GRAMMAR.md §2): poster.json `dek`, one data-sub line
+        sub_ovr = (spec.get("editorOverrides") or {}).get("coverSub") or spec.get("dek")
         subs = [x for x in body if x.get("sub")] if sub_ovr else []
         nw = lambda x: len(re.findall(r"[\w₹$%'’+−-]+", x["text"]))
         sub_ok = len(subs) <= 1 and all(x["role"] == "copy" and x["px"] <= 48 and nw(x) <= 30 for x in subs)
         words = sum(nw(x) for x in body if x not in subs)
         grp = []
-        for x in sorted(body, key=lambda e: e["t"]):
+        for x in sorted((x for x in body if x not in subs or not spec.get("dek")), key=lambda e: e["t"]):   # the dek is the grammar's, not a group
             if not grp or x["t"] - grp[-1]["t"] > 0.5 * max(grp[-1]["px"], x["px"]):
                 grp.append(x)
         check("Cover budget", words <= 12 and len(grp) <= 3 and sub_ok, f"{words} words · {len(grp)} groups"
