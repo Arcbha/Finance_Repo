@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-14",
+  "edition": "midday",
+  "status": "menu",
+  "made": "2026-12-14T11:56:12+05:30",
+  "decide_by": "2026-12-14T12:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "India-Canada CEPA",
+      "why": "today's pre-market carousel pick"
+    },
+    {
+      "subject": "IPO week (Svatantra, Carlsberg India)",
+      "why": "pre-market pick; and IPOs are not a deep-dive subject today"
+    },
+    {
+      "subject": "Nifty 26,000 and central banks",
+      "why": "pre-market pick"
+    },
+    {
+      "subject": "Oracle/Micron week",
+      "why": "pre-market pick"
+    },
+    {
+      "subject": "Oil, Hormuz and Brent",
+      "why": "pre-market pick; Budget 2027-28 oil-shock story also paywalled (51 words) with no second source"
+    },
+    {
+      "subject": "Jewellery retailers",
+      "why": "midday deep dive 2026-12-11"
+    },
+    {
+      "subject": "IndiGo / SpiceJet",
+      "why": "deep dive 2026-12-11/12"
+    },
+    {
+      "subject": "STL",
+      "why": "deep dive in the last 7 days"
+    },
+    {
+      "subject": "Reliance KG-D6",
+      "why": "deep dive in the last 7 days"
+    },
+    {
+      "subject": "Bitcoin",
+      "why": "deep dive in the last 7 days"
+    },
+    {
+      "subject": "SAIL OFS",
+      "why": "deep dive in the last 7 days"
+    },
+    {
+      "subject": "Microfinance",
+      "why": "deep dive in the last 7 days"
+    },
+    {
+      "subject": "Oyo IPO",
+      "why": "deep dive in the last 7 days"
+    },
+    {
+      "subject": "State power IPOs",
+      "why": "deep dive in the last 7 days"
+    },
+    {
+      "subject": "Sebi's 2027 implementation test",
+      "why": "article paywalled at 41 words - cannot confirm two figures in two sources"
+    },
+    {
+      "subject": "PTC Industries prototype pipeline",
+      "why": "paywalled (51 words); no second source for the order-book claims"
+    },
+    {
+      "subject": "December box office / multiplexes",
+      "why": "paywalled (58 words); collection projections single-sourced"
+    },
+    {
+      "subject": "AstraZeneca-Rhythm obesity deal",
+      "why": "reported deal not announced; the $10 bn figure sits in one outlet with no primary filing"
+    },
+    {
+      "subject": "Tips Films delisting",
+      "why": "offer price and floor price appear in one outlet only; no readable exchange filing"
+    },
+    {
+      "subject": "Swiggy, Tanla Platforms, Natco Pharma",
+      "why": "paywalled market reports (24-58 words) with no second source for the move's cause"
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "AJAX Engineering",
+      "title": "A 75% market share, 5% growth, and a 10% jump",
+      "why_today": "AJAX Engineering rose nearly 10% on Monday to an intraday high of Rs 670 on the BSE, its fourth straight up session (about 13% over four sessions), breaking out of the Rs 511-625 range it held since late April 2026, while the Sensex slipped into the red.",
+      "angle": "The chart says breakout; the accounts say slow. H1 FY27 revenue grew just 5.5% to Rs 961.6 crore, yet retail market share in self-loading concrete mixers rose to 75.5% from 70.7% - so the company is winning a market that is barely growing. The 10% move is a range break plus a technical bid, not an earnings surprise; the deep dive explains why share gains in a soft market can still cap profit growth, and what the interim CFO change means for a small cap that retail investors chase on circuit days.",
+      "not_a_repeat": "No deep dive in the last 7 days touched capital goods, construction equipment or AJAX; today's pre-market picks were the Canada FTA, the IPO week, Nifty 26,000, Oracle/Micron and oil.",
+      "figures": [
+        {
+          "text": "Monday's high Rs 670 vs Friday's NSE close Rs 609.05 - about 10%",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "NSE bhavcopy, 11 Dec 2026 (AJAXENGG close 609.05)"
+          ]
+        },
+        {
+          "text": "H1 FY27 revenue Rs 961.6 crore (+5.5% YoY); PAT Rs 106.5 crore (+15.9%); SLCM revenue Rs 783.5 crore",
+          "sources": [
+            "Mint, 14 Dec 2026 (H1 FY27 company numbers)",
+            "NSE bhavcopy, 11 Dec 2026 (market reaction only)"
+          ]
+        },
+        {
+          "text": "Retail SLCM market share 75.5% in H1 FY27 vs 70.7% in H1 FY26",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "NSE company disclosure, 11 Dec 2026 (base price and volumes)"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.livemint.com/market/stock-market-news/ajax-engineering-share-price-jumps-10-stock-gains-17-in-6-months-what-s-driving-the-rally-details-for-shareholders-11797225153915.html",
+        "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11122026.csv"
+      ],
+      "rank_note": "Most in-play stock today with a readable results base and a two-source price check."
+    },
+    {
+      "id": "c2",
+      "lens": "sector",
+      "subject": "PSU banks after the Supreme Court pension order",
+      "title": "PSU banks pay a pension bill they thought closed",
+      "why_today": "The Nifty PSU Bank index was the top sectoral loser on Monday, down 2% by 9:40 am with 10 of 12 constituents in the red, after a Supreme Court order told banks to update retirees' pensions on the RBI formula with arrears from March 2019 - a one-time provisioning hit plus a higher wage bill.",
+      "angle": "The sector had just re-rated on cheap valuations and credit growth; now a court sets the employee cost line for years to come. The deep dive puts the pension arrear on one side of the ledger and the re-rating on the other, and shows retail holders why an off-balance-sheet employee liability lands as a stock move on the first trading day after the order.",
+      "not_a_repeat": "Not in pre-market picks; last week's deep dives covered jewellery, airlines, STL, Reliance KG-D6, bitcoin, SAIL OFS, microfinance, Oyo and state power IPOs - no banks.",
+      "figures": [
+        {
+          "text": "Nifty PSU Bank index Friday close 9,848.75; down 2% Monday morning, top sectoral loser",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "NSE ind_close_all, 11 Dec 2026 (Nifty PSU Bank 9,848.75)"
+          ]
+        },
+        {
+          "text": "Union Bank Rs 205.25 vs Rs 213.34 Friday close (-3.8%); PNB Rs 145.60 vs Rs 150.95 (-3.5%); Canara Rs 132 vs Rs 136 (-2.9%)",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "NSE bhavcopy, 11 Dec 2026 (UNIONBANK, PNB, CANBK closes)"
+          ]
+        },
+        {
+          "text": "Arrears from March 2019 on the RBI pension formula",
+          "sources": [
+            "Mint, 14 Dec 2026 (analyst note on Friday's order)",
+            "NSE corporate filing route pending at script stage"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.livemint.com/market/stock-market-news/nifty-psu-bank-index-falls-2-after-this-supreme-court-order-union-bank-pnb-canara-down-up-to-4-opportunity-to-buy-11797223254549.html",
+        "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11122026.csv"
+      ],
+      "rank_note": "Biggest live market-wide move, but the court trigger rests on one outlet - the script must keep the order's terms qualitative."
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "The rupee's bruising year",
+      "title": "The rupee fell 4% and exporters quietly gained",
+      "why_today": "Monday's essay on the currency's 2026 argues the year that came within a whisker of 100 is ending near 93-94 with a weaker real exchange rate - a competitive edge for exporters that the headline number hides.",
+      "angle": "Retail investors watch the dollar rate and miss the real rate. The deep dive separates nominal from real: a rupee that fell 3-4% in a year with inflation above the US's is a quiet subsidy to IT, pharma and auto-component exporters, and why RBI's swap-and-NOP toolkit can slow a slide but not pick a level.",
+      "not_a_repeat": "The rupee appeared only as a price line in pre-market picks; no deep dive in the last 7 days took an FX subject (bitcoin was a risk-asset story, not the currency).",
+      "figures": [
+        {
+          "text": "2026 record low Rs 96.83 in May; Rs 92.65 on 11 Dec 2026",
+          "sources": [
+            "ET, 14 Dec 2026 (RBI governorship review)",
+            "Mint, 14 Dec 2026 (year near 100 then rebound)"
+          ]
+        },
+        {
+          "text": "Year started just below 90, likely ends 93-94 - about 3-4% depreciation",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "ET, 14 Dec 2026"
+          ]
+        },
+        {
+          "text": "RBI toolkit used through the year: dollar-rupee swaps in Jan 2025 and Jan 2026, NOP cap of $100 mn from March 2026, FCNR(B) swap window in June",
+          "sources": [
+            "ET, 14 Dec 2026",
+            "Mint, 14 Dec 2026 (RBI measures recap in samestory pool)"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.livemint.com/economy/indian-rupee-vs-dollar-trade-uncertainty-us-tariffs-crude-oil-rbi-rate-hike-11797179274867.html",
+        "https://economictimes.indiatimes.com/news/economy/policy/rbis-rupee-measures-dominate-malhotras-2-year-governorship/articleshow/136699369.cms"
+      ],
+      "rank_note": "Two independent outlets agree on levels; Mint is paywalled so the script needs ET's numbers for the detail beats."
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "Quick Heal Technologies",
+      "title": "A 10% circuit built on a blog post",
+      "why_today": "Quick Heal hit the 10% upper circuit on Monday to Rs 255.43 against Friday's close of Rs 232.21, while the Sensex and Nifty slipped - the trigger being Microsoft president Brad Smith's warning that AI agents are getting harder for humans to supervise.",
+      "angle": "A company's own order book did not move; a rival's essay did. The deep dive asks what a 'narrative circuit' is worth: Quick Heal is down 4.23% this year and 31.52% over three years even after Monday's pop, so the lesson for retail money is how fast a cybersecurity headline is priced into a small cap and how little of it is earnings.",
+      "not_a_repeat": "No technology or cybersecurity subject in the last 7 days' deep dives; not part of today's pre-market picks.",
+      "figures": [
+        {
+          "text": "Upper circuit Rs 255.43 vs Friday's NSE close Rs 232.21 (+10%)",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "NSE bhavcopy, 11 Dec 2026 (QUICKHEAL close 232.21)"
+          ]
+        },
+        {
+          "text": "Down 4.23% year-to-date and 31.52% over three years",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "NSE bhavcopy, 11 Dec 2026 (closing price base)"
+          ]
+        },
+        {
+          "text": "Opened Rs 236.03 on the NSE on Monday",
+          "sources": [
+            "Mint, 14 Dec 2026",
+            "NSE bhavcopy, 11 Dec 2026 (previous close 232.21)"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.livemint.com/market/stock-market-news/quick-heal-tech-shares-ai-cybersecurity-stock-rallies-10-despite-sensex-nifty-fall-buy-sell-or-hold-11797221126624.html",
+        "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11122026.csv"
+      ],
+      "rank_note": "Real move, thin cause - best as the lighter fourth option, with a caution tone and no buy/sell call."
+    }
+  ]
+}
