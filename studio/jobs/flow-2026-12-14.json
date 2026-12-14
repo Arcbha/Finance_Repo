@@ -1,0 +1,19 @@
+{
+ "id": "flow-2026-12-14",
+ "started": "2026-12-14T06:08:31Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-14T06:08:31Z",
+   "note": "/flowviz 2026-12-14"
+  }
+ ],
+ "command": "/flowviz 2026-12-14",
+ "pipeline": "reel",
+ "status": "open",
+ "stage": "start",
+ "next": "topic",
+ "updated": "2026-12-14T06:08:31Z",
+ "branch": "main",
+ "where": "github"
+}
