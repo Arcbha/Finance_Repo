@@ -3,6 +3,8 @@
   "recurring": "midday",
   "date": "2026-12-14",
   "slug": "midday-2026-12-14",
-  "status": "started",
-  "started": "2026-12-14T12:33:07+05:30"
+  "status": "failed",
+  "started": "2026-12-14T12:33:07+05:30",
+  "finished": "2026-12-14T12:45:33+05:30",
+  "error": "Seedream 403 at cover options"
 }
