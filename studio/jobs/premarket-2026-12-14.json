@@ -22,16 +22,22 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-14T01:51:46Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-14T01:51:47Z",
+   "note": "Seedream returns HTTP 403 (model activation / project access) on both cover options. Facts, slot plan, palette (color.json) and cover-strategy.md are done; the cover option stills, the 2 options preview and slides 2-8 need Seedream access restored."
   }
  ],
  "command": "/premarket 2026-12-14",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-strategy",
- "updated": "2026-12-14T01:51:46Z",
+ "updated": "2026-12-14T01:51:47Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
  "progress": "",
- "next": "cover option stills (needs Seedream access)"
+ "next": "cover option stills (needs Seedream access)",
+ "blocked": "Seedream returns HTTP 403 (model activation / project access) on both cover options. Facts, slot plan, palette (color.json) and cover-strategy.md are done; the cover option stills, the 2 options preview and slides 2-8 need Seedream access restored."
 }
