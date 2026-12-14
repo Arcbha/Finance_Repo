@@ -80,7 +80,8 @@ class Relay(BaseHTTPRequestHandler):
                 over = spent() >= BUDGET or (TOKEN_LIMIT and edition_budget.total(USAGE) >= TOKEN_LIMIT)
                 if not over:
                     USAGE["requests"] += 1
-            if over:                               # hard cap: the run's Flash budget is spent — workers exit 2, the Sol coordinator takes over
+            if over:
+                OUT.with_suffix(".exhausted").touch()
                 msg = json.dumps({"type": "error", "error": {"type": "budget_exceeded", "message":
                                   f"Flash limit reached: ${spent():.3f}/${BUDGET:.2f}, {edition_budget.total(USAGE)}/{TOKEN_LIMIT} tokens"}}).encode()
                 self.send_response(402); self.send_header("content-type", "application/json")

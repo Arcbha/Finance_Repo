@@ -253,7 +253,13 @@ class RoleServer(socketserver.UnixStreamServer):
                 kind = self.request_kind
                 if not self.carousel_job and (ROOT / "studio/posters" / self.slug / "poster.json").is_file():
                     kind = "poster"
+                denial = self.directory / "seedream-denied"
+                if denial.exists():
+                    return {"error": denial.read_text()}
                 return seedream.generate(ROOT, self.directory, self.seedream_key, self.slug, request, post_kind=kind)
+            except seedream.AccessDenied as exc:
+                denial.write_text(str(exc))
+                return {"error": str(exc)}
             except seedream.ImageError as exc:
                 return {"error": str(exc)}
             except (OSError, ValueError, TypeError, KeyError, AttributeError):

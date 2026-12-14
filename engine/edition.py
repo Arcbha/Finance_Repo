@@ -51,7 +51,7 @@ def applies(slug, spec):
 
 
 def format_for(slug, spec):
-    for prefix, kind in (("premarket-", "pre"), ("postmarket-", "post")):
+    for prefix, kind in (("premarket-", "pre"), ("postmarket-", "post"), ("stock-", "stock")):
         if slug.startswith(prefix):
             return kind
     return spec.get("edition", "explained")
