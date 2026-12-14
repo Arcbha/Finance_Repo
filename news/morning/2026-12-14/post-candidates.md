@@ -1,103 +1,64 @@
-# Post-market candidates · 2026-12-14 (gathered 11:51 IST, news since Mon 14 Dec 09:15)
-573 items read, 28 fresh, 28 stories. Feed errors: 0.
+# Post-market candidates · 2026-12-14 (gathered 15:29 IST, news since Mon 14 Dec 09:15)
+573 items read, 75 fresh, 74 stories. Feed errors: 0.
 
-1. **Sebi to face an implementation test as it heads into 2027** — score 15.9 (1 outlet(s), 1 section(s), results, policy, 2h old)
+1. **AI trade, inflation and central bank decisions: 5 global market themes to watch this week** — score 22.5 (1 outlet(s), 1 section(s), stocks to watch, results, policy, geopolitics, 4h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/markets/us-stocks/news/ai-trade-inflation-and-central-bank-decisions-5-global-market-themes-to-watch-this-week/slideshow/136722143.cms
+
+2. **What could go wrong in 2027? Here are eight risks to the global economy** — score 21.1 (1 outlet(s), 1 section(s), policy, commodities & fx, big move, geopolitics, 2h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/news/economy/finance/what-could-go-wrong-in-2027-here-are-eight-risks-to-the-global-economy-openai-nvidia-lg-energy-solution-binance-jpmorgan-debt-crisis-usa-iran-war-impact-on-taiwan-china-conflict-taiwan-semiconductor-crisis-climate-change-indian-economy/articleshow/136716408.cms
+
+3. **Sebi to drop additional disclosure rules for foreign investors next week: Report** — score 19.1 (1 outlet(s), 1 section(s), flows, policy, calendar today, 2h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/markets/stocks/news/sebi-to-drop-additional-disclosure-rules-for-foreign-investors-next-week-report/articleshow/136720838.cms
+
+4. **Gold rate today: US Fed rate hike buzz fuels fresh sell-off in India; Is it the right time to buy or invest in gold?** — score 18.2 (1 outlet(s), 1 section(s), policy, commodities & fx, calendar today, 1h old)
+   outlets: Mint
+   - https://www.livemint.com/market/commodities/gold-rate-today-us-fed-rate-hike-buzz-fuels-fresh-sell-off-in-india-is-it-the-right-time-to-buy-or-invest-in-gold-11797232403069.html
+
+5. **Vedanta Aluminium shares jump 3%: Anil Agarwal's growth push puts stock in focus; what lies ahead? Check key levels** — score 18.0 (1 outlet(s), 1 section(s), stocks to watch, results, big move, 2h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-price-rises-3-after-major-expansion-push-whats-driving-rally-check-analyst-views-key-levels-11797230752368.html
+
+6. **Share buyback news boosts Patanjali Foods stock with 6% rally - Check board meeting date in December | Buyback details** — score 16.1 (1 outlet(s), 1 section(s), deals & corporate, big move, calendar today, 2h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/share-buyback-news-boosts-patanjali-foods-stock-with-6-rally-check-board-meeting-date-in-december-buyback-details-11797235193605.html
+
+7. **Rupee steady; Goldman sees appeal as hedge against global growth worries** — score 16.1 (1 outlet(s), 1 section(s), flows, commodities & fx, 2h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-steady-goldman-sees-appeal-as-hedge-against-global-growth-worries/articleshow/136720899.cms
+
+8. **Sebi to face an implementation test as it heads into 2027** — score 15.0 (1 outlet(s), 1 section(s), results, policy, 6h old)
    outlets: Mint
    - https://www.livemint.com/market/sebi-reforms-implementation-market-operations-investors-2027-11796815956235.html
 
-2. **India-Canada trade deal impact on Indian stock market: Sparks up to 15% rally in a dozen stocks from these sectors** — score 14.4 (1 outlet(s), 1 section(s), big move, geopolitics, 1h old)
+9. **Centre may raise rooftop solar scheme outlay to  ₹1 trillion** — score 14.8 (1 outlet(s), 1 section(s), policy, calendar today, 3h old)
+   outlets: Mint
+   - https://www.livemint.com/industry/pm-surya-ghar-scheme-outlay-may-rise-to-rs-1-trillion-in-budget-11797221491977.html
+
+10. **Data Patterns has growth levers beyond AMCA, but execution is key** — score 14.5 (1 outlet(s), 1 section(s), results, big move, 0h old)
+   outlets: Mint
+   - https://www.livemint.com/market/mark-to-market/data-patterns-has-growth-levers-beyond-amca-but-execution-is-key-11797237139477.html
+
+11. **26% up in 2026! Small-cap multibagger textile stock hits 52-week high on India-Canada trade deal | Check share returns** — score 14.4 (1 outlet(s), 1 section(s), big move, geopolitics, 0h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/smallcap-multibagger-textile-stock-gokaldas-exports-hits-52-week-high-on-india-canada-trade-deal-check-share-returns-11797239748242.html
+   - https://www.livemint.com/market/stock-market-news/116-ytd-returns-small-cap-chemical-stock-shalimar-paints-hits-52-week-high-after-this-update-check-stock-returns-11797228143094.html
+
+12. **Penny stock under Re 1: Reverse stock split after sub-division, check record date and other details; do you own?** — score 14.2 (1 outlet(s), 1 section(s), deals & corporate, calendar today, 1h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/penny-stock-under-re-1-reverse-stock-split-after-sub-division-check-record-date-and-other-details-do-you-own-11797237474665.html
+
+13. **Up 104% in three years! Avanti Feeds shares skyrocket 13% on India-Canada trade deal | Check stock returns** — score 13.9 (1 outlet(s), 1 section(s), geopolitics, calendar today, 2h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/up-104-up-in-three-years-avanti-feeds-shares-skyrocket-13-on-india-canada-trade-deal-check-stock-returns-11797230734631.html
+
+14. **India-Canada trade deal impact on Indian stock market: Sparks up to 15% rally in a dozen stocks from these sectors** — score 13.5 (1 outlet(s), 1 section(s), big move, geopolitics, 4h old)
    outlets: Mint
    - https://www.livemint.com/market/stock-market-news/indiacanada-trade-deal-impact-on-indian-stock-market-sparks-up-to-15-rally-in-a-dozen-stocks-from-these-sectors-11797226815688.html
 
-3. **Atomberg Technologies IPO booked over 400% on Day 2; NIIs lead demand** — score 14.4 (1 outlet(s), 1 section(s), results, ipo, 0h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/ipos/fpos/atomberg-technologies-ipo-booked-over-400-on-day-2-niis-lead-demand/articleshow/136716937.cms
-
-4. **AJAX Engineering share price jumps 10%; stock gains 17% in 6 months — What’s driving the rally? Details for shareholders** — score 14.3 (1 outlet(s), 1 section(s), results, big move, 1h old)
+15. **AJAX Engineering share price jumps 10%; stock gains 17% in 6 months — What’s driving the rally? Details for shareholders** — score 13.4 (1 outlet(s), 1 section(s), results, big move, 4h old)
    outlets: Mint
    - https://www.livemint.com/market/stock-market-news/ajax-engineering-share-price-jumps-10-stock-gains-17-in-6-months-what-s-driving-the-rally-details-for-shareholders-11797225153915.html
-
-5. **Natco Pharma shares jump 5% after 3% fall in 2026; market experts see more returns in future | Check target, stop-loss** — score 13.3 (1 outlet(s), 1 section(s), big move, calendar today, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/natco-pharma-shares-jump-5-after-3-fall-in-2026-market-experts-see-more-returns-in-future-check-target-stoploss-11797224607139.html
-
-6. **Taiwan Dollar Tests Decade-Long Link to Greenback on Stock Rout** — score 12.5 (1 outlet(s), 1 section(s), geopolitics, 0h old)
-   outlets: Mint
-   - https://www.livemint.com/market/taiwan-dollar-tests-decade-long-link-to-greenback-on-stock-rout-11797228579787.html
-
-7. **Tanla Platforms share price falls over 3%; stock down 15% in a month — What do technical analysts say? Check key levels** — score 12.4 (1 outlet(s), 1 section(s), results, 0h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/tanla-platforms-share-price-falls-over-3-stock-down-15-in-a-month-what-do-technical-analysts-say-check-key-levels-11797227378412.html
-
-8. **A bruising year for the rupee may have a silver lining in competitiveness** — score 12.3 (1 outlet(s), 1 section(s), commodities & fx, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/economy/indian-rupee-vs-dollar-trade-uncertainty-us-tariffs-crude-oil-rbi-rate-hike-11797179274867.html
-
-9. **Can AstraZeneca challenge Eli Lilly, Novo Nordisk with $10 bn acquisition of obesity drugmaker Rhythm Pharmaceuticals?** — score 12.2 (1 outlet(s), 1 section(s), deals & corporate, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/can-astrazeneca-challenge-eli-lilly-novo-nordisk-with-10-billion-acquisition-of-obesity-drugmaker-rhythm-pharmaceutica-11797223819911.html
-
-10. **Avengers: Doomsday, Dune 3, King: a crowded December for cinemas** — score 12.2 (1 outlet(s), 1 section(s), results, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/industry/media/avengers-doomsday-dune-3-king-release-date-crowded-december-for-cinemas-11797152908308.html
-
-11. **Swiggy shares dip 4% after three straight sessions of gains; opportunity to buy? Experts' views, target price, stop-loss** — score 11.1 (1 outlet(s), 1 section(s), calendar today, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/swiggy-shares-dip-4-after-three-straight-sessions-of-gains-opportunity-to-buy-experts-views-target-price-stoploss-11797221464888.html
-
-12. **Quick Heal Tech shares: AI cybersecurity stock rallies 10% despite Sensex, Nifty fall; buy, sell or hold?** — score 11.1 (1 outlet(s), 1 section(s), calendar today, 2h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/quick-heal-tech-shares-ai-cybersecurity-stock-rallies-10-despite-sensex-nifty-fall-buy-sell-or-hold-11797221126624.html
-
-13. **Tips Films shares jump 4% as promoters push for delisting; stock gains 15% in 3 months| What lies ahead for small-cap co** — score 11.1 (1 outlet(s), 1 section(s), big move, 2h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/tips-films-shares-jump-4-as-promoters-push-for-delisting-stock-gains-15-in-3-months-what-lies-ahead-for-small-cap-co-11797221321811.html
-
-14. **OYO IPO Day 2 Live Updates: OYO IPO subscribed 50% on day 2 so far, led by retail investors demand. Should you apply?** — score 11.0 (1 outlet(s), 1 section(s), ipo, 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/stocks/live-blog/oyo-ipo-live-updates-oravel-stays-prism-oyo-ipo-subscription-price-band-listing-date-etmarkets-latest-news/liveblog/136715386.cms
-
-15. **‘I love Prime Minister Modi’: Apple boss Tim Cook reacts to meeting Indian PM at 21st G20 Leaders’ Summit** — score 10.9 (1 outlet(s), 1 section(s), calendar today, 3h old)
-   outlets: Mint
-   - https://www.livemint.com/news/india/i-love-prime-minister-modi-apple-boss-tim-cook-reacts-to-meeting-indian-pm-at-21st-g20-leaders-summit-11797219615842.html
-
-16. **Turf Wars and Price Cuts Jolt Europe’s Patchy Market Plumbing** — score 9.4 (1 outlet(s), 1 section(s), 0h old)
-   outlets: Mint
-   - https://www.livemint.com/market/turf-wars-and-price-cuts-jolt-europe-s-patchy-market-plumbing-11797228453967.html
-
-17. **Panama pitches India trade pact, manufacturing base to tap Latin American market** — score 9.4 (1 outlet(s), 1 section(s), 0h old)
-   outlets: Mint
-   - https://www.livemint.com/news/india/panama-pitches-india-trade-pact-manufacturing-base-to-tap-latin-american-market-11797221662221.html
-
-18. **No signboards: how hard-to-find speakeasies are putting tight spaces to work in metros** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/signboards-speakeasy-bars-monetize-small-spaces-metros-11797185061834.html
-
-19. **Unpaid traffic challans: Rajasthan tightens rules, vehicle services may be blocked after 120 days; check fines and rules** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/news/india/unpaid-traffic-challans-rajasthan-tightens-rules-vehicle-services-may-be-blocked-after-120-days-check-fines-and-rules-11797224085806.html
-
-20. **Aakash plots post-Byju’s growth plan, but its balance sheet tells a tougher story** — score 9.2 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/aakash-educational-services-byjus-insolvency-jee-neet-coaching-india-11797150419576.html
-
-21. **12 IPOs to track this week. Check price bands, issue sizes before subscription** — score 9.2 (1 outlet(s), 1 section(s), 1h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/stocks/news/12-ipos-to-track-this-week-check-price-bands-issue-sizes-before-subscription/slideshow/136716531.cms
-
-22. **Nifty PSU Bank index falls 2% after This Supreme Court order; Union Bank, PNB, Canara down up to 4%; Opportunity to buy?** — score 9.1 (1 outlet(s), 1 section(s), 2h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/nifty-psu-bank-index-falls-2-after-this-supreme-court-order-union-bank-pnb-canara-down-up-to-4-opportunity-to-buy-11797223254549.html
-
-23. **PTC Industries’ prototype development pipeline should not be treated as order book** — score 9.1 (1 outlet(s), 1 section(s), 2h old)
-   outlets: Mint
-   - https://www.livemint.com/market/mark-to-market/ptc-industries-prototype-pipeline-order-book-11797219178472.html
-
-24. **Who is Gaurav Jindal? Meet the former BCG partner joining Blackstone’s AI push in Asia** — score 9.1 (1 outlet(s), 1 section(s), 2h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/who-is-gaurav-jindal-meet-the-former-bcg-partner-joining-blackstone-s-ai-push-in-asia-11797223070462.html
-
-25. **Tech tycoon Premji’s family office bets on infrastructure assets** — score 9.0 (1 outlet(s), 1 section(s), 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/news/economy/infrastructure/tech-tycoon-premjis-family-office-bets-on-infrastructure-assets/articleshow/136715287.cms
 
