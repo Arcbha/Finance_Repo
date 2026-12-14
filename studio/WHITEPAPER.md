@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-13 20:14 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-14 23:11 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -132,6 +132,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 #### Studio rules
 - **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
 - **Freshness = the freshness agent** (editor 2026-11-30: "How many detectors we will make … find the reason why it lands back to such designs repetitive", E-077): before concepts it shows the last 5 posts and what rests (`engine/sameness.py brief`); after the render it names every visual element in plain words into `studio/carousels/sameness.json` and fails anything seen in ≥ 2 of the last 5 posts — any shape, prop, l…
+- **Slide grammar** (editor 2026-12-14, FIRM, E-101): `studio/SLIDE-GRAMMAR.md` — one structure decided once by the planner (headline + child-simple dek, one body block: rows · numbered · bullets · para ≤ 3 lines, a `picture` plan, literal first), filled by the builders with `engine/runtime/grammar.css`; nothing above 124 px but the wordmark; text and picture in separate zones; only the plan's words print; one picture…
 - **Layout rotates, only the type is fixed** (editor 2026-11-30, E-078): every carousel slide declares `layout` (engine/carousel.py LAYOUTS), gate "Layout rotation"; spacing stays consistent within a layout.
 - **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Spacing = the spacer agent** (editor 2026-11-27, after the cover's date label crowded the headline — "the second time we have made this mistake"): it plans the post's gap table after the storyboard and fixes every slide before the final render; `engine/spacing.py` measures each slide's page (no overlaps, the house minimum per pair, the same gap on every slide) and gate "Spacing" fails the carousel otherwise.
@@ -143,7 +144,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (84)
+### Audit gates — carousel (85)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -168,6 +169,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
 | Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
 | Spacing | no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent) |
+| Brand logo | the end card and every brand mark use the editor's logo (engine/brand.json `logo`: red disc, ₹, rule, serif caps) — never an “RM” disc |
 | Pictures load | no broken-image icon or empty frame: every <img> on a slide page resolves (paths are relative to the page — build/slides.html needs ../assets/…, not ../../assets/…) |
 | Audit read every slide | a gate that reads nothing fails instead of passing (E-060) |
 | Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
