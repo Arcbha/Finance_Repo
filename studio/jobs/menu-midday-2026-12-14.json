@@ -14,13 +14,16 @@
   {
    "stage": "desk-picks",
    "at": "2026-12-14T06:28:01Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-14T06:28:01Z"
   }
  ],
  "command": "/deepdive-menu midday 2026-12-14",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk-picks",
- "next": "gather",
+ "status": "done",
+ "stage": "done",
  "updated": "2026-12-14T06:28:01Z",
  "branch": "main",
  "where": "github",
