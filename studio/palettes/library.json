@@ -259,7 +259,12 @@
     "Coolors: Trending"
    ],
    "likes": "17.3K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "midday-2026-12-14",
+     "date": "2026-12-14"
+    }
+   ],
    "last_trending": "2026-12-14",
    "source": {
     "name": "Coolors",
@@ -437,6 +442,10 @@
     {
      "slug": "postmarket-2026-12-10-cover",
      "date": "2026-12-10"
+    },
+    {
+     "slug": "midday-2026-12-14",
+     "date": "2026-12-14"
     }
    ],
    "last_trending": "2026-12-14",
@@ -487,6 +496,10 @@
     {
      "slug": "midday-2026-12-11",
      "date": "2026-12-11"
+    },
+    {
+     "slug": "midday-2026-12-14",
+     "date": "2026-12-14"
     }
    ],
    "last_trending": "2026-12-14",

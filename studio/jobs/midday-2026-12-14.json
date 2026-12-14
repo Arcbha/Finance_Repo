@@ -14,16 +14,20 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-14T07:10:17Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-14T07:13:40Z"
   }
  ],
  "command": "/deepdive midday 2026-12-14",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts-plan",
- "next": "cover options (poster-artist)",
- "updated": "2026-12-14T07:10:17Z",
+ "stage": "cover-strategy",
+ "next": "Sol: upscale bookmark, Seedream option-a/c stills, poster.py concepts, carousel.py --options",
+ "updated": "2026-12-14T07:13:40Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist (Opus)",
  "progress": ""
 }
