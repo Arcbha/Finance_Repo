@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-14",
+  "edition": "evening",
+  "status": "menu",
+  "made": "2026-12-14T18:55:00+05:30",
+  "decide_by": "2026-12-14T19:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "AJAX Engineering",
+      "why": "midday deep dive 14 Dec c1, auto-chosen"
+    },
+    {
+      "subject": "The rupee's slide against the dollar",
+      "why": "midday deep-dive candidate 14 Dec; also pre-market 14 Dec (rupee at 91.65)"
+    },
+    {
+      "subject": "PSU banks after the Supreme Court pension order",
+      "why": "midday deep-dive candidate 14 Dec and post-market 14 Dec story"
+    },
+    {
+      "subject": "Quick Heal Technologies",
+      "why": "midday deep-dive candidate 14 Dec"
+    },
+    {
+      "subject": "India-Canada $50 bn trade and investment deal",
+      "why": "pre-market 14 Dec lead, also 12 Dec midday"
+    },
+    {
+      "subject": "The Rs 5,000-crore IPO week / anchor books",
+      "why": "pre-market 14 Dec and 11 Dec evening"
+    },
+    {
+      "subject": "Nifty near 26,000 (S2) / Sensex round number",
+      "why": "pre-market 14 Dec S2"
+    },
+    {
+      "subject": "Central banks tightening; Strait of Hormuz; oil",
+      "why": "pre-market 14 Dec S3; also 9-11 Dec posts"
+    },
+    {
+      "subject": "Gold crash and jewellery retailers",
+      "why": "11 Dec midday (jewellery retailers) and 9 Dec evening (gold); gold repeats within seven days"
+    },
+    {
+      "subject": "India's defence manufacturers global revenue rankings",
+      "why": "8 Dec midday candidate"
+    },
+    {
+      "subject": "SpiceJet auditor exit",
+      "why": "12 Dec midday"
+    },
+    {
+      "subject": "Tata Sons listing deadline",
+      "why": "9 Dec evening and 11 Dec pre-market"
+    },
+    {
+      "subject": "PM Surya Ghar rooftop solar outlay",
+      "why": "paywalled today (48 words read) and no second outlet carries the Rs 1-trillion outlay figure; dropped rather than shipped single-source"
+    },
+    {
+      "subject": "US Fed rate hike buzz and the gold/silver sell-off",
+      "why": "same as gold: 9 Dec evening, 11 Dec post-market"
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "macro",
+      "subject": "November retail inflation at 6.17% and the RBI's 6% line",
+      "title": "Inflation stays above 6% and the RBI is cornered",
+      "cover_claim": "6.17%: second month above the RBI's line",
+      "why_today": "November CPI came in at 6.17% on 14 December, up from 6.09% in October, a second straight month above the RBI's 6% upper tolerance limit while food inflation climbed to 9.04%, and Finance Minister Nirmala Sitharaman was quoted saying the government is not comfortable with retail inflation at 6%.",
+      "angle": "Everyone reads 6.17% as bad news. The story is the trap: the Monetary Policy Committee already hiked the repo rate by 50 basis points to 6% on 4 December, a move larger than analysts expected, and the Finance Minister has said the government is not comfortable with retail inflation at 6%. Wholesale inflation easing to 11.92% from 12.29% says the pipeline is cooling while the headline refuses to fall, which leaves the central bank with little room to cut and the household with no relief on an EMI.",
+      "not_a_repeat": "No deep dive in the last seven days did inflation or the RBI's policy trade-off (12-10 HFCL/Tata Sons, 12-11 jewellery/10-year bond, 12-12 SAIL, 12-13 Carlsberg); pre-market 14 Dec led on the Canada deal, IPO week and Nifty, and post-market 14 Dec led on the PSU-bank pension order — CPI 6.17% was only a one-line item in the post-market candidate feed, so the deep dive goes far beyond it: the 4 Dec 50 bps hike, the food pipeline vs headline gap, and what it means for EMIs and rate-sensitive stocks.",
+      "figures": [
+        "Retail inflation 6.17% in November 2026, up from 6.09% in October, and above the RBI's 6% tolerance band for a second month (Livemint, ET Indicators)",
+        "Food price inflation 9.04% in November, food being nearly 40% of the CPI basket (Livemint, ET Indicators)",
+        "Wholesale price inflation eased to 11.92% in November from 12.29% in October (Livemint, ET Indicators)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/economy/india-retail-inflation-november-economy-growth-11797226880583.html"
+        },
+        {
+          "outlet": "ET Indicators",
+          "url": "https://economictimes.indiatimes.com/news/economy/indicators"
+        }
+      ],
+      "sources_note": "Both fetched 14 Dec. 6.17% (Nov) vs 6.09% (Oct), food 9.04% and WPI 11.92% vs 12.29% appear in both texts. Primary data: MoSPI/NSSO CPI release, 14 December (NSO portal page fetched today as story-20261214-1310). The repo at 6% after the 50 bps raise of 4 December is stated in the Livemint text; the ET indicators page says the RBI raised the policy rate to address price pressures."
+    },
+    {
+      "id": "c2",
+      "lens": "macro",
+      "subject": "SEBI on longer equity trading hours",
+      "title": "SEBI won't keep the markets open late after all",
+      "cover_claim": "SEBI: longer trading hours not a priority",
+      "why_today": "Two papers reported on 14 December that SEBI is not prioritising longer equity market trading hours, citing the ecosystem cost to brokers and liquidity worries, and instead plans a securities lending and borrowing (SLB) framework consultation paper.",
+      "angle": "The debate was framed as convenience for the retail investor who wants to react to London and New York. SEBI's answer says what a market session really is: a cost structure and a shared set of back-office, margin and clearing arrangements, where extending the day spreads liquidity thin instead of creating it. The regulator betting on an SLB framework first tells you it wants more supply of stocks available to borrow, not more hours of screen time.",
+      "not_a_repeat": "Nothing in the last seven days of deep dives, or in the 14 December pre-markets and post-market, touched market structure or the regulator; midday's three candidates were AJAX Engineering, the rupee and PSU banks.",
+      "figures": [
+        "SEBI is not prioritising longer equity market trading hours, citing ecosystem costs and liquidity concerns (Livemint, ET)",
+        "SEBI plans a consultation paper on the securities lending and borrowing (SLB) framework in January 2027 (Livemint, ET)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/stock-market-news/sebi-not-keen-on-extending-indian-stock-market-trading-hours-like-nasdaq-cash-liquidity-remains-priority-report-11797246800480.html"
+        },
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/stocks/news/extending-equity-market-hours-not-a-priority-for-sebi-focus-on-improving-liquiditysources/articleshow/136729151.cms"
+        }
+      ],
+      "sources_note": "Livemint (sebi-not-keen-extending-indian) and ET (extending-equity-market-hours-not) fetched 14 Dec; both report SEBI is not prioritising longer trading hours (ecosystem cost, liquidity) and plans an SLB consultation paper in January. The outstanding MTF book (~Rs 1.53 lakh crore, +29% YoY) and some other numbers appear in one article only and are left out."
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "Fitch's Global Economic Outlook on India's growth",
+      "title": "Fitch cuts India's 2027 growth to 7%, flags AI",
+      "cover_claim": "Fitch: India 7% in 2027, 6.7% in 2028",
+      "why_today": "Fitch's Global Economic Outlook on 14 December put India's GDP growth at 7% in 2027, down from 7.6% projected for 2026, and 6.7% in 2028, warning that rapid AI adoption and automation could remove jobs faster than new ones are created.",
+      "angle": "The headline is the downgrade of a growth forecast. The sharper point is what a rating agency is now modelling: that a country whose young buyers drive consumption can slow because the jobs machine goes quiet, not because demand goes cold. Nominal GDP growing 12.5% in the September quarter tells you the nominal number is fine; Fitch is asking whether real jobs keep up.",
+      "not_a_repeat": "No deep dive in the last seven days or any 14 December post was on global growth forecasts or AI's employment risk; the day's equity stories were AJAX Engineering, the rupee and the PSU banks.",
+      "figures": [
+        "Fitch projects India's GDP growth at 7% in 2027, down from 7.6% in 2026, and 6.7% in 2028 (Livemint, BusinessLine)",
+        "Fitch warns that rapid AI adoption and automation could pressure routine work in India's IT services and business-process outsourcing sectors (Livemint, BusinessLine)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/economy/indias-gdp-growth-to-slow-to-7-in-2027-flags-risks-from-ai-automation-higher-costs-fitch-hereswhat-report-sa-11797241689502.html"
+        },
+        {
+          "outlet": "BusinessLine",
+          "url": "https://www.thehindubusinessline.com/economy/indias-gdp-growth-to-moderate-to-7-in-2027-says-fitch/article71813016.ece"
+        }
+      ],
+      "sources_note": "Livemint and BusinessLine (fetched 14 Dec as news/inbox/fitch-projects-india-s-gdp) both carry 7% in 2027, 6.7% in 2028; BusinessLine carries 7.6% in 2026 and the AI/automation and cost risks. Fitch's 4.8% inflation forecast appears in one fetched text only and is not shipped."
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "Data Patterns and the Rs 15,000-crore AMCA prototype contract",
+      "title": "Data Patterns: 20% of a fighter jet bet",
+      "cover_claim": "Data Patterns: 20% of the AMCA prototype bet",
+      "why_today": "The stock was back in focus on 14 December after reports that the Bharat Forge-led consortium it joined with BEML has emerged as the lowest bidder for the Rs 15,000-crore Advanced Medium Combat Aircraft prototype programme, with the revenue split put at 50% Bharat Forge, 30% BEML and 20% Data Patterns and contract negotiations targeted for December 2026.",
+      "angle": "The cheer is about a fifth-generation fighter. The money question is what 20% of a development contract actually pays a small-cap electronics firm: it is a five-prototype, one-test-specimen engineering job with the Aeronautical Development Agency, not a production order, and the first flying prototype is years away. The market is pricing a defence revenue stream that has not yet been signed.",
+      "not_a_repeat": "8 December's midday candidate was the list of Indian defence manufacturers in a global revenue ranking, not the AMCA award; the 14 December pre/post and midday stayed on the rupee, AJAX Engineering and PSU banks. Today's angle is contract structure and execution risk, not the 8 December rally headline.",
+      "figures": [
+        "The Bharat Forge-led consortium with BEML and Data Patterns emerged as the lowest (L1) bidder for the Rs 15,000-crore AMCA programme: 50% Bharat Forge, 30% BEML, 20% Data Patterns (India Infoline, ET)",
+        "The contract covers five flying prototypes and one structural test specimen of the fifth-generation fighter, with the consortium working with DRDO's Aeronautical Development Agency (India Infoline, ET)",
+        "On 8 December the three stocks rallied on the reported award: Data Patterns up to 13% in the morning (India Infoline), ET reported up to 10% for the three; no order had been signed"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/mark-to-market/data-patterns-has-growth-levers-beyond-amca-but-execution-is-key-11797237139477.html"
+        },
+        {
+          "outlet": "India Infoline",
+          "url": "https://www.indiainfoline.com/news/companies/data-patterns-beml-bharat-forge-share-price-defence-stocks-rally-up-to-13-on-15000-crore-amca-programme-bid"
+        }
+      ],
+      "sources_note": "India Infoline (8 Dec, 726 words, fetched) and ET (8 Dec, https://economictimes.indiatimes.com/markets/stocks/news/data-patterns-bharat-forge-beml-shares-rally-up-to-10-after-winning-rs-15000-crore-stealth-fighter-jet-project/articleshow/136547229.cms) both carry the Rs 15,000-crore AMCA figure, the five prototypes and one test specimen; India Infoline carries the 50/30/20 split. Livemint (14 Dec, 49 words readable) is the reason it is today's story, its body is paywalled. The 14 Dec close (Rs 4,660, Yahoo Finance) had no NSE bhavcopy confirmation (403), so no price figure ships."
+    }
+  ]
+}
