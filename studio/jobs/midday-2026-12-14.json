@@ -18,16 +18,20 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-14T07:13:40Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-14T07:15:33Z"
   }
  ],
  "command": "/deepdive midday 2026-12-14",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy",
- "next": "Sol: upscale bookmark, Seedream option-a/c stills, poster.py concepts, carousel.py --options",
- "updated": "2026-12-14T07:13:40Z",
+ "stage": "cover-options",
+ "next": "cover a/c stills once Seedream works",
+ "updated": "2026-12-14T07:15:33Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist (Opus)",
+ "agent": "flash",
  "progress": ""
 }
