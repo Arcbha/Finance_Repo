@@ -22,16 +22,22 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-14T10:08:03Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-14T10:10:43Z",
+   "note": "Seedream 5.5 HTTP 403 (model activation / project access); picks, desk, palette and cover strategy ready, statue x4 crop prepared. Restore access, re-run stage cover-options (a i2i + c new, poster.py render+concepts, carousel.py --options)."
   }
  ],
  "command": "/postmarket 2026-12-14",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-strategy",
- "updated": "2026-12-14T10:08:03Z",
+ "updated": "2026-12-14T10:10:43Z",
  "branch": "main",
  "where": "github",
  "agent": "opus",
  "progress": "",
- "next": "Sol: cover options a/c stills per cover-strategy.md (Seedream), poster.py render + concepts, carousel.py --options"
+ "next": "Sol: cover options a/c stills per cover-strategy.md (Seedream), poster.py render + concepts, carousel.py --options",
+ "blocked": "Seedream 5.5 HTTP 403 (model activation / project access); picks, desk, palette and cover strategy ready, statue x4 crop prepared. Restore access, re-run stage cover-options (a i2i + c new, poster.py render+concepts, carousel.py --options)."
 }
