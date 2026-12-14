@@ -1,15 +1,17 @@
 """Bounded carousel copy draft, preflight and optional comparison rows."""
 
 import argparse
+import fcntl
 import hashlib
-import html
 import json
 import os
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import grammar
+from edition_graphic import bars, check_render
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMATS = {
@@ -55,34 +57,13 @@ def format_for(slug, spec):
     return spec.get("edition", "explained")
 
 
-def bars(slide, n):
-    """Generate a zero-based comparison directly from existing public rows."""
-    rows = slide.get("rows", [])
-    if n not in (2, 3) or slide.get("block") != "rows" or not 2 <= len(rows) <= 4:
-        raise ValueError("use 2–4 rows on slide 2 or 3")
-    if not slide.get("cite") or not slide.get("comparison"):
-        raise ValueError("supply cite and comparison (what the same-unit rows reveal)")
-    parsed = []
-    for row in rows:
-        match = re.fullmatch(r"(₹?)(\d+(?:\.\d+)?)(%?)", str(row.get("value", "")))
-        if not row.get("name") or not match or match[1] and match[3] or row.get("change"):
-            raise ValueError("use named non-negative rows with plain numbers, ₹ or %, no change column")
-        parsed.append((match[1], float(match[2]), match[3]))
-    top = max(x[1] for x in parsed)
-    if len({(a, c) for a, b, c in parsed}) != 1 or len(set(parsed)) == 1 or top == float("inf"):
-        raise ValueError("compare different finite values in the same unit")
-    lines = []
-    for row, (_, value, _) in zip(rows, parsed):
-        lines.append(
-            f"<div><b>{html.escape(str(row['name']))}</b><strong>{html.escape(str(row['value']))}</strong>"
-            f'<i style="width:{100 * (value / top):.5f}%"></i></div>'
-        )
-    return '<div class="g-body g-comparison">' + "".join(lines) + "</div>"
-
-
 def source_ok(slide, notes):
     ref = slide.get("cite")
-    return isinstance(ref, str) and len(ref.strip()) >= 3 and ref.strip() in notes
+    return (
+        isinstance(ref, str)
+        and len(ref.strip()) >= 3
+        and re.search(r"(?<![\w-])" + re.escape(ref.strip()) + r"(?![\w-])", notes) is not None
+    )
 
 
 def copy_errors(n, slide):
@@ -114,7 +95,9 @@ def copy_errors(n, slide):
 def problems(slug, spec, notes, measured=None):
     errors = []
     slides = spec["slides"]
-    if format_for(slug, spec) not in FORMATS:
+    if format_for(slug, spec) not in FORMATS or spec.get("edition", format_for(slug, spec)) != format_for(
+        slug, spec
+    ):
         errors.append("unknown edition")
     stories = charts = 0
     seen = set()
@@ -130,6 +113,7 @@ def problems(slug, spec, notes, measured=None):
                     errors.append(f"slide {n}: explain {hit[0]} at first use")
         if (
             slide.get("fact")
+            or slide.get("graphic")
             or slide.get("comparison")
             or slide.get("who")
             or (1 < n <= len(slides) - 2 and slide.get("block") == "para")
@@ -147,21 +131,13 @@ def problems(slug, spec, notes, measured=None):
                 rendered = [b["text"] for b in r.get("blocks", [])]
                 if r.get("source") and not grammar.dek_shown(slide.get("dek", ""), rendered):
                     errors.append(f"slide {n}: missing explanation on render")
-        if slide.get("comparison"):
+        if slide.get("comparison") or slide.get("graphic"):
             charts += 1
             try:
                 bars(slide, n)
                 if measured is not None:
                     actual = measured.get(n, {}).get("comparisons", [])
-                    expected = [[str(x["name"]), str(x["value"])] for x in slide["rows"]]
-                    if (
-                        len(actual) != len(expected)
-                        or [a[:2] for a in actual] != expected
-                        or any(
-                            abs(a[2] - float(w)) > 0.02
-                            for a, w in zip(actual, re.findall(r"width:([\d.]+)%", bars(slide, n)))
-                        )
-                    ):
+                    if not check_render(slide, n, actual):
                         errors.append(f"slide {n}: comparison labels or bar widths differ from rows")
             except ValueError as exc:
                 errors.append(f"slide {n}: {exc}")
@@ -173,12 +149,17 @@ def problems(slug, spec, notes, measured=None):
 
 
 def draft(slug, spec, notes):
-    import flash_agent
-
     brief = {}
     for i, s in enumerate(spec["slides"], 1):
+        if s.get("type") == "end":
+            continue
         if not s.get("fact"):
-            if 1 < i <= len(spec["slides"]) - 2 and s.get("block") == "para":
+            if (
+                s.get("comparison")
+                or s.get("graphic")
+                or s.get("who")
+                or (1 < i <= len(spec["slides"]) - 2 and s.get("block") == "para")
+            ):
                 raise ValueError(f"slide {i}: missing fact")
             continue
         if not source_ok(s, notes):
@@ -187,11 +168,26 @@ def draft(slug, spec, notes):
             raise ValueError(f"slide {i}: missing who")
         brief[str(i)] = {k: s[k] for k in ("fact", "who", "block", "rows", "items", "bullets") if k in s}
     payload = json.dumps([FORMATS[format_for(slug, spec)], brief], ensure_ascii=False)
-    if not brief or len(payload.encode()) > 8000:
+    if not any(k != "1" for k in brief) or len(payload.encode()) > 8000:
         raise ValueError("need a sourced brief of at most 8000 bytes")
+    if spec.get("edition", format_for(slug, spec)) != format_for(slug, spec):
+        raise ValueError("edition conflicts with slug")
+    graphics = [i for i, s in enumerate(spec["slides"], 1) if s.get("comparison") or s.get("graphic")]
+    if len(graphics) > 1:
+        raise ValueError("choose one graphic")
+    for i in graphics:
+        bars(spec["slides"][i - 1], i)
     # A resumed planner can recover the same draft without paying for it again.
-    key = hashlib.sha256((SYSTEM + payload).encode()).hexdigest()
+    key = hashlib.sha256((slug + SYSTEM + payload).encode()).hexdigest()
     cache = Path(os.environ.get("RUNNER_TEMP") or "/tmp") / ("rm-copy-" + key + ".json")
+    with cache.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return request_copy(slug, spec, notes, brief, payload, cache)
+
+
+def request_copy(slug, spec, notes, brief, payload, cache):
+    import flash_agent
+
     if cache.is_file():
         response = json.loads(cache.read_text())
         cached = True
@@ -243,7 +239,8 @@ def draft(slug, spec, notes):
             raise ValueError(" | ".join(errors))
         row["status"] = "done"
         if not cached:
-            with cache.open("x") as f:
+            pending = cache.with_suffix(".tmp")
+            with pending.open("w") as f:
                 json.dump(
                     {
                         "stop_reason": "end_turn",
@@ -251,6 +248,7 @@ def draft(slug, spec, notes):
                     },
                     f,
                 )
+            pending.replace(cache)
         return patches
     finally:
         row["blocked"] = row["status"] != "done"
@@ -259,14 +257,49 @@ def draft(slug, spec, notes):
                 print(json.dumps(row), file=f)
 
 
+def shared_facts(folder, day, exclude):
+    """Only dated, explicitly reusable background. Never copy prices or forecasts automatically."""
+    date.fromisoformat(day)
+    facts = []
+    for source in sorted(folder.glob("*-" + day)):
+        if (
+            source.name == exclude
+            or not (source / "carousel.json").is_file()
+            or not (source / "notes.md").is_file()
+        ):
+            continue
+        try:
+            spec = json.loads((source / "carousel.json").read_text())
+            notes = (source / "notes.md").read_text()
+        except (ValueError, OSError):
+            continue
+        for s in spec.get("slides", []):
+            if (
+                s.get("reuseBackground") is True
+                and source_ok(s, notes)
+                and isinstance(s.get("fact"), str)
+                and 0 < len(s["fact"]) <= 300
+            ):
+                facts.append({"from": source.name, "cite": s["cite"], "fact": s["fact"]})
+                if len(facts) == 5:
+                    return facts
+    return facts
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slug")
+    parser.add_argument("--research", metavar="YYYY-MM-DD")
     parser.add_argument("--bars", type=int, choices=[2, 3])
     parser.add_argument("--draft", action="store_true")
     args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.slug):
+        sys.exit("Invalid slug")
     d = ROOT / "studio/carousels" / args.slug
     try:
+        if args.research:
+            print(json.dumps(shared_facts(d.parent, args.research, args.slug), ensure_ascii=False))
+            sys.exit(0)
         spec = json.loads((d / "carousel.json").read_text())
         notes = (d / "notes.md").read_text()
         if args.bars:

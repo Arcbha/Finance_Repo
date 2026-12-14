@@ -2,6 +2,7 @@
 
 import json
 import statistics
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -49,8 +50,28 @@ def report(runs):
     return totals
 
 
+def stage_report(runs):
+    """Costly failures first. Older runs may lack input and cache counts."""
+    groups = defaultdict(lambda: {"calls": 0, "failures": 0, "tokens": 0, "partial": 0, "trimmed": 0})
+    for run in runs:
+        for m in run.get("measurements", []):
+            for stage in m.get("per_stage") or []:
+                group = groups[stage.get("stage") or "other"]
+                group["calls"] += stage.get("turns") or 0
+                group["failures"] += int(stage.get("status") == "failed" or bool(stage.get("blocked")))
+                group["partial"] += int(any(stage.get(k) is None for k in ("input", "cache_read", "output")))
+                group["tokens"] += sum(stage.get(k) or 0 for k in ("input", "cache_read", "output"))
+                group["trimmed"] += stage.get("compacted_chars") or 0
+    return sorted(groups.items(), key=lambda x: x[1]["tokens"], reverse=True)
+
+
 if __name__ == "__main__":
     runs = json.loads((ROOT / "studio/carousel-usage.json").read_text())["runs"]
+    if "--stages" in sys.argv:
+        print("Stage  logged tokens  calls  failures  partial meters  compacted characters")
+        for name, row in stage_report(runs.values()):
+            print(name, row["tokens"], row["calls"], row["failures"], row["partial"], row["trimmed"])
+        sys.exit(0)
     print("Recorded text tokens only. Missing meters and partial histories prevent certification.")
     print("Edition  status  attempts  tokens  missing meters  logged copy calls  vs prior completed median")
     for slug, r in sorted(report(runs.values()).items()):

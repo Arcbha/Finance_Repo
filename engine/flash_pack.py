@@ -40,7 +40,7 @@ def short(v, n=70):
     return s if len(s) <= n else s[:n - 1] + "…"
 
 
-def pack(slug):
+def pack(slug, stage=''):
     d = post_dir(slug)
     if not d:
         return ""
@@ -52,6 +52,11 @@ def pack(slug):
         last = (job.get("history") or [{}])[-1] if isinstance(job.get("history"), list) else {}
         nxt = short(last.get("next") or last.get("note") or "", 120) if isinstance(last, dict) else ""
         out.append(f"Job: status {job.get('status')} · stage {job.get('stage')}" + (f" · next: {nxt}" if nxt else ""))
+    phase = stage.lower().split("-")[0]
+    if phase in ("facts", "picks", "research"):
+        out.append("Available: " + ", ".join(p.name for p in sorted(d.iterdir()) if p.suffix in (".md", ".json")))
+        out.append("Keep sources in notes.md. V2 carousel stories need fact, who, cite. No layout or art work.")
+        return "\n".join(out)[:1200]
     files = []
     for p in sorted(d.iterdir()):
         if p.is_dir():
@@ -77,7 +82,7 @@ def pack(slug):
     poster = load(d / "poster.json")
     if poster and not car:
         out.append(f"poster.json keys: {', '.join(list(poster)[:20])}")
-    if (d / "audit.txt").is_file():
+    if phase not in ("cover","art") and (d / "audit.txt").is_file():
         r = subprocess.run([sys.executable, str(ROOT / "engine/audit_digest.py"), str(d)], capture_output=True, text=True)
         lines = r.stdout.strip().splitlines()
         gates, count = lines[:-1], lines[-1:] or ["[audit unreadable]"]
@@ -90,7 +95,7 @@ def pack(slug):
             out.append(face)
     except Exception:          # noqa: BLE001 — a missing list never stops a stage
         pass
-    if car:                    # the slide grammar (editor 2026-12-14, E-101): the planner's structure, filled, never re-invented
+    if car and phase != "art":  # the slide grammar (editor 2026-12-14, E-101): the planner's structure, filled, never re-invented
         out.append("Slide grammar (studio/SLIDE-GRAMMAR.md; link engine/runtime/grammar.css, colours as --g-* from color.json): "
                    "nothing above 124 px but the wordmark, text zone from 136 px · headline then `dek` · body = the slide's `block` "
                    "(rows · numbered · bullets · para ≤ 3 lines) · text and picture in separate zones, never art under words · print "

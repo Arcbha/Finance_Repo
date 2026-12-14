@@ -97,6 +97,23 @@ class SeedreamTest(unittest.TestCase):
             self.assertEqual((reused["model"], reused["reused"]), (seedream.FLASH, True))
             self.assertEqual(api.call_count, 1)
 
+    def test_deduplicate_concurrent_workers_and_reject_stale_prompt(self):
+        from concurrent.futures import ThreadPoolExecutor
+        spec = {**self.spec, "target": "slide", "name": "slide-3"}
+        def generate(data):
+            return seedream.generate(self.root, self.directory, "fixture-key", "smoke", data, post_kind="carousel")
+        with patch.object(seedream, "urlopen", side_effect=lambda request, **kwargs: self.response(
+            request, model=seedream.FLASH, **kwargs
+        )) as api:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(pool.map(generate, [spec, spec]))
+            self.assertEqual(sum(bool(x.get("reused")) for x in results), 1)
+            with self.assertRaises(seedream.ImageError):
+                generate({**spec, "prompt":"Changed subject"})
+            with self.assertRaises(seedream.ImageError):
+                generate({**spec, "name":"slide-4"})
+            self.assertEqual(api.call_count, 1)
+
     def test_inactive_flash_records_fallback(self):
         spec = {**self.spec, "target": "slide", "name": "slide-4"}
         models = []
