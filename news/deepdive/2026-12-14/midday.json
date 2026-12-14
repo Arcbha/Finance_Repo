@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "edition": "midday",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-14T11:56:12+05:30",
   "decide_by": "2026-12-14T12:30:00+05:30",
   "excluded": [
@@ -236,5 +236,8 @@
       ],
       "rank_note": "Real move, thin cause - best as the lighter fourth option, with a caution tone and no buy/sell call."
     }
-  ]
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-14T12:33:07+05:30",
+  "by": "scheduler"
 }
