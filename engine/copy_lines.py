@@ -6,13 +6,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYS = ("headline", "kicker", "dek", "sub", "title", "copy", "lines", "text", "body", "caption", "follow", "closing", "rehook",
+KEYS = ("heading", "rows", "items", "bullets", "lead", "detail", "name", "value", "change", "headline", "kicker", "dek", "sub", "title", "copy", "lines", "text", "body", "caption", "follow", "closing", "rehook",
         "labels", "line", "cta")
 
 
 def strings(o, out):
     if isinstance(o, str):
-        if " " in o.strip():
+        if o.strip():
             out.append(" ".join(o.split()))
     elif isinstance(o, list):
         for x in o:

@@ -16,6 +16,7 @@ Talks to engine/deepseek_proxy.py (RM_FLASH_RELAY, default http://127.0.0.1:8787
 """
 import argparse
 import collections
+import edition_budget
 import json
 import os
 import re
@@ -127,20 +128,27 @@ def run_tool(name, args):
         return f"error: {type(exc).__name__}: {exc}"
 
 
-def call(messages, system, max_tokens=6000):
+class BudgetStop(RuntimeError):
+    pass
+
+
+def call(messages, system, max_tokens=6000, *, draft_only=False):
     body = json.dumps({"model": "deepseek-flash", "max_tokens": max_tokens, "system": system,
-                       "tools": TOOLS, "messages": messages}).encode()
-    for attempt in range(4):
+                       **({} if draft_only else {"tools": TOOLS}), "messages": messages}).encode()
+    attempts = 1 if draft_only else 4
+    for attempt in range(attempts):
         try:
             req = urllib.request.Request(RELAY + "/v1/messages", data=body, headers={
                 "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay"})
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except urllib.error.HTTPError as exc:
-            if exc.code < 500 and exc.code != 429:
+            if draft_only or (exc.code < 500 and exc.code != 429):
+                if exc.code == 402:
+                    raise BudgetStop("Flash budget reached. Save progress and hold without model fallback.") from exc
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if attempt == 3:
+            if attempt == attempts - 1:
                 raise
         time.sleep(4 * (attempt + 1))
     raise RuntimeError("DeepSeek did not answer")
@@ -199,7 +207,7 @@ def main():
         try:
             sys.path.insert(0, str(ROOT / "engine"))
             from flash_pack import pack
-            ctx = pack(a.slug)
+            ctx = pack(a.slug, a.stage)
         except Exception as exc:      # noqa: BLE001 — a missing pack never stops a stage
             ctx = ""
             print(f"(no context pack: {exc})", file=sys.stderr)
@@ -207,12 +215,20 @@ def main():
     used = {"input": 0, "output": 0, "cache_read": 0}
     thinking, tools_run = 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
+    capped = edition_budget.family(a.slug, os.getenv("KIND",""))
+    limit = edition_budget.stage_limit(a.stage) if capped else None
+    compacted = 0
     seen = {}
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
     touched = []          # files the stage wrote or edited: the hand-over when it stops at the cap
     try:
         for turns in range(1, a.max_turns + 1):
+            if limit and edition_budget.total(used) >= limit:
+                report = f"BLOCKED: {a.stage} reached {limit} tokens. Keep files, hold without retry or fallback."
+                break
             if size(messages) > CONTEXT_CHARS:
+                if capped:
+                    compacted += edition_budget.compact(messages)
                 trim(messages)
             r = call(messages, system)
             u = r.get("usage") or {}
@@ -264,13 +280,15 @@ def main():
             report = (f"BLOCKED: stage {a.stage} hit {a.max_turns} turns without finishing. CONTINUE: run one stage "
                       f"\"{a.stage}-cont\" with this hand-over (do not redo the work yourself). Files changed: {files}. "
                       f"Last note: {last.strip()[:500]}")
+    except BudgetStop as exc:
+        report = "BLOCKED: " + str(exc)
     except (urllib.error.URLError, RuntimeError, ConnectionError) as exc:
         print(f"Flash relay unavailable: {exc}", file=sys.stderr)
         sys.exit(2)
     report = report[-1500:] or "BLOCKED: no report"
     est = round((used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6, 4)
     row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
-           "thinking_chars": thinking, "pack_chars": len(ctx),
+           "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "token_limit": limit,
            "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:], "blocked": report.startswith("BLOCKED"),
            "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")

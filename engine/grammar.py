@@ -31,7 +31,7 @@ builder cannot pass by declaring a field:
     python3 engine/grammar.py <carousel slug>          → report + exit 1 on a problem
     python3 engine/grammar.py <carousel slug> --json   → the measurements as JSON
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,8 +50,8 @@ EDGE = 22
 CROP_NCC = 0.85        # band-pass NCC of a crop against its source (true crops 0.95+, different pictures ≤ 0.87)
 CROP_RGB = 16          # mean colour difference at the matched place (0–255)
 PUBLIC = ("heading", "dek", "kicker", "title", "sub", "text", "copy", "rows", "items", "bullets", "figures", "line", "cta",
-          "followLine", "labels", "foot", "note", "label", "value", "name", "change", "lead", "detail", "left", "right", "vs")
-PRIVATE = ("art", "artFact", "look", "motif", "followCarrier", "coverEcho", "followStyle", "picture", "why", "cite", "source",
+          "followLine", "labels", "foot", "label", "value", "name", "change", "lead", "detail", "left", "right", "vs")
+PRIVATE = ("fact", "who", "note", "comparison", "art", "artFact", "look", "motif", "followCarrier", "coverEcho", "followStyle", "picture", "why", "cite", "source",
            "palette", "seedreamAssets", "src", "layout", "slot", "kind", "component", "medium", "textOn", "chromeInk")
 BLOCKS = {"rows": "rows", "numbered": "items", "bullets": "bullets", "para": "copy"}
 METAPHOR_OK = {"signature", "signature-follow", "wild"}
@@ -93,7 +93,18 @@ JS = r"""
     [...el.children].forEach(walk);
   };
   walk(root);
-  return { blocks: out, pics, plates };
+  const comparisons = [...root.querySelectorAll('.g-comparison>div')].filter(e=>e.offsetWidth).map(e=>{
+    const bar=e.querySelector('i'), track=e.querySelector('span')?.getBoundingClientRect(), mark=bar?.getBoundingClientRect()
+    const r=e.getBoundingClientRect(), kind=[...e.parentElement.classList].find(c=>c.startsWith('viz-'))
+    const visible=el=>el && el.checkVisibility({opacityProperty:true,visibilityProperty:true}) && el.getBoundingClientRect().height>0
+    return [e.querySelector('b')?.innerText, e.querySelector('strong')?.innerText,
+            mark && track ? 100*(mark.left-track.left)/track.width : null,
+            mark && track ? 100*mark.width/track.width : null,
+            r.left>=base.left && r.right<=base.left+1080 && r.top>=base.top+124 && r.bottom<=base.top+1256 &&
+            visible(e.querySelector('b')) && visible(e.querySelector('strong')) && (!bar || visible(bar)),
+            kind?.slice(4)]
+  })
+  return { blocks: out, pics, plates, comparisons };
 }
 """
 HIDE = ("*{color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0!important;caret-color:transparent!important;"
@@ -124,7 +135,7 @@ def measure(slug):
     res = []
     with sync_playwright() as p:
         try:
-            b = p.chromium.launch()
+            b = p.chromium.launch(executable_path=os.environ.get("STUDIO_CHROME") or None)
         except Exception:
             import glob
             b = p.chromium.launch(executable_path=sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))[0], args=["--no-sandbox"])

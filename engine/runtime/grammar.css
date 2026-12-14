@@ -61,3 +61,17 @@
 .g-pic.left{left:0;top:0;width:46%;height:100%}
 
 .g-foot{position:absolute;left:var(--g-side);right:var(--g-side);top:var(--g-foot);display:flex;justify-content:space-between;font-size:20px;color:var(--g-soft)}
+
+/* Optional data rows in the clear text zone. The picture zone stays intact. */
+.g-comparison{display:grid;gap:24px;font-size:32px;line-height:1.25;font-variant-numeric:tabular-nums}
+.g-comparison>div{display:grid;grid-template-columns:1fr auto;gap:10px 24px}
+.g-comparison b{font-weight:500}
+.g-comparison i{grid-column:1/-1;height:14px;background:var(--g-accent)}
+.g-comparison>div>span{position:relative;grid-column:1/-1;height:14px;background:var(--g-rule)}
+.g-comparison i{display:block;position:absolute;top:0}
+:is(.viz-markets,.viz-margin) span::after{content:"";position:absolute;left:50%;inset-block:-5px;width:2px;background:var(--g-ink)}
+:is(.viz-timeline,.viz-business,.viz-rates)>div{grid-template-columns:32% 1fr;border-inline-start:5px solid var(--g-accent);padding-inline-start:26px;position:relative}
+:is(.viz-timeline,.viz-business,.viz-rates)>div:not(:last-child)::after{content:"";position:absolute;left:-3px;top:100%;height:24px;border-left:2px dotted var(--g-soft)}
+:is(.viz-timeline,.viz-business,.viz-rates) strong{font-weight:500}
+.viz-timeline b{font-variant-numeric:tabular-nums}
+:is(.viz-business,.viz-rates)>div:not(:last-child)::before{content:"";position:absolute;bottom:-18px;left:-8px;width:9px;height:9px;border:solid var(--g-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
