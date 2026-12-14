@@ -1,0 +1,213 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty -0.14% at 25,885.85 while Nifty PSU Bank fell about 2.9%",
+  "news": "Friday's Supreme Court order: revise retired PSU bank staff pensions, arrears from 1 March 2019, three months to comply; PNB, Union Bank, Canara down 3-4%",
+  "brand": "no bank brand colours carried",
+  "sector": "state-run banks + the court: cobalt (the institution, the law), dither white (passbooks), amber (the pension owed)",
+  "moment": "Monday close; no clock, no dusk, no sun disc",
+  "hook_word": "PENSION: amber #FFB547 as type on cobalt (5.9:1) or ink (9.6:1)",
+  "editor_request": null
+ },
+ "seeds": {
+  "from": "editor-art + library",
+  "art": "bookmarks/20261207-172447-shots-28/01.jpg",
+  "used": [
+   "p0462",
+   "p0002",
+   "p0470"
+  ],
+  "how": "Relationship from the bookmark: a 1-bit dither, two tones, one lit subject on a dark field. p0462 (navy, steel, amber, bone) gives the field and the hot note: #1A3263 lifted to cobalt #1B3A8C (keeps chroma, off noir), #FAB95B pushed to amber #FFB547 (the pension, the tension word), #E8E2DB cooled to dither white #F4F7FB (off the earth band). p0002 (oxblood, red, cream, deep teal, sky) gives the loss: #C1121F lifted to #D7263D in the picture, deepened to #B3172F as type on light; #669BBC cooled and lightened to the step #DCE6F5. p0470 (deep teal, steel, aqua, mint) gives the counter: #6FD1D7 kept as gain on cobalt, darkened to #0B6E76 as gain type on light. Ink #0E1B3D is the navy pushed down. Cream, oxblood, mint dropped. No seed has 3 tokens within dE 6."
+ },
+ "theme": "cobalt-dither-amber-pension-red-loss",
+ "accent": "#FFB547",
+ "accent_type": "#FFB547",
+ "accent_light": "#B3172F",
+ "counter": "#0B6E76",
+ "counter_on_dark": "#6FD1D7",
+ "gain": "#0B6E76",
+ "gain_on_dark": "#6FD1D7",
+ "loss": "#B3172F",
+ "loss_picture": "#D7263D",
+ "ground": [
+  "#1B3A8C",
+  "#DCE6F5"
+ ],
+ "ground_dark": "#1B3A8C",
+ "ground_step": "#DCE6F5",
+ "ground_mid": "#DCE6F5",
+ "type": "#0E1B3D",
+ "type_on_dark": "#F4F7FB",
+ "type_soft": "#3A4A6B",
+ "paper": "#F4F7FB",
+ "ink": "#0E1B3D",
+ "plate": "#F4F7FB",
+ "plate_type": "#0E1B3D",
+ "dither_ink": "#1B3A8C",
+ "dither_light": "#F4F7FB",
+ "dither_spot": "#FFB547",
+ "hairline": "rgba(14,27,61,0.18)",
+ "scrim": "rgba(27,58,140,0.88)",
+ "grade_vf": "eq=contrast=1.06:saturation=1.05:gamma=1.0,colorbalance=bs=0.006:bh=0.004:rh=-0.004,noise=alls=2:allf=t",
+ "brightness_band": "cobalt #1B3A8C (L*27, high chroma: not noir, not earth) for the dithered picture pages 1/3/5/7; ice step #DCE6F5 (L*91, blue hue: not earth) for data pages 2/4/6 and the follow slide 8. No black, graphite or beige page.",
+ "roles": {
+  "cobalt #1B3A8C": "the institution and the law: the dither field, picture pages",
+  "dither white #F4F7FB": "the lit dots of the dither, type on cobalt, plates",
+  "amber #FFB547": "the pension owed: tension word PENSION, 1 March 2019, three months, the passbooks in the picture; type only on cobalt or ink, never on the ice step (1.4:1)",
+  "loss red #D7263D / #B3172F": "the fall: -2.9%, PNB/Union/Canara 3-4%, IT -0.9%, Swiggy; #D7263D in pictures, #B3172F as type on light; on cobalt only inside a white plate",
+  "gain teal #0B6E76 / aqua #6FD1D7": "what held: pharma, media, Patanjali, Sun, Vedanta Aluminium, Avanti; aqua on cobalt, teal on light",
+  "ink #0E1B3D": "all type on light pages, rules, plate text"
+ },
+ "fonts_note": "route a: display a heavy bitmap-cut grotesk or a crisp high-contrast didone (the dither's 1-bit voice, never the reference's font), body Inter. route c: display a wide engraved serif (bank-facade lettering, not stencil), body Inter. Recorded for Sol, not colours.",
+ "cover": {
+  "a": {
+   "ground": "picture: 1-bit dither, cobalt #1B3A8C field with #F4F7FB dots; the passbooks as one amber #FFB547 spot colour",
+   "headline": "#F4F7FB",
+   "tension": "#FFB547",
+   "sub": "#0E1B3D on a #F4F7FB plate",
+   "loss": "#B3172F on the white plate",
+   "chromeColors": {
+    "wm": "#F4F7FB",
+    "brand": "#FFB547",
+    "swipe": "#F4F7FB"
+   },
+   "note": "Lady Justice, blindfolded, dithered; her scale tipped by a pile of pension passbooks on a small bank facade"
+  },
+  "c": {
+   "ground": "photo: clear high sky graded to the cobalt family, pale cool-grey stone bank facade (never beige)",
+   "headline": "#F4F7FB",
+   "tension": "#FFB547",
+   "sub": "#0E1B3D on a #F4F7FB plate",
+   "loss": "#B3172F on the white plate",
+   "chromeColors": {
+    "wm": "#F4F7FB",
+    "brand": "#FFB547",
+    "swipe": "#F4F7FB"
+   },
+   "note": "a columned state-bank facade sinking at one corner under giant tied bundles of pension passbooks"
+  }
+ },
+ "explainer": {
+  "ground": [
+   "#1B3A8C",
+   "#DCE6F5"
+  ],
+  "type": "#0E1B3D",
+  "accent_role": "amber = the pension owed (on cobalt only)",
+  "counter_role": "teal/aqua = what held up"
+ },
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#1B3A8C",
+    "accent": "#FFB547"
+   },
+   "ink": "#F4F7FB",
+   "counter": "#6FD1D7",
+   "chromeColors": {
+    "wm": "#F4F7FB",
+    "brand": "#FFB547",
+    "swipe": "#F4F7FB"
+   },
+   "note": "cover, see cover{} per option"
+  },
+  "2": {
+   "palette": {
+    "ground": "#DCE6F5",
+    "accent": "#B3172F"
+   },
+   "ink": "#0E1B3D",
+   "counter": "#0B6E76",
+   "chromeColors": {
+    "wm": "#0E1B3D",
+    "brand": "#B3172F",
+    "swipe": "#0E1B3D"
+   },
+   "note": "the close: three index closes in ink, the % in loss red; light ground"
+  },
+  "3": {
+   "palette": {
+    "ground": "#1B3A8C",
+    "accent": "#FFB547"
+   },
+   "ink": "#F4F7FB",
+   "counter": "#6FD1D7",
+   "chromeColors": {
+    "wm": "#F4F7FB",
+    "brand": "#FFB547",
+    "swipe": "#F4F7FB"
+   },
+   "note": "signature + follow: the order, 1 March 2019 arrears and three months in amber on the cobalt dither; PNB/Union/Canara 3-4% loss red on a white plate; follow footer in amber, no arrow"
+  },
+  "4": {
+   "palette": {
+    "ground": "#DCE6F5",
+    "accent": "#B3172F"
+   },
+   "ink": "#0E1B3D",
+   "counter": "#0B6E76",
+   "chromeColors": {
+    "wm": "#0E1B3D",
+    "brand": "#B3172F",
+    "swipe": "#0E1B3D"
+   },
+   "note": "sectors: pharma +1.1% / media +0.8% gain teal, PSU Bank -2.9% / IT -0.9% loss red; light ground"
+  },
+  "5": {
+   "palette": {
+    "ground": "#1B3A8C",
+    "accent": "#FFB547"
+   },
+   "ink": "#F4F7FB",
+   "counter": "#6FD1D7",
+   "chromeColors": {
+    "wm": "#F4F7FB",
+    "brand": "#FFB547",
+    "swipe": "#F4F7FB"
+   },
+   "note": "Patanjali Foods 352.05 +5.56% gain teal on a white plate; cobalt dither portrait ground"
+  },
+  "6": {
+   "palette": {
+    "ground": "#DCE6F5",
+    "accent": "#B3172F"
+   },
+   "ink": "#0E1B3D",
+   "counter": "#0B6E76",
+   "chromeColors": {
+    "wm": "#0E1B3D",
+    "brand": "#B3172F",
+    "swipe": "#0E1B3D"
+   },
+   "note": "four stocks: gains teal, Swiggy -5.81% loss red; light ground"
+  },
+  "7": {
+   "palette": {
+    "ground": "#1B3A8C",
+    "accent": "#FFB547"
+   },
+   "ink": "#F4F7FB",
+   "counter": "#6FD1D7",
+   "chromeColors": {
+    "wm": "#F4F7FB",
+    "brand": "#FFB547",
+    "swipe": "#F4F7FB"
+   },
+   "note": "closing: rupee, gold, Bitcoin, Sebi, CPI; cobalt ground, figures in white, the one closing phrase in amber"
+  },
+  "8": {
+   "palette": {
+    "ground": "#DCE6F5",
+    "accent": "#B3172F"
+   },
+   "ink": "#0E1B3D",
+   "counter": "#0B6E76",
+   "chromeColors": {
+    "wm": "#0E1B3D",
+    "brand": "#B3172F",
+    "swipe": "#0E1B3D"
+   },
+   "note": "solo follow: light ground, never a dark card"
+  }
+ }
+}

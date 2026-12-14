@@ -18,16 +18,20 @@
   {
    "stage": "desk-picks",
    "at": "2026-12-14T10:03:48Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-14T10:08:03Z"
   }
  ],
  "command": "/postmarket 2026-12-14",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk-picks",
- "updated": "2026-12-14T10:03:48Z",
+ "stage": "cover-strategy",
+ "updated": "2026-12-14T10:08:03Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "opus",
  "progress": "",
- "next": "desk picks, cover strategy"
+ "next": "Sol: cover options a/c stills per cover-strategy.md (Seedream), poster.py render + concepts, carousel.py --options"
 }
