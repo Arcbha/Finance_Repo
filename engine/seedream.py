@@ -75,6 +75,10 @@ def slide_route(spec):
     return (FLASH if number >= 3 and not reason else MODEL), number
 
 
+class AccessDenied(ImageError):
+    pass
+
+
 class ModelNotOpen(ImageError):
     pass
 
@@ -95,6 +99,15 @@ def request_image(key, payload):
         advice = {401: "check the repository secret", 403: "check model activation and project access",
                   429: "check the project's rate limit or available quota"}
         suffix = advice.get(exc.code)
+        if exc.code in (401, 403):
+            category = str(code).lower()
+            if any(word in category for word in ("balance", "overdue", "arrears", "payment")):
+                suffix = "check BytePlus billing and available credits"
+            elif "quota" in category:
+                suffix = "check model quota"
+            elif exc.code == 403:
+                suffix = "check BytePlus billing, model activation and project permissions"
+            raise AccessDenied(f"Seedream returned HTTP {exc.code} · {suffix}.") from None
         raise ImageError(f"Seedream returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
 
 

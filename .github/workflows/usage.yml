@@ -39,6 +39,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash engine/usage_push.sh
+  byteplus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - name: Install BytePlus billing client
+        run: python3 -m pip install --quiet byteplussdk-billing==3.0.71
+      - name: Read available credit
+        env:
+          BYTEPLUS_ACCESS_KEY_ID: ${{ secrets.BYTEPLUS_ACCESS_KEY_ID }}
+          BYTEPLUS_SECRET_ACCESS_KEY: ${{ secrets.BYTEPLUS_SECRET_ACCESS_KEY }}
+        run: python3 engine/provider_usage.py byteplus "$RUNNER_TEMP/byteplus-usage.json"
+      - name: Publish BytePlus reading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/byteplus-usage.json" usage-byteplus
+  deepseek:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
       - name: Read DeepSeek balance
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}

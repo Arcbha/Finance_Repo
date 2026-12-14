@@ -100,6 +100,15 @@ PY
   esac
   who="$planner"
   [ "$rc" -eq 0 ] && break
+  # Provider denials and editorial blocks cannot be fixed by switching planners.
+  if [ -f "$RUNNER_TEMP/seedream-denied" ] || [ -f "$tmp/usage.exhausted" ] ||
+     { [ "studio/jobs/$SLUG.json" -nt "$tmp/prompt.md" ] && jq -e '.status == "blocked"' "studio/jobs/$SLUG.json" >/dev/null; }; then
+    if [ -f "$RUNNER_TEMP/seedream-denied" ]; then cat "$RUNNER_TEMP/seedream-denied" > "$tmp/result.txt"
+    elif [ -f "$tmp/usage.exhausted" ]; then echo 'Flash budget exhausted. Resume from checkpoint.' > "$tmp/result.txt"; fi
+    echo "Blocked run — preserving the checkpoint and first failure."
+    rc=1
+    break
+  fi
   [ "$rc" -eq 75 ] && echo "Planner $planner is at its usage limit — trying the next planner." && continue
   echo "Planner $planner failed (exit $rc) — trying the next planner once."
 done

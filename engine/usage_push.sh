@@ -4,7 +4,7 @@
 set -u
 FILE=${1:-studio/usage.json}
 BRANCH=${2:-usage}
-case "$BRANCH" in usage|usage-codex|usage-deepseek) ;; *) exit 2 ;; esac
+case "$BRANCH" in usage|usage-codex|usage-deepseek|usage-byteplus) ;; *) exit 2 ;; esac
 [ -f "$FILE" ] || exit 0
 D=$(mktemp -d)
 git -C "$D" init -q && git -C "$D" checkout -q --orphan "$BRANCH"
