@@ -139,3 +139,4 @@
 {"at": "2026-12-13T08:22:30+00:00", "kind": "resume", "slug": "premarket-2026-12-11", "account": "B", "accounts": ["B"], "session_pct": 52.0, "weekly_pct": 1.0, "tokens": 1180907, "minutes": 5.7, "status": "done"}
 {"at": "2026-12-13T09:38:02+00:00", "kind": "resume", "slug": "premarket-2026-12-11", "account": "B", "accounts": ["B"], "session_pct": 11.0, "weekly_pct": 1.0, "tokens": 4476093, "minutes": 10.3, "status": "done"}
 {"at": "2026-12-14T01:51:51+00:00", "kind": "premarket", "slug": "premarket-2026-12-14", "account": "main", "accounts": ["main"], "session_pct": 22.0, "weekly_pct": 1.0, "tokens": 4213516, "minutes": 16.6, "status": "failed"}
+{"at": "2026-12-14T06:17:26+00:00", "kind": "flowviz", "slug": "flow-2026-12-14", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 564199, "minutes": 9.2, "status": "failed"}
