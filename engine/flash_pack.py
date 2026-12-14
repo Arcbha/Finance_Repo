@@ -68,8 +68,10 @@ def pack(slug):
         out.append(f"carousel.json: title {short(car.get('title'), 80)} · kind {car.get('kind')} · {len(car.get('slides') or [])} slides")
         for i, s in enumerate(car.get("slides") or [], 1):
             copy = s.get("copy") or []
-            first = copy[0] if isinstance(copy, list) and copy else copy
+            first = s.get("heading") or s.get("title") or (copy[0] if isinstance(copy, list) and copy else copy)
             bits = [s.get("type"), s.get("layout"), s.get("block"), s.get("medium"), s.get("look")]
+            if s.get("comparison"):
+                bits[-1] = f"insert python3 engine/edition.py {slug} --bars {i} in .g-text"
             src = s.get("src") or s.get("poster") or ""
             out.append(f"  s{i}: " + " · ".join(str(b) for b in bits if b) + f" · \"{short(first, 60)}\"" + (f" · {Path(str(src)).name}" if src else ""))
     poster = load(d / "poster.json")
@@ -92,7 +94,7 @@ def pack(slug):
         out.append("Slide grammar (studio/SLIDE-GRAMMAR.md; link engine/runtime/grammar.css, colours as --g-* from color.json): "
                    "nothing above 124 px but the wordmark, text zone from 136 px · headline then `dek` · body = the slide's `block` "
                    "(rows · numbered · bullets · para ≤ 3 lines) · text and picture in separate zones, never art under words · print "
-                   "only the plan's words, never art/look/note briefs · each slide its own picture (`picture`), never a crop of "
+                   "only public copy, never fact/who/cite/art notes · unique picture per slide, never a crop of "
                    "another · `python3 engine/grammar.py <slug>`; a slide failing twice → STOP, the planner re-plans it")
     out.append(f"Commands: render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
                f"failing gates `python3 engine/audit_digest.py {slug}` · checkpoint `python3 engine/jobs.py stage {slug} <name> --agent flash`")

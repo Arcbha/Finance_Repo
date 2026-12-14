@@ -31,7 +31,7 @@ builder cannot pass by declaring a field:
     python3 engine/grammar.py <carousel slug>          → report + exit 1 on a problem
     python3 engine/grammar.py <carousel slug> --json   → the measurements as JSON
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,7 +93,12 @@ JS = r"""
     [...el.children].forEach(walk);
   };
   walk(root);
-  return { blocks: out, pics, plates };
+  const comparisons = [...root.querySelectorAll('.g-comparison>div')].filter(e=>e.offsetWidth).map(e=>{
+    const bar=e.querySelector('i')
+    return [e.querySelector('b')?.innerText, e.querySelector('strong')?.innerText,
+            bar?.offsetHeight ? 100*bar.getBoundingClientRect().width/e.getBoundingClientRect().width : -1]
+  })
+  return { blocks: out, pics, plates, comparisons };
 }
 """
 HIDE = ("*{color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0!important;caret-color:transparent!important;"
@@ -124,7 +129,7 @@ def measure(slug):
     res = []
     with sync_playwright() as p:
         try:
-            b = p.chromium.launch()
+            b = p.chromium.launch(executable_path=os.environ.get("STUDIO_CHROME") or None)
         except Exception:
             import glob
             b = p.chromium.launch(executable_path=sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))[0], args=["--no-sandbox"])

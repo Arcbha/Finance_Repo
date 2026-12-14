@@ -134,9 +134,10 @@ what must not change; the stop condition. Run every stage in the foreground and 
 lines). Flash's whole budget for the run is $0.40 (a relay cap: past it every call is refused and you or Sol finish the rest) — give each stage a narrow slice and use `python3 engine/audit_digest.py {{SLUG}}` (failing gates only) in fix briefs, never the whole audit. A report that says CONTINUE (the stage hit its call limit mid-work) is not a failure: run the named `-cont` stage once with a short brief that pastes the hand-over (files changed, last note) and says what is left; never redo that work yourself (E-098: Sonnet redoing capped stages took Claude from ~20 % to ~85 % of a run's tokens). On FAILED or BLOCKED because it repeated itself or changed no file, do NOT re-run it with the same approach: make a fix of at most 3 small edits yourself, otherwise `jobs.py block`. On other failures write a sharper brief and run it again — at most once — then
 `python3 engine/jobs.py block {{SLUG}} "<one line>"` and stop. After each finished stage: `python3 engine/jobs.py stage {{SLUG}} <name> --agent flash`.
 
-THE WORDS (copy style is the house's, not Flash's). The copy stage is `--role storyteller`, split slides 2–4 and 5–8 (two stages); its brief carries, per slide: the slide's
-job, the one fact and figure with its source file, the angle, the word limit, and 2–3 lines quoted from studio/VOICE.md and
-studio/SCRIPT-RULEBOOK.md that matter for this post (grep them; quote, don't summarise). Run `python3 engine/voice.py headlines
+THE WORDS. For V2 carousels replace both copy stages with one tool-free draft after facts-plan:
+`python3 engine/edition.py {{SLUG}} --draft`. Review JSON against sources, merge only approved fields by
+1-based slide number. No retries or extra critic. Fix small errors once or block. Skip on completed copy,
+Daily News, legacy revisions and other media (keep their storyteller workflow). Run `python3 engine/voice.py headlines
 --slug {{SLUG}}` once: when one of the editor's own free headlines fits a slot, put it in that slot's brief (as it is or bent to the
 story). The cover line must stop a scroll: tension, the number, nothing a newcomer must decode. Never brief a phrase from the voice
 pages themselves. Then run

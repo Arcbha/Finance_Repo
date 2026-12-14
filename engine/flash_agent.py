@@ -127,20 +127,21 @@ def run_tool(name, args):
         return f"error: {type(exc).__name__}: {exc}"
 
 
-def call(messages, system, max_tokens=6000):
+def call(messages, system, max_tokens=6000, *, draft_only=False):
     body = json.dumps({"model": "deepseek-flash", "max_tokens": max_tokens, "system": system,
-                       "tools": TOOLS, "messages": messages}).encode()
-    for attempt in range(4):
+                       **({} if draft_only else {"tools": TOOLS}), "messages": messages}).encode()
+    attempts = 1 if draft_only else 4
+    for attempt in range(attempts):
         try:
             req = urllib.request.Request(RELAY + "/v1/messages", data=body, headers={
                 "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay"})
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except urllib.error.HTTPError as exc:
-            if exc.code < 500 and exc.code != 429:
+            if draft_only or (exc.code < 500 and exc.code != 429):
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if attempt == 3:
+            if attempt == attempts - 1:
                 raise
         time.sleep(4 * (attempt + 1))
     raise RuntimeError("DeepSeek did not answer")

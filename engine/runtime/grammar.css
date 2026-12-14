@@ -61,3 +61,9 @@
 .g-pic.left{left:0;top:0;width:46%;height:100%}
 
 .g-foot{position:absolute;left:var(--g-side);right:var(--g-side);top:var(--g-foot);display:flex;justify-content:space-between;font-size:20px;color:var(--g-soft)}
+
+/* Optional data rows in the clear text zone. The picture zone stays intact. */
+.g-comparison{display:grid;gap:24px;font-size:32px;line-height:1.25;font-variant-numeric:tabular-nums}
+.g-comparison>div{display:grid;grid-template-columns:1fr auto;gap:10px 24px}
+.g-comparison b{font-weight:500}
+.g-comparison i{grid-column:1/-1;height:14px;background:var(--g-accent)}

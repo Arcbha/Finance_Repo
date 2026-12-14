@@ -2455,7 +2455,13 @@ def audit(slug, d, spec, slides, theme, meas):
     import grammar as GR
     if not daily_news and GR.applies(slug, spec):
         try:
-            gp = GR.problems(slug)
+            import edition
+            measured = GR.measure(slug)
+            gp = GR.problems(slug, res=measured)
+            if edition.applies(slug, spec):
+                notes = d / "notes.md"
+                gp["Edition copy"] = edition.problems(slug, spec, notes.read_text() if notes.exists() else "",
+                                                      {r["slide"]: r for r in measured})
         except Exception as e:
             gp = {"Slide grammar": [f"couldn't be measured: {type(e).__name__} {str(e)[:120]}"]}
         for gname, gv in gp.items():
