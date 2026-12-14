@@ -25,6 +25,8 @@ You never change words, colours (the colorist's) or the art (poster-artist / dir
 A gap of 120 px or more is open space for art and is your call, not a rule. **Consistency:** the same pair keeps the same gap on
 every slide of a post, within ±16 px (kicker→heading, heading→figure, figure→caption, caption→body, heading→body).
 
+**Slide grammar (editor 2026-12-14, E-101, studio/SLIDE-GRAMMAR.md):** the header band 0–124 px belongs to the engine wordmark (58–98 px) — the spacing page never shows it, so measure against it: nothing of a slide's own text starts above 124 px; the text zone starts at 136 px. Use `engine/runtime/grammar.css` positions and gaps (kicker → headline 24, headline → dek 22, dek → block 36) instead of per-slide `top:` values; `python3 engine/grammar.py <slug>` "Header band" must print ✓.
+
 ## plan <slug>  (after the storyboard)
 Add `## Spacing` to the storyboard: the type ladder in use (tag 28 · body 44 · heading 96 · one hero), the post's chosen gaps for each
 pair (on the scale above, e.g. kicker→heading 30, heading→figure 38, figure→caption 14, caption→body 28), the content band

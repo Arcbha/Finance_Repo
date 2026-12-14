@@ -585,6 +585,7 @@ def css(T, transparent=False):
     return f"""
 @import url('{f}/library.css');
 @font-face{{font-family:Inter;src:url({f}/Inter-Variable.woff2) format('woff2');font-weight:100 900}}
+@font-face{{font-family:'RM Logo';src:url({f}/DMSerifDisplay.ttf)}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if transparent else T['canvas'][1]}}}
 #s{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:Inter,sans-serif;color:{T['ink']};background:{canvas};
@@ -682,6 +683,19 @@ def st(v):
 POST_APPROVED = set()   # every hex the colorist approved for this post (color.json + its poster cover), for chromeColors
 
 
+def brand_logo(r=48):
+    """the editor's logo (engine/brand.json `logo`: red disc, ₹, a white rule, two lines of serif caps), never an "RM" monogram
+    (editor 2026-12-14: "The rupee magazine logo is not this so dont use that"). Its colours are the editor's own palette,
+    injected here at render like the flow-chart footer (E-100), never written into a post's sources."""
+    L = BRAND.get("logo") or {}
+    lines = "<br>".join(html.escape(x) for x in (L.get("lines") or ["THE RUPEE", "MAGAZINE"]))
+    return (f'<div class="logo" style="flex:none;width:{2 * r}px;height:{2 * r}px;border-radius:50%;background:{L.get("bg", "#000000")};'
+            f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:{r * 0.07:.1f}px">'
+            f'<span style="font-family:\'RM Logo\',serif;font-size:{r * 0.5:.1f}px;line-height:1;color:{L.get("ink", "#ffffff")}">{html.escape(L.get("symbol", "₹"))}</span>'
+            f'<span style="display:block;width:{r * 1.3:.1f}px;height:{max(1.0, r * 0.035):.1f}px;background:{L.get("ink", "#ffffff")}"></span>'
+            f'<span style="font-family:\'RM Logo\',serif;font-size:{r * 0.235:.1f}px;line-height:.98;text-align:center;color:{L.get("ink", "#ffffff")}">{lines}</span></div>')
+
+
 def slide_html(s, n, N, T, transparent=False):
     T = s.get("_news_theme", T)
     t, bg, surf = s["type"], T["canvas"][1], T["surf0"]
@@ -744,7 +758,7 @@ def slide_html(s, n, N, T, transparent=False):
         on_photo = True
     elif t == "end":
         body = f'''{tx("h1", s["line"], st("font-size:96px"))}
-  <div style="margin-top:70px;display:flex;align-items:center;gap:26px"><div class="num" style="width:96px;height:96px;font-size:30px">RM</div>
+  <div style="margin-top:70px;display:flex;align-items:center;gap:26px">{brand_logo(48)}
   <div><div class="wm" style="font-size:44px" data-t data-bg="{bg}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
   <div class="body sub" style="font-size:28px" data-t data-bg="{bg}">{html.escape(BRAND['tagline'])}</div></div></div>
   {tx("body", s.get("cta"), st("margin-top:64px;font-weight:600"))}'''
@@ -2385,6 +2399,10 @@ def audit(slug, d, spec, slides, theme, meas):
     # cover budget (COVER-PLAYBOOK §6, E-042): the object is the poster, the type is a few loud words. Measured on the burnt-in text of
     # the cover's final frame (brand chrome and the object's own print excluded): ≤ 12 words in ≤ 3 groups; heroShare ≥ 35 % when declared
     sx = SHOT_TXT.get(0) or []
+    if slides[0].get("dek"):                         # the cover's dek is the slide grammar's context line (SLIDE-GRAMMAR §2), not a budget group
+        import grammar as GR0
+        dk = set(GR0.toks(slides[0]["dek"]))
+        sx = [e for e in sx if not (GR0.toks(e["text"]) and len(set(GR0.toks(e["text"])) & dk) >= 0.8 * len(set(GR0.toks(e["text"]))))]
     if sx:
         cw = sum(len(re.findall(r"[\w₹$%'’+−-]+", e["text"])) for e in sx)
         grp = []
@@ -2431,6 +2449,21 @@ def audit(slug, d, spec, slides, theme, meas):
         spp = [f"spacing couldn't be measured: {type(e).__name__} {str(e)[:120]}"]
     check("Spacing", not spp, "; ".join(spp[:6]) + (f" (+{len(spp) - 6} more)" if len(spp) > 6 else "") or "every gap on the house scale, consistent across slides",
           "no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)")
+    # the slide grammar (editor 2026-12-14, E-101, studio/SLIDE-GRAMMAR.md): header band, headline + dek, body blocks, text on clear
+    # ground, script words only, one picture per slide, the picture plan and the Close format — measured on each slide's page and
+    # its pixels, posts dated from grammar.FROM. One fixed pattern decided once; builders fill it, they never invent the structure.
+    import grammar as GR
+    if not daily_news and GR.applies(slug, spec):
+        try:
+            gp = GR.problems(slug)
+        except Exception as e:
+            gp = {"Slide grammar": [f"couldn't be measured: {type(e).__name__} {str(e)[:120]}"]}
+        for gname, gv in gp.items():
+            check(gname, not gv, "; ".join(gv[:5]) + (f" (+{len(gv) - 5} more)" if len(gv) > 5 else "") or "ok", GR.WANT.get(gname, "studio/SLIDE-GRAMMAR.md"))
+    # the logo is the editor's (editor 2026-12-14: "The rupee magazine logo is not this so dont use that"): never an RM monogram
+    mono = [i for i, m in enumerate(meas, 1) for x in m if re.fullmatch(r"R\.?\s?M\.?", x["text"].strip())]
+    check("Brand logo", not mono, ("an “RM” monogram on slide " + ", ".join(map(str, sorted(set(mono))))) if mono else "the editor's logo only",
+          "the end card and every brand mark use the editor's logo (engine/brand.json `logo`: red disc, ₹, rule, serif caps) — never an “RM” disc")
     # whitespace (editor 2026-11-28: "we have filled the slide with too much text … more whitespace"): measured on each slide's
     # page — ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text, so the art and the air stay in
     ws_bad, ws_seen = [], []

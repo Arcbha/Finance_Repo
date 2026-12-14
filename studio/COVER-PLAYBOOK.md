@@ -37,6 +37,8 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 - The sub-heading (body size) spells out the numbers behind it in full words: "₹1 lakh in Kalyan Jewellers shares became ₹1.86
   lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (−20%)." Dates small.
 - Test: read only the claim. Does a stranger know what happened and why it matters to them, without the picture? If not, rewrite.
+- **Every cover carries its dek (editor 2026-12-14, FIRM: "The headline should be followed with a sub tagline which explains the context in one-two sentence max. Follow the rule of explaining to the child")**: poster.json `dek` + carousel slide 1 `dek`, 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, one `data-sub` line at body size right under the claim (studio/SLIDE-GRAMMAR.md §2). It is not counted in the 12-word budget or the 3 groups; gate "Headline + dek".
+- **Date label in its fixed place (editor 2026-12-14, E-101):** the first line of the cover's text column at 136 px on the 72 px margin, tag size — never beside, over or above the wordmark; the top 124 px stay empty (poster.py COVER_BAR, gate "Header band").
 - Keep the cover ≤ 12 words (§6 budget, editor 2026-11-29: "Shorten the cover"): when the numbers would overflow, set them on the picture's own objects (labels on the feathers, the bars, the tag) and spell them out again on slide 2 — never a long sub-heading block.
 
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)

@@ -4,7 +4,7 @@
 
 Every Flash call re-sends the stage's whole history, so a call that only discovers where things are costs as much as one that does
 work. 2026-12-10 runs averaged 26 k tokens × 30 calls a stage × 17 stages; most early calls were `ls`, `cat carousel.json`, `grep`
-for colour tokens and re-reading audit.txt. This prints one block (≤ 5 k chars) that flash_agent.py puts at the top of every stage
+for colour tokens and re-reading audit.txt. This prints one block (≤ 6 k chars) that flash_agent.py puts at the top of every stage
 brief: the post folder and its files, the job's stage, the colorist's tokens, one line per slide, the failing gates and the commands.
 
   python3 engine/flash_pack.py <slug>          print the pack (empty output when the slug is not a carousel/poster)
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LIMIT = 5000
+LIMIT = 5800                # 5 k + the slide grammar line (E-101)
 TOKENS = ("accent", "accent_text", "accent_hi", "counter", "counter_hi", "gain", "loss", "ground", "base", "type", "type_soft",
           "scrim", "hairline")
 
@@ -69,7 +69,7 @@ def pack(slug):
         for i, s in enumerate(car.get("slides") or [], 1):
             copy = s.get("copy") or []
             first = copy[0] if isinstance(copy, list) and copy else copy
-            bits = [s.get("type"), s.get("layout"), s.get("medium"), s.get("look")]
+            bits = [s.get("type"), s.get("layout"), s.get("block"), s.get("medium"), s.get("look")]
             src = s.get("src") or s.get("poster") or ""
             out.append(f"  s{i}: " + " · ".join(str(b) for b in bits if b) + f" · \"{short(first, 60)}\"" + (f" · {Path(str(src)).name}" if src else ""))
     poster = load(d / "poster.json")
@@ -88,6 +88,12 @@ def pack(slug):
             out.append(face)
     except Exception:          # noqa: BLE001 — a missing list never stops a stage
         pass
+    if car:                    # the slide grammar (editor 2026-12-14, E-101): the planner's structure, filled, never re-invented
+        out.append("Slide grammar (studio/SLIDE-GRAMMAR.md; link engine/runtime/grammar.css, colours as --g-* from color.json): "
+                   "nothing above 124 px but the wordmark, text zone from 136 px · headline then `dek` · body = the slide's `block` "
+                   "(rows · numbered · bullets · para ≤ 3 lines) · text and picture in separate zones, never art under words · print "
+                   "only the plan's words, never art/look/note briefs · each slide its own picture (`picture`), never a crop of "
+                   "another · `python3 engine/grammar.py <slug>`; a slide failing twice → STOP, the planner re-plans it")
     out.append(f"Commands: render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
                f"failing gates `python3 engine/audit_digest.py {slug}` · checkpoint `python3 engine/jobs.py stage {slug} <name> --agent flash`")
     text = "\n".join(out)

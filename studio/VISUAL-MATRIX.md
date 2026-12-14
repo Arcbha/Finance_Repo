@@ -61,6 +61,8 @@ The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: si
 Then build. After the editor accepts: `film_style.py record … --carousel`, and the wild look is
 already registered by the render.
 
+- **The picture plan (editor 2026-12-14, FIRM, studio/SLIDE-GRAMMAR.md §5):** the planner writes `picture` {subject, kind, why} per slide — the real thing first (a market slide shows a market: NSE/BSE, Dalal Street, the Wall Street floor, a trading screen; a company slide its product, plant or leader), metaphors only on the cover, slide 3 and the wild slide; the cover's metaphor never fills other slides (the cracked ice of 11 December); every slide its own picture, never a crop of another (gates "Picture plan", "One picture, one slide").
+
 ## 4b. Fresh angles (editor 2026-11-30: "how do we stop it and bring fresh angles")
 Reach here before drawing another disc. Each is a SHAPE family, so it also rotates through the motif ledger:
 - **Real photography, duotoned:** the RBI building, the BSE tower, a trading desk, the CEO, the factory floor, the port — any source on the web (AGENTS.md assets rule); a photo slide every post where the story has a place or a person.
