@@ -14,16 +14,20 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-14T01:44:47Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-14T01:48:26Z"
   }
  ],
  "command": "/premarket 2026-12-14",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts-plan",
- "updated": "2026-12-14T01:44:47Z",
+ "stage": "cover-strategy",
+ "updated": "2026-12-14T01:48:26Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "opus",
  "progress": "",
- "next": "cover options"
+ "next": "Sol: cover options a,c stills, concepts.json, poster.py concepts, carousel.py --options, then block"
 }
