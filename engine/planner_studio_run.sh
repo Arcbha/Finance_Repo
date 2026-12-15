@@ -104,7 +104,8 @@ PY
   if [ -f "$RUNNER_TEMP/seedream-denied" ] || [ -f "$tmp/usage.exhausted" ] ||
      { [ "studio/jobs/$SLUG.json" -nt "$tmp/prompt.md" ] && jq -e '.status == "blocked"' "studio/jobs/$SLUG.json" >/dev/null; }; then
     if [ -f "$RUNNER_TEMP/seedream-denied" ]; then cat "$RUNNER_TEMP/seedream-denied" > "$tmp/result.txt"
-    elif [ -f "$tmp/usage.exhausted" ]; then echo 'Flash budget exhausted. Resume from checkpoint.' > "$tmp/result.txt"; fi
+    elif [ -f "$tmp/usage.exhausted" ]; then [ "$(cat "$tmp/usage.exhausted")" = day ] && echo 'Paused: daily Flash ceiling reached — the job resumes tomorrow from its checkpoint.' > "$tmp/result.txt" \
+      || echo 'Paused: post Flash ceiling reached — the job resumes on the next run from its checkpoint.' > "$tmp/result.txt"; fi
     echo "Blocked run — preserving the checkpoint and first failure."
     rc=1
     break
@@ -132,7 +133,7 @@ row = {**deepseek_measurement(read("before.json"), read("after.json"),
        "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")},
        # one compact row per stage (2026-12-10: only run totals were kept, so nobody could see which stage burned the tokens)
        "per_stage": [{k: s.get(k) for k in ("stage", "role", "status", "turns", "tools", "est_usd", "input", "cache_read", "output", "thinking_chars",
-                                           "pack_chars", "token_limit", "compacted_chars", "blocked", "repeats", "last_calls")} for s in stages]}
+                                           "pack_chars", "slice_usd", "contexts", "compacted_chars", "blocked", "repeats", "last_calls")} for s in stages]}
 with open(sys.argv[2], "a") as f:
     f.write(json.dumps(row) + "\n")
 print(f"Flash workers: {len(stages)} stages · {row['requests']} calls · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")

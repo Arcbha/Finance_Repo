@@ -90,10 +90,14 @@ class Production(unittest.TestCase):
     def test_stage_budget(self):
         self.assertEqual(edition_budget.family("premarket-new", "resume"), "pre")
         self.assertIsNone(edition_budget.family("flow-2026-12-15", "flowviz"))
-        self.assertLess(edition_budget.stage_limit("fix-2"), edition_budget.stage_limit("cover-options"))
+        self.assertLess(edition_budget.segment("fix-2"), edition_budget.segment("cover-options"))
         self.assertEqual(
             edition_budget.total({"input": 20, "cache_read": 50, "output": 10, "requests": 99}), 80
         )
+        # editor 2026-12-15: cached reads cost a tenth — 750 k mostly-cached tokens is cents, never a stop on its own
+        self.assertAlmostEqual(edition_budget.cost({"input": 100_000, "cache_read": 600_000, "output": 20_000}), 0.038)
+        self.assertGreaterEqual(edition_budget.segments(), 2)
+        self.assertGreater(edition_budget.day_cap(), edition_budget.post_cap("pre"))
 
     def test_history_keeps_the_brief_and_ten_turns(self):
         messages = [{"role": "user", "content": "brief"}]
