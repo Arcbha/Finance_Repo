@@ -41,14 +41,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-15T14:32:51Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-15T14:32:59Z"
   }
  ],
  "command": "/deepdive midday 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "next": "Choose a cover in Studio",
- "updated": "2026-12-15T14:32:51Z",
+ "stage": "facts-plan",
+ "next": "plan 8 slides",
+ "updated": "2026-12-15T14:32:59Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
