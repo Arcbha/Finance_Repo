@@ -1,49 +1,165 @@
-<!-- fetched-from-link -->
-# Article (read from the link, 2026-12-15 01:39 UTC, plain fetch) — input only: never name or show the source (T36).
-Link: https://www.livemint.com/news/india/india-us-interim-trade-deal-details-11797284818941.html
-Published: 2026-12-15T03:24:19+05:30 · updated 2026-12-15T03:51:52+05:30
-Headline: India, US sign interim trade deal at Miami G20 Summit
-Standfirst: The India-US trade deal was announced in Miami in Florida in the presence of Prime Minister Narendra Modi and US President Donald Trump.
+# Pre-market picks · 15 December 2026 (carousel)
 
-India and the US announced “the substantial conclusion” of an interim bilateral trade agreement, aiming to double bilateral commerce to $500 billion by 2030 and marking a significant step forward towards a broader deal, according to an Indian commerce and industry ministry statement early Tuesday morning. Under the deal, following months of hard bargaining, India and the US have agreed to preferential market access in key segments, including automobiles, farm produce, textiles and garments, pharmaceuticals, and energy, with safeguards where required. India also intends to buy, “subject to availability, technical feasibility and commercial terms, products worth $500 billion from the US over the next five years, including energy, aircraft and aircraft engines, GPUs (graphics processing units) and other data centre goods, coking coal and other products”, the ministry said.
+Theme: an India–US interim trade deal lands at dawn while global markets wake up nervous.
+Slide order below = carousel order. Figures carry both sources; anything with one source is marked
+"UNCONFIRMED — do not print" and must not go on a slide until a second outlet or the primary page is fetched.
+No outlet is named in slide text; no buy/sell calls, no targets.
 
-It will help India meet its growing requirements for energy, advanced technology, aviation, infrastructure, and industrial inputs, as per the statement. The biggest beneficiaries in India, once the pact takes effect, are likely to be labour-intensive sectors such as textiles, garments, leather goods, and gems and jewellery, which have borne some of the steepest US duties. India-US Trade DealThe deal was announced on the sidelines of the G20 Leaders’ Summit in Miami, Florida, in the presence of Prime Minister Narendra Modi and US President Donald Trump.
+---
 
-Commerce and industry minister Piyush Goyal and US trade representative Jamieson Greer exchanged the documents relating to the agreement.“This deal is a very important deal, which creates new history for the India-US relationship. This deal addresses the interests of our farmers, our fishermen, our workers, our youngsters and startups, and guarantees great opportunities for all sections of society,” Modi said. It comes weeks after the US proposed a fresh round of tariffs on India, China and a dozen other countries following its investigation into manufacturing policies and market access barriers in these economies that it claimed hurt American commerce.
+## Pick 1 — COVER · India and the US sign an interim trade deal at the Miami G20
 
-India faces an additional tariff of up to 25%, which could be reduced to 17% if both sides sign the proposed trade deal, addressing American concerns, the US Trade Representative (USTR) said last month. A final view on the tariff imposition will be made by the USTR in late January. A senior Indian official said, earlier on Monday, that the timeline for the formal signing of the deal will be linked to the final outcome of the USTR investigation.
+**What happened.** On the sidelines of the G20 summit in Miami, Commerce & Industry Minister Piyush Goyal and US
+Trade Representative Jamieson Greer signed an Interim Bilateral Trade Agreement, with PM Narendra Modi and
+President Donald Trump present. The commerce ministry called it the "substantial conclusion" of an interim
+bilateral trade agreement, aimed at taking two-way trade to $500 billion by 2030. India and the US agreed to
+preferential market access in automobiles, farm produce, textiles and garments, pharmaceuticals and energy, with
+safeguards where needed. India protected sensitive sectors — dairy, meat, poultry, cereals, maize, millets,
+tobacco and genetically modified foods — while Indian marine products, basmati rice, spices, tea, coffee,
+oilseeds, fruits and processed food get improved US market access. India also intends to buy $500 billion of US
+products over five years (energy, aircraft and engines, GPUs and data-centre goods, coking coal) subject to
+availability, technical feasibility and commercial terms. Formal signing remains contingent on the final
+Section 301 investigation, expected in two to three months.
 
-As per the ministry’s statement, the deal will take effect “only upon signing of the final text and completion of domestic legal procedures” and that both sides will continue to work closely towards finalisation and implementation of the agreement. The US is India’s largest export market, accounting for more than $87 billion in goods exports in the fiscal year through March 2026. This was a fifth of New Delhi’s total merchandise exports in FY26.
+**Why it matters at 9:15.** The deal India has chased for weeks is announced before the open, and GIFT Nifty was
+already pointing higher. The catch: it is an interim deal, and full signing waits on the Section 301 probe.
 
-Bilateral trade of both goods and services was close to $250 billion in 2025. Offers and SafeguardsThe ministry said India has safeguarded sensitive sectors on the import side, including dairy, meat, poultry, genetically modified foods, maize, cereals, millets, fuel ethanol and tobacco. At the same time, the agreement opens new export opportunities for Indian marine products, basmati rice, spices, tea, coffee, oilseeds, and certain fruits, as well as agroforestry and processed food products.
+**Figures**
+- Two-way trade target by 2030: **$500 billion** — source 1: Commerce & Industry Ministry statement (quoted in
+  Mint, 15 Dec); source 2: Mint, 15 Dec (India, US sign interim trade deal at Miami G20 Summit). Same outlet
+  only — no second outlet found in the inbox; ministry page not independently fetched. Print the $500bn goal
+  only if the planner accepts the ministry statement as primary; otherwise mark UNCONFIRMED — do not print.
+- India's stated five-year purchase intent: **$500 billion** (energy, aircraft, GPUs, coking coal) — source 1:
+  ministry statement quoted in Mint, 15 Dec; source 2: **UNCONFIRMED — do not print** (single outlet).
+- Sector access / protected list — source 1: Mint, 15 Dec (p1); source 2: Mint, 15 Dec (main article) — same
+  outlet; qualitative only.
+- Formal signing waits on the final Section 301 investigation, **2–3 months** — source 1: Mint, 15 Dec (main
+  article); source 2: **UNCONFIRMED — do not print** as a number (single outlet).
+- "17% tariff cap" / "discounted tariff rate" reports: **UNCONFIRMED — do not print** (not verified in today's
+  files).
 
-Labour-intensive sectors that account for approximately $30 billion in exports, including textiles and apparel, leather and footwear, gems and jewellery, home decor, toys, glass and ceramics, and artisanal products, will receive concessional access to the US market, the ministry said. In textiles and garments alone, Indian exporters will have improved access to the tune of $10 billion to a US import market worth $111 billion, “complemented by a textile mechanism for certain duty-free exports using US raw material”. In gems and jewellery, Indian exporters will have preferential access to the $44-billion US market for diamonds, lab-grown diamonds, precious stones, and jewellery.
+---
 
-Indian toys and leather will have a concessional tariff pathway into the US market. Similarly, Indian exporters will have a tariff advantage in key exports, including plastics and rubber, organic chemicals, electrical and mechanical machinery and components, and high-technology equipment. The US will offer a preferential rate quota for Indian automotive parts under the Section 232 tariff, which is imposed on national security grounds.
+## Pick 2 — SET-UP DATA · Global cues: GIFT Nifty points up, but Asia is red and Wall Street fell
 
-It will also remove additional Section 232 tariffs on certain aircraft and aircraft parts, and continue preferential tariff-free access for current exports of generic drugs and pharmaceutical ingredients from India.“Provision has also been made for either side to rebalance in the event of a tariff modification by the other,” the ministry said. Both sides will work together to bolster quality standards, accreditation, and recognition of conformity assessment, reducing double testing, time, and costs for businesses. “Greater cooperation in digital trade will build on India’s strengths in digitally delivered services and its growing digital economy,” it said. While more details are expected to emerge in the coming months, the Indian official quoted above said US soybean oil will have preferential access, subject to quotas and minimum import price safeguards.
+**What happened.** GIFT Nifty was around 26,058 at 6:40 am IST, up over 124 points from the Nifty futures'
+previous close, after Sensex closed at 84,602.55 (-2.64 points) and Nifty 50 at 25,931.50 on Monday. In Asia:
+Kospi fell about 1% (SK Hynix and Samsung Electronics lower), Nikkei 225 -0.81%, Topix -0.45%, Taiwan TAIEX
+-1.20% to 36,583.91. On Wall Street Monday the Dow ended around 500 points lower, the S&P 500 and Nasdaq each
+down 1.2%, with banking cybersecurity worries and tech selling; US futures traded lower. Brent was $85.80 a
+barrel after falling 7.5% last week; the US 10-year Treasury yield was 4.90%, down from 5% at the start of the
+month.
 
-American apples, pistachios, and almonds will also be given quota-based preferential access. Bourbon has been covered under alcohol, and tariff concessions have been offered on autos and auto parts with safeguards to protect domestic industry, the official said. For its part, India will have preferential treatment on US technology and software export controls, alongside a likely commitment to purchase US energy products, the official said.
+**Why it matters at 9:15.** A gap-up open on the trade deal against weak global cues: 26,000 is the Nifty's
+resistance, 25,700–25,500 the support band. Watch whether the deal or the red Asian screens win the first hour.
 
-If the USTR’s proposal late last month that Indian imports would face a 17% tariff if a trade pact is finalized, this would offer a 1 percentage point edge over Bangladesh, Cambodia, Indonesia, Malaysia, and Thailand (18% deal rate) and a 3 percentage points edge over Vietnam and China (20% deal rate). The rate goes up to 25% without a deal, alongside the risk that an adverse USTR ruling could bring further duties or import quotas, according to Ajay Srivastava, founder of the think tank Global Trade Research Initiative. India has stated that it wants a balanced and mutually beneficial deal that gives it a tariff advantage over its competitors in the US market.
+**Figures**
+- GIFT Nifty ~**26,058** (+~124 pts) at 6:40 am — source 1: Mint market outlook, 15 Dec; source 2:
+  **UNCONFIRMED — do not print** (single outlet).
+- Nifty 50 previous close **25,931.50**; Sensex **84,602.55 (-2.64)** — source 1: Mint market outlook, 15 Dec;
+  source 2: **UNCONFIRMED — do not print** (single outlet).
+- Kospi **-~1%**, SK Hynix/Samsung lower — source 1: ET, 15 Dec (p2); source 2: Mint market outlook, 15 Dec.
+- Nikkei 225 **-0.81%**, Topix **-0.45%**, TAIEX **-1.20% to 36,583.91** — source 1: Mint market outlook, 15
+  Dec; source 2: **UNCONFIRMED — do not print** (single outlet).
+- Dow **~-500 pts**, S&P 500 **-1.2%**, Nasdaq **-1.2%** (Mon close) — source 1: Mint market outlook, 15 Dec;
+  source 2: **UNCONFIRMED — do not print** (single outlet).
+- Brent **$85.80**, down **7.5%** last week — source 1: ET, 14 Dec (p3); source 2: **UNCONFIRMED — do not print**
+  (single outlet for the number).
+- US 10-year yield **4.90%** — source 1: ET, 14 Dec (p3); source 2: **UNCONFIRMED — do not print** (single
+  outlet).
 
-Formal signing of the trade deal remains contingent on the outcome of the final Section 301 investigation, expected in two to three months. This is in line with a similar two-stage process used in earlier trade agreements. The India-UK Free Trade Agreement (FTA), for instance, was announced as concluded in May 2025 and formally signed in July, while the India-New Zealand pact, whose conclusion was announced in December 2025, was signed in April 2026 after legal vetting.
+---
 
-More recently, the agreement with the EU, announced in January 2026, is expected to be signed this week, and the one with Canada, announced early Sunday morning (India time), is expected to be signed in early 2027. In a post on microblogging site X, Goyal said: “Our labour-intensive sectors, including textiles and apparel, leather and footwear, toys, and gems and jewellery stand to gain significantly. Indian pharmaceuticals, smartphones, auto components, machinery and other manufactured products also gain enhanced market access, further strengthening the global reach of Make in India.”Indian agricultural exports worth $1.8 billion receive preferential duty treatment, opening access to a potential US market valued at $51 billion, he added.
+## Pick 3 — INDIA MACRO · Inflation undershot, bonds gained, rupee at a two-week high
 
-For Indian exporters, the agreement offers greater certainty on US tariff policy, allowing them to price contracts with more confidence. Any increase in exports would also provide timely support to an economy contending with the fallout from the war in West Asia. The deal, moreover, puts India at a limited tariff advantage relative to competitors such as Bangladesh and other East Asian economies.
-“It (the deal) will strengthen bilateral economic ties, expand market access for American products, and address longstanding barriers to trade,” the American embassy in New Delhi said in a statement.“This is a win-win situation for both of our Nations.
+**What happened.** November retail inflation (CPI) printed 6.17%, up from 6.09% in October but below the 6.3%
+median forecast. With the RBI having raised rates 50 bps earlier this month, traders trimmed bets on further
+steep tightening — pricing at most one more 25 bps hike this cycle. Government bonds gained: the benchmark
+6.94% 2036 bond yield fell nearly 2.5 bps to 7.2050%, and the new 7.21% 2036 yield settled at 7.1787%.
+Food inflation was 9.04% (October 8.94%); core inflation eased to 3.58% from 3.84%. The rupee touched its
+strongest level in two weeks on sustained foreign inflows even as the dollar index rose 0.2% to 105.7; the RBI
+has hiked 75 bps this quarter and swap markets price about 60 bps of hikes over the next 12 months.
 
-Today’s announcement on the Bilateral Trade Agreement is a major step toward realizing the full potential of this partnership,” US ambassador to India Sergio Gor said. Extant tariffsIndian exports to the US currently face an uneven tariff regime. About 55% of shipments, including engineering goods, textiles and garments, and gems and jewellery, attract the usual most-favoured-nation (MFN) duties, along with a punitive tariff of 10% imposed over the alleged use of forced labour in exported goods.
+**Why it matters at 9:15.** A softer print gives the RBI room to go slower, which helps bond prices and the
+rupee — a tailwind for the open, with sticky food prices the reason to stay careful.
 
-(In textiles and garments, US MFN duties can go up to 32%. For most gems and jewellery, they range between 5.5% and 6%.) The 17% deal rate proposed by the USTR, if implemented, will subsume the extant 10% punitive tariff. Another 35-40% of goods, including smartphones, pharmaceuticals and certain farm products, are exempt from the levy.
+**Figures**
+- November CPI **6.17%** (October **6.09%**) — source 1: ET, 14 Dec (p3, govt data); source 2: Mint, 14 Dec
+  (retail inflation climbed to 6.17% in November, MoSPI). TWO OUTLETS — safe to print.
+- Forecast **6.3%** median poll — source 1: ET, 14 Dec (Reuters poll); source 2: Mint, 14 Dec (poll of 20
+  economists). TWO OUTLETS — safe to print.
+- Food inflation **9.04%** vs 8.94% — source 1: Mint, 14 Dec; source 2: **UNCONFIRMED — do not print** (single
+  outlet).
+- Core inflation **3.58%** vs 3.84% — source 1: Mint, 14 Dec; source 2: **UNCONFIRMED — do not print** (single
+  outlet).
+- Benchmark bond yield **-~2.5 bps to 7.2050%** (6.94% 2036) — source 1: ET, 14 Dec (p3); source 2:
+  **UNCONFIRMED — do not print** (single outlet).
+- RBI action: **50 bps earlier this month** (ET p3, two mentions in ET's copy; ET p4 says 75 bps this quarter)
+  — source 1: ET, 14 Dec (p3); source 2: ET, 14 Dec (p4) — same outlet; use "raised rates again this month"
+  unless the planner wants the number.
+- Rupee **strongest in two weeks** on foreign inflows — source 1: ET, 14 Dec (p4); source 2: **UNCONFIRMED —
+  do not print** as a level (single outlet).
+- Dollar index **105.7, +0.2%** — source 1: ET, 14 Dec (p4); source 2: **UNCONFIRMED — do not print** (single
+  outlet).
 
-Steel and aluminium exports, however, face a much higher tariff of 50%. Efforts towards a limited India-US trade deal first began in 2018, during US President Donald Trump’s first term, but were put on hold under the Joe Biden administration. Talks were revived last year following Trump’s return to office and gathered pace even after he began imposing steep tariffs on dozens of countries, including India, largely over their trade surpluses with the US.
+---
 
-Negotiations were complicated by a new US law in September this year, empowering Trump to impose tariffs of up to 100% on countries buying Russian oil. Subsequently, he granted a 60-day waiver while Washington determines whether to impose sanctions on major buyers of Russian crude. Likely gains beyond tradeThe significance of the India-US deal extends beyond commerce.
+## Pick 4 — REGULATION · SEBI is in no rush for longer trading hours
 
-For much of the past year, tariff disputes and sharp exchanges over India’s Russian oil purchases had overshadowed a partnership both countries had spent years building. The agreement puts ties on firmer ground and could revive discussions on technology and defence that had slowed in recent months. Global supply chains are also being realigned in the aftermath of geopolitical conflicts, particularly the war in West Asia.
+**What happened.** Even as Nasdaq and NYSE Arca move toward 23-hour, five-day-a-week trading, SEBI is not
+looking to extend Indian market hours any time soon: its priority is improving liquidity in the domestic cash
+market, which it believes has doubled over the past three years but still has scope to deepen. Extending hours
+would need the whole ecosystem — exchanges, brokers, intermediaries and the clearing stack — lined up first.
 
-Economists say the immediate boost to growth may be modest, but the longer-term gains could be more significant if predictable trade relations encourage US companies to shift more of their China-based supply chains to India. Steadier trade ties with the world’s largest economy could also channel more capital towards India, the world’s fastest-growing major economy, potentially supporting foreign direct and portfolio investment once the current US artificial intelligence investment boom begins to fade, the economists reckon. Several global agencies, including the International Monetary Fund and the World Bank, project India to grow by at least 7% in the current fiscal year, retaining its position as the fastest-growing major economy.
+**Why it matters at 9:15.** Traders hoping for late-night Indian sessions don't get them: the regulator's focus
+stays on deepening liquidity inside the existing 9:15–3:30 window.
 
-However, considerable work remains on rules of origin, product standards and the red tape that exporters on both sides have long complained about. Even so, the deal gives New Delhi an opportunity to argue that it negotiated hard, protected its red lines and secured a favourable outcome.
+**Figures**
+- SEBI's stance (no immediate plan to extend hours; cash-market liquidity is the priority) — source 1: Mint, 14
+  Dec (p5, citing a report); source 2: ET, 14 Dec (p8, PTI). TWO OUTLETS — safe to print.
+- Cash-market liquidity **doubled in three years** — source 1: Mint, 14 Dec (p5); source 2: **UNCONFIRMED — do
+  not print** (single outlet).
+- Nasdaq/NYSE Arca **23-hour, 5-day** move — source 1: Mint, 14 Dec (p5); source 2: **UNCONFIRMED — do not
+  print** as a number (single outlet).
+
+---
+
+## Pick 5 — IPO / PRIMARY MARKET · Lalbaba Engineering allotment today; India Inc eyes a record 2027
+
+**What happened.** Lalbaba Engineering's ₹967 crore IPO — a fresh issue of 1.61 crore shares (₹680 crore) plus
+an offer-for-sale of 68 lakh shares (₹287 crore), price band ₹400–₹422, lot size 35 shares — was subscribed
+62.71 times by Monday's close. The basis of allotment is expected today (15 December) and the shares are
+tentatively scheduled to list on 17 December. Proceeds: ₹265.03 crore for the Haldia facility expansion, ₹250
+crore for debt repayment; total borrowings were ₹369.22 crore as of March 2026, up from ₹264.72 crore a year
+earlier. The company makes seamless tubes, precision forgings and railway systems for rail, auto, energy and
+infrastructure customers. Separately, India Inc is eyeing about ₹5.5 lakh crore of IPO and QIP fundraising in
+2027.
+
+**Why it matters at 9:15.** The primary market is live this week: Lalbaba investors learn their allotment today,
+with listing set for the 17th — a new BSE/NSE name to track into the week.
+
+**Figures**
+- Lalbaba IPO size **₹967 crore** (fresh ₹680 cr + OFS ₹287 cr) — source 1: Mint, 14 Dec (p6); source 2:
+  **UNCONFIRMED — do not print** for the numbers (ET 14 Dec only lists Lalbaba among deals closing this week).
+- Price band **₹400–₹422**, lot **35 shares** — source 1: Mint, 14 Dec (p6); source 2: **UNCONFIRMED — do not
+  print** (single outlet).
+- Subscription **62.71 times** — source 1: Mint, 14 Dec (p6, PTI); source 2: **UNCONFIRMED — do not print**
+  (single outlet).
+- Allotment **15 December**, listing tentative **17 December** — source 1: Mint, 14 Dec (p6, NSE timeline);
+  source 2: **UNCONFIRMED — do not print** (single outlet).
+- Use of proceeds **₹265.03 crore** Haldia, **₹250 crore** debt repayment — source 1: Mint, 14 Dec (p6); source
+  2: **UNCONFIRMED — do not print** (single outlet).
+- 2027 fundraising plan **~₹5.5 lakh crore** (IPO + QIP) — source 1: ET, 15 Dec (p7); source 2: **UNCONFIRMED —
+  do not print** (single outlet).
+
+---
+
+Dropped on purpose: stock-tip pieces (BSE, Navin Fluorine "stocks to buy"), Tesla, Oracle, gold.
+Source URLs: see meta.json → leads.
+
+
+---
+## PLANNER VERIFICATION (2026-12-15, Yahoo Finance chart API second source)
+CONFIRMED, printable: Nifty 50 close 14 Dec 25,931.50 (Mint + Yahoo); Sensex 84,602.55 (Mint + Yahoo); S&P 500 6,984.58 (-1.2%), Nasdaq 23,308.75 (-1.2%), Dow 48,499.55 (about -500 pts, -1.0%) on 14 Dec (Mint + Yahoo); CPI 6.17% vs 6.3% forecast (ET + Mint); SEBI stance (Mint + ET).
+Trade-deal $500bn two-way goal by 2030: PRINTABLE as the Commerce Ministry's own stated aim (primary statement, quoted by Mint); the $500bn purchase intent and the 2–3-month Section 301 timing: say "later, after a US probe" without numbers.
+DROP (do not print): Brent $85.80 (Yahoo shows ~$84.5–84.8, disagrees), GIFT Nifty level (say "pointing higher"), US 10y, DXY, Nikkei/Topix/TAIEX levels, all Lalbaba numbers except those matched on a second page, ₹5.5 lakh crore (single outlet) unless re-verified.

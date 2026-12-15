@@ -24,18 +24,22 @@
    "stage": "start",
    "at": "2026-12-15T03:28:17Z",
    "note": "/premarket 2026-12-15"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-15T03:30:31Z"
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks-partial",
- "updated": "2026-12-15T03:28:17Z",
+ "stage": "picks",
+ "updated": "2026-12-15T03:30:31Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "picks",
+ "next": "cover strategy (colorist + poster-artist), slides",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,
