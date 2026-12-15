@@ -49,13 +49,17 @@
   {
    "stage": "unblocked",
    "at": "2026-12-15T15:03:01Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-15T15:09:39Z"
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options-partial",
- "updated": "2026-12-15T15:03:01Z",
+ "stage": "cover-art",
+ "updated": "2026-12-15T15:09:39Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
