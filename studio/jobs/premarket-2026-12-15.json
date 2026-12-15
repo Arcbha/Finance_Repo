@@ -40,11 +40,16 @@
   {
    "stage": "cover-options-partial",
    "at": "2026-12-15T03:36:56Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T03:36:56Z",
+   "note": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options-partial",
  "updated": "2026-12-15T03:36:56Z",
  "branch": "main",
@@ -77,5 +82,6 @@
   "failovers": 0,
   "finished": "2026-12-15T01:40:44+00:00",
   "kind": "premarket"
- }
+ },
+ "blocked": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
 }
