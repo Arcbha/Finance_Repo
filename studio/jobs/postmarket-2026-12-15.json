@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-15T09:59:12Z",
    "note": "/postmarket 2026-12-15"
+  },
+  {
+   "stage": "picks-partial",
+   "at": "2026-12-15T10:02:23Z"
   }
  ],
  "command": "/postmarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "gather",
- "updated": "2026-12-15T09:59:12Z",
+ "stage": "picks-partial",
+ "next": "Fresh coordinator: finish picks — notes.md fact table missing (two sources per figure); meta.json/article.md exist but are partial",
+ "updated": "2026-12-15T10:02:23Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
 }
