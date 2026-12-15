@@ -1,79 +1,82 @@
 {
-  "id": "midday-2026-12-15",
-  "started": "2026-12-15T07:07:59Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-15T07:07:59Z",
-      "note": "/deepdive midday 2026-12-15"
-    },
-    {
-      "stage": "story",
-      "at": "2026-12-15T07:08:02Z"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-15T07:09:27Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-15T07:13:27Z"
-    },
-    {
-      "stage": "cover-options-partial",
-      "at": "2026-12-15T07:19:23Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T07:19:24Z",
-      "note": "Facts + palette + cover-strategy done; Flash hit its 900k token cap in cover-options (45 calls) before the concept pages were written. Needs a fresh coordinator to finish cover stills a/c (poster.py concepts, carousel.py --options). Broker call is single-outlet: attribute as 'as reported'."
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-15T14:04:56Z",
-      "note": "Recovered both covers from the existing generated artwork and approved palette."
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T14:04:56Z",
-      "note": "COVER OPTIONS midday-2026-12-15: two covers in RM Inbox"
-    }
+ "id": "midday-2026-12-15",
+ "started": "2026-12-15T07:07:59Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-15T07:07:59Z",
+   "note": "/deepdive midday 2026-12-15"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-15T07:08:02Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-15T07:09:27Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T07:13:27Z"
+  },
+  {
+   "stage": "cover-options-partial",
+   "at": "2026-12-15T07:19:23Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T07:19:24Z",
+   "note": "Facts + palette + cover-strategy done; Flash hit its 900k token cap in cover-options (45 calls) before the concept pages were written. Needs a fresh coordinator to finish cover stills a/c (poster.py concepts, carousel.py --options). Broker call is single-outlet: attribute as 'as reported'."
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-15T14:04:56Z",
+   "note": "Recovered both covers from the existing generated artwork and approved palette."
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T14:04:56Z",
+   "note": "COVER OPTIONS midday-2026-12-15: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-15T14:32:51Z"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-15",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "Choose a cover in Studio",
+ "updated": "2026-12-15T14:32:51Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "cost": {
+  "session_pct": 25.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-15",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "Choose a cover in Studio",
-  "updated": "2026-12-15T14:04:56Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "blocked": "COVER OPTIONS midday-2026-12-15: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 25.0,
     "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 25.0,
-        "weekly_pct": 2.0,
-        "minutes": 16.0
-      }
-    },
-    "tokens": {
-      "input": 106,
-      "output": 29732,
-      "cache_read": 4325899,
-      "cache_write": 182112,
-      "total": 4537849
-    },
-    "minutes": 16.0,
-    "failovers": 0,
-    "finished": "2026-12-15T07:19:30+00:00",
-    "kind": "midday"
-  }
+    "minutes": 16.0
+   }
+  },
+  "tokens": {
+   "input": 106,
+   "output": 29732,
+   "cache_read": 4325899,
+   "cache_write": 182112,
+   "total": 4537849
+  },
+  "minutes": 16.0,
+  "failovers": 0,
+  "finished": "2026-12-15T07:19:30+00:00",
+  "kind": "midday"
+ }
 }
