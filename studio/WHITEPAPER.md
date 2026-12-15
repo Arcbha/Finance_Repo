@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-14 23:11 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-15 13:49 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -19,6 +19,18 @@ This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent na
 | Learning Center · send link, upload, change who learns | studier and routed specialists | GPT-6.2 Sol for studier; routed specialists use the roster below | The scheduled Study batch analyses references and routes lessons to the named specialists. Their model routes are listed below. |
 | Studio · Rate · Consolidate | learner | GPT-6.2 Sol | Records feedback and updates the studio's evidence and taste memory. |
 | GitHub · Post-market provider trial | trial draft and trial renderer | DeepSeek Flash for drafting; GPT-6.2 Sol for rendering | DeepSeek drafts the brief when a fresh draft is requested. Sol builds the trial carousel. |
+
+### V2 production
+Sonnet plans, Flash handles bounded tasks, and Opus directs artwork. Sol is the alternate planner. The role roster below also covers fallback routes.
+Flash allows 4M tokens for pre/post and 3M for stock/explained per run, including cached input. The shared Flash spend threshold is $0.40. Image and other provider costs are separate.
+
+- P17 V2.1 copy. Give the event, explain the term on first use and show who feels the effect and why. Use one sourced fact, citation and affected group per story. Keep the explainer under every headline to 1–2 sentences, at most 16 words each and 26 total. Separate possible effects from confirmed moves.
+- P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3. Match units and time periods. Preserve the original art direction. The daily Sankey uses its own layouts and fixed reference colours.
+- P19 V2.3 cost. Separate the shortlist from verification and art generation from layout. Save work before a limit, reuse finished assets and resume from the last verified step. Stop on hard limits. No premium takeover to bypass a budget.
+- P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use. Offered pictures and taste references alone stay unused. A rendered cover counts even when reimagined. Respect the editor’s Use again release.
+- P21 Colour. Opus directs the cover and shared palette. Record library IDs in color.json seeds.used. Literal editor colours and sampled editor artwork have their own routes. Keep downstream slides within approved tokens.
+- P22 Pop culture. Consider one ready cue after facts. Keep only an angle that helps readers understand the story without knowing the reference. Reserve it, pass words to copy and visuals to Opus, and release dropped cues. A retained cue cools down for 14 days after a passing render.
+- P23 Sankey. Take the oldest pending subject at the next scheduled run. Verify every figure against two sources. For a repeat or unverifiable idea, record why and choose an eligible alternative. Require a passing audit before marking the chart done.
 
 Saving drafts and bookmarks, choosing cover-art references, browsing, and refreshing analytics use regular app operations. Rendering and automated audits use the engine.
 
@@ -265,7 +277,7 @@ Every carousel render runs these; one ✗ = not ready.
 | No box behind Swipe | never a plate/box/pill under 'Swipe →': keep the picture's bottom-right calm in the Seedream prompt and pick a legible approved ink (carousel.json slide 1 chromeColors.swipe, colorist token) — COVER-PLAYBOOK §11, E-092 |
 | Data becomes a world | COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the othe… |
 
-### Taste & quality (PLAYBOOK, 89)
+### Taste & quality (PLAYBOOK, 96)
 Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -325,6 +337,13 @@ Learned from the editor's ratings; they apply to every post. Shortened here — 
 - T49 Every post/reel is a mix, never one look (editor, 2026-11-17, balrampur carousel: "not every slide will be of the same visual asset since we need to break pattern … a crazy visual style unique in every post"; "repeat boring ppt").
 - T50 Craft floor for type and frame (same week: "placing and text alignment, space alignment is very nooby"; "any text gradient at least 4 step"; "remove the line which shows how many frames, remove count of slides"; "remove meme word").
 - T51 Plain words, named units, no slop ending (same week: "India just banned sugar for fuel is difficult to understand… sugar is banned from ethanol"; "hasn't sold a kilo yet?
+- P17 V2.1 copy. Give the event, explain the term on first use and show who feels the effect and why.
+- P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3.
+- P19 V2.3 cost. Separate the shortlist from verification and art generation from layout.
+- P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use.
+- P21 Colour. Opus directs the cover and shared palette.
+- P22 Pop culture. Consider one ready cue after facts.
+- P23 Sankey. Take the oldest pending subject at the next scheduled run.
 - T27 Asset count (editor, 2026-10-30, on ref x-sol-launch-1m: "see the number of assets introduced, you should have a count of assets also as a check.
 - T29 Type ladder + hand-off (same verdict: "font size play of typography when on signature shots it matches and then text coming up on subtitle … harmony between typography / subtitle and visual assets").
 - T30 Reference motion, measured not guessed (editor, 2026-10-30: "vendor it and wire it in", on the reanimate skill; first measurement: alphabet-q3-cash-burn's BuildOut snaps every 0.40 s vs the Sol reference montage's 0.53 s).
@@ -470,7 +489,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
 
-### Taste & quality (PLAYBOOK, 89)
+### Taste & quality (PLAYBOOK, 96)
 The same PLAYBOOK as carousels.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -530,6 +549,13 @@ The same PLAYBOOK as carousels.
 - T49 Every post/reel is a mix, never one look (editor, 2026-11-17, balrampur carousel: "not every slide will be of the same visual asset since we need to break pattern … a crazy visual style unique in every post"; "repeat boring ppt").
 - T50 Craft floor for type and frame (same week: "placing and text alignment, space alignment is very nooby"; "any text gradient at least 4 step"; "remove the line which shows how many frames, remove count of slides"; "remove meme word").
 - T51 Plain words, named units, no slop ending (same week: "India just banned sugar for fuel is difficult to understand… sugar is banned from ethanol"; "hasn't sold a kilo yet?
+- P17 V2.1 copy. Give the event, explain the term on first use and show who feels the effect and why.
+- P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3.
+- P19 V2.3 cost. Separate the shortlist from verification and art generation from layout.
+- P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use.
+- P21 Colour. Opus directs the cover and shared palette.
+- P22 Pop culture. Consider one ready cue after facts.
+- P23 Sankey. Take the oldest pending subject at the next scheduled run.
 - T27 Asset count (editor, 2026-10-30, on ref x-sol-launch-1m: "see the number of assets introduced, you should have a count of assets also as a check.
 - T29 Type ladder + hand-off (same verdict: "font size play of typography when on signature shots it matches and then text coming up on subtitle … harmony between typography / subtitle and visual assets").
 - T30 Reference motion, measured not guessed (editor, 2026-10-30: "vendor it and wire it in", on the reanimate skill; first measurement: alphabet-q3-cash-burn's BuildOut snaps every 0.40 s vs the Sol reference montage's 0.53 s).

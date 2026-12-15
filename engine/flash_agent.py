@@ -158,14 +158,14 @@ def size(messages):
     return sum(len(json.dumps(m["content"])) for m in messages)
 
 
-def trim(messages):
+def trim(messages, target=TRIM_TO, keep=KEEP_RECENT):
     """cut the oldest tool results down to a short head (keep the last KEEP_RECENT whole) until the history is back under TRIM_TO:
     one cut per CONTEXT_CHARS − TRIM_TO of new work, so the cache breaks rarely and the worker still sees what each old call was"""
     results = [(i, j) for i, m in enumerate(messages) if m["role"] == "user" and isinstance(m["content"], list)
                for j, b in enumerate(m["content"]) if b.get("type") == "tool_result"]
     total = size(messages)
-    for i, j in results[:-KEEP_RECENT]:
-        if total <= TRIM_TO:
+    for i, j in results[:-keep]:
+        if total <= target:
             break
         b = messages[i]["content"][j]
         old = b.get("content") if isinstance(b.get("content"), str) else json.dumps(b.get("content"))
@@ -174,7 +174,7 @@ def trim(messages):
         new = old[:160] + " … [older output trimmed]"
         if len(new) < len(old):
             b["content"] = new
-            total -= len(old) - len(new)
+            total -= len(json.dumps(old)) - len(json.dumps(new))
 
 
 def role_text(role):
@@ -218,6 +218,7 @@ def main():
     capped = edition_budget.family(a.slug, os.getenv("KIND",""))
     limit = edition_budget.stage_limit(a.stage) if capped else None
     compacted = 0
+    warned = False
     seen = {}
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
     touched = []          # files the stage wrote or edited: the hand-over when it stops at the cap
@@ -226,10 +227,19 @@ def main():
             if limit and edition_budget.total(used) >= limit:
                 report = f"BLOCKED: {a.stage} reached {limit} tokens. Keep files, hold without retry or fallback."
                 break
-            if size(messages) > CONTEXT_CHARS:
-                if capped:
-                    compacted += edition_budget.compact(messages)
+            # Bound replay before the long picks and cover stages exhaust their allowance.
+            if capped and size(messages) > 52000:
+                before = size(messages)
+                edition_budget.compact(messages)
+                trim(messages, target=30000, keep=6)
+                compacted += max(0, before - size(messages))
+            elif size(messages) > CONTEXT_CHARS:
                 trim(messages)
+            if limit and not warned and edition_budget.total(used) >= 0.60 * limit:
+                warned = True
+                messages[-1]["content"].append({"type": "text", "text":
+                    "60% of stage tokens spent. Write verified work to disk now. Stop exploring. "
+                    "Finish the current deliverable; list remaining steps and files in the report."})
             r = call(messages, system)
             u = r.get("usage") or {}
             used["input"] += int(u.get("input_tokens") or 0)

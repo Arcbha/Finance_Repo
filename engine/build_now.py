@@ -160,6 +160,16 @@ def first_slide(d):
 
 def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
+    if kind in ("resume", "continue"):
+        path = ROOT / "studio/jobs" / f"{slug}.json"
+        if path.is_file():
+            job = json.loads(path.read_text())
+            if job.get("status") == "blocked":
+                return False, "Blocked", ""
+            if job.get("pipeline") == "carousel":
+                return output_of("carousel", slug, since, ok)
+            if slug.startswith("flow-"):
+                return output_of("flowviz", slug, since, ok)
     if kind in ("rate", "resume", "study", "continue"):
         return ok, "", ""
     if kind == "menu":                                   # slug menu-<edition>-<date> → news/deepdive/<date>/<edition>.json
@@ -238,6 +248,9 @@ def finish(rid, outcome):
                      error=f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
         elif cover_checkpoint(r["slug"]) and outcome == "success":
             r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
+        elif verdict == "Blocked":
+            job = json.loads((ROOT / "studio/jobs" / f"{r['slug']}.json").read_text())
+            r.update(status="failed", error=str(job.get("blocked") or "Job blocked")[:500])
         elif found and outcome == "success":
             r.update(status="done", verdict=verdict or "rendered", preview=preview)
         else:
