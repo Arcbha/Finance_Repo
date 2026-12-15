@@ -132,6 +132,9 @@ class BudgetStop(RuntimeError):
     pass
 
 
+BUDGET_USED = [0.0]    # share of the post's Flash ceiling already spent (relay header x-rm-budget-used) → ship mode
+
+
 def call(messages, system, max_tokens=6000, *, draft_only=False):
     body = json.dumps({"model": "deepseek-flash", "max_tokens": max_tokens, "system": system,
                        **({} if draft_only else {"tools": TOOLS}), "messages": messages}).encode()
@@ -141,11 +144,19 @@ def call(messages, system, max_tokens=6000, *, draft_only=False):
             req = urllib.request.Request(RELAY + "/v1/messages", data=body, headers={
                 "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay"})
             with urllib.request.urlopen(req, timeout=300) as r:
+                try:
+                    BUDGET_USED[0] = float(r.headers.get("x-rm-budget-used") or BUDGET_USED[0])
+                except ValueError:
+                    pass
                 return json.load(r)
         except urllib.error.HTTPError as exc:
             if draft_only or (exc.code < 500 and exc.code != 429):
                 if exc.code == 402:
-                    raise BudgetStop("Flash budget reached. Save progress and hold without model fallback.") from exc
+                    try:
+                        why = json.loads(exc.read() or b"{}")["error"]["message"]
+                    except Exception:     # noqa: BLE001
+                        why = "post Flash ceiling reached — resumes next run"
+                    raise BudgetStop(f"Flash {why}. Work so far is on disk; checkpoint and stop (no premium takeover).") from exc
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt == attempts - 1:
@@ -195,8 +206,9 @@ def main():
     ap.add_argument("--prompt-file")
     # E-098 (2026-12-12): at 25 calls 42 of 54 stages stopped unfinished at ~$0.017 each and the Sonnet planner redid the work;
     # the dollar budget is the real cap, the call count only a runaway guard
-    ap.add_argument("--max-turns", type=int, default=50)
-    ap.add_argument("--budget-usd", type=float, default=0.06)   # one stage never spends more than this (estimate)
+    ap.add_argument("--max-turns", type=int, default=50)          # per context (a hand-over starts the count again)
+    # one context's slice (USD) before a hand-over to a fresh context; default from studio/model-routing.json edition_limits.segment
+    ap.add_argument("--budget-usd", type=float, default=None)
     ap.add_argument("--out")
     ap.add_argument("--slug", default=os.environ.get("SLUG", ""))   # context pack (engine/flash_pack.py); --slug '' turns it off
     a = ap.parse_args()
@@ -212,20 +224,50 @@ def main():
             ctx = ""
             print(f"(no context pack: {exc})", file=sys.stderr)
     messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n" + (ctx + "\n\n## Brief\n" if ctx else "") + brief}]
-    used = {"input": 0, "output": 0, "cache_read": 0}
+    used = {"input": 0, "output": 0, "cache_read": 0}          # the whole stage (reports)
+    seg = dict(used)                                            # this context only (the hand-over trigger)
     thinking, tools_run = 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
     capped = edition_budget.family(a.slug, os.getenv("KIND",""))
-    limit = edition_budget.stage_limit(a.stage) if capped else None
-    compacted = 0
-    warned = False
+    slice_usd = a.budget_usd or edition_budget.segment(a.stage)
+    max_segs = edition_budget.segments(a.stage)
+    ship_at = float(edition_budget.POLICY.get("ship_mode_at", 0.7))
+    first = messages[0]["content"]
+    compacted, segment_no, seg_turns, calls_total = 0, 1, 0, 0
+    warned = shipped = False
     seen = {}
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
-    touched = []          # files the stage wrote or edited: the hand-over when it stops at the cap
+    touched = []          # files the stage wrote or edited: the hand-over between contexts and to the planner
+
+    def last_note():
+        return next((b.get("text", "") for m in reversed(messages) if m["role"] == "assistant"
+                     for b in m["content"] if isinstance(b, dict) and b.get("type") == "text" and b.get("text", "").strip()), "")
+
+    def hand_over(why):
+        """editor 2026-12-15: a spent slice is a fresh start, never a stop — the new context is short, so each call is cheaper"""
+        nonlocal messages, seg, seen, nudged, seg_turns, warned, segment_no
+        files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none yet"
+        segment_no += 1
+        messages = [{"role": "user", "content": first + (
+            f"\n\n## Hand-over (context {segment_no} of {max_segs})\nAn earlier context of THIS stage already worked on it and "
+            f"stopped ({why}). Files it changed: {files}. Its last calls: {'; '.join(trail[-8:])}. Its last note: "
+            f"{last_note().strip()[:900]}\nDo NOT redo finished work: check those files on disk (grep/head, not whole reads), then "
+            "finish only what is left and report.")}]
+        seg = {"input": 0, "output": 0, "cache_read": 0}
+        seen, nudged, seg_turns, warned = {}, 0, 0, False
+
     try:
-        for turns in range(1, a.max_turns + 1):
-            if limit and edition_budget.total(used) >= limit:
-                report = f"BLOCKED: {a.stage} reached {limit} tokens. Keep files, hold without retry or fallback."
+        while True:
+            seg_spend = edition_budget.cost(seg)
+            if seg_spend >= slice_usd or seg_turns >= a.max_turns:
+                why = f"its ${slice_usd:.2f} slice spent" if seg_spend >= slice_usd else f"{a.max_turns} calls"
+                if segment_no < max_segs:
+                    hand_over(why)
+                    continue
+                files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
+                report = (f"BLOCKED: stage {a.stage} used {max_segs} contexts without finishing. CONTINUE: run one stage "
+                          f"\"{a.stage}-cont\" with this hand-over and a narrower brief (do not redo the work yourself). Files changed: "
+                          f"{files}. Last note: {last_note().strip()[:500]}")
                 break
             # Bound replay before the long picks and cover stages exhaust their allowance.
             if capped and size(messages) > 52000:
@@ -235,16 +277,25 @@ def main():
                 compacted += max(0, before - size(messages))
             elif size(messages) > CONTEXT_CHARS:
                 trim(messages)
-            if limit and not warned and edition_budget.total(used) >= 0.60 * limit:
-                warned = True
-                messages[-1]["content"].append({"type": "text", "text":
-                    "60% of stage tokens spent. Write verified work to disk now. Stop exploring. "
-                    "Finish the current deliverable; list remaining steps and files in the report."})
+            tail = messages[-1]["content"]
+            if isinstance(tail, list):
+                if not warned and seg_spend >= 0.60 * slice_usd and segment_no == max_segs:
+                    warned = True
+                    tail.append({"type": "text", "text": "Last context of this stage, 60% spent: write verified work to disk now, "
+                                 "stop exploring, finish the deliverable; list anything left and its files in the report."})
+                if not shipped and BUDGET_USED[0] >= ship_at:
+                    shipped = True
+                    tail.append({"type": "text", "text": f"SHIP MODE: {BUDGET_USED[0]:.0%} of this post's Flash allowance is spent. "
+                                 "Finish the deliverable with what you have: no optional checks, no exploring, no polish rounds."})
             r = call(messages, system)
+            calls_total += 1
+            seg_turns += 1
+            turns = calls_total
             u = r.get("usage") or {}
-            used["input"] += int(u.get("input_tokens") or 0)
-            used["output"] += int(u.get("output_tokens") or 0)
-            used["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
+            for k, src in (("input", "input_tokens"), ("output", "output_tokens"), ("cache_read", "cache_read_input_tokens")):
+                n = int(u.get(src) or 0)
+                used[k] += n
+                seg[k] += n
             content = r.get("content") or []
             thinking += sum(len(b.get("thinking") or "") for b in content if b.get("type") == "thinking")
             messages.append({"role": "assistant", "content": content})
@@ -275,21 +326,12 @@ def main():
                 seen[key] = seen.get(key, 0) + 1
                 results.append({"type": "tool_result", "tool_use_id": b["id"], "content": out})
             messages.append({"role": "user", "content": results})
-            spend = (used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6
-            if max(seen.values()) >= 3 or spend >= a.budget_usd:     # the same call with the same result 3 times, or the stage budget is gone
-                report = (f"BLOCKED: stage {a.stage} stopped after {turns} calls (~${spend:.3f}): "
-                          + ("it repeated one call with the same result — the brief needs a different approach, not another run."
-                             if max(seen.values()) >= 3 else "stage budget spent."))
+            if max(seen.values()) >= 3:     # the same call with the same result 3 times: a fresh context would loop the same way
+                report = (f"BLOCKED: stage {a.stage} stopped after {turns} calls: it repeated one call with the same result — "
+                          "the brief needs a different approach, not another run.")
                 break
-            if turns == a.max_turns - 2:
+            if seg_turns == a.max_turns - 2 and segment_no == max_segs:
                 messages[-1]["content"].append({"type": "text", "text": "Two turns left: finish the essential step and report."})
-        else:
-            last = next((b.get("text", "") for m in reversed(messages) if m["role"] == "assistant"
-                         for b in m["content"] if isinstance(b, dict) and b.get("type") == "text" and b.get("text", "").strip()), "")
-            files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
-            report = (f"BLOCKED: stage {a.stage} hit {a.max_turns} turns without finishing. CONTINUE: run one stage "
-                      f"\"{a.stage}-cont\" with this hand-over (do not redo the work yourself). Files changed: {files}. "
-                      f"Last note: {last.strip()[:500]}")
     except BudgetStop as exc:
         report = "BLOCKED: " + str(exc)
     except (urllib.error.URLError, RuntimeError, ConnectionError) as exc:
@@ -298,7 +340,7 @@ def main():
     report = report[-1500:] or "BLOCKED: no report"
     est = round((used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6, 4)
     row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
-           "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "token_limit": limit,
+           "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "slice_usd": slice_usd, "contexts": segment_no,
            "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:], "blocked": report.startswith("BLOCKED"),
            "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")

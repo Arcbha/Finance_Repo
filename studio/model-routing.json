@@ -2,10 +2,15 @@
   "primary": {"mode": "planner", "provider": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com/anthropic",
               "planner_order": ["claude-sonnet", "sol"],
               "edition_limits": {
-                "runs": {"pre": 4000000, "post": 4000000, "explained": 3000000, "stock": 3000000},
-                "stages": {"picks": 650000, "facts": 750000, "cover": 900000, "art": 650000, "compose": 800000, "fix": 500000, "default": 750000}
+                "unit": "usd",
+                "note": "editor 2026-12-15: the old token caps counted cached re-reads at full price, stopped every stage at $0.03-0.06 and built no post all day. Metered in dollars at real prices; a stage that spends its segment hands over to a fresh context (cheaper calls) instead of blocking; only the post and day ceilings stop work, and a stopped post resumes on the next run. engine/edition_budget.py.",
+                "segment": {"picks": 0.04, "facts": 0.05, "cover": 0.05, "art": 0.04, "compose": 0.05, "fix": 0.04, "default": 0.05},
+                "segments_per_stage": 4,
+                "post": {"pre": 1.00, "post": 1.00, "explained": 1.00, "stock": 0.80, "default": 0.60},
+                "day": 5.00,
+                "ship_mode_at": 0.70
               },
-              "budget_usd": 0.40, "price_per_m": {"input": 0.20, "cache_read": 0.02, "output": 0.30},
+              "budget_usd": 1.00, "price_per_m": {"input": 0.20, "cache_read": 0.02, "output": 0.30},
               "note": "editor 2026-12-09: Sonnet (Sol when Sonnet is limited, and vice versa) plans and briefs; DeepSeek Flash workers (engine/flash_agent.py, a fresh small context per stage) do the work. Flash down → the Sol coordinator; words roles stay on Claude only in that fallback."},
   "words": {"provider": "claude", "model": "sonnet", "roles": ["storyteller", "pop-wit", "voice-coach"]},
   "coordinator": "gpt-6.2-sol",

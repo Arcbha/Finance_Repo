@@ -286,7 +286,7 @@ PICK_WAIT_MIN = 60
 STALL_RETRY_MIN = 30          # a GitHub job blocked by a worker limit waits this long, then is retried
 STALL_RETRY_DAYS = 2          # older posts are news gone stale: left for the editor
 WORKER_STALL = re.compile(r"call.?cap|call limit|\bturns\b|tool-call limit|budget|Sol coordinator|no report|without a completion|"
-                          r"rate.?limit|usage limit|needs the Sol", re.I)
+                          r"rate.?limit|usage limit|needs the Sol|token cap|Flash ceiling|contexts without finishing", re.I)
 EDITOR_ASK = re.compile(r"COVER OPTIONS|\?\s*$|editor (to|must|should)|credits|sign-?off|which ", re.I)
 
 
@@ -302,8 +302,9 @@ def worker_stall_retry(jobs, reqs):
         why = str(j.get("blocked", ""))
         if j.get("status") != "blocked" or j.get("where") != "github" or not WORKER_STALL.search(why) or EDITOR_ASK.search(why):
             continue
-        # A fresh workflow would reset the budget and silently buy more work.
-        if re.search(r"token (?:cap|limit|budget)|budget (?:spent|exhausted|reached)|Flash limit reached|reached [0-9,]+ tokens", why, re.I):
+        # editor 2026-12-15: a budget stop is a pause, not an end. The relay's post ceiling counts every run of the post today, so a
+        # resume cannot buy fresh money; only the daily ceiling parks the post (until the next IST day, when it is retried).
+        if re.search(r"daily Flash ceiling", why, re.I) and str(j.get("updated", ""))[:10] == now.strftime("%Y-%m-%d"):
             continue
         if ts(j.get("updated", "")) >= now - timedelta(minutes=STALL_RETRY_MIN):
             continue
