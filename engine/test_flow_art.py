@@ -91,3 +91,22 @@ def test_trim():
     tail = json.dumps(messages[-6:])
     flash_agent.trim(messages, target=30000, keep=6)
     assert flash_agent.size(messages) < 30000 and json.dumps(messages[-6:]) == tail
+
+
+def test_reconcile_resume_and_recovery(tmp_path, monkeypatch):
+    monkeypatch.setattr(build_now, "ROOT", tmp_path)
+    path = tmp_path / "studio/schedule/runs/2026-12-15-midday.json"
+    schedule.wj(path, dict(status="started", slug="midday-2026-12-15"))
+    req = dict(
+        kind="resume",
+        slug="midday-2026-12-15",
+        status="failed",
+        finished="end",
+        error="limit",
+    )
+    build_now.sync_schedule(req)
+    assert schedule.rj(path)["error"] == "limit"
+    build_now.sync_schedule(dict(req, status="done", verdict="CHOOSE"))
+    assert schedule.rj(path)["status"] == "failed"
+    build_now.sync_schedule(dict(req, status="done", verdict="PASS"))
+    assert schedule.rj(path)["status"] == "done" and "error" not in schedule.rj(path)

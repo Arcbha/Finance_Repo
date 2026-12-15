@@ -1,20 +1,21 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-15 13:49 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-15 13:56 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
 
 | Touchpoint | Agent or service | Model route | Work |
 |---|---|---|---|
-| Pre/post-market · midday/evening · Suggest subjects | coordinator, storyteller, desk-editor | GPT-6.2 Sol, sonnet | Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline. |
-| News · Send & build now (carousel) · Daily News | coordinator, storyteller, desk-editor, poster-artist, freshness, spacer | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit | Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below. |
-| Studio · Choose cover · automatic cover pick · carousel Fix/Edit | coordinator, freshness, spacer, desk-editor | GPT-6.2 Sol | Uses the saved cover and palette. Sol finishes the cover, creates artwork and applies revisions; review roles run as needed. |
-| Studio · Retry or answer a blocked job | coordinator | GPT-6.2 Sol | Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model. |
+| Today · Sankey chart | coordinator, desk-editor | Sonnet planner → DeepSeek Flash workers · Sol backup | One queued topic per scheduled 11 am IST chart. Verify figures against two sources. Fixed A/B/C colours and code rendering. No image credits. |
+| Pre/post-market · midday/evening · Suggest subjects | coordinator, storyteller, desk-editor | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline. |
+| News · Send & build now (carousel) · Daily News | coordinator, storyteller, desk-editor, poster-artist, freshness, spacer | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below. |
+| Studio · Choose cover · automatic cover pick · carousel Fix/Edit | coordinator, freshness, spacer, desk-editor | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Uses the saved cover and palette. The planner delegates composition and revisions to Flash using approved artwork; review roles run as needed. |
+| Studio · Retry or answer a blocked job | coordinator | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model. |
 | Studio · Standalone poster | poster-artist, colorist | Claude Opus → GPT-6.2 Astra on quota limit | Develops the poster and approves its palette using the standalone poster stages. |
 | Studio · Reel build | coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit, DeepSeek Flash | Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools. |
 | Studio · Reel voice pass | director | GPT-6.2 Sol for direction; ElevenLabs for speech | Re-anchors visuals to measured speech. ElevenLabs generates voice in the voice step when run. |
 | Top 5 now | coordinator | GPT-6.2 Sol | Sol writes the market brief from gathered sources. |
-| Top 5 · Make carousel | coordinator, poster-artist | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit | Turns the completed brief into a carousel using the same cover handoff and Sol slide production. |
+| Top 5 · Make carousel | coordinator, poster-artist | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Turns the completed brief into a carousel using the same cover handoff and Sol slide production. |
 | Studio Chat · Send or Retry | coordinator | GPT-6.2 Sol | Sol answers or queues a studio task. Escalation increases reasoning effort on Sol. |
 | Learning Center · send link, upload, change who learns | studier and routed specialists | GPT-6.2 Sol for studier; routed specialists use the roster below | The scheduled Study batch analyses references and routes lessons to the named specialists. Their model routes are listed below. |
 | Studio · Rate · Consolidate | learner | GPT-6.2 Sol | Records feedback and updates the studio's evidence and taste memory. |
@@ -34,7 +35,7 @@ Flash allows 4M tokens for pre/post and 3M for stock/explained per run, includin
 
 Saving drafts and bookmarks, choosing cover-art references, browsing, and refreshing analytics use regular app operations. Rendering and automated audits use the engine.
 
-### Agent roster
+### Specialist roster and fallback assignments
 | Agent | Model route | Main responsibility |
 |---|---|---|
 | coordinator | GPT-6.2 Sol | Runs the studio queue, builds carousel interiors and routes each stage. |
@@ -71,14 +72,14 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | sonnet | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
-| 2 | **desk-editor** | GPT-6.2 Sol | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
-| 3 | **freshness** | GPT-6.2 Sol | Checks recent posts for visual repetition and reviews the new artwork. |
-| 4 | **pop-wit** | sonnet | Offers a story-relevant pop-culture cue when applicable. |
+| 1 | **storyteller** | DeepSeek Flash | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
+| 2 | **desk-editor** | DeepSeek Flash | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
+| 3 | **freshness** | DeepSeek Flash | Checks recent posts for visual repetition and reviews the new artwork. |
+| 4 | **pop-wit** | DeepSeek Flash | Offers a story-relevant pop-culture cue when applicable. |
 | 5 | **poster-artist** | Claude Opus → GPT-6.2 Astra on quota limit | One call for slide 1 cover options, shared palette and visual strategy. Saves the handoff. |
-| 6 | **coordinator** | GPT-6.2 Sol | Finishes the selected cover and its loop. Builds slides 2 onward and their fresh artwork, then handles revisions. |
-| 7 | **spacer** | GPT-6.2 Sol | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
-| 8 | **desk-editor** | GPT-6.2 Sol | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
+| 6 | **coordinator** | Sonnet planner · Sol backup | Finishes the selected cover and its loop. Builds slides 2 onward and their fresh artwork, then handles revisions. |
+| 7 | **spacer** | DeepSeek Flash | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
+| 8 | **desk-editor** | DeepSeek Flash | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
 | 9 | **learner** | GPT-6.2 Sol | On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars. |
 
 ### Rulebooks
@@ -417,6 +418,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 ### Commands
 | command | what it does |
 |---|---|
+| `/flowviz` | Daily flow chart reel (11:00 IST, every day). |
 | `/reel` | Studio reel — news/inbox/<slug> → script (automatic checks, no approval stop) → visual preview on free estimated timings → audit + critic. |
 | `/critique` | Studio — run the style audit + critic, pacer and transitioner on a rendered reel, apply fixes (max 2 loops total) |
 | `/new-reel` | Start a new reel — scaffold the folder and show rotation history |

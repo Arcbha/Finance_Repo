@@ -223,6 +223,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash engine/live_push.sh "${{ steps.req.outputs.id }}"
+      - name: Check studio outcome
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          REQUEST_ID: ${{ steps.req.outputs.id }}
+        run: |
+          state=$(jq -r .status "studio/schedule/build/$REQUEST_ID.json")
+          case "$state" in
+            done|limited) ;;
+            *) echo "::error::Studio request ended as $state. See the checkpoint in RM Inbox."; exit 1 ;;
+          esac
       - name: Next request
         if: always() && steps.req.outputs.slug != ''
         env:

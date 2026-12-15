@@ -403,6 +403,8 @@ def finish(iid, failed=None, cancel=False):
     it["finished"] = stamp()
     if failed:
         it["error"] = failed
+    else:
+        it.pop("error", None)
     wj(p, it)
     print(f"✓ {iid} {it['status']}")
 
