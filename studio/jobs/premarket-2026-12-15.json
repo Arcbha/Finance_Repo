@@ -28,18 +28,22 @@
   {
    "stage": "picks",
    "at": "2026-12-15T03:30:31Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T03:30:56Z"
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "updated": "2026-12-15T03:30:31Z",
+ "stage": "cover-strategy",
+ "updated": "2026-12-15T03:30:56Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist",
  "progress": "",
- "next": "cover strategy (colorist + poster-artist), slides",
+ "next": "two cover options, then block for pick",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,
