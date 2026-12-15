@@ -1,7 +1,9 @@
 {
  "accounts": {
   "main": {
-   "last_ok": "2026-12-15T13:17:19+00:00"
+   "last_ok": "2026-12-15T13:17:19+00:00",
+   "last_fail_at": "2026-12-15T14:00:18+00:00",
+   "last_fail": "finished without the post: no output for flowviz flow-2026-12-15 "
   },
   "B": {
    "last_ok": "2026-12-13T09:38:01+00:00"

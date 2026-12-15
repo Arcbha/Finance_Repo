@@ -4,9 +4,39 @@
   "note": "Large Indian company with a recent detailed results filing. Choose one with two public sources for each figure.",
   "item": "2026-12-15-flowviz",
   "added": "2026-12-15T19:22:43+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "studio-recovery",
   "started": "2026-12-15T19:27:58+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "d tax have no source. Without those lines, look A wouldn't balance honestly. I invented nothing, didn't write a `flow.json` and spent no Flash budget. I saved what I found in `studio/flowviz/flow-2026-12-15/notes.md` and blocked the job. To unblock it, paste TCS's consolidated profit and loss (or the filing PDF), or name a different company whose results filing the runner can reach. Then rerun.",
+  "finished": "2026-12-15T19:30:25+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.9
+      }
+    },
+    "tokens": {
+      "input": 44883,
+      "output": 5823,
+      "cache_read": 553444,
+      "cache_write": 50569,
+      "total": 654719
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-15T14:00:18+00:00",
+    "kind": "flowviz",
+    "total_pct": 5.0,
+    "runs": 2
+  }
 }

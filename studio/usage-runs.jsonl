@@ -152,3 +152,4 @@
 {"at": "2026-12-15T07:19:30+00:00", "kind": "midday", "slug": "midday-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 25.0, "weekly_pct": 2.0, "tokens": 4537849, "minutes": 16.0, "status": "failed"}
 {"at": "2026-12-15T10:02:27+00:00", "kind": "postmarket", "slug": "postmarket-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 453635, "minutes": 3.6, "status": "failed"}
 {"at": "2026-12-15T13:17:19+00:00", "kind": "menu", "slug": "menu-evening-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 601809, "minutes": 8.6, "status": "done"}
+{"at": "2026-12-15T14:00:18+00:00", "kind": "flowviz", "slug": "flow-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 654719, "minutes": 0.9, "status": "failed"}
