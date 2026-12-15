@@ -1,110 +1,113 @@
 {
-  "id": "premarket-2026-12-15",
-  "started": "2026-12-15T01:38:56Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-15T01:38:56Z",
-      "note": "/premarket 2026-12-15"
-    },
-    {
-      "stage": "picks-partial",
-      "at": "2026-12-15T01:40:39Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T01:40:39Z",
-      "note": "Flash hit its 650k-token cap in the picks stage (38 calls); news/inbox/premarket-2026-12-15 holds only the first link's article, no picks list or second sources. Needs a Sol coordinator to pick 4–5 stories from news/morning/2026-12-15/candidates.md."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-15T03:28:06Z"
-    },
-    {
-      "stage": "start",
-      "at": "2026-12-15T03:28:17Z",
-      "note": "/premarket 2026-12-15"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-15T03:30:31Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-15T03:30:56Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-15T03:35:25Z"
-    },
-    {
-      "stage": "cover-options-partial",
-      "at": "2026-12-15T03:36:56Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T03:36:56Z",
-      "note": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-15T15:03:01Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-15T15:09:39Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-15T15:09:44Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-15T15:12:16Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T15:12:16Z",
-      "note": "COVER OPTIONS premarket-2026-12-15: two covers (a same-art, c wild) in RM Inbox → Studio; pick one. Layout stage hit Flash's token cap after rendering; check a/c for gate failures."
-    }
+ "id": "premarket-2026-12-15",
+ "started": "2026-12-15T01:38:56Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-15T01:38:56Z",
+   "note": "/premarket 2026-12-15"
+  },
+  {
+   "stage": "picks-partial",
+   "at": "2026-12-15T01:40:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T01:40:39Z",
+   "note": "Flash hit its 650k-token cap in the picks stage (38 calls); news/inbox/premarket-2026-12-15 holds only the first link's article, no picks list or second sources. Needs a Sol coordinator to pick 4–5 stories from news/morning/2026-12-15/candidates.md."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-15T03:28:06Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-15T03:28:17Z",
+   "note": "/premarket 2026-12-15"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-15T03:30:31Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T03:30:56Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T03:35:25Z"
+  },
+  {
+   "stage": "cover-options-partial",
+   "at": "2026-12-15T03:36:56Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T03:36:56Z",
+   "note": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-15T15:03:01Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-15T15:09:39Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-15T15:09:44Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-15T15:12:16Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T15:12:16Z",
+   "note": "COVER OPTIONS premarket-2026-12-15: two covers (a same-art, c wild) in RM Inbox → Studio; pick one. Layout stage hit Flash's token cap after rendering; check a/c for gate failures."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-15T15:20:33Z"
+  }
+ ],
+ "command": "/premarket 2026-12-15",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "updated": "2026-12-15T15:20:33Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "next": "Sol/Flash: finish cover options a/c (poster.py render+concepts, carousel.py --options); picks, palette, cover-strategy done",
+ "cost": {
+  "session_pct": 4.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-15",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "updated": "2026-12-15T15:12:16Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "next": "Sol/Flash: finish cover options a/c (poster.py render+concepts, carousel.py --options); picks, palette, cover-strategy done",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 4.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 4.0,
-        "weekly_pct": 0.0,
-        "minutes": 9.7
-      }
-    },
-    "tokens": {
-      "input": 26,
-      "output": 4909,
-      "cache_read": 900579,
-      "cache_write": 63964,
-      "total": 969478
-    },
-    "minutes": 9.7,
-    "failovers": 0,
-    "finished": "2026-12-15T15:12:21+00:00",
-    "kind": "resume",
-    "total_pct": 32.0,
-    "runs": 3
+    "minutes": 9.7
+   }
   },
-  "blocked": "COVER OPTIONS premarket-2026-12-15: two covers (a same-art, c wild) in RM Inbox → Studio; pick one. Layout stage hit Flash's token cap after rendering; check a/c for gate failures."
+  "tokens": {
+   "input": 26,
+   "output": 4909,
+   "cache_read": 900579,
+   "cache_write": 63964,
+   "total": 969478
+  },
+  "minutes": 9.7,
+  "failovers": 0,
+  "finished": "2026-12-15T15:12:21+00:00",
+  "kind": "resume",
+  "total_pct": 32.0,
+  "runs": 3
+ }
 }
