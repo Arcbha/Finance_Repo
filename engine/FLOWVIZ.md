@@ -14,7 +14,7 @@
 Calibration replicas (their figures, never published): `studio/flowviz/calibration/{ryanair,usbudget,oil}` with `compare.jpg` / `compare.mp4` (reference | ours). A change to the runtime must keep all three matching: re-run `render` + `compare` on them.
 
 ## 2 · Topic (every day 11:00 IST, weekends too)
-- Alternate **company** (large-cap everyone knows or in the headlines) and **macro** (India: Budget, GST, RBI, trade, fuel taxes, states, inflation basket…); `flowviz.py topics` says which side is due.
+- **Companies only, with high consumer recall** (editor 2026-12-15: "only for companies for now which have higher recall value among consumers like Adani, Reliance, Zomato, Ather, Tata, Indigo etc. as these are mainly for engagement metrics"): the subject is ONE company an ordinary Indian consumer already knows by name and uses, sees or argues about daily (Reliance/Jio, Tata group names, Adani, Zomato, Swiggy, Ather, IndiGo, Maruti, Paytm, Nykaa, Amul-class household brands…). Not a niche, B2B, bank-balance-sheet or low-recall name, however large its market cap. **No macro topics for now** (Budget, GST, RBI, fuel tax, states…): paused, not deleted; the editor will lift this. Pick by recall first, then today's headlines. `flowviz.py topics` lists the last 30 days; its `side` is always `company`.
 - No subject twice in 30 days; don't use the same look three days running.
 - The subject must be a flow: amounts that add up (A/B) or one ranked list at two dates (C). If the numbers don't add up, it's the wrong topic.
 

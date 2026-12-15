@@ -140,7 +140,7 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 
 ## Daily flow chart reel · 11:00 IST every day (editor, 2026-12-10)
 
-- A 9:16 looping Sankey chart on one large-cap company or one Indian macro topic, replicating the editor's three reference reels exactly (looks A breakdown · B split · C rank, the reference colours as the editor's palette), code-drawn with no image model: `/flowviz` → `studio/flowviz/<slug>/flow.json` → `python3 engine/flowviz.py render <slug>` (spec check, colour gate, layout and loop gates, RM Inbox preview). Spec `engine/FLOWVIZ.md`; calibration replicas `studio/flowviz/calibration/`.
+- A 9:16 looping Sankey chart on one company with high consumer recall (Adani, Reliance, Zomato, Ather, Tata, IndiGo… — editor 2026-12-15, for engagement; companies only, no macro topics for now), replicating the editor's three reference reels exactly (looks A breakdown · B split · C rank, the reference colours as the editor's palette), code-drawn with no image model: `/flowviz` → `studio/flowviz/<slug>/flow.json` → `python3 engine/flowviz.py render <slug>` (spec check, colour gate, layout and loop gates, RM Inbox preview). Spec `engine/FLOWVIZ.md`; calibration replicas `studio/flowviz/calibration/`.
 
 ## Pop-culture shelf (editor, 2026-11-28)
 
