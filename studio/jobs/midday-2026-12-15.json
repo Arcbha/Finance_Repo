@@ -14,16 +14,20 @@
   {
    "stage": "facts",
    "at": "2026-12-15T07:09:27Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T07:13:27Z"
   }
  ],
  "command": "/deepdive midday 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "cover-strategy",
- "updated": "2026-12-15T07:09:27Z",
+ "stage": "cover-strategy",
+ "next": "Sol: cover options a/c via Seedream per cover-strategy.md, poster.py concepts, carousel.py --options",
+ "updated": "2026-12-15T07:13:27Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "opus",
  "progress": ""
 }
