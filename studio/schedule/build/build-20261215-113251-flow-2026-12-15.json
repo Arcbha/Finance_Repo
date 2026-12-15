@@ -5,10 +5,38 @@
   "item": "2026-12-15-flowviz",
   "prefer": "main",
   "added": "2026-12-15T11:32:51+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-15T11:32:57+05:30",
   "started": "2026-12-15T11:36:05+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "n` and no render. I didn't carry over unverified numbers from earlier runs. - **Job state:** `jobs.py block` is set, and the schedule item is marked failed (\"web tools denied; no verifiable figures\"). RM Inbox shows the question. - **To unblock:** paste a subject with its filing figures (two sources), or enable web access and rerun. flow-2026-12-12 and flow-2026-12-14 stopped for the same reason.",
+  "finished": "2026-12-15T11:38:01+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.5
+      }
+    },
+    "tokens": {
+      "input": 16,
+      "output": 1388,
+      "cache_read": 377903,
+      "cache_write": 65718,
+      "total": 445025
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-15T06:07:53+00:00",
+    "kind": "flowviz"
+  }
 }
