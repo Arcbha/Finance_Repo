@@ -27,19 +27,29 @@
       "stage": "blocked",
       "at": "2026-12-15T07:19:24Z",
       "note": "Facts + palette + cover-strategy done; Flash hit its 900k token cap in cover-options (45 calls) before the concept pages were written. Needs a fresh coordinator to finish cover stills a/c (poster.py concepts, carousel.py --options). Broker call is single-outlet: attribute as 'as reported'."
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-15T14:04:56Z",
+      "note": "Recovered both covers from the existing generated artwork and approved palette."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-15T14:04:56Z",
+      "note": "COVER OPTIONS midday-2026-12-15: two covers in RM Inbox"
     }
   ],
   "command": "/deepdive midday 2026-12-15",
   "pipeline": "carousel",
   "status": "blocked",
-  "stage": "cover-options-partial",
-  "next": "Sol/Flash fresh: finish cover options a/c (art in studio/posters/midday-2026-12-15-cover/assets; concepts html + poster.py concepts + carousel.py --options)",
-  "updated": "2026-12-15T07:19:24Z",
+  "stage": "cover-options",
+  "next": "Choose a cover in Studio",
+  "updated": "2026-12-15T14:04:56Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
   "progress": "",
-  "blocked": "Facts + palette + cover-strategy done; Flash hit its 900k token cap in cover-options (45 calls) before the concept pages were written. Needs a fresh coordinator to finish cover stills a/c (poster.py concepts, carousel.py --options). Broker call is single-outlet: attribute as 'as reported'.",
+  "blocked": "COVER OPTIONS midday-2026-12-15: two covers in RM Inbox",
   "cost": {
     "session_pct": 25.0,
     "weekly_pct": 2.0,

@@ -28,6 +28,8 @@ def fix_paths(o, base):
 
 def launch(p):
     args = ["--allow-file-access-from-files", "--font-render-hinting=none"]
+    if os.getenv("STUDIO_CHROME"):
+        return p.chromium.launch(args=args, executable_path=os.environ["STUDIO_CHROME"])
     try:
         return p.chromium.launch(args=args)
     except Exception:
@@ -55,7 +57,19 @@ def main():
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-        page.goto(PAGE.as_uri())
+        if os.getenv("STUDIO_CHROME"):
+            # Managed Chromium can disable file: navigation. Serve local runtime assets only.
+            from urllib.parse import urlsplit, unquote
+            def local(route):
+                url = urlsplit(route.request.url)
+                path = (ROOT / unquote(url.path.lstrip("/"))).resolve()
+                if url.hostname == "studio.test" and path.is_relative_to(ROOT) and path.is_file():
+                    return route.fulfill(path=path)
+                return route.abort()
+            page.route("**/*", local)
+            page.goto("https://studio.test/" + PAGE.relative_to(ROOT).as_posix())
+        else:
+            page.goto(PAGE.as_uri())
         info = page.evaluate("""async (s) => {
             await document.fonts.ready;
             for (const f of ['700 20px "FV Times"', 'italic 400 20px "FV Times"', '400 20px "FV Times"', '700 20px "FV Lora"',

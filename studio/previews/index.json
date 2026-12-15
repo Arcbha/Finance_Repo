@@ -2,6 +2,22 @@
  "version": 1,
  "reels": [
   {
+   "slug": "flow-2026-12-15",
+   "title": "Mahavitaran could use ₹95 of every ₹100 to repay loans",
+   "angle": "Mahavitaran’s proposed share sale could send up to ₹95 of every ₹100 to lenders. That would leave ₹5 for other uses, including sale expenses, at the maximum repayment.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 11.5,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-15.mp4",
+   "poster": "studio/previews/flow-2026-12-15.jpg",
+   "mb": 1.5,
+   "rendered": "2026-12-15T14:09:50Z"
+  },
+  {
    "slug": "flow-2026-12-13",
    "title": "ITC keeps a fifth of every ₹100 it takes in",
    "angle": "Look A breakdown of ITC's September-quarter P&L into cost buckets and profit, per ₹100 of money in.",
@@ -461,6 +477,49 @@
   }
  ],
  "carousels": [
+  {
+   "slug": "midday-2026-12-15",
+   "kind": "carousel",
+   "title": "GAIL fell nearly 7% in hours.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-15-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-15-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-15T14:02:36Z",
+   "created": "2026-12-15T07:07:59Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-15-cover",
+    "chosen": "a",
+    "why": "The amber lamp explains neutral in a glance.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The amber lamp",
+      "idea": "The middle light makes a neutral rating visible.",
+      "beats": null,
+      "src": "studio/posters/midday-2026-12-15-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Turned down, still burning",
+      "idea": "GAIL’s gas flame brings the business into the story.",
+      "beats": "The burner turns the company’s product into the rating metaphor.",
+      "src": "studio/posters/midday-2026-12-15-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
   {
    "slug": "premarket-2026-12-11",
    "kind": "carousel",

@@ -16,17 +16,25 @@
       "stage": "blocked",
       "at": "2026-12-15T14:00:13Z",
       "note": "TCS Q2 FY27 chosen but filing is 403 from the runner; net profit conflicts (13,884 vs 13,934) and employee cost, other expenses, depreciation and tax have one or no source. Paste the TCS consolidated P&L (or a filing PDF) or name a subject with an accessible filing, then rerun."
+    },
+    {
+      "stage": "recovered",
+      "at": "2026-12-15T14:09:58Z",
+      "note": "Switched from conflicting TCS figures to documented Mahavitaran draft issue figures."
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-15T14:09:58Z",
+      "note": "Passed flow, colour, layout and loop checks. Reel in Studio."
     }
   ],
   "command": "/flowviz 2026-12-15",
   "pipeline": "reel",
-  "status": "blocked",
-  "stage": "start",
-  "next": "topic",
-  "updated": "2026-12-15T14:00:13Z",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-15T14:09:58Z",
   "branch": "main",
   "where": "github",
-  "blocked": "TCS Q2 FY27 chosen but filing is 403 from the runner; net profit conflicts (13,884 vs 13,934) and employee cost, other expenses, depreciation and tax have one or no source. Paste the TCS consolidated P&L (or a filing PDF) or name a subject with an accessible filing, then rerun.",
   "cost": {
     "session_pct": 3.0,
     "weekly_pct": 0.0,

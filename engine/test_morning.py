@@ -23,6 +23,7 @@ def test_morning_queue(tmp_path, monkeypatch):
     monkeypatch.setattr(build_now, "Q", tmp_path / "studio/schedule/build")
     (tmp_path / "engine").symlink_to(studio_prompt.ROOT / "engine")
     monkeypatch.setattr(studio_prompt, "ROOT", tmp_path)
+    monkeypatch.setattr(edition_budget, "ROOT", tmp_path)  # Ignore published editions on fixture dates.
     for day in ("2026-12-15", "2026-12-16"):
         slots = set()
         for run in sorted(schedule.recurring(), key=lambda r: r["at"]):
@@ -106,3 +107,12 @@ def test_art_denial():
             assert "billing" in str(exc) and "private" not in str(exc)
         else:
             raise AssertionError("expected a hard denial")
+
+
+def test_midday_stock_budget(tmp_path, monkeypatch):
+    monkeypatch.setattr(edition_budget, "ROOT", tmp_path)
+    slug = "midday-2026-12-15"
+    folder = tmp_path / "studio/carousels" / slug
+    folder.mkdir(parents=True)
+    (folder / "carousel.json").write_text('{"edition":"stock"}')
+    assert edition_budget.family(slug, "carousel") == edition.format_for(slug, {"edition": "stock"}) == "stock"
