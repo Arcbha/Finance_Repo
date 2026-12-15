@@ -14,16 +14,22 @@
   {
    "stage": "plan-partial",
    "at": "2026-12-15T14:11:56Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T14:11:56Z",
+   "note": "Flash hit its 750k token cap in the plan stage (38 calls). Facts done (notes.md, 13 verified figures; PB Fintech close 1,206.40). carousel.json plan missing/partial; needs a fresh coordinator to finish the plan, then cover options a/c."
   }
  ],
  "command": "/deepdive evening 2026-12-15",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "plan-partial",
  "updated": "2026-12-15T14:11:56Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "Fresh coordinator: finish carousel.json plan (edition explained, 8 slides), then cover options a/c"
+ "next": "Fresh coordinator: finish carousel.json plan (edition explained, 8 slides), then cover options a/c",
+ "blocked": "Flash hit its 750k token cap in the plan stage (38 calls). Facts done (notes.md, 13 verified figures; PB Fintech close 1,206.40). carousel.json plan missing/partial; needs a fresh coordinator to finish the plan, then cover options a/c."
 }
