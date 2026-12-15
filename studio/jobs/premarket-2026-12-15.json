@@ -1,89 +1,92 @@
 {
-  "id": "premarket-2026-12-15",
-  "started": "2026-12-15T01:38:56Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-15T01:38:56Z",
-      "note": "/premarket 2026-12-15"
-    },
-    {
-      "stage": "picks-partial",
-      "at": "2026-12-15T01:40:39Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T01:40:39Z",
-      "note": "Flash hit its 650k-token cap in the picks stage (38 calls); news/inbox/premarket-2026-12-15 holds only the first link's article, no picks list or second sources. Needs a Sol coordinator to pick 4–5 stories from news/morning/2026-12-15/candidates.md."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-15T03:28:06Z"
-    },
-    {
-      "stage": "start",
-      "at": "2026-12-15T03:28:17Z",
-      "note": "/premarket 2026-12-15"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-15T03:30:31Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-15T03:30:56Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-15T03:35:25Z"
-    },
-    {
-      "stage": "cover-options-partial",
-      "at": "2026-12-15T03:36:56Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T03:36:56Z",
-      "note": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
-    }
+ "id": "premarket-2026-12-15",
+ "started": "2026-12-15T01:38:56Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-15T01:38:56Z",
+   "note": "/premarket 2026-12-15"
+  },
+  {
+   "stage": "picks-partial",
+   "at": "2026-12-15T01:40:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T01:40:39Z",
+   "note": "Flash hit its 650k-token cap in the picks stage (38 calls); news/inbox/premarket-2026-12-15 holds only the first link's article, no picks list or second sources. Needs a Sol coordinator to pick 4–5 stories from news/morning/2026-12-15/candidates.md."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-15T03:28:06Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-15T03:28:17Z",
+   "note": "/premarket 2026-12-15"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-15T03:30:31Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T03:30:56Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T03:35:25Z"
+  },
+  {
+   "stage": "cover-options-partial",
+   "at": "2026-12-15T03:36:56Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T03:36:56Z",
+   "note": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-15T15:03:01Z"
+  }
+ ],
+ "command": "/premarket 2026-12-15",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options-partial",
+ "updated": "2026-12-15T15:03:01Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "next": "Sol/Flash: finish cover options a/c (poster.py render+concepts, carousel.py --options); picks, palette, cover-strategy done",
+ "cost": {
+  "session_pct": 26.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-15",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options-partial",
-  "updated": "2026-12-15T03:36:56Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "next": "Sol/Flash: finish cover options a/c (poster.py render+concepts, carousel.py --options); picks, palette, cover-strategy done",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 26.0,
     "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 26.0,
-        "weekly_pct": 2.0,
-        "minutes": 13.8
-      }
-    },
-    "tokens": {
-      "input": 94,
-      "output": 37944,
-      "cache_read": 4347920,
-      "cache_write": 213481,
-      "total": 4599439
-    },
-    "minutes": 13.8,
-    "failovers": 0,
-    "finished": "2026-12-15T03:37:01+00:00",
-    "kind": "resume",
-    "total_pct": 28.0,
-    "runs": 2
+    "minutes": 13.8
+   }
   },
-  "blocked": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
+  "tokens": {
+   "input": 94,
+   "output": 37944,
+   "cache_read": 4347920,
+   "cache_write": 213481,
+   "total": 4599439
+  },
+  "minutes": 13.8,
+  "failovers": 0,
+  "finished": "2026-12-15T03:37:01+00:00",
+  "kind": "resume",
+  "total_pct": 28.0,
+  "runs": 2
+ }
 }
