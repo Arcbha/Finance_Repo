@@ -106,7 +106,7 @@ def cover_checkpoint(slug):
     entry = next((item for item in json.loads(index_path.read_text()).get("carousels", [])
                   if item.get("slug") == slug), {})
     options = (entry.get("coverOptions") or {}).get("options", [])
-    if entry.get("audit") != "CHOOSE":
+    if entry.get("audit") != "CHOOSE" or (entry.get("coverOptions") or {}).get("editor_pick"):
         return False
     if len(options) == 2:
         if {(option.get("id"), option.get("kind")) for option in options} != {
@@ -211,13 +211,13 @@ def output_of(kind, slug, since=None, ok=False):
 
 def sync_schedule(r):
     """The worker can stop before schedule.py finish. Reconcile only its own run."""
-    if r["status"] not in ("failed", "done") or r.get("verdict") == "CHOOSE":
+    if r["status"] not in ("failed", "done"):
         return
     folder = ROOT / "studio/schedule/runs"
     iid = r.get("item")
     if iid and Path(iid).name == iid:
         paths = [folder / (iid + ".json")]
-    elif r.get("kind") in ("resume", "continue"):
+    elif r.get("kind") in ("resume", "continue") or (r.get("kind") == "revise" and str(r.get("note", "")).startswith("Cover option ")):
         match = re.search(r"\d{4}-\d{2}-\d{2}", r["slug"])
         paths = folder.glob(match.group() + "-*.json") if match else []
     else:
@@ -226,8 +226,15 @@ def sync_schedule(r):
         if not path.is_file():
             continue
         run = json.loads(path.read_text())
-        if run.get("slug") != r["slug"] or run.get("status") not in ("failed", "started"):
+        if run.get("slug") != r["slug"] or run.get("status") not in ("failed", "started", "choose"):
             continue
+        if r.get("verdict") == "CHOOSE":
+            run.update(status="choose", stage="cover-options")
+            run.pop("error", None)
+            run.pop("finished", None)
+            wj(path, run)
+            continue
+        run.pop("stage", None)
         run.update(status=r["status"], finished=r["finished"])
         if r["status"] == "failed":
             run["error"] = r.get("error", "No verified output")[:500]

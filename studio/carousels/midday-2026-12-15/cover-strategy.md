@@ -69,3 +69,6 @@ Palette: `color.json` (both folders, `chosen_by: colorist`, gate ✓). Display f
 
 ## Recovery checkpoint
 Both options reuse the generated assets for this job. The fall is intraday. Do not attribute the move to a rating without corroboration. Keep the signal bookmark reserved until selection. For C, clear coverTest.artwork.chose before settlement as only A uses the signal.
+
+## Editor decision, 15 December
+Use C (blue flame, option-c2.png). Keep “GAIL fell nearly 7% in hours.” and the exact subheading “JPMorgan cut its rating on GAIL to “neutral”.” The rating is JPMorgan’s reported view (Mint, 15 Dec, standfirst). No definition question, price target or causal claim. Explain softer oil and trading profits in the body. Keep this an intraday story.

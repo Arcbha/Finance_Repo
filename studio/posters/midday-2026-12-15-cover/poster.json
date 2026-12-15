@@ -1,37 +1,38 @@
 {
- "title": "GAIL fell nearly 7% in hours.",
- "carousel": "midday-2026-12-15",
- "created": "2026-12-15",
- "for": "carousel-cover",
- "mode": "learn",
- "size": [
-  1080,
-  1350
- ],
- "scale": 1,
- "html": "poster.html",
- "show": "The Rupee Magazine",
- "dek": "What does “neutral” mean? The broker sees little room for the shares to rise.",
- "coverTest": {
-  "artwork": {
-   "offered": 92,
-   "looked": "20261130-173110-shots-21, 20261130-173110-shots-12, 20261130-173110-shots-19",
-   "chose": "bm-20261130-173110-shots-21-midday-2026-12-15",
-   "why": "a traffic signal acts the tension word itself: neutral = the amber lamp, between buy and sell",
-   "taste": {
-    "from": [
-     "20261130-173110-shots-21",
-     "20261130-173110-shots-12"
-    ],
-    "took": "one glossy hard object on a flat cobalt sweep, product-shot gloss and screws (21); big type beside the object, never over it (12)"
-   }
+  "title": "GAIL fell nearly 7% in hours.",
+  "carousel": "midday-2026-12-15",
+  "created": "2026-12-15",
+  "for": "carousel-cover",
+  "mode": "learn",
+  "size": [
+    1080,
+    1350
+  ],
+  "scale": 1,
+  "html": "poster.html",
+  "show": "The Rupee Magazine",
+  "dek": "JPMorgan cut its rating on GAIL to “neutral”.",
+  "coverTest": {
+    "artwork": {
+      "offered": 92,
+      "looked": "20261130-173110-shots-21, 20261130-173110-shots-12, 20261130-173110-shots-19",
+      "chose": null,
+      "why": "Editor chose the gas burner. The signal was an unused alternative.",
+      "taste": {
+        "from": [
+          "20261130-173110-shots-21",
+          "20261130-173110-shots-12"
+        ],
+        "took": "one glossy hard object on a flat cobalt sweep, product-shot gloss and screws (21); big type beside the object, never over it (12)"
+      }
+    },
+    "mode": "reimagine",
+    "story": {
+      "news": "GAIL shares fell about 7% intraday",
+      "shows": "Blue flame on a gas burner",
+      "mode": "literal",
+      "why": "The flame connects the share move to GAIL’s gas business."
+    }
   },
-  "mode": "reimagine",
-  "story": {
-   "news": "GAIL shares fell about 7% intraday",
-   "shows": "The amber light on a traffic signal",
-   "mode": "metaphor",
-   "why": "Amber puts neutral between stop and go."
-  }
- }
+  "seedreamAsset": "studio/posters/midday-2026-12-15-cover/assets/seedream/option-c2.png"
 }

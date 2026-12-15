@@ -107,6 +107,6 @@ def test_reconcile_resume_and_recovery(tmp_path, monkeypatch):
     build_now.sync_schedule(req)
     assert schedule.rj(path)["error"] == "limit"
     build_now.sync_schedule(dict(req, status="done", verdict="CHOOSE"))
-    assert schedule.rj(path)["status"] == "failed"
-    build_now.sync_schedule(dict(req, status="done", verdict="PASS"))
+    assert schedule.rj(path)["status"] == "choose" and "error" not in schedule.rj(path)
+    build_now.sync_schedule(dict(req, kind="revise", note="Cover option c", status="done", verdict="PASS"))
     assert schedule.rj(path)["status"] == "done" and "error" not in schedule.rj(path)
