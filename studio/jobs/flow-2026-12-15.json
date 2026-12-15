@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-15T06:07:42Z",
    "note": "/flowviz 2026-12-15"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T06:07:47Z",
+   "note": "Topic stage: web search/fetch denied in this run, so no two-source figures for a company flow (company side is due, look A or C). Paste a subject with its filing figures, or enable web access, then rerun."
   }
  ],
  "command": "/flowviz 2026-12-15",
  "pipeline": "reel",
- "status": "open",
+ "status": "blocked",
  "stage": "start",
  "next": "topic",
- "updated": "2026-12-15T06:07:42Z",
+ "updated": "2026-12-15T06:07:47Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "blocked": "Topic stage: web search/fetch denied in this run, so no two-source figures for a company flow (company side is due, look A or C). Paste a subject with its filing figures, or enable web access, then rerun."
 }
