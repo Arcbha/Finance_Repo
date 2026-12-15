@@ -5,7 +5,10 @@
   "item": "2026-12-15-postmarket",
   "prefer": "main",
   "added": "2026-12-15T15:22:56+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "scheduler",
-  "kicked_at": "2026-12-15T15:23:01+05:30"
+  "kicked_at": "2026-12-15T15:23:01+05:30",
+  "started": "2026-12-15T15:27:30+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
