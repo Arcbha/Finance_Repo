@@ -10,16 +10,22 @@
   {
    "stage": "picks-partial",
    "at": "2026-12-15T10:02:23Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T10:02:23Z",
+   "note": "Flash hit its 650k token cap in the picks stage (34 calls): meta.json + article.md written, notes.md fact table (two-source closes) missing; no carousel built. Needs a fresh coordinator to finish picks, then cover options."
   }
  ],
  "command": "/postmarket 2026-12-15",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "picks-partial",
  "next": "Fresh coordinator: finish picks — notes.md fact table missing (two sources per figure); meta.json/article.md exist but are partial",
  "updated": "2026-12-15T10:02:23Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": ""
+ "progress": "",
+ "blocked": "Flash hit its 650k token cap in the picks stage (34 calls): meta.json + article.md written, notes.md fact table (two-source closes) missing; no carousel built. Needs a fresh coordinator to finish picks, then cover options."
 }
