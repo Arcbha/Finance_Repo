@@ -183,7 +183,7 @@ def topics(add=None):
     if add:
         s = load(resolve(add))
         t = s.get("topic", {})
-        led["posts"] = [x for x in led["posts"] if x["slug"] != add] + [{"slug": add, "date": add[-10:], "subject": t.get("subject", s["id"]), "side": t.get("side", "company"), "look": s.get("look", "?")}]
+        led["posts"] = [x for x in led["posts"] if x["slug"] != add] + [{"slug": add, "date": add[-10:], "subject": t.get("subject", s["id"]), "side": "company", "look": s.get("look", "?")}]
         p.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
         print(f"✓ topics: {add} recorded"); return
     cut = (date.today() - timedelta(days=30)).isoformat()
@@ -191,7 +191,7 @@ def topics(add=None):
     for x in recent: print(f"  {x['date']} · {x['side']:7} · look {x['look']} · {x['subject']}")
     last = recent[-1]["side"] if recent else "macro"
     looks = [x["look"] for x in recent[-2:]]
-    print(f"due: {'macro' if last == 'company' else 'company'} (last was {last}) · rested subjects: {', '.join(x['subject'] for x in recent) or 'none'}"
+    print(f"due: company (high consumer recall only — Adani, Reliance, Zomato, Ather, Tata, IndiGo…; macro paused, editor 2026-12-15) · rested subjects: {', '.join(x['subject'] for x in recent) or 'none'}"
           + (f" · look {looks[-1]} ran last — prefer another" if looks else ""))
 
 
