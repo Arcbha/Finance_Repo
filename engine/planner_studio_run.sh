@@ -67,7 +67,7 @@ for planner in $order; do
       ACCOUNT_POLICY=weekly-left CLAUDE_MODEL=sonnet CLAUDE_RUN_TMP="$tmp/claude" CLAUDE_COST="$tmp/claude/cost.json" \
       CLAUDE_RUN_NOWAIT=1 CLAUDE_RUN_BUDGET_S=$(( left - 120 )) \
       CLAUDE_RUN_CHECK="python3 engine/build_now.py check $REQ || python3 engine/build_now.py checkpoint $SLUG" \
-        bash engine/claude_run.sh "$tmp/prompt.md" "$tmp/result.txt" Read Write Edit Glob Grep Bash || rc=$?
+        bash engine/claude_run.sh "$tmp/prompt.md" "$tmp/result.txt" Read Write Edit Glob Grep WebSearch WebFetch Bash || rc=$?
       python3 - "$tmp/claude/cost.json" <<'PY' || echo 'Could not record the planner usage.'
 import json, sys
 from pathlib import Path

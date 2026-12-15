@@ -223,6 +223,10 @@ def main():
         if trigger.startswith("Learning"):
             models = "GPT-6.2 Sol for studier; routed specialists use the roster below"
         L.append(f"| {trigger} | {roles} | {models or roles} | {work} |")
+    workflow = (ROOT / "studio/PLAYBOOK.md").read_text().split("## Firm — V2 studio workflow", 1)[-1].split("\n## ", 1)[0]
+    L += ["", "### V2 production", "Sonnet plans, Flash handles bounded tasks, and Opus directs artwork. Sol is the alternate planner. The role roster below also covers fallback routes.",
+          "Flash allows 4M tokens for pre/post and 3M for stock/explained per run, including cached input. The shared Flash spend threshold is $0.40. Image and other provider costs are separate.",
+          "", workflow.strip()]
     L += ["", "Saving drafts and bookmarks, choosing cover-art references, browsing, and refreshing analytics use regular app operations. Rendering and automated audits use the engine.", "",
           "### Agent roster", "| Agent | Model route | Main responsibility |", "|---|---|---|",
           f"| coordinator | {ag['coordinator']} | Runs the studio queue, builds carousel interiors and routes each stage. |"]

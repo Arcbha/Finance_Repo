@@ -160,6 +160,16 @@ def first_slide(d):
 
 def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
+    if kind in ("resume", "continue"):
+        path = ROOT / "studio/jobs" / f"{slug}.json"
+        if path.is_file():
+            job = json.loads(path.read_text())
+            if job.get("status") == "blocked":
+                return False, "Blocked", ""
+            if job.get("pipeline") == "carousel":
+                return output_of("carousel", slug, since, ok)
+            if slug.startswith("flow-"):
+                return output_of("flowviz", slug, since, ok)
     if kind in ("rate", "resume", "study", "continue"):
         return ok, "", ""
     if kind == "menu":                                   # slug menu-<edition>-<date> → news/deepdive/<date>/<edition>.json
@@ -186,7 +196,7 @@ def output_of(kind, slug, since=None, ok=False):
         mp4 = d / "out" / f"{slug}.mp4"
         a = d / "audit.txt"
         verdict = a.read_text().splitlines()[0] if a.exists() else ""
-        return mp4.exists(), verdict, f"studio/previews/{slug}.mp4"
+        return mp4.is_file() and mp4.stat().st_size > 0 and verdict.startswith("PASS"), verdict, f"studio/previews/{slug}.mp4"
     if kind == "poster":
         d = ROOT / "studio/posters" / slug
         a = d / "audit.txt"
@@ -238,6 +248,9 @@ def finish(rid, outcome):
                      error=f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
         elif cover_checkpoint(r["slug"]) and outcome == "success":
             r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
+        elif verdict == "Blocked":
+            job = json.loads((ROOT / "studio/jobs" / f"{r['slug']}.json").read_text())
+            r.update(status="failed", error=str(job.get("blocked") or "Job blocked")[:500])
         elif found and outcome == "success":
             r.update(status="done", verdict=verdict or "rendered", preview=preview)
         else:
