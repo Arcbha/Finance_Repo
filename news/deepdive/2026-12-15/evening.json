@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-15",
+  "edition": "evening",
+  "status": "menu",
+  "made": "2026-12-15T18:46:00+05:30",
+  "decide_by": "2026-12-15T19:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "India-US interim trade deal signed in Miami (premarket slide 1)",
+      "why": "premarket-2026-12-15 pick and top of the 15 Dec post-market feed; day's India big story, already on today's board"
+    },
+    {
+      "subject": "India-US trade deal: 17% tariff, 1,850 exemptions, 30 stocks in 15 sectors, protected farm items",
+      "why": "deep dive 2026-12-15 midday c2 (textile exporters reprice) and c3 (fine print of farm exclusions); premarket 15 Dec slide 1"
+    },
+    {
+      "subject": "Rupee strengthens to a two-week high; bond yields soften",
+      "why": "premarket 2026-12-15 slide; also post-market 15 Dec feed"
+    },
+    {
+      "subject": "November retail inflation 6.17% and the RBI's next move",
+      "why": "premarket 2026-12-15 slide 3 and deep dive 2026-12-14 evening c1"
+    },
+    {
+      "subject": "Gold above $3,738 ahead of the Fed decision; gold crash and jewellery retailers",
+      "why": "premarket 2026-12-15 slide 4; gold and jewellery repeated within seven days (11 Dec midday, 9 Dec evening)"
+    },
+    {
+      "subject": "Fed December meeting preview and rate-cut path",
+      "why": "premarket 2026-12-15 slide 5; evening c2 takes only what actually landed — the 25 bps hike and the 2027 dot plot"
+    },
+    {
+      "subject": "GAIL (India) after JPMorgan's downgrade to neutral, Rs 210 target",
+      "why": "deep dive 2026-12-15 midday c1, auto-chosen"
+    },
+    {
+      "subject": "ixigo buys control of Yatra for up to Rs 1,408 crore",
+      "why": "deep dive 2026-12-15 midday c4"
+    },
+    {
+      "subject": "India's benchmark 10-year bond and the 10-year yield at a three-week low",
+      "why": "deep dive 2026-12-11 evening c1; also post-market 15 Dec feed"
+    },
+    {
+      "subject": "The rupee at 92.42 to the dollar / the rupee's bruising year",
+      "why": "deep dives 2026-12-11 evening c4 and 2026-12-14 midday c2"
+    },
+    {
+      "subject": "India-Canada CEPA ($50-70 billion target)",
+      "why": "deep dives 2026-12-10 evening c3, 2026-12-12 midday c2, 2026-12-13 midday c3"
+    },
+    {
+      "subject": "Specialty fluorochemicals and refrigerant gases",
+      "why": "deep dive 2026-12-11 evening c5"
+    },
+    {
+      "subject": "November retail inflation and the RBI's 6% line (14 Dec menu)",
+      "why": "deep dive 2026-12-14 evening c1"
+    },
+    {
+      "subject": "SEBI on longer equity trading hours",
+      "why": "deep dive 2026-12-14 evening c2"
+    },
+    {
+      "subject": "Fitch's Global Economic Outlook on India's growth",
+      "why": "deep dive 2026-12-14 evening c3"
+    },
+    {
+      "subject": "Data Patterns and the Rs 15,000-crore AMCA prototype contract",
+      "why": "deep dive 2026-12-14 evening c4"
+    },
+    {
+      "subject": "AJAX Engineering",
+      "why": "deep dive 2026-12-14 midday c1, auto-chosen"
+    },
+    {
+      "subject": "PSU banks after the Supreme Court pension order",
+      "why": "deep dive 2026-12-14 midday c3 and post-market 14 Dec story"
+    },
+    {
+      "subject": "Quick Heal Technologies",
+      "why": "deep dive 2026-12-14 midday c4"
+    },
+    {
+      "subject": "US stock futures jump 1% ahead of the November PPI print",
+      "why": "post-market 15 Dec feed (Mint, 16:42); a preview, not a read"
+    },
+    {
+      "subject": "Rico Auto Industries up 12% on the trade deal",
+      "why": "post-market 15 Dec stock-of-the-day item (Mint); single outlet, technical-target format"
+    },
+    {
+      "subject": "Apex Foods and Coastal Corp rally on shrimp export access; Vaibhav Global up 12%",
+      "why": "post-market 15 Dec trade-deal spillover items; jewellery name also repeats the excluded gold theme"
+    },
+    {
+      "subject": "Gold loan worries hit bank stocks (Karur Vysya, City Union)",
+      "why": "post-market 15 Dec broker note; gold-linked theme excluded within seven days"
+    },
+    {
+      "subject": "PSU oil and gas dividend yields (ONGC, BPCL, Indian Oil, Chennai Petro)",
+      "why": "post-market 15 Dec listicle (Mint); no dated event today"
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "sector",
+      "subject": "Bima Sugam goes live in beta with motor insurance — and the agent's commission is on the line",
+      "title": "The insurance marketplace went live today. Your agent is now optional.",
+      "cover_claim": "Insurance marketplace goes live — agents now optional?",
+      "why_today": "Bima Sugam, the regulator-facilitated insurance marketplace, went live on 15 December 2026 in beta with motor insurance for new cars and two-wheelers; roughly 18-19 general insurers are offering third-party and own-damage policies under the new four-tier motor framework that also takes effect today, while health and life are marked 'coming soon'. PB Fintech, which runs Policybazaar, fell on the news and closed at Rs 1,200.",
+      "angle": "Everyone will read this as 'cheaper insurance for you'. The story is who loses the middle: for decades the agent sold you the policy and earned a commission for it, and today the same quotes from 18-19 insurers sit side by side on one screen you can open yourself. But the platform is starting with only motor cover for brand-new vehicles — used cars, renewals, health and life are not there yet — and the one listed company that sells insurance through the internet, Policybazaar, is the first to be marked down. So the question is not whether comparison gets cheaper, it is whether an agent who also holds your hand at claim time is worth the commission. The distribution economics of a Rs 500-crore-federation platform against a listed aggregator is the read.",
+      "not_a_repeat": "No deep dive in the last seven days touched insurance, Irdai or Bima Sugam (12-10 HFCL/Tata Sons, 12-11 jewellery and the 10-year bond, 12-12 SAIL, 12-13 Carlsberg, 12-14 inflation, 12-15 GAIL). Today's premarket, midday and post-market boards were all the India-US trade deal; this is the day's second story that nobody has opened yet, and it hits every policyholder, not just traders.",
+      "figures": [
+        "Bima Sugam went live on 15 December 2026 in beta mode with motor insurance only — new private cars and two-wheelers; health and life are listed as 'coming soon' and policies for vehicles already on the road are not yet available (Livemint, Moneycontrol)",
+        "Around 18-19 general insurers are on the platform from day one, selling third-party and own-damage cover under the new four-tier motor insurance framework that takes effect on 15 December 2026 (Business Standard, Moneycontrol)",
+        "PB Fintech, which operates the Policybazaar aggregator, fell after the launch and closed at Rs 1,200; the platform is run by the Bima Sugam India Federation with authorised capital of Rs 500 crore and paid-up capital of about Rs 310 crore (Livemint, Moneycontrol)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/insurance/bima-sugam-goes-live-will-indias-new-insurance-marketplace-make-buying-policies-easier-11797335926703.html"
+        },
+        {
+          "outlet": "Moneycontrol",
+          "url": "https://www.moneycontrol.com/banking/bima-sugam-portal-goes-live-in-beta-mode-with-motor-insurance-article-14104522.html"
+        }
+      ],
+      "sources_note": "Three fetched 15 Dec. Mint and Moneycontrol both carry the beta launch, motor-only scope, 'coming soon' health and life, and the 18-19 insurer count; Business Standard (https://www.business-standard.com/finance/insurance/bima-sugam-likely-to-launch-motor-insurance-with-18-19-insurers-on-dec-15-126121401266_1.html) carries the 18-19 insurers and the four-tier motor framework effective 15 Dec. Federation capital (Rs 500 crore authorised, about Rs 310 crore paid-up) is in Moneycontrol; the PB Fintech close of Rs 1,200 is in Mint alone — use it as reported, or keep the distributor read qualitative until a second outlet prices it.",
+      "note": "PB Fintech's Rs 1,200 close is single-source (Livemint); quoted as reported."
+    },
+    {
+      "id": "c2",
+      "lens": "macro",
+      "subject": "The Fed's 25-basis-point hike and its two-more-hikes signal for 2027, and what higher-for-longer does to commodities and the rupee",
+      "title": "The Fed hiked — and told you it isn't done. Everything priced off the dollar just got a new ceiling.",
+      "cover_claim": "Fed hikes again, promises two more — who pays",
+      "why_today": "The US Federal Reserve's decision to raise rates by 25 basis points while signalling two further increases — 50 basis points of hikes in 2027 on the median dot plot — is the market read circulating tonight (ET analysis 18:25 IST; Livemint on the dot plot): higher-for-longer US rates, elevated Treasury yields, a firm dollar and pressure on bullion, base metals and crude. The ET column published this evening argues the hike was largely priced in and the guidance was the bigger event.",
+      "angle": "The headline is one hike, already expected. The story is the dot plot: the Fed told the world it expects to raise twice more in 2027 while the US administration is publicly demanding cheaper money. Every asset the Indian investor holds is priced off the rupee's exchange rate with the dollar — when US rates stay high, money prefers to sit in dollars, so bullion, base metals and crude lose their bid and the rupee has less room. This is the read for tonight: not 'the Fed met', but 'the ceiling on commodities and emerging-market currencies just got raised by 50 basis points'.",
+      "not_a_repeat": "Premarket 15 Dec slide 5 previewed the Fed meeting and the rate-cut path before the decision, and slide 4 was gold above $3,738. The evening takes what actually landed — a 25 bps hike plus the guidance of two more hikes in 2027 — and follows the transmission into commodities and the dollar. This is the biggest read of the night on the global board, not the day's India lead: the India-US trade deal is that lead and is excluded (premarket 15 Dec, midday c2 and c3).",
+      "figures": [
+        "The US Federal Reserve raised its benchmark rate by 25 basis points and signalled two additional rate hikes; the median dot plot points to 50 basis points of further increases in 2027 (ET, Livemint)",
+        "The Fed's guidance, not the hike, moved markets: the central bank says services, housing and wage inflation are still above its 2% target even as headline inflation has eased from the 2022-24 highs (ET, Livemint)",
+        "Higher-for-longer US rates keep Treasury yields elevated and the dollar firm, which the ET commodities column reads as pressure on bullion, base metals and crude — with supply constraints and geopolitical risk the reason it does not call a broad collapse (ET)"
+      ],
+      "sources": [
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/stocks/news/fed-rate-hike-casts-a-shadow-on-commodities-what-it-means-for-commodities-in-2027/articleshow/136759615.cms"
+        },
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/rupee-gains-bond-rally-fades-as-markets-weigh-us-fed-s-hawkish-signals-11796881128976.html"
+        }
+      ],
+      "sources_note": "ET column (Hareesh V, Geojit, views own) fetched 15 Dec 18:25 IST carries the 25 bps hike, the two further hikes and the commodity transmission. Livemint carries the same 25 bps hike and the 50 bps of 2027 dot-plot increases (quoting an economist) but is dated 10 Dec, when markets were still reading the signal — treat the hike as the decision the market has been chewing on, and do not date it to tonight. The commodity impact is an analyst view in one column, not a second outlet's report; keep it attributed to the analyst.",
+      "note": "Commodity transmission (pressure on bullion, base metals, crude) is a single-source analyst column (ET); quoted as reported. Fed decision timing: sources disagree on the date — say 'the 25 bps hike and its 2027 guidance', not 'today's Fed meeting'."
+    },
+    {
+      "id": "c3",
+      "lens": "stock",
+      "subject": "PhonePe's first profitable half, on paper, before its IPO",
+      "title": "PhonePe turned a profit for the first time — then it has to convince you it can keep it.",
+      "cover_claim": "PhonePe's first profit — cuts or growth?",
+      "why_today": "IPO-bound PhonePe's H1FY27 addendum reported its first-ever profitable half on a consolidated basis: revenue up 25% year on year while costs rose about 10%, adjusted EBITDA more than doubling to Rs 1,120 crore and reported EBITDA swinging to a Rs 475 crore profit with a restated profit of Rs 201 crore, helped by lower ESOP and marketing costs and automation. Both the ET and Livemint reads landed on 15 December, ahead of the IPO.",
+      "angle": "The story is not 'PhonePe made money'. The story is how: revenue grew 2.5 times faster than costs, and a big slice of that gap came from lower ESOP charges and marketing — two levers you cannot keep pulling. Every IPO prospectus asks the same question the retail investor should ask: is this a business that found profit, or a business that cut its way to it? With the ET reading it as an improved operating leverage story and Mint reading it as a cost-line story, the deep dive can walk the investor through the gap between Rs 1,120 crore of adjusted EBITDA and Rs 475 crore of reported EBITDA — and what has to be true about the next halving of losses.",
+      "not_a_repeat": "No deep dive in the last seven days was on a new-age listed-or-listing fintech (12-10 HFCL/Tata Sons, 12-11 jewellery and the 10-year bond, 12-12 SAIL, 12-13 Carlsberg, 12-14 inflation, 12-15 GAIL). Today's afternoon board was the trade deal and the 10-year bond; PhonePe's H1FY27 addendum is the day's single biggest company-level disclosure that is not tariff-determined.",
+      "figures": [
+        "PhonePe reported its first-ever profitable half on a consolidated basis in H1FY27: revenue up 25% year on year against a roughly 10% rise in costs, with a restated profit of Rs 201 crore (Livemint, Economic Times)",
+        "Adjusted EBITDA more than doubled to Rs 1,120 crore, while reported EBITDA swung to a Rs 475 crore profit, aided by lower ESOP charges, lower marketing spend and automation (Livemint, Economic Times)",
+        "PhonePe's financials were updated in its UDRHP addendum ahead of its IPO (Economic Times, Livemint)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/ipo/phonepes-profit-turnaround-how-ai-lower-esop-costs-leaner-spending-are-reshaping-its-financials-ahead-of-ipo-launch-11797317417858.html"
+        },
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/wealth/phonepes-first-profitable-half-the-cost-lines-that-moved/articleshow/136753423.cms"
+        }
+      ],
+      "sources_note": "Both fetched 15 Dec. Revenue +25%, costs +10% (Mint) and revenue +25% with the restated profit of Rs 201 crore (ET) agree; adjusted EBITDA Rs 1,120 crore and reported EBITDA Rs 475 crore are Mint's; Mint also names the cost lines (ESOP, marketing, automation). No IPO price, size or date is stated in either text — do not put a valuation on screen."
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "Atomberg Technologies' IPO closes 133 times subscribed — a premium fan-maker valued at about Rs 7,000 crore",
+      "title": "A fan-maker got 133 bids for every share on offer, in a week the market was selling.",
+      "cover_claim": "Fan-maker IPO: 133x bids in a falling market",
+      "why_today": "Atomberg Technologies' Rs 1,329.57 crore IPO closed its third and final day of bidding with a 132.55 times subscription — non-institutional investors 146.41 times, retail 82 times — valuing the premium fan maker at around Rs 7,000 crore, even as the Sensex and Nifty slipped into the red on Tuesday on elevated domestic inflation and weak global cues, and as the trade deal dominated the D-Street conversation.",
+      "angle": "The interesting thing is the contrast: a small-cap-destination IPO for a ceiling-fan brand drew 133 bids per share in the same session the benchmark index fell. The story is what the demand says about where Indian retail money wants to be — a Rs 7,000 crore valuation for a fan maker that uses the proceeds to repay borrowings, boost brand awareness and fund growth, not to build a factory. The question for a retail investor is not 'should I apply', it is 'what exactly is being valued: a manufacturing edge or a brand?' and what the grey-market-style euphoria around consumer-electricals IPOs has cost investors before. One to watch for its listing, with the subscription data as the only hard numbers.",
+      "not_a_repeat": "The IPO calendar was a 14 Dec premarket theme (the Rs 5,000-crore IPO week and anchor books) and a 11 Dec evening candidate, but no single issue's book was the deep dive; the 14 Dec evening menu went on inflation, SEBI's trading hours, Fitch and Data Patterns. This is a company, not the market's IPO pipeline, and no trade-deal angle.",
+      "figures": [
+        "Atomberg Technologies' IPO was subscribed 132.55 times by the close of day three, with the non-institutional portion booked 146.41 times and the retail portion 82 times (Economic Times)",
+        "The Rs 1,329.57 crore issue values the premium fan maker at around Rs 7,000 crore, and the company plans to use the proceeds to repay borrowings, boost brand awareness and fund growth (Economic Times)",
+        "Atomberg's revenue from operations rose 42% to Rs 1,192 crore from Rs 839 crore a year earlier, per the Mint market-wrap's note on the issue price band (Mint); the issue closed on the day the Sensex and Nifty slipped into negative territory on elevated domestic inflation and weak global cues (Mint)"
+      ],
+      "sources": [
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/premium-fan-maker-atomberg-technologies-ipo-booked-nearly-33-times-by-day-3-niis-lead-demand/articleshow/136750561.cms"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/down-31-in-2026-small-cap-stock-vaibhav-global-skyrockets-12-on-india-us-trade-deal-fall-in-gold-prices-11797311305794.html"
+        }
+      ],
+      "sources_note": "All subscription numbers (132.55x, NII 146.41x, retail 82x), the Rs 1,329.57 crore issue size, the Rs 7,000 crore valuation and the use of proceeds are Economic Times only. The Mint market-wrap carries Atomberg's revenue (Rs 1,192 crore, up 42% from Rs 839 crore) in its price-band note and the day's index colour — it has no subscription numbers. Keep every subscription figure attributed as reported.",
+      "note": "All Atomberg subscription and valuation figures are single-source (Economic Times); quoted as reported."
+    }
+  ]
+}
