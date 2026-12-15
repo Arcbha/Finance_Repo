@@ -8,7 +8,7 @@ CLAUDE.md/AGENTS.md (~350 k tokens by the end; 248 calls = 86 M cached tokens, $
 prompt + the planner's brief, tool output is capped, and old tool output is trimmed once the context passes CONTEXT_CHARS. The
 history is append-only between trims, so DeepSeek's prefix cache still hits on every call.
 
-  python3 engine/flash_agent.py --stage copy --role storyteller --brief-file /tmp/brief.md [--max-turns 50]
+  python3 engine/flash_agent.py --stage copy --role storyteller --brief-file /tmp/brief.md
   python3 engine/flash_agent.py --prompt-file /tmp/prompt.md            (a whole small job, e.g. Market Now's Top 5)
 
 Talks to engine/deepseek_proxy.py (RM_FLASH_RELAY, default http://127.0.0.1:8787), which holds the key. Prints the stage report
@@ -44,6 +44,8 @@ brief says, then stop. Work like a careful production engineer:
 - Read narrowly: `grep` for the section you need, then `read` that range. Never read a whole file over 300 lines; never re-read a
   file you already read in this stage unless it changed. Prefer one command that prints a short answer over a long dump.
 - Audit output: never read audit.txt; run `python3 engine/audit_digest.py <slug>` (only the failing gates, one line each).
+- Never re-read to check: an `edit` answers with the changed lines; a repeated identical read/grep/command answers with a pointer
+  to the earlier result still above. Read what you need once, keep it in mind, then act.
 - Write big files in pieces: one `edit` per slide or block, never one huge `write` (a reply is cut at 6 k tokens and the
   write is lost). Never rewrite a whole file to change part of it.
 - Run the checks the brief names and fix what fails (at most 3 rounds), then report.
@@ -119,8 +121,13 @@ def run_tool(name, args):
             n = s.count(args["old"])
             if n != 1:
                 return f"edit failed: old text found {n} times (must be exactly once)"
-            p.write_text(s.replace(args["old"], args["new"]))
-            return "edited"
+            at = s.index(args["old"])
+            s = s.replace(args["old"], args["new"])
+            p.write_text(s)
+            # the changed lines come back, so the worker never re-reads the file to check its own edit (2026-12-15)
+            first = s.count("\n", 0, at) + 1
+            lines = s.splitlines()[max(0, first - 2):first + args["new"].count("\n") + 1]
+            return cap(f"edited {p.name}; now lines {max(1, first - 1)}-{first + args['new'].count(chr(10)) + 1}:\n" + "\n".join(lines))
         return f"unknown tool {name}"
     except subprocess.TimeoutExpired:
         return "timed out — split the command"
@@ -128,35 +135,30 @@ def run_tool(name, args):
         return f"error: {type(exc).__name__}: {exc}"
 
 
-class BudgetStop(RuntimeError):
-    pass
+THINK_PARAM = [True]   # False once the API refuses the `thinking` field: then every call runs at the model's default
 
 
-BUDGET_USED = [0.0]    # share of the post's Flash ceiling already spent (relay header x-rm-budget-used) → ship mode
-
-
-def call(messages, system, max_tokens=6000, *, draft_only=False):
-    body = json.dumps({"model": "deepseek-flash", "max_tokens": max_tokens, "system": system,
-                       **({} if draft_only else {"tools": TOOLS}), "messages": messages}).encode()
+def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
+    """one Flash call. think=False asks for no reasoning (routine follow-ups: reasoning was ~half of all output spend)"""
+    payload = {"model": "deepseek-flash", "max_tokens": max_tokens, "system": system,
+               **({} if draft_only else {"tools": TOOLS}), "messages": messages}
     attempts = 1 if draft_only else 4
     for attempt in range(attempts):
+        if THINK_PARAM[0] and not draft_only:
+            payload["thinking"] = {"type": "enabled", "budget_tokens": 4000} if think else {"type": "disabled"}
+        else:
+            payload.pop("thinking", None)
+        body = json.dumps(payload).encode()
         try:
             req = urllib.request.Request(RELAY + "/v1/messages", data=body, headers={
                 "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay"})
             with urllib.request.urlopen(req, timeout=300) as r:
-                try:
-                    BUDGET_USED[0] = float(r.headers.get("x-rm-budget-used") or BUDGET_USED[0])
-                except ValueError:
-                    pass
                 return json.load(r)
         except urllib.error.HTTPError as exc:
+            if exc.code == 400 and "thinking" in payload and THINK_PARAM[0]:
+                THINK_PARAM[0] = False           # this API does not take the field: drop it and send again at once
+                continue
             if draft_only or (exc.code < 500 and exc.code != 429):
-                if exc.code == 402:
-                    try:
-                        why = json.loads(exc.read() or b"{}")["error"]["message"]
-                    except Exception:     # noqa: BLE001
-                        why = "post Flash ceiling reached — resumes next run"
-                    raise BudgetStop(f"Flash {why}. Work so far is on disk; checkpoint and stop (no premium takeover).") from exc
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt == attempts - 1:
@@ -204,11 +206,8 @@ def main():
     ap.add_argument("--role")
     ap.add_argument("--brief-file")
     ap.add_argument("--prompt-file")
-    # E-098 (2026-12-12): at 25 calls 42 of 54 stages stopped unfinished at ~$0.017 each and the Sonnet planner redid the work;
-    # the dollar budget is the real cap, the call count only a runaway guard
-    ap.add_argument("--max-turns", type=int, default=50)          # per context (a hand-over starts the count again)
-    # one context's slice (USD) before a hand-over to a fresh context; default from studio/model-routing.json edition_limits.segment
-    ap.add_argument("--budget-usd", type=float, default=None)
+    # no call or dollar caps (editor 2026-12-15: "remove all gates/budget"); --max-turns only if a caller asks for one
+    ap.add_argument("--max-turns", type=int, default=0)
     ap.add_argument("--out")
     ap.add_argument("--slug", default=os.environ.get("SLUG", ""))   # context pack (engine/flash_pack.py); --slug '' turns it off
     a = ap.parse_args()
@@ -224,80 +223,37 @@ def main():
             ctx = ""
             print(f"(no context pack: {exc})", file=sys.stderr)
     messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n" + (ctx + "\n\n## Brief\n" if ctx else "") + brief}]
-    used = {"input": 0, "output": 0, "cache_read": 0}          # the whole stage (reports)
-    seg = dict(used)                                            # this context only (the hand-over trigger)
-    thinking, tools_run = 0, 0
+    used = {"input": 0, "output": 0, "cache_read": 0}
+    thinking, tools_run, think_calls, pointers = 0, 0, 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
-    capped = edition_budget.family(a.slug, os.getenv("KIND",""))
-    slice_usd = a.budget_usd or edition_budget.segment(a.stage)
-    max_segs = edition_budget.segments(a.stage)
-    ship_at = float(edition_budget.POLICY.get("ship_mode_at", 0.7))
-    first = messages[0]["content"]
-    compacted, segment_no, seg_turns, calls_total = 0, 1, 0, 0
-    warned = shipped = False
-    seen = {}
+    compacted = 0
+    think = True          # reasoning on the first call; after that only when the last step failed
+    seen = {}             # (tool, input) → times asked: a worker stuck on one call is told so, then stopped as stuck
+    results_by_key = {}   # (tool, input, output) → the tool_result block holding it (for the re-read pointer)
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
-    touched = []          # files the stage wrote or edited: the hand-over between contexts and to the planner
-
-    def last_note():
-        return next((b.get("text", "") for m in reversed(messages) if m["role"] == "assistant"
-                     for b in m["content"] if isinstance(b, dict) and b.get("type") == "text" and b.get("text", "").strip()), "")
-
-    def hand_over(why):
-        """editor 2026-12-15: a spent slice is a fresh start, never a stop — the new context is short, so each call is cheaper"""
-        nonlocal messages, seg, seen, nudged, seg_turns, warned, segment_no
-        files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none yet"
-        segment_no += 1
-        messages = [{"role": "user", "content": first + (
-            f"\n\n## Hand-over (context {segment_no} of {max_segs})\nAn earlier context of THIS stage already worked on it and "
-            f"stopped ({why}). Files it changed: {files}. Its last calls: {'; '.join(trail[-8:])}. Its last note: "
-            f"{last_note().strip()[:900]}\nDo NOT redo finished work: check those files on disk (grep/head, not whole reads), then "
-            "finish only what is left and report.")}]
-        seg = {"input": 0, "output": 0, "cache_read": 0}
-        seen, nudged, seg_turns, warned = {}, 0, 0, False
-
+    touched = []
     try:
-        while True:
-            seg_spend = edition_budget.cost(seg)
-            if seg_spend >= slice_usd or seg_turns >= a.max_turns:
-                why = f"its ${slice_usd:.2f} slice spent" if seg_spend >= slice_usd else f"{a.max_turns} calls"
-                if segment_no < max_segs:
-                    hand_over(why)
-                    continue
-                files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
-                report = (f"BLOCKED: stage {a.stage} used {max_segs} contexts without finishing. CONTINUE: run one stage "
-                          f"\"{a.stage}-cont\" with this hand-over and a narrower brief (do not redo the work yourself). Files changed: "
-                          f"{files}. Last note: {last_note().strip()[:500]}")
-                break
-            # Bound replay before the long picks and cover stages exhaust their allowance.
-            if capped and size(messages) > 52000:
+        while not a.max_turns or turns < a.max_turns:
+            if size(messages) > CONTEXT_CHARS:      # one rare trim: every cut re-sends the history uncached, so cut seldom and deep
                 before = size(messages)
                 edition_budget.compact(messages)
-                trim(messages, target=30000, keep=6)
-                compacted += max(0, before - size(messages))
-            elif size(messages) > CONTEXT_CHARS:
                 trim(messages)
-            tail = messages[-1]["content"]
-            if isinstance(tail, list):
-                if not warned and seg_spend >= 0.60 * slice_usd and segment_no == max_segs:
-                    warned = True
-                    tail.append({"type": "text", "text": "Last context of this stage, 60% spent: write verified work to disk now, "
-                                 "stop exploring, finish the deliverable; list anything left and its files in the report."})
-                if not shipped and BUDGET_USED[0] >= ship_at:
-                    shipped = True
-                    tail.append({"type": "text", "text": f"SHIP MODE: {BUDGET_USED[0]:.0%} of this post's Flash allowance is spent. "
-                                 "Finish the deliverable with what you have: no optional checks, no exploring, no polish rounds."})
-            r = call(messages, system)
-            calls_total += 1
-            seg_turns += 1
-            turns = calls_total
+                compacted += max(0, before - size(messages))
+            r = call(messages, system, think=think)
+            turns += 1
+            think_calls += think
             u = r.get("usage") or {}
-            for k, src in (("input", "input_tokens"), ("output", "output_tokens"), ("cache_read", "cache_read_input_tokens")):
-                n = int(u.get(src) or 0)
-                used[k] += n
-                seg[k] += n
+            used["input"] += int(u.get("input_tokens") or 0)
+            used["output"] += int(u.get("output_tokens") or 0)
+            used["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
             content = r.get("content") or []
             thinking += sum(len(b.get("thinking") or "") for b in content if b.get("type") == "thinking")
+            # old reasoning is never replayed: drop it from the previous reply (only the tail of the prefix changes)
+            for m in reversed(messages):
+                if m["role"] == "assistant":
+                    m["content"] = [b for b in m["content"] if b.get("type") not in ("thinking", "redacted_thinking")] \
+                        or [{"type": "text", "text": "(working)"}]
+                    break
             messages.append({"role": "assistant", "content": content})
             calls = [b for b in content if b.get("type") == "tool_use"]
             if r.get("stop_reason") == "max_tokens" and nudged < 3:     # 2026-12-10: a cut reply lost a whole carousel.json write
@@ -305,42 +261,61 @@ def main():
                 messages[-1]["content"] = [b for b in content if b.get("type") == "text"] or [{"type": "text", "text": "(cut)"}]
                 messages.append({"role": "user", "content": "Your reply was cut at the token limit and nothing was run. Do the same "
                                  "work in smaller pieces: one edit per slide or block, then continue."})
+                think = False
                 continue
             if not calls and not "".join(b.get("text", "") for b in content).strip() and nudged < 3:
                 nudged += 1
                 messages.append({"role": "user", "content": "Write your report now (DONE or BLOCKED, files, checks)."})
+                think = False
                 continue
             if not calls:
                 report = "\n".join(b.get("text", "") for b in content if b.get("type") == "text").strip()
                 status = "done"
                 break
-            results = []
+            results, failed, stuck = [], False, None
             tools_run += len(calls)
             for b in calls:
-                out = run_tool(b["name"], b.get("input") or {})
                 inp = b.get("input") or {}
+                out = run_tool(b["name"], inp)
                 trail.append(f"{b['name']}: {str(inp.get('command') or inp.get('path') or inp.get('pattern') or '')[:70]}")
                 if b["name"] in ("write", "edit") and not out.startswith("edit failed"):
-                    touched.append(str((b.get("input") or {}).get("path", "")))
-                key = (b["name"], json.dumps(b.get("input") or {}, sort_keys=True), out)
-                seen[key] = seen.get(key, 0) + 1
-                results.append({"type": "tool_result", "tool_use_id": b["id"], "content": out})
+                    touched.append(str(inp.get("path", "")))
+                    results_by_key.clear()          # files changed: earlier reads may be stale
+                failed = failed or out.startswith(("edit failed", "error:", "timed out")) or \
+                    bool(re.match(r"exit [1-9]", out) and re.search(r"Traceback|Error|FAIL", out))
+                ask = (b["name"], json.dumps(inp, sort_keys=True))
+                seen[ask] = seen.get(ask, 0) + 1
+                prev = results_by_key.get(ask + (out,))
+                block = {"type": "tool_result", "tool_use_id": b["id"], "content": out}
+                if prev is not None and not str(prev.get("content", "")).endswith("[older output trimmed]"):
+                    # a re-read: the same answer is still in the context, so send a pointer, not the text again (21 % of calls)
+                    block["content"] = ("Same result as your earlier identical call, still above in this conversation — nothing "
+                                        "changed. Use it; do not repeat this call.")
+                    pointers += 1
+                else:
+                    results_by_key[ask + (out,)] = block
+                results.append(block)
+                if seen[ask] >= 5:
+                    stuck = trail[-1]
             messages.append({"role": "user", "content": results})
-            if max(seen.values()) >= 3:     # the same call with the same result 3 times: a fresh context would loop the same way
-                report = (f"BLOCKED: stage {a.stage} stopped after {turns} calls: it repeated one call with the same result — "
-                          "the brief needs a different approach, not another run.")
+            if stuck:          # not a budget: the worker is going round in circles and more calls will not change that
+                report = (f"BLOCKED: stage {a.stage} is stuck — it asked for the same thing 5 times ({stuck}). The brief needs a "
+                          "different approach, not another run.")
                 break
-            if seg_turns == a.max_turns - 2 and segment_no == max_segs:
-                messages[-1]["content"].append({"type": "text", "text": "Two turns left: finish the essential step and report."})
-    except BudgetStop as exc:
-        report = "BLOCKED: " + str(exc)
+            if max(seen.values()) == 3:
+                messages[-1]["content"].append({"type": "text", "text": "You have made one of these calls 3 times. Its answer "
+                                                "will not change: take a different step or report."})
+            think = failed     # reason again only when something just failed
+        else:
+            files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
+            report = f"BLOCKED: stage {a.stage} reached --max-turns {a.max_turns}. Files changed: {files}."
     except (urllib.error.URLError, RuntimeError, ConnectionError) as exc:
         print(f"Flash relay unavailable: {exc}", file=sys.stderr)
         sys.exit(2)
     report = report[-1500:] or "BLOCKED: no report"
     est = round((used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6, 4)
     row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
-           "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "slice_usd": slice_usd, "contexts": segment_no,
+           "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls, "pointers": pointers,
            "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:], "blocked": report.startswith("BLOCKED"),
            "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")

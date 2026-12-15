@@ -72,10 +72,12 @@ class FlashAgentTests(unittest.TestCase):
 
 
 class RepeatTests(unittest.TestCase):
-    def test_repeated_call_stops_stage(self):
+    def test_repeated_call_gets_pointer_then_stops_as_stuck(self):
+        bodies = []
+
         class Loop(BaseHTTPRequestHandler):
             def do_POST(self):
-                self.rfile.read(int(self.headers["content-length"]))
+                bodies.append(json.loads(self.rfile.read(int(self.headers["content-length"]))))
                 out = {"content": [{"type": "tool_use", "id": "t", "name": "bash", "input": {"command": "echo same"}}],
                        "stop_reason": "tool_use", "usage": {"input_tokens": 50, "output_tokens": 5}}
                 data = json.dumps(out).encode()
@@ -91,8 +93,14 @@ class RepeatTests(unittest.TestCase):
                                text=True, env={**os.environ, "RM_FLASH_RELAY": f"http://127.0.0.1:{srv.server_port}", "RM_FLASH_LOG": str(Path(t) / "l.jsonl")})
         srv.shutdown()
         self.assertEqual(r.returncode, 1)
-        self.assertIn("repeated one call", r.stdout)
-        self.assertIn("3 calls", r.stdout)
+        self.assertIn("stuck", r.stdout)
+        self.assertEqual(len(bodies), 5)                          # no budget cut it short: the loop guard did, at 5 asks
+        last = json.dumps(bodies[2]["messages"][-1])
+        self.assertIn("Same result as your earlier identical call", last)   # the re-read came back as a pointer
+        self.assertNotIn("same\\n", last)
+        self.assertNotIn("thinking", json.dumps(bodies[1]["messages"][1]))  # old reasoning is never replayed
+        self.assertEqual(bodies[0].get("thinking", {}).get("type"), "enabled")
+        self.assertEqual(bodies[1].get("thinking", {}).get("type"), "disabled")
 
 
 class Cut(BaseHTTPRequestHandler):

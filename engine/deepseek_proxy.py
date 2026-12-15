@@ -6,6 +6,7 @@ Claude Code runs as the coordinator with ANTHROPIC_BASE_URL=http://127.0.0.1:<po
 Anthropic-compatible API (studio/model-routing.json `primary.base_url`) and adds the key itself, so the coordinator, its Bash and
 anything a news article could talk it into never see DEEPSEEK_API_KEY (the same reason the role server holds the other keys).
 It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write}.
+It never refuses a request for cost (editor 2026-12-15: no gates or budgets; economics live in flash_agent.py).
 """
 import json
 import os
@@ -22,14 +23,6 @@ ROUTE = json.loads((ROOT / "studio/model-routing.json").read_text())["primary"]
 TARGET = urllib.parse.urlparse(ROUTE.get("base_url", "https://api.deepseek.com/anthropic"))
 KEY = os.environ.pop("DEEPSEEK_API_KEY", "").strip()
 PRICE = ROUTE.get("price_per_m") or {"input": 0.20, "cache_read": 0.02, "output": 0.30}
-# Ceilings in dollars only (editor 2026-12-15: the raw-token caps built nothing). The post ceiling covers every run of this post
-# today (a resume continues the same allowance, it never buys a fresh one); the day ceiling covers all Flash work.
-SLUG = os.getenv("SLUG", "")
-FAMILY = edition_budget.family(SLUG, os.getenv("KIND", ""))
-POST_CAP = float(os.environ.get("RM_FLASH_BUDGET_USD") or (edition_budget.post_cap(FAMILY) if FAMILY else ROUTE.get("budget_usd") or 0.60))
-BEFORE_POST = edition_budget.spent_today(slug=SLUG) if SLUG else 0.0
-BEFORE_DAY = edition_budget.spent_today()
-BUDGET = max(0.0, POST_CAP - BEFORE_POST)
 LOCK = threading.Lock()
 USAGE = {"requests": 0, "input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "model": ROUTE["model"]}
 HOP = {"host", "connection", "keep-alive", "transfer-encoding", "content-length", "authorization", "x-api-key", "accept-encoding"}
@@ -49,7 +42,6 @@ def add(usage):
         USAGE["cache_read"] += int(usage.get("cache_read_input_tokens") or 0)
         USAGE["cache_write"] += int(usage.get("cache_creation_input_tokens") or 0)
         USAGE["est_usd"] = round(spent(), 4)
-        USAGE["post_left_usd"] = round(BUDGET - spent(), 4)
         OUT.write_text(json.dumps(USAGE) + "\n")
 
 
@@ -82,27 +74,14 @@ class Relay(BaseHTTPRequestHandler):
                 body = json.dumps(j).encode()
             except ValueError:
                 pass
-            with LOCK:
-                day_over = BEFORE_DAY + spent() >= edition_budget.day_cap()
-                over = day_over or spent() >= BUDGET
-                if not over:
-                    USAGE["requests"] += 1
-            if over:
-                OUT.with_suffix(".exhausted").write_text("day" if day_over else "post")
-                why = (f"daily Flash ceiling reached: ${BEFORE_DAY + spent():.2f}/${edition_budget.day_cap():.2f} today — parked until tomorrow"
-                       if day_over else f"post Flash ceiling reached: ${BEFORE_POST + spent():.2f}/${POST_CAP:.2f} — resumes next run")
-                msg = json.dumps({"type": "error", "error": {"type": "budget_exceeded", "message": why}}).encode()
-                self.send_response(402); self.send_header("content-type", "application/json")
-                self.send_header("content-length", str(len(msg))); self.end_headers(); self.wfile.write(msg)
-                return
+            with LOCK:                             # no ceilings (editor 2026-12-15): the relay counts, it never refuses
+                USAGE["requests"] += 1
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
         headers.update({"x-api-key": KEY, "authorization": f"Bearer {KEY}", "content-length": str(len(body))})
         conn = HTTPSConnection(TARGET.hostname, TARGET.port or 443, timeout=600)
         conn.request(self.command, TARGET.path.rstrip("/") + self.path, body=body, headers=headers)
         r = conn.getresponse()
         self.send_response(r.status)
-        # how much of the post's ceiling is gone (0-1): flash_agent.py switches its workers to ship mode past ship_mode_at
-        self.send_header("x-rm-budget-used", f"{min(1.0, (BEFORE_POST + spent()) / POST_CAP) if POST_CAP else 0:.3f}")
         stream = "text/event-stream" in (r.getheader("content-type") or "")
         for k, v in r.getheaders():
             if k.lower() not in HOP:
