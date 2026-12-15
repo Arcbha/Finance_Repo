@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "edition": "midday",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-15T11:47:00+05:30",
   "decide_by": "2026-12-15T12:30:00+05:30",
   "top": "c1",
@@ -160,5 +160,8 @@
       ],
       "sources_note": "Deal structure and price all from the Mint explainer; the ET page confirms the 'about Rs 1,000 crore' framing but is a topic page — a second full outlet report on the structure should be found before the numbers go on screen. Fix live URLs from meta.json."
     }
-  ]
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-15T12:33:45+05:30",
+  "by": "scheduler"
 }
