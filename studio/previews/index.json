@@ -478,6 +478,49 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-15",
+   "kind": "carousel",
+   "title": "India–US trade deal: signed, sealed … almost.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-15-cover/concepts/a.jpg",
+     "full": "studio/posters/premarket-2026-12-15-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-15T15:12:14Z",
+   "created": "2026-12-15T01:38:56Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-15-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The arch that almost closes",
+      "idea": "The editor's airbrushed print reimagined: two heavy coral beams rise and almost meet like an arch, a glossy indigo sphere resting on the open edge — the deal built, its last joint still open.",
+      "beats": "Same airbrushed hand — spray-gradient beams, glossy indigo sphere with one soft highlight, lilac tube, grey paper grain, frontal flat light; headline in a heavy grotesk with ALMOST at 2.5× in coral text.",
+      "src": "studio/posters/premarket-2026-12-15-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Signed in pencil",
+      "idea": "A quiet macro still-life: a sharpened coral pencil has just scrawled the deal's signature on paper, a capped indigo pen lying blurred behind — the deal is real but still in pencil, the permanent pen waits.",
+      "beats": "Own tactile photograph, cool out-of-focus paper, shallow focus; big panel of plain paper at top-left for the text column; PENCIL at 2.5× in coral text; the pencil body clears the bottom 92 px.",
+      "src": "studio/posters/premarket-2026-12-15-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-15",
    "kind": "carousel",
    "title": "GAIL fell nearly 7% in hours.",
