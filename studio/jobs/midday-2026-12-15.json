@@ -57,14 +57,19 @@
   {
    "stage": "render-1",
    "at": "2026-12-15T14:40:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T14:42:07Z",
+   "note": "Flash hit its token cap in fix-1 (27 calls). Cover c finished (poster rendered, JPMorgan removed from dek); carousel.json planned 8 slides, Seedream art s2-7 done. Carousel render crashed in freshness (slide palette shape) and ~20 audit gates fail (words per slide, palette.ground/accent, follow slide 3 textOn/art, slide 8 chrome contrast, rulebook Structure map, Same artist, plain English). Freshness, desk-editor and cover loop not run. Needs a fresh coordinator for fix-1."
   }
  ],
  "command": "/deepdive midday 2026-12-15",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "render-1",
  "next": "fix-1 batched",
- "updated": "2026-12-15T14:40:39Z",
+ "updated": "2026-12-15T14:42:07Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -94,5 +99,6 @@
   "failovers": 0,
   "finished": "2026-12-15T07:19:30+00:00",
   "kind": "midday"
- }
+ },
+ "blocked": "Flash hit its token cap in fix-1 (27 calls). Cover c finished (poster rendered, JPMorgan removed from dek); carousel.json planned 8 slides, Seedream art s2-7 done. Carousel render crashed in freshness (slide palette shape) and ~20 audit gates fail (words per slide, palette.ground/accent, follow slide 3 textOn/art, slide 8 chrome contrast, rulebook Structure map, Same artist, plain English). Freshness, desk-editor and cover loop not run. Needs a fresh coordinator for fix-1."
 }
