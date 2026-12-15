@@ -45,14 +45,18 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-15T14:32:59Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-15T14:36:24Z"
   }
  ],
  "command": "/deepdive midday 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
  "stage": "facts-plan",
- "next": "plan 8 slides",
- "updated": "2026-12-15T14:32:59Z",
+ "next": "cover finish + slide art",
+ "updated": "2026-12-15T14:36:24Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
