@@ -3,9 +3,39 @@
   "kind": "resume",
   "note": "PB Fintech facts verified. Use existing notes and prices. Write the missing plan immediately, then create the two cover options. Use carousel checks only. Continue from saved work. Save each deliverable before the next stage. No rerunning completed work.",
   "added": "2026-12-15T19:57:42+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "editor",
   "started": "2026-12-15T20:15:03+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c.",
+  "finished": "2026-12-15T20:18:25+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.2
+      }
+    },
+    "tokens": {
+      "input": 12,
+      "output": 2283,
+      "cache_read": 344859,
+      "cache_write": 53792,
+      "total": 400946
+    },
+    "minutes": 2.2,
+    "failovers": 0,
+    "finished": "2026-12-15T14:48:18+00:00",
+    "kind": "resume",
+    "total_pct": 6.0,
+    "runs": 2
+  }
 }

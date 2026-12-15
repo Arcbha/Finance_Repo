@@ -5,6 +5,6 @@
   "slug": "evening-2026-12-15",
   "status": "failed",
   "started": "2026-12-15T19:33:08+05:30",
-  "finished": "2026-12-15T19:42:08+05:30",
-  "error": "dget-stop rule. - **Not started:** the cover options, slides 2–8, the audit and the desk-editor review. - **Job:** it is blocked at `plan-partial` with the checkpoint saved. A fresh coordinator needs to write the 8-slide plan and then run cover options a and c. - **Engine bug:** `python3 engine/ledger.py check evening-2026-12-15` crashes for carousels. It hard-codes `studio/reels/<slug>/audit`."
+  "finished": "2026-12-15T20:18:25+05:30",
+  "error": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
 }

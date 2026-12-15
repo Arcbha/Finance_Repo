@@ -155,3 +155,4 @@
 {"at": "2026-12-15T14:00:18+00:00", "kind": "flowviz", "slug": "flow-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 654719, "minutes": 0.9, "status": "failed"}
 {"at": "2026-12-15T14:12:01+00:00", "kind": "evening", "slug": "evening-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 1.0, "tokens": 753933, "minutes": 4.6, "status": "failed"}
 {"at": "2026-12-15T14:42:12+00:00", "kind": "revise", "slug": "midday-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 5.0, "weekly_pct": 0.0, "tokens": 1557038, "minutes": 9.8, "status": "done"}
+{"at": "2026-12-15T14:48:18+00:00", "kind": "resume", "slug": "evening-2026-12-15", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 400946, "minutes": 2.2, "status": "failed"}

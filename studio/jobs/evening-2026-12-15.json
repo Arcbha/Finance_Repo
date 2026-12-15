@@ -1,70 +1,72 @@
 {
- "id": "evening-2026-12-15",
- "started": "2026-12-15T14:07:43Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-15T14:07:43Z",
-   "note": "/deepdive evening 2026-12-15"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-15T14:10:12Z"
-  },
-  {
-   "stage": "plan-partial",
-   "at": "2026-12-15T14:11:56Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-15T14:11:56Z",
-   "note": "Flash hit its 750k token cap in the plan stage (38 calls). Facts done (notes.md, 13 verified figures; PB Fintech close 1,206.40). carousel.json plan missing/partial; needs a fresh coordinator to finish the plan, then cover options a/c."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-15T14:46:25Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-15T14:48:13Z",
-   "note": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
-  }
- ],
- "command": "/deepdive evening 2026-12-15",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "plan-partial",
- "updated": "2026-12-15T14:48:13Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "next": "Fresh coordinator: finish carousel.json plan (edition explained, 8 slides), then cover options a/c",
- "cost": {
-  "session_pct": 3.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "evening-2026-12-15",
+  "started": "2026-12-15T14:07:43Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-15T14:07:43Z",
+      "note": "/deepdive evening 2026-12-15"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-15T14:10:12Z"
+    },
+    {
+      "stage": "plan-partial",
+      "at": "2026-12-15T14:11:56Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-15T14:11:56Z",
+      "note": "Flash hit its 750k token cap in the plan stage (38 calls). Facts done (notes.md, 13 verified figures; PB Fintech close 1,206.40). carousel.json plan missing/partial; needs a fresh coordinator to finish the plan, then cover options a/c."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-15T14:46:25Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-15T14:48:13Z",
+      "note": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
+    }
   ],
-  "by_account": {
-   "main": {
+  "command": "/deepdive evening 2026-12-15",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "plan-partial",
+  "updated": "2026-12-15T14:48:13Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "next": "Fresh coordinator: finish carousel.json plan (edition explained, 8 slides), then cover options a/c",
+  "cost": {
     "session_pct": 3.0,
-    "weekly_pct": 1.0,
-    "minutes": 4.6
-   }
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.2
+      }
+    },
+    "tokens": {
+      "input": 12,
+      "output": 2283,
+      "cache_read": 344859,
+      "cache_write": 53792,
+      "total": 400946
+    },
+    "minutes": 2.2,
+    "failovers": 0,
+    "finished": "2026-12-15T14:48:18+00:00",
+    "kind": "resume",
+    "total_pct": 6.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 22,
-   "output": 4675,
-   "cache_read": 689433,
-   "cache_write": 59803,
-   "total": 753933
-  },
-  "minutes": 4.6,
-  "failovers": 0,
-  "finished": "2026-12-15T14:12:01+00:00",
-  "kind": "evening"
- },
- "blocked": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
+  "blocked": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
 }
