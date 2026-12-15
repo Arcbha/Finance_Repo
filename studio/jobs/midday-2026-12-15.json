@@ -53,17 +53,21 @@
   {
    "stage": "slide-art",
    "at": "2026-12-15T14:39:34Z"
+  },
+  {
+   "stage": "render-1",
+   "at": "2026-12-15T14:40:39Z"
   }
  ],
  "command": "/deepdive midday 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slide-art",
- "next": "render + audit",
- "updated": "2026-12-15T14:39:34Z",
+ "stage": "render-1",
+ "next": "fix-1 batched",
+ "updated": "2026-12-15T14:40:39Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
  "cost": {
   "session_pct": 25.0,

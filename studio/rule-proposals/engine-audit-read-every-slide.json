@@ -2,7 +2,7 @@
  "id": "engine-audit-read-every-slide",
  "kind": "engine",
  "gate": "Audit read every slide",
- "why": "'Audit read every slide' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 8: copy[] but no text measured on its page",
+ "why": "'Audit read every slide' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: copy[] but no text measured on its page; slide 3: copy[] but no text measured on its page; slide 4: copy[] but no text measured on its page; slide 5: c",
  "posts": [
   "midday-2026-12-10",
   "postmarket-2026-12-11"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-13T08:10:51Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-13T09:37:24Z"
+ "updated": "2026-12-15T14:40:22Z"
 }
