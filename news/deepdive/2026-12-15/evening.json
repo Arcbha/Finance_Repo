@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "edition": "evening",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-15T18:46:00+05:30",
   "decide_by": "2026-12-15T19:30:00+05:30",
   "excluded": [
@@ -211,5 +211,8 @@
       "sources_note": "All subscription numbers (132.55x, NII 146.41x, retail 82x), the Rs 1,329.57 crore issue size, the Rs 7,000 crore valuation and the use of proceeds are Economic Times only (ET cites NSE data for the subscription). The Mint market-wrap does not mention Atomberg at all — it is used only for the intraday Sensex/Nifty colour. The Rs 1,192 crore revenue figure is not in any fetched article: held until two sources exist. Mark every subscription and valuation figure 'as reported'.",
       "note": "All Atomberg subscription and valuation figures are single-source (Economic Times, which cites NSE data); quoted as reported. Revenue figure held. Weakest sourcing on the menu: second source needed at build or keep the post to subscription demand only."
     }
-  ]
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-15T19:33:08+05:30",
+  "by": "scheduler"
 }
