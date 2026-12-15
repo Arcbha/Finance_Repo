@@ -19,18 +19,23 @@
   {
    "stage": "unblocked",
    "at": "2026-12-15T03:28:06Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-15T03:28:17Z",
+   "note": "/premarket 2026-12-15"
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
  "stage": "picks-partial",
- "updated": "2026-12-15T03:28:06Z",
+ "updated": "2026-12-15T03:28:17Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "picks: finish meta.json/article.md, then cover strategy",
+ "next": "picks",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,
