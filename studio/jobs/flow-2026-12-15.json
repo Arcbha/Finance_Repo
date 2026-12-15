@@ -1,51 +1,56 @@
 {
-  "id": "flow-2026-12-15",
-  "started": "2026-12-15T06:07:42Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-15T06:07:42Z",
-      "note": "/flowviz 2026-12-15"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-15T06:07:47Z",
-      "note": "Topic stage: web search/fetch denied in this run, so no two-source figures for a company flow (company side is due, look A or C). Paste a subject with its filing figures, or enable web access, then rerun."
-    }
+ "id": "flow-2026-12-15",
+ "started": "2026-12-15T06:07:42Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-15T06:07:42Z",
+   "note": "/flowviz 2026-12-15"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T06:07:47Z",
+   "note": "Topic stage: web search/fetch denied in this run, so no two-source figures for a company flow (company side is due, look A or C). Paste a subject with its filing figures, or enable web access, then rerun."
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T14:00:13Z",
+   "note": "TCS Q2 FY27 chosen but filing is 403 from the runner; net profit conflicts (13,884 vs 13,934) and employee cost, other expenses, depreciation and tax have one or no source. Paste the TCS consolidated P&L (or a filing PDF) or name a subject with an accessible filing, then rerun."
+  }
+ ],
+ "command": "/flowviz 2026-12-15",
+ "pipeline": "reel",
+ "status": "blocked",
+ "stage": "start",
+ "next": "topic",
+ "updated": "2026-12-15T14:00:13Z",
+ "branch": "main",
+ "where": "github",
+ "blocked": "TCS Q2 FY27 chosen but filing is 403 from the runner; net profit conflicts (13,884 vs 13,934) and employee cost, other expenses, depreciation and tax have one or no source. Paste the TCS consolidated P&L (or a filing PDF) or name a subject with an accessible filing, then rerun.",
+ "cost": {
+  "session_pct": 2.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/flowviz 2026-12-15",
-  "pipeline": "reel",
-  "status": "blocked",
-  "stage": "start",
-  "next": "topic",
-  "updated": "2026-12-15T06:07:47Z",
-  "branch": "main",
-  "where": "github",
-  "blocked": "Topic stage: web search/fetch denied in this run, so no two-source figures for a company flow (company side is due, look A or C). Paste a subject with its filing figures, or enable web access, then rerun.",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 2.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 2.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.5
-      }
-    },
-    "tokens": {
-      "input": 16,
-      "output": 1388,
-      "cache_read": 377903,
-      "cache_write": 65718,
-      "total": 445025
-    },
-    "minutes": 0.5,
-    "failovers": 0,
-    "finished": "2026-12-15T06:07:53+00:00",
-    "kind": "flowviz"
-  }
+    "minutes": 0.5
+   }
+  },
+  "tokens": {
+   "input": 16,
+   "output": 1388,
+   "cache_read": 377903,
+   "cache_write": 65718,
+   "total": 445025
+  },
+  "minutes": 0.5,
+  "failovers": 0,
+  "finished": "2026-12-15T06:07:53+00:00",
+  "kind": "flowviz"
+ }
 }
