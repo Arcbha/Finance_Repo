@@ -10,16 +10,20 @@
   {
    "stage": "facts",
    "at": "2026-12-15T14:10:12Z"
+  },
+  {
+   "stage": "plan-partial",
+   "at": "2026-12-15T14:11:56Z"
   }
  ],
  "command": "/deepdive evening 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "updated": "2026-12-15T14:10:12Z",
+ "stage": "plan-partial",
+ "updated": "2026-12-15T14:11:56Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "facts-plan, cover options"
+ "next": "Fresh coordinator: finish carousel.json plan (edition explained, 8 slides), then cover options a/c"
 }
