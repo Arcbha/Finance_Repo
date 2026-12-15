@@ -27,14 +27,18 @@
   {
    "stage": "picks",
    "at": "2026-12-15T14:54:43Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-15T14:56:54Z"
   }
  ],
  "command": "/postmarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "next": "facts",
- "updated": "2026-12-15T14:54:43Z",
+ "stage": "facts",
+ "next": "facts-plan + draft",
+ "updated": "2026-12-15T14:56:54Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
