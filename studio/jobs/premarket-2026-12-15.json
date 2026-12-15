@@ -70,13 +70,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-15T15:20:33Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-15T15:20:50Z",
+   "note": "from main into main"
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-options",
- "updated": "2026-12-15T15:20:33Z",
+ "updated": "2026-12-15T15:20:50Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
