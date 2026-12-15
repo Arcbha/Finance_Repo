@@ -18,16 +18,20 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-15T07:13:27Z"
+  },
+  {
+   "stage": "cover-options-partial",
+   "at": "2026-12-15T07:19:23Z"
   }
  ],
  "command": "/deepdive midday 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy",
- "next": "Sol: cover options a/c via Seedream per cover-strategy.md, poster.py concepts, carousel.py --options",
- "updated": "2026-12-15T07:13:27Z",
+ "stage": "cover-options-partial",
+ "next": "Sol/Flash fresh: finish cover options a/c (art in studio/posters/midday-2026-12-15-cover/assets; concepts html + poster.py concepts + carousel.py --options)",
+ "updated": "2026-12-15T07:19:23Z",
  "branch": "main",
  "where": "github",
- "agent": "opus",
+ "agent": "flash",
  "progress": ""
 }
