@@ -10,16 +10,22 @@
   {
    "stage": "picks-partial",
    "at": "2026-12-15T01:40:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T01:40:39Z",
+   "note": "Flash hit its 650k-token cap in the picks stage (38 calls); news/inbox/premarket-2026-12-15 holds only the first link's article, no picks list or second sources. Needs a Sol coordinator to pick 4–5 stories from news/morning/2026-12-15/candidates.md."
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "picks-partial",
  "updated": "2026-12-15T01:40:39Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "picks: finish meta.json/article.md, then cover strategy"
+ "next": "picks: finish meta.json/article.md, then cover strategy",
+ "blocked": "Flash hit its 650k-token cap in the picks stage (38 calls); news/inbox/premarket-2026-12-15 holds only the first link's article, no picks list or second sources. Needs a Sol coordinator to pick 4–5 stories from news/morning/2026-12-15/candidates.md."
 }
