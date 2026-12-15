@@ -209,6 +209,33 @@ def output_of(kind, slug, since=None, ok=False):
     return bool(mp4), verdict, (str(mp4[0].relative_to(ROOT)) if mp4 else "")
 
 
+def sync_schedule(r):
+    """The worker can stop before schedule.py finish. Reconcile only its own run."""
+    if r["status"] not in ("failed", "done") or r.get("verdict") == "CHOOSE":
+        return
+    folder = ROOT / "studio/schedule/runs"
+    iid = r.get("item")
+    if iid and Path(iid).name == iid:
+        paths = [folder / (iid + ".json")]
+    elif r.get("kind") in ("resume", "continue"):
+        match = re.search(r"\d{4}-\d{2}-\d{2}", r["slug"])
+        paths = folder.glob(match.group() + "-*.json") if match else []
+    else:
+        return
+    for path in paths:
+        if not path.is_file():
+            continue
+        run = json.loads(path.read_text())
+        if run.get("slug") != r["slug"] or run.get("status") not in ("failed", "started"):
+            continue
+        run.update(status=r["status"], finished=r["finished"])
+        if r["status"] == "failed":
+            run["error"] = r.get("error", "No verified output")[:500]
+        else:
+            run.pop("error", None)
+        wj(path, run)
+
+
 def finish(rid, outcome):
     p = Q / f"{rid}.json"
     r = json.loads(p.read_text())
@@ -274,6 +301,7 @@ def finish(rid, outcome):
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(f"· analytics not recorded: {type(exc).__name__}")
     wj(p, r)
+    sync_schedule(r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")
 
 

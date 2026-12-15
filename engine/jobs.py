@@ -302,6 +302,9 @@ def worker_stall_retry(jobs, reqs):
         why = str(j.get("blocked", ""))
         if j.get("status") != "blocked" or j.get("where") != "github" or not WORKER_STALL.search(why) or EDITOR_ASK.search(why):
             continue
+        # A fresh workflow would reset the budget and silently buy more work.
+        if re.search(r"token (?:cap|limit|budget)|budget (?:spent|exhausted|reached)|Flash limit reached|reached [0-9,]+ tokens", why, re.I):
+            continue
         if ts(j.get("updated", "")) >= now - timedelta(minutes=STALL_RETRY_MIN):
             continue
         m = re.search(r"\d{4}-\d{2}-\d{2}", j["id"])

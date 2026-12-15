@@ -31,6 +31,10 @@ class StallRetryTests(unittest.TestCase):
         req["status"] = "failed"
         self.assertEqual(self.run_([j], [req]), 0)                       # same checkpoint: not again
 
+    def test_hard_budget_is_never_a_turn_retry(self):
+        for stop in ("Flash hit its token cap after 30 turns", "stage budget spent. Needs the Sol coordinator."):
+            self.assertEqual(self.run_([job(f"midday-{self.today}", stop)]), 0)
+
     def test_editor_questions_and_fresh_or_old_blocks_wait(self):
         self.assertEqual(self.run_([job(f"midday-{self.today}", "COVER OPTIONS midday: two covers; Flash budget")]), 0)
         self.assertEqual(self.run_([job(f"midday-{self.today}", "Flash hit its call cap", mins_ago=5)]), 0)
