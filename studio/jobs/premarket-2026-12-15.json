@@ -79,11 +79,16 @@
   {
    "stage": "facts-plan-partial",
    "at": "2026-12-15T15:22:32Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T15:22:32Z",
+   "note": "Cover c picked and recorded. Flash hit its 750k token cap in facts-plan (44 calls) with no files written: notes.md and carousel.json slides 2-8 plan still missing. Needs a Sol/Sonnet coordinator to write them directly, then Seedream art s2-8, build, audit, desk, loop."
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "facts-plan-partial",
  "updated": "2026-12-15T15:22:32Z",
  "branch": "main",
@@ -118,5 +123,6 @@
   "kind": "resume",
   "total_pct": 32.0,
   "runs": 3
- }
+ },
+ "blocked": "Cover c picked and recorded. Flash hit its 750k token cap in facts-plan (44 calls) with no files written: notes.md and carousel.json slides 2-8 plan still missing. Needs a Sol/Sonnet coordinator to write them directly, then Seedream art s2-8, build, audit, desk, loop."
 }
