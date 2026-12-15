@@ -19,14 +19,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-15T14:53:47Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-15T14:53:51Z"
   }
  ],
  "command": "/postmarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks-partial",
- "next": "Fresh coordinator: finish picks — notes.md fact table missing (two sources per figure); meta.json/article.md exist but are partial",
- "updated": "2026-12-15T14:53:47Z",
+ "stage": "picks",
+ "next": "shortlist",
+ "updated": "2026-12-15T14:53:51Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
