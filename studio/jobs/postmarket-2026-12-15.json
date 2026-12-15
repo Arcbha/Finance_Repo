@@ -31,14 +31,18 @@
   {
    "stage": "facts",
    "at": "2026-12-15T14:56:54Z"
+  },
+  {
+   "stage": "facts-plan-partial",
+   "at": "2026-12-15T14:58:47Z"
   }
  ],
  "command": "/postmarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "facts-plan + draft",
- "updated": "2026-12-15T14:56:54Z",
+ "stage": "facts-plan-partial",
+ "next": "Fresh coordinator: check carousel.json plan (written, unverified), colorist, cover options a/c",
+ "updated": "2026-12-15T14:58:47Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
