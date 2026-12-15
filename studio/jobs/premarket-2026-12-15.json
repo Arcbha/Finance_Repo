@@ -75,18 +75,22 @@
    "stage": "adopted",
    "at": "2026-12-15T15:20:50Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "facts-plan-partial",
+   "at": "2026-12-15T15:22:32Z"
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "updated": "2026-12-15T15:20:50Z",
+ "stage": "facts-plan-partial",
+ "updated": "2026-12-15T15:22:32Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "Sol/Flash: finish cover options a/c (poster.py render+concepts, carousel.py --options); picks, palette, cover-strategy done",
+ "next": "Sol/Sonnet coordinator: write notes.md + carousel.json slides 2-8 plan directly (cover c picked, recorded in concepts.json + cover-picks.jsonl), then art, build, audit",
  "cost": {
   "session_pct": 4.0,
   "weekly_pct": 0.0,
