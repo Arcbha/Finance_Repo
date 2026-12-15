@@ -31,12 +31,9 @@ class StallRetryTests(unittest.TestCase):
         req["status"] = "failed"
         self.assertEqual(self.run_([j], [req]), 0)                       # same checkpoint: not again
 
-    def test_budget_pause_resumes_but_day_ceiling_parks(self):
-        # editor 2026-12-15: a budget stop is a pause — the relay's post ceiling spans every run of the post, so a resume buys
-        # nothing new; only the daily ceiling waits for tomorrow
-        for stop in ("Flash hit its token cap after 30 turns", "Flash post Flash ceiling reached: $1.00/$1.00 — resumes next run"):
-            self.assertEqual(self.run_([job(f"midday-{self.today}", stop)]), 1)
-        self.assertEqual(self.run_([job(f"midday-{self.today}", "Flash daily Flash ceiling reached: $5.01/$5.00 today")]), 0)
+    def test_hard_budget_is_never_a_turn_retry(self):
+        for stop in ("Flash hit its token cap after 30 turns", "stage budget spent. Needs the Sol coordinator."):
+            self.assertEqual(self.run_([job(f"midday-{self.today}", stop)]), 0)
 
     def test_editor_questions_and_fresh_or_old_blocks_wait(self):
         self.assertEqual(self.run_([job(f"midday-{self.today}", "COVER OPTIONS midday: two covers; Flash budget")]), 0)

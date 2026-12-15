@@ -81,23 +81,38 @@ class Production(unittest.TestCase):
         self.assertFalse(edition.source_ok({"cite": "EX-01"}, "EX-010"))
         self.assertTrue(edition.source_ok({"cite": "EX-01"}, "[EX-01] dated filing"))
 
-    def test_budget_is_not_an_outage(self):
-        with patch("urllib.request.urlopen", side_effect=HTTPError("url", 402, "limit", {}, None)) as send:
-            with self.assertRaises(flash_agent.BudgetStop):
-                flash_agent.call([], "draft")
-            self.assertEqual(send.call_count, 1)
+    def test_no_reasoning_field_falls_back_once(self):
+        # an API that refuses the `thinking` field is asked again at once without it, never treated as an outage
+        sent = []
 
-    def test_stage_budget(self):
+        class R:
+            headers = {}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return b'{"content": [], "stop_reason": "end_turn"}'
+
+        def fake(req, timeout=0):
+            body = json.loads(req.data)
+            sent.append("thinking" in body)
+            if "thinking" in body:
+                raise HTTPError("url", 400, "unknown field thinking", {}, None)
+            return R()
+        flash_agent.THINK_PARAM[0] = True
+        with patch("urllib.request.urlopen", side_effect=fake):
+            flash_agent.call([], "s", think=False)
+        self.assertEqual(sent, [True, False])
+        flash_agent.THINK_PARAM[0] = True
+
+    def test_economics_measure_never_stop(self):
         self.assertEqual(edition_budget.family("premarket-new", "resume"), "pre")
         self.assertIsNone(edition_budget.family("flow-2026-12-15", "flowviz"))
-        self.assertLess(edition_budget.segment("fix-2"), edition_budget.segment("cover-options"))
         self.assertEqual(
             edition_budget.total({"input": 20, "cache_read": 50, "output": 10, "requests": 99}), 80
         )
-        # editor 2026-12-15: cached reads cost a tenth — 750 k mostly-cached tokens is cents, never a stop on its own
         self.assertAlmostEqual(edition_budget.cost({"input": 100_000, "cache_read": 600_000, "output": 20_000}), 0.038)
-        self.assertGreaterEqual(edition_budget.segments(), 2)
-        self.assertGreater(edition_budget.day_cap(), edition_budget.post_cap("pre"))
+        self.assertEqual(edition_budget.target(), 0.20)
+        for gone in ("segment", "post_cap", "day_cap", "stage_limit"):
+            self.assertFalse(hasattr(edition_budget, gone))
 
     def test_history_keeps_the_brief_and_ten_turns(self):
         messages = [{"role": "user", "content": "brief"}]

@@ -1,30 +1,30 @@
-"""Flash token economics — metered in dollars, finish-first (editor 2026-12-15: "we need to change our strategy from budget that
-stops the production at all to something else for token economics").
+"""Flash token economics: cheap by design, with no budget gates (editor 2026-12-15: "Token economics doesn't mean we put up a
+gate or barrier but ensuring it doesn't cost us more than it should … maybe $0.20. Remove all gates/budget").
 
-What went wrong (2026-12-15): stage caps of 500-900 k raw tokens counted cached re-reads (1/10 the price) at full weight, so a
-normal stage was cut after ~40 calls at $0.03-0.06; the block said "hold without retry", jobs.py refused to retry it, and five
-editions sat unbuilt while the day's whole Flash spend was ~$0.55.
-
-The strategy now:
-  1. One meter: dollars at the routing file's real prices (cache reads at their price), never raw tokens.
-  2. A stage's slice is a SEGMENT, not a stop: when a context has spent it, flash_agent.py hands over to a fresh context
-     (files touched + last notes), which is also the cheapest way on (calls in a short context cost less). Up to
-     `segments_per_stage` segments, then the stage reports CONTINUE for the planner.
-  3. Only two ceilings stop work: the post (per edition family, across all its runs that day) and the day (all Flash work).
-     Past `ship_mode_at` of the post ceiling the workers are told to finish and skip optional exploring.
-  4. A post stopped at its ceiling resumes on the next run while the day has room (jobs.py stall retry); only the day ceiling
-     parks it until tomorrow.
+Nothing here stops work. The 2026-12-10…15 caps blocked every edition at $0.03-0.06 a stage and the redo runs cost more than
+finishing would have. The ledger (129 stages, $1.35) shows where the money really went:
+  output 44 % (about half of it hidden reasoning) · uncached input 37 % · cached re-reads 19 % · 21 % of all calls were repeats.
+So the savings are built into engine/flash_agent.py, where the waste happens:
+  1. Reasoning only where it pays: the first call of a stage and the call after a failure; routine follow-ups run without it.
+  2. Old reasoning is not replayed: it is dropped from the history once the next reply arrives.
+  3. No re-reads: a read/grep/command whose result is the same as one still in the context returns a one-line pointer to it.
+  4. Edits answer with the changed lines, so nobody re-reads a file to check an edit.
+  5. One rare trim instead of a compaction every few calls (each one re-sent the whole history at full price).
+The target ($0.20 a post, studio/model-routing.json primary.economics) is a yardstick for reports (`python3 engine/edition_budget.py
+report`), never a stop.
 """
 
+import collections
 import json
-import os
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 _ROUTE = json.loads((ROOT / "studio/model-routing.json").read_text())["primary"]
-POLICY = _ROUTE["edition_limits"]
+ECON = _ROUTE.get("economics") or {}
 PRICE = _ROUTE.get("price_per_m") or {"input": 0.20, "cache_read": 0.02, "output": 0.30}
+FAMILIES = ("pre", "post", "explained", "stock")
 
 
 def family(slug, kind):
@@ -33,7 +33,7 @@ def family(slug, kind):
         if path.is_file():
             try:
                 value = json.loads(path.read_text()).get("edition")
-                if value in POLICY["post"]:
+                if value in FAMILIES:
                     return value
             except (ValueError, OSError):
                 pass
@@ -56,7 +56,7 @@ def family(slug, kind):
 
 
 def total(usage):
-    """raw tokens (for reports only: never a limit — cached reads cost a tenth)"""
+    """raw tokens, for reports only"""
     return sum(int(usage.get(k) or 0) for k in ("input", "output", "cache_read", "cache_write"))
 
 
@@ -67,55 +67,12 @@ def cost(usage):
             + u["output"] * PRICE["output"]) / 1e6
 
 
-def segment(stage):
-    """USD one context may spend before it hands over to a fresh one (not a stop)"""
-    prefix = (stage or "").lower().split("-")[0]
-    return float(POLICY["segment"].get(prefix, POLICY["segment"]["default"]))
-
-
-def segments(stage=None):
-    return int(POLICY.get("segments_per_stage", 4))
-
-
-def post_cap(fam):
-    return float(POLICY["post"].get(fam or "default", POLICY["post"]["default"]))
-
-
-def day_cap():
-    return float(os.environ.get("RM_FLASH_DAY_USD") or POLICY["day"])
-
-
-def ist_day(t=None):
-    return time.strftime("%Y%m%d", time.gmtime((t or time.time()) + 5.5 * 3600))
-
-
-def _flash_rows(day):
-    """flash-workers measurements of every run started on <day> (IST, yyyymmdd) from the committed usage ledger"""
-    path = ROOT / "studio/model-usage" / f"{day[:4]}-{day[4:6]}.json"
-    try:
-        runs = json.loads(path.read_text()).get("runs") or {}
-    except (OSError, ValueError):
-        return
-    for run_id, run in runs.items():
-        if f"-{day}-" not in run_id:
-            continue
-        for m in run.get("measurements") or []:
-            if m.get("role") == "flash-workers":
-                yield run, m
-
-
-def spent_today(day=None, slug=None):
-    """USD Flash already spent today (all runs, or one post's runs) — the relay adds its own run on top"""
-    out = 0.0
-    for run, m in _flash_rows(day or ist_day()):
-        if slug and run.get("slug") != slug:
-            continue
-        out += cost(m.get("detail") or {})
-    return round(out, 4)
+def target():
+    return float(ECON.get("target_post_usd", 0.20))
 
 
 def compact(messages):
-    """Keep the brief, complete tool exchanges and latest ten turns. Remove old write payloads."""
+    """Drop old write/edit payloads (the files are on disk) outside the latest ten turns. Used inside the one rare trim."""
     removed = 0
     for msg in messages[1:-20]:
         if msg["role"] != "assistant":
@@ -130,3 +87,34 @@ def compact(messages):
                     args[key] = value[:120] + " … [earlier payload omitted, read file if needed]"
                     removed += len(value) - len(args[key])
     return removed
+
+
+def per_post(month=None):
+    """{slug: USD} Flash spend per post from the committed usage ledger"""
+    month = month or time.strftime("%Y-%m")
+    try:
+        runs = json.loads((ROOT / "studio/model-usage" / f"{month}.json").read_text()).get("runs") or {}
+    except (OSError, ValueError):
+        return {}
+    out = collections.Counter()
+    for run in runs.values():
+        for m in run.get("measurements") or []:
+            if m.get("role") == "flash-workers":
+                out[run.get("slug")] += cost(m.get("detail") or {})
+    return dict(out)
+
+
+def report(month=None):
+    rows = sorted(per_post(month).items(), key=lambda kv: -kv[1])
+    t = target()
+    for slug, usd in rows:
+        print(f"{usd:6.3f}  {'over ' if usd > t else 'ok   '} {slug}")
+    if rows:
+        print(f"target ${t:.2f} a post · {sum(u <= t for _, u in rows)}/{len(rows)} within")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["report"]:
+        report(sys.argv[2] if len(sys.argv) > 2 else None)
+    else:
+        sys.exit("usage: edition_budget.py report [YYYY-MM]")
