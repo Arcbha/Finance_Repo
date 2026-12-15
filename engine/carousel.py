@@ -2837,6 +2837,9 @@ def preview(slug, d, spec, files, ok):
             print("  artwork " + line)
     except Exception as e:
         print(f"  artwork settle skipped: {e}")
+    if ok and (d / "color.json").is_file():
+        from palette_seeds import record_use
+        record_use(d, json.loads((d / "color.json").read_text()))
     if ok:                                   # pop-culture cue: used once the post renders PASS with it (editor 2026-11-28)
         try:
             from popculture import settle as pop_settle
@@ -2884,6 +2887,8 @@ def publish_cover(slug, d, slides, theme):
     entry["rendered"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     idx["carousels"].sort(key=lambda row: row["rendered"], reverse=True)
     idx_path.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    from schedule import art_settle
+    art_settle(slug)
     print(f"PASS · published cover still for {slug}")
 
 

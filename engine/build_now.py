@@ -186,7 +186,7 @@ def output_of(kind, slug, since=None, ok=False):
         mp4 = d / "out" / f"{slug}.mp4"
         a = d / "audit.txt"
         verdict = a.read_text().splitlines()[0] if a.exists() else ""
-        return mp4.exists(), verdict, f"studio/previews/{slug}.mp4"
+        return mp4.is_file() and mp4.stat().st_size > 0 and verdict.startswith("PASS"), verdict, f"studio/previews/{slug}.mp4"
     if kind == "poster":
         d = ROOT / "studio/posters" / slug
         a = d / "audit.txt"

@@ -544,10 +544,11 @@ def library_cmd(a):
 def record_use(d, spec):
     """color.json seeds.used → the library's used_by (idempotent)"""
     used = (spec.get("seeds") or {}).get("used") if isinstance(spec.get("seeds"), dict) else None
-    if not used or not LIB.exists(): return
+    if not used or not LIB.exists() or spec.get("chosen_by") == "editor": return
     lib, changed = lib_load(), False
     used = {lib.get("merged", {}).get(u, u) for u in used}
-    day = datetime.fromtimestamp((d / "color.json").stat().st_mtime, IST).strftime("%Y-%m-%d")
+    dated = re.search(r"\b20\d{2}-\d{2}-\d{2}\b", d.name)
+    day = dated.group() if dated else datetime.fromtimestamp((d / "color.json").stat().st_mtime, IST).strftime("%Y-%m-%d")
     for p in lib["palettes"]:
         if p["id"] in used and not any(u["slug"] == d.name for u in p.get("used_by", [])):
             p.setdefault("used_by", []).append({"slug": d.name, "date": day}); changed = True

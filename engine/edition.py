@@ -167,7 +167,19 @@ def draft(slug, spec, notes):
         if i > 1 and not (isinstance(s.get("who"), str) and s["who"].strip()):
             raise ValueError(f"slide {i}: missing who")
         brief[str(i)] = {k: s[k] for k in ("fact", "who", "block", "rows", "items", "bullets") if k in s}
-    payload = json.dumps([FORMATS[format_for(slug, spec)], brief], ensure_ascii=False)
+    inputs = [FORMATS[format_for(slug, spec)], brief]
+    payload = json.dumps(inputs, ensure_ascii=False)
+    cue_file = ROOT / "studio/carousels" / slug / "popculture.json"
+    if cue_file.is_file():
+        cue = json.loads(cue_file.read_text())
+        how = cue.get("how")
+        if cue.get("cue") and isinstance(how, dict):
+            words = [how.get("headline"), *(how.get("lines") or [])[:3]]
+            hints = [s.strip()[:100] for s in words if isinstance(s, str) and s.strip()]
+            if hints:
+                candidate = json.dumps(inputs + [{"optional phrasing only, never facts": hints}], ensure_ascii=False)
+                if len(candidate.encode()) <= 8000:
+                    payload = candidate
     if not any(k != "1" for k in brief) or len(payload.encode()) > 8000:
         raise ValueError("need a sourced brief of at most 8000 bytes")
     if spec.get("edition", format_for(slug, spec)) != format_for(slug, spec):

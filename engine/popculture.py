@@ -167,7 +167,7 @@ def settle(slug):
             break
     out = []
     for c, u in list(_for(slug)):
-        if keep is not None and keep != c["id"]:
+        if keep != c["id"]:
             c["uses"] = [x for x in c["uses"] if x is not u]
             out.append(f"{c['id']}: released (the post doesn't use it)")
         else:
