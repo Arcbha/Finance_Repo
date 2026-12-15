@@ -32,18 +32,22 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-15T03:30:56Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-15T03:35:25Z"
   }
  ],
  "command": "/premarket 2026-12-15",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-strategy",
- "updated": "2026-12-15T03:30:56Z",
+ "updated": "2026-12-15T03:35:25Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "",
- "next": "two cover options, then block for pick",
+ "agent": "opus",
+ "progress": "1/3",
+ "next": "Sol: cover options a/c stills per cover-strategy.md (Seedream), poster.py concepts, carousel.py --options, then block for the pick",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,
