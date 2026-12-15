@@ -106,7 +106,7 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 
 ## Firm — V2 studio workflow
 
-- P17 V2.1 copy. Give the event, explain the term on first use and show who feels the effect and why. Use one sourced fact, citation and affected group per story. Keep the explainer under every headline to 1–2 sentences, at most 16 words each and 26 total. Separate possible effects from confirmed moves.
+- P17 V2.1 copy. Name who did what before explaining a term. Skip obvious definitions and quiz questions. Give the event, explain unfamiliar terms on first use and show who feels the effect and why. Use one sourced fact, citation and affected group per story. Keep the explainer under every headline to 1–2 sentences, at most 16 words each and 26 total. Separate possible effects from confirmed moves.
 - P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3. Match units and time periods. Preserve the original art direction. The daily Sankey uses its own layouts and fixed reference colours.
 - P19 V2.3 cost. Separate the shortlist from verification and art generation from layout. Save work before a limit, reuse finished assets and resume from the last verified step. Stop on hard limits. No premium takeover to bypass a budget.
 - P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use. Offered pictures and taste references alone stay unused. A rendered cover counts even when reimagined. Respect the editor’s Use again release.

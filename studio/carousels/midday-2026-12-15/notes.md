@@ -105,3 +105,6 @@ CTA: none on screen (editor 2026-12-01); slide 8 is the solo follow slide, the o
 - SEBI: no buy/sell language, no "target means upside", no entry/stop levels from analysts; a broker's rating is reported as its view, with the arithmetic shown as arithmetic.
 - Every % says of what: "6.6% below Monday's close", "4.5% above Monday's close", "7.5% off Brent's price".
 - Colours from the post's `color.json` only; no drawn figures (picture stage).
+
+## Editor decision, 15 December
+Use C (blue flame, option-c2.png). Keep “GAIL fell nearly 7% in hours.” and the exact subheading “JPMorgan cut its rating on GAIL to “neutral”.” The rating is JPMorgan’s reported view (Mint, 15 Dec, standfirst). No definition question, price target or causal claim. Explain softer oil and trading profits in the body. Keep this an intraday story.

@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-15 13:56 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-15 14:27 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -25,7 +25,7 @@ This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent na
 Sonnet plans, Flash handles bounded tasks, and Opus directs artwork. Sol is the alternate planner. The role roster below also covers fallback routes.
 Flash allows 4M tokens for pre/post and 3M for stock/explained per run, including cached input. The shared Flash spend threshold is $0.40. Image and other provider costs are separate.
 
-- P17 V2.1 copy. Give the event, explain the term on first use and show who feels the effect and why. Use one sourced fact, citation and affected group per story. Keep the explainer under every headline to 1–2 sentences, at most 16 words each and 26 total. Separate possible effects from confirmed moves.
+- P17 V2.1 copy. Name who did what before explaining a term. Skip obvious definitions and quiz questions. Give the event, explain unfamiliar terms on first use and show who feels the effect and why. Use one sourced fact, citation and affected group per story. Keep the explainer under every headline to 1–2 sentences, at most 16 words each and 26 total. Separate possible effects from confirmed moves.
 - P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3. Match units and time periods. Preserve the original art direction. The daily Sankey uses its own layouts and fixed reference colours.
 - P19 V2.3 cost. Separate the shortlist from verification and art generation from layout. Save work before a limit, reuse finished assets and resume from the last verified step. Stop on hard limits. No premium takeover to bypass a budget.
 - P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use. Offered pictures and taste references alone stay unused. A rendered cover counts even when reimagined. Respect the editor’s Use again release.
@@ -338,7 +338,7 @@ Learned from the editor's ratings; they apply to every post. Shortened here — 
 - T49 Every post/reel is a mix, never one look (editor, 2026-11-17, balrampur carousel: "not every slide will be of the same visual asset since we need to break pattern … a crazy visual style unique in every post"; "repeat boring ppt").
 - T50 Craft floor for type and frame (same week: "placing and text alignment, space alignment is very nooby"; "any text gradient at least 4 step"; "remove the line which shows how many frames, remove count of slides"; "remove meme word").
 - T51 Plain words, named units, no slop ending (same week: "India just banned sugar for fuel is difficult to understand… sugar is banned from ethanol"; "hasn't sold a kilo yet?
-- P17 V2.1 copy. Give the event, explain the term on first use and show who feels the effect and why.
+- P17 V2.1 copy. Name who did what before explaining a term.
 - P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3.
 - P19 V2.3 cost. Separate the shortlist from verification and art generation from layout.
 - P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use.
@@ -551,7 +551,7 @@ The same PLAYBOOK as carousels.
 - T49 Every post/reel is a mix, never one look (editor, 2026-11-17, balrampur carousel: "not every slide will be of the same visual asset since we need to break pattern … a crazy visual style unique in every post"; "repeat boring ppt").
 - T50 Craft floor for type and frame (same week: "placing and text alignment, space alignment is very nooby"; "any text gradient at least 4 step"; "remove the line which shows how many frames, remove count of slides"; "remove meme word").
 - T51 Plain words, named units, no slop ending (same week: "India just banned sugar for fuel is difficult to understand… sugar is banned from ethanol"; "hasn't sold a kilo yet?
-- P17 V2.1 copy. Give the event, explain the term on first use and show who feels the effect and why.
+- P17 V2.1 copy. Name who did what before explaining a term.
 - P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3.
 - P19 V2.3 cost. Separate the shortlist from verification and art generation from layout.
 - P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use.
