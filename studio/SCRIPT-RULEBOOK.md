@@ -159,3 +159,12 @@ stock price went up or down, so a theoretical macro news becomes practical news 
 **Regulation stories (editor 2026-11-29: "Yes"):** a regulation story with no sourced company P&L effect (§11) makes itself
 practical through the reader's own money: one rupee-maths line (SHAPES §2); lens `regulation` in carousel.json.
 
+## V2.1–V2.3 handoff for daily editions
+
+- Explain the first unfamiliar term where it appears. Show the affected person or business and the reason. A 15-year-old should be able to repeat both after one read. Example — “A bond is a loan you give a company. Its coupon is the interest it promises you.” A 7% annual coupon on ₹1,000 face value means ₹70 a year before tax.
+- Label the comparison and time window. A fall to the day's low is an intraday move. Use the closing price for a closing claim. Two events on the same day alone cannot establish cause.
+- Write the headline and its plain-language explanation together. Allow one or two sentences, up to 16 words each and 26 total for the explanation. Preserve qualifying words such as “proposed” and “up to” in the graphic.
+- Suggest one graphic on slide 2 or 3 only when it makes the numbers easier to understand. For a standalone Sankey, balance the flows and name the denominator. A maximum allocation needs its condition beside the split.
+- Keep source references, approved copy and open questions in the handoff. On a call limit, save the verified material and identify the missing facts. Resume there. A draft or pair of cover options is still work in progress.
+
+See studio/PLAYBOOK.md P17–P23 for artwork, colour, pop culture, topic selection and budget rules.

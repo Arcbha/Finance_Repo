@@ -66,3 +66,6 @@ Seedream: slide 2 = 5.5, slides 3+ = 5.0 Flash with the same brief and the chose
 **Infographic direction (both routes):** charts are flat and exact on ice/paper grounds. Colours: ink lines, red for the fall and the broken level, teal for support, deep amber for the ₹210 ceiling and ₹203 rejection. Lamp-round markers (filled amber / hollow red / hollow teal) are the post's data glyph and echo the signal. Every percentage says "of what"; no buy/sell language; the broker appears only as "one global broker, as reported".
 
 Palette: `color.json` (both folders, `chosen_by: colorist`, gate ✓). Display faces: see `fonts_note`.
+
+## Recovery checkpoint
+Both options reuse the generated assets for this job. The fall is intraday. Do not attribute the move to a rating without corroboration. Keep the signal bookmark reserved until selection. For C, clear coverTest.artwork.chose before settlement as only A uses the signal.
