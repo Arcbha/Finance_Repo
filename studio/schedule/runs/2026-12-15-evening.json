@@ -3,6 +3,8 @@
   "recurring": "evening",
   "date": "2026-12-15",
   "slug": "evening-2026-12-15",
-  "status": "started",
-  "started": "2026-12-15T19:33:08+05:30"
+  "status": "failed",
+  "started": "2026-12-15T19:33:08+05:30",
+  "finished": "2026-12-15T19:42:08+05:30",
+  "error": "dget-stop rule. - **Not started:** the cover options, slides 2–8, the audit and the desk-editor review. - **Job:** it is blocked at `plan-partial` with the checkpoint saved. A fresh coordinator needs to write the 8-slide plan and then run cover options a and c. - **Engine bug:** `python3 engine/ledger.py check evening-2026-12-15` crashes for carousels. It hard-codes `studio/reels/<slug>/audit`."
 }

@@ -5,10 +5,38 @@
   "item": "2026-12-15-evening",
   "prefer": "B",
   "added": "2026-12-15T19:33:08+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-15T19:33:16+05:30",
   "started": "2026-12-15T19:36:05+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "dget-stop rule. - **Not started:** the cover options, slides 2–8, the audit and the desk-editor review. - **Job:** it is blocked at `plan-partial` with the checkpoint saved. A fresh coordinator needs to write the 8-slide plan and then run cover options a and c. - **Engine bug:** `python3 engine/ledger.py check evening-2026-12-15` crashes for carousels. It hard-codes `studio/reels/<slug>/audit`.",
+  "finished": "2026-12-15T19:42:08+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.6
+      }
+    },
+    "tokens": {
+      "input": 22,
+      "output": 4675,
+      "cache_read": 689433,
+      "cache_write": 59803,
+      "total": 753933
+    },
+    "minutes": 4.6,
+    "failovers": 0,
+    "finished": "2026-12-15T14:12:01+00:00",
+    "kind": "evening"
+  }
 }
