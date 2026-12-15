@@ -518,6 +518,34 @@
       "slides": []
      }
     ]
+   },
+   "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 4.0,
+      "weekly_pct": 0.0,
+      "minutes": 9.7
+     }
+    },
+    "tokens": {
+     "input": 26,
+     "output": 4909,
+     "cache_read": 900579,
+     "cache_write": 63964,
+     "total": 969478
+    },
+    "minutes": 9.7,
+    "failovers": 0,
+    "finished": "2026-12-15T15:12:21+00:00",
+    "kind": "resume",
+    "total_pct": 32.0,
+    "runs": 3
    }
   },
   {
