@@ -23,13 +23,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-15T14:46:25Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-15T14:48:13Z",
+   "note": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
   }
  ],
  "command": "/deepdive evening 2026-12-15",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "plan-partial",
- "updated": "2026-12-15T14:46:25Z",
+ "updated": "2026-12-15T14:48:13Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -60,5 +65,6 @@
   "failovers": 0,
   "finished": "2026-12-15T14:12:01+00:00",
   "kind": "evening"
- }
+ },
+ "blocked": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
 }
