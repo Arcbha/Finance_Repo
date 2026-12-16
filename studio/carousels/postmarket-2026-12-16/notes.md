@@ -50,3 +50,19 @@ Sources used (short forms)
 5. **BSE market cap ₹514 lakh crore / ₹4 lakh crore lost** — one source only.
 6. **Tomorrow's calendar (17 Dec)** — nothing in the pack. The slot-7 "set-up for tomorrow" line is written from the two verifiable triggers (EU investment pact, US 10-year yield), not from a calendar event.
 7. **No source is named or shown on screen** anywhere in this shortlist or the copy plan.
+
+## Structure
+```
+HOOK: The EU pact ghosted India. The Sensex fell 861.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): Every index closed against investors, while steel stocks still rose.
+BODY 1 — insight: A week of EU investment-pact talks ended without a deal, and US 10-year yields back above 4.85% added pressure.
+REHOOK 1: Four reasons, one of them new.
+BODY 2 — insight: PSU banks slid 3.6% and IT 2.8% as state lenders and the drags from US rates fell; steel held.
+REHOOK 2: One lender can fall more than 12% before lunch.
+BODY 3 — insight: Bank of Maharashtra shareholders saw a 12% intraday slide on the drought package, then a close 9.0% lower.
+REHOOK 3: Five moves worth reading on a red day.
+CLOSING: What has to change on Thursday.
+CTA: Follow The Rupee Magazine to see what the Sensex does the morning after the EU pact is signed.
+```
+slides: HOOK 1 · LOCK-IN 2 · BODY 1 3 · BODY 2 4 · BODY 3 5 · REHOOK 3 6 · CLOSING 7 · CTA 8

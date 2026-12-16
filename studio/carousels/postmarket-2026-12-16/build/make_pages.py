@@ -97,11 +97,13 @@ def build():
     n, s = 3, S[2]
     parts.append(
         f'<section class="g page" id="s3" style="{cols(s["palette"])}">'
-        f'<img class="g-pic right" src="../assets/seedream/postmarket-2026-12-16-s3.png" alt="">'
-        f'<div class="g-text half" style="width:540px"><div class="g-plate">{head(s)}{block(s)}'
-        f'<p class="g-follow" style="margin:28px 0 0;font-size:26px;font-weight:600;line-height:1.35;color:var(--g-accent)">{mk(s["follow3"])}</p>'
+        f'<img class="g-pic right" style="height:560px;object-fit:cover" src="../assets/seedream/postmarket-2026-12-16-s3.png" alt="">'
+        f'<div class="g-text half" style="width:540px;top:136px"><div class="g-plate" style="padding:28px 34px">{head(s)}{block(s)}'
         f'</div></div>'
-        f'{foot(n, N)}</section>')
+        f'<div class="g-foot" style="background:var(--g-ground);margin:0 -20px;top:1090px;padding:16px 20px;z-index:2;display:block">'
+        f'<div style="font-size:20px">{n:02d} / {N:02d}</div>'
+        f'<div style="margin-top:26px;width:470px;font-weight:800;font-size:34px;letter-spacing:0;color:#AE2A20">{mk(s["follow3"]).split(".")[0]}</div></div>'
+        f'</section>')
 
     # s4 split-horizontal (rows): art band on top, rows at the foot
     n, s = 4, S[3]
@@ -118,10 +120,10 @@ def build():
            "--g-rule:rgba(251,247,242,0.30)")
     parts.append(
         f'<section class="g page" id="s5" style="{red};text-align:left">'
-        f'<div style="position:absolute;left:44px;top:206px;width:1000px;height:400px;overflow:hidden;'
-        f'font-family:Inter,system-ui,sans-serif;font-size:520px;font-weight:900;line-height:.9;'
+        f'<div style="position:absolute;left:72px;top:196px;width:936px;height:330px;overflow:hidden;'
+        f'font-family:Inter,system-ui,sans-serif;font-size:420px;font-weight:900;line-height:.9;'
         f'letter-spacing:-.05em;color:#FBF7F2">12%</div>'
-        f'<div class="g-text" style="top:616px;left:72px;right:72px">'
+        f'<div class="g-text" style="top:596px;left:72px;right:72px">'
         f'<h1 class="g-title">{mk(s["heading"])}</h1>'
         f'<p class="g-dek" style="color:#FBF7F2">{mk(s["dek"])}</p></div>'
         f'<img class="g-pic" style="top:880px;left:0;width:1080px;height:330px;object-fit:cover" '
@@ -142,7 +144,7 @@ def build():
     n, s = 7, S[6]
     parts.append(
         f'<section class="g page" id="s7" style="{cols(s["palette"])}">'
-        f'<img class="g-pic right" src="../assets/seedream/postmarket-2026-12-16-s7.png" alt="">'
+        f'<img class="g-pic right" style="top:150px;height:calc(100% - 150px);object-fit:cover" src="../assets/seedream/postmarket-2026-12-16-s7.png" alt="">'
         f'<div class="g-text half" style="width:540px"><div class="g-plate">{head(s)}{block(s)}</div></div>'
         f'{foot(n, N)}</section>')
 
@@ -179,6 +181,12 @@ def build():
   .page{{display:block;}}
   .g-follow{{letter-spacing:0;}}
   .g-title+.g-dek{{margin-top:24px;}}
+  #s3 .g-title{{font-size:60px;line-height:1.05}}
+  #s3 .g-dek{{font-size:28px;line-height:1.34;margin-top:32px}}
+  #s3 .g-bul>p{{font-size:26px;line-height:1.32;padding:13px 0 13px 28px}}
+  #s7 .g-title{{font-size:60px;line-height:1.05}}
+  #s7 .g-dek{{font-size:28px;line-height:1.34;margin-top:32px}}
+  #s7 .g-bul>p{{font-size:26px;line-height:1.3;padding:11px 0 11px 28px}}
 </style>
 {''.join(parts)}
 <script>

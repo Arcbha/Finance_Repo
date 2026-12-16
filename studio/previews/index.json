@@ -520,6 +520,112 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "title": "A second day down, and the trigger got stuck.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–EU investment pact ended without a deal, and the market spent Wednesday repricing that gap. Every index closed lower, the fear gauge climbed, and PSU banks and IT fell hardest while steel steadied.\n\nFive moves still landed on a red day. Watch two triggers on Thursday: the EU pact and the US 10-year yield.\n\nSave this for the open tomorrow. For education, not advice.",
+   "rendered": "2026-12-16T19:16:31Z",
+   "created": "2026-12-16T09:57:19Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-16-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Ghosted",
+      "idea": "The EU pact as a chalk-white bed-sheet ghost with a crow on its head, holding a blank signing folder above two dark-red steps that descend to the bottom-right.",
+      "beats": "Reimagines the editor's bookmark (flat screenprint gouache, mottled red, grain) so the pact that went quiet hovers over a market one step lower than yesterday; the ghost reads \"ghosted\" with no words, type sits on the empty crimson top band.",
+      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The pen stopped",
+      "idea": "A black lacquer fountain pen resting on blank rose-white paper, nib above an empty signature line, red ink leaked down in two steps to a small glossy pool.",
+      "beats": "A photographic macro still life: the whole treaty shrunk to a stuck pen whose nib leaked instead of signing — the ink's two step-downs are the two down days, the chart is a spill, and the type sits on out-of-focus blank paper.",
+      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.7
+     }
+    },
+    "tokens": {
+     "input": 12,
+     "output": 1441,
+     "cache_read": 341743,
+     "cache_write": 52575,
+     "total": 395771
+    },
+    "minutes": 0.7,
+    "failovers": 0,
+    "finished": "2026-12-16T14:25:28+00:00",
+    "kind": "resume",
+    "total_pct": 24.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "evening-2026-12-16",
    "kind": "carousel",
    "title": "India's $550 toll on one trade",
@@ -731,77 +837,6 @@
     "kind": "revise",
     "total_pct": 34.0,
     "runs": 3
-   }
-  },
-  {
-   "slug": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "title": "A second day down, and the trigger got stuck.",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
-     "full": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-16T14:25:23Z",
-   "created": "2026-12-16T09:57:19Z",
-   "coverOptions": {
-    "poster": "postmarket-2026-12-16-cover",
-    "chosen": null,
-    "why": "",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Ghosted",
-      "idea": "The EU pact as a chalk-white bed-sheet ghost with a crow on its head, holding a blank signing folder above two dark-red steps that descend to the bottom-right.",
-      "beats": "Reimagines the editor's bookmark (flat screenprint gouache, mottled red, grain) so the pact that went quiet hovers over a market one step lower than yesterday; the ghost reads \"ghosted\" with no words, type sits on the empty crimson top band.",
-      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The pen stopped",
-      "idea": "A black lacquer fountain pen resting on blank rose-white paper, nib above an empty signature line, red ink leaked down in two steps to a small glossy pool.",
-      "beats": "A photographic macro still life: the whole treaty shrunk to a stuck pen whose nib leaked instead of signing — the ink's two step-downs are the two down days, the chart is a spill, and the type sits on out-of-focus blank paper.",
-      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.7
-     }
-    },
-    "tokens": {
-     "input": 12,
-     "output": 1441,
-     "cache_read": 341743,
-     "cache_write": 52575,
-     "total": 395771
-    },
-    "minutes": 0.7,
-    "failovers": 0,
-    "finished": "2026-12-16T14:25:28+00:00",
-    "kind": "resume",
-    "total_pct": 24.0,
-    "runs": 2
    }
   },
   {

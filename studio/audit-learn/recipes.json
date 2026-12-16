@@ -122,17 +122,6 @@
  ],
  "Carousel chrome zones": [
   {
-   "post": "midday-2026-12-12-cover",
-   "kind": "poster",
-   "at": "2026-12-12T09:42:47Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11-cover",
    "kind": "poster",
    "at": "2026-12-13T07:44:35Z",
@@ -177,6 +166,17 @@
      "path": "coverTest.language.medium",
      "from": "risograph paper-print illustration",
      "to": "illustration"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T18:58:27Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -451,74 +451,6 @@
  ],
  "Type ladder": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:44:28Z",
-   "changed": 87,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "tin",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "notes.md facts table"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
-     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The counter fell hardest. The metal fell least.",
-     "to": "The shops fell harder than the metal they sell."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:42:09Z",
@@ -754,42 +686,77 @@
      "to": "#3F434E"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
   }
  ],
  "Plain English": [
-  {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:35:04Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Dow lost 3.13% of its value on the day, to 49,148.59.",
-     "to": "The Dow lost 3.13% of its value, to 49,148.59."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45.",
-     "to": "Nifty 50 lost 0.94% of its value, to 25,719.45."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold lost about 4% of its price, near $3,683 an ounce.",
-     "to": "Gold lost about 4% of its price, near $3,683."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Cheap AI caps what India charges",
-     "to": "Cheap AI caps what India charges."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
-     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
@@ -959,6 +926,74 @@
      "path": "slides[1].palette.ground",
      "from": "#FFF4D6",
      "to": "#EAF0FB"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
   }
@@ -1189,74 +1224,6 @@
  ],
  "Jargon explained": [
   {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:48:24Z",
-   "changed": 61,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#9C2E22",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#2F6B63",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "chart",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#F3E7C9",
-     "to": "#CFE3DA"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
-     "to": "Fed decision. A quarter-point hike is widely expected."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
-     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
-     "to": "Follow The Rupee Magazine for the morning rupee read."
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:46:27Z",
@@ -1470,6 +1437,74 @@
      "path": "slides[3].heading",
      "from": "Rico Auto Industries paid for air freight. Its margin paid the bill.",
      "to": "Rico Auto Industries paid for air freight. Its profit paid the bill."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
   }
@@ -2731,29 +2766,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:45:25Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#FFFDF6",
-     "to": "#8B1A1E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": "#FFFDF6",
-     "to": "#1F1A1C"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": "light",
-     "to": "dark"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T13:51:08Z",
@@ -2865,68 +2877,42 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:03:38Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[6].chromeColors.brand",
+     "from": "#FBF7F2",
+     "to": "#22171B"
+    },
+    {
+     "path": "slides[6].chromeColors.swipe",
+     "from": "#FBF7F2",
+     "to": "#22171B"
+    },
+    {
+     "path": "slides[6].chromeColors.swipeBg",
+     "from": "#962019",
+     "to": "#F5EAE7"
+    },
+    {
+     "path": "slides[6].chromeColors.wm",
+     "from": "#FBF7F2",
+     "to": "#22171B"
+    },
+    {
+     "path": "slides[6].chromeColors.wmBg",
+     "from": "#962019",
+     "to": "#F5EAE7"
+    }
+   ]
   }
  ],
  "Spacing": [
-  {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:46:05Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:34:06Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[0].swipe",
-     "from": null,
-     "to": "False"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Dow fell 3.13% on the day, to 49,148.59.",
-     "to": "The Dow lost 3.13% of its value on the day, to 49,148.59."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The S&P 500 fell 2.91% on the day, to 7,046.57.",
-     "to": "The S&P 500 lost 2.91% of its value, to 7,046.57."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The Nasdaq fell 3.03% on the day, to 23,334.34.",
-     "to": "The Nasdaq lost 3.03% of its value, to 23,334.34."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Nifty 50 fell 0.94% on Thursday, to 25,719.45.",
-     "to": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold fell about 4% in a day, near $3,683 an ounce.",
-     "to": "Gold lost about 4% of its price, near $3,683 an ounce."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The dollar index rose 0.9% in a day.",
-     "to": "The dollar index gained 0.9% of its value."
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1",
-     "to": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
@@ -2991,6 +2977,85 @@
      "path": "slides[2].copy[3]",
      "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
      "to": "The toll covers exchange fees, taxes and levies."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:16:30Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3386,35 +3451,6 @@
  ],
  "Grid crop": [
   {
-   "post": "midday-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T09:42:24Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2.png",
-     "to": "studio/posters/midday-2026-12-09-cover/assets/seedream/option-a-v2-up.png"
-    },
-    {
-     "path": "notes",
-     "from": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a ",
-     "to": "Artwork reference: editor bookmark 20261128-191440-shots-46 (506×390 photo of a "
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-10-cover",
-   "kind": "poster",
-   "at": "2026-12-10T07:25:44Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11-cover",
    "kind": "poster",
    "at": "2026-12-13T07:44:35Z",
@@ -3440,6 +3476,28 @@
    "post": "evening-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T14:53:41Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T18:59:54Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T19:08:17Z",
    "changed": 0,
    "changes": [
     {
@@ -4033,54 +4091,6 @@
  ],
  "Type case": [
   {
-   "post": "postmarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T08:10:51Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "OYO"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "AU"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "That is up 0.87% from yesterday's close.",
-     "to": "That is a rise of 0.87% from yesterday's close."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "That is up 1.14% from yesterday's close.",
-     "to": "That is a rise of 1.14% from yesterday's close."
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "Brent crude fell 6.5% from yesterday's close to $84.30.",
-     "to": "Brent crude lost 6.5% of its value from yesterday's close to $84.30."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Eicher Motors closed up 0.9% from yesterday.",
-     "to": "Eicher Motors' share price closed up 0.9% from yesterday."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Swiggy, a food-delivery app, closed at ₹217.00, up 12.55% from yesterday's ₹192.",
-     "to": "Swiggy's share closed at ₹217.00, up 12.55% from yesterday's ₹192.80."
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
-     "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T09:32:53Z",
@@ -4316,37 +4326,77 @@
      "to": "#EAF0FB"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
   }
  ],
  "Follow accent": [
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:49:58Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": "#EEF1F6",
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[2].chromeColors.swipe",
-     "from": "#EEF1F6",
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[2].chromeColors.wm",
-     "from": "#EEF1F6",
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-11",
    "kind": "carousel",
@@ -4489,6 +4539,17 @@
      "path": "slides[2].dek",
      "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
      "to": "Ocean transit stretched."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:16:30Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -4732,29 +4793,6 @@
   }
  ],
  "Colour plan followed": [
-  {
-   "post": "postmarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T08:12:14Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "leaderFace.photo",
-     "from": "studio/carousels/postmarket-2026-12-11/assets/sriharsha-majety.jpg",
-     "to": "assets/sriharsha-majety-upscaled.jpg"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a hairline gold rule printed on the oxblood ground, the follow line set directly"
-    },
-    {
-     "path": "slides[2].textOn",
-     "from": null,
-     "to": "scrim"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
@@ -5024,6 +5062,74 @@
      "path": "slides[1].chromeColors.swipe",
      "from": null,
      "to": "#3F434E"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
   }
@@ -5358,74 +5464,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:44:28Z",
-   "changed": 87,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "tin",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "notes.md facts table"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
-     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The counter fell hardest. The metal fell least.",
-     "to": "The shops fell harder than the metal they sell."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:43:14Z",
@@ -5604,6 +5642,74 @@
      "path": "slides[2].followStyle",
      "from": null,
      "to": "ticket"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
   }
@@ -5916,39 +6022,6 @@
  ],
  "Follow visible": [
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:39:06Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[7].copy[1]",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].copy[2]",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].heading",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T16:16:09Z",
@@ -6095,6 +6168,17 @@
      "path": "slides[7].chromeColors.ground",
      "from": "#F5F5F7",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:11:39Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -6340,6 +6424,74 @@
      "to": "#F3E1AC"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
   }
  ],
  "Loop gates": [
@@ -6378,6 +6530,74 @@
      "path": "slides[2].textOn",
      "from": null,
      "to": "scrim"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
   }
@@ -6666,69 +6886,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T15:59:51Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "caption",
-     "from": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The",
-     "to": "Rico Auto Industries Ltd lost ₹26.3 crore last quarter and the stock still close"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Rico Auto lost money. Its stock rose.",
-     "to": "Rico Auto Industries lost money. Its stock rose."
-    },
-    {
-     "path": "slides[2].bullets[0]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "The bill was about ₹46 crore"
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": null,
-     "to": "About ₹30 crore was temporary air freight"
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": null,
-     "to": "Carmakers cannot wait, so parts fly"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "The bill was about ₹46 crore"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Follow The Rupee Magazine for the next quarterly result and the cost behind it.",
-     "to": "About ₹30 crore was temporary air freight"
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": null,
-     "to": "Carmakers cannot wait, so parts fly"
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": null,
-     "to": "Follow The Rupee Magazine for the next quarterly result and the cost behind it."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T16:05:40Z",
    "changed": 2,
    "changes": [
@@ -6823,6 +6980,17 @@
      "path": "slides[2].dek",
      "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
      "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:09:13Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -7064,6 +7232,17 @@
      "to": "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:10:18Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Closes on the follow slide": [
@@ -7132,6 +7311,74 @@
      "path": "slides[7].cta",
      "from": "Tomorrow's open, read before 9:15.",
      "to": "One page each morning, built from the same overnight numbers you just read."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
   }
@@ -7764,6 +8011,76 @@
      "path": "slides[4].copy[2]",
      "from": "The firms that priced these markets now pay the toll.",
      "to": "The firms that priced these markets now pay it."
+    }
+   ]
+  }
+ ],
+ "Caption": [
+  {
+   "post": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T19:01:30Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "EU"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "NSE"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "BSE"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "PSU"
+    },
+    {
+     "path": "acronyms[4]",
+     "from": null,
+     "to": "IT"
+    },
+    {
+     "path": "acronyms[5]",
+     "from": null,
+     "to": "US"
+    },
+    {
+     "path": "acronyms[6]",
+     "from": null,
+     "to": "FII"
+    },
+    {
+     "path": "acronyms[7]",
+     "from": null,
+     "to": "DII"
+    },
+    {
+     "path": "acronyms[8]",
+     "from": null,
+     "to": "GDP"
+    },
+    {
+     "path": "acronyms[9]",
+     "from": null,
+     "to": "UPI"
+    },
+    {
+     "path": "caption",
+     "from": "",
+     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
+    },
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
   }

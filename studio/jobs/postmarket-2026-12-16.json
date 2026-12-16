@@ -70,18 +70,22 @@
   {
    "stage": "slides-5-8",
    "at": "2026-12-16T18:45:23Z"
+  },
+  {
+   "stage": "fix-words",
+   "at": "2026-12-16T19:16:46Z"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-5-8",
- "updated": "2026-12-16T18:45:23Z",
+ "stage": "fix-words",
+ "updated": "2026-12-16T19:16:46Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "editor picks a or c in RM Inbox → Studio → Cover options",
+ "next": "fix-visual (brief /tmp/brief-5.md): slide 3 rebuild, header contrast s2/5/6/7, spacing s1/s5, type ladder/case cover, text-on-clear-ground cover; then render, freshness+desk, cover loop",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,

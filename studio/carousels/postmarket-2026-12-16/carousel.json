@@ -5,7 +5,7 @@
  "date": "2026-12-16",
  "title": "A second day down, and the trigger got stuck.",
  "story": "postmarket-2026-12-16",
- "caption": "",
+ "caption": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–EU investment pact ended without a deal, and the market spent Wednesday repricing that gap. Every index closed lower, the fear gauge climbed, and PSU banks and IT fell hardest while steel steadied.\n\nFive moves still landed on a red day. Watch two triggers on Thursday: the EU pact and the US 10-year yield.\n\nSave this for the open tomorrow. For education, not advice.",
  "structure": {
   "1": "signature",
   "2": "data",
@@ -94,13 +94,13 @@
    "src": "studio/carousels/postmarket-2026-12-16/build/slide-2.png",
    "artFact": "Sensex -861 (-1.02%), Nifty 50 -250 (-0.96%), India VIX +2.25%, breadth 1,935 declines : 1,149 advances",
    "textOn": "scrim",
-   "chromeInk": "dark",
+   "chromeInk": null,
    "chromeColors": {
-    "wm": "#22171B",
-    "brand": "#22171B",
-    "swipe": "#22171B",
-    "wmBg": "#F5EAE7",
-    "swipeBg": "#F5EAE7"
+    "wm": "#FBF7F2",
+    "brand": "#FBF7F2",
+    "swipe": "#FBF7F2",
+    "wmBg": "#962019",
+    "swipeBg": "#962019"
    }
   },
   {
@@ -109,13 +109,12 @@
    "layout": "split-vertical",
    "kind": "driver",
    "heading": "Four reasons, one of them new.",
-   "dek": "The India–EU investment pact failed to conclude. US 10-year bond yields above 4.85% added pressure on investors.",
+   "dek": "The India–EU investment pact ended without a deal. US 10-year yields above 4.85% added pressure.",
    "block": "bullets",
    "bullets": [
-    "EU investment pact not concluded: no investor-state dispute settlement, tax disputes carved out.",
-    "India–US trade deal still unsigned; exporters wait on tariffs.",
-    "Nasdaq closed about 1% lower overnight, pulling Indian IT names down.",
-    "US 10-year yield back above 4.85%, 30-year above 5.25% — a lender's return on a government."
+    "US 10-year yields above 4.85%: a bond's yearly payout, in % of its price.",
+    "Washington's trade deal stays unsigned; exporters wait on tariffs.",
+    "The India–EU investment pact ended without a deal."
    ],
    "picture": {
     "subject": "a half-signed treaty folder left open on a conference table, one chair pushed back, two glasses of water untouched",
@@ -123,7 +122,7 @@
     "why": "the stalled pact as a real, unfinished signing table",
     "art": "photo"
    },
-   "fact": "Drivers of the 16 December fall: the India–EU investment protection pact was not concluded (no ISDS; tax-measure disputes carved out); the India–US trade deal remains unsigned; the Nasdaq fell about 1% overnight; the US 10-year Treasury yield moved back above 4.85%, with the 30-year above 5.25% and the 2-year near 4.7%.",
+   "fact": "Drivers of the 16 December fall: the India–EU investment protection pact was not concluded (no ISDS; tax-measure disputes carved out); the trade agreement with Washington is still unsigned; the Nasdaq fell about 1% overnight; the US 10-year Treasury yield moved back above 4.85%, with the 30-year above 5.25% and the 2-year near 4.7%.",
    "who": "investors",
    "cite": "eu_pact",
    "palette": {
@@ -145,7 +144,7 @@
     "s3": "re-drawn slumped at a closed signing table, arms folded over the unsigned folder, pen lying unused, a dial clock stuck at one minute to midnight behind it",
     "context": "the India–EU investment protection pact failed to conclude on 16 December, so the ghost that stalked the cover now sits at an empty table as one of four reasons the market fell a second day"
    },
-   "follow3": "Follow The Rupee Magazine for the day the EU pact is finally signed, and what it does to the Sensex.",
+   "follow3": "Follow The Rupee Magazine for the EU pact's next round.",
    "chromeInk": "dark",
    "chromeColors": {
     "wm": "#22171B",
@@ -155,12 +154,13 @@
     "swipeBg": "#F5EAE7"
    },
    "copy": [
-    "After a week of talks, the India–EU investment pact ended without a deal.",
-    "India–US trade deal still unsigned. Nasdaq closed about 1% lower overnight.",
-    "US 10-year yields back above 4.85%. Bond yields are the return a US government lender gets.",
-    "Follow The Rupee Magazine for the day the EU pact is finally signed, and what it does to the Sensex."
+    "US 10-year yields above 4.85%: a bond's yearly payout, in % of its price.",
+    "Washington's trade deal stays unsigned; exporters wait on tariffs.",
+    "The India–EU investment pact ended without a deal.",
+    "Follow The Rupee Magazine for the EU pact's next round."
    ],
-   "followStyle": "ticket"
+   "followStyle": "calendar-leaf",
+   "followCarrier": "the desk calendar leaf for 16 December, torn off and propped against the signing folder, the follow line printed on the leaf"
   },
   {
    "type": "clip",
@@ -246,8 +246,8 @@
    "who": "Bank of Maharashtra shareholders",
    "cite": "bom_move",
    "palette": {
-    "ground": "#F5EAE7",
-    "accent": "#D2402F"
+    "ground": "#A92A22",
+    "accent": "#FBF7F2"
    },
    "art": "Flat screenprint gouache, same artist and series as the cover: mottled deep crimson ground with print grain; a single cracked dry field edge beside a small bank branch signboard leaning on its post, a long measuring tape pulled straight from the fence up through the frame, the tape marked with two ink ticks, one short fall and one longer; muted blue-grey against crimson, flat light, empty crimson top 45% for type, no text.",
    "medium": "editor-art",
@@ -257,7 +257,14 @@
    ],
    "src": "studio/carousels/postmarket-2026-12-16/build/slide-5.png",
    "artFact": "Bank of Maharashtra fell as much as 12% to 92.30 intraday, its biggest fall since June 2024, then closed at 94.85, down 9.0% from 104.26, on Maharashtra's drought relief package, which covers 316 of 358 talukas.",
-   "chromeInk": "#FBF7F2"
+   "chromeInk": null,
+   "chromeColors": {
+    "wm": "#FBF7F2",
+    "brand": "#FBF7F2",
+    "swipe": "#FBF7F2",
+    "wmBg": "#962019",
+    "swipeBg": "#962019"
+   }
   },
   {
    "type": "clip",
@@ -294,7 +301,15 @@
     "studio/carousels/postmarket-2026-12-16/assets/seedream/postmarket-2026-12-16-s6.png"
    ],
    "src": "studio/carousels/postmarket-2026-12-16/build/slide-6.png",
-   "artFact": "ITC Infotech is buying 22.106% of Happiest Minds, 1.67 crore shares, for 25 ITC Infotech shares per 81 Happiest Minds shares; ITC will hold 73.4% of the merged company; CCI has cleared it and completion is expected September–October 2027; GAIL declared an FY27 interim dividend; Jindal Steel and Tata Steel closed higher."
+   "artFact": "ITC Infotech is buying 22.106% of Happiest Minds, 1.67 crore shares, for 25 ITC Infotech shares per 81 Happiest Minds shares; ITC will hold 73.4% of the merged company; CCI has cleared it and completion is expected September–October 2027; GAIL declared an FY27 interim dividend; Jindal Steel and Tata Steel closed higher.",
+   "chromeColors": {
+    "wm": "#FBF7F2",
+    "brand": "#FBF7F2",
+    "swipe": "#FBF7F2",
+    "wmBg": "#962019",
+    "swipeBg": "#962019"
+   },
+   "chromeInk": null
   },
   {
    "type": "clip",
@@ -330,7 +345,15 @@
     "studio/carousels/postmarket-2026-12-16/assets/seedream/postmarket-2026-12-16-s7.png"
    ],
    "src": "studio/carousels/postmarket-2026-12-16/build/slide-7.png",
-   "artFact": "15 December flows: FIIs net bought 1,068 crore and DIIs net sold 2,476 crore in cash; the Nasdaq fell about 1% overnight; the US 10-year Treasury yield is above 4.85%; Wednesday's breadth was 1,935 declines against 1,149 advances; the two triggers to watch on Thursday are the India–EU investment pact and the US 10-year yield."
+   "artFact": "15 December flows: FIIs net bought 1,068 crore and DIIs net sold 2,476 crore in cash; the Nasdaq fell about 1% overnight; the US 10-year Treasury yield is above 4.85%; Wednesday's breadth was 1,935 declines against 1,149 advances; the two triggers to watch on Thursday are the India–EU investment pact and the US 10-year yield.",
+   "chromeColors": {
+    "wm": "#22171B",
+    "brand": "#22171B",
+    "swipe": "#22171B",
+    "wmBg": "#F5EAE7",
+    "swipeBg": "#F5EAE7"
+   },
+   "chromeInk": null
   },
   {
    "type": "end",
@@ -338,16 +361,11 @@
    "layout": "centered-poster",
    "kind": "follow",
    "heading": "Follow for the close.",
-   "dek": "One page for the day a stalled pact cost the Sensex 861 points. The market fell for investors a second day.",
+   "dek": "One page for the day a stalled pact cost the Sensex 861 points.",
    "block": "bullets",
-   "line": "The EU pact ended without a deal. The Sensex paid 861 points.",
-   "cta": "Follow The Rupee Magazine for the clue, the deal and the trade that come next.",
-   "follow": "",
-   "bullets": [
-    "Sensex 83,598, down 861 points or 1.02%.",
-    "Nifty 50 25,647, down 250 points or 0.96%.",
-    "India VIX 14.57, up 2.25%."
-   ],
+   "line": "Follow The Rupee Magazine to see what the Sensex does the morning after the EU pact is signed.",
+   "cta": "The EU pact ended without a deal. The Sensex paid 861 points.",
+   "follow": "Follow The Rupee Magazine to see what the Sensex does the morning after the EU pact is signed.",
    "picture": {
     "subject": "a folded newspaper and a phone face-down on a kitchen table with a tea glass beside them",
     "kind": "market",
@@ -370,5 +388,20 @@
    "src": "studio/carousels/postmarket-2026-12-16/build/slide-8.png",
    "artFact": "The 16 December close: the Sensex at 83,598, down 861 points or 1.02%; the Nifty 50 at 25,647, down 250 points or 0.96%; India VIX at 14.57, up 2.25%; a second straight down day after the India–EU investment pact failed to conclude."
   }
+ ],
+ "leaderFace": {
+  "none": "This post is an index wrap, not a company story: the only businesses named are Tata Steel and Jindal Steel as two of the day's 30 index constituents, quoted for their moves in a sector table (Tata +1.2%, Jindal +1.3%). No leader is the subject, no company is reported on, and no face belongs on a market-close slide; the cover and slides are about the EU pact and the index level."
+ },
+ "acronyms": [
+  "EU",
+  "NSE",
+  "BSE",
+  "PSU",
+  "IT",
+  "US",
+  "FII",
+  "DII",
+  "GDP",
+  "UPI"
  ]
 }
