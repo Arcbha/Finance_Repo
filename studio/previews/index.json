@@ -478,6 +478,49 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-16",
+   "kind": "carousel",
+   "title": "The trade deal is signed — the AI trade is not",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg",
+     "full": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg"
+    }
+   ],
+   "caption": "The trade deal is signed. The AI trade is not — and that is what set the open below Nifty's last close.",
+   "rendered": "2026-12-16T02:20:15Z",
+   "created": "2026-12-16T01:38:43Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-16-cover",
+    "chosen": "c",
+    "why": "The wire spool states SIGNED vs UNWINDING in one glance, and its paper backdrop keeps the headline fully legible.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Two hands, one cooling",
+      "idea": "The reference's thermal hand keeps its heat: one hand grips the pen and stays red, the other lets a frost-blue chip slip from its fingers.",
+      "beats": "Same thermal medium and violet-to-vermilion ramp, new event: the chip is leaving the hot hand.",
+      "src": "studio/posters/premarket-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The wound spool",
+      "idea": "UNWIND made literal: the AI chip is a bobbin of copper wire whose coil runs off the page, beside a deal bound tight in red tape.",
+      "beats": "Turns the abstract trade into two physical objects with opposite states — knotted taut versus unravelling — in a macro still-life of ice paper.",
+      "src": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "premarket-2026-12-15",
    "kind": "carousel",
    "title": "India–US trade deal: signed, sealed … almost.",

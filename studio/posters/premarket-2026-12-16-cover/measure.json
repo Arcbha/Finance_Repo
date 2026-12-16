@@ -1,0 +1,105 @@
+{
+ "texts": [
+  {
+   "role": "label",
+   "text": "16 December · Open",
+   "px": 26,
+   "l": 74,
+   "r": 326,
+   "t": 140,
+   "b": 171,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Trade deal signed. AI trade is not.",
+   "px": 120,
+   "l": 74,
+   "r": 541.40625,
+   "t": 186,
+   "b": 546,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "sub",
+   "text": "The tape holds one folder; the wire never stops unwinding.",
+   "px": 34,
+   "l": 74,
+   "r": 594,
+   "t": 555,
+   "b": 639.3125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c-x3.png",
+   "nat": [
+    3840,
+    4800
+   ],
+   "shown": [
+    3840,
+    4800
+   ],
+   "up": 2,
+   "ok": true
+  }
+ ],
+ "title": [
+  {
+   "l": 74,
+   "r": 496.015625,
+   "t": 181,
+   "b": 311,
+   "family": "Archivo",
+   "bridge": 6.5
+  },
+  {
+   "l": 74,
+   "r": 380.40625,
+   "t": 301,
+   "b": 431,
+   "family": "Archivo",
+   "bridge": 6.5
+  },
+  {
+   "l": 380.40625,
+   "r": 470.015625,
+   "t": 301,
+   "b": 431,
+   "family": "Archivo",
+   "bridge": 6.5
+  },
+  {
+   "l": 74,
+   "r": 541.40625,
+   "t": 421,
+   "b": 551,
+   "family": "Archivo",
+   "bridge": 6.5
+  }
+ ]
+}
