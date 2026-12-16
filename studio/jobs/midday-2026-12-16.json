@@ -1,88 +1,88 @@
 {
-  "id": "midday-2026-12-16",
-  "started": "2026-12-16T07:08:36Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-16T07:08:36Z",
-      "note": "/deepdive midday 2026-12-16"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-16T07:13:59Z"
-    },
-    {
-      "stage": "facts-plan",
-      "at": "2026-12-16T07:19:02Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T07:22:25Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T07:22:40Z"
-    },
-    {
-      "stage": "cover-plates",
-      "at": "2026-12-16T07:28:02Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T07:40:26Z",
-      "note": "Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-16T14:20:19Z"
-    },
-    {
-      "stage": "cover-concepts",
-      "at": "2026-12-16T14:20:29Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T14:20:29Z",
-      "note": "COVER OPTIONS midday-2026-12-16: two covers in RM Inbox"
-    }
+ "id": "midday-2026-12-16",
+ "started": "2026-12-16T07:08:36Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-16T07:08:36Z",
+   "note": "/deepdive midday 2026-12-16"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-16T07:13:59Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-16T07:19:02Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T07:22:25Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T07:22:40Z"
+  },
+  {
+   "stage": "cover-plates",
+   "at": "2026-12-16T07:28:02Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T07:40:26Z",
+   "note": "Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-16T14:20:19Z"
+  },
+  {
+   "stage": "cover-concepts",
+   "at": "2026-12-16T14:20:29Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T14:20:29Z",
+   "note": "COVER OPTIONS midday-2026-12-16: two covers in RM Inbox"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-16",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-concepts",
+ "updated": "2026-12-16T15:24:08Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "",
+ "next": "cover concepts html",
+ "cost": {
+  "session_pct": 3.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-16",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-concepts",
-  "updated": "2026-12-16T14:20:29Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "",
-  "next": "cover concepts html",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 3.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 3.0,
-        "weekly_pct": 1.0,
-        "minutes": 0.5
-      }
-    },
-    "tokens": {
-      "input": 12,
-      "output": 1342,
-      "cache_read": 333666,
-      "cache_write": 51831,
-      "total": 386851
-    },
-    "minutes": 0.5,
-    "failovers": 0,
-    "finished": "2026-12-16T14:20:34+00:00",
-    "kind": "resume",
-    "total_pct": 26.0,
-    "runs": 2
+    "minutes": 0.5
+   }
   },
-  "blocked": "COVER OPTIONS midday-2026-12-16: two covers in RM Inbox"
+  "tokens": {
+   "input": 12,
+   "output": 1342,
+   "cache_read": 333666,
+   "cache_write": 51831,
+   "total": 386851
+  },
+  "minutes": 0.5,
+  "failovers": 0,
+  "finished": "2026-12-16T14:20:34+00:00",
+  "kind": "resume",
+  "total_pct": 26.0,
+  "runs": 2
+ },
+ "_ref": "local"
 }
