@@ -279,29 +279,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:43:45Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "So the floor is 8.8% below Wednesday's close (calculated).",
-     "to": "So the floor is 8.8% below the ₹162.25 close (calculated)."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Retail could bid only on Friday, so you read the answer after the pros wrote it.",
-     "to": "By the time you can bid, the book is public."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:45:25Z",
@@ -450,6 +427,29 @@
      "path": "slides[4].copy[4]",
      "from": null,
      "to": "EBITDA ₹5.9 crore"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:55:11Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "A round-trip is one buy and one sell of the same contract.",
+     "to": "The toll is a ticket you can't skip."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "So each $1 million round-trip costs the desk about $550.",
+     "to": "A round-trip is one buy and one sell of the same contract."
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": null,
+     "to": "So each $1 million round-trip costs the desk about $550."
     }
    ]
   }
@@ -763,54 +763,6 @@
  ],
  "Plain English": [
   {
-   "post": "postmarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T08:10:51Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "OYO"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "AU"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "That is up 0.87% from yesterday's close.",
-     "to": "That is a rise of 0.87% from yesterday's close."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "That is up 1.14% from yesterday's close.",
-     "to": "That is a rise of 1.14% from yesterday's close."
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "Brent crude fell 6.5% from yesterday's close to $84.30.",
-     "to": "Brent crude lost 6.5% of its value from yesterday's close to $84.30."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Eicher Motors closed up 0.9% from yesterday.",
-     "to": "Eicher Motors' share price closed up 0.9% from yesterday."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Swiggy, a food-delivery app, closed at ₹217.00, up 12.55% from yesterday's ₹192.",
-     "to": "Swiggy's share closed at ₹217.00, up 12.55% from yesterday's ₹192.80."
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
-     "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T09:35:04Z",
@@ -944,6 +896,74 @@
      "path": "slides[1].dek",
      "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day.",
      "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the da"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:45:23Z",
+   "changed": 78,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "STT"
+    },
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261130-173110-shots-09"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
+     "to": "A $1 million round trip costs $550 here — the world's highest toll."
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.date",
+     "from": "#474B5A",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FFF4D6",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FFF4D6",
+     "to": null
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFF4D6",
+     "to": "#EAF0FB"
     }
    ]
   }
@@ -1461,39 +1481,6 @@
  ],
  "Follow slide": [
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:39:06Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[7].copy[1]",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].copy[2]",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Follow The Rupee Magazine for what the 7 pm inflation number does to India's ope",
-     "to": "Follow The Rupee Magazine for tonight's 7 pm inflation read."
-    },
-    {
-     "path": "slides[7].heading",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "The hike is priced in. Tonight's number is not.",
-     "to": "The hike is already in the price."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:44:28Z",
@@ -1674,34 +1661,27 @@
      "to": "A loss the ledger booked, a rise the screen paid for."
     }
    ]
-  }
- ],
- "No earth / noir": [
+  },
   {
-   "post": "evening-2026-12-09",
+   "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-09T23:24:20Z",
-   "changed": 14,
+   "at": "2026-12-16T17:45:23Z",
+   "changed": 78,
    "changes": [
     {
-     "path": "acronyms[2]",
+     "path": "acronyms[0]",
      "from": null,
-     "to": "JSW"
+     "to": "STT"
     },
     {
-     "path": "slides[0].chromeColors.brand",
+     "path": "artShelf.bookmark",
      "from": null,
-     "to": "#A8362A"
+     "to": "20261130-173110-shots-09"
     },
     {
-     "path": "slides[0].chromeColors.swipe",
+     "path": "artShelf.why",
      "from": null,
-     "to": "#1F2418"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1F2418"
+     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
     },
     {
      "path": "slides[0].chromeInk",
@@ -1709,42 +1689,49 @@
      "to": "dark"
     },
     {
-     "path": "slides[1].copy[0]",
-     "from": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December 2026.",
-     "to": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December."
+     "path": "slides[0].dek",
+     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
+     "to": "A $1 million round trip costs $550 here — the world's highest toll."
     },
     {
-     "path": "slides[1].copy[1]",
-     "from": "Spread over ten years, that is ₹887 crore a year.",
-     "to": "Over ten years, that is ₹887 crore a year."
+     "path": "slides[1].chromeColors.brand",
+     "from": "#14161F",
+     "to": null
     },
     {
-     "path": "slides[2].palette.ground",
-     "from": "#F6EEDC",
-     "to": "#F2F0D8"
+     "path": "slides[1].chromeColors.date",
+     "from": "#474B5A",
+     "to": null
     },
     {
-     "path": "slides[3].openLine",
-     "from": "Now the number that makes ₹887 crore small.",
-     "to": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 cro"
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#14161F",
+     "to": null
     },
     {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#FF8A70",
-     "to": "#A8362A"
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FFF4D6",
+     "to": null
     },
     {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#C4C6A8",
-     "to": "#1F2418"
+     "path": "slides[1].chromeColors.wm",
+     "from": "#14161F",
+     "to": null
     },
     {
-     "path": "slides[5].copy[0]",
-     "from": "The cap is half, so a state finds the rest.",
-     "to": "The cap is half, so states fund the rest."
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FFF4D6",
+     "to": null
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFF4D6",
+     "to": "#EAF0FB"
     }
    ]
-  },
+  }
+ ],
+ "No earth / noir": [
   {
    "post": "midday-2026-12-10",
    "kind": "carousel",
@@ -1969,6 +1956,74 @@
      "path": "slides[7].palette.ground",
      "from": "#FDE8DE",
      "to": "#E4F3F7"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:45:23Z",
+   "changed": 78,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "STT"
+    },
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261130-173110-shots-09"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
+     "to": "A $1 million round trip costs $550 here — the world's highest toll."
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.date",
+     "from": "#474B5A",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FFF4D6",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FFF4D6",
+     "to": null
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFF4D6",
+     "to": "#EAF0FB"
     }
    ]
   }
@@ -2317,57 +2372,6 @@
  ],
  "Words per slide": [
   {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:35:04Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Dow lost 3.13% of its value on the day, to 49,148.59.",
-     "to": "The Dow lost 3.13% of its value, to 49,148.59."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45.",
-     "to": "Nifty 50 lost 0.94% of its value, to 25,719.45."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold lost about 4% of its price, near $3,683 an ounce.",
-     "to": "Gold lost about 4% of its price, near $3,683."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Cheap AI caps what India charges",
-     "to": "Cheap AI caps what India charges."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
-     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:37:24Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[5].copy[1]",
-     "from": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu",
-     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may",
-     "to": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T15:58:54Z",
@@ -2455,32 +2459,85 @@
      "to": "Ocean transit stretched."
     }
    ]
-  }
- ],
- "Text contrast": [
+  },
   {
-   "post": "midday-2026-12-11",
+   "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-11T09:45:39Z",
-   "changed": 3,
+   "at": "2026-12-16T17:49:28Z",
+   "changed": 6,
    "changes": [
     {
-     "path": "slides[4].chromeInk",
+     "path": "slides[0].chromeColors.wmBg",
      "from": null,
-     "to": "dark"
+     "to": "#1B44C2"
     },
     {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
+     "path": "slides[2].bullets[2]",
+     "from": "The toll counts fees, taxes and levies, and skips brokerage.",
+     "to": "The toll counts fees, taxes and levies, not brokerage."
     },
     {
-     "path": "slides[6].chromeInk",
-     "from": null,
-     "to": "dark"
+     "path": "slides[2].copy[3]",
+     "from": "The toll counts fees, taxes and levies, and skips brokerage.",
+     "to": "The toll counts fees, taxes and levies, not brokerage."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "India's index-futures traders pay the world's highest toll. April's tax hike did",
+     "to": "India's index-futures traders pay the world's highest toll after April's tax hik"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "India's toll made its futures market the priciest to trade in the world.",
+     "to": "India's toll is now the world's highest."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "India's toll made its futures market the priciest to trade in the world.",
+     "to": "India's toll is now the world's highest."
     }
    ]
   },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:52:55Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#FFFFFF",
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "India raised it in April 2026 to cool a retail boom.",
+     "to": "In April 2026 India raised it to cool a retail boom."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": "dark",
+     "to": null
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "India raised it in April 2026 to cool a retail boom.",
+     "to": "In April 2026 India raised it to cool a retail boom."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
+    }
+   ]
+  }
+ ],
+ "Text contrast": [
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -2662,57 +2719,47 @@
      "to": "#ECE6F4"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:52:55Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#FFFFFF",
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "India raised it in April 2026 to cool a retail boom.",
+     "to": "In April 2026 India raised it to cool a retail boom."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": "dark",
+     "to": null
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "India raised it in April 2026 to cool a retail boom.",
+     "to": "In April 2026 India raised it to cool a retail boom."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:46:23Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[3].chromeColors.brand",
-     "from": "#FDF4EF",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[3].chromeColors.swipe",
-     "from": "#FDF4EF",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[3].chromeColors.wm",
-     "from": "#FDF4EF",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#FDF4EF",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[4].chromeColors.swipe",
-     "from": "#FDF4EF",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#FDF4EF",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -2812,27 +2859,52 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:53:55Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "In April 2026 India raised it to cool a retail boom.",
+     "to": "In April 2026 India raised it on derivatives."
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": null,
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": null,
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#FDE6EA"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": null,
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#FDE6EA"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "In April 2026 India raised it to cool a retail boom.",
+     "to": "In April 2026 India raised it on derivatives."
+    }
+   ]
   }
  ],
  "Spacing": [
-  {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:44:12Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25.",
-     "to": "SAIL set its share-sale floor at ₹148 a share."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "So the floor is 8.8% below the ₹162.25 close (calculated).",
-     "to": "The floor is 8.8% below Wednesday's close of ₹162.25 (calculated)."
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-11",
    "kind": "carousel",
@@ -2918,6 +2990,44 @@
      "path": "slides[3].dek",
      "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
      "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:52:55Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#FFFFFF",
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "India raised it in April 2026 to cool a retail boom.",
+     "to": "In April 2026 India raised it to cool a retail boom."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": "dark",
+     "to": null
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "India raised it in April 2026 to cool a retail boom.",
+     "to": "In April 2026 India raised it to cool a retail boom."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
     }
    ]
   }
@@ -3404,210 +3514,6 @@
  ],
  "Say what happened": [
   {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:42:09Z",
-   "changed": 55,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "IST"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "OFS"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "SAIL"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#B23F0C"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "The government sold SAIL cheap. Big funds loaded up.",
-     "to": "The seller set a ₹148 floor. Big funds piled in."
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
-     "to": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "That is 8.8% under the market — *calculated*.",
-     "to": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated)."
-    },
-    {
-     "path": "slides[2].art",
-     "from": null,
-     "to": "The cover's teal paper forklift from behind, sliding the last steel coil onto a "
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "They bid 6.74 times the base size.",
-     "to": "They bid 6.74 times the shares on offer in the base sale."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:39:22Z",
-   "changed": 21,
-   "changes": [
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#8B1A1E"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#FBF0CF"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "The market expected about 7.22%.",
-     "to": "Bond buyers had priced the ten-year yield near 7.22%."
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FFFAEA"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Follow The Rupee Magazine: we watch the next auction so you don't have to.",
-     "to": "The sale cleared at 7.21%, but the rate pressure stayed."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a paper tag tied to the dealer's sheathed blade"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "the sheathed blade points down to the Follow button"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#F3E1AC"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
-     "to": "RBI repo rate 6.00% after a 50 basis point (bps) hike"
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FFFAEA"
-    },
-    {
-     "path": "slides[5].palette.accent",
-     "from": "#8B1A1E",
-     "to": "#3F6283"
-    },
-    {
-     "path": "slides[5].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#F3E1AC"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T08:10:07Z",
-   "changed": 29,
-   "changes": [
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "That is +0.87% on the day.",
-     "to": "That is up 0.87% from yesterday's close."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "Nifty Bank closed 64,599.55, up 1.14%.",
-     "to": "Nifty Bank closed 64,599.55."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "Banks carried the index higher.",
-     "to": "That is up 1.14% from yesterday's close."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": null,
-     "to": "Banks carried the index higher."
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "Brent crude fell 6.5% to $84.30.",
-     "to": "Brent crude fell 6.5% from yesterday's close to $84.30."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "That is a four-month low.",
-     "to": "That was a four-month low."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Cheap oil helps India. Costlier money does not.",
-     "to": "Cheap oil lowers India's import bill. Dearer money raises borrowing costs."
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "EICHERMOT closed +0.9%.",
-     "to": "Eicher Motors closed up 0.9% from yesterday."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Its stock closed at ₹217.00, up 12.55% today.",
-     "to": "Its stock closed at ₹217.00, up 12.55% from yesterday's ₹192.80."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "Yesterday it closed at ₹192.80.",
-     "to": "Nifty Bank rose 1.14% on the same day."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T13:35:53Z",
@@ -3707,183 +3613,93 @@
      "to": "#3F434E"
     }
    ]
-  }
- ],
- "Body ≤ 25 words": [
+  },
   {
-   "post": "evening-2026-12-09",
+   "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-09T23:31:26Z",
+   "at": "2026-12-16T17:48:11Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll counts fees, taxes and levies, and skips brokerage."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll counts fees, taxes and levies, and skips brokerage."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
+     "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:50:36Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll covers exchange fees, taxes and levies."
+    },
+    {
+     "path": "structure.REHOOK 1",
+     "from": null,
+     "to": ""
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:57:04Z",
    "changed": 6,
    "changes": [
     {
      "path": "slides[3].copy[0]",
-     "from": "Adani Ports, JSW Infrastructure: private berths.",
-     "to": "Adani Ports, JSW Infrastructure: private."
+     "from": "The toll is a ticket you can't skip.",
+     "to": "A round-trip is one buy and one sell of the same contract."
     },
     {
      "path": "slides[3].copy[1]",
-     "from": "Both sit outside. Container Corporation of India (CONCOR) hauls boxes inland.",
-     "to": "Container Corporation of India (CONCOR) hauls boxes inland."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Now the number that makes ₹887 crore small.",
-     "to": "Now the scale check."
-    },
-    {
-     "path": "slides[3].openLine",
-     "from": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 cro",
-     "to": "Now the scale check."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "Five port clusters. Eighteen island projects.",
-     "to": "That is the grant. Multiply it by the cap."
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": "That is the grant. Multiply it by the cap.",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T10:22:07Z",
-   "changed": 12,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#FFF7F5"
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": null,
-     "to": "#FCEEEA"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares.",
-     "to": "₹1 lakh at ₹68.92 on 1 January bought about 1,450 shares."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more.",
-     "to": "Each 10 held add 1 new-company (HCSL) share: 145 more."
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#FCEEEA"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": null,
-     "to": "#FCEEEA"
+     "from": "A round-trip is one buy and one sell of the same contract.",
+     "to": "So each $1 million round-trip costs the desk about $550."
     },
     {
      "path": "slides[3].copy[2]",
-     "from": "One funds factories, the other sites.",
-     "to": "One funds factories, one sites."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "So who prices the two halves?",
-     "to": "Who prices each half?"
-    },
-    {
-     "path": "slides[3].openLine",
-     "from": "So who prices the two halves?",
-     "to": "Who prices each half?"
+     "from": "So each $1 million round-trip costs the desk about $550.",
+     "to": null
     },
     {
      "path": "slides[4].copy[0]",
-     "from": "Nifty 50 fell 0.6% over the same months.",
-     "to": "Nifty 50 fell 0.6% from 1 January to 9 December."
+     "from": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai",
+     "to": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai"
     },
     {
-     "path": "slides[4].kicker",
-     "from": "Nifty 50 fell 0.6% over the same months.",
-     "to": "Nifty 50 fell 0.6% from 1 January to 9 December."
+     "path": "slides[4].copy[1]",
+     "from": "Two hundred sixty-five times the American toll.",
+     "to": "265× the American toll."
     },
     {
-     "path": "slides[5].chromeColors.wmBg",
-     "from": null,
-     "to": "#F8E5E0"
+     "path": "slides[4].copy[2]",
+     "from": "The firms that priced these markets now pay the toll.",
+     "to": "The firms that priced these markets now pay it."
     }
    ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T15:56:30Z",
-   "changed": 96,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
-     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[1].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[1].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
-    }
-   ]
-  },
+  }
+ ],
+ "Body ≤ 25 words": [
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -3967,6 +3783,100 @@
      "path": "slides[2].dek",
      "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
      "to": "Ocean transit stretched."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:53:55Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "In April 2026 India raised it to cool a retail boom.",
+     "to": "In April 2026 India raised it on derivatives."
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": null,
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": null,
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#FDE6EA"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": null,
+     "to": "#14161F"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#FDE6EA"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "In April 2026 India raised it to cool a retail boom.",
+     "to": "In April 2026 India raised it on derivatives."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:57:04Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "The toll is a ticket you can't skip.",
+     "to": "A round-trip is one buy and one sell of the same contract."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "A round-trip is one buy and one sell of the same contract.",
+     "to": "So each $1 million round-trip costs the desk about $550."
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "So each $1 million round-trip costs the desk about $550.",
+     "to": null
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai",
+     "to": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai"
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Two hundred sixty-five times the American toll.",
+     "to": "265× the American toll."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "The firms that priced these markets now pay the toll.",
+     "to": "The firms that priced these markets now pay it."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:58:55Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].copy[2]",
+     "from": "The firms that priced these markets now pay it.",
+     "to": "Firms that priced these markets now pay it."
     }
    ]
   }
@@ -4165,77 +4075,77 @@
      "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
     }
    ]
-  }
- ],
- "Type case": [
+  },
   {
-   "post": "midday-2026-12-12",
+   "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-12T09:42:09Z",
-   "changed": 55,
+   "at": "2026-12-16T17:45:23Z",
+   "changed": 78,
    "changes": [
     {
      "path": "acronyms[0]",
      "from": null,
-     "to": "IST"
+     "to": "STT"
     },
     {
-     "path": "acronyms[1]",
+     "path": "artShelf.bookmark",
      "from": null,
-     "to": "NSE"
+     "to": "20261130-173110-shots-09"
     },
     {
-     "path": "acronyms[2]",
+     "path": "artShelf.why",
      "from": null,
-     "to": "OFS"
+     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
     },
     {
-     "path": "acronyms[3]",
+     "path": "slides[0].chromeInk",
      "from": null,
-     "to": "SAIL"
+     "to": "dark"
     },
     {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#B23F0C"
+     "path": "slides[0].dek",
+     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
+     "to": "A $1 million round trip costs $550 here — the world's highest toll."
     },
     {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#13284A"
+     "path": "slides[1].chromeColors.brand",
+     "from": "#14161F",
+     "to": null
     },
     {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#13284A"
+     "path": "slides[1].chromeColors.date",
+     "from": "#474B5A",
+     "to": null
     },
     {
-     "path": "slides[0].title",
-     "from": "The government sold SAIL cheap. Big funds loaded up.",
-     "to": "The seller set a ₹148 floor. Big funds piled in."
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#14161F",
+     "to": null
     },
     {
-     "path": "slides[1].copy[0]",
-     "from": "SAIL's floor: ₹148 a share. Wednesday closed at ₹162.25.",
-     "to": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25."
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FFF4D6",
+     "to": null
     },
     {
-     "path": "slides[1].copy[1]",
-     "from": "That is 8.8% under the market — *calculated*.",
-     "to": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated)."
+     "path": "slides[1].chromeColors.wm",
+     "from": "#14161F",
+     "to": null
     },
     {
-     "path": "slides[2].art",
-     "from": null,
-     "to": "The cover's teal paper forklift from behind, sliding the last steel coil onto a "
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FFF4D6",
+     "to": null
     },
     {
-     "path": "slides[2].copy[1]",
-     "from": "They bid 6.74 times the base size.",
-     "to": "They bid 6.74 times the shares on offer in the base sale."
+     "path": "slides[1].palette.ground",
+     "from": "#FFF4D6",
+     "to": "#EAF0FB"
     }
    ]
-  },
+  }
+ ],
+ "Type case": [
   {
    "post": "postmarket-2026-12-11",
    "kind": "carousel",
@@ -4450,6 +4360,74 @@
      "path": "slides[4].copy[2]",
      "from": "Revenue, Q2 FY27 ₹852.4 crore",
      "to": "Revenue, Q2 FY27: ₹852.4 crore."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:45:23Z",
+   "changed": 78,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "STT"
+    },
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261130-173110-shots-09"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
+    },
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
+     "to": "A $1 million round trip costs $550 here — the world's highest toll."
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.date",
+     "from": "#474B5A",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FFF4D6",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": "#14161F",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FFF4D6",
+     "to": null
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FFF4D6",
+     "to": "#EAF0FB"
     }
    ]
   }
@@ -6800,19 +6778,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:57:53Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "On 15 December the Nifty 50 closed 25,900.60 and the Sensex 84,459.91 — flat. GI",
-     "to": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T15:59:51Z",
@@ -6949,6 +6914,29 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:48:11Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll counts fees, taxes and levies, and skips brokerage."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll counts fees, taxes and levies, and skips brokerage."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
+     "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
     }
    ]
   }
@@ -7264,37 +7252,6 @@
  ],
  "Edition copy": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:59:14Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea",
-     "to": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIF"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:05:40Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].title",
-     "from": "Rico Auto Industries lost money. Its stock rose.",
-     "to": "Rico Auto Industries Ltd lost money. Its stock rose."
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
-     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T16:25:40Z",
@@ -7368,6 +7325,52 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:51:43Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#14161F",
+     "to": "#FFFFFF"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#FFF4D6"
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll covers exchange fees, taxes and levies.",
+     "to": "The toll covers exchange fees, taxes and levies, and no brokerage."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll covers exchange fees, taxes and levies.",
+     "to": "The toll covers exchange fees, taxes and levies, and no brokerage."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "India's index-futures traders pay the world's highest toll after April's tax hik",
+     "to": "India's index-futures market pays the world's highest toll after April's hike."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:58:01Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].copy[1]",
+     "from": "265× the American toll.",
+     "to": "India's toll is many times America's."
     }
    ]
   }
@@ -7451,6 +7454,29 @@
      "path": "slides[6].srcSeedream",
      "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:48:11Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll counts fees, taxes and levies, and skips brokerage."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The toll counts fees, taxes and levies, not brokerage.",
+     "to": "The toll counts fees, taxes and levies, and skips brokerage."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
+     "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
     }
    ]
   }
@@ -7827,6 +7853,46 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  }
+ ],
+ "Paragraphs": [
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:57:04Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "The toll is a ticket you can't skip.",
+     "to": "A round-trip is one buy and one sell of the same contract."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "A round-trip is one buy and one sell of the same contract.",
+     "to": "So each $1 million round-trip costs the desk about $550."
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "So each $1 million round-trip costs the desk about $550.",
+     "to": null
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai",
+     "to": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai"
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Two hundred sixty-five times the American toll.",
+     "to": "265× the American toll."
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "The firms that priced these markets now pay the toll.",
+     "to": "The firms that priced these markets now pay it."
     }
    ]
   }

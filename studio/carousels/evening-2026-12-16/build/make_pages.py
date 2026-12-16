@@ -67,7 +67,8 @@ def block(s):
     if b == "bullets":
         return bullets_block(s["bullets"])
     if b == "para":
-        return '<div class="g-body g-para"><p>' + "".join(mk(x) + " " for x in s["copy"]) + "</p></div>"
+        body = [x for x in s["copy"] if x != s.get("heading")]
+        return '<div class="g-body g-para"><p>' + "".join(mk(x) + " " for x in body) + "</p></div>"
     return ""
 
 

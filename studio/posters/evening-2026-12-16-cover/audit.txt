@@ -9,17 +9,17 @@
 ✓ Credit: no photo
 ✓ Size 4:5: 1080×1350
 ✓ One focal point: 0 data-hero
-✓ Depth (not flat): flat 0% · cinema 3.64
+✓ Depth (not flat): flat 0% · cinema 3.82
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
-◦ Cover budget: 22 words · 2 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
+◦ Cover budget: 22 words · 3 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
 ✓ Cover test: 5/5 · India's $550 toll on one trade
 ✓ Cover story: metaphor · shows: A striped boom barrier closes across the road at a toll booth, a red meter-sun behind it; a receipt answer runs from a cobalt printer into a heap.
-◦ Cover route: abstract — and so were premarket-2026-12-16-cover, postmarket-2026-12-16-cover: make this one direct  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side
+◦ Cover route: abstract — and so were postmarket-2026-12-16-cover, midday-2026-12-16-cover: make this one direct  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side
 ✓ Editor art kept: reimagine · illustration · fresh: recast as a toll gate: striped boom shuts across the road, red meter-sun behind,
 ✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
 ✓ No box behind Swipe: the footer sits on the picture
 ✓ Data becomes a world: a toll plaza on a paper-print poster: the striped boom shuts across one road, a red meter-sun behind it · number: $550 on one $1 million round trip — the world's highest toll (12× China, 265× America)
 ✓ Taste references: 1 (studio/carousels/evening-2026-12-16/palette-seeds.jpg)
 ◦ New move: stops, pays: a striped toll boom drops across a poster's own road, and the receipt that answers it is a heap  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
-✓ Rotation: vs postmarket-2026-12-16-cover: different
+✓ Rotation: vs midday-2026-12-16-cover: different

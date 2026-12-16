@@ -66,14 +66,16 @@ India made the toll the highest in the world. The people who priced the market a
 
 ## Structure
 ```
-HOOK: One trade. One million dollars. Five hundred and fifty-two dollars of toll.
+HOOK: A $550 toll on a $1 million trade.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (contrast): India charges $552 to round-trip $1m of index futures; America charges $2.08. Same trade.
-BODY 1 — insight: The toll counts exchange, clearing, taxes and levies — not brokerage — and India's April STT hike made it the world's costliest.
-REHOOK 1: Twelve times China. Two hundred sixty-five times America.
-BODY 2 — insight: Thin-margin market makers can't absorb a 265× toll, so the report says they may shrink India books, move capital, or leave.
-CTA: Follow The Rupee Magazine — the price of trading India, explained. No buy or sell call.
+LOCK-IN (contrast): India charges $550 per $1 million of index futures. America charges $2.08.
+BODY 1 — insight: India raised STT on derivatives in April 2026, and the round-trip toll is now the world's highest.
+REHOOK 1: India's toll is many times America's.
+BODY 2 — insight: Market makers fill the day's orders, so each $1 million round-trip costs them about $550.
+REHOOK 2: Twelve times China. Two hundred sixty-five times America.
+CTA: Follow The Rupee Magazine for what India charges next.
 ```
+slides: HOOK 1 · LOCK-IN 2 · BODY 1 3 · BODY 2 4 · BODY 3 5 · REHOOK 2 6 · BODY 4 7 · CTA 8
 
 ## Art provenance (art-build, slides 2–8, flash)
 
