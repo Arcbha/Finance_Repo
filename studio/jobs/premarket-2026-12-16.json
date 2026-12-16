@@ -102,18 +102,22 @@
   {
    "stage": "freshness-review",
    "at": "2026-12-16T13:54:34Z"
+  },
+  {
+   "stage": "desk-fixes",
+   "at": "2026-12-16T13:59:47Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "freshness-review",
- "updated": "2026-12-16T13:54:34Z",
+ "stage": "desk-fixes",
+ "updated": "2026-12-16T13:59:47Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "freshness+desk",
+ "next": "cover loop",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,

@@ -37,5 +37,21 @@ Read: `out/01–08.png` via `contact.jpg`, `carousel.json`, `notes.md`, `freshne
 - `Cover moves` — slide 1 is a still; needs `poster.py loop` and ≥ 6% frame movement (poster/art).
 - `Sameness review` — no `sameness.md` / no recorded elements (freshness agent: `review premarket-2026-12-16`).
 
+## Fixes applied
+1. **Targets + Oracle reason.** Slide 3: the JPMorgan/Jefferies end-2027 S&P 500 target bullet and its 7,700 figures tile are gone
+   (sell-side forecast, one outlet family). Oracle now reads "+9.4% ... on its revenue outlook" (ET-GLOBAL wording); the
+   "revenue beat" claim is cut from slide 6's item 3, its figures note and slide 6 `fact`. $42 bn stays off screen.
+2. **Day context + early read.** Slide 2: heading now "The set-up, 15 Dec: a flat close, a soft early read." and the dek states
+   the 15 Dec flat close once (Nifty 25,900.60, Sensex 84,459.91) and calls the 6:35 am GIFT Nifty print near 25,885 "the early
+   read, not the open". Slide 7: lead bullet is now "The early read: ... the open itself is 9:15 am" and the figures tile is
+   labelled "GIFT Nifty, 6:35 am IST early read".
+3. **Slide 3 two ideas.** Body is now 3 bullets: the two index moves (S&P 500 −1.3% to 6,893.46; Nasdaq 100 −0.86% to 25,728.48),
+   the 17%-below-October-peak line, and the Oracle outlook move. The single-source 4.82% US 10-year yield and the sub-$76 oil
+   items are off the slide (and off its `fact`).
+
+Re-rendered: `build/make_slides.py` → `engine/carousel.py premarket-2026-12-16`. `engine/grammar.py` all ✓ (0 failing).
+`engine/audit_digest.py` → 2 failing, both not desk-owned: `Cover moves` (slide 1 still) and `Sameness review`
+(review older than the latest render). No new figures, palette untouched.
+
 ## Verdict
-**REVISE — 3 fixes above; then PASS.**
+**PASS — all three desk fixes are in carousel.json and the render; the two remaining gates are poster/freshness-owned.**

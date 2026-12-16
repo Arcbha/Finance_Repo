@@ -44,8 +44,8 @@
    "type": "clip",
    "slot": "data",
    "kind": "market",
-   "heading": "The set-up in numbers: a flat close, a soft start.",
-   "dek": "The Nifty 50 closed 25,900.60 and Sensex 84,459.91 on 15 December. GIFT Nifty sat near 25,885 at 6:35 am — a soft start for Indian investors.",
+   "heading": "The set-up, 15 Dec: a flat close, a soft early read.",
+   "dek": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIFT Nifty near 25,885 at 6:35 am is the early read, not the open.",
    "block": "rows",
    "rows": [
     {
@@ -136,8 +136,7 @@
    "bullets": [
     "S&P 500 −1.3% to 6,893.46; Nasdaq 100 −0.86% to 25,728.48",
     "Nasdaq 100 now about 17% below its October peak",
-    "JPMorgan cut its end-2027 S&P 500 target to 7,700; Jefferies to 8,200 from 9,000",
-    "US 10-year yield near 4.82% — the return on lending to the US government; US oil below $76 a barrel"
+    "Oracle rose +9.4% on its revenue outlook — a rare green in a tech slide"
    ],
    "foot": "Follow The Rupee Magazine",
    "figures": [
@@ -156,11 +155,11 @@
      "cite": "ndx"
     },
     {
-     "value": "7,700",
-     "label": "JPMorgan's end-2027 S&P 500 target",
-     "note": "cut, lowest on the Street",
-     "tone": "neg",
-     "cite": "jpm"
+     "value": "+9.4%",
+     "label": "Oracle, 15 Dec",
+     "note": "on its revenue outlook",
+     "tone": "pos",
+     "cite": "oracle"
     }
    ],
    "picture": {
@@ -168,7 +167,7 @@
     "kind": "metaphor",
     "why": "the AI trade is the story — hardware being switched off is the unwinding"
    },
-   "fact": "S&P 500 −1.3% to 6,893.46 and the Nasdaq 100 −0.86% to 25,728.48 on 15 Dec; the Nasdaq 100 is about 17% below its October peak. JPMorgan cut its end-2027 S&P 500 target to 7,700, Jefferies to 8,200 from 9,000. US 10-year yield near 4.82% — the return on a US government loan; US oil below $76 a barrel.",
+   "fact": "S&P 500 −1.3% to 6,893.46 and the Nasdaq 100 −0.86% to 25,728.48 on 15 Dec; the Nasdaq 100 is about 17% below its October peak. Oracle rose +9.4% on its revenue outlook — a rare green in a tech slide.",
    "who": "US investors",
    "cite": "sp500",
    "seedreamAssets": [
@@ -355,7 +354,7 @@
     },
     {
      "n": 3,
-     "text": "Oracle +9.4% overnight on a revenue beat, offsetting the broader tech slide"
+     "text": "Oracle +9.4% overnight on its revenue outlook, offsetting the broader tech slide"
     },
     {
      "n": 4,
@@ -373,7 +372,7 @@
     {
      "value": "+9.4%",
      "label": "Oracle, 15 Dec",
-     "note": "on a revenue beat",
+     "note": "on its revenue outlook",
      "tone": "pos",
      "cite": "oracle"
     }
@@ -383,7 +382,7 @@
     "kind": "market",
     "why": "the five movers are the story: shrimp and textile exporters jumped on the tariff deal"
    },
-   "fact": "Coastal Corporation +11.21% to ₹35.80, Apex Frozen +10.21% to ₹373.60, Avanti Feeds +5.58% to ₹843.25 — shrimp exporters on the deal (15 Dec); Textiles and apparel exporters: 1,850+ categories exempted under the interim pact; Oracle +9.4% overnight on a revenue beat, offsetting the broader tech slide; Watch: whether the tariff relief holds after the formal signing, and how IT stocks react to the US tech weakness. 1 2 3 4",
+   "fact": "Coastal Corporation +11.21% to ₹35.80, Apex Frozen +10.21% to ₹373.60, Avanti Feeds +5.58% to ₹843.25 — shrimp exporters on the deal (15 Dec); Textiles and apparel exporters: 1,850+ categories exempted under the interim pact; Oracle +9.4% overnight on its revenue outlook, offsetting the broader tech slide; Watch: whether the tariff relief holds after the formal signing, and how IT stocks react to the US tech weakness. 1 2 3 4",
    "who": "Indian investors",
    "cite": "coastal",
    "seedreamAssets": [
@@ -412,14 +411,14 @@
    "dek": "The open is 9:15 am. US retail sales and the Brussels signing set what Indian investors see.",
    "block": "bullets",
    "bullets": [
-    "The open: the Nifty last closed at 25,900.60; GIFT Nifty sat near 25,885 at 6:35 am",
+    "The early read: Nifty last closed at 25,900.60 on 15 Dec; GIFT Nifty sat near 25,885 at 6:35 am — the open itself is 9:15 am",
     "Today: US November retail sales — the next read on whether rate fears hold",
     "Today: India and the EU sign their trade deal in Brussels; the investment pact is still open"
    ],
    "figures": [
     {
      "value": "25,885",
-     "label": "GIFT Nifty, 6:35 am IST",
+     "label": "GIFT Nifty, 6:35 am IST early read",
      "note": "about 16 pts below Nifty's close",
      "tone": "neg",
      "cite": "giftnifty"

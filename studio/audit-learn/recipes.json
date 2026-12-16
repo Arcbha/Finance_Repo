@@ -6742,6 +6742,19 @@
      "to": "The open is 9:15 am. US retail sales and the Brussels signing set what retail in"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:57:53Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "On 15 December the Nifty 50 closed 25,900.60 and the Sensex 84,459.91 — flat. GI",
+     "to": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea"
+    }
+   ]
   }
  ],
  "Text on clear ground": [
@@ -6860,6 +6873,34 @@
      "path": "slides[6].dek",
      "from": "The open is 9:15 am. For traders, US retail sales and the Brussels signing set t",
      "to": "The open is 9:15 am. US retail sales and the Brussels signing set what Indian in"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:59:14Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea",
+     "to": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIF"
+    }
+   ]
+  }
+ ],
+ "Script words only": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:59:14Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea",
+     "to": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIF"
     }
    ]
   }
