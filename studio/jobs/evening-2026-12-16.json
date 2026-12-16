@@ -1,82 +1,87 @@
 {
-  "id": "evening-2026-12-16",
-  "started": "2026-12-16T14:32:13Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-16T14:32:13Z",
-      "note": "/deepdive evening 2026-12-16"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-16T14:37:18Z"
-    },
-    {
-      "stage": "facts-plan",
-      "at": "2026-12-16T14:39:23Z"
-    },
-    {
-      "stage": "copy",
-      "at": "2026-12-16T14:39:34Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T14:43:24Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T14:43:39Z"
-    },
-    {
-      "stage": "cover-assets",
-      "at": "2026-12-16T14:50:26Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T14:54:09Z",
-      "note": "COVER OPTIONS evening-2026-12-16: two covers (a same art, c wild) in RM Inbox → Studio"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-16T14:54:14Z"
-    }
+ "id": "evening-2026-12-16",
+ "started": "2026-12-16T14:32:13Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-16T14:32:13Z",
+   "note": "/deepdive evening 2026-12-16"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-16T14:37:18Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-16T14:39:23Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-16T14:39:34Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T14:43:24Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T14:43:39Z"
+  },
+  {
+   "stage": "cover-assets",
+   "at": "2026-12-16T14:50:26Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T14:54:09Z",
+   "note": "COVER OPTIONS evening-2026-12-16: two covers (a same art, c wild) in RM Inbox → Studio"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-16T14:54:14Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-16T17:18:56Z",
+   "note": "from main into main"
+  }
+ ],
+ "command": "/deepdive evening 2026-12-16",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "cover-options",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options",
+ "updated": "2026-12-16T17:18:56Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "blocked": "COVER OPTIONS evening-2026-12-16: two covers (a same art, c wild) in RM Inbox → Studio",
+ "cost": {
+  "session_pct": 84.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive evening 2026-12-16",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
-  "updated": "2026-12-16T14:54:14Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "blocked": "COVER OPTIONS evening-2026-12-16: two covers (a same art, c wild) in RM Inbox → Studio",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 84.0,
     "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 84.0,
-        "weekly_pct": 2.0,
-        "minutes": 26.4
-      }
-    },
-    "tokens": {
-      "input": 108,
-      "output": 30462,
-      "cache_read": 4533937,
-      "cache_write": 174556,
-      "total": 4739063
-    },
-    "minutes": 26.4,
-    "failovers": 0,
-    "window_reset": true,
-    "finished": "2026-12-16T14:54:21+00:00",
-    "kind": "evening"
-  }
+    "minutes": 26.4
+   }
+  },
+  "tokens": {
+   "input": 108,
+   "output": 30462,
+   "cache_read": 4533937,
+   "cache_write": 174556,
+   "total": 4739063
+  },
+  "minutes": 26.4,
+  "failovers": 0,
+  "window_reset": true,
+  "finished": "2026-12-16T14:54:21+00:00",
+  "kind": "evening"
+ }
 }
