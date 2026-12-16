@@ -74,11 +74,16 @@
   {
    "stage": "fix-words",
    "at": "2026-12-16T19:16:46Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T19:16:46Z",
+   "note": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "fix-words",
  "updated": "2026-12-16T19:16:46Z",
  "branch": "main",
@@ -113,5 +118,6 @@
   "kind": "resume",
   "total_pct": 24.0,
   "runs": 2
- }
+ },
+ "blocked": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
 }
