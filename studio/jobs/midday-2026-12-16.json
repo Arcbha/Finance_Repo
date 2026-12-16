@@ -110,18 +110,21 @@
   {
    "stage": "desk-2",
    "at": "2026-12-16T17:12:12Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-16T17:12:14Z"
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk-2",
- "updated": "2026-12-16T17:12:12Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-16T17:12:14Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "cover concepts html",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 1.0,
