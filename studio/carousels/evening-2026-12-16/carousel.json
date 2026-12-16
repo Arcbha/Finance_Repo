@@ -1,364 +1,368 @@
 {
-  "slug": "evening-2026-12-16",
-  "kind": "carousel",
-  "edition": "explained",
-  "date": "2026-12-16",
-  "title": "India's $550 toll on one trade",
-  "shape": "case-file",
-  "story": "evening-2026-12-16",
-  "leaderFace": {
-    "person": "Nithin Kamath",
-    "slide": 5,
-    "photo": "assets/photo/kamath-src.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Nithin_Kamath_(Zerodha_Broking_Limited).jpg"
+ "slug": "evening-2026-12-16",
+ "kind": "carousel",
+ "edition": "explained",
+ "date": "2026-12-16",
+ "title": "India's $550 toll on one trade",
+ "shape": "case-file",
+ "story": "evening-2026-12-16",
+ "leaderFace": {
+  "person": "Nithin Kamath",
+  "slide": 5,
+  "photo": "assets/photo/kamath-src.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Nithin_Kamath_(Zerodha_Broking_Limited).jpg"
+ },
+ "caption": "One million dollars of index futures. A $550 toll in India, $2.08 in America.\nA study compiled by Bloomberg ranks India the costliest place on earth to trade equity index futures.\nThe toll counts exchange and clearing fees, taxes and levies. India's April 2026 STT hike on derivatives made the gap.\nThe people who make these markets now say they may shrink their India books.\nSave it, share it, and tell us what else you pay to trade.\nFor education, not advice.",
+ "slides": [
+  {
+   "type": "cover",
+   "slot": "signature",
+   "layout": "centered-poster",
+   "poster": "evening-2026-12-16-cover",
+   "title": "India's $550 toll on one trade",
+   "dek": "A $1 million round trip costs $550 here \u2014 the world's highest toll.",
+   "kicker": "16 December 2026 \u00b7 explained",
+   "figure": "$550",
+   "figureLabel": "per $1 million of index futures, round-trip",
+   "cite": "india_cost",
+   "who": "India's index-futures market",
+   "fact": "India's round-trip cost to trade equity index futures is about $550 per $1 million of notional, against $2.08 in the US, per a study compiled by Bloomberg.",
+   "picture": {
+    "subject": "a toll booth gate on a wide highway at dusk, the pay plate in the foreground",
+    "kind": "metaphor",
+    "why": "the one idea of the post: a fixed charge on every passage",
+    "art": "photo"
+   },
+   "foot": "Based on a study compiled by Bloomberg",
+   "chromeColors": {
+    "wm": "#FFFFFF",
+    "brand": "#FFFFFF",
+    "swipe": "#14161F",
+    "wmBg": "#1B44C2",
+    "swipeBg": "#FFF4D6"
+   },
+   "clip": {
+    "src": "studio/posters/evening-2026-12-16-cover/loop.mp4"
+   }
   },
-  "caption": "One million dollars of index futures. A $550 toll in India, $2.08 in America.\nA study compiled by Bloomberg ranks India the costliest place on earth to trade equity index futures.\nThe toll counts exchange and clearing fees, taxes and levies. India's April 2026 STT hike on derivatives made the gap.\nThe people who make these markets now say they may shrink their India books.\nSave it, share it, and tell us what else you pay to trade.\nFor education, not advice.",
-  "slides": [
+  {
+   "type": "clip",
+   "slot": "data",
+   "layout": "numeral-bleed",
+   "heading": "A $550 toll on a $1 million trade.",
+   "dek": "India's index-futures market pays about $550 per $1m round-trip. America pays $2.08.",
+   "block": "numbered",
+   "items": [
     {
-      "type": "cover",
-      "slot": "signature",
-      "layout": "centered-poster",
-      "poster": "evening-2026-12-16-cover",
-      "title": "India's $550 toll on one trade",
-      "dek": "A $1 million round trip costs $550 here — the world's highest toll.",
-      "kicker": "16 December 2026 · explained",
-      "figure": "$550",
-      "figureLabel": "per $1 million of index futures, round-trip",
-      "cite": "india_cost",
-      "who": "India's index-futures market",
-      "fact": "India's round-trip cost to trade equity index futures is about $550 per $1 million of notional, against $2.08 in the US, per a study compiled by Bloomberg.",
-      "picture": {
-        "subject": "a toll booth gate on a wide highway at dusk, the pay plate in the foreground",
-        "kind": "metaphor",
-        "why": "the one idea of the post: a fixed charge on every passage",
-        "art": "photo"
-      },
-      "foot": "Based on a study compiled by Bloomberg",
-      "chromeColors": {
-        "wm": "#FFFFFF",
-        "brand": "#FFFFFF",
-        "swipe": "#14161F",
-        "wmBg": "#1B44C2",
-        "swipeBg": "#FFF4D6"
-      }
+     "value": "$550",
+     "text": "India, per $1 million of index futures, round-trip"
     },
     {
-      "type": "clip",
-      "slot": "data",
-      "layout": "numeral-bleed",
-      "heading": "A $550 toll on a $1 million trade.",
-      "dek": "India's index-futures market pays about $550 per $1m round-trip. America pays $2.08.",
-      "block": "numbered",
-      "items": [
-        {
-          "value": "$550",
-          "text": "India, per $1 million of index futures, round-trip"
-        },
-        {
-          "value": "$2.08",
-          "text": "United States, same $1 million, same round-trip"
-        },
-        {
-          "value": "265×",
-          "text": "India's bill next to America's"
-        }
-      ],
-      "who": "India's index-futures market",
-      "fact": "Round-trip equity index-futures cost per $1 million of notional: India about $550, the US $2.08, a ratio of about 265 times.",
-      "cite": "india_cost",
-      "picture": {
-        "subject": "a close view of a handscanner and a trading keyboard on a dealing desk, one screen showing a futures chain",
-        "kind": "literal",
-        "why": "the desk where a round-trip actually happens",
-        "art": "photo"
-      },
-      "palette": {
-        "ground": "#EAF0FB",
-        "accent": "#B0142F"
-      },
-      "medium": "editor-art",
-      "frame": 0,
-      "seedreamAssets": [
-        "studio/carousels/evening-2026-12-16/assets/seedream/slide-2.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-16/build/slide-2.png",
-      "copy": [
-        "A $550 toll on a $1 million trade.",
-        "India, per $1 million of index futures, round-trip: $550.",
-        "United States, same $1 million, same round-trip: $2.08.",
-        "India's bill next to America's: 265×."
-      ],
-      "art": "1970s screen-print festival poster, same artist and series as the cover: two toll booths side by side on butter paper — India's a towering ornate gatehouse with scrollwork and sun rays, America's a doll-sized kiosk at its foot; giant-versus-dwarf heights; calm butter sky above.",
-      "artFact": "India about $550 vs US $2.08 per $1m round-trip",
-      "chromeInk": "dark"
+     "value": "$2.08",
+     "text": "United States, same $1 million, same round-trip"
     },
     {
-      "type": "clip",
-      "slot": "signature-follow",
-      "layout": "stack-bottom",
-      "heading": "After April's tax hike, India's toll is the world's highest.",
-      "dek": "India's index-futures market pays the world's highest toll after April's hike.",
-      "block": "bullets",
-      "who": "India's index-futures market",
-      "bullets": [
-        "STT is the securities transaction tax.",
-        "In April 2026 India raised it on derivatives.",
-        "The toll covers exchange fees, taxes and levies."
-      ],
-      "fact": "The cost gap follows India's April 2026 hike in securities transaction tax on derivatives, part of measures to cool a retail F&O boom. The cost counts exchange and clearing fees, statutory taxes and levies and excludes brokerage, market impact and capital gains tax.",
-      "cite": "tax_cause",
-      "picture": {
-        "subject": "a stamped tax challan on a desk beside a printed trading slip",
-        "kind": "document",
-        "why": "the tax line that changed the cost",
-        "art": "photo"
-      },
-      "follow3": "Follow The Rupee Magazine for what each new tax does to your trading cost.",
-      "palette": {
-        "ground": "#FDE6EA",
-        "accent": "#1B44C2"
-      },
-      "medium": "editor-art",
-      "frame": 0,
-      "seedreamAssets": [
-        "studio/carousels/evening-2026-12-16/assets/seedream/slide-3.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-16/build/slide-3.png",
-      "copy": [
-        "After April's tax hike, India's toll is the world's highest.",
-        "STT is the securities transaction tax.",
-        "In April 2026 India raised it on derivatives.",
-        "The toll covers exchange fees, taxes and levies.",
-        "Follow The Rupee Magazine for what each new tax does to your trading cost."
-      ],
-      "art": "1970s screen-print festival poster, same artist as the cover: the cover's ornate toll-gate arch re-drawn in a new pose as a tall toll meter, needle pinned hard at the top of its dial, a tiny calm needle low in a second dial; scrollwork and sun rays; calm blush sky below.",
-      "artFact": "April 2026 STT hike made India the highest toll",
-      "textOn": "scrim",
-      "coverEcho": {
-        "element": "the ornate arched toll gatehouse with its needle dial",
-        "cover": "standing tall over the road, a tiny kiosk at its foot",
-        "s3": "re-drawn as a tall toll meter in a new pose, needle pinned hard at the top of its dial, a second small dial low beside it",
-        "context": "April 2026's tax hike pushed the needle to the top: India's toll is now the world's highest, so the gatehouse is drawn as the meter that proves it"
-      },
-      "followCarrier": "a paper toll ticket printed with the follow line, held up at the foot of the slide beside the toll meter's base",
-      "followStyle": "ticket",
-      "chromeColors": {
-        "wm": "#14161F",
-        "brand": "#14161F",
-        "swipe": "#14161F",
-        "wmBg": "#FDE6EA",
-        "swipeBg": "#FDE6EA"
-      }
-    },
-    {
-      "type": "clip",
-      "slot": "explainer",
-      "layout": "stack-top-left",
-      "heading": "The toll is a ticket you can't skip.",
-      "dek": "Market makers fill India's index-futures orders all day. Each $1 million round-trip costs them about $550.",
-      "block": "para",
-      "copy": [
-        "A round-trip is one buy and one sell of the same contract.",
-        "So each $1 million round-trip costs the desk about $550."
-      ],
-      "who": "Market makers",
-      "fact": "A round-trip is one buy and one sell of the same contract; the cost of about $550 per $1 million counts exchange and clearing fees plus statutory taxes and levies, not brokerage.",
-      "cite": "excluded",
-      "picture": {
-        "subject": "a trading desk with a market maker's keyboard and three screens of futures prices",
-        "kind": "literal",
-        "why": "the desk that fills the orders",
-        "art": "photo"
-      },
-      "palette": {
-        "ground": "#EAF0FB",
-        "accent": "#B0142F"
-      },
-      "medium": "editor-art",
-      "frame": 0,
-      "seedreamAssets": [
-        "studio/carousels/evening-2026-12-16/assets/seedream/slide-4.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-16/build/slide-4.png",
-      "art": "1970s screen-print festival poster, same artist as the cover: an ornate turnstile barrier across a toll road, a hand holding a paper ticket up to the gate, barrier arm striped toll red, scrollwork gateposts, a long queue of small silhouettes behind; calm butter sky above.",
-      "artFact": "The toll is compulsory",
-      "chromeInk": "dark"
-    },
-    {
-      "type": "clip",
-      "slot": "wild",
-      "layout": "quote-portrait",
-      "heading": "Zerodha's Nithin Kamath calls the market dead.",
-      "dek": "Zerodha's Nithin Kamath says India's equity futures market is essentially dead after the tax hike.",
-      "block": "para",
-      "copy": [
-        "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath said.",
-        "India's toll is many times America's."
-      ],
-      "who": "Zerodha",
-      "fact": "Zerodha's Nithin Kamath called India's equity futures market \"essentially dead\" after the STT hike, citing the cost gap.",
-      "cite": "kamath",
-      "picture": {
-        "subject": "a portrait of Nithin Kamath, Zerodha co-founder, at his desk",
-        "kind": "leader",
-        "why": "the named speaker of the quote",
-        "art": "photo"
-      },
-      "quote": "India's equity futures market is essentially dead",
-      "quoteBy": "Nithin Kamath, Zerodha",
-      "palette": {
-        "ground": "#FDE6EA",
-        "accent": "#B0142F"
-      },
-      "medium": "editor-art",
-      "frame": 0,
-      "seedreamAssets": [
-        "studio/carousels/evening-2026-12-16/assets/seedream/slide-5.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-16/build/slide-5.png",
-      "art": "Real photograph of Nithin Kamath, Zerodha co-founder, riso duotone in cobalt and toll red on sky paper — head and shoulders, grain and slight misregistration.",
-      "artFact": "Nithin Kamath: \"Equity futures market is essentially dead\"",
-      "chromeInk": "dark"
-    },
-    {
-      "type": "clip",
-      "slot": "proof",
-      "layout": "magazine-columns",
-      "heading": "Twelve times China. Two hundred sixty-five times America.",
-      "dek": "India's index-futures market pays 12 times China's toll and about 265 times America's: $46 and $2.08.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "India",
-          "value": "about $550",
-          "change": "per $1m round-trip · 265× the US"
-        },
-        {
-          "name": "China",
-          "value": "$46",
-          "change": "per $1m round-trip · India is 12× this"
-        },
-        {
-          "name": "United States",
-          "value": "$2.08",
-          "change": "per $1m round-trip · the cheapest"
-        }
-      ],
-      "who": "India's index-futures market",
-      "fact": "Cost per $1 million of notional round-trip: India about $550, China $46, the US $2.08 — India 12 times China and about 265 times the US.",
-      "cite": "ratio_china",
-      "picture": {
-        "subject": "three trading floors side by side on a split screen: Mumbai's BSE building, Shanghai's exchange, New York's NYSE",
-        "kind": "place",
-        "why": "the three markets being compared",
-        "art": "photo"
-      },
-      "palette": {
-        "ground": "#EAF0FB",
-        "accent": "#1B44C2"
-      },
-      "medium": "editor-art",
-      "frame": 0,
-      "seedreamAssets": [
-        "studio/carousels/evening-2026-12-16/assets/seedream/slide-6.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-16/build/slide-6.png",
-      "copy": [
-        "Twelve times China. Two hundred sixty-five times America.",
-        "India: about $550 per $1m round-trip · 265× the US.",
-        "China: $46 per $1m round-trip · 12× the US.",
-        "United States: $2.08 per $1m round-trip."
-      ],
-      "art": "1970s screen-print festival poster, same artist as the cover: a stair of three ornate toll arches of wildly different heights — one huge ornate red gatehouse, one medium cobalt arch, one tiny kiosk at the foot; scrollwork, sun rays and stylised clouds behind; calm butter sky above.",
-      "artFact": "India $550 vs China $46 vs US $2.08 per $1m round-trip",
-      "chromeInk": "dark"
-    },
-    {
-      "type": "statement",
-      "slot": "perspective",
-      "layout": "cards-grid",
-      "heading": "Watch the desks that make the market.",
-      "dek": "India's index-futures market is where the toll lands on the firms that supply its liquidity. The report warns they may leave.",
-      "block": "bullets",
-      "who": "India's index-futures market",
-      "bullets": [
-        "**Where the money goes** — a 265× bill that thin-margin firms cannot absorb",
-        "**Possible, not certain** — high-frequency traders and market makers could shrink India books or move capital",
-        "**Watch next** — whether market makers shrink their India books and liquidity thins"
-      ],
-      "fact": "The report says high-frequency traders and market makers could shrink India books, move capital, or leave. India's derivatives turnover is above $2 trillion a day; a 265 times toll is hard to absorb.",
-      "cite": "hft_read",
-      "picture": {
-        "subject": "an empty market-maker desk with three blank monitors and a phone down",
-        "kind": "literal",
-        "why": "the firms the toll lands on",
-        "art": "photo"
-      },
-      "palette": {
-        "ground": "#FDE6EA",
-        "accent": "#B0142F"
-      },
-      "medium": "editor-art",
-      "frame": 0,
-      "seedreamAssets": [
-        "studio/carousels/evening-2026-12-16/assets/seedream/slide-7.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-16/build/slide-7.png",
-      "copy": [
-        "Watch the desks that make the market.",
-        "Where the money goes — a 265× bill that thin-margin firms cannot absorb",
-        "Possible, not certain — high-frequency traders and market makers could shrink India books or move capital",
-        "Watch next — whether market makers shrink their India books and liquidity thins"
-      ],
-      "art": "1970s screen-print festival poster, same artist as the cover: a stylised row of dealing-desk screens glowing inside an ornate arch, tiny hunched figures over keyboards, one screen dark and empty, scrollwork swags and sun rays; calm blush-pink sky above.",
-      "artFact": "Where the money goes: a 265× bill",
-      "text": "Watch the desks that make the market.",
-      "chromeInk": "dark"
-    },
-    {
-      "type": "end",
-      "slot": "follow",
-      "layout": "centered-poster",
-      "follow": "own",
-      "line": "India's toll is now the world's highest.",
-      "cta": "Follow The Rupee Magazine for what India charges next.",
-      "palette": {
-        "ground": "#EAF0FB",
-        "accent": "#1B44C2"
-      },
-      "medium": "editor-art",
-      "frame": 0,
-      "seedreamAssets": [
-        "studio/carousels/evening-2026-12-16/assets/seedream/slide-8.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-16/build/slide-8.png",
-      "copy": [
-        "India's toll is now the world's highest.",
-        "Follow The Rupee Magazine for what India charges next."
-      ],
-      "art": "1970s screen-print festival poster, same artist as the cover: the ornate arched toll gatehouse small and calm at the centre of a wide butter-paper field, a stylised sun rising behind it, curved scrollwork border, a tiny low needle in its dial, leaves and clouds.",
-      "artFact": "India $550 vs America $2.08 per $1m round-trip",
-      "chromeInk": "dark"
+     "value": "265\u00d7",
+     "text": "India's bill next to America's"
     }
-  ],
-  "artShelf": {
-    "bookmark": "20261130-173110-shots-09",
-    "why": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
+   ],
+   "who": "India's index-futures market",
+   "fact": "Round-trip equity index-futures cost per $1 million of notional: India about $550, the US $2.08, a ratio of about 265 times.",
+   "cite": "india_cost",
+   "picture": {
+    "subject": "a close view of a handscanner and a trading keyboard on a dealing desk, one screen showing a futures chain",
+    "kind": "literal",
+    "why": "the desk where a round-trip actually happens",
+    "art": "photo"
+   },
+   "palette": {
+    "ground": "#EAF0FB",
+    "accent": "#B0142F"
+   },
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-16/assets/seedream/slide-2.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-16/build/slide-2.png",
+   "copy": [
+    "A $550 toll on a $1 million trade.",
+    "India, per $1 million of index futures, round-trip: $550.",
+    "United States, same $1 million, same round-trip: $2.08.",
+    "India's bill next to America's: 265\u00d7."
+   ],
+   "art": "1970s screen-print festival poster, same artist and series as the cover: two toll booths side by side on butter paper \u2014 India's a towering ornate gatehouse with scrollwork and sun rays, America's a doll-sized kiosk at its foot; giant-versus-dwarf heights; calm butter sky above.",
+   "artFact": "India about $550 vs US $2.08 per $1m round-trip",
+   "chromeInk": "dark"
   },
-  "structure": {
-    "components": {
-      "1": "HOOK",
-      "3": "BODY 1",
-      "4": "LOCK-IN contrast",
-      "5": "BODY 2",
-      "6": "REHOOK 2",
-      "7": "BODY 3",
-      "8": "CTA"
+  {
+   "type": "clip",
+   "slot": "signature-follow",
+   "layout": "stack-bottom",
+   "heading": "After April's tax hike, India's toll is the world's highest.",
+   "dek": "A global cost study finds India's index-futures market has the highest toll, after April's STT hike.",
+   "block": "bullets",
+   "who": "India's index-futures market",
+   "bullets": [
+    "STT is the securities transaction tax.",
+    "In April 2026 India raised it on derivatives.",
+    "The toll covers exchange fees, taxes and levies."
+   ],
+   "fact": "The cost gap follows India's April 2026 hike in securities transaction tax on derivatives, part of measures to cool a retail F&O boom. The cost counts exchange and clearing fees, statutory taxes and levies and excludes brokerage, market impact and capital gains tax.",
+   "cite": "tax_cause",
+   "picture": {
+    "subject": "a stamped tax challan on a desk beside a printed trading slip",
+    "kind": "document",
+    "why": "the tax line that changed the cost",
+    "art": "photo"
+   },
+   "follow3": "Follow The Rupee Magazine for what each new tax does to your trading cost.",
+   "palette": {
+    "ground": "#FDE6EA",
+    "accent": "#1B44C2"
+   },
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-16/assets/seedream/slide-3.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-16/build/slide-3.png",
+   "copy": [
+    "After April's tax hike, India's toll is the world's highest.",
+    "STT is the securities transaction tax.",
+    "In April 2026 India raised it on derivatives.",
+    "The toll covers exchange fees, taxes and levies.",
+    "Follow The Rupee Magazine for what each new tax does to your trading cost."
+   ],
+   "art": "1970s screen-print festival poster, same artist as the cover: the cover's ornate toll-gate arch re-drawn in a new pose as a tall toll meter, needle pinned hard at the top of its dial, a tiny calm needle low in a second dial; scrollwork and sun rays; calm blush sky below.",
+   "artFact": "April 2026 STT hike made India the highest toll",
+   "textOn": "scrim",
+   "coverEcho": {
+    "element": "the ornate arched toll gatehouse with its needle dial",
+    "cover": "standing tall over the road, a tiny kiosk at its foot",
+    "s3": "re-drawn as a tall toll meter in a new pose, needle pinned hard at the top of its dial, a second small dial low beside it",
+    "context": "April 2026's tax hike pushed the needle to the top: India's toll is now the world's highest, so the gatehouse is drawn as the meter that proves it"
+   },
+   "followCarrier": "a paper toll ticket printed with the follow line, held up at the foot of the slide beside the toll meter's base",
+   "followStyle": "ticket",
+   "chromeColors": {
+    "wm": "#14161F",
+    "brand": "#14161F",
+    "swipe": "#14161F",
+    "wmBg": "#FDE6EA",
+    "swipeBg": "#FDE6EA"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "layout": "stack-top-left",
+   "heading": "The toll is a ticket you can't skip.",
+   "dek": "Market makers fill India's index-futures orders all day. Each $1 million round-trip costs them about $550.",
+   "block": "para",
+   "copy": [
+    "A round-trip is one buy and one sell of the same contract.",
+    "So each $1 million round-trip costs a market maker about $550."
+   ],
+   "who": "Market makers",
+   "fact": "A round-trip is one buy and one sell of the same contract; the cost of about $550 per $1 million counts exchange and clearing fees plus statutory taxes and levies, not brokerage.",
+   "cite": "excluded",
+   "picture": {
+    "subject": "a trading desk with a market maker's keyboard and three screens of futures prices",
+    "kind": "literal",
+    "why": "the desk that fills the orders",
+    "art": "photo"
+   },
+   "palette": {
+    "ground": "#EAF0FB",
+    "accent": "#B0142F"
+   },
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-16/assets/seedream/slide-4.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-16/build/slide-4.png",
+   "art": "1970s screen-print festival poster, same artist as the cover: an ornate turnstile barrier across a toll road, a hand holding a paper ticket up to the gate, barrier arm striped toll red, scrollwork gateposts, a long queue of small silhouettes behind; calm butter sky above.",
+   "artFact": "The toll is compulsory",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "slot": "wild",
+   "layout": "quote-portrait",
+   "heading": "Zerodha's Nithin Kamath calls the market dead.",
+   "dek": "Zerodha's Nithin Kamath says India's equity futures market is essentially dead after the tax hike.",
+   "block": "para",
+   "copy": [
+    "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath said.",
+    "India's toll is many times America's."
+   ],
+   "who": "Zerodha",
+   "fact": "Zerodha's Nithin Kamath called India's equity futures market \"essentially dead\" after the STT hike, citing the cost gap.",
+   "cite": "kamath",
+   "picture": {
+    "subject": "a portrait of Nithin Kamath, Zerodha co-founder, at his desk",
+    "kind": "leader",
+    "why": "the named speaker of the quote",
+    "art": "photo"
+   },
+   "quote": "India's equity futures market is essentially dead",
+   "quoteBy": "Nithin Kamath, Zerodha",
+   "palette": {
+    "ground": "#FDE6EA",
+    "accent": "#B0142F"
+   },
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-16/assets/seedream/slide-5.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-16/build/slide-5.png",
+   "art": "Real photograph of Nithin Kamath, Zerodha co-founder, riso duotone in cobalt and toll red on sky paper \u2014 head and shoulders, grain and slight misregistration.",
+   "artFact": "Nithin Kamath: \"Equity futures market is essentially dead\"",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "layout": "magazine-columns",
+   "heading": "Twelve times China. Two hundred sixty-five times America.",
+   "dek": "India's index-futures market pays 12 times China's toll and about 265 times America's: $46 and $2.08.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "India",
+     "value": "about $550",
+     "change": "per $1m round-trip \u00b7 265\u00d7 the US"
     },
-    "HOOK": "A $550 toll on a $1 million trade.",
-    "REHOOK 1": ""
+    {
+     "name": "China",
+     "value": "$46",
+     "change": "per $1m round-trip \u00b7 India is 12\u00d7 this"
+    },
+    {
+     "name": "United States",
+     "value": "$2.08",
+     "change": "per $1m round-trip \u00b7 the cheapest"
+    }
+   ],
+   "who": "India's index-futures market",
+   "fact": "Cost per $1 million of notional round-trip: India about $550, China $46, the US $2.08 \u2014 India 12 times China and about 265 times the US.",
+   "cite": "ratio_china",
+   "picture": {
+    "subject": "three trading floors side by side on a split screen: Mumbai's BSE building, Shanghai's exchange, New York's NYSE",
+    "kind": "place",
+    "why": "the three markets being compared",
+    "art": "photo"
+   },
+   "palette": {
+    "ground": "#EAF0FB",
+    "accent": "#1B44C2"
+   },
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-16/assets/seedream/slide-6.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-16/build/slide-6.png",
+   "copy": [
+    "Twelve times China. Two hundred sixty-five times America.",
+    "India: about $550 per $1m round-trip \u00b7 265\u00d7 the US.",
+    "China: $46 per $1m round-trip \u00b7 12\u00d7 the US.",
+    "United States: $2.08 per $1m round-trip."
+   ],
+   "art": "1970s screen-print festival poster, same artist as the cover: a stair of three ornate toll arches of wildly different heights \u2014 one huge ornate red gatehouse, one medium cobalt arch, one tiny kiosk at the foot; scrollwork, sun rays and stylised clouds behind; calm butter sky above.",
+   "artFact": "India $550 vs China $46 vs US $2.08 per $1m round-trip",
+   "chromeInk": "dark"
   },
-  "acronyms": [
-    "STT"
-  ]
+  {
+   "type": "clip",
+   "slot": "perspective",
+   "layout": "cards-grid",
+   "heading": "Watch the firms that make markets.",
+   "dek": "India's index-futures market lands the toll on the firms that supply its liquidity.",
+   "block": "bullets",
+   "who": "India's index-futures market",
+   "bullets": [
+    "**The bill** \u2014 265\u00d7 America's",
+    "**The risk** \u2014 the report warns firms may shrink India books",
+    "**Watch next** \u2014 whether liquidity thins"
+   ],
+   "fact": "The report says high-frequency traders and market makers could shrink India books, move capital, or leave. India's derivatives turnover is above $2 trillion a day; a 265 times toll is hard to absorb.",
+   "cite": "hft_read",
+   "picture": {
+    "subject": "an empty market-maker desk with three blank monitors and a phone down",
+    "kind": "literal",
+    "why": "the firms the toll lands on",
+    "art": "photo"
+   },
+   "palette": {
+    "ground": "#FDE6EA",
+    "accent": "#B0142F"
+   },
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-16/assets/seedream/slide-7.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-16/build/slide-7.png",
+   "copy": [
+    "Watch the firms that make markets.",
+    "India's index-futures market lands the toll on the firms that supply its liquidity.",
+    "The bill \u2014 265\u00d7 America's",
+    "The risk \u2014 the report warns firms may shrink India books",
+    "Watch next \u2014 whether liquidity thins"
+   ],
+   "art": "1970s screen-print festival poster, same artist as the cover: a stylised row of dealing-desk screens glowing inside an ornate arch, tiny hunched figures over keyboards, one screen dark and empty, scrollwork swags and sun rays; calm blush-pink sky above.",
+   "artFact": "Where the money goes: a 265\u00d7 bill",
+   "text": "Watch the firms that make markets.",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "end",
+   "slot": "follow",
+   "layout": "centered-poster",
+   "follow": "own",
+   "line": "India's toll is now the world's highest.",
+   "cta": "Follow The Rupee Magazine for what India charges next.",
+   "palette": {
+    "ground": "#EAF0FB",
+    "accent": "#1B44C2"
+   },
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-16/assets/seedream/slide-8.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-16/build/slide-8.png",
+   "copy": [
+    "India's toll is now the world's highest.",
+    "Follow The Rupee Magazine for what India charges next."
+   ],
+   "art": "1970s screen-print festival poster, same artist as the cover: the ornate arched toll gatehouse small and calm at the centre of a wide butter-paper field, a stylised sun rising behind it, curved scrollwork border, a tiny low needle in its dial, leaves and clouds.",
+   "artFact": "India $550 vs America $2.08 per $1m round-trip",
+   "chromeInk": "dark"
+  }
+ ],
+ "artShelf": {
+  "bookmark": "20261130-173110-shots-09",
+  "why": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
+ },
+ "structure": {
+  "components": {
+   "1": "HOOK",
+   "3": "BODY 1",
+   "4": "LOCK-IN contrast",
+   "5": "BODY 2",
+   "6": "REHOOK 2",
+   "7": "BODY 3",
+   "8": "CTA"
+  },
+  "HOOK": "A $550 toll on a $1 million trade.",
+  "REHOOK 1": ""
+ },
+ "acronyms": [
+  "STT"
+ ]
 }

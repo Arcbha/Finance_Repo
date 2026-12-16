@@ -2369,64 +2369,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T15:58:54Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Rico Auto paid for air freight. The margin took the bill.",
-     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
-     "to": null
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Rico Auto paid for air freight. The margin took the bill.",
-     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
-    },
-    {
-     "path": "slides[3].para",
-     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
-     "to": null
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Follow The Rupee Magazine for the Q3 print and whether carmakers pay the freight",
-     "to": "Follow The Rupee Magazine for the next print."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "A ₹26.3 crore loss, a ₹46 crore freight bill, a stock up about 16% in a week.",
-     "to": "A loss the ledger booked, a rise the screen paid for."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T16:52:42Z",
    "changed": 1,
    "changes": [
@@ -2528,6 +2470,39 @@
      "path": "slides[2].copy[3]",
      "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
      "to": "The toll covers exchange fees, taxes and levies."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:17:54Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[6].bullets[1]",
+     "from": "**Possible, not certain** — firms could shrink India books",
+     "to": "**The risk** — firms could shrink India books"
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "Watch the desks that make the market.",
+     "to": "Watch the desks that make markets."
+    },
+    {
+     "path": "slides[6].copy[3]",
+     "from": "Possible, not certain — firms could shrink India books",
+     "to": "The risk — firms could shrink India books"
+    },
+    {
+     "path": "slides[6].heading",
+     "from": "Watch the desks that make the market.",
+     "to": "Watch the desks that make markets."
+    },
+    {
+     "path": "slides[6].text",
+     "from": "Watch the desks that make the market.",
+     "to": "Watch the desks that make markets."
     }
    ]
   }
@@ -2756,24 +2731,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:49:30Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[5].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[5].chromeColors.swipe",
-     "from": "#4B5873",
-     "to": "#13284A"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:45:25Z",
@@ -2895,6 +2852,17 @@
      "path": "slides[2].copy[2]",
      "from": "In April 2026 India raised it to cool a retail boom.",
      "to": "In April 2026 India raised it on derivatives."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:15:47Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3264,19 +3232,6 @@
  ],
  "Cover moves": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:57:39Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/midday-2026-12-11-cover/loop.mp4"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:53:17Z",
@@ -3357,47 +3312,22 @@
      "to": "4"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:10:05Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/evening-2026-12-16-cover/loop.mp4"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:36:36Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold lost about 4% of its price, near $3,683.",
-     "to": "Gold lost about 4% of its price."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "DeepSeek's reported IPO may spook Indian IT: our read.",
-     "to": "DeepSeek's reported IPO may cut what clients pay Indian IT: our read."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Tata Sons' listing plan is due to the RBI.",
-     "to": "Tata Sons, the group's parent company, owes the RBI a listing plan today."
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "180 days from shareholder approval to list.",
-     "to": "The rule: list within 180 days of shareholder approval."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu",
-     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1",
-     "to": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
@@ -3435,6 +3365,17 @@
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:10:48Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:21:35Z",
    "changed": 0,
    "changes": [
     {
@@ -3508,39 +3449,6 @@
   }
  ],
  "Say what happened": [
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:35:53Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "coverTest.claim",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "PRE-MARKET",
-     "to": "Pre-market"
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
-     "to": "The trade deal is on paper — and chips sold off again overnight."
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "title",
-     "from": "The trade deal is signed — the AI trade is not",
-     "to": "Trade deal signed. The chip is cooling."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -3690,6 +3598,39 @@
      "path": "slides[4].copy[2]",
      "from": "The firms that priced these markets now pay the toll.",
      "to": "The firms that priced these markets now pay it."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:17:54Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[6].bullets[1]",
+     "from": "**Possible, not certain** — firms could shrink India books",
+     "to": "**The risk** — firms could shrink India books"
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "Watch the desks that make the market.",
+     "to": "Watch the desks that make markets."
+    },
+    {
+     "path": "slides[6].copy[3]",
+     "from": "Possible, not certain — firms could shrink India books",
+     "to": "The risk — firms could shrink India books"
+    },
+    {
+     "path": "slides[6].heading",
+     "from": "Watch the desks that make the market.",
+     "to": "Watch the desks that make markets."
+    },
+    {
+     "path": "slides[6].text",
+     "from": "Watch the desks that make the market.",
+     "to": "Watch the desks that make markets."
     }
    ]
   }
@@ -7199,24 +7140,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T16:55:03Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Ocean transit stretched from five weeks to ten, so Rico flew parts.",
-     "to": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Ocean transit stretched from five weeks to ten, so Rico flew parts.",
-     "to": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T17:02:47Z",
    "changed": 0,
    "changes": [
@@ -7286,6 +7209,39 @@
      "path": "slides[4].copy[1]",
      "from": "India's toll is about 265 times America's.",
      "to": "India's toll is many times America's."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:14:07Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[2].dek",
+     "from": "Per the study, India's toll is the world's highest after April's STT hike.",
+     "to": "Per the study, India's index-futures market has the world's highest toll after A"
+    },
+    {
+     "path": "slides[6].bullets[0]",
+     "from": "**Where the money goes** — a 265× bill that thin-margin firms cannot absorb",
+     "to": "**The bill** — 265× America's, on thin margins"
+    },
+    {
+     "path": "slides[6].bullets[1]",
+     "from": "**Possible, not certain** — high-frequency traders and market makers could shrin",
+     "to": "**Possible, not certain** — firms could shrink India books"
+    },
+    {
+     "path": "slides[6].bullets[2]",
+     "from": "**Watch next** — whether market makers shrink their India books and liquidity th",
+     "to": "**Watch next** — thinner liquidity"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "India's index-futures market is where the toll lands on the firms that supply it",
+     "to": "India's index-futures market lands the toll on the firms that supply its liquidi"
     }
    ]
   }

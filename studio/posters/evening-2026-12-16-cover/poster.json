@@ -1,13 +1,13 @@
 {
  "title": "India's $550 toll on one trade",
- "dek": "A $1 million round trip costs $550 here — the world's highest toll.",
+ "dek": "A $1 million round trip costs $550 here \u2014 the world's highest toll.",
  "story": "evening-2026-12-16",
  "mode": "learn",
  "for": "carousel-cover",
  "carousel": "evening-2026-12-16",
  "slug": "evening-2026-12-16-cover",
  "created": "2026-12-16",
- "dateLabel": "16 December 2026 · explained",
+ "dateLabel": "16 December 2026 \u00b7 explained",
  "status": "cover-options",
  "size": [
   1080,
@@ -39,11 +39,11 @@
  "facts": [
   {
    "text": "$550",
-   "cite": "india_cost — LM-COST (Mint: $552.46) + BT-COST/MC-COST ($558.60), both 'about $550' per $1m; notes.md evening-2026-12-16"
+   "cite": "india_cost \u2014 LM-COST (Mint: $552.46) + BT-COST/MC-COST ($558.60), both 'about $550' per $1m; notes.md evening-2026-12-16"
   },
   {
    "text": "$1 million",
-   "cite": "india_cost — LM-COST + BT-COST/MC-COST: cost per $1m notional round trip; notes.md evening-2026-12-16"
+   "cite": "india_cost \u2014 LM-COST + BT-COST/MC-COST: cost per $1m notional round trip; notes.md evening-2026-12-16"
   }
  ],
  "credits": [],
@@ -55,31 +55,31 @@
   "tension": "toll",
   "tensionWord": "toll",
   "focal": "the striped toll boom and its red meter-sun (option a) / the cobalt receipt printer's long strip and the tiny US stub beside it (option c)",
-  "gap": "Who pays it — and why is it 12 times China's and 265 times America's?",
+  "gap": "Who pays it \u2014 and why is it 12 times China's and 265 times America's?",
   "typePx": 152,
   "contrast": 12.4,
   "score": 5,
-  "label": "16 December 2026 · explained",
+  "label": "16 December 2026 \u00b7 explained",
   "mode": "reimagine",
   "route": "reimagine",
   "artIsDrawing": false,
   "artMedium": "illustration",
   "world": {
    "place": "a toll plaza on a paper-print poster: the striped boom shuts across one road, a red meter-sun behind it",
-   "number": "$550 on one $1 million round trip — the world's highest toll (12× China, 265× America)",
+   "number": "$550 on one $1 million round trip \u2014 the world's highest toll (12\u00d7 China, 265\u00d7 America)",
    "headline": "India's $550 toll on one trade"
   },
   "story": {
-   "news": "India's transaction taxes make a $1 million round trip cost about $550 — the highest toll in the world, 12 times China's and 265 times America's.",
+   "news": "India's transaction taxes make a $1 million round trip cost about $550 \u2014 the highest toll in the world, 12 times China's and 265 times America's.",
    "shows": "A striped boom barrier closes across the road at a toll booth, a red meter-sun behind it; a receipt answer runs from a cobalt printer into a heap.",
    "mode": "metaphor",
-   "why": "The toll is the thing you cannot skip: the boom is the gate, the meter is the price, the receipt is the bill — the price is the only number on the cover."
+   "why": "The toll is the thing you cannot skip: the boom is the gate, the meter is the price, the receipt is the bill \u2014 the price is the only number on the cover."
   },
   "inspiration": [
    {
     "ref": "palette-seeds.jpg",
     "took": "the warm cream ground, one red alarm accent and cobalt for the cheap side",
-    "ours": "re-shot as a toll gate: striped boom, red meter-sun needle, a tiny ticket — our words set in condensed Archivo on the clear cream below"
+    "ours": "re-shot as a toll gate: striped boom, red meter-sun needle, a tiny ticket \u2014 our words set in condensed Archivo on the clear cream below"
    }
   ],
   "artwork": {
@@ -98,5 +98,10 @@
    "kept": "the editor's paper-print texture, cobalt/butter/cream palette and hand-cut shapes from a-art.png",
    "fresh": "recast as a toll gate: striped boom shuts across the road, red meter-sun behind, a tiny ticket on the lane"
   }
+ },
+ "motion": {
+  "action": "The striped toll boom swings gently up and down in a continuous repeating arc while the red meter-sun behind it pulses slowly brighter and dimmer, and the small ticket on the lane flutters.",
+  "loop": "pingpong",
+  "review": "pass: the toll gate's arch glows warm then cools, the ticket sways, the boom and meter stay intact; no hole, no torn strip, no moving ground"
  }
 }

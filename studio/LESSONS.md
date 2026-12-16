@@ -12,9 +12,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Header contrast (pixels) — failed in 9 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** evening-2026-12-16 — 3 “The Rupee Magazi” rgb(255, 255, 255) 1.5:1
-- **Cleared before** on midday-2026-12-16 by changing: `slides[0].chromeColors.ground`; `slides[1].chromeColors.ground`; `slides[2].chromeColors.ground`; `slides[3].chromeColors.ground`
+- **Last seen:** evening-2026-12-16 — 7 “The Rupee Magazi” rgb(74, 59, 224) 2.0:1
 - **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[1]` → In April 2026 India raised it on derivatives.; `slides[2].chromeColors.brand` → #14161F; `slides[2].chromeColors.swipe` → #14161F; `slides[2].chromeColors.swipeBg` → #FDE6EA
+- **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
 ## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
@@ -25,8 +25,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** evening-2026-12-16 — slide 1 is a still
-- **Cleared before** on premarket-2026-12-16 by changing: `slides[0].clip.src` → studio/posters/premarket-2026-12-16-cover/loop.mp4
 - **Cleared before** on midday-2026-12-16 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/midday-2026-12-16-cover/loop.mp4; `slides[0].clip.to` → 4
+- **Cleared before** on evening-2026-12-16 by changing: `slides[0].clip.src` → studio/posters/evening-2026-12-16-cover/loop.mp4
 
 ## Plain English — failed in 9 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -38,7 +38,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** evening-2026-12-16 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
 ## Picture resolution — failed in 8 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — a-art.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok o
@@ -59,9 +59,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Say what happened — failed in 8 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-- **Last seen:** evening-2026-12-16 — slide 4: 'The toll is a ticket you can't skip.'
-- **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[2]` → The toll covers exchange fees, taxes and levies.; `slides[2].copy[3]` → The toll covers exchange fees, taxes and levies.; `structure.REHOOK 1`
+- **Last seen:** evening-2026-12-16 — slide 7: 'Possible, not certain — firms could shrink I'
 - **Cleared before** on evening-2026-12-16 by changing: `slides[3].copy[0]` → A round-trip is one buy and one sell of the same contract.; `slides[3].copy[1]` → So each $1 million round-trip costs the desk about $550.; `slides[3].copy[2]`; `slides[4].copy[0]` → "India's equity futures market is essentially dead," Zerodha's Nithin Kamath sai
+- **Cleared before** on evening-2026-12-16 by changing: `slides[6].bullets[1]` → **The risk** — firms could shrink India books; `slides[6].copy[0]` → Watch the desks that make markets.; `slides[6].copy[3]` → The risk — firms could shrink India books; `slides[6].heading` → Watch the desks that make markets.
 
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -71,9 +71,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Words per slide — failed in 8 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** evening-2026-12-16 — 3:52>50 · words/limit per slide 1:22/38 2:32/50 3:52/50 4:22/50 5:24/38 6:31/50 7:7/38 8:16/38
-- **Cleared before** on evening-2026-12-16 by changing: `slides[0].chromeColors.wmBg` → #1B44C2; `slides[2].bullets[2]` → The toll counts fees, taxes and levies, not brokerage.; `slides[2].copy[3]` → The toll counts fees, taxes and levies, not brokerage.; `slides[2].dek` → India's index-futures traders pay the world's highest toll after April's tax hik
+- **Last seen:** evening-2026-12-16 — 7:39>38 · words/limit per slide 1:22/38 2:32/50 3:46/50 4:22/50 5:17/38 6:31/50 7:39/38 8:16/38
 - **Cleared before** on evening-2026-12-16 by changing: `slides[0].chromeColors.swipe` → #14161F; `slides[2].bullets[1]` → In April 2026 India raised it to cool a retail boom.; `slides[2].bullets[2]` → The toll covers exchange fees, taxes and levies.; `slides[2].chromeInk`
+- **Cleared before** on evening-2026-12-16 by changing: `slides[6].bullets[1]` → **The risk** — firms could shrink India books; `slides[6].copy[0]` → Watch the desks that make markets.; `slides[6].copy[3]` → The risk — firms could shrink India books; `slides[6].heading` → Watch the desks that make markets.
 
 ## Follow on slide 3 — failed in 7 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
@@ -146,9 +146,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 4 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** evening-2026-12-16 — slide 5: numbers outside fact ['265']
-- **Cleared before** on evening-2026-12-16 by changing: `slides[4].copy[1]` → India's toll is many times America's.
+- **Last seen:** evening-2026-12-16 — slide 3: name the affected group (who) in the dek
 - **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[0]` → STT is the securities transaction tax.; `slides[4].copy[1]` → India's toll is many times America's.
+- **Cleared before** on evening-2026-12-16 by changing: `slides[2].dek` → Per the study, India's index-futures market has the world's highest toll after A; `slides[6].bullets[0]` → **The bill** — 265× America's, on thin margins; `slides[6].bullets[1]` → **Possible, not certain** — firms could shrink India books; `slides[6].bullets[2]` → **Watch next** — thinner liquidity
 
 ## Grid crop — failed in 3 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — 'India's $550 toll ' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges

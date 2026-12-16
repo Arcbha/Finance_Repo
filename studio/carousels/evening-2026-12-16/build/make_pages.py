@@ -121,6 +121,8 @@ def build():
     # s7 cards-grid : bullets
     n, s = 7, S[6]
     parts.append(section(n, s, N))
+    parts[-1] = parts[-1].replace('<img class="g-pic top" src="../assets/seedream/slide-7.png" alt="">',
+        '<img class="g-pic top" style="top:124px;height:calc(52% - 124px)" src="../assets/seedream/slide-7.png" alt="">')
     # s8 end card : centred poster, editor logo mark
     n, s = 8, S[7]
     L = json.loads((ROOT / "engine/brand.json").read_text())["logo"]

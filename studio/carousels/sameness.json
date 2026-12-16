@@ -37,7 +37,9 @@
     "water-level gauge marks on a stone wall with a red marker line",
     "seated figure beside a wall clock in an arched window",
     "seated wrestler beside arched window with clock dial",
-    "clock dial on arch"
+    "clock dial on arch",
+    "ornate clock tower header art",
+    "ornate clock tower illustration"
    ],
    "concepts": [
     "dial"
@@ -97,7 +99,8 @@
     "dark-indigo band at top of slides with picture dissolving at its foot",
     "dark full-bleed photographic band across the bottom third of the slide (slide 6)",
     "slide 6 looks like midday-2026-12-11 slide 7: a pale text panel over a full-width photographic band that sits at the foot and fades into the slide, same edge structure",
-    "parts pallet sliding into cargo plane nose with speed streaks"
+    "parts pallet sliding into cargo plane nose with speed streaks",
+    "text card over picture band"
    ],
    "concepts": [
     "frame",
@@ -131,7 +134,9 @@
     "red sun disc behind figures",
     "wrestlers grappling with red sun disc behind on cover",
     "sunburst rays",
-    "sun disc on a horizon with clouds"
+    "sun disc on a horizon with clouds",
+    "sun disc with rays above a card",
+    "sunburst rays behind headline"
    ],
    "concepts": [
     "disc",
@@ -801,7 +806,10 @@
     "cover clip loop of the face",
     "masked visor portrait of a woman in black",
     "visor portrait of a woman in black photo",
-    "duotone portrait of a man in sunglasses"
+    "duotone portrait of a man in sunglasses",
+    "duotone portrait photo of a man in sunglasses",
+    "duotone portrait of person",
+    "duotone portrait of a person"
    ],
    "concepts": [
     "disc",
@@ -5237,7 +5245,8 @@
   "E645": {
    "name": "ledger-style data table rows",
    "aliases": [
-    "data rows table"
+    "data rows table",
+    "data table rows"
    ],
    "concepts": [
     "data",
@@ -5743,7 +5752,11 @@
   },
   "E729": {
    "name": "toll barrier gate with striped boom arm",
-   "aliases": [],
+   "aliases": [
+    "striped toll barrier gate illustration",
+    "striped toll barrier gate",
+    "striped toll barrier gate with ticket on cover"
+   ],
    "concepts": [
     "arm",
     "barrier",
@@ -5763,7 +5776,11 @@
   },
   "E731": {
    "name": "ornate arch gateway",
-   "aliases": [],
+   "aliases": [
+    "ornate arched gateway with crowd silhouettes",
+    "ornate arch gateway illustration band",
+    "ornate arch gateway framing top of slide"
+   ],
    "concepts": [
     "arch",
     "gateway",
@@ -5781,7 +5798,9 @@
   },
   "E733": {
    "name": "headline over card over art",
-   "aliases": [],
+   "aliases": [
+    "headline card over art band"
+   ],
    "concepts": [
     "art",
     "card",
@@ -5821,6 +5840,127 @@
     "illustrat",
     "scene",
     "vector"
+   ]
+  },
+  "E738": {
+   "name": "bullet list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E739": {
+   "name": "pale gradient text-only end slides",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "gradient",
+    "pale",
+    "text-only"
+   ]
+  },
+  "E740": {
+   "name": "ticket stub prop",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "prop",
+    "stub"
+   ]
+  },
+  "E741": {
+   "name": "bullet list with hairlines",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "hairlin",
+    "list"
+   ]
+  },
+  "E742": {
+   "name": "plain text end slide",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "plain",
+    "text"
+   ]
+  },
+  "E743": {
+   "name": "flat pastel tint backgrounds",
+   "aliases": [],
+   "concepts": [
+    "background",
+    "flat",
+    "pastel",
+    "tint"
+   ]
+  },
+  "E744": {
+   "name": "silhouette crowd queue at a booth",
+   "aliases": [],
+   "concepts": [
+    "booth",
+    "crowd",
+    "queue",
+    "silhouette"
+   ]
+  },
+  "E745": {
+   "name": "three numbered rows of big figures",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "number",
+    "rows"
+   ]
+  },
+  "E746": {
+   "name": "comparison table of country rows",
+   "aliases": [],
+   "concepts": [
+    "comparison",
+    "country",
+    "rows",
+    "table"
+   ]
+  },
+  "E747": {
+   "name": "bullet list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E748": {
+   "name": "text card over picture band",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "photo",
+    "streak",
+    "text"
+   ]
+  },
+  "E749": {
+   "name": "ornate clock tower illustration",
+   "aliases": [],
+   "concepts": [
+    "dial",
+    "illustration",
+    "ornate",
+    "skyline"
+   ]
+  },
+  "E750": {
+   "name": "duotone portrait of a person",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "photo",
+    "portrait"
    ]
   }
  },
@@ -6905,55 +7045,14 @@
   },
   "evening-2026-12-16": {
    "elements": [
-    "E729",
-    "E003",
-    "E730",
-    "E731",
-    "E732",
-    "E007",
-    "E096",
-    "E018",
-    "E095",
-    "E106",
-    "E107",
-    "E113",
-    "E118",
-    "E249",
-    "E251",
-    "E308",
-    "E317",
-    "E482",
-    "E633",
-    "E634",
-    "E635",
-    "E636",
-    "E637",
-    "E638",
-    "E639",
-    "E640",
-    "E647",
-    "E733",
-    "E734",
-    "E735",
-    "E736",
-    "E737",
-    "E645"
+    "E748",
+    "E749",
+    "E750"
    ],
    "phrases": [
-    "toll barrier gate with striped boom arm",
-    "clock dial on arch",
-    "ticket prop",
-    "ornate arch gateway",
-    "crowd silhouette along the foot",
-    "sunburst rays",
-    "sun disc on a horizon with clouds",
-    "duotone portrait of a man in sunglasses",
-    "headline over card over art",
-    "numbered rows list",
-    "bullet list",
-    "solid text-only slide",
-    "flat illustrated vector scene",
-    "data rows table"
+    "text card over picture band",
+    "ornate clock tower illustration",
+    "duotone portrait of a person"
    ]
   }
  }
