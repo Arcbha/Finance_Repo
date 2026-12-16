@@ -53,8 +53,15 @@ def now():
 
 
 def ts(s):
+    """UTC "...Z" stamps (jobs) and ISO stamps with an offset (build requests use IST +05:30, E-104: the old Z-only parse read
+    them as 1970, so the cover auto-pick's "already queued" check never held and every kick queued another pick)"""
     try:
         return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except Exception:
+        pass
+    try:
+        d = datetime.fromisoformat(str(s))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
     except Exception:
         return datetime(1970, 1, 1, tzinfo=timezone.utc)
 
@@ -349,6 +356,9 @@ def cover_pick_fallback(jobs, reqs):
         post = m.group(1)
         if any(r.get("slug") == post and r.get("hold_cover") is True for r in reqs):
             continue
+        if any(r.get("kind") == "revise" and r.get("slug") == post and r.get("by") == "auto-pick"
+               and r.get("status") in ("pending", "running", "limited", "retry") for r in reqs):
+            continue                                   # a pick is already waiting its turn: never queue a second
         if any(r.get("kind") == "revise" and r.get("slug") == post and (r.get("cover_only") or (str(r.get("note", "")).startswith("Cover option")
                and ts(r.get("added", "")) >= ts(j.get("updated", "")))) for r in reqs):
             continue
