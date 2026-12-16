@@ -68,14 +68,18 @@
   {
    "stage": "fix-1",
    "at": "2026-12-16T17:59:02Z"
+  },
+  {
+   "stage": "fix-2",
+   "at": "2026-12-16T18:07:11Z"
   }
  ],
  "command": "/deepdive evening 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-1",
+ "stage": "fix-2",
  "next": "slides 2-8 art + build",
- "updated": "2026-12-16T17:59:02Z",
+ "updated": "2026-12-16T18:07:11Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

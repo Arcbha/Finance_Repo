@@ -279,29 +279,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:45:25Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#FFFDF6",
-     "to": "#8B1A1E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": "#FFFDF6",
-     "to": "#1F1A1C"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": "light",
-     "to": "dark"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T09:35:04Z",
@@ -450,6 +427,24 @@
      "path": "slides[3].copy[2]",
      "from": null,
      "to": "So each $1 million round-trip costs the desk about $550."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:06:05Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "STT is the securities transaction tax on derivatives.",
+     "to": "STT is the securities transaction tax."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "India's toll is about 265 times America's.",
+     "to": "India's toll is many times America's."
     }
    ]
   }
@@ -3703,74 +3698,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T16:21:25Z",
-   "changed": 17,
-   "changes": [
-    {
-     "path": "slides[1].copy[2]",
-     "from": "Close, 16 Dec: ₹103.24.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "Prior day, 15 Dec: ₹98.56.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Quarter, Q2 FY27: ₹26.3 crore loss.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": "Revenue, Q2 FY27: ₹852.4 crore.",
-     "to": null
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
-     "to": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro"
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "Revenue, Q2 FY27: ₹852.4 crore.",
-     "to": null
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": "Operating cost, elevated: ₹46 crore.",
-     "to": null
-    },
-    {
-     "path": "slides[4].copy[4]",
-     "from": "EBITDA: ₹5.9 crore.",
-     "to": null
-    },
-    {
-     "path": "slides[4].copy[5]",
-     "from": "Net result: ₹26.3 crore loss.",
-     "to": null
-    },
-    {
-     "path": "slides[5].bullets[0]",
-     "from": "Air freight ends mid-Q3 — shipments revert to sea freight.",
-     "to": "Carmaker talks cover most volume by December."
-    },
-    {
-     "path": "slides[5].bullets[1]",
-     "from": "Carmaker talks — cost-sharing covers the German customer and US.",
-     "to": "Profitability is guided to improve from Q3."
-    },
-    {
-     "path": "slides[5].bullets[2]",
-     "from": "Profit guided up — profitability improves from Q3.",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T17:00:18Z",
    "changed": 2,
    "changes": [
@@ -3877,6 +3804,24 @@
      "path": "slides[4].copy[2]",
      "from": "The firms that priced these markets now pay it.",
      "to": "Firms that priced these markets now pay it."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:07:03Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": "April's tax made the toll the world's highest.",
+     "to": "After April's tax hike, India's toll is the world's highest."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "STT is the securities transaction tax on derivatives.",
+     "to": "STT is the securities transaction tax."
     }
    ]
   }
@@ -7254,54 +7199,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T16:25:40Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
-    },
-    {
-     "path": "slides[5].bullets[1]",
-     "from": "Profitability improves from Q3, the company guides.",
-     "to": "Profitability improves from Q3, it guides."
-    },
-    {
-     "path": "slides[5].bullets[2]",
-     "from": null,
-     "to": "Sea freight returns."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
-     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Profitability improves from Q3, the company guides.",
-     "to": "Profitability improves from Q3, it guides."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": null,
-     "to": "Sea freight returns."
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
-     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T16:55:03Z",
    "changed": 2,
    "changes": [
@@ -7370,6 +7267,24 @@
     {
      "path": "slides[4].copy[1]",
      "from": "265× the American toll.",
+     "to": "India's toll is many times America's."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T18:06:05Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "STT is the securities transaction tax on derivatives.",
+     "to": "STT is the securities transaction tax."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "India's toll is about 265 times America's.",
      "to": "India's toll is many times America's."
     }
    ]

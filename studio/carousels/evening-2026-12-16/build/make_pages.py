@@ -15,12 +15,14 @@ ART = "assets/seedream"
 
 
 def mk(s):
-    """*accent* → <em>, *^gain* → .g-up, *_loss* → .g-dn ; everything else escaped"""
+    """**bold** → <b>, *^gain* → .g-up, *_loss* → .g-dn ; any other *accents* print plain (no literal asterisks)"""
     t = html.escape(s)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\*_([^*]+)_\*", r"<span class=\"g-dn\">\1</span>", t)
     t = re.sub(r"\*\^([^*]+)\^\*", r"<span class=\"g-up\">\1</span>", t)
-    t = re.sub(r"\*([^*]+)\*", r"<em class=\"accent\">\1</em>", t)
-    return t
+    # any leftover emphasis markers: print the words, drop the asterisks
+    t = re.sub(r"\*([^*]+)\*", r"<b>\1</b>", t)
+    return t.replace("*", "")
 
 
 def cols(pal):
@@ -105,7 +107,7 @@ def build():
         extra=f'<div class="ticket"><span class="g-follow">{mk(s["follow3"])}</span></div>')
 )
     parts[-1] = parts[-1].replace('<img class="g-pic top" src="../assets/seedream/slide-3.png" alt="">',
-        '<img class="g-pic top" src="../assets/seedream/slide-3.png" alt="">')
+        '<img class="g-pic top" style="top:124px;height:calc(52% - 124px)" src="../assets/seedream/slide-3.png" alt="">')
     parts[-1] = parts[-1].replace('<div class="g-text bottom">', '<div class="g-text bottom" style="bottom:206px">')
     # s4 stack-top-left : art at the foot, words up top
     n, s = 4, S[3]

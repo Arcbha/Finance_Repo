@@ -1,11 +1,11 @@
 FAIL — 2 gate(s)
-carousel evening-2026-12-16 · 8 slides · colour festival-toll-gate · 2026-12-16 17:58 UTC
+carousel evening-2026-12-16 · 8 slides · colour festival-toll-gate · 2026-12-16 18:07 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last
 ✓ Cover headline · 6 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:22/38 2:32/50 3:46/50 4:22/50 5:25/38 6:31/50 7:7/38 8:16/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:22/38 2:32/50 3:46/50 4:22/50 5:17/38 6:31/50 7:7/38 8:16/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -22,7 +22,7 @@ carousel evening-2026-12-16 · 8 slides · colour festival-toll-gate · 2026-12-
 ◦ Font rotation · no fonts.head · taste signal — fix it or say in notes.md why the post is better without it · one headline face per post, not used by the last 6 posts or 5 reels
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✗ Cover moves · slide 1 is a still · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
-◦ Depth (not flat) · slide 2 flat 56% · cinema 0.91; slide 3 flat 59% · cinema 1.08; slide 4 flat 65% · cinema 1.85; slide 6 flat 80% · cinema 1.24; slide 7 flat 76% · cinema 0.17; slide 8 flat 71% · cinema 0.53 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+◦ Depth (not flat) · slide 3 flat 65% · cinema 1.02; slide 6 flat 80% · cinema 1.24; slide 7 flat 76% · cinema 0.17; slide 8 flat 71% · cinema 0.53 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Voice not copied · no run of 4+ words shared with 2 voice page(s) · want no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md)
 ✓ Full company names · no multi-word names in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
@@ -83,9 +83,9 @@ carousel evening-2026-12-16 · 8 slides · colour festival-toll-gate · 2026-12-
 ✓ Business face · Zerodha: Nithin Kamath · slide 5 · want the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real reason. Never a stand-in scene (cows, a garden keeper) for a story whose leaders are the face (editor 2026-12-11)
 ✓ Caption · hook: One million dollars of index futures. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Same artist · slides 2–7 in the art's medium (illustration) · editor-art · want a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
-✓ Fresh build · max overlap 0.1 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-✓ Composition echo · closest evening-2026-12-11 0.704 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✗ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Fresh build · max overlap 0.11 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
+✓ Composition echo · closest evening-2026-12-11 0.691 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+✗ Sameness review · review is older than the latest render — review again · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

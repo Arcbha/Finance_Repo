@@ -18,9 +18,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** evening-2026-12-16 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “The toll is a ticket you can't skip.”
-- **Cleared before** on midday-2026-12-16 by changing: `slides[1].copy[0]` → A loss on the books, a gain on the screen.; `slides[1].copy[1]` → For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr; `slides[1].copy[2]` → Close, 16 Dec ₹103.24; `slides[1].copy[3]` → Prior day, 15 Dec ₹98.56
+- **Last seen:** evening-2026-12-16 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “India's toll is many times America's.”
 - **Cleared before** on evening-2026-12-16 by changing: `slides[3].copy[0]` → The toll is a ticket you can't skip.; `slides[3].copy[1]` → A round-trip is one buy and one sell of the same contract.; `slides[3].copy[2]` → So each $1 million round-trip costs the desk about $550.
+- **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[0]` → STT is the securities transaction tax.; `slides[4].copy[1]` → India's toll is many times America's.
 
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
@@ -36,7 +36,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** evening-2026-12-16 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** evening-2026-12-16 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
@@ -147,8 +147,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Edition copy — failed in 4 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** evening-2026-12-16 — slide 5: numbers outside fact ['265']
-- **Cleared before** on evening-2026-12-16 by changing: `slides[0].chromeColors.swipe` → #FFFFFF; `slides[0].chromeColors.swipeBg` → #FFF4D6; `slides[2].bullets[2]` → The toll covers exchange fees, taxes and levies, and no brokerage.; `slides[2].copy[3]` → The toll covers exchange fees, taxes and levies, and no brokerage.
 - **Cleared before** on evening-2026-12-16 by changing: `slides[4].copy[1]` → India's toll is many times America's.
+- **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[0]` → STT is the securities transaction tax.; `slides[4].copy[1]` → India's toll is many times America's.
 
 ## Grid crop — failed in 3 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — 'India's $550 toll ' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges

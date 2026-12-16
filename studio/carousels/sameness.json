@@ -36,7 +36,8 @@
     "water-level gauge with red marker on a wall",
     "water-level gauge marks on a stone wall with a red marker line",
     "seated figure beside a wall clock in an arched window",
-    "seated wrestler beside arched window with clock dial"
+    "seated wrestler beside arched window with clock dial",
+    "clock dial on arch"
    ],
    "concepts": [
     "dial"
@@ -128,7 +129,9 @@
    "name": "sun disc on a horizon",
    "aliases": [
     "red sun disc behind figures",
-    "wrestlers grappling with red sun disc behind on cover"
+    "wrestlers grappling with red sun disc behind on cover",
+    "sunburst rays",
+    "sun disc on a horizon with clouds"
    ],
    "concepts": [
     "disc",
@@ -797,7 +800,8 @@
     "silver rupee symbol blade across the face on cover",
     "cover clip loop of the face",
     "masked visor portrait of a woman in black",
-    "visor portrait of a woman in black photo"
+    "visor portrait of a woman in black photo",
+    "duotone portrait of a man in sunglasses"
    ],
    "concepts": [
     "disc",
@@ -5232,7 +5236,9 @@
   },
   "E645": {
    "name": "ledger-style data table rows",
-   "aliases": [],
+   "aliases": [
+    "data rows table"
+   ],
    "concepts": [
     "data",
     "ledger-style",
@@ -5733,6 +5739,88 @@
     "prop",
     "s",
     "scene"
+   ]
+  },
+  "E729": {
+   "name": "toll barrier gate with striped boom arm",
+   "aliases": [],
+   "concepts": [
+    "arm",
+    "barrier",
+    "boom",
+    "gate",
+    "strip",
+    "toll"
+   ]
+  },
+  "E730": {
+   "name": "ticket prop",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "prop"
+   ]
+  },
+  "E731": {
+   "name": "ornate arch gateway",
+   "aliases": [],
+   "concepts": [
+    "arch",
+    "gateway",
+    "ornate"
+   ]
+  },
+  "E732": {
+   "name": "crowd silhouette along the foot",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "foot",
+    "silhouette"
+   ]
+  },
+  "E733": {
+   "name": "headline over card over art",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "card",
+    "headline"
+   ]
+  },
+  "E734": {
+   "name": "numbered rows list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number",
+    "rows"
+   ]
+  },
+  "E735": {
+   "name": "bullet list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E736": {
+   "name": "solid text-only slide",
+   "aliases": [],
+   "concepts": [
+    "solid",
+    "text-only"
+   ]
+  },
+  "E737": {
+   "name": "flat illustrated vector scene",
+   "aliases": [],
+   "concepts": [
+    "flat",
+    "illustrat",
+    "scene",
+    "vector"
    ]
   }
  },
@@ -6813,6 +6901,59 @@
     "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
     "wall calendar with one date circled over magazine columns",
     "centred slogan poster over bare ground"
+   ]
+  },
+  "evening-2026-12-16": {
+   "elements": [
+    "E729",
+    "E003",
+    "E730",
+    "E731",
+    "E732",
+    "E007",
+    "E096",
+    "E018",
+    "E095",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E249",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E733",
+    "E734",
+    "E735",
+    "E736",
+    "E737",
+    "E645"
+   ],
+   "phrases": [
+    "toll barrier gate with striped boom arm",
+    "clock dial on arch",
+    "ticket prop",
+    "ornate arch gateway",
+    "crowd silhouette along the foot",
+    "sunburst rays",
+    "sun disc on a horizon with clouds",
+    "duotone portrait of a man in sunglasses",
+    "headline over card over art",
+    "numbered rows list",
+    "bullet list",
+    "solid text-only slide",
+    "flat illustrated vector scene",
+    "data rows table"
    ]
   }
  }
