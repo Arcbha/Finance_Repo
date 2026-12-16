@@ -23,8 +23,10 @@ class DailyNewsSlidesTests(unittest.TestCase):
             directory = root / "studio/carousels/test"
             assets = directory / "assets"
             assets.mkdir(parents=True)
-            Image.new("RGB", (10, 10), "blue").save(assets / "first.png")
-            Image.new("RGB", (10, 10), "green").save(assets / "second.png")
+            for name, color in [("first.png", "blue"), ("second.png", "green")]:
+                art = Image.new("RGB", (10, 10), color)
+                art.paste("white", (0, 0, 5, 5))
+                art.save(assets / name)
             spec = {"slides": [
                 {"type": "cover", "title": "The day in markets"},
                 {"type": "news", "visual": "infographic", "image": str((assets / "first.png").relative_to(root))},
@@ -37,7 +39,7 @@ class DailyNewsSlidesTests(unittest.TestCase):
                 page = carousel.slide_html(slide, n, len(slides), carousel.THEMES[theme])
                 self.assertIn(item["headline"], page)
                 self.assertIn(".png", page)
-            Image.new("RGB", (10, 10), "blue").save(assets / "second.png")
+            (assets / "second.png").write_bytes((assets / "first.png").read_bytes())
             with self.assertRaisesRegex(carousel.SpecError, "slide 3: its visual repeats"):
                 carousel.load("test")
 

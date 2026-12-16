@@ -28,6 +28,8 @@ Type in one line so you never open the type files: **Satoshi** for display, hero
 
 ## Pull requests
 
+By default, commit and push completed, verified changes on a task branch, open a pull request into main and merge it after required checks and reviews pass. Follow any explicit request for a different target, local-only work or review before merging.
+
 For authorized studio changes in Finance_Repo or RM Inbox, merge the pull request into its intended branch once verification and required checks or reviews pass. Confirm GitHub reports it merged and verify deployment when the change ships to production. Ask only when the editor requests review before merge or a platform approval, required reviewer or unresolved check blocks the merge. Follow branch protections and report the specific blocker.
 
 ## Reply protocol

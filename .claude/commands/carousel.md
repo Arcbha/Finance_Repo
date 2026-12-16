@@ -2,6 +2,8 @@
 description: Studio carousel — a 4:5 Instagram carousel (still slides + optional video slides cut from a reel) from news/inbox/<slug> or an existing studio reel's facts. Renders, audits, previews in RM Inbox.
 argument-hint: <slug> [notes]
 ---
+For carousels apply engine/SLIDE-REVIEW.md before writing, art direction and final review. Name the expense on screen, graph comparable figures on slide 2, inspect slide 3 and the entire motion loop. The final desk must complete slide-review.json from the exports before jobs.py done.
+
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 
 Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folder: `studio/carousels/$1/`. Never spends ElevenLabs/OpenRouter credits; Seedream art via `engine/seedream.py` is pre-authorised (editor 2026-12-07), for every slide.

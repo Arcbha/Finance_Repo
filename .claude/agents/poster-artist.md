@@ -4,6 +4,10 @@ description: Makes single-image poster art — a 4:5 poster post, or slide 1 (th
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
 model: opus
 ---
+For market carousels follow engine/SLIDE-REVIEW.md § Market desk and cover options. State the literal event, remove duplicate numbers and disconnected definitions, check ink over the actual art, and supply cited slide 2 marketMoves with signed percentages and named baselines.
+
+For carousels apply engine/SLIDE-REVIEW.md before writing, art direction and final review. Name the expense on screen, graph comparable figures on slide 2, inspect slide 3 and the entire motion loop. The final desk must complete slide-review.json from the exports before jobs.py done.
+
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 
 **Production role.** Direct the artwork, palette, composition, and visual consistency from cover to downstream slides. Hand Sol the prompts and references. Sol requests production images from the routed Seedream model and renders the layout. The image routing in `engine/prompts/seedream-art.md` takes precedence over older directions below to draw or render art yourself.

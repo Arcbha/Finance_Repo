@@ -476,6 +476,17 @@ def load_news_slides(d, slides, items):
         slide["_news_theme"] = post_theme(d, n)
 
 
+def check_artwork(path, number):
+    from PIL import Image
+    try:
+        with Image.open(path) as image:
+            rgba = image.convert("RGBA")
+            if not rgba.getbbox() or all(lo == hi for lo, hi in rgba.getextrema()):
+                raise SpecError(f"slide {number}: blank artwork {path.name}")
+    except OSError as exc:
+        raise SpecError(f"slide {number}: unreadable artwork {path.name}") from exc
+
+
 def load(slug):
     d = ROOT / "studio/carousels" / slug
     p = d / "carousel.json"
@@ -507,6 +518,8 @@ def load(slug):
         for img in [s.get("image")] if s.get("image") else []:
             if not (ROOT / img).exists():
                 raise SpecError(f"slide {i}: image {img} not found (paths are repo-relative)")
+            if t in ("photo", "news"):
+                check_artwork(ROOT / img, i)
         if t == "steps" and not 2 <= len(s["items"]) <= 4:
             raise SpecError(f"slide {i} steps: 2–4 items, got {len(s['items'])}")
     return d, spec, slides, theme
@@ -844,6 +857,23 @@ async def render_html(pages, measure=True):
             tmp.write_text(doc)
             await pg.goto(tmp.as_uri())
             await pg.evaluate("document.fonts.ready")
+            # CSS photos and inline infographic images must both decode before capture.
+            broken = await pg.evaluate(r"""async () => {
+              const images = [...document.images];
+              for (const node of document.querySelectorAll('*')) {
+                for (const match of getComputedStyle(node).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) {
+                  const image = new Image();
+                  image.src = match[1];
+                  images.push(image);
+                }
+              }
+              for (const image of images) {
+                try { await image.decode(); } catch { return image.src.slice(0, 180); }
+              }
+              return null;
+            }""")
+            if broken is not None:
+                raise SpecError(f"{png.name}: blank or undecodable artwork {broken}")
             await pg.evaluate(FIT_JS)
             await pg.wait_for_timeout(60)
             await pg.screenshot(path=str(png), omit_background=transparent)
@@ -1242,6 +1272,12 @@ VAGUE = {r"\bcapped\b(?![^.]*\b(quantit|volume|price|amount|number)\w*)": "cappe
          r"^\s*(volume|scale|it|this|they)\b[^.]*\b(edge|next)\b": "whose edge / next for whom? name the subject",
          r"\bhard to copy\b(?![^.]*\b(like|such as|e\.g\.|inhaler|injectable|peptide|biosimilar))": "hard to copy: give the example",
          r"\bway out\b\s*:": "'way out: X' is a fragment; write the sentence"}
+
+
+def payment_problems(texts):
+    # Check every slot, including titles, short overlays and poster text.
+    return [f"name the expense or amount in '{t[:70]}'" for t in texts
+            if re.search(r"\b(?:paid|spent|cost|pays?|spends?)\s+(?:this|that|it)(?:\s+much)?\s*(?:$|[.!?…])", t, re.I)]
 
 
 def english_problems(s, texts):
@@ -2058,6 +2094,18 @@ def audit(slug, d, spec, slides, theme, meas):
                       "≤ 15 % of the motion under the words and their boxes (E-091)")
     check("Depth (not flat)", not dp_bad, "; ".join(dp_bad) or "cinema/flat " + " · ".join(dp_seen),
           "every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)")
+    from editorial import copy_issues, market_issues
+    reader_errors = []
+    for n, slide in enumerate(slides, 1):
+        # Raster clips have no text DOM. Their copy transcript must include every table row.
+        visible = [x["text"] for x in SHOT_TXT.get(n - 1, [])] or [x["text"] for x in meas[n - 1]]
+        transcript = [str(x) for x in (slide.get("copy") or [])]
+        errors = copy_issues(visible) + copy_issues(transcript)
+        if n == 2 and not daily_news:
+            errors += market_issues(slug, slide, transcript or visible)
+        reader_errors.extend(f"slide {n}: {e}" for e in dict.fromkeys(errors))
+    check("Reader clarity", not reader_errors, "; ".join(reader_errors) or "copy and market comparisons checked",
+          "state the event, keep each figure in one place and label the comparison base")
     # plain English on explainer / proof / data / receipt slides
     en_bad = []
     for i, s in enumerate(slides, 1):
@@ -2066,7 +2114,8 @@ def audit(slug, d, spec, slides, theme, meas):
         else:
             lab = {str(x) for x in (s.get("labels") or [])}      # labels drawn in the art are captions, not sentences (editor 2026-11-29)
             texts = [str(x) for x in (s.get("copy") or []) if str(x) not in lab]
-        b = english_problems(s, sorted(set(texts)))
+        visible = [x["text"] for x in meas[i - 1]] + [x["text"] for x in SHOT_TXT.get(i - 1, [])]
+        b = payment_problems(sorted(set(visible + texts))) + english_problems(s, sorted(set(texts)))
         if b:
             en_bad.append(f"slide {i}: " + "; ".join(b[:3]))
     check("Plain English", not en_bad, " | ".join(en_bad) or "full sentences · every % says of what · no vague shorthand",
@@ -2122,11 +2171,15 @@ def audit(slug, d, spec, slides, theme, meas):
         notes_all = (d / "notes.md").read_text(errors="ignore") if (d / "notes.md").exists() else ""
         rows_ = {m.group(1): m.group(0) for m in re.finditer(r"^\|\s*(F\d+)\s*\|.*$", notes_all, re.M)}
         cited = sorted({f for s_ in slides for f in re.findall(r"\bF\d+\b", str(s_.get("cite", "")) + " " + json.dumps(s_.get("coverTest", {})))}, key=lambda x: int(x[1:]))
+        market_refs = {ref for slide in slides for ref in re.findall(r"\bF\d+\b", json.dumps(slide.get("marketMoves", {})))}
+        cited = sorted(set(cited) | market_refs)
         weak = re.compile(r"via search|consistent with|logic of|inferred|assumed|same family|not found|unverified|single source|\?\s*\|", re.I)
         src_bad = []
         for f in cited:
             r = rows_.get(f)
             if not r:
+                if f in market_refs:
+                    src_bad.append(f"{f}: missing market baseline or value citation in notes.md")
                 continue
             cells = [c.strip() for c in r.strip().strip("|").split("|")]
             srcs = cells[2:4] if len(cells) >= 4 else []

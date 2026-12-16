@@ -72,6 +72,13 @@ class SeedanceTest(unittest.TestCase):
                 self.assertFalse(reply["usage"] is None)
                 again = studio_role.call_role_server("seedance-video", json.dumps(self.spec))
                 self.assertTrue(again["reused"])
+                # A pre-existing paid take from before the rigidity instruction is still reusable.
+                receipt = (self.root / reply["path"]).with_suffix(".seedance.json")
+                meta = json.loads(receipt.read_text())
+                old_prompt = meta["prompt"].replace(seedance.RIGID_LOCK, "")
+                meta["prompt_sha256"] = seedance.sha256(old_prompt.encode()).hexdigest()
+                receipt.write_text(json.dumps(meta))
+                self.assertTrue(studio_role.call_role_server("seedance-video", json.dumps(self.spec))["reused"])
                 self.assertEqual(len(self.created), 1)
             finally:
                 server.shutdown()

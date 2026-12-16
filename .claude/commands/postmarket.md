@@ -2,6 +2,8 @@
 description: Post-market post — gathers ET and Mint (section feeds) since the 09:15 open, picks the 4–5 things that happened in the session and what to watch next, and builds the evening carousel (with any artwork saved for it). Runs itself at 15:20 IST on market days (GitHub schedule.yml + the RM kick task → build-now) while its switch in RM Inbox → Pre & Post is on.
 argument-hint: "[YYYY-MM-DD] [notes]"
 ---
+For market carousels follow engine/SLIDE-REVIEW.md § Market desk and cover options. State the literal event, remove duplicate numbers and disconnected definitions, check ink over the actual art, and supply cited slide 2 marketMoves with signed percentages and named baselines.
+
 Post-market post for **$1** (default: today, IST). Editor 2026-11-26: the Pre & Post tab "will take care of the carousel posts which cater to important events and trade setup … and events that happened in post market". Same pipeline as `/premarket` (`.claude/commands/premarket.md`) with these differences; never spends credits. Slug `postmarket-<date>`.
 
 ## Format (editor 2026-11-27) — 8 slides, every post-market post (no summary slide — editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required")
