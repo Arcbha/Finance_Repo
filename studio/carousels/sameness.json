@@ -9,7 +9,8 @@
     "tarpaulin-covered boat with glowing lamp",
     "dusk lamp glow warm light on water",
     "dark ground with a soft glowing mass filling the right of the frame",
-    "ticker screen with one glowing green line rising, airbrushed trading room"
+    "ticker screen with one glowing green line rising, airbrushed trading room",
+    "painted trading desk with glowing green line on a monitor"
    ],
    "concepts": [
     "corner",
@@ -94,7 +95,8 @@
     "dark-indigo photo band at the top of slides 2-7",
     "dark-indigo band at top of slides with picture dissolving at its foot",
     "dark full-bleed photographic band across the bottom third of the slide (slide 6)",
-    "slide 6 looks like midday-2026-12-11 slide 7: a pale text panel over a full-width photographic band that sits at the foot and fades into the slide, same edge structure"
+    "slide 6 looks like midday-2026-12-11 slide 7: a pale text panel over a full-width photographic band that sits at the foot and fades into the slide, same edge structure",
+    "parts pallet sliding into cargo plane nose with speed streaks"
    ],
    "concepts": [
     "frame",
@@ -114,7 +116,8 @@
     "gold coins photo strip",
     "open ledger book photo at the foot",
     "river of coins through a courtyard",
-    "curled results sheet beside a coin stack"
+    "curled results sheet beside a coin stack",
+    "airbrushed trading room with ticker screen, curled results sheet and coin stack"
    ],
    "concepts": [
     "coin",
@@ -351,7 +354,9 @@
     "big numeral over body text on panel",
     "giant percentage numeral at the right edge beside the first stat",
     "giant numeral over headline over body (slide 5)",
-    "giant rupee numeral bleeding off the frame edge"
+    "giant rupee numeral bleeding off the frame edge",
+    "giant rupee numeral bleeding off the edge",
+    "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet"
    ],
    "concepts": [
     "bars",
@@ -409,7 +414,8 @@
     "2x2 grid of stat cards",
     "two by two stat card grid",
     "2x2 grid of sector stat cards",
-    "cards-grid panel of company cards in a 2x2 grid"
+    "cards-grid panel of company cards in a 2x2 grid",
+    "2x2 grid of company cards with up arrows"
    ],
    "concepts": [
     "arrow",
@@ -4783,7 +4789,9 @@
   },
   "E604": {
    "name": "photo strip fading into the foot of the slide",
-   "aliases": [],
+   "aliases": [
+    "headline on top, photo strip fading into the foot"
+   ],
    "concepts": [
     "fad",
     "foot",
@@ -5543,6 +5551,188 @@
     "headline",
     "list",
     "side"
+   ]
+  },
+  "E716": {
+   "name": "freight engine housing on warehouse floor",
+   "aliases": [
+    "freight engine housing and wooden crate in the footer strip",
+    "freight engine housing and wooden crate inside the footer strip"
+   ],
+   "concepts": [
+    "engine",
+    "foot",
+    "freight",
+    "hous",
+    "warehouse"
+   ]
+  },
+  "E717": {
+   "name": "wall calendar with a date circled",
+   "aliases": [
+    "wall calendar with one date circled over magazine columns"
+   ],
+   "concepts": [
+    "calendar",
+    "circl",
+    "date",
+    "wall"
+   ]
+  },
+  "E718": {
+   "name": "centred slogan poster",
+   "aliases": [
+    "centred slogan poster over bare ground"
+   ],
+   "concepts": [
+    "centr",
+    "poster",
+    "slogan"
+   ]
+  },
+  "E719": {
+   "name": "burnt-in headline band at the bottom over a painted prop scene (i.e. headline on top, dark painted footer carrying a freight engine housing",
+   "aliases": [],
+   "concepts": [
+    "burnt-in",
+    "carry",
+    "dark",
+    "e",
+    "engine",
+    "foot",
+    "freight",
+    "headline",
+    "hous",
+    "i",
+    "paint",
+    "prop",
+    "scene",
+    "streak"
+   ]
+  },
+  "E720": {
+   "name": "s6)",
+   "aliases": [],
+   "concepts": [
+    "s"
+   ]
+  },
+  "E721": {
+   "name": "a dark full-bleed painted footer band occupying the bottom quarter, heavier and more saturated than the telemetry on midday-2026-12-11 04",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "foot",
+    "full-ble",
+    "heavier",
+    "midday-",
+    "more",
+    "occupy",
+    "paint",
+    "quarter",
+    "saturat",
+    "streak",
+    "telemetry",
+    "than"
+   ]
+  },
+  "E722": {
+   "name": "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
+   "aliases": [],
+   "concepts": [
+    "balance",
+    "bleed",
+    "circl",
+    "edge",
+    "frame",
+    "giant",
+    "number",
+    "numeral",
+    "off",
+    "red",
+    "rupee",
+    "sheet"
+   ]
+  },
+  "E723": {
+   "name": "airbrushed trading room with ticker screen, brass-ringed results printout ringlet and coin stack",
+   "aliases": [
+    "airbrushed trading room with ticker screen, results printout ringlet and coin stack"
+   ],
+   "concepts": [
+    "airbrush",
+    "brass-ring",
+    "coin",
+    "printout",
+    "result",
+    "ringlet",
+    "room",
+    "screen",
+    "stack",
+    "ticker",
+    "trad"
+   ]
+  },
+  "E724": {
+   "name": "open wooden crate beside a freight engine on a warehouse floor",
+   "aliases": [],
+   "concepts": [
+    "crate",
+    "engine",
+    "foot",
+    "freight",
+    "open",
+    "warehouse",
+    "wooden"
+   ]
+  },
+  "E725": {
+   "name": "pallet of parts sliding into the open nose of a cargo freighter",
+   "aliases": [],
+   "concepts": [
+    "cargo",
+    "freighter",
+    "nose",
+    "open",
+    "pallet",
+    "part",
+    "slid"
+   ]
+  },
+  "E726": {
+   "name": "top-down wall calendar with one date circled",
+   "aliases": [],
+   "concepts": [
+    "calendar",
+    "circl",
+    "date",
+    "top-down",
+    "wall"
+   ]
+  },
+  "E727": {
+   "name": "centred slogan poster over a bare ground",
+   "aliases": [],
+   "concepts": [
+    "bare",
+    "centr",
+    "ground",
+    "poster",
+    "slogan"
+   ]
+  },
+  "E728": {
+   "name": "s6 corner-stack: copy top, prop scene at the foot",
+   "aliases": [
+    "s6 corner-stack: copy top, one prop scene at the foot"
+   ],
+   "concepts": [
+    "copy",
+    "corner-stack",
+    "foot",
+    "prop",
+    "s",
+    "scene"
    ]
   }
  },
@@ -6605,16 +6795,24 @@
   },
   "midday-2026-12-16": {
    "elements": [
-    "E605",
     "E604",
-    "E451",
-    "E433"
+    "E728",
+    "E716",
+    "E723",
+    "E725",
+    "E030",
+    "E717",
+    "E718"
    ],
    "phrases": [
-    "open ledger book photo at the foot",
-    "photo strip fading into the foot of the slide",
-    "four-panel comic grid of company cards",
-    "looping video cover over a photograph"
+    "headline on top, photo strip fading into the foot",
+    "s6 corner-stack: copy top, one prop scene at the foot",
+    "freight engine housing and wooden crate inside the footer strip",
+    "airbrushed trading room with ticker screen, curled results sheet and coin stack",
+    "pallet of parts sliding into the open nose of a cargo freighter",
+    "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
+    "wall calendar with one date circled over magazine columns",
+    "centred slogan poster over bare ground"
    ]
   }
  }

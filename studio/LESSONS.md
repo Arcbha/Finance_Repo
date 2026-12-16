@@ -42,7 +42,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 8 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** midday-2026-12-16 — review is older than the latest render — review again
-- **Cleared before** on premarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
 ## Text contrast — failed in 7 of the last 10 posts

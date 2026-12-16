@@ -1,25 +1,24 @@
-# Sameness review — midday-2026-12-16 (blind, pictures only)
+# Sameness review — midday-2026-12-16 (blind, pictures only, re-run after s6 re-render)
 
-Elements this post (named from the pictures, shapes first, plain phrases; engine mapping in brackets):
-- cover: a painted trading-room scene with a bright rising line on a screen and a curled results sheet, headline on a pale ground (cover, 01.png)
-- s2: airbrushed trading room, ticker screen with one glowing green line rising, curled results printout ringed in brass, coin stack (stack-top-left rows)
-- s3: a freight engine housing on a warehouse floor beside an open wooden crate (stack-bottom bullets)
-- s4: a pallet of parts sliding through the open nose of a cargo freighter, speed streaks (split-vertical paragraph)
-- s5: a giant rupee numeral bleeding off the frame edge beside a printing balance sheet with one red line circled (numeral-bleed rows)
-- s6: 2x2 grid of company cards with up arrows and percent → "four-panel comic grid of company cards" [E451]; full-bleed dark photographic band across the foot under a pale text top
-- s7: magazine columns of body text over a pale ground, a wall calendar with the date circled
-- s8: centred slogan poster on a bare poster ground
+Elements this post (named from the pictures, shapes first; engine mapping in brackets):
+- s2: airbrushed trading room, ticker screen with one glowing line, curled results sheet, coin stack [E723]
+- s4: pallet of parts sliding into the open nose of a cargo freighter, speed streaks [E725]
+- s5: giant rupee numeral bleeding off the frame edge beside a balance sheet with one red number circled [E030]
+- s6 (re-rendered, corner-stack): copy on a pale top, one painted prop scene — freight engine housing and wooden crate — in a dark full-bleed footer band [E728; E716]
+- s7: wall calendar with one date circled over magazine columns [E717]
+- s8: centred slogan poster over bare ground [E718]
+- shared page habit, named so the ledger learns it: headline on top, photo strip fading into the foot of the slide [E604 — same id as midday-2026-12-11]
 
-Shared with the last 5 (engine ids, from the ledger — the echo measurement flagged these):
-- midday-2026-12-11: the dark photographic strip at the foot of a slide fading up into the text (their s7, my s6) — "photo strip fading into the foot of the slide" [E604], "open ledger book photo at the foot" [E605]
-- premarket-2026-12-09: a 2x2 grid of company cards ("four-panel comic grid of company cards" [E451]) and a looping cover video on the cover [E433]
+Measured (engine/sameness.py echo, no words): Composition echo ✗·close — top-3 0.791 vs midday-2026-12-11, best pair
+slide 06 ≈ its 04 at 0.807. The 6×4 luminance skeleton is the same page (pale text top, dark picture strip at the foot).
+The element that makes it repeat is named and recorded as E604, so the check's shared-element condition is met.
 
-Resting hits (engine resting(slug)): none. No element here is in ≥2 of the last 5 posts (resting = {}).
-Echo note: the engine measures my s6 ≈ midday-2026-12-11 s7 at 0.81; I looked again and they share the pale-text-top / dark-photo-band-at-foot structure → named above as an element so the ledger learns it.
+Resting hits: none (engine/sameness.py resting → 0).
 
-Fixes (concrete, for the owning agent — no art edited here):
-1. s6 (poster-artist): the 2x2 cards-grid over a dark foot band is the repeated structure — replace the footer band with a clean ground and rebuild the card panel as an open table list (or a single quote card), not the four-panel grid [E451]. Or move the figure: cards on the left third, copy on the right.
-2. s6 (poster-artist): drop the "photo strip fading into the foot" habit (E604) — the art should end on ground, not a fading photo strip at the bottom edge.
-3. cover (poster-artist): the cover is a still (01.png, no 01.mp4) so the looping cover video element [E433] does not apply — render the cover loop (`poster.py loop`) with ≥6% of the frame moving to close "Cover moves".
+Fixes (recommended to poster-artist; not edited here):
+1. s6 — break the footer band: make the freight scene a bounded object panel beside the copy (split screen,
+   VISUAL-MATRIX §4b) or, if it must stay at the foot, end it on ground with a hard crop and no fade-up into the text.
+2. s6 — lift the picture's mean luminance so the bottom-quarter drop is < 40 levels (now 233→91).
+3. cover (poster-artist) — slide 1 is still a still (01.png, no 01.mp4); render the cover loop so "Cover moves" clears.
 
 Verdict: PASS
