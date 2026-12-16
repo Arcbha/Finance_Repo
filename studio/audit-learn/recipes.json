@@ -52,13 +52,70 @@
    ]
   },
   {
-   "post": "evening-2026-12-16-cover",
+   "post": "midday-2026-12-16-cover",
    "kind": "poster",
-   "at": "2026-12-16T16:43:50Z",
-   "changed": 0,
+   "at": "2026-12-16T15:38:26Z",
+   "changed": 13,
    "changes": [
     {
-     "path": "(no spec change: assets, page or engine)"
+     "path": "artifacts.art.marks",
+     "from": "plates rendered in the Seedream stage: option-a.png and option-c.png, 1280×1600;",
+     "to": "Seedream option-a.png 1280×1600 upscaled with engine/upscale.py --min-short 2700"
+    },
+    {
+     "path": "artifacts.art.source",
+     "from": null,
+     "to": "assets/seedream/option-a.png"
+    },
+    {
+     "path": "artifacts.art.src",
+     "from": "assets/seedream/option-a.png",
+     "to": "assets/seedream/option-a-x2.10938.png"
+    },
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/midday-2026-12-16-cover/assets/seedream/option-a.png",
+     "to": "studio/posters/midday-2026-12-16-cover/assets/seedream/option-a-x2.10938.png"
+    },
+    {
+     "path": "coverTest.contrast",
+     "from": null,
+     "to": "15.2"
+    },
+    {
+     "path": "coverTest.gap",
+     "from": null,
+     "to": "Why the stock rose on a quarter that lost money — and who eats the freight bill "
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": "a cast-aluminium part in cargo-orange freight straps over a teal sea with a cont",
+     "to": "fruit character recast as a cast-aluminium part strapped in cargo-orange freight"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": "speed smear, leading-edge glow, hazy layered depth, blurred foreground silhouett",
+     "to": "airbrushed painterly medium, speed smear behind the hero, light bloom on its fro"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": "airbrushed digital painting with speed smear",
+     "to": "airbrushed digital painting"
+    },
+    {
+     "path": "coverTest.oneThing",
+     "from": null,
+     "to": "A cast-aluminium part races through lilac haze while the sea-freight ship sits s"
+    },
+    {
+     "path": "coverTest.route",
+     "from": "new",
+     "to": "reimagine"
+    },
+    {
+     "path": "coverTest.score",
+     "from": null,
+     "to": "5"
     }
    ]
   }
@@ -125,74 +182,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "postmarket-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-12T23:57:41Z",
-   "changed": 12,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
-     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": null,
-     "to": "Banks said no to the Fed."
-    },
-    {
-     "path": "coverTest.focal",
-     "from": null,
-     "to": "bank facade in the main spotlight"
-    },
-    {
-     "path": "coverTest.gap",
-     "from": null,
-     "to": "headline sits on dark house above arch, clear of beams"
-    },
-    {
-     "path": "coverTest.language.fresh",
-     "from": null,
-     "to": "the bank facade standing in the main spotlight, refusing the Fed's script"
-    },
-    {
-     "path": "coverTest.language.kept",
-     "from": null,
-     "to": "the gilded theatre, its dark house and the two spotlight beams"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": null,
-     "to": "photograph"
-    },
-    {
-     "path": "coverTest.mode",
-     "from": null,
-     "to": "reimagine"
-    },
-    {
-     "path": "coverTest.oneThing",
-     "from": null,
-     "to": "banks refuse the Fed's script"
-    },
-    {
-     "path": "coverTest.tension",
-     "from": null,
-     "to": "no"
-    },
-    {
-     "path": "moves[0]",
-     "from": null,
-     "to": "market session staged as a curtain call, each prop one story"
-    },
-    {
-     "path": "seedreamAsset",
-     "from": null,
-     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-11-cover",
    "kind": "poster",
@@ -271,6 +260,19 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T15:38:38Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/midday-2026-12-16-cover/assets/seedream/option-a-x2.10938.png",
+     "to": "assets/seedream/option-a-x2.10938.png"
     }
    ]
   }

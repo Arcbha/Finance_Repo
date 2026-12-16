@@ -49,16 +49,20 @@
    "stage": "adopted",
    "at": "2026-12-16T15:31:31Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "cover-final",
+   "at": "2026-12-16T15:38:46Z"
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-concepts",
- "updated": "2026-12-16T15:31:31Z",
+ "stage": "cover-final",
+ "updated": "2026-12-16T15:38:46Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "flash",
  "progress": "",
  "next": "cover concepts html",
  "cost": {

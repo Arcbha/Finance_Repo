@@ -1,7 +1,7 @@
 ✓ Size: 2160×2700
 ✓ Type style: Archivo + Inter · no squeezed type
 ✓ Cover typography: grid-safe headline with stable strokes at 360 px
-✗ Picture resolution: option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look
+✓ Picture resolution: 1 picture(s), none blown up past ×1.25
 ✓ Fonts: all loaded
 ✓ Text roles: 2 measured
 ✓ Text in frame: all inside
@@ -13,13 +13,13 @@
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
 ✓ Cover budget: 7 words · 1 groups · editor sub-heading 20 words at 32 px
-◦ Cover test: missing/low: oneThing, gap, typePx ? (≥ 120), contrast ? (≥ 7), score 0/5  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest
+✓ Cover test: 5/5 · Rico Auto lost money. Its stock rose.
 ✓ Cover story: metaphor · shows: A cast-aluminium part streaks through lilac haze in cargo-orange straps while a tiny container ship sits still on the teal sea below.
-✓ Cover route: abstract · last: midday-2026-12-15-cover direct, premarket-2026-12-16-cover abstract
-✗ Editor art kept: coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086); reimagine changed the medium (airbrushed digital painting → airbrushed digital painting with speed smear): keep the picture's medium  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat
+◦ Cover route: abstract — and so were postmarket-2026-12-16-cover, evening-2026-12-16-cover: make this one direct  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side
+✓ Editor art kept: reimagine · airbrushed digital painting · fresh: fruit character recast as a cast-aluminium part strapped in cargo-orange freight
 ✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
 ✓ No box behind Swipe: the footer sits on the picture
 ◦ Data becomes a world: missing: no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference
 ✓ Taste references: 1 (studio/editor-assets/midday-2026-12-16/cover-bm-20261128-191440-shots-13-midday-2026-12-16-x4.png)
 ◦ New move: the fast option costs money: one painted part streaking through haze over a slow container ship — the expensive choice is the one that flies  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
-✓ Rotation: vs premarket-2026-12-16-cover: different
+✓ Rotation: vs evening-2026-12-16-cover: different

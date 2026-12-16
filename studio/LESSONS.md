@@ -7,13 +7,13 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Editor art kept — failed in 9 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same me
-- **Cleared before** on postmarket-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-16-cover by changing: `coverTest.base` → assets/seedream/option-a-x2.10938.png
 
 ## Picture resolution — failed in 8 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — a-art.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok o
-- **Cleared before** on postmarket-2026-12-16-cover by changing: `artifacts.art.src` → assets/seedream/option-a-x2.10938.png; `seedreamAsset` → studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a-x2.10938.png
 - **Cleared before** on evening-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-16-cover by changing: `artifacts.art.marks` → Seedream option-a.png 1280×1600 upscaled with engine/upscale.py --min-short 2700; `artifacts.art.source` → assets/seedream/option-a.png; `artifacts.art.src` → assets/seedream/option-a-x2.10938.png; `coverTest.base` → studio/posters/midday-2026-12-16-cover/assets/seedream/option-a-x2.10938.png
 
 ## Header contrast (pixels) — failed in 7 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
