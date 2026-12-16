@@ -520,6 +520,112 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-16",
+   "kind": "carousel",
+   "title": "Rico Auto lost money. Its stock rose.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/01.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/02.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/03.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/04.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/05.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/06.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/07.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/08.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The reason sits in a ₹46 crore freight bill. Here is the whole chain, in plain words.",
+   "rendered": "2026-12-16T15:45:12Z",
+   "created": "2026-12-16T07:08:36Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-16-cover",
+    "chosen": "a",
+    "why": "Editor's final pick: option a",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The part that flew",
+      "idea": "The bookmark's speeding orange is recast as a cast-aluminium engine housing strapped with cargo-orange freight straps, streaking over a teal sea where a tiny container ship barely moves. The fast option is the expensive one; the cheap one sits still far below.",
+      "beats": "one-glance mechanism: freight that flew (₹46 crore) against freight that sailed; ink claim on the flat lilac haze above the smear, LOST in loss, ROSE in gain",
+      "src": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The part flew business class",
+      "idea": "An editorial photograph inside an aircraft cabin: a raw cast-aluminium housing buckled into a window seat, a blank cargo-orange tag looped on it like a boarding tag, open teal sea through the oval window. A seat for a part is the cost of air freight.",
+      "beats": "witty, literal: a machine part treated as a passenger, the joke is the mechanism; ink claim on a paper plate over the plain cabin wall, LOST in loss, ROSE in gain",
+      "src": "studio/posters/midday-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.5
+     }
+    },
+    "tokens": {
+     "input": 12,
+     "output": 1342,
+     "cache_read": 333666,
+     "cache_write": 51831,
+     "total": 386851
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-16T14:20:34+00:00",
+    "kind": "resume",
+    "total_pct": 26.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "evening-2026-12-16",
    "kind": "carousel",
    "title": "India's $550 toll on one trade",
@@ -657,77 +763,6 @@
     "finished": "2026-12-16T14:25:28+00:00",
     "kind": "resume",
     "total_pct": 24.0,
-    "runs": 2
-   }
-  },
-  {
-   "slug": "midday-2026-12-16",
-   "kind": "carousel",
-   "title": "Rico Auto lost money. Its stock rose.",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg",
-     "full": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The reason sits in a ₹46 crore freight bill. Here is the whole chain, in plain words.",
-   "rendered": "2026-12-16T14:20:28Z",
-   "created": "2026-12-16T07:08:36Z",
-   "coverOptions": {
-    "poster": "midday-2026-12-16-cover",
-    "chosen": "a",
-    "why": "Awaiting the editor's pick. Option a (same-art) keeps the bookmark's own airbrushed speed language and carries the claim on flat lilac haze; option c (wild) is the cabin photograph in the stock's editorial voice.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The part that flew",
-      "idea": "The bookmark's speeding orange is recast as a cast-aluminium engine housing strapped with cargo-orange freight straps, streaking over a teal sea where a tiny container ship barely moves. The fast option is the expensive one; the cheap one sits still far below.",
-      "beats": "one-glance mechanism: freight that flew (₹46 crore) against freight that sailed; ink claim on the flat lilac haze above the smear, LOST in loss, ROSE in gain",
-      "src": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The part flew business class",
-      "idea": "An editorial photograph inside an aircraft cabin: a raw cast-aluminium housing buckled into a window seat, a blank cargo-orange tag looped on it like a boarding tag, open teal sea through the oval window. A seat for a part is the cost of air freight.",
-      "beats": "witty, literal: a machine part treated as a passenger, the joke is the mechanism; ink claim on a paper plate over the plain cabin wall, LOST in loss, ROSE in gain",
-      "src": "studio/posters/midday-2026-12-16-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 1.0,
-      "minutes": 0.5
-     }
-    },
-    "tokens": {
-     "input": 12,
-     "output": 1342,
-     "cache_read": 333666,
-     "cache_write": 51831,
-     "total": 386851
-    },
-    "minutes": 0.5,
-    "failovers": 0,
-    "finished": "2026-12-16T14:20:34+00:00",
-    "kind": "resume",
-    "total_pct": 26.0,
     "runs": 2
    }
   },
