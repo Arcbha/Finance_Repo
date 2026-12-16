@@ -5,6 +5,9 @@
   "item": "2026-12-16-evening",
   "prefer": "B",
   "added": "2026-12-16T19:32:55+05:30",
-  "status": "pending",
-  "by": "scheduler"
+  "status": "running",
+  "by": "scheduler",
+  "started": "2026-12-16T20:00:21+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
