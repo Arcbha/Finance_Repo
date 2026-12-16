@@ -1,13 +1,13 @@
 {
  "texts": [
   {
-   "role": "label",
-   "text": "16 December · Open",
-   "px": 26,
-   "l": 74,
-   "r": 326,
-   "t": 140,
-   "b": 171,
+   "role": "copy",
+   "text": "16 DECEMBER · OPEN",
+   "px": 30,
+   "l": 72,
+   "r": 1008,
+   "t": 914.0625,
+   "b": 950.0625,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -20,11 +20,11 @@
   {
    "role": "headline",
    "text": "Trade deal signed. AI trade is not.",
-   "px": 120,
-   "l": 74,
-   "r": 541.40625,
-   "t": 186,
-   "b": 546,
+   "px": 92,
+   "l": 72,
+   "r": 1008,
+   "t": 968.0625,
+   "b": 1141,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -35,19 +35,19 @@
    "squeeze": 0
   },
   {
-   "role": "sub",
-   "text": "The tape holds one folder; the wire never stops unwinding.",
-   "px": 34,
-   "l": 74,
-   "r": 594,
-   "t": 555,
-   "b": 639.3125,
+   "role": "figure",
+   "text": "Heat leaves a trade",
+   "px": 46,
+   "l": 72,
+   "r": 1008,
+   "t": 1184,
+   "b": 1234,
    "cite": "",
    "bleed": false,
    "hero": false,
-   "sub": true,
+   "sub": false,
    "fams": [
-    "Inter"
+    "Archivo"
    ],
    "squeeze": 0
   }
@@ -55,51 +55,64 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "option-c-x3.png",
+   "src": "base-editor-art-x4.png",
+   "nat": [
+    2072,
+    1608
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1.68,
+   "ok": true
+  },
+  {
+   "src": "option-a-x3.png",
    "nat": [
     3840,
     4800
    ],
    "shown": [
-    3840,
-    4800
+    1080,
+    1350
    ],
-   "up": 2,
-   "ok": true
+   "up": 0.56,
+   "ok": false
   }
  ],
  "title": [
   {
-   "l": 74,
-   "r": 496.015625,
-   "t": 181,
-   "b": 311,
+   "l": 72,
+   "r": 862.640625,
+   "t": 961.0625,
+   "b": 1061.0625,
    "family": "Archivo",
-   "bridge": 6.5
+   "bridge": 4.49
   },
   {
-   "l": 74,
-   "r": 380.40625,
-   "t": 301,
-   "b": 431,
+   "l": 72,
+   "r": 514.09375,
+   "t": 1047.53125,
+   "b": 1147.53125,
    "family": "Archivo",
-   "bridge": 6.5
+   "bridge": 4.49
   },
   {
-   "l": 380.40625,
-   "r": 470.015625,
-   "t": 301,
-   "b": 431,
+   "l": 514.09375,
+   "r": 657.375,
+   "t": 1047.53125,
+   "b": 1147.53125,
    "family": "Archivo",
-   "bridge": 6.5
+   "bridge": 6.65
   },
   {
-   "l": 74,
-   "r": 541.40625,
-   "t": 421,
-   "b": 551,
+   "l": 657.375,
+   "r": 683.8125,
+   "t": 1047.53125,
+   "b": 1147.53125,
    "family": "Archivo",
-   "bridge": 6.5
+   "bridge": null
   }
  ]
 }

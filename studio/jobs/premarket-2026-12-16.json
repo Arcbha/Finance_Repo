@@ -47,13 +47,18 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-16T03:28:56Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T03:37:16Z",
+   "note": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-finish",
- "updated": "2026-12-16T03:28:56Z",
+ "updated": "2026-12-16T03:37:16Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -85,5 +90,6 @@
   "finished": "2026-12-16T02:20:36+00:00",
   "kind": "premarket"
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
 }

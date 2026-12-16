@@ -67,8 +67,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Editor art kept — failed in 8 of the last 10 posts
 - **Last seen:** premarket-2026-12-16 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086); reimagine of a photo: the photo must reach the poster as an <img> (coverTe
-- **Cleared before** on postmarket-2026-12-11-cover by changing: `coverTest.base` → studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11; `coverTest.claim` → Banks said no to the Fed.; `coverTest.focal` → bank facade in the main spotlight; `coverTest.gap` → headline sits on dark house above arch, clear of beams
 - **Cleared before** on premarket-2026-12-11-cover by changing: `coverTest.artMedium` → photo; `coverTest.language.fresh` → the words sit above the head on still lemon, two lines, the break word in signal; `coverTest.language.kept` → the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa; `coverTest.language.medium` → photo
+- **Cleared before** on premarket-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Follow on slide 3 — failed in 7 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
@@ -106,8 +106,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-11 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].copy[1]` → The Dow fell 3.13% on the day, to 49,148.59.; `slides[1].copy[2]` → The S&P 500 fell 2.91% on the day, to 7,046.57.
 
 ## Picture resolution — failed in 6 of the last 10 posts
-- **Last seen:** premarket-2026-12-16 — option-c-x3.png 3840×4800 shown 3840×4800 (×2)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
-- **Cleared before** on premarket-2026-12-11-cover by changing: `concepts[0].from` → art/a-2x.png; `coverTest.base` → art/a-2x.png
+- **Last seen:** premarket-2026-12-16 — base-editor-art-x4.png 2072×1608 shown 1080×1350 (×1.68)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; dat
+- **Cleared before** on premarket-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Follow accent — failed in 5 of the last 10 posts
@@ -115,6 +115,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-15 — slide 3: "Follow The Rupee Magazine" not found on the render
 - **Cleared before** on midday-2026-12-11 by changing: `slides[2].chromeColors.brand` → #B3261E; `slides[2].chromeColors.swipe` → #4A5670; `slides[2].chromeColors.wm` → #0E1E3F; `slides[2].chromeInk` → dark
 - **Cleared before** on evening-2026-12-11 by changing: `(no spec change: assets, page or engine)`
+
+## Cover typography — failed in 4 of the last 10 posts
+- **Last seen:** premarket-2026-12-16 — headline ink needs at least 54 px on each side for the grid crop
+- **Cleared before** on premarket-2026-12-11-cover by changing: `coverTest.artMedium` → photo; `coverTest.language.fresh` → the words sit above the head on still lemon, two lines, the break word in signal; `coverTest.language.kept` → the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa; `coverTest.language.medium` → photo
+- **Cleared before** on premarket-2026-12-16-cover by changing: `coverTest.base` → studio/posters/premarket-2026-12-16-cover/assets/base-editor-art-x3.png; `coverTest.inspiration[0].ours` → re-shot through a thermal camera: one hand keeps the signed folder warm, the oth; `coverTest.typePx` → 126
 
 ## No earth / noir — failed in 3 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
@@ -133,8 +138,3 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-15 — slide 3: "Follow The Rupee Magazine" not visible on the render
 - **Cleared before** on evening-2026-12-10 by changing: `slides[0].chromeInk` → dark; `slides[2].followCarrier` → a small paper ticket stub tied to the courier's plum ribbon; `slides[2].followPointer` → the courier's returned scroll, its plum ribbon pointing toward the footer ticket
 - **Cleared before** on evening-2026-12-11 by changing: `(no spec change: assets, page or engine)`
-
-## Cover typography — failed in 3 of the last 10 posts
-- **Last seen:** premarket-2026-12-11 — headline ink needs at least 54 px on each side for the grid crop
-- **Cleared before** on postmarket-2026-12-11-cover by changing: `coverTest.base` → studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11; `coverTest.claim` → Banks said no to the Fed.; `coverTest.focal` → bank facade in the main spotlight; `coverTest.gap` → headline sits on dark house above arch, clear of beams
-- **Cleared before** on premarket-2026-12-11-cover by changing: `coverTest.artMedium` → photo; `coverTest.language.fresh` → the words sit above the head on still lemon, two lines, the break word in signal; `coverTest.language.kept` → the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa; `coverTest.language.medium` → photo
