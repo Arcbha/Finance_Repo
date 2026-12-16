@@ -14,16 +14,20 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-16T14:39:23Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-16T14:39:34Z"
   }
  ],
  "command": "/deepdive evening 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts-plan",
- "next": "copy review, then colorist/cover options",
- "updated": "2026-12-16T14:39:23Z",
+ "stage": "copy",
+ "next": "colorist + cover options",
+ "updated": "2026-12-16T14:39:34Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "planner",
  "progress": ""
 }
