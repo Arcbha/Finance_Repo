@@ -1,73 +1,76 @@
 {
-  "id": "postmarket-2026-12-16",
-  "started": "2026-12-16T09:57:19Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-16T09:57:19Z",
-      "note": "/postmarket 2026-12-16"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-16T10:03:36Z"
-    },
-    {
-      "stage": "facts-plan",
-      "at": "2026-12-16T10:05:05Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T10:09:38Z"
-    },
-    {
-      "stage": "cover-plates",
-      "at": "2026-12-16T10:11:20Z"
-    },
-    {
-      "stage": "cover-plates",
-      "at": "2026-12-16T10:26:39Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T10:26:40Z",
-      "note": "Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint."
-    }
+ "id": "postmarket-2026-12-16",
+ "started": "2026-12-16T09:57:19Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-16T09:57:19Z",
+   "note": "/postmarket 2026-12-16"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-16T10:03:36Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-16T10:05:05Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T10:09:38Z"
+  },
+  {
+   "stage": "cover-plates",
+   "at": "2026-12-16T10:11:20Z"
+  },
+  {
+   "stage": "cover-plates",
+   "at": "2026-12-16T10:26:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T10:26:40Z",
+   "note": "Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-16T14:24:59Z"
+  }
+ ],
+ "command": "/postmarket 2026-12-16",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-plates",
+ "updated": "2026-12-16T14:24:59Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "next": "cover concepts html + poster render + carousel --options",
+ "cost": {
+  "session_pct": 22.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/postmarket 2026-12-16",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-plates",
-  "updated": "2026-12-16T10:26:40Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "next": "cover concepts html + poster render + carousel --options",
-  "blocked": "Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint.",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 22.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 22.0,
-        "weekly_pct": 1.0,
-        "minutes": 33.7
-      }
-    },
-    "tokens": {
-      "input": 112,
-      "output": 33975,
-      "cache_read": 4483824,
-      "cache_write": 186991,
-      "total": 4704902
-    },
-    "minutes": 33.7,
-    "failovers": 0,
-    "finished": "2026-12-16T10:26:46+00:00",
-    "kind": "postmarket"
-  }
+    "minutes": 33.7
+   }
+  },
+  "tokens": {
+   "input": 112,
+   "output": 33975,
+   "cache_read": 4483824,
+   "cache_write": 186991,
+   "total": 4704902
+  },
+  "minutes": 33.7,
+  "failovers": 0,
+  "finished": "2026-12-16T10:26:46+00:00",
+  "kind": "postmarket"
+ }
 }
