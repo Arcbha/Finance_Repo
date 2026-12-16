@@ -18,16 +18,20 @@
   {
    "stage": "copy",
    "at": "2026-12-16T01:47:57Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T01:51:18Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "updated": "2026-12-16T01:47:57Z",
+ "stage": "cover-strategy",
+ "updated": "2026-12-16T01:51:18Z",
  "branch": "main",
  "where": "github",
- "agent": "sonnet",
+ "agent": "poster-artist",
  "progress": "",
- "next": "colorist + cover options"
+ "next": "Sol: cover options a/c per cover-strategy.md (Seedream), poster.py render + concepts, carousel.py --options"
 }
