@@ -524,12 +524,13 @@
    "kind": "carousel",
    "title": "Trade deal signed. The chip is cooling.",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-16/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-16/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-16/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-16/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/01.mp4"
     },
     {
      "type": "image",
@@ -568,7 +569,7 @@
     }
    ],
    "caption": "The trade deal is signed. The AI trade is not — and that is what set the open below Nifty's last close.",
-   "rendered": "2026-12-16T13:59:15Z",
+   "rendered": "2026-12-16T14:10:48Z",
    "created": "2026-12-16T01:38:43Z",
    "coverOptions": {
     "poster": "premarket-2026-12-16-cover",

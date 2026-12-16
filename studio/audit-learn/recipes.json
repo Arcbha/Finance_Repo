@@ -3245,29 +3245,6 @@
  ],
  "Cover moves": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T12:14:07Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/postmarket-2026-12-10-cover/loop.mp4"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T16:23:52Z",
@@ -3348,37 +3325,22 @@
      "to": "RBI repo rate (what it charges banks) 6.00% after a 50 basis point hike"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T14:08:48Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/premarket-2026-12-16-cover/loop.mp4"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:49:04Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[2].chromeColors.swipe",
-     "from": "#4B5873",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[2].chromeColors.wm",
-     "from": "#13284A",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": "dark",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -3503,6 +3465,17 @@
      "path": "slides[6].copy[1]",
      "from": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1",
      "to": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T14:13:49Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -4809,6 +4782,19 @@
      "path": "slides[5].copy[3]",
      "from": "The government sells 3% of Steel Authority of India in an exchange stake sale, f",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T14:10:46Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "A tariff pact is on paper; the tech sell-off is not over. Retail investors will ",
+     "to": "A tariff pact is on paper; the tech sell-off is not over."
     }
    ]
   }
@@ -6224,6 +6210,19 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16-cover",
+   "kind": "loop",
+   "at": "2026-12-16T14:09:53Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.review",
+     "from": "pass: right hand rises and opens under the chip, one wisp of heat-vapour curls u",
+     "to": "pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, "
+    }
+   ]
   }
  ],
  "Cover headline": [
@@ -6901,6 +6900,21 @@
      "path": "slides[1].dek",
      "from": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea",
      "to": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIF"
+    }
+   ]
+  }
+ ],
+ "Cover loops seamlessly": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T14:10:46Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "A tariff pact is on paper; the tech sell-off is not over. Retail investors will ",
+     "to": "A tariff pact is on paper; the tech sell-off is not over."
     }
    ]
   }

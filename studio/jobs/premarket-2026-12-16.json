@@ -106,13 +106,17 @@
   {
    "stage": "desk-fixes",
    "at": "2026-12-16T13:59:47Z"
+  },
+  {
+   "stage": "freshness2",
+   "at": "2026-12-16T14:13:50Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk-fixes",
- "updated": "2026-12-16T13:59:47Z",
+ "stage": "freshness2",
+ "updated": "2026-12-16T14:13:50Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

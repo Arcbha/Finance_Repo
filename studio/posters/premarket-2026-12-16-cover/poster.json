@@ -81,9 +81,10 @@
  "seedreamAsset": "studio/posters/premarket-2026-12-16-cover/assets/seedream/option-a-x3.png",
  "motion": {
   "engine": "seedance",
-  "action": "the right hand's fingers slowly open and close around the chip, the chip tilts a little in the loosening grip, and a thin wisp of heat-vapour curls up off the cooling die",
-  "still": "the left hand holding the signed folder, the desk surface and the thermal field behind them",
-  "loop": "pingpong"
+  "action": "only the right hand's fingers slowly open and close around the small chip and the chip tilts slightly, with one thin wisp of heat-vapour rising from it. The camera is locked. Nothing else changes: no new objects, no paper, no clipboard, no writing.",
+  "still": "the orange pen and the pale peach hand at lower left, the deep blue field behind, the lower-left pale haze; there is no folder, clipboard or paper anywhere",
+  "loop": "pingpong",
+  "review": "pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, pen stays, no new objects, no hole or torn strip; type-clear gate 15% (borderline, accepted)"
  },
  "artifacts": {
   "art": {
