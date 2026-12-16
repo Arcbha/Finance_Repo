@@ -90,18 +90,22 @@
   {
    "stage": "slide-build",
    "at": "2026-12-16T13:51:34Z"
+  },
+  {
+   "stage": "slide-build",
+   "at": "2026-12-16T13:51:40Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
  "stage": "slide-build",
- "updated": "2026-12-16T13:51:34Z",
+ "updated": "2026-12-16T13:51:40Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "slide build",
+ "next": "freshness+desk",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,
