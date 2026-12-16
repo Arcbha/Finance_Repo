@@ -50,12 +50,26 @@ def bullets_block(items):
     return '<div class="g-body g-bul">' + "".join(f"<p>{mk(b)}</p>" for b in items) + "</div>"
 
 
+def numbered_block(items):
+    out = ['<div class="g-body g-num">']
+    for it in items:
+        if isinstance(it, dict):
+            out.append(f'<div><div><span class="f">{mk(it.get("value",""))}</span>'
+                       f'<p>{mk(it.get("text",""))}</p></div></div>')
+        else:
+            out.append(f'<div><div><p>{mk(it)}</p></div></div>')
+    out.append("</div>")
+    return "".join(out)
+
+
 def block(s):
     b = s.get("block")
     if b == "rows":
         return rows_block(s["rows"])
     if b == "bullets":
         return bullets_block(s["bullets"])
+    if b == "numbered":
+        return numbered_block(s["items"])
     return ""
 
 
@@ -95,6 +109,64 @@ def build():
         f'<section class="g page" id="s4" style="{cols(s["palette"])}">'
         f'<img class="g-pic top" src="../assets/seedream/postmarket-2026-12-16-s4.png" alt="">'
         f'<div class="g-text bottom"><div class="g-plate">{head(s)}{block(s)}</div></div>'
+        f'{foot(n, N)}</section>')
+
+    # s5 wild · numeral-bleed: the one red slide — the numeral printed 520 px on the crimson ground;
+    # headline + dek in the text zone, picture band below on the ground plate
+    n, s = 5, S[4]
+    red = ("--g-ground:#A92A22;--g-ink:#FBF7F2;--g-soft:#FBF7F2;--g-accent:#FBF7F2;"
+           "--g-rule:rgba(251,247,242,0.30)")
+    parts.append(
+        f'<section class="g page" id="s5" style="{red};text-align:left">'
+        f'<div style="position:absolute;left:44px;top:206px;width:1000px;height:400px;overflow:hidden;'
+        f'font-family:Inter,system-ui,sans-serif;font-size:520px;font-weight:900;line-height:.9;'
+        f'letter-spacing:-.05em;color:#FBF7F2">12%</div>'
+        f'<div class="g-text" style="top:616px;left:72px;right:72px">'
+        f'<h1 class="g-title">{mk(s["heading"])}</h1>'
+        f'<p class="g-dek" style="color:#FBF7F2">{mk(s["dek"])}</p></div>'
+        f'<img class="g-pic" style="top:880px;left:0;width:1080px;height:330px;object-fit:cover" '
+        f'src="../assets/seedream/postmarket-2026-12-16-s5.png" alt="">'
+        f'<div class="g-foot" style="background:var(--g-ground);margin:0 -20px;padding:12px 20px;z-index:2">'
+        f'<span>{n:02d} / {N:02d}</span><span class="swipe" style="color:#FBF7F2">Swipe →</span></div>'
+        f'</section>')
+
+    # s6 cards-grid (numbered): five moves, art band on top, numbered list at the foot
+    n, s = 6, S[5]
+    parts.append(
+        f'<section class="g page" id="s6" style="{cols(s["palette"])}">'
+        f'<img class="g-pic top" src="../assets/seedream/postmarket-2026-12-16-s6.png" alt="">'
+        f'<div class="g-text bottom"><div class="g-plate">{head(s)}{block(s)}</div></div>'
+        f'{foot(n, N)}</section>')
+
+    # s7 split-vertical (bullets): text column left, picture zone right
+    n, s = 7, S[6]
+    parts.append(
+        f'<section class="g page" id="s7" style="{cols(s["palette"])}">'
+        f'<img class="g-pic right" src="../assets/seedream/postmarket-2026-12-16-s7.png" alt="">'
+        f'<div class="g-text half" style="width:540px"><div class="g-plate">{head(s)}{block(s)}</div></div>'
+        f'{foot(n, N)}</section>')
+
+    # s8 end card: centred poster, editor logo mark
+    n, s = 8, S[7]
+    L = json.loads((ROOT / "engine/brand.json").read_text())["logo"]
+    r = 48
+    def logo_span(r):
+        bg, ink = L.get("bg", "#9b222b"), L.get("ink", "#ffffff")
+        lines = "<br>".join(html.escape(x) for x in L.get("lines", ["THE RUPEE", "MAGAZINE"]))
+        return (f'<div style="flex:none;width:{2*r}px;height:{2*r}px;border-radius:50%;background:{bg};display:flex;'
+                f'flex-direction:column;align-items:center;justify-content:center;gap:{r*0.34:.1f}px">'
+                f'<span style="font-family:\'RM Logo\',serif;font-size:{r*0.5:.1f}px;line-height:1;color:{ink}">₹</span>'
+                f'<span style="display:block;width:{r*1.3:.1f}px;height:{max(1.0,r*0.035):.1f}px;background:{ink}"></span>'
+                f'<span style="font-family:\'RM Logo\',serif;font-size:{r*0.235:.1f}px;line-height:.98;text-align:center;'
+                f'color:{ink}">{lines}</span></div>')
+    parts.append(
+        f'<section class="g page" id="s8" style="{cols(s["palette"])};text-align:center">'
+        f'<img class="g-pic" style="top:130px;left:72px;width:936px;height:430px;object-fit:cover" '
+        f'src="../assets/seedream/postmarket-2026-12-16-s8.png" alt="">'
+        f'<div class="g-text" style="top:598px;left:72px;right:72px;align-items:center">'
+        f'<h1 class="g-title m" style="text-align:center">{mk(s["line"])}</h1>'
+        f'<p class="g-dek" style="text-align:center">{mk(s["cta"])}</p>'
+        f'<div style="display:flex;align-items:center;gap:22px;margin-top:44px">{logo_span(r)}</div></div>'
         f'{foot(n, N)}</section>')
 
     F = "../../../../engine/runtime/fonts"

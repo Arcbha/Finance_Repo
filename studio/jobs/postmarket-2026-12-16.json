@@ -66,13 +66,17 @@
   {
    "stage": "slides-2-4",
    "at": "2026-12-16T18:33:28Z"
+  },
+  {
+   "stage": "slides-5-8",
+   "at": "2026-12-16T18:45:23Z"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-2-4",
- "updated": "2026-12-16T18:33:28Z",
+ "stage": "slides-5-8",
+ "updated": "2026-12-16T18:45:23Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
