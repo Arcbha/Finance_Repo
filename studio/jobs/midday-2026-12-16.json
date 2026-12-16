@@ -106,13 +106,17 @@
   {
    "stage": "freshness-3",
    "at": "2026-12-16T17:10:49Z"
+  },
+  {
+   "stage": "desk-2",
+   "at": "2026-12-16T17:12:12Z"
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "freshness-3",
- "updated": "2026-12-16T17:10:49Z",
+ "stage": "desk-2",
+ "updated": "2026-12-16T17:12:12Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

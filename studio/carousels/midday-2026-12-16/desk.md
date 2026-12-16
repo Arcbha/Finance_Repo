@@ -61,3 +61,35 @@ mechanism, SEBI safety, no outlet named, one subject in depth all hold. The fixe
 not factual errors; ship after they land and the cover loop closes "Cover moves".
 
 Desk: PASS after 3 wording fixes (applied)
+
+## Final
+
+**PASS** — re-checked after the 3 wording fixes and the s6 relayout.
+
+- **Copy vs notes.md (all 8 slides, re-read from carousel.json).** ₹103.24 / ₹98.56 / +4.75% / ₹26.3 crore loss /
+  ₹852.4 crore / ₹627.4 crore / ₹61.0 crore at 9.7% / ₹17.7 crore profit / ₹5.9 crore at 0.7% / ₹46 crore /
+  ~₹30 crore air freight / > ₹3,200 crore FY27 target — all resolve to notes.md (P, T, SA, SC, Y/YB). The ₹225
+  crore revenue delta is arithmetic (852.4 − 627.4) and its change line reads "up from ₹627.4 crore", so the
+  comparison unit is on the slide. No 7% close, no "+16.44%", no "ended in November" month, no outlet named.
+- **The three fixes landed.** s3 bullet 1 is "Extra operating cost: about ₹46 crore." with "About ₹30 crore of
+  that was air freight, and temporary."; s5 row is "Extra operating cost" / "of which about ₹30 crore air
+  freight"; s2/s5 rows read clean. No residual ambiguity between the ₹46 crore cost line and the ~₹30 crore
+  air-freight piece.
+- **s6 relayout.** aria/grammar pass; OCR of out/06.png reads: "Air freight ends mid-Q3, Rico Auto Industries
+  Ltd says. / Carmaker talks cover most volume by December. / Profitability improves from Q3, it guides. /
+  Sea freight returns." Hedged to the company's own wording ("says", "guides"); "by December" is the call's
+  own "by December, middle" — still ahead on a 16-Dec post, not stale.
+- **Calendar hooks.** None gone by. No festival, budget, results day or Dhanteras-type hook; the only date
+  hooks are today (16 December close) and the company's forward guidance.
+- **Safety / sourcing.** No buy, sell, target, "if you hold", no analyst name; every figure carries two
+  sources in notes.md (company presentation + transcript, or feed-vs-feed for price). No outlet named.
+- **Mechanics.** audit_digest: 0 failing gates; grammar.py: all checks ✓. Cover loop frame reads "Rico Auto
+  Industries Ltd lost money. Its stock rose." + dek in full (closing the earlier Cover moves gate).
+
+Cold read: PASS — a reader who never saw the news follows every slide: cover states the paradox with the two
+numbers, s2 puts the screen numbers beside the loss, s3 names the cause (air freight), s4 explains EBITDA in
+parentheses, s5 puts revenue vs extra cost vs EBITDA vs net in one table, s6 says what has to be true for it
+to end, s7 gives the two things to watch, s8 closes the loop ("a loss the ledger booked, a rise the screen
+paid for"). Every company appears as Rico Auto Industries Ltd; NSE: RICOAUTO on the cover.
+
+Desk: PASS (final, 16 Dec)
