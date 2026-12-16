@@ -35,13 +35,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-16T14:24:59Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-16T14:25:12Z",
+   "note": "from main into main"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-plates",
- "updated": "2026-12-16T14:24:59Z",
+ "updated": "2026-12-16T14:25:12Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
