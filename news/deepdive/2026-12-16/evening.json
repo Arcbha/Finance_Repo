@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "edition": "evening",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-16T18:52:00+05:30",
   "decide_by": "2026-12-16T19:30:00+05:30",
   "top": "c1",
@@ -154,7 +154,7 @@
     }
   ],
   "desk_note": "DESK (2026-12-16): top stays c1 (macro, per-trade cost $552.46 vs $2.08 — comparative, hard number, not the session roundup). c2 Railways operating ratio is the sector alternative; c3 the two NBFC listings is the live-tape sector; c4 the reserved sector pair to the operating-ratio order (railway contractors); c5 TMPV Sanand is the stock alternative. Old c4 (rupee 92.11 + US 10-year) dropped: post-market's frame, and repeats the 12 Dec bond deep dive. SEBI-safe: no targets, no buy/sell.",
-  "chosen": null,
-  "chosen_at": null,
-  "by": "storyteller"
+  "chosen": "c1",
+  "chosen_at": "2026-12-16T19:32:55+05:30",
+  "by": "scheduler"
 }
