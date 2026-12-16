@@ -26,16 +26,22 @@
   {
    "stage": "cover-plates",
    "at": "2026-12-16T07:28:02Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T07:40:26Z",
+   "note": "Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint."
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-plates",
- "updated": "2026-12-16T07:28:02Z",
+ "updated": "2026-12-16T07:40:26Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "cover concepts html"
+ "next": "cover concepts html",
+ "blocked": "Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint."
 }

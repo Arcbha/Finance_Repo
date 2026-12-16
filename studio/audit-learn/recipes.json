@@ -129,19 +129,6 @@
  ],
  "Carousel chrome zones": [
   {
-   "post": "midday-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-11T09:37:02Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
-     "to": "assets/seedream/option-a2.png"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11-cover",
    "kind": "poster",
    "at": "2026-12-11T15:36:47Z",
@@ -191,6 +178,17 @@
      "path": "coverTest.language.medium",
      "from": "thermal/false-colour infrared glow photograph, then macro still-life photograph",
      "to": "photo"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T07:29:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3598,6 +3596,17 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T07:29:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Say what happened": [
@@ -5850,6 +5859,17 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T07:29:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Artwork 60/40": [
@@ -6076,6 +6096,17 @@
    "post": "midday-2026-12-10-cover",
    "kind": "poster",
    "at": "2026-12-10T07:25:44Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T07:29:10Z",
    "changed": 0,
    "changes": [
     {
