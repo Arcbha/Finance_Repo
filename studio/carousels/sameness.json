@@ -92,7 +92,8 @@
     "art band across the top fading into text",
     "art band along the foot fading into text",
     "headline plus body text block with a photo band dissolving at the foot, on slide 6",
-    "headline over body text"
+    "headline over body text",
+    "dark-indigo photo band at the top of slides 2-7"
    ],
    "concepts": [
     "frame",
@@ -4708,7 +4709,9 @@
   },
   "E597": {
    "name": "red price tag props",
-   "aliases": [],
+   "aliases": [
+    "deep indigo full-bleed cover tile with one oversized green chip box low-centre and a red price tag at its left edge"
+   ],
    "concepts": [
     "price",
     "prop",
@@ -5273,6 +5276,90 @@
     "data",
     "ledger",
     "table"
+   ]
+  },
+  "E649": {
+   "name": "flat orange-warm horizon strip across the lower art zone on slide 3",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "flat",
+    "horizon",
+    "orange-warm",
+    "strip",
+    "zone"
+   ]
+  },
+  "E650": {
+   "name": "bright cyan-to-green art tile with a white document shape centred on slide 4",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bright",
+    "centr",
+    "cyan-to-green",
+    "document",
+    "tile",
+    "white"
+   ]
+  },
+  "E651": {
+   "name": "light periwinkle field with two tall red door panels and a vertical stack of marks on slide 5",
+   "aliases": [],
+   "concepts": [
+    "door",
+    "field",
+    "light",
+    "mark",
+    "panel",
+    "periwinkle",
+    "red",
+    "stack",
+    "tall",
+    "vertical"
+   ]
+  },
+  "E652": {
+   "name": "cyan field with one huge orange diagonal wedge crossing from bottom-left to right on slide 6",
+   "aliases": [],
+   "concepts": [
+    "bottom-left",
+    "cross",
+    "cyan",
+    "diagonal",
+    "field",
+    "huge",
+    "orange",
+    "wedge"
+   ]
+  },
+  "E653": {
+   "name": "cyan field with a grid of small dark square chip cells filling the lower right on slide 7",
+   "aliases": [],
+   "concepts": [
+    "cell",
+    "chip",
+    "cyan",
+    "dark",
+    "field",
+    "fill",
+    "grid",
+    "square"
+   ]
+  },
+  "E654": {
+   "name": "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dissolv",
+    "foot",
+    "headline",
+    "photo",
+    "plus",
+    "streak",
+    "text"
    ]
   }
  },
@@ -6313,6 +6400,14 @@
     "ledger data table",
     "gold bar in hand",
     "serif headline on cover"
+   ]
+  },
+  "premarket-2026-12-16": {
+   "elements": [
+    "E654"
+   ],
+   "phrases": [
+    "headline plus body text block on top with a photo band dissolving at the foot, on every body slide"
    ]
   }
  }

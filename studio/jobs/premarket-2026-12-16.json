@@ -94,13 +94,17 @@
   {
    "stage": "slide-build",
    "at": "2026-12-16T13:51:40Z"
+  },
+  {
+   "stage": "freshness-review",
+   "at": "2026-12-16T13:54:19Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slide-build",
- "updated": "2026-12-16T13:51:40Z",
+ "stage": "freshness-review",
+ "updated": "2026-12-16T13:54:19Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
