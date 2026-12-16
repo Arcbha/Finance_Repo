@@ -9,7 +9,7 @@
    "title": "The toll gate",
    "file": "concepts/a.html",
    "art": "assets/a-art.png",
-   "why": "Editor art reimaged as a toll gate: striped boom shuts across the road, red meter-sun behind, a tiny ticket — words in condensed Archivo on the clear cream left column.",
+   "why": "Editor art reimaged as a toll gate: striped boom shuts across the road, red meter-sun behind, a tiny ticket \u2014 words in condensed Archivo on the clear cream left column.",
    "route": "reimagine",
    "mode": "reimagine",
    "storyMode": "metaphor",
@@ -42,5 +42,7 @@
    "slides_src": []
   }
  ],
- "palette": "studio/posters/evening-2026-12-16-cover/color.json"
+ "palette": "studio/posters/evening-2026-12-16-cover/color.json",
+ "picked": "a",
+ "picked_by": "auto-pick (no editor tap in 60 min)"
 }
