@@ -5,5 +5,6 @@
   "by": "editor",
   "note": "Flash's HTTP 400 is fixed (E-103, PR #319: reasoning is no longer re-enabled mid tool loop), so Flash workers can run again. Continue from stage cover-concepts: poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options, then stop at the Studio cover-options checkpoint for the editor's pick. Hand-over: Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint.",
   "added": "2026-12-16T18:35:12+05:30",
-  "status": "pending"
+  "status": "pending",
+  "kicked_at": "2026-12-16T18:52:57+05:30"
 }
