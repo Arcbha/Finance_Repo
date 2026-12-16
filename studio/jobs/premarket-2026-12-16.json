@@ -82,13 +82,17 @@
   {
    "stage": "unblocked",
    "at": "2026-12-16T13:23:51Z"
+  },
+  {
+   "stage": "slide-build",
+   "at": "2026-12-16T13:29:15Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slide-art",
- "updated": "2026-12-16T13:23:51Z",
+ "stage": "slide-build",
+ "updated": "2026-12-16T13:29:15Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
