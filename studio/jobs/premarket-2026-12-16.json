@@ -34,16 +34,22 @@
   {
    "stage": "cover-options",
    "at": "2026-12-16T02:20:30Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T02:20:30Z",
+   "note": "COVER OPTIONS premarket-2026-12-16: a (same art, thermal hands) and c (wild, chip spool + red tape) in RM Inbox → Studio. Pick one; studio default is c, strategy preferred a (note: poster gate 'Editor art kept' fails if c is kept while the bookmark is reserved)."
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
  "updated": "2026-12-16T02:20:30Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "editor picks a or c, then Sol builds slides 2-8"
+ "next": "editor picks a or c, then Sol builds slides 2-8",
+ "blocked": "COVER OPTIONS premarket-2026-12-16: a (same art, thermal hands) and c (wild, chip spool + red tape) in RM Inbox → Studio. Pick one; studio default is c, strategy preferred a (note: poster gate 'Editor art kept' fails if c is kept while the bookmark is reserved)."
 }
