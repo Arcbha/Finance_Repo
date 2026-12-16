@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-16 06:42 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-16 06:43 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://www.livemint.com/market/stock-market-news/merger-news-itc-infotech-acquires-1-67-cr-shares-of-happiest-minds-separate-listing-planned-know-ratio-stock-impact-11797396700271.html
 Published: 2026-12-16T10:29:59+05:30 · updated 2026-12-16T10:29:59+05:30
 Headline: Merger News: ITC Infotech acquires 1.67 cr shares of Happiest Minds; separate listing planned - Know ratio; stock impact
