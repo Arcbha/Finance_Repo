@@ -14,14 +14,18 @@
   {
    "stage": "render",
    "at": "2026-12-16T06:22:23Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-16T06:37:27Z"
   }
  ],
  "command": "/flowviz 2026-12-16",
  "pipeline": "reel",
  "status": "open",
- "stage": "render",
+ "stage": "desk",
  "next": "topic",
- "updated": "2026-12-16T06:22:23Z",
+ "updated": "2026-12-16T06:37:27Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

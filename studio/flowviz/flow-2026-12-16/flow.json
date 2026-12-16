@@ -108,7 +108,7 @@
   }
  },
  "title": {
-  "text": "Of every ₹100 you order\non Zomato, **__₹10__** is\nwhat Eternal keeps",
+  "text": "Of every ₹100 you order\non Zomato, **__₹10__** is\ncontribution",
   "x": 44,
   "y": 208,
   "o": {
@@ -169,7 +169,7 @@
     ],
     [
      {
-      "t": "order value, discounts already off",
+      "t": "order value, net of discounts",
       "s": "topNote"
      }
     ]
@@ -212,7 +212,7 @@
     ],
     [
      {
-      "t": "Kept",
+      "t": "Contribution",
       "s": "botName"
      }
     ],
@@ -276,7 +276,7 @@
  },
  "paperOpacity": 0.85,
  "footer": {
-  "takeaway": "₹10.3 of ₹100 kept · 10.3% of NOV vs 10.4% a year ago",
+  "takeaway": "₹10.3 of ₹100 · 10.3% of NOV vs 10.4% a year ago",
   "source": "Source: Eternal Q2 FY27 shareholder letter, Annexure A (NSE, 21 Oct 2026)",
   "x": 44,
   "y": 1027,
