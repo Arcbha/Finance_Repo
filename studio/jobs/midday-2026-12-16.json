@@ -44,13 +44,18 @@
    "stage": "blocked",
    "at": "2026-12-16T14:20:29Z",
    "note": "COVER OPTIONS midday-2026-12-16: two covers in RM Inbox"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-16T15:31:31Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-concepts",
- "updated": "2026-12-16T15:24:08Z",
+ "updated": "2026-12-16T15:31:31Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -83,6 +88,5 @@
   "kind": "resume",
   "total_pct": 26.0,
   "runs": 2
- },
- "_ref": "local"
+ }
 }
