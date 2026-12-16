@@ -22,16 +22,20 @@
   {
    "stage": "cover-plates",
    "at": "2026-12-16T10:11:20Z"
+  },
+  {
+   "stage": "cover-plates",
+   "at": "2026-12-16T10:26:39Z"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-plates",
- "updated": "2026-12-16T10:11:20Z",
+ "updated": "2026-12-16T10:26:39Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "cover plates a,c"
+ "next": "cover concepts html + poster render + carousel --options"
 }

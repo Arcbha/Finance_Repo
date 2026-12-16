@@ -1,20 +1,26 @@
 {
-  "concepts": [
-    {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Ghosted",
-      "idea": "The EU pact as a chalk-white bed-sheet ghost with a crow on its head, holding a blank signing folder above two dark-red steps that descend to the bottom-right.",
-      "beats": "Reimagines the editor's bookmark (flat screenprint gouache, mottled red, grain) so the pact that went quiet hovers over a market one step lower than yesterday.",
-      "seedreamAsset": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a.png"
-    },
-    {
-      "id": "c",
-      "kind": "wild",
-      "title": "The pen stopped",
-      "idea": "A black lacquer fountain pen resting on blank rose-white paper, nib above an empty signature line, red ink leaked down in two steps to a small glossy pool.",
-      "beats": "A photographic macro still life: the signature that never came, and two ink step-downs for two down days.",
-      "seedreamAsset": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-c.png"
-    }
-  ]
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Ghosted",
+   "idea": "The EU pact as a chalk-white bed-sheet ghost with a crow on its head, holding a blank signing folder above two dark-red steps that descend to the bottom-right.",
+   "beats": "Reimagines the editor's bookmark (flat screenprint gouache, mottled red, grain) so the pact that went quiet hovers over a market one step lower than yesterday; the ghost reads \"ghosted\" with no words, type sits on the empty crimson top band.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a.png",
+   "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The pen stopped",
+   "idea": "A black lacquer fountain pen resting on blank rose-white paper, nib above an empty signature line, red ink leaked down in two steps to a small glossy pool.",
+   "beats": "A photographic macro still life: the whole treaty shrunk to a stuck pen whose nib leaked instead of signing — the ink's two step-downs are the two down days, the chart is a spill, and the type sits on out-of-focus blank paper.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-c.png",
+   "src": "studio/posters/postmarket-2026-12-16-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ]
 }

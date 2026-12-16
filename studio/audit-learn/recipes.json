@@ -1,24 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "evening-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-11T15:36:47Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evenin",
-     "to": "studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "cel-shaded manga painting",
-     "to": "cel-shaded painted manga illustration"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-11-cover",
    "kind": "poster",
    "at": "2026-12-12T23:57:41Z",
@@ -125,6 +107,24 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T10:25:35Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "artifacts.art.src",
+     "from": "assets/seedream/option-a.png",
+     "to": "assets/seedream/option-a-x2.10938.png"
+    },
+    {
+     "path": "seedreamAsset",
+     "from": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a.png",
+     "to": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a-x2.10938.png"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -194,19 +194,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "evening-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-11T15:36:54Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png",
-     "to": "assets/seedream/option-a-x1.71875.png"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12-cover",
    "kind": "poster",
@@ -395,6 +382,17 @@
    "post": "premarket-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T03:35:47Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T10:26:28Z",
    "changed": 0,
    "changes": [
     {
