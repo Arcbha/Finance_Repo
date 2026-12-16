@@ -1,7 +1,9 @@
 {
  "accounts": {
   "main": {
-   "last_ok": "2026-12-16T07:22:36+00:00"
+   "last_ok": "2026-12-16T07:22:36+00:00",
+   "last_fail_at": "2026-12-16T07:40:34+00:00",
+   "last_fail": "finished without the post: no output for midday midday-2026-12-16 "
   },
   "B": {
    "last_ok": "2026-12-13T09:38:01+00:00"

@@ -534,7 +534,33 @@
    ],
    "caption": "",
    "rendered": "2026-12-16T07:35:14Z",
-   "created": "2026-12-16"
+   "created": "2026-12-16",
+   "cost": {
+    "session_pct": 23.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 23.0,
+      "weekly_pct": 2.0,
+      "minutes": 35.5
+     }
+    },
+    "tokens": {
+     "input": 100,
+     "output": 31525,
+     "cache_read": 3872319,
+     "cache_write": 174622,
+     "total": 4078566
+    },
+    "minutes": 35.5,
+    "failovers": 0,
+    "finished": "2026-12-16T07:40:34+00:00",
+    "kind": "midday"
+   }
   },
   {
    "slug": "premarket-2026-12-16",
