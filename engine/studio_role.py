@@ -269,7 +269,9 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"error": "Use the registered Codex agent for that role."}
         if not isinstance(brief, str) or not brief.strip() or len(brief) > 15_000:
             return {"error": "Pass a stage brief of up to 15,000 characters."}
-        if config.get("words"):         # Claude writes the words (editor 2026-12-09); one call per batch of lines
+        if role == "cold-reader":       # the fresh reader (E-105): only the slide images, no house rules, no words-role brief
+            pass
+        elif config.get("words"):       # Claude writes the words (editor 2026-12-09); one call per batch of lines
             brief += ("\n\nYou are the words role: write or rewrite only reader-facing words (headlines, slide lines, cover line, "
                       "follow lines, closing, caption, picks' wording) and save them where the brief says. Read studio/VOICE.md "
                       "and studio/SCRIPT-RULEBOOK.md. Do not render, audit, build layouts or touch images.")

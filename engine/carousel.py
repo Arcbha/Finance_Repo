@@ -1274,6 +1274,24 @@ VAGUE = {r"\bcapped\b(?![^.]*\b(quantit|volume|price|amount|number)\w*)": "cappe
          r"\bway out\b\s*:": "'way out: X' is a fragment; write the sentence"}
 
 
+WRITING_FROM = "2026-12-17"      # post-level writing rules and the header-band check (E-105) apply to posts from this date
+HEADER_INK_MAX = 1.8             # % of edge pixels in a slide picture's top 124 px; a baked-in wordmark measured 2.9 %, a clean ground ≤ 1 %
+
+
+def grammar_post_date(slug, spec):
+    import grammar
+    return grammar.post_date(slug, spec)
+
+
+def header_band_ink(path):
+    from PIL import Image, ImageFilter
+    import numpy as np
+    im = Image.open(path).convert("L")
+    w, h = im.size
+    band = im.crop((0, 0, w, max(1, round(124 * h / 1350))))
+    return float((np.asarray(band.filter(ImageFilter.FIND_EDGES)) > 60).mean() * 100)
+
+
 def payment_problems(texts):
     # Check every slot, including titles, short overlays and poster text.
     return [f"name the expense or amount in '{t[:70]}'" for t in texts
@@ -2106,6 +2124,25 @@ def audit(slug, d, spec, slides, theme, meas):
         reader_errors.extend(f"slide {n}: {e}" for e in dict.fromkeys(errors))
     check("Reader clarity", not reader_errors, "; ".join(reader_errors) or "copy and market comparisons checked",
           "state the event, keep each figure in one place and label the comparison base")
+    # ---- post-level writing rules (editor 2026-12-16, E-105): general rules, not phrase lists, from posts dated 2026-12-17
+    if grammar_post_date(slug, spec) >= WRITING_FROM:
+        from editorial import writing_issues
+        wr_bad = writing_issues(spec, slides, [x["text"] for x in SHOT_TXT.get(0, [])])
+        check("Writing: named, one home, no gloss", not wr_bad, "; ".join(wr_bad[:5]) or "every headline names a fact, each figure once, no dangling 'this', no glued definition",
+              "every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, "
+              "a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)")
+        # a composed slide picture carries no wordmark/text in the header band: the chrome draws the wordmark (premarket-2026-12-16
+        # slides 2–3 printed it twice)
+        hb_bad = []
+        for n, s_ in enumerate(slides, 1):
+            src = str(s_.get("src") or "")
+            if n == 1 or not re.search(r"\.(png|jpe?g|webp)$", src, re.I) or not (ROOT / src).is_file():
+                continue
+            ink = header_band_ink(ROOT / src)
+            if ink > HEADER_INK_MAX:
+                hb_bad.append(f"slide {n}: {ink:.1f}% edge ink in the top 124 px of {Path(src).name}")
+        check("Header band clear in art", not hb_bad, "; ".join(hb_bad) or "slide pictures leave the wordmark band to the chrome",
+              f"a slide's picture prints nothing in the top 124 px (edge ink ≤ {HEADER_INK_MAX}%): the chrome draws the one wordmark (SLIDE-GRAMMAR)")
     # plain English on explainer / proof / data / receipt slides
     en_bad = []
     for i, s in enumerate(slides, 1):
@@ -2148,7 +2185,22 @@ def audit(slug, d, spec, slides, theme, meas):
         # full company names: "Kalyan Jewellers", never "Kalyan" — on slides, the cover and the caption (SCRIPT-RULEBOOK §12)
         cos = [c for c in ((spec.get("practical") or {}).get("companies") or []) if len(c.split()) > 1]
         fn_bad = []
+        new_rules = grammar_post_date(slug, spec) >= WRITING_FROM
         for c in cos:
+            if new_rules:
+                # the editor's rule is "Kalyan Jewellers, never Kalyan": a name of ≥ 2 words, not the legal name on every line.
+                # "Rico Auto Industries Ltd" everywhere read like a filing (editor 2026-12-16); the legal suffix may appear once.
+                brand = re.sub(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", "", c, flags=re.I).strip()
+                first, rest = brand.split()[0], brand.split()[1] if len(brand.split()) > 1 else ""
+                pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)}\b)", re.I) if rest else None
+                legal = 0
+                for i_, t in copy_by + [("caption", cap_txt)]:
+                    if pat and pat.search(t):
+                        fn_bad.append(f"slide {i_}: '{first}' alone — write '{first} {rest}' ('{t[:40]}')")
+                    legal += len(re.findall(rf"\b{re.escape(brand)}\s+(?:Ltd\.?|Limited)\b", t, re.I)) if brand != c else 0
+                if legal > 1:
+                    fn_bad.append(f"'{c}' {legal}× — the legal name once at most, then '{' '.join(brand.split()[:2])}'")
+                continue
             first, rest = c.split()[0], " ".join(c.split()[1:])
             pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)})(?!\s+{re.escape(rest)})", re.I)
             for i_, t in copy_by + [("caption", cap_txt)]:
@@ -2158,7 +2210,8 @@ def audit(slug, d, spec, slides, theme, meas):
         if lens_ == "stock" and not cos and not (spec.get("practical") or {}).get("companies"):
             fn_bad.append("a stock post: list the companies' full listed names in practical.companies")
         check("Full company names", not fn_bad, "; ".join(sorted(set(fn_bad))[:4]) or (", ".join(cos) or "no multi-word names") + " in full everywhere",
-              "every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)")
+              "every company by its name of ≥ 2 words — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12); "
+              "from 2026-12-17 the legal 'Ltd' form at most once, then the short name 'Rico Auto' (editor 2026-12-16)")
         # the cover of a stock post shows the NSE ticker, small and quiet (COVER-PLAYBOOK §1)
         if lens_ == "stock":
             cov = SHOT_TXT.get(0, []) + [{"text": str(slides[0].get(k, "")), "px": 28} for k in ("ticker",) if slides[0].get(k)]
