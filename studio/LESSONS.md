@@ -41,7 +41,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 8 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** midday-2026-12-16 — no sameness.md (freshness agent: review <slug>); measured close to premarket-2026-12-09 (top-3 0.724) but the review names nothing they share — look again at slide 06 vs premarket-2026-12-09 04; measured close to midday-2026-12-11 (top-3 0.
+- **Last seen:** midday-2026-12-16 — review is older than the latest render — review again
 - **Cleared before** on premarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
@@ -77,9 +77,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Words per slide — failed in 7 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** midday-2026-12-16 — 8:line 17w · words/limit per slide 1:27/38 2:0/50 3:40/50 4:36/50 5:0/50 6:0/50 7:21/38 8:31/38
-- **Cleared before** on premarket-2026-12-11 by changing: `slides[5].copy[1]` → An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu; `slides[6].copy[1]` → If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may
-- **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[1]` → Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo; `slides[2].dek` → Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo; `slides[3].copy[0]` → Rico Auto Industries paid for air freight. Its margin paid the bill.; `slides[3].copy[1]` → The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and
+- **Last seen:** midday-2026-12-16 — 3:54>50 · words/limit per slide 1:29/38 2:26/50 3:54/50 4:24/50 5:28/50 6:34/50 7:21/38 8:19/38
+- **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[5]` → Follow The Rupee Magazine for the next result and the cost behind it.
+- **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[1]` → Ocean transit stretched.; `slides[2].dek` → Ocean transit stretched.
 
 ## Carousel chrome zones — failed in 6 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — text in the bar/footer zone: A $1 million round t  → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
@@ -89,8 +89,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Follow accent — failed in 6 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
 - **Last seen:** midday-2026-12-16 — slide 3: "Follow The Rupee Magazine" not found on the render
-- **Cleared before** on premarket-2026-12-16 by changing: `slides[1].frame` → 0; `slides[1].image`; `slides[1].src` → studio/carousels/premarket-2026-12-16/build/slide-2.png; `slides[1].type` → clip
 - **Cleared before** on midday-2026-12-16 by changing: `slides[0].chromeColors.ground`; `slides[1].chromeColors.ground`; `slides[2].chromeColors.ground`; `slides[3].chromeColors.ground`
+- **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[1]` → Ocean transit stretched.; `slides[2].dek` → Ocean transit stretched.
 
 ## Follow on slide 3 — failed in 6 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
@@ -163,6 +163,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 3 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** midday-2026-12-16 — slide 2: a dek sentence of 19 words (≤ 16: a child reads it in one breath)
-- **Cleared before** on midday-2026-12-16 by changing: `slides[0].title` → Rico Auto Industries Ltd lost money. Its stock rose.; `slides[3].dek` → At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit 
-- **Cleared before** on midday-2026-12-16 by changing: `slides[1].copy[1]` → Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day.; `slides[1].dek` → Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day.; `slides[5].bullets[1]` → Profitability improves from Q3, it guides.; `slides[5].bullets[2]` → Sea freight returns.
+- **Last seen:** midday-2026-12-16 — slide 3: missing explanation on render
+- **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[1]` → Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew; `slides[2].dek` → Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew
+- **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`

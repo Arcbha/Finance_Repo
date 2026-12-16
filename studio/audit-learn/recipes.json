@@ -1152,6 +1152,24 @@
      "to": "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:55:03Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Ocean transit stretched from five weeks to ten, so Rico flew parts.",
+     "to": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Ocean transit stretched from five weeks to ten, so Rico flew parts.",
+     "to": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew"
+    }
+   ]
   }
  ],
  "Jargon explained": [
@@ -2299,37 +2317,6 @@
  ],
  "Words per slide": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:55:44Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[4].copy[2]",
-     "from": "US Fed interest rate 4.00–4.25%",
-     "to": "US Fed interest rate 4.00–4.25%: lenders ask more of India"
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": "Higher rates abroad make lenders ask more of India's bond.",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T08:11:16Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine — banks, the Fed and a delivery app, in plain money wo",
-     "to": "Follow The Rupee Magazine — banks, the Fed and a delivery app."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T09:35:04Z",
@@ -2435,6 +2422,37 @@
      "path": "slides[7].line",
      "from": "A ₹26.3 crore loss, a ₹46 crore freight bill, a stock up about 16% in a week.",
      "to": "A loss the ledger booked, a rise the screen paid for."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:52:42Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[2].copy[5]",
+     "from": "Follow The Rupee Magazine for the next quarterly result and the cost behind it.",
+     "to": "Follow The Rupee Magazine for the next result and the cost behind it."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:00:18Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched."
     }
    ]
   }
@@ -3734,74 +3752,6 @@
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
-   "at": "2026-12-09T23:24:20Z",
-   "changed": 14,
-   "changes": [
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "JSW"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8362A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#1F2418"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1F2418"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December 2026.",
-     "to": "Cabinet cleared ₹8,872.85 crore for Sagarmala 2.0 on 9 December."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Spread over ten years, that is ₹887 crore a year.",
-     "to": "Over ten years, that is ₹887 crore a year."
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#F6EEDC",
-     "to": "#F2F0D8"
-    },
-    {
-     "path": "slides[3].openLine",
-     "from": "Now the number that makes ₹887 crore small.",
-     "to": "Guess who cannot enter this challenge at all. Now the number that makes ₹887 cro"
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#FF8A70",
-     "to": "#A8362A"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#C4C6A8",
-     "to": "#1F2418"
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "The cap is half, so a state finds the rest.",
-     "to": "The cap is half, so states fund the rest."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
    "at": "2026-12-09T23:31:26Z",
    "changed": 6,
    "changes": [
@@ -4038,6 +3988,24 @@
      "path": "slides[5].bullets[2]",
      "from": "Profit guided up — profitability improves from Q3.",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:00:18Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched."
     }
    ]
   }
@@ -4527,29 +4495,6 @@
  ],
  "Follow accent": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:16:09Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a small paper ticket stub tied to the courier's plum ribbon"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:49:58Z",
@@ -4701,6 +4646,24 @@
      "path": "slides[7].chromeColors.ground",
      "from": "#F5F5F7",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:00:18Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched."
     }
    ]
   }
@@ -6888,29 +6851,6 @@
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T13:46:26Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
-     "to": "US investors sold tech after inflation data revived rate fears. The Fed is the U"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
-     "to": "US investors sold tech after inflation data revived rate fears. The Fed is the U"
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "The open is 9:15 am; US retail sales and the Brussels signing set what retail in",
-     "to": "The open is 9:15 am. US retail sales and the Brussels signing set what retail in"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T13:57:53Z",
    "changed": 1,
    "changes": [
@@ -7047,6 +6987,17 @@
      "path": "slides[5].dek",
      "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
      "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:02:47Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -7364,19 +7315,6 @@
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T13:47:53Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[6].dek",
-     "from": "The open is 9:15 am. For traders, US retail sales and the Brussels signing set t",
-     "to": "The open is 9:15 am. US retail sales and the Brussels signing set what Indian in"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T13:59:14Z",
    "changed": 1,
    "changes": [
@@ -7450,6 +7388,35 @@
      "path": "slides[5].dek",
      "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
      "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:55:03Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Ocean transit stretched from five weeks to ten, so Rico flew parts.",
+     "to": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Ocean transit stretched from five weeks to ten, so Rico flew parts.",
+     "to": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:02:47Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -7867,6 +7834,26 @@
      "path": "slides[6].srcSeedream",
      "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
      "to": null
+    }
+   ]
+  }
+ ],
+ "Pictures load": [
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:51:07Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched from five weeks to ten, so Rico flew parts."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew",
+     "to": "Ocean transit stretched from five weeks to ten, so Rico flew parts."
     }
    ]
   }

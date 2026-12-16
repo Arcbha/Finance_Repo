@@ -97,11 +97,11 @@
    "slot": "signature-follow",
    "layout": "stack-bottom",
    "heading": "Freight burned the profit.",
-   "dek": "Rico Auto Industries Ltd flew parts as ocean transit stretched.",
+   "dek": "Ocean transit stretched; Rico Auto Industries Ltd flew parts.",
    "block": "bullets",
    "bullets": [
-    "The bill: about ₹46 crore.",
-    "About ₹30 crore was temporary.",
+    "Extra operating cost: about ₹46 crore.",
+    "About ₹30 crore of that was air freight, and temporary.",
     "Carmakers cannot wait; parts fly."
    ],
    "who": "Rico Auto Industries",
@@ -133,9 +133,9 @@
    "art": "Airbrushed painting, same artist as the cover: the cover's strapped cast-aluminium engine housing, landed and still on a warehouse loading floor beside an open empty crate, orange straps slack, the speed smear dissolving into pale lilac mist; still, quiet upper ground keeps the plate and bullets clear and lands the point — the part that flew is now unloaded, waiting for the sea box.",
    "copy": [
     "Freight burned the profit.",
-    "Rico Auto Industries Ltd flew parts as ocean transit stretched.",
-    "The bill: about ₹46 crore.",
-    "About ₹30 crore was temporary.",
+    "Ocean transit stretched; Rico Auto Industries Ltd flew parts.",
+    "Extra operating cost: about ₹46 crore.",
+    "About ₹30 crore of that was air freight, and temporary.",
     "Carmakers cannot wait; parts fly.",
     "Follow The Rupee Magazine for the next quarterly result and the cost behind it."
    ],
@@ -150,7 +150,10 @@
     "date": "#3F434E",
     "wmBg": "#D9EFEC",
     "swipeBg": "#D9EFEC"
-   }
+   },
+   "labels": [
+    "Carmakers cannot wait; parts fly."
+   ]
   },
   {
    "type": "clip",
@@ -207,9 +210,9 @@
      "change": "up from ₹627.4 crore"
     },
     {
-     "name": "Operating cost, elevated",
+     "name": "Extra operating cost",
      "value": "₹46 crore",
-     "change": "about ₹30 crore air freight"
+     "change": "of which about ₹30 crore air freight"
     },
     {
      "name": "EBITDA",
@@ -260,7 +263,7 @@
   {
    "type": "clip",
    "slot": "explainer",
-   "layout": "cards-grid",
+   "layout": "corner-stack",
    "heading": "The cost was temporary. The talks are the test.",
    "dek": "Air freight ends mid-Q3, Rico Auto Industries Ltd says.",
    "block": "bullets",
@@ -285,7 +288,7 @@
    "frame": 0,
    "art": "Airbrushed painting, same artist as the cover: a container ship sits still on a calm flat teal sea, seen slightly from above, no wake and no speed smear, and on its deck one small crate bound with bright cargo-orange straps is the only warm note among cool grey-blue containers. Flat sea-mist horizon, pale lilac haze in the upper third for the copy.",
    "seedreamAssets": [
-    "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png"
+    "studio/carousels/midday-2026-12-16/assets/seedream/slide-6-open.png"
    ],
    "artFact": "A container ship on a calm teal sea, one orange-strapped crate on deck.",
    "palette": {

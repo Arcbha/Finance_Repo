@@ -85,13 +85,18 @@
   {
    "stage": "desk",
    "at": "2026-12-16T16:42:17Z"
+  },
+  {
+   "stage": "fix-2",
+   "at": "2026-12-16T17:03:28Z",
+   "note": "desk wording fixes s3/s5 + s6 open list on ground"
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk",
- "updated": "2026-12-16T16:42:17Z",
+ "stage": "fix-2",
+ "updated": "2026-12-16T17:03:28Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

@@ -59,3 +59,5 @@ carousel.json; the cover shows "Rico Auto Industries Ltd" by its full listed nam
 **PASS with 3 wording fixes** — accuracy against notes.md, sourcing (two sources per figure), plain-English
 mechanism, SEBI safety, no outlet named, one subject in depth all hold. The fixes are clarity/label precision,
 not factual errors; ship after they land and the cover loop closes "Cover moves".
+
+Desk: PASS after 3 wording fixes (applied)
