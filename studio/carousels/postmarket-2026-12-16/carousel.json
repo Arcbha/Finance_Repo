@@ -81,8 +81,27 @@
    "fact": "Nifty 50 closed 25,647, down 250 points or 0.96%; the Sensex closed 83,598, down 861 points or 1.02%; Nifty Bank closed 63,247, down 835 points or 1.30%; India VIX closed 14.57, up 2.25% or 0.32; breadth was 1,935 declines against 1,149 advances, with 101 unchanged on the NSE.",
    "who": "investors",
    "cite": "nifty_close",
-   "palette": "",
-   "art": ""
+   "palette": {
+    "ground": "#F5EAE7",
+    "accent": "#D2402F"
+   },
+   "art": "Flat screenprint gouache, same artist and series as the cover: mottled deep crimson ground with print grain; a long trading desk seen from the end, monitors dark blank rectangles, an empty glass water jug and a quiet keyboard at the desk edge — the close of a red day; flat light, top 45% empty crimson for type, no text.",
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-16/assets/seedream/postmarket-2026-12-16-s2.png"
+   ],
+   "src": "studio/carousels/postmarket-2026-12-16/build/slide-2.png",
+   "artFact": "Sensex -861 (-1.02%), Nifty 50 -250 (-0.96%), India VIX +2.25%, breadth 1,935 declines : 1,149 advances",
+   "textOn": "scrim",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#22171B",
+    "brand": "#22171B",
+    "swipe": "#22171B",
+    "wmBg": "#F5EAE7",
+    "swipeBg": "#F5EAE7"
+   }
   },
   {
    "type": "clip",
@@ -93,10 +112,10 @@
    "dek": "The India–EU investment pact failed to conclude. US 10-year bond yields above 4.85% added pressure on investors.",
    "block": "bullets",
    "bullets": [
-    "India–EU investment protection pact not concluded: no investor-state dispute settlement, with a carve-out for tax disputes.",
-    "India–US trade deal still unsigned, leaving exporters without a landed tariff picture.",
-    "Nasdaq closed about 1% lower overnight, pulling Indian technology names down with it.",
-    "US 10-year bond yields back above 4.85%: bond yields are the return a US government lender gets; 30-year above 5.25%, 2-year near 4.7%."
+    "EU investment pact not concluded: no investor-state dispute settlement, tax disputes carved out.",
+    "India–US trade deal still unsigned; exporters wait on tariffs.",
+    "Nasdaq closed about 1% lower overnight, pulling Indian IT names down.",
+    "US 10-year yield back above 4.85%, 30-year above 5.25% — a lender's return on a government."
    ],
    "picture": {
     "subject": "a half-signed treaty folder left open on a conference table, one chair pushed back, two glasses of water untouched",
@@ -107,8 +126,41 @@
    "fact": "Drivers of the 16 December fall: the India–EU investment protection pact was not concluded (no ISDS; tax-measure disputes carved out); the India–US trade deal remains unsigned; the Nasdaq fell about 1% overnight; the US 10-year Treasury yield moved back above 4.85%, with the 30-year above 5.25% and the 2-year near 4.7%.",
    "who": "investors",
    "cite": "eu_pact",
-   "palette": "",
-   "art": ""
+   "palette": {
+    "ground": "#F5EAE7",
+    "accent": "#D2402F"
+   },
+   "art": "Flat screenprint gouache, same artist and series as the cover: the cover's chalk-white bed-sheet ghost with the black crow on its head, in a new pose — slumped at a closed round signing table, arms folded over a blank unsigned folder, the clipped pen lying unused, a tall flat dial clock stopped at one minute to midnight behind; mottled crimson ground, grain, empty crimson top 45% for type, no text.",
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-16/assets/seedream/postmarket-2026-12-16-s3.png"
+   ],
+   "src": "studio/carousels/postmarket-2026-12-16/build/slide-3.png",
+   "artFact": "India–EU investment protection pact not concluded; US 10-year yields above 4.85%",
+   "textOn": "scrim",
+   "coverEcho": {
+    "element": "the chalk-white bed-sheet ghost with the black crow on its head and the blank signing folder",
+    "cover": "hovering above two dark-red steps, pen in hand, crow cawing",
+    "s3": "re-drawn slumped at a closed signing table, arms folded over the unsigned folder, pen lying unused, a dial clock stuck at one minute to midnight behind it",
+    "context": "the India–EU investment protection pact failed to conclude on 16 December, so the ghost that stalked the cover now sits at an empty table as one of four reasons the market fell a second day"
+   },
+   "follow3": "Follow The Rupee Magazine for the day the EU pact is finally signed, and what it does to the Sensex.",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#22171B",
+    "brand": "#22171B",
+    "swipe": "#22171B",
+    "wmBg": "#F5EAE7",
+    "swipeBg": "#F5EAE7"
+   },
+   "copy": [
+    "After a week of talks, the India–EU investment pact ended without a deal.",
+    "India–US trade deal still unsigned. Nasdaq closed about 1% lower overnight.",
+    "US 10-year yields back above 4.85%. Bond yields are the return a US government lender gets.",
+    "Follow The Rupee Magazine for the day the EU pact is finally signed, and what it does to the Sensex."
+   ],
+   "followStyle": "ticket"
   },
   {
    "type": "clip",
@@ -149,8 +201,27 @@
    "fact": "Nifty PSU Bank closed 9,244.65, down 3.6% from 9,591.45; Nifty IT closed 32,926.75, down 2.8% from 33,867.05; steel names closed higher, Jindal Steel at 1,104.30, up 1.3%, and Tata Steel at 161.88, up 1.2%.",
    "who": "PSU bank and IT holders",
    "cite": "psu_bank",
-   "palette": "",
-   "art": ""
+   "palette": {
+    "ground": "#F5EAE7",
+    "accent": "#D2402F"
+   },
+   "art": "Flat screenprint gouache, same artist and series as the cover: a steel stockyard in the mottled crimson palette — a stack of rolled-steel coils standing solid, behind a chain-link fence a small bank branch building leaning and sliding down a slope, muted blue-grey against crimson; print grain, flat light, empty crimson top 45% for type, no text.",
+   "medium": "editor-art",
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-16/assets/seedream/postmarket-2026-12-16-s4.png"
+   ],
+   "src": "studio/carousels/postmarket-2026-12-16/build/slide-4.png",
+   "artFact": "PSU banks -3.6%, IT -2.8%, Jindal Steel +1.3%, Tata Steel +1.2%",
+   "textOn": "scrim",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#22171B",
+    "brand": "#22171B",
+    "swipe": "#22171B",
+    "wmBg": "#F5EAE7",
+    "swipeBg": "#F5EAE7"
+   }
   },
   {
    "type": "clip",
