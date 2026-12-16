@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>premarket-2026-12-11-cover</title>
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<style>
+  :root{
+    --lemon:#F3EC7A; --ink:#16181C; --signal:#E23A2E; --soft:#4A4E57;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--lemon)}
+  .p{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--lemon)}
+  .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .label{
+    position:absolute;left:66px;top:44px;z-index:4;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:25px;line-height:1;
+    letter-spacing:.13em;color:var(--ink);white-space:nowrap;
+  }
+  .head{
+    position:absolute;left:64px;top:110px;width:952px;z-index:5;
+    font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;
+    color:var(--ink);letter-spacing:-.012em;line-height:.94;
+    font-variation-settings:"wdth" 84;
+  }
+  .head .ln{display:block;white-space:nowrap;font-size:96px}
+  .sig{color:var(--signal)}
+</style>
+</head>
+<body>
+<div class="p">
+  <img class="base" src="/studio/posters/premarket-2026-12-11-cover/art/a-2x.png" alt="A cracked black visor on a lemon-yellow matte ground, lit from the left, shallow focus.">
+  <div class="label">11 December · Open</div>
+  <h1 class="head" data-t="headline" id="h1">
+    <span class="ln" id="l1">Wall Street <span class="sig">cracked.</span></span>
+    <span class="ln" id="l2">India opens into it.</span>
+  </h1>
+</div>
+<script src="/engine/runtime/poster-kit.js"></script>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  const a = PK.fitWidth('#l1', 930);
+  const b = PK.fitWidth('#l2', 930);
+  const s = Math.min(a, b);
+  for (const id of ['l1','l2']) document.getElementById(id).style.fontSize = s + 'px';
+};
+</script>
+</body>
+</html>

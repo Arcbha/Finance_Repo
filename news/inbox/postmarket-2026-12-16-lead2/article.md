@@ -1,0 +1,16 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-16 09:58 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://economictimes.indiatimes.com/markets/stocks/news/india-us-interim-trade-deal-motherson-bharat-forge-other-auto-ancillary-stocks-gain-up-to-4/articleshow/136749847.cms
+Published: 2026-12-15T12:49:30+05:30 · updated 2026-12-15T12:49:30+05:30
+Headline: India-US interim trade deal: Motherson, Bharat Forge & other auto ancillary stocks gain up to 4%
+Standfirst: Auto ancillary stocks, including Samvardhana Motherson, Bharat Forge and Sona BLW, gained on Tuesday after India and the US announced an interim trade deal. The agreement provides preferential tariff rate quotas for Indian auto parts, potentially offering relief to exporters. Here's a look at five stocks that rose.
+
+Shares of auto ancillary companies, including Bharat Forge and Samvardhana Motherson rose up to 4% on Tuesday after India and the United States announced the conclusion of an interim bilateral trade agreement early Tuesday, December 15. The deal provides a preferential tariff rate quota for Indian auto parts facing additional duties under Section 232 of the US Trade Expansion Act, potentially offering tariff relief to domestic exporters. The actual benefit will depend on the preferential duty rates and quota limits.
+
+Also Read | India-US trade deal: How a $500 billion ambition could reshape the fortunes of nearly 50 stocksHere are the five auto ancillary stocks that witnessed an upward trend after the development:Bharat ForgeThe Maharashtra-based metal manufacturing company’s stock rose nearly 3% to Rs 1,962 on Tuesday, owing to positive investor sentiment. Sona Blw Precision ForgingsThe Gurugram-based automotive and mobility technology company’s stock also gained 3.37% to hit an intraday high of Rs 1,013 on Tuesday. Also read |Trade deal impact: Avanti Feeds, Gokaldas Exports, Goldiam, other stocks rally up to 12% as India-US sign historic pact.
+
+What lies ahead? Samvardhana MothersonThe Noida-based auto component manufacturer’s stock rose 4.31% on Tuesday to trade at Rs 174.98 after the US-India trade deal development. Sansera EngineeringThe Bengaluru-based high-precision forged manufacturer’s stock also rose 3.15% to Rs 5,500 on Tuesday.
+
+Balkrishna IndustriesThe Mumbai-based tyre manufacturing company’s shares gained 2.42% on Tuesday to touch an intraday high of Rs 2,451.(Disclaimer: This article has been written by Eshita Gain, who is not a SEBI-registered Research Analyst or an Investment Adviser. Eshita Gain and his/her ‘relative(s)’ (as defined under Section 2(77) of the Companies Act, 2013) do not hold any financial interest in the companies mentioned in this article as of the date of publication. The views/recommendations mentioned in this article, wherever applicable, are those of the respective SEBI-registered Research Analyst/brokerage and have been reproduced/reported with due attribution.
+
+They should not be construed as the views or recommendations of The Economic Times Digital or the journalist. Readers are advised to consider the original research report and make their investment decisions based on their own assessment. Brokerage disclaimers here)

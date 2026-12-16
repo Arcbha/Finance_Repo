@@ -1,6 +1,7 @@
 """Seedream image client and usage receipts for the shared Studio role server."""
 import argparse
 import base64
+import fcntl
 from datetime import datetime
 from hashlib import sha256
 from io import BytesIO
@@ -74,6 +75,10 @@ def slide_route(spec):
     return (FLASH if number >= 3 and not reason else MODEL), number
 
 
+class AccessDenied(ImageError):
+    pass
+
+
 class ModelNotOpen(ImageError):
     pass
 
@@ -94,10 +99,27 @@ def request_image(key, payload):
         advice = {401: "check the repository secret", 403: "check model activation and project access",
                   429: "check the project's rate limit or available quota"}
         suffix = advice.get(exc.code)
+        if exc.code in (401, 403):
+            category = str(code).lower()
+            if any(word in category for word in ("balance", "overdue", "arrears", "payment")):
+                suffix = "check BytePlus billing and available credits"
+            elif "quota" in category:
+                suffix = "check model quota"
+            elif exc.code == 403:
+                suffix = "check BytePlus billing, model activation and project permissions"
+            raise AccessDenied(f"Seedream returned HTTP {exc.code} · {suffix}.") from None
         raise ImageError(f"Seedream returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
 
 
 def generate(root, directory, key, slug, spec, *, post_kind):
+    # Concurrent workers can resume the same asset before a receipt is written.
+    lock_name = sha256(json.dumps([slug, spec.get("target"), spec.get("name")]).encode()).hexdigest()
+    with (directory / f".seedream-{lock_name}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _generate(root, directory, key, slug, spec, post_kind=post_kind)
+
+
+def _generate(root, directory, key, slug, spec, *, post_kind):
     if not key:
         raise ImageError("Seedream is unavailable. Check the SEEDANCE_API_KEYS repository secret.")
     name, target, prompt = spec.get("name"), spec.get("target"), spec.get("prompt")
@@ -123,19 +145,28 @@ def generate(root, directory, key, slug, spec, *, post_kind):
     if folder.resolve() != folder or path.is_symlink():
         raise ImageError("Image output must stay inside the studio workspace.")
     provenance = path.with_suffix(".seedream.json")
+    inputs_data = [reference(root, ref) for ref in refs]
+    digest = sha256(json.dumps([model, size, prompt.strip(), [sha256(x.encode()).hexdigest() for x in inputs_data]]).encode()).hexdigest()
     if path.exists() or provenance.exists():
         if (meta := verified_metadata(path)) is not None:
             if spec.get("refine") and meta["model"] != MODEL:
                 raise ImageError("Give the 5.5 refinement a new asset name.")
             if meta.get("slide_number") not in (None, slide_number):
                 raise ImageError("Give artwork for each slide its own asset name.")
+            if meta.get("request_sha256") not in (None, digest):
+                raise ImageError("Changed image brief. Choose a new name for the variant.")
             return {"model": meta["model"], "path": path.relative_to(root).as_posix(), "reused": True}
         raise ImageError("Use a fresh name for this image variant.")
 
+    if target == "slide":
+        for other in folder.glob("*.seedream.json"):
+            record = verified_metadata(other.with_suffix("").with_suffix(".png"))
+            if record and record.get("request_sha256") == digest:
+                raise ImageError(f"Duplicate brief for {other.name}. Keep that asset or choose a distinct subject.")
     payload = {"model": model, "prompt": prompt, "size": size, "response_format": "b64_json",
                "output_format": "png", "watermark": False}
     if refs:
-        payload["image"] = [reference(root, ref) for ref in refs]
+        payload["image"] = inputs_data
     fallback = False
     try:
         result = request_image(key, payload)
@@ -177,7 +208,7 @@ def generate(root, directory, key, slug, spec, *, post_kind):
     pending = path.with_suffix(".tmp")
     pending.write_bytes(content)
     pending.replace(path)
-    meta = {"model": model, "sha256": sha256(content).hexdigest()}
+    meta = {"model": model, "sha256": sha256(content).hexdigest(), "request_sha256": digest}
     if slide_number is not None:
         meta["slide_number"] = slide_number
     provenance.write_text(json.dumps(meta) + "\n")

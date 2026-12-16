@@ -117,10 +117,11 @@ lend the treatment only; the idea comes from the news. Fill `coverTest.story` {n
 reference or editor visual was used, `coverTest.inspiration[]` {ref, took, ours} (audits "Cover story" / "Cover drives the story").
 COVER-PLAYBOOK in full: the claim (≤ 9 words, a tension word; gate "Cover headline") is the headline, one focal point, type ≥ 120 px, contrast ≥ 7, a gap
 that pulls to slide 2, the 3-second test scored honestly. Fill poster.json `coverTest` (claim, tension, focal, oneThing, gap, typePx,
-contrast, score, style). Leave the top 110 px and bottom 92 px empty (the carousel's wordmark and Swipe →), text ≥ 54 px (aim 72)
-from the sides, ≤ 12 words in ≤ 3 groups. The audit checks all of it; `/carousel` re-checks it as gate "Poster cover".
+contrast, score, style). Leave the top 124 px and bottom 92 px empty (the carousel's wordmark and Swipe →), text ≥ 54 px (aim 72)
+from the sides, ≤ 12 words in ≤ 3 groups. **Dek + date label (editor 2026-12-14, studio/SLIDE-GRAMMAR.md §1–2):** under the claim, the cover's `dek` — 1–2 sentences a child could repeat, ≤ 26 words, one `data-sub` line at body size (not counted in the 12 words); the pre/post-market date label is the first line of the text column at 136 px, never near the wordmark. The audit checks all of it; `/carousel` re-checks it as gate "Poster cover".
 
 ## Rules
+- **Business face (editor 2026-12-11, COVER-PLAYBOOK §7h):** if the story is about a famous business with public-facing leaders (`studio/leaders.json`), name the face in cover-strategy.md first and build the cover/slide around a real photo of that leader (any web source, upscaled). No "no real person" cover for these; record `leaderFace` in carousel.json (`python3 engine/leaders.py need <slug>` suggests the face(s) that fit this story — one person for a business line, two to four together for a succession or family story (§7h); record several as a list in `leaderFace`; with no fitting leader write `No leader face: <reason>` in cover-strategy.md — `poster.py concepts` refuses the options otherwise).
 - Learn mode: never reuse a reference's words, layout, characters, exact palette or look; one lesson transformed per poster.
 - Replicate mode: match the reference in detail; never carry over its brand name, logo, copy text or person/character.
 - Never edit `studio/POSTERS.md` (the learner owns it); propose rules in notes.md under `## Lessons`.

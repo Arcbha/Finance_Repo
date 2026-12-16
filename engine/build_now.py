@@ -106,7 +106,7 @@ def cover_checkpoint(slug):
     entry = next((item for item in json.loads(index_path.read_text()).get("carousels", [])
                   if item.get("slug") == slug), {})
     options = (entry.get("coverOptions") or {}).get("options", [])
-    if entry.get("audit") != "CHOOSE":
+    if entry.get("audit") != "CHOOSE" or (entry.get("coverOptions") or {}).get("editor_pick"):
         return False
     if len(options) == 2:
         if {(option.get("id"), option.get("kind")) for option in options} != {
@@ -160,6 +160,16 @@ def first_slide(d):
 
 def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
+    if kind in ("resume", "continue"):
+        path = ROOT / "studio/jobs" / f"{slug}.json"
+        if path.is_file():
+            job = json.loads(path.read_text())
+            if job.get("status") == "blocked":
+                return False, "Blocked", ""
+            if job.get("pipeline") == "carousel":
+                return output_of("carousel", slug, since, ok)
+            if slug.startswith("flow-"):
+                return output_of("flowviz", slug, since, ok)
     if kind in ("rate", "resume", "study", "continue"):
         return ok, "", ""
     if kind == "menu":                                   # slug menu-<edition>-<date> → news/deepdive/<date>/<edition>.json
@@ -186,7 +196,7 @@ def output_of(kind, slug, since=None, ok=False):
         mp4 = d / "out" / f"{slug}.mp4"
         a = d / "audit.txt"
         verdict = a.read_text().splitlines()[0] if a.exists() else ""
-        return mp4.exists(), verdict, f"studio/previews/{slug}.mp4"
+        return mp4.is_file() and mp4.stat().st_size > 0 and verdict.startswith("PASS"), verdict, f"studio/previews/{slug}.mp4"
     if kind == "poster":
         d = ROOT / "studio/posters" / slug
         a = d / "audit.txt"
@@ -197,6 +207,40 @@ def output_of(kind, slug, since=None, ok=False):
     a = d / "audit/style.txt"
     verdict = a.read_text().splitlines()[0] if a.exists() else ""
     return bool(mp4), verdict, (str(mp4[0].relative_to(ROOT)) if mp4 else "")
+
+
+def sync_schedule(r):
+    """The worker can stop before schedule.py finish. Reconcile only its own run."""
+    if r["status"] not in ("failed", "done"):
+        return
+    folder = ROOT / "studio/schedule/runs"
+    iid = r.get("item")
+    if iid and Path(iid).name == iid:
+        paths = [folder / (iid + ".json")]
+    elif r.get("kind") in ("resume", "continue") or (r.get("kind") == "revise" and str(r.get("note", "")).startswith("Cover option ")):
+        match = re.search(r"\d{4}-\d{2}-\d{2}", r["slug"])
+        paths = folder.glob(match.group() + "-*.json") if match else []
+    else:
+        return
+    for path in paths:
+        if not path.is_file():
+            continue
+        run = json.loads(path.read_text())
+        if run.get("slug") != r["slug"] or run.get("status") not in ("failed", "started", "choose"):
+            continue
+        if r.get("verdict") == "CHOOSE":
+            run.update(status="choose", stage="cover-options")
+            run.pop("error", None)
+            run.pop("finished", None)
+            wj(path, run)
+            continue
+        run.pop("stage", None)
+        run.update(status=r["status"], finished=r["finished"])
+        if r["status"] == "failed":
+            run["error"] = r.get("error", "No verified output")[:500]
+        else:
+            run.pop("error", None)
+        wj(path, run)
 
 
 def finish(rid, outcome):
@@ -238,6 +282,9 @@ def finish(rid, outcome):
                      error=f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
         elif cover_checkpoint(r["slug"]) and outcome == "success":
             r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
+        elif verdict == "Blocked":
+            job = json.loads((ROOT / "studio/jobs" / f"{r['slug']}.json").read_text())
+            r.update(status="failed", error=str(job.get("blocked") or "Job blocked")[:500])
         elif found and outcome == "success":
             r.update(status="done", verdict=verdict or "rendered", preview=preview)
         else:
@@ -261,6 +308,7 @@ def finish(rid, outcome):
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(f"· analytics not recorded: {type(exc).__name__}")
     wj(p, r)
+    sync_schedule(r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")
 
 

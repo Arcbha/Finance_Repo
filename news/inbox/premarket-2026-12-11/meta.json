@@ -1,0 +1,28 @@
+{
+  "kind": "carousel",
+  "slug": "premarket-2026-12-11",
+  "date": "2026-12-11",
+  "story": "Pre-market, 2026-12-11: The Fed's rate hike lands in India — a 205-point GIFT Nifty gap-down, gold's worst day since September, and Tata Sons' listing clock running out today",
+  "picks": [
+    "Tata Sons tells RBI it will list within 180 days — today is the deadline",
+    "Gold slides to $3,683 as the Fed's hike and stubborn US inflation kill the rate-cut trade",
+    "The s2 numbers: Nifty closed 25,719, GIFT Nifty points lower, Dow -3.13%, Nasdaq -3.03%",
+    "DeepSeek's $250 billion IPO target and the one line that reaches Indian IT",
+    "Stocks in focus: Oyo anchor book, Fibe IPO, Tata group deadline, two broker-note names"
+  ],
+  "leads": [
+    "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-11-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cue-11796949395038.html",
+    "https://economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms",
+    "https://economictimes.indiatimes.com/markets/forex/state-run-lenders-strong-dollar-bids-drag-rupee-fuel-rbi-intervention-speculation/articleshow/136618822.cms",
+    "https://economictimes.indiatimes.com/markets/bonds/indian-bonds-inch-lower-ahead-of-new-10-year-note-supply/articleshow/136623480.cms",
+    "https://www.livemint.com/companies/news/deepseek-eyes-250-billion-ipo-valuation-how-china-s-ai-challenger-is-turning-investor-interest-into-valuation-gains-11796924630288.html",
+    "https://economictimes.indiatimes.com/markets/ipos/fpos/oyo-ipo-should-investors-bet-on-its-improving-profitability/articleshow/136639322.cms",
+    "https://economictimes.indiatimes.com/markets/ipos/fpos/can-fibe-ipo-deliver-long-term-growth-for-high-risk-investors/articleshow/136639254.cms",
+    "https://nsearchives.nseindia.com/content/indices/ind_close_all_10122026.csv",
+    "https://www.nseindia.com/api/fiidiiTradeReact",
+    "https://api.frankfurter.dev/v1/2026-12-10?base=USD&symbols=INR",
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=5d&interval=1d",
+    "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?range=5d&interval=1d"
+  ],
+  "notes": ""
+}

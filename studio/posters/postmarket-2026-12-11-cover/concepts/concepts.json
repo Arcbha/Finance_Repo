@@ -1,0 +1,83 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The house said no",
+   "page": "concepts/a.html",
+   "route": "reimagine",
+   "base": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
+   "mode": "metaphor",
+   "score": 9,
+   "typePx": 128,
+   "contrast": 15.2,
+   "coverTest": {
+    "world": "place = a gilded theatre after the show · number = Nifty +0.87%, carried by the bank star in the main spot · props = the Fed's discarded script, the rider in the second spot, the barrel rolling into the pit · headline = the claim.",
+    "story": {
+     "news": "India's banks voted against the Fed: Nifty +0.87% to 25,941.95 while Brent −6.5% to $84.30.",
+     "shows": "the banks as the show's star refusing the Fed's script, which a stranger reads as banks beat the Fed today.",
+     "mode": "metaphor",
+     "why": "The gilded house and the star in the spot make a refusal a public event, not a bank note."
+    },
+    "route": "reimagine",
+    "routeWhy": "The editor's theatre stage becomes a curtain call where each prop is one story of the session; the claim refuses the Fed's script.",
+    "artwork": {
+     "chose": "bm-20261128-191440-shots-39",
+     "taste": "gilded theatre stage, two huge spotlight lamps, a performer — warm gold light in a dark house",
+     "why": "The editor's bookmark: 'which stocks had the spotlight on them today'."
+    },
+    "base": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
+    "typePx": 128,
+    "contrast": 15.2,
+    "score": 9
+   },
+   "motion": {
+    "action": "The two spotlight beams sweep a slow arc across the boards, the dust in the light drifts and the curtain ropes ripple.",
+    "still": "the dark house, the marquee wall, the footlights, the headline area",
+    "loop": "pingpong"
+   },
+   "why": "Same hand as the editor's theatre: the refusal plays out in the house, on the plates that were already lit.",
+   "html": "a.html",
+   "beats": "The vault door answers the reference: the same paper-craft theatre, but the refusal is now a shut wheel lit from the side, not a lit facade — acting in the metal, idea in the closed round.",
+   "src": "studio/posters/postmarket-2026-12-11-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The vault door",
+   "page": "concepts/c.html",
+   "route": "reimagine",
+   "base": "../assets/seedream/postmarket-2026-12-11-cover-c.png",
+   "mode": "metaphor",
+   "score": 8,
+   "typePx": 128,
+   "contrast": 14.5,
+   "coverTest": {
+    "world": "place = a bank's vault room · number = Nifty +0.87%, with the banks as the closed vault holding the day · props = the Fed's note shut out, the oil drum on its side, the toy scooter · headline = the claim.",
+    "story": {
+     "news": "India's banks voted against the Fed: Nifty +0.87% to 25,941.95 while Brent −6.5% to $84.30.",
+     "shows": "the vault door pinching the Fed's note, so the refusal is a mechanism caught mid-action.",
+     "mode": "metaphor",
+     "why": "A door that will not take the note is refusal without a face — and the market held anyway."
+    },
+    "route": "reimagine",
+    "routeWhy": "No editor reference: the refusal built as a mechanism — a vault door closing on the Fed's note.",
+    "base": "../assets/seedream/postmarket-2026-12-11-cover-c.png",
+    "typePx": 128,
+    "contrast": 14.5,
+    "score": 8
+   },
+   "motion": {
+    "action": "The brass locking wheel on the vault door turns a quarter back and forth, and the pinched banknote corner flutters steadily in a draught from the gap.",
+    "still": "the oxblood wall, the floor, the vault door's frame and position, the oil drum, the headline area",
+    "loop": "pingpong"
+   },
+   "why": "Wild in world, not in hand: oxblood plaster, brass and one bent note — the refusal as a mechanism.",
+   "html": "c.html",
+   "beats": "The vault door answers the reference: the same paper-craft theatre, but the refusal is now a shut wheel lit from the side, not a lit facade — acting in the metal, idea in the closed round.",
+   "src": "studio/posters/postmarket-2026-12-11-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ]
+}

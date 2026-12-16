@@ -1,0 +1,14 @@
+{
+ "id": "engine-type-ladder",
+ "kind": "engine",
+ "gate": "Type ladder",
+ "why": "'Type ladder' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, premarket-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: 92px 'Trade deal signed. AI tr'",
+ "posts": [
+  "midday-2026-12-10",
+  "premarket-2026-12-16"
+ ],
+ "status": "pending",
+ "created": "2026-12-13T07:40:09Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-16T04:45:08Z"
+}

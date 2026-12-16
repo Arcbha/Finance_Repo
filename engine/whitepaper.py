@@ -134,7 +134,7 @@ REEL_RULEBOOKS = [
     ("studio/film-styles/STYLES.md", "99 code-made film styles; rotation keeps a style out for 12 reels"),
     ("design-system/guidelines/", "Remotion reels: price-action beat, pipeline order, motion continuity, canvas, text contrast, audio and SFX, error log"),
 ]
-REEL_CMDS = ["/reel", "/critique", "/new-reel", "/script", "/vo", "/storyboard", "/build", "/audio", "/render", "/audit", "/color", "/rate", "/study", "/consolidate", "/resume"]
+REEL_CMDS = ["/flowviz", "/reel", "/critique", "/new-reel", "/script", "/vo", "/storyboard", "/build", "/audio", "/render", "/audit", "/color", "/rate", "/study", "/consolidate", "/resume"]
 CAROUSEL_RX = r"carousel|slide|cover|spacing|desk-editor|one size|poster|faces drawn"
 REEL_HOUSE = ("Reply protocol", "Script rules", "Data rules", "Visual rules", "Colour", "When something new goes wrong", "References")
 CAROUSEL_HOUSE = ("Colour", "Stories by link", "Schedule", "Bookmarks", "When something new goes wrong", "References")
@@ -161,8 +161,8 @@ def main():
     studio = next((items for title, items in house if title.startswith("Studio rules")), [])
     cg, pg, pb = gates(ROOT / "engine/carousel.py"), gates(ROOT / "engine/poster.py"), playbook()
 
-    def steps(rows):
-        return ["| step | agent | model | does |", "|---|---|---|---|"] + [f"| {i} | **{n}** | {ag[n]} | {d} |" for i, (n, d) in enumerate(rows, 1)]
+    def steps(rows, overrides=None):
+        return ["| step | agent | model | does |", "|---|---|---|---|"] + [f"| {i} | **{n}** | {(overrides or {}).get(n, ag[n])} | {d} |" for i, (n, d) in enumerate(rows, 1)]
 
     def files(rows):
         return ["| file | rules |", "|---|---|"] + [f"| `{f}` | {d} |" for f, d in rows]
@@ -181,12 +181,14 @@ def main():
         return ["| gate | wants |", "|---|---|"] + [f"| {n} | {w} |" for n, w in rows]
 
     touchpoints = [
+        ("Today · Sankey chart", "coordinator, desk-editor",
+         "One queued topic per scheduled 11 am IST chart. Verify figures against two sources. Fixed A/B/C colours and code rendering. No image credits."),
         ("Pre/post-market · midday/evening · Suggest subjects", "coordinator, storyteller, desk-editor",
          "Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline."),
         ("News · Send & build now (carousel) · Daily News", "coordinator, storyteller, desk-editor, poster-artist, freshness, spacer",
          "Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below."),
         ("Studio · Choose cover · automatic cover pick · carousel Fix/Edit", "coordinator, freshness, spacer, desk-editor",
-         "Uses the saved cover and palette. Sol finishes the cover, creates artwork and applies revisions; review roles run as needed."),
+         "Uses the saved cover and palette. The planner delegates composition and revisions to Flash using approved artwork; review roles run as needed."),
         ("Studio · Retry or answer a blocked job", "coordinator",
          "Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model."),
         ("Studio · Standalone poster", "poster-artist, colorist",
@@ -216,6 +218,12 @@ def main():
     for trigger, roles, work in touchpoints:
         members = roles.split(", ")
         models = ", ".join(dict.fromkeys(ag[role] for role in members if role in ag))
+        if routing()["primary"].get("mode") == "planner" and trigger.startswith(
+            ("Today · Sankey", "Pre/post-market", "News · Send", "Studio · Choose", "Studio · Retry", "Top 5 · Make")
+        ):
+            models = "Sonnet planner → DeepSeek Flash workers · Sol backup"
+            if not trigger.startswith("Today · Sankey"):
+                models += " · Opus for art direction"
         if trigger == "Studio · Reel voice pass":
             models += " for direction; ElevenLabs for speech"
         if trigger.startswith("GitHub"):
@@ -223,15 +231,21 @@ def main():
         if trigger.startswith("Learning"):
             models = "GPT-6.2 Sol for studier; routed specialists use the roster below"
         L.append(f"| {trigger} | {roles} | {models or roles} | {work} |")
+    workflow = (ROOT / "studio/PLAYBOOK.md").read_text().split("## Firm — V2 studio workflow", 1)[-1].split("\n## ", 1)[0]
+    L += ["", "### V2 production", "Sonnet plans, Flash handles bounded tasks, and Opus directs artwork. Sol is the alternate planner. The role roster below also covers fallback routes.",
+          "Flash allows 4M tokens for pre/post and 3M for stock/explained per run, including cached input. The shared Flash spend threshold is $0.40. Image and other provider costs are separate.",
+          "", workflow.strip()]
     L += ["", "Saving drafts and bookmarks, choosing cover-art references, browsing, and refreshing analytics use regular app operations. Rendering and automated audits use the engine.", "",
-          "### Agent roster", "| Agent | Model route | Main responsibility |", "|---|---|---|",
+          "### Specialist roster and fallback assignments", "| Agent | Model route | Main responsibility |", "|---|---|---|",
           f"| coordinator | {ag['coordinator']} | Runs the studio queue, builds carousel interiors and routes each stage. |"]
     for name, role in definitions.items():
         L.append(f"| {name} | {ag[name]} | {first(role['description'], 160).replace(chr(124), '/')} |")
     L += ["", "## Carousels",
           "The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one per slide with its own visual. Standalone posters use the steps in `/poster`.", "",
           "### Principles"] + [f"- {x}" for x in PRINCIPLES]
-    L += ["", "### Agents, in pipeline order"] + steps(CAROUSEL_STEPS)
+    main_routes = {name: "DeepSeek Flash" for name, _ in CAROUSEL_STEPS if name not in ("learner", "poster-artist")}
+    main_routes["coordinator"] = "Sonnet planner · Sol backup"
+    L += ["", "### Agents, in pipeline order"] + steps(CAROUSEL_STEPS, main_routes if routing()["primary"].get("mode") == "planner" else {})
     L += ["", "### Rulebooks"] + files(CAROUSEL_RULEBOOKS)
     L += ["", "### Commands"] + commands(CAROUSEL_CMDS)
     L += ["", "### House rules"] + rules(CAROUSEL_HOUSE, [x for x in studio if re.search(CAROUSEL_RX, x, re.I)])

@@ -1,0 +1,74 @@
+{
+  "id": "premarket-2026-12-14",
+  "started": "2026-12-14T01:39:10Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-14T01:39:10Z",
+      "note": "/premarket 2026-12-14"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-14T01:42:11Z"
+    },
+    {
+      "stage": "facts-plan",
+      "at": "2026-12-14T01:44:47Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-14T01:48:26Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-14T01:51:46Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-14T01:51:47Z",
+      "note": "Seedream returns HTTP 403 (model activation / project access) on both cover options. Facts, slot plan, palette (color.json) and cover-strategy.md are done; the cover option stills, the 2 options preview and slides 2-8 need Seedream access restored."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-14T01:52:47Z",
+      "note": "Seedream 5.5 returned HTTP 403 on retry: check model activation and project access. The approved cover strategy is saved; cover options and slides are pending."
+    }
+  ],
+  "command": "/premarket 2026-12-14",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-strategy",
+  "updated": "2026-12-14T01:52:47Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "poster-artist",
+  "progress": "",
+  "next": "cover option stills (needs Seedream access)",
+  "blocked": "Seedream 5.5 returned HTTP 403 on retry: check model activation and project access. The approved cover strategy is saved; cover options and slides are pending.",
+  "cost": {
+    "session_pct": 22.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 22.0,
+        "weekly_pct": 1.0,
+        "minutes": 16.6
+      }
+    },
+    "tokens": {
+      "input": 102,
+      "output": 30821,
+      "cache_read": 3989959,
+      "cache_write": 192634,
+      "total": 4213516
+    },
+    "minutes": 16.6,
+    "failovers": 0,
+    "finished": "2026-12-14T01:51:51+00:00",
+    "kind": "premarket"
+  }
+}

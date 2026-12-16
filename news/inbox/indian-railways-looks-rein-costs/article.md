@@ -1,0 +1,41 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-16 13:11 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/news/india/railways-rein-in-costs-boost-earnings-improve-finances-operating-ratio-fy28-budgetary-support-11797414329460.html
+Published: 2026-12-16T16:51:14+05:30 · updated 2026-12-16T16:51:14+05:30
+Headline: Indian Railways looks to rein in costs and boost earnings to improve finances
+Standfirst: The country's national transporter is looking to bring down its operating ratio below 98% in the budget for the next financial year (FY28), banking on faster growth in freight and passenger earnings, higher budgetary support and tighter control over operating expenditure.
+
+New Delhi: Indian Railways plans to rein in operating expenditure and strengthen its internal resources to fund investments and improve its financial position. The country's national transporter is looking to bring down its operating ratio below 98% in the budget for the next financial year (FY28), banking on faster growth in freight and passenger earnings, higher budgetary support and tighter control over operating expenditure, two persons aware of the matter said. If achieved, this would mark a significant improvement in the railways' finances, which have remained under pressure from rising salary, pension and maintenance liabilities.
+
+The operating ratio (OR), which measures working expenditure against traffic earnings, indicates how much the railways spends to earn every ₹100. A ratio of 98% leaves it with just ₹2 as operating surplus, underscoring the limited financial headroom available to fund investments from its own resources. The proposed improvement will also be important for the railways as it seeks to generate more internal resources to fund its expanding capital expenditure programme and steadily reduce its dependence on the Union government for infrastructure investments, the first of the two persons cited earlier said, both of whom spoke on the condition of anonymity.
+
+The FY27 budget has pegged the operating ratio at 98.4%, compared with a revised estimate of 98.82% for FY26 and 98.22% in FY25. The improvement in FY28 will, therefore, require the railways to sustain revenue growth while containing the increase in its working expenses, particularly salaries, pensions and lease liabilities, the second person said. Queries emailed to the ministries of railways and finance remained unanswered till press time.
+
+Encouraging operational data
+The latest available operational data offer some encouragement. The railways recorded freight loading of 1.12 billion tonnes during April-November FY27, up from 1.07 billion tonnes in the corresponding period last year. November loading stood at 140.63 million tonnes, a 3.63% year-on-year increase.
+
+Domestic container and coal loading, as well as movement of raw material for steel plants, were among the segments reporting growth. For FY27, the railways has budgeted gross traffic receipts of ₹3.02 trillion, comprising freight earnings of about ₹1.9 trillion and passenger revenue of ₹87,300 crore. Its total working expenditure is estimated at ₹2.96 trillion, including ₹71,500 crore towards the pension fund.
+
+The revenue estimates imply that freight will remain the principal driver of earnings, accounting for nearly 63% of projected traffic receipts. The challenge, however, is that expenditure is also rising. The railways has budgeted ₹2.78 trillion in gross budgetary support for FY27, accounting for about 95% of its record ₹2.93 trillion capital expenditure.
+
+Internal resources are expected to contribute just ₹3,000 crore, highlighting the limited surplus available to finance infrastructure expansion independently of government support. Sudhanshu Mani, former general manager of Indian Railways and leader of the Vande Bharat project, said the operating ratio was a core measure of the organisation's financial health. "Unless it stays well below 100, the organisation generates little or no internal surplus for capital investment," he said, adding that the reported ratio was also affected by low appropriations to the Depreciation Reserve Fund and inadequate contributions to the pension fund.
+
+Adil Zaidi, partner and leader, economic development and infrastructure advisory at EY India, said achieving an operating ratio below 98% in FY28 was possible, provided traffic earnings grew faster than working expenditure. Freight, which has the largest revenue contribution, offers the biggest opportunity through greater utilisation of dedicated freight corridors, diversification into container and non-bulk cargo, improved wagon turnaround and better last-mile connectivity. "Equally important will be ensuring that recent investments in capacity augmentation translate into higher network throughput and asset utilisation," Zaidi said.
+
+He also pointed to energy efficiency, predictive maintenance and technology-enabled asset monitoring as ways to contain costs. Target not easily achievable
+However, not everyone is convinced that the target will be easily achieved. Subodh K.
+
+Jain, former member (engineering) of the Railway Board, said bringing down the operating ratio below 100% without adjustments to the balance sheet by FY28 would be a "miracle". He said growth in passenger and freight traffic earnings could remain below expenditure growth, while the implementation of the eighth central pay commission would add to the salary and pension burden. Jain also questioned the significance of the ratio as a standalone performance measure, given that the railway budget has been merged with the Union budget.
+
+Nevertheless, the ratio remains an important indicator of the financial burden that the national transporter places on the exchequer. V. Shanker, former executive director-planning, Indian Railways, said a structural change in accounting for pension liabilities could improve its reported finances.
+
+"One possible structural intervention would be to delink pensionary expenditure from the Railway Revenue Budget and transfer the liability to the Central Government," he said. Shanker added that the railways would need to demonstrate sustainable operational efficiency and revenue generation if it wanted to reduce dependence on government funding and attract private investment into infrastructure development. Freight earnings the driver
+Sanjay Kumar Sinha, founder and managing director of Chaitanya Projects Consultancy, said freight earnings would have to drive the improvement, as freight services account for close to two-thirds of the Railways' revenue and help cross-subsidise passenger operations.
+
+He pointed out that freight loading touched a record 1.7 billion tonnes in FY26, but earnings fell short of budget expectations. The focus, therefore, must shift beyond increasing volumes to improving earnings per tonne through a richer cargo mix, attracting high-value commodities from roads and improving connectivity to freight terminals. Sinha also flagged delays in capacity augmentation projects as a constraint on revenue growth.
+
+Better utilisation of wagons, locomotives and crew, alongside energy savings and predictive maintenance, could improve asset productivity. Non-fare revenue from station redevelopment, land monetisation, advertising and logistics services could provide additional earnings without increasing passenger fares. The railways has already undertaken several initiatives to widen its revenue base, including the Gati Shakti Multi-Modal Cargo Terminal policy, wagon investment schemes, goods shed rating dashboards and an e-auction policy for commercial earning and non-fare revenue contracts.
+
+It is also targeting freight loading of 3 billion tonnes by 2030. On the expenditure front, progressive electrification has helped reduce dependence on diesel traction. The railways has said the shift saved more than ₹4,700 crore in diesel traction expenditure in FY24 alone.
+
+The Parliamentary Standing Committee on Railways has, however, cautioned that the operating ratio remains critically high despite investments in capacity expansion, electrification and revenue diversification. It has called for a time-bound review of these initiatives, with measurable targets to assess their effectiveness.

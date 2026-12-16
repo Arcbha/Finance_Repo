@@ -104,6 +104,16 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - F20 Motion blur only in transitions (6 sub-frames, 0.55 shutter). `[+2: G, S]`
 - F21 At most one gentle back-ease overshoot (1.4) per confirmation. No springy wobble. `[+2: G, C]`
 
+## Firm — V2 studio workflow
+
+- P17 V2.1 copy. Name who did what before explaining a term. Skip obvious definitions and quiz questions. Give the event, explain unfamiliar terms on first use and show who feels the effect and why. Use one sourced fact, citation and affected group per story. Keep the explainer under every headline to 1–2 sentences, at most 16 words each and 26 total. Separate possible effects from confirmed moves.
+- P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3. Match units and time periods. Preserve the original art direction. The daily Sankey uses its own layouts and fixed reference colours.
+- P19 V2.3 cost. Separate the shortlist from verification and art generation from layout. Save work before a limit, reuse finished assets and resume from the last verified step. Stop on hard limits. No premium takeover to bypass a budget.
+- P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use. Offered pictures and taste references alone stay unused. A rendered cover counts even when reimagined. Respect the editor’s Use again release.
+- P21 Colour. Opus directs the cover and shared palette. Record library IDs in color.json seeds.used. Literal editor colours and sampled editor artwork have their own routes. Keep downstream slides within approved tokens.
+- P22 Pop culture. Consider one ready cue after facts. Keep only an angle that helps readers understand the story without knowing the reference. Reserve it, pass words to copy and visuals to Opus, and release dropped cues. A retained cue cools down for 14 days after a passing render.
+- P23 Sankey. Take the oldest pending subject at the next scheduled run. Verify every figure against two sources. For a repeat or unverifiable idea, record why and choose an eligible alternative. Require a passing audit before marking the chart done.
+
 ## Firm — story
 - F22 Open on the hardest figure, in big type, in the first second. `[+3: G, C, vodafone-idea-q2]` (v1 opened on a date and a notification card)
 - F23 Every reel has a HeadlineProof shot — a crop of a *primary document* (the company's filing or release, an exchange notice, a regulator page) with the highlight drawn on the spoken words; never the news source's own article (T36, 2026-11-01). `[+3: G, S, vodafone-idea-q2]`

@@ -1,0 +1,66 @@
+{
+ "slug": "postmarket-2026-12-11-cover",
+ "title": "Banks said no to the Fed",
+ "date": "2026-12-11",
+ "kind": "cover",
+ "for": "carousel-cover",
+ "mode": "learn",
+ "build": "code",
+ "face": "outside",
+ "coverTest": {
+  "world": {
+   "place": "a gilded theatre after the show",
+   "number": "Nifty +0.87%, carried by the bank building in the main spotlight",
+   "props": "the Fed's discarded script, the delivery rider in the second spot, the oil barrel rolling into the pit",
+   "headline": "the banks refuse the Fed's script on stage"
+  },
+  "story": {
+   "news": "India's banks voted against the Fed: Nifty +0.87% to 25,941.95 while Brent −6.5% to $84.30.",
+   "shows": "the banks as the show's star refusing the Fed's script, which a stranger reads as banks beat the Fed today.",
+   "mode": "metaphor",
+   "why": "The gilded house and the star in the spot make a refusal a public event, not a bank note."
+  },
+  "route": "reimagine",
+  "routeWhy": "The editor's theatre stage becomes a curtain call where each prop is one story of the session; the claim refuses the Fed's script.",
+  "artwork": {
+   "chose": "bm-20261128-191440-shots-39",
+   "taste": "gilded theatre stage, two huge spotlight lamps, a performer — warm gold light in a dark house",
+   "why": "The editor's bookmark: 'which stocks had the spotlight on them today'."
+  },
+  "mode": "reimagine",
+  "language": {
+   "medium": "photograph",
+   "kept": "the gilded theatre, its dark house and the two spotlight beams",
+   "fresh": "the bank facade standing in the main spotlight, refusing the Fed's script"
+  },
+  "claim": "Banks said no to the Fed.",
+  "tension": "no",
+  "focal": "bank facade in the main spotlight",
+  "oneThing": "banks refuse the Fed's script",
+  "gap": "headline sits on dark house above arch, clear of beams",
+  "base": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11-cover-a-x1.6875.png",
+  "typePx": 128,
+  "contrast": 15.2,
+  "score": 9
+ },
+ "chosen": "a",
+ "seedreamAsset": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11-cover-a.png",
+ "moves": [
+  "market session staged as a curtain call, each prop one story"
+ ],
+ "motion": {
+  "action": "The two spotlight beams sweep a slow arc across the boards, the dust in the light drifts and the curtain ropes ripple.",
+  "still": "the dark house, the marquee wall, the footlights, the headline area",
+  "loop": "pingpong"
+ },
+ "carousel": "postmarket-2026-12-11",
+ "html": "poster.html",
+ "created": "2026-12-11",
+ "concepts": [
+  {
+   "id": "story-theatre",
+   "from": "story",
+   "idea": "the session staged as a curtain call: banks the star, Fed's script on the floor, Swiggy rider in the second spot, crude rolling into the pit"
+  }
+ ]
+}

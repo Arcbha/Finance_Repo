@@ -1,4 +1,4 @@
-"""Write public-safe Codex quota or DeepSeek balance snapshots."""
+"""Write minimal quota and provider balance snapshots."""
 import argparse
 import json
 import os
@@ -38,6 +38,32 @@ def deepseek_balance():
         raise ValueError("No balance reported")
     balance = next((item for item in balances if item["currency"] == "USD"), balances[0])
     return {"balance": balance}
+
+
+def byteplus_balance():
+    # Billing uses signed OpenAPI requests, never an image-generation bearer key.
+    ak = os.getenv("BYTEPLUS_ACCESS_KEY_ID", "").strip()
+    sk = os.getenv("BYTEPLUS_SECRET_ACCESS_KEY", "").strip()
+    if not ak or not sk:
+        return {"unavailable": True, "reason": "setup"}
+    try:
+        import byteplussdkbilling as billing
+        import byteplussdkcore as core
+
+        config = core.Configuration()
+        config.ak, config.sk = ak, sk
+        config.connect_timeout, config.read_timeout = 5, 15
+        api = billing.BILLINGApi(core.ApiClient(config))
+        result = api.query_balance_acct(billing.QueryBalanceAcctRequest())
+        total = str(result.available_balance).strip()
+        currency = result.currency
+        if not re.fullmatch(r"[A-Z]{3}", currency or "") or not re.fullmatch(r"[+-]?\d+(?:\.\d+)?", total):
+            raise ValueError("Invalid balance")
+        return {"balance": {"currency": currency, "total": total}}
+    except Exception as exc:
+        # SDK exceptions can include signed headers and full account information.
+        denied = getattr(exc, "status", None) in (401, 403)
+        return {"unavailable": True, "reason": "access" if denied else "provider"}
 
 
 def stage_codex_access_credentials():
@@ -130,11 +156,12 @@ def codex_usage(access_only=False):
 def usage_snapshot(provider, access_only=False):
     snapshot = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     try:
-        snapshot.update(codex_usage(access_only) if provider == "codex" else deepseek_balance())
+        read = {"codex": lambda: codex_usage(access_only), "deepseek": deepseek_balance, "byteplus": byteplus_balance}
+        snapshot.update(read[provider]())
     except urllib.error.HTTPError as exc:
         print(f"{provider} usage unavailable (HTTP {exc.code})")
         snapshot["unavailable"] = True
-    except (ValueError, OSError, queue.Empty) as exc:
+    except (ValueError, OSError, TypeError, AttributeError, queue.Empty) as exc:
         reasons = {
             "stored Codex login has no access token",
             "stored Codex login needs renewal",
@@ -150,7 +177,7 @@ def usage_snapshot(provider, access_only=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("provider", choices=("codex", "deepseek"))
+    parser.add_argument("provider", choices=("codex", "deepseek", "byteplus"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--access-only", action="store_true", help="read using a temporary Codex login without its refresh token")
     args = parser.parse_args()

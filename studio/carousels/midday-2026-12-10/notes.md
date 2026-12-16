@@ -9,7 +9,7 @@ LOCK-IN (proof): 1 new share per 10 · ₹1 lakh at ₹68.92 bought about 1,450 
 
 BODY 1 — insight (slide 3): the spin-off takes the project work, so cash leaves before it returns
 
-REHOOK 1: So who prices the two halves?
+REHOOK 1: Who prices each half?
 
 BODY 2 — insight (slides 5-6): the chart shows the price already paid for the whole; the share count lands only on a record date the company has not named
 

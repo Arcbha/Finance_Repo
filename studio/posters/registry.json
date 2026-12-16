@@ -2434,5 +2434,269 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-11-cover": {
+  "date": "2026-12-11",
+  "title": "Gold got cheaper. Jewellers' shelves lost value.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-11",
+  "story": "",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "reimagine editor photo",
+   "stock as a packed tin",
+   "type on still knit",
+   "pingpong tilt loop"
+  ],
+  "newMove": "the jeweller's inventory shown as a sardine tin packed with gold",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Inter",
+   "display_c": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-11/cover-bm-20261128-191440-shots-18-midday-2026-12-11.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-12-cover": {
+  "date": "2026-12-12",
+  "title": "The seller set a ₹148 floor. Big funds piled in.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-12",
+  "story": "SAIL offer for sale: floor price, discount to market, who showed up",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "two approved stills, one packaging",
+   "headline lives in the top band over the scrim, never over the focal object",
+   "one figure on screen at most; the other numbers stay in the notes"
+  ],
+  "newMove": "print-poster packaging of a finished Seedream still, type treated as an editorial masthead block, not a caption",
+  "palette": {
+   "file": "color.json",
+   "chosen_by": "colorist",
+   "accent": "#B23F0C",
+   "counter": "#00708F",
+   "gain": "#00708F",
+   "loss": "#B23F0C",
+   "ground": [
+    "#FBE3DA",
+    "#F5CFC2"
+   ],
+   "type": "#13284A",
+   "type_soft": "#4B5873",
+   "scrim": "rgba(251,227,218,0.88)",
+   "hairline": "rgba(19,40,74,0.16)",
+   "rule": "only these tokens; art A carries its own warm paper and molten orange inside the still"
+  },
+  "fonts": {
+   "display": "Inter Tight, tight tracking, 900 weight",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/midday-2026-12-12-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-11-cover": {
+  "date": "2026-12-12",
+  "title": "Banks said no to the Fed",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-11",
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "market session staged as a curtain call, each prop one story"
+  ],
+  "newMove": null,
+  "palette": null,
+  "fonts": null,
+  "references": [],
+  "file": "studio/posters/postmarket-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-11-cover": {
+  "date": "2026-12-13",
+  "title": "India paid 7.21% for ten years. Who blinks next?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-11",
+  "story": "evening-2026-12-11",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "the state's eyes reflected in the blade"
+  ],
+  "newMove": "the state's eyes reflected in the blade",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evening-2026-12-11.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-11-cover": {
+  "date": "2026-12-13",
+  "title": "Wall Street cracked. India opens into it.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-11",
+  "story": "premarket-2026-12-11",
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": "The headline rides the empty top of the picture as one tight condensed block, so the art's single still area carries the words and the figure keeps its face.",
+  "palette": null,
+  "fonts": {
+   "display": "Anton",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/premarket-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-15-cover": {
+  "date": "2026-12-15",
+  "title": "GAIL fell nearly 7% in hours.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-15",
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": null,
+  "palette": null,
+  "fonts": null,
+  "references": [],
+  "file": "studio/posters/midday-2026-12-15-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "Trade deal signed. The chip is cooling.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-16",
+  "story": "premarket-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "cools, slips"
+  ],
+  "newMove": "cools, slips: a thermal camera turns a cooling chip into a heat-coded read of the trade the market is letting go",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-16/cover-bm-20261128-191440-shots-32-premarket-2026-12-16-x4.png"
+  ],
+  "file": "studio/posters/premarket-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "The EU pact ghosted India. The Sensex fell 861.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-16",
+  "story": "postmarket-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "ghosts"
+  ],
+  "newMove": "ghosts: the pact that went quiet becomes a chalk-white ghost hovering above two dark-red steps, the second a little lower",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-16/cover-bm-20261128-191440-shots-02-any-postmarket-2026-12-16.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "India's $550 toll on one trade",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-16",
+  "story": "evening-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "stops, pays"
+  ],
+  "newMove": "stops, pays: a striped toll boom drops across a poster's own road, and the receipt that answers it is a heap",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-16-cover/color.json",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/carousels/evening-2026-12-16/palette-seeds.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "Rico Auto lost money. Its stock rose.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-16",
+  "story": "midday-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "the fast option costs money: air-freighted part over the slow sea"
+  ],
+  "newMove": "the fast option costs money: one painted part streaking through haze over a slow container ship — the expensive choice is the one that flies",
+  "palette": "colour tokens come from color.json (the colorist): studio/carousels/midday-2026-12-16/color.json",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-16/cover-bm-20261128-191440-shots-13-midday-2026-12-16-x4.png"
+  ],
+  "file": "studio/posters/midday-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

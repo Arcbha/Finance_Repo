@@ -1,0 +1,48 @@
+{
+  "slug": "postmarket-2026-12-11",
+  "kind": "postmarket",
+  "note": "",
+  "item": "2026-12-11-postmarket",
+  "prefer": "main",
+  "added": "2026-12-11T15:23:08+05:30",
+  "status": "failed",
+  "by": "scheduler",
+  "kicked_at": "2026-12-11T15:23:14+05:30",
+  "started": "2026-12-13T02:53:28+05:30",
+  "attempts": 2,
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "retry_at": "2026-12-13T00:01:14+05:30",
+  "finished": "2026-12-13T03:01:41+05:30",
+  "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 4.0,
+        "weekly_pct": 1.0,
+        "minutes": 6.8
+      }
+    },
+    "tokens": {
+      "input": 46,
+      "output": 7610,
+      "cache_read": 1767793,
+      "cache_write": 76247,
+      "total": 1851696
+    },
+    "minutes": 6.8,
+    "failovers": 0,
+    "finished": "2026-12-12T21:31:33+00:00",
+    "kind": "postmarket",
+    "total_pct": 23.0,
+    "runs": 2
+  },
+  "error": "Record the Seedream artwork path before finishing."
+}

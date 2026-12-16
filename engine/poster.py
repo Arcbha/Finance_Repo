@@ -38,7 +38,7 @@ REGISTRY = POSTERS / "registry.json"
 RECIPES = ROOT / "engine/poster_recipes"
 INDEX = ROOT / "references/index.json"
 GRID_EDGE, GRID_AIM = 54, 72          # carousel grid crop (4:5 → 3:4 takes 34 px a side): text ≥ 54 px from the side edges, aim 72
-COVER_BAR, COVER_FOOT = 110, 92       # a carousel cover leaves the top bar (wordmark) and the footer (Swipe →) to the carousel chrome
+COVER_BAR, COVER_FOOT = 124, 92       # (124 = engine/grammar.py HEADER, E-101) a carousel cover leaves the top bar (wordmark) and the footer (Swipe →) to the carousel chrome
 
 
 class SpecError(Exception):
@@ -490,6 +490,13 @@ TWO_COVER_SINCE = "2026-12-04"
 LEGACY_KINDS = ("faithful", "push", "wild")          # posts before the 2026-12-01 SOP
 
 
+def clean_caption(text):
+    """words for the reader only: no credits, sources or paths (editor 2026-12-13, engine/caption.py)"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    from caption import clean
+    return clean(text)
+
+
 def cmd_concepts(slug):
     """the ceiling step (editor 2026-12-01: "increase its ceiling limit and push it right direction and prevent downside"):
     before building, the poster-artist makes 3 cover options in studio/posters/<slug>/concepts/ (COVER-PLAYBOOK §11, editor
@@ -517,6 +524,16 @@ def cmd_concepts(slug):
         probs.append(f"{len(items)} concepts, want {len(want)}")
     if sorted(kinds) != sorted(want) and not legacy:
         probs.append(f"kinds {kinds}, want one each of {', '.join(want)} (COVER-PLAYBOOK §11)")
+    # a famous business's leader is named BEFORE any option is drawn (COVER-PLAYBOOK §7h, E-098): the gate used to fire only at the
+    # final carousel audit, after the editor had already picked an abstract cover
+    if spec.get("for") == "carousel-cover" or slug.endswith("-cover"):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import leaders as leaders_
+        pd_ = leaders_.post_dir(slug)
+        if pd_ and leaders_.applies(slug):
+            lok_, lwhy_ = leaders_.strategy(pd_)
+            if not lok_:
+                probs.append(lwhy_)
     pal_ok = set((json.loads((d / "color.json").read_text()).get("options") or {}).keys()) if (d / "color.json").exists() else set()
     for c in items:
         if c.get("kind") in ("push", "wild") and len(str(c.get("beats", "")).split()) < 4:
@@ -1043,13 +1060,10 @@ def audit(slug, d, spec, m, png):
           "data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)")
     photos = [p["photo"] for p in spec["layers"] if p.get("photo")]
     burnt = any(x["role"] == "credit" for x in T)
-    if spec["for"] == "carousel-cover":
-        cr_ok = not photos or bool(spec.get("credits"))
-        cr_seen = "credits travel to the carousel caption/receipt" if photos else "no photo"
-    else:
-        cr_ok = not photos or (bool(spec.get("credits")) and (burnt or spec.get("creditIn") == "caption"))
-        cr_seen = ("burnt in" if burnt else "in the caption") if photos and cr_ok else ("no photo" if not photos else "photo without a credit")
-    check("Credit", cr_ok, cr_seen, 'credits ["Photo: <source>"] (any source — licences are held, P12) and a data-t="credit" line (or creditIn: "caption")')
+    # credits are recorded here, never shown in the caption (editor 2026-12-13); a burnt-in credit line still counts
+    cr_ok = not photos or bool(spec.get("credits")) or burnt
+    cr_seen = ("burnt in" if burnt else "recorded in poster.json (off the caption)") if photos and cr_ok else ("no photo" if not photos else "photo without a credit")
+    check("Credit", cr_ok, cr_seen, 'credits ["Photo: <source>"] in poster.json (any source — licences are held, P12); never in the post caption')
     heroes = [x for x in T if x["hero"]]
     sz = list(spec.get("size") or [])
     check("Size 4:5", sz == [1080, 1350], f"{sz[0]}×{sz[1]}" if len(sz) == 2 else "no size", "1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27)")
@@ -1074,13 +1088,15 @@ def audit(slug, d, spec, m, png):
         # the editor's plain sub-heading under the claim (editor 2026-11-29: "mentioned below in sub-heading that Kalyan rose xx% vs xx%
         # of gold … spell it out clearly as explaining to a 10-year-old"): only with editorOverrides.coverSub (the editor's words,
         # verbatim); one data-sub copy line, body size (≤ 48 px), ≤ 30 words, kept out of the 12-word claim budget but still a group
-        sub_ovr = (spec.get("editorOverrides") or {}).get("coverSub")
+        # from 2026-12-14 every cover carries its dek (editor: "The headline should be followed with a sub tagline which explains the
+        # context in one-two sentence max … explaining to the child", studio/SLIDE-GRAMMAR.md §2): poster.json `dek`, one data-sub line
+        sub_ovr = (spec.get("editorOverrides") or {}).get("coverSub") or spec.get("dek")
         subs = [x for x in body if x.get("sub")] if sub_ovr else []
         nw = lambda x: len(re.findall(r"[\w₹$%'’+−-]+", x["text"]))
         sub_ok = len(subs) <= 1 and all(x["role"] == "copy" and x["px"] <= 48 and nw(x) <= 30 for x in subs)
         words = sum(nw(x) for x in body if x not in subs)
         grp = []
-        for x in sorted(body, key=lambda e: e["t"]):
+        for x in sorted((x for x in body if x not in subs or not spec.get("dek")), key=lambda e: e["t"]):   # the dek is the grammar's, not a group
             if not grp or x["t"] - grp[-1]["t"] > 0.5 * max(grp[-1]["px"], x["px"]):
                 grp.append(x)
         check("Cover budget", words <= 12 and len(grp) <= 3 and sub_ok, f"{words} words · {len(grp)} groups"
@@ -1245,7 +1261,7 @@ def preview(slug, d, spec, ok):
     idx = json.loads(idx_p.read_text()) if idx_p.exists() else {"version": 1, "reels": []}
     entry = {"slug": slug, "kind": "poster", "title": spec.get("title", slug), "theme": "poster", "audit": "PASS" if ok else "FAIL",
              "slides": [{"type": "image", "src": f"studio/previews/posters/{slug}.jpg", "full": f"studio/posters/{slug}/poster.jpg"}],
-             "caption": spec.get("caption", ""), "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+             "caption": clean_caption(spec.get("caption", "")), "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     old = next((e for e in idx.get("carousels", []) if e.get("slug") == slug), {})
     entry["created"] = spec.get("created") or old.get("created") or old.get("rendered") or entry["rendered"]   # first made (editor 2026-11-28)
     idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]   # RM Inbox → Studio → Carousels lists it with Share / Save

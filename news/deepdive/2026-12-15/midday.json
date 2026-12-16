@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-15",
+  "edition": "midday",
+  "status": "auto",
+  "made": "2026-12-15T11:47:00+05:30",
+  "decide_by": "2026-12-15T12:30:00+05:30",
+  "top": "c1",
+  "excluded": [
+    {
+      "subject": "India-US interim trade deal signed in Miami (premarket slide 1)",
+      "why": "premarket-2026-12-15 pick; midday candidates may only take a new angle on it"
+    },
+    {
+      "subject": "Rupee strengthens to a two-week high; bond yields soften (premarket slide)",
+      "why": "premarket-2026-12-15 pick"
+    },
+    {
+      "subject": "November retail inflation 6.17% and the RBI's next move (premarket slide 3)",
+      "why": "premarket-2026-12-15 pick"
+    },
+    {
+      "subject": "Gold above $3,738 ahead of the Fed decision (premarket slide 4)",
+      "why": "premarket-2026-12-15 pick"
+    },
+    {
+      "subject": "Fed December meeting and rate-cut path (premarket slide 5)",
+      "why": "premarket-2026-12-15 pick"
+    },
+    {
+      "subject": "India's benchmark 10-year bond and Friday's new 10-year sale",
+      "why": "deep dive 2026-12-11 evening c1"
+    },
+    {
+      "subject": "The rupee at 92.42 to the dollar",
+      "why": "deep dive 2026-12-11 evening c4"
+    },
+    {
+      "subject": "The rupee's bruising year",
+      "why": "deep dive 2026-12-14 midday c2"
+    },
+    {
+      "subject": "November retail inflation at 6.17% and the RBI's next move",
+      "why": "deep dive 2026-12-14 evening c1"
+    },
+    {
+      "subject": "Quick Heal Technologies",
+      "why": "deep dive 2026-12-14 midday c4"
+    },
+    {
+      "subject": "India-Canada CEPA / trade deal ($50–70 billion target)",
+      "why": "deep dives 2026-12-10 evening c3, 2026-12-12 midday c2, 2026-12-13 midday c3"
+    },
+    {
+      "subject": "Specialty fluorochemicals and refrigerant gases",
+      "why": "deep dive 2026-12-11 evening c5"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "GAIL (India) shares fall around 7% after JPMorgan cuts the stock to neutral with a Rs 210 target",
+      "title": "GAIL drops 7%: JPMorgan sees no more upside",
+      "cover_claim": "A broker saying 'no more upside' took 7% off GAIL in one morning.",
+      "why_today": "Live today (Tue 15 Dec): Mint report filed 10:57 IST, stock down about 7% intraday; Monday's close on NSE was Rs 200.88, so the fall to a Rs 187 low is about 7%.",
+      "angle": "The market had already paid GAIL for its gas rally; JPMorgan's argument is arithmetic on the earnings engine, not a verdict on the company — softer crude cuts what GAIL earns on gas trading, petrochemicals and LPG. Explain what a downgrade to 'neutral' means (the broker is not saying sell, it is saying the good news is already in the price) and what a Rs 210 target implies against Monday's Rs 200.88 close.",
+      "not_a_repeat": "No GAIL deep dive in the last 7 days; 2026-12-11 evening c5 covered specialty fluorochemicals, a different gas-linked name.",
+      "figures": [
+        "~7% (Mint GAIL report, 15 Dec 2026)",
+        "Rs 200.88 (NSE, 14 Dec 2026) (NSE bhavcopy 14 Dec 2026)",
+        "Rs 187; support near Rs 185, resistance around Rs 196 (Mint GAIL report)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/stock-market-news/gail-india-shares-crash-7-as-jpmorgan-questions-valuation-upside-what-should-investors-watch-can-the-stock-recover-11797310063578.html"
+        },
+        {
+          "outlet": "NSE bhavcopy (prices)",
+          "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_14122026.csv"
+        }
+      ],
+      "sources_note": "Broker call and levels from the Mint report; Monday's close from the NSE bhavcopy of 14 Dec. The downgrade is a stock-specific claim one outlet carries — writer must check whether NSE/Yahoo price history can support the 7% (window endpoints) before it goes on screen."
+    },
+    {
+      "id": "c2",
+      "lens": "sector",
+      "subject": "Textile and apparel exporters reprice on the India-US interim deal's 17% tariff on eligible goods",
+      "title": "A 17% US tariff: textiles find a number",
+      "cover_claim": "Textile exporters got their first hard number from the US deal: 17%.",
+      "why_today": "Live today (Tue 15 Dec): Trident jumped 8% at the open on the deal reports, and the report cites the 17% tariff on eligible Indian goods and concessions on about $1 billion of exports including silk.",
+      "angle": "The deal's headline ($500 billion by 2030) is a promise; a tariff rate is a price list. A near-17% US duty on eligible textiles changes the arithmetic of every shirt India ships — against Bangladesh, Vietnam, Indonesia and China — so the money moves on who gets under the quota and who still pays the old rate. Explain tariff as a tax paid at the US border, and why 'certainty' is worth more to a garment exporter than a low rate that can change next quarter.",
+      "not_a_repeat": "India-Canada CEPA was the trade deep dive (10, 12, 13 Dec); premarket today covered only the US signing. No textile or Trident deep dive in the last 7 days.",
+      "figures": [
+        "17% US tariff expected on eligible Indian goods (Livemint Trident report, 15 Dec 2026)",
+        "up 8% at the open; breakout level Rs 28.62, target Rs 30.57 (Livemint Trident report)",
+        "Rs 26.71 (NSE, 14 Dec 2026) (NSE bhavcopy 14 Dec 2026)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/stock-market-news/trident-shares-jump-8-after-india-us-trade-deal-media-reports-will-rally-continue-check-analyst-views-key-levels-11797308007946.html"
+        },
+        {
+          "outlet": "NSE bhavcopy (prices)",
+          "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_14122026.csv"
+        }
+      ],
+      "sources_note": "The 17% rate is asserted by one outlet only (Mint, 'expected'); the writer needs a second outlet saying what the rate is, or the 17% must not go on screen as a hard number. Export base and Trident levels are in the same report; Monday's close from NSE."
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "The India-US interim pact's fine print: which farm items are protected and which exports got preference",
+      "title": "What the US deal protects, and what opens",
+      "cover_claim": "India kept dairy and cereals out. It sold preference on auto parts, planes and generic drugs.",
+      "why_today": "Live today (Tue 15 Dec): the interim agreement was announced on Tuesday morning; both the farm-protection list and the access list are now on record.",
+      "angle": "The signing was premarket's slide. The story is the price list inside: dairy, poultry, cereals, millets, maize and some oilseeds stay out of tariff cuts; in return the US gives a preferential tariff rate quota for auto parts, aircraft parts, and keeps generic drugs and pharma ingredients duty-free, while opening US access for basmati rice, spices, tea, coffee, marine goods and processed foods — and India's promised $500 billion of purchases is written as 'subject to availability and commercial terms', not a bill. Explain tariff-rate quota with a school-canteen analogy, and explain why a conditional purchase promise is worth less than a firm one.",
+      "not_a_repeat": "Premarket-2026-12-15 slide 1 covered the signing and the $500 billion target; this explains the fine print. India-Canada deep dives (10, 12, 13 Dec) were a different partner and a zero-duty lens.",
+      "figures": [
+        "US is India's largest trading partner; bilateral merchandise trade $149 billion in 2025 (ET report on farm protections, 15 Dec 2026)",
+        "India had a $58.4 billion goods trade surplus with the US in 2025 (ET report, citing USTR)",
+        "$500 billion of US purchases over five years, conditional for India, 'firm' for Washington; covers energy, aircraft (ET report, 15 Dec 2026)"
+      ],
+      "sources": [
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/economy/agriculture/india-us-trade-deal-protects-farmers-sows-seeds-for-bigger-export-gains/articleshow/136744417.cms"
+        },
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/stock-market-news/indiaus-trade-deal-may-remove-uncertainty-pave-th-eway-for-fii-inflows-11797308282286.html"
+        }
+      ],
+      "sources_note": "Both pieces fetched into the inbox today; the $500 billion conditional wording is in the ET piece, the $111 billion / $10 billion diamond access in the Mint piece. Fix the live URLs from meta.json at write time; the $149 billion and $58.4 billion figures are one outlet's (USTR-cited) numbers and need a second source or must be dropped."
+    },
+    {
+      "id": "c4",
+      "lens": "sector",
+      "subject": "ixigo buys control of Yatra for up to Rs 1,408 crore, and travel-tech becomes a two-horse race",
+      "title": "ixigo buys Yatra: Rs 1,408 crore for scale",
+      "cover_claim": "ixigo is paying Rs 110 a share for control of Yatra — and the market barely blinked.",
+      "why_today": "Announced late Monday; Yatra rose about 3.7% and ixigo about 1.6% in Tuesday morning trade, so the market is still pricing it today.",
+      "angle": "Two listed online travel agents become one promoter group: ixigo takes 55.59% from THCL Travel Holding Cyprus for Rs 959.55 crore, then a mandatory open offer at Rs 110 a share which, if fully taken up, lifts it to 81.59% for Rs 1,408.33 crore — buying Yatra's corporate travel business. Explain an open offer in child's words (a public announcement that the new owner must offer the same price to everyone else) and why a 42% one-year decline in Yatra is the reason the price looks cheap.",
+      "not_a_repeat": "No travel-tech or ixigo/Yatra deep dive in the last 7 days (12-14 midday covered PRISM's IPO, a different listing story).",
+      "figures": [
+        "up to Rs 1,408.33 crore (Livemint ixigo-Yatra explainer, 15 Dec 2026)",
+        "Rs 110 per share cash; 55.59% from THCL Travel Holding Cyprus for Rs 959.55 crore (8.72 crore shares); Rs 170 crore holdback for 18 months (Livemint explainer)",
+        "mandatory open offer; fully subscribed takes ixigo to 81.59% (Livemint explainer)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/stock-market-news/ixigo-yatra-deal-explained-how-rs-1-408-cr-acquisition-is-structured-what-shareholders-should-know-check-stock-impact-11797310895501.html"
+        },
+        {
+          "outlet": "Economic Times (topic page)",
+          "url": "https://economictimes.indiatimes.com/topic/ixigo"
+        }
+      ],
+      "sources_note": "Deal structure and price all from the Mint explainer; the ET page confirms the 'about Rs 1,000 crore' framing but is a topic page — a second full outlet report on the structure should be found before the numbers go on screen. Fix live URLs from meta.json."
+    }
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-15T12:33:45+05:30",
+  "by": "scheduler"
+}

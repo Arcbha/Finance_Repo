@@ -598,6 +598,7 @@ def css(T, transparent=False):
     return f"""
 @import url('{f}/library.css');
 @font-face{{font-family:Inter;src:url({f}/Inter-Variable.woff2) format('woff2');font-weight:100 900}}
+@font-face{{font-family:'RM Logo';src:url({f}/DMSerifDisplay.ttf)}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if transparent else T['canvas'][1]}}}
 #s{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:Inter,sans-serif;color:{T['ink']};background:{canvas};
@@ -695,6 +696,19 @@ def st(v):
 POST_APPROVED = set()   # every hex the colorist approved for this post (color.json + its poster cover), for chromeColors
 
 
+def brand_logo(r=48):
+    """the editor's logo (engine/brand.json `logo`: red disc, ₹, a white rule, two lines of serif caps), never an "RM" monogram
+    (editor 2026-12-14: "The rupee magazine logo is not this so dont use that"). Its colours are the editor's own palette,
+    injected here at render like the flow-chart footer (E-100), never written into a post's sources."""
+    L = BRAND.get("logo") or {}
+    lines = "<br>".join(html.escape(x) for x in (L.get("lines") or ["THE RUPEE", "MAGAZINE"]))
+    return (f'<div class="logo" style="flex:none;width:{2 * r}px;height:{2 * r}px;border-radius:50%;background:{L.get("bg", "#000000")};'
+            f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:{r * 0.07:.1f}px">'
+            f'<span style="font-family:\'RM Logo\',serif;font-size:{r * 0.5:.1f}px;line-height:1;color:{L.get("ink", "#ffffff")}">{html.escape(L.get("symbol", "₹"))}</span>'
+            f'<span style="display:block;width:{r * 1.3:.1f}px;height:{max(1.0, r * 0.035):.1f}px;background:{L.get("ink", "#ffffff")}"></span>'
+            f'<span style="font-family:\'RM Logo\',serif;font-size:{r * 0.235:.1f}px;line-height:.98;text-align:center;color:{L.get("ink", "#ffffff")}">{lines}</span></div>')
+
+
 def slide_html(s, n, N, T, transparent=False):
     T = s.get("_news_theme", T)
     t, bg, surf = s["type"], T["canvas"][1], T["surf0"]
@@ -718,7 +732,7 @@ def slide_html(s, n, N, T, transparent=False):
         s["_computed"] = txt
         body = f'''{kick}<div style="display:flex;align-items:baseline;gap:30px">
   <div class="hero m {tone}" data-t data-bg="{bg}" data-hero>{txt}</div>{tx("tag", label)}</div>
-  {tx("h2", s.get("title"), st("margin-top:22px;font-size:62px"))}
+  {tx("h2", s.get("title"), st("margin-top:22px;font-size:96px"))}
   <div style="margin-top:40px">{chart_svg(pts, T, tone)}</div>
   <div style="display:flex;justify-content:space-between;margin-top:8px">
     <div class="tag" data-t data-bg="{bg}">{fmt_date(pts[0]['date'])} · {indian(pts[0]['close'])}</div>
@@ -732,7 +746,7 @@ def slide_html(s, n, N, T, transparent=False):
           {tx("body sub", c.get("note"), st("font-size:34px"), b=surf)}</div>'''
         body = f'{kick}{tx("h2", s.get("title"), st("margin-bottom:44px"))}<div class="cols">{col(s["left"])}<div class="vs" data-t data-bg="{bg}">{html.escape(s.get("vs", "vs"))}</div>{col(s["right"])}</div>'
     elif t == "statement":
-        body = f'{kick}{tx("h1", s["text"], st("font-size:92px;line-height:1.04"))}{tx("body sub", s.get("note"), st("margin-top:40px"))}'
+        body = f'{kick}{tx("h1", s["text"], st("font-size:96px;line-height:1.04"))}{tx("body sub", s.get("note"), st("margin-top:40px"))}'
     elif t == "news":
         visual = (ROOT / s["image"]).resolve().as_uri()
         headline = tx("h2", s["title"], st("font-size:64px"))
@@ -757,7 +771,7 @@ def slide_html(s, n, N, T, transparent=False):
         on_photo = True
     elif t == "end":
         body = f'''{tx("h1", s["line"], st("font-size:96px"))}
-  <div style="margin-top:70px;display:flex;align-items:center;gap:26px"><div class="num" style="width:96px;height:96px;font-size:30px">RM</div>
+  <div style="margin-top:70px;display:flex;align-items:center;gap:26px">{brand_logo(48)}
   <div><div class="wm" style="font-size:44px" data-t data-bg="{bg}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
   <div class="body sub" style="font-size:28px" data-t data-bg="{bg}">{html.escape(BRAND['tagline'])}</div></div></div>
   {tx("body", s.get("cta"), st("margin-top:64px;font-weight:600"))}'''
@@ -1085,7 +1099,7 @@ def palette_history(slug, n_posts=5, n_reels=5):
 
 def font_history(slug, n_posts=6, n_reels=5):
     reg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
-    used = [(k, v["head"]) for k, v in [kv for kv in reg.items() if not same_post(kv[0], slug)][-n_posts:]]
+    used = [(k, v.get("head","")) for k, v in [kv for kv in reg.items() if not same_post(kv[0], slug)][-n_posts:]]
     reels = sorted((p for p in (ROOT / "studio/reels").iterdir() if (p / "shots").is_dir()), key=lambda q: q.stat().st_mtime)[-n_reels:]
     for r in reels:
         if r.name.startswith(slug.split("-")[0]) and "carousel" in r.name:
@@ -2438,6 +2452,10 @@ def audit(slug, d, spec, slides, theme, meas):
     # cover budget (COVER-PLAYBOOK §6, E-042): the object is the poster, the type is a few loud words. Measured on the burnt-in text of
     # the cover's final frame (brand chrome and the object's own print excluded): ≤ 12 words in ≤ 3 groups; heroShare ≥ 35 % when declared
     sx = SHOT_TXT.get(0) or []
+    if slides[0].get("dek"):                         # the cover's dek is the slide grammar's context line (SLIDE-GRAMMAR §2), not a budget group
+        import grammar as GR0
+        dk = set(GR0.toks(slides[0]["dek"]))
+        sx = [e for e in sx if not (GR0.toks(e["text"]) and len(set(GR0.toks(e["text"])) & dk) >= 0.8 * len(set(GR0.toks(e["text"]))))]
     if sx:
         cw = sum(len(re.findall(r"[\w₹$%'’+−-]+", e["text"])) for e in sx)
         grp = []
@@ -2484,6 +2502,27 @@ def audit(slug, d, spec, slides, theme, meas):
         spp = [f"spacing couldn't be measured: {type(e).__name__} {str(e)[:120]}"]
     check("Spacing", not spp, "; ".join(spp[:6]) + (f" (+{len(spp) - 6} more)" if len(spp) > 6 else "") or "every gap on the house scale, consistent across slides",
           "no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)")
+    # the slide grammar (editor 2026-12-14, E-101, studio/SLIDE-GRAMMAR.md): header band, headline + dek, body blocks, text on clear
+    # ground, script words only, one picture per slide, the picture plan and the Close format — measured on each slide's page and
+    # its pixels, posts dated from grammar.FROM. One fixed pattern decided once; builders fill it, they never invent the structure.
+    import grammar as GR
+    if not daily_news and GR.applies(slug, spec):
+        try:
+            import edition
+            measured = GR.measure(slug)
+            gp = GR.problems(slug, res=measured)
+            if edition.applies(slug, spec):
+                notes = d / "notes.md"
+                gp["Edition copy"] = edition.problems(slug, spec, notes.read_text() if notes.exists() else "",
+                                                      {r["slide"]: r for r in measured})
+        except Exception as e:
+            gp = {"Slide grammar": [f"couldn't be measured: {type(e).__name__} {str(e)[:120]}"]}
+        for gname, gv in gp.items():
+            check(gname, not gv, "; ".join(gv[:5]) + (f" (+{len(gv) - 5} more)" if len(gv) > 5 else "") or "ok", GR.WANT.get(gname, "studio/SLIDE-GRAMMAR.md"))
+    # the logo is the editor's (editor 2026-12-14: "The rupee magazine logo is not this so dont use that"): never an RM monogram
+    mono = [i for i, m in enumerate(meas, 1) for x in m if re.fullmatch(r"R\.?\s?M\.?", x["text"].strip())]
+    check("Brand logo", not mono, ("an “RM” monogram on slide " + ", ".join(map(str, sorted(set(mono))))) if mono else "the editor's logo only",
+          "the end card and every brand mark use the editor's logo (engine/brand.json `logo`: red disc, ₹, rule, serif caps) — never an “RM” disc")
     # whitespace (editor 2026-11-28: "we have filled the slide with too much text … more whitespace"): measured on each slide's
     # page — ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text, so the art and the air stay in
     ws_bad, ws_seen = [], []
@@ -2651,6 +2690,27 @@ def audit(slug, d, spec, slides, theme, meas):
             pj_ = ROOT / "studio/posters" / slides[0]["poster"] / "poster.json"
             if pj_.exists():
                 ct_ = {**(json.loads(pj_.read_text()).get("coverTest") or {}), **ct_}
+        # famous business with public-facing leaders → their real faces on the post (editor 2026-12-11, COVER-PLAYBOOK §7h, E-097);
+        # one matcher with the early check before the cover options (engine/leaders.py, E-098)
+        if (ROOT / "studio/leaders.json").exists():
+            sys.path.insert(0, str(ROOT / "engine"))
+            import leaders as leaders_
+            if leaders_.applies(slug):
+                hit_, ok_, seen_ = leaders_.check(d)
+                if hit_:
+                    check("Business face", ok_, seen_,
+                          "the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, "
+                          "from the story's context, any web source, upscaled) — or `leaderFace.none` with a real reason. Never a stand-in scene (cows, a garden keeper) for a story whose leaders are the face (editor 2026-12-11)")
+        # the caption: an intriguing first sentence, words for the reader only (editor 2026-12-13, engine/caption.py)
+        m2_ = re.search(r"\d{4}-\d{2}-\d{2}", slug)
+        if not m2_ or m2_.group(0) >= "2026-12-13":
+            sys.path.insert(0, str(ROOT / "engine"))
+            import caption as caption_
+            cp_ = caption_.problems(spec.get("caption", ""))
+            check("Caption", not cp_, "; ".join(cp_) or "hook: " + caption_.first_sentence(spec.get("caption", "")),
+                  "carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, "
+                  "you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, "
+                  "licence notes, paths or links (editor 2026-12-13)")
         if ct_.get("mode") in ("keep", "reimagine") and str(ct_.get("artMedium", "")).lower() == "photo":
             drawn_ = [str(i) for i, s_ in enumerate(slides[1:], 2) if s_.get("medium") in ("code-illustration", "isometric")]
             check("Cover family", not drawn_, f"slides 2–{len(slides)} stay in the cover's photographic world" if not drawn_ else
@@ -2830,6 +2890,9 @@ def preview(slug, d, spec, files, ok):
             print("  artwork " + line)
     except Exception as e:
         print(f"  artwork settle skipped: {e}")
+    if ok and (d / "color.json").is_file():
+        from palette_seeds import record_use
+        record_use(d, json.loads((d / "color.json").read_text()))
     if ok:                                   # pop-culture cue: used once the post renders PASS with it (editor 2026-11-28)
         try:
             from popculture import settle as pop_settle
@@ -2877,6 +2940,8 @@ def publish_cover(slug, d, slides, theme):
     entry["rendered"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     idx["carousels"].sort(key=lambda row: row["rendered"], reverse=True)
     idx_path.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    from schedule import art_settle
+    art_settle(slug)
     print(f"PASS · published cover still for {slug}")
 
 
@@ -2937,12 +3002,13 @@ def main():
         meas = asyncio.run(render_html(pages))
         track = music_track(spec)
         m_at = float(track[2].get("start", 0)) if track else 0.0
-        if track and track[0].get("credit") and track[0]["license"] in ("by", "by-sa") and track[0]["credit"] not in spec.get("caption", ""):
-            spec["caption"] = spec.get("caption", "").rstrip() + "\n\n" + track[0]["credit"]          # CC BY: the credit travels with the post
-        if slides[0].get("poster"):                  # the poster cover's photo credits travel with the post too
-            for c in json.loads((poster_dir(slides[0]) / "poster.json").read_text()).get("credits", []):
-                if c not in spec.get("caption", ""):
-                    spec["caption"] = spec.get("caption", "").rstrip() + "\n" + c
+        # no credits, sources or paths in the caption (editor 2026-12-13: "remove the source context images etc."): poster and music
+        # credits stay recorded in poster.json / notes.md; the 2026-12-12 caption came out a letter per line because a poster's
+        # `credits` was a string and was looped over character by character
+        sys.path.insert(0, str(ROOT / "engine"))
+        import caption as caption_
+        if spec.get("caption"):
+            spec["caption"] = caption_.clean(spec["caption"])
         for (doc, png, transparent), f, s in zip(pages, files, slides):
             if is_video(s) and not a.audit:
                 src_s = s.get("clip") if s["type"] in ("cover", "end") else s

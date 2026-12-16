@@ -294,12 +294,21 @@ class CodexExhausted(unittest.TestCase):
 
 
 class FlashFirstTests(unittest.TestCase):
+    def premarket_prompt(self, mode):
+        import studio_prompt
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "engine").symlink_to(studio_prompt.ROOT / "engine")
+            req = root / "studio/schedule/build/test.json"
+            req.parent.mkdir(parents=True)
+            req.write_text(json.dumps({"slug": "test", "kind": "premarket"}))
+            with patch.object(studio_prompt, "ROOT", root), patch.dict(os.environ, REQ="test", SLUG="test", KIND="premarket"):
+                return studio_prompt.build("/dev/null", mode)
+
     def test_primary_is_flash_and_prompt_keeps_words_on_claude(self):
         import os, studio_prompt
         self.assertEqual(studio_models.routing()["primary"]["provider"], "deepseek")
-        req = sorted((studio_models.ROOT / "studio/schedule/build").glob("*.json"))[-1].stem
-        os.environ.update(REQ=req, SLUG="test", KIND="premarket")
-        text = studio_prompt.build("/dev/null", "deepseek")
+        text = self.premarket_prompt("deepseek")
         self.assertIn("DeepSeek Flash coordinator", text)
         self.assertIn("WORDS ARE CLAUDE'S", text)
         self.assertIn("studio_role.py run storyteller", text)
@@ -309,9 +318,7 @@ class FlashFirstTests(unittest.TestCase):
         primary = studio_models.routing()["primary"]
         self.assertEqual(primary["mode"], "planner")
         self.assertEqual(primary["planner_order"], ["claude-sonnet", "sol"])     # Sonnet full → Sol, and vice versa
-        req = sorted((studio_models.ROOT / "studio/schedule/build").glob("*.json"))[-1].stem
-        os.environ.update(REQ=req, SLUG="test", KIND="premarket")
-        text = studio_prompt.build("/dev/null", "planner")
+        text = self.premarket_prompt("planner")
         self.assertIn("engine/flash_agent.py --stage", text)
         self.assertIn("copy_lines.py test", text)
         self.assertIn("colorist, poster-artist", text)

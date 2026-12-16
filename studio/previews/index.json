@@ -2,6 +2,148 @@
  "version": 1,
  "reels": [
   {
+   "slug": "flow-2026-12-16",
+   "title": "Of every ₹100 you order on Zomato, ₹10 is contribution",
+   "angle": "Eternal's food-delivery business booked ₹11,445 crore of net orders (NOV) in Jul–Sep 2026. For every ₹100 of that order value, ₹10.3 is contribution (revenue less direct costs) and ₹89.7 is what the restaurants, riders and other direct costs take; after its own fixed costs and ads, ₹5.5 of each ₹100 is Adjusted EBITDA.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 6.25,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-16.mp4",
+   "poster": "studio/previews/flow-2026-12-16.jpg",
+   "mb": 0.5,
+   "rendered": "2026-12-16T06:37:25Z",
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 28.0
+     }
+    },
+    "tokens": {
+     "input": 30,
+     "output": 5200,
+     "cache_read": 859663,
+     "cache_write": 66811,
+     "total": 931704
+    },
+    "minutes": 28.0,
+    "failovers": 0,
+    "finished": "2026-12-16T06:37:32+00:00",
+    "kind": "flowviz"
+   }
+  },
+  {
+   "slug": "flow-2026-12-15",
+   "title": "Mahavitaran could use ₹95 of every ₹100 to repay loans",
+   "angle": "Mahavitaran’s proposed share sale could send up to ₹95 of every ₹100 to lenders. That would leave ₹5 for other uses, including sale expenses, at the maximum repayment.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 11.5,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-15.mp4",
+   "poster": "studio/previews/flow-2026-12-15.jpg",
+   "mb": 1.5,
+   "rendered": "2026-12-15T14:09:50Z"
+  },
+  {
+   "slug": "flow-2026-12-13",
+   "title": "ITC keeps a fifth of every ₹100 it takes in",
+   "angle": "Look A breakdown of ITC's September-quarter P&L into cost buckets and profit, per ₹100 of money in.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 11.5,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-13.mp4",
+   "poster": "studio/previews/flow-2026-12-13.jpg",
+   "mb": 1.8,
+   "rendered": "2026-12-13T06:30:46Z",
+   "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+     "B"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 5.0,
+      "weekly_pct": 0.0,
+      "minutes": 26.6
+     }
+    },
+    "tokens": {
+     "input": 42,
+     "output": 6856,
+     "cache_read": 1261520,
+     "cache_write": 118015,
+     "total": 1386433
+    },
+    "minutes": 26.6,
+    "failovers": 0,
+    "finished": "2026-12-13T06:30:51+00:00",
+    "kind": "flowviz"
+   }
+  },
+  {
+   "slug": "flow-2026-12-11",
+   "title": "Out of every ₹1 the Centre spends, 24 paise is borrowed",
+   "angle": "",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 6.25,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-11.mp4",
+   "poster": "studio/previews/flow-2026-12-11.jpg",
+   "mb": 0.6,
+   "rendered": "2026-12-11T06:15:50Z",
+   "cost": {
+    "session_pct": 6.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 6.0,
+      "weekly_pct": 1.0,
+      "minutes": 14.6
+     }
+    },
+    "tokens": {
+     "input": 56,
+     "output": 11459,
+     "cache_read": 1669995,
+     "cache_write": 121401,
+     "total": 1802911
+    },
+    "minutes": 14.6,
+    "failovers": 0,
+    "finished": "2026-12-11T06:15:56+00:00",
+    "kind": "flowviz"
+   }
+  },
+  {
    "slug": "flow-2026-12-10",
    "title": "Over 40% of what IndiGo flyers pay goes on jet fuel",
    "angle": "Daily flow chart, 11:00 slot — pilot. IndiGo (InterGlobe Aviation, consolidated) Q2 FY27, Jul–Sep 2026, per passenger.",
@@ -378,6 +520,1130 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "title": "A second day down, and the trigger got stuck.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–EU investment pact ended without a deal, and the market spent Wednesday repricing that gap. Every index closed lower, the fear gauge climbed, and PSU banks and IT fell hardest while steel steadied.\n\nFive moves still landed on a red day. Watch two triggers on Thursday: the EU pact and the US 10-year yield.\n\nSave this for the open tomorrow. For education, not advice.",
+   "rendered": "2026-12-16T19:16:31Z",
+   "created": "2026-12-16T09:57:19Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-16-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Ghosted",
+      "idea": "The EU pact as a chalk-white bed-sheet ghost with a crow on its head, holding a blank signing folder above two dark-red steps that descend to the bottom-right.",
+      "beats": "Reimagines the editor's bookmark (flat screenprint gouache, mottled red, grain) so the pact that went quiet hovers over a market one step lower than yesterday; the ghost reads \"ghosted\" with no words, type sits on the empty crimson top band.",
+      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The pen stopped",
+      "idea": "A black lacquer fountain pen resting on blank rose-white paper, nib above an empty signature line, red ink leaked down in two steps to a small glossy pool.",
+      "beats": "A photographic macro still life: the whole treaty shrunk to a stuck pen whose nib leaked instead of signing — the ink's two step-downs are the two down days, the chart is a spill, and the type sits on out-of-focus blank paper.",
+      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 5.0,
+      "weekly_pct": 0.0,
+      "minutes": 50.5
+     }
+    },
+    "tokens": {
+     "input": 40,
+     "output": 11070,
+     "cache_read": 1479429,
+     "cache_write": 77658,
+     "total": 1568197
+    },
+    "minutes": 50.5,
+    "failovers": 0,
+    "finished": "2026-12-16T19:16:52+00:00",
+    "kind": "revise",
+    "total_pct": 29.0,
+    "runs": 3
+   }
+  },
+  {
+   "slug": "evening-2026-12-16",
+   "kind": "carousel",
+   "title": "India's $550 toll on one trade",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-16/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-16/01.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/02.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/03.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/04.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/05.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/06.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/07.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/08.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "One million dollars of index futures. A $550 toll in India, $2.08 in America.\nA study compiled by Bloomberg ranks India the costliest place on earth to trade equity index futures.\nThe toll counts exchange and clearing fees, taxes and levies. India's April 2026 STT hike on derivatives made the gap.\nThe people who make these markets now say they may shrink their India books.\nSave it, share it, and tell us what else you pay to trade.\nFor education, not advice.",
+   "rendered": "2026-12-16T18:21:38Z",
+   "created": "2026-12-16T14:32:13Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-16-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The toll gate",
+      "idea": null,
+      "beats": "striped boom shuts across the road; red meter-sun behind; a small ticket on the lane; condensed Archivo on the cream column",
+      "src": "studio/posters/evening-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The receipt that never stops",
+      "idea": null,
+      "beats": "receipt printer pours the toll into a heap; the tiny US stub beside it; headline stacked over the clear cream band",
+      "src": "studio/posters/evening-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 23.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 23.0,
+      "weekly_pct": 2.0,
+      "minutes": 63.5
+     }
+    },
+    "tokens": {
+     "input": 174,
+     "output": 31252,
+     "cache_read": 5101363,
+     "cache_write": 400399,
+     "total": 5533188
+    },
+    "minutes": 63.5,
+    "failovers": 0,
+    "finished": "2026-12-16T18:21:44+00:00",
+    "kind": "revise",
+    "total_pct": 107.0,
+    "runs": 2
+   }
+  },
+  {
+   "slug": "midday-2026-12-16",
+   "kind": "carousel",
+   "title": "Rico Auto lost money. Its stock rose.",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-16/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-16/01.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/02.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/03.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/04.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/05.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/06.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/07.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-16/08.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "Rico Auto Industries Ltd lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The reason sits in a ₹46 crore freight bill. Here is the whole chain, in plain words.",
+   "rendered": "2026-12-16T17:09:35Z",
+   "created": "2026-12-16T07:08:36Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-16-cover",
+    "chosen": "a",
+    "why": "Editor's final pick: option a",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The part that flew",
+      "idea": "The bookmark's speeding orange is recast as a cast-aluminium engine housing strapped with cargo-orange freight straps, streaking over a teal sea where a tiny container ship barely moves. The fast option is the expensive one; the cheap one sits still far below.",
+      "beats": "one-glance mechanism: freight that flew (₹46 crore) against freight that sailed; ink claim on the flat lilac haze above the smear, LOST in loss, ROSE in gain",
+      "src": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The part flew business class",
+      "idea": "An editorial photograph inside an aircraft cabin: a raw cast-aluminium housing buckled into a window seat, a blank cargo-orange tag looped on it like a boarding tag, open teal sea through the oval window. A seat for a part is the cost of air freight.",
+      "beats": "witty, literal: a machine part treated as a passenger, the joke is the mechanism; ink claim on a paper plate over the plain cabin wall, LOST in loss, ROSE in gain",
+      "src": "studio/posters/midday-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 8.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 8.0,
+      "weekly_pct": 0.0,
+      "minutes": 101.6
+     }
+    },
+    "tokens": {
+     "input": 52,
+     "output": 12518,
+     "cache_read": 2146658,
+     "cache_write": 84042,
+     "total": 2243270
+    },
+    "minutes": 101.6,
+    "failovers": 0,
+    "finished": "2026-12-16T17:12:19+00:00",
+    "kind": "revise",
+    "total_pct": 34.0,
+    "runs": 3
+   }
+  },
+  {
+   "slug": "premarket-2026-12-16",
+   "kind": "carousel",
+   "title": "Trade deal signed. The chip is cooling.",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-16/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-16/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "The trade deal is signed. The AI trade is not — and that is what set the open below Nifty's last close.",
+   "rendered": "2026-12-16T14:10:48Z",
+   "created": "2026-12-16T01:38:43Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-16-cover",
+    "chosen": "a",
+    "why": "Editor's final pick (2026-12-16): option a, same art, thermal hands. It is the editor's own two-hand picture re-shot through a thermal camera — the folder keeps its heat, the chip runs cold and slips from the loosening grip — so the art stays the editor's, the single hot accent still carries the news, and the type sits on the quiet cool field where it stays legible at grid size.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Two hands, one cooling",
+      "idea": "The reference's thermal hand keeps its heat: one hand grips the pen and stays red, the other lets a frost-blue chip slip from its fingers.",
+      "beats": "Same thermal medium and violet-to-vermilion ramp, new event: the chip is leaving the hot hand.",
+      "src": "studio/posters/premarket-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The wound spool",
+      "idea": "UNWIND made literal: the AI chip is a bobbin of copper wire whose coil runs off the page, beside a deal bound tight in red tape.",
+      "beats": "Turns the abstract trade into two physical objects with opposite states — knotted taut versus unravelling — in a macro still-life of ice paper.",
+      "src": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 7.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 7.0,
+      "weekly_pct": 0.0,
+      "minutes": 51.4
+     }
+    },
+    "tokens": {
+     "input": 66,
+     "output": 11656,
+     "cache_read": 2590096,
+     "cache_write": 82379,
+     "total": 2684197
+    },
+    "minutes": 51.4,
+    "failovers": 0,
+    "finished": "2026-12-16T14:14:50+00:00",
+    "kind": "resume",
+    "total_pct": 34.0,
+    "runs": 4
+   }
+  },
+  {
+   "slug": "premarket-2026-12-15",
+   "kind": "carousel",
+   "title": "India–US trade deal: signed, sealed … almost.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-15-cover/concepts/a.jpg",
+     "full": "studio/posters/premarket-2026-12-15-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-15T15:12:14Z",
+   "created": "2026-12-15T01:38:56Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-15-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The arch that almost closes",
+      "idea": "The editor's airbrushed print reimagined: two heavy coral beams rise and almost meet like an arch, a glossy indigo sphere resting on the open edge — the deal built, its last joint still open.",
+      "beats": "Same airbrushed hand — spray-gradient beams, glossy indigo sphere with one soft highlight, lilac tube, grey paper grain, frontal flat light; headline in a heavy grotesk with ALMOST at 2.5× in coral text.",
+      "src": "studio/posters/premarket-2026-12-15-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Signed in pencil",
+      "idea": "A quiet macro still-life: a sharpened coral pencil has just scrawled the deal's signature on paper, a capped indigo pen lying blurred behind — the deal is real but still in pencil, the permanent pen waits.",
+      "beats": "Own tactile photograph, cool out-of-focus paper, shallow focus; big panel of plain paper at top-left for the text column; PENCIL at 2.5× in coral text; the pencil body clears the bottom 92 px.",
+      "src": "studio/posters/premarket-2026-12-15-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.5
+     }
+    },
+    "tokens": {
+     "input": 20,
+     "output": 4478,
+     "cache_read": 656905,
+     "cache_write": 64898,
+     "total": 726301
+    },
+    "minutes": 2.5,
+    "failovers": 0,
+    "finished": "2026-12-15T15:22:38+00:00",
+    "kind": "revise",
+    "total_pct": 35.0,
+    "runs": 4
+   }
+  },
+  {
+   "slug": "midday-2026-12-15",
+   "kind": "carousel",
+   "title": "GAIL fell nearly 7% in hours.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-15-cover/concepts/c.jpg",
+     "full": "studio/posters/midday-2026-12-15-cover/concepts/c.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-15T14:26:54Z",
+   "created": "2026-12-15T07:07:59Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-15-cover",
+    "chosen": "c",
+    "why": "Editor selected the blue gas flame.",
+    "editor_pick": "c",
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The amber lamp",
+      "idea": "The middle light makes a neutral rating visible.",
+      "beats": null,
+      "src": "studio/posters/midday-2026-12-15-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Turned down, still burning",
+      "idea": "GAIL’s gas flame brings the business into the story.",
+      "beats": "The burner turns the company’s product into the rating metaphor.",
+      "src": "studio/posters/midday-2026-12-15-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 5.0,
+      "weekly_pct": 0.0,
+      "minutes": 9.8
+     }
+    },
+    "tokens": {
+     "input": 40,
+     "output": 10285,
+     "cache_read": 1472216,
+     "cache_write": 74497,
+     "total": 1557038
+    },
+    "minutes": 9.8,
+    "failovers": 0,
+    "finished": "2026-12-15T14:42:12+00:00",
+    "kind": "revise",
+    "total_pct": 30.0,
+    "runs": 2
+   }
+  },
+  {
+   "slug": "premarket-2026-12-11",
+   "kind": "carousel",
+   "title": "Wall Street cracked. India opens into it.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-11/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-11/out/08.png"
+    }
+   ],
+   "caption": "Wall Street cracked overnight, and India opens straight into it.\n\nA Fed hike, a dearer dollar, a 3% Nasdaq drop, and one Tata deadline that ends today. Here is what to watch before 9:15.\n\nFollow The Rupee Magazine for the next one before the bell.\n\nFor education, not advice.",
+   "rendered": "2026-12-13T09:37:24Z",
+   "created": "2026-12-11T01:42:54Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-11-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": null,
+      "idea": null,
+      "beats": null,
+      "src": "studio/posters/premarket-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": null,
+      "idea": null,
+      "beats": [
+       "a hairline crack parts across the lemon paper",
+       "a thin wisp of dust lifts off the parting line",
+       "the visor figure turns its head to the opening",
+       "the red line runs through the gap and settles"
+      ],
+      "src": "studio/posters/premarket-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 11.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+     "B"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 11.0,
+      "weekly_pct": 1.0,
+      "minutes": 10.3
+     }
+    },
+    "tokens": {
+     "input": 114,
+     "output": 34888,
+     "cache_read": 4208066,
+     "cache_write": 233025,
+     "total": 4476093
+    },
+    "minutes": 10.3,
+    "failovers": 0,
+    "finished": "2026-12-13T09:38:02+00:00",
+    "kind": "resume",
+    "total_pct": 81.0,
+    "runs": 5
+   }
+  },
+  {
+   "slug": "postmarket-2026-12-11",
+   "kind": "carousel",
+   "title": "Banks said no to the Fed.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-11/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-11/out/08.png"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-13T08:12:14Z",
+   "created": "2026-12-11T10:04:10Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-11-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The house said no",
+      "idea": null,
+      "beats": "The vault door answers the reference: the same paper-craft theatre, but the refusal is now a shut wheel lit from the side, not a lit facade — acting in the metal, idea in the closed round.",
+      "src": "studio/posters/postmarket-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The vault door",
+      "idea": null,
+      "beats": "The vault door answers the reference: the same paper-craft theatre, but the refusal is now a shut wheel lit from the side, not a lit facade — acting in the metal, idea in the closed round.",
+      "src": "studio/posters/postmarket-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+     "B"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 4.0,
+      "weekly_pct": 0.0,
+      "minutes": 8.2
+     }
+    },
+    "tokens": {
+     "input": 48,
+     "output": 11325,
+     "cache_read": 1720874,
+     "cache_write": 75798,
+     "total": 1808045
+    },
+    "minutes": 8.2,
+    "failovers": 0,
+    "finished": "2026-12-13T08:12:25+00:00",
+    "kind": "resume",
+    "total_pct": 34.0,
+    "runs": 4
+   }
+  },
+  {
+   "slug": "evening-2026-12-11",
+   "kind": "carousel",
+   "title": "India paid 7.21% for ten years. Who blinks next?",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-11/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-11/01.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/02.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/03.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/04.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/05.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/06.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/07.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-11/08.jpg",
+     "full": "studio/carousels/evening-2026-12-11/out/08.png"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-13T07:57:14Z",
+   "created": "2026-12-11T14:08:56Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-11-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The stare",
+      "idea": "The editor's manga dealer stays, but the blade under him becomes the argument: a rupee-sign guard and the state's second pair of eyes reflected in the steel.",
+      "beats": [
+       "dealer glaring over a horizontal blade",
+       "rupee guard",
+       "state's eyes in the blade"
+      ],
+      "src": "studio/posters/evening-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The glass floor",
+      "idea": "A living room stands on a slab of glass; below it the state's bond dealing floor: the rate is the floor under your life.",
+      "beats": [
+       "Indian living room above a glass floor slab",
+       "bond dealing floor seen through the glass",
+       "one oxblood screen glow = the squeeze",
+       "headline names the floor under every loan"
+      ],
+      "src": "studio/posters/evening-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 17.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+     "B"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 17.0,
+      "weekly_pct": 1.0,
+      "minutes": 23.4
+     }
+    },
+    "tokens": {
+     "input": 180,
+     "output": 42083,
+     "cache_read": 6646650,
+     "cache_write": 331285,
+     "total": 7020198
+    },
+    "minutes": 23.4,
+    "failovers": 0,
+    "finished": "2026-12-13T07:57:26+00:00",
+    "kind": "resume",
+    "total_pct": 53.0,
+    "runs": 3
+   }
+  },
+  {
+   "slug": "midday-2026-12-12",
+   "kind": "carousel",
+   "title": "The seller set a ₹148 floor. Big funds piled in.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-12/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-12/01.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/02.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/03.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/04.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/05.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/06.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/07.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-12/08.jpg",
+     "full": "studio/carousels/midday-2026-12-12/out/08.png"
+    }
+   ],
+   "caption": "SAIL offer for sale: the floor was ₹148, 8.8% under the previous close, and institutional bids covered the book.",
+   "rendered": "2026-12-12T09:54:25Z",
+   "created": "2026-12-12T07:08:13Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-12-cover",
+    "chosen": "a",
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The papercraft floor",
+      "idea": "The saved papercraft forklift art stays as it is; the headline turns the machine into the argument: a seller set a floor and big funds drove in at the discount.",
+      "beats": [
+       "papercraft forklift on warm paper ground",
+       "molten-orange highlight = the ₹148 floor",
+       "headline names the floor and the pile-in"
+      ],
+      "src": "studio/posters/midday-2026-12-12-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The hot coil",
+      "idea": "The saved hot-coil art carries the whole idea: steel still glowing as it leaves the line while the sale hands it out 8.8% below the close — the bidders, not the government, set the price.",
+      "beats": [
+       "glowing hot coil just off the rolling line",
+       "discount to the close = the gap between glow and sold price",
+       "headline puts the 8.8% cut and the bidders setting the price"
+      ],
+      "src": "studio/posters/midday-2026-12-12-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 22.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 22.0,
+      "weekly_pct": 2.0,
+      "minutes": 25.7
+     }
+    },
+    "tokens": {
+     "input": 238,
+     "output": 62767,
+     "cache_read": 9662351,
+     "cache_write": 392327,
+     "total": 10117683
+    },
+    "minutes": 25.7,
+    "failovers": 0,
+    "finished": "2026-12-12T09:54:33+00:00",
+    "kind": "revise",
+    "total_pct": 135.0,
+    "runs": 2
+   }
+  },
+  {
+   "slug": "midday-2026-12-11",
+   "kind": "carousel",
+   "title": "Gold got cheaper. Jewellers' shelves lost value.",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-11/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-11/01.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-11/02.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-11/03.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-11/04.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-11/05.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-11/06.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-11/07.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-11/08.jpg",
+     "full": "studio/carousels/midday-2026-12-11/out/08.png"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-11T09:59:10Z",
+   "created": "2026-12-11T07:08:38Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-11-cover",
+    "chosen": null,
+    "why": "editor art (bookmark 18) is the 60/40 base; last 10 picks all a",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The tin of gold",
+      "idea": "The editor's red tin photo reimagined: peeled open and packed tight with gold bangles and chains — a jeweller's stock, already paid for, sitting still.",
+      "beats": "Same photographed tin, hands and cobalt knit with hard warm light; new content (gold instead of fish), headline in a flared serif echoing the tin's litho lettering. Gold falls, the packed stock loses value.",
+      "src": "studio/posters/midday-2026-12-11-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "A warehouse with a till",
+      "idea": "A jeweller's shop that is really a vast warehouse: aisles of red velvet trays of gold, red price tags on every shelf, one tiny brass till at the front.",
+      "beats": "Literal side of the cover alternation: the stock dwarfs the sales. Cinematic photograph, cool light, heavy grotesk headline with the tension word in lacquer red.",
+      "src": "studio/posters/midday-2026-12-11-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 20.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 20.0,
+      "weekly_pct": 2.0,
+      "minutes": 29.4
+     }
+    },
+    "tokens": {
+     "input": 206,
+     "output": 49704,
+     "cache_read": 10462911,
+     "cache_write": 340046,
+     "total": 10852867
+    },
+    "minutes": 29.4,
+    "failovers": 0,
+    "finished": "2026-12-11T09:59:18+00:00",
+    "kind": "revise",
+    "total_pct": 49.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "evening-2026-12-10",
    "kind": "carousel",
    "title": "Tata Sons has one day to answer the RBI",
@@ -671,32 +1937,32 @@
     ]
    },
    "cost": {
-    "session_pct": 10.0,
-    "weekly_pct": 1.0,
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
     "account": "B",
     "accounts": [
      "B"
     ],
     "by_account": {
      "B": {
-      "session_pct": 10.0,
-      "weekly_pct": 1.0,
-      "minutes": 40.2
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 4.6
      }
     },
     "tokens": {
-     "input": 98,
-     "output": 30341,
-     "cache_read": 3700402,
-     "cache_write": 157326,
-     "total": 3888167
+     "input": 16,
+     "output": 4198,
+     "cache_read": 440495,
+     "cache_write": 68033,
+     "total": 512742
     },
-    "minutes": 40.2,
+    "minutes": 4.6,
     "failovers": 0,
-    "finished": "2026-12-10T10:26:08+00:00",
-    "kind": "continue",
-    "total_pct": 29.0,
-    "runs": 3
+    "finished": "2026-12-12T21:07:25+00:00",
+    "kind": "revise",
+    "total_pct": 31.0,
+    "runs": 4
    }
   },
   {
@@ -1200,7 +2466,7 @@
      "full": "studio/carousels/premarket-2026-12-09/out/08.png"
     }
    ],
-   "caption": "Indian institutions bought a net ₹14,879 crore on 8 December while foreign institutions sold a net ₹10,230 crore. The Nifty 50 ended flat. The Fed decides at 12:30 a.m. IST.\neditor bookmark 20261128-191440-shots-50 (style/composition reference, reimagined) — bookmarks/20261128-191440-shots-50/01.jpg",
+   "caption": "Indian institutions bought a net ₹14,879 crore on 8 December while foreign institutions sold a net ₹10,230 crore. The Nifty 50 ended flat. The Fed decides at 12:30 a.m. IST.",
    "rendered": "2026-12-09T03:59:30Z",
    "created": "2026-12-09T01:39:10Z",
    "postDate": "2026-12-09",
@@ -2264,7 +3530,7 @@
      "full": "studio/carousels/evening-2026-12-04/out/08.png"
     }
    ],
-   "caption": "Mahavitaran’s proposed public share sale is sized at ₹10,000 crore. The plan earmarks up to ₹9,500 crore of net proceeds to repay or prepay existing loans. The issue price and dates are still open.\n\nPower-line photograph: AbhiRiksh, Wikimedia Commons, CC BY-SA 4.0.\nPicture: editor-supplied artwork (bookmark 20261130-173110-shots-41), upscaled and cleaned.\nOption c photo: 'India - Hyderabad - 149 - electricity grid', Flickr 56796376@N00/3921003774 (CC BY 2.0) via Openverse.",
+   "caption": "Mahavitaran’s proposed public share sale is sized at ₹10,000 crore. The plan earmarks up to ₹9,500 crore of net proceeds to repay or prepay existing loans. The issue price and dates are still open.\n\nPower-line photograph: AbhiRiksh, Wikimedia Commons, CC BY-SA 4.0.",
    "rendered": "2026-12-04T21:40:44Z",
    "created": "2026-12-04T18:34:00Z",
    "postDate": "2026-12-04",
@@ -2370,7 +3636,7 @@
      "full": "studio/carousels/postmarket-2026-12-04/out/08.png"
     }
    ],
-   "caption": "Banks led Friday’s recovery after the RBI raised its policy rate. The sector and company moves show how uneven the rebound was. On Monday, a revised auction changes how eligible shares close.\nPhoto: Editor-supplied keycap artwork.",
+   "caption": "Banks led Friday’s recovery after the RBI raised its policy rate. The sector and company moves show how uneven the rebound was. On Monday, a revised auction changes how eligible shares close.",
    "rendered": "2026-12-04T14:25:06Z",
    "created": "2026-12-04",
    "postDate": "2026-12-04",
@@ -2602,7 +3868,7 @@
      "full": "studio/carousels/postmarket-2026-12-02/out/08.png"
     }
    ],
-   "caption": "The Sensex fell 1%. Who pushed it?\n\nThe Sensex lost 1.0% and the Nifty 50 0.9% on 2 December, a second day down after November's best month in six years. Nifty IT fell 2.2%, the Nifty Midcap 100 1.0% and the Smallcap 100 0.4%. Only Auto and Healthcare held.\n\nAnalysts point to three outside pushes: the US 10-year yield near 5.06%, Brent near $95 a barrel, and Friday's RBI decision, where markets price a 0.50-point hike and most economists polled say 0.25.\n\nTata Steel scrapped its ₹28,000 crore deal for APL Apollo: the stake buy shrinks from 26.38% to 16.47%, and the 26% open offer at ₹2,301.40 stays.\n\nThe rupee closed at 92.98 per dollar, gold is about ₹1.24 lakh per 10 g, and October inflation was 6.1%.\n\nThe Sensex fell. Now you know why. Follow The Rupee Magazine. Not investment advice.\nCover art: the editor's bookmark 20261128-191440-shots-04, upscaled x4 (Real-ESRGAN) and kept\nOption c: Oil drum 55 gallon.jpg — Wikimedia Commons (commons.wikimedia.org/wiki/File:Oil_drum_55_gallon.jpg), maker's lettering removed\nOption c: Obverse of the series 2013 $100 Federal Reserve Note — Wikimedia Commons\nOption c: Tower and building of Reserve Bank of India, Mumbai 01 — Wikimedia Commons",
+   "caption": "The Sensex fell 1%. Who pushed it?\n\nThe Sensex lost 1.0% and the Nifty 50 0.9% on 2 December, a second day down after November's best month in six years. Nifty IT fell 2.2%, the Nifty Midcap 100 1.0% and the Smallcap 100 0.4%. Only Auto and Healthcare held.\n\nAnalysts point to three outside pushes: the US 10-year yield near 5.06%, Brent near $95 a barrel, and Friday's RBI decision, where markets price a 0.50-point hike and most economists polled say 0.25.\n\nTata Steel scrapped its ₹28,000 crore deal for APL Apollo: the stake buy shrinks from 26.38% to 16.47%, and the 26% open offer at ₹2,301.40 stays.\n\nThe rupee closed at 92.98 per dollar, gold is about ₹1.24 lakh per 10 g, and October inflation was 6.1%.\n\nThe Sensex fell. Now you know why. Follow The Rupee Magazine. Not investment advice.\nOption c: Obverse of the series 2013 $100 Federal Reserve Note — Wikimedia Commons\nOption c: Tower and building of Reserve Bank of India, Mumbai 01 — Wikimedia Commons",
    "rendered": "2026-12-04T05:54:14Z",
    "created": "2026-12-02T11:48:43Z",
    "coverOptions": {
@@ -2859,7 +4125,7 @@
      "full": "studio/carousels/postmarket-2026-12-03/out/08.png"
     }
    ],
-   "caption": "Banks sold off before the RBI spoke.\n\nThe Nifty 50 closed almost flat, down 0.08% at 25,648.50, while the Sensex lost 263 points to 83,367.37 and Bank Nifty fell 0.80% to 63,275.70. Under the flat index, Nifty PSU Bank fell 1.76% and IT 0.77%, while Pharma rose 0.94% and Media 0.78%. India VIX, the fear gauge, eased to 15.31.\n\nTomorrow at 10 am the RBI decides. The repo rate is 5.50% and October inflation was 6.09%. Most economists expect a quarter-point rise; Nomura and SBI Research expect a half-point.\n\nHappiest Minds rose 10% to ₹308.60 after India's competition regulator cleared ITC Infotech's purchase of 22.1% of the company; the first tranche is 11% at ₹390 a share. Cyient rose 7.7% on a $145 million European telecom contract, and Fortis Healthcare 8.3% before a 7 December board meeting on fundraising. State Bank of India fell 1.54% and UltraTech Cement 1.43%.\n\nFIIs bought ₹1,288 crore on 2 December and DIIs ₹2,268 crore. The rupee closed at ₹92.96; Brent slipped to about $94–95.\n\nFollow The Rupee Magazine for the morning after the call. Every figure checked on two sources. Not investment advice.\nArt: the editor's screenprint, studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg (upscaled with engine/upscale.py)\nOption c photo: National Stock Exchange of India, Wikimedia Commons, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:National_Stock_Exchange.jpg\nJhunir branch photograph · https://commons.wikimedia.org/wiki/File:State_Bank_of_India,_Jhunir_branch.jpg",
+   "caption": "Banks sold off before the RBI spoke.\n\nThe Nifty 50 closed almost flat, down 0.08% at 25,648.50, while the Sensex lost 263 points to 83,367.37 and Bank Nifty fell 0.80% to 63,275.70. Under the flat index, Nifty PSU Bank fell 1.76% and IT 0.77%, while Pharma rose 0.94% and Media 0.78%. India VIX, the fear gauge, eased to 15.31.\n\nTomorrow at 10 am the RBI decides. The repo rate is 5.50% and October inflation was 6.09%. Most economists expect a quarter-point rise; Nomura and SBI Research expect a half-point.\n\nHappiest Minds rose 10% to ₹308.60 after India's competition regulator cleared ITC Infotech's purchase of 22.1% of the company; the first tranche is 11% at ₹390 a share. Cyient rose 7.7% on a $145 million European telecom contract, and Fortis Healthcare 8.3% before a 7 December board meeting on fundraising. State Bank of India fell 1.54% and UltraTech Cement 1.43%.\n\nFIIs bought ₹1,288 crore on 2 December and DIIs ₹2,268 crore. The rupee closed at ₹92.96; Brent slipped to about $94–95.\n\nFollow The Rupee Magazine for the morning after the call. Every figure checked on two sources. Not investment advice.",
    "rendered": "2026-12-03T16:10:56Z",
    "created": "2026-12-03T12:19:21Z",
    "coverOptions": {
@@ -3009,7 +4275,7 @@
      "full": "studio/carousels/midday-2026-12-02-2/out/08.png"
     }
    ],
-   "caption": "Everything to know about Warren Buffett (1930–2026), in eight slides. $1,000 put in with him at the end of 1964 became about $55 million by 2024; the same $1,000 in the S&P 500 became about $392,000. He ran Berkshire Hathaway for 61 years, handed it to Greg Abel, and beat the market in only 40 of those 60 years. Not investment advice. Photos: Wikimedia Commons.\nPhoto: Warren Buffett at the 2015 SelectUSA Investment Summit — Wikimedia Commons (upload.wikimedia.org/wikipedia/commons/a/af/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg)\nBackground art: the editor's bookmark 20261128-191440-shots-35, upscaled x4 and re-composed",
+   "caption": "Everything to know about Warren Buffett (1930–2026), in eight slides. $1,000 put in with him at the end of 1964 became about $55 million by 2024; the same $1,000 in the S&P 500 became about $392,000. He ran Berkshire Hathaway for 61 years, handed it to Greg Abel, and beat the market in only 40 of those 60 years. Not investment advice. Photos: Wikimedia Commons.",
    "rendered": "2026-12-02T07:33:25Z",
    "created": "2026-12-02T06:44:41Z",
    "postDate": "2026-12-02",
@@ -3139,7 +4405,7 @@
      "full": "studio/carousels/premarket-2026-12-02/out/08.png"
     }
    ],
-   "caption": "Pre-market news: all you need to know.\n\nThe Nifty 50 closed 0.98% lower at 25,893 on Tuesday. The rupee ended at 92.50 per dollar. Foreign funds put a record of over $16 billion into Indian shares in November, and India grew 7.9% in July–September.\n\nOn Wall Street the S&P 500 rose 0.8% to 7,404.20 and the Nasdaq 1.3%. Warren Buffett has died, aged 96; Berkshire Hathaway confirmed it.\n\nFriday brings the RBI's rate decision: most economists in a Reuters poll expect a 0.25-point rise, some 0.50. Photo: Warren Buffett, Wikimedia Commons. Follow The Rupee Magazine. Not investment advice.\nOption c: Warren Buffett, 2015 SelectUSA Investment Summit (cropped), Wikimedia Commons, public domain — https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg",
+   "caption": "Pre-market news: all you need to know.\n\nThe Nifty 50 closed 0.98% lower at 25,893 on Tuesday. The rupee ended at 92.50 per dollar. Foreign funds put a record of over $16 billion into Indian shares in November, and India grew 7.9% in July–September.\n\nOn Wall Street the S&P 500 rose 0.8% to 7,404.20 and the Nasdaq 1.3%. Warren Buffett has died, aged 96; Berkshire Hathaway confirmed it.\n\nFriday brings the RBI's rate decision: most economists in a Reuters poll expect a 0.25-point rise, some 0.50. Follow The Rupee Magazine. Not investment advice.",
    "rendered": "2026-12-02T05:11:51Z",
    "created": "2026-12-02T01:34:27Z",
    "coverOptions": {
@@ -3389,7 +4655,7 @@
      "full": "studio/carousels/midday-2026-12-01/out/08.png"
     }
    ],
-   "caption": "India's goods and services tax (GST) collection jumped 27% in November. Only 8% of that was real growth at home.\n\nOn 1 December the government reported ₹2.17 lakh crore of GST for November, up from ₹1.70 lakh crore a year ago. But refunds more than doubled to ₹38,865 crore, import tax rose 40.7%, and last November was a weak month: GST was cut on 375 items in September 2025. What the government kept from sales inside India rose 8.2% to ₹1.25 lakh crore. Of every ₹100 the headline added, about ₹45 went back as refunds.\n\nGST is paid when a car leaves the factory. In October, Maruti Suzuki India Limited sent a record 2,76,120 vehicles to dealers (+25%) while vehicle retail across India fell 23.8%. Its shares rose 20.8% from 30 October to 27 November. Diwali fell on 8 November, so December's number, out in early January, is the real test.\n\nCome back in early January. Follow The Rupee Magazine for the number under the number. Not investment advice.\n\nPhoto: Maruti Suzuki India Limited showroom, Wikimedia Commons (CC BY-SA 4.0).",
+   "caption": "India's goods and services tax (GST) collection jumped 27% in November. Only 8% of that was real growth at home.\n\nOn 1 December the government reported ₹2.17 lakh crore of GST for November, up from ₹1.70 lakh crore a year ago. But refunds more than doubled to ₹38,865 crore, import tax rose 40.7%, and last November was a weak month: GST was cut on 375 items in September 2025. What the government kept from sales inside India rose 8.2% to ₹1.25 lakh crore. Of every ₹100 the headline added, about ₹45 went back as refunds.\n\nGST is paid when a car leaves the factory. In October, Maruti Suzuki India Limited sent a record 2,76,120 vehicles to dealers (+25%) while vehicle retail across India fell 23.8%. Its shares rose 20.8% from 30 October to 27 November. Diwali fell on 8 November, so December's number, out in early January, is the real test.\n\nCome back in early January. Follow The Rupee Magazine for the number under the number. Not investment advice.",
    "rendered": "2026-12-01T08:46:39Z",
    "created": "2026-12-01T07:08:58Z",
    "postDate": "2026-12-01",
@@ -3942,7 +5208,7 @@
      "full": "studio/carousels/trump-tariff-exporters/out/07.png"
     }
    ],
-   "caption": "Trump pulls the strings on India's exporters.\n\nThe US has proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade deal. With a deal, India would sit below Bangladesh, Cambodia and Thailand at 18%, and China and Vietnam at 20%.\n\nTextiles feel it first: Welspun Living earns about 60% of its revenue in the US. Analysts also name seafood, chemicals, solar and engineering exporters. IT services and medicines are spared.\n\nNothing applies yet. Comments are due 5 January; the US hearing opens 25 January. Save this and check back after it.\n\nAnalyst views quoted are theirs. For education, not advice. Prices: NSE closes, checked on Yahoo Finance.\nPhoto: Official presidential portrait of Donald J. Trump (January 2025), The White House, via Wikimedia Commons, public domain (US federal government work); rendered as an ink illustration, features unaltered\nMap: @svg-maps/india by MapSVG, CC BY 4.0 (official outline incl. all of J&K and Ladakh; outline unaltered)",
+   "caption": "Trump pulls the strings on India's exporters.\n\nThe US has proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade deal. With a deal, India would sit below Bangladesh, Cambodia and Thailand at 18%, and China and Vietnam at 20%.\n\nTextiles feel it first: Welspun Living earns about 60% of its revenue in the US. Analysts also name seafood, chemicals, solar and engineering exporters. IT services and medicines are spared.\n\nNothing applies yet. Comments are due 5 January; the US hearing opens 25 January. Save this and check back after it.\n\nAnalyst views quoted are theirs. For education, not advice. Prices: NSE closes, checked on Yahoo Finance.\nTrump (January 2025), The White House, via Wikimedia Commons, public domain (US federal government work); rendered as an ink illustration, features unaltered\nMap: @svg-maps/india by MapSVG, CC BY 4.0 (official outline incl. all of J&K and Ladakh; outline unaltered)",
    "rendered": "2026-11-27T09:06:09Z",
    "created": "2026-11-26T15:25:29Z"
   },
@@ -3999,7 +5265,7 @@
      "full": "studio/carousels/gold-rebound/out/09.png"
     }
    ],
-   "caption": "Gold's holiday bounce comes with a Fed bill.\n\nOn Friday, gold rose 1.6% to $3,622.91 an ounce, after touching its lowest price in over a year on Wednesday. Gold futures on MCX rose about 2%, and silver jumped 4.6%.\n\nThe lift came from a pause: US markets shut for Thanksgiving, and the selloff in tech and AI shares took a break. The weight is still there. Strong US growth and faster October inflation have markets expecting Fed rate hikes next month and again in early 2027, and gold pays zero interest.\n\nWhat decides the next move, says Ross Maxwell of VT Markets: real interest rates, the US dollar and investment flows.\n\nSave this, and send it to a friend who holds gold.\n\nAnalyst views quoted are theirs. For education, not advice. Prices are Friday's, as of midday India time.\nStatue artwork: the editor's supplied image (studio/editor-assets/gold-rebound/cover-inspiration.webp), used as the cover art at the editor's request; licences held by the studio; the artist's mark on the image is kept as it was",
+   "caption": "Gold's holiday bounce comes with a Fed bill.\n\nOn Friday, gold rose 1.6% to $3,622.91 an ounce, after touching its lowest price in over a year on Wednesday. Gold futures on MCX rose about 2%, and silver jumped 4.6%.\n\nThe lift came from a pause: US markets shut for Thanksgiving, and the selloff in tech and AI shares took a break. The weight is still there. Strong US growth and faster October inflation have markets expecting Fed rate hikes next month and again in early 2027, and gold pays zero interest.\n\nWhat decides the next move, says Ross Maxwell of VT Markets: real interest rates, the US dollar and investment flows.\n\nSave this, and send it to a friend who holds gold.\n\nAnalyst views quoted are theirs. For education, not advice. Prices are Friday's, as of midday India time.",
    "rendered": "2026-11-27T08:24:27Z",
    "created": "2026-11-27T07:18:36Z"
   },
@@ -4202,7 +5468,7 @@
      "full": "studio/carousels/apl-apollo-tata-steel/out/05.png"
     }
    ],
-   "caption": "Tata Steel is paying APL Apollo's promoter ₹2,100 a share. Its open offer pays ₹2,301, but only for 26% of the company. At noon on Wednesday, the market price was ₹1,478.\n\nSwipe to see the ₹28,000 crore bill, and why existing shareholders are ₹823 a share below the offer on the rest.\n\nThe promoter is out. Existing shareholders are still in.\n\nFollow Rupee Mechanics for such foresights in advance.\n\nPrices from NSE and Yahoo Finance, deal terms from exchange filings. Not investment advice. We explain; you decide.\nHand: Justinkunimune / Wikimedia Commons, CC0 (Finger-counting to 5 from pointer.png)",
+   "caption": "Tata Steel is paying APL Apollo's promoter ₹2,100 a share. Its open offer pays ₹2,301, but only for 26% of the company. At noon on Wednesday, the market price was ₹1,478.\n\nSwipe to see the ₹28,000 crore bill, and why existing shareholders are ₹823 a share below the offer on the rest.\n\nThe promoter is out. Existing shareholders are still in.\n\nFollow Rupee Mechanics for such foresights in advance.\n\nPrices from NSE and Yahoo Finance, deal terms from exchange filings. Not investment advice. We explain; you decide.",
    "rendered": "2026-11-25T07:48:09Z",
    "created": "2026-11-25T07:48:09Z"
   },
@@ -4219,7 +5485,7 @@
      "full": "studio/posters/nvidia-real-doomsday/poster.jpg"
     }
    ],
-   "caption": "Down 14% on Friday. Up 31% on Monday.\n\nNvidia closes (Yahoo Finance, Nasdaq): Nov 19 $145.98 · Nov 20 $125.53 · Nov 23 $165.05.\nPhoto: Anders Eidesvik / Wikimedia Commons, CC BY 4.0",
+   "caption": "Down 14% on Friday. Up 31% on Monday.\n\nNvidia closes (Yahoo Finance, Nasdaq): Nov 19 $145.98 · Nov 20 $125.53 · Nov 23 $165.05.",
    "rendered": "2026-11-24T15:48:42Z",
    "created": "2026-11-24T15:48:42Z"
   },

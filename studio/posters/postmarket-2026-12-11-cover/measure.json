@@ -1,0 +1,63 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Banks said no to the Fed.",
+   "px": 132,
+   "l": 72,
+   "r": 1012,
+   "t": 196,
+   "b": 428.53125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "postmarket-2026-12-11-cover-a-x1.6875.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 635.53125,
+   "t": 187,
+   "b": 329,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.74
+  },
+  {
+   "l": 635.53125,
+   "r": 779,
+   "t": 174,
+   "b": 333,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.25
+  },
+  {
+   "l": 72,
+   "r": 590.53125,
+   "t": 300.265625,
+   "b": 442.265625,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.74
+  }
+ ]
+}

@@ -252,21 +252,45 @@ def art_choose(bid, date, slot, image=None, why=""):
 
 
 def art_settle(slug):
-    """art a post really shows → used; art it was given but doesn't show (a replaced cover, art the artist set aside) →
-    released, so the bookmark counts as unused again (editor 2026-11-27: the storybook page burnt by a replaced cover)."""
-    texts = []
-    for p in [ROOT / "studio/carousels" / slug / "carousel.json", *sorted((ROOT / "studio/posters").glob(f"{slug}*/poster.json")),
-              *sorted((ROOT / "studio/posters").glob(f"{slug}*/poster.html")), ROOT / "studio/posters" / slug / "poster.json"]:
-        if p.exists():
-            texts.append(p.read_text(errors="ignore"))
-    blob = "\n".join(texts)
-    if not blob:
+    """Reconcile the final cover, including chosen bookmarks never copied by art use."""
+    folder = ROOT / "studio/carousels" / slug
+    poster = ROOT / "studio/posters"
+    cover = poster / (slug + "-cover")
+    if not (cover / "poster.json").exists():
+        cover = poster / slug
+    spec = rj(cover / "poster.json") if (cover / "poster.json").exists() else {}
+    artwork = (spec.get("coverTest") or {}).get("artwork") or {}
+    if not isinstance(artwork, dict):
+        artwork = {}
+    chosen = str(artwork.get("chose") or "")
+    # Offered candidates and strategy notes alone are not proof of use.
+    strategy = folder / "cover-strategy.md"
+    plan = strategy.read_text() if strategy.exists() else ""
+    texts = [p.read_text(errors="ignore") for p in (folder / "carousel.json", cover / "poster.html") if p.exists()]
+    if spec:
+        (spec.get("coverTest") or {}).pop("artwork", None)
+        texts.append(json.dumps(spec))
+    if not texts:
         return []
+    blob = "\n".join(texts)
     out = []
     for a in art_all():
-        if a.get("used_by") != slug or a.get("status") not in ("picked", "used", "released") or a.get("released_by") == "editor":
-            continue                     # RM Inbox → Artwork → "Use again" (editor 2026-11-27) is never flipped back
-        shows = a["id"] in blob
+        if a.get("released_by") == "editor":
+            continue
+        saved = a.get("status") == "saved" and a.get("by") == "choose" and slug == f"{a.get('slot')}-{a.get('use_on')}"
+        if not saved and (a.get("used_by") != slug or a.get("status") not in ("picked", "used", "released")):
+            continue
+        aid, bid = a["id"], a.get("bookmark")
+        direct = aid in chosen or (bid and chosen.strip() in (bid, "bm-" + bid))
+        # Legacy reimagined cover: one offered source, explicitly chosen in the
+        # strategy, and a file selection instead of the original art ID.
+        legacy = (artwork.get("offered") == [aid] and re.search(r"\w+\.png\b", chosen)
+                  and f"Bookmark: chosen `{aid}`" in plan)
+        shows = direct or legacy or aid in blob
+        if saved:
+            if not shows:
+                continue
+            a.update(used_by=slug, used_at=a.get("added") or stamp())
         new = "used" if shows else ("saved" if a.get("by") in ("rm-inbox", "chat") else "released")
         if new != a["status"]:
             a["status"] = new
@@ -379,6 +403,8 @@ def finish(iid, failed=None, cancel=False):
     it["finished"] = stamp()
     if failed:
         it["error"] = failed
+    else:
+        it.pop("error", None)
     wj(p, it)
     print(f"✓ {iid} {it['status']}")
 
@@ -430,6 +456,35 @@ def deepdive_skip(date, edition):
 
 
 # ---------------------------------------------------------------- cli
+def queue_run(iid, run, slug):
+    """Attach at most one pending editor topic to a recurring Sankey request.
+    Both the assignment and build are committed together by the scheduler.
+    """
+    import build_now
+    note = run.get("brief", "")
+    topic = None
+    if run["kind"] == "flowviz" and run.get("id") == "flowviz" and not note:
+        for path in sorted((SCH / "flow-topics").glob("*.json")):
+            try:
+                item = rj(path)
+            except (OSError, ValueError):
+                continue
+            if not isinstance(item, dict) or item.get("status") != "queued":
+                continue
+            value = item.get("topic")
+            if not isinstance(value, str) or not 0 < len(value.strip()) <= 180:
+                continue
+            note = " ".join(value.split())
+            if not note:
+                continue
+            topic = path, item
+            break
+    build_now.request(slug, run["kind"], note, iid, by="scheduler", prefer=run.get("account", ""))
+    if topic:
+        path, item = topic
+        wj(path, dict(item, status="assigned", slug=slug, assigned=stamp()))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue", "missed"])
@@ -496,7 +551,7 @@ def main():
                 if why:
                     slug = start(iid); finish(iid, cancel=True); print(f"SKIP {iid}: {why}"); continue
             slug = start(iid)
-            build_now.request(slug, x["kind"], x.get("brief", ""), iid, by="scheduler", prefer=x.get("account", ""))
+            queue_run(iid, x, slug)
         # references the editor sent (RM Inbox → Learning center) are studied at the next run (editor 2026-11-27)
         idx = ROOT / "references/index.json"
         new = [c["id"] for c in (json.loads(idx.read_text()).get("cards", []) if idx.exists() else []) if not c.get("studied") or c.get("rerouted")]

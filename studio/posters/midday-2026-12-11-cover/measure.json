@@ -1,0 +1,105 @@
+{
+ "texts": [
+  {
+   "role": "body",
+   "text": "11 DECEMBER · MIDDAY",
+   "px": 28,
+   "l": 73,
+   "r": 425.609375,
+   "t": 116,
+   "b": 150,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Gold got cheaper. Jewellers' shelves lost value.",
+   "px": 118,
+   "l": 72,
+   "r": 1008,
+   "t": 184,
+   "b": 502.5625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "body",
+   "text": "Kalyan Jewellers fell over 6% to ₹666.30 by midday, from ₹710.60 on Thursday, as gold slid to about $3,670 an ounce.",
+   "px": 27,
+   "l": 101,
+   "r": 872,
+   "t": 1160,
+   "b": 1225.875,
+   "cite": "notes.md #1,#2 notes.md #6",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a2-x2.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 929.921875,
+   "t": 164,
+   "b": 309,
+   "family": "Fraunces",
+   "bridge": 2.5
+  },
+  {
+   "l": 72,
+   "r": 928.140625,
+   "t": 270.1875,
+   "b": 415.1875,
+   "family": "Fraunces",
+   "bridge": 2.5
+  },
+  {
+   "l": 72,
+   "r": 251.921875,
+   "t": 376.375,
+   "b": 521.375,
+   "family": "Fraunces",
+   "bridge": 13.53
+  },
+  {
+   "l": 251.921875,
+   "r": 556.546875,
+   "t": 376.375,
+   "b": 521.375,
+   "family": "Fraunces",
+   "bridge": 2.5
+  }
+ ]
+}

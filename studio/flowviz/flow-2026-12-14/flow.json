@@ -1,0 +1,414 @@
+{
+ "id": "flow-2026-12-14",
+ "about": "",
+ "theme": "lora",
+ "grammar": "split",
+ "orientation": "v",
+ "fps": 30,
+ "seconds": 6.25,
+ "scale": 4.2,
+ "palette": {
+  "bg": "#fbf7f1",
+  "ink": "#1a1716",
+  "marker": "#f7d353",
+  "green": {
+   "bar": "#23926d",
+   "band": "#bbddd2",
+   "dash": "#5f9c88",
+   "text": "#23926d"
+  },
+  "red": {
+   "bar": "#d04537",
+   "band": "#efc2bf",
+   "dash": "#c27b78",
+   "text": "#d04537"
+  },
+  "blue": {
+   "bar": "#3e75d4",
+   "band": "#c3d3f0",
+   "dash": "#6f8dc7"
+  },
+  "blue2": {
+   "bar": "#b0c5eb",
+   "band": "#d1def4",
+   "dash": "#8fa6d2"
+  },
+  "yellow": {
+   "bar": "#f1c83f",
+   "band": "#fae9bc",
+   "dash": "#d2b255"
+  },
+  "dark": {
+   "bar": "#454545",
+   "band": "#c9c9c9",
+   "dash": "#8a8a8a"
+  },
+  "lgrey": {
+   "bar": "#c3bfb7",
+   "band": "#e2ddda",
+   "dash": "#aaa59f"
+  }
+ },
+ "styles": {
+  "subtitle": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 13.5,
+   "i": 0
+  },
+  "takeaway": {
+   "f": "FV Inter",
+   "w": 800,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 10.1,
+   "i": 0
+  },
+  "top": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 30,
+   "lh": 1.1
+  },
+  "topNote": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 13.1,
+   "lh": 1.3
+  },
+  "bot": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 25.3,
+   "lh": 1.1
+  },
+  "botName": {
+   "f": "FV Inter",
+   "w": 600,
+   "s": 13.5,
+   "lh": 1.25
+  },
+  "botNote": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 11.2,
+   "lh": 1.25
+  },
+  "brandA": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 9
+  },
+  "brandL": {
+   "f": "FV Lora",
+   "w": 700
+  }
+ },
+ "title": {
+  "text": "Of every ₹100 you pay for petrol,\n**__₹37__** is tax",
+  "x": 44,
+  "y": 212,
+  "o": {
+   "s": 40,
+   "lh": 0.92
+  },
+  "hlFrom": 54,
+  "hlTo": 94
+ },
+ "subtitle": {
+  "text": "Delhi · a litre costs ₹94.72 · each ₹100 of that pump price, split up",
+  "x": 44,
+  "y": 338
+ },
+ "columns": [
+  {
+   "id": "T",
+   "pos": 464,
+   "thick": 8,
+   "align": "start",
+   "start": 172,
+   "gap": 20,
+   "labelSide": "above",
+   "labelGapX": 8
+  },
+  {
+   "id": "M",
+   "pos": 617,
+   "thick": 8,
+   "align": "start",
+   "start": 172
+  },
+  {
+   "id": "B",
+   "pos": 935,
+   "thick": 8,
+   "align": "justify",
+   "start": 44,
+   "end": 676,
+   "labelSide": "below",
+   "labelGapX": 9
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tax",
+   "col": "T",
+   "value": 37,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹37",
+      "s": "top",
+      "c": "red",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "central excise +",
+      "s": "topNote"
+     }
+    ],
+    [
+     {
+      "t": "Delhi VAT",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "base",
+   "col": "T",
+   "value": 63,
+   "color": "dark",
+   "label": [
+    [
+     {
+      "t": "₹63",
+      "s": "top",
+      "c": "dark",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "the fuel, freight,",
+      "s": "topNote"
+     }
+    ],
+    [
+     {
+      "t": "margins",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100,
+   "hub": true,
+   "segmented": "in",
+   "labelSide": "left",
+   "labelGap": 8,
+   "value0": 100,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "pump price",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "fuel",
+   "col": "B",
+   "value": 54,
+   "color": "dark",
+   "label": [
+    [
+     {
+      "t": "₹54",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Crude & refining",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "the fuel itself",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "excise",
+   "col": "B",
+   "value": 21,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹21",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Central excise",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "fixed per litre",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "vat",
+   "col": "B",
+   "value": 16,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹16",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Delhi VAT",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "19.4% on price",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "freight",
+   "col": "B",
+   "value": 9,
+   "color": "lgrey",
+   "label": [
+    [
+     {
+      "t": "₹9",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Freight & margin",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹5 margin + ₹4 dealer",
+      "s": "botNote"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "tax",
+   "to": "hub",
+   "value": 37
+  },
+  {
+   "from": "base",
+   "to": "hub",
+   "value": 63
+  },
+  {
+   "from": "hub",
+   "to": "fuel",
+   "value": 54
+  },
+  {
+   "from": "hub",
+   "to": "excise",
+   "value": 21
+  },
+  {
+   "from": "hub",
+   "to": "vat",
+   "value": 16
+  },
+  {
+   "from": "hub",
+   "to": "freight",
+   "value": 9
+  }
+ ],
+ "particles": {
+  "speed": 45,
+  "len": 11,
+  "thick": 2.4,
+  "density": 1.4
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Excise ₹21 + Delhi VAT ₹16 of every ₹100",
+  "source": "Source: OMC price build-up for Delhi; PPAC retail price & tax data · per ₹100 of pump price",
+  "x": 44,
+  "y": 1027,
+  "sourceDy": 33
+ },
+ "brand": {
+  "x": 548,
+  "y": 1034,
+  "r": 16,
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ],
+  "letter": "R"
+ },
+ "look": "B",
+ "topic": {
+  "subject": "Where every ₹100 you pay for petrol goes (Delhi)",
+  "side": "macro"
+ },
+ "sources": [
+  {
+   "name": "Oil marketing company price build-up, Delhi — petrol",
+   "url": "https://www.iocl.com/petrol-diesel-price",
+   "figures": "Delhi retail selling price, central excise duty ₹19.90/l, dealer commission"
+  },
+  {
+   "name": "PPAC — price build-up and retail price of petrol, metro cities; VAT and central excise rates",
+   "url": "https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/price-build-up-of-petrol-and-diesel",
+   "figures": "RSP Delhi, central excise and Delhi VAT (19.4%) split"
+  }
+ ]
+}

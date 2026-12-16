@@ -1,0 +1,14 @@
+{
+ "id": "engine-no-earth-noir",
+ "kind": "engine",
+ "gate": "No earth / noir",
+ "why": "'No earth / noir' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, evening-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [2, 4, 6, 8]",
+ "posts": [
+  "postmarket-2026-12-11",
+  "evening-2026-12-16"
+ ],
+ "status": "pending",
+ "created": "2026-12-16T04:44:14Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-16T17:44:09Z"
+}

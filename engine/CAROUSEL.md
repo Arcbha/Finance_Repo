@@ -16,7 +16,7 @@ preview (Studio tab → Carousels, with a Share / Save button for the full-size 
   "_no_theme": "no `theme` from 2026-11-30 (editor: away from the noir/earthy tags) — the colorist's color.json tokens drive every engine-drawn part; gate \"Theme tag retired\"",
   "facts": "<where the two-source facts live, e.g. studio/reels/<slug>/notes.md>",
   "slides": [ … 3–10 slides … ],
-  "caption": "<the Instagram post caption>"
+  "caption": "<the Instagram post caption — see § Caption>"
 }
 ```
 Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (one per line).
@@ -26,7 +26,7 @@ Every slide also declares `"motif"`: the main SHAPE of its picture, one word fro
 |---|---|---|
 | `cover` | `title` (≤ 9 words), `kicker`, `sub`, optional `figure` + `figureLabel` + `cite` | slide 1, always. The hook: stakes in the viewer's money. |
 | `cover` + `clip` | as `cover`, plus `clip` {`src`, `frame`, `y`}: **a still of the companion reel's finished poster** (the default, E-041), or {`src`, `from`, `to`, `y`}: a video cover, allowed only when its FIRST frame is already the finished poster. Copy is burnt into the shot (the fields still feed the audit) | the slide 1 signature shot. Instagram's grid shows slide 1's first frame and can't be changed after posting (audit "Grid thumbnail"). Chrome is overlaid; `"swipe": false` when the shot carries its own action pill. |
-| `cover` + `poster` | as `cover`, plus `poster`: a `studio/posters/<slug>` poster built by the **poster-artist** in carousel-cover mode (`engine/poster.py`, editor 2026-11-24). The poster carries its own `coverTest` (inherited) and passes its own audit (grid crop, chrome zones, cover budget); its photo credits are added to the caption. Copy fields still feed the audit | slide 1 as poster art: the default cover when no companion reel frame is stronger. Gate "Poster cover". |
+| `cover` + `poster` | as `cover`, plus `poster`: a `studio/posters/<slug>` poster built by the **poster-artist** in carousel-cover mode (`engine/poster.py`, editor 2026-11-24). The poster carries its own `coverTest` (inherited) and passes its own audit (grid crop, chrome zones, cover budget); its photo credits stay in poster.json, never in the caption (editor 2026-12-13). Copy fields still feed the audit | slide 1 as poster art: the default cover when no companion reel frame is stronger. Gate "Poster cover". |
 | `figure` | `value`, `label`, `note`, `kicker`, `tone` pos/neg, **`cite`** | one hero number and what it means |
 | `chart` | `series` {`file`, `key`, `label`} (a prices.json) or {`points`, `label`}, `from`, `to`, `title`, `kicker` | the % is **computed** from the first and last point (never typed); tone follows the sign |
 | `steps` | `title`, `items` [2–4 × {`text`, `value`, **`cite`** when `value` is a figure}] | a worked example, a process, a list |
@@ -171,7 +171,7 @@ Editor 2026-11-27: "always mention the date (28 November) · Open / Close … in
 - **No arrow on slide 3 (editor 2026-11-28, on evening-2026-11-28: "stop showing arrow in 3rd slide now onwards, esp this long"):** no drawn arrow, pointer, ruler or line toward Instagram's Follow button — the accent follow line alone. Gate "No follow arrow" (`followArrow`, `followArrowTip`, `followPointer` must be absent); posts made before keep theirs (`ARROW_ERA`).
 - **Slide 3's art brings back the cover's character (editor 2026-11-28, COVER-PLAYBOOK §9):** the cover's character or signature object returns on slide 3 in a different pose, angle or action that acts out this slide's point — never a generic texture. `coverEcho {element, cover, s3, context}`; gate "Follow on slide 3".
 - **Arrow placement (retired 2026-11-28; posts in `ARROW_ERA` only):** Instagram shows **Follow** beside the page name in the header right above the post, for viewers who don't follow us. Slide 3 declares `followArrowTip: [x, y]` (0–1 of the slide) and the arrow ends at the top edge (y ≤ 0.10), x 0.25–0.60. Gate "Follow arrow placement".
-- **Date label (pre/post-market):** the cover shows `<D Month> · Open` (pre-market) or `<D Month> · Close` (post-market), e.g. "28 November · Open". Gate "Date label" reads the cover render (OCR).
+- **Date label (pre/post-market):** the cover shows `<D Month> · Open` (pre-market) or `<D Month> · Close` (post-market), e.g. "28 November · Open". Gate "Date label" reads the cover render (OCR). Its place is fixed (editor 2026-12-14): the first line of the text column at 136 px, never in the 0–124 px header band (gate "Header band", studio/SLIDE-GRAMMAR.md §1).
 - Gates: "Follow accent" now also wants the footer size and place.
 - **Never the same follow form twice in a row (editor 2026-11-27: "this dotted star going upwards was also repeated design from previous post"):**
   slide 3 declares `followPointer` (what in this post's world points to Instagram's Follow, and how) and `followCarrier` (the object the
@@ -180,6 +180,9 @@ Editor 2026-11-27: "always mention the date (28 November) · Open / Close … in
   (27 Nov post-market and evening) is now spent.
 - **Header contrast on pixels:** gate "Header contrast (pixels)" measures the wordmark, count and footer against the rendered pixels
   around them (10th percentile ≥ 3:1). Over a picture, set the slide's `chromeColors` (colorist-approved) so the wordmark reads.
+
+## Slide grammar (editor 2026-12-14, FIRM, E-101) — `studio/SLIDE-GRAMMAR.md`
+One structure, decided once by the planner, filled by the builders. Per slide in carousel.json: `heading`, `dek` (1–2 sentences a child could repeat, ≤ 26 words), `block` ∈ rows · numbered · bullets · para with its items (`rows` [{name, value, change}], `items` [{value, text}], `bullets` ["**lead** clause"], `copy` ≤ 2 sentences), `picture` {subject, kind, why}, optional `kicker` and `foot`. Bespoke pages link `engine/runtime/grammar.css` (header band 0–124 px for the wordmark alone, text zone from 136 px, fixed gaps, separate text and picture zones; colours only as `--g-*` from color.json). Post-market slide 6 = numbered, slide 7 = bullets (permanent). The end card draws the editor's logo. Gates (posts from 2026-12-15): Header band · Headline + dek · Paragraphs · Body block · Text on clear ground · Picture sandwich · Script words only · One picture, one slide · Picture plan · Close format · Brand logo — `python3 engine/grammar.py <slug>`.
 
 ## Spacing (editor 2026-11-27) — the spacer agent
 Every slide's text blocks keep the house spacing scale (`.claude/agents/spacer.md`, measured by `engine/spacing.py` in each slide's own page): no overlaps; kicker/date → heading 28 px, heading → figure 32, figure → caption 12, caption → body 24, heading → body 32, body → section label 32, list items 16; the same pair keeps the same gap on every slide of the same layout (±16 px; layouts rotate — editor 2026-11-30). Gate "Spacing". **Sharing:** RM Inbox sends every still to Instagram as an exact 1080×1350 JPEG.
@@ -246,3 +249,11 @@ per entry, in order. Include the usual slide metadata (`art`, `source`, `medium`
 citations for claims). The engine takes headline and body from the submitted entries. Its review checks the post's palette,
 visual freshness, type, sourcing and readability. The Daily News story format replaces the standard slot mix, slide 3 footer,
 and final follow card. The last slide carries the last news story.
+
+## Caption (editor 2026-12-13: "remove the source context images etc. Just good nice caption first sentence intriguing the viewer")
+- **First sentence = the hook**, ≤ 125 characters (what shows before Instagram's "more"): the tension or the number, talking to you,
+  never a label ("SAIL offer for sale: …") or a summary of the slides. Then the story in 2–4 plain short paragraphs, the save/share
+  nudge, and the one-line disclaimer ("For education, not advice.").
+- **Never in the caption:** news sources, image/artwork/photo credits, licence notes, file paths, links, production notes. Credits stay
+  in poster.json / notes.md. `engine/caption.py` strips such lines when caption.txt is written; gate "Caption" (posts from 2026-12-13)
+  fails a weak hook. `python3 engine/caption.py check studio/carousels/<slug>/carousel.json`.

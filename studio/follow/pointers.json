@@ -234,6 +234,60 @@
    "style": "",
    "pointer": "",
    "carrier": "a small paper ticket stub tied to the courier's plum ribbon"
+  },
+  "midday-2026-12-11": {
+   "at": "2026-12-11T15:14:25+05:30",
+   "style": "accent-rule",
+   "pointer": "",
+   "carrier": "a thin red rule on the mist ground under the story text, the follow line set on a paper price tag strip"
+  },
+  "midday-2026-12-12": {
+   "at": "2026-12-12T15:12:05+05:30",
+   "style": "hang-tag",
+   "pointer": "",
+   "carrier": "a cream paper hang-tag strip with a punched hole at the page foot, the follow line printed on it in the accent"
+  },
+  "evening-2026-12-11": {
+   "at": "2026-12-13T13:09:19+05:30",
+   "style": "",
+   "pointer": "",
+   "carrier": "a paper tag tied to the dealer's sheathed blade"
+  },
+  "postmarket-2026-12-11": {
+   "at": "2026-12-13T13:42:10+05:30",
+   "style": "",
+   "pointer": "",
+   "carrier": "a hairline gold rule printed on the oxblood ground, the follow line set directly beneath it"
+  },
+  "premarket-2026-12-11": {
+   "at": "2026-12-13T14:59:40+05:30",
+   "style": "ice-etch",
+   "pointer": "",
+   "carrier": "a frosted shelf along the base of the frame carrying the line"
+  },
+  "premarket-2026-12-16": {
+   "at": "2026-12-16T19:06:50+05:30",
+   "style": "gauge-strip",
+   "pointer": "",
+   "carrier": "a thermal gauge strip across the page foot, its tick marks sliding right, the follow line set along the bottom of the scale"
+  },
+  "midday-2026-12-16": {
+   "at": "2026-12-16T21:11:31+05:30",
+   "style": "cargo-tag",
+   "pointer": "",
+   "carrier": "a cream paper cargo tag tied to the slack orange strap at the page foot, the follow line printed on the tag"
+  },
+  "evening-2026-12-16": {
+   "at": "2026-12-16T23:01:29+05:30",
+   "style": "ticket",
+   "pointer": "",
+   "carrier": "a paper toll ticket printed with the follow line, held up at the foot of the slide beside the toll meter's base"
+  },
+  "postmarket-2026-12-16": {
+   "at": "2026-12-17T00:18:39+05:30",
+   "style": "calendar-leaf",
+   "pointer": "",
+   "carrier": "the desk calendar leaf for 16 December, torn off and propped against the signing folder, the follow line printed on the leaf"
   }
  }
 }

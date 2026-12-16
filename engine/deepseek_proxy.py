@@ -6,11 +6,13 @@ Claude Code runs as the coordinator with ANTHROPIC_BASE_URL=http://127.0.0.1:<po
 Anthropic-compatible API (studio/model-routing.json `primary.base_url`) and adds the key itself, so the coordinator, its Bash and
 anything a news article could talk it into never see DEEPSEEK_API_KEY (the same reason the role server holds the other keys).
 It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write}.
+It never refuses a request for cost (editor 2026-12-15: no gates or budgets; economics live in flash_agent.py).
 """
 import json
 import os
 import sys
 import threading
+import edition_budget
 import urllib.parse
 from http.client import HTTPSConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -21,7 +23,6 @@ ROUTE = json.loads((ROOT / "studio/model-routing.json").read_text())["primary"]
 TARGET = urllib.parse.urlparse(ROUTE.get("base_url", "https://api.deepseek.com/anthropic"))
 KEY = os.environ.pop("DEEPSEEK_API_KEY", "").strip()
 PRICE = ROUTE.get("price_per_m") or {"input": 0.20, "cache_read": 0.02, "output": 0.30}
-BUDGET = float(os.environ.get("RM_FLASH_BUDGET_USD") or ROUTE.get("budget_usd") or 0.20)   # editor 2026-12-10: Flash was planned at $0.20 a post, runs cost $0.60-0.68
 LOCK = threading.Lock()
 USAGE = {"requests": 0, "input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "model": ROUTE["model"]}
 HOP = {"host", "connection", "keep-alive", "transfer-encoding", "content-length", "authorization", "x-api-key", "accept-encoding"}
@@ -29,7 +30,7 @@ HOP = {"host", "connection", "keep-alive", "transfer-encoding", "content-length"
 
 def spent():
     """estimated USD so far (uncached input + cached input + output at the routing file's per-million prices)"""
-    return (USAGE["input"] * PRICE["input"] + USAGE["cache_read"] * PRICE["cache_read"] + USAGE["output"] * PRICE["output"]) / 1e6
+    return edition_budget.cost(USAGE)
 
 
 def add(usage):
@@ -73,16 +74,8 @@ class Relay(BaseHTTPRequestHandler):
                 body = json.dumps(j).encode()
             except ValueError:
                 pass
-            with LOCK:
-                over = spent() >= BUDGET
-                if not over:
-                    USAGE["requests"] += 1
-            if over:                               # hard cap: the run's Flash budget is spent — workers exit 2, the Sol coordinator takes over
-                msg = json.dumps({"type": "error", "error": {"type": "budget_exceeded", "message":
-                                  f"Flash budget ${BUDGET:.2f} spent (est ${spent():.2f})"}}).encode()
-                self.send_response(402); self.send_header("content-type", "application/json")
-                self.send_header("content-length", str(len(msg))); self.end_headers(); self.wfile.write(msg)
-                return
+            with LOCK:                             # no ceilings (editor 2026-12-15): the relay counts, it never refuses
+                USAGE["requests"] += 1
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
         headers.update({"x-api-key": KEY, "authorization": f"Bearer {KEY}", "content-length": str(len(body))})
         conn = HTTPSConnection(TARGET.hostname, TARGET.port or 443, timeout=600)
@@ -116,11 +109,11 @@ class Relay(BaseHTTPRequestHandler):
             data = r.read()
             self.send_header("content-length", str(len(data)))
             self.end_headers()
-            self.wfile.write(data)
             try:
                 scan(json.loads(data))
             except ValueError:
                 pass
+            self.wfile.write(data)
         conn.close()
 
     do_POST = do_GET = _relay

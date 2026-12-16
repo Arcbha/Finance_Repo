@@ -2,13 +2,13 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-10): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: tag→body gap 4 px < 24 — “10 December · Close” → “Your Nifty gave up 243.9”; slide 2: tag→body gap 2 px < 24 — “Nifty 50” → “25,719.45”; slide 2: body→",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, evening-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: tag→hero gap 5 px < 28 — “16 December 2026 · expla” → “India's $550 toll on one”",
  "posts": [
-  "midday-2026-12-10",
-  "postmarket-2026-12-10"
+  "postmarket-2026-12-11",
+  "evening-2026-12-16"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-10T11:57:02Z"
+ "updated": "2026-12-16T17:51:50Z"
 }

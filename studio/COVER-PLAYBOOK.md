@@ -37,6 +37,8 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 - The sub-heading (body size) spells out the numbers behind it in full words: "₹1 lakh in Kalyan Jewellers shares became ₹1.86
   lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (−20%)." Dates small.
 - Test: read only the claim. Does a stranger know what happened and why it matters to them, without the picture? If not, rewrite.
+- **Every cover carries its dek (editor 2026-12-14, FIRM: "The headline should be followed with a sub tagline which explains the context in one-two sentence max. Follow the rule of explaining to the child")**: poster.json `dek` + carousel slide 1 `dek`, 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, one `data-sub` line at body size right under the claim (studio/SLIDE-GRAMMAR.md §2). It is not counted in the 12-word budget or the 3 groups; gate "Headline + dek".
+- **Date label in its fixed place (editor 2026-12-14, E-101):** the first line of the cover's text column at 136 px on the 72 px margin, tag size — never beside, over or above the wordmark; the top 124 px stay empty (poster.py COVER_BAR, gate "Header band").
 - Keep the cover ≤ 12 words (§6 budget, editor 2026-11-29: "Shorten the cover"): when the numbers would overflow, set them on the picture's own objects (labels on the feathers, the bars, the tag) and spell them out again on slide 2 — never a long sub-heading block.
 
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
@@ -272,6 +274,28 @@ Either mode: the editor's note is weighed as §7e says; colour still goes throug
 colours); never the picture's brand, copy or signature. Gate "Editor art kept" (engine/poster.py): mode declared; `keep` → the
 cleaned picture is an `<img>` in the poster; `reimagine` → `language.kept` + `language.fresh` written and `language.medium` =
 `artMedium`, and a photo picture still reaches the poster as an `<img>`.
+
+## 7h. Famous business, public-facing leaders → their real faces (editor 2026-12-11, FIRM, E-097)
+Editor: when the news is about a famous business with public-facing founders, CEOs or board members (Tata, Reliance, Birla, Zomato, Adani,
+Mahindra, Paytm, Infosys…), the post uses their faces and is made around them. On evening-2026-12-10 (Tata Sons v. RBI) the cover was a
+storybook garden keeper with "no real person, no likeness" and cows; Noel Tata or N Chandrasekaran was the obvious face. The rule existed
+only in chat, so no agent, brief or gate carried it.
+- **Who:** `studio/leaders.json` lists the groups and example faces; the leader that fits THIS story's facts (Noel Tata for the Trusts and the
+  listing fight, Chandrasekaran for the operating group). Verify the current office-holder in notes.md.
+- **One face or several (editor 2026-12-13: "a company has two faces or more, like an Ambani story with scions — make choices
+  accordingly"):** pick by what the story is about. A business line → the person who runs it (Jio → Akash, Retail → Isha, new energy →
+  Anant, the group/results → Mukesh). A story about them together (succession, heirs, a family split, a handover) → two to four faces
+  in one considered frame (a row of portraits, a family-tree crop, a passing-the-baton pair), each a real photo. `python3 engine/leaders.py
+  need <slug>` prints the suggestion from `studio/leaders.json` (`role`, `for` words); the artist decides. Several faces are recorded as a
+  list: `leaderFace: [{person, slide, photo, source}, …]`.
+- **Where:** the cover, or at least one slide, carries a real leader photo, sourced from any website, upscaled (`engine/upscale.py`), signature
+  and watermark removed. The story is built around them: the cover's picture and claim are about what that person decides or faces.
+- **How:** a real photo, cut-out, duotone, collage, engraving or riso pass of the photo (§7b: pixels, never a code-drawn face). Never an AI
+  fake of a real person, never shown doing what they didn't (§7d still holds); the quote or position is only what the sources say.
+- **Style still free:** an editor-art cover (keep / reimagine) may place the real face in its world; the photo is a creative layer, not a fence.
+- **Record:** `carousel.json` → `leaderFace {person, slide, photo, source}` or `leaderFace {none: "<≥ 8-word reason>"}` (no public leader fits the
+  story: a sector, a commodity, a regulator). Gate "Business face" (carousel.py) fails a post dated 2026-12-11 or later that names a listed
+  group without one. Strategy files must name the face before any option is built: `poster.py concepts` stops a carousel cover whose cover-strategy.md names neither a leader from the list nor a line `No leader face: <≥ 8-word reason>` (`engine/leaders.py strategy`, E-098).
 
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided

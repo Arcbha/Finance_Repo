@@ -1,28 +1,41 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-10 15:57 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-15 14:27 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
 
 | Touchpoint | Agent or service | Model route | Work |
 |---|---|---|---|
-| Pre/post-market · midday/evening · Suggest subjects | coordinator, storyteller, desk-editor | GPT-6.2 Sol, sonnet | Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline. |
-| News · Send & build now (carousel) · Daily News | coordinator, storyteller, desk-editor, poster-artist, freshness, spacer | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit | Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below. |
-| Studio · Choose cover · automatic cover pick · carousel Fix/Edit | coordinator, freshness, spacer, desk-editor | GPT-6.2 Sol | Uses the saved cover and palette. Sol finishes the cover, creates artwork and applies revisions; review roles run as needed. |
-| Studio · Retry or answer a blocked job | coordinator | GPT-6.2 Sol | Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model. |
+| Today · Sankey chart | coordinator, desk-editor | Sonnet planner → DeepSeek Flash workers · Sol backup | One queued topic per scheduled 11 am IST chart. Verify figures against two sources. Fixed A/B/C colours and code rendering. No image credits. |
+| Pre/post-market · midday/evening · Suggest subjects | coordinator, storyteller, desk-editor | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Schedules and buttons queue jobs. Agents research, shortlist and review stories; a selected build enters the carousel pipeline. |
+| News · Send & build now (carousel) · Daily News | coordinator, storyteller, desk-editor, poster-artist, freshness, spacer | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Builds the requested carousel. The carousel cover handoff and all later slides follow the assignments below. |
+| Studio · Choose cover · automatic cover pick · carousel Fix/Edit | coordinator, freshness, spacer, desk-editor | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Uses the saved cover and palette. The planner delegates composition and revisions to Flash using approved artwork; review roles run as needed. |
+| Studio · Retry or answer a blocked job | coordinator | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model. |
 | Studio · Standalone poster | poster-artist, colorist | Claude Opus → GPT-6.2 Astra on quota limit | Develops the poster and approves its palette using the standalone poster stages. |
 | Studio · Reel build | coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit, DeepSeek Flash | Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools. |
 | Studio · Reel voice pass | director | GPT-6.2 Sol for direction; ElevenLabs for speech | Re-anchors visuals to measured speech. ElevenLabs generates voice in the voice step when run. |
 | Top 5 now | coordinator | GPT-6.2 Sol | Sol writes the market brief from gathered sources. |
-| Top 5 · Make carousel | coordinator, poster-artist | GPT-6.2 Sol, Claude Opus → GPT-6.2 Astra on quota limit | Turns the completed brief into a carousel using the same cover handoff and Sol slide production. |
+| Top 5 · Make carousel | coordinator, poster-artist | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Turns the completed brief into a carousel using the same cover handoff and Sol slide production. |
 | Studio Chat · Send or Retry | coordinator | GPT-6.2 Sol | Sol answers or queues a studio task. Escalation increases reasoning effort on Sol. |
 | Learning Center · send link, upload, change who learns | studier and routed specialists | GPT-6.2 Sol for studier; routed specialists use the roster below | The scheduled Study batch analyses references and routes lessons to the named specialists. Their model routes are listed below. |
 | Studio · Rate · Consolidate | learner | GPT-6.2 Sol | Records feedback and updates the studio's evidence and taste memory. |
 | GitHub · Post-market provider trial | trial draft and trial renderer | DeepSeek Flash for drafting; GPT-6.2 Sol for rendering | DeepSeek drafts the brief when a fresh draft is requested. Sol builds the trial carousel. |
 
+### V2 production
+Sonnet plans, Flash handles bounded tasks, and Opus directs artwork. Sol is the alternate planner. The role roster below also covers fallback routes.
+Flash allows 4M tokens for pre/post and 3M for stock/explained per run, including cached input. The shared Flash spend threshold is $0.40. Image and other provider costs are separate.
+
+- P17 V2.1 copy. Name who did what before explaining a term. Skip obvious definitions and quiz questions. Give the event, explain unfamiliar terms on first use and show who feels the effect and why. Use one sourced fact, citation and affected group per story. Keep the explainer under every headline to 1–2 sentences, at most 16 words each and 26 total. Separate possible effects from confirmed moves.
+- P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3. Match units and time periods. Preserve the original art direction. The daily Sankey uses its own layouts and fixed reference colours.
+- P19 V2.3 cost. Separate the shortlist from verification and art generation from layout. Save work before a limit, reuse finished assets and resume from the last verified step. Stop on hard limits. No premium takeover to bypass a budget.
+- P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use. Offered pictures and taste references alone stay unused. A rendered cover counts even when reimagined. Respect the editor’s Use again release.
+- P21 Colour. Opus directs the cover and shared palette. Record library IDs in color.json seeds.used. Literal editor colours and sampled editor artwork have their own routes. Keep downstream slides within approved tokens.
+- P22 Pop culture. Consider one ready cue after facts. Keep only an angle that helps readers understand the story without knowing the reference. Reserve it, pass words to copy and visuals to Opus, and release dropped cues. A retained cue cools down for 14 days after a passing render.
+- P23 Sankey. Take the oldest pending subject at the next scheduled run. Verify every figure against two sources. For a repeat or unverifiable idea, record why and choose an eligible alternative. Require a passing audit before marking the chart done.
+
 Saving drafts and bookmarks, choosing cover-art references, browsing, and refreshing analytics use regular app operations. Rendering and automated audits use the engine.
 
-### Agent roster
+### Specialist roster and fallback assignments
 | Agent | Model route | Main responsibility |
 |---|---|---|
 | coordinator | GPT-6.2 Sol | Runs the studio queue, builds carousel interiors and routes each stage. |
@@ -59,14 +72,14 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | sonnet | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
-| 2 | **desk-editor** | GPT-6.2 Sol | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
-| 3 | **freshness** | GPT-6.2 Sol | Checks recent posts for visual repetition and reviews the new artwork. |
-| 4 | **pop-wit** | sonnet | Offers a story-relevant pop-culture cue when applicable. |
+| 1 | **storyteller** | DeepSeek Flash | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
+| 2 | **desk-editor** | DeepSeek Flash | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
+| 3 | **freshness** | DeepSeek Flash | Checks recent posts for visual repetition and reviews the new artwork. |
+| 4 | **pop-wit** | DeepSeek Flash | Offers a story-relevant pop-culture cue when applicable. |
 | 5 | **poster-artist** | Claude Opus → GPT-6.2 Astra on quota limit | One call for slide 1 cover options, shared palette and visual strategy. Saves the handoff. |
-| 6 | **coordinator** | GPT-6.2 Sol | Finishes the selected cover and its loop. Builds slides 2 onward and their fresh artwork, then handles revisions. |
-| 7 | **spacer** | GPT-6.2 Sol | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
-| 8 | **desk-editor** | GPT-6.2 Sol | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
+| 6 | **coordinator** | Sonnet planner · Sol backup | Finishes the selected cover and its loop. Builds slides 2 onward and their fresh artwork, then handles revisions. |
+| 7 | **spacer** | DeepSeek Flash | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
+| 8 | **desk-editor** | DeepSeek Flash | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
 | 9 | **learner** | GPT-6.2 Sol | On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars. |
 
 ### Rulebooks
@@ -132,6 +145,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 #### Studio rules
 - **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
 - **Freshness = the freshness agent** (editor 2026-11-30: "How many detectors we will make … find the reason why it lands back to such designs repetitive", E-077): before concepts it shows the last 5 posts and what rests (`engine/sameness.py brief`); after the render it names every visual element in plain words into `studio/carousels/sameness.json` and fails anything seen in ≥ 2 of the last 5 posts — any shape, prop, l…
+- **Slide grammar** (editor 2026-12-14, FIRM, E-101): `studio/SLIDE-GRAMMAR.md` — one structure decided once by the planner (headline + child-simple dek, one body block: rows · numbered · bullets · para ≤ 3 lines, a `picture` plan, literal first), filled by the builders with `engine/runtime/grammar.css`; nothing above 124 px but the wordmark; text and picture in separate zones; only the plan's words print; one picture…
 - **Layout rotates, only the type is fixed** (editor 2026-11-30, E-078): every carousel slide declares `layout` (engine/carousel.py LAYOUTS), gate "Layout rotation"; spacing stays consistent within a layout.
 - **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Spacing = the spacer agent** (editor 2026-11-27, after the cover's date label crowded the headline — "the second time we have made this mistake"): it plans the post's gap table after the storyboard and fixes every slide before the final render; `engine/spacing.py` measures each slide's page (no overlaps, the house minimum per pair, the same gap on every slide) and gate "Spacing" fails the carousel otherwise.
@@ -143,7 +157,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (82)
+### Audit gates — carousel (85)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -168,6 +182,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
 | Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
 | Spacing | no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent) |
+| Brand logo | the end card and every brand mark use the editor's logo (engine/brand.json `logo`: red disc, ₹, rule, serif caps) — never an “RM” disc |
 | Pictures load | no broken-image icon or empty frame: every <img> on a slide page resolves (paths are relative to the page — build/slides.html needs ../assets/…, not ../../assets/…) |
 | Audit read every slide | a gate that reads nothing fails instead of passing (E-060) |
 | Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
@@ -226,9 +241,11 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
 | Medium mix |  |
 | No SVG illustration |  |
+| Caption | carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/ar… |
 | Cover family | COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; no flat code-drawn illustration beside it (editor 2026-11-30) |
 | Same artist | a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it… |
 | Cover loops seamlessly |  |
+| Business face | the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real rea… |
 
 ### Audit gates — poster and cover (27)
 | gate | wants |
@@ -240,7 +257,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Text roles | mark every text element data-t="headline|copy|figure|object|credit|chrome" |
 | Text in frame | only display type marked data-bleed may run off the frame |
 | Figures cited | data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md) |
-| Credit | credits ["Photo: <source>"] (any source — licences are held, P12) and a data-t="credit" line (or creditIn: "caption") |
+| Credit | credits ["Photo: <source>"] in poster.json (any source — licences are held, P12); never in the post caption |
 | Size 4:5 | 1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27) |
 | One focal point | one data-hero at most |
 | Cover typography |  |
@@ -261,7 +278,7 @@ Every carousel render runs these; one ✗ = not ready.
 | No box behind Swipe | never a plate/box/pill under 'Swipe →': keep the picture's bottom-right calm in the Seedream prompt and pick a legible approved ink (carousel.json slide 1 chromeColors.swipe, colorist token) — COVER-PLAYBOOK §11, E-092 |
 | Data becomes a world | COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the othe… |
 
-### Taste & quality (PLAYBOOK, 89)
+### Taste & quality (PLAYBOOK, 96)
 Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -321,6 +338,13 @@ Learned from the editor's ratings; they apply to every post. Shortened here — 
 - T49 Every post/reel is a mix, never one look (editor, 2026-11-17, balrampur carousel: "not every slide will be of the same visual asset since we need to break pattern … a crazy visual style unique in every post"; "repeat boring ppt").
 - T50 Craft floor for type and frame (same week: "placing and text alignment, space alignment is very nooby"; "any text gradient at least 4 step"; "remove the line which shows how many frames, remove count of slides"; "remove meme word").
 - T51 Plain words, named units, no slop ending (same week: "India just banned sugar for fuel is difficult to understand… sugar is banned from ethanol"; "hasn't sold a kilo yet?
+- P17 V2.1 copy. Name who did what before explaining a term.
+- P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3.
+- P19 V2.3 cost. Separate the shortlist from verification and art generation from layout.
+- P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use.
+- P21 Colour. Opus directs the cover and shared palette.
+- P22 Pop culture. Consider one ready cue after facts.
+- P23 Sankey. Take the oldest pending subject at the next scheduled run.
 - T27 Asset count (editor, 2026-10-30, on ref x-sol-launch-1m: "see the number of assets introduced, you should have a count of assets also as a check.
 - T29 Type ladder + hand-off (same verdict: "font size play of typography when on signature shots it matches and then text coming up on subtitle … harmony between typography / subtitle and visual assets").
 - T30 Reference motion, measured not guessed (editor, 2026-10-30: "vendor it and wire it in", on the reanimate skill; first measurement: alphabet-q3-cash-burn's BuildOut snaps every 0.40 s vs the Sol reference montage's 0.53 s).
@@ -394,6 +418,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 ### Commands
 | command | what it does |
 |---|---|
+| `/flowviz` | Daily flow chart reel (11:00 IST, every day). |
 | `/reel` | Studio reel — news/inbox/<slug> → script (automatic checks, no approval stop) → visual preview on free estimated timings → audit + critic. |
 | `/critique` | Studio — run the style audit + critic, pacer and transitioner on a rendered reel, apply fixes (max 2 loops total) |
 | `/new-reel` | Start a new reel — scaffold the folder and show rotation history |
@@ -433,6 +458,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 
 #### Visual rules
 - **Bad visual vocabulary** (editor 2026-11-27): `studio/BAD-VISUAL-VOCABULARY.md` lists the looks the editor called bad taste: never used again, not even modified.
+- **Famous business, public-facing leaders → their real faces** (editor 2026-12-11, FIRM, E-097: "when news is about famous business especially having public facing founders, we will use their CEO Board etc faces … Tatas Reliance Birlas Zomato"): the cover or a slide carries a real photo of a leader that fits the story (any web source, upscaled, marks removed), the post built around them; `studio/leaders.json`, COVER-P…
 - **No signatures or licence marks in any image** (editor 2026-11-27: "remove the artist signature from the statue neck.
 - **Colour comes from the colorist** (`reels/<slug>/color.json`, iron gate above): canvas, accent and plate choices included.
 - **Background: `<ReelCanvas>` always.** One canvas (white/paper/grey/black/ink/navy) + one pattern for the whole reel, plus one *new* background move per reel (`layers` prop: two cell sizes of the same grid, etc.).
@@ -465,7 +491,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
 
-### Taste & quality (PLAYBOOK, 89)
+### Taste & quality (PLAYBOOK, 96)
 The same PLAYBOOK as carousels.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -525,6 +551,13 @@ The same PLAYBOOK as carousels.
 - T49 Every post/reel is a mix, never one look (editor, 2026-11-17, balrampur carousel: "not every slide will be of the same visual asset since we need to break pattern … a crazy visual style unique in every post"; "repeat boring ppt").
 - T50 Craft floor for type and frame (same week: "placing and text alignment, space alignment is very nooby"; "any text gradient at least 4 step"; "remove the line which shows how many frames, remove count of slides"; "remove meme word").
 - T51 Plain words, named units, no slop ending (same week: "India just banned sugar for fuel is difficult to understand… sugar is banned from ethanol"; "hasn't sold a kilo yet?
+- P17 V2.1 copy. Name who did what before explaining a term.
+- P18 V2.2 graphics. Use at most one useful comparison on slide 2 or 3.
+- P19 V2.3 cost. Separate the shortlist from verification and art generation from layout.
+- P20 Artwork. Record the exact selected art ID in coverTest.artwork.chose and run art use.
+- P21 Colour. Opus directs the cover and shared palette.
+- P22 Pop culture. Consider one ready cue after facts.
+- P23 Sankey. Take the oldest pending subject at the next scheduled run.
 - T27 Asset count (editor, 2026-10-30, on ref x-sol-launch-1m: "see the number of assets introduced, you should have a count of assets also as a check.
 - T29 Type ladder + hand-off (same verdict: "font size play of typography when on signature shots it matches and then text coming up on subtitle … harmony between typography / subtitle and visual assets").
 - T30 Reference motion, measured not guessed (editor, 2026-10-30: "vendor it and wire it in", on the reanimate skill; first measurement: alphabet-q3-cash-burn's BuildOut snaps every 0.40 s vs the Sol reference montage's 0.53 s).
