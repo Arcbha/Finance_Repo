@@ -1,0 +1,9 @@
+{
+  "slug": "postmarket-2026-12-16",
+  "kind": "resume",
+  "from_updated": "2026-12-16T10:26:40Z",
+  "by": "editor",
+  "note": "Flash's HTTP 400 is fixed (E-103, PR #319: reasoning is no longer re-enabled mid tool loop), so Flash workers can run again. Continue from stage cover-concepts: poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options, then stop at the Studio cover-options checkpoint for the editor's pick. Hand-over: Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint.",
+  "added": "2026-12-16T18:35:12+05:30",
+  "status": "pending"
+}
