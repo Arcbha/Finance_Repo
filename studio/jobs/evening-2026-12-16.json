@@ -18,16 +18,20 @@
   {
    "stage": "copy",
    "at": "2026-12-16T14:39:34Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T14:43:24Z"
   }
  ],
  "command": "/deepdive evening 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "next": "colorist + cover options",
- "updated": "2026-12-16T14:39:34Z",
+ "stage": "cover-strategy",
+ "next": "Sol: cover options a/c per cover-strategy.md (Seedream 5.5; a = i2i on cropped+upscaled top-left bookmark poster), concepts a.html c.html + concepts.json, poster.py render + concepts, carousel.py --options, then jobs.py block COVER OPTIONS",
+ "updated": "2026-12-16T14:43:24Z",
  "branch": "main",
  "where": "github",
- "agent": "planner",
+ "agent": "opus",
  "progress": ""
 }
