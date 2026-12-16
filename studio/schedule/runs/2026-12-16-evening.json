@@ -3,6 +3,8 @@
   "recurring": "evening",
   "date": "2026-12-16",
   "slug": "evening-2026-12-16",
-  "status": "started",
-  "started": "2026-12-16T19:32:55+05:30"
+  "status": "failed",
+  "started": "2026-12-16T19:32:55+05:30",
+  "finished": "2026-12-16T20:24:28+05:30",
+  "error": "Record the Seedream artwork path before finishing."
 }
