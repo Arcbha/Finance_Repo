@@ -2,13 +2,13 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: tag→hero gap 0 px < 28 — “A tariff pact is on pape” → “Trade deal signed.”; slide 2: tag→body gap 18 px < 24 — “The set-up” → “The set-up in numbers: a",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, midday-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: hero→body gap 26 px < 28 — “Its stock rose.” → “Rico Auto Industries Ltd”",
  "posts": [
   "postmarket-2026-12-11",
-  "premarket-2026-12-16"
+  "midday-2026-12-16"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-16T13:41:06Z"
+ "updated": "2026-12-16T16:04:42Z"
 }

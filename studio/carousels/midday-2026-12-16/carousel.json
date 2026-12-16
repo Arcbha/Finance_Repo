@@ -13,41 +13,49 @@
   ]
  },
  "ticker": "NSE: RICOAUTO",
- "caption": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The reason sits in a ₹46 crore freight bill. Here is the whole chain, in plain words.",
+ "caption": "Rico Auto Industries Ltd lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The reason sits in a ₹46 crore freight bill. Here is the whole chain, in plain words.",
  "slides": [
   {
    "type": "cover",
    "poster": "midday-2026-12-16-cover",
-   "title": "Rico Auto lost money. Its stock rose.",
-   "dek": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 December."
+   "title": "Rico Auto Industries Ltd lost money. Its stock rose.",
+   "dek": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103.24, up 4.75%, on 16 December.",
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#F5F5F7",
+    "date": "#F5F5F7",
+    "wmBg": "#ECE6F4",
+    "swipeBg": "#14171F"
+   }
   },
   {
    "type": "clip",
    "slot": "data",
    "layout": "stack-top-left",
    "heading": "A loss on the books, a gain on the screen.",
-   "dek": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 crore loss.",
+   "dek": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the day before.",
    "block": "rows",
    "rows": [
     {
      "name": "Close, 16 Dec",
      "value": "₹103.24",
-     "change": "a rise of 4.75% from ₹98.56"
+     "change": "up 4.75% on the day"
     },
     {
      "name": "Prior day, 15 Dec",
      "value": "₹98.56",
-     "change": "up 12% in one day, from ₹88.01"
+     "change": "the previous close"
     },
     {
      "name": "Quarter, Q2 FY27",
      "value": "₹26.3 crore loss",
-     "change": "profit was ₹17.7 crore a year earlier"
+     "change": "the reported net loss"
     },
     {
      "name": "Revenue, Q2 FY27",
      "value": "₹852.4 crore",
-     "change": "against ₹627.4 crore a year earlier"
+     "change": "for the quarter"
     }
    ],
    "who": "Rico Auto Industries",
@@ -65,20 +73,36 @@
     "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png"
    ],
    "artFact": "Closing price ₹103.24, up 4.75% on the day, printed beside a quarterly loss.",
-   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
-   "frame": 0
+   "src": "studio/carousels/midday-2026-12-16/build/slide-2.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#ECE6F4",
+    "accent": "#12704A"
+   },
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#3F434E",
+    "date": "#3F434E",
+    "wmBg": "#ECE6F4",
+    "swipeBg": "#ECE6F4"
+   },
+   "copy": [
+    "A loss on the books, a gain on the screen.",
+    "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the day before."
+   ]
   },
   {
    "type": "clip",
    "slot": "signature-follow",
    "layout": "stack-bottom",
-   "heading": "The quarter lost money. What burned the profit was freight.",
-   "dek": "Rico Auto Industries flew parts when ocean transit stretched from five weeks to ten. The bill was about ₹46 crore.",
+   "heading": "Freight burned the profit.",
+   "dek": "Rico Auto Industries Ltd flew parts as ocean transit stretched.",
    "block": "bullets",
    "bullets": [
-    "Rico Auto makes aluminium and ferrous cast parts for global carmakers",
-    "Ocean transit stretched from five weeks to ten; lines cannot wait on a ramp",
-    "Elevated operating cost in the quarter, of which about ₹30 crore was temporary air freight"
+    "The bill: about ₹46 crore.",
+    "About ₹30 crore was temporary.",
+    "Carmakers cannot wait; parts fly."
    ],
    "who": "Rico Auto Industries",
    "picture": {
@@ -87,7 +111,7 @@
     "why": "the parts it makes, and the box that normally carries them by sea",
     "art": "airbrushed digital painting — same artist as the cover: the strapped aluminium housing from the cover, landed on a warehouse floor beside an open crate, straps slack"
    },
-   "follow3": "Follow The Rupee Magazine for the Q3 print and whether the carmakers pay the freight.",
+   "follow3": "Follow The Rupee Magazine for the next quarterly result and the cost behind it.",
    "fact": "Elevated operating cost of ₹46 crore in Q2 FY27, of which about ₹30 crore was temporary air freight; ocean transit stretched from five to ten weeks.",
    "cite": "costHit",
    "medium": "editor-art",
@@ -104,19 +128,36 @@
    },
    "followStyle": "cargo-tag",
    "followCarrier": "a cream paper cargo tag tied to the slack orange strap at the page foot, the follow line printed on the tag",
-   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
+   "src": "studio/carousels/midday-2026-12-16/build/slide-3.png",
    "frame": 0,
    "art": "Airbrushed painting, same artist as the cover: the cover's strapped cast-aluminium engine housing, landed and still on a warehouse loading floor beside an open empty crate, orange straps slack, the speed smear dissolving into pale lilac mist; still, quiet upper ground keeps the plate and bullets clear and lands the point — the part that flew is now unloaded, waiting for the sea box.",
    "copy": [
-    "Follow The Rupee Magazine for the Q3 print and whether the carmakers pay the freight."
-   ]
+    "Freight burned the profit.",
+    "Rico Auto Industries Ltd flew parts as ocean transit stretched.",
+    "The bill: about ₹46 crore.",
+    "About ₹30 crore was temporary.",
+    "Carmakers cannot wait; parts fly.",
+    "Follow The Rupee Magazine for the next quarterly result and the cost behind it."
+   ],
+   "palette": {
+    "ground": "#D9EFEC",
+    "accent": "#A3470C"
+   },
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#3F434E",
+    "date": "#3F434E",
+    "wmBg": "#D9EFEC",
+    "swipeBg": "#D9EFEC"
+   }
   },
   {
    "type": "clip",
    "slot": "explainer",
    "layout": "split-vertical",
-   "heading": "Freight is paid in rupees. Margins are counted in points.",
-   "dek": "For Rico Auto Industries the ₹46 crore landed in operating cost. So EBITDA thinned even as revenue jumped to ₹852.4 crore.",
+   "heading": "Freight ate the profit.",
+   "dek": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before interest, tax and depreciation — fell to ₹5.9 crore.",
    "block": "para",
    "who": "Rico Auto Industries",
    "picture": {
@@ -128,8 +169,8 @@
    "fact": "Q2 FY27 EBITDA ₹5.9 crore (0.7% margin) vs ₹61.0 crore (9.7%) a year earlier; elevated operating cost ₹46 crore; revenue ₹852.4 crore vs ₹627.4 crore (P, T).",
    "cite": "ebitdaQ2",
    "copy": [
-    "EBITDA is operating profit before interest, tax and depreciation: what the factory earned before financing and accounting charges.",
-    "Air freight is sending a part by plane, not ship: costlier per kilo, used when a plant line would otherwise stop."
+    "Freight ate the profit.",
+    "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before interest, tax and depreciation — fell to ₹5.9 crore."
    ],
    "medium": "editor-art",
    "textOn": "plate",
@@ -137,15 +178,27 @@
     "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png"
    ],
    "artFact": "A pallet of strapped aluminium parts gliding through the open nose door of an air-cargo freighter.",
-   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
-   "frame": 0
+   "src": "studio/carousels/midday-2026-12-16/build/slide-4.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#ECE6F4",
+    "accent": "#A3470C"
+   },
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#3F434E",
+    "date": "#3F434E",
+    "wmBg": "#ECE6F4",
+    "swipeBg": "#ECE6F4"
+   }
   },
   {
    "type": "clip",
    "slot": "proof",
    "layout": "numeral-bleed",
    "heading": "₹225 crore more revenue, a quarter that still lost money.",
-   "dek": "Rico Auto Industries turned ₹852.4 crore of revenue into a loss. Operating cost rose faster than sales did.",
+   "dek": "Rico Auto Industries Ltd turned ₹852.4 crore of revenue into a loss. Operating cost rose faster than sales.",
    "block": "rows",
    "rows": [
     {
@@ -180,20 +233,36 @@
    "cite": "revQ2FY27",
    "medium": "editor-art",
    "textOn": "plate",
-   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png",
+   "src": "studio/carousels/midday-2026-12-16/build/slide-5.png",
    "frame": 0,
    "art": "Airbrushed painting, same artist as the cover: a tall, neat stack of cast-aluminium auto parts — pump housings, brackets, a machined casing — stands on a pale sea-mist floor, and beside it one single very thin slice of a part, only a few millimetres thick in honest scale, its cut edge glowing warm cargo-orange so the one thin loss stands out against the whole stack. Hazy lilac upper third stays plain for the copy.",
    "seedreamAssets": [
     "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png"
    ],
-   "artFact": "A tall stack of cast-aluminium parts on a pale sea-mist floor, one thin red-orange glowing slice beside it."
+   "artFact": "A tall stack of cast-aluminium parts on a pale sea-mist floor, one thin red-orange glowing slice beside it.",
+   "palette": {
+    "ground": "#D9EFEC",
+    "accent": "#B42318"
+   },
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#3F434E",
+    "date": "#3F434E",
+    "wmBg": "#D9EFEC",
+    "swipeBg": "#D9EFEC"
+   },
+   "copy": [
+    "₹225 crore more revenue, a quarter that still lost money.",
+    "Rico Auto Industries Ltd turned ₹852.4 crore of revenue into a loss. Operating cost rose faster than sales."
+   ]
   },
   {
    "type": "clip",
    "slot": "explainer",
    "layout": "cards-grid",
    "heading": "The cost was temporary. The talks are the test.",
-   "dek": "Rico Auto Industries says air freight ends mid-Q3. Carmaker talks should cover most volumes by mid-December.",
+   "dek": "Air freight ends mid-Q3, Rico Auto Industries Ltd says.",
    "block": "bullets",
    "who": "Rico Auto Industries",
    "picture": {
@@ -204,28 +273,47 @@
    },
    "cite": "backToSea",
    "bullets": [
-    "**Air freight ends mid-Q3** — shipments revert to sea freight from mid-Q3, and inventory reaches its target level.",
-    "**Carmaker talks** — cost-sharing talks cover BMW in Germany and the US, most done by mid-December.",
-    "**Profit guided up** — the company expects profitability to improve from Q3 onwards."
+    "Carmaker talks cover most volume by December.",
+    "Profitability improves from Q3, it guides.",
+    "Sea freight returns."
    ],
    "claim": "Air freight reverts to sea freight mid-Q3; customer talks cover BMW Germany and US, most by mid-December; profitability improvement expected from Q3.",
    "fact": "Elevated operating cost ₹46 crore, of which about ₹30 crore temporary air freight; air freight ceases and reverts to sea freight from mid-Q3; customer talks cover BMW Germany and US, most by mid-December; Q2 FY27 EBITDA ₹5.9 crore vs ₹61.0 crore at 9.7% margin; profitability improvement expected from Q3 onwards (P, T).",
    "medium": "editor-art",
    "textOn": "plate",
-   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png",
+   "src": "studio/carousels/midday-2026-12-16/build/slide-6.png",
    "frame": 0,
    "art": "Airbrushed painting, same artist as the cover: a container ship sits still on a calm flat teal sea, seen slightly from above, no wake and no speed smear, and on its deck one small crate bound with bright cargo-orange straps is the only warm note among cool grey-blue containers. Flat sea-mist horizon, pale lilac haze in the upper third for the copy.",
    "seedreamAssets": [
     "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png"
    ],
-   "artFact": "A container ship on a calm teal sea, one orange-strapped crate on deck."
+   "artFact": "A container ship on a calm teal sea, one orange-strapped crate on deck.",
+   "palette": {
+    "ground": "#ECE6F4",
+    "accent": "#0E5A63"
+   },
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#3F434E",
+    "date": "#3F434E",
+    "wmBg": "#ECE6F4",
+    "swipeBg": "#ECE6F4"
+   },
+   "copy": [
+    "The cost was temporary. The talks are the test.",
+    "Air freight ends mid-Q3, Rico Auto Industries Ltd says.",
+    "Carmaker talks cover most volume by December.",
+    "Profitability improves from Q3, it guides.",
+    "Sea freight returns."
+   ]
   },
   {
    "type": "statement",
    "slot": "perspective",
    "layout": "magazine-columns",
    "heading": "What would make this a one-quarter story.",
-   "dek": "Rico Auto Industries guides FY27 revenue above ₹3,200 crore. Will carmakers share the freight?",
+   "dek": "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore.",
    "block": "bullets",
    "who": "Rico Auto Industries",
    "picture": {
@@ -237,13 +325,12 @@
    "fact": "FY27 revenue target more than ₹3,200 crore; H1 FY27 revenue ₹1,607.4 crore; about ₹30 crore temporary air freight; Q2 FY27 EBITDA ₹5.9 crore; profitability improvement expected from Q3 onwards (T, P).",
    "cite": "revTarget",
    "bullets": [
-    "**The Q3 print** — does profitability actually improve, as the company guides?",
-    "**The freight split** — how much of the roughly ₹30 crore air-freight bill do the carmakers agree to share?",
-    "**The FY27 target** — delivery against more than ₹3,200 crore; H1 revenue was ₹1,607.4 crore."
+    "The Q3 print — does profitability improve?",
+    "The freight split — is the bill shared?"
    ],
    "medium": "editor-art",
    "textOn": "plate",
-   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
+   "src": "studio/carousels/midday-2026-12-16/build/slide-7.png",
    "frame": 0,
    "art": "Airbrushed painting, same artist as the cover: the inside of a hazy, ordinary supplier office — a grey-green wall, flat daylight from a window, a paper wall calendar with one single date circled in cargo-orange marker (no legible numbers), and on the desk below a small cast-aluminium part used as a paperweight on a few sheets of paper. Plain wall in the upper third for the copy.",
    "seedreamAssets": [
@@ -251,25 +338,78 @@
    ],
    "artFact": "A hazy supplier office with a wall calendar, one date circled, and a small aluminium part as a paperweight.",
    "text": "What would make this a one-quarter story.",
-   "note": "Rico Auto Industries guides FY27 revenue above ₹3,200 crore. Will carmakers share the freight?"
+   "note": "Rico Auto Industries guides FY27 revenue above ₹3,200 crore. Will carmakers share the freight?",
+   "palette": {
+    "ground": "#D9EFEC",
+    "accent": "#0E5A63"
+   },
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#3F434E",
+    "date": "#3F434E",
+    "wmBg": "#D9EFEC",
+    "swipeBg": "#D9EFEC"
+   },
+   "copy": [
+    "What would make this a one-quarter story.",
+    "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore.",
+    "The Q3 print — does profitability improve?",
+    "The freight split — is the bill shared?"
+   ]
   },
   {
    "type": "end",
    "slot": "follow",
    "layout": "centered-poster",
    "follow": "own",
-   "line": "A ₹26.3 crore loss, a ₹46 crore freight bill, a stock up about 16% in a week.",
-   "cta": "Follow The Rupee Magazine for the Q3 print and whether carmakers pay the freight.",
+   "line": "A loss the ledger booked, a rise the screen paid for.",
+   "cta": "Follow The Rupee Magazine for the next print.",
    "medium": "editor-art",
    "textOn": "plate",
-   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-8.png",
+   "src": "studio/carousels/midday-2026-12-16/build/slide-8.png",
    "frame": 0,
    "art": "Airbrushed painting, same artist as the cover: a quiet port dock at midday under flat bright haze — one cast-aluminium part rests still on the pale concrete in the foreground left, grounded and calm, and far off in the hazy lilac distance a container ship is leaving across a teal sea, small and soft in the mist. Empty flat haze in the upper half for the centred follow line; no sun, no dusk.",
    "seedreamAssets": [
     "studio/carousels/midday-2026-12-16/assets/seedream/slide-8.png"
    ],
    "artFact": "A cast-aluminium part on a quiet dock, a container ship leaving in the haze.",
-   "block": ""
+   "block": "",
+   "palette": {
+    "ground": "#ECE6F4",
+    "accent": "#0E5A63"
+   },
+   "chromeColors": {
+    "wm": "#14171F",
+    "brand": "#14171F",
+    "swipe": "#F5F5F7",
+    "date": "#F5F5F7",
+    "wmBg": "#ECE6F4",
+    "swipeBg": "#0E5A63"
+   },
+   "copy": [
+    "A loss the ledger booked, a rise the screen paid for.",
+    "Follow The Rupee Magazine for the next print."
+   ]
   }
- ]
+ ],
+ "structure": {
+  "hook": 1,
+  "lock-in": 2,
+  "body 1": [
+   3,
+   4
+  ],
+  "rehook 1": 4,
+  "body 2": [
+   5,
+   6
+  ],
+  "closing": 7,
+  "cta": 8
+ },
+ "artShelf": {
+  "bookmark": "20261128-191440-shots-13",
+  "why": "COVER-PLAYBOOK §7e / cover-strategy.md Artwork decision: the painted speed scene (a cast part smeared and glowing in flight over a slow sea-freight line) fitted the freight-speed story; it is the bookmark this cover's art was built from."
+ }
 }

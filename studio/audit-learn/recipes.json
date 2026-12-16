@@ -279,59 +279,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:46:42Z",
-   "changed": 9,
-   "changes": [
-    {
-     "path": "slides[4].copy[0]",
-     "from": "New gold costs the shop less today.",
-     "to": "Cheaper tomorrow. Costlier today."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "The gold already on the shelf is worth less today.",
-     "to": "New gold costs the shop less today."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "Same metal. Same hour. Both true.",
-     "to": "The gold already on the shelf is worth less today."
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "Same metal. Same hour. Both true."
-    },
-    {
-     "path": "slides[6].copy[0]",
-     "from": "Wedding-season buying: December orders decide the till.",
-     "to": "Three things to watch."
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "Gold-lease rates: cheaper metal, but the interest still runs.",
-     "to": "Wedding-season buying: December orders decide the till."
-    },
-    {
-     "path": "slides[6].copy[2]",
-     "from": "Q3 inventory days: how long your money sits as stock.",
-     "to": "Gold-lease rates: cheaper metal, but the interest still runs."
-    },
-    {
-     "path": "slides[6].copy[3]",
-     "from": "Gold's fall is a discount at the counter and a markdown in the vault — and the c",
-     "to": "Q3 inventory days: how long your money sits as stock."
-    },
-    {
-     "path": "slides[6].copy[4]",
-     "from": null,
-     "to": "Gold's fall is a discount at the counter and a markdown in the vault — and the c"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:43:45Z",
@@ -437,32 +384,77 @@
      "to": "plate"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:18:54Z",
+   "changed": 30,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": null,
+     "to": "A loss on the books, a gain on the screen."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": null,
+     "to": "Close, 16 Dec ₹103.24"
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": null,
+     "to": "Prior day, 15 Dec ₹98.56"
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": null,
+     "to": "Quarter, Q2 FY27 ₹26.3 crore loss"
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": null,
+     "to": "Revenue, Q2 FY27 ₹852.4 crore"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
+     "to": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": null,
+     "to": "₹225 crore more revenue, a quarter that still lost money."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": null,
+     "to": "Rico Auto Industries turned ₹852.4 crore of revenue into a loss. Operating cost "
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": null,
+     "to": "Revenue, Q2 FY27 ₹852.4 crore"
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "Operating cost, elevated ₹46 crore"
+    },
+    {
+     "path": "slides[4].copy[4]",
+     "from": null,
+     "to": "EBITDA ₹5.9 crore"
+    }
+   ]
   }
  ],
  "Type ladder": [
-  {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:16:09Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a small paper ticket stub tied to the courier's plum ribbon"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
@@ -699,145 +691,77 @@
      "to": "Trade deal signed. The chip is cooling."
     }
    ]
-  }
- ],
- "Plain English": [
-  {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:46:02Z",
-   "changed": 13,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "They bid 6.74 times the shares in the first slice of the sale.",
-     "to": "They bid 6.74 times the first slice of shares."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The government also sold the extra 3.5% it had held back, so up to 7% of SAIL, a",
-     "to": "The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148."
-    },
-    {
-     "path": "slides[3].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[3].chromeColors.swipe",
-     "from": "#4B5873",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[3].chromeColors.wm",
-     "from": "#13284A",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": "dark",
-     "to": null
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[4].chromeColors.swipe",
-     "from": "#4B5873",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#13284A",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": "dark",
-     "to": null
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Thursday's close was ₹158.74, so the floor is 6.8% below it (calculated).",
-     "to": "The floor of ₹148 is 6.8% below Thursday's close of ₹158.74 (calculated)."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Wednesday's close was ₹162.25, so the price fell 2.2% in one session (calculated",
-     "to": "Thursday's close was 2.2% below Wednesday's close of ₹162.25 (calculated)."
-    }
-   ]
   },
   {
-   "post": "evening-2026-12-11",
+   "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-13T07:44:16Z",
-   "changed": 19,
+   "at": "2026-12-16T15:56:30Z",
+   "changed": 96,
    "changes": [
     {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
+    },
+    {
      "path": "slides[0].chromeColors.brand",
-     "from": "#8B1A1E",
-     "to": "#FFFDF6"
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
     },
     {
      "path": "slides[0].chromeColors.wm",
-     "from": "#1F1A1C",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": "dark",
-     "to": "light"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FDF0B8"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Bond buyers had priced the ten-year yield near 7.22%.",
-     "to": "Bond buyers had priced a yield of about 7.22%."
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[1].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "The sale cleared at 7.21%, but the rate pressure stayed.",
-     "to": "The sale cleared at a yield of 7.21%, but the rate pressure stayed."
-    },
-    {
-     "path": "slides[2].copy[2]",
      "from": null,
-     "to": "Follow The Rupee Magazine"
+     "to": "#14171F"
     },
     {
-     "path": "slides[2].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
+     "path": "slides[0].dek",
+     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
+     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
     },
     {
-     "path": "slides[3].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FDF0B8"
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
     },
     {
-     "path": "slides[3].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
+     "path": "slides[1].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[1].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
     }
    ]
-  },
+  }
+ ],
+ "Plain English": [
   {
    "post": "postmarket-2026-12-11",
    "kind": "carousel",
@@ -944,6 +868,82 @@
      "path": "slides[6].dek",
      "from": "The open is 9:15 am; today's US retail sales and the Brussels signing set what r",
      "to": "The open is 9:15 am; US retail sales and the Brussels signing set what retail in"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:02:59Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": "bm-20261128-191440-shots-13-midday-2026-12-16",
+     "to": "20261128-191440-shots-13"
+    },
+    {
+     "path": "artShelf.why",
+     "from": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak",
+     "to": "COVER-PLAYBOOK §7e / cover-strategy.md Artwork decision: the painted speed scene"
+    },
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "The bill was about ₹46 crore",
+     "to": "The bill was about ₹46 crore."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "About ₹30 crore was temporary air freight."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Carmakers cannot wait, so parts fly",
+     "to": "Carmakers cannot wait, so parts fly."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The bill was about ₹46 crore",
+     "to": "The bill was about ₹46 crore."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "About ₹30 crore was temporary air freight."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Carmakers cannot wait, so parts fly",
+     "to": "Carmakers cannot wait, so parts fly."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:30:28Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day.",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the da"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day.",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the da"
     }
    ]
   }
@@ -1082,6 +1082,74 @@
      "path": "slides[1].heading",
      "from": "Swiggy hit ₹169 today, its lowest ever",
      "to": "Swiggy Limited hit ₹169 today, its lowest ever."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:24:29Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill.",
+     "to": "Freight ate the profit."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in",
+     "to": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before int"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in",
+     "to": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before int"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill.",
+     "to": "Freight ate the profit."
+    },
+    {
+     "path": "slides[5].bullets[2]",
+     "from": "Sea freight returns.",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Rico Auto Industries says air freight ends mid-Q3.",
+     "to": "Rico Auto Industries Ltd says air freight ends mid-Q3."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Sea freight returns.",
+     "to": null
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Rico Auto Industries says air freight ends mid-Q3.",
+     "to": "Rico Auto Industries Ltd says air freight ends mid-Q3."
+    },
+    {
+     "path": "slides[6].bullets[1]",
+     "from": "The freight split — how much of the bill is shared?",
+     "to": "The freight split — is the bill shared?"
+    },
+    {
+     "path": "slides[6].copy[1]",
+     "from": "Rico Auto Industries guides FY27 revenue above ₹3,200 crore. Will carmakers shar",
+     "to": "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore."
     }
    ]
   }
@@ -1303,47 +1371,77 @@
      "to": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:04:22Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "The bill was about ₹46 crore.",
+     "to": "The bill: about ₹46 crore."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "About ₹30 crore was temporary air freight.",
+     "to": "About ₹30 crore was temporary."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Carmakers cannot wait, so parts fly.",
+     "to": "Carmakers cannot wait; parts fly."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks.",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The bill was about ₹46 crore.",
+     "to": "The bill: about ₹46 crore."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "About ₹30 crore was temporary air freight.",
+     "to": "About ₹30 crore was temporary."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Carmakers cannot wait, so parts fly.",
+     "to": "Carmakers cannot wait; parts fly."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks.",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched."
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Rico Auto Industries paid for air freight. Its margin paid the bill.",
+     "to": "Rico Auto Industries paid for air freight. Its profit paid the bill."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
+     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
+     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Rico Auto Industries paid for air freight. Its margin paid the bill.",
+     "to": "Rico Auto Industries paid for air freight. Its profit paid the bill."
+    }
+   ]
   }
  ],
  "Follow slide": [
-  {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:53:49Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[4].copy[4]",
-     "from": "upper circuit: the most a share may rise in a day",
-     "to": "upper circuit: max daily rise"
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Quick Heal share up *^about 15%* after Microsoft cyber warning.",
-     "to": "Quick Heal share up *^about 15%* after Microsoft warning."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Ola Electric share up *^8.2%* as Mukul Agrawal buys 1%+.",
-     "to": "Ola Electric share up *^8.2%* on Mukul Agrawal's 1%+ stake."
-    },
-    {
-     "path": "slides[5].copy[6]",
-     "from": "Sky Gold share down *_2.3%_* on ₹1,701 Cr share sale (QIP).",
-     "to": "Sky Gold share down *_2.3%_* on ₹1,701 Cr sale."
-    },
-    {
-     "path": "slides[7].copy[1]",
-     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
-     "to": "Tonight's Fed decision, in plain words."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "The Fed's decision at 12:30 AM tonight, in words you can repeat at the table.",
-     "to": "Tonight's Fed decision, in plain words."
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
@@ -1498,6 +1596,64 @@
      "path": "slides[7].followStrict",
      "from": "True",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T15:58:54Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Rico Auto paid for air freight. The margin took the bill.",
+     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
+     "to": null
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Rico Auto paid for air freight. The margin took the bill.",
+     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
+    },
+    {
+     "path": "slides[3].para",
+     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
+     "to": null
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Follow The Rupee Magazine for the Q3 print and whether carmakers pay the freight",
+     "to": "Follow The Rupee Magazine for the next print."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "A ₹26.3 crore loss, a ₹46 crore freight bill, a stock up about 16% in a week.",
+     "to": "A loss the ledger booked, a rise the screen paid for."
     }
    ]
   }
@@ -2143,74 +2299,6 @@
  ],
  "Words per slide": [
   {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:46:02Z",
-   "changed": 13,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "They bid 6.74 times the shares in the first slice of the sale.",
-     "to": "They bid 6.74 times the first slice of shares."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The government also sold the extra 3.5% it had held back, so up to 7% of SAIL, a",
-     "to": "The extra 3.5% was sold too: up to 7% of SAIL, about ₹4,279 crore at ₹148."
-    },
-    {
-     "path": "slides[3].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[3].chromeColors.swipe",
-     "from": "#4B5873",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[3].chromeColors.wm",
-     "from": "#13284A",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": "dark",
-     "to": null
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[4].chromeColors.swipe",
-     "from": "#4B5873",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[4].chromeColors.wm",
-     "from": "#13284A",
-     "to": "#FDF4EF"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": "dark",
-     "to": null
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Thursday's close was ₹158.74, so the floor is 6.8% below it (calculated).",
-     "to": "The floor of ₹148 is 6.8% below Thursday's close of ₹158.74 (calculated)."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Wednesday's close was ₹162.25, so the price fell 2.2% in one session (calculated",
-     "to": "Thursday's close was 2.2% below Wednesday's close of ₹162.25 (calculated)."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:55:44Z",
@@ -2291,27 +2379,67 @@
      "to": "If the Tata deadline passes with no listing plan, TCS, Tata Motors and Titan may"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T15:58:54Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Rico Auto paid for air freight. The margin took the bill.",
+     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    },
+    {
+     "path": "slides[3].copy[2]",
+     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
+     "to": null
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Rico Auto paid for air freight. The margin took the bill.",
+     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
+    },
+    {
+     "path": "slides[3].para",
+     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
+     "to": null
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Follow The Rupee Magazine for the Q3 print and whether carmakers pay the freight",
+     "to": "Follow The Rupee Magazine for the next print."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "A ₹26.3 crore loss, a ₹46 crore freight bill, a stock up about 16% in a week.",
+     "to": "A loss the ledger booked, a rise the screen paid for."
+    }
+   ]
   }
  ],
  "Text contrast": [
-  {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:21:59Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
@@ -2448,77 +2576,77 @@
      "to": "#FAF6C8"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:12:24Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#D9EFEC"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#D9EFEC"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[4].chromeColors.swipeBg",
+     "from": null,
+     "to": "#D9EFEC"
+    },
+    {
+     "path": "slides[4].chromeColors.wmBg",
+     "from": null,
+     "to": "#D9EFEC"
+    },
+    {
+     "path": "slides[5].chromeColors.swipeBg",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[5].chromeColors.wmBg",
+     "from": null,
+     "to": "#ECE6F4"
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:43:14Z",
-   "changed": 13,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "The seller set a ₹148 floor. Big funds piled in.",
-     "to": "Seller set a ₹148 floor. Big funds piled in."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
-     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "They bid 6.74 times the shares on offer in the base sale.",
-     "to": "They bid 6.74 times the shares in the base sale."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
-     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
-     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
-    },
-    {
-     "path": "slides[2].followStyle",
-     "from": "accent-rule",
-     "to": "hang-tag"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Institutions bid 6.74 times the base size on Thursday.",
-     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Retail bids only on Friday.",
-     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
-     "to": null
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
-     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
-     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -2618,20 +2746,57 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:28:38Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[3].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[4].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[5].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[6].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[7].chromeColors.ground",
+     "from": "#F5F5F7",
+     "to": null
+    }
+   ]
   }
  ],
  "Spacing": [
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:59:06Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -2719,152 +2884,31 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:05:40Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Rico Auto Industries lost money. Its stock rose.",
+     "to": "Rico Auto Industries Ltd lost money. Its stock rose."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
+     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
+    }
+   ]
   }
  ],
  "Cover typography": [
   {
-   "post": "postmarket-2026-12-11-cover",
+   "post": "evening-2026-12-16-cover",
    "kind": "poster",
-   "at": "2026-12-12T23:57:41Z",
-   "changed": 12,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
-     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": null,
-     "to": "Banks said no to the Fed."
-    },
-    {
-     "path": "coverTest.focal",
-     "from": null,
-     "to": "bank facade in the main spotlight"
-    },
-    {
-     "path": "coverTest.gap",
-     "from": null,
-     "to": "headline sits on dark house above arch, clear of beams"
-    },
-    {
-     "path": "coverTest.language.fresh",
-     "from": null,
-     "to": "the bank facade standing in the main spotlight, refusing the Fed's script"
-    },
-    {
-     "path": "coverTest.language.kept",
-     "from": null,
-     "to": "the gilded theatre, its dark house and the two spotlight beams"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": null,
-     "to": "photograph"
-    },
-    {
-     "path": "coverTest.mode",
-     "from": null,
-     "to": "reimagine"
-    },
-    {
-     "path": "coverTest.oneThing",
-     "from": null,
-     "to": "banks refuse the Fed's script"
-    },
-    {
-     "path": "coverTest.tension",
-     "from": null,
-     "to": "no"
-    },
-    {
-     "path": "moves[0]",
-     "from": null,
-     "to": "market session staged as a curtain call, each prop one story"
-    },
-    {
-     "path": "seedreamAsset",
-     "from": null,
-     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-13T00:21:12Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "coverTest.artMedium",
-     "from": null,
-     "to": "photo"
-    },
-    {
-     "path": "coverTest.language.fresh",
-     "from": null,
-     "to": "the words sit above the head on still lemon, two lines, the break word in signal"
-    },
-    {
-     "path": "coverTest.language.kept",
-     "from": null,
-     "to": "the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": null,
-     "to": "photo"
-    },
-    {
-     "path": "coverTest.mode",
-     "from": null,
-     "to": "reimagine"
-    },
-    {
-     "path": "coverTest.story.mode",
-     "from": "learn",
-     "to": "mix"
-    },
-    {
-     "path": "coverTest.story.news",
-     "from": "Wall Street's overnight crack sets India's opening print.",
-     "to": "Wall Street's overnight 3% fall sets India's open"
-    },
-    {
-     "path": "coverTest.story.shows",
-     "from": "A visor figure holding still under a headline on empty lemon, a red line running",
-     "to": "a cracked AI visor with one red falling line"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T03:34:07Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/premarket-2026-12-16-cover/assets/seedream/option-a-x3.png",
-     "to": "studio/posters/premarket-2026-12-16-cover/assets/base-editor-art-x3.png"
-    },
-    {
-     "path": "coverTest.inspiration[0].ours",
-     "from": null,
-     "to": "re-shot through a thermal camera: one hand keeps the signed folder warm, the oth"
-    },
-    {
-     "path": "coverTest.typePx",
-     "from": "118",
-     "to": "126"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T13:34:53Z",
+   "at": "2026-12-16T14:53:37Z",
    "changed": 0,
    "changes": [
     {
@@ -2873,9 +2917,42 @@
    ]
   },
   {
-   "post": "evening-2026-12-16-cover",
+   "post": "midday-2026-12-16-cover",
    "kind": "poster",
-   "at": "2026-12-16T14:53:37Z",
+   "at": "2026-12-16T16:07:04Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T16:07:15Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T16:17:01Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T16:22:15Z",
    "changed": 0,
    "changes": [
     {
@@ -3365,69 +3442,6 @@
  ],
  "Say what happened": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:45:09Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#B3261E",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5670",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": "#0E1E3F",
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo",
-     "to": "Kalyan Jewellers' share price is down more than 6% since Thursday's close, P.C. "
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "A fall marks down the gold on the shelf",
-     "to": "A gold fall marks down the shelf's stock."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "A 5% fall takes ₹5 lakh off ₹1 crore of stock, with nothing sold.",
-     "to": "A 5% fall cuts ₹1 crore of stock by ₹5 lakh before a single sale."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Titan leases some gold from banks and fixes the price only at the sale.",
-     "to": "Titan leases some gold and fixes its price at the sale."
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "A fall marks down\nthe gold on the shelf",
-     "to": "A gold fall marks down\nthe shelf's stock."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Kalyan: ₹710.60 Thursday close, ₹666.30 low today.",
-     "to": "Kalyan's share price: ₹710.60 Thursday close, ₹666.30 low today."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "P.C. Jeweller: about 6% below Thursday's close.",
-     "to": "P.C. Jeweller's share price: about 6% below Thursday's close."
-    },
-    {
-     "path": "slides[5].copy[2]",
-     "from": "Titan: ₹4,813.70 close, about ₹4,749 now, about 1% lower.",
-     "to": "Titan's share price: ₹4,813.70 close, about ₹4,749 now, about 1% lower."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:42:09Z",
@@ -3663,77 +3677,77 @@
      "to": "Trade deal signed. The chip is cooling."
     }
    ]
-  }
- ],
- "Body ≤ 25 words": [
+  },
   {
-   "post": "midday-2026-12-09",
+   "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-09T09:56:15Z",
-   "changed": 22,
+   "at": "2026-12-16T15:56:30Z",
+   "changed": 96,
    "changes": [
     {
      "path": "artShelf.bookmark",
-     "from": "bm-20261128-191440-shots-46-midday-2026-12-09",
-     "to": "20261128-191440-shots-46"
-    },
-    {
-     "path": "caption",
-     "from": "Swiggy touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as",
-     "to": "Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "coverTest.world.headline",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "dinnerNumber.slide",
      "from": null,
-     "to": "2"
+     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
     },
     {
-     "path": "rupeeMaths.text",
-     "from": "For example, ₹1 lakh in Swiggy at the December-2025 closing high is worth about ",
-     "to": "For example, ₹1 lakh in Swiggy Limited at the December-2025 closing high is wort"
+     "path": "artShelf.why",
+     "from": null,
+     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
     },
     {
      "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5675",
-     "to": "#10203E"
+     "from": null,
+     "to": "#3F434E"
     },
     {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY",
-     "to": "NSE: SWIGGY LIMITED"
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#14171F"
     },
     {
-     "path": "slides[0].story",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
+     "path": "slides[0].dek",
+     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
+     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
     },
     {
-     "path": "slides[0].title",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
     },
     {
-     "path": "slides[1].copy[0]",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
+     "path": "slides[1].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
     },
     {
-     "path": "slides[1].heading",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
+     "path": "slides[1].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
     }
    ]
-  },
+  }
+ ],
+ "Body ≤ 25 words": [
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
@@ -3907,6 +3921,142 @@
      "to": "#F8E5E0"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T15:56:30Z",
+   "changed": 96,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
+     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[1].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[1].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:21:25Z",
+   "changed": 17,
+   "changes": [
+    {
+     "path": "slides[1].copy[2]",
+     "from": "Close, 16 Dec: ₹103.24.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "Prior day, 15 Dec: ₹98.56.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Quarter, Q2 FY27: ₹26.3 crore loss.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "Revenue, Q2 FY27: ₹852.4 crore.",
+     "to": null
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
+     "to": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro"
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "Revenue, Q2 FY27: ₹852.4 crore.",
+     "to": null
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": "Operating cost, elevated: ₹46 crore.",
+     "to": null
+    },
+    {
+     "path": "slides[4].copy[4]",
+     "from": "EBITDA: ₹5.9 crore.",
+     "to": null
+    },
+    {
+     "path": "slides[4].copy[5]",
+     "from": "Net result: ₹26.3 crore loss.",
+     "to": null
+    },
+    {
+     "path": "slides[5].bullets[0]",
+     "from": "Air freight ends mid-Q3 — shipments revert to sea freight.",
+     "to": "Carmaker talks cover most volume by December."
+    },
+    {
+     "path": "slides[5].bullets[1]",
+     "from": "Carmaker talks — cost-sharing covers the German customer and US.",
+     "to": "Profitability is guided to improve from Q3."
+    },
+    {
+     "path": "slides[5].bullets[2]",
+     "from": "Profit guided up — profitability improves from Q3.",
+     "to": null
+    }
+   ]
   }
  ],
  "Artwork shelf": [
@@ -4045,77 +4195,67 @@
      "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:02:59Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": "bm-20261128-191440-shots-13-midday-2026-12-16",
+     "to": "20261128-191440-shots-13"
+    },
+    {
+     "path": "artShelf.why",
+     "from": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak",
+     "to": "COVER-PLAYBOOK §7e / cover-strategy.md Artwork decision: the painted speed scene"
+    },
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "The bill was about ₹46 crore",
+     "to": "The bill was about ₹46 crore."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "About ₹30 crore was temporary air freight."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Carmakers cannot wait, so parts fly",
+     "to": "Carmakers cannot wait, so parts fly."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The bill was about ₹46 crore",
+     "to": "The bill was about ₹46 crore."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "About ₹30 crore was temporary air freight."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Carmakers cannot wait, so parts fly",
+     "to": "Carmakers cannot wait, so parts fly."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
+     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
+    }
+   ]
   }
  ],
  "Type case": [
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:44:28Z",
-   "changed": 87,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "tin",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "notes.md facts table"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
-     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The counter fell hardest. The metal fell least.",
-     "to": "The shops fell harder than the metal they sell."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -4332,20 +4472,77 @@
      "to": "Trade deal signed. The chip is cooling."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:20:09Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "Close, 16 Dec ₹103.24",
+     "to": "Close, 16 Dec: ₹103.24."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "Prior day, 15 Dec ₹98.56",
+     "to": "Prior day, 15 Dec: ₹98.56."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "Quarter, Q2 FY27 ₹26.3 crore loss",
+     "to": "Quarter, Q2 FY27: ₹26.3 crore loss."
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": "Revenue, Q2 FY27 ₹852.4 crore",
+     "to": "Revenue, Q2 FY27: ₹852.4 crore."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro"
+    },
+    {
+     "path": "slides[1].rows[0].change",
+     "from": "a rise of 4.75% from ₹98.56",
+     "to": "up 4.75% on the day"
+    },
+    {
+     "path": "slides[1].rows[1].change",
+     "from": "up 12% in one day, from ₹88.01",
+     "to": "the previous close"
+    },
+    {
+     "path": "slides[1].rows[2].change",
+     "from": "profit was ₹17.7 crore a year earlier",
+     "to": "the reported net loss"
+    },
+    {
+     "path": "slides[1].rows[3].change",
+     "from": "against ₹627.4 crore a year earlier",
+     "to": "for the quarter"
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": "Rico Auto Industries turned ₹852.4 crore of revenue into a loss. Operating cost ",
+     "to": "Rico Auto Industries Ltd turned ₹852.4 crore of revenue into a loss. Operating c"
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": "Revenue, Q2 FY27 ₹852.4 crore",
+     "to": "Revenue, Q2 FY27: ₹852.4 crore."
+    }
+   ]
   }
  ],
  "Follow accent": [
-  {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:59:33Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-10",
    "kind": "carousel",
@@ -4473,6 +4670,54 @@
      "path": "slides[3].type",
      "from": "photo",
      "to": "clip"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:28:38Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[3].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[4].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[5].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[6].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[7].chromeColors.ground",
+     "from": "#F5F5F7",
+     "to": null
     }
    ]
   }
@@ -4717,74 +4962,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:39:22Z",
-   "changed": 21,
-   "changes": [
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#8B1A1E"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#FBF0CF"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "The market expected about 7.22%.",
-     "to": "Bond buyers had priced the ten-year yield near 7.22%."
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FFFAEA"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Follow The Rupee Magazine: we watch the next auction so you don't have to.",
-     "to": "The sale cleared at 7.21%, but the rate pressure stayed."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a paper tag tied to the dealer's sheathed blade"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "the sheathed blade points down to the Follow button"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#F3E1AC"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Reserve Bank of India (RBI) repo rate 6.00% after a 50 basis point (bps) hike",
-     "to": "RBI repo rate 6.00% after a 50 basis point (bps) hike"
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FFFAEA"
-    },
-    {
-     "path": "slides[5].palette.accent",
-     "from": "#8B1A1E",
-     "to": "#3F6283"
-    },
-    {
-     "path": "slides[5].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#F3E1AC"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T08:12:14Z",
@@ -5010,80 +5187,77 @@
      "to": "One page each morning, built from the same overnight numbers you just read."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T15:56:30Z",
+   "changed": 96,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
+     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[1].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[1].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
+    }
+   ]
   }
  ],
  "Audit read every slide": [
-  {
-   "post": "evening-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T23:33:12Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Adani Ports, JSW Infrastructure: private.",
-     "to": "Adani Ports, JSW Infrastructure: private ports, outside the grant."
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "₹8,872 crore reaches no private terminal.",
-     "to": "Now the scale check."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": "Now the scale check.",
-     "to": null
-    },
-    {
-     "path": "slides[6].heading",
-     "from": "Ten years, one signature decides.",
-     "to": "Who wins? The state that signs."
-    },
-    {
-     "path": "slides[7].clip.frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[7].clip.src",
-     "from": null,
-     "to": "studio/carousels/evening-2026-12-09/build/slide-8.png"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:55:17Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#1C2E26",
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": "#D9503A",
-     "to": null
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": "#E6F0E4",
-     "to": null
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "One Nifty number hides what your money did.",
-     "to": null
-    },
-    {
-     "path": "slides[7].copy[1]",
-     "from": "Follow The Rupee Magazine — the dots, the fall, and where the money went.",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-10",
    "kind": "carousel",
@@ -5230,6 +5404,117 @@
      "path": "slides[3].type",
      "from": "photo",
      "to": "clip"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T15:56:30Z",
+   "changed": 96,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
+     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#14171F"
+    },
+    {
+     "path": "slides[1].chromeColors.date",
+     "from": null,
+     "to": "#3F434E"
+    },
+    {
+     "path": "slides[1].chromeColors.ground",
+     "from": null,
+     "to": "#ECE6F4"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#3F434E"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:01:44Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
+     "to": "studio/carousels/midday-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[2].src",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
+     "to": "studio/carousels/midday-2026-12-16/build/slide-3.png"
+    },
+    {
+     "path": "slides[3].src",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
+     "to": "studio/carousels/midday-2026-12-16/build/slide-4.png"
+    },
+    {
+     "path": "slides[4].src",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png",
+     "to": "studio/carousels/midday-2026-12-16/build/slide-5.png"
+    },
+    {
+     "path": "slides[5].src",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png",
+     "to": "studio/carousels/midday-2026-12-16/build/slide-6.png"
+    },
+    {
+     "path": "slides[6].src",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
+     "to": "studio/carousels/midday-2026-12-16/build/slide-7.png"
+    },
+    {
+     "path": "slides[7].src",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-8.png",
+     "to": "studio/carousels/midday-2026-12-16/build/slide-8.png"
     }
    ]
   }
@@ -6003,6 +6288,54 @@
      "to": "clip"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:28:38Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[3].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[4].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[5].chromeColors.ground",
+     "from": "#ECE6F4",
+     "to": null
+    },
+    {
+     "path": "slides[6].chromeColors.ground",
+     "from": "#D9EFEC",
+     "to": null
+    },
+    {
+     "path": "slides[7].chromeColors.ground",
+     "from": "#F5F5F7",
+     "to": null
+    }
+   ]
   }
  ],
  "Type style": [
@@ -6572,39 +6905,6 @@
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T13:35:53Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "coverTest.claim",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "PRE-MARKET",
-     "to": "Pre-market"
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
-     "to": "The trade deal is on paper — and chips sold off again overnight."
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "title",
-     "from": "The trade deal is signed — the AI trade is not",
-     "to": "Trade deal signed. The chip is cooling."
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T13:46:26Z",
    "changed": 3,
    "changes": [
@@ -6635,6 +6935,135 @@
      "path": "slides[1].dek",
      "from": "On 15 December the Nifty 50 closed 25,900.60 and the Sensex 84,459.91 — flat. GI",
      "to": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T15:59:51Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The",
+     "to": "Rico Auto Industries Ltd lost ₹26.3 crore last quarter and the stock still close"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Rico Auto lost money. Its stock rose.",
+     "to": "Rico Auto Industries lost money. Its stock rose."
+    },
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "The bill was about ₹46 crore"
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": null,
+     "to": "About ₹30 crore was temporary air freight"
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": null,
+     "to": "Carmakers cannot wait, so parts fly"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "The bill was about ₹46 crore"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Follow The Rupee Magazine for the next quarterly result and the cost behind it.",
+     "to": "About ₹30 crore was temporary air freight"
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": null,
+     "to": "Carmakers cannot wait, so parts fly"
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the next quarterly result and the cost behind it."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:05:40Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Rico Auto Industries lost money. Its stock rose.",
+     "to": "Rico Auto Industries Ltd lost money. Its stock rose."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
+     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:25:40Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
+    },
+    {
+     "path": "slides[5].bullets[1]",
+     "from": "Profitability improves from Q3, the company guides.",
+     "to": "Profitability improves from Q3, it guides."
+    },
+    {
+     "path": "slides[5].bullets[2]",
+     "from": null,
+     "to": "Sea freight returns."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
+     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Profitability improves from Q3, the company guides.",
+     "to": "Profitability improves from Q3, it guides."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": null,
+     "to": "Sea freight returns."
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
+     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
     }
    ]
   }
@@ -6670,6 +7099,210 @@
      "path": "title",
      "from": "The trade deal is signed — the AI trade is not",
      "to": "Trade deal signed. The chip is cooling."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:00:08Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-2.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png"
+    },
+    {
+     "path": "slides[1].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[2].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-3.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png"
+    },
+    {
+     "path": "slides[2].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
+     "to": null
+    },
+    {
+     "path": "slides[3].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-4.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png"
+    },
+    {
+     "path": "slides[3].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
+     "to": null
+    },
+    {
+     "path": "slides[4].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-5.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png"
+    },
+    {
+     "path": "slides[4].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png",
+     "to": null
+    },
+    {
+     "path": "slides[5].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-6.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png"
+    },
+    {
+     "path": "slides[5].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png",
+     "to": null
+    },
+    {
+     "path": "slides[6].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-7.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png"
+    },
+    {
+     "path": "slides[6].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
+     "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:18:54Z",
+   "changed": 30,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": null,
+     "to": "A loss on the books, a gain on the screen."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": null,
+     "to": "Close, 16 Dec ₹103.24"
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": null,
+     "to": "Prior day, 15 Dec ₹98.56"
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": null,
+     "to": "Quarter, Q2 FY27 ₹26.3 crore loss"
+    },
+    {
+     "path": "slides[1].copy[5]",
+     "from": null,
+     "to": "Revenue, Q2 FY27 ₹852.4 crore"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
+     "to": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": null,
+     "to": "₹225 crore more revenue, a quarter that still lost money."
+    },
+    {
+     "path": "slides[4].copy[1]",
+     "from": null,
+     "to": "Rico Auto Industries turned ₹852.4 crore of revenue into a loss. Operating cost "
+    },
+    {
+     "path": "slides[4].copy[2]",
+     "from": null,
+     "to": "Revenue, Q2 FY27 ₹852.4 crore"
+    },
+    {
+     "path": "slides[4].copy[3]",
+     "from": null,
+     "to": "Operating cost, elevated ₹46 crore"
+    },
+    {
+     "path": "slides[4].copy[4]",
+     "from": null,
+     "to": "EBITDA ₹5.9 crore"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:24:29Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill.",
+     "to": "Freight ate the profit."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in",
+     "to": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before int"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in",
+     "to": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before int"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill.",
+     "to": "Freight ate the profit."
+    },
+    {
+     "path": "slides[5].bullets[2]",
+     "from": "Sea freight returns.",
+     "to": null
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Rico Auto Industries says air freight ends mid-Q3.",
+     "to": "Rico Auto Industries Ltd says air freight ends mid-Q3."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": "Sea freight returns.",
+     "to": null
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Rico Auto Industries says air freight ends mid-Q3.",
+     "to": "Rico Auto Industries Ltd says air freight ends mid-Q3."
+    },
+    {
+     "path": "slides[6].bullets[1]",
+     "from": "The freight split — how much of the bill is shared?",
+     "to": "The freight split — is the bill shared?"
+    },
+    {
+     "path": "slides[6].copy[1]",
+     "from": "Rico Auto Industries guides FY27 revenue above ₹3,200 crore. Will carmakers shar",
+     "to": "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore."
     }
    ]
   }
@@ -6770,6 +7403,72 @@
      "to": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIF"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:05:40Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Rico Auto Industries lost money. Its stock rose.",
+     "to": "Rico Auto Industries Ltd lost money. Its stock rose."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
+     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:25:40Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
+    },
+    {
+     "path": "slides[5].bullets[1]",
+     "from": "Profitability improves from Q3, the company guides.",
+     "to": "Profitability improves from Q3, it guides."
+    },
+    {
+     "path": "slides[5].bullets[2]",
+     "from": null,
+     "to": "Sea freight returns."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
+     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Profitability improves from Q3, the company guides.",
+     "to": "Profitability improves from Q3, it guides."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": null,
+     "to": "Sea freight returns."
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
+     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
+    }
+   ]
   }
  ],
  "Script words only": [
@@ -6785,6 +7484,74 @@
      "to": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIF"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:00:08Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-2.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png"
+    },
+    {
+     "path": "slides[1].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[2].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-3.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png"
+    },
+    {
+     "path": "slides[2].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
+     "to": null
+    },
+    {
+     "path": "slides[3].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-4.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png"
+    },
+    {
+     "path": "slides[3].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
+     "to": null
+    },
+    {
+     "path": "slides[4].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-5.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png"
+    },
+    {
+     "path": "slides[4].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png",
+     "to": null
+    },
+    {
+     "path": "slides[5].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-6.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png"
+    },
+    {
+     "path": "slides[5].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png",
+     "to": null
+    },
+    {
+     "path": "slides[6].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-7.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png"
+    },
+    {
+     "path": "slides[6].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
+     "to": null
+    }
+   ]
   }
  ],
  "Cover loops seamlessly": [
@@ -6798,6 +7565,325 @@
      "path": "slides[0].dek",
      "from": "A tariff pact is on paper; the tech sell-off is not over. Retail investors will ",
      "to": "A tariff pact is on paper; the tech sell-off is not over."
+    }
+   ]
+  }
+ ],
+ "Body block": [
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T15:59:51Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The",
+     "to": "Rico Auto Industries Ltd lost ₹26.3 crore last quarter and the stock still close"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Rico Auto lost money. Its stock rose.",
+     "to": "Rico Auto Industries lost money. Its stock rose."
+    },
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "The bill was about ₹46 crore"
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": null,
+     "to": "About ₹30 crore was temporary air freight"
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": null,
+     "to": "Carmakers cannot wait, so parts fly"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "About ₹30 crore was temporary air freight",
+     "to": "The bill was about ₹46 crore"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "Follow The Rupee Magazine for the next quarterly result and the cost behind it.",
+     "to": "About ₹30 crore was temporary air freight"
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": null,
+     "to": "Carmakers cannot wait, so parts fly"
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the next quarterly result and the cost behind it."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
+     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:23:09Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Rico Auto Industries paid for air freight. Its profit paid the bill.",
+     "to": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro",
+     "to": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro",
+     "to": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Rico Auto Industries paid for air freight. Its profit paid the bill.",
+     "to": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill."
+    },
+    {
+     "path": "slides[5].bullets[1]",
+     "from": "Profitability is guided to improve from Q3.",
+     "to": "Profitability improves from Q3, the company guides."
+    },
+    {
+     "path": "slides[5].bullets[2]",
+     "from": null,
+     "to": "Sea freight returns."
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Profitability is guided to improve from Q3.",
+     "to": "Profitability improves from Q3, the company guides."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": null,
+     "to": "Sea freight returns."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:25:40Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
+     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
+    },
+    {
+     "path": "slides[5].bullets[1]",
+     "from": "Profitability improves from Q3, the company guides.",
+     "to": "Profitability improves from Q3, it guides."
+    },
+    {
+     "path": "slides[5].bullets[2]",
+     "from": null,
+     "to": "Sea freight returns."
+    },
+    {
+     "path": "slides[5].copy[1]",
+     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
+     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
+    },
+    {
+     "path": "slides[5].copy[3]",
+     "from": "Profitability improves from Q3, the company guides.",
+     "to": "Profitability improves from Q3, it guides."
+    },
+    {
+     "path": "slides[5].copy[4]",
+     "from": null,
+     "to": "Sea freight returns."
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
+     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
+    }
+   ]
+  }
+ ],
+ "Picture sandwich": [
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:00:08Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-2.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png"
+    },
+    {
+     "path": "slides[1].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[2].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-3.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png"
+    },
+    {
+     "path": "slides[2].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
+     "to": null
+    },
+    {
+     "path": "slides[3].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-4.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png"
+    },
+    {
+     "path": "slides[3].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
+     "to": null
+    },
+    {
+     "path": "slides[4].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-5.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png"
+    },
+    {
+     "path": "slides[4].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png",
+     "to": null
+    },
+    {
+     "path": "slides[5].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-6.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png"
+    },
+    {
+     "path": "slides[5].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png",
+     "to": null
+    },
+    {
+     "path": "slides[6].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-7.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png"
+    },
+    {
+     "path": "slides[6].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
+     "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:05:40Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Rico Auto Industries lost money. Its stock rose.",
+     "to": "Rico Auto Industries Ltd lost money. Its stock rose."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
+     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
+    }
+   ]
+  }
+ ],
+ "Header band": [
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T16:00:08Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-2.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png"
+    },
+    {
+     "path": "slides[1].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[2].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-3.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png"
+    },
+    {
+     "path": "slides[2].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
+     "to": null
+    },
+    {
+     "path": "slides[3].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-4.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png"
+    },
+    {
+     "path": "slides[3].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
+     "to": null
+    },
+    {
+     "path": "slides[4].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-5.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png"
+    },
+    {
+     "path": "slides[4].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png",
+     "to": null
+    },
+    {
+     "path": "slides[5].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-6.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png"
+    },
+    {
+     "path": "slides[5].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png",
+     "to": null
+    },
+    {
+     "path": "slides[6].src",
+     "from": "studio/carousels/midday-2026-12-16/build/slide-7.png",
+     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png"
+    },
+    {
+     "path": "slides[6].srcSeedream",
+     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
+     "to": null
     }
    ]
   }

@@ -25,6 +25,16 @@ Primary sources fetched this stage:
 The NSE + Yahoo cross-check was therefore run as **Yahoo NSE feed vs BSE feed** (both Yahoo endpoints), which is the
 closest available pair; treat the "NSE quote vs Yahoo" 0.1% test as NOT RUN. Both feeds agree on 16-Dec within 0.03%.
 
+## Structure
+
+HOOK: Rico Auto Industries Ltd lost money. Its stock rose.
+LOCK-IN (proof): The quarter lost money because freight burned the profit — 8-slide deep dive, one component a slide.
+BODY 1 — insight: A loss on the books, a gain on the screen; freight is paid in rupees, margins are counted in points.
+REHOOK 1: The cost was temporary. The talks are the test.
+BODY 2 — insight: ₹225 crore more revenue and a quarter that still lost money.
+CTA: Follow The Rupee Magazine for the next print.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+
 ## Figure table (key | value | source 1 | source 2)
 
 | key | value | source 1 | source 2 |

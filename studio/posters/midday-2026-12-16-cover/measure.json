@@ -2,12 +2,12 @@
  "texts": [
   {
    "role": "headline",
-   "text": "Rico Auto lost money. Its stock rose.",
-   "px": 120,
+   "text": "Rico Auto Industries Ltd lost money. Its stock rose.",
+   "px": 118,
    "l": 72,
    "r": 1008,
    "t": 168,
-   "b": 510,
+   "b": 571.5,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -19,12 +19,12 @@
   },
   {
    "role": "copy",
-   "text": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 December.",
-   "px": 32,
+   "text": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103.24, up 4.75%, on 16 December.",
+   "px": 44,
    "l": 72,
-   "r": 892,
-   "t": 536,
-   "b": 615.34375,
+   "r": 972,
+   "t": 603.5,
+   "b": 761.890625,
    "cite": "P, SA",
    "bleed": false,
    "hero": false,
@@ -54,49 +54,57 @@
  "title": [
   {
    "l": 72,
-   "r": 614.40625,
-   "t": 160,
-   "b": 290,
+   "r": 586.890625,
+   "t": 153,
+   "b": 282,
    "family": "Archivo",
-   "bridge": 6
-  },
-  {
-   "l": 614.40625,
-   "r": 816.78125,
-   "t": 160,
-   "b": 290,
-   "family": "Archivo",
-   "bridge": 6
+   "bridge": 5.98
   },
   {
    "l": 72,
-   "r": 463.046875,
-   "t": 274,
-   "b": 404,
+   "r": 801.265625,
+   "t": 253.875,
+   "b": 382.875,
    "family": "Archivo",
-   "bridge": 6
+   "bridge": 5.98
   },
   {
    "l": 72,
-   "r": 548.40625,
-   "t": 388,
-   "b": 518,
+   "r": 270.515625,
+   "t": 354.75,
+   "b": 483.75,
    "family": "Archivo",
-   "bridge": 6
+   "bridge": 5.98
   },
   {
-   "l": 548.40625,
-   "r": 787.78125,
-   "t": 388,
-   "b": 518,
+   "l": 270.515625,
+   "r": 674.65625,
+   "t": 354.75,
+   "b": 483.75,
    "family": "Archivo",
-   "bridge": 6
+   "bridge": 5.98
   },
   {
-   "l": 787.78125,
-   "r": 821.625,
-   "t": 388,
-   "b": 518,
+   "l": 72,
+   "r": 541.765625,
+   "t": 455.625,
+   "b": 584.625,
+   "family": "Archivo",
+   "bridge": 5.98
+  },
+  {
+   "l": 541.765625,
+   "r": 778.28125,
+   "t": 455.625,
+   "b": 584.625,
+   "family": "Archivo",
+   "bridge": 5.98
+  },
+  {
+   "l": 778.28125,
+   "r": 811.171875,
+   "t": 455.625,
+   "b": 584.625,
    "family": "Archivo",
    "bridge": null
   }
