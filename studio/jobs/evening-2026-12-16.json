@@ -64,14 +64,18 @@
   {
    "stage": "art-build",
    "at": "2026-12-16T17:58:57Z"
+  },
+  {
+   "stage": "fix-1",
+   "at": "2026-12-16T17:59:02Z"
   }
  ],
  "command": "/deepdive evening 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "art-build",
+ "stage": "fix-1",
  "next": "slides 2-8 art + build",
- "updated": "2026-12-16T17:58:57Z",
+ "updated": "2026-12-16T17:59:02Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
