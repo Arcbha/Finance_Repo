@@ -2,12 +2,13 @@
  "id": "engine-picture-resolution",
  "kind": "engine",
  "gate": "Picture resolution",
- "why": "'Picture resolution' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-16, postmarket-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> -",
+ "why": "'Picture resolution' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-16, evening-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: a-art.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --mi",
  "posts": [
   "midday-2026-12-16",
-  "postmarket-2026-12-16"
+  "evening-2026-12-16"
  ],
  "status": "pending",
  "created": "2026-12-16T10:19:16Z",
- "action": "file an engine request in studio/requests.md for the next maintenance session"
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-16T14:53:31Z"
 }

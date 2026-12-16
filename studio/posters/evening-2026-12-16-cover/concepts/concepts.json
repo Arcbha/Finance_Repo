@@ -1,0 +1,46 @@
+{
+ "slug": "evening-2026-12-16-cover",
+ "carousel": "evening-2026-12-16",
+ "created": "2026-12-16",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The toll gate",
+   "file": "concepts/a.html",
+   "art": "assets/a-art.png",
+   "why": "Editor art reimaged as a toll gate: striped boom shuts across the road, red meter-sun behind, a tiny ticket — words in condensed Archivo on the clear cream left column.",
+   "route": "reimagine",
+   "mode": "reimagine",
+   "storyMode": "metaphor",
+   "artwork": {
+    "chose": "bm-20261130-173110-shots-09",
+    "looked": "bm-20261130-173110-shots-09"
+   },
+   "html": "a.html",
+   "beats": "striped boom shuts across the road; red meter-sun behind; a small ticket on the lane; condensed Archivo on the cream column",
+   "src": "studio/posters/evening-2026-12-16-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The receipt that never stops",
+   "file": "concepts/c.html",
+   "art": "assets/c-art.png",
+   "why": "Wild studio still-life: a cobalt receipt printer pours the toll into a heap, the tiny US stub sits beside it; warm cream and butter ground, headline stacked over the clear cream band.",
+   "route": "new",
+   "mode": "new",
+   "storyMode": "metaphor",
+   "artwork": {
+    "chose": "c-art.png",
+    "looked": "c-art.png"
+   },
+   "html": "c.html",
+   "beats": "receipt printer pours the toll into a heap; the tiny US stub beside it; headline stacked over the clear cream band",
+   "src": "studio/posters/evening-2026-12-16-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "palette": "studio/posters/evening-2026-12-16-cover/color.json"
+}

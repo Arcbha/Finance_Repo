@@ -2,13 +2,13 @@
  "id": "engine-editor-art-kept",
  "kind": "engine",
  "gate": "Editor art kept",
- "why": "'Editor art kept' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-16, postmarket-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-",
+ "why": "'Editor art kept' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-16, evening-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-",
  "posts": [
   "midday-2026-12-16",
-  "postmarket-2026-12-16"
+  "evening-2026-12-16"
  ],
  "status": "pending",
  "created": "2026-12-16T10:19:16Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-16T10:26:21Z"
+ "updated": "2026-12-16T14:53:05Z"
 }

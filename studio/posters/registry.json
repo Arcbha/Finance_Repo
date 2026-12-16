@@ -2646,5 +2646,31 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "India's $550 toll on one trade",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-16",
+  "story": "evening-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "stops, pays"
+  ],
+  "newMove": "stops, pays: a striped toll boom drops across a poster's own road, and the receipt that answers it is a heap",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-16-cover/color.json",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/carousels/evening-2026-12-16/palette-seeds.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

@@ -1,74 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "postmarket-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-12T23:57:41Z",
-   "changed": 12,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "../assets/seedream/postmarket-2026-12-11-cover-a.png",
-     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": null,
-     "to": "Banks said no to the Fed."
-    },
-    {
-     "path": "coverTest.focal",
-     "from": null,
-     "to": "bank facade in the main spotlight"
-    },
-    {
-     "path": "coverTest.gap",
-     "from": null,
-     "to": "headline sits on dark house above arch, clear of beams"
-    },
-    {
-     "path": "coverTest.language.fresh",
-     "from": null,
-     "to": "the bank facade standing in the main spotlight, refusing the Fed's script"
-    },
-    {
-     "path": "coverTest.language.kept",
-     "from": null,
-     "to": "the gilded theatre, its dark house and the two spotlight beams"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": null,
-     "to": "photograph"
-    },
-    {
-     "path": "coverTest.mode",
-     "from": null,
-     "to": "reimagine"
-    },
-    {
-     "path": "coverTest.oneThing",
-     "from": null,
-     "to": "banks refuse the Fed's script"
-    },
-    {
-     "path": "coverTest.tension",
-     "from": null,
-     "to": "no"
-    },
-    {
-     "path": "moves[0]",
-     "from": null,
-     "to": "market session staged as a curtain call, each prop one story"
-    },
-    {
-     "path": "seedreamAsset",
-     "from": null,
-     "to": "studio/posters/postmarket-2026-12-11-cover/assets/seedream/postmarket-2026-12-11"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-11-cover",
    "kind": "poster",
    "at": "2026-12-13T00:29:44Z",
@@ -125,27 +57,20 @@
      "to": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a-x2.10938.png"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T14:53:37Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
-  {
-   "post": "evening-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-11T15:36:47Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evenin",
-     "to": "studio/posters/evening-2026-12-11-cover/assets/seedream/option-a-x1.71875.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "cel-shaded manga painting",
-     "to": "cel-shaded painted manga illustration"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12-cover",
    "kind": "poster",
@@ -191,77 +116,22 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T14:52:21Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.language.medium",
+     "from": "risograph paper-print illustration",
+     "to": "illustration"
+    }
+   ]
   }
  ],
  "Editor art kept": [
-  {
-   "post": "midday-2026-12-12-cover",
-   "kind": "poster",
-   "at": "2026-12-12T09:30:31Z",
-   "changed": 18,
-   "changes": [
-    {
-     "path": "facts[0].cite",
-     "from": null,
-     "to": "ET + Mint sale notice: floor ₹148 (notes.md fact 1, sources B/C)"
-    },
-    {
-     "path": "facts[0].label",
-     "from": "floor price per share (a reserve, not an offer price)",
-     "to": null
-    },
-    {
-     "path": "facts[0].sources[0]",
-     "from": "source B",
-     "to": null
-    },
-    {
-     "path": "facts[0].sources[1]",
-     "from": "source C",
-     "to": null
-    },
-    {
-     "path": "facts[0].text",
-     "from": null,
-     "to": "₹148"
-    },
-    {
-     "path": "facts[0].value",
-     "from": "₹148",
-     "to": null
-    },
-    {
-     "path": "facts[0].where",
-     "from": "notes.md figure 1",
-     "to": null
-    },
-    {
-     "path": "facts[1].label",
-     "from": "stake sold, 28.91 crore shares",
-     "to": null
-    },
-    {
-     "path": "facts[1].sources[0]",
-     "from": "source B",
-     "to": null
-    },
-    {
-     "path": "facts[1].sources[1]",
-     "from": "source C",
-     "to": null
-    },
-    {
-     "path": "facts[1].value",
-     "from": "7%",
-     "to": null
-    },
-    {
-     "path": "facts[1].where",
-     "from": "notes.md figure 4",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-11-cover",
    "kind": "poster",
@@ -393,6 +263,17 @@
    "post": "postmarket-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T10:26:28Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T14:53:18Z",
    "changed": 0,
    "changes": [
     {
@@ -2847,74 +2728,6 @@
  ],
  "Cover typography": [
   {
-   "post": "evening-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-11T15:30:51Z",
-   "changed": 45,
-   "changes": [
-    {
-     "path": "caption",
-     "from": "",
-     "to": "India paid 7.21% for ten years. Who blinks next?"
-    },
-    {
-     "path": "concepts[0].from",
-     "from": null,
-     "to": "story"
-    },
-    {
-     "path": "concepts[0].id",
-     "from": null,
-     "to": "a"
-    },
-    {
-     "path": "coverTest.artMedium",
-     "from": null,
-     "to": "cel-shaded painted manga illustration"
-    },
-    {
-     "path": "coverTest.artwork.chose",
-     "from": null,
-     "to": "bm-20261128-191440-shots-28-evening-2026-12-11"
-    },
-    {
-     "path": "coverTest.artwork.looked",
-     "from": null,
-     "to": "20261128-191440-shots-28, 20261128-191440-shots-34, 20261128-191440-shots-31"
-    },
-    {
-     "path": "coverTest.artwork.offered",
-     "from": null,
-     "to": "98"
-    },
-    {
-     "path": "coverTest.artwork.taste.from[0]",
-     "from": null,
-     "to": "20261128-191440-shots-24"
-    },
-    {
-     "path": "coverTest.artwork.taste.from[1]",
-     "from": null,
-     "to": "20261128-191440-shots-25"
-    },
-    {
-     "path": "coverTest.artwork.taste.took",
-     "from": null,
-     "to": "for c: one object, hard light, big quiet ground"
-    },
-    {
-     "path": "coverTest.artwork.why",
-     "from": null,
-     "to": "a stare over a blade = who blinks first at 7.22%"
-    },
-    {
-     "path": "coverTest.base",
-     "from": null,
-     "to": "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evenin"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-11-cover",
    "kind": "poster",
    "at": "2026-12-12T23:57:41Z",
@@ -3057,6 +2870,17 @@
    "post": "premarket-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T13:34:53Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T14:53:37Z",
    "changed": 0,
    "changes": [
     {
@@ -3525,6 +3349,17 @@
    "post": "midday-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T07:29:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T14:53:41Z",
    "changed": 0,
    "changes": [
     {
@@ -5831,6 +5666,59 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T14:52:05Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "coverTest.artMedium",
+     "from": "photo",
+     "to": "illustration"
+    },
+    {
+     "path": "coverTest.base",
+     "from": null,
+     "to": "assets/a-art.png"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "recast as a toll gate: striped boom shuts across the road, red meter-sun behind,"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "the editor's paper-print texture, cobalt/butter/cream palette and hand-cut shape"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "risograph paper-print illustration"
+    },
+    {
+     "path": "facts[0].cite",
+     "from": null,
+     "to": "india_cost — LM-COST (Mint: $552.46) + BT-COST/MC-COST ($558.60), both 'about $5"
+    },
+    {
+     "path": "facts[0].text",
+     "from": null,
+     "to": "$550"
+    },
+    {
+     "path": "facts[1].cite",
+     "from": null,
+     "to": "india_cost — LM-COST + BT-COST/MC-COST: cost per $1m notional round trip; notes."
+    },
+    {
+     "path": "facts[1].text",
+     "from": null,
+     "to": "$1 million"
     }
    ]
   }

@@ -1,0 +1,105 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "16 December 2026 · explained",
+   "px": 27,
+   "l": 60,
+   "r": 488.25,
+   "t": 524,
+   "b": 557,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "India's $550 toll on one trade",
+   "px": 134,
+   "l": 64,
+   "r": 994,
+   "t": 576,
+   "b": 860.0625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "A $1 million round trip costs $550 here — the world's highest toll.",
+   "px": 30,
+   "l": 60,
+   "r": 700,
+   "t": 764,
+   "b": 837.1875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "a-art.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    500,
+    890
+   ],
+   "up": 1.11,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 64,
+   "r": 400.28125,
+   "t": 574,
+   "b": 720,
+   "family": "Archivo",
+   "bridge": 6.73
+  },
+  {
+   "l": 400.28125,
+   "r": 632.921875,
+   "t": 574,
+   "b": 720,
+   "family": "Archivo",
+   "bridge": null
+  },
+  {
+   "l": 632.921875,
+   "r": 937.203125,
+   "t": 574,
+   "b": 720,
+   "family": "Archivo",
+   "bridge": 6.73
+  },
+  {
+   "l": 64,
+   "r": 509.953125,
+   "t": 716.03125,
+   "b": 862.03125,
+   "family": "Archivo",
+   "bridge": 6.73
+  }
+ ]
+}
