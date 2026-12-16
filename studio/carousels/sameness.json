@@ -93,7 +93,8 @@
     "art band along the foot fading into text",
     "headline plus body text block with a photo band dissolving at the foot, on slide 6",
     "headline over body text",
-    "dark-indigo photo band at the top of slides 2-7"
+    "dark-indigo photo band at the top of slides 2-7",
+    "dark-indigo band at top of slides with picture dissolving at its foot"
    ],
    "concepts": [
     "frame",
@@ -4710,7 +4711,8 @@
   "E597": {
    "name": "red price tag props",
    "aliases": [
-    "deep indigo full-bleed cover tile with one oversized green chip box low-centre and a red price tag at its left edge"
+    "deep indigo full-bleed cover tile with one oversized green chip box low-centre and a red price tag at its left edge",
+    "deep indigo cover tile with green chip box and red price tag"
    ],
    "concepts": [
     "price",
@@ -5280,7 +5282,9 @@
   },
   "E649": {
    "name": "flat orange-warm horizon strip across the lower art zone on slide 3",
-   "aliases": [],
+   "aliases": [
+    "flat orange-warm horizon strip across the lower art zone"
+   ],
    "concepts": [
     "art",
     "flat",
@@ -5292,7 +5296,10 @@
   },
   "E650": {
    "name": "bright cyan-to-green art tile with a white document shape centred on slide 4",
-   "aliases": [],
+   "aliases": [
+    "bright cyan-to-green art tile with a white document shape centred",
+    "bright cyan-to-green art tile with white document shape"
+   ],
    "concepts": [
     "art",
     "bright",
@@ -5305,7 +5312,10 @@
   },
   "E651": {
    "name": "light periwinkle field with two tall red door panels and a vertical stack of marks on slide 5",
-   "aliases": [],
+   "aliases": [
+    "light periwinkle field with two tall red door panels and a vertical stack of marks",
+    "light periwinkle field with two tall red door panels"
+   ],
    "concepts": [
     "door",
     "field",
@@ -5321,7 +5331,10 @@
   },
   "E652": {
    "name": "cyan field with one huge orange diagonal wedge crossing from bottom-left to right on slide 6",
-   "aliases": [],
+   "aliases": [
+    "cyan field with one huge orange diagonal wedge crossing from bottom-left to right",
+    "cyan field with orange diagonal wedge"
+   ],
    "concepts": [
     "bottom-left",
     "cross",
@@ -5335,7 +5348,10 @@
   },
   "E653": {
    "name": "cyan field with a grid of small dark square chip cells filling the lower right on slide 7",
-   "aliases": [],
+   "aliases": [
+    "cyan field with a grid of small dark square chip cells filling the lower right",
+    "cyan field with grid of dark square chip cells"
+   ],
    "concepts": [
     "cell",
     "chip",
@@ -5348,6 +5364,21 @@
    ]
   },
   "E654": {
+   "name": "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dissolv",
+    "foot",
+    "headline",
+    "photo",
+    "plus",
+    "streak",
+    "text"
+   ]
+  },
+  "E655": {
    "name": "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
    "aliases": [],
    "concepts": [
@@ -6404,10 +6435,20 @@
   },
   "premarket-2026-12-16": {
    "elements": [
-    "E654"
+    "E597",
+    "E649",
+    "E650",
+    "E651",
+    "E652",
+    "E653"
    ],
    "phrases": [
-    "headline plus body text block on top with a photo band dissolving at the foot, on every body slide"
+    "deep indigo full-bleed cover tile with one oversized green chip box low-centre and a red price tag at its left edge",
+    "flat orange-warm horizon strip across the lower art zone",
+    "bright cyan-to-green art tile with a white document shape centred",
+    "light periwinkle field with two tall red door panels and a vertical stack of marks",
+    "cyan field with one huge orange diagonal wedge crossing from bottom-left to right",
+    "cyan field with a grid of small dark square chip cells filling the lower right"
    ]
   }
  }
