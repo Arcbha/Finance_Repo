@@ -392,6 +392,8 @@ def main():
                 pdate = ""
             if pdate >= "2026-11-30" and not re.search(r"Cold read:\s*PASS", fin):
                 why.append("the desk-editor's final has no 'Cold read: PASS' (SCRIPT-RULEBOOK §13: a reader who never saw the news follows every slide)")
+            import slide_review
+            why.extend(slide_review.problems(cd))
             if why:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
         j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)

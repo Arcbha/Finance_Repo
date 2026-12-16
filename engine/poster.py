@@ -248,6 +248,9 @@ async def shoot(d, spec, out_png):
             raise SpecError(f"poster.html: {errors[0]}")
         m = await pg.evaluate(MEASURE_JS)
         await pg.screenshot(path=str(out_png), type="png")
+        if spec.get("for") == "carousel-cover":
+            from editorial import inspect_cover
+            m["readerIssues"] = await inspect_cover(pg, m, out_png, int(spec["scale"]))
         await b.close()
     return m
 
@@ -543,7 +546,7 @@ def cmd_concepts(slug):
         png = cd / f"{c['id']}.png"
         try:
             measured = asyncio.run(shoot(d, sub, png))
-            issues = cover_type_problems(sub, measured)
+            issues = cover_type_problems(sub, measured) + measured.get("readerIssues", [])
             if issues:
                 raise SpecError(f"cover option {c['id']} · " + "; ".join(issues))
             Image.open(png).convert("RGB").save(cd / f"{c['id']}.jpg", quality=84)
@@ -1019,6 +1022,9 @@ def audit(slug, d, spec, m, png):
           "a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look")
     check("Fonts", not m["failedFonts"], "all loaded" if not m["failedFonts"] else "failed: " + ", ".join(m["failedFonts"]),
           "use a family from engine/runtime/fonts/library.css")
+    if spec.get("for") == "carousel-cover":
+        issues = m.get("readerIssues", ["missing cover measurements"])
+        check("Cover readability", not issues, "; ".join(issues) or "copy and local glyph contrast checked")
     T = m["texts"]
     check("Text roles", bool(T), f"{len(T)} measured" if T else "no [data-t] elements", 'mark every text element data-t="headline|copy|figure|object|credit|chrome"')
     out = [x["text"][:24] for x in T if not x["bleed"] and (x["l"] < -0.5 or x["r"] > w + 0.5 or x["t"] < -0.5 or x["b"] > h + 0.5)]

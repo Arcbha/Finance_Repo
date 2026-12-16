@@ -2,6 +2,8 @@
 description: Pre-market post — gathers ET and Mint (section feeds) since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). Runs itself at 07:00 IST on market days (GitHub schedule.yml + the RM kick task → build-now).
 argument-hint: "[YYYY-MM-DD] [notes]"
 ---
+For market carousels follow engine/SLIDE-REVIEW.md § Market desk and cover options. State the literal event, remove duplicate numbers and disconnected definitions, check ink over the actual art, and supply cited slide 2 marketMoves with signed percentages and named baselines.
+
 Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the news items from ET, Mint and Google News, figure out the top 4–5 things before market start which are useful for a trader/investor." Spec: `studio/schedule/README.md`. Never spends credits. Slug `premarket-<date>`.
 
 ## Format (editor 2026-11-27) — 8 slides, every pre-market post (no summary slide — editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required")

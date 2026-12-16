@@ -43,6 +43,10 @@ class ModelNotOpen(ImageError):
     pass
 
 
+RIGID_LOCK = ("Rigid objects keep their shape and attachments throughout. Never twist, bend, stretch or morph machinery. "
+            "Only named moving parts may rotate about their actual fixed axes. ")
+
+
 def video_prompt(action, still=""):
     """the action list + the house locks. `action` is the poster's motion.action (what moves and how); `still` names what must not."""
     if not isinstance(action, str) or not action.strip() or len(action) > 1500:
@@ -51,6 +55,7 @@ def video_prompt(action, still=""):
         " Everything else stays perfectly still."
     return (f"{action.strip().rstrip('.')}.{keep} The ground, the floor, the sky and the background never move or shake. "
             "The camera is locked off: no zoom, no pan, no tilt, no camera shake, no parallax. "
+            f"{RIGID_LOCK}"
             "Keep the exact art style, colours, lighting and framing of the image. Nothing is cut out or slid across the frame. "
             "No new objects, no text, no letters. The action is continuous and clearly visible from the first second to the "
             "last, and it repeats in a steady rhythm: two full cycles in four seconds, each one ending back in the exact pose "
@@ -156,7 +161,9 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     if out.is_file() and meta_path.is_file():
         try:
             meta = json.loads(meta_path.read_text())
-            if (meta.get("plate_sha256"), meta.get("prompt_sha256"), meta.get("asked", meta.get("model"))) == (plate_sha, prompt_sha, model) \
+            # Changing house wording alone must never trigger a second paid take.
+            previous_sha = sha256(prompt.replace(RIGID_LOCK, "", 1).encode()).hexdigest()
+            if meta.get("prompt_sha256") in (prompt_sha, previous_sha) and (meta.get("plate_sha256"), meta.get("asked", meta.get("model"))) == (plate_sha, model) \
                     and meta.get("sha256") == sha256(out.read_bytes()).hexdigest():
                 return {"model": meta["model"], "path": out.relative_to(root).as_posix(), "reused": True,
                         "last_frame": meta["model"] in LAST_FRAME}
