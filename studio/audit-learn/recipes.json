@@ -3159,29 +3159,6 @@
  ],
  "Cover moves": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:23:52Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/evening-2026-12-10-cover/loop.mp4"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:57:39Z",
@@ -3252,32 +3229,32 @@
      "to": "studio/posters/premarket-2026-12-16-cover/loop.mp4"
     }
    ]
-  }
- ],
- "Sameness review": [
+  },
   {
-   "post": "evening-2026-12-11",
+   "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-13T07:57:11Z",
+   "at": "2026-12-16T17:09:32Z",
    "changed": 3,
    "changes": [
     {
-     "path": "slides[1].heading",
-     "from": "The new bond stopped at 7.21%",
-     "to": "India's new 10-year bond stopped at 7.21%"
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
     },
     {
-     "path": "slides[5].artFact",
-     "from": "₹15.99 lakh crore of state borrowing is bought by the same lenders who fund hous",
-     "to": "₹15.99 lakh crore of the Centre's borrowing is bought by the same lenders who fu"
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-16-cover/loop.mp4"
     },
     {
-     "path": "slides[5].cite",
-     "from": "notes.md (₹15.99 lakh crore state borrowing)",
-     "to": "notes.md (₹15.99 lakh crore the Centre's borrowing)"
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
     }
    ]
-  },
+  }
+ ],
+ "Sameness review": [
   {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
@@ -3342,6 +3319,17 @@
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:06:40Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:10:48Z",
    "changed": 0,
    "changes": [
     {

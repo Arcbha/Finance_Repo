@@ -524,12 +524,13 @@
    "kind": "carousel",
    "title": "Rico Auto lost money. Its stock rose.",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-16/01.jpg",
-     "full": "studio/carousels/midday-2026-12-16/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-16/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-16/01.jpg",
+     "full": "studio/carousels/midday-2026-12-16/out/01.mp4"
     },
     {
      "type": "image",
@@ -568,7 +569,7 @@
     }
    ],
    "caption": "Rico Auto Industries Ltd lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The reason sits in a ₹46 crore freight bill. Here is the whole chain, in plain words.",
-   "rendered": "2026-12-16T17:02:47Z",
+   "rendered": "2026-12-16T17:09:35Z",
    "created": "2026-12-16T07:08:36Z",
    "coverOptions": {
     "poster": "midday-2026-12-16-cover",

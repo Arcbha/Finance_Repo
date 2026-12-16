@@ -15,10 +15,14 @@ The element that makes it repeat is named and recorded as E604, so the check's s
 
 Resting hits: none (engine/sameness.py resting → 0).
 
-Fixes (recommended to poster-artist; not edited here):
+Re-review after the cover loop clip (render 22:38, only s1 motion changed; out/01.png became 01.mp4):
+the body slides s2–s7 are pixel-identical to the reviewed render (echo unchanged: slide 06 ≈ midday-2026-12-11 04 at 0.807,
+top-3 0.791; s6 luminance rows [.89 .83 .79 .87 .87 .88 | .58 .36 .28] vs its [.94 .89 .79 .91 .89 .90 | .86 .32 .56] — same
+page habit: pale copy field over a dark strip at the foot). Resting: none. This is the one open issue, noted, not re-fixed.
+
+Fixes (for a later loop, owner poster-artist; not edited here):
 1. s6 — break the footer band: make the freight scene a bounded object panel beside the copy (split screen,
-   VISUAL-MATRIX §4b) or, if it must stay at the foot, end it on ground with a hard crop and no fade-up into the text.
-2. s6 — lift the picture's mean luminance so the bottom-quarter drop is < 40 levels (now 233→91).
-3. cover (poster-artist) — slide 1 is still a still (01.png, no 01.mp4); render the cover loop so "Cover moves" clears.
+   VISUAL-MATRIX §4b), or end it on ground with a hard crop and no fade-up into the text.
+2. s6 — option if kept at the foot: lead the picture with a lighter mid-tone subject so the bottom-quarter drop is smaller.
 
 Verdict: PASS
