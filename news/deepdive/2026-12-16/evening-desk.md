@@ -1,0 +1,21 @@
+# Desk-editor · evening menu · 2026-12-16
+
+**PASS (one swap, no reorder): top stays c1 (macro — the per-trade cost).**
+
+| rank | pick | lens | why it holds | held back |
+|---|---|---|---|---|
+| 1 | c1 $552.46 a round-trip per $1m of index-futures notional vs $2.08 in the US | macro | slow structural read, not the session roundup; hard comparative number; two fetched outlets (Livemint, Business Today) carry it; the "world's costliest" framing is the study's, not ours | keep brokerage/GST/capital-gains **out** of the comparison; the 265x vs 554x vs 279x spread in the two outlets must be reconciled to one stated measure on screen; Sebi F&O rewrite stays one slide, not the frame |
+| 2 | c2 Railways operating ratio under 98% by FY28, 90% of revenue committed | sector | one organisation's arithmetic, dated this week; PRS Demand for Grants is a primary-ish second source; same operator as the 16 Dec order, so a rival story to c1 | the "FY28 budget ask surfaced today" line leans on the Livemint report alone — no second outlet yet; the 99.7% traffic share is PRS, not a second outlet; check any "Rs 2.78 lakh crore vs 2.52" gap framing adds up (gross traffic receipts vs budgetary support are different lines) |
+| 3 | c3 Veritas ₹325 (−7.4%) and InCred ₹129 after 1.06x / 4.41x subscriptions | sector (NBFC/MSME lending) | the day's only live tape; two outlets (Livemint, Moneycontrol); the 1.06x is the explainer, the price move is the hook | "both listings opened 7% and 1%" in the title is stale inside the day (InCred rose up to 9% intraday) — the title must date itself; "buy, sell or hold" wording on the source URL never reaches copy |
+| 4 | c4 NEW — railway contractors after the operating-ratio trim | sector | **replaces the old c4.** Gives the planner a second sector pair with c2 (the bill lands on the capex line) and fills the lens mix without borrowing the roundup's frame | **placeholder, not buildable yet**: no named listed company and no second source. Writer must fetch 2–4 listed railway-capex names (RVNL, IRCON, Titagarh Rail, Jupiter Wagons …) with NSE/BSE data and the P&L effect before build (SCRIPT-RULEBOOK §11) |
+| 5 | c5 Tata Motors Passenger Vehicles ₹4,000 crore Sanand plant vs a stock 30% down in 2026 | stock | clean two-source coincidence (Mint + The Hindu) on MoU, ₹4,000 cr, 2028 start, 1.3 mn FY31 capacity; strong tension | ₹4,000 crore plant is capex, not a profit claim — no "turnaround" wording; "expected to stay in focus on Thursday" in why_today is a prediction, not a fact; use the full listed name and TMPV ticker on the cover |
+
+Changes asked (2, within the allowance):
+1. **Dropped old c4 (rupee 92.11 + US 10-year above 4.85%)** — it is the post-market carousel's own frame (session fall, EU pact, yields, VIX) and repeats the 12 Dec 10-year bond deep dive; the menu already calls it "lower than c1" for exactly that reason. Replaced with a **sector** candidate (railway contractors) so the menu keeps the macro · sector · sector · sector · stock spread; moved to `excluded`.
+2. **Fixed the source/claim hygiene in the notes**: c5 now carries the listed-name/ticker note; c4 is flagged as a placeholder needing named companies and a second source; every kept figure on c1–c3 has two outlets or a primary (PRS, the exchange price) and the writer must reconcile the 265x/554x/279x spread in c1 to one measure.
+
+Not a repeat: premarket 16 Dec ran the trade deal, GIFT Nifty, rupee, EU pact; post-market 16 Dec ran the session fall (EU pact, yields, VIX); midday 16 Dec took Rico Auto (stock). The last 7 days' deep dives covered AJAX, the rupee, PSU-bank pensions, the 10-year bond, Carlsberg, SAIL OFS and the US deal — none of c1–c5 is inside that cooldown, and none opens a calendar hook (no festival, budget day or results date named).
+
+SEBI-safe: no targets, no buy/sell/"hold", no guaranteed move; analyst quotes and "stocks to buy" list fillers stay off screen. c3's source headline says "buy, sell or hold" — that wording is the outlet's, not ours, and must not appear in copy.
+
+Lens mix check: macro (c1) · sector (c2, c3, c4) · stock (c5) — the evening is the slow, bigger read, and c1 leads on a comparative number rather than the day's tape.
