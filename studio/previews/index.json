@@ -520,6 +520,111 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-16",
+   "kind": "carousel",
+   "title": "India's $550 toll on one trade",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/01.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/02.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/03.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/04.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/05.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/06.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/07.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-16/08.jpg",
+     "full": "studio/carousels/evening-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "One million dollars of index futures. A $550 toll in India, $2.08 in America.\nA study compiled by Bloomberg ranks India the costliest place on earth to trade equity index futures.\nThe toll counts exchange and clearing fees, taxes and levies. India's April 2026 STT hike on derivatives made the gap.\nThe people who make these markets now say they may shrink their India books.\nSave it, share it, and tell us what else you pay to trade.\nFor education, not advice.",
+   "rendered": "2026-12-16T17:41:45Z",
+   "created": "2026-12-16T14:32:13Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-16-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The toll gate",
+      "idea": null,
+      "beats": "striped boom shuts across the road; red meter-sun behind; a small ticket on the lane; condensed Archivo on the cream column",
+      "src": "studio/posters/evening-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The receipt that never stops",
+      "idea": null,
+      "beats": "receipt printer pours the toll into a heap; the tiny US stub beside it; headline stacked over the clear cream band",
+      "src": "studio/posters/evening-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 84.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 84.0,
+      "weekly_pct": 2.0,
+      "minutes": 26.4
+     }
+    },
+    "tokens": {
+     "input": 108,
+     "output": 30462,
+     "cache_read": 4533937,
+     "cache_write": 174556,
+     "total": 4739063
+    },
+    "minutes": 26.4,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-16T14:54:21+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "midday-2026-12-16",
    "kind": "carousel",
    "title": "Rico Auto lost money. Its stock rose.",
@@ -624,76 +729,6 @@
     "kind": "revise",
     "total_pct": 34.0,
     "runs": 3
-   }
-  },
-  {
-   "slug": "evening-2026-12-16",
-   "kind": "carousel",
-   "title": "India's $550 toll on one trade",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/evening-2026-12-16-cover/concepts/a.jpg",
-     "full": "studio/posters/evening-2026-12-16-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "One million dollars of index futures. A $550 toll in India, $2.08 in America.\nA study compiled by Bloomberg ranks India the costliest place on earth to trade equity index futures.\nThe toll counts exchange and clearing fees, taxes and levies. India's April 2026 STT hike on derivatives made the gap.\nThe people who make these markets now say they may shrink their India books.\nSave it, share it, and tell us what else you pay to trade.\nFor education, not advice.",
-   "rendered": "2026-12-16T14:54:05Z",
-   "created": "2026-12-16T14:32:13Z",
-   "coverOptions": {
-    "poster": "evening-2026-12-16-cover",
-    "chosen": null,
-    "why": "",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The toll gate",
-      "idea": null,
-      "beats": "striped boom shuts across the road; red meter-sun behind; a small ticket on the lane; condensed Archivo on the cream column",
-      "src": "studio/posters/evening-2026-12-16-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The receipt that never stops",
-      "idea": null,
-      "beats": "receipt printer pours the toll into a heap; the tiny US stub beside it; headline stacked over the clear cream band",
-      "src": "studio/posters/evening-2026-12-16-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 84.0,
-    "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 84.0,
-      "weekly_pct": 2.0,
-      "minutes": 26.4
-     }
-    },
-    "tokens": {
-     "input": 108,
-     "output": 30462,
-     "cache_read": 4533937,
-     "cache_write": 174556,
-     "total": 4739063
-    },
-    "minutes": 26.4,
-    "failovers": 0,
-    "window_reset": true,
-    "finished": "2026-12-16T14:54:21+00:00",
-    "kind": "evening"
    }
   },
   {

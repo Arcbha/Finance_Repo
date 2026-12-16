@@ -5494,34 +5494,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:16:42Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#5D5470"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#231A33"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:44:28Z",
@@ -5750,6 +5722,24 @@
      "path": "slides[2].textOn",
      "from": "scrim",
      "to": "plate"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:31:34Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a paper toll ticket printed with the follow line, held up at the foot of the sli"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "ticket"
     }
    ]
   }
@@ -7727,6 +7717,17 @@
      "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:41:45Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Header band": [
@@ -7815,6 +7816,17 @@
      "path": "slides[2].dek",
      "from": "Ocean transit stretched from five weeks to ten, so Rico Auto Industries Ltd flew",
      "to": "Ocean transit stretched from five weeks to ten, so Rico flew parts."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T17:34:24Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

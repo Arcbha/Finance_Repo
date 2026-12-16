@@ -74,3 +74,24 @@ REHOOK 1: Twelve times China. Two hundred sixty-five times America.
 BODY 2 — insight: Thin-margin market makers can't absorb a 265× toll, so the report says they may shrink India books, move capital, or leave.
 CTA: Follow The Rupee Magazine — the price of trading India, explained. No buy or sell call.
 ```
+
+## Art provenance (art-build, slides 2–8, flash)
+
+One artist, one series: option a, 70s screen-print poster hand, ref = studio/posters/evening-2026-12-16-cover/assets/a-art.png.
+
+| slide | file | route | seedream receipt |
+|---|---|---|---|
+| 2 | assets/seedream/slide-2.png | Seedream 5.5 (dola-seedream-5-5-261028), 1280x1600, ref a-art.png | assets/seedream/evening-2026-12-16-s2.seedream.json |
+| 3 | assets/seedream/slide-3.png | Seedream 5.0 Flash (dola-seedream-5-0-flash-260915), ref a-art.png — cover's toll meter in a new pose | …-s3.seedream.json |
+| 4 | assets/seedream/slide-4.png | Seedream 5.0 Flash, ref a-art.png | …-s4.seedream.json |
+| 5 | assets/seedream/slide-5.png | REAL PHOTO, no AI: Wikimedia Commons "Nithin Kamath (Zerodha Broking Limited).jpg" (CC BY 2.0, Karthik Rangappa), downloaded to assets/photo/kamath-src.jpg (4000x6000, no upscale needed), 4:5 head-and-shoulders crop, riso duotone cobalt #1B44C2 + toll #F0435A on paper #FFF4D6, grain, misregistered second ink | — |
+| 6 | assets/seedream/slide-6.png | Seedream 5.0 Flash, ref a-art.png | …-s6.seedream.json |
+| 7 | assets/seedream/slide-7.png | Seedream 5.0 Flash, ref a-art.png | …-s7.seedream.json |
+| 8 | assets/seedream/slide-8.png | Seedream 5.0 Flash, ref a-art.png — cover's gatehouse, end card, editor logo in HTML (no RM disc) | …-s8.seedream.json |
+
+Pages: build/make_pages.py → build/slides.html (#s2…#s8, grammar.css), shots via tools/render_slides.py → build/slide-N.png, then engine/carousel.py.
+leaderFace: Zerodha → Nithin Kamath, slide 5, photo assets/photo/kamath-src.jpg (engine/leaders.py check ✓).
+
+Art 3 re-drawn once (still Seedream 5.0 Flash, same ref, same series) so the top band is calm paper for the
+masthead: assets/seedream/evening-2026-12-16-s3b.png → assets/seedream/slide-3.png (receipt …-s3b.seedream.json).
+Slides: slide 3 = g-pic.top (art top 52 %, text on ground below) + follow line on a paper toll ticket.

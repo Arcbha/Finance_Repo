@@ -2,13 +2,13 @@
  "id": "engine-script-rulebook",
  "kind": "engine",
  "gate": "Script rulebook",
- "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, midday-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “The cost was temporary. The talks are the test.”",
+ "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, evening-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: the `HOOK` sentence isn't in the narration word for word: “One trade. One million dollars. Five hundred and fifty-two d”; carousel.json has no `struct",
  "posts": [
   "postmarket-2026-12-11",
-  "midday-2026-12-16"
+  "evening-2026-12-16"
  ],
  "status": "pending",
  "created": "2026-12-10T16:16:09Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-16T16:17:07Z"
+ "updated": "2026-12-16T17:41:45Z"
 }
