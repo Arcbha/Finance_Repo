@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-15 14:27 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-16 21:38 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -41,6 +41,7 @@ Saving drafts and bookmarks, choosing cover-art references, browsing, and refres
 | coordinator | GPT-6.2 Sol | Runs the studio queue, builds carousel interiors and routes each stage. |
 | broll-artist | GPT-6.2 Sol | Chooses and prepares the B-roll of a cinematic reel or trailer — per sentence, a literal pick (the story's own people, products, places, proof) and a metaphoric… |
 | builder | DeepSeek Flash | Builds a studio reel from its plan — fetches fresh assets (contact sheet), compiles, renders checking stills then the final preview MP4, runs the style audit, a… |
+| cold-reader | sonnet | The FRESH READER (editor 2026-12-16, E-105) — sees only a carousel's exported slide images, never the brief, notes or sources, and says what happened, why and s… |
 | colorist | Claude Opus → GPT-6.2 Astra on quota limit | Owns COLOUR and GRADE — chooses each reel's palette and grade before the director builds, judges the render's colour, and learns colour taste from the reference… |
 | critic | GPT-6.2 Sol | Judges a rendered studio reel against the house style — reads the style audit, compares the per-shot sheet against golden (and one exemplar), and sends back at… |
 | desk-editor | GPT-6.2 Sol | Owns CONTENT QUALITY of news posts (pre-market, post-market and every news carousel) — the editor-in-chief's desk. |
@@ -157,7 +158,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (85)
+### Audit gates — carousel (88)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -176,6 +177,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Say what happened | headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048) |
 | Type ladder | only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md) |
 | Depth (not flat) | every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md) |
+| Reader clarity | state the event, keep each figure in one place and label the comparison base |
 | Plain English | explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10) |
 | Voice not copied | no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md) |
 | Shareable | every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it |
@@ -200,7 +202,9 @@ Every carousel render runs these; one ✗ = not ready.
 | Palette rotation | every slide declares its palette; none repeats a recent post or reel |
 | Font rotation | one headline face per post, not used by the last 6 posts or 5 reels |
 | Cover moves |  |
-| Full company names | every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
+| Writing: named, one home, no gloss | every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-… |
+| Header band clear in art |  |
+| Full company names | every company by its name of ≥ 2 words — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12); from 2026-12-17 the legal 'Ltd' form at most once, then the short name 'Rico Auto' (editor 2026-12-16) |
 | Two real sources | every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066) |
 | Jargon explained | a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
 | Art on every slide | every slide after the cover declares `art` (the drawn object/world behind the copy: a ring tray, coin stacks under a lamp…) and shows it — never a plain-colour ground with text and bars only (editor 2026-11-29) |
@@ -247,7 +251,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover loops seamlessly |  |
 | Business face | the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real rea… |
 
-### Audit gates — poster and cover (27)
+### Audit gates — poster and cover (28)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -261,6 +265,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Size 4:5 | 1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27) |
 | One focal point | one data-hero at most |
 | Cover typography |  |
+| Cover readability |  |
 | Grid crop | the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges |
 | Carousel chrome zones |  |
 | Cover budget | studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object) |
