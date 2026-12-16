@@ -10,16 +10,20 @@
   {
    "stage": "picks",
    "at": "2026-12-16T01:39:55Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-16T01:47:27Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "updated": "2026-12-16T01:39:55Z",
+ "stage": "facts-plan",
+ "updated": "2026-12-16T01:47:27Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "facts-plan"
+ "next": "draft copy, colour, cover"
 }

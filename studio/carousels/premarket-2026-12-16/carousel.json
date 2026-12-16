@@ -1,0 +1,348 @@
+{
+  "slug": "premarket-2026-12-16",
+  "kind": "premarket",
+  "edition": "pre",
+  "date": "2026-12-16",
+  "title": "The trade deal is signed — the AI trade is not",
+  "story": "premarket-2026-12-16",
+  "facts": "studio/carousels/premarket-2026-12-16/notes.md",
+  "caption": "The trade deal is signed. The AI trade is not — and that is what set the open below Nifty's last close.",
+  "structure": {
+    "THEME": "The trade deal is signed — the AI trade is not",
+    "TENSION": "UNWIND",
+    "LAST LINE": "The deal is signed. The AI trade now needs a buyer.",
+    "CALL TO ACTION": "Follow The Rupee Magazine for the open, every morning."
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "slot": "signature",
+      "kind": "signature",
+      "title": "Trade deal signed. AI trade is not.",
+      "kicker": "PRE-MARKET",
+      "label": "16 December · Open",
+      "sub": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a sell-off in chips.",
+      "tensionWord": "UNWIND",
+      "fact": "India and the US put an interim trade pact on paper at the Miami G20 (17% US tariff on eligible Indian goods); overnight on 15 Dec the Nasdaq 100 fell 0.86% and the S&P 500 fell 1.3% as AI-trade doubts deepened.",
+      "who": "retail investors",
+      "cite": "tariff17",
+      "dek": "A tariff pact is on paper; the tech sell-off is not over. Retail investors will see both at the open."
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "kind": "market",
+      "heading": "The set-up in numbers: a flat close, a soft start.",
+      "dek": "The Nifty 50 closed 25,900.60 and Sensex 84,459.91 on 15 December. GIFT Nifty sat near 25,885 at 6:35 am — a soft start for Indian investors.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Nifty 50",
+          "value": "25,900.60",
+          "note": "−30.90 pts, −0.12% (15 Dec close)"
+        },
+        {
+          "name": "Sensex",
+          "value": "84,459.91",
+          "note": "−0.17% (15 Dec close)"
+        },
+        {
+          "name": "GIFT Nifty",
+          "value": "~25,885",
+          "note": "at 6:35 am IST, about 16 pts below Nifty's close"
+        },
+        {
+          "name": "Rupee",
+          "value": "91.99",
+          "note": "per dollar, up 0.2% from 92.18"
+        }
+      ],
+      "figures": [
+        {
+          "value": "25,900.60",
+          "label": "Nifty 50 close, 15 Dec",
+          "note": "−0.12% on the day",
+          "tone": "neg",
+          "cite": "nifty"
+        },
+        {
+          "value": "84,459.91",
+          "label": "Sensex close, 15 Dec",
+          "note": "−0.17% on the day",
+          "tone": "neg",
+          "cite": "sensex"
+        },
+        {
+          "value": "25,885",
+          "label": "GIFT Nifty, 6:35 am IST",
+          "note": "a small gap below Nifty's close",
+          "tone": "neg",
+          "cite": "giftnifty"
+        },
+        {
+          "value": "91.99",
+          "label": "Rupee per dollar, 15 Dec",
+          "note": "up 0.2% from 92.18",
+          "tone": "pos",
+          "cite": "rupee"
+        }
+      ],
+      "picture": {
+        "subject": "four index boards above an Indian trading desk, the Nifty tile glowing faintly red while the others are grey",
+        "kind": "market",
+        "why": "the four numbers that set the open, read as boards a desk actually watches"
+      },
+      "fact": "Nifty 50 closed 25,900.60 (−30.90, −0.12%) and Sensex 84,459.91 (−142.64, −0.17%) on 15 Dec. GIFT Nifty was near 25,885 at 6:35 am IST. Rupee closed 91.99 per dollar, up 0.2% from 92.18.",
+      "who": "Indian investors",
+      "cite": "nifty",
+      "deb": null
+    },
+    {
+      "type": "clip",
+      "slot": "signature-follow",
+      "kind": "metaphor",
+      "heading": "Overnight, the AI trade let go — again.",
+      "dek": "US investors sold technology after inflation data revived rate fears. The S&P 500 fell −1.3% and the Nasdaq 100 fell −0.86%.",
+      "block": "bullets",
+      "bullets": [
+        "S&P 500 −1.3% to 6,893.46; Nasdaq 100 −0.86% to 25,728.48",
+        "Nasdaq 100 now about 17% below its October peak",
+        "JPMorgan cut its end-2027 S&P 500 target to 7,700; Jefferies to 8,200 from 9,000",
+        "US 10-year yield near 4.82% — the return on lending to the US government; US oil below $76 a barrel"
+      ],
+      "foot": "Follow The Rupee Magazine",
+      "figures": [
+        {
+          "value": "−1.3%",
+          "label": "S&P 500, 15 Dec",
+          "note": "closed at 6,893.46",
+          "tone": "neg",
+          "cite": "sp500"
+        },
+        {
+          "value": "−0.86%",
+          "label": "Nasdaq 100, 15 Dec",
+          "note": "closed at 25,728.48",
+          "tone": "neg",
+          "cite": "ndx"
+        },
+        {
+          "value": "7,700",
+          "label": "JPMorgan's end-2027 S&P 500 target",
+          "note": "cut, lowest on the Street",
+          "tone": "neg",
+          "cite": "jpm"
+        }
+      ],
+      "picture": {
+        "subject": "a row of server racks switching off one by one in a dark data centre aisle, the last light still on",
+        "kind": "metaphor",
+        "why": "the AI trade is the story — hardware being switched off is the unwinding"
+      },
+      "fact": "S&P 500 −1.3% to 6,893.46 and the Nasdaq 100 −0.86% to 25,728.48 on 15 Dec; the Nasdaq 100 is about 17% below its October peak. JPMorgan cut its end-2027 S&P 500 target to 7,700, Jefferies to 8,200 from 9,000. US 10-year yield near 4.82% — the return on a US government loan; US oil below $76 a barrel.",
+      "who": "US investors",
+      "cite": "sp500"
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "kind": "product",
+      "heading": "The deal is signed — the paperwork is not.",
+      "dek": "India and the US agreed a 17% tariff on eligible goods at the Miami G20. Indian exporters still wait on the EU pact.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "US tariff on eligible Indian goods",
+          "value": "17%",
+          "note": "interim pact; vs 20% on China/Vietnam, 18% on Bangladesh"
+        },
+        {
+          "name": "Categories exempted",
+          "value": "1,850+",
+          "note": "about $16 bn of Indian exports"
+        },
+        {
+          "name": "India–EU investment pact",
+          "value": "not closed",
+          "note": "tax and arbitration still open"
+        }
+      ],
+      "figures": [
+        {
+          "value": "17%",
+          "label": "US tariff on eligible Indian goods",
+          "note": "interim pact agreed at the Miami G20",
+          "tone": "pos",
+          "cite": "tariff17"
+        },
+        {
+          "value": "1,850+",
+          "label": "categories exempted",
+          "note": "about $16 bn of exports",
+          "tone": "pos",
+          "cite": "tariff17"
+        }
+      ],
+      "picture": {
+        "subject": "a printed trade agreement on a desk with a pen still in it, a customs stamp beside it and a second, unfilled page",
+        "kind": "document",
+        "why": "the deal exists on paper — the gap beside it is the picture"
+      },
+      "fact": "India and the US agreed an interim tariff pact at the Miami G20: a 17% US tariff on eligible Indian goods, 1,850+ categories exempted (about $16 bn of exports), against 20% for China/Vietnam and 18% for Bangladesh. India and the EU failed to conclude their investment pact.",
+      "who": "Indian exporters",
+      "cite": "tariff17"
+    },
+    {
+      "type": "clip",
+      "slot": "wild",
+      "kind": "literal",
+      "heading": "One tariff list, two doors: India and China.",
+      "dek": "Indian exporters selling into the US now face a 17% tariff; China and Vietnam face 20%. Seafood exporters jumped on 15 December.",
+      "block": "numbered",
+      "items": [
+        {
+          "n": 1,
+          "text": "17% on eligible Indian goods — the signed interim pact"
+        },
+        {
+          "n": 2,
+          "text": "20% on China and Vietnam, 18% on Bangladesh — the gap India just gained"
+        },
+        {
+          "n": 3,
+          "text": "Marine: Coastal Corporation +11.21% to ₹35.80, Apex Frozen +10.21% to ₹373.60"
+        },
+        {
+          "n": 4,
+          "text": "Avanti Feeds +5.58% to ₹843.25; 1,850+ categories exempted, about $16 bn of exports"
+        }
+      ],
+      "figures": [
+        {
+          "value": "17%",
+          "label": "US tariff on eligible Indian goods",
+          "note": "vs 20% China/Vietnam, 18% Bangladesh",
+          "tone": "pos",
+          "cite": "tariff17"
+        },
+        {
+          "value": "+11.21%",
+          "label": "Coastal Corporation, 15 Dec",
+          "note": "to ₹35.80",
+          "tone": "pos",
+          "cite": "coastal"
+        }
+      ],
+      "picture": {
+        "subject": "two shipping containers side by side in a port yard, the Indian one slightly nearer the gantry crane, customs seals visible",
+        "kind": "literal",
+        "why": "the tariff gap is a port fact — two containers at two different rates"
+      },
+      "fact": "17% US tariff on eligible Indian goods against 20% for China/Vietnam and 18% Bangladesh; 1,850+ categories exempted (~$16 bn of exports). Coastal Corporation +11.21% to ₹35.80, Apex Frozen +10.21% to ₹373.60, Avanti Feeds +5.58% to ₹843.25 on 15 Dec.",
+      "who": "Indian exporters",
+      "cite": "tariff17"
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "kind": "watch",
+      "heading": "Stocks in focus: the deal's winners and the AI losers.",
+      "dek": "Shrimp and textile exporters rose on the tariff deal on 15 December. Indian investors watched Oracle jump +9.4% overnight.",
+      "block": "numbered",
+      "items": [
+        {
+          "n": 1,
+          "text": "Coastal Corporation +11.21% to ₹35.80, Apex Frozen +10.21% to ₹373.60, Avanti Feeds +5.58% to ₹843.25 — shrimp exporters on the deal"
+        },
+        {
+          "n": 2,
+          "text": "Textiles and apparel exporters: 1,850+ categories exempted under the interim pact"
+        },
+        {
+          "n": 3,
+          "text": "Oracle +9.4% overnight on a revenue beat, offsetting the broader tech slide"
+        },
+        {
+          "n": 4,
+          "text": "Watch: whether the tariff relief holds after the formal signing, and how IT stocks react to the US tech weakness"
+        }
+      ],
+      "figures": [
+        {
+          "value": "+11.21%",
+          "label": "Coastal Corporation, 15 Dec",
+          "note": "to ₹35.80",
+          "tone": "pos",
+          "cite": "coastal"
+        },
+        {
+          "value": "+9.4%",
+          "label": "Oracle, 15 Dec",
+          "note": "on a revenue beat",
+          "tone": "pos",
+          "cite": "oracle"
+        }
+      ],
+      "picture": {
+        "subject": "a broker's glass stock screen showing a dense list of small-cap names, one column flashing green beside a column flashing red, a shrimp-box and a textile bolt on the desk in front",
+        "kind": "market",
+        "why": "the five movers are the story: shrimp and textile exporters jumped on the tariff deal"
+      },
+      "fact": "Coastal Corporation +11.21% to ₹35.80, Apex Frozen +10.21% to ₹373.60, Avanti Feeds +5.58% to ₹843.25 — shrimp exporters on the deal (15 Dec); Textiles and apparel exporters: 1,850+ categories exempted under the interim pact; Oracle +9.4% overnight on a revenue beat, offsetting the broader tech slide; Watch: whether the tariff relief holds after the formal signing, and how IT stocks react to the US tech weakness. 1 2 3 4",
+      "who": "Indian investors",
+      "cite": "coastal"
+    },
+    {
+      "type": "clip",
+      "slot": "proof",
+      "kind": "watchlist",
+      "heading": "Watch list — all times in IST.",
+      "dek": "The open is 9:15 am. Two US data prints tonight decide what Indian investors see next in the AI trade.",
+      "block": "bullets",
+      "bullets": [
+        "9:15 am open — Nifty's last close 25,900.60; GIFT Nifty was near 25,885 at 6:35 am",
+        "Tonight: US November retail sales and PPI — print timing to be confirmed",
+        "Thursday: Micron earnings — the next AI read-through",
+        "Thursday: India–EU trade pact signing in Brussels, still open on tax and arbitration"
+      ],
+      "figures": [
+        {
+          "value": "25,885",
+          "label": "GIFT Nifty, 6:35 am IST",
+          "note": "about 16 pts below Nifty's close",
+          "tone": "neg",
+          "cite": "giftnifty"
+        }
+      ],
+      "picture": {
+        "subject": "a wall clock and a desk calendar with Wednesday circled beside an open trading terminal showing a red GIFT Nifty line",
+        "kind": "market",
+        "why": "the watch list is a time table: 9:15 open, tonight's US data, Thursday earnings, Wednesday's EU signing"
+      },
+      "fact": "GIFT Nifty near 25,885 at 6:35 am IST against Nifty's close of 25,900.60 on 15 Dec. US November retail sales and PPI are due tonight (IST time to confirm); Micron earnings on Thursday; India and the EU sign their trade deal in Brussels on Wednesday, with tax and arbitration still open. The 9:15 am open is the first test.",
+      "who": "Indian investors",
+      "cite": "giftnifty"
+    },
+    {
+      "type": "clip",
+      "slot": "end",
+      "kind": "follow",
+      "heading": "Follow the pre-market page",
+      "dek": "Every morning before the open bell, one page like this: what moved overnight and what it means for your money.",
+      "block": "bullets",
+      "bullets": [
+        "One page, five minutes, before the 9:15 open",
+        "Every figure checked against two independent sources",
+        "Nothing here is a buy or a sell call"
+      ],
+      "followLine": "Follow The Rupee Magazine",
+      "picture": {
+        "subject": "a phone face-down on a desk beside a closed notebook, morning light through a window",
+        "kind": "literal",
+        "why": "a solo follow slide: the daily pre-market page closes the loop for the reader"
+      },
+      "cite": "tariff17",
+      "sub": "One page, five minutes, before the 9:15 open — what moved overnight and what it means for your money."
+    }
+  ]
+}
