@@ -139,7 +139,11 @@ THINK_PARAM = [True]   # False once the API refuses the `thinking` field: then e
 
 
 def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
-    """one Flash call. think=False asks for no reasoning (routine follow-ups: reasoning was ~half of all output spend)"""
+    """one Flash call. think=False asks for no reasoning. Reasoning is valid only on a stage's FIRST call: once an assistant tool_use
+    turn is in the history without its thinking block (old reasoning is never replayed), a thinking-enabled request is refused with
+    HTTP 400 (E-103, 2026-12-16: every post of the day blocked the first time a tool failed mid-stage and thinking came back on)"""
+    if any(m.get("role") == "assistant" for m in messages):
+        think = False                    # the guard: never enable reasoning inside a running tool loop
     payload = {"model": "deepseek-flash", "max_tokens": max_tokens, "system": system,
                **({} if draft_only else {"tools": TOOLS}), "messages": messages}
     attempts = 1 if draft_only else 4
@@ -155,8 +159,18 @@ def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except urllib.error.HTTPError as exc:
-            if exc.code == 400 and "thinking" in payload and THINK_PARAM[0]:
-                THINK_PARAM[0] = False           # this API does not take the field: drop it and send again at once
+            try:
+                why = exc.read().decode("utf-8", "replace")[:600]
+            except Exception:            # noqa: BLE001
+                why = ""
+            why = why or str(exc.msg or "")
+            print(f"Flash HTTP {exc.code}: {why}", file=sys.stderr)       # the reason, so a 400 is never opaque again
+            exc.msg = f"{exc.msg} · {why[:300]}"
+            if exc.code == 400 and THINK_PARAM[0] and payload.get("thinking", {}).get("type") == "enabled":
+                think = False            # retry the same call with reasoning switched off explicitly
+                continue
+            if exc.code == 400 and THINK_PARAM[0] and "thinking" in payload and "thinking" in why.lower():
+                THINK_PARAM[0] = False   # this API does not take the field at all: drop it and send again at once
                 continue
             if draft_only or (exc.code < 500 and exc.code != 429):
                 raise
@@ -227,7 +241,7 @@ def main():
     thinking, tools_run, think_calls, pointers = 0, 0, 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
     compacted = 0
-    think = True          # reasoning on the first call; after that only when the last step failed
+    think = True          # reasoning on the first call only (E-103: re-enabling it mid-loop is a 400)
     seen = {}             # (tool, input) → times asked: a worker stuck on one call is told so, then stopped as stuck
     results_by_key = {}   # (tool, input, output) → the tool_result block holding it (for the re-read pointer)
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
@@ -305,7 +319,9 @@ def main():
             if max(seen.values()) == 3:
                 messages[-1]["content"].append({"type": "text", "text": "You have made one of these calls 3 times. Its answer "
                                                 "will not change: take a different step or report."})
-            think = failed     # reason again only when something just failed
+            if failed:         # no reasoning mid-loop (E-103): ask for one visible line of diagnosis instead
+                messages[-1]["content"].append({"type": "text", "text": "That step failed. In one line say why, then fix it."})
+            think = False
         else:
             files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
             report = f"BLOCKED: stage {a.stage} reached --max-turns {a.max_turns}. Files changed: {files}."
