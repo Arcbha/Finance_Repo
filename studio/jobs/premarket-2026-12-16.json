@@ -64,18 +64,22 @@
   {
    "stage": "slide-art",
    "at": "2026-12-16T04:41:31Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-16T04:41:44Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
  "stage": "slide-art",
- "updated": "2026-12-16T04:41:31Z",
+ "updated": "2026-12-16T04:41:44Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "slides 2-8 art",
+ "next": "slide build",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,
