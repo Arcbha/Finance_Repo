@@ -5,6 +5,6 @@
   "slug": "premarket-2026-12-16",
   "status": "failed",
   "started": "2026-12-16T07:08:43+05:30",
-  "finished": "2026-12-16T09:07:23+05:30",
-  "error": "stopped:** the routing says Flash down goes to the Sol coordinator, and redoing the stages myself is what E-098 warns against. I ran `jobs.py block` with that reason, so the job is parked and Sol can pick it up. - **For the next run:** the cover-finish brief is saved at `/tmp/brief-1.md`, but `/tmp` won't carry over to the next run. The same content is in `cover-strategy.md`, \"Sol's next steps\"."
+  "finished": "2026-12-16T10:17:26+05:30",
+  "error": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop."
 }
