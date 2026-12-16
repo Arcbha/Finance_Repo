@@ -110,18 +110,21 @@
   {
    "stage": "freshness2",
    "at": "2026-12-16T14:13:50Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-16T14:14:46Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
- "stage": "freshness2",
- "updated": "2026-12-16T14:13:50Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-16T14:14:46Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "cover loop",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,
