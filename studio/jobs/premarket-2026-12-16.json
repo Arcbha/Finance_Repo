@@ -1,118 +1,122 @@
 {
-  "id": "premarket-2026-12-16",
-  "started": "2026-12-16T01:38:43Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-16T01:38:43Z",
-      "note": "/premarket 2026-12-16"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-16T01:39:55Z"
-    },
-    {
-      "stage": "facts-plan",
-      "at": "2026-12-16T01:47:27Z"
-    },
-    {
-      "stage": "copy",
-      "at": "2026-12-16T01:47:57Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T01:51:18Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T01:51:34Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-16T02:20:19Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-16T02:20:30Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T02:20:30Z",
-      "note": "COVER OPTIONS premarket-2026-12-16: a (same art, thermal hands) and c (wild, chip spool + red tape) in RM Inbox → Studio. Pick one; studio default is c, strategy preferred a (note: poster gate 'Editor art kept' fails if c is kept while the bookmark is reserved)."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-16T03:28:46Z"
-    },
-    {
-      "stage": "cover-finish",
-      "at": "2026-12-16T03:28:56Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T03:37:16Z",
-      "note": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-16T04:38:29Z"
-    },
-    {
-      "stage": "cover-finish",
-      "at": "2026-12-16T04:38:43Z"
-    },
-    {
-      "stage": "slide-art",
-      "at": "2026-12-16T04:41:31Z"
-    },
-    {
-      "stage": "slide-art",
-      "at": "2026-12-16T04:41:44Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T04:47:15Z",
-      "note": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop."
-    }
+ "id": "premarket-2026-12-16",
+ "started": "2026-12-16T01:38:43Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-16T01:38:43Z",
+   "note": "/premarket 2026-12-16"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-16T01:39:55Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-16T01:47:27Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-16T01:47:57Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T01:51:18Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T01:51:34Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-16T02:20:19Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-16T02:20:30Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T02:20:30Z",
+   "note": "COVER OPTIONS premarket-2026-12-16: a (same art, thermal hands) and c (wild, chip spool + red tape) in RM Inbox → Studio. Pick one; studio default is c, strategy preferred a (note: poster gate 'Editor art kept' fails if c is kept while the bookmark is reserved)."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-16T03:28:46Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-16T03:28:56Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T03:37:16Z",
+   "note": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-16T04:38:29Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-16T04:38:43Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-16T04:41:31Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-16T04:41:44Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T04:47:15Z",
+   "note": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop."
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-16T13:23:50Z",
+   "note": "from main into main"
+  }
+ ],
+ "command": "/premarket 2026-12-16",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "slide-art",
+ "updated": "2026-12-16T13:23:50Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "next": "slide build",
+ "cost": {
+  "session_pct": 3.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-16",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "slide-art",
-  "updated": "2026-12-16T04:47:15Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "next": "slide build",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 3.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 3.0,
-        "weekly_pct": 0.0,
-        "minutes": 9.1
-      }
-    },
-    "tokens": {
-      "input": 24,
-      "output": 5700,
-      "cache_read": 867678,
-      "cache_write": 88276,
-      "total": 961678
-    },
-    "minutes": 9.1,
-    "failovers": 0,
-    "finished": "2026-12-16T04:47:20+00:00",
-    "kind": "resume",
-    "total_pct": 27.0,
-    "runs": 3
+    "minutes": 9.1
+   }
   },
-  "_ref": "local",
-  "blocked": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop."
+  "tokens": {
+   "input": 24,
+   "output": 5700,
+   "cache_read": 867678,
+   "cache_write": 88276,
+   "total": 961678
+  },
+  "minutes": 9.1,
+  "failovers": 0,
+  "finished": "2026-12-16T04:47:20+00:00",
+  "kind": "resume",
+  "total_pct": 27.0,
+  "runs": 3
+ },
+ "blocked": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop."
 }
