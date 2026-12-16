@@ -172,3 +172,4 @@
 {"at": "2026-12-16T14:25:28+00:00", "kind": "resume", "slug": "postmarket-2026-12-16", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 395771, "minutes": 0.7, "status": "done"}
 {"at": "2026-12-16T14:54:21+00:00", "kind": "evening", "slug": "evening-2026-12-16", "account": "main", "accounts": ["main"], "session_pct": 84.0, "weekly_pct": 2.0, "tokens": 4739063, "minutes": 26.4, "status": "failed"}
 {"at": "2026-12-16T17:12:19+00:00", "kind": "revise", "slug": "midday-2026-12-16", "account": "main", "accounts": ["main"], "session_pct": 8.0, "weekly_pct": 0.0, "tokens": 2243270, "minutes": 101.6, "status": "done"}
+{"at": "2026-12-16T18:21:44+00:00", "kind": "revise", "slug": "evening-2026-12-16", "account": "main", "accounts": ["main"], "session_pct": 23.0, "weekly_pct": 2.0, "tokens": 5533188, "minutes": 63.5, "status": "failed"}

@@ -598,7 +598,7 @@
     ]
    },
    "cost": {
-    "session_pct": 84.0,
+    "session_pct": 23.0,
     "weekly_pct": 2.0,
     "account": "main",
     "accounts": [
@@ -606,23 +606,24 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 84.0,
+      "session_pct": 23.0,
       "weekly_pct": 2.0,
-      "minutes": 26.4
+      "minutes": 63.5
      }
     },
     "tokens": {
-     "input": 108,
-     "output": 30462,
-     "cache_read": 4533937,
-     "cache_write": 174556,
-     "total": 4739063
+     "input": 174,
+     "output": 31252,
+     "cache_read": 5101363,
+     "cache_write": 400399,
+     "total": 5533188
     },
-    "minutes": 26.4,
+    "minutes": 63.5,
     "failovers": 0,
-    "window_reset": true,
-    "finished": "2026-12-16T14:54:21+00:00",
-    "kind": "evening"
+    "finished": "2026-12-16T18:21:44+00:00",
+    "kind": "revise",
+    "total_pct": 107.0,
+    "runs": 2
    }
   },
   {
