@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-16T06:09:52Z",
    "note": "/flowviz 2026-12-16"
+  },
+  {
+   "stage": "topic-build",
+   "at": "2026-12-16T06:19:46Z"
   }
  ],
  "command": "/flowviz 2026-12-16",
  "pipeline": "reel",
  "status": "open",
- "stage": "start",
+ "stage": "topic-build",
  "next": "topic",
- "updated": "2026-12-16T06:09:52Z",
+ "updated": "2026-12-16T06:19:46Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
 }
