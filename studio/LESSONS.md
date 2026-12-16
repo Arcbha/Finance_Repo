@@ -41,9 +41,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 8 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** midday-2026-12-16 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
-- **Cleared before** on premarket-2026-12-11 by changing: `slides[2].copy[2]` → Gold lost about 4% of its price.; `slides[2].copy[4]` → DeepSeek's reported IPO may cut what clients pay Indian IT: our read.; `slides[3].copy[1]` → Tata Sons, the group's parent company, owes the RBI a listing plan today.; `slides[3].copy[2]` → The rule: list within 180 days of shareholder approval.
+- **Last seen:** midday-2026-12-16 — no sameness.md (freshness agent: review <slug>); measured close to premarket-2026-12-09 (top-3 0.724) but the review names nothing they share — look again at slide 06 vs premarket-2026-12-09 04; measured close to midday-2026-12-11 (top-3 0.
 - **Cleared before** on premarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
 ## Text contrast — failed in 7 of the last 10 posts
 - **Needs:** WCAG AA

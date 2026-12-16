@@ -8,7 +8,8 @@
     "small glow around the raised lamp",
     "tarpaulin-covered boat with glowing lamp",
     "dusk lamp glow warm light on water",
-    "dark ground with a soft glowing mass filling the right of the frame"
+    "dark ground with a soft glowing mass filling the right of the frame",
+    "ticker screen with one glowing green line rising, airbrushed trading room"
    ],
    "concepts": [
     "corner",
@@ -82,9 +83,6 @@
     "capitol dome on a ribbon swoosh cover",
     "green and maroon ribbon sweeping across the frame",
     "solid magenta highlight band behind the headline words",
-    "photo strip faded along the foot of slide",
-    "photo strip fading into the foot of the slide",
-    "photo strip fading along the foot of each slide",
     "art band across the top of a slide with text below",
     "art band along the foot of a slide with text above",
     "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
@@ -94,7 +92,9 @@
     "headline plus body text block with a photo band dissolving at the foot, on slide 6",
     "headline over body text",
     "dark-indigo photo band at the top of slides 2-7",
-    "dark-indigo band at top of slides with picture dissolving at its foot"
+    "dark-indigo band at top of slides with picture dissolving at its foot",
+    "dark full-bleed photographic band across the bottom third of the slide (slide 6)",
+    "slide 6 looks like midday-2026-12-11 slide 7: a pale text panel over a full-width photographic band that sits at the foot and fades into the slide, same edge structure"
    ],
    "concepts": [
     "frame",
@@ -113,7 +113,8 @@
     "gold bangle and coin stack close-up photos",
     "gold coins photo strip",
     "open ledger book photo at the foot",
-    "river of coins through a courtyard"
+    "river of coins through a courtyard",
+    "curled results sheet beside a coin stack"
    ],
    "concepts": [
     "coin",
@@ -349,7 +350,8 @@
     "giant numeral over headline over body",
     "big numeral over body text on panel",
     "giant percentage numeral at the right edge beside the first stat",
-    "giant numeral over headline over body (slide 5)"
+    "giant numeral over headline over body (slide 5)",
+    "giant rupee numeral bleeding off the frame edge"
    ],
    "concepts": [
     "bars",
@@ -406,7 +408,8 @@
     "two by two grid of stat cards",
     "2x2 grid of stat cards",
     "two by two stat card grid",
-    "2x2 grid of sector stat cards"
+    "2x2 grid of sector stat cards",
+    "cards-grid panel of company cards in a 2x2 grid"
    ],
    "concepts": [
     "arrow",
@@ -3223,7 +3226,8 @@
    "aliases": [
     "looping cover video",
     "box rocking side to side in a loop (video cover)",
-    "looping video cover rocking a photograph"
+    "looping video cover rocking a photograph",
+    "looping cover video over a photograph"
    ],
    "concepts": [
     "cover",
@@ -4744,16 +4748,6 @@
     "text-only"
    ]
   },
-  "E600": {
-   "name": "photo strip faded along the foot of slide",
-   "aliases": [],
-   "concepts": [
-    "fad",
-    "foot",
-    "photo",
-    "strip"
-   ]
-  },
   "E601": {
    "name": "gold bangle and coin stack close-up photos",
    "aliases": [],
@@ -4851,16 +4845,6 @@
     "avatar",
     "follow",
     "solo"
-   ]
-  },
-  "E610": {
-   "name": "photo strip fading along the foot of each slide",
-   "aliases": [],
-   "concepts": [
-    "fad",
-    "foot",
-    "photo",
-    "strip"
    ]
   },
   "E611": {
@@ -5391,6 +5375,174 @@
     "plus",
     "streak",
     "text"
+   ]
+  },
+  "E656": {
+   "name": "split-vertical two-panel picture above the headline",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "headline",
+    "photo",
+    "split-vertical",
+    "two-panel"
+   ]
+  },
+  "E657": {
+   "name": "magazine columns of body text",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "magazine",
+    "text"
+   ]
+  },
+  "E664": {
+   "name": "slogan/quote line stacked above a short body at the left (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "body",
+    "line",
+    "quote",
+    "short",
+    "slogan",
+    "stack"
+   ]
+  },
+  "E666": {
+   "name": "slogan line stacked above a short body at the left (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "body",
+    "line",
+    "short",
+    "slogan",
+    "stack"
+   ]
+  },
+  "E667": {
+   "name": "ticker screen with one glowing green line rising, airbrushed trading room",
+   "aliases": [],
+   "concepts": [
+    "airbrush",
+    "glow",
+    "green",
+    "line",
+    "ris",
+    "room",
+    "screen",
+    "ticker",
+    "trad"
+   ]
+  },
+  "E668": {
+   "name": "curled results sheet beside a coin stack",
+   "aliases": [],
+   "concepts": [
+    "coin",
+    "curl",
+    "result",
+    "sheet",
+    "stack"
+   ]
+  },
+  "E669": {
+   "name": "split-vertical two-panel picture above the headline",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "headline",
+    "photo",
+    "split-vertical",
+    "two-panel"
+   ]
+  },
+  "E670": {
+   "name": "giant rupee numeral bleeding off the frame edge",
+   "aliases": [],
+   "concepts": [
+    "bleed",
+    "edge",
+    "frame",
+    "giant",
+    "numeral",
+    "off",
+    "rupee"
+   ]
+  },
+  "E671": {
+   "name": "cards-grid panel of company cards in a 2x2 grid",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "cards-grid",
+    "company",
+    "grid",
+    "panel",
+    "x"
+   ]
+  },
+  "E672": {
+   "name": "magazine columns of body text",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "magazine",
+    "text"
+   ]
+  },
+  "E675": {
+   "name": "full-bleed dark photographic block at the bottom of the slide under a pale text zone",
+   "aliases": [
+    "pale text zone on the upper two thirds of the slide"
+   ],
+   "concepts": [
+    "block",
+    "dark",
+    "full-ble",
+    "pale",
+    "photographic",
+    "text",
+    "zone"
+   ]
+  },
+  "E702": {
+   "name": "flat data list in side column beside headline",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "flat",
+    "headline",
+    "list",
+    "side"
+   ]
+  },
+  "E714": {
+   "name": "garment-like soft-wash painted ground behind copy",
+   "aliases": [],
+   "concepts": [
+    "copy",
+    "garment-like",
+    "ground",
+    "paint",
+    "soft-wash"
+   ]
+  },
+  "E715": {
+   "name": "flat data list in side column beside headline",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "flat",
+    "headline",
+    "list",
+    "side"
    ]
   }
  },
@@ -6449,6 +6601,20 @@
     "light periwinkle field with two tall red door panels and a vertical stack of marks",
     "cyan field with one huge orange diagonal wedge crossing from bottom-left to right",
     "cyan field with a grid of small dark square chip cells filling the lower right"
+   ]
+  },
+  "midday-2026-12-16": {
+   "elements": [
+    "E605",
+    "E604",
+    "E451",
+    "E433"
+   ],
+   "phrases": [
+    "open ledger book photo at the foot",
+    "photo strip fading into the foot of the slide",
+    "four-panel comic grid of company cards",
+    "looping video cover over a photograph"
    ]
   }
  }
