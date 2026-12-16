@@ -1,0 +1,16 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-16 09:59 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/market/stock-market-news/stock-market-crash-nifty-50-dips-125-points-sensex-below-84-000-ril-hcl-tech-infosys-canara-bank-among-major-drags-11797396804840.html
+Published: 2026-12-16T10:53:01+05:30 · updated 2026-12-16T12:49:40+05:30
+Headline: Stock market crash: Nifty 50 dips 200 points, Sensex below 84,000; RIL, HCL Tech, Infosys, Canara Bank among major drags
+Standfirst: Stock market crash: Among the key benchmark indices, the BSE Sensex and the Nifty 50 are down by 0.75%, whereas the Bank Nifty index is down by near 1.50%
+
+Stock market crash: The key benchmark indices of the Indian stock market have been under pressure since early morning. The Nifty 50 index is down by 200 points and oscillating around 25,700. The BSE Sensex dipped nearly 800 points and slipped below 84,000 to 83,600.
+
+The Bank Nifty index is down 925 points and trading around 63,150. Among the major losers that dragged the key indices down are shares of HCL Tech and Union Bank of India, which crashed 4%; Infosys and LTM , which crashed 3%; and Bank of Baroda, Canara Bank, Trent, Bajaj Auto, TVS Motors and State Bank of India (SBI), which crashed around 2%. Sensex heavyweight Reliance Industries share price also crashed over 1%.
+
+Why is Indian markets down today? 3 reasonsAccording to stock market experts, weakness in the Indian stock market can be attributed to three major factors: weakness in the banking segment following the Supreme Court's ruling on pension revision for retired bank employees; weak global cues; and a lower risk appetite among investors. Banking segment under pressurePointing towards the weakness in the banking segment after the Supreme Court's ruling on retired bank employees, Gaurav Sharma, SEBI-Registered Stock Market Expert and Head of Equity Research at LiveMint, said, “Indian banking stocks are facing selling pressure today (December 16, 2026) due to a Supreme Court ruling on pension revisions for retired bank employees, concerns over upcoming Expected Credit Loss (ECL) provisioning norms, and weak global market cues.”Weak bias in global markets todayGaurav Sharma said that weak global cues are also a reason for weakness in the Indian stock market today. He said that the US stock market has crashed and the Dow Jones Industrial Average has turned negative in 2026.
+
+European market also ended lower on Tuesday. In Asian markets today, the Nikkei 225 and the Shanghai Index are trading flat, while the Hang Seng is down by around 0.75%. Lowering risk appetite of investors“A rising gold–silver ratio, alongside falling copper prices and weakness in global technology shares and cryptocurrencies, has historically been an important indicator of deteriorating risk appetite and tightening financial liquidity,” said Anindya Banerjee, Head of Commodity and Currency Research at Kotak NEO.
+
+Disclaimer: This story is for educational and informational purposes only. The views and recommendations above are those of individual analysts or broking companies, not Mint. We advise investors to check with certified financial experts before making any investment decisions.
