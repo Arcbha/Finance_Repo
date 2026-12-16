@@ -10,7 +10,11 @@
  },
  "seeds": {
   "from": "library",
-  "used": ["p0002", "p0525", "p0518"],
+  "used": [
+   "p0002",
+   "p0525",
+   "p0518"
+  ],
   "how": "p0002 gave the axis: C1121F lifted and warmed to signal D2402F; 780000 lifted out of the earth band to crimson 962019 (L 33, C 59); 669BBC deepened to slate 3B6A90 (+ slate_hi A6CBE4); FDF0D5 turned rose-grey to fog F5EAE7. p0525's D62828 informed red_deep A92A22 for the one red text slide; its orange and yellow dropped. p0518's FFFCF2 bleached to ghost FBF7F2 and 252422 warmed to ink 22171B (type and crow only, never a ground). Gain 22694E and soft 5E4D51 are mine. No more than 2 tokens within dE 6 of any one seed."
  },
  "theme": "crimson-ghost-fog",
@@ -21,7 +25,10 @@
  "counter_hi": "#A6CBE4",
  "gain": "#22694E",
  "loss": "#AE2A20",
- "ground": ["#F5EAE7", "#EBDAD6"],
+ "ground": [
+  "#F5EAE7",
+  "#EBDAD6"
+ ],
  "base": "#F5EAE7",
  "type": "#22171B",
  "type_soft": "#5E4D51",
@@ -30,30 +37,96 @@
  "scrim": "rgba(245,234,231,0.90)",
  "hairline": "rgba(34,23,27,0.16)",
  "roles": {
-  "fog": {"hex": "#F5EAE7", "role": "main light ground (slides 2, 4, 6, 8; cover c's paper world); ink 14.8:1, soft 6.7:1, loss_text 5.7:1, gain 5.6:1, slate 4.9:1"},
-  "fog2": {"hex": "#EBDAD6", "role": "second light (slides 3 and 7, panels, bands); ink 12.9:1, loss_text 4.9:1"},
-  "crimson": {"hex": "#962019", "role": "cover a ground behind the claim (the deep top of the red world); ghost type 7.8:1. Not earth (L 33, C 59)"},
-  "signal": {"hex": "#D2402F", "role": "the red of the ghost world (cover a art around the ghost), loss bars, loss numerals >= 96 px on fog (3.9:1); never body text on it"},
-  "red_deep": {"hex": "#A92A22", "role": "the one red text slide (5, wild numeral-bleed); ghost type 6.5:1"},
-  "ghost": {"hex": "#FBF7F2", "role": "chalk white: the ghost's sheet, type on crimson / red_deep, card faces; ink 16.3:1"},
-  "ink": {"hex": "#22171B", "role": "all type on fog and ghost; wordmark; Swipe footer; the crow's black in art"},
-  "soft": {"hex": "#5E4D51", "role": "secondary type on light grounds: date label on c, sources, sub-lines (6.7:1)"},
-  "loss_text": {"hex": "#AE2A20", "role": "loss figures and small loss text on fog (5.7:1)"},
-  "slate": {"hex": "#3B6A90", "role": "the overseas counter: US yields, Nasdaq, the EU side of the table; on fog 4.9:1 (>= 24 px)"},
-  "slate_hi": {"hex": "#A6CBE4", "role": "a small cool glint inside red art only, never type"},
-  "gain": {"hex": "#22694E", "role": "what held: steel rows and gain figures only; on fog 5.6:1"}
+  "fog": {
+   "hex": "#F5EAE7",
+   "role": "main light ground (slides 2, 4, 6, 8; cover c's paper world); ink 14.8:1, soft 6.7:1, loss_text 5.7:1, gain 5.6:1, slate 4.9:1"
+  },
+  "fog2": {
+   "hex": "#EBDAD6",
+   "role": "second light (slides 3 and 7, panels, bands); ink 12.9:1, loss_text 4.9:1"
+  },
+  "crimson": {
+   "hex": "#962019",
+   "role": "cover a ground behind the claim (the deep top of the red world); ghost type 7.8:1. Not earth (L 33, C 59)"
+  },
+  "signal": {
+   "hex": "#D2402F",
+   "role": "the red of the ghost world (cover a art around the ghost), loss bars, loss numerals >= 96 px on fog (3.9:1); never body text on it"
+  },
+  "red_deep": {
+   "hex": "#A92A22",
+   "role": "the one red text slide (5, wild numeral-bleed); ghost type 6.5:1"
+  },
+  "ghost": {
+   "hex": "#FBF7F2",
+   "role": "chalk white: the ghost's sheet, type on crimson / red_deep, card faces; ink 16.3:1"
+  },
+  "ink": {
+   "hex": "#22171B",
+   "role": "all type on fog and ghost; wordmark; Swipe footer; the crow's black in art"
+  },
+  "soft": {
+   "hex": "#5E4D51",
+   "role": "secondary type on light grounds: date label on c, sources, sub-lines (6.7:1)"
+  },
+  "loss_text": {
+   "hex": "#AE2A20",
+   "role": "loss figures and small loss text on fog (5.7:1)"
+  },
+  "slate": {
+   "hex": "#3B6A90",
+   "role": "the overseas counter: US yields, Nasdaq, the EU side of the table; on fog 4.9:1 (>= 24 px)"
+  },
+  "slate_hi": {
+   "hex": "#A6CBE4",
+   "role": "a small cool glint inside red art only, never type"
+  },
+  "gain": {
+   "hex": "#22694E",
+   "role": "what held: steel rows and gain figures only; on fog 5.6:1"
+  }
  },
  "slides": {
-  "1": {"ground": "#962019", "type": "#FBF7F2", "note": "option a; option c uses fog #F5EAE7 with ink #22171B"},
-  "2": {"ground": "#F5EAE7"},
-  "3": {"ground": "#EBDAD6"},
-  "4": {"ground": "#F5EAE7"},
-  "5": {"ground": "#A92A22", "type": "#FBF7F2"},
-  "6": {"ground": "#F5EAE7"},
-  "7": {"ground": "#EBDAD6"},
-  "8": {"ground": "#F5EAE7"}
+  "1": {
+   "ground": "#962019",
+   "type": "#FBF7F2",
+   "note": "option a; option c uses fog #F5EAE7 with ink #22171B"
+  },
+  "2": {
+   "ground": "#F5EAE7"
+  },
+  "3": {
+   "ground": "#EBDAD6"
+  },
+  "4": {
+   "ground": "#F5EAE7"
+  },
+  "5": {
+   "ground": "#A92A22",
+   "type": "#FBF7F2"
+  },
+  "6": {
+   "ground": "#F5EAE7"
+  },
+  "7": {
+   "ground": "#EBDAD6"
+  },
+  "8": {
+   "ground": "#F5EAE7"
+  }
  },
  "journey": "crimson world on the cover (the bad day as a place) -> fog paper for the reading slides, red only on what fell -> one red slide at the wild (Bank of Maharashtra) -> fog close. Slate only where the US or EU side is named.",
  "grade": "flat, even, slightly overcast; screenprint grain 4-6% on art; no glow, no sunset warmth",
- "avoid": ["navy / violet grounds (V-04)", "full-bleed hot magenta (V-02)", "cream / yellow grounds (evening-2026-12-11)", "teal / mint grounds (2026-12-09, 2026-12-10)", "earth or noir grounds"]
+ "avoid": [
+  "navy / violet grounds (V-04)",
+  "full-bleed hot magenta (V-02)",
+  "cream / yellow grounds (evening-2026-12-11)",
+  "teal / mint grounds (2026-12-09, 2026-12-10)",
+  "earth or noir grounds"
+ ],
+ "approved": [
+  "#F5EAE7",
+  "#FBF7F2",
+  "#22171B"
+ ]
 }

@@ -58,16 +58,20 @@
   {
    "stage": "unblocked",
    "at": "2026-12-16T18:27:06Z"
+  },
+  {
+   "stage": "cover-final",
+   "at": "2026-12-16T18:28:43Z"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "updated": "2026-12-16T18:27:06Z",
+ "stage": "cover-final",
+ "updated": "2026-12-16T18:28:43Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "flash",
  "progress": "",
  "next": "editor picks a or c in RM Inbox → Studio → Cover options",
  "cost": {
