@@ -43,18 +43,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-16T03:28:46Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-16T03:28:56Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "updated": "2026-12-16T03:28:46Z",
+ "stage": "cover-finish",
+ "updated": "2026-12-16T03:28:56Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "editor picks a or c, then Sol builds slides 2-8",
+ "next": "cover a finish",
  "cost": {
   "session_pct": 22.0,
   "weekly_pct": 2.0,
