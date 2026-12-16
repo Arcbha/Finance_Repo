@@ -39,13 +39,17 @@
    "stage": "blocked",
    "at": "2026-12-16T02:20:30Z",
    "note": "COVER OPTIONS premarket-2026-12-16: a (same art, thermal hands) and c (wild, chip spool + red tape) in RM Inbox → Studio. Pick one; studio default is c, strategy preferred a (note: poster gate 'Editor art kept' fails if c is kept while the bookmark is reserved)."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-16T03:28:46Z"
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-options",
- "updated": "2026-12-16T03:24:10Z",
+ "updated": "2026-12-16T03:28:46Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
