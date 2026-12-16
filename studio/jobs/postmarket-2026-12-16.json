@@ -14,16 +14,20 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-16T10:05:05Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T10:09:38Z"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts-plan",
- "updated": "2026-12-16T10:05:05Z",
+ "stage": "cover-strategy",
+ "updated": "2026-12-16T10:09:38Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist",
  "progress": "",
- "next": "colorist + cover options"
+ "next": "cover plates a,c"
 }
