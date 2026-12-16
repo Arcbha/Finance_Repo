@@ -26,16 +26,22 @@
   {
    "stage": "cover-plates",
    "at": "2026-12-16T10:26:39Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T10:26:40Z",
+   "note": "Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint."
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-plates",
- "updated": "2026-12-16T10:26:39Z",
+ "updated": "2026-12-16T10:26:40Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "cover concepts html + poster render + carousel --options"
+ "next": "cover concepts html + poster render + carousel --options",
+ "blocked": "Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint."
 }
