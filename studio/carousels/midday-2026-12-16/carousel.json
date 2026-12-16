@@ -52,13 +52,21 @@
    ],
    "who": "Rico Auto Industries",
    "picture": {
-    "subject": "a stock-ticker board in a cold grey trading room, one line glowing green beside a red printout of a quarterly loss",
+    "subject": "an airbrushed trading room: a ticker screen with one glowing green line rising steeply, a curled results printout on the desk ringed in brick red",
     "kind": "literal",
     "why": "the contradiction in one frame — a rising price on the same day as a loss statement",
-    "art": "photo"
+    "art": "airbrushed digital painting — same artist as the cover: a ticker screen with one glowing green rising line, a brick-red pen ring round the loss line of a curled printout"
    },
    "fact": "Close ₹103.24 on 16 Dec, a rise of 4.75% from ₹98.56; the stock ran up 12% the day before, 15 Dec, from ₹88.01; Q2 FY27 revenue ₹852.4 crore vs ₹627.4 crore; Q2 FY27 net loss ₹26.3 crore vs ₹17.7 crore profit (Y, YB, P, SA).",
-   "cite": "price16Dec"
+   "cite": "price16Dec",
+   "medium": "editor-art",
+   "textOn": "plate",
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png"
+   ],
+   "artFact": "Closing price ₹103.24, up 4.75% on the day, printed beside a quarterly loss.",
+   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
+   "frame": 0
   },
   {
    "type": "clip",
@@ -74,14 +82,34 @@
    ],
    "who": "Rico Auto Industries",
    "picture": {
-    "subject": "cast aluminium engine-housing parts laid out on a factory loading floor beside an open shipping crate",
+    "subject": "the cover's strapped cast-aluminium engine housing now resting on a warehouse loading floor beside an open wooden crate, orange straps loosened",
     "kind": "literal",
     "why": "the parts it makes, and the box that normally carries them by sea",
-    "art": "photo"
+    "art": "airbrushed digital painting — same artist as the cover: the strapped aluminium housing from the cover, landed on a warehouse floor beside an open crate, straps slack"
    },
    "follow3": "Follow The Rupee Magazine for the Q3 print and whether the carmakers pay the freight.",
    "fact": "Elevated operating cost of ₹46 crore in Q2 FY27, of which about ₹30 crore was temporary air freight; ocean transit stretched from five to ten weeks.",
-   "cite": "costHit"
+   "cite": "costHit",
+   "medium": "editor-art",
+   "textOn": "plate",
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png"
+   ],
+   "artFact": "The cast-aluminium engine housing landed on the warehouse floor beside an open crate, orange straps slack.",
+   "coverEcho": {
+    "element": "cast-aluminium engine housing strapped in cargo-orange freight straps",
+    "cover": "airborne over a teal sea bracing against a speed smear, container ship below",
+    "s3": "landed and still on a warehouse loading floor, straps slack, beside an open empty crate",
+    "context": "flying parts was the ₹46 crore decision: the same housing that flew now sits unloaded, waiting for the sea box"
+   },
+   "followStyle": "cargo-tag",
+   "followCarrier": "a cream paper cargo tag tied to the slack orange strap at the page foot, the follow line printed on the tag",
+   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
+   "frame": 0,
+   "art": "Airbrushed painting, same artist as the cover: the cover's strapped cast-aluminium engine housing, landed and still on a warehouse loading floor beside an open empty crate, orange straps slack, the speed smear dissolving into pale lilac mist; still, quiet upper ground keeps the plate and bullets clear and lands the point — the part that flew is now unloaded, waiting for the sea box.",
+   "copy": [
+    "Follow The Rupee Magazine for the Q3 print and whether the carmakers pay the freight."
+   ]
   },
   {
    "type": "clip",
@@ -92,17 +120,25 @@
    "block": "para",
    "who": "Rico Auto Industries",
    "picture": {
-    "subject": "a pallet of machined metal parts being loaded through the open door of an air-cargo freighter at dusk",
+    "subject": "a pallet of strapped cast-aluminium parts sliding through the open nose door of a cargo freighter on a speed smear, flat bright haze",
     "kind": "literal",
     "why": "the exact thing that cost ₹30 crore: parts that would have gone by sea going by air",
-    "art": "photo"
+    "art": "airbrushed digital painting — same artist as the cover: a pallet of strapped aluminium parts gliding through a freighter's open nose door on a soft speed smear, flat lilac haze, no dusk"
    },
    "fact": "Q2 FY27 EBITDA ₹5.9 crore (0.7% margin) vs ₹61.0 crore (9.7%) a year earlier; elevated operating cost ₹46 crore; revenue ₹852.4 crore vs ₹627.4 crore (P, T).",
    "cite": "ebitdaQ2",
    "copy": [
     "EBITDA is operating profit before interest, tax and depreciation: what the factory earned before financing and accounting charges.",
     "Air freight is sending a part by plane, not ship: costlier per kilo, used when a plant line would otherwise stop."
-   ]
+   ],
+   "medium": "editor-art",
+   "textOn": "plate",
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png"
+   ],
+   "artFact": "A pallet of strapped aluminium parts gliding through the open nose door of an air-cargo freighter.",
+   "src": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
+   "frame": 0
   },
   {
    "type": "clip",

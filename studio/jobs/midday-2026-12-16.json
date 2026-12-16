@@ -57,13 +57,17 @@
   {
    "stage": "cover-final",
    "at": "2026-12-16T15:38:51Z"
+  },
+  {
+   "stage": "slides-2-4",
+   "at": "2026-12-16T15:41:53Z"
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-final",
- "updated": "2026-12-16T15:38:51Z",
+ "stage": "slides-2-4",
+ "updated": "2026-12-16T15:41:53Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
