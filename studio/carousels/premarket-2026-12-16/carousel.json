@@ -27,10 +27,7 @@
    "who": "retail investors",
    "cite": "tariff17",
    "dek": "A tariff pact is on paper; the tech sell-off is not over. Retail investors will see both at the open.",
-   "poster": {
-    "slug": "premarket-2026-12-16-cover",
-    "src": "studio/posters/premarket-2026-12-16-cover/poster.jpg"
-   }
+   "poster": "premarket-2026-12-16-cover"
   },
   {
    "type": "clip",
@@ -102,7 +99,20 @@
    "deb": null,
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-2-thermal-indices.png"
-   ]
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+   "component": "data",
+   "layout": "data",
+   "look": "2",
+   "palette": {
+    "ground": "#E4F3F7",
+    "accent": "#B3260A"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "thermal",
+   "kicker": "The set-up",
+   "leaderFace": "none"
   },
   {
    "type": "clip",
@@ -151,7 +161,26 @@
    "cite": "sp500",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-3-thermal-open-hand.png"
-   ]
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
+   "component": "signature",
+   "layout": "signature-follow",
+   "look": "3",
+   "palette": {
+    "ground": "#F4F5F7",
+    "accent": "#3546D6"
+   },
+   "textOn": "scrim",
+   "chromeInk": "dark",
+   "medium": "thermal",
+   "kicker": "The Fed",
+   "leaderFace": "none",
+   "coverEcho": {
+    "element": "open hand",
+    "cover": "premarket-2026-12-16-cover",
+    "s3": "the same open hand, palm up and cooling, on the server-rack aisle",
+    "context": "the cover's hand that held the deal, now let go — the AI trade slipping out of it"
+   }
   },
   {
    "type": "clip",
@@ -203,7 +232,20 @@
    "cite": "tariff17",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-4-thermal-signed-page.png"
-   ]
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
+   "component": "deal",
+   "layout": "deal",
+   "look": "4",
+   "palette": {
+    "ground": "#FDE8DE",
+    "accent": "#16734B"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "thermal",
+   "kicker": "The deal",
+   "leaderFace": "none"
   },
   {
    "type": "clip",
@@ -256,7 +298,20 @@
    "cite": "tariff17",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-5-thermal-containers.png"
-   ]
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-5.png",
+   "component": "wild",
+   "layout": "wild",
+   "look": "5",
+   "palette": {
+    "ground": "#E4F3F7",
+    "accent": "#3546D6"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "thermal",
+   "kicker": "Two doors",
+   "leaderFace": "none"
   },
   {
    "type": "clip",
@@ -309,7 +364,20 @@
    "cite": "coastal",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-6-thermal-shrimp-textile.png"
-   ]
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-6.png",
+   "component": "explainer",
+   "layout": "explainer",
+   "look": "6",
+   "palette": {
+    "ground": "#FDE8DE",
+    "accent": "#16734B"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "thermal",
+   "kicker": "In focus",
+   "leaderFace": "none"
   },
   {
    "type": "clip",
@@ -342,7 +410,20 @@
    "cite": "giftnifty",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-7-thermal-clock-calendar.png"
-   ]
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-7.png",
+   "component": "proof",
+   "layout": "proof",
+   "look": "7",
+   "palette": {
+    "ground": "#E4F3F7",
+    "accent": "#B3260A"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "thermal",
+   "kicker": "Watch list",
+   "leaderFace": "none"
   },
   {
    "type": "end",
@@ -373,7 +454,68 @@
    ],
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-8-thermal-phone-face-down.png"
-   ]
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-8.png",
+   "component": "follow",
+   "layout": "end",
+   "look": "8",
+   "palette": {
+    "ground": "#FDE8DE",
+    "accent": "#3546D6"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "thermal",
+   "kicker": "Tomorrow",
+   "leaderFace": "none"
   }
- ]
+ ],
+ "coverTest": {
+  "claim": "Trade deal signed. AI trade is not.",
+  "tension": "AI trade is not",
+  "focal": "a chip cooling and slipping in a loosening grip, opposite a hand holding the signed folder",
+  "oneThing": "The deal is closed; the AI trade is coming loose.",
+  "gap": "why only the chip is running cold",
+  "typePx": 104,
+  "contrast": 11.4,
+  "score": 5,
+  "style": "thermal-camera macro of two hands, cool field, single hot accent on the object that carries the news",
+  "artwork": {
+   "offered": 96,
+   "looked": "bm-20261128-191440-shots-32",
+   "chose": "bm-20261128-191440-shots-32-premarket-2026-12-16",
+   "why": "Editor picked option a (same art, thermal hands) on the options view: the editor's own two-hand picture is kept and re-shot through a thermal camera, so the art stays the editor's and the news reads as heat leaving the chip.",
+   "taste": {
+    "from": [
+     "20261128-191440-shots-32"
+    ],
+    "took": "one clear focal object, type on a clean field beside it"
+   }
+  },
+  "mode": "reimagine",
+  "base": "studio/posters/premarket-2026-12-16-cover/assets/base-editor-art-x4.png",
+  "language": {
+   "medium": "photo",
+   "kept": "the editor's two-hand composition, the signed folder against the cooling chip, one hot accent on the object that carries the news",
+   "fresh": "shot it through a thermal camera: the folder holds its heat, the chip runs cold and slips in the loosening grip; colour only from the post's thermal ramp in color.json"
+  },
+  "tensionWord": "not",
+  "label": "16 December · Open",
+  "story": {
+   "news": "India and the US signed an interim trade pact, while the AI trade sold off overnight.",
+   "shows": "Two hands through a thermal camera: one holds the signed folder, the other lets a cooling chip slip.",
+   "mode": "metaphor",
+   "why": "The folder keeps its heat — the deal is closed; the chip runs cold and loose — the AI trade is not."
+  },
+  "inspiration": [
+   {
+    "ref": "bm-20261128-191440-shots-32",
+    "took": "the two hands and the single hot accent on the object that carries the news",
+    "ours": "re-shot through a thermal camera: one hand keeps the signed folder warm, the other lets the chip cool and slip; type on the cool field below"
+   }
+  ],
+  "route": "new",
+  "artIsDrawing": false,
+  "artMedium": "photo"
+ }
 }

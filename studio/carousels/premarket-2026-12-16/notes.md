@@ -69,10 +69,10 @@ The trade deal is signed. The AI trade is not. Watch 09:15.
 ## Structure
 ```
 HOOK: The trade deal is signed — the AI trade is not.
-SET-UP: India–US interim pact signed in Miami (17% tariff, 1,850+ lines exempt); overnight the S&P 500 fell 1.3% and the Nasdaq 100 0.9%.
-BUT: The trade news is knowable and mostly priced; the AI unwind arrives on top of it tonight with US retail sales.
-THEREFORE: But which part of the market gets the good news — the exporter or the index?
-PROOF: (1) Data set-up: GIFT Nifty ≈25,885 vs Nifty 25,900.60; Sensex 84,459.91. (2) Global: S&P 500 −1.3%, Oracle +9.4%, JPMorgan & Jefferies cut S&P targets. (3) India macro: rupee 91.99. (4) Geopolitics: 17% vs 20% China, India–EU pact stalled.
-PAYOFF: Two trades, one open: the trade deal is signed, the AI trade is not.
-CLOSE: Watch list at IST times, follow slide — no buy or sell call.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): The deal is on paper at 17% while the AI trade unwinds overnight on rate fears.
+BODY 1 — insight: The tariff pact is knowable and mostly priced; the AI unwind arrives on top of it tonight.
+REHOOK 1: Overnight, the AI trade let go — again.
+BODY 2 — insight: One tariff list opens two doors — India at 17%, China and Vietnam at 20% — so the exporter and the index part ways.
+CTA: Follow The Rupee Magazine — tariffs signed, chips sold. Watch list at IST times, no buy or sell call.
 ```

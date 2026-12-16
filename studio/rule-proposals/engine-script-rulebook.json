@@ -2,13 +2,14 @@
  "id": "engine-script-rulebook",
  "kind": "engine",
  "gate": "Script rulebook",
- "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-10, postmarket-2026-12-11): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: structure map has no `HOOK:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `LOCK-IN:` line (§1 — hook, l",
+ "why": "'Script rulebook' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-10, postmarket-2026-12-11, premarket-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: structure map has no `LOCK-IN:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: structure map has no `BODY 1:` line (§1 — hook,",
  "posts": [
   "midday-2026-12-10",
-  "postmarket-2026-12-11"
+  "postmarket-2026-12-11",
+  "premarket-2026-12-16"
  ],
  "status": "pending",
  "created": "2026-12-10T16:16:09Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-16T04:38:39Z"
+ "updated": "2026-12-16T04:45:08Z"
 }

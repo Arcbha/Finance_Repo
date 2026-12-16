@@ -4943,74 +4943,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:13:42Z",
-   "changed": 30,
-   "changes": [
-    {
-     "path": "slides[1].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#FAF7FD"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].coverEcho.context",
-     "from": null,
-     "to": "the cover's courier carried the RBI's demand out; here the answer comes back ref"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#E3DAF0"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": null,
-     "to": "#EEE8F6"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "So no one can stall the vote from that side.",
-     "to": "So the vote moves without that holder."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:44:28Z",
@@ -5234,6 +5166,74 @@
      "path": "slides[2].palette.ground",
      "from": "#F3EC7A",
      "to": "#FAF6C8"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T04:43:48Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].component",
+     "from": null,
+     "to": "data"
+    },
+    {
+     "path": "slides[1].layout",
+     "from": null,
+     "to": "data"
+    },
+    {
+     "path": "slides[1].look",
+     "from": null,
+     "to": "2"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": null,
+     "to": "thermal"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#B3260A"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[1].textOn",
+     "from": null,
+     "to": "ground"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].component",
+     "from": null,
+     "to": "signature"
+    },
+    {
+     "path": "slides[2].layout",
+     "from": null,
+     "to": "signature-follow"
+    },
+    {
+     "path": "slides[2].look",
+     "from": null,
+     "to": "3"
     }
    ]
   }

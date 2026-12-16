@@ -68,13 +68,18 @@
   {
    "stage": "slide-art",
    "at": "2026-12-16T04:41:44Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T04:47:15Z",
+   "note": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop."
   }
  ],
  "command": "/premarket 2026-12-16",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "slide-art",
- "updated": "2026-12-16T04:41:44Z",
+ "updated": "2026-12-16T04:47:15Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -108,5 +113,6 @@
   "total_pct": 24.0,
   "runs": 2
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop."
 }
