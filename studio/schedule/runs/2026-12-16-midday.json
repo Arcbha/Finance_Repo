@@ -3,8 +3,7 @@
   "recurring": "midday",
   "date": "2026-12-16",
   "slug": "midday-2026-12-16",
-  "status": "failed",
+  "status": "choose",
   "started": "2026-12-16T12:38:41+05:30",
-  "finished": "2026-12-16T13:10:39+05:30",
-  "error": "render, concepts and `--options` commands. The briefs are saved at `/tmp/brief-4d.md` and `/tmp/brief-4e.md`. The job is blocked with this note, and `schedule.py finish` is marked failed. - **Next:** a Sol or Sonnet coordinator, or a working Flash relay, continues from `cover-concepts`. That ends at the Studio cover-options checkpoint. Slides 2–8, the audit and the desk review are still to do."
+  "stage": "cover-options"
 }
