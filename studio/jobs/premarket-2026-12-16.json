@@ -1,0 +1,18 @@
+{
+ "id": "premarket-2026-12-16",
+ "started": "2026-12-16T01:38:43Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-16T01:38:43Z",
+   "note": "/premarket 2026-12-16"
+  }
+ ],
+ "command": "/premarket 2026-12-16",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "updated": "2026-12-16T01:38:43Z",
+ "branch": "main",
+ "where": "github"
+}
