@@ -1,95 +1,97 @@
 {
- "id": "premarket-2026-12-16",
- "started": "2026-12-16T01:38:43Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-16T01:38:43Z",
-   "note": "/premarket 2026-12-16"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-16T01:39:55Z"
-  },
-  {
-   "stage": "facts-plan",
-   "at": "2026-12-16T01:47:27Z"
-  },
-  {
-   "stage": "copy",
-   "at": "2026-12-16T01:47:57Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-16T01:51:18Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-16T01:51:34Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-16T02:20:19Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-16T02:20:30Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-16T02:20:30Z",
-   "note": "COVER OPTIONS premarket-2026-12-16: a (same art, thermal hands) and c (wild, chip spool + red tape) in RM Inbox → Studio. Pick one; studio default is c, strategy preferred a (note: poster gate 'Editor art kept' fails if c is kept while the bookmark is reserved)."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-16T03:28:46Z"
-  },
-  {
-   "stage": "cover-finish",
-   "at": "2026-12-16T03:28:56Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-16T03:37:16Z",
-   "note": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
-  }
- ],
- "command": "/premarket 2026-12-16",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "cover-finish",
- "updated": "2026-12-16T03:37:16Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "next": "cover a finish",
- "cost": {
-  "session_pct": 22.0,
-  "weekly_pct": 2.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "premarket-2026-12-16",
+  "started": "2026-12-16T01:38:43Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-16T01:38:43Z",
+      "note": "/premarket 2026-12-16"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-16T01:39:55Z"
+    },
+    {
+      "stage": "facts-plan",
+      "at": "2026-12-16T01:47:27Z"
+    },
+    {
+      "stage": "copy",
+      "at": "2026-12-16T01:47:57Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-16T01:51:18Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-16T01:51:34Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-16T02:20:19Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-16T02:20:30Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-16T02:20:30Z",
+      "note": "COVER OPTIONS premarket-2026-12-16: a (same art, thermal hands) and c (wild, chip spool + red tape) in RM Inbox → Studio. Pick one; studio default is c, strategy preferred a (note: poster gate 'Editor art kept' fails if c is kept while the bookmark is reserved)."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-16T03:28:46Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-16T03:28:56Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-16T03:37:16Z",
+      "note": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 22.0,
-    "weekly_pct": 2.0,
-    "minutes": 45.3
-   }
+  "command": "/premarket 2026-12-16",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-finish",
+  "updated": "2026-12-16T03:37:16Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "next": "cover a finish",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 8.9
+      }
+    },
+    "tokens": {
+      "input": 16,
+      "output": 2983,
+      "cache_read": 494115,
+      "cache_write": 77400,
+      "total": 574514
+    },
+    "minutes": 8.9,
+    "failovers": 0,
+    "finished": "2026-12-16T03:37:21+00:00",
+    "kind": "revise",
+    "total_pct": 24.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 102,
-   "output": 28928,
-   "cache_read": 4186655,
-   "cache_write": 199809,
-   "total": 4415494
-  },
-  "minutes": 45.3,
-  "failovers": 0,
-  "finished": "2026-12-16T02:20:36+00:00",
-  "kind": "premarket"
- },
- "_ref": "local",
- "blocked": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
+  "_ref": "local",
+  "blocked": "Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish)."
 }
