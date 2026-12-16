@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-16",
+  "edition": "midday",
+  "status": "menu",
+  "made": "2026-12-16T11:52:00+05:30",
+  "decide_by": "2026-12-16T12:30:00+05:30",
+  "top": "c1",
+  "excluded": [
+    {
+      "subject": "India-US trade deal: 17% tariff on eligible goods, 1,850+ exemptions, Trump's 'cut duties on all US industrial goods' remark (premarket slide 1)",
+      "why": "premarket-2026-12-16 pick; also the deep-dive subject of 2026-12-15 midday c2/c3 — midday candidates may only take a new angle on it"
+    },
+    {
+      "subject": "GIFT Nifty pointing ~141 points down at 6:35 am; global cues (premarket slide 2)",
+      "why": "premarket-2026-12-16 pick"
+    },
+    {
+      "subject": "Rupee slips to 92.10 / 91.99 against the dollar (premarket slide)",
+      "why": "premarket-2026-12-16 pick; rupee deep dives 2026-12-11 evening c4 and 2026-12-14 midday c2"
+    },
+    {
+      "subject": "EU trade pact slipping, market reaction (premarket slide)",
+      "why": "premarket-2026-12-16 pick"
+    },
+    {
+      "subject": "Trade-deal movers: 30 stocks in 15 sectors, shrimp exporters, textile/gems beneficiaries (premarket slide and follow-ups)",
+      "why": "premarket-2026-12-16 pick (Mint trade-deal mover lists)"
+    },
+    {
+      "subject": "Swiggy / Instamart",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "Sagarmala",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "HFCL",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "Tata Sons",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "Jewellery retailers",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "India's 10-year benchmark bond",
+      "why": "deep dive 2026-12-11 evening c1 (today's bond move is listed below as a non-repeat candidate)"
+    },
+    {
+      "subject": "SAIL OFS",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "Carlsberg IPO",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "AJAX Engineering",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "November retail inflation at 6.17%",
+      "why": "deep dive 2026-12-14 evening c1"
+    },
+    {
+      "subject": "GAIL",
+      "why": "deep dive 2026-12-15 midday c1"
+    },
+    {
+      "subject": "Bima Sugam",
+      "why": "deep dive within the last 7 days"
+    },
+    {
+      "subject": "Post-market 2026-12-16 roundup",
+      "why": "not built yet (15:20 build); menu cannot repeat it"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "ITC Infotech's merger with Happiest Minds: 25 shares of ITC Infotech for every 81 shares of Happiest Minds, and a separate listing",
+      "title": "Happiest Minds merges into ITC Infotech; new listing",
+      "cover_claim": "Swap ratio erases Happiest Minds, lists IT arm",
+      "why_today": "Live in today's session: ITC told the exchanges on Wednesday morning that its IT arm bought 1.67 crore Happiest Minds shares (11% of the company) from promoter Ashok Soota's LLP; Happiest Minds traded 1% lower at Rs 293.45 on BSE at 10:15 am, ITC flat at Rs 299.35.",
+      "angle": "The headline number is the swap ratio, but the real story is an ITC with a listed IT company: a company that was only ever an FMCG-and-cigarettes stock now owns a listed software arm — what 73.4% promoter stake means for ITC shareholders, why the ratio values Happiest Minds as a service business rather than at its crash-era price, and what to watch between the vote, NCLT and listing day.",
+      "not_a_repeat": "Not in today's premarket picks (trade deal, GIFT Nifty, rupee, EU pact); no IT-services or ITC deep dive in the last 7 days; postmarket 2026-12-16 not built yet.",
+      "figures": [
+        "1.67 crore shares = 11% of Happiest Minds bought from Ashok Soota Medical Research LLP (Mint, 16 Dec 2026, citing ITC's exchange filing)",
+        "Swap: 25 ITC Infotech shares for every 81 Happiest Minds shares; ITC to hold 73.4% of the merged company (Mint, 16 Dec 2026)",
+        "Happiest Minds Rs 293.45 (-1%, BSE 10:15 am 16 Dec), ITC Rs 299.35 (Mint, 16 Dec 2026)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/stock-market-news/merger-news-itc-infotech-acquires-1-67-cr-shares-of-happiest-minds-separate-listing-planned-know-ratio-stock-impact-11797396700271.html"
+        },
+        {
+          "outlet": "BSE/NSE corporate announcement (ITC filing, via the Mint report)",
+          "url": "https://www.moneycontrol.com/news/business/companies/  (to be replaced: writer must pull ITC's actual exchange filing on bseindia.com/NSE announcements)"
+        }
+      ],
+      "sources_note": "All three figures come from the Mint report reading ITC Infotech's share purchase agreement filing to the exchanges, plus the CCI approval earlier this month. The second source must be ITC's own exchange filing (BSE/NSE corporate announcements) before the numbers go on screen; swap ratio and 11% stake should both appear there. A second full-outlet report (ET/Mint again) on the ratio should replace the placeholder before build."
+    },
+    {
+      "id": "c2",
+      "lens": "macro",
+      "subject": "The Eighth Pay Commission's salary and pension revision versus the fiscal deficit target",
+      "title": "Pay raise adds 0.5% of GDP; deficit stays 4.3%",
+      "cover_claim": "No room at the top for a pay raise",
+      "why_today": "In play today: Morgan Stanley's note dated 15 Dec, reported Wednesday morning, argues India will hold its fiscal deficit target at 4.3% of GDP in FY28 and absorb a pay revision costing 0.3–0.5% of GDP — the day after traders flagged 'fiscal and supply pressures' as the limit on the bond rally.",
+      "angle": "Everyone explains the pay bill; nobody explains the trade-off — the commission covers about 4.85 million employees and 6.87 million pensioners with revised pay retroactive from January 2026, while the government wants central debt near 50% of GDP by March 2031 and the RBI has just taken the repo to 6%. The mechanism: when the deficit is fixed in rupee terms, the only choices left are taxes, subsidies and how much the Centre borrows.",
+      "not_a_repeat": "Today's premarket carried the trade deal, GIFT Nifty, rupee and EU pact — not pay revision or the fiscal path; no pay/fiscal deep dive in the last 7 days (the 7-day repeats were the rupee, retail inflation and the 10-year bond); postmarket not built.",
+      "figures": [
+        "0.3%–0.5% of GDP: estimated cost of the salary and pension revision; FY28 deficit target retained at 4.3% of GDP (Morgan Stanley note, 15 Dec 2026, via ET, 16 Dec 2026)",
+        "Eighth Pay Commission covers ~4.85 million central government employees and 6.87 million pensioners; recommendations by May 2027; revised pay retroactive from January 2026 (ET, 16 Dec 2026)",
+        "RBI raised rates 50 bps to 6% earlier this month; wage and pension bill seen rising 10%–20% (ET, 16 Dec 2026)"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/economy/finance/indias-once-in-a-decade-government-pay-revision-could-force-a-rethink-of-its-fiscal-deficit-plans/articleshow/136778424.cms"
+        },
+        {
+          "outlet": "Second source needed: the Morgan Stanley note itself or a second outlet on the same numbers (ET is the only outlet carrying the 0.3–0.5% / 4.3% figures so far)",
+          "url": "https://www.morganstanley.com/ideas  (writer must find the note or a second report with the same two numbers; the government's Budget-at-a-glance / fiscal deficit table is the primary anchor for 4.3%)"
+        }
+      ],
+      "sources_note": "0.3%–0.5% of GDP, the 4.3% FY28 target, the 10%–20% bill rise and the 4.85m/6.87m headcount are all from the single ET report of the Morgan Stanley note. A second source carrying the same two headline numbers — the brokerage note itself, a second outlet, or the government's fiscal deficit table for the 4.3% anchor — is required before build; otherwise the post must lean on figures the ET report and the government documents both state."
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "Gold's worst year since 2013: down ~14% in 2026 after a 60%+ 2025 rally, with the market pricing Fed hikes for 2027",
+      "title": "Gold's worst year since 2013: fear did not set it",
+      "cover_claim": "Gold's worst year: hikes, not fear, set price",
+      "why_today": "In play today: Mint's golden-futures report filed 11:32 IST with spot gold at $3,682.05 on Wednesday, down 0.6%, and MCX gold down 1% at Rs 1,26,006 per 10 grams — while traders put an 83% probability on a Fed rate hike in January.",
+      "angle": "Gold is not falling because fear has gone — it is falling because the dollar sits near a 21-month high and real yields are rising, so the cost of holding an asset that pays nothing is the highest it has been in years. That is the mechanism nobody's headline explains: when the Fed is expected to hike, gold's 'insurance' price has to fall until the yield premium it gives up looks fair. What it means for the Indian saver holding gold as a hedge.",
+      "not_a_repeat": "Pre-market slides were the trade deal, GIFT Nifty, rupee and EU pact; the rupee and inflation deep dives from the last 7 days are different subjects; no gold deep dive in the last 7 days; postmarket not built.",
+      "figures": [
+        "Gold down ~14% in 2026, its worst annual showing since 2013 and first annual fall in four years, after a 60%+ gain in 2025 (Mint, 16 Dec 2026)",
+        "Spot gold $3,682.05/oz (-0.6%), MCX gold Rs 1,26,006 per 10 g (-1%); US dollar near a 21-month high (Mint, 16 Dec 2026)",
+        "83% probability of a January Fed rate hike, per CME FedWatch (Mint, 16 Dec 2026)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/commodities/gold-price-forecast-can-it-recover-after-worst-year-since-2013-kitco-expert-says-patience-is-your-best-trade-right-now-11797400211857.html"
+        },
+        {
+          "outlet": "Second source needed: a second outlet or print-feed report on the same two numbers (spot price and the 2026 decline); no primary page yet",
+          "url": "https://www.kitco.com/  (Kitco is quoted in the report — its cited commentary page plus a second outlet's gold wrap are the two anchors; the 83% FedWatch number should be checked against CME FedWatch directly)"
+        }
+      ],
+      "sources_note": "All three figures sit in one Mint report (filed 11:32 IST, 16 Dec). The Kitco expert commentary it quotes is a second named voice but not an independent outlet; the writer must find a second full outlet report carrying the ~14% / $3,682 numbers and check the 83% against CME FedWatch before anything goes on screen. Do not use the 2025 '60%+' gain unless a second source confirms it."
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "Rico Auto Industries: up 7% in a weak market, 17% in a week, after reporting a Q2 net loss of Rs 26.3 crore on air freight",
+      "title": "Rico Auto up 7% while its profit was a loss",
+      "cover_claim": "7% rally after a loss: freight ate the profit",
+      "why_today": "Live today: the auto-ancillary stock jumped 7% on Wednesday (filed 10:15 IST) against a falling Nifty, extending a 16.44% weekly gain, after rallying nearly 12% the previous session — even though Q2 FY27 was a net loss.",
+      "angle": "The market is buying a freight story, not a growth story: ocean transit time doubled from five weeks to 10, so Rico air-freighted parts to lock in new export programmes, spent Rs 46 crore extra, and turned a Rs 17.7-crore profit into a Rs 26.3-crore loss on Rs 852.4 crore revenue. Explain why that cost is one-off, what the price-recovery talks with customers (including BMW) by mid-December mean, and why 'temporary' is the whole bet.",
+      "not_a_repeat": "Not a premarket or postmarket pick today (premarket: trade deal, GIFT Nifty, rupee, EU pact; postmarket not built); no auto-ancillary or Rico Auto deep dive in the last 7 days.",
+      "figures": [
+        "Rico Auto +7% Wednesday, +16.44% in a week, +12.20% in two weeks, but -17.38% in three months and -24.60% YTD (Mint, 16 Dec 2026)",
+        "Q2 FY27 revenue Rs 852.4 crore (vs Rs 627.4 crore a year ago); net loss Rs 26.3 crore (vs Rs 17.7 crore profit); operating costs up Rs 46 crore on air freight (Mint, 16 Dec 2026)",
+        "Ocean freight transit time doubled from five weeks to 10; shipments reverted to normal sea freight since November (Mint, 16 Dec 2026)"
+      ],
+      "sources": [
+        {
+          "outlet": "Livemint",
+          "url": "https://www.livemint.com/market/stock-market-news/rico-auto-industries-stock-in-fast-lane-shares-jump-7-gain-17-in-a-week-whats-driving-momentum-check-key-levels-11797394842941.html"
+        },
+        {
+          "outlet": "Second source needed: the company's Q2 FY27 results release / cover letter (BSE/NSE announcement) or an ET/Mint report on the same numbers",
+          "url": "https://www.bseindia.com/corporates/  (writer must pull Rico Auto's Q2 FY27 exchange filing for revenue, loss and the Rs 46 crore cost, plus a market-price source for the 7% move)"
+        }
+      ],
+      "sources_note": "The Mint report carries the returns and the Q2 numbers; a second outlet or the company's own Q2 filing is required for revenue, loss and cost before build. Analyst targets and 'support Rs 96-97' are levels, not figures to stand on."
+    },
+    {
+      "id": "c5",
+      "lens": "sector",
+      "subject": "Government bond yields tick back up: 10-year at 7.2073% as Brent rebounds to $84 and US yields rise",
+      "title": "Bond yields tick up as oil and US yields rise",
+      "cover_claim": "Bonds stopped rallying; oil set the price",
+      "why_today": "In play today: the benchmark 6.94% 2036 bond yield was at 7.2073% by 10:55 am IST, off Tuesday's three-week low after falling 6 basis points over three sessions, with Brent at $84 a barrel and the 10-year US Treasury yield at 4.8512%.",
+      "angle": "A 6-basis-point rally in three sessions is not a trend, it is oil and a US yield doing the work. Explain the mechanism: India imports about 85% of its crude, so higher Brent raises inflation and forces RBI to keep rates high, which pushes yields up; at the same time year-end trading is thin and supply is heavy, so the fiscal worry is the ceiling on any rally.",
+      "not_a_repeat": "The 10-year bond was the deep-dive subject on 2026-12-11 evening (c1) — this is the opposite direction (rally halting on oil and US yields, not the new 10-year sale); today's premarket carried the trade deal, GIFT Nifty, rupee and EU pact; postmarket not built.",
+      "figures": [
+        "Benchmark 6.94% 2036 bond yield 7.2073% at 10:55 am IST, up marginally after easing 6 bps over the previous three sessions (ET, 16 Dec 2026)",
+        "Brent crude at $84 a barrel, bouncing off four-month lows; US 10-year Treasury yield up 1.5 bps to 4.8512% (ET, 16 Dec 2026)",
+        "New 7.21% 2036 note yield 7.1843%; overnight index swaps 1-year 6.5550%, 5-year 6.41% (ET, 16 Dec 2026)"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/bonds/indian-bonds-tiptoe-as-oil-us-yields-turn-higher/articleshow/136778732.cms"
+        },
+        {
+          "outlet": "NSE/CCIL benchmark yield and a second outlet's bond wrap (e.g. Mint/Reuters copy) for the same yields",
+          "url": "https://www.nseindia.com/market-data/debt-market  (writer must pull the same-day benchmark 2036 yield and Brent from a second source; a second outlet's bond wrap is also acceptable)"
+        }
+      ],
+      "sources_note": "All yields, Brent and US yields come from one ET report (filed 11:03 IST, 16 Dec). The writer must find a second outlet's bond wrap (or the NSE/CCIL benchmark page and a Brent quote from a primary source) carrying the same 7.2073% and $84 before build. Caution: the 10-year bond was a deep-dive subject on 11 Dec; the desk-editor may prefer to drop this candidate if the top two are strong."
+    }
+  ]
+}
