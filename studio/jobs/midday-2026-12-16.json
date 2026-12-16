@@ -1,73 +1,76 @@
 {
-  "id": "midday-2026-12-16",
-  "started": "2026-12-16T07:08:36Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-16T07:08:36Z",
-      "note": "/deepdive midday 2026-12-16"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-16T07:13:59Z"
-    },
-    {
-      "stage": "facts-plan",
-      "at": "2026-12-16T07:19:02Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T07:22:25Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-16T07:22:40Z"
-    },
-    {
-      "stage": "cover-plates",
-      "at": "2026-12-16T07:28:02Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-16T07:40:26Z",
-      "note": "Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint."
-    }
+ "id": "midday-2026-12-16",
+ "started": "2026-12-16T07:08:36Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-16T07:08:36Z",
+   "note": "/deepdive midday 2026-12-16"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-16T07:13:59Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-16T07:19:02Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T07:22:25Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-16T07:22:40Z"
+  },
+  {
+   "stage": "cover-plates",
+   "at": "2026-12-16T07:28:02Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-16T07:40:26Z",
+   "note": "Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-16T14:20:19Z"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-16",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-plates",
+ "updated": "2026-12-16T14:20:19Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "next": "cover concepts html",
+ "cost": {
+  "session_pct": 23.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-16",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-plates",
-  "updated": "2026-12-16T07:40:26Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "next": "cover concepts html",
-  "blocked": "Facts, plan (carousel.json), palette, cover strategy and both cover plates (a, c) are done. Flash relay returned HTTP 400 twice on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs at /tmp/brief-4d.md, /tmp/brief-4e.md. Needs a Sol/Sonnet coordinator or Flash back, then cover options checkpoint.",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 23.0,
     "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 23.0,
-        "weekly_pct": 2.0,
-        "minutes": 35.5
-      }
-    },
-    "tokens": {
-      "input": 100,
-      "output": 31525,
-      "cache_read": 3872319,
-      "cache_write": 174622,
-      "total": 4078566
-    },
-    "minutes": 35.5,
-    "failovers": 0,
-    "finished": "2026-12-16T07:40:34+00:00",
-    "kind": "midday"
-  }
+    "minutes": 35.5
+   }
+  },
+  "tokens": {
+   "input": 100,
+   "output": 31525,
+   "cache_read": 3872319,
+   "cache_write": 174622,
+   "total": 4078566
+  },
+  "minutes": 35.5,
+  "failovers": 0,
+  "finished": "2026-12-16T07:40:34+00:00",
+  "kind": "midday"
+ }
 }
