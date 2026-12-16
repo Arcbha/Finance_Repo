@@ -3,11 +3,44 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-16T20:54:08+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-16T20:54:08+05:30",
   "started": "2026-12-16T20:59:19+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS",
+  "preview": "studio/carousels/midday-2026-12-16/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-16T22:42:26+05:30",
+  "cost": {
+    "session_pct": 8.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 8.0,
+        "weekly_pct": 0.0,
+        "minutes": 101.6
+      }
+    },
+    "tokens": {
+      "input": 52,
+      "output": 12518,
+      "cache_read": 2146658,
+      "cache_write": 84042,
+      "total": 2243270
+    },
+    "minutes": 101.6,
+    "failovers": 0,
+    "finished": "2026-12-16T17:12:19+00:00",
+    "kind": "revise",
+    "total_pct": 34.0,
+    "runs": 3
+  }
 }
