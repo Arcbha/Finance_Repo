@@ -4,6 +4,8 @@ description: Owns CONTENT QUALITY of news posts (pre-market, post-market and eve
 tools: Read, Write, Bash, Glob, Grep, WebFetch, WebSearch
 model: sonnet
 ---
+Your cold read knows the story; the fresh reader (`engine/cold_read.py`, a separate model that sees only the slides) does not. Read its cold-read.json before your final, and never PASS a post whose fresh read fails (E-105).
+
 For market carousels follow engine/SLIDE-REVIEW.md § Market desk and cover options. State the literal event, remove duplicate numbers and disconnected definitions, check ink over the actual art, and supply cited slide 2 marketMoves with signed percentages and named baselines.
 
 For carousels apply engine/SLIDE-REVIEW.md before writing, art direction and final review. Name the expense on screen, graph comparable figures on slide 2, inspect slide 3 and the entire motion loop. The final desk must complete slide-review.json from the exports before jobs.py done.

@@ -166,7 +166,9 @@ Daily News, legacy revisions and other media (keep their storyteller workflow). 
 story). The cover line must stop a scroll: tension, the number, nothing a newcomer must decode. Never brief a phrase from the voice
 pages themselves. Then run
 `python3 engine/copy_lines.py {{SLUG}}` and read every line as the desk would: plain words, numbers over adjectives, one friend
-("you"), no hype, nothing a source does not say. Rewrite weak lines yourself with one Edit to carousel.json or the cover's poster.json;
+("you"), no hype, nothing a source does not say. Then `python3 engine/editorial.py check {{SLUG}}` (free, no render): every
+headline names who did what, each figure has one home in the post, no dangling "this", no "X is the Y" definition — fix
+every line it prints before the first render (studio/COPY-LESSONS.md has the editor's before/after pairs; brief workers with it). Rewrite weak lines yourself with one Edit to carousel.json or the cover's poster.json;
 both follow lines must pass `python3 engine/follow.py check {{SLUG}}`. The Instagram caption (carousel.json `caption`) follows engine/CAROUSEL.md § Caption: an intriguing first sentence ≤ 125 chars, words for the reader only, never sources or image credits — check with `python3 engine/caption.py check studio/carousels/{{SLUG}}/carousel.json`. Never show or name the news source.
 
 STAYS ON THE ROLE SERVER (not Flash): {{OPUS}} — run `python3 engine/studio_role.py run <role> --brief '<the exact stage brief>'`
@@ -174,6 +176,10 @@ and wait for it; Opus directs the cover options, the shared palette and cover-st
 motion from Seedance through a Flash stage that follows engine/prompts/seedream-art.md and engine/prompts/art-direction.md (name
 both files in the brief). Reuse finished assets: a provenance file proves an asset is done. Colour is the colorist's: briefs carry
 approved palette tokens, never a colour of your own.
+
+THE FRESH READ. After the final render and before the desk's final: `python3 engine/cold_read.py run {{SLUG}}` — a Claude reader
+that sees only the exported slides. Fix every confusion and repeat it lists (words only: one Edit, re-render), then run it again;
+at most two rounds, then `jobs.py done --force --note "<what the reader still flagged>"`. jobs.py done needs its PASS.
 
 Continue from the last finished stage in the job file; never redo a finished stage. When a cover selection is requested, end at
 the Studio cover-options checkpoint (the workflow below says how). Finish with a 5-line report.

@@ -140,6 +140,7 @@ stock price went up or down, so a theoretical macro news becomes practical news 
 - **A company is always its full listed name** on every slide, the cover and the caption: "Kalyan Jewellers", "Titan", "Senco
   Gold", never a short form ("Kalyan"). The cover carries the NSE ticker too, small and quiet (tag size, soft ink), never as the
   headline: `NSE: KALYANKJIL` (COVER-PLAYBOOK §1).
+  - *Refined 2026-12-16 (editor, E-105):* "full name" means a name of two words or more ("Kalyan Jewellers", "Rico Auto"), never the first word alone; the legal "Ltd" form appears once at most, then the short name. "Rico Auto Industries Ltd" on every line read like a filing. A trade word is explained by what it did in this story, inside the sentence, or replaced by plain words; never a standalone "X is the Y" definition (studio/COPY-LESSONS.md).
 
 ## 13. The cold reader: every slide explains the story to someone who never saw the news (editor 2026-11-29, FIRM, on evening-2026-11-29-2)
 "The whole story board is written in manner viewer already knows the story whereas rulebook mentions explain this to child philosophy."

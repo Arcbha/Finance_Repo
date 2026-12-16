@@ -2,6 +2,9 @@
 description: Studio carousel — a 4:5 Instagram carousel (still slides + optional video slides cut from a reel) from news/inbox/<slug> or an existing studio reel's facts. Renders, audits, previews in RM Inbox.
 argument-hint: <slug> [notes]
 ---
+
+**Writing rules and the fresh reader (editor 2026-12-16, E-105).** Read `studio/COPY-LESSONS.md` before writing. Before the first render run `python3 engine/editorial.py check <slug>` and fix every line it prints (headline names who did what, one home per figure, no dangling "this", no "X is the Y" definition, short company name after the first). After the final render run `python3 engine/cold_read.py run <slug>` (a reader who sees only the exported slides; in a chat give `cold_read.py brief <slug>` to a fresh subagent and store its reply with `cold_read.py save`), fix what it flags, at most two rounds. `jobs.py done` needs its PASS for posts from 2026-12-17.
+
 For carousels apply engine/SLIDE-REVIEW.md before writing, art direction and final review. Name the expense on screen, graph comparable figures on slide 2, inspect slide 3 and the entire motion loop. The final desk must complete slide-review.json from the exports before jobs.py done.
 
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.

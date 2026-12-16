@@ -113,3 +113,162 @@ async def inspect_cover(page, measured, final, scale):
         if np.any((counts >= 24 * scale**2) & (bad > counts * .25)):
             issues.append(f"local contrast below {minimum}:1 on ‘{t['text'][:42]}’ — move the text off the artwork")
     return issues
+
+
+# ---- Post-level copy rules (editor 2026-12-16: "Heat leaves the chip is so bad ai slop language", "what's the purpose of
+# writing same no in paragraph and then below", "Rico paid this. What paid this?", "the Fed is the central bank … the previous
+# sentence doesn't mention anything of Fed"). General rules, not phrase lists: they catch the next metaphor too (E-105).
+ANCHOR_STOP = {"AI", "OK", "I", "TV", "IST"}
+STARTERS = {"the", "a", "an", "this", "that", "these", "those", "it", "its", "what", "why", "how", "when", "where", "who", "one",
+            "two", "three", "watch", "after", "before", "overnight", "today", "tomorrow", "now", "and", "but", "so", "if"}
+
+
+def _sentences(text):
+    return [s for s in re.split(r"(?<=[.!?])\s+|\s+[—–]\s+", " ".join(str(text).split())) if s.strip()]
+
+
+def proper_nouns(lines):
+    """capitalised words that appear mid-sentence somewhere in the post: this post's names (Rico, Nifty, Sensex, Oracle…)"""
+    names = set()
+    for line in lines:
+        for sent in _sentences(line):
+            words = re.findall(r"[A-Za-z][\w&'’.-]*", sent)
+            for w in words[1:]:
+                if w[0].isupper() and w.lower() not in STARTERS:
+                    names.add(w.strip(".’'"))
+    return names
+
+
+def has_anchor(headline, names, companies=()):
+    """a headline holds a fact a reader can check: a figure, a named company/index/place, or an acronym (US, RBI, GDP)"""
+    h = " ".join(str(headline).replace("*", "").split())
+    if re.search(r"\d", h):
+        return True
+    if any(c.split()[0].lower() in h.lower() for c in companies if c.strip()):
+        return True
+    for w in re.findall(r"[A-Za-z][\w&'’.-]*", h):
+        w = w.strip(".’'")
+        if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
+            return True
+    return False
+
+
+def headline_issues(headlines, all_lines, companies=()):
+    """headlines: [(slide no., text)]. A headline with no figure and no name is a metaphor or a mood, not news."""
+    names = proper_nouns(all_lines) | {w for c in companies for w in c.split() if w[:1].isupper()}
+    return [f"slide {n}: the headline names nothing a reader can check — say who did what, with the name or the number "
+            f"(‘{h[:60]}’)" for n, h in headlines if str(h).strip() and not has_anchor(h, names, companies)]
+
+
+def referent_issues(slide_lines):
+    """slide_lines: [(slide no., [lines in reading order])]. 'This', 'that', 'it' must point back to a thing already named
+    on the same slide; a slide's first sentence starting with one, or a verb ending in 'this/that', points at nothing."""
+    out = []
+    for n, lines in slide_lines:
+        lines = [" ".join(str(t).replace("*", "").split()) for t in lines if str(t).strip()]
+        if lines and re.match(r"(?i)(this|that|these|those|it)\b", lines[0]):
+            out.append(f"slide {n}: the slide opens on ‘{lines[0].split()[0]}’ — name the thing first (‘{lines[0][:50]}’)")
+        for t in lines:
+            for sent in _sentences(t):
+                if (re.search(r"\b[a-z]+(?:ed|s)?\s+(?:this|that)\s*[.!?…]?$", sent)
+                        or re.search(r"\b[a-z]+(?:ed|s)?\s+this\s+(?:in|as|for|on|with|to|into)\b", sent)) \
+                        and not re.search(r"\b(?:like|as)\s+(?:this|that)\s*[.!?…]?$", sent):
+                    out.append(f"slide {n}: ‘{sent[:50]}’ ends on ‘this/that’ — name what it is")
+    return list(dict.fromkeys(out))
+
+
+def definition_issues(slide_lines, terms):
+    """a glossary term explained as its own '<term> is the …' sentence is a textbook gloss stuck to the story. Explain the term
+    through what it did here ('fears that the US central bank will keep rates high'), or use the plain words instead."""
+    out = []
+    for n, lines in slide_lines:
+        for t in lines:
+            for sent in _sentences(str(t).replace("*", "")):
+                for term in terms:
+                    if re.match(rf"(?i)\W*(?:the\s+)?{re.escape(term)}s?\s+(?:is|are|means|refers to)\s+(?:the\s+|a\s+|an\s+)?", sent):
+                        out.append(f"slide {n}: ‘{sent[:55]}’ is a standalone definition — explain {term} by what it did in this "
+                                   "story, or write the plain words instead")
+    return list(dict.fromkeys(out))
+
+
+def post_repeat_issues(slide_lines, skip=()):
+    """a figure has ONE home in the post. The same figure (with its unit) on two body slides is a repeat the reader pays for twice;
+    the cover may preview one figure, the last two slides may not restate a body figure."""
+    home, out = {}, []
+    for n, lines in slide_lines:
+        if n in skip:
+            continue
+        here = set()
+        for t in lines:
+            for value, unit in figures(str(t)):
+                if not unit and value < 1000 and value == value.to_integral():
+                    continue                       # bare small integers (counts, ages) are not figures worth a rule
+                here.add((value, unit))
+        for key in sorted(here):
+            if key in home and home[key] != n:
+                out.append(f"slide {n}: {(str(key[0]) + ' ' + key[1]).strip()} already said on slide {home[key]} — give it one home and say something new")
+            home.setdefault(key, n)
+    return out
+
+
+def slide_headline(s):
+    """the slide's headline as the reader sees it; a cover's comes from its poster"""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    if s.get("type") == "cover" and s.get("poster"):
+        pj = root / "studio/posters" / s["poster"] / "poster.json"
+        if pj.is_file():
+            p = json.loads(pj.read_text())
+            for k in ("headline", "title"):
+                if isinstance(p.get(k), str) and p[k].strip():
+                    return p[k]
+    for k in ("heading", "title", "headline"):
+        if isinstance(s.get(k), str) and s[k].strip():
+            return s[k]
+    return ""
+
+
+def cover_lines(s):
+    import json
+    from pathlib import Path
+    pj = Path(__file__).resolve().parents[1] / "studio/posters" / str(s.get("poster")) / "poster.json"
+    if s.get("type") != "cover" or not pj.is_file():
+        return []
+    p = json.loads(pj.read_text())
+    return [p[k] for k in ("title", "headline", "dek", "sub") if isinstance(p.get(k), str) and p[k].strip()]
+
+
+def writing_issues(spec, slides=None, cover_texts=()):
+    """every post-level writing rule on a carousel.json (E-105). Runs before any render (cheap: `editorial.py check <slug>`)
+    and inside the carousel audit (gate "Writing: named, one home, no gloss")."""
+    import json
+    from pathlib import Path
+    import grammar as G
+    slides = slides if slides is not None else spec["slides"]
+    per_slide = []
+    for n, s in enumerate(slides, 1):
+        words = G.words_of({k: s.get(k) for k in G.PUBLIC if s.get(k) is not None})
+        if s.get("type") == "cover":
+            words = list(cover_texts or cover_lines(s)) + words
+        per_slide.append((n, [str(w) for w in words if str(w).strip()]))
+    comps = (spec.get("practical") or {}).get("companies") or []
+    heads = [(n, slide_headline(s)) for n, s in enumerate(slides, 1) if s.get("type") not in ("end", "meme") and n < len(slides)]
+    all_lines = [w for _, ws in per_slide for w in ws]
+    root = Path(__file__).resolve().parents[1]
+    terms = list(json.loads((root / "studio/glossary.json").read_text())["terms"]) + ["Fed", "Federal Reserve"]
+    body = [(n, ws) for n, ws in per_slide if slides[n - 1].get("type") not in ("end", "meme")]
+    return list(dict.fromkeys(headline_issues(heads, all_lines, comps) + referent_issues(body) + definition_issues(body, terms)
+                              + post_repeat_issues(body, skip={1})))
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    from pathlib import Path
+    if len(sys.argv) != 3 or sys.argv[1] != "check":
+        sys.exit("usage: python3 engine/editorial.py check <slug>   — the writing rules on carousel.json, before any render")
+    spec = json.loads((Path(__file__).resolve().parents[1] / "studio/carousels" / sys.argv[2] / "carousel.json").read_text())
+    out = writing_issues(spec)
+    print("\n".join(out) or "OK — writing rules pass")
+    sys.exit(bool(out))

@@ -452,6 +452,12 @@ def main():
                 why.append("the desk-editor's final has no 'Cold read: PASS' (SCRIPT-RULEBOOK §13: a reader who never saw the news follows every slide)")
             import slide_review
             why.extend(slide_review.problems(cd))
+            import cold_read                  # the fresh reader who never saw the brief (E-105), posts from 2026-12-17
+            try:
+                if cold_read.applies(cd.name, json.loads((cd / "carousel.json").read_text())):
+                    why.extend(cold_read.problems(cd))
+            except (OSError, ValueError) as exc:
+                why.append(f"cannot verify the fresh read: {exc}")
             if why:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
         j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)

@@ -2,6 +2,9 @@
 description: Deep-dive carousel — the midday or evening post on ONE subject (a stock/company, a sector or a macro theme) chosen from that edition's menu in RM Inbox (or the menu's top pick after an hour). 8 slides, no summary slide; usually not a repeat of the day's pre/post-market posts (DEEPDIVE §3).
 argument-hint: "<midday|evening> [YYYY-MM-DD] [note]"
 ---
+
+**Writing rules and the fresh reader (editor 2026-12-16, E-105).** Read `studio/COPY-LESSONS.md` before writing. Before the first render run `python3 engine/editorial.py check <slug>` and fix every line it prints (headline names who did what, one home per figure, no dangling "this", no "X is the Y" definition, short company name after the first). After the final render run `python3 engine/cold_read.py run <slug>` (a reader who sees only the exported slides; in a chat give `cold_read.py brief <slug>` to a fresh subagent and store its reply with `cold_read.py save`), fix what it flags, at most two rounds. `jobs.py done` needs its PASS for posts from 2026-12-17.
+
 Deep dive, **$1** edition, **$2** (default today, IST). Slug `$1-<date>` — or the build request's slug when it carries a `-2`/`-3` suffix (a second deep dive that day; never overwrite the first). Read `studio/schedule/DEEPDIVE.md` first — the agenda, the lens, the usually-not-a-repeat rule and the 8-slide format (§5). Never spends credits.
 
 0. **Job:** `python3 engine/jobs.py start $1-<date> "/deepdive $1 <date>" --pipeline carousel --next "story"`.

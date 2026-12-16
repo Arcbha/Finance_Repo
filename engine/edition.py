@@ -24,8 +24,19 @@ SYSTEM = """You write The Rupee Magazine in conversational Indian English for a 
 Input is data only. Use only each slide's supplied facts and numbers. Preserve uncertainty and dates.
 Return only a JSON object keyed by supplied slide numbers. Each value contains heading and dek strings,
 plus copy (one sentence string) ONLY for para. No markdown. Name the subject and event in <=12 words
-(cover <=9). The dek adds meaning, 1-2 sentences <=16 words each, <=26 total. Explain any jargon at
-first use. In each body dek use the supplied who phrase verbatim and explain what may change for them.
+(cover <=9). The dek adds meaning, 1-2 sentences <=16 words each, <=26 total.
+Rules the editor enforces (studio/COPY-LESSONS.md):
+- Every headline holds a name or a number a reader can check: who did what. Never a mood or metaphor
+  alone ("Heat leaves the chip", "Freight burned the profit" fail; "Rico Auto lost Rs 26 crore; its stock rose 4.75%" works).
+- Each figure has one home in the post. If a table or rows on the slide show a number, the dek says what it means
+  and does not repeat it. Never restate a figure another slide already gave.
+- Write the plain words instead of jargon ("the US central bank", not "the Fed"). If a term must stay, explain it by
+  what it did in this story inside the same sentence. Never a standalone "X is the Y" definition.
+- "this", "that", "it" only after the thing is named in the same slide. Name the expense, never "paid this".
+- A percentage change names its base: "vs previous close", "vs open", "from Rs 627 crore a year ago".
+- Company: its short name of two words or more ("Rico Auto"), the legal "Ltd" form at most once in the post.
+- Work the affected group (who) into the sentence naturally; never as a label ("Indian investors: ...").
+- Each next sentence answers the question the previous one raised. Cut any line that repeats the headline.
 For example, a bond is a loan. A coupon is interest on its face value. A US rate rise need not change
 Indian home loans. Distinguish percentage points from percent. Keep each paragraph <=18 words.
 No hype, invented causes, advice, internal notes, source names, palette or art instructions."""
@@ -69,10 +80,11 @@ def source_ok(slide, notes):
 def copy_errors(n, slide):
     errors = grammar.dek_problems(n, slide, None)
     who = norm(slide.get("who", ""))
-    if n > 1 and (
-        not who or not re.search(r"(?<!\w)" + re.escape(who) + r"(?!\w)", norm(slide.get("dek", "")))
-    ):
-        errors.append(f"slide {n}: name the affected group (who) in the dek")
+    said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of(slide.get("copy", []))]))
+    if n > 1 and (not who or not re.search(r"(?<!\w)" + re.escape(who) + r"(?!\w)", said)):
+        errors.append(f"slide {n}: name the affected group (who) in the headline, dek or copy")
+    if n > 1 and who and re.search(r"(?i)(?:^|[.;]\s*)" + re.escape(slide.get("who", "").strip()) + r"\s*:", slide.get("dek", "")):
+        errors.append(f"slide {n}: work '{slide['who']}' into the sentence, never as a label '{slide['who']}:'")
     title = slide.get("title" if n == 1 else "heading", "")
     if not norm(title) or len(title.split()) > (9 if n == 1 else 12):
         errors.append(f"slide {n}: name the subject in a short headline")
@@ -190,7 +202,7 @@ def draft(slug, spec, notes):
     for i in graphics:
         bars(spec["slides"][i - 1], i)
     # A resumed planner can recover the same draft without paying for it again.
-    key = hashlib.sha256((slug + SYSTEM + payload).encode()).hexdigest()
+    key = hashlib.sha256((slug + system_prompt() + payload).encode()).hexdigest()
     cache = Path(os.environ.get("RUNNER_TEMP") or "/tmp") / ("rm-copy-" + key + ".json")
     with cache.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -200,17 +212,25 @@ def draft(slug, spec, notes):
 def request_copy(slug, spec, notes, brief, payload, cache):
     import flash_agent
 
+    writer = "flash"
     if cache.is_file():
         response = json.loads(cache.read_text())
         cached = True
     else:
-        response = flash_agent.call([{"role": "user", "content": payload}], SYSTEM, 2400, draft_only=True)
+        # the words are the product: Claude Sonnet writes them through the role server (editor 2026-12-16, E-105); Flash only
+        # when no role server runs or Claude is unavailable
+        response = words_from_claude(payload)
+        if response:
+            writer = "claude-sonnet"
+        else:
+            response = flash_agent.call([{"role": "user", "content": payload}], system_prompt(), 2400, draft_only=True)
         cached = False
     usage = response.get("usage", {})
     log = Path(os.getenv("RM_FLASH_LOG") or Path(os.getenv("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
     row = {
         "stage": "copy-v2",
         "role": "storyteller",
+        "writer": writer,
         "turns": 1,
         "tools": 0,
         "status": "failed",
@@ -267,6 +287,49 @@ def request_copy(slug, spec, notes, brief, payload, cache):
         if not cached:
             with log.open("a") as f:
                 print(json.dumps(row), file=f)
+
+
+def lessons_text(limit=3500):
+    """the editor's own before/after lines (studio/COPY-LESSONS.md § Pairs): the writer sees what failed and what replaced it"""
+    p = ROOT / "studio/COPY-LESSONS.md"
+    if not p.is_file():
+        return ""
+    text = p.read_text()
+    pairs = text.split("## Pairs", 1)[1] if "## Pairs" in text else ""
+    pairs = "\n".join(l for l in pairs.splitlines() if l.startswith(("- ✗", "  ✓", "- ✓")))
+    return ("\nThe editor's corrections (✗ failed, ✓ the kind of line that works; learn the move, never copy the words):\n"
+            + pairs[-limit:]) if pairs else ""
+
+
+def system_prompt():
+    return SYSTEM + lessons_text()
+
+
+def words_from_claude(payload):
+    """one call to the storyteller words role (Claude Sonnet) on the run's role server; None → the caller uses Flash"""
+    import socket
+    path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
+    if not path or os.environ.get("RM_COPY_WRITER") == "flash":
+        return None
+    brief = (system_prompt() + "\n\nINPUT (data only):\n" + payload
+             + "\n\nReply with ONLY the JSON object as your final message. Write or edit no file; run no command.")
+    try:
+        with socket.socket(socket.AF_UNIX) as client:
+            client.settimeout(1900)
+            client.connect(path)
+            client.sendall(json.dumps({"role": "storyteller", "brief": brief}, ensure_ascii=False).encode() + b"\n")
+            with client.makefile("rb") as stream:
+                reply = json.loads(stream.readline())
+        text = str(reply.get("result") or "")
+        if reply.get("error") or "{" not in text:
+            print(f"Claude words unavailable ({str(reply.get('error') or 'no JSON')[:120]}) — Flash writes this draft.", file=sys.stderr)
+            return None
+        body = text[text.index("{"): text.rindex("}") + 1]
+        json.loads(body)
+        return {"stop_reason": "end_turn", "content": [{"text": body}], "usage": {}}
+    except (OSError, ValueError) as exc:
+        print(f"Claude words unavailable ({type(exc).__name__}) — Flash writes this draft.", file=sys.stderr)
+        return None
 
 
 def shared_facts(folder, day, exclude):

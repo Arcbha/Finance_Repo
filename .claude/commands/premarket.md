@@ -2,6 +2,9 @@
 description: Pre-market post — gathers ET and Mint (section feeds) since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). Runs itself at 07:00 IST on market days (GitHub schedule.yml + the RM kick task → build-now).
 argument-hint: "[YYYY-MM-DD] [notes]"
 ---
+
+**Writing rules and the fresh reader (editor 2026-12-16, E-105).** Read `studio/COPY-LESSONS.md` before writing. Before the first render run `python3 engine/editorial.py check <slug>` and fix every line it prints (headline names who did what, one home per figure, no dangling "this", no "X is the Y" definition, short company name after the first). After the final render run `python3 engine/cold_read.py run <slug>` (a reader who sees only the exported slides; in a chat give `cold_read.py brief <slug>` to a fresh subagent and store its reply with `cold_read.py save`), fix what it flags, at most two rounds. `jobs.py done` needs its PASS for posts from 2026-12-17.
+
 For market carousels follow engine/SLIDE-REVIEW.md § Market desk and cover options. State the literal event, remove duplicate numbers and disconnected definitions, check ink over the actual art, and supply cited slide 2 marketMoves with signed percentages and named baselines.
 
 Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the news items from ET, Mint and Google News, figure out the top 4–5 things before market start which are useful for a trader/investor." Spec: `studio/schedule/README.md`. Never spends credits. Slug `premarket-<date>`.
