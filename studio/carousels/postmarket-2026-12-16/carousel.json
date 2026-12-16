@@ -1,0 +1,255 @@
+{
+  "slug": "postmarket-2026-12-16",
+  "kind": "postmarket",
+  "edition": "post",
+  "date": "2026-12-16",
+  "title": "A second day down, and the trigger got stuck.",
+  "story": "postmarket-2026-12-16",
+  "caption": "",
+  "structure": {
+    "1": "signature",
+    "2": "data",
+    "3": "signature-follow",
+    "4": "data",
+    "5": "wild",
+    "6": "explainer-numbered",
+    "7": "proof-bullets",
+    "8": "end-follow"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "postmarket-2026-12-16-cover",
+      "slot": "signature",
+      "kicker": "16 December · Close",
+      "title": "The pact stalled. The market fell again.",
+      "dek": "The India–EU investment pact ended without a deal. The Sensex slid 861 points, a second day down.",
+      "fact": "On Wednesday 16 December the Sensex closed 83,598, down 861 points or 1.02%, and the Nifty 50 closed 25,647, down 250 points or 0.96%, a second straight down day, after the India–EU investment protection pact was not concluded.",
+      "who": "the market",
+      "cite": "eu_pact",
+      "palette": "",
+      "art": ""
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "layout": "split-horizontal",
+      "kind": "close",
+      "heading": "Every index down, and the fear gauge up.",
+      "dek": "Every index closed against investors. Declines outnumbered advances 1,935 to 1,149.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Nifty 50",
+          "value": "25,647",
+          "change": "down 250 points, 0.96%"
+        },
+        {
+          "name": "Sensex",
+          "value": "83,598",
+          "change": "down 861 points, 1.02%"
+        },
+        {
+          "name": "Nifty Bank",
+          "value": "63,247",
+          "change": "down 835 points, 1.30%"
+        },
+        {
+          "name": "Breadth",
+          "value": "1,935 : 1,149",
+          "change": "declines : advances"
+        },
+        {
+          "name": "India VIX",
+          "value": "14.57",
+          "change": "up 2.25%"
+        }
+      ],
+      "picture": {
+        "subject": "a closed trading-room keyboard and an empty glass water jug at the end of a trading desk, monitors dark",
+        "kind": "market",
+        "why": "the close read as one finished desk scene, no screen numbers in the art",
+        "art": "photo"
+      },
+      "fact": "Nifty 50 closed 25,647, down 250 points or 0.96%; the Sensex closed 83,598, down 861 points or 1.02%; Nifty Bank closed 63,247, down 835 points or 1.30%; India VIX closed 14.57, up 2.25% or 0.32; breadth was 1,935 declines against 1,149 advances, with 101 unchanged on the NSE.",
+      "who": "investors",
+      "cite": "nifty_close",
+      "palette": "",
+      "art": ""
+    },
+    {
+      "type": "clip",
+      "slot": "signature-follow",
+      "layout": "split-vertical",
+      "kind": "driver",
+      "heading": "Four reasons, one of them new.",
+      "dek": "The India–EU investment pact failed to conclude. US 10-year bond yields above 4.85% added pressure on investors.",
+      "block": "bullets",
+      "bullets": [
+        "India–EU investment protection pact not concluded: no investor-state dispute settlement, with a carve-out for tax disputes.",
+        "India–US trade deal still unsigned, leaving exporters without a landed tariff picture.",
+        "Nasdaq closed about 1% lower overnight, pulling Indian technology names down with it.",
+        "US 10-year bond yields back above 4.85%: bond yields are the return a US government lender gets; 30-year above 5.25%, 2-year near 4.7%."
+      ],
+      "picture": {
+        "subject": "a half-signed treaty folder left open on a conference table, one chair pushed back, two glasses of water untouched",
+        "kind": "literal",
+        "why": "the stalled pact as a real, unfinished signing table",
+        "art": "photo"
+      },
+      "fact": "Drivers of the 16 December fall: the India–EU investment protection pact was not concluded (no ISDS; tax-measure disputes carved out); the India–US trade deal remains unsigned; the Nasdaq fell about 1% overnight; the US 10-year Treasury yield moved back above 4.85%, with the 30-year above 5.25% and the 2-year near 4.7%.",
+      "who": "investors",
+      "cite": "eu_pact",
+      "palette": "",
+      "art": ""
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "layout": "split-horizontal",
+      "kind": "sectors",
+      "heading": "PSU banks and IT dragged; steel held.",
+      "dek": "PSU bank and IT holders fell hard. Steel steadied while state lenders slid 3.6%.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "PSU banks",
+          "value": "9,244.65",
+          "change": "down 3.6%"
+        },
+        {
+          "name": "Nifty IT",
+          "value": "32,926.75",
+          "change": "down 2.8%"
+        },
+        {
+          "name": "Jindal Steel",
+          "value": "1,104.30",
+          "change": "up 1.3%"
+        },
+        {
+          "name": "Tata Steel",
+          "value": "161.88",
+          "change": "up 1.2%"
+        }
+      ],
+      "picture": {
+        "subject": "a stack of hot rolled steel coils in a stockyard with a small public-sector bank branch sign behind the fence",
+        "kind": "market",
+        "why": "the day's two halves in one real yard: makers holding, lenders sliding",
+        "art": "photo"
+      },
+      "fact": "Nifty PSU Bank closed 9,244.65, down 3.6% from 9,591.45; Nifty IT closed 32,926.75, down 2.8% from 33,867.05; steel names closed higher, Jindal Steel at 1,104.30, up 1.3%, and Tata Steel at 161.88, up 1.2%.",
+      "who": "PSU bank and IT holders",
+      "cite": "psu_bank",
+      "palette": "",
+      "art": ""
+    },
+    {
+      "type": "clip",
+      "slot": "wild",
+      "layout": "numeral-bleed",
+      "kind": "single-stock",
+      "heading": "One lender can fall more than 12% before lunch.",
+      "dek": "Bank of Maharashtra shareholders saw a 12% intraday slide, then a close 9.0% lower.",
+      "block": "numbered",
+      "items": [
+        "Bank of Maharashtra fell as much as 12% to 92.30 intraday, the biggest fall since June 2024.",
+        "It closed at 94.85, down 9.0% from 104.26: the 12% was an intraday print, not the close.",
+        "The trigger was Maharashtra's drought relief package, which banks must absorb as restructured loans."
+      ],
+      "picture": {
+        "subject": "a single measuring tape and a cracked dry field edge outside a small bank branch, one signboard leaning",
+        "kind": "literal",
+        "why": "one lender's fall set against the drought policy that caused it",
+        "art": "photo"
+      },
+      "fact": "Bank of Maharashtra fell as much as 12% to 92.30 intraday, its biggest fall since June 2024, then closed at 94.85, down 9.0% from 104.26, on Maharashtra's drought relief package, which covers 316 of 358 talukas.",
+      "who": "Bank of Maharashtra shareholders",
+      "cite": "bom_move",
+      "palette": "",
+      "art": ""
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "layout": "cards-grid",
+      "kind": "explainer",
+      "heading": "Five moves worth reading on a red day.",
+      "dek": "Deals and a dividend landed while the index fell. Happiest Minds shareholders learn the share swap.",
+      "block": "numbered",
+      "items": [
+        "ITC Infotech buys 22.106% of Happiest Minds: 1.67 crore shares.",
+        "The swap gives 25 ITC Infotech shares for every 81 Happiest Minds shares.",
+        "After the merger, ITC holds 73.4% of the merged company.",
+        "CCI has cleared the deal; completion is set for September to October 2027.",
+        "GAIL declared an FY27 interim dividend; steel names Jindal Steel rose and Tata Steel rose a little."
+      ],
+      "picture": {
+        "subject": "two company share certificates on a desk, one being folded into an envelope, a calculator beside them",
+        "kind": "document",
+        "why": "a share swap and a dividend as paperwork on a table, no logos",
+        "art": "photo"
+      },
+      "fact": "ITC Infotech is buying 22.106% of Happiest Minds, 1.67 crore shares, for 25 ITC Infotech shares per 81 Happiest Minds shares; ITC will hold 73.4% of the merged company; CCI has cleared it and completion is expected September–October 2027; GAIL declared an FY27 interim dividend; Jindal Steel and Tata Steel closed higher.",
+      "who": "Happiest Minds shareholders",
+      "cite": "hm_deal",
+      "palette": "",
+      "art": ""
+    },
+    {
+      "type": "clip",
+      "slot": "proof",
+      "layout": "split-vertical",
+      "kind": "proof",
+      "heading": "What has to change on Thursday.",
+      "dek": "The same two triggers have to clear for investors. The EU pact leg and the US 10-year yield are the ones to watch.",
+      "block": "bullets",
+      "bullets": [
+        "**Flows, 15 December:** FIIs were net buyers of 1,068 crore and DIIs net sellers of 2,476 crore.",
+        "**The world:** the Nasdaq fell about 1% and the US 10-year yield stands above 4.85%.",
+        "**Breadth:** 1,935 declines against 1,149 advances on Wednesday, so the market opens with it broken.",
+        "**Set-up:** the EU investment pact leg and the US 10-year yield must clear for the slide to stop."
+      ],
+      "picture": {
+        "subject": "a wall calendar turned to Thursday circled in pencil on a desk beside a half-finished cup of tea",
+        "kind": "literal",
+        "why": "the forward look as the next page on a real desk",
+        "art": "photo"
+      },
+      "fact": "15 December flows: FIIs net bought 1,068 crore and DIIs net sold 2,476 crore in cash; the Nasdaq fell about 1% overnight; the US 10-year Treasury yield is above 4.85%; Wednesday's breadth was 1,935 declines against 1,149 advances; the two triggers to watch on Thursday are the India–EU investment pact and the US 10-year yield.",
+      "who": "investors",
+      "cite": "fii_dii",
+      "palette": "",
+      "art": ""
+    },
+    {
+      "type": "end",
+      "slot": "end-follow",
+      "layout": "centered-poster",
+      "kind": "follow",
+      "heading": "Follow for the close.",
+      "dek": "One page for the day a stalled pact cost the Sensex 861 points. The market fell for investors a second day.",
+      "block": "bullets",
+      "line": "",
+      "cta": "",
+      "follow": "",
+      "bullets": [
+        "Sensex 83,598, down 861 points or 1.02%.",
+        "Nifty 50 25,647, down 250 points or 0.96%.",
+        "India VIX 14.57, up 2.25%."
+      ],
+      "picture": {
+        "subject": "a folded newspaper and a phone face-down on a kitchen table with a tea glass beside them",
+        "kind": "market",
+        "why": "the closing card as an everyday end-of-day scene, no handle on the art",
+        "art": "photo"
+      },
+      "fact": "The 16 December close: the Sensex at 83,598, down 861 points or 1.02%; the Nifty 50 at 25,647, down 250 points or 0.96%; India VIX at 14.57, up 2.25%; a second straight down day after the India–EU investment pact failed to conclude.",
+      "who": "investors",
+      "cite": "sensex_close",
+      "palette": "",
+      "art": ""
+    }
+  ]
+}
