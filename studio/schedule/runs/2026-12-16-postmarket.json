@@ -3,6 +3,8 @@
   "recurring": "postmarket",
   "date": "2026-12-16",
   "slug": "postmarket-2026-12-16",
-  "status": "started",
-  "started": "2026-12-16T15:27:18+05:30"
+  "status": "failed",
+  "started": "2026-12-16T15:27:18+05:30",
+  "finished": "2026-12-16T15:56:53+05:30",
+  "error": "the job is marked blocked and the scheduled item is marked failed. A Sol or Sonnet coordinator, or Flash once it's back, can resume from cover-concepts, then stop at the Studio cover-options checkpoint. - **Copy to review:** the slide 3, 6, 7 and 8 lines in `carousel.json` read weak, and slides 3 and 8 still need their own follow lines (checked with `follow.py check`). I left them for the resume."
 }
