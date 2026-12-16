@@ -1,123 +1,123 @@
 {
- "id": "postmarket-2026-12-16",
- "started": "2026-12-16T09:57:19Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-16T09:57:19Z",
-   "note": "/postmarket 2026-12-16"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-16T10:03:36Z"
-  },
-  {
-   "stage": "facts-plan",
-   "at": "2026-12-16T10:05:05Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-16T10:09:38Z"
-  },
-  {
-   "stage": "cover-plates",
-   "at": "2026-12-16T10:11:20Z"
-  },
-  {
-   "stage": "cover-plates",
-   "at": "2026-12-16T10:26:39Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-16T10:26:40Z",
-   "note": "Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-16T14:24:59Z"
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-16T14:25:12Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-16T14:25:24Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-16T14:25:25Z",
-   "note": "COVER OPTIONS postmarket-2026-12-16: two covers (a same art, c wild) in RM Inbox → Studio"
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-16T18:26:57Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-16T18:27:06Z"
-  },
-  {
-   "stage": "cover-final",
-   "at": "2026-12-16T18:28:43Z"
-  },
-  {
-   "stage": "slides-2-4",
-   "at": "2026-12-16T18:33:28Z"
-  },
-  {
-   "stage": "slides-5-8",
-   "at": "2026-12-16T18:45:23Z"
-  },
-  {
-   "stage": "fix-words",
-   "at": "2026-12-16T19:16:46Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-16T19:16:46Z",
-   "note": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
-  }
- ],
- "command": "/postmarket 2026-12-16",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "fix-words",
- "updated": "2026-12-16T19:16:46Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "next": "fix-visual (brief /tmp/brief-5.md): slide 3 rebuild, header contrast s2/5/6/7, spacing s1/s5, type ladder/case cover, text-on-clear-ground cover; then render, freshness+desk, cover loop",
- "cost": {
-  "session_pct": 2.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "postmarket-2026-12-16",
+  "started": "2026-12-16T09:57:19Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-16T09:57:19Z",
+      "note": "/postmarket 2026-12-16"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-16T10:03:36Z"
+    },
+    {
+      "stage": "facts-plan",
+      "at": "2026-12-16T10:05:05Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-16T10:09:38Z"
+    },
+    {
+      "stage": "cover-plates",
+      "at": "2026-12-16T10:11:20Z"
+    },
+    {
+      "stage": "cover-plates",
+      "at": "2026-12-16T10:26:39Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-16T10:26:40Z",
+      "note": "Picks, facts-plan (carousel.json 8 slides), palette, cover-strategy and both Seedream cover plates (a,c) are done. Flash relay returned HTTP 400 three times on stage cover-concepts (poster.json + concepts a/c html, poster.py render/concepts, carousel.py --options); briefs /tmp/brief-4.md, /tmp/brief-4b.md. Needs a Sol/Sonnet coordinator or Flash back, then the cover options checkpoint."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-16T14:24:59Z"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-16T14:25:12Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-16T14:25:24Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-16T14:25:25Z",
+      "note": "COVER OPTIONS postmarket-2026-12-16: two covers (a same art, c wild) in RM Inbox → Studio"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-16T18:26:57Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-16T18:27:06Z"
+    },
+    {
+      "stage": "cover-final",
+      "at": "2026-12-16T18:28:43Z"
+    },
+    {
+      "stage": "slides-2-4",
+      "at": "2026-12-16T18:33:28Z"
+    },
+    {
+      "stage": "slides-5-8",
+      "at": "2026-12-16T18:45:23Z"
+    },
+    {
+      "stage": "fix-words",
+      "at": "2026-12-16T19:16:46Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-16T19:16:46Z",
+      "note": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 2.0,
+  "command": "/postmarket 2026-12-16",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "fix-words",
+  "updated": "2026-12-16T19:16:46Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "next": "fix-visual (brief /tmp/brief-5.md): slide 3 rebuild, header contrast s2/5/6/7, spacing s1/s5, type ladder/case cover, text-on-clear-ground cover; then render, freshness+desk, cover loop",
+  "cost": {
+    "session_pct": 5.0,
     "weekly_pct": 0.0,
-    "minutes": 0.7
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 5.0,
+        "weekly_pct": 0.0,
+        "minutes": 50.5
+      }
+    },
+    "tokens": {
+      "input": 40,
+      "output": 11070,
+      "cache_read": 1479429,
+      "cache_write": 77658,
+      "total": 1568197
+    },
+    "minutes": 50.5,
+    "failovers": 0,
+    "finished": "2026-12-16T19:16:52+00:00",
+    "kind": "revise",
+    "total_pct": 29.0,
+    "runs": 3
   },
-  "tokens": {
-   "input": 12,
-   "output": 1441,
-   "cache_read": 341743,
-   "cache_write": 52575,
-   "total": 395771
-  },
-  "minutes": 0.7,
-  "failovers": 0,
-  "finished": "2026-12-16T14:25:28+00:00",
-  "kind": "resume",
-  "total_pct": 24.0,
-  "runs": 2
- },
- "blocked": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
+  "blocked": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
 }
