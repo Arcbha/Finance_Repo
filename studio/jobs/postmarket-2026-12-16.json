@@ -40,18 +40,22 @@
    "stage": "adopted",
    "at": "2026-12-16T14:25:12Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-16T14:25:24Z"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-plates",
- "updated": "2026-12-16T14:25:12Z",
+ "stage": "cover-options",
+ "updated": "2026-12-16T14:25:24Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
- "next": "cover concepts html + poster render + carousel --options",
+ "next": "editor picks a or c in RM Inbox → Studio → Cover options",
  "cost": {
   "session_pct": 22.0,
   "weekly_pct": 1.0,

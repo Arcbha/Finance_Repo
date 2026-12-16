@@ -520,6 +520,75 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-16",
+   "kind": "carousel",
+   "title": "A second day down, and the trigger got stuck.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-16T14:25:23Z",
+   "created": "2026-12-16T09:57:19Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-16-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Ghosted",
+      "idea": "The EU pact as a chalk-white bed-sheet ghost with a crow on its head, holding a blank signing folder above two dark-red steps that descend to the bottom-right.",
+      "beats": "Reimagines the editor's bookmark (flat screenprint gouache, mottled red, grain) so the pact that went quiet hovers over a market one step lower than yesterday; the ghost reads \"ghosted\" with no words, type sits on the empty crimson top band.",
+      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The pen stopped",
+      "idea": "A black lacquer fountain pen resting on blank rose-white paper, nib above an empty signature line, red ink leaked down in two steps to a small glossy pool.",
+      "beats": "A photographic macro still life: the whole treaty shrunk to a stuck pen whose nib leaked instead of signing — the ink's two step-downs are the two down days, the chart is a spill, and the type sits on out-of-focus blank paper.",
+      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 22.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 22.0,
+      "weekly_pct": 1.0,
+      "minutes": 33.7
+     }
+    },
+    "tokens": {
+     "input": 112,
+     "output": 33975,
+     "cache_read": 4483824,
+     "cache_write": 186991,
+     "total": 4704902
+    },
+    "minutes": 33.7,
+    "failovers": 0,
+    "finished": "2026-12-16T10:26:46+00:00",
+    "kind": "postmarket"
+   }
+  },
+  {
    "slug": "midday-2026-12-16",
    "kind": "carousel",
    "title": "Rico Auto lost money. Its stock rose.",
@@ -695,75 +764,6 @@
     "kind": "resume",
     "total_pct": 34.0,
     "runs": 4
-   }
-  },
-  {
-   "slug": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "title": "A second day down, and the trigger got stuck.",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
-     "full": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-16T10:26:34Z",
-   "created": "2026-12-16T09:57:19Z",
-   "coverOptions": {
-    "poster": "postmarket-2026-12-16-cover",
-    "chosen": null,
-    "why": "",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Ghosted",
-      "idea": "The EU pact as a chalk-white bed-sheet ghost with a crow on its head, holding a blank signing folder above two dark-red steps that descend to the bottom-right.",
-      "beats": "Reimagines the editor's bookmark (flat screenprint gouache, mottled red, grain) so the pact that went quiet hovers over a market one step lower than yesterday; the ghost reads \"ghosted\" with no words, type sits on the empty crimson top band.",
-      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The pen stopped",
-      "idea": "A black lacquer fountain pen resting on blank rose-white paper, nib above an empty signature line, red ink leaked down in two steps to a small glossy pool.",
-      "beats": "A photographic macro still life: the whole treaty shrunk to a stuck pen whose nib leaked instead of signing — the ink's two step-downs are the two down days, the chart is a spill, and the type sits on out-of-focus blank paper.",
-      "src": "studio/posters/postmarket-2026-12-16-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 22.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 22.0,
-      "weekly_pct": 1.0,
-      "minutes": 33.7
-     }
-    },
-    "tokens": {
-     "input": 112,
-     "output": 33975,
-     "cache_read": 4483824,
-     "cache_write": 186991,
-     "total": 4704902
-    },
-    "minutes": 33.7,
-    "failovers": 0,
-    "finished": "2026-12-16T10:26:46+00:00",
-    "kind": "postmarket"
    }
   },
   {
