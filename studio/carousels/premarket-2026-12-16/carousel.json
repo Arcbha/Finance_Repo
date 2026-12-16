@@ -3,7 +3,7 @@
  "kind": "premarket",
  "edition": "pre",
  "date": "2026-12-16",
- "title": "The trade deal is signed — the AI trade is not",
+ "title": "Trade deal signed. The chip is cooling.",
  "story": "premarket-2026-12-16",
  "facts": "studio/carousels/premarket-2026-12-16/notes.md",
  "caption": "The trade deal is signed. The AI trade is not — and that is what set the open below Nifty's last close.",
@@ -18,16 +18,27 @@
    "type": "cover",
    "slot": "signature",
    "kind": "signature",
-   "title": "Trade deal signed. AI trade is not.",
-   "kicker": "PRE-MARKET",
+   "title": "Trade deal signed. The chip is cooling.",
+   "kicker": "Pre-market",
    "label": "16 December · Open",
-   "sub": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a sell-off in chips.",
+   "sub": "The trade deal is on paper — and chips sold off again overnight.",
    "tensionWord": "UNWIND",
    "fact": "India and the US put an interim trade pact on paper at the Miami G20 (17% US tariff on eligible Indian goods); overnight on 15 Dec the Nasdaq 100 fell 0.86% and the S&P 500 fell 1.3% as AI-trade doubts deepened.",
    "who": "retail investors",
    "cite": "tariff17",
    "dek": "A tariff pact is on paper; the tech sell-off is not over. Retail investors will see both at the open.",
-   "poster": "premarket-2026-12-16-cover"
+   "poster": "premarket-2026-12-16-cover",
+   "palette": {
+    "ground": "#3546D6",
+    "accent": "#B3260A"
+   },
+   "chromeColors": {
+    "wm": "#12131A",
+    "brand": "#B3260A",
+    "swipe": "#12131A",
+    "wmBg": "#F4F5F7",
+    "swipeBg": "#F4F5F7"
+   }
   },
   {
    "type": "clip",
@@ -100,7 +111,6 @@
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-2-thermal-indices.png"
    ],
-   "src": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
    "component": "data",
    "layout": "data",
    "look": "2",
@@ -110,16 +120,18 @@
    },
    "textOn": "ground",
    "chromeInk": "dark",
-   "medium": "thermal",
+   "medium": "photo",
    "kicker": "The set-up",
-   "leaderFace": "none"
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+   "frame": 0
   },
   {
    "type": "clip",
    "slot": "signature-follow",
    "kind": "metaphor",
    "heading": "Overnight, the AI trade let go — again.",
-   "dek": "US investors sold technology after inflation data revived rate fears. The S&P 500 fell −1.3% and the Nasdaq 100 fell −0.86%.",
+   "dek": "US investors sold tech after inflation data revived rate fears. The Fed is the US central bank; Wall Street fell.",
    "block": "bullets",
    "bullets": [
     "S&P 500 −1.3% to 6,893.46; Nasdaq 100 −0.86% to 25,728.48",
@@ -162,7 +174,6 @@
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-3-thermal-open-hand.png"
    ],
-   "src": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
    "component": "signature",
    "layout": "signature-follow",
    "look": "3",
@@ -170,9 +181,9 @@
     "ground": "#F4F5F7",
     "accent": "#3546D6"
    },
-   "textOn": "scrim",
+   "textOn": "plate",
    "chromeInk": "dark",
-   "medium": "thermal",
+   "medium": "photo",
    "kicker": "The Fed",
    "leaderFace": "none",
    "coverEcho": {
@@ -180,7 +191,18 @@
     "cover": "premarket-2026-12-16-cover",
     "s3": "the same open hand, palm up and cooling, on the server-rack aisle",
     "context": "the cover's hand that held the deal, now let go — the AI trade slipping out of it"
-   }
+   },
+   "follow": "own",
+   "followCarrier": "a thermal gauge strip across the page foot, its tick marks sliding right, the follow line set along the bottom of the scale",
+   "followStyle": "gauge-strip",
+   "art": "a thermal open hand palm-up on a cold server-rack aisle, fingers relaxing as the heat drains out of the palm; the art sits in its own band above the text plate so the copy reads clean",
+   "copy": [
+    "Overnight, the AI trade let go — again.",
+    "US investors sold tech after inflation data revived rate fears. The Fed is the US central bank; Wall Street fell.",
+    "Follow The Rupee Magazine — the tariff list and the chip unwind, priced every morning."
+   ],
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
+   "frame": 0
   },
   {
    "type": "clip",
@@ -233,19 +255,20 @@
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-4-thermal-signed-page.png"
    ],
-   "src": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
    "component": "deal",
    "layout": "deal",
    "look": "4",
    "palette": {
-    "ground": "#FDE8DE",
+    "ground": "#E4F3F7",
     "accent": "#16734B"
    },
    "textOn": "ground",
    "chromeInk": "dark",
-   "medium": "thermal",
+   "medium": "photo",
    "kicker": "The deal",
-   "leaderFace": "none"
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
+   "frame": 0
   },
   {
    "type": "clip",
@@ -299,7 +322,6 @@
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-5-thermal-containers.png"
    ],
-   "src": "studio/carousels/premarket-2026-12-16/build/slide-5.png",
    "component": "wild",
    "layout": "wild",
    "look": "5",
@@ -309,9 +331,11 @@
    },
    "textOn": "ground",
    "chromeInk": "dark",
-   "medium": "thermal",
+   "medium": "photo",
    "kicker": "Two doors",
-   "leaderFace": "none"
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-5.png",
+   "frame": 0
   },
   {
    "type": "clip",
@@ -365,29 +389,30 @@
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-6-thermal-shrimp-textile.png"
    ],
-   "src": "studio/carousels/premarket-2026-12-16/build/slide-6.png",
    "component": "explainer",
    "layout": "explainer",
    "look": "6",
    "palette": {
-    "ground": "#FDE8DE",
+    "ground": "#E4F3F7",
     "accent": "#16734B"
    },
    "textOn": "ground",
    "chromeInk": "dark",
-   "medium": "thermal",
+   "medium": "photo",
    "kicker": "In focus",
-   "leaderFace": "none"
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-6.png",
+   "frame": 0
   },
   {
    "type": "clip",
    "slot": "proof",
    "kind": "watchlist",
    "heading": "Watch list — all times in IST.",
-   "dek": "The open is 9:15 am. Today's US retail sales and the Brussels signing decide what Indian investors see next.",
+   "dek": "The open is 9:15 am. US retail sales and the Brussels signing set what Indian investors see.",
    "block": "bullets",
    "bullets": [
-    "9:15 am: the open — Nifty last closed at 25,900.60, GIFT Nifty sat near 25,885 at 6:35 am",
+    "The open: the Nifty last closed at 25,900.60; GIFT Nifty sat near 25,885 at 6:35 am",
     "Today: US November retail sales — the next read on whether rate fears hold",
     "Today: India and the EU sign their trade deal in Brussels; the investment pact is still open"
    ],
@@ -405,13 +430,12 @@
     "kind": "market",
     "why": "the watch list is a time table: the 9:15 open, today's US data and the Brussels signing"
    },
-   "fact": "GIFT Nifty near 25,885 at 6:35 am IST against Nifty's close of 25,900.60 on 15 Dec. US November retail sales are due Wednesday 16 Dec; India and the EU sign their trade deal in Brussels on Wednesday, with the investment pact not concluded.",
+   "fact": "GIFT Nifty near 25,885 at 6:35 am IST against Nifty's close of 25,900.60 on 15 Dec. US November retail sales are due Wednesday 16 Dec; India and the EU sign their trade deal in Brussels on Wednesday, with the investment pact not concluded. The open is 9:15 am.",
    "who": "Indian investors",
    "cite": "giftnifty",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-7-thermal-clock-calendar.png"
    ],
-   "src": "studio/carousels/premarket-2026-12-16/build/slide-7.png",
    "component": "proof",
    "layout": "proof",
    "look": "7",
@@ -421,16 +445,16 @@
    },
    "textOn": "ground",
    "chromeInk": "dark",
-   "medium": "thermal",
+   "medium": "photo",
    "kicker": "Watch list",
-   "leaderFace": "none"
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-16/build/slide-7.png",
+   "frame": 0
   },
   {
    "type": "end",
    "slot": "end",
    "kind": "follow",
-   "heading": "Follow The Rupee Magazine — tariffs signed, chips sold.",
-   "dek": "One page each morning, built from the same overnight numbers you just read.",
    "block": "bullets",
    "bullets": [
     "One page, five minutes, before the 9:15 open",
@@ -446,32 +470,26 @@
    "cite": "tariff17",
    "sub": "Tomorrow's open, read before 9:15.",
    "line": "Follow The Rupee Magazine — tariffs signed, chips sold.",
-   "cta": "Tomorrow's open, read before 9:15.",
+   "cta": "One page each morning, built from the same overnight numbers you just read.",
    "follow": "own",
-   "copy": [
-    "Follow The Rupee Magazine — tariffs signed, chips sold.",
-    "Tomorrow's open, read before 9:15."
-   ],
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-16/assets/seedream/slide-8-thermal-phone-face-down.png"
    ],
-   "src": "studio/carousels/premarket-2026-12-16/build/slide-8.png",
    "component": "follow",
    "layout": "end",
    "look": "8",
    "palette": {
-    "ground": "#FDE8DE",
+    "ground": "#E4F3F7",
     "accent": "#3546D6"
    },
    "textOn": "ground",
    "chromeInk": "dark",
-   "medium": "thermal",
    "kicker": "Tomorrow",
    "leaderFace": "none"
   }
  ],
  "coverTest": {
-  "claim": "Trade deal signed. AI trade is not.",
+  "claim": "Trade deal signed. The chip is cooling.",
   "tension": "AI trade is not",
   "focal": "a chip cooling and slipping in a loosening grip, opposite a hand holding the signed folder",
   "oneThing": "The deal is closed; the AI trade is coming loose.",

@@ -68,11 +68,11 @@ The trade deal is signed. The AI trade is not. Watch 09:15.
 
 ## Structure
 ```
-HOOK: The trade deal is signed — the AI trade is not.
+HOOK: Trade deal signed. The chip is cooling.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast): The deal is on paper at 17% while the AI trade unwinds overnight on rate fears.
 BODY 1 — insight: The tariff pact is knowable and mostly priced; the AI unwind arrives on top of it tonight.
-REHOOK 1: Overnight, the AI trade let go — again.
+REHOOK 1: Overnight, the AI trade let go.
 BODY 2 — insight: One tariff list opens two doors — India at 17%, China and Vietnam at 20% — so the exporter and the index part ways.
 CTA: Follow The Rupee Magazine — tariffs signed, chips sold. Watch list at IST times, no buy or sell call.
 ```

@@ -2,7 +2,7 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: spacing couldn't be measured: FileNotFoundError [Errno 2] No such file or directory: '/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-202",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: tag→hero gap 0 px < 28 — “A tariff pact is on pape” → “Trade deal signed.”; slide 2: tag→body gap 18 px < 24 — “The set-up” → “The set-up in numbers: a",
  "posts": [
   "postmarket-2026-12-11",
   "premarket-2026-12-16"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-16T10:26:28Z"
+ "updated": "2026-12-16T13:41:06Z"
 }

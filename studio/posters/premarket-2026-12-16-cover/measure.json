@@ -2,12 +2,29 @@
  "texts": [
   {
    "role": "copy",
-   "text": "16 DECEMBER · OPEN",
+   "text": "16 December · Open",
    "px": 30,
    "l": 72,
    "r": 1008,
-   "t": 914.0625,
-   "b": 950.0625,
+   "t": 733.90625,
+   "b": 785.90625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "A tariff pact is on paper; the tech sell-off is not over. Retail investors will see both at the open.",
+   "px": 30,
+   "l": 72,
+   "r": 972,
+   "t": 803.90625,
+   "b": 893.90625,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -19,11 +36,11 @@
   },
   {
    "role": "headline",
-   "text": "Trade deal signed. AI trade is not.",
-   "px": 92,
+   "text": "Trade deal signed. The chip is cooling",
+   "px": 118,
    "l": 72,
    "r": 1008,
-   "t": 968.0625,
+   "t": 923.90625,
    "b": 1141,
    "cite": "",
    "bleed": false,
@@ -36,7 +53,7 @@
   },
   {
    "role": "figure",
-   "text": "Heat leaves a trade",
+   "text": "Heat leaves the chip",
    "px": 46,
    "l": 72,
    "r": 1008,
@@ -84,35 +101,19 @@
  "title": [
   {
    "l": 72,
-   "r": 862.640625,
-   "t": 961.0625,
-   "b": 1061.0625,
+   "r": 785.28125,
+   "t": 912.90625,
+   "b": 1041.90625,
    "family": "Archivo",
-   "bridge": 4.49
+   "bridge": 5.98
   },
   {
    "l": 72,
-   "r": 514.09375,
-   "t": 1047.53125,
-   "b": 1147.53125,
+   "r": 784.75,
+   "t": 1021.453125,
+   "b": 1150.453125,
    "family": "Archivo",
-   "bridge": 4.49
-  },
-  {
-   "l": 514.09375,
-   "r": 657.375,
-   "t": 1047.53125,
-   "b": 1147.53125,
-   "family": "Archivo",
-   "bridge": 6.65
-  },
-  {
-   "l": 657.375,
-   "r": 683.8125,
-   "t": 1047.53125,
-   "b": 1147.53125,
-   "family": "Archivo",
-   "bridge": null
+   "bridge": 5.98
   }
  ]
 }

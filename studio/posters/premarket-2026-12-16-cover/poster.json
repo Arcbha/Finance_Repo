@@ -1,5 +1,5 @@
 {
- "title": "Trade deal signed. AI trade is not.",
+ "title": "Trade deal signed. The chip is cooling.",
  "story": "premarket-2026-12-16",
  "mode": "learn",
  "for": "carousel-cover",
@@ -28,12 +28,12 @@
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": "Trade deal signed. AI trade is not.",
-  "tension": "AI trade is not",
+  "claim": "Trade deal signed. The chip is cooling.",
+  "tension": "the chip is cooling",
   "focal": "a chip cooling and slipping in a loosening grip, opposite a hand holding the signed folder",
-  "oneThing": "The deal is closed; the AI trade is coming loose.",
+  "oneThing": "The deal is closed; the chip is shedding heat.",
   "gap": "why only the chip is running cold",
-  "typePx": 104,
+  "typePx": 124,
   "contrast": 11.4,
   "score": 5,
   "style": "thermal-camera macro of two hands, cool field, single hot accent on the object that carries the news",
@@ -47,7 +47,8 @@
      "20261128-191440-shots-32"
     ],
     "took": "one clear focal object, type on a clean field beside it"
-   }
+   },
+   "headline": ""
   },
   "mode": "reimagine",
   "base": "studio/posters/premarket-2026-12-16-cover/assets/base-editor-art-x4.png",

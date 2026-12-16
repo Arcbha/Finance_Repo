@@ -403,24 +403,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:18:02Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].copy[3]",
-     "from": null,
-     "to": "Its own investors are split."
-    },
-    {
-     "path": "slides[3].copy[3]",
-     "from": null,
-     "to": "And one holder cannot even sit in the room."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:46:42Z",
@@ -551,77 +533,37 @@
      "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:38:11Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Overnight, the AI trade let go — again."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": null,
+     "to": "Follow The Rupee Magazine — one page each morning, before the open."
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": "scrim",
+     "to": "plate"
+    }
+   ]
   }
  ],
  "Type ladder": [
-  {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:53:25Z",
-   "changed": 94,
-   "changes": [
-    {
-     "path": "fonts.body",
-     "from": null,
-     "to": "Inter"
-    },
-    {
-     "path": "fonts.head",
-     "from": null,
-     "to": "Archivo"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].medium",
-     "from": null,
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "figure"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#D9503A"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[1].art",
-     "from": null,
-     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-10",
    "kind": "carousel",
@@ -848,27 +790,42 @@
      "to": "#FFFDF6"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:35:53Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "coverTest.claim",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "slides[0].kicker",
+     "from": "PRE-MARKET",
+     "to": "Pre-market"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
+     "to": "The trade deal is on paper — and chips sold off again overnight."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "title",
+     "from": "The trade deal is signed — the AI trade is not",
+     "to": "Trade deal signed. The chip is cooling."
+    }
+   ]
   }
  ],
  "Plain English": [
-  {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:44:12Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "SAIL set its share-sale floor at ₹148 a share. Wednesday's close was ₹162.25.",
-     "to": "SAIL set its share-sale floor at ₹148 a share."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "So the floor is 8.8% below the ₹162.25 close (calculated).",
-     "to": "The floor is 8.8% below Wednesday's close of ₹162.25 (calculated)."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-12",
    "kind": "carousel",
@@ -1083,6 +1040,34 @@
      "path": "slides[5].copy[1]",
      "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
      "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:45:42Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
+     "to": "US investors sold tech after inflation data revived rate fears at the Fed, the U"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
+     "to": "US investors sold tech after inflation data revived rate fears at the Fed, the U"
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "S&P 500 −1.3% to 6,893.46 and the Nasdaq 100 −0.86% to 25,728.48 on 15 Dec; the ",
+     "to": "S&P 500 −1.3% to 6,893.46 and the Nasdaq 100 −0.86% to 25,728.48 on 15 Dec; the "
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "The open is 9:15 am; today's US retail sales and the Brussels signing set what r",
+     "to": "The open is 9:15 am; US retail sales and the Brussels signing set what retail in"
     }
    ]
   }
@@ -1446,74 +1431,6 @@
  ],
  "Follow slide": [
   {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:48:24Z",
-   "changed": 61,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#9C2E22",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#2F6B63",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "chart",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#F3E7C9",
-     "to": "#CFE3DA"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
-     "to": "Fed decision. A quarter-point hike is widely expected."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
-     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
-     "to": "Follow The Rupee Magazine for the morning rupee read."
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
    "at": "2026-12-09T12:53:49Z",
@@ -1651,135 +1568,65 @@
      "to": "The shops fell harder than the metal they sell."
     }
    ]
-  }
- ],
- "No earth / noir": [
-  {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:48:24Z",
-   "changed": 61,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#9C2E22",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#2F6B63",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "chart",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#F3E7C9",
-     "to": "#CFE3DA"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
-     "to": "Fed decision. A quarter-point hike is widely expected."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
-     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
-     "to": "Follow The Rupee Magazine for the morning rupee read."
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
-    }
-   ]
   },
   {
-   "post": "midday-2026-12-09",
+   "post": "premarket-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-09T09:58:16Z",
-   "changed": 10,
+   "at": "2026-12-16T13:37:38Z",
+   "changed": 6,
    "changes": [
     {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY LIMITED",
-     "to": "NSE: SWIGGY Limited"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
+     "path": "slides[2].dek",
+     "from": "US investors sold technology after inflation data revived rate fears. The S&P 50",
+     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
     },
     {
      "path": "slides[3].palette.ground",
-     "from": "#ECE3B4",
-     "to": "#F4EDC8"
+     "from": "#FDE8DE",
+     "to": "#E4F3F7"
     },
     {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
+     "path": "slides[5].palette.ground",
+     "from": "#FDE8DE",
+     "to": "#E4F3F7"
     },
     {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
+     "path": "slides[6].bullets[0]",
+     "from": "9:15 am: the open — Nifty last closed at 25,900.60, GIFT Nifty sat near 25,885 a",
+     "to": "The open: the Nifty last closed at 25,900.60; GIFT Nifty sat near 25,885 at 6:35"
     },
     {
-     "path": "slides[6].chromeInk",
-     "from": null,
-     "to": "dark"
+     "path": "slides[7].copy[1]",
+     "from": "Tomorrow's open, read before 9:15.",
+     "to": "One page each morning, built from the same overnight numbers you just read."
     },
     {
-     "path": "slides[7].chromeInk",
-     "from": null,
-     "to": "dark"
+     "path": "slides[7].palette.ground",
+     "from": "#FDE8DE",
+     "to": "#E4F3F7"
     }
    ]
   },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:38:50Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[2]",
+     "from": "Follow The Rupee Magazine — one page each morning, before the open.",
+     "to": "Follow The Rupee Magazine — the tariff list and the chip unwind, priced every mo"
+    },
+    {
+     "path": "slides[7].followStrict",
+     "from": "True",
+     "to": null
+    }
+   ]
+  }
+ ],
+ "No earth / noir": [
   {
    "post": "evening-2026-12-09",
    "kind": "carousel",
@@ -1968,77 +1815,115 @@
      "to": "#FFFDF6"
     }
    ]
-  }
- ],
- "Same artist": [
+  },
   {
-   "post": "premarket-2026-12-09",
+   "post": "premarket-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-09T03:48:24Z",
-   "changed": 61,
+   "at": "2026-12-16T13:32:39Z",
+   "changed": 52,
    "changes": [
     {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#CFE3DA",
-     "to": "#10201E"
+     "path": "slides[1].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
     },
     {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#9C2E22",
-     "to": "#10201E"
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "The set-up"
     },
     {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#2F6B63",
-     "to": "#10201E"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Tuesday’s flows set up the open",
-     "to": "Tuesday’s flows set up the open."
+     "path": "slides[1].leaderFace",
+     "from": null,
+     "to": "none"
     },
     {
      "path": "slides[1].medium",
-     "from": "chart",
-     "to": "editor-art"
+     "from": "thermal",
+     "to": "photo"
     },
     {
      "path": "slides[1].palette.ground",
-     "from": "#F3E7C9",
-     "to": "#CFE3DA"
+     "from": "#E4F3F7",
+     "to": "#F4F5F7"
     },
     {
-     "path": "slides[2].copy[0]",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
+     "path": "slides[1].src",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
     },
     {
-     "path": "slides[2].copy[2]",
-     "from": "Federal Reserve decision, 10 Dec. A quarter-point hike is widely expected.",
-     "to": "Fed decision. A quarter-point hike is widely expected."
+     "path": "slides[1].type",
+     "from": "clip",
+     "to": "photo"
     },
     {
-     "path": "slides[2].copy[4]",
-     "from": "Chair Kevin Warsh speaks. Signs of more hikes could lift US yields and press the",
-     "to": "Chair Kevin Warsh speaks. More hikes could lift what US bonds pay and press the "
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the cover's hand that held the deal, now let go — the AI trade slipping out of i"
     },
     {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the morning read on the rupee.",
-     "to": "Follow The Rupee Magazine for the morning rupee read."
+     "path": "slides[2].coverEcho.cover",
+     "from": null,
+     "to": "premarket-2026-12-16-cover"
     },
     {
-     "path": "slides[2].heading",
-     "from": "The US rate decision lands after midnight",
-     "to": "The US rate decision lands after midnight."
+     "path": "slides[2].coverEcho.element",
+     "from": null,
+     "to": "open hand"
+    },
+    {
+     "path": "slides[2].coverEcho.s3",
+     "from": null,
+     "to": "the same open hand, palm up and cooling, on the server-rack aisle"
+    },
+    {
+     "path": "slides[2].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
     }
    ]
   },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:37:38Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].dek",
+     "from": "US investors sold technology after inflation data revived rate fears. The S&P 50",
+     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#FDE8DE",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#FDE8DE",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[6].bullets[0]",
+     "from": "9:15 am: the open — Nifty last closed at 25,900.60, GIFT Nifty sat near 25,885 a",
+     "to": "The open: the Nifty last closed at 25,900.60; GIFT Nifty sat near 25,885 at 6:35"
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": "Tomorrow's open, read before 9:15.",
+     "to": "One page each morning, built from the same overnight numbers you just read."
+    },
+    {
+     "path": "slides[7].palette.ground",
+     "from": "#FDE8DE",
+     "to": "#E4F3F7"
+    }
+   ]
+  }
+ ],
+ "Same artist": [
   {
    "post": "postmarket-2026-12-09",
    "kind": "carousel",
@@ -2308,6 +2193,74 @@
      "path": "slides[2].palette.ground",
      "from": "#F3EC7A",
      "to": "#FAF6C8"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:32:39Z",
+   "changed": 52,
+   "changes": [
+    {
+     "path": "slides[1].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "The set-up"
+    },
+    {
+     "path": "slides[1].leaderFace",
+     "from": null,
+     "to": "none"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "thermal",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#F4F5F7"
+    },
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[1].type",
+     "from": "clip",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the cover's hand that held the deal, now let go — the AI trade slipping out of i"
+    },
+    {
+     "path": "slides[2].coverEcho.cover",
+     "from": null,
+     "to": "premarket-2026-12-16-cover"
+    },
+    {
+     "path": "slides[2].coverEcho.element",
+     "from": null,
+     "to": "open hand"
+    },
+    {
+     "path": "slides[2].coverEcho.s3",
+     "from": null,
+     "to": "the same open hand, palm up and cooling, on the server-rack aisle"
+    },
+    {
+     "path": "slides[2].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
     }
    ]
   }
@@ -2623,17 +2576,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:49:32Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:43:14Z",
@@ -2789,20 +2731,20 @@
      "to": "dark"
     }
    ]
-  }
- ],
- "Spacing": [
+  },
   {
-   "post": "midday-2026-12-11",
+   "post": "premarket-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-11T09:49:32Z",
+   "at": "2026-12-16T13:51:08Z",
    "changed": 0,
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
     }
    ]
-  },
+  }
+ ],
+ "Spacing": [
   {
    "post": "midday-2026-12-11",
    "kind": "carousel",
@@ -2890,20 +2832,20 @@
      "to": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1"
     }
    ]
-  }
- ],
- "Cover typography": [
+  },
   {
-   "post": "evening-2026-12-09-cover",
-   "kind": "poster",
-   "at": "2026-12-09T23:30:36Z",
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:42:40Z",
    "changed": 0,
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
     }
    ]
-  },
+  }
+ ],
+ "Cover typography": [
   {
    "post": "evening-2026-12-11-cover",
    "kind": "poster",
@@ -3108,6 +3050,17 @@
      "path": "coverTest.typePx",
      "from": "118",
      "to": "126"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16-cover",
+   "kind": "poster",
+   "at": "2026-12-16T13:34:53Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3609,74 +3562,6 @@
  ],
  "Say what happened": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:13:42Z",
-   "changed": 30,
-   "changes": [
-    {
-     "path": "slides[1].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#FAF7FD"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].coverEcho.context",
-     "from": null,
-     "to": "the cover's courier carried the RBI's demand out; here the answer comes back ref"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#E3DAF0"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#8A1F6B"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": null,
-     "to": "#EEE8F6"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": "on-plate",
-     "to": "dark"
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "So no one can stall the vote from that side.",
-     "to": "So the vote moves without that holder."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:45:09Z",
@@ -3940,6 +3825,39 @@
      "path": "slides[4].copy[2]",
      "from": "Yesterday it closed at ₹192.80.",
      "to": "Nifty Bank rose 1.14% on the same day."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:35:53Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "coverTest.claim",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "slides[0].kicker",
+     "from": "PRE-MARKET",
+     "to": "Pre-market"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
+     "to": "The trade deal is on paper — and chips sold off again overnight."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "title",
+     "from": "The trade deal is signed — the AI trade is not",
+     "to": "Trade deal signed. The chip is cooling."
     }
    ]
   }
@@ -4328,74 +4246,6 @@
  ],
  "Type case": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:54:30Z",
-   "changed": 17,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "VIX"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "SAIL"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "S&P"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "HPL"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#E6F0E4",
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#A8352A",
-     "to": "#1C2E26"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:44:28Z",
@@ -4646,6 +4496,39 @@
      "to": "The Fed"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:35:53Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "coverTest.claim",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "slides[0].kicker",
+     "from": "PRE-MARKET",
+     "to": "Pre-market"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
+     "to": "The trade deal is on paper — and chips sold off again overnight."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "title",
+     "from": "The trade deal is signed — the AI trade is not",
+     "to": "Trade deal signed. The chip is cooling."
+    }
+   ]
   }
  ],
  "Follow accent": [
@@ -4719,6 +4602,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:40:00Z",
+   "changed": 26,
+   "changes": [
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[1].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[1].type",
+     "from": "photo",
+     "to": "clip"
+    },
+    {
+     "path": "slides[2].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[2].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
+     "to": null
+    },
+    {
+     "path": "slides[2].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
+    },
+    {
+     "path": "slides[2].type",
+     "from": "photo",
+     "to": "clip"
+    },
+    {
+     "path": "slides[3].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[3].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
+     "to": null
+    },
+    {
+     "path": "slides[3].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-4.png"
+    },
+    {
+     "path": "slides[3].type",
+     "from": "photo",
+     "to": "clip"
     }
    ]
   }
@@ -4950,74 +4901,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:44:28Z",
-   "changed": 87,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "tin",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "notes.md facts table"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
-     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The counter fell hardest. The metal fell least.",
-     "to": "The shops fell harder than the metal they sell."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:39:22Z",
@@ -5243,6 +5126,74 @@
      "to": "3"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:36:53Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3260A"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#3546D6"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F4F5F7",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[2].art",
+     "from": null,
+     "to": "a thermal open hand palm-up on a cold server-rack aisle, fingers relaxing as the"
+    },
+    {
+     "path": "slides[2].follow",
+     "from": null,
+     "to": "own"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a thermal gauge strip across the page foot, its tick marks sliding right, the fo"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "gauge-strip"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#FDE8DE"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": "#F4F5F7",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#FDE8DE"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": "#F4F5F7",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Tomorrow's open, read before 9:15.",
+     "to": "One page each morning, built from the same overnight numbers you just read."
+    }
+   ]
   }
  ],
  "Audit read every slide": [
@@ -5397,6 +5348,74 @@
      "to": "#FAF6C8"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:40:00Z",
+   "changed": 26,
+   "changes": [
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[1].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[1].type",
+     "from": "photo",
+     "to": "clip"
+    },
+    {
+     "path": "slides[2].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[2].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
+     "to": null
+    },
+    {
+     "path": "slides[2].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
+    },
+    {
+     "path": "slides[2].type",
+     "from": "photo",
+     "to": "clip"
+    },
+    {
+     "path": "slides[3].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[3].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
+     "to": null
+    },
+    {
+     "path": "slides[3].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-4.png"
+    },
+    {
+     "path": "slides[3].type",
+     "from": "photo",
+     "to": "clip"
+    }
+   ]
   }
  ],
  "No follow arrow": [
@@ -5466,74 +5485,6 @@
   }
  ],
  "Follow on slide 3": [
-  {
-   "post": "midday-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T10:15:32Z",
-   "changed": 34,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261128-191440-shots-48"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the shelf pick the cover took (bm-20261128-191440-shots-48-any-2026-12-10): folk"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "petal-ring",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "Seedream editorial illustration"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "₹1 lakh at ₹68.92, HFCL Ltd's 1 January 2026 close, bought about 1,450 shares.",
-     "to": "₹1 lakh at ₹68.92, the 1 January close, bought about 1,450 HFCL Ltd shares."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Those stay. On a record date not yet announced, 1 HFCL Connectivity Systems Ltd ",
-     "to": "Each 10 held add 1 HFCL Connectivity Systems (HCSL) share: 145 more."
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "HFCL Connectivity Systems Ltd (HCSL) takes the projects: it builds public and de",
-     "to": "HFCL Connectivity Systems (HCSL) takes the projects: public and defence networks"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Projects tie up working capital: cash goes out before it comes in.",
-     "to": "Cash goes out before it comes in."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a lacquer-red site tag on the tower crane's hook rope, the follow line painted o"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "HFCL Ltd keeps the products: optical fibre, cables, connectivity, telecom and de",
-     "to": "HFCL Ltd keeps the products: fibre, cables, defence gear."
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-10",
    "kind": "carousel",
@@ -5763,6 +5714,34 @@
      "path": "slides[3].palette.paper",
      "from": "#FFFAEA",
      "to": "#FFFDF6"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:38:11Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Overnight, the AI trade let go — again."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": null,
+     "to": "Follow The Rupee Magazine — one page each morning, before the open."
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": "scrim",
+     "to": "plate"
     }
    ]
   }
@@ -6085,6 +6064,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:40:00Z",
+   "changed": 26,
+   "changes": [
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[1].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[1].type",
+     "from": "photo",
+     "to": "clip"
+    },
+    {
+     "path": "slides[2].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[2].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
+     "to": null
+    },
+    {
+     "path": "slides[2].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
+    },
+    {
+     "path": "slides[2].type",
+     "from": "photo",
+     "to": "clip"
+    },
+    {
+     "path": "slides[3].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[3].image",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
+     "to": null
+    },
+    {
+     "path": "slides[3].src",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-4.png"
+    },
+    {
+     "path": "slides[3].type",
+     "from": "photo",
+     "to": "clip"
     }
    ]
   }
@@ -6425,6 +6472,394 @@
      "path": "slides[2].palette.ground",
      "from": "#F3EC7A",
      "to": "#FAF6C8"
+    }
+   ]
+  }
+ ],
+ "Slide grammar": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:32:39Z",
+   "changed": 52,
+   "changes": [
+    {
+     "path": "slides[1].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "The set-up"
+    },
+    {
+     "path": "slides[1].leaderFace",
+     "from": null,
+     "to": "none"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "thermal",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#F4F5F7"
+    },
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[1].type",
+     "from": "clip",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the cover's hand that held the deal, now let go — the AI trade slipping out of i"
+    },
+    {
+     "path": "slides[2].coverEcho.cover",
+     "from": null,
+     "to": "premarket-2026-12-16-cover"
+    },
+    {
+     "path": "slides[2].coverEcho.element",
+     "from": null,
+     "to": "open hand"
+    },
+    {
+     "path": "slides[2].coverEcho.s3",
+     "from": null,
+     "to": "the same open hand, palm up and cooling, on the server-rack aisle"
+    },
+    {
+     "path": "slides[2].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
+    }
+   ]
+  }
+ ],
+ "Slide size": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:32:39Z",
+   "changed": 52,
+   "changes": [
+    {
+     "path": "slides[1].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "The set-up"
+    },
+    {
+     "path": "slides[1].leaderFace",
+     "from": null,
+     "to": "none"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "thermal",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#F4F5F7"
+    },
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[1].type",
+     "from": "clip",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the cover's hand that held the deal, now let go — the AI trade slipping out of i"
+    },
+    {
+     "path": "slides[2].coverEcho.cover",
+     "from": null,
+     "to": "premarket-2026-12-16-cover"
+    },
+    {
+     "path": "slides[2].coverEcho.element",
+     "from": null,
+     "to": "open hand"
+    },
+    {
+     "path": "slides[2].coverEcho.s3",
+     "from": null,
+     "to": "the same open hand, palm up and cooling, on the server-rack aisle"
+    },
+    {
+     "path": "slides[2].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
+    }
+   ]
+  }
+ ],
+ "Date label": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:32:39Z",
+   "changed": 52,
+   "changes": [
+    {
+     "path": "slides[1].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "The set-up"
+    },
+    {
+     "path": "slides[1].leaderFace",
+     "from": null,
+     "to": "none"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "thermal",
+     "to": "photo"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#F4F5F7"
+    },
+    {
+     "path": "slides[1].src",
+     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
+     "to": null
+    },
+    {
+     "path": "slides[1].type",
+     "from": "clip",
+     "to": "photo"
+    },
+    {
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the cover's hand that held the deal, now let go — the AI trade slipping out of i"
+    },
+    {
+     "path": "slides[2].coverEcho.cover",
+     "from": null,
+     "to": "premarket-2026-12-16-cover"
+    },
+    {
+     "path": "slides[2].coverEcho.element",
+     "from": null,
+     "to": "open hand"
+    },
+    {
+     "path": "slides[2].coverEcho.s3",
+     "from": null,
+     "to": "the same open hand, palm up and cooling, on the server-rack aisle"
+    },
+    {
+     "path": "slides[2].image",
+     "from": null,
+     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
+    }
+   ]
+  }
+ ],
+ "Headline + dek": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:35:53Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "coverTest.claim",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "slides[0].kicker",
+     "from": "PRE-MARKET",
+     "to": "Pre-market"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
+     "to": "The trade deal is on paper — and chips sold off again overnight."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "title",
+     "from": "The trade deal is signed — the AI trade is not",
+     "to": "Trade deal signed. The chip is cooling."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:46:26Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
+     "to": "US investors sold tech after inflation data revived rate fears. The Fed is the U"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
+     "to": "US investors sold tech after inflation data revived rate fears. The Fed is the U"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "The open is 9:15 am; US retail sales and the Brussels signing set what retail in",
+     "to": "The open is 9:15 am. US retail sales and the Brussels signing set what retail in"
+    }
+   ]
+  }
+ ],
+ "Text on clear ground": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:35:53Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "coverTest.claim",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "slides[0].kicker",
+     "from": "PRE-MARKET",
+     "to": "Pre-market"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
+     "to": "The trade deal is on paper — and chips sold off again overnight."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Trade deal signed. AI trade is not.",
+     "to": "Trade deal signed. The chip is cooling."
+    },
+    {
+     "path": "title",
+     "from": "The trade deal is signed — the AI trade is not",
+     "to": "Trade deal signed. The chip is cooling."
+    }
+   ]
+  }
+ ],
+ "Closes on the follow slide": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:36:53Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#B3260A"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#3546D6"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F4F5F7",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[2].art",
+     "from": null,
+     "to": "a thermal open hand palm-up on a cold server-rack aisle, fingers relaxing as the"
+    },
+    {
+     "path": "slides[2].follow",
+     "from": null,
+     "to": "own"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a thermal gauge strip across the page foot, its tick marks sliding right, the fo"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "gauge-strip"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#FDE8DE"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": "#F4F5F7",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#E4F3F7",
+     "to": "#FDE8DE"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": "#F4F5F7",
+     "to": "#E4F3F7"
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Tomorrow's open, read before 9:15.",
+     "to": "One page each morning, built from the same overnight numbers you just read."
+    }
+   ]
+  }
+ ],
+ "Edition copy": [
+  {
+   "post": "premarket-2026-12-16",
+   "kind": "carousel",
+   "at": "2026-12-16T13:47:53Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[6].dek",
+     "from": "The open is 9:15 am. For traders, US retail sales and the Brussels signing set t",
+     "to": "The open is 9:15 am. US retail sales and the Brussels signing set what Indian in"
     }
    ]
   }

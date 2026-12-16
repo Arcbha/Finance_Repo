@@ -520,6 +520,112 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-16",
+   "kind": "carousel",
+   "title": "Trade deal signed. The chip is cooling.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-16/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-16/out/08.png"
+    }
+   ],
+   "caption": "The trade deal is signed. The AI trade is not — and that is what set the open below Nifty's last close.",
+   "rendered": "2026-12-16T13:51:08Z",
+   "created": "2026-12-16T01:38:43Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-16-cover",
+    "chosen": "a",
+    "why": "Editor's final pick (2026-12-16): option a, same art, thermal hands. It is the editor's own two-hand picture re-shot through a thermal camera — the folder keeps its heat, the chip runs cold and slips from the loosening grip — so the art stays the editor's, the single hot accent still carries the news, and the type sits on the quiet cool field where it stays legible at grid size.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Two hands, one cooling",
+      "idea": "The reference's thermal hand keeps its heat: one hand grips the pen and stays red, the other lets a frost-blue chip slip from its fingers.",
+      "beats": "Same thermal medium and violet-to-vermilion ramp, new event: the chip is leaving the hot hand.",
+      "src": "studio/posters/premarket-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The wound spool",
+      "idea": "UNWIND made literal: the AI chip is a bobbin of copper wire whose coil runs off the page, beside a deal bound tight in red tape.",
+      "beats": "Turns the abstract trade into two physical objects with opposite states — knotted taut versus unravelling — in a macro still-life of ice paper.",
+      "src": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 9.1
+     }
+    },
+    "tokens": {
+     "input": 24,
+     "output": 5700,
+     "cache_read": 867678,
+     "cache_write": 88276,
+     "total": 961678
+    },
+    "minutes": 9.1,
+    "failovers": 0,
+    "finished": "2026-12-16T04:47:20+00:00",
+    "kind": "resume",
+    "total_pct": 27.0,
+    "runs": 3
+   }
+  },
+  {
    "slug": "postmarket-2026-12-16",
    "kind": "carousel",
    "title": "A second day down, and the trigger got stuck.",
@@ -589,23 +695,6 @@
    }
   },
   {
-   "slug": "postmarket-2026-12-16-cover",
-   "kind": "poster",
-   "title": "The EU pact ghosted India. The Sensex fell 861.",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/postmarket-2026-12-16-cover.jpg",
-     "full": "studio/posters/postmarket-2026-12-16-cover/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-16T10:26:29Z",
-   "created": "2026-12-16"
-  },
-  {
    "slug": "midday-2026-12-16-cover",
    "kind": "poster",
    "title": "Rico Auto lost money. Its stock rose.",
@@ -646,77 +735,6 @@
     "failovers": 0,
     "finished": "2026-12-16T07:40:34+00:00",
     "kind": "midday"
-   }
-  },
-  {
-   "slug": "premarket-2026-12-16",
-   "kind": "carousel",
-   "title": "The trade deal is signed — the AI trade is not",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg",
-     "full": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg"
-    }
-   ],
-   "caption": "The trade deal is signed. The AI trade is not — and that is what set the open below Nifty's last close.",
-   "rendered": "2026-12-16T02:20:15Z",
-   "created": "2026-12-16T01:38:43Z",
-   "coverOptions": {
-    "poster": "premarket-2026-12-16-cover",
-    "chosen": "c",
-    "why": "The wire spool states SIGNED vs UNWINDING in one glance, and its paper backdrop keeps the headline fully legible.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Two hands, one cooling",
-      "idea": "The reference's thermal hand keeps its heat: one hand grips the pen and stays red, the other lets a frost-blue chip slip from its fingers.",
-      "beats": "Same thermal medium and violet-to-vermilion ramp, new event: the chip is leaving the hot hand.",
-      "src": "studio/posters/premarket-2026-12-16-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The wound spool",
-      "idea": "UNWIND made literal: the AI chip is a bobbin of copper wire whose coil runs off the page, beside a deal bound tight in red tape.",
-      "beats": "Turns the abstract trade into two physical objects with opposite states — knotted taut versus unravelling — in a macro still-life of ice paper.",
-      "src": "studio/posters/premarket-2026-12-16-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 0.0,
-      "minutes": 9.1
-     }
-    },
-    "tokens": {
-     "input": 24,
-     "output": 5700,
-     "cache_read": 867678,
-     "cache_write": 88276,
-     "total": 961678
-    },
-    "minutes": 9.1,
-    "failovers": 0,
-    "finished": "2026-12-16T04:47:20+00:00",
-    "kind": "resume",
-    "total_pct": 27.0,
-    "runs": 3
    }
   },
   {
