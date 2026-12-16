@@ -54,13 +54,17 @@
    "stage": "adopted",
    "at": "2026-12-16T18:26:57Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-16T18:27:06Z"
   }
  ],
  "command": "/postmarket 2026-12-16",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "cover-options",
- "updated": "2026-12-16T18:26:57Z",
+ "updated": "2026-12-16T18:27:06Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -93,6 +97,5 @@
   "kind": "resume",
   "total_pct": 24.0,
   "runs": 2
- },
- "blocked": "COVER OPTIONS postmarket-2026-12-16: two covers (a same art, c wild) in RM Inbox → Studio"
+ }
 }
