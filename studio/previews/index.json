@@ -520,6 +520,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-16",
+   "kind": "carousel",
+   "title": "Rico Auto lost money. Its stock rose.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The reason sits in a ₹46 crore freight bill. Here is the whole chain, in plain words.",
+   "rendered": "2026-12-16T14:20:28Z",
+   "created": "2026-12-16T07:08:36Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-16-cover",
+    "chosen": "a",
+    "why": "Awaiting the editor's pick. Option a (same-art) keeps the bookmark's own airbrushed speed language and carries the claim on flat lilac haze; option c (wild) is the cabin photograph in the stock's editorial voice.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The part that flew",
+      "idea": "The bookmark's speeding orange is recast as a cast-aluminium engine housing strapped with cargo-orange freight straps, streaking over a teal sea where a tiny container ship barely moves. The fast option is the expensive one; the cheap one sits still far below.",
+      "beats": "one-glance mechanism: freight that flew (₹46 crore) against freight that sailed; ink claim on the flat lilac haze above the smear, LOST in loss, ROSE in gain",
+      "src": "studio/posters/midday-2026-12-16-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The part flew business class",
+      "idea": "An editorial photograph inside an aircraft cabin: a raw cast-aluminium housing buckled into a window seat, a blank cargo-orange tag looped on it like a boarding tag, open teal sea through the oval window. A seat for a part is the cost of air freight.",
+      "beats": "witty, literal: a machine part treated as a passenger, the joke is the mechanism; ink claim on a paper plate over the plain cabin wall, LOST in loss, ROSE in gain",
+      "src": "studio/posters/midday-2026-12-16-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "premarket-2026-12-16",
    "kind": "carousel",
    "title": "Trade deal signed. The chip is cooling.",

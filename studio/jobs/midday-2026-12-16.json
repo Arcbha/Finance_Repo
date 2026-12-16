@@ -35,16 +35,20 @@
   {
    "stage": "unblocked",
    "at": "2026-12-16T14:20:19Z"
+  },
+  {
+   "stage": "cover-concepts",
+   "at": "2026-12-16T14:20:29Z"
   }
  ],
  "command": "/deepdive midday 2026-12-16",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-plates",
- "updated": "2026-12-16T14:20:19Z",
+ "stage": "cover-concepts",
+ "updated": "2026-12-16T14:20:29Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
  "next": "cover concepts html",
  "cost": {
