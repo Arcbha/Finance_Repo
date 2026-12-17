@@ -43,18 +43,22 @@
   {
    "stage": "slide-art",
    "at": "2026-12-17T05:31:20Z"
+  },
+  {
+   "stage": "render-1",
+   "at": "2026-12-17T05:42:36Z"
   }
  ],
  "command": "/premarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slide-art",
- "next": "Seedream slides 2-8",
- "updated": "2026-12-17T05:31:20Z",
+ "stage": "render-1",
+ "next": "carousel.py render + audit",
+ "updated": "2026-12-17T05:42:36Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "slides 2-8 art 0/7",
+ "agent": "engine",
+ "progress": "slides 2-8 built, grammar PASS",
  "cost": {
   "session_pct": 49.0,
   "weekly_pct": 4.0,

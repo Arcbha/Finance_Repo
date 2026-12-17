@@ -89,6 +89,390 @@
    "who": "retail investors",
    "cite": "F1 F5 F9",
    "poster": "premarket-2026-12-17-cover"
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "kind": "market",
+   "layout": "stack-top-left",
+   "component": "data",
+   "look": "2",
+   "palette": {
+    "ground": "#E7EFF3",
+    "accent": "#B3242D"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "photo",
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-17/build/slide-2.png",
+   "frame": 0,
+   "kicker": "The set-up · vs previous close",
+   "heading": "Chip stocks jumped in the US. India's indices fell on Wednesday.",
+   "dek": "Wall Street's chipmakers rallied. The Sensex fell a third straight day, and GIFT Nifty points to a lower open.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "GIFT Nifty 25,684 (indicative)",
+     "value": "−0.18%",
+     "pct": -0.18
+    },
+    {
+     "name": "Sensex 83,537",
+     "value": "−1.09%",
+     "pct": -1.09
+    },
+    {
+     "name": "Nifty 50 25,667",
+     "value": "−0.90%",
+     "pct": -0.9
+    },
+    {
+     "name": "S&P 500 6,974",
+     "value": "+1.17%",
+     "pct": 1.17
+    },
+    {
+     "name": "Nasdaq 23,449",
+     "value": "+1.48%",
+     "pct": 1.48
+    }
+   ],
+   "marketMoves": {
+    "GIFT Nifty": {
+     "previousClose": 25729.5,
+     "value": 25684,
+     "cite": "F1",
+     "label": "indicative, 6:40 am IST",
+     "pct": "-0.18"
+    },
+    "Sensex": {
+     "previousClose": 84459.91,
+     "value": 83537.32,
+     "cite": "F3",
+     "pct": "-1.09"
+    },
+    "Nifty 50": {
+     "previousClose": 25900.6,
+     "value": 25666.7,
+     "cite": "F2",
+     "pct": "-0.90"
+    },
+    "S&P 500": {
+     "previousClose": 6893.46,
+     "value": 6974.08,
+     "cite": "F4",
+     "pct": "+1.17"
+    },
+    "Nasdaq": {
+     "previousClose": 23106.43,
+     "value": 23448.5,
+     "cite": "F5",
+     "pct": "+1.48"
+    }
+   },
+   "picture": {
+    "subject": "two signal lenses close up, green lit (US) and red lit (India)",
+    "kind": "market",
+    "why": "the two lamps are the morning in one glance"
+   },
+   "cite": "F1 F2 F3 F4 F5",
+   "who": "Indian investors",
+   "fact": "GIFT Nifty 25,684 (−0.18%, indicative); Sensex 83,537 (−1.09%); Nifty 50 25,666.70 (−0.90%); S&P 500 6,974.08 (+1.17%); Nasdaq 23,448.50 (+1.48%), all vs previous close.",
+   "artFact": "abroad green, India red",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-17/assets/seedream/slide-2-signal-lenses.png"
+   ],
+   "photo": "studio/carousels/premarket-2026-12-17/assets/seedream/slide-2-signal-lenses.png",
+   "figures": []
+  },
+  {
+   "type": "clip",
+   "slot": "signature-follow",
+   "kind": "metaphor",
+   "layout": "split-vertical",
+   "component": "signature-follow",
+   "look": "3",
+   "palette": {
+    "ground": "#0F5285",
+    "accent": "#F4B223"
+   },
+   "textOn": "plate",
+   "chromeInk": "light",
+   "medium": "photo",
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-17/build/slide-3.png",
+   "frame": 0,
+   "kicker": "The Fed",
+   "heading": "Chip stocks rallied on a US–China report.",
+   "dek": "AMD rose 9.3% and Micron 7.9% on Wednesday. The report that Trump and Xi would cooperate on chips is not confirmed.",
+   "block": "bullets",
+   "bullets": [
+    "The Fed raised rates a quarter-point last week, and more hikes are feared.",
+    "The US 10-year yield is about 4.9%, up 7 basis points on Wednesday.",
+    "Wall Street snapped a losing streak as the index rose on the day."
+   ],
+   "foot": "Follow The Rupee Magazine: the chip story, before the bell.",
+   "follow": "own",
+   "picture": {
+    "subject": "one green-lit signal head close, a red glow far behind it",
+    "kind": "metaphor",
+    "why": "the cover's signal returns: the chip lamp is green, the rate lamp is red"
+   },
+   "coverEcho": {
+    "element": "the green chip lens",
+    "cover": "premarket-2026-12-17-cover",
+    "s3": "the green lamp alone, seen from low, the red lamp far behind",
+    "context": "the US lamp still green, India's still red"
+   },
+   "cite": "F9 F8 F11",
+   "who": "US investors",
+   "fact": "AMD +9.30%, Micron +7.87% on 16 Dec; Fed raised rates a quarter-point last week; US 10-year about 4.9%, up 7 bp.",
+   "artFact": "the chip lamp is the green one",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-17/assets/seedream/slide-3-chip-lamp.png"
+   ],
+   "photo": "studio/carousels/premarket-2026-12-17/assets/seedream/slide-3-chip-lamp.png"
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "kind": "figure",
+   "layout": "stack-bottom",
+   "component": "explainer",
+   "look": "4",
+   "palette": {
+    "ground": "#E7EFF3",
+    "accent": "#B3242D"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "photo",
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-17/build/slide-4.png",
+   "frame": 0,
+   "kicker": "India's trade",
+   "heading": "Nifty IT is up 19% this quarter. Asia's IT index is down 28%.",
+   "dek": "India signed three trade pacts in six days. Canada talks are substantially complete, a first US tranche is in, and EU documents are signed.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Nifty IT, this quarter",
+     "value": "+19%",
+     "pct": 19
+    },
+    {
+     "name": "MSCI Asia Pacific IT, this quarter",
+     "value": "−28%",
+     "pct": -28
+    }
+   ],
+   "picture": {
+    "subject": "three cerulean folders standing on edge like dominoes that did not fall",
+    "kind": "literal",
+    "why": "three signed pacts, each a document that stood"
+   },
+   "cite": "F12 F13",
+   "who": "Indian IT investors",
+   "fact": "Three trade pacts in six days (12–16 Dec); Nifty IT +about 19% this quarter vs MSCI Asia Pacific IT −28%.",
+   "artFact": "three pacts signed in six days",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-17/assets/seedream/slide-4-folders.png"
+   ],
+   "photo": "studio/carousels/premarket-2026-12-17/assets/seedream/slide-4-folders.png"
+  },
+  {
+   "type": "clip",
+   "slot": "wild",
+   "kind": "wild",
+   "layout": "frame-in-frame",
+   "component": "wild",
+   "look": "5",
+   "palette": {
+    "ground": "#F4B223",
+    "accent": "#B3242D"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "photo",
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-17/build/slide-5.png",
+   "frame": 0,
+   "kicker": "Oil",
+   "heading": "Tankers were reported hit near Hormuz. Brent rose 3.6%.",
+   "dek": "Attacks on tankers near Hormuz and Basra are reported, and Iran says four tankers are burning. No independent check yet.",
+   "block": "bullets",
+   "bullets": [
+    "Brent crude settled at $86.18 on 16 Dec, up from $83.17.",
+    "Costlier crude can lift the import bill and fuel costs for Indian companies.",
+    "Watch: whether the open reacts to crude before the 9:15 bell."
+   ],
+   "picture": {
+    "subject": "a miniature oil tanker on a cut-away cube of sea resin, a small flame on deck",
+    "kind": "metaphor",
+    "why": "the reported attack made physical, at museum scale"
+   },
+   "cite": "F7 F15",
+   "who": "oil importers",
+   "fact": "Brent settled $86.18 on 16 Dec, +3.62% vs $83.17; tanker attacks near Hormuz and Basra reported; Iran says four tankers burning (not independently verified).",
+   "artFact": "a tanker on fire near Hormuz",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-17/assets/seedream/slide-5-tanker.png"
+   ],
+   "photo": "studio/carousels/premarket-2026-12-17/assets/seedream/slide-5-tanker.png"
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "kind": "document",
+   "layout": "inset-zoom",
+   "component": "proof",
+   "look": "6",
+   "palette": {
+    "ground": "#E7EFF3",
+    "accent": "#B3242D"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "photo",
+   "leaderFace": "Baba Ramdev",
+   "src": "studio/carousels/premarket-2026-12-17/build/slide-6.png",
+   "frame": 0,
+   "kicker": "In focus",
+   "heading": "Patanjali Foods approves a ₹965 crore buyback.",
+   "dek": "Honasa's block deal and two other company moves, reported before the open.",
+   "block": "numbered",
+   "items": [
+    {
+     "figure": "₹18,268 crore",
+     "text": "Jio Financial: regulators cleared a Bank of America unit's investment of up to this amount in Jio Credit."
+    },
+    {
+     "figure": "₹965 crore",
+     "text": "Patanjali Foods: a buyback of up to this amount at up to ₹400 a share, 21.2% above the ₹330 close."
+    },
+    {
+     "figure": "₹1,600 crore",
+     "text": "Honasa Consumer (Mamaearth): a block deal reportedly due Thursday; Peak XV and Sequoia likely sellers."
+    },
+    {
+     "figure": "In focus",
+     "text": "Hindalco and Maruti Suzuki: no details yet."
+    }
+   ],
+   "picture": {
+    "subject": "Baba Ramdev, Patanjali Foods, a real photograph",
+    "kind": "leader",
+    "why": "the buyback is Patanjali's; the leader is the face of the row"
+   },
+   "cite": "F16 F17 F18 F19",
+   "who": "investors in these stocks",
+   "fact": "Jio Financial ₹18,268 crore (F16); Patanjali buyback ₹965 crore at ₹400, 21.2% above ₹330 (F17); Honasa block ~₹1,600 crore reportedly due Thursday (F18); Hindalco, Maruti in focus (F19).",
+   "seedreamAssets": [],
+   "photo": "studio/carousels/premarket-2026-12-17/assets/leaders/ramdev-x4.png",
+   "figures": [
+    {
+     "value": "₹18,268 crore",
+     "label": "Jio Financial",
+     "note": "",
+     "tone": "neg",
+     "cite": "F16"
+    },
+    {
+     "value": "₹965 crore",
+     "label": "Patanjali Foods buyback",
+     "note": "",
+     "tone": "pos",
+     "cite": "F17"
+    },
+    {
+     "value": "₹1,600 crore",
+     "label": "Honasa block deal",
+     "note": "",
+     "tone": "neg",
+     "cite": "F18"
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "kind": "watchlist",
+   "layout": "stack-top-left",
+   "component": "proof",
+   "look": "7",
+   "palette": {
+    "ground": "#D5E4EC",
+    "accent": "#B3242D"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "medium": "photo",
+   "leaderFace": "none",
+   "src": "studio/carousels/premarket-2026-12-17/build/slide-7.png",
+   "frame": 0,
+   "kicker": "Watch list",
+   "heading": "Today's watch: Accenture's results and India's IT lead.",
+   "dek": "Accenture reports today. Its guidance will be read for demand for Indian IT services.",
+   "block": "bullets",
+   "bullets": [
+    "Accenture: revenue expected near $19.3bn, up 3% from a year earlier.",
+    "Nifty IT: does Accenture's guidance confirm its lead over Asia?",
+    "Brent: whether crude holds its rise as tanker reports develop."
+   ],
+   "picture": {
+    "subject": "three signal heads, one lamp lit amber each",
+    "kind": "market",
+    "why": "three things to watch, each waiting on its own signal"
+   },
+   "cite": "F14 F13 F7",
+   "who": "Indian investors",
+   "fact": "Accenture reports Thursday; revenue expected about $19.3bn, +3% y/y (F14); Nifty IT lead (F13); Brent (F7).",
+   "artFact": "three things on amber: wait and watch",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-17/assets/seedream/slide-7-signal-trio.png"
+   ],
+   "photo": "studio/carousels/premarket-2026-12-17/assets/seedream/slide-7-signal-trio.png"
+  },
+  {
+   "type": "end",
+   "slot": "end",
+   "kind": "follow",
+   "block": "bullets",
+   "bullets": [
+    "Every figure checked against two sources",
+    "Nothing here is a buy or sell call"
+   ],
+   "kicker": "Tomorrow",
+   "line": "Chips are green abroad. India's lamp is still red at the open.",
+   "sub": "Read the open before the 9:15 bell.",
+   "cta": "Follow The Rupee Magazine for the open, every morning.",
+   "followLine": "Follow The Rupee Magazine",
+   "follow": "own",
+   "picture": {
+    "subject": "the signal post seen from behind and above, only the green lamp lit",
+    "kind": "metaphor",
+    "why": "the signal for tomorrow"
+   },
+   "cite": "F1",
+   "layout": "centered-poster",
+   "look": "8",
+   "component": "follow",
+   "palette": {
+    "ground": "#E7EFF3",
+    "accent": "#B3242D"
+   },
+   "textOn": "ground",
+   "chromeInk": "dark",
+   "leaderFace": "none",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-17/assets/seedream/slide-8-signal-back.png"
+   ],
+   "artFact": "the signal for tomorrow",
+   "clip": {
+    "src": "studio/carousels/premarket-2026-12-17/build/slide-8.png",
+    "frame": 0
+   }
   }
  ]
 }
