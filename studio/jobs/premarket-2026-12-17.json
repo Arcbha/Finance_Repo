@@ -35,18 +35,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-17T05:30:23Z"
+  },
+  {
+   "stage": "cover-pick",
+   "at": "2026-12-17T05:30:23Z"
   }
  ],
  "command": "/premarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-pages",
- "next": "carousel.py --options then block for cover pick",
+ "stage": "cover-pick",
+ "next": "slides 2-8 art + builds",
  "updated": "2026-12-17T05:30:23Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": "",
+ "progress": "cover a picked",
  "cost": {
   "session_pct": 49.0,
   "weekly_pct": 4.0,
