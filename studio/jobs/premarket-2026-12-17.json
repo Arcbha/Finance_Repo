@@ -39,18 +39,22 @@
   {
    "stage": "cover-pick",
    "at": "2026-12-17T05:30:23Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-17T05:31:20Z"
   }
  ],
  "command": "/premarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-pick",
- "next": "slides 2-8 art + builds",
- "updated": "2026-12-17T05:30:23Z",
+ "stage": "slide-art",
+ "next": "Seedream slides 2-8",
+ "updated": "2026-12-17T05:31:20Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": "cover a picked",
+ "progress": "slides 2-8 art 0/7",
  "cost": {
   "session_pct": 49.0,
   "weekly_pct": 4.0,
