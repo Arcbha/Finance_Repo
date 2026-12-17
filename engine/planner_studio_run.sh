@@ -41,7 +41,9 @@ snap=$!
 # forced another run). Below the floor → the Sol coordinator runs this build now; below the low mark → a warning in the run note.
 bal=$(python3 engine/flash_balance.py "$tmp/before.json"); brc=$?
 [ -n "$bal" ] && echo "$bal" | tee "$RUNNER_TEMP/flash-balance-note"
-[ "$brc" -eq 3 ] && { echo "$bal — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3; }
+# editor 2026-12-17 (option 3): an empty DeepSeek balance never hands the build to the Claude coordinator — the Sol coordinator
+# runs it, and if Sol is limited too, engine/claude_studio_run.sh parks it until Sol resets (or the balance is topped up)
+[ "$brc" -eq 3 ] && { touch /tmp/flash_no_balance; echo "$bal — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3; }
 fi
 
 export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-roles.sock"
@@ -69,7 +71,7 @@ python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner
 ( while sleep 40; do bash engine/live_push.sh "$REQ"; done ) &
 live=$!
 started=$(date -d "${RM_RUN_START:-now}" +%s 2>/dev/null || date +%s)
-order=$(python3 -c 'import json;print(" ".join((json.load(open("studio/model-routing.json")).get("primary") or {}).get("planner_order",["claude-sonnet","sol"])))')
+order=$(python3 -c 'import json;print(" ".join((json.load(open("studio/model-routing.json")).get("primary") or {}).get("planner_order",["sol","claude-sonnet"])))')
 
 rc=1; who=; resets=()
 for planner in $order; do

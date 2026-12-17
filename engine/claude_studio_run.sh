@@ -24,6 +24,12 @@ if [ ! -f "$reset" ]; then echo "Sol did not hit a usage limit — no fallback n
 if [ -f /tmp/planner_parked ]; then echo "Planners are parked until $(cat "$reset") — no fallback."; out used=false; exit 0; fi
 out used=true
 sol_reset=$(cat "$reset")
+# editor 2026-12-17 (option 3: "never fall back to the Claude coordinator when DeepSeek has no balance"): the 17 Dec premarket took
+# 31M Claude tokens this way. Parked until Sol resets; a DeepSeek top-up before then lets the retry run on the planner + Flash.
+if [ -f /tmp/flash_no_balance ]; then
+  echo "DeepSeek has no balance and Sol is at its limit — parked until $sol_reset (top up DeepSeek to build on Flash); the Claude coordinator is not used." | tee /tmp/claude.txt
+  exit 75
+fi
 # the whole job stops at 150 min; the fallback needs time to work, so a late handover is parked instead (retry in 15 min)
 started=$(date -d "${RM_RUN_START:-now}" +%s 2>/dev/null || date +%s)
 left=$(( started + 140*60 - $(date +%s) ))
