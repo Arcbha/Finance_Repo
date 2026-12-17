@@ -68,14 +68,18 @@
   {
    "stage": "fix-words",
    "at": "2026-12-17T16:40:52Z"
+  },
+  {
+   "stage": "fix-layout",
+   "at": "2026-12-17T16:48:14Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-words",
- "next": "fix gates",
- "updated": "2026-12-17T16:40:52Z",
+ "stage": "fix-layout",
+ "next": "cover gates",
+ "updated": "2026-12-17T16:48:14Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

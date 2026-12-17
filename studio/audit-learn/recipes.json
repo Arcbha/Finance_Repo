@@ -1819,74 +1819,6 @@
  ],
  "No earth / noir": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:44:16Z",
-   "changed": 19,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#8B1A1E",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": "#1F1A1C",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": "dark",
-     "to": "light"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FDF0B8"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Bond buyers had priced the ten-year yield near 7.22%.",
-     "to": "Bond buyers had priced a yield of about 7.22%."
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[1].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "The sale cleared at 7.21%, but the rate pressure stayed.",
-     "to": "The sale cleared at a yield of 7.21%, but the rate pressure stayed."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": null,
-     "to": "Follow The Rupee Magazine"
-    },
-    {
-     "path": "slides[2].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FDF0B8"
-    },
-    {
-     "path": "slides[3].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T13:32:39Z",
@@ -2125,6 +2057,74 @@
      "path": "slides[3].chromeColors.wmBg",
      "from": "#E4F1EC",
      "to": "#E1F2EB"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
   }
@@ -3014,49 +3014,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:53:55Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "In April 2026 India raised it to cool a retail boom.",
-     "to": "In April 2026 India raised it on derivatives."
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": null,
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].chromeColors.swipe",
-     "from": null,
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#FDE6EA"
-    },
-    {
-     "path": "slides[2].chromeColors.wm",
-     "from": null,
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#FDE6EA"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "In April 2026 India raised it to cool a retail boom.",
-     "to": "In April 2026 India raised it on derivatives."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T18:15:47Z",
    "changed": 0,
    "changes": [
@@ -3231,6 +3188,74 @@
      "path": "slides[1].chromeColors.swipe",
      "from": null,
      "to": "#17141A"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
   }
@@ -3939,29 +3964,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:50:36Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    },
-    {
-     "path": "structure.REHOOK 1",
-     "from": null,
-     "to": ""
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T17:57:04Z",
    "changed": 6,
    "changes": [
@@ -4130,27 +4132,77 @@
      "to": "GIFT Nifty is an early read of the open. This page is information only."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
+    }
+   ]
   }
  ],
  "Body ≤ 25 words": [
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:00:18Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
-     "to": "Ocean transit stretched."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
-     "to": "Ocean transit stretched."
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
@@ -4260,6 +4312,74 @@
      "path": "slides[2].copy[1]",
      "from": "STT is the securities transaction tax on derivatives.",
      "to": "STT is the securities transaction tax."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
   }
@@ -4530,74 +4650,6 @@
  ],
  "Type case": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:20:09Z",
-   "changed": 18,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "Close, 16 Dec ₹103.24",
-     "to": "Close, 16 Dec: ₹103.24."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "Prior day, 15 Dec ₹98.56",
-     "to": "Prior day, 15 Dec: ₹98.56."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Quarter, Q2 FY27 ₹26.3 crore loss",
-     "to": "Quarter, Q2 FY27: ₹26.3 crore loss."
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": "Revenue, Q2 FY27 ₹852.4 crore",
-     "to": "Revenue, Q2 FY27: ₹852.4 crore."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro"
-    },
-    {
-     "path": "slides[1].rows[0].change",
-     "from": "a rise of 4.75% from ₹98.56",
-     "to": "up 4.75% on the day"
-    },
-    {
-     "path": "slides[1].rows[1].change",
-     "from": "up 12% in one day, from ₹88.01",
-     "to": "the previous close"
-    },
-    {
-     "path": "slides[1].rows[2].change",
-     "from": "profit was ₹17.7 crore a year earlier",
-     "to": "the reported net loss"
-    },
-    {
-     "path": "slides[1].rows[3].change",
-     "from": "against ₹627.4 crore a year earlier",
-     "to": "for the quarter"
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Rico Auto Industries turned ₹852.4 crore of revenue into a loss. Operating cost ",
-     "to": "Rico Auto Industries Ltd turned ₹852.4 crore of revenue into a loss. Operating c"
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "Revenue, Q2 FY27 ₹852.4 crore",
-     "to": "Revenue, Q2 FY27: ₹852.4 crore."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:45:23Z",
@@ -4856,6 +4908,74 @@
      "path": "slides[2].heading",
      "from": "Chip stocks rallied on a US–China report.",
      "to": "Chip stocks rallied on US–China report."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
   }
@@ -5891,34 +6011,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:38:11Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].copy[0]",
-     "from": null,
-     "to": "Overnight, the AI trade let go — again."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": null,
-     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": null,
-     "to": "Follow The Rupee Magazine — one page each morning, before the open."
-    },
-    {
-     "path": "slides[2].textOn",
-     "from": "scrim",
-     "to": "plate"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:31:34Z",
@@ -6107,6 +6199,19 @@
      "path": "slides[3].chromeColors.wmBg",
      "from": null,
      "to": "#E4F1EC"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:46:40Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[2].cta",
+     "from": null,
+     "to": "Follow The Rupee Magazine to see which duty cut lands first."
     }
    ]
   }
@@ -9143,6 +9248,216 @@
      "path": "slides[6].palette.ground",
      "from": null,
      "to": "#F3E8F0"
+    }
+   ]
+  }
+ ],
+ "One picture, one slide": [
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
+    }
+   ]
+  }
+ ],
+ "Picture plan": [
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
+    }
+   ]
+  }
+ ],
+ "Claims as sourced": [
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:45:23Z",
+   "changed": 27,
+   "changes": [
+    {
+     "path": "slides[0].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F5F1E4",
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
+     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
+     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
+     "to": "Goyal says the talks were substantially concluded."
+    },
+    {
+     "path": "slides[3].copy[1]",
+     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
+     "to": "Signing is targeted for 2027."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
+     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
+     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
   }

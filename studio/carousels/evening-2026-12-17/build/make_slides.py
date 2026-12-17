@@ -27,6 +27,8 @@ ACCENT = color["accent_text"]       # headings' accent, numerals, bullet dots, f
 RULE = color["hairline"]
 F = "../../../../engine/runtime/fonts"
 ART = "../assets/seedream"
+# editor 2026-12-17 art swap: slide 3 = the bull looking back at the ringed calendar; slide 7 = the treaty and pen (literal)
+PICTURE = {3: "slide-3b.png", 7: "slide-7b.png"}
 
 # picture zone per slide: art top offset T (px) in the 1080×1350 frame; plate = [y0, y1] full width carries the words.
 # The art is drawn at full width, so the stamps of each picture sit where the layout needs them.
@@ -93,7 +95,7 @@ def block(s):
 def art(n):
     L = LAYOUT[n]
     w, h, left = L.get("W", 1080), L.get("H", 1350), L.get("L", 0)
-    return (f'<img class="g-pic" alt="" src="{ART}/slide-{n}.png" '
+    return (f'<img class="g-pic" alt="" src="{ART}/{PICTURE.get(n, f'slide-{n}.png')}" '
             f'style="position:absolute;left:{left}px;top:{L["T"]}px;width:{w}px;height:{h}px">')
 
 
@@ -160,7 +162,7 @@ def slide8(s):
     y0, y1 = LAYOUT[8]["plate"]
     inner = (f'<div style="text-align:center;display:flex;flex-direction:column;align-items:center">'
              f'<h1 class="g-title m" style="text-align:center">{mk(s["line"])}</h1>'
-             f'<p class="g-dek" style="text-align:center;margin-top:22px">{mk(s["cta"])}</p>'
+             f'<p class="g-dek" style="text-align:center;margin-top:26px">{mk(s["cta"])}</p>'
              f'<div style="display:flex;align-items:center;gap:22px;margin-top:40px">{logo_span()}</div></div>')
     g = s["palette"]["ground"]
     body = (f'<div class="g-plate-full" style="position:absolute;left:0;right:0;top:{y0}px;height:{y1 - y0}px;'

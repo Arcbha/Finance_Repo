@@ -22,6 +22,7 @@
  "slides": [
   {
    "type": "cover",
+   "chromeInk": "dark",
    "slot": "signature",
    "layout": "centered-poster",
    "medium": "photo",
@@ -44,6 +45,7 @@
   },
   {
    "type": "clip",
+   "chromeInk": "dark",
    "slot": "data",
    "layout": "numeral-bleed",
    "medium": "editor-art",
@@ -79,12 +81,13 @@
    ],
    "frame": "0",
    "palette": {
-    "ground": "#F5F1E4",
+    "ground": "#E7F0EA",
     "accent": "#A8401F"
    }
   },
   {
    "type": "clip",
+   "chromeInk": "dark",
    "slot": "signature-follow",
    "layout": "stack-bottom",
    "medium": "editor-art",
@@ -100,19 +103,20 @@
    "cite": "ca_status",
    "fact": "Goyal's dates: Canada talks substantially concluded 12 Dec, not signed, signing targeted 2027. US first stage substantially concluded 14 Dec, final signatures and domestic approvals still needed. EU legal documents signed 16 Dec; duty cuts apply only after both sides approve.",
    "picture": {
-    "subject": "three stamp prints of the cover series: a moose, an eagle and the bull in its postmark ring",
+    "subject": "the bull from the cover looking back over its shoulder at a ringed calendar page with three dates",
     "kind": "metaphor",
     "why": "three dates in one week; the bull from the cover returns here",
     "art": "stamp print"
    },
-   "art": "three stamp prints of the cover series: a moose, an eagle and the bull in its postmark ring, the postmark stamped across the bull",
+   "art": "the bull from the cover looking back over its shoulder at a ringed calendar page, the three dates ringed in terracotta",
    "artFact": "three dates, 12, 14 and 16 December",
    "textOn": "scrim",
    "src": "studio/carousels/evening-2026-12-17/build/slide-3.png",
    "seedreamAssets": [
-    "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png"
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
    ],
    "follow": "Follow The Rupee Magazine to see which duty cut lands first.",
+   "cta": "Follow The Rupee Magazine to see which duty cut lands first.",
    "coverEcho": {
     "element": "the EU bull on the solid plum stamp, cancelled by a terracotta postmark",
     "cover": "the bull on the solid plum stamp, its postmark ring across the corner",
@@ -128,6 +132,7 @@
   },
   {
    "type": "clip",
+   "chromeInk": "dark",
    "slot": "explainer",
    "layout": "split-vertical",
    "medium": "editor-art",
@@ -153,12 +158,13 @@
    ],
    "frame": "0",
    "palette": {
-    "ground": "#F5F1E4",
+    "ground": "#FFFFFF",
     "accent": "#6E1F74"
    }
   },
   {
    "type": "clip",
+   "chromeInk": "dark",
    "slot": "wild",
    "layout": "cards-grid",
    "medium": "editor-art",
@@ -200,6 +206,7 @@
   },
   {
    "type": "clip",
+   "chromeInk": "dark",
    "slot": "proof",
    "layout": "corner-stack",
    "medium": "editor-art",
@@ -224,12 +231,13 @@
    ],
    "frame": "0",
    "palette": {
-    "ground": "#F5F1E4",
+    "ground": "#FFFFFF",
     "accent": "#2C6B52"
    }
   },
   {
    "type": "clip",
+   "chromeInk": "dark",
    "slot": "explainer",
    "layout": "split-horizontal",
    "medium": "editor-art",
@@ -245,14 +253,14 @@
    "cite": "eu_into_force",
    "fact": "EU entry into force not set: Goyal hoped for 2026; Commerce Secretary said early 2027 (Jan 2026 reporting). US deal protected list: dairy, meat, poultry, maize, cereals, millets, GM foods, fuel ethanol, tobacco. Possible, not measured: analysts say cheaper EU cars and drinks could pressure Indian car and drink makers.",
    "picture": {
-    "subject": "three stamp prints of the cover series: a moose, an eagle and the bull in its postmark ring",
-    "kind": "metaphor",
-    "why": "the EU list stays a plan until both sides approve",
-    "art": "stamp print"
+    "subject": "a trade treaty document with a pen resting on its signature line",
+    "kind": "document",
+    "why": "the EU list stays a plan until both sides approve; the paper is the literal thing",
+    "art": "treaty document and pen"
    },
    "src": "studio/carousels/evening-2026-12-17/build/slide-7.png",
    "seedreamAssets": [
-    "studio/carousels/evening-2026-12-17/assets/seedream/slide-7.png"
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-7b.png"
    ],
    "frame": "0",
    "palette": {
@@ -262,6 +270,7 @@
   },
   {
    "type": "end",
+   "chromeInk": "dark",
    "slot": "follow",
    "layout": "centered-poster",
    "medium": "editor-art",
@@ -280,7 +289,7 @@
    ],
    "frame": "0",
    "palette": {
-    "ground": "#F5F1E4",
+    "ground": "#E7F0EA",
     "accent": "#A8401F"
    }
   }

@@ -13,12 +13,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Header contrast (pixels) — failed in 9 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 - **Last seen:** evening-2026-12-17 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1; 1 “Swipe →” rgb(255, 255, 255) 1.1:1; 2 “The Rupee Magazi” rgb(255, 255, 255) 1.1:1; 3 “The Rupee Magazi” rgb(255, 255, 255) 1.2:1; 4 “The Rupee Magazi” rgb(255, 255, 255) 1.1:1; 5 “The Rupee M
-- **Cleared before** on premarket-2026-12-17 by changing: `acronyms[0]` → GIFT; `slides[0].chromeColors.brand` → #F6F7F2; `slides[0].chromeColors.swipe` → #F6F7F2; `slides[0].chromeColors.wm` → #F6F7F2
 - **Cleared before** on postmarket-2026-12-17 by changing: `caption` → Nifty ended flat after two down days, and inflation was still the thing investor; `leaderFace.photo` → studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png; `leaderFace.source` → https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg; `leaderFace.todo`
+- **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 
 ## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** evening-2026-12-17 — rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9)
+- **Last seen:** evening-2026-12-17 — rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: BODY 3 needs a `REHOOK 2:` before it (§1); rulebook: the `REHOOK 1` sentence isn't in th
 - **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee and the next inflation print.; `slides[7].line` → Follow The Rupee Magazine for the rupee and the next inflation print.
 
@@ -42,8 +42,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Type case — failed in 8 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 - **Last seen:** evening-2026-12-17 — 6: 'The EU pact names textiles, apparel, mar'
-- **Cleared before** on premarket-2026-12-17 by changing: `acronyms[0]` → GIFT; `slides[0].chromeColors.brand` → #F6F7F2; `slides[0].chromeColors.swipe` → #F6F7F2; `slides[0].chromeColors.wm` → #F6F7F2
 - **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
+- **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 
 ## Plain English — failed in 8 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -53,7 +53,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** evening-2026-12-17 — slide 1: tag→hero gap 14 px < 28 — “17 December 2026 · expla” → “India's 3 trade”; slide 1: lines overlap (-16 px) “deals in 6 days:” / “one signed”; slide 8: heading→tag gap 22 px < 24 — “Watch the approvals, not” → “Follow The Rupee Magaz
+- **Last seen:** evening-2026-12-17 — slide 1: tag→hero gap 14 px < 28 — “17 December 2026 · expla” → “India's 3 trade”; slide 1: lines overlap (-16 px) “deals in 6 days:” / “one signed”
 - **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].dek` → For households, November prices were 6.17% above a year earlier, past the RBI's ; `slides[3].dek` → For investors and importers, this is early-trade data, so the day's close may di; `slides[4].dek` → Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.; `slides[4].fact` → Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu
 
@@ -84,8 +84,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Follow on slide 3 — failed in 7 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
 - **Last seen:** evening-2026-12-17 — no "Follow The Rupee Magazine" on slide 3
-- **Cleared before** on premarket-2026-12-17 by changing: `slides[2].copy[0]` → Chip stocks rallied on a US–China report.; `slides[2].copy[1]` → For US investors, chip stocks rose Wednesday: AMD 9.30%, Micron 7.87%. A report ; `slides[2].copy[2]` → The Fed, the US central bank, raised rates a quarter-point last week; more hikes; `slides[2].copy[3]` → The 10-year US bond yield, the return on government debt, is about 4.9%.
 - **Cleared before** on postmarket-2026-12-17 by changing: `leaderFace.photo` → assets/leaders/ramdev-x4.png; `slides[0].chromeColors.swipeBg` → #F4BC1C; `slides[0].chromeColors.wmBg` → #F4BC1C; `slides[1].chromeColors.swipeBg` → #FAF1DE
+- **Cleared before** on evening-2026-12-17 by changing: `slides[2].cta` → Follow The Rupee Magazine to see which duty cut lands first.
 
 ## Headline + dek — failed in 7 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
@@ -107,8 +107,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Say what happened — failed in 6 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 - **Last seen:** evening-2026-12-17 — slide 4: 'Reports describe the text as concluded, not '; slide 8: 'Watch the approvals, not the signing dates.'
-- **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
+- **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 
 ## Follow visible — failed in 6 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
@@ -159,8 +159,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
 - **Last seen:** evening-2026-12-17 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [2, 4, 6, 8]
-- **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[1].chromeColors.swipeBg` → #F8FAFB; `slides[1].chromeColors.wmBg` → #F8FAFB; `slides[1].dek` → For investors, two falling sessions came first; the index ended near where it be; `slides[1].palette.ground` → #F8FAFB
+- **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 
 ## Script words only — failed in 4 of the last 10 posts
 - **Needs:** every word on a slide comes from its public fields; briefs (art, artFact, look, motif, note, followCarrier …) never reach the picture (§7)
@@ -182,8 +182,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Body ≤ 25 words — failed in 3 of the last 10 posts
 - **Needs:** under the heading, ≤ 25 words a slide — read at arm's length on a phone (SHAPES §6)
 - **Last seen:** evening-2026-12-17 — slide 6: 33
-- **Cleared before** on evening-2026-12-16 by changing: `slides[4].copy[2]` → Firms that priced these markets now pay it.
 - **Cleared before** on evening-2026-12-16 by changing: `slides[2].copy[0]` → After April's tax hike, India's toll is the world's highest.; `slides[2].copy[1]` → STT is the securities transaction tax.
+- **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 
 ## Artwork shelf — failed in 3 of the last 10 posts
 - **Needs:** the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e)
