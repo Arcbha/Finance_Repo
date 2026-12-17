@@ -60,14 +60,18 @@
   {
    "stage": "slide-art",
    "at": "2026-12-17T16:26:22Z"
+  },
+  {
+   "stage": "slides-built",
+   "at": "2026-12-17T16:38:22Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slide-art",
- "next": "build slides 2-8 pages",
- "updated": "2026-12-17T16:26:22Z",
+ "stage": "slides-built",
+ "next": "fix gates",
+ "updated": "2026-12-17T16:38:22Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

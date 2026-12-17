@@ -4862,24 +4862,6 @@
  ],
  "Follow accent": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:00:18Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
-     "to": "Ocean transit stretched."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
-     "to": "Ocean transit stretched."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T19:16:30Z",
@@ -4927,6 +4909,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:35:07Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#A8401F"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#A8401F"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#F3E8F0"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#6E1F74"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#2C6B52"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": null,
+     "to": "#2C6B52"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[6].palette.accent",
+     "from": null,
+     "to": "#6E1F74"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": null,
+     "to": "#F3E8F0"
     }
    ]
   }
@@ -5170,74 +5220,6 @@
   }
  ],
  "Colour plan followed": [
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T04:43:48Z",
-   "changed": 56,
-   "changes": [
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].component",
-     "from": null,
-     "to": "data"
-    },
-    {
-     "path": "slides[1].layout",
-     "from": null,
-     "to": "data"
-    },
-    {
-     "path": "slides[1].look",
-     "from": null,
-     "to": "2"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": null,
-     "to": "thermal"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#B3260A"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#E4F3F7"
-    },
-    {
-     "path": "slides[1].textOn",
-     "from": null,
-     "to": "ground"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].component",
-     "from": null,
-     "to": "signature"
-    },
-    {
-     "path": "slides[2].layout",
-     "from": null,
-     "to": "signature-follow"
-    },
-    {
-     "path": "slides[2].look",
-     "from": null,
-     "to": "3"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
@@ -5507,6 +5489,74 @@
      "path": "slides[1].chromeColors.swipe",
      "from": null,
      "to": "#17141A"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:35:07Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#A8401F"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#A8401F"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#F3E8F0"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#6E1F74"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#2C6B52"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": null,
+     "to": "#2C6B52"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[6].palette.accent",
+     "from": null,
+     "to": "#6E1F74"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": null,
+     "to": "#F3E8F0"
     }
    ]
   }
@@ -9023,6 +9073,76 @@
      "path": "slides[1].chromeColors.swipe",
      "from": null,
      "to": "#17141A"
+    }
+   ]
+  }
+ ],
+ "Header band clear in art": [
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:35:07Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#A8401F"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#A8401F"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#F3E8F0"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#6E1F74"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#2C6B52"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#E7F0EA"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": null,
+     "to": "#2C6B52"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": null,
+     "to": "#F5F1E4"
+    },
+    {
+     "path": "slides[6].palette.accent",
+     "from": null,
+     "to": "#6E1F74"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": null,
+     "to": "#F3E8F0"
     }
    ]
   }

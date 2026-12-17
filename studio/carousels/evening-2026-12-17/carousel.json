@@ -46,7 +46,7 @@
    "type": "clip",
    "slot": "data",
    "layout": "numeral-bleed",
-   "medium": "texture",
+   "medium": "editor-art",
    "heading": "Once in force, EU cars and wine get much cheaper in India.",
    "dek": "Duties on EU cars, wine and machinery drop once both sides approve the deal. Indian buyers pay less only then.",
    "block": "numbered",
@@ -68,10 +68,19 @@
    "cite": "eu_cars",
    "fact": "EU import duties into India, before → after the pact, once in force: cars 110% → 10% inside a 250,000-vehicle quota; wine 150% → 20–30% (premium and medium grades); machinery up to 44% → 0 for almost all products. Both sides must approve first.",
    "picture": {
-    "subject": "a tight crop of woven jute sacks stacked on a dock",
+    "subject": "three stamp prints: a sedan, a wine bottle and a gear wheel, each with a small lion",
     "kind": "literal",
-    "why": "the cargo side of trade, not a chart",
-    "art": "texture"
+    "why": "the goods the EU duty cuts touch: cars, wine, machinery",
+    "art": "stamp print"
+   },
+   "src": "studio/carousels/evening-2026-12-17/build/slide-2.png",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-2.png"
+   ],
+   "frame": "0",
+   "palette": {
+    "ground": "#F5F1E4",
+    "accent": "#A8401F"
    }
   },
   {
@@ -87,25 +96,41 @@
     "**US, 14 Dec:** first stage concluded; final signatures still needed.",
     "**EU, 16 Dec:** legal documents signed; both sides must still approve."
    ],
-   "follow3": "Follow The Rupee Magazine to see which duty cut lands first.",
    "who": "Indian exporters and buyers",
    "cite": "ca_status",
    "fact": "Goyal's dates: Canada talks substantially concluded 12 Dec, not signed, signing targeted 2027. US first stage substantially concluded 14 Dec, final signatures and domestic approvals still needed. EU legal documents signed 16 Dec; duty cuts apply only after both sides approve.",
    "picture": {
-    "subject": "a wall calendar page with three dates ringed in ink",
+    "subject": "three stamp prints of the cover series: a moose, an eagle and the bull in its postmark ring",
     "kind": "metaphor",
-    "why": "three dates in one week, the post's spine",
-    "art": "editor-art"
+    "why": "three dates in one week; the bull from the cover returns here",
+    "art": "stamp print"
    },
-   "art": "screen-print poster, same artist as the cover: three calendar dates ringed in ink on a blush sky, the middle one already stamped",
+   "art": "three stamp prints of the cover series: a moose, an eagle and the bull in its postmark ring, the postmark stamped across the bull",
    "artFact": "three dates, 12, 14 and 16 December",
-   "textOn": "scrim"
+   "textOn": "scrim",
+   "src": "studio/carousels/evening-2026-12-17/build/slide-3.png",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png"
+   ],
+   "follow": "Follow The Rupee Magazine to see which duty cut lands first.",
+   "coverEcho": {
+    "element": "the EU bull on the solid plum stamp, cancelled by a terracotta postmark",
+    "cover": "the bull on the solid plum stamp, its postmark ring across the corner",
+    "s3": "the same bull turned to face the page's date line, its postmark rings now stamped across the 16 December row, mane streaming off the edge",
+    "context": "the EU is the one deal with legal documents signed; the postmark marks only that one"
+   },
+   "frame": "0",
+   "palette": {
+    "ground": "#F3E8F0",
+    "accent": "#A8401F"
+   },
+   "followCarrier": "a plum-outlined postal label under the text, the follow call printed inside it"
   },
   {
    "type": "clip",
    "slot": "explainer",
    "layout": "split-vertical",
-   "medium": "photo",
+   "medium": "editor-art",
    "heading": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
    "dek": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing is targeted for 2027.",
    "block": "para",
@@ -117,17 +142,26 @@
    "cite": "ca_status",
    "fact": "Canada: talks substantially concluded 12 Dec (Goyal's dating); concluded, not signed; signing targeted for 2027.",
    "picture": {
-    "subject": "the Indian and Canadian flags, folded side by side on a conference table",
+    "subject": "a moose stamp print with a curled corner and a postmark",
     "kind": "literal",
-    "why": "the two governments and the talks",
-    "art": "photo"
+    "why": "Canada: the moose is its national animal",
+    "art": "stamp print"
+   },
+   "src": "studio/carousels/evening-2026-12-17/build/slide-4.png",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-4.png"
+   ],
+   "frame": "0",
+   "palette": {
+    "ground": "#F5F1E4",
+    "accent": "#6E1F74"
    }
   },
   {
    "type": "clip",
    "slot": "wild",
    "layout": "cards-grid",
-   "medium": "archive",
+   "medium": "editor-art",
    "heading": "Extra 17% US tariff hits only eligible goods; 1,850 categories exempt.",
    "dek": "Indian exporters of textiles, leather, toys and other labour-intensive goods are named as gainers.",
    "block": "numbered",
@@ -149,17 +183,26 @@
    "cite": "us_exempt",
    "fact": "US first stage: eligible Indian goods face an extra 17% tariff; 1,850+ product categories, about $16 bn of exports, are exempt; textiles and apparel about $10 bn get concessions; labour-intensive sectors about $30 bn of exports. Final signatures and domestic approvals still pending.",
    "picture": {
-    "subject": "a vintage archive photo of cotton bales loaded on an Indian port dock",
-    "kind": "place",
-    "why": "the goods the US first stage names, shown as the old dock trade",
-    "art": "archive"
+    "subject": "three stamp prints: cotton bales in a crate, a sheet of blank stamps and a torn stamp",
+    "kind": "literal",
+    "why": "the textile and labour goods the US first stage names",
+    "art": "stamp print"
+   },
+   "src": "studio/carousels/evening-2026-12-17/build/slide-5.png",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-5.png"
+   ],
+   "frame": "0",
+   "palette": {
+    "ground": "#E7F0EA",
+    "accent": "#2C6B52"
    }
   },
   {
    "type": "clip",
    "slot": "proof",
    "layout": "corner-stack",
-   "medium": "photo",
+   "medium": "editor-art",
    "heading": "EU access opens for Indian textiles, apparel, leather, marine and gems.",
    "dek": "Indian exporters in these sectors gain access once the EU deal takes effect.",
    "block": "para",
@@ -171,17 +214,26 @@
    "cite": "in_sectors",
    "fact": "EU pact: textiles, apparel, marine, leather and footwear, gems and jewellery named as gaining access; duties on these goods set to fall to zero once in force (qualitative, no percentages on screen).",
    "picture": {
-    "subject": "a Brussels street with a tram in front of the European Parliament building",
-    "kind": "place",
-    "why": "the EU side of the deal",
-    "art": "photo"
+    "subject": "four stamp prints: a shirt, a shoe, a fish and a cut gem",
+    "kind": "literal",
+    "why": "the EU sectors named in the pact: apparel, leather, marine, gems",
+    "art": "stamp print"
+   },
+   "src": "studio/carousels/evening-2026-12-17/build/slide-6.png",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-6.png"
+   ],
+   "frame": "0",
+   "palette": {
+    "ground": "#F5F1E4",
+    "accent": "#2C6B52"
    }
   },
   {
    "type": "clip",
    "slot": "explainer",
    "layout": "split-horizontal",
-   "medium": "texture",
+   "medium": "editor-art",
    "heading": "Until both sides approve, the EU list is only a plan.",
    "dek": "Indian buyers and exporters should watch the approval dates, not the signing headlines.",
    "block": "bullets",
@@ -194,10 +246,19 @@
    "cite": "eu_into_force",
    "fact": "EU entry into force not set: Goyal hoped for 2026; Commerce Secretary said early 2027 (Jan 2026 reporting). US deal protected list: dairy, meat, poultry, maize, cereals, millets, GM foods, fuel ethanol, tobacco. Possible, not measured: analysts say cheaper EU cars and drinks could pressure Indian car and drink makers.",
    "picture": {
-    "subject": "a blank signature line at the foot of a printed treaty, a pen resting beside it",
-    "kind": "document",
-    "why": "the gap between signing and taking effect",
-    "art": "texture"
+    "subject": "three stamp prints of the cover series: a moose, an eagle and the bull in its postmark ring",
+    "kind": "metaphor",
+    "why": "the EU list stays a plan until both sides approve",
+    "art": "stamp print"
+   },
+   "src": "studio/carousels/evening-2026-12-17/build/slide-7.png",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-7.png"
+   ],
+   "frame": "0",
+   "palette": {
+    "ground": "#F3E8F0",
+    "accent": "#6E1F74"
    }
   },
   {
@@ -209,10 +270,19 @@
    "line": "Watch the approvals, not the signing dates.",
    "cta": "Follow The Rupee Magazine for the day each deal goes live.",
    "picture": {
-    "subject": "the cover's port crane line, redrawn as a single crane at dawn",
+    "subject": "one stamp print: the bull with a postmark ring, returning from the cover",
     "kind": "metaphor",
     "why": "the first image returns as the close",
-    "art": "editor-art"
+    "art": "stamp print"
+   },
+   "src": "studio/carousels/evening-2026-12-17/build/slide-8.png",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-17/assets/seedream/slide-8.png"
+   ],
+   "frame": "0",
+   "palette": {
+    "ground": "#F5F1E4",
+    "accent": "#A8401F"
    }
   }
  ]

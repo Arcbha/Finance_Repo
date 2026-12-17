@@ -524,20 +524,55 @@
    "kind": "carousel",
    "title": "Three trade deals in six days",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/evening-2026-12-17-cover/concepts/a.jpg",
-     "full": "studio/posters/evening-2026-12-17-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/evening-2026-12-17/01.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-17/02.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-17/03.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-17/04.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-17/05.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-17/06.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-17/07.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-17/08.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/08.png"
     }
    ],
    "caption": "Three trade deals in six days, and only one is signed. Here is what each one means for your money.",
-   "rendered": "2026-12-17T14:28:21Z",
+   "rendered": "2026-12-17T16:38:10Z",
    "created": "2026-12-17T14:08:04Z",
    "coverOptions": {
     "poster": "evening-2026-12-17-cover",
-    "chosen": null,
+    "chosen": "a",
     "why": "",
     "editor_pick": null,
     "options": [
