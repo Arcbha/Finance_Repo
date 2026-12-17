@@ -11,15 +11,21 @@
    "stage": "blocked",
    "at": "2026-12-17T06:41:10Z",
    "note": "flowviz 17 Dec: no subject with a verifiable two-source per-₹100 breakdown found (Maruti Suzuki Q2 FY27 needs its standalone P&L material/employee/other lines from the NSE filing; sources conflict). Paste the figures or name a subject."
+  },
+  {
+   "stage": "topic",
+   "at": "2026-12-17T06:41:54Z"
   }
  ],
  "command": "/flowviz 2026-12-17",
  "pipeline": "reel",
  "status": "blocked",
- "stage": "start",
- "next": "topic",
- "updated": "2026-12-17T06:41:10Z",
+ "stage": "topic",
+ "next": "pick company with two-source breakdown",
+ "updated": "2026-12-17T06:41:54Z",
  "branch": "main",
  "where": "github",
- "blocked": "flowviz 17 Dec: no subject with a verifiable two-source per-₹100 breakdown found (Maruti Suzuki Q2 FY27 needs its standalone P&L material/employee/other lines from the NSE filing; sources conflict). Paste the figures or name a subject."
+ "blocked": "flowviz 17 Dec: no subject with a verifiable two-source per-₹100 breakdown found (Maruti Suzuki Q2 FY27 needs its standalone P&L material/employee/other lines from the NSE filing; sources conflict). Paste the figures or name a subject.",
+ "agent": "engine",
+ "progress": "subject search"
 }
