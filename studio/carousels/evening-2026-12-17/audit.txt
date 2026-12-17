@@ -1,5 +1,5 @@
-FAIL — 3 gate(s)
-carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:55 UTC
+FAIL — 2 gate(s)
+carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:57 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -14,7 +14,7 @@ carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:5
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (ET, ET Markets, ETMarkets, Economic Times, LiveMint, Livemint, The Economic Times, economictimes, economictimes.indiatimes.com absent) · want never named or shown (T36)
-✗ Script rulebook · rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Extra 17% US tariff hits only eligible goods; 1,850 categori”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “EU access opens for Indian textiles, apparel, leather, marin” · want studio/SCRIPT-RULEBOOK.md structure
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ◦ Look rotation · no `look` on any slide · taste signal — fix it or say in notes.md why the post is better without it · every slide declares `look`; neighbours never share one

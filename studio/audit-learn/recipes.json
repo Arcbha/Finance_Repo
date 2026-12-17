@@ -324,24 +324,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T18:06:05Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].bullets[0]",
-     "from": "STT is the securities transaction tax on derivatives.",
-     "to": "STT is the securities transaction tax."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "India's toll is about 265 times America's.",
-     "to": "India's toll is many times America's."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T06:15:47Z",
@@ -473,6 +455,17 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
      "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:57:56Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

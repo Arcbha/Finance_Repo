@@ -19,8 +19,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
 - **Last seen:** evening-2026-12-17 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Extra 17% US tariff hits only eligible goods; 1,850 categori”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “EU access opens for Indian text
-- **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee and the next inflation print.; `slides[7].line` → Follow The Rupee Magazine for the rupee and the next inflation print.
+- **Cleared before** on evening-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average

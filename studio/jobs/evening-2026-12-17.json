@@ -76,17 +76,21 @@
   {
    "stage": "fix-cover",
    "at": "2026-12-17T16:55:42Z"
+  },
+  {
+   "stage": "rulebook",
+   "at": "2026-12-17T16:57:56Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-cover",
- "next": "rulebook, freshness, desk",
- "updated": "2026-12-17T16:55:42Z",
+ "stage": "rulebook",
+ "next": "freshness + desk",
+ "updated": "2026-12-17T16:57:56Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
  "cost": {
   "session_pct": 42.0,
