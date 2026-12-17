@@ -2,7 +2,7 @@
  "id": "engine-same-artist",
  "kind": "engine",
  "gate": "Same artist",
- "why": "'Same artist' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide(s) 3:photo, 4:photo, 5:photo, 6:document leave the cover art's medium (two-ink screen-print poster illustration)",
+ "why": "'Same artist' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide(s) 3:two-ink screen-print poster illustration, 4:two-ink screen-print poster illustration, 5:riso, 6:two-ink screen-print poster illustration, 7:two-ink s",
  "posts": [
   "postmarket-2026-12-11",
   "premarket-2026-12-17"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-13T08:10:51Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-17T11:50:47Z"
+ "updated": "2026-12-17T12:15:30Z"
 }

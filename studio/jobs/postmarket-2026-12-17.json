@@ -53,14 +53,18 @@
   {
    "stage": "replan-copy",
    "at": "2026-12-17T12:00:01Z"
+  },
+  {
+   "stage": "fix-layout",
+   "at": "2026-12-17T12:15:44Z"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "replan-copy",
+ "stage": "fix-layout",
  "next": "editor picks cover option",
- "updated": "2026-12-17T12:00:01Z",
+ "updated": "2026-12-17T12:15:44Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

@@ -16,7 +16,6 @@ POST = HERE.parent
 ROOT = POST.parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
 import carousel as C                     # noqa: E402  the editor's logo (brand.json), drawn by the engine
-from edition_graphic import bars         # noqa: E402  the engine's signed-bar graphic (markets)
 from PIL import Image, ImageOps, ImageFilter  # noqa: E402
 
 SLUG = "postmarket-2026-12-17"
@@ -41,12 +40,8 @@ def art_crops():
     """derived art: crops of the existing Seedream plates (no redraw), written next to this file"""
     src = POST / "assets/seedream"
     out = {}
-    im = Image.open(src / f"{SLUG}-s2.png").convert("RGB")          # spirit-level strip at the top of the plate
-    out["slide-2-strip.png"] = im.crop((0, 180, 1280, 380))
     im = Image.open(src / f"{SLUG}-s3.png").convert("RGB")          # art top 55 %
     out["slide-3-top.png"] = im.crop((0, 0, 1280, 880))
-    im = Image.open(src / f"{SLUG}-s4.png").convert("RGB")          # bottom half: laptop + passbook
-    out["slide-4-bottom.png"] = im.crop((0, 800, 1280, 1600))
     for name, img in out.items():
         img.save(HERE / name)
     return out
@@ -103,26 +98,6 @@ def bullets_html(items):
     return '<div class="g-bul">' + "".join(f"<p>{bold(t)}</p>" for t in items) + "</div>"
 
 
-def chart_html(s):
-    """slide 2: the engine's markets bars (signed % vs the previous close); a gain row takes the colorist's gain ink"""
-    # the bar's value is the signed % move read from the row's `change` text; the level stays in the name
-    rows = []
-    for r in s["rows"]:
-        pct = re.match(r"[+−-]?\d+(?:\.\d+)?%", r["change"]).group(0)
-        rows.append({"name": f'{r["name"]} · {r["value"]}', "value": pct})
-    graphic = {"rows": rows, "graphic": "markets", "block": "rows", "cite": s["cite"],
-               "comparison": "% change vs the previous close"}
-    raw = bars(graphic, 2)
-    parts = raw.split("<div><b>")
-    fixed = [parts[0]] + [("<div><b>" + p) for p in parts[1:]]
-    out = []
-    for p in fixed:
-        if p.startswith("<div><b>") and "<strong>+" in p:
-            p = p.replace('<i style="', '<i style="background:var(--g-gain);', 1)
-        out.append(p)
-    return "".join(out).replace('<div class="g-body g-comparison', '<div class="g-body g-comparison')
-
-
 def head(s, title_style=""):
     st = f' style="{title_style}"' if title_style else ""
     return (f'<h1 class="g-title m"{st}>{E(s["heading"])}</h1>'
@@ -143,20 +118,18 @@ def img(src, style, pos="center 40%"):
 
 def slide2(s):
     inner = (
-        f'<div class="g-text" style="top:136px">{head(s)}</div>'
-        f'<div class="g-chart" style="top:500px">'
-        f'<p class="g-kicker">{E("Change vs previous close")}</p>'
-        f'{chart_html(s)}</div>'
-        f'<img class="g-pic" style="left:72px;top:1100px;width:936px;height:150px;object-position:center 50%" '
-        f'src="slide-2-strip.png" alt="">')
+        f'<img class="g-pic" style="left:0;top:124px;width:1080px;height:675px;object-position:center top" '
+        f'src="../assets/seedream/{SLUG}-s2.png" alt="">'
+        f'<div class="g-text" style="top:836px">{head(s)}'
+        f'<div class="g-body"><p class="g-para">{E(s["copy"][0])}</p></div></div>')
     return page(2, tokens(CREAM), inner)
 
 
 def slide3(s):
     inner = (
-        f'<img class="g-pic" style="left:0;top:124px;width:1080px;height:742px;object-position:center top" '
+        f'<img class="g-pic" style="left:0;top:124px;width:1080px;height:600px;object-position:center top" '
         f'src="slide-3-top.png" alt="">'
-        f'<div class="g-text" style="top:884px">{head(s)}'
+        f'<div class="g-text" style="top:752px">{head(s)}'
         f'<div class="g-body"><p class="g-para">{E(s["copy"][0])}</p></div></div>'
         f'<p class="g-foot2">{E(s["follow"])}</p>')
     return page(3, tokens(BUTTER), inner)
@@ -166,8 +139,8 @@ def slide4(s):
     inner = (
         f'<div class="g-text" style="top:136px">{head(s)}'
         f'<div class="g-body">{rows_html(s["rows"])}</div></div>'
-        f'<img class="g-pic" style="left:0;top:690px;width:1080px;height:660px;object-position:center 50%" '
-        f'src="slide-4-bottom.png" alt="">')
+        f'<img class="g-pic" style="left:0;top:690px;width:1080px;height:660px;object-fit:cover;object-position:center 50%" '
+        f'src="../assets/seedream/{SLUG}-s7.png" alt="">')
     return page(4, tokens(MINT), inner)
 
 
@@ -193,10 +166,10 @@ def slide6(s):
 
 def slide7(s):
     inner = (
-        f'<img class="g-pic" style="left:0;top:124px;width:470px;height:1106px;object-position:30% 50%" '
-        f'src="../assets/seedream/{SLUG}-s7.png" alt="">'
-        f'<div class="g-text" style="top:136px;left:490px;right:72px">'
-        f'<h1 class="g-title" style="font-size:50px">{E(s["heading"])}</h1>'
+        f'<img class="g-pic" style="left:0;top:124px;width:420px;height:1106px;object-position:30% 50%" '
+        f'src="../assets/seedream/{SLUG}-s7b.png" alt="">'
+        f'<div class="g-text" style="top:136px;left:456px;right:72px">'
+        f'<h1 class="g-title" style="font-size:44px">{E(s["heading"])}</h1>'
         f'<p class="g-dek" style="font-size:26px;max-width:none">{E(s["dek"])}</p>'
         f'<div class="g-body">{bullets_html(s["bullets"])}</div></div>')
     return page(7, tokens(MINT), inner)
@@ -218,7 +191,7 @@ CSS = """
 .g-text{position:absolute;left:72px;right:72px;display:flex;flex-direction:column}
 .g-kicker{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g-soft);margin:0 0 18px}
 .g-title.m{font-size:70px;line-height:1.02}
-.g-dek{margin-top:22px}
+.g-dek{margin-top:32px}
 .g-chart{position:absolute;left:72px;right:72px;height:580px}
 .g-chart .g-comparison{margin-top:12px}
 .g-comparison{font-size:30px;row-gap:14px}
@@ -227,7 +200,7 @@ CSS = """
 .g-comparison strong{font-weight:700;font-size:34px;text-align:right;color:var(--g-ink)}
 .g-comparison i{background:var(--g-accent)}
 .g-comparison>div:nth-child(n){}
-.g-numeral{position:absolute;left:44px;top:500px;margin:0;font-size:190px;line-height:.9;font-weight:800;letter-spacing:-.03em;color:var(--g-loss);white-space:nowrap}
+.g-numeral{position:absolute;left:72px;top:500px;margin:0;font-size:190px;line-height:.9;font-weight:800;letter-spacing:-.03em;color:var(--g-loss);white-space:nowrap}
 .g-col{position:absolute}
 .g-num>div{padding:12px 0}
 .g-num>div::before{font-size:20px}
@@ -236,9 +209,9 @@ CSS = """
 .g-bul>p::before{top:26px;width:9px;height:9px}
 .g-bul b{color:var(--g-accent)}
 .g-para{font-size:30px;line-height:1.38;max-width:936px}
-.g-foot2{position:absolute;left:72px;right:72px;top:1262px;margin:0;font-size:20px;line-height:1.25;font-weight:600;color:var(--g-accent)}
+.g-foot2{position:absolute;left:72px;right:72px;top:1250px;margin:0;padding:10px 18px;border:2px solid var(--g-accent);font-size:26px;line-height:1.2;font-weight:600;color:var(--g-accent)}
 .g-line{font-size:38px;line-height:1.2;font-weight:700;color:var(--g-accent);margin:34px 0 0}
-.g-cta{font-size:26px;line-height:1.3;color:var(--g-soft);margin:18px 0 0}
+.g-cta{font-size:26px;line-height:1.3;color:var(--g-soft);margin:32px 0 0}
 .g-rows .c{font-size:24px}
 .g-rows .v{font-size:40px}
 """
