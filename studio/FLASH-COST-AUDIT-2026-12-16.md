@@ -100,3 +100,56 @@ None of these stops work; they keep each call small and stop repeat work.
 
 Expected: ~$0.25–0.40 per finished carousel (the honest finished-post figure), $0.10–0.20 for menus/flow, with no stage
 stopped and the same gates.
+
+## 6. Fixes implemented (2026-12-17, E-106) and whether they deliver
+
+| # | Fix | Where |
+|---|---|---|
+| 1 | Fresh context every 50 calls: the worker writes a hand-over, the same stage continues on pack + brief + note (+ files it changed). Never a stop. | `engine/flash_agent.py` (`HANDOVER_CALLS`, `economics.handover_calls`) |
+| 2 | Deep, rare trim (90 k → 36 k chars) that also shortens the worker's own old commands and notes; a history it cannot trim hands over instead of trimming every call | `flash_agent.trim()` |
+| 3 | Gate loop guard: a gate (+ its failing slides) failing 3 audits in a row is sent back ("SEND BACK: <gate>"); the planner splits fixes by gate family and re-plans a sent-back gate | `flash_agent.py`, `engine/studio_prompt.py` |
+| 4 | "Already done on disk" in every context pack; the planner never re-runs facts/picks when notes.md exists | `engine/flash_pack.py`, `studio_prompt.py` |
+| 5 | Reader roles (freshness, desk, critic, voice-coach) told they are readers; the pack hands them their material (desk: every printed line; freshness: the measured sameness checks, never decoded image bytes) | `flash_pack.py`, `flash_agent.role_text()` |
+| 6 | Stage row always written (402, crash, SIGTERM); run log prints long stages and spend outside stage rows; 402 says "top up" | `flash_agent.py`, `engine/planner_studio_run.sh` |
+| 7 | Balance check before a build: < $1 → the Sol coordinator runs it (no mid-build 402); < $5 → "top up" in the run note | `engine/flash_balance.py`, `planner_studio_run.sh`, `economics.min/low_balance_usd` |
+
+### Verification: does it match production?
+
+Method: the real old and new `flash_agent.py` replayed against a fake DeepSeek that bills by prefix cache (cached = the prefix shared
+with earlier requests, 64-token blocks), with tool outputs sized like 12-16's. Calibration of the replay on the OLD code against 12-16:
+
+| Calls in a stage | Replay (old code) | Real 12-16 |
+|---|---|---|
+| 83 (slides-2-4) | $0.056 | $0.055 |
+| 312 (slide-build) | $0.58 | $0.53 |
+| 646 (fix-1) | $1.91 | $1.32 (replay is conservative on very long stages) |
+
+Same replay, NEW code:
+
+| Calls | Old | New | Hand-overs |
+|---|---|---|---|
+| 15 | $0.005 | $0.005 | 0 |
+| 83 | $0.056 | $0.039 | 1 |
+| 312 | $0.58 | $0.16 | 6 |
+| 646 | $1.91 | $0.33 | 12 |
+
+Cost per call is now flat at ~$0.0005 however long a stage runs (was $0.0007 → $0.003). Hand-over every 30 calls: $0.13 for 312;
+every 80: $0.18 — 50 is the middle, fewer re-orientations.
+
+Projected on 12-16's real stages, same number of calls: **$7.95 → ~$4.5** (with 8 extra re-reading calls per hand-over, and the
+$1.61 that had no stage row counted unchanged; if that part shrinks the same way, ~$3.2).
+
+### Honest verdict
+
+- **Fixes 1, 2, 6, 7 are mechanical and proven**: per-call cost and the 402 behaviour are what the replay and tests show; they do not
+  depend on the model behaving differently.
+- **$0.10–0.20 a finished post is reachable only with fewer calls.** At ~$0.0005 a call, $0.20 = ~400 calls a post. 12-16's
+  carousels took 760–1,760 calls. Fixes 3–5 cut calls (endless fix loops, re-run discovery, 278-call reviews), but how much depends
+  on the model; it can only be measured on the next runs. Realistic expectation: **$0.30–0.50 a finished carousel** at first, falling
+  as first renders fail fewer gates. Watch `python3 engine/edition_budget.py report` and the run log's "Long Flash stage" lines.
+- **Quality**: no gate, check or reviewer was removed. Risks: (a) after a hand-over the worker may re-read a few files (counted
+  above) or miss a detail its note did not carry — the fresh pack re-reads the current files and failing gates, which limits this;
+  (b) a sent-back gate returns to the planner sooner, so a post may block for the planner more often instead of looping.
+- **Found during the audit (not fixed here):** DeepSeek Flash cannot see images, yet the freshness review is a picture review. On Flash it
+  can only use the measured checks. For a true visual review, run freshness on a vision model (Sonnet via the role server).
+- Unrelated: `engine/test_studio_routing.py::test_fallback_is_claude_sonnet` fails on main since #325 (Haiku fallback); it expects Sonnet.

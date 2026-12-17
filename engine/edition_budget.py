@@ -9,7 +9,8 @@ So the savings are built into engine/flash_agent.py, where the waste happens:
   2. Old reasoning is not replayed: it is dropped from the history once the next reply arrives.
   3. No re-reads: a read/grep/command whose result is the same as one still in the context returns a one-line pointer to it.
   4. Edits answer with the changed lines, so nobody re-reads a file to check an edit.
-  5. One rare trim instead of a compaction every few calls (each one re-sent the whole history at full price).
+  5. One rare, deep trim instead of a compaction every few calls (each one re-sent the whole history at full price), and a
+     fresh context every 50 calls with a hand-over (E-106: without it a 646-call stage cost 6x what 646 calls should).
 The target ($0.20 a post, studio/model-routing.json primary.economics) is a yardstick for reports (`python3 engine/edition_budget.py
 report`), never a stop.
 """

@@ -3,6 +3,8 @@
               "planner_order": ["claude-sonnet", "sol"],
               "economics": {
                 "target_post_usd": 0.20,
+                "low_balance_usd": 5.0, "min_balance_usd": 1.0, "handover_calls": 50,
+                "balance_note": "E-106 (2026-12-17): below min_balance_usd a build starts on the Sol coordinator instead of running out mid-build (HTTP 402); below low_balance_usd the run note says to top up. handover_calls: a stage moves to a fresh context every N calls (flash_agent RM_FLASH_HANDOVER), the work never stops. Not a budget: Flash spend inside a run is never capped.",
                 "note": "editor 2026-12-15: no gates or budgets on Flash — economics by design (engine/edition_budget.py): reasoning only on a stage's first call and after a failure, old reasoning not replayed, repeated reads answered with a pointer, edits answer with the changed lines, one rare trim. The target is a yardstick for `edition_budget.py report`, never a stop."
               },
               "price_per_m": {"input": 0.20, "cache_read": 0.02, "output": 0.30},

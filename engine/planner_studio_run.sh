@@ -30,6 +30,11 @@ python3 engine/provider_usage.py deepseek "$tmp/before.json" >/dev/null 2>&1 || 
 ( k="$DEEPSEEK_API_KEY"; while [ ! -f "$tmp/done" ]; do sleep 2; done
   DEEPSEEK_API_KEY="$k" python3 engine/provider_usage.py deepseek "$tmp/after.json" >/dev/null 2>&1; touch "$tmp/after.done" ) &
 snap=$!
+# Balance check before any work (E-106: on 2026-12-16 the balance ran out mid-build, HTTP 402 left postmarket half-built and
+# forced another run). Below the floor → the Sol coordinator runs this build now; below the low mark → a warning in the run note.
+bal=$(python3 engine/flash_balance.py "$tmp/before.json"); brc=$?
+[ -n "$bal" ] && echo "$bal" | tee "$RUNNER_TEMP/flash-balance-note"
+[ "$brc" -eq 3 ] && { echo "$bal — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3; }
 
 export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-roles.sock"
 rm -f -- "$RM_STUDIO_ROLE_SOCKET"
@@ -112,6 +117,7 @@ PY
   echo "Planner $planner failed (exit $rc) — trying the next planner once."
 done
 tail -c 400 "$tmp/result.txt" > /tmp/claude.txt 2>/dev/null || true
+[ -s "$RUNNER_TEMP/flash-balance-note" ] && { printf '\n'; cat "$RUNNER_TEMP/flash-balance-note"; } >> /tmp/claude.txt
 
 # Flash usage (relay totals + per-stage log) → deepseek-measurements.jsonl, so the run's analytics show it (role "flash-workers")
 touch "$tmp/done"; for _ in $(seq 1 20); do [ -f "$tmp/after.done" ] && break; sleep 1; done
@@ -131,7 +137,8 @@ row = {**deepseek_measurement(read("before.json"), read("after.json"),
        "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")},
        # one compact row per stage (2026-12-10: only run totals were kept, so nobody could see which stage burned the tokens)
        "per_stage": [{k: s.get(k) for k in ("stage", "role", "status", "turns", "tools", "est_usd", "input", "cache_read", "output", "thinking_chars",
-                                           "pack_chars", "think_calls", "pointers", "compacted_chars", "blocked", "repeats", "last_calls")} for s in stages]}
+                                           "pack_chars", "think_calls", "pointers", "compacted_chars", "trims", "handovers", "sent_back", "blocked", "repeats",
+                                           "last_calls")} for s in stages]}
 with open(sys.argv[2], "a") as f:
     f.write(json.dumps(row) + "\n")
 sys.path.insert(0, "engine")
@@ -139,6 +146,13 @@ import edition_budget
 post = edition_budget.cost(u)
 print(f"Flash this run: ${post:.3f} (target ${edition_budget.target():.2f} a post — a yardstick, not a stop)")
 print(f"Flash workers: {len(stages)} stages · {row['requests']} calls · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")
+# visibility only, never a stop (E-106): long stages and Flash spend no stage row accounts for
+for s in stages:
+    if (s.get("turns") or 0) > 120 or (s.get("est_usd") or 0) > 0.15:
+        print(f"Long Flash stage: {s.get('stage')} · {s.get('turns')} calls · ${s.get('est_usd') or 0:.3f} — split it next time")
+gap = post - sum(s.get("est_usd") or 0 for s in stages)
+if gap > 0.02:
+    print(f"Flash spend outside stage rows: ${gap:.3f} (edition.py drafts, killed stages or relay-only calls)")
 PY
 
 if [ "$rc" -eq 75 ]; then

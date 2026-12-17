@@ -145,7 +145,14 @@ commands) at the top of every brief by itself, so a brief never repeats file lis
 Every Flash call re-sends its stage's history, so fewer calls and fewer stages is the saving: plan at most 8 Flash stages a run,
 keep layout fixes together. Separate picks (write shortlist immediately) from facts (verify and save figures).
 Separate cover assets from concept HTML and rendering. Never combine research, art and layout in one stage.
-On resume use existing plates and strategy. Run plain commands yourself
+On resume use existing plates and strategy, and never re-run a facts or picks stage when notes.md / shortlist.md exist (the pack's
+"Already done on disk" line): brief only the figures that are missing (E-106: every re-run of 2026-12-16 paid for discovery again).
+FIX STAGES (E-106: one fix stage ran 646 calls on 2026-12-16). Split fixes by gate family, one stage each, only the slides that
+fail: (a) words/copy gates · (b) header, contrast and spacing · (c) layout/grammar · (d) art/picture. A worker that reports
+"SEND BACK: <gate>" tried that gate for 3 audits: re-plan it (a different approach, or the planner's own ≤ 3 small edits), never run
+the same brief again. Freshness and desk stages are READERS: brief the verdict only, never fixes inside them.
+A stage hands itself over to a fresh context every 50 calls by itself (same stage, nothing lost) — never split a stage just for that.
+Run plain commands yourself
 (a render, `carousel.py --audit`, `audit_digest.py`, `jobs.py`): a stage only to run a command and report costs ~10 calls.
 A brief says: the goal in one line; the slug and the exact files to read and write; the decisions already taken (palette tokens,
 the cover option, layouts, the facts with their source file); the commands that prove it is done (render, audit, the gate names);

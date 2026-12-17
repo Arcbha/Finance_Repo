@@ -20,6 +20,7 @@ import edition_budget
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -31,10 +32,15 @@ ROOT = Path(__file__).resolve().parents[1]
 RELAY = os.environ.get("RM_FLASH_RELAY", "http://127.0.0.1:8787")
 TOOL_OUT = 2500            # chars of one tool result kept (head + tail)
 READ_LINES = 150           # most lines one read returns
-CONTEXT_CHARS = 100_000    # ≈ 25 k tokens: past this, older tool output is cut back to TRIM_TO in ONE pass
-TRIM_TO = 55_000           # (E-098: at 40 k with a cut every call the worker kept only its last 4 results, forgot what it had read,
-                           # re-read it until the call cap, and every cut broke the prefix cache; cached input costs 1/10)
-KEEP_RECENT = 10            # tool results that are never trimmed
+# Context size (E-106, 2026-12-17). Every call re-sends the stage's history, so a stage's cost grows with the SQUARE of its calls.
+# 2026-12-16 (no call cap since E-102): stages ran 200-646 calls, the history grew to ~70 k tokens, and the old trim (tool results
+# only) could not get back under its target, so it fired on every call and broke the prefix cache each time: $7.95 in a day.
+CONTEXT_CHARS = 90_000     # ≈ 25 k tokens: past this, ONE deep trim (results AND the worker's own old commands/text) down to TRIM_TO
+TRIM_TO = 36_000           # deep, so the next trim is ~20 calls away (each trim re-sends the tail uncached; cached input costs 1/10)
+KEEP_RECENT = 8            # tool results (and their calls) that are never trimmed
+HANDOVER_CALLS = int(os.environ.get("RM_FLASH_HANDOVER") or edition_budget.ECON.get("handover_calls") or 50)  # fresh context every N calls: the work goes on, never a stop
+GATE_ROUNDS = 3            # a gate failing this many audits in a row inside one stage goes back to the planner (loop guard)
+READER_ROLES = {"freshness", "desk-editor", "cold-reader", "critic", "voice-coach"}
 
 SYSTEM = """You are a DeepSeek Flash worker in The Rupee Magazine studio (repo: {root}). You do ONE stage, exactly as the planner's
 brief says, then stop. Work like a careful production engineer:
@@ -186,8 +192,10 @@ def size(messages):
 
 
 def trim(messages, target=TRIM_TO, keep=KEEP_RECENT):
-    """cut the oldest tool results down to a short head (keep the last KEEP_RECENT whole) until the history is back under TRIM_TO:
-    one cut per CONTEXT_CHARS − TRIM_TO of new work, so the cache breaks rarely and the worker still sees what each old call was"""
+    """one deep cut, rarely (E-106): the oldest tool results go to a 160-char head, then the worker's own old commands, write/edit
+    payloads and notes go to a short head too (the files are on disk), all outside the last KEEP_RECENT exchanges. Returns the size
+    after the cut; a history that still cannot get under CONTEXT_CHARS × 0.6 is handed over to a fresh context by the caller."""
+    edition_budget.compact(messages)
     results = [(i, j) for i, m in enumerate(messages) if m["role"] == "user" and isinstance(m["content"], list)
                for j, b in enumerate(m["content"]) if b.get("type") == "tool_result"]
     total = size(messages)
@@ -202,6 +210,59 @@ def trim(messages, target=TRIM_TO, keep=KEEP_RECENT):
         if len(new) < len(old):
             b["content"] = new
             total -= len(json.dumps(old)) - len(json.dumps(new))
+    # the worker's own side: in 2026-12-16's long stages its commands and notes were the floor the old trim never touched
+    cut = max(1, len(messages) - 2 * keep)
+    for m in messages[1:cut]:
+        if total <= target:
+            break
+        if m["role"] != "assistant" or not isinstance(m["content"], list):
+            continue
+        for b in m["content"]:
+            if b.get("type") == "text" and len(b.get("text", "")) > 160:
+                before = len(json.dumps(b["text"]))
+                b["text"] = b["text"][:120] + " …"
+                total -= before - len(json.dumps(b["text"]))
+            elif b.get("type") == "tool_use":
+                for k, v in list((b.get("input") or {}).items()):
+                    if isinstance(v, str) and len(v) > 200:
+                        before = len(json.dumps(v))
+                        b["input"][k] = v[:140] + " … [older call trimmed]"
+                        total -= before - len(json.dumps(b["input"][k]))
+    return size(messages)
+
+
+HANDOVER_ASK = ("HAND-OVER: this stage continues in a fresh context now (the conversation is getting long and every call re-sends "
+                "it). Make no tool call. Write a hand-over of at most 12 lines for yourself: what is DONE, the files you changed, "
+                "the facts you found that you still need (exact values, paths, line numbers), what failed and why, and the NEXT "
+                "step. Start with 'HANDOVER'.")
+
+
+def handover_note(reply, touched, trail, n):
+    """the worker's own hand-over (or, when it would not write one, the trail) plus what the engine knows for certain"""
+    text = "\n".join(b.get("text", "") for b in (reply or {}).get("content") or [] if b.get("type") == "text").strip()
+    files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none yet"
+    lines = [f"## Hand-over {n} (same stage, fresh context: continue from here, do not redo finished work)",
+             (text[-2000:] if text else "(no note written) Last calls: " + " | ".join(trail[-8:])),
+             f"Files you changed in this stage: {files}",
+             "The context pack above is fresh (it re-reads the files and the latest failing gates). Re-read a file only if you "
+             "must change it."]
+    return "\n".join(lines)
+
+
+GATE_LINE = re.compile(r"^\s*✗\s*(.+)$", re.M)
+
+
+def failing_gates(out):
+    """{gate name + its failing slides} from an audit/digest output (lines starting ✗), or None when the output is not an audit.
+    Keyed by the slides too, so a gate that moves from s2,s5 to s5 is progress and its count starts again."""
+    if "✗" not in out and "failing gate" not in out:
+        return None
+    keys = set()
+    for line in GATE_LINE.findall(out):
+        name = re.split(r" · |:", line, 1)[0].strip()[:70]
+        slides = sorted(set(re.findall(r"\bs(\d{1,2})\b", line)), key=int)
+        keys.add(name + (f" (s{',s'.join(slides)})" if slides else ""))
+    return keys
 
 
 def role_text(role):
@@ -211,7 +272,27 @@ def role_text(role):
     if not re.fullmatch(r"[a-z][a-z0-9-]*", role) or not f.is_file():
         raise SystemExit(f"no agent file for role {role}")
     body = f.read_text().split("\n---\n", 1)[-1].strip()
-    return f"\nYou act as the studio's {role}. Its playbook (follow it; read the files it names only as the brief needs):\n" + body[:4500]
+    reader = ("\nYou are a READER in this stage (E-106): look once, judge, write your verdict file and report. The pictures and "
+              "the reader material are in the context pack; do not rebuild, re-render or fix slides yourself (fixes go to the "
+              "planner in your report). A review is about 10-25 calls.\n") if role in READER_ROLES else ""
+    return reader + f"\nYou act as the studio's {role}. Its playbook (follow it; read the files it names only as the brief needs):\n" + body[:4500]
+
+
+def context_pack(slug, stage, role):
+    if not (slug and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", slug)):
+        return ""
+    try:
+        sys.path.insert(0, str(ROOT / "engine"))
+        from flash_pack import pack
+        return pack(slug, stage, role or "")
+    except Exception as exc:      # noqa: BLE001 — a missing pack never stops a stage
+        print(f"(no context pack: {exc})", file=sys.stderr)
+        return ""
+
+
+def opening(stage, ctx, brief, hand=""):
+    return {"role": "user", "content": f"Stage: {stage}\n\n" + (ctx + "\n\n## Brief\n" if ctx else "") + brief
+            + (f"\n\n{hand}" if hand else "")}
 
 
 def main():
@@ -227,41 +308,62 @@ def main():
     a = ap.parse_args()
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
-    ctx = ""
-    if a.slug and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", a.slug):
-        try:
-            sys.path.insert(0, str(ROOT / "engine"))
-            from flash_pack import pack
-            ctx = pack(a.slug, a.stage)
-        except Exception as exc:      # noqa: BLE001 — a missing pack never stops a stage
-            ctx = ""
-            print(f"(no context pack: {exc})", file=sys.stderr)
-    messages = [{"role": "user", "content": f"Stage: {a.stage}\n\n" + (ctx + "\n\n## Brief\n" if ctx else "") + brief}]
+    ctx = context_pack(a.slug, a.stage, a.role)
+    messages = [opening(a.stage, ctx, brief)]
     used = {"input": 0, "output": 0, "cache_read": 0}
     thinking, tools_run, think_calls, pointers = 0, 0, 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
-    compacted = 0
-    think = True          # reasoning on the first call only (E-103: re-enabling it mid-loop is a 400)
+    compacted, trims, handovers, seg_calls, need_handover = 0, 0, 0, 0, False
+    think = True          # reasoning on the first call of a context only (E-103: re-enabling it mid-loop is a 400)
     seen = {}             # (tool, input) → times asked: a worker stuck on one call is told so, then stopped as stuck
     results_by_key = {}   # (tool, input, output) → the tool_result block holding it (for the re-read pointer)
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
     touched = []
+    gate_runs, gates_sent_back = {}, set()   # gate → failing audits in a row in this stage (E-106 loop guard)
+    exit_code = 1
+
+    def on_term(signum, _frame):                 # the planner's timeout or a cancelled run still leaves its stage row (E-106)
+        raise SystemExit(f"stopped by signal {signum}")
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, on_term)
+
+    def count(r):
+        nonlocal thinking
+        u = r.get("usage") or {}
+        used["input"] += int(u.get("input_tokens") or 0)
+        used["output"] += int(u.get("output_tokens") or 0)
+        used["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
+        thinking += sum(len(b.get("thinking") or "") for b in r.get("content") or [] if b.get("type") == "thinking")
+
     try:
         while not a.max_turns or turns < a.max_turns:
-            if size(messages) > CONTEXT_CHARS:      # one rare trim: every cut re-sends the history uncached, so cut seldom and deep
+            if seg_calls >= HANDOVER_CALLS or need_handover:
+                # a fresh context for the same stage (E-106): one call for the note, then the pack + brief + note, nothing else
+                last = messages[-1]
+                if isinstance(last["content"], str):
+                    last["content"] = [{"type": "text", "text": last["content"]}]
+                last["content"].append({"type": "text", "text": HANDOVER_ASK})
+                r = call(messages, system, think=False)
+                turns += 1
+                count(r)
+                handovers += 1
+                ctx = context_pack(a.slug, a.stage, a.role)
+                messages = [opening(a.stage, ctx, brief, handover_note(r, touched, trail, handovers))]
+                results_by_key.clear()
+                seg_calls, need_handover, think = 0, False, True
+                continue
+            if size(messages) > CONTEXT_CHARS:      # one rare, deep trim: every cut re-sends the tail uncached
                 before = size(messages)
-                edition_budget.compact(messages)
-                trim(messages)
-                compacted += max(0, before - size(messages))
+                after = trim(messages)
+                trims += 1
+                compacted += max(0, before - after)
+                need_handover = after > CONTEXT_CHARS * 0.6     # the floor is too high to trim: hand over on the next round
             r = call(messages, system, think=think)
             turns += 1
+            seg_calls += 1
             think_calls += think
-            u = r.get("usage") or {}
-            used["input"] += int(u.get("input_tokens") or 0)
-            used["output"] += int(u.get("output_tokens") or 0)
-            used["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
+            count(r)
             content = r.get("content") or []
-            thinking += sum(len(b.get("thinking") or "") for b in content if b.get("type") == "thinking")
             # old reasoning is never replayed: drop it from the previous reply (only the tail of the prefix changes)
             for m in reversed(messages):
                 if m["role"] == "assistant":
@@ -288,6 +390,7 @@ def main():
                 break
             results, failed, stuck = [], False, None
             tools_run += len(calls)
+            audits = []
             for b in calls:
                 inp = b.get("input") or {}
                 out = run_tool(b["name"], inp)
@@ -295,6 +398,10 @@ def main():
                 if b["name"] in ("write", "edit") and not out.startswith("edit failed"):
                     touched.append(str(inp.get("path", "")))
                     results_by_key.clear()          # files changed: earlier reads may be stale
+                if b["name"] == "bash":
+                    g = failing_gates(out)
+                    if g is not None:
+                        audits.append(g)
                 failed = failed or out.startswith(("edit failed", "error:", "timed out")) or \
                     bool(re.match(r"exit [1-9]", out) and re.search(r"Traceback|Error|FAIL", out))
                 ask = (b["name"], json.dumps(inp, sort_keys=True))
@@ -312,6 +419,16 @@ def main():
                 if seen[ask] >= 5:
                     stuck = trail[-1]
             messages.append({"role": "user", "content": results})
+            if audits:          # the gate loop guard (E-106): 646 calls on one fix stage on 2026-12-16 chased the same gates
+                failing = set().union(*audits)
+                gate_runs = {g: gate_runs.get(g, 0) + 1 for g in failing}
+                back = sorted(g for g, n in gate_runs.items() if n >= GATE_ROUNDS and g not in gates_sent_back)
+                if back:
+                    gates_sent_back.update(back)
+                    messages[-1]["content"].append({"type": "text", "text": (
+                        f"These gates have failed {GATE_ROUNDS} audits in a row in this stage: {'; '.join(back)}. Stop working "
+                        "on them: finish the other gates, then report them as 'SEND BACK: <gate> — what you tried, why it still "
+                        "fails' so the planner re-plans them.")})
             if stuck:          # not a budget: the worker is going round in circles and more calls will not change that
                 report = (f"BLOCKED: stage {a.stage} is stuck — it asked for the same thing 5 times ({stuck}). The brief needs a "
                           "different approach, not another run.")
@@ -325,24 +442,41 @@ def main():
         else:
             files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
             report = f"BLOCKED: stage {a.stage} reached --max-turns {a.max_turns}. Files changed: {files}."
+        exit_code = 0 if status == "done" and not report.startswith("BLOCKED") else 1
     except (urllib.error.URLError, RuntimeError, ConnectionError) as exc:
+        code = getattr(exc, "code", None)
+        if code == 402:
+            report = ("BLOCKED: DeepSeek balance is empty (HTTP 402 Insufficient Balance). Top up DeepSeek, then resume; "
+                      f"files changed so far: {', '.join(dict.fromkeys(f for f in touched if f)) or 'none'}.")
         print(f"Flash relay unavailable: {exc}", file=sys.stderr)
-        sys.exit(2)
-    report = report[-1500:] or "BLOCKED: no report"
-    est = round((used["input"] * 0.20 + used["cache_read"] * 0.02 + used["output"] * 0.30) / 1e6, 4)
-    row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
-           "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls, "pointers": pointers,
-           "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:], "blocked": report.startswith("BLOCKED"),
-           "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
-    log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
-    with log.open("a") as f:
-        f.write(json.dumps(row) + "\n")
-    if a.out:
-        Path(a.out).write_text(report)
-    print(report)
-    print(f"[flash {a.stage}: {turns} calls · {used['input'] + used['cache_read']:,} in ({used['cache_read']:,} cached) · "
-          f"{used['output']:,} out]")
-    sys.exit(0 if status == "done" and not report.startswith("BLOCKED") else 1)
+        status, exit_code = ("no-balance" if code == 402 else "relay-down"), 2
+    except SystemExit as exc:
+        status, exit_code = "killed", 1
+        report = report or f"BLOCKED: stage {a.stage} was stopped ({exc}). Files changed: " + \
+            (", ".join(dict.fromkeys(f for f in touched if f)) or "none")
+    finally:
+        # always one row, even on a 402, a crash or the planner's timeout (2026-12-16: $1.62 of the day had no stage row)
+        report = report[-1500:] or "BLOCKED: no report"
+        est = round(edition_budget.cost(used), 4)
+        row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
+               "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls,
+               "pointers": pointers, "trims": trims, "handovers": handovers, "sent_back": sorted(gates_sent_back),
+               "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:],
+               "blocked": report.startswith("BLOCKED"), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
+        try:
+            with log.open("a") as f:
+                f.write(json.dumps(row) + "\n")
+        except OSError as exc:
+            print(f"(stage row not written: {exc})", file=sys.stderr)
+        if a.out:
+            Path(a.out).write_text(report)
+        print(report)
+        print(f"[flash {a.stage}: {turns} calls · {used['input'] + used['cache_read']:,} in ({used['cache_read']:,} cached) · "
+              f"{used['output']:,} out · ${est:.3f}" + (f" · {handovers} hand-over(s)" if handovers else "") + "]")
+        if turns > 120 or est > 0.15:
+            print(f"[flash {a.stage}: long stage ({turns} calls, ${est:.3f}) — split it next time]")
+    sys.exit(exit_code)
 
 
 if __name__ == "__main__":
