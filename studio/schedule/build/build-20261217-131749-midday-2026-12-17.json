@@ -4,6 +4,9 @@
   "note": "Cover option a",
   "action": "studio-cover-pick",
   "added": "2026-12-17T07:47:49.585Z",
-  "status": "pending",
-  "by": "rm-inbox"
+  "status": "running",
+  "by": "rm-inbox",
+  "started": "2026-12-17T13:20:46+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
