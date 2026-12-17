@@ -64,14 +64,18 @@
   {
    "stage": "slides-built",
    "at": "2026-12-17T16:38:22Z"
+  },
+  {
+   "stage": "fix-words",
+   "at": "2026-12-17T16:40:52Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-built",
+ "stage": "fix-words",
  "next": "fix gates",
- "updated": "2026-12-17T16:38:22Z",
+ "updated": "2026-12-17T16:40:52Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

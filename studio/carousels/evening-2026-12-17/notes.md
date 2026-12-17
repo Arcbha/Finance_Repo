@@ -4,6 +4,18 @@ Edition = **explained**. Subject **c4** (menu, `news/deepdive/2026-12-17/evening
 
 Tolerance rule: a figure ships only with **two independent sources** naming an outlet or URL. Single-source figures are DROPPED from screen and listed below. Outlet names are never shown on screen (T36).
 
+## Structure
+
+HOOK: India's 3 trade deals in 6 days: one signed.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (before-after): Once in force, EU cars and wine get much cheaper in India.
+BODY 1 — insight: Three deals, three dates, three different stages; only the EU has legal documents signed.
+REHOOK 1: Extra 17% US tariff hits only eligible goods; 1,850 categories exempt.
+BODY 2 — insight: Canada's talks ended, but nothing is signed; no duty cut until signing.
+BODY 3 — insight: The EU list stays a plan until both sides approve.
+CLOSING: Until both sides approve, the EU list is only a plan.
+CTA: Follow The Rupee Magazine for the day each deal goes live.
+
 ## Source keys
 
 - **ET-PC** — Economic Times, "India seals 3 trade deals in 6 days, links 30 nations accounting for 50% of global GDP: Piyush Goyal" (Brussels press conference, 17 Dec 2026 07:19 IST): https://economictimes.indiatimes.com/news/economy/foreign-trade/india-seals-3-trade-deals-in-6-days-links-30-nations-accounting-for-50-of-global-gdp-piyush-goyal/articleshow/136806637.cms (fetched → `news/inbox/evening-2026-12-17/article-et.md`)
