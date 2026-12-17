@@ -1,0 +1,94 @@
+{
+ "slug": "premarket-2026-12-17",
+ "kind": "premarket",
+ "edition": "pre",
+ "date": "2026-12-17",
+ "title": "US chip stocks bounced back. India's open looks lower.",
+ "story": "premarket-2026-12-17",
+ "facts": "studio/carousels/premarket-2026-12-17/notes.md",
+ "caption": "US chip stocks bounced back on Wednesday. India's open looks lower: GIFT Nifty points down after the Sensex's third straight fall.",
+ "structure": {
+  "THEME": "US chips rebound; India's open looks lower",
+  "TENSION": "LOWER",
+  "LAST LINE": "Chips are green abroad; India's lamp is still red at the open.",
+  "CALL TO ACTION": "Follow The Rupee Magazine for the open, every morning."
+ },
+ "leaderFace": "Baba Ramdev",
+ "coverTest": {
+  "claim": "US chip stocks bounced back. India's open looks lower.",
+  "tension": "lower, against bounced back",
+  "tensionWord": "lower",
+  "focal": "the lit red lamp",
+  "oneThing": "abroad green, India red",
+  "gap": "why red, and how far? (slide 2)",
+  "typePx": 120,
+  "contrast": 7.6,
+  "score": 5,
+  "style": "photoreal 3D product render, flat sea-blue studio seamless, lit lenses as the colour",
+  "label": "17 December · Open",
+  "route": "reimagine",
+  "mode": "reimagine",
+  "artMedium": "photoreal 3D product render",
+  "artIsDrawing": false,
+  "base": "studio/posters/premarket-2026-12-17-cover/assets/plate-a.png",
+  "language": {
+   "medium": "photoreal 3D product render",
+   "kept": "anodised housings, chrome pole, fresnel lenses, flat studio backdrop, product light",
+   "fresh": "two heads (US, India), chip relief in the green lens, no letters, sea blue"
+  },
+  "story": {
+   "news": "US chip stocks rebounded on Wednesday (Nasdaq +1.48%, AMD +9.30%, Micron +7.87%), but GIFT Nifty points to a lower Indian open (-0.18% vs previous close, indicative) after the Sensex fell 1.09% for a third day; Fed hike fears and Brent +3.62% weigh.",
+   "shows": "the open's signal: the US lamp green with a chip in its lens, India's lamp red",
+   "mode": "mix",
+   "why": "the source's own verb is signal; the colours carry up and down"
+  },
+  "world": {
+   "place": "a studio signal post",
+   "number": "red lamp = India's lower open",
+   "props": "chip lens = US chip rebound; unlit amber = oil and the Fed still waiting",
+   "headline": "US chip stocks bounced back. India's open looks lower."
+  },
+  "inspiration": [
+   {
+    "ref": "bm-20261130-173110-shots-21",
+    "took": "glossy 3D signal heads on one flat saturated studio backdrop, lit lenses as the colour",
+    "ours": "two heads for two markets, a processor chip in relief inside the green lens, India's head lit red, no letters, sea blue"
+   }
+  ],
+  "artwork": {
+   "offered": 85,
+   "looked": "20261130-173110-shots-21, 20261130-173110-shots-25, 20261130-173110-shots-24",
+   "chose": "bm-20261130-173110-shots-21-premarket-2026-12-17",
+   "why": "the signal is the pre-market's own word; its 3D lamps carry green abroad / red at home with no pun; the submarine-and-bars (25) is 216 px and off-story, the black-red brawler (24) reads as a fight",
+   "taste": {
+    "from": [
+     "20261130-173110-shots-21"
+    ],
+    "took": "photoreal 3D product render, one flat saturated studio backdrop, lit lenses as the colour"
+   }
+  },
+  "lineage": {
+   "from": "bm-20261130-173110-shots-21",
+   "image": "studio/posters/premarket-2026-12-17-cover/lineage.jpg",
+   "kept": "3D signal-head language, product light, flat saturated ground",
+   "changed": "two heads (US green with chip lens, India red), no kanji, sea blue, type above on flat ground"
+  }
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "slot": "signature",
+   "kind": "signature",
+   "title": "US chip stocks bounced back. India's open looks lower.",
+   "kicker": "Pre-market",
+   "label": "17 December · Open",
+   "sub": "Wall Street's chipmakers jumped after a selloff. India still carries fears of more US rate hikes and costlier oil.",
+   "dek": "Wall Street's chipmakers jumped after a selloff. India still carries fears of more US rate hikes and costlier oil.",
+   "tensionWord": "LOWER",
+   "fact": "US chip stocks rose on 16 Dec (Nasdaq +1.48%, AMD +9.30%, Micron +7.87%); GIFT Nifty pointed to a lower open (-0.18% vs previous close, indicative) after the Sensex fell 1.09%.",
+   "who": "retail investors",
+   "cite": "F1 F5 F9",
+   "poster": "premarket-2026-12-17-cover"
+  }
+ ]
+}

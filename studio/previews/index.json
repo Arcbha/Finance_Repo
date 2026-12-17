@@ -520,6 +520,49 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-17",
+   "kind": "carousel",
+   "title": "US chip stocks bounced back. India's open looks lower.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-17-cover/concepts/a.jpg",
+     "full": "studio/posters/premarket-2026-12-17-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "US chip stocks bounced back on Wednesday. India's open looks lower: GIFT Nifty points down after the Sensex's third straight fall.",
+   "rendered": "2026-12-17T03:43:11Z",
+   "created": "2026-12-17T03:18:29Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-17-cover",
+    "chosen": "a",
+    "why": "Studio's pick a: the cover sits on the editor's art (60/40), and the signal is the pre-market's own word; green abroad, red at home reads in one glance with no decoding. c is built to the same floor.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The signal",
+      "idea": "The editor's glossy 3D signal heads, reimagined as two: the US head lit green with a processor chip moulded into its lens, India's head lit red over a dim amber lamp.",
+      "beats": "Same photoreal product-render language as the bookmark (anodised housings, chrome pole, fresnel lenses, flat studio ground); fresh: two heads, the chip relief, no letters, a deeper sea blue. The pre-market's own word, signal, said literally.",
+      "src": "studio/posters/premarket-2026-12-17-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The rebound, photographed",
+      "idea": "A real desktop processor frozen at the top of its bounce over a chalk studio floor, the dust still hanging where it struck: chips bounced back, shot as a sports photo.",
+      "beats": "A 3 cm processor shown 60 cm wide, floor-level camera, frozen mid-air with a dust puff below: a stock-market story shot as a sports moment; the red is only in the words, India's half of the claim.",
+      "src": "studio/posters/premarket-2026-12-17-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "premarket-2026-12-17-cover",
    "kind": "poster",
    "title": "US chip stocks bounced back. India's open looks lower.",
