@@ -15,10 +15,9 @@
   "c"
  ],
  "moves": [
-  "gold-leaf river whose level falls under the lenders' boats (a)",
-  "gold-foil cushion going flat under an iron safe (c)"
+  "gold-leaf river whose level falls under two moored boats (a)"
  ],
- "newMove": "the gold cushion: a loan's cushion made a physical object",
+ "newMove": "the gold river: the collateral itself is the painted water, its level dropped",
  "palette": "colour tokens come from color.json (colorist, chosen_by colorist)",
  "fonts": {
   "display": "Archivo",
@@ -71,9 +70,16 @@
   "inspiration": [
    {
     "ref": "bm-20261207-172447-shots-14",
-    "took": "gold-leaf medium, flat mineral pigments, ink contour, washi"
+    "took": "gold-leaf medium, flat mineral pigments, ink contour, washi",
+    "ours": "a falling gold river as the collateral"
    }
-  ]
+  ],
+  "base": "assets/a-art-up.png",
+  "language": {
+   "medium": "Rinpa gold-leaf and mineral-pigment painting",
+   "kept": "pigments, gold leaf, flat gofun cloud band, restraint, dense painted foliage at the bank",
+   "fresh": "a river of gold leaf whose level falls under the lenders boats; three notches on the pier"
+  }
  },
  "dek": "When gold falls, lenders feel it: the cushion behind every gold loan shrinks.",
  "created": "2026-12-17",
@@ -84,11 +90,6 @@
    "action": "the gold-leaf ripples of the river lap and shimmer in a steady rhythm and the two moored azurite boats bob gently on the low water, their ropes slackening and tightening",
    "still": "the gofun sky and the gold cloud band where the text sits, the stone pier with its notches, the riverbank",
    "loop": "cycle"
-  },
-  "c": {
-   "action": "the gold-foil cushion slowly breathes, sagging flatter and puffing back up, so the iron safe on it sinks and rises a little, highlights crawling across the crinkled foil",
-   "still": "the seamless paper backdrop and floor in the upper half where the text sits",
-   "loop": "pingpong"
   }
  }
 }

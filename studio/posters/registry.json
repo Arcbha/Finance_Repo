@@ -2724,5 +2724,29 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-17-cover": {
+  "date": "2026-12-17",
+  "title": "When gold falls, Muthoot and IIFL pay",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-17",
+  "story": "midday-2026-12-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "gold-leaf river whose level falls under two moored boats (a)"
+  ],
+  "newMove": "the gold river: the collateral itself is the painted water, its level dropped",
+  "palette": "colour tokens come from color.json (colorist, chosen_by colorist)",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/midday-2026-12-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

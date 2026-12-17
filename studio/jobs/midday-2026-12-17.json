@@ -56,17 +56,21 @@
    "stage": "adopted",
    "at": "2026-12-17T07:52:54Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "cover-final",
+   "at": "2026-12-17T08:01:05Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "next": "cover concepts",
- "updated": "2026-12-17T07:52:54Z",
+ "stage": "cover-final",
+ "next": "slide art 2-8",
+ "updated": "2026-12-17T08:01:05Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
  "cost": {
   "session_pct": 38.0,

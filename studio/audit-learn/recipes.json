@@ -3,17 +3,6 @@
   {
    "post": "premarket-2026-12-16-cover",
    "kind": "poster",
-   "at": "2026-12-16T02:07:57Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16-cover",
-   "kind": "poster",
    "at": "2026-12-16T03:35:57Z",
    "changed": 0,
    "changes": [
@@ -118,6 +107,24 @@
      "to": "5"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T08:00:39Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "assets/a-art.png",
+     "to": "assets/a-art-up.png"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": "gold leaf + flat mineral pigments + ink contour + washi (Rinpa screen)",
+     "to": "Rinpa gold-leaf and mineral-pigment painting"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -182,17 +189,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "premarket-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T03:35:47Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-16-cover",
    "kind": "poster",
@@ -278,6 +274,24 @@
      "path": "coverTest.artMedium",
      "from": "3D product render",
      "to": "photoreal 3D product render"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T08:00:39Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "assets/a-art.png",
+     "to": "assets/a-art-up.png"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": "gold leaf + flat mineral pigments + ink contour + washi (Rinpa screen)",
+     "to": "Rinpa gold-leaf and mineral-pigment painting"
     }
    ]
   }
@@ -3331,17 +3345,6 @@
   {
    "post": "midday-2026-12-16-cover",
    "kind": "poster",
-   "at": "2026-12-16T16:07:04Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
    "at": "2026-12-16T16:07:15Z",
    "changed": 0,
    "changes": [
@@ -3380,6 +3383,69 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T07:54:18Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": null,
+     "to": "assets/a-art.png"
+    },
+    {
+     "path": "coverTest.inspiration[0].ours",
+     "from": null,
+     "to": "a falling gold river as the collateral"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "a river of gold leaf whose level falls under the lenders boats; three notches on"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "pigments, gold leaf, flat gofun cloud band, restraint, dense painted foliage at "
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "gold leaf + flat mineral pigments + ink contour + washi (Rinpa screen)"
+    },
+    {
+     "path": "motion.c.action",
+     "from": "the gold-foil cushion slowly breathes, sagging flatter and puffing back up, so t",
+     "to": null
+    },
+    {
+     "path": "motion.c.loop",
+     "from": "pingpong",
+     "to": null
+    },
+    {
+     "path": "motion.c.still",
+     "from": "the seamless paper backdrop and floor in the upper half where the text sits",
+     "to": null
+    },
+    {
+     "path": "moves[0]",
+     "from": "gold-leaf river whose level falls under the lenders' boats (a)",
+     "to": "gold-leaf river whose level falls under two moored boats (a)"
+    },
+    {
+     "path": "moves[1]",
+     "from": "gold-foil cushion going flat under an iron safe (c)",
+     "to": null
+    },
+    {
+     "path": "newMove",
+     "from": "the gold cushion: a loan's cushion made a physical object",
+     "to": "the gold river: the collateral itself is the painted water, its level dropped"
     }
    ]
   }
