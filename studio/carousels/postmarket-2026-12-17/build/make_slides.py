@@ -126,12 +126,13 @@ def slide2(s):
 
 
 def slide3(s):
+    # headline block above; the picture is a lower panel (≥ 50 % of the frame), the para and follow ticket sit under it
     inner = (
-        f'<img class="g-pic" style="left:0;top:124px;width:1080px;height:600px;object-position:center top" '
+        f'<div class="g-text" style="top:136px">{head(s)}</div>'
+        f'<img class="g-pic" style="left:0;top:496px;width:1080px;height:684px;object-position:center top" '
         f'src="slide-3-top.png" alt="">'
-        f'<div class="g-text" style="top:752px">{head(s)}'
-        f'<div class="g-body"><p class="g-para">{E(s["copy"][0])}</p></div></div>'
-        f'<p class="g-foot2">{E(s["follow"])}</p>')
+        f'<p class="g-para" style="position:absolute;left:72px;right:72px;top:1196px;margin:0;font-size:30px">{E(s["copy"][0])}</p>'
+        f'<p class="g-foot2" style="font-size:30px;top:1262px">{E(s["follow"])}</p>')
     return page(3, tokens(BUTTER), inner)
 
 
@@ -152,16 +153,17 @@ def slide5(s):
         f'<div class="g-num">{"".join(f"<div><p>{bold(t)}</p></div>" for t in s["items"])}</div></div>'
         f'<img class="g-pic" style="left:580px;top:500px;width:480px;height:730px;object-position:center 30%" '
         f'src="slide-5-leader-riso.png" alt="">')
-    return page(5, tokens(CREAM), inner)
+    return page(5, tokens(BUTTER), inner)
 
 
 def slide6(s):
+    # split-vertical: a tall picture column on the left, the numbered rows on the right (no band over a block)
     inner = (
-        f'<img class="g-pic" style="left:0;top:124px;width:1080px;height:460px;object-position:center 60%" '
+        f'<div class="g-text" style="top:136px">{head(s, "font-size:60px")}</div>'
+        f'<img class="g-pic" style="left:0;top:476px;width:400px;height:750px;object-position:center 60%" '
         f'src="../assets/seedream/{SLUG}-s6.png" alt="">'
-        f'<div class="g-text" style="top:610px">{head(s, "font-size:60px")}'
-        f'<div class="g-body">{numbered_html(s["items"])}</div></div>')
-    return page(6, tokens(BUTTER), inner)
+        f'<div class="g-body" style="position:absolute;left:456px;right:72px;top:500px">{numbered_html(s["items"])}</div>')
+    return page(6, tokens(CREAM), inner)
 
 
 def slide7(s):
@@ -172,7 +174,7 @@ def slide7(s):
         f'<h1 class="g-title" style="font-size:44px">{E(s["heading"])}</h1>'
         f'<p class="g-dek" style="font-size:26px;max-width:none">{E(s["dek"])}</p>'
         f'<div class="g-body">{bullets_html(s["bullets"])}</div></div>')
-    return page(7, tokens(MINT), inner)
+    return page(7, tokens(BUTTER), inner)
 
 
 def slide8(s):
@@ -183,7 +185,7 @@ def slide8(s):
         f'<p class="g-dek">{E(s["dek"])}</p>'
         f'<p class="g-line">{E(s["line"])}</p>'
         f'<p class="g-cta">{E(s["cta"])}</p>'
-        f'<div style="margin-top:56px">{C.brand_logo(44)}</div></div>')
+        f'<div style="margin-top:56px">{C.brand_logo(44).replace("gap:3.1px", "gap:8px")}</div></div>')
     return page(8, style, inner)
 
 

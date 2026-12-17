@@ -527,9 +527,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/01.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-17/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/01.mp4"
     },
     {
      "type": "image",
@@ -568,7 +569,7 @@
     }
    ],
    "caption": "Nifty ended flat after two down days, and inflation was still the thing investors could not shake off.\n\nPatanjali Foods fell about 9% in intraday trade, even with a ₹965 crore buyback on the table. Food prices rose 9.04% on a year earlier.\n\nWatch the rupee and the next inflation print.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
-   "rendered": "2026-12-17T12:15:31Z",
+   "rendered": "2026-12-17T12:30:00Z",
    "created": "2026-12-17T09:57:18Z",
    "coverOptions": {
     "poster": "postmarket-2026-12-17-cover",

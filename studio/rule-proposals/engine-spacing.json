@@ -2,14 +2,13 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 3 posts (postmarket-2026-12-11, premarket-2026-12-17, postmarket-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 8: tag→tag gap 8 px < 16 — “₹” → “THE RUPEEMAGAZINE”",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: tag→tag gap 13 px < 16 — “Next: where it came from” → “Follow The Rupee Magazin”",
  "posts": [
   "postmarket-2026-12-11",
-  "premarket-2026-12-17",
-  "postmarket-2026-12-17"
+  "premarket-2026-12-17"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-17T12:15:30Z"
+ "updated": "2026-12-17T12:29:57Z"
 }

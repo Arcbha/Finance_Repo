@@ -107,7 +107,8 @@
     "picture band across the top of a slide",
     "headline over dek over body block",
     "headline plus body text block on top with a photo band dissolving at the foot",
-    "picture band across the top"
+    "picture band across the top",
+    "solid colour band header over a picture strip"
    ],
    "concepts": [
     "frame",
@@ -128,7 +129,9 @@
     "open ledger book photo at the foot",
     "river of coins through a courtyard",
     "curled results sheet beside a coin stack",
-    "airbrushed trading room with ticker screen, curled results sheet and coin stack"
+    "airbrushed trading room with ticker screen, curled results sheet and coin stack",
+    "rupee coin on a slot box",
+    "rupee coin on a box"
    ],
    "concepts": [
     "coin",
@@ -818,7 +821,9 @@
     "duotone portrait of a man in sunglasses",
     "duotone portrait photo of a man in sunglasses",
     "duotone portrait of person",
-    "duotone portrait of a person"
+    "duotone portrait of a person",
+    "framed portrait photo beside a giant numeral",
+    "framed portrait photo beside giant percent numeral"
    ],
    "concepts": [
     "disc",
@@ -1977,7 +1982,8 @@
    "name": "close-up painted face and brimmed hat behind a headline plate",
    "aliases": [
     "portrait photo beside headline",
-    "framed portrait beside a headline"
+    "framed portrait beside a headline",
+    "figure portrait with spirit level on head, headline over foot"
    ],
    "concepts": [
     "brimm",
@@ -6208,6 +6214,281 @@
     "dek",
     "headline"
    ]
+  },
+  "E773": {
+   "name": "illustrated character figure on the cover with a prop on the head",
+   "aliases": [
+    "illustrated character with a prop on the head"
+   ],
+   "concepts": [
+    "cover",
+    "figure",
+    "head",
+    "illustrat",
+    "prop"
+   ]
+  },
+  "E774": {
+   "name": "spirit level tube prop",
+   "aliases": [
+    "spirit level tube"
+   ],
+   "concepts": [
+    "level",
+    "prop",
+    "spirit",
+    "tube"
+   ]
+  },
+  "E775": {
+   "name": "character carrying a basket on the head, echo of the cover character",
+   "aliases": [],
+   "concepts": [
+    "basket",
+    "carry",
+    "cover",
+    "echo",
+    "figure",
+    "head"
+   ]
+  },
+  "E776": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E777": {
+   "name": "rows of labelled figures",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "labell",
+    "rows"
+   ]
+  },
+  "E778": {
+   "name": "numbered list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number"
+   ]
+  },
+  "E779": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E780": {
+   "name": "receipt strip",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "strip"
+   ]
+  },
+  "E781": {
+   "name": "headline over dek over rows layout",
+   "aliases": [],
+   "concepts": [
+    "dek",
+    "headline",
+    "layout",
+    "rows"
+   ]
+  },
+  "E782": {
+   "name": "solid colour band header over a picture strip",
+   "aliases": [],
+   "concepts": [
+    "colour",
+    "header",
+    "photo",
+    "solid",
+    "streak",
+    "strip"
+   ]
+  },
+  "E783": {
+   "name": "framed portrait photo beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "giant",
+    "numeral",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E784": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E785": {
+   "name": "framed portrait photo beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "giant",
+    "numeral",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E786": {
+   "name": "numbered list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number"
+   ]
+  },
+  "E787": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E788": {
+   "name": "receipt strip",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "strip"
+   ]
+  },
+  "E789": {
+   "name": "solid colour band header over a picture strip",
+   "aliases": [],
+   "concepts": [
+    "colour",
+    "header",
+    "photo",
+    "solid",
+    "streak",
+    "strip"
+   ]
+  },
+  "E790": {
+   "name": "basket-on-head character",
+   "aliases": [],
+   "concepts": [
+    "basket-on-head",
+    "figure"
+   ]
+  },
+  "E791": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E792": {
+   "name": "framed portrait photo beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "giant",
+    "numeral",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E793": {
+   "name": "numbered list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number"
+   ]
+  },
+  "E794": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E795": {
+   "name": "receipt strip",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "strip"
+   ]
+  },
+  "E796": {
+   "name": "solid colour band over a picture strip",
+   "aliases": [],
+   "concepts": [
+    "colour",
+    "photo",
+    "solid",
+    "streak",
+    "strip"
+   ]
+  },
+  "E797": {
+   "name": "headline-dek-rows layout",
+   "aliases": [],
+   "concepts": [
+    "headline-dek-row",
+    "layout"
+   ]
+  },
+  "E798": {
+   "name": "illustrated vegetable basket on head",
+   "aliases": [],
+   "concepts": [
+    "basket",
+    "head",
+    "illustrat",
+    "vegetable"
+   ]
+  },
+  "E799": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E800": {
+   "name": "bullet list over a window illustration",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "frame",
+    "illustration",
+    "list"
+   ]
+  },
+  "E801": {
+   "name": "flat illustrated duotone red-on-ochre world",
+   "aliases": [],
+   "concepts": [
+    "flat",
+    "illustrat",
+    "photo",
+    "red-on-ochre",
+    "world"
+   ]
   }
  },
  "posts": {
@@ -7346,6 +7627,60 @@
     "headline over dek over body block",
     "tanker ship on a hazy sky picture",
     "solid flat colour ground"
+   ]
+  },
+  "postmarket-2026-12-17": {
+   "elements": [
+    "E249",
+    "E018",
+    "E095",
+    "E096",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E783",
+    "E785",
+    "E792",
+    "E774",
+    "E798",
+    "E006",
+    "E270",
+    "E462",
+    "E601",
+    "E668",
+    "E723",
+    "E799",
+    "E734",
+    "E800",
+    "E801"
+   ],
+   "phrases": [
+    "figure portrait with spirit level on head, headline over foot",
+    "spirit level tube",
+    "illustrated vegetable basket on head",
+    "rupee coin on a box",
+    "thermometer prop",
+    "framed portrait photo beside giant percent numeral",
+    "numbered rows list",
+    "bullet list over a window illustration",
+    "flat illustrated duotone red-on-ochre world"
    ]
   }
  }

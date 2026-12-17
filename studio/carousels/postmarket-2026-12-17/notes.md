@@ -139,7 +139,7 @@ HOOK: Nifty ended flat as inflation kept investors on edge.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Nifty, Sensex and Nifty Bank barely moved, and India VIX eased.
 BODY 1 — insight: the index sat flat, but the inflation print kept investors' nerves on edge.
-REHOOK 1: Rural prices rose 6.74% and urban 5.46% compared with a year earlier.
+REHOOK 1: Next: where it came from.
 BODY 2 — insight: the monthly price rise, not the index close, is what the next session turns on.
 CTA: Follow The Rupee Magazine for the RBI's next inflation call.
 

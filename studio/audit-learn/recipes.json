@@ -327,74 +327,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:18:54Z",
-   "changed": 30,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": null,
-     "to": "A loss on the books, a gain on the screen."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": null,
-     "to": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": null,
-     "to": "Close, 16 Dec ₹103.24"
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": null,
-     "to": "Prior day, 15 Dec ₹98.56"
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": null,
-     "to": "Quarter, Q2 FY27 ₹26.3 crore loss"
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": null,
-     "to": "Revenue, Q2 FY27 ₹852.4 crore"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
-     "to": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": null,
-     "to": "₹225 crore more revenue, a quarter that still lost money."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": null,
-     "to": "Rico Auto Industries turned ₹852.4 crore of revenue into a loss. Operating cost "
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": null,
-     "to": "Revenue, Q2 FY27 ₹852.4 crore"
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "Operating cost, elevated ₹46 crore"
-    },
-    {
-     "path": "slides[4].copy[4]",
-     "from": null,
-     "to": "EBITDA ₹5.9 crore"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:55:11Z",
@@ -533,6 +465,17 @@
      "path": "slides[7].sub",
      "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
      "to": "GIFT Nifty is an early read of the open. This page is information only."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:26:21Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -789,24 +732,6 @@
  ],
  "Plain English": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:30:28Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day.",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the da"
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day.",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the da"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:45:23Z",
@@ -1045,6 +970,74 @@
      "path": "slides[2].dek",
      "from": "For US investors, chip stocks rose Wednesday: AMD 9.30%, Micron 7.87%. A report ",
      "to": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation "
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:22:25Z",
+   "changed": 29,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FAF1DE",
+     "to": "#F8FAFB"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FAF1DE",
+     "to": "#F8FAFB"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Two falling sessions came first; the index ended near where it began.",
+     "to": "For investors, two falling sessions came first; the index ended near where it be"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FAF1DE",
+     "to": "#F8FAFB"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#FCEFC4",
+     "to": "#FFF9F7"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#FCEFC4",
+     "to": "#FFF9F7"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The next slide splits the 6.17% into food, rural and urban prices.",
+     "to": "Next: where it came from."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "For households, November inflation hit 6.17%, above the Reserve Bank's 6% upper ",
+     "to": "Prices vs a year earlier: November inflation hit 6.17%, above the RBI's 6% upper"
+    },
+    {
+     "path": "slides[2].layout",
+     "from": "split-vertical",
+     "to": "stack-top-left"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#FCEFC4",
+     "to": "#FFF9F7"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#E4F1EC",
+     "to": "#E1F2EB"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#E4F1EC",
+     "to": "#E1F2EB"
     }
    ]
   }
@@ -1814,59 +1807,6 @@
  ],
  "No earth / noir": [
   {
-   "post": "midday-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T10:17:57Z",
-   "changed": 9,
-   "changes": [
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FBEFE0",
-     "to": "#FCEEEA"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#F3E1CC",
-     "to": "#F8E5E0"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#FBEFE0",
-     "to": "#FCEEEA"
-    },
-    {
-     "path": "slides[4].art",
-     "from": "The chart on paper #FFF8EE: one teal line from ₹68.92 up to ₹181.34 with a mint ",
-     "to": "The chart on paper #FFF7F5: one teal line from ₹68.92 up to ₹181.34 with a mint "
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": "#FFF8EE",
-     "to": "#FFF7F5"
-    },
-    {
-     "path": "slides[5].art",
-     "from": "A folk-painted lacquer frame on the step ground holds a typeset page on paper #F",
-     "to": "A folk-painted lacquer frame on the step ground holds a typeset page on paper #F"
-    },
-    {
-     "path": "slides[5].palette.ground",
-     "from": "#F3E1CC",
-     "to": "#F8E5E0"
-    },
-    {
-     "path": "slides[6].palette.ground",
-     "from": "#FBEFE0",
-     "to": "#FCEEEA"
-    },
-    {
-     "path": "slides[7].palette.ground",
-     "from": "#FBEFE0",
-     "to": "#FCEEEA"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:44:16Z",
@@ -2105,6 +2045,74 @@
      "path": "slides[1].palette.ground",
      "from": "#FFF4D6",
      "to": "#EAF0FB"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:22:25Z",
+   "changed": 29,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FAF1DE",
+     "to": "#F8FAFB"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FAF1DE",
+     "to": "#F8FAFB"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Two falling sessions came first; the index ended near where it began.",
+     "to": "For investors, two falling sessions came first; the index ended near where it be"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#FAF1DE",
+     "to": "#F8FAFB"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#FCEFC4",
+     "to": "#FFF9F7"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#FCEFC4",
+     "to": "#FFF9F7"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The next slide splits the 6.17% into food, rural and urban prices.",
+     "to": "Next: where it came from."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "For households, November inflation hit 6.17%, above the Reserve Bank's 6% upper ",
+     "to": "Prices vs a year earlier: November inflation hit 6.17%, above the RBI's 6% upper"
+    },
+    {
+     "path": "slides[2].layout",
+     "from": "split-vertical",
+     "to": "stack-top-left"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#FCEFC4",
+     "to": "#FFF9F7"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#E4F1EC",
+     "to": "#E1F2EB"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#E4F1EC",
+     "to": "#E1F2EB"
     }
    ]
   }
@@ -3232,17 +3240,6 @@
  ],
  "Spacing": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:42:40Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T16:05:40Z",
@@ -3374,6 +3371,54 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:24:14Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[2].dek",
+     "from": "Prices vs a year earlier: November inflation hit 6.17%, above the RBI's 6% upper",
+     "to": "For households, November prices were 6.17% above a year earlier, past the RBI's "
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For importers and travellers, this is early-trade data, so the day's close may d",
+     "to": "For investors and importers, this is early-trade data, so the day's close may di"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "Shareholders: a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
+     "to": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300."
+    },
+    {
+     "path": "slides[4].fact",
+     "from": "Patanjali Foods about −9% intraday to ₹300 (BSE) vs ₹330 on 16 December; buyback",
+     "to": "Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu"
+    },
+    {
+     "path": "slides[4].who",
+     "from": "Patanjali Foods shareholders",
+     "to": "shareholders"
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Each figure is against a year earlier, from the same print.",
+     "to": "For households, each figure is against a year earlier, from the same print."
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "Each is a question the next print or session will answer.",
+     "to": "For investors, each is a question the next print or session will answer."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "One page for a flat close that still carried the inflation worry.",
+     "to": "One page for investors on a flat close that still carried the inflation worry."
     }
    ]
   }
@@ -3667,19 +3712,6 @@
  ],
  "Cover moves": [
   {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:53:17Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/midday-2026-12-12-cover/loop.mp4"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:54:50Z",
@@ -3758,6 +3790,34 @@
      "path": "slides[0].clip.src",
      "from": null,
      "to": "studio/posters/evening-2026-12-16-cover/loop.mp4"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:29:57Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/postmarket-2026-12-17-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    },
+    {
+     "path": "slides[0].clip.y",
+     "from": null,
+     "to": "0"
     }
    ]
   }
@@ -7823,19 +7883,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:58:01Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].copy[1]",
-     "from": "265× the American toll.",
-     "to": "India's toll is many times America's."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T18:06:05Z",
    "changed": 2,
    "changes": [
@@ -8007,6 +8054,54 @@
      "path": "slides[2].heading",
      "from": "Chip stocks rallied on a US–China report.",
      "to": "Chip stocks rallied on US–China report."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:24:14Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[2].dek",
+     "from": "Prices vs a year earlier: November inflation hit 6.17%, above the RBI's 6% upper",
+     "to": "For households, November prices were 6.17% above a year earlier, past the RBI's "
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For importers and travellers, this is early-trade data, so the day's close may d",
+     "to": "For investors and importers, this is early-trade data, so the day's close may di"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "Shareholders: a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
+     "to": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300."
+    },
+    {
+     "path": "slides[4].fact",
+     "from": "Patanjali Foods about −9% intraday to ₹300 (BSE) vs ₹330 on 16 December; buyback",
+     "to": "Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu"
+    },
+    {
+     "path": "slides[4].who",
+     "from": "Patanjali Foods shareholders",
+     "to": "shareholders"
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Each figure is against a year earlier, from the same print.",
+     "to": "For households, each figure is against a year earlier, from the same print."
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "Each is a question the next print or session will answer.",
+     "to": "For investors, each is a question the next print or session will answer."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "One page for a flat close that still carried the inflation worry.",
+     "to": "One page for investors on a flat close that still carried the inflation worry."
     }
    ]
   }

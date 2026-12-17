@@ -57,17 +57,21 @@
   {
    "stage": "fix-layout",
    "at": "2026-12-17T12:15:44Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-17T12:30:04Z"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-layout",
+ "stage": "cover-loop",
  "next": "editor picks cover option",
- "updated": "2026-12-17T12:15:44Z",
+ "updated": "2026-12-17T12:30:04Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
  "cost": {
   "session_pct": 30.0,

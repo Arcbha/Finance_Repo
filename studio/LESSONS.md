@@ -18,25 +18,25 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** postmarket-2026-12-17 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Rural prices rose 6.74% and urban 5.46% compared with a year”
-- **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
+- **Last seen:** postmarket-2026-12-17 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Food led the November rise, ahead of rural and urban prices.”
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
+- **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** postmarket-2026-12-17 — slide 1 is a still
-- **Cleared before** on midday-2026-12-16 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/midday-2026-12-16-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on evening-2026-12-16 by changing: `slides[0].clip.src` → studio/posters/evening-2026-12-16-cover/loop.mp4
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-17-cover/loop.mp4; `slides[0].clip.to` → 4; `slides[0].clip.y` → 0
 
 ## Plain English — failed in 9 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 - **Last seen:** postmarket-2026-12-17 — slide 3: % of what? 'The next slide splits the 6.17% into foo'
-- **Cleared before** on premarket-2026-12-17 by changing: `acronyms[0]` → GIFT; `slides[0].chromeColors.brand` → #F6F7F2; `slides[0].chromeColors.swipe` → #F6F7F2; `slides[0].chromeColors.wm` → #F6F7F2
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[2].bullets[0]` → The Fed, the US central bank, raised rates a quarter-point last week.; `slides[2].bullets[1]` → More Fed hikes are feared, and that weighs on tech.; `slides[2].copy[1]` → AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ; `slides[2].copy[2]` → The Fed, the US central bank, raised rates a quarter-point last week.
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[1].chromeColors.swipeBg` → #F8FAFB; `slides[1].chromeColors.wmBg` → #F8FAFB; `slides[1].dek` → For investors, two falling sessions came first; the index ended near where it be; `slides[1].palette.ground` → #F8FAFB
 
 ## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** postmarket-2026-12-17 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** postmarket-2026-12-17 — review is older than the latest render — review again
 - **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
@@ -53,9 +53,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** postmarket-2026-12-17 — slide 8: tag→tag gap 8 px < 16 — “₹” → “THE RUPEEMAGAZINE”
-- **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
+- **Last seen:** postmarket-2026-12-17 — slide 3: tag→tag gap 13 px < 16 — “Next: where it came from” → “Follow The Rupee Magazin”
 - **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].dek` → For households, November prices were 6.17% above a year earlier, past the RBI's ; `slides[3].dek` → For investors and importers, this is early-trade data, so the day's close may di; `slides[4].dek` → Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.; `slides[4].fact` → Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu
 
 ## Cover typography — failed in 7 of the last 10 posts
 - **Last seen:** midday-2026-12-17 — headline ink needs at least 54 px on each side for the grid crop
@@ -94,9 +94,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 7 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** postmarket-2026-12-17 — slide 2: name the affected group (who) in the headline, dek or copy; slide 4: name the affected group (who) in the headline, dek or copy; slide 4: numbers outside fact ['28', '92']; slide 5: name the affected group (who) in the headline, de
-- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[1]`; `slides[1].copy[2]`; `slides[1].copy[3]`; `slides[1].copy[4]`
+- **Last seen:** postmarket-2026-12-17 — slide 3: name the affected group (who) in the headline, dek or copy; slide 4: name the affected group (who) in the headline, dek or copy; slide 5: name the affected group (who) in the headline, dek or copy; slide 5: numbers outside fact ['9
 - **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].dek` → For households, November prices were 6.17% above a year earlier, past the RBI's ; `slides[3].dek` → For investors and importers, this is early-trade data, so the day's close may di; `slides[4].dek` → Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.; `slides[4].fact` → Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu
 
 ## Say what happened — failed in 6 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -148,8 +148,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
 - **Last seen:** postmarket-2026-12-17 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [2, 3, 5, 6, 7, 8]
-- **Cleared before** on premarket-2026-12-16 by changing: `slides[2].dek` → US investors sold technology after inflation data revived rate fears at the Fed,; `slides[3].palette.ground` → #E4F3F7; `slides[5].palette.ground` → #E4F3F7; `slides[6].bullets[0]` → The open: the Nifty last closed at 25,900.60; GIFT Nifty sat near 25,885 at 6:35
 - **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[1].chromeColors.swipeBg` → #F8FAFB; `slides[1].chromeColors.wmBg` → #F8FAFB; `slides[1].dek` → For investors, two falling sessions came first; the index ended near where it be; `slides[1].palette.ground` → #F8FAFB
 
 ## Type ladder — failed in 4 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
