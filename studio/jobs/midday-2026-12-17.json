@@ -51,6 +51,11 @@
   {
    "stage": "unblocked",
    "at": "2026-12-17T07:52:34Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-17T07:52:54Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
@@ -58,7 +63,7 @@
  "status": "open",
  "stage": "cover-options",
  "next": "cover concepts",
- "updated": "2026-12-17T07:52:34Z",
+ "updated": "2026-12-17T07:52:54Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
