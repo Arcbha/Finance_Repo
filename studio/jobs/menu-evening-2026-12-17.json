@@ -14,13 +14,16 @@
   {
    "stage": "desk",
    "at": "2026-12-17T13:14:57Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-17T13:14:57Z"
   }
  ],
  "command": "/deepdive-menu evening 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk",
- "next": "desk picks",
+ "status": "done",
+ "stage": "done",
  "updated": "2026-12-17T13:14:57Z",
  "branch": "main",
  "where": "github",
