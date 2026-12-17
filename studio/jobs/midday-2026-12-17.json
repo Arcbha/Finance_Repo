@@ -73,18 +73,22 @@
   {
    "stage": "art-6-8",
    "at": "2026-12-17T17:34:51Z"
+  },
+  {
+   "stage": "render-1",
+   "at": "2026-12-17T17:36:47Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "blocked",
- "stage": "art-6-8",
- "next": "build slides.html with grammar.css, render",
- "updated": "2026-12-17T17:34:51Z",
+ "stage": "render-1",
+ "next": "carousel.py render, audit",
+ "updated": "2026-12-17T17:36:47Z",
  "branch": "main",
  "where": "github",
- "agent": "sol",
- "progress": "slides 2-8 art done",
+ "agent": "engine",
+ "progress": "render 1",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,
