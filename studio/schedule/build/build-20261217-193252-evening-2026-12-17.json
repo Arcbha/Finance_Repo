@@ -5,10 +5,42 @@
   "item": "2026-12-17-evening",
   "prefer": "B",
   "added": "2026-12-17T19:32:52+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-17T19:32:58+05:30",
   "started": "2026-12-17T19:36:25+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "storyteller": "sonnet",
+    "poster-artist": "opus"
+  },
+  "error": "Record the Seedream artwork path before finishing.",
+  "finished": "2026-12-17T19:58:40+05:30",
+  "cost": {
+    "session_pct": 42.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 42.0,
+        "weekly_pct": 3.0,
+        "minutes": 38.6
+      }
+    },
+    "tokens": {
+      "input": 135866,
+      "output": 146352,
+      "cache_read": 8526255,
+      "cache_write": 618858,
+      "total": 9427331
+    },
+    "minutes": 38.6,
+    "failovers": 0,
+    "finished": "2026-12-17T14:28:34+00:00",
+    "kind": "evening"
+  }
 }

@@ -1,51 +1,77 @@
 {
- "id": "evening-2026-12-17",
- "started": "2026-12-17T14:08:04Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-17T14:08:04Z",
-   "note": "/deepdive evening 2026-12-17"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-17T14:11:22Z"
-  },
-  {
-   "stage": "plan",
-   "at": "2026-12-17T14:15:00Z"
-  },
-  {
-   "stage": "copy",
-   "at": "2026-12-17T14:15:37Z"
-  },
-  {
-   "stage": "fresh-brief",
-   "at": "2026-12-17T14:16:23Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-17T14:20:21Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-17T14:28:28Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-17T14:28:28Z",
-   "note": "COVER OPTIONS evening-2026-12-17: two covers in RM Inbox (a · stamps, c · quay photo)"
+  "id": "evening-2026-12-17",
+  "started": "2026-12-17T14:08:04Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-17T14:08:04Z",
+      "note": "/deepdive evening 2026-12-17"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-17T14:11:22Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-17T14:15:00Z"
+    },
+    {
+      "stage": "copy",
+      "at": "2026-12-17T14:15:37Z"
+    },
+    {
+      "stage": "fresh-brief",
+      "at": "2026-12-17T14:16:23Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-17T14:20:21Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-17T14:28:28Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T14:28:28Z",
+      "note": "COVER OPTIONS evening-2026-12-17: two covers in RM Inbox (a · stamps, c · quay photo)"
+    }
+  ],
+  "command": "/deepdive evening 2026-12-17",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-options",
+  "next": "editor picks cover option",
+  "updated": "2026-12-17T14:28:28Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "blocked": "COVER OPTIONS evening-2026-12-17: two covers in RM Inbox (a · stamps, c · quay photo)",
+  "cost": {
+    "session_pct": 42.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 42.0,
+        "weekly_pct": 3.0,
+        "minutes": 38.6
+      }
+    },
+    "tokens": {
+      "input": 135866,
+      "output": 146352,
+      "cache_read": 8526255,
+      "cache_write": 618858,
+      "total": 9427331
+    },
+    "minutes": 38.6,
+    "failovers": 0,
+    "finished": "2026-12-17T14:28:34+00:00",
+    "kind": "evening"
   }
- ],
- "command": "/deepdive evening 2026-12-17",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "cover-options",
- "next": "editor picks cover option",
- "updated": "2026-12-17T14:28:28Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "blocked": "COVER OPTIONS evening-2026-12-17: two covers in RM Inbox (a · stamps, c · quay photo)"
 }
