@@ -15,6 +15,11 @@
   {
    "stage": "topic",
    "at": "2026-12-17T06:41:54Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T06:42:33Z",
+   "note": "flowviz 17 Dec: no company subject has a full two-source per-₹100 breakdown. Closest is Hero MotoCorp Q2 FY27 (sales ₹14,971 cr, raw material ₹10,186.65 cr, employee ₹809.21 cr, but no other-expense line and single-source cost lines). Paste the NSE filing's P&L lines for Hero MotoCorp, or name a subject."
   }
  ],
  "command": "/flowviz 2026-12-17",
@@ -22,10 +27,10 @@
  "status": "blocked",
  "stage": "topic",
  "next": "pick company with two-source breakdown",
- "updated": "2026-12-17T06:41:54Z",
+ "updated": "2026-12-17T06:42:33Z",
  "branch": "main",
  "where": "github",
- "blocked": "flowviz 17 Dec: no subject with a verifiable two-source per-₹100 breakdown found (Maruti Suzuki Q2 FY27 needs its standalone P&L material/employee/other lines from the NSE filing; sources conflict). Paste the figures or name a subject.",
+ "blocked": "flowviz 17 Dec: no company subject has a full two-source per-₹100 breakdown. Closest is Hero MotoCorp Q2 FY27 (sales ₹14,971 cr, raw material ₹10,186.65 cr, employee ₹809.21 cr, but no other-expense line and single-source cost lines). Paste the NSE filing's P&L lines for Hero MotoCorp, or name a subject.",
  "agent": "engine",
  "progress": "subject search"
 }
