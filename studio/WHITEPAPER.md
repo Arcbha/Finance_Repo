@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-16 21:38 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-17 07:43 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -12,7 +12,7 @@ This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent na
 | Studio · Choose cover · automatic cover pick · carousel Fix/Edit | coordinator, freshness, spacer, desk-editor | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Uses the saved cover and palette. The planner delegates composition and revisions to Flash using approved artwork; review roles run as needed. |
 | Studio · Retry or answer a blocked job | coordinator | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Resumes the affected pipeline and reuses completed work. The pending step keeps its assigned model. |
 | Studio · Standalone poster | poster-artist, colorist | Claude Opus → GPT-6.2 Astra on quota limit | Develops the poster and approves its palette using the standalone poster stages. |
-| Studio · Reel build | coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit, DeepSeek Flash | Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools. |
+| Studio · Reel build | coordinator, storyteller, colorist, hook-director, explainer-director, setpiece-director, director, broll-artist, builder, critic, pacer, transitioner | GPT-6.2 Sol, sonnet, Claude Opus → GPT-6.2 Astra on quota limit, haiku | Develops and reviews the reel; the DeepSeek builder runs the reel-specific engine tools. |
 | Studio · Reel voice pass | director | GPT-6.2 Sol for direction; ElevenLabs for speech | Re-anchors visuals to measured speech. ElevenLabs generates voice in the voice step when run. |
 | Top 5 now | coordinator | GPT-6.2 Sol | Sol writes the market brief from gathered sources. |
 | Top 5 · Make carousel | coordinator, poster-artist | Sonnet planner → DeepSeek Flash workers · Sol backup · Opus for art direction | Turns the completed brief into a carousel using the same cover handoff and Sol slide production. |
@@ -40,7 +40,7 @@ Saving drafts and bookmarks, choosing cover-art references, browsing, and refres
 |---|---|---|
 | coordinator | GPT-6.2 Sol | Runs the studio queue, builds carousel interiors and routes each stage. |
 | broll-artist | GPT-6.2 Sol | Chooses and prepares the B-roll of a cinematic reel or trailer — per sentence, a literal pick (the story's own people, products, places, proof) and a metaphoric… |
-| builder | DeepSeek Flash | Builds a studio reel from its plan — fetches fresh assets (contact sheet), compiles, renders checking stills then the final preview MP4, runs the style audit, a… |
+| builder | haiku | Builds a studio reel from its plan — fetches fresh assets (contact sheet), compiles, renders checking stills then the final preview MP4, runs the style audit, a… |
 | cold-reader | sonnet | The FRESH READER (editor 2026-12-16, E-105) — sees only a carousel's exported slide images, never the brief, notes or sources, and says what happened, why and s… |
 | colorist | Claude Opus → GPT-6.2 Astra on quota limit | Owns COLOUR and GRADE — chooses each reel's palette and grade before the director builds, judges the render's colour, and learns colour taste from the reference… |
 | critic | GPT-6.2 Sol | Judges a rendered studio reel against the house style — reads the style audit, compares the per-shot sheet against golden (and one exemplar), and sends back at… |
@@ -251,7 +251,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover loops seamlessly |  |
 | Business face | the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real rea… |
 
-### Audit gates — poster and cover (28)
+### Audit gates — poster and cover (29)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -264,6 +264,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Credit | credits ["Photo: <source>"] in poster.json (any source — licences are held, P12); never in the post caption |
 | Size 4:5 | 1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27) |
 | One focal point | one data-hero at most |
+| Leading | line-height ≥ 0.9 × size on wrapped mixed-case lines (≥ 0.82 all caps, no descenders) |
 | Cover typography |  |
 | Cover readability |  |
 | Grid crop | the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges |
@@ -402,7 +403,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 | 5 | **setpiece-director** | GPT-6.2 Sol | S3 INDUSTRY SET PIECE: the data becomes the industry's own object or process; setpiece_check. |
 | 6 | **director** | GPT-6.2 Sol | Assets, sections 4+, and the voice re-anchor (`/reel <slug> voice`). |
 | 7 | **broll-artist** | GPT-6.2 Sol | Cinematic / trailer reels: a literal and a larger-than-life B-roll pick per sentence. |
-| 8 | **builder** | DeepSeek Flash | Fetch, compile, stills, the preview MP4, style audit; applies the critic's fixes. |
+| 8 | **builder** | haiku | Fetch, compile, stills, the preview MP4, style audit; applies the critic's fixes. |
 | 9 | **critic** | GPT-6.2 Sol | Judges the render against golden + one exemplar: at most 5 shot-list fixes, 2 loops. |
 | 10 | **pacer** | GPT-6.2 Sol | Rhythm, beat lengths, hits on words — PASS required to publish. |
 | 11 | **transitioner** | GPT-6.2 Sol | Hand-offs, cuts and easing curves — PASS required to publish. |
