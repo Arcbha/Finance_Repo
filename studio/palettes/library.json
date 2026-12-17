@@ -265,6 +265,10 @@
     {
      "slug": "evening-2026-12-04",
      "date": "2026-12-04"
+    },
+    {
+     "slug": "premarket-2026-12-17",
+     "date": "2026-12-17"
     }
    ],
    "last_trending": "2026-12-17",
@@ -583,6 +587,10 @@
     {
      "slug": "premarket-2026-12-10",
      "date": "2026-12-10"
+    },
+    {
+     "slug": "premarket-2026-12-17",
+     "date": "2026-12-17"
     }
    ],
    "last_trending": "2026-12-17",
@@ -4072,7 +4080,12 @@
     "Color Hunt: Popular · this year"
    ],
    "likes": "3360",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "premarket-2026-12-17",
+     "date": "2026-12-17"
+    }
+   ],
    "source": {
     "name": "Color Hunt",
     "page": "Popular · this year",
