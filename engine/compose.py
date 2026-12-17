@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""engine/compose.py <slug> [--slides 2-8] [--no-render] [--audit] — the engine builds every slide page from carousel.json.
+
+Why (2026-12-17, editor: "fix this once and for all … earlier it was .20 usd"): on 2026-12-16 every worker wrote its own ~200-line
+build/make_pages.py for the post (the two of that day were ~90 % the same code) and then hand-fixed it gate by gate: five fix
+stages took 1,606 calls and $2.53 of the day's Flash. This file is that page builder, once, in the engine, built so the
+mechanical gates pass by construction:
+  · header band 0–124 px is the wordmark's alone: every picture and word starts at 124 px (gate "Header band", "Header contrast")
+  · words always sit on a solid ground of the slide's palette, never on the picture (gates "Text on clear ground", "Picture sandwich")
+  · inks are picked from the colorist's color.json only, the highest-contrast approved ink for the ground (iron gate; "Text contrast")
+  · grammar.css sizes and gaps for every block (gates "Spacing", "Type ladder", "Body block", "Headline + dek")
+  · no letter-spacing, no uppercase transform (gate "Type case"); the slide-3 follow line in the bottom quarter, tag size, in the
+    approved accent that reads ≥ 3:1 on its ground (gates "Follow accent", "Follow visible", "Follow on slide 3")
+  · the end card carries the editor's logo from engine/brand.json (gate "Brand logo")
+Workers now write carousel.json fields (heading, dek, block items, picture, layout, follow lines) and the Seedream art; this
+writes build/slides.html (sections #s<n>, as engine/spacing.py reads) and build/slide-<n>.png, and points each slide's `src` at it.
+
+A slide the engine should not compose (a bespoke WILD slide): put its own section in build/custom-<n>.html (one
+<section class="g page" id="s<n>" …>…</section>) — it is used verbatim — or set "compose": false on the slide.
+Layouts rotate (engine/carousel.py LAYOUTS); each maps to one of eight distinct compositions below, so neighbours still differ.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+W, H, BAND, FOOT = 1080, 1350, 124, 94
+
+# layout → composition (picture zone / text zone). Eight distinct arrangements so a rotating `layout` still reads different.
+COMPOSITION = {
+    "stack-bottom": "top", "split-horizontal": "top", "quote-portrait": "top", "cards-grid": "top", "frame-in-frame": "top",
+    "timeline-rail": "top", "annotated-object": "top", "map-callouts": "top",
+    "stack-top-left": "bottom", "diagonal": "bottom",
+    "split-vertical": "right", "magazine-columns": "right",
+    "inset-zoom": "left",
+    "full-bleed-caption": "full", "corner-stack": "full",
+    "statement": "statement",
+    "numeral-bleed": "numeral",
+    "centered-poster": "poster",
+}
+HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
+
+
+def rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def contrast(a, b):
+    def lum(c):
+        r = [v / 255 for v in rgb(c)]
+        r = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in r]
+        return 0.2126 * r[0] + 0.7152 * r[1] + 0.0722 * r[2]
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def approved(color):
+    """every hex the colorist wrote into color.json (the iron gate's list) + pure black / white (neutrals are free)"""
+    out = []
+    def walk(x):
+        if isinstance(x, str):
+            out.extend(m.upper() for m in HEX.findall(x))
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if k not in ("avoid", "seeds", "signals"):
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(color)
+    return list(dict.fromkeys(out + ["#000000", "#FFFFFF"]))
+
+
+def first(*xs):
+    for x in xs:
+        if isinstance(x, list):
+            x = x[0] if x else None
+        if isinstance(x, str) and HEX.fullmatch(x.strip()):
+            return x.strip().upper()
+    return None
+
+
+def ink_for(ground, prefer, pool, need):
+    """the preferred approved ink if it reads at `need`:1 on the ground, else the approved ink that reads best"""
+    for c in prefer:
+        if c and contrast(c, ground) >= need:
+            return c
+    return max(pool, key=lambda c: contrast(c, ground))
+
+
+def tokens(color, s, n):
+    """the slide's colours, all from color.json (iron gate): ground, ink, soft ink, accent, follow accent, hairline"""
+    pool = approved(color)
+    plan = ((color.get("slides") or {}).get(str(n)) or {})
+    pal = s.get("palette") or {}
+    ground = first(pal.get("ground"), plan.get("ground"), color.get("base"), color.get("ground")) or "#FFFFFF"
+    ink = ink_for(ground, [first(plan.get("type")), first(color.get("type"))], pool, 4.5)
+    soft = ink_for(ground, [first(plan.get("type_soft")), first(color.get("type_soft")) if not plan.get("type") else None, ink], pool, 4.5)
+    accent_pref = [first(pal.get("accent")), first(plan.get("accent")), first(color.get("accent_text")), first(color.get("accent")),
+                   first(color.get("counter"))]
+    accent = ink_for(ground, accent_pref, pool, 3.0)           # large figures, bullets: ≥ 3:1
+    follow = ink_for(ground, accent_pref + [first(color.get("counter_hi")), first(color.get("accent_hi"))],
+                     [c for c in pool if c not in ("#000000", "#FFFFFF")] or pool, 4.5)   # a coloured accent, not the ink
+    r, g, b = rgb(ink)
+    return {"ground": ground, "ink": ink, "soft": soft, "accent": accent, "follow": follow, "rule": f"rgba({r},{g},{b},0.18)",
+            "gain": first(color.get("gain")), "loss": first(color.get("loss"))}
+
+
+def mk(text, T=None):
+    """*accent* → bold; *^gain* / *_loss* → the colorist's gain / loss when they read on the ground, else bold"""
+    t = html.escape(str(text))
+    up = f' style="color:{T["gain"]}"' if T and T.get("gain") and contrast(T["gain"], T["ground"]) >= 4.5 else ""
+    dn = f' style="color:{T["loss"]}"' if T and T.get("loss") and contrast(T["loss"], T["ground"]) >= 4.5 else ""
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"\*_([^*]+?)_?\*", lambda m: f"<b{dn}>{m.group(1)}</b>", t)
+    t = re.sub(r"\*\^([^*]+?)\^?\*", lambda m: f"<b{up}>{m.group(1)}</b>", t)
+    t = re.sub(r"\*([^*]+)\*", r"<b>\1</b>", t)
+    return t.replace("*", "")
+
+
+def block(s, T):
+    b = s.get("block")
+    if b == "rows":
+        return '<div class="g-body g-rows">' + "".join(
+            f'<div><span>{mk(r.get("name", ""), T)}</span><span class="v">{mk(r.get("value", ""), T)}</span>'
+            f'<span class="c">{mk(r.get("change", ""), T)}</span></div>' for r in s.get("rows") or []) + "</div>"
+    if b == "numbered":
+        out = []
+        for it in s.get("items") or []:
+            if isinstance(it, dict):
+                v = f'<span class="f">{mk(it.get("value", ""), T)}</span>' if it.get("value") else ""
+                out.append(f'<div><div>{v}<p>{mk(it.get("text", ""), T)}</p></div></div>')
+            else:
+                out.append(f'<div><div><p>{mk(it, T)}</p></div></div>')
+        return '<div class="g-body g-num">' + "".join(out) + "</div>"
+    if b == "bullets":
+        return '<div class="g-body g-bul">' + "".join(f"<p>{mk(x, T)}</p>" for x in s.get("bullets") or []) + "</div>"
+    if b == "para":
+        body = [x for x in (s.get("copy") or []) if x not in (s.get("heading"), s.get("dek"))]
+        return ('<div class="g-body g-para"><p>' + " ".join(mk(x, T) for x in body) + "</p></div>") if body else ""
+    return ""
+
+
+def text_zone(s, T, narrow=False, center=False):
+    h = s.get("heading") or s.get("line") or ""
+    cls = "g-title" + (" n" if narrow else " m" if len(h) > 34 else "")
+    out = [f'<h1 class="{cls}">{mk(h, T)}</h1>'] if h else []
+    dek = s.get("dek") if s.get("type") != "end" else s.get("cta")
+    if dek:
+        out.append(f'<p class="g-dek">{mk(dek, T)}</p>')
+    hero = s.get("hero") if isinstance(s.get("hero"), str) else (s.get("hero") or {}).get("value") if isinstance(s.get("hero"), dict) else None
+    if hero:
+        out.append(f'<div class="g-hero">{html.escape(hero)}</div>')
+    out.append(block(s, T))
+    return "".join(out)
+
+
+def picture(s, d):
+    """the slide's own picture, as a path relative to build/ (the page lives in build/slides.html)"""
+    cands = list(s.get("seedreamAssets") or [])
+    pic = s.get("picture") if isinstance(s.get("picture"), dict) else {}
+    cands += [pic.get("src"), s.get("photo") if isinstance(s.get("photo"), str) else None, s.get("image")]
+    for c in cands:
+        if not c:
+            continue
+        p = (ROOT / c) if not Path(c).is_absolute() else Path(c)
+        if not p.exists():
+            p = d / c
+        if p.exists() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+            return os.path.relpath(p, d / "build")
+    return None
+
+
+def logo(r=48):
+    L = json.loads((ROOT / "engine/brand.json").read_text()).get("logo") or {}
+    bg, ink = L.get("bg", "#9b222b"), L.get("ink", "#ffffff")
+    lines = "<br>".join(html.escape(x) for x in L.get("lines", ["THE RUPEE", "MAGAZINE"]))
+    return (f'<div style="flex:none;width:{2*r}px;height:{2*r}px;border-radius:50%;background:{bg};display:flex;flex-direction:column;'
+            f'align-items:center;justify-content:center;gap:{r*0.34:.1f}px"><span style="font-family:\'RM Logo\',serif;font-size:{r*0.5:.1f}px;'
+            f'line-height:1;color:{ink}">₹</span><span style="display:block;width:{r*1.3:.1f}px;height:{max(1.0, r*0.035):.1f}px;'
+            f'background:{ink}"></span><span style="font-family:\'RM Logo\',serif;font-size:{r*0.235:.1f}px;line-height:.98;'
+            f'text-align:center;color:{ink}">{lines}</span></div>')
+
+
+def longest(s):
+    items = list(s.get("bullets") or []) + [i.get("text", "") if isinstance(i, dict) else i for i in s.get("items") or []]
+    return max([len(str(x).split()) for x in items] or [0])
+
+
+def chrome_colors(s, n, color):
+    """the engine's wordmark / footer over a composed slide sit on the slide's own ground (the header band is never picture):
+    the colorist's ink on that ground, so gate "Header contrast (pixels)" holds by construction"""
+    T = tokens(color, s, n)
+    brand = T["accent"] if contrast(T["accent"], T["ground"]) >= 3 else T["ink"]
+    return {"wm": T["ink"], "brand": brand, "swipe": T["soft"], "wmBg": T["ground"], "swipeBg": T["ground"]}
+
+
+def section(s, n, N, color, d):
+    custom = d / "build" / f"custom-{n}.html"
+    if custom.exists():
+        return custom.read_text()
+    T = tokens(color, s, n)
+    style = (f"--g-ground:{T['ground']};--g-ink:{T['ink']};--g-soft:{T['soft']};--g-accent:{T['accent']};--g-rule:{T['rule']}")
+    comp = "poster" if s.get("type") == "end" else (s.get("composition") if s.get("composition") in set(COMPOSITION.values())
+                                                     else COMPOSITION.get(s.get("layout"), "top"))
+    if comp in ("right", "left") and (s.get("block") in ("rows", "para") or longest(s) > 14 or len(str(s.get("dek", "")).split()) > 22):
+        comp = "top"                                  # a rows table or a long line needs the full width (gate "Paragraphs": ≤ 3 lines)
+    if comp == "numeral" and not s.get("numeral"):
+        comp = "top"
+    pic = picture(s, d)
+    img = f'<img class="cz-pic" src="{html.escape(pic)}" alt="">' if pic else ""
+    follow = s.get("follow3") if n == 3 else None
+    bottom = FOOT + (150 if follow else 0)
+    inner = text_zone(s, T, narrow=comp in ("right", "left"), center=comp == "poster")
+    if comp == "poster":
+        body = (f'{img and f"<div class=cz-picbox>{img}</div>"}<div class="cz-text center"><div class="g-plate">{inner}'
+                f'<div class="cz-logo">{logo()}</div></div></div>')
+    elif comp in ("right", "left"):
+        body = (f'<div class="cz-row {comp}"><div class="cz-text"><div class="g-plate">{inner}</div></div>'
+                f'{img and f"<div class=cz-picbox>{img}</div>"}</div>')
+    elif comp == "full":
+        body = f'{img and f"<div class=cz-picbox full>{img}</div>"}<div class="cz-text over"><div class="g-plate">{inner}</div></div>'
+    elif comp == "statement":
+        body = f'<div class="cz-text statement"><div class="g-plate">{inner}</div></div>{img and f"<div class=cz-picbox small>{img}</div>"}'
+    elif comp == "numeral":
+        num = s.get("numeral") or (s.get("hero") if isinstance(s.get("hero"), str) else None)
+        nb = f'<div class="cz-numeral">{html.escape(num)}</div>' if num else ""
+        body = f'{nb}<div class="cz-text"><div class="g-plate">{inner}</div></div>{img and f"<div class=cz-picbox>{img}</div>"}'
+    elif comp == "bottom":
+        body = f'<div class="cz-text"><div class="g-plate">{inner}</div></div>{img and f"<div class=cz-picbox>{img}</div>"}'
+    else:   # top
+        body = f'{img and f"<div class=cz-picbox>{img}</div>"}<div class="cz-text"><div class="g-plate">{inner}</div></div>'
+    fl = f'<div class="cz-follow" style="color:{T["follow"]}">{mk(follow)}</div>' if follow else ""
+    foot = (f'<div class="g-foot"><span>{n:02d} / {N:02d}</span>'
+            + ('' if n == N else '<span class="swipe">Swipe →</span>') + '</div>')
+    return (f'<section class="g page cz {comp}" id="s{n}" style="{style}">'
+            f'<div class="cz-col" style="bottom:{bottom}px">{body}</div>{fl}{foot}</section>')
+
+
+CSS = """
+  html,body{margin:0;background:#111}
+  .page{display:block}
+  .g *{letter-spacing:0!important;text-transform:none!important}
+  .g-title+.g-dek{margin-top:24px}
+  .cz-col{position:absolute;left:0;right:0;top:%(band)dpx;display:flex;flex-direction:column;overflow:hidden}
+  .cz-picbox{flex:1 1 auto;min-height:240px;position:relative;overflow:hidden}
+  .cz-picbox img,.cz-pic{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover}
+  .cz-picbox.small{flex:0 0 300px}
+  .cz-picbox.full{position:absolute;inset:0}
+  .cz-text{flex:0 0 auto;padding:0 72px;position:relative;z-index:1}
+  .cz-text .g-plate{margin:0 -40px;padding:32px 40px}
+  .cz-text.over{margin-top:auto}
+  .cz-text.statement{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+  .cz-text.statement .g-title{font-size:96px}
+  .cz-text.center{text-align:center}
+  .cz-text.center .g-dek{margin-left:auto;margin-right:auto}
+  .cz-logo{display:flex;justify-content:center;margin-top:40px}
+  .cz-row{flex:1 1 auto;display:flex;min-height:0}
+  .cz-row.left{flex-direction:row-reverse}
+  .cz-row .cz-text{flex:0 0 560px;box-sizing:border-box;padding:0 40px 0 72px;display:flex;flex-direction:column;justify-content:safe center;overflow:hidden}
+  .cz-row.left .cz-text{padding:0 72px 0 40px}
+  .cz-row .cz-picbox{flex:1 1 auto}
+  .g-title.n{font-size:64px;line-height:1.05}
+  .g-num .f{margin-bottom:32px}
+  .cz-row .g-dek{font-size:28px;line-height:1.34}
+  .cz-row .g-bul>p,.cz-row .g-rows span{font-size:26px}
+  .cz-numeral{flex:0 0 auto;padding:0 72px;font-size:300px;line-height:.9;font-weight:900;color:var(--g-accent);white-space:nowrap;overflow:hidden}
+  .cz-follow{position:absolute;left:72px;right:72px;bottom:%(foot)dpx;font-size:34px;line-height:1.25;font-weight:800;max-width:900px}
+  .g-foot{background:var(--g-ground);margin:0 -20px;padding:12px 20px}
+  .g-foot .swipe{color:var(--g-soft)}
+""" % {"band": BAND, "foot": FOOT + 44}
+
+FIT_JS = """() => document.querySelectorAll('.cz').forEach(p => {   // shrink copy one step at a time until the text zone fits
+  const col = p.querySelector('.cz-col'); if (!col) return;
+  const over = () => col.scrollHeight > col.clientHeight + 1 ||
+    [...p.querySelectorAll('.cz-text')].some(t => { const pl = t.querySelector('.g-plate'); return pl && pl.offsetHeight > t.clientHeight + 1; });
+  const steps = [['.g-title', 4, 62], ['.g-dek', 1, 24], ['.g-body span, .g-body p, .g-para', 1, 22]];
+  for (let k = 0; k < 80 && over(); k++) {
+    const pic = p.querySelector('.cz-col > .cz-picbox:not(.full)');
+    if (pic && pic.getBoundingClientRect().height > 250) { pic.style.flex = `0 0 ${pic.getBoundingClientRect().height - 40}px`; continue; }
+    let moved = false;
+    for (const [sel, d, min] of steps) {
+      const els = [...p.querySelectorAll(sel)]; if (!els.length) continue;
+      const fs = parseFloat(getComputedStyle(els[0]).fontSize); if (fs - d < min) continue;
+      els.forEach(e => e.style.fontSize = (fs - d) + 'px'); moved = true; break;
+    }
+    if (!moved && pic) { pic.style.minHeight = '0px'; const h = pic.getBoundingClientRect().height;   // last resort: a smaller picture
+      if (h <= 100) break; pic.style.flex = `0 0 ${h - 40}px`; }
+  }
+})"""
+
+
+def page(spec, d, nums):
+    color = json.loads((d / "color.json").read_text())
+    S = spec["slides"]
+    N = len(S)
+    parts = [section(S[n - 1], n, N, color, d) for n in nums]
+    F = "../../../../engine/runtime/fonts"
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="composer" content="engine/compose.py">
+<title>{html.escape(spec.get('title', spec.get('slug', '')))} · The Rupee Magazine</title>
+<link rel="stylesheet" href="../../../../engine/runtime/grammar.css">
+<style>
+  @font-face{{font-family:Inter;src:url({F}/Inter-Variable.woff2) format('woff2');font-weight:100 900}}
+  @font-face{{font-family:'RM Logo';src:url({F}/DMSerifDisplay.ttf)}}
+{CSS}</style>
+{''.join(parts)}
+<script>
+  const pages=[...document.querySelectorAll('.page')];
+  function show(n){{ pages.forEach(p=>{{ p.hidden = p.id !== 's'+n; p.style.display = p.hidden ? 'none' : 'block'; if(!p.hidden) window.scrollTo(0,0); }}); }}
+</script>
+</html>
+"""
+
+
+def composable(s, n, N):
+    if n == 1 or s.get("compose") is False:
+        return False
+    return s.get("type") in ("clip", "end") and not (isinstance(s.get("clip"), dict) and s["clip"].get("src"))
+
+
+def render(d, nums):
+    from playwright.sync_api import sync_playwright
+    out = {}
+    with sync_playwright() as p:
+        sys.path.insert(0, str(ROOT / "engine"))
+        from assets import launch                    # falls back to the machine's Chromium (cloud sessions)
+        b = launch(p)
+        pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+        pg.goto((d / "build/slides.html").resolve().as_uri())
+        pg.wait_for_load_state("networkidle")
+        pg.evaluate("document.fonts.ready")
+        pg.evaluate(FIT_JS)
+        # bake the fitted sizes into the page: engine/spacing.py and the audit open build/slides.html themselves
+        (d / "build/slides.html").write_text("<!doctype html>" + pg.evaluate("document.documentElement.outerHTML"))
+        for n in nums:
+            pg.evaluate(f"show({n})")
+            f = d / "build" / f"slide-{n}.png"
+            pg.locator(f"#s{n}").screenshot(path=str(f))
+            out[n] = f
+        b.close()
+    return out
+
+
+def parse_range(r, N):
+    if not r:
+        return list(range(1, N + 1))
+    nums = []
+    for part in r.split(","):
+        a, _, b = part.partition("-")
+        nums += list(range(int(a), int(b or a) + 1))
+    return nums
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug")
+    ap.add_argument("--slides", help="e.g. 2-8 or 2,4,6 (default: every composable slide)")
+    ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--audit", action="store_true", help="then run carousel.py and print only the failing gates (audit_digest)")
+    a = ap.parse_args()
+    d = ROOT / "studio/carousels" / a.slug
+    cj = d / "carousel.json"
+    spec = json.loads(cj.read_text())
+    S = spec["slides"]
+    N = len(S)
+    nums = [n for n in parse_range(a.slides, N) if 1 <= n <= N and composable(S[n - 1], n, N)]
+    if not nums:
+        sys.exit("nothing to compose (slide 1 is the poster cover; video clips and compose:false slides are left alone)")
+    all_nums = [n for n in range(1, N + 1) if composable(S[n - 1], n, N)]
+    (d / "build").mkdir(parents=True, exist_ok=True)
+    (d / "build/slides.html").write_text(page(spec, d, all_nums))     # every composed slide stays in one page (spacing.py reads it)
+    print(f"composed slides {','.join(map(str, nums))} → build/slides.html")
+    if a.no_render:
+        return
+    files = render(d, nums)
+    color = json.loads((d / "color.json").read_text())
+    changed = False
+    for n in nums:
+        s = S[n - 1]
+        rel = str(files[n].relative_to(ROOT))
+        cc = chrome_colors(s, n, color) if not (d / "build" / f"custom-{n}.html").exists() else s.get("chromeColors")
+        if s.get("src") != rel or s.get("frame") is None or s.get("chromeColors") != cc:
+            s["src"] = rel
+            s.setdefault("frame", 0)
+            s["chromeColors"] = cc
+            s.pop("chromeInk", None)
+            changed = True
+    if changed:
+        cj.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
+    print(f"rendered {len(files)} slide(s) → build/slide-<n>.png")
+    if a.audit:
+        r = subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), a.slug, "--no-preview"], cwd=ROOT, capture_output=True, text=True)
+        tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
+        print("\n".join(tail))
+        subprocess.run([sys.executable, str(ROOT / "engine/audit_digest.py"), a.slug], cwd=ROOT)
+
+
+if __name__ == "__main__":
+    main()

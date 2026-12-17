@@ -178,8 +178,19 @@ for s in stages:
 gap = post - sum(s.get("est_usd") or 0 for s in stages)
 if gap > 0.02:
     print(f"Flash spend outside stage rows: ${gap:.3f} (edition.py drafts, killed stages or relay-only calls)")
+# 2026-12-17: the post keeps its own stage rows across runs (engine/stage_report.py), committed with the post
+import os
+slug = os.environ.get("SLUG", "")
+for base in ("studio/carousels", "studio/flowviz"):
+    d = Path(base) / slug
+    if slug and d.is_dir():
+        with open(d / "stages.jsonl", "a") as f:
+            for s in row["per_stage"]:
+                f.write(json.dumps({**s, "run": os.environ.get("REQ", "")}) + "\n")
+        break
 PY
 fi
+[ -n "${SLUG:-}" ] && python3 engine/stage_report.py "$SLUG" --note /tmp/claude.txt 2>/dev/null | tail -12 || true
 
 if [ "$rc" -eq 75 ]; then
   python3 - "${resets[@]}" > /tmp/codex_studio_reset <<'PY'

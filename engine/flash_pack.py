@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LIMIT = 5800                # 5 k + the slide grammar line (E-101)
+LIMIT = 6600                # 5 k + the slide grammar line (E-101) + the engine compose/autofix lines (2026-12-17)
 TOKENS = ("accent", "accent_text", "accent_hi", "counter", "counter_hi", "gain", "loss", "ground", "base", "type", "type_soft",
           "scrim", "hairline")
 
@@ -156,13 +156,20 @@ def pack(slug, stage='', role=''):
             out.append(face)
     except Exception:          # noqa: BLE001 — a missing list never stops a stage
         pass
-    if car and phase != "art":  # the slide grammar (editor 2026-12-14, E-101): the planner's structure, filled, never re-invented
+    if car and phase != "art":  # 2026-12-17: the engine composes the slide pages; workers fill carousel.json, never a page builder
+        out.append("SLIDES ARE BUILT BY THE ENGINE: `python3 engine/compose.py " + slug + " --audit` writes build/slides.html + "
+                   "build/slide-<n>.png from carousel.json (heading, dek, block items, picture/seedreamAssets, layout, follow3, line/cta), "
+                   "renders, audits and prints only the failing gates. Never write a make_pages.py or edit build/slides.html; change "
+                   "carousel.json fields, then run that one command once for all your edits. A bespoke WILD slide only: its own "
+                   "section in build/custom-<n>.html. Mechanical gates (header contrast, spacing, paragraphs, text on ground, follow "
+                   "footer): `python3 engine/autofix.py " + slug + "` — never by hand.")
+    if car and phase != "art" and not (d / "build" / "slides.html").is_file():
         out.append("Slide grammar (studio/SLIDE-GRAMMAR.md; link engine/runtime/grammar.css, colours as --g-* from color.json): "
                    "nothing above 124 px but the wordmark, text zone from 136 px · headline then `dek` · body = the slide's `block` "
                    "(rows · numbered · bullets · para ≤ 3 lines) · text and picture in separate zones, never art under words · print "
                    "only public copy, never fact/who/cite/art notes · unique picture per slide, never a crop of "
                    "another · `python3 engine/grammar.py <slug>`; a slide failing twice → STOP, the planner re-plans it")
-    out.append(f"Commands: render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
+    out.append(f"Commands: build slides `python3 engine/compose.py {slug} --audit` · mechanical fixes `python3 engine/autofix.py {slug}` · render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
                f"failing gates `python3 engine/audit_digest.py {slug}` · checkpoint `python3 engine/jobs.py stage {slug} <name> --agent flash`")
     text = "\n".join(out)
     text = text if len(text) <= LIMIT else text[:LIMIT - 40] + "\n… [pack cut]"
