@@ -34,16 +34,20 @@
   {
    "stage": "cover-assets",
    "at": "2026-12-17T07:27:09Z"
+  },
+  {
+   "stage": "cover-concepts",
+   "at": "2026-12-17T07:30:04Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-assets",
+ "stage": "cover-concepts",
  "next": "cover concepts",
- "updated": "2026-12-17T07:27:09Z",
+ "updated": "2026-12-17T07:30:04Z",
  "branch": "main",
  "where": "github",
- "agent": "planner",
+ "agent": "flash",
  "progress": ""
 }

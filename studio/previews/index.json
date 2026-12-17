@@ -520,6 +520,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-17",
+   "kind": "carousel",
+   "title": "When gold falls, the loan book shakes",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-17-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-17-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "Gold is the cushion under every gold loan. When it falls, the lender's book feels it.\nRBI caps a gold loan at 85%, 80% or 75% of the gold's value, by loan size, and the cap holds every day.\nFor education, not advice.",
+   "rendered": "2026-12-17T07:30:02Z",
+   "created": "2026-12-17T07:09:21Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-17-cover",
+    "chosen": "a",
+    "why": "Studio pick a: built on the editor's painted art, recent picks were a; c kept as the editor's alternative.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The gold river",
+      "idea": null,
+      "beats": "gold river level dropped under two moored boats; three notches on the stone pier; headline in ink over the gofun top",
+      "src": "studio/posters/midday-2026-12-17-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The gold cushion",
+      "idea": null,
+      "beats": "gold-foil cushion half deflated under an iron safe tilting into it; a small vermilion valve cap hangs open; headline over the empty upper backdrop",
+      "src": "studio/posters/midday-2026-12-17-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "premarket-2026-12-17",
    "kind": "carousel",
    "title": "US chip stocks bounced back. India's open looks lower.",
