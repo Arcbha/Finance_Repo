@@ -58,3 +58,75 @@ Yahoo's regular market price is the intraday value at fetch time, not the closin
 - Every % on screen needs a base (vs previous close / vs open) in the final copy.
 - No buy/sell calls (Patanjali "hold or exit" headline is the outlet's; not repeated).
 - Closing figures to pull at ≥15:35 IST: NSE indices, BSE Sensex, India VIX, advance/decline counts, FII/DII provisional, Brent/rupee closes.
+
+---
+
+## Picks-stage fact pass (desk, 17 Dec, ~15:40 IST) — appended
+Sources read this pass: Yahoo Finance history pages (^NSEI, ^BSESN, ^NSEBANK, ^INDIAVIX, BZ=F, INR=X); PTI copy (Telangana Today, thehawk.in, NationPress) and Business Upturn on Patanjali; Univest on Himatsingka; MoSPI CPI release via PIB / OneIndia / Swarajya. Blocked: NSE (403), Mint and ET (fetch refused), India TV (403), Business Standard markets page (403). Web search returned no 17 Dec FII/DII, breadth, sector closes or tomorrow's calendar.
+
+### Closing figures — 17 Dec (PROVISIONAL, do not ship as closes)
+| Index | 17 Dec | 16 Dec (prev) | % (computed) | Source 1 | Source 2 | Status |
+|---|---|---|---|---|---|---|
+| Nifty 50 | 25,662.55 | 25,666.70 | −0.02% | Yahoo ^NSEI history row | TradingEconomics snapshot 25,621.40 (−0.11%) — DISAGREES by 41 pts | CONFLICT; Yahoo row may be intraday (volume "-") |
+| Sensex | 83,525.82 | 83,537.32 | −0.01% | Yahoo ^BSESN history row | TradingEconomics 83,459.02 (−0.09%) — DISAGREES | CONFLICT |
+| Bank Nifty | 63,610.00 | 63,250.95 | +0.57% | Yahoo ^NSEBANK history row | Yahoo live header 63,546.85 at 15:22 IST; midday report +0.47% | PROVISIONAL; Yahoo row may be intraday |
+| India VIX | 14.16 | 14.58 | −2.9% | Yahoo ^INDIAVIX history row | — (NSE 403) | single source |
+| Breadth | not found | | | | | MISSING |
+
+16 Dec closes (prior): Nifty 25,666.70 (−0.90%), Sensex 83,537.32 (−1.09%), Bank Nifty 63,250.95 (−1.30%) — Yahoo history + a news summary (no page read). Consistent with prior rows above.
+Trend: Nifty closed 25,931.50 (14 Dec) → 25,900.60 (15 Dec, −0.12%) → 25,666.70 (16 Dec, −0.90%) → 25,662.55 (17 Dec, −0.02%). Three straight down sessions, last one flat. "Down two sessions" in shortlist.md is wrong by one; use "third straight fall" only if the 17 Dec close is confirmed negative.
+
+**Rule:** the 17 Dec closes need NSE/BSE closing prints (or a second source agreeing within 0.1%). Until then slide 2 cannot show closes; use the planner's fallback.
+
+### Slide 2 marketMoves (draft — cite keys in brackets)
+| name | close | signed % | baseline | cite |
+|---|---|---|---|---|
+| Nifty 50 | 25,662.55 | −0.02% | previous close 25,666.70 (16 Dec) | [Y-NSEI] / [TE-NIFTY conflict] |
+| Sensex | 83,525.82 | −0.01% | previous close 83,537.32 (16 Dec) | [Y-BSESN] / [TE-SENSEX conflict] |
+| Nifty Bank | 63,610.00 | +0.57% (provisional) | previous close 63,250.95 (16 Dec) | [Y-NSEBANK] |
+| India VIX | 14.16 | −2.9% | previous 14.58 | [Y-INDIAVIX] |
+
+### Stock of the day (slide 5)
+- Patanjali Foods: −9.09% to ₹300 (BSE) against ₹330 (Wed 16 Dec close), 52-week low. Sources: PTI copy in Telangana Today and thehawk.in ("fell 9% to 52-week low ... Rs 965 crore buyback"); Business Upturn gives a different intraday (−5% to ₹312.80 on NSE); Zeebiz "up to 7%". The −9% is the most-reported figure. Close unknown. Use "about −9% intraday, BSE" and say so on screen if shown.
+- Patanjali buyback (board 16 Dec, two sources: Telangana Today/PTI and Business Upturn): up to ₹965 cr; maximum price ₹400 per share (≈21% above ₹330); up to 2.41 cr shares; open-market; minimum utilisation ₹723.75 cr (75%); promoters not participating. Business Upturn: −22.37% over 30 days, below 52-week high ₹582.35.
+- Mint's "−44% YTD" still single-source; drop unless a second source is found.
+- Himatsingka +14%: NOT today. The rally was 10 Dec (+15.13% to ₹70.30, NSE, Univest). Dropped from today's movers.
+- No source found for any stock moving more than Patanjali's ~9% today. Slide 5 stays Patanjali, marked intraday.
+
+### Macro
+- CPI Nov 2026: 6.17% (provisional), food 9.04%, rural 6.74%, urban 5.46%, 13th straight monthly rise, above RBI's 6% upper tolerance. Sources: MoSPI press release (PIB / mospi.gov.in) and Swarajya. CONFIRMED (two sources).
+- Brent: CONFLICT. ET early $88 (+2.11%); Mint "above $86"; Yahoo BZ=F 85.81 close-ish 17 Dec (−0.43%) but the Yahoo row may be intraday. Do not ship a Brent figure until one source gives a close.
+- USD/INR: Yahoo INR=X 92.2925 (17 Dec, may be intraday) vs 92.0100 (16 Dec) = rupee weaker ~0.31%. ET early 92.41. Provisional.
+- 2036 G-sec 7.2355%, 5-yr OIS 6.4350%, DXY 106.19, RBI 75 bp over two meetings: still ONE source (ET) each. Drop or get a second.
+- FII/DII: 16 Dec conflict (Mint ₹1,943.84 cr vs ET ₹1,984.41 cr) UNRESOLVED — no third source found. Recommendation: DROP the FII/DII line from slide 7. 17 Dec FII/DII not found.
+- Tomorrow's calendar (results, data, IPO listings): NOT SOURCED. Drop or say "not confirmed" — do not ship.
+
+### Sectors (slide 4)
+- Nifty IT: Mint −2.1% intraday, 32,244.65 (ONE source); a midday live report gave −0.65%. CONFLICT — use "down sharply intraday" with no figure, or resolve.
+- Infosys −2% (India TV headline, page 403; one source).
+- Nifty Bank up intraday (+0.47% midday) — contradicts "PSU banks / HDFC Bank −1.5%" in shortlist. HDFC Bank −1.5% (Mint, intraday, ONE source). Drop PSU-bank lag framing.
+- Leading sectors: NOT SOURCED.
+
+### Status for the planner
+- Confirmed: CPI 6.17%; Patanjali −9% intraday (two sources); Patanjali buyback terms (two sources); Himatsingka move was 10 Dec.
+- Provisional: Nifty/Sensex/Bank Nifty 17 Dec closes (Yahoo rows, conflicts with TE, NSE blocked); VIX 14.16 (single source); USD/INR.
+- Missing: breadth, sector moves (leaders and laggards), FII/DII both days, tomorrow's calendar, Brent close, 2036 yield/OIS/DXY second sources.
+
+---
+
+## Cites for carousel.json (planner brief, 17 Dec, words stage) — keys used by marketMoves and slide cites
+Closes are PROVISIONAL (Yahoo history rows; NSE 403). Baseline = previous close (16 Dec).
+- F1 Nifty 50: 25,662.55 vs previous close 25,666.70 → −0.02%. Source: Yahoo ^NSEI history (https://finance.yahoo.com/quote/%5ENSEI/history); TradingEconomics 25,621.40 DISAGREES by 0.16% → fails the 0.1% rule until NSE is read.
+- F2 Sensex: 83,525.82 vs previous close 83,537.32 → −0.01%. Source: Yahoo ^BSESN history (https://finance.yahoo.com/quote/%5EBSESN/history); TradingEconomics 83,459.02 (within 0.1%).
+- F3 Nifty Bank: 63,610.00 vs previous close 63,250.95 → +0.57%. Source: Yahoo ^NSEBANK history (https://finance.yahoo.com/quote/%5ENSEBANK/history); Yahoo live header 63,546.85 (15:22 IST). Second source still short of the 0.1% check.
+- F4 India VIX: 14.16 vs previous 14.58 → −2.88%. Source: Yahoo ^INDIAVIX history (https://finance.yahoo.com/quote/%5EINDIAVIX/history). Single source.
+- F5 Patanjali Foods: about −9% in intraday trade to ₹300 (BSE), against ₹330 on 16 Dec. Sources: PTI copy in Telangana Today (https://www.telanganatoday.com) and thehawk.in; Mint (https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-crash-9-despite-buyback-at-21-premium-should-shareholders-hold-or-exit-key-levels-to-watch-11797485737953.html).
+- F6 Patanjali buyback: up to ₹965 crore, maximum ₹400 a share, up to 2.41 crore shares, open market. Sources: PTI copy (Telangana Today, thehawk.in); Business Upturn; Mint.
+- F7 November CPI: 6.17%; food 9.04%; rural 6.74%; urban 5.46%; 13th straight monthly rise; above RBI's 6% upper tolerance. Sources: MoSPI release via PIB; Swarajya.
+- F8 Honasa Consumer: record ₹571.50 intraday; block deal 3.19 crore shares (9.78%) at ₹512, ≈₹1,636 crore. Source: Mint only (https://www.livemint.com/market/stock-market-news/record-high-mamaearth-shares-117-in-1-year-ghazal-alagh-led-honasa-consumer-up-8-rs-1-636-cr-block-deal-details-11797481619040.html). ONE SOURCE — needs a second.
+- F9 India–EU investment pact: not concluded. Source: Mint only. ONE SOURCE (no figure).
+- F10 India–US trade: tariff structure unclear after the deal. Source: Mint only. ONE SOURCE (no figure).
+- F11 Rupee: 92.41 early trade vs 92.13 Wednesday close. Sources: ET (https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-28-paise-to-92-41-against-us-dollar-in-early-trade/articleshow/136810638.cms); Yahoo INR=X 92.31 last tick.
+- F12 Nifty IT: −2.1% intraday, 32,244.65 (Mint). ONE SOURCE; a live report gave −0.65% midday → conflict.
+- F13 HDFC Bank: −1.5% intraday (Mint). ONE SOURCE.
+- DROPPED: Brent (no close, sources disagree); FII/DII 17 Dec (not found; 16 Dec figures conflict); tomorrow's calendar (not sourced); breadth (not found); −44% YTD (one source); 2036 yield, 5-yr OIS, DXY, RBI 75 bp (one source each); Nifty 50 leading sectors (not sourced).
