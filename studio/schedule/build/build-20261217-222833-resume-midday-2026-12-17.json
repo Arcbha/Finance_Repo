@@ -5,9 +5,45 @@
   "by": "stall-retry",
   "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage cover-final with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop).",
   "added": "2026-12-17T22:28:33+05:30",
-  "status": "running",
+  "status": "done",
   "kicked_at": "2026-12-17T22:54:07+05:30",
   "started": "2026-12-17T23:00:05+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "verdict": "FAIL — 1 gate(s)",
+  "preview": "studio/carousels/midday-2026-12-17/contact.jpg",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude haiku (account main) finished the work Sol started.",
+  "finished": "2026-12-17T23:55:38+05:30",
+  "cost": {
+    "session_pct": 56.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 56.0,
+        "weekly_pct": 2.0,
+        "minutes": 58.0
+      }
+    },
+    "tokens": {
+      "input": 368,
+      "output": 143916,
+      "cache_read": 21335441,
+      "cache_write": 907082,
+      "total": 22386807
+    },
+    "minutes": 58.0,
+    "failovers": 0,
+    "finished": "2026-12-17T18:25:33+00:00",
+    "kind": "resume",
+    "total_pct": 97.0,
+    "runs": 3
+  }
 }
