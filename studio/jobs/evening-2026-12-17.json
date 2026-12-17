@@ -47,14 +47,19 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-17T16:22:34Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T16:23:37Z",
+   "note": "SEND BACK: art-2-4 — Seedream unavailable: no role server in this run (RM_STUDIO_ROLE_SOCKET unset), so slides 2-4 art could not be generated. Re-run art-2-4 in a run with the role server."
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-finish",
  "next": "slide art 2-4",
- "updated": "2026-12-17T16:22:34Z",
+ "updated": "2026-12-17T16:23:37Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -84,5 +89,6 @@
   "failovers": 0,
   "finished": "2026-12-17T14:28:34+00:00",
   "kind": "evening"
- }
+ },
+ "blocked": "SEND BACK: art-2-4 — Seedream unavailable: no role server in this run (RM_STUDIO_ROLE_SOCKET unset), so slides 2-4 art could not be generated. Re-run art-2-4 in a run with the role server."
 }
