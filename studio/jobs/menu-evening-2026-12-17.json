@@ -10,16 +10,20 @@
   {
    "stage": "candidates",
    "at": "2026-12-17T13:14:40Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-17T13:14:57Z"
   }
  ],
  "command": "/deepdive-menu evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "candidates",
+ "stage": "desk",
  "next": "desk picks",
- "updated": "2026-12-17T13:14:40Z",
+ "updated": "2026-12-17T13:14:57Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "desk-editor",
  "progress": ""
 }
