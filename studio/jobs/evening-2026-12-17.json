@@ -84,17 +84,21 @@
   {
    "stage": "fix-round2",
    "at": "2026-12-17T17:04:43Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-17T17:11:33Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-round2",
- "next": "re-review, loop",
- "updated": "2026-12-17T17:04:43Z",
+ "stage": "cover-loop",
+ "next": "fresh re-review, cold read",
+ "updated": "2026-12-17T17:11:33Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
  "cost": {
   "session_pct": 42.0,

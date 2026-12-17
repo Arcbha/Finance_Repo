@@ -25,12 +25,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** evening-2026-12-17 — slide 1 is a still
-- **Cleared before** on evening-2026-12-16 by changing: `slides[0].clip.src` → studio/posters/evening-2026-12-16-cover/loop.mp4
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-17-cover/loop.mp4; `slides[0].clip.to` → 4; `slides[0].clip.y` → 0
+- **Cleared before** on evening-2026-12-17 by changing: `slides[0].clip.src` → studio/posters/evening-2026-12-17-cover/loop.mp4
 
 ## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** evening-2026-12-17 — review verdict is not PASS
+- **Last seen:** evening-2026-12-17 — review is older than the latest render — review again
 - **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 

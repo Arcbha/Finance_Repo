@@ -26,7 +26,8 @@
    "slot": "signature",
    "layout": "centered-poster",
    "medium": "photo",
-   "poster": "evening-2026-12-17-cover", "swipe": false,
+   "poster": "evening-2026-12-17-cover",
+   "swipe": false,
    "title": "India's 3 trade deals in 6 days: one signed",
    "dek": "India closed talks with Canada, the US and the EU in six days. None of the new duty cuts is in force yet.",
    "kicker": "17 December 2026 · explained",
@@ -41,7 +42,10 @@
     "why": "trade moves through ports; the setting of all three deals",
     "art": "photo"
    },
-   "foot": "Trade status as of 17 Dec 2026"
+   "foot": "Trade status as of 17 Dec 2026",
+   "clip": {
+    "src": "studio/posters/evening-2026-12-17-cover/loop.mp4"
+   }
   },
   {
    "type": "clip",

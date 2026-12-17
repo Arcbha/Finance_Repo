@@ -3672,39 +3672,6 @@
  ],
  "Cover moves": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:54:50Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/evening-2026-12-11-cover/loop.mp4"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    },
-    {
-     "path": "slides[0].swipe",
-     "from": null,
-     "to": "False"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "RBI repo rate 6.00% after a 50 basis point hike",
-     "to": "RBI repo rate (what it charges banks) 6.00% after a 50 basis point hike"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T14:08:48Z",
@@ -3778,6 +3745,19 @@
      "path": "slides[0].clip.y",
      "from": null,
      "to": "0"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:11:27Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/evening-2026-12-17-cover/loop.mp4"
     }
    ]
   }
@@ -6789,6 +6769,17 @@
      "to": "pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, "
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-17-cover",
+   "kind": "loop",
+   "at": "2026-12-17T17:10:11Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Cover headline": [
@@ -9401,6 +9392,21 @@
      "path": "slides[3].heading",
      "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
      "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
+    }
+   ]
+  }
+ ],
+ "Loop visible": [
+  {
+   "post": "evening-2026-12-17-cover",
+   "kind": "loop",
+   "at": "2026-12-17T17:08:41Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "the manes of the moose and the eagle on the two unmarked stamps ripple and strea",
+     "to": "the long manes of the moose and the eagle on the two unmarked stamps whip and st"
     }
    ]
   }

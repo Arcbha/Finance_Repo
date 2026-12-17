@@ -527,9 +527,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-17/01.jpg",
-     "full": "studio/carousels/evening-2026-12-17/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-17/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-17/01.jpg",
+     "full": "studio/carousels/evening-2026-12-17/out/01.mp4"
     },
     {
      "type": "image",
@@ -568,7 +569,7 @@
     }
    ],
    "caption": "Three trade deals in six days, and only one is signed. Here is what each one means for your money.",
-   "rendered": "2026-12-17T17:04:34Z",
+   "rendered": "2026-12-17T17:11:29Z",
    "created": "2026-12-17T14:08:04Z",
    "coverOptions": {
     "poster": "evening-2026-12-17-cover",
