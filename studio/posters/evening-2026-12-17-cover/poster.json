@@ -1,78 +1,114 @@
 {
-  "title": "India's 3 trade deals in 6 days: one signed",
-  "dek": "India closed talks with Canada, the US and the EU in six days. None of the new duty cuts is in force yet.",
-  "story": "evening-2026-12-17",
-  "mode": "learn",
-  "for": "carousel-cover",
-  "carousel": "evening-2026-12-17",
-  "slug": "evening-2026-12-17-cover",
-  "created": "2026-12-17",
-  "dateLabel": "17 December 2026 · explained",
-  "status": "cover-options",
-  "size": [1080, 1350],
-  "scale": 2,
-  "references": ["studio/carousels/evening-2026-12-17/palette-seeds.jpg"],
-  "concepts": [
-    {"id": "a", "kind": "same-art", "from": "art", "what": "three stamps, one postmarked: the editor's stamp art reimagined"},
-    {"id": "c", "kind": "wild", "from": "story", "what": "one container landed on the quay deck, two still hang from the cranes"}
-  ],
-  "moves": ["manes ripple on the two clean stamps", "cranes sway, boxes swing out of phase"],
-  "newMove": "three national emblems on stamps, one cancelled by a terracotta postmark: a stamp series that carries the count",
-  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-17-cover/color.json",
-  "fonts": {"display": "Bricolage Grotesque (a) / Archivo (c)", "body": "Inter"},
-  "layers": [],
-  "html": "concepts/a.html",
-  "facts": [
-    {"text": "3 deals", "cite": "Canada 12 Dec, US 14 Dec, EU 16 Dec — notes.md evening-2026-12-17"},
-    {"text": "6 days", "cite": "12–16 Dec window — notes.md evening-2026-12-17"},
-    {"text": "one signed", "cite": "EU legal documents signed 16 Dec; Canada and US unsigned — notes.md evening-2026-12-17"}
-  ],
-  "credits": [],
-  "caption": "",
-  "coverTest": {
-    "claim": "India's 3 trade deals in 6 days: one signed",
-    "claimTrue": true,
-    "oneThing": "Three deals closed in six days, but only the EU one is signed; no duty cut is in force yet.",
-    "tension": "one signed",
-    "tensionWord": "signed",
-    "focal": "the three stamps, one postmarked (a) / one container landed, two hanging (c)",
-    "gap": "Which two are still unsigned, and when does a duty cut actually start?",
-    "typePx": 120,
-    "contrast": 15.0,
-    "score": 5,
-    "label": "17 December 2026 · explained",
-    "mode": "reimagine",
-    "route": "reimagine",
-    "artIsDrawing": false,
-    "artMedium": "brush-wash postage-stamp print (Seedream 5.5, pixels)",
-    "world": {
-      "place": "a sheet of brush-wash postage stamps on dotted paper, one cancelled (a); a container quay under overcast sky (c)",
-      "number": "3 deals, 1 signed",
-      "headline": "India's 3 trade deals in 6 days: one signed"
-    },
-    "story": {
-      "news": "India closed trade talks with Canada (12 Dec), the US (14 Dec, first tranche) and the EU (16 Dec) in six days; only the EU legal documents are signed and no duty cut is in force yet.",
-      "shows": "three stamps, only the EU one postmarked (a); one container landed, two hanging from the cranes (c)",
-      "mode": "metaphor",
-      "why": "A deal only goes through when it is signed: the postmark and the landed box are the one thing done."
-    },
-    "artwork": {
-      "offered": 82,
-      "looked": "bm-20261207-172447-shots-30, bm-20261207-172447-shots-29, bm-20261130-173110-shots-17",
-      "chose": "bm-20261207-172447-shots-30-evening-2026-12-17",
-      "why": "Postage stamps are how goods and letters cross borders; three stamps for three deals, the postmark marks the one signed.",
-      "taste": {"from": ["bm-20261207-172447-shots-30"], "took": "brush-wash stamp series, perforated edges, airy dotted paper"}
-    },
-    "base": "assets/seedream/option-a.png",
-    "language": {
-      "medium": "brush-wash stamp print",
-      "kept": "perforated stamp edges, profile animals with closed eyes, flame-like manes, mottled grain, dotted paper",
-      "fresh": "three national emblems (moose, eagle, bull) in plum ink; a terracotta postmark on one stamp only"
-    }
+ "title": "India's 3 trade deals in 6 days: one signed",
+ "dek": "India closed talks with Canada, the US and the EU in six days. None of the new duty cuts is in force yet.",
+ "story": "evening-2026-12-17",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-12-17",
+ "slug": "evening-2026-12-17-cover",
+ "created": "2026-12-17",
+ "dateLabel": "17 December 2026 · explained",
+ "status": "cover-options",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/carousels/evening-2026-12-17/palette-seeds.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "what": "three stamps, one postmarked: the editor's stamp art reimagined"
   },
-  "motion": {
-    "action": "the manes of the moose and the eagle on the two unmarked stamps ripple and stream like flames in a steady breeze; the bull's mane on the cancelled stamp barely stirs",
-    "still": "the stamp edges and positions, the postmark ring and cancel lines, the dotted paper and the lower text area",
-    "loop": "cycle"
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "what": "one container landed on the quay deck, two still hang from the cranes"
   }
+ ],
+ "moves": [
+  "manes ripple on the two clean stamps",
+  "cranes sway, boxes swing out of phase"
+ ],
+ "newMove": "three national emblems on stamps, one cancelled by a terracotta postmark: a stamp series that carries the count",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-17-cover/color.json",
+ "fonts": {
+  "display": "Bricolage Grotesque (a) / Archivo (c)",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "3 deals",
+   "cite": "Canada 12 Dec, US 14 Dec, EU 16 Dec — notes.md evening-2026-12-17"
+  },
+  {
+   "text": "6 days",
+   "cite": "12–16 Dec window — notes.md evening-2026-12-17"
+  },
+  {
+   "text": "one signed",
+   "cite": "EU legal documents signed 16 Dec; Canada and US unsigned — notes.md evening-2026-12-17"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "India's 3 trade deals in 6 days: one signed",
+  "claimTrue": true,
+  "oneThing": "Three deals closed in six days, but only the EU one is signed; no duty cut is in force yet.",
+  "tension": "one signed",
+  "tensionWord": "signed",
+  "focal": "the three stamps, one postmarked (a) / one container landed, two hanging (c)",
+  "gap": "Which two are still unsigned, and when does a duty cut actually start?",
+  "typePx": 120,
+  "contrast": 15.0,
+  "score": 5,
+  "label": "17 December 2026 · explained",
+  "mode": "reimagine",
+  "route": "reimagine",
+  "artIsDrawing": false,
+  "artMedium": "brush-wash postage-stamp print",
+  "world": {
+   "place": "a sheet of brush-wash postage stamps on dotted paper, one cancelled (a); a container quay under overcast sky (c)",
+   "number": "3 deals, 1 signed",
+   "headline": "India's 3 trade deals in 6 days: one signed"
+  },
+  "story": {
+   "news": "India closed trade talks with Canada (12 Dec), the US (14 Dec, first tranche) and the EU (16 Dec) in six days; only the EU legal documents are signed and no duty cut is in force yet.",
+   "shows": "three stamps, only the EU one postmarked (a); one container landed, two hanging from the cranes (c)",
+   "mode": "metaphor",
+   "why": "A deal only goes through when it is signed: the postmark and the landed box are the one thing done."
+  },
+  "artwork": {
+   "offered": 82,
+   "looked": "bm-20261207-172447-shots-30, bm-20261207-172447-shots-29, bm-20261130-173110-shots-17",
+   "chose": "bm-20261207-172447-shots-30-evening-2026-12-17",
+   "why": "Postage stamps are how goods and letters cross borders; three stamps for three deals, the postmark marks the one signed.",
+   "taste": {
+    "from": [
+     "bm-20261207-172447-shots-30"
+    ],
+    "took": "brush-wash stamp series, perforated edges, airy dotted paper"
+   }
+  },
+  "base": "assets/seedream/option-a-up.png",
+  "language": {
+   "medium": "brush-wash postage-stamp print",
+   "kept": "perforated stamp edges, profile animals with closed eyes, flame-like manes, mottled grain, dotted paper",
+   "fresh": "three national emblems (moose, eagle, bull) in plum ink; a terracotta postmark on one stamp only"
+  }
+ },
+ "motion": {
+  "action": "the long manes of the moose and the eagle on the two unmarked stamps whip and stream sideways like big ink flames in a strong steady wind, flowing across a wide area of each stamp, while the bull's mane on the cancelled stamp only gently stirs; the stamps, postmark ring and paper stay fixed",
+  "still": "the stamp edges and positions, the postmark ring and cancel lines, the dotted paper and the lower text area",
+  "loop": "cycle",
+  "review": "pass: the manes of the moose and the eagle whip and stream like ink flames; the bull's mane barely stirs; stamps, postmark and type stay still; no hole or torn strip"
+ }
 }

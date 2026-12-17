@@ -64,16 +64,18 @@ Internal notes. Never print the news source name on a slide.
 - Example (75 % tier, loans above ₹5 lakh): you borrow ₹75 against gold worth ₹100. Gold falls 10% → the pledged gold is worth ₹90 → the loan is now 83 % of its value, above the 75 % cap → top-up or auction. (Illustrative arithmetic, not a company figure.)
 - Keep examples generic (no company figures) until a second source confirms the JPMorgan numbers.
 
-## Structure map (8 slides, deep dive; slide 7 closing, slide 8 solo follow; no summary slide)
-- Slide 1 cover — claim: "Gold falls, the loan book shakes" (or "When gold falls, lenders feel it"). Tension word: falls. One focal point: a gold coin / bar on a loan form, with the gold-loan pledge as the visual idea.
-- Slide 2 lock-in — the mechanism in one sentence: a gold loan is a loan against the gold's value.
-- Slide 3 body 1 (insight 1) — the LTV cap by size: 85 / 80 / 75 %, held daily.
-- Slide 4 proof — the chain: gold down → cushion smaller → top-up or auction (RBI definition).
-- Rehook 1 (end of slide 4) — "A falling price doesn't just cost the borrower. It hits the lender's book."
-- Slide 5 body 2 (insight 2) — stage 2/3 loans and credit costs rise first. (No JPMorgan figures unless second source.)
-- Slide 6 proof / data — the three lenders named, no ratings, no targets.
-- Slide 7 rehook 2 → closing line: the last line (see below).
-- Slide 8 — solo "Follow The Rupee Magazine" line (own words, from this story; `engine/follow.py check`).
+## Structure
+
+HOOK: When gold falls, Muthoot and IIFL feel it.
+LOCK-IN (proof): Gold is most of the loans at Muthoot and IIFL.
+BODY 1 — insight: RBI caps gold loans at 85%, 80% or 75% of gold's value.
+REHOOK 1: A 10% gold fall can push a ₹75 loan past its cap.
+BODY 2 — insight: Muthoot and IIFL carry the risk when gold falls.
+REHOOK 2: Muthoot and IIFL grew their gold loans sharply in a year.
+BODY 3 — insight: Muthoot and IIFL are only as safe as gold's price.
+CTA: Follow The Rupee Magazine for the rule behind every gold loan.
+FOLLOW: Gold is the collateral behind each loan. Watch its price.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 
 ## Last line (provisional)
 - "Gold is the collateral. The loan book is the bet."

@@ -65,45 +65,69 @@
       "stage": "blocked",
       "at": "2026-12-17T08:31:44Z",
       "note": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
+    },
+    {
+      "stage": "art-2-5",
+      "at": "2026-12-17T17:32:35Z"
+    },
+    {
+      "stage": "art-6-8",
+      "at": "2026-12-17T17:34:51Z"
+    },
+    {
+      "stage": "render-1",
+      "at": "2026-12-17T17:36:47Z"
+    },
+    {
+      "stage": "review",
+      "at": "2026-12-17T17:45:28Z"
+    },
+    {
+      "stage": "loop",
+      "at": "2026-12-17T18:05:10Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-17T18:25:04Z",
+      "note": "Audit FAIL on 1 gate after 26 renders: Cover moves (slide 1 is the still; the cover loop was shot twice and reached 4.0 s seamless with the type clear, but peak motion 5% vs the 6% floor, so the loop was not attached). Desk-editor final: HOLD on the cold read (fresh reader score 3, needs 4: 'gold backs/is the collateral' and 'Muthoot and IIFL gold-loan dependence' told twice); desk's rename of the cover claim ('feel it' → sharper) not applied. Slide art 2–8 are Seedream (5.5 slide 2, 5.0 Flash 3–8); freshness PASS; grammar, spacing, editorial, follow, colour gates pass. Ledger stage art-2-5 and art-6-8 finished from this session."
     }
   ],
   "command": "/deepdive midday 2026-12-17",
   "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-final",
-  "next": "slide art 2-8",
-  "updated": "2026-12-17T08:31:44Z",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-17T18:25:04Z",
   "branch": "main",
   "where": "github",
-  "agent": "flash",
-  "progress": "",
+  "agent": "poster-artist",
+  "progress": "cover loop",
   "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
+    "session_pct": 56.0,
+    "weekly_pct": 2.0,
     "account": "main",
     "accounts": [
       "main"
     ],
     "by_account": {
       "main": {
-        "session_pct": 3.0,
-        "weekly_pct": 0.0,
-        "minutes": 77.6
+        "session_pct": 56.0,
+        "weekly_pct": 2.0,
+        "minutes": 58.0
       }
     },
     "tokens": {
-      "input": 90,
-      "output": 27017,
-      "cache_read": 3177393,
-      "cache_write": 202886,
-      "total": 3407386
+      "input": 368,
+      "output": 143916,
+      "cache_read": 21335441,
+      "cache_write": 907082,
+      "total": 22386807
     },
-    "minutes": 77.6,
+    "minutes": 58.0,
     "failovers": 0,
-    "finished": "2026-12-17T08:31:48+00:00",
-    "kind": "revise",
-    "total_pct": 41.0,
-    "runs": 2
+    "finished": "2026-12-17T18:25:33+00:00",
+    "kind": "resume",
+    "total_pct": 97.0,
+    "runs": 3
   },
   "blocked": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
 }

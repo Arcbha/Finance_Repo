@@ -2727,7 +2727,7 @@
  },
  "midday-2026-12-17-cover": {
   "date": "2026-12-17",
-  "title": "When gold falls, Muthoot and IIFL pay",
+  "title": "When gold falls, Muthoot and IIFL feel it",
   "mode": "learn",
   "for": "carousel-cover",
   "carousel": "midday-2026-12-17",
@@ -2766,6 +2766,33 @@
   "fonts": null,
   "references": [],
   "file": "studio/posters/postmarket-2026-12-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-17-cover": {
+  "date": "2026-12-17",
+  "title": "India's 3 trade deals in 6 days: one signed",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-17",
+  "story": "evening-2026-12-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "manes ripple on the two clean stamps",
+   "cranes sway, boxes swing out of phase"
+  ],
+  "newMove": "three national emblems on stamps, one cancelled by a terracotta postmark: a stamp series that carries the count",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-17-cover/color.json",
+  "fonts": {
+   "display": "Bricolage Grotesque (a) / Archivo (c)",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/carousels/evening-2026-12-17/palette-seeds.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-17-cover/poster.png",
   "rating": null,
   "published": null,
   "notes": null

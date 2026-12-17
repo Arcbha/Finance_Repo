@@ -15,13 +15,24 @@
       "layout": "centered-poster",
       "look": "gold-loan-pledge-poster",
       "motif": "object",
-      "title": "When gold falls, Muthoot and IIFL pay",
+      "title": "When gold falls, Muthoot and IIFL feel it",
       "kicker": "17 December 2026 · explained",
-      "dek": "When gold falls, lenders feel it: the cushion behind every gold loan shrinks.",
+      "dek": "Gold backs every gold loan, and a fall in gold's price cuts that backing.",
       "picture": {
         "subject": "a gold coin resting on a loan application form, a pledge stamp beside it",
         "kind": "metaphor",
         "why": "one idea: gold is the collateral behind the loan"
+      },
+      "chromeColors": {
+        "wm": "#16181D",
+        "brand": "#A8301A",
+        "swipe": "#16181D",
+        "wmBg": "#F6F5F0",
+        "swipeBg": "#D4A72C"
+      },
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#A8301A"
       }
     },
     {
@@ -31,8 +42,8 @@
       "layout": "split-horizontal",
       "look": "ledger-share-bars",
       "motif": "bars",
-      "heading": "Gold is most of the loan book at Muthoot and IIFL.",
-      "dek": "A gold loan is a loan against gold's value, so gold-loan borrowers depend on gold's price.",
+      "heading": "Gold is most of the loans at Muthoot and IIFL.",
+      "dek": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loans and 53% of IIFL's.",
       "block": "rows",
       "rows": [
         {
@@ -53,7 +64,19 @@
         "subject": "a close view of a pledged gold bangle on a bank counter beside a pledge receipt",
         "kind": "literal",
         "why": "the gold a borrower hands over is the whole security"
-      }
+      },
+      "src": "studio/carousels/midday-2026-12-17/build/slide-2.png",
+      "medium": "editor-art",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-17/assets/seedream/slide-2.png"
+      ],
+      "artFact": "gold loans as a share of each lender's book: the first boat nearly all gold, the second about half",
+      "frame": 0,
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#7E5B0C"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -70,7 +93,7 @@
       "look": "rbi-tier-ticket",
       "motif": "ticket",
       "heading": "RBI caps gold loans at 85%, 80% or 75% of gold's value.",
-      "dek": "Gold-loan borrowers get a lower cap as the loan grows, and the cap holds every day.",
+      "dek": "Gold-loan borrowers get a lower cap as the loan grows. Bigger loans get the lower cap, and it holds every day.",
       "block": "rows",
       "rows": [
         {
@@ -94,7 +117,23 @@
         "subject": "a pawn-style ticket on a counter beside a stack of gold jewellery in a tray",
         "kind": "metaphor",
         "why": "the cap is the cushion every gold loan is cut from"
-      }
+      },
+      "src": "studio/carousels/midday-2026-12-17/build/slide-3.png",
+      "medium": "editor-art",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-17/assets/seedream/slide-3.png"
+      ],
+      "artFact": "three RBI caps, one lower per loan size, drawn as the notched pier's three notches",
+      "frame": 0,
+      "palette": {
+        "ground": "#DCEBE2",
+        "accent": "#1F6B52"
+      },
+      "copy": [
+        "Follow The Rupee Magazine for the rule behind every gold loan."
+      ],
+      "followCarrier": "a small outlined azurite tag on the mint ground",
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -115,10 +154,22 @@
         "why": "the scale is the loan-to-value in one picture"
       },
       "items": [
-        "You borrow ₹75 against gold worth ₹100 (illustration).",
-        "Gold falls 10%: the pledge is worth ₹90.",
-        "The loan is now 83% of its value, above the cap."
-      ]
+        "Gold worth ₹100 backs a ₹75 loan (illustration).",
+        "Gold falls 10%: the same gold is now worth ₹90.",
+        "The loan is now 83% of the gold's value, above its cap."
+      ],
+      "src": "studio/carousels/midday-2026-12-17/build/slide-4.png",
+      "medium": "editor-art",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-17/assets/seedream/slide-4.png"
+      ],
+      "artFact": "a loan that outgrows its gold: the scale pan of gold is lifted above the banknotes",
+      "frame": 0,
+      "palette": {
+        "ground": "#E1E7F4",
+        "accent": "#A8301A"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -127,21 +178,32 @@
       "layout": "diagonal",
       "look": "cracked-ledger-wild",
       "motif": "table",
-      "heading": "Muthoot and IIFL must act when a loan outgrows its gold.",
-      "dek": "When the cushion shrinks, lenders must chase top-ups or auction gold, so the risk is theirs.",
+      "heading": "Muthoot and IIFL carry the risk when gold falls.",
+      "dek": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thins.",
       "block": "para",
       "copy": [
-        "The cap must hold every day through the loan's tenor.",
-        "A cushion below the cap means a top-up or an auction of the pledged gold."
+        "RBI measures the loan against the gold's price on that day, so every price move counts."
       ],
       "who": "lenders",
-      "fact": "RBI directions: loan-to-value must hold through the whole tenor, measured on the day; a shortfall needs a top-up or the pledged gold can be auctioned.",
+      "fact": "RBI directions: loan-to-value must hold through the whole tenor, measured on the day.",
       "cite": "rbi_ltv_definition",
       "picture": {
         "subject": "a cracked gold bar lying on an open bank ledger page with red column rules",
         "kind": "metaphor",
         "why": "the loss the lender's book carries, not the borrower's"
-      }
+      },
+      "src": "studio/carousels/midday-2026-12-17/build/slide-5.png",
+      "medium": "editor-art",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-17/assets/seedream/slide-5.png"
+      ],
+      "artFact": "a gold bar cracked across the lender's ledger: the lender's book carries the risk",
+      "frame": 0,
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#A8301A"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -150,7 +212,7 @@
       "look": "lender-cards-proof",
       "motif": "file",
       "heading": "Muthoot and IIFL grew their gold loans sharply in a year.",
-      "dek": "Both lenders' gold books grew fast to 30 September 2026, holding more pledged gold.",
+      "dek": "Lenders grew their gold-loan books fast, to 30 September 2026. More loans means more borrowers depending on gold's price.",
       "block": "rows",
       "rows": [
         {
@@ -171,7 +233,19 @@
         "subject": "a branch counter with sealed gold-loan pledge files stacked in trays",
         "kind": "literal",
         "why": "the files are the loans the lenders hold"
-      }
+      },
+      "src": "studio/carousels/midday-2026-12-17/build/slide-6.png",
+      "medium": "editor-art",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-17/assets/seedream/slide-6.png"
+      ],
+      "artFact": "two stacks of sealed pledge bundles of clearly different height, the lenders' growth",
+      "frame": 0,
+      "palette": {
+        "ground": "#DCEBE2",
+        "accent": "#7E5B0C"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -180,11 +254,10 @@
       "look": "watch-list-explainer",
       "motif": "object",
       "heading": "Muthoot and IIFL are only as safe as gold's price.",
-      "dek": "RBI rules had to apply by 1 April 2026, so each gold fall reaches lenders' books.",
+      "dek": "RBI's cap has applied to lenders since 1 April 2026.",
       "block": "para",
       "copy": [
-        "Watch the gold price and the lenders' next quarterly figures.",
-        "Each gold loan is only as safe as the gold behind it on that day."
+        "Each loan lenders hold rests on the gold pledged for it."
       ],
       "who": "lenders",
       "fact": "RBI directions: compliance no later than 1 April 2026; loan-to-value must hold through the tenor on each day.",
@@ -193,7 +266,19 @@
         "subject": "a jewellery shop's gold price board on a wall, numbers unlit",
         "kind": "literal",
         "why": "where borrowers see the price that sets their cushion"
-      }
+      },
+      "src": "studio/carousels/midday-2026-12-17/build/slide-7.png",
+      "medium": "editor-art",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-17/assets/seedream/slide-7.png"
+      ],
+      "artFact": "many moored boats on one gold river: the whole sector rides on one level",
+      "frame": 0,
+      "palette": {
+        "ground": "#E1E7F4",
+        "accent": "#2B4C8C"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "end",
@@ -201,9 +286,37 @@
       "layout": "centered-poster",
       "look": "solo-follow-end",
       "follow": "own",
-      "line": "Gold is the collateral. The loan book is the bet.",
-      "cta": "Follow The Rupee Magazine for the next lender story."
+      "line": "Gold is the collateral behind each loan. Watch its price.",
+      "cta": "Follow The Rupee Magazine for the next lender story.",
+      "src": "studio/carousels/midday-2026-12-17/build/slide-8.png",
+      "medium": "editor-art",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-17/assets/seedream/slide-8.png"
+      ],
+      "artFact": "one gold wave crest: the cushion's edge",
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#D4A72C"
+      },
+      "chromeInk": "dark"
     }
   ],
-  "caption": "Gold is the cushion under every gold loan. When it falls, the lender's book feels it.\nRBI caps a gold loan at 85%, 80% or 75% of the gold's value, by loan size, and the cap holds every day.\nFor education, not advice."
+  "caption": "Gold is the cushion under every gold loan. When it falls, the lender's book feels it.\nRBI caps a gold loan at 85%, 80% or 75% of the gold's value, by loan size, and the cap holds every day.\nFor education, not advice.",
+  "artShelf": {
+    "bookmark": "editor-pick:bm-20261207-172447-shots-14",
+    "why": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the collateral; the cover took it and the post carries its medium"
+  },
+  "acronyms": [
+    "IIFL"
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": 3,
+    "REHOOK 1": 4,
+    "BODY 2": 5,
+    "REHOOK 2": 6,
+    "BODY 3": 7,
+    "FOLLOW": 8
+  }
 }

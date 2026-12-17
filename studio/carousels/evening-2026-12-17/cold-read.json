@@ -1,0 +1,74 @@
+{
+  "export": "5bb0dc9695c1b8a2fc55584a27af8eb2a45ca32e6507067e8439268dea275cfb",
+  "reader": "sonnet",
+  "at": "2026-12-17T17:18:31+00:00",
+  "what": "India concluded trade-deal talks with Canada (12 Dec), the US (14 Dec) and the EU (16 Dec), but only the EU's legal documents are signed and none of the duty cuts is in force yet.",
+  "why": "Each deal is at a different stage: Canada's talks are done with signing targeted for 2027, the US has finished a first stage and still needs final signatures, and the EU needs both sides to approve after signing.",
+  "soWhat": "Indian exporters in textiles, leather, gems and marine, and buyers of EU cars, wine and machinery, should expect no change until each deal is signed and approved, so watch the approval dates rather than the headlines.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "India's 3 trade deals in 6 days: one signed",
+      "why": "The headline says one signed, but slide 3 says only EU legal documents are signed and slide 5 says the US first stage is concluded; the cover never says which deal is signed or that 'closed talks' differs from 'signed'."
+    },
+    {
+      "slide": 5,
+      "line": "Eligible Indian goods now face a 17% US tariff; 1,850 categories are exempt.",
+      "why": "'Now' contradicts the cover and slide 3, which say nothing is in force yet. 17% is never compared with the earlier rate. 'Eligible' is not defined."
+    },
+    {
+      "slide": 5,
+      "line": "$10 bn / $30 bn / $16 bn",
+      "why": "These figures are not tied to a total or a comparison. It is unclear whether the $10 bn textiles are part of the $30 bn labour-intensive exports, and 'get concessions' is never explained."
+    },
+    {
+      "slide": 2,
+      "line": "110% → 10% … inside a 250,000-vehicle quota",
+      "why": "The quota's meaning is not explained. It is unclear what duty applies to cars beyond the quota."
+    },
+    {
+      "slide": 7,
+      "line": "US deal protects: dairy, meat, poultry, maize, cereals, millets, GM foods, fuel ethanol and tobacco.",
+      "why": "'Protects' is not explained. It is unclear whether India is shielding its own farm sector from US imports, and this US point appears in a slide about the EU."
+    },
+    {
+      "slide": 7,
+      "line": "Possible: analysts warn cheaper EU cars and drinks could pressure Indian makers.",
+      "why": "'Drinks' appears here but slide 2 said wine. No Indian maker is named, and an investor gets no link to listed stocks or sectors."
+    },
+    {
+      "slide": 4,
+      "line": "Indian exporters get no new Canadian duty cuts until the deal is signed.",
+      "why": "The slide says nothing about what the Canada deal covers, so the reader cannot tell what the duty cuts would be or who gains."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        4
+      ],
+      "figure": "Canada, 12 Dec, talks concluded, signing targeted 2027",
+      "why": "Slide 4 restates slide 3's Canada bullet with only the Goyal quote added."
+    },
+    {
+      "slides": [
+        3,
+        7
+      ],
+      "figure": "EU: both sides must approve / the EU list is only a plan",
+      "why": "Slide 7 repeats slide 3's EU 'both sides must still approve' and slide 2's 'once both sides approve' with little new except the start-date dispute."
+    },
+    {
+      "slides": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "figure": "nothing takes effect until approvals / signing",
+      "why": "The same 'not in force until signed and approved' message is repeated on four slides."
+    }
+  ],
+  "score": 3
+}
