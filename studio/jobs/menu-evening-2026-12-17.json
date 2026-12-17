@@ -1,0 +1,19 @@
+{
+ "id": "menu-evening-2026-12-17",
+ "started": "2026-12-17T13:09:18Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-17T13:09:18Z",
+   "note": "/deepdive-menu evening 2026-12-17"
+  }
+ ],
+ "command": "/deepdive-menu evening 2026-12-17",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "gather",
+ "updated": "2026-12-17T13:09:18Z",
+ "branch": "main",
+ "where": "github"
+}
