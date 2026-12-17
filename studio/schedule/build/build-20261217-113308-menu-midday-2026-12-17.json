@@ -5,9 +5,43 @@
   "item": "2026-12-17-midday-menu",
   "prefer": "main",
   "added": "2026-12-17T11:33:08+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-17T12:15:52+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "storyteller": "sonnet"
+  },
+  "verdict": "4 candidates",
+  "preview": "",
+  "coordinator_used": "claude-sonnet",
+  "coordinator_note": "Claude haiku (account main) finished the work Sol started.",
+  "finished": "2026-12-17T12:21:12+05:30",
+  "cost": {
+    "session_pct": 15.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 15.0,
+        "weekly_pct": 1.0,
+        "minutes": 4.8
+      }
+    },
+    "tokens": {
+      "input": 43923,
+      "output": 31681,
+      "cache_read": 2054695,
+      "cache_write": 189176,
+      "total": 2319475
+    },
+    "minutes": 4.8,
+    "failovers": 0,
+    "finished": "2026-12-17T06:51:07+00:00",
+    "kind": "menu"
+  }
 }
