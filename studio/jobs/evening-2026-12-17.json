@@ -14,16 +14,20 @@
   {
    "stage": "plan",
    "at": "2026-12-17T14:15:00Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-17T14:15:37Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "plan",
- "next": "copy draft",
- "updated": "2026-12-17T14:15:00Z",
+ "stage": "copy",
+ "next": "cover options",
+ "updated": "2026-12-17T14:15:37Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "sonnet",
  "progress": ""
 }
