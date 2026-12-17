@@ -1,109 +1,113 @@
 {
-  "id": "midday-2026-12-17",
-  "started": "2026-12-17T07:09:21Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-17T07:09:21Z",
-      "note": "/deepdive midday 2026-12-17"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-17T07:11:45Z"
-    },
-    {
-      "stage": "facts2",
-      "at": "2026-12-17T07:14:08Z"
-    },
-    {
-      "stage": "plan",
-      "at": "2026-12-17T07:17:39Z"
-    },
-    {
-      "stage": "copy",
-      "at": "2026-12-17T07:19:25Z"
-    },
-    {
-      "stage": "freshbrief",
-      "at": "2026-12-17T07:20:15Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-17T07:24:17Z"
-    },
-    {
-      "stage": "cover-assets",
-      "at": "2026-12-17T07:27:09Z"
-    },
-    {
-      "stage": "cover-concepts",
-      "at": "2026-12-17T07:30:04Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-17T07:30:15Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-17T07:30:16Z",
-      "note": "COVER OPTIONS midday-2026-12-17: two covers in RM Inbox (a same-art gold-leaf river · c wild iron safe on gold cushion). Pick one in Studio → Cover options; note option c's dek plate crops the safe top."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-17T07:52:34Z"
-    },
-    {
-      "stage": "adopted",
-      "at": "2026-12-17T07:52:54Z",
-      "note": "from main into main"
-    },
-    {
-      "stage": "cover-final",
-      "at": "2026-12-17T08:01:05Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-17T08:31:44Z",
-      "note": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
-    }
+ "id": "midday-2026-12-17",
+ "started": "2026-12-17T07:09:21Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-17T07:09:21Z",
+   "note": "/deepdive midday 2026-12-17"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-17T07:11:45Z"
+  },
+  {
+   "stage": "facts2",
+   "at": "2026-12-17T07:14:08Z"
+  },
+  {
+   "stage": "plan",
+   "at": "2026-12-17T07:17:39Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-17T07:19:25Z"
+  },
+  {
+   "stage": "freshbrief",
+   "at": "2026-12-17T07:20:15Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-17T07:24:17Z"
+  },
+  {
+   "stage": "cover-assets",
+   "at": "2026-12-17T07:27:09Z"
+  },
+  {
+   "stage": "cover-concepts",
+   "at": "2026-12-17T07:30:04Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-17T07:30:15Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T07:30:16Z",
+   "note": "COVER OPTIONS midday-2026-12-17: two covers in RM Inbox (a same-art gold-leaf river · c wild iron safe on gold cushion). Pick one in Studio → Cover options; note option c's dek plate crops the safe top."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-17T07:52:34Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-17T07:52:54Z",
+   "note": "from main into main"
+  },
+  {
+   "stage": "cover-final",
+   "at": "2026-12-17T08:01:05Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T08:31:44Z",
+   "note": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
+  },
+  {
+   "stage": "art-2-5",
+   "at": "2026-12-17T17:32:35Z"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-17",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "art-2-5",
+ "next": "Seedream slide art 2-8 (5.5 for slide 2, 5.0 Flash from slide 3)",
+ "updated": "2026-12-17T17:32:35Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "sol",
+ "progress": "slide art 2/8",
+ "cost": {
+  "session_pct": 3.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-17",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-final",
-  "next": "slide art 2-8",
-  "updated": "2026-12-17T08:31:44Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 3.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 3.0,
-        "weekly_pct": 0.0,
-        "minutes": 77.6
-      }
-    },
-    "tokens": {
-      "input": 90,
-      "output": 27017,
-      "cache_read": 3177393,
-      "cache_write": 202886,
-      "total": 3407386
-    },
-    "minutes": 77.6,
-    "failovers": 0,
-    "finished": "2026-12-17T08:31:48+00:00",
-    "kind": "revise",
-    "total_pct": 41.0,
-    "runs": 2
+    "minutes": 77.6
+   }
   },
-  "blocked": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
+  "tokens": {
+   "input": 90,
+   "output": 27017,
+   "cache_read": 3177393,
+   "cache_write": 202886,
+   "total": 3407386
+  },
+  "minutes": 77.6,
+  "failovers": 0,
+  "finished": "2026-12-17T08:31:48+00:00",
+  "kind": "revise",
+  "total_pct": 41.0,
+  "runs": 2
+ },
+ "blocked": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
 }
