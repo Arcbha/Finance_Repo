@@ -51,14 +51,19 @@
   {
    "stage": "audit-1",
    "at": "2026-12-17T06:17:11Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T06:34:26Z",
+   "note": "COVER LOOP NOT SHOT: poster.py loop (Seedance, paid ~$0.09) needs the editor's OK. Audit FAIL 4: cover moves (no loop), text on clear ground slide 3 footer 4.38:1 (amber on sea-blue), spacing slide 8 logo 7px, same artist slide 6 (real Ramdev photo vs 3D cover). Cold read FAIL 3/4 (GIFT Nifty/lower open told twice slides 1,2,8; Brent slides 5,7). Desk FIXES round 1 applied; round 2 not run. Colorist role call failed: chrome tokens transcribed into color.json approved, needs colorist re-check."
   }
  ],
  "command": "/premarket 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "audit-1",
  "next": "freshness review + desk-editor final, then fixes",
- "updated": "2026-12-17T06:17:11Z",
+ "updated": "2026-12-17T06:34:26Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -89,5 +94,6 @@
   "finished": "2026-12-17T03:43:18+00:00",
   "kind": "premarket"
  },
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "COVER LOOP NOT SHOT: poster.py loop (Seedance, paid ~$0.09) needs the editor's OK. Audit FAIL 4: cover moves (no loop), text on clear ground slide 3 footer 4.38:1 (amber on sea-blue), spacing slide 8 logo 7px, same artist slide 6 (real Ramdev photo vs 3D cover). Cold read FAIL 3/4 (GIFT Nifty/lower open told twice slides 1,2,8; Brent slides 5,7). Desk FIXES round 1 applied; round 2 not run. Colorist role call failed: chrome tokens transcribed into color.json approved, needs colorist re-check."
 }

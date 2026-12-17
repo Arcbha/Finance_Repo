@@ -13,12 +13,13 @@ E = html.escape
 
 # geometry per layout: text box style + picture zone style (px on the 1080x1350 page)
 GEO = {
-    "stack-top-left": {"text": "", "pic": "left:0;top:990px;width:1080px;height:250px"},
+    "stack-top-left": {"text": "", "pic": "left:0;top:1040px;width:1080px;height:216px"},
     "split-vertical": {"text": "", "pic": "left:600px;top:124px;width:480px;height:1132px", "half": True},
     "stack-bottom": {"text": "top:580px", "pic": "left:0;top:124px;width:1080px;height:416px"},
-    "frame-in-frame": {"text": "top:600px", "pic": "left:72px;top:130px;width:936px;height:440px"},
+    "frame-in-frame": {"text": "top:566px", "pic": "left:72px;top:130px;width:936px;height:400px"},
     "inset-zoom": {"text": "", "pic": "left:600px;top:124px;width:408px;height:440px", "narrow": True},
-    "corner-stack": {"text": "top:380px", "pic": "left:0;top:124px;width:1080px;height:236px"},
+    "band-top-slim": {"text": "top:350px", "pic": "left:0;top:124px;width:1080px;height:200px"},
+    "corner-stack": {"text": "top:392px", "pic": "left:0;top:124px;width:1080px;height:236px"},
 }
 TOK = {  # colorist tokens (color.json "approved" / roles)
     "sky": ("#E7EFF3", "#0D2433", "#46606F", "#B3242D", "rgba(13,36,51,.16)"),
@@ -65,7 +66,7 @@ def slide(i):
     s = spec["slides"][i - 1]
     ground, ink, soft, accent, rule = TOK[GROUND[s["palette"]["ground"]]]
     lay = s.get("layout", "stack-top-left")
-    g = GEO[lay]
+    g = GEO["band-top-slim"] if i == 2 else GEO[lay]
     pic = picture_src(s.get("photo") or s["seedreamAssets"][0] if s.get("seedreamAssets") or s.get("photo") else "")
     if s.get("leaderFace") and s["leaderFace"] != "none":
         pic = "../assets/leaders/ramdev-x4.png"
@@ -89,16 +90,15 @@ def slide(i):
 def end_slide(i):
     s = spec["slides"][i - 1]
     ground, ink, soft, accent, rule = TOK["sky"]
-    style = f"--g-ground:{ground};--g-ink:{ink};--g-soft:{soft};--g-accent:{accent};--g-rule:{rule};--g-gain:#1E7552"
+    style = f"--g-ground:{ground};--g-ink:{ink};--g-soft:{soft};--g-accent:{accent};--g-rule:{rule}"
     return (f'<section class="page g" id="s{i}" style="{style}">'
-            f'<img class="g-pic" style="left:0;top:1000px;width:1080px;height:256px;object-position:center 30%" src="../assets/seedream/slide-8-signal-back.png" alt="">'
-            f'<div class="g-text" style="top:136px">'
+            f'<img class="g-pic" style="left:0;top:124px;width:1080px;height:376px;object-position:center 30%" src="../assets/seedream/slide-8-signal-back.png" alt="">'
+            f'<div class="g-text" style="top:540px">'
             f'<p class="g-kicker">{E(s.get("kicker", ""))}</p>'
             f'<h1 class="g-title m">{E(s["line"])}</h1>'
             f'<p class="g-dek">{E(s["sub"])}</p>'
-            f'<div class="g-body" style="margin-top:28px">{body(s)}</div>'
             f'<p class="g-cta">{E(s["cta"])}</p>'
-            f'<div style="margin-top:26px">{C.brand_logo(40)}</div></div></section>')
+            f'<div style="margin-top:30px">{C.brand_logo(40)}</div></div></section>')
 
 
 CSS = """
@@ -106,10 +106,11 @@ CSS = """
 .g-pic{position:absolute;object-fit:cover;object-position:center 40%}
 .g-cta{font-size:30px;line-height:1.3;font-weight:700;color:var(--g-accent);margin-top:26px}
 .g-dek{font-size:30px;margin-top:34px}
-.g-foot{font-size:34px;font-weight:800;left:72px;right:auto;top:1212px;padding:0;border:0;background:none;color:var(--g-accent)}
+.g-foot{font-size:30px;font-weight:800;left:72px;right:auto;top:1212px;padding:0;border:0;background:none;color:var(--g-accent)}
 .g-title.m{font-size:70px}
 .g-text.half .g-title.m{font-size:54px}
-.g-rows span{font-size:26px}
+.g-rows span{font-size:26px;padding-top:12px;padding-bottom:12px}
+.g-num>div:first-child{padding-top:4px}
 .g-rows .v{font-size:40px}
 .g-num .f{font-size:40px}
 .g-num p{font-size:23px;margin-top:34px}

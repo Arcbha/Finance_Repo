@@ -2,7 +2,7 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 8: tag→tag gap 7 px < 16 — “₹” → “THE RUPEEMAGAZINE”; tag→body gaps differ across the inset-zoom slides (median 29 px; off by > 16: slide 6:51)",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 8: tag→tag gap 7 px < 16 — “₹” → “THE RUPEEMAGAZINE”",
  "posts": [
   "postmarket-2026-12-11",
   "premarket-2026-12-17"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-17T06:17:11Z"
+ "updated": "2026-12-17T06:33:28Z"
 }

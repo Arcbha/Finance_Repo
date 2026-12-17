@@ -284,34 +284,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:38:11Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].copy[0]",
-     "from": null,
-     "to": "Overnight, the AI trade let go — again."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": null,
-     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": null,
-     "to": "Follow The Rupee Magazine — one page each morning, before the open."
-    },
-    {
-     "path": "slides[2].textOn",
-     "from": "scrim",
-     "to": "plate"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T16:18:54Z",
@@ -475,6 +447,49 @@
      "path": "slides[2].heading",
      "from": "Chip stocks rallied on a US–China report.",
      "to": "Chip stocks rallied on US–China report."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:23:20Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].copy[5]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[4].heading",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[5].heading",
+     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
+     "to": "Patanjali Foods approves a buyback."
+    },
+    {
+     "path": "slides[7].sub",
+     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
+     "to": "GIFT Nifty is an early read of the open. This page is information only."
     }
    ]
   }
@@ -2454,44 +2469,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:49:28Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#1B44C2"
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll counts fees, taxes and levies, and skips brokerage.",
-     "to": "The toll counts fees, taxes and levies, not brokerage."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll counts fees, taxes and levies, and skips brokerage.",
-     "to": "The toll counts fees, taxes and levies, not brokerage."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "India's index-futures traders pay the world's highest toll. April's tax hike did",
-     "to": "India's index-futures traders pay the world's highest toll after April's tax hik"
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "India's toll made its futures market the priciest to trade in the world.",
-     "to": "India's toll is now the world's highest."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "India's toll made its futures market the priciest to trade in the world.",
-     "to": "India's toll is now the world's highest."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T17:52:55Z",
    "changed": 6,
    "changes": [
@@ -2683,6 +2660,49 @@
      "path": "slides[2].heading",
      "from": "Chip stocks rallied on a US–China report.",
      "to": "Chip stocks rallied on US–China report."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:23:20Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].copy[5]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[4].heading",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[5].heading",
+     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
+     "to": "Patanjali Foods approves a buyback."
+    },
+    {
+     "path": "slides[7].sub",
+     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
+     "to": "GIFT Nifty is an early read of the open. This page is information only."
     }
    ]
   }
@@ -3641,17 +3661,6 @@
  ],
  "Sameness review": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T14:13:49Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T16:41:51Z",
@@ -3688,6 +3697,17 @@
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T18:21:35Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:33:28Z",
    "changed": 0,
    "changes": [
     {
@@ -3754,29 +3774,6 @@
   }
  ],
  "Say what happened": [
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:48:11Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll counts fees, taxes and levies, and skips brokerage."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll counts fees, taxes and levies, and skips brokerage."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
-     "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
@@ -3926,6 +3923,49 @@
      "path": "slides[2].heading",
      "from": "Chip stocks rallied on a US–China report.",
      "to": "Chip stocks rallied on US–China report."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:23:20Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].copy[5]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[4].heading",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[5].heading",
+     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
+     "to": "Patanjali Foods approves a buyback."
+    },
+    {
+     "path": "slides[7].sub",
+     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
+     "to": "GIFT Nifty is an early read of the open. This page is information only."
     }
    ]
   }
@@ -8349,6 +8389,49 @@
      "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:23:20Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].copy[5]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[4].heading",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[5].heading",
+     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
+     "to": "Patanjali Foods approves a buyback."
+    },
+    {
+     "path": "slides[7].sub",
+     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
+     "to": "GIFT Nifty is an early read of the open. This page is information only."
+    }
+   ]
   }
  ],
  "Caption": [
@@ -8487,6 +8570,49 @@
      "path": "slides[1].dek",
      "from": "Wall Street's chipmakers rallied. The Sensex fell a third straight day, and GIFT",
      "to": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:23:20Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].copy[5]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
+     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[4].heading",
+     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
+     "to": "Tankers reportedly hit near Hormuz; Brent rises."
+    },
+    {
+     "path": "slides[5].heading",
+     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
+     "to": "Patanjali Foods approves a buyback."
+    },
+    {
+     "path": "slides[7].sub",
+     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
+     "to": "GIFT Nifty is an early read of the open. This page is information only."
     }
    ]
   }

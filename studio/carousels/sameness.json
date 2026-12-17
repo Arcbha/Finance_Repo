@@ -100,7 +100,14 @@
     "dark full-bleed photographic band across the bottom third of the slide (slide 6)",
     "slide 6 looks like midday-2026-12-11 slide 7: a pale text panel over a full-width photographic band that sits at the foot and fades into the slide, same edge structure",
     "parts pallet sliding into cargo plane nose with speed streaks",
-    "text card over picture band"
+    "text card over picture band",
+    "blue fuel pump nozzles photo band",
+    "headline plus text block on top with a photo band at the foot of body slides",
+    "picture strip along the foot of a slide",
+    "picture band across the top of a slide",
+    "headline over dek over body block",
+    "headline plus body text block on top with a photo band dissolving at the foot",
+    "picture band across the top"
    ],
    "concepts": [
     "frame",
@@ -629,7 +636,9 @@
   "E060": {
    "name": "stock list rows with percent changes beside a vertical photo strip (slide 6)",
    "aliases": [
-    "stock list rows with green and red percent"
+    "stock list rows with green and red percent",
+    "rows with small red and green delta bars",
+    "rows with small red/green delta bars"
    ],
    "concepts": [
     "chang",
@@ -1034,7 +1043,8 @@
     "3d room object cropped in a corner of slide 2",
     "3d render object cropped at slide corner",
     "room corner render cropped at the foot",
-    "room cropped into a corner"
+    "room cropped into a corner",
+    "3d rendered photo-real object picture"
    ],
    "concepts": [
     "corner",
@@ -1965,7 +1975,10 @@
   },
   "E249": {
    "name": "close-up painted face and brimmed hat behind a headline plate",
-   "aliases": [],
+   "aliases": [
+    "portrait photo beside headline",
+    "framed portrait beside a headline"
+   ],
    "concepts": [
     "brimm",
     "close-up",
@@ -2299,7 +2312,10 @@
   },
   "E283": {
    "name": "plain rectangular text panel across the middle or upper part of a photograph",
-   "aliases": [],
+   "aliases": [
+    "tall picture panel on the right beside text",
+    "tall picture panel beside text"
+   ],
    "concepts": [
     "middle",
     "panel",
@@ -5962,6 +5978,236 @@
     "photo",
     "portrait"
    ]
+  },
+  "E751": {
+   "name": "3d traffic light on a pole",
+   "aliases": [],
+   "concepts": [
+    "d",
+    "light",
+    "pole",
+    "traffic"
+   ]
+  },
+  "E752": {
+   "name": "green signal light with chip inside",
+   "aliases": [],
+   "concepts": [
+    "chip",
+    "green",
+    "inside",
+    "light",
+    "signal"
+   ]
+  },
+  "E753": {
+   "name": "red and green signal lamps cropped along the foot",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "foot",
+    "green",
+    "lamp",
+    "red",
+    "signal"
+   ]
+  },
+  "E754": {
+   "name": "row table with small red green bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "green",
+    "red",
+    "row",
+    "table"
+   ]
+  },
+  "E755": {
+   "name": "tanker ship on orange sky photo",
+   "aliases": [
+    "tanker ship on a hazy sky picture"
+   ],
+   "concepts": [
+    "orange",
+    "photo",
+    "ship",
+    "sky",
+    "tanker"
+   ]
+  },
+  "E756": {
+   "name": "bullet list with rules",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list",
+    "rul"
+   ]
+  },
+  "E757": {
+   "name": "blue gradient flat cover",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cover",
+    "flat",
+    "gradient"
+   ]
+  },
+  "E758": {
+   "name": "blue fuel pump nozzles photo band",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "fuel",
+    "nozzl",
+    "photo",
+    "pump",
+    "streak"
+   ]
+  },
+  "E759": {
+   "name": "portrait photo beside headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E760": {
+   "name": "blue fuel pump nozzles photo band",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "fuel",
+    "nozzl",
+    "photo",
+    "pump",
+    "streak"
+   ]
+  },
+  "E761": {
+   "name": "portrait photo beside headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E762": {
+   "name": "traffic signal lamp on a pole (cover object)",
+   "aliases": [
+    "traffic signal lamp on a pole"
+   ],
+   "concepts": [
+    "cover",
+    "lamp",
+    "object",
+    "pole",
+    "signal",
+    "traffic"
+   ]
+  },
+  "E763": {
+   "name": "bullet list with hairline dividers",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "divider",
+    "hairline",
+    "list"
+   ]
+  },
+  "E764": {
+   "name": "solid flat colour ground slide",
+   "aliases": [
+    "solid flat colour ground"
+   ],
+   "concepts": [
+    "colour",
+    "flat",
+    "ground",
+    "solid"
+   ]
+  },
+  "E765": {
+   "name": "picture strip along the foot of a slide",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "photo",
+    "strip"
+   ]
+  },
+  "E766": {
+   "name": "picture band across the top of a slide",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak"
+   ]
+  },
+  "E767": {
+   "name": "tall picture panel on the right beside text",
+   "aliases": [],
+   "concepts": [
+    "panel",
+    "photo",
+    "tall",
+    "text"
+   ]
+  },
+  "E768": {
+   "name": "headline over dek over body block",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dek",
+    "headline"
+   ]
+  },
+  "E769": {
+   "name": "rows with small red/green delta bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "delta",
+    "green",
+    "red",
+    "rows"
+   ]
+  },
+  "E770": {
+   "name": "picture band across the top",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak"
+   ]
+  },
+  "E771": {
+   "name": "tall picture panel beside text",
+   "aliases": [],
+   "concepts": [
+    "panel",
+    "photo",
+    "tall",
+    "text"
+   ]
+  },
+  "E772": {
+   "name": "headline over dek over body block",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dek",
+    "headline"
+   ]
   }
  },
  "posts": {
@@ -7053,6 +7299,53 @@
     "text card over picture band",
     "ornate clock tower illustration",
     "duotone portrait of a person"
+   ]
+  },
+  "premarket-2026-12-17": {
+   "elements": [
+    "E762",
+    "E769",
+    "E770",
+    "E771",
+    "E249",
+    "E018",
+    "E095",
+    "E096",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E763",
+    "E772",
+    "E755",
+    "E764"
+   ],
+   "phrases": [
+    "traffic signal lamp on a pole",
+    "rows with small red/green delta bars",
+    "picture band across the top",
+    "tall picture panel beside text",
+    "framed portrait beside a headline",
+    "bullet list with hairline dividers",
+    "headline over dek over body block",
+    "tanker ship on a hazy sky picture",
+    "solid flat colour ground"
    ]
   }
  }

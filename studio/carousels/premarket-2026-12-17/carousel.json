@@ -126,12 +126,12 @@
    "src": "studio/carousels/premarket-2026-12-17/build/slide-2.png",
    "frame": 0,
    "kicker": "The set-up",
-   "heading": "Chip stocks jumped in the US. India's indices fell on Wednesday.",
-   "dek": "Wall Street's chipmakers rallied, but Indian investors face a lower open. The Sensex fell a third straight day.",
+   "heading": "The Sensex fell a third straight day.",
+   "dek": "Wall Street's chipmakers rallied, but Indian investors face a lower open. GIFT Nifty, an early read on India's open, points lower.",
    "block": "rows",
    "rows": [
     {
-     "name": "GIFT Nifty 25,684 (indicative)",
+     "name": "GIFT Nifty 25,684 (early read)",
      "value": "−0.18%",
      "pct": -0.18
     },
@@ -205,7 +205,11 @@
    "figures": [],
    "motif": "signpost",
    "copy": [
-    "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a lower India open.",
+    "GIFT Nifty 25,684 is −0.18% vs previous close, a fall of that size.",
+    "Sensex 83,537.32, a fall of 1.09%.",
+    "Nifty 50 25,666.70, a fall of 0.90%.",
+    "S&P 500 6,974.08, a gain of 1.17%.",
+    "Nasdaq 23,448.50, a gain of 1.48%.",
     "Indian investors face a lower open."
    ],
    "art": "Two anodised signal lenses close up, green (US) and red (India), on flat sea blue.",
@@ -232,14 +236,14 @@
    "leaderFace": "none",
    "src": "studio/carousels/premarket-2026-12-17/build/slide-3.png",
    "frame": 0,
-   "kicker": "US rates",
-   "heading": "Chip stocks rallied on US–China report.",
-   "dek": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on chip cooperation awaits confirmation.",
+   "kicker": "US chips",
+   "heading": "Chips rallied on a US–China report.",
+   "dek": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US and China may cooperate on chips.",
    "block": "bullets",
    "bullets": [
-    "The Fed, the US central bank, raised rates a quarter-point last week.",
-    "More hikes are feared.",
-    "Higher rates weigh on tech."
+    "The Fed, the US central bank, raised rates.",
+    "Higher rates can weigh on tech shares.",
+    "More hikes are feared."
    ],
    "foot": "Follow The Rupee Magazine",
    "follow": "own",
@@ -256,7 +260,7 @@
    },
    "cite": "F09",
    "who": "US investors",
-   "fact": "AMD 9.30% (+9.30%), Micron 7.87% (+7.87%) on 16 Dec; Fed raised rates a quarter-point last week; US 10-year yield about 4.9%; Wall Street snapped a losing streak.",
+   "fact": "AMD +9.30%, Micron +7.87% (AMD 9.30%, Micron 7.87%) on 16 Dec; Fed raised rates a quarter-point last week; US 10-year yield about 4.9%; a report says US and China may cooperate on chips (not confirmed).",
    "artFact": "the chip lamp is the green one",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-17/assets/seedream/slide-3-chip-lamp.png"
@@ -271,11 +275,11 @@
     "swipe": "#F6F7F2"
    },
    "copy": [
-    "Chip stocks rallied on US–China report.",
-    "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on chip cooperation awaits confirmation.",
-    "The Fed, the US central bank, raised rates a quarter-point last week.",
+    "Chips rallied on a US–China report.",
+    "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US and China may cooperate on chips.",
+    "The Fed, the US central bank, raised rates.",
+    "Higher rates can weigh on tech shares.",
     "More hikes are feared.",
-    "Higher rates weigh on tech.",
     "Follow The Rupee Magazine"
    ]
   },
@@ -296,9 +300,9 @@
    "leaderFace": "none",
    "src": "studio/carousels/premarket-2026-12-17/build/slide-4.png",
    "frame": 0,
-   "kicker": "India's trade",
+   "kicker": "India IT",
    "heading": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%.",
-   "dek": "India signed three trade pacts in six days. Canada talks are nearly done, a first US tranche is in, and EU documents are signed.",
+   "dek": "Nifty IT's lead over Asia's IT is the widest since 2000. Separately, India signed three trade pacts in six days.",
    "block": "rows",
    "rows": [
     {
@@ -319,7 +323,7 @@
    },
    "cite": "F12",
    "who": "Indian IT stocks",
-   "fact": "Three trade pacts in six days (12–16 Dec); Nifty IT up 19% (+19%) this quarter vs MSCI Asia Pacific IT down 28% (−28%); widest lead since 2000.",
+   "fact": "Nifty IT up 19% (+19%) this quarter vs MSCI Asia Pacific IT down 28% (−28%), widest lead since 2000; three trade pacts in six days (12–16 Dec).",
    "artFact": "three pacts signed in six days",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-17/assets/seedream/slide-4-folders.png"
@@ -351,13 +355,13 @@
    "src": "studio/carousels/premarket-2026-12-17/build/slide-5.png",
    "frame": 0,
    "kicker": "Oil",
-   "heading": "Tankers were reported hit near Hormuz. Brent rose 3.6%.",
-   "dek": "For oil importers, attacks on tankers near Hormuz and Basra are reported. Iran says four tankers are burning, with no independent check yet.",
+   "heading": "Tankers reportedly hit near Hormuz; Brent rises.",
+   "dek": "For oil importers, tanker attacks near Hormuz are reported.",
    "block": "bullets",
    "bullets": [
-    "Brent crude settled at $86.18 on 16 Dec, up 3.6% (+3.62%) from $83.17.",
-    "Costlier crude can lift the import bill and fuel costs for Indian companies.",
-    "Watch: whether the open reacts to crude before the bell."
+    "Brent crude settled at $86.18, up 3.6% from $83.17.",
+    "Costlier crude can lift import bills.",
+    "Watch crude at the open."
    ],
    "picture": {
     "subject": "a miniature oil tanker on a cut-away cube of sea resin, a small flame on deck",
@@ -379,7 +383,15 @@
     "wm": "#0D2433",
     "brand": "#0D2433",
     "swipe": "#0D2433"
-   }
+   },
+   "copy": [
+    "Tankers reportedly hit near Hormuz; Brent rises.",
+    "For oil importers, tanker attacks near Hormuz are reported.",
+    "Brent crude settled at $86.18, up 3.6% from $83.17.",
+    "Costlier crude can lift import bills.",
+    "Watch crude at the open.",
+    "Oil"
+   ]
   },
   {
    "type": "clip",
@@ -399,17 +411,13 @@
    "src": "studio/carousels/premarket-2026-12-17/build/slide-6.png",
    "frame": 0,
    "kicker": "In focus",
-   "heading": "Patanjali Foods approves a ₹965 crore buyback.",
-   "dek": "For investors, a block deal and two company moves were reported before the open.",
+   "heading": "Patanjali Foods approves a buyback.",
+   "dek": "For investors, Honasa's block deal and Patanjali's buyback were reported before the open.",
    "block": "numbered",
    "items": [
     {
-     "figure": "₹18,268 crore",
-     "text": "Jio Financial: regulators cleared a Bank of America unit's investment of up to this amount in Jio Credit."
-    },
-    {
      "figure": "₹965 crore",
-     "text": "Patanjali Foods: a buyback of up to this amount at up to ₹400 a share, 21.2% above the ₹330 close."
+     "text": "Patanjali Foods: buyback at up to ₹400 a share, 21.2% above the ₹330 close."
     },
     {
      "figure": "₹1,600 crore",
@@ -417,7 +425,7 @@
     },
     {
      "figure": "In focus",
-     "text": "Hindalco and Maruti Suzuki: no details yet."
+     "text": "Hindalco and Maruti Suzuki: in focus today, reasons not yet reported."
     }
    ],
    "picture": {
@@ -425,19 +433,12 @@
     "kind": "leader",
     "why": "the buyback is Patanjali's; the leader is the face of the row"
    },
-   "cite": "F16",
+   "cite": "F17",
    "who": "investors",
    "fact": "Jio Financial ₹18,268 crore (F16); Patanjali buyback ₹965 crore at ₹400, 21.2% above ₹330 (F17); Honasa block ~₹1,600 crore reportedly due Thursday (F18); Hindalco, Maruti in focus (F19).",
    "seedreamAssets": [],
    "photo": "studio/carousels/premarket-2026-12-17/assets/leaders/ramdev-x4.png",
    "figures": [
-    {
-     "value": "₹18,268 crore",
-     "label": "Jio Financial",
-     "note": "",
-     "tone": "neg",
-     "cite": "F16"
-    },
     {
      "value": "₹965 crore",
      "label": "Patanjali Foods buyback",
@@ -465,7 +466,7 @@
    "type": "clip",
    "slot": "proof",
    "kind": "watchlist",
-   "layout": "stack-top-left",
+   "layout": "corner-stack",
    "component": "proof",
    "look": "7",
    "palette": {
@@ -484,7 +485,7 @@
    "block": "bullets",
    "bullets": [
     "Accenture: revenue expected near $19.3bn, up 3% from a year earlier.",
-    "Nifty IT: does Accenture's guidance confirm its lead over Asia?",
+    "Indian IT: does Accenture's outlook hold up?",
     "Brent: whether crude holds its rise as tanker reports develop."
    ],
    "picture": {
@@ -512,14 +513,10 @@
    "type": "end",
    "slot": "end",
    "kind": "follow",
-   "block": "bullets",
-   "bullets": [
-    "Every figure checked against two sources",
-    "Nothing here is a buy or sell call"
-   ],
+   "bullets": [],
    "kicker": "Tomorrow",
-   "line": "Chips are green abroad. India's lamp is still red at the open.",
-   "sub": "Read the open before the 9:15 bell.",
+   "line": "Watch whether India's open follows US chips.",
+   "sub": "GIFT Nifty is an early read of the open. This page is information only.",
    "cta": "Follow The Rupee Magazine for the open, every morning.",
    "followLine": "Follow The Rupee Magazine",
    "follow": "own",

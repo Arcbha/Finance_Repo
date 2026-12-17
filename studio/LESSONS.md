@@ -14,8 +14,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Script rulebook — failed in 10 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
 - **Last seen:** premarket-2026-12-17 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Indian investors face a lower open.”
-- **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[0]` → STT is the securities transaction tax.; `slides[4].copy[1]` → India's toll is many times America's.
 - **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
+- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 
 ## Cover moves — failed in 10 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
@@ -31,9 +31,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** premarket-2026-12-17 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
-- **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
+- **Last seen:** premarket-2026-12-17 — review is older than the latest render — review again
 - **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Editor art kept — failed in 9 of the last 10 posts
 - **Last seen:** premarket-2026-12-17 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086); reimagine changed the medium (3D product render → photoreal 3D product ren
@@ -42,15 +42,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 9 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** premarket-2026-12-17 — slide 8: tag→tag gap 7 px < 16 — “₹” → “THE RUPEEMAGAZINE”; tag→body gaps differ across the inset-zoom slides (median 29 px; off by > 16: slide 6:51)
+- **Last seen:** premarket-2026-12-17 — slide 8: tag→tag gap 7 px < 16 — “₹” → “THE RUPEEMAGAZINE”
 - **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
 - **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
 ## Words per slide — failed in 9 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** premarket-2026-12-17 — 3:56>50 · words/limit per slide 1:31/38 2:19/50 3:56/50 4:0/50 5:0/38 6:0/50 7:0/50 8:0/38
-- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[1]`; `slides[1].copy[2]`; `slides[1].copy[3]`; `slides[1].copy[4]`
+- **Last seen:** premarket-2026-12-17 — 3:51>50 · words/limit per slide 1:31/38 2:40/50 3:51/50 4:0/50 5:38/38 6:0/50 7:0/50 8:0/38
 - **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
+- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 
 ## Type case — failed in 9 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
@@ -60,9 +60,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Say what happened — failed in 8 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-- **Last seen:** premarket-2026-12-17 — slide 3: 'AMD's share price rose 9.30% and Micron's 7.'
-- **Cleared before** on evening-2026-12-16 by changing: `slides[6].bullets[1]` → **The risk** — firms could shrink India books; `slides[6].copy[0]` → Watch the desks that make markets.; `slides[6].copy[3]` → The risk — firms could shrink India books; `slides[6].heading` → Watch the desks that make markets.
+- **Last seen:** premarket-2026-12-17 — slide 8: 'GIFT Nifty is an early read, not the open. N'
 - **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
+- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 
 ## Follow on slide 3 — failed in 8 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)

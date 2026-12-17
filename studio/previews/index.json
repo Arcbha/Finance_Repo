@@ -524,16 +524,51 @@
    "kind": "carousel",
    "title": "US chip stocks bounced back. India's open looks lower.",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/premarket-2026-12-17-cover/concepts/a.jpg",
-     "full": "studio/posters/premarket-2026-12-17-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/premarket-2026-12-17/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-17/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-17/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-17/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-17/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-17/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-17/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-17/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-17/out/08.png"
     }
    ],
    "caption": "US chip stocks bounced back on Wednesday. India's open looks lower: GIFT Nifty points down after the Sensex's third straight fall.",
-   "rendered": "2026-12-17T03:43:11Z",
+   "rendered": "2026-12-17T06:33:29Z",
    "created": "2026-12-17T03:18:29Z",
    "coverOptions": {
     "poster": "premarket-2026-12-17-cover",

@@ -1,0 +1,95 @@
+{
+  "export": "8a7d7792305bb96ee8fca67946d5aaa0f8d110e3648953ad607502597b2f58db",
+  "reader": "sonnet",
+  "at": "2026-12-17T06:31:36+00:00",
+  "what": "US chip stocks rebounded after a selloff, but Indian markets fell for a third straight day and the early signal (GIFT Nifty) points to a lower open, with tanker attacks near Hormuz also lifting Brent crude.",
+  "why": "The slides say the Fed raised rates and more hikes are feared, which weighs on India, while costlier oil adds pressure; chips rose on a report that the US and China may cooperate.",
+  "soWhat": "Expect a weak open and watch Accenture's results for Indian IT demand and crude prices for import-bill pressure.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "Wall Street's chipmakers jumped after a selloff. India still carries fears of more US rate hikes and costlier oil.",
+      "why": "Chips jumped, yet the same US rate-hike fear is said to hurt India. I had to guess why India is red and US green. Slide 3 says rate hikes hurt tech, but US chips rose anyway."
+    },
+    {
+      "slide": 1,
+      "line": "US / India (traffic-light picture)",
+      "why": "The green and red lights are not explained, so I had to decode that green means up and red means down."
+    },
+    {
+      "slide": 3,
+      "line": "The Fed, the US central bank, raised rates. / Higher rates can weigh on tech shares. / More hikes are feared.",
+      "why": "These bullets contradict the headline that chips rallied. They don't say why chips rose despite the hike or when the Fed hiked, so the link to the rally is unclear."
+    },
+    {
+      "slide": 3,
+      "line": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%.",
+      "why": "No period is given, such as one day or one week. I also had to guess how this relates to the 'selloff' mentioned on slide 1."
+    },
+    {
+      "slide": 4,
+      "line": "Separately, India signed three trade pacts in six days.",
+      "why": "It is unrelated to the IT-stocks headline and its effect is never explained. It reads as a stray fact."
+    },
+    {
+      "slide": 4,
+      "line": "Nifty IT's lead over Asia's IT is the widest since 2000.",
+      "why": "The 19% and 28% figures are both labelled 'this quarter'. The reason for the gap is never given, only that it exists."
+    },
+    {
+      "slide": 5,
+      "line": "Tankers reportedly hit near Hormuz; Brent rises.",
+      "why": "Hormuz is never explained, nor why it matters to India or oil. Brent is not defined either."
+    },
+    {
+      "slide": 5,
+      "line": "Watch crude at the open.",
+      "why": "It gives no sense of what to watch for or what it would mean."
+    },
+    {
+      "slide": 6,
+      "line": "Hindalco and Maruti Suzuki: in focus today, reasons not yet reported.",
+      "why": "A headline-level item with no information. It says why nothing is known, not what is happening."
+    },
+    {
+      "slide": 6,
+      "line": "Honasa Consumer (Mamaearth): a block deal reportedly due Thursday; Peak XV and Sequoia likely sellers.",
+      "why": "A block deal is never explained, and a bare 'block deal' is never stated to be bearish or bullish. Also the ₹1,600 crore figure is not tied to anything in the text."
+    },
+    {
+      "slide": 6,
+      "line": "Patanjali Foods approves a buyback. (photo of a bearded man)",
+      "why": "The man is never named or captioned, so I could not tell who he is or why he appears. The buyback price is given as 'up to ₹400 a share, 21.2% above ₹330 close' while the big ₹965 crore number is never explained as the total buyback size."
+    },
+    {
+      "slide": 7,
+      "line": "Indian IT: does Accenture's outlook hold up?",
+      "why": "A question with no explanation of what outlook Accenture is expected to give or why Indian IT depends on it."
+    },
+    {
+      "slide": 8,
+      "line": "Watch whether India's open follows US chips.",
+      "why": "Slides 1 and 2 imply India opens lower because of rates and oil, not because of US chips. Chips are now presented as the driver, which is a jump."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        1,
+        2,
+        8
+      ],
+      "figure": "GIFT Nifty / lower open",
+      "why": "The explanation that GIFT Nifty is an early read of the open is given on slides 2 and 8 with nothing new added the second time."
+    },
+    {
+      "slides": [
+        5,
+        7
+      ],
+      "figure": "Brent rises on tanker reports",
+      "why": "Slide 7 restates the tanker-driven crude rise as a watch item with no new data."
+    }
+  ],
+  "score": 3
+}
