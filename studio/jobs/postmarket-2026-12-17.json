@@ -31,16 +31,22 @@
   {
    "stage": "cover-options",
    "at": "2026-12-17T10:15:11Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T10:15:11Z",
+   "note": "COVER OPTIONS postmarket-2026-12-17: two covers in RM Inbox"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
  "next": "editor picks cover option",
  "updated": "2026-12-17T10:15:11Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS postmarket-2026-12-17: two covers in RM Inbox"
 }
