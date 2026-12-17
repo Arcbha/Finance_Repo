@@ -1,0 +1,140 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "17 December · Open",
+   "px": 30,
+   "l": 74,
+   "r": 366,
+   "t": 140,
+   "b": 176,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "US chip stocks bounced back. India's open looks lower.",
+   "px": 120,
+   "l": 72,
+   "r": 802.40625,
+   "t": 188,
+   "b": 552.75,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Familjen Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Wall Street's chipmakers jumped after a selloff. India still carries fears of more US rate hikes and costlier oil.",
+   "px": 30,
+   "l": 74,
+   "r": 1004,
+   "t": 584,
+   "b": 659,
+   "cite": "F9, F11, F7",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "US",
+   "px": 38,
+   "l": 150,
+   "r": 203.765625,
+   "t": 976,
+   "b": 1022,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "India",
+   "px": 38,
+   "l": 914,
+   "r": 1007.90625,
+   "t": 870,
+   "b": 916,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "plate-a.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 787.203125,
+   "t": 158,
+   "b": 308,
+   "family": "\"Familjen Grotesk\"",
+   "bridge": 4.49
+  },
+  {
+   "l": 72,
+   "r": 802.40625,
+   "t": 249.1875,
+   "b": 399.1875,
+   "family": "\"Familjen Grotesk\"",
+   "bridge": 4.49
+  },
+  {
+   "l": 72,
+   "r": 664.609375,
+   "t": 340.375,
+   "b": 490.375,
+   "family": "\"Familjen Grotesk\"",
+   "bridge": 4.49
+  },
+  {
+   "l": 72,
+   "r": 658.609375,
+   "t": 431.5625,
+   "b": 581.5625,
+   "family": "\"Familjen Grotesk\"",
+   "bridge": 4.49
+  }
+ ],
+ "readerIssues": []
+}

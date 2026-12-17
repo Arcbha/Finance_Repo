@@ -2698,5 +2698,31 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "premarket-2026-12-17-cover": {
+  "date": "2026-12-17",
+  "title": "US chip stocks bounced back. India's open looks lower.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-17",
+  "story": "premarket-2026-12-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "two-head signal: chip-relief green lens abroad, red lamp at home"
+  ],
+  "newMove": "two-head signal: a chip moulded in relief into the green US lens, India's head lit red, on a sea-blue studio seamless",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Familjen Grotesk",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-17/cover-bm-20261130-173110-shots-21-premarket-2026-12-17.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

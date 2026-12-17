@@ -5,121 +5,109 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Header contrast (pixels) — failed in 10 of the last 10 posts
+## Editor art kept — failed in 9 of the last 10 posts
+- **Last seen:** premarket-2026-12-17 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086); reimagine changed the medium (3D product render → photoreal 3D product ren
+- **Cleared before** on midday-2026-12-16-cover by changing: `coverTest.base` → assets/seedream/option-a-x2.10938.png
+- **Cleared before** on premarket-2026-12-17-cover by changing: `concepts[1].display` → Bricolage Grotesque; `concepts[1].focal` → the processor at the top of its bounce; `concepts[1].from` → story; `concepts[1].ground` → chalk studio seamless, cool strobe
+
+## Header contrast (pixels) — failed in 9 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 - **Last seen:** evening-2026-12-16 — 7 “The Rupee Magazi” rgb(74, 59, 224) 2.0:1
 - **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-16 by changing: `slides[6].chromeColors.brand` → #22171B; `slides[6].chromeColors.swipe` → #22171B; `slides[6].chromeColors.swipeBg` → #F5EAE7; `slides[6].chromeColors.wm` → #22171B
 
-## Script rulebook — failed in 10 of the last 10 posts
+## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
 - **Last seen:** evening-2026-12-16 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “India's toll is many times America's.”
 - **Cleared before** on evening-2026-12-16 by changing: `slides[3].copy[0]` → The toll is a ticket you can't skip.; `slides[3].copy[1]` → A round-trip is one buy and one sell of the same contract.; `slides[3].copy[2]` → So each $1 million round-trip costs the desk about $550.
 - **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[0]` → STT is the securities transaction tax.; `slides[4].copy[1]` → India's toll is many times America's.
 
-## Cover moves — failed in 10 of the last 10 posts
+## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** evening-2026-12-16 — slide 1 is a still
 - **Cleared before** on midday-2026-12-16 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/midday-2026-12-16-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on evening-2026-12-16 by changing: `slides[0].clip.src` → studio/posters/evening-2026-12-16-cover/loop.mp4
 
-## Plain English — failed in 10 of the last 10 posts
+## Plain English — failed in 9 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 - **Last seen:** evening-2026-12-16 — slide 3: not a full sentence: 'April 2026 — India raised STT on derivat'; not a full sentence: 'STT, the securities transaction tax — a '; not a full sentence: 'The toll — counted from exchange and cle'
 - **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
 - **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
 
-## Sameness review — failed in 10 of the last 10 posts
+## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** evening-2026-12-16 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
-## Editor art kept — failed in 9 of the last 10 posts
-- **Last seen:** evening-2026-12-16 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same me
-- **Cleared before** on evening-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on midday-2026-12-16-cover by changing: `coverTest.base` → assets/seedream/option-a-x2.10938.png
-
-## Type case — failed in 9 of the last 10 posts
-- **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-- **Last seen:** evening-2026-12-16 — 3: 'STT, the securities transaction tax — a '; 3: 'April 2026 — India raised STT on derivat'; 5: '"Equity futures market is essentially de'
-- **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
-- **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
-
-## Spacing — failed in 9 of the last 10 posts
+## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 - **Last seen:** evening-2026-12-16 — slide 1: tag→hero gap 5 px < 28 — “16 December 2026 · expla” → “India's $550 toll on one”
 - **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
 - **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
-## Words per slide — failed in 9 of the last 10 posts
+## Words per slide — failed in 8 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 - **Last seen:** evening-2026-12-16 — 7:39>38 · words/limit per slide 1:22/38 2:32/50 3:46/50 4:22/50 5:17/38 6:31/50 7:39/38 8:16/38
 - **Cleared before** on evening-2026-12-16 by changing: `slides[0].chromeColors.swipe` → #14161F; `slides[2].bullets[1]` → In April 2026 India raised it to cool a retail boom.; `slides[2].bullets[2]` → The toll covers exchange fees, taxes and levies.; `slides[2].chromeInk`
 - **Cleared before** on evening-2026-12-16 by changing: `slides[6].bullets[1]` → **The risk** — firms could shrink India books; `slides[6].copy[0]` → Watch the desks that make markets.; `slides[6].copy[3]` → The risk — firms could shrink India books; `slides[6].heading` → Watch the desks that make markets.
 
-## Picture resolution — failed in 8 of the last 10 posts
+## Type case — failed in 8 of the last 10 posts
+- **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
+- **Last seen:** evening-2026-12-16 — 3: 'STT, the securities transaction tax — a '; 3: 'April 2026 — India raised STT on derivat'; 5: '"Equity futures market is essentially de'
+- **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
+- **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
+
+## Cover typography — failed in 7 of the last 10 posts
+- **Last seen:** premarket-2026-12-17 — headline occupies over 32% of the cover height; tighten the copy or type block
+- **Cleared before** on midday-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on premarket-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
+
+## Picture resolution — failed in 7 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — a-art.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok o
 - **Cleared before** on evening-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-16-cover by changing: `artifacts.art.marks` → Seedream option-a.png 1280×1600 upscaled with engine/upscale.py --min-short 2700; `artifacts.art.source` → assets/seedream/option-a.png; `artifacts.art.src` → assets/seedream/option-a-x2.10938.png; `coverTest.base` → studio/posters/midday-2026-12-16-cover/assets/seedream/option-a-x2.10938.png
 
-## Text contrast — failed in 8 of the last 10 posts
-- **Needs:** WCAG AA
-- **Last seen:** evening-2026-12-16 — 1 “Swipe →” 1.1:1
-- **Cleared before** on midday-2026-12-16 by changing: `slides[0].chromeColors.swipeBg` → #ECE6F4; `slides[0].chromeColors.wmBg` → #ECE6F4; `slides[1].chromeColors.swipeBg` → #ECE6F4; `slides[1].chromeColors.wmBg` → #ECE6F4
-- **Cleared before** on evening-2026-12-16 by changing: `slides[0].chromeColors.swipe` → #14161F; `slides[2].bullets[1]` → In April 2026 India raised it to cool a retail boom.; `slides[2].bullets[2]` → The toll covers exchange fees, taxes and levies.; `slides[2].chromeInk`
-
-## Say what happened — failed in 8 of the last 10 posts
+## Say what happened — failed in 7 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 - **Last seen:** evening-2026-12-16 — slide 7: 'Possible, not certain — firms could shrink I'
 - **Cleared before** on evening-2026-12-16 by changing: `slides[3].copy[0]` → A round-trip is one buy and one sell of the same contract.; `slides[3].copy[1]` → So each $1 million round-trip costs the desk about $550.; `slides[3].copy[2]`; `slides[4].copy[0]` → "India's equity futures market is essentially dead," Zerodha's Nithin Kamath sai
 - **Cleared before** on evening-2026-12-16 by changing: `slides[6].bullets[1]` → **The risk** — firms could shrink India books; `slides[6].copy[0]` → Watch the desks that make markets.; `slides[6].copy[3]` → The risk — firms could shrink India books; `slides[6].heading` → Watch the desks that make markets.
 
-## Follow on slide 3 — failed in 8 of the last 10 posts
+## Follow on slide 3 — failed in 7 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
 - **Last seen:** evening-2026-12-16 — slide 3 has no `followCarrier` (the object the "Follow The Rupee Magazine" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)
 - **Cleared before** on evening-2026-12-16 by changing: `slides[2].followCarrier` → a paper toll ticket printed with the follow line, held up at the foot of the sli; `slides[2].followStyle` → ticket
 - **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
 
-## Colour plan followed — failed in 8 of the last 10 posts
+## Colour plan followed — failed in 7 of the last 10 posts
 - **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 - **Last seen:** postmarket-2026-12-16 — slide 5 ground #F5EAE7 ≠ plan #A92A22
 - **Cleared before** on midday-2026-12-16 by changing: `artShelf.bookmark` → bm-20261128-191440-shots-13-midday-2026-12-16; `artShelf.why` → cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak; `slides[0].chromeColors.brand` → #14171F; `slides[0].chromeColors.date` → #3F434E
 - **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
 
-## Carousel chrome zones — failed in 7 of the last 10 posts
+## Text contrast — failed in 7 of the last 10 posts
+- **Needs:** WCAG AA
+- **Last seen:** evening-2026-12-16 — 1 “Swipe →” 1.1:1
+- **Cleared before** on midday-2026-12-16 by changing: `slides[0].chromeColors.swipeBg` → #ECE6F4; `slides[0].chromeColors.wmBg` → #ECE6F4; `slides[1].chromeColors.swipeBg` → #ECE6F4; `slides[1].chromeColors.wmBg` → #ECE6F4
+- **Cleared before** on evening-2026-12-16 by changing: `slides[0].chromeColors.swipe` → #14161F; `slides[2].bullets[1]` → In April 2026 India raised it to cool a retail boom.; `slides[2].bullets[2]` → The toll covers exchange fees, taxes and levies.; `slides[2].chromeInk`
+
+## Carousel chrome zones — failed in 6 of the last 10 posts
 - **Last seen:** evening-2026-12-16 — text in the bar/footer zone: A $1 million round t  → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
 - **Cleared before** on evening-2026-12-16-cover by changing: `coverTest.language.medium` → illustration
 - **Cleared before** on postmarket-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 
-## Follow accent — failed in 7 of the last 10 posts
+## Follow accent — failed in 6 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
 - **Last seen:** postmarket-2026-12-16 — slide 3: "Follow The Rupee Magazine" not found on the render
 - **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[1]` → Ocean transit stretched.; `slides[2].dek` → Ocean transit stretched.
 - **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 
-## Type ladder — failed in 6 of the last 10 posts
+## Type ladder — failed in 5 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 - **Last seen:** postmarket-2026-12-16 — slide 1: 34px 'The India–EU investment '
 - **Cleared before** on midday-2026-12-16 by changing: `artShelf.bookmark` → bm-20261128-191440-shots-13-midday-2026-12-16; `artShelf.why` → cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak; `slides[0].chromeColors.brand` → #14171F; `slides[0].chromeColors.date` → #3F434E
 - **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
-
-## Follow slide — failed in 6 of the last 10 posts
-- **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
-- **Last seen:** evening-2026-12-16 — figures on the follow slide (it is solo: the numbers stay in the story slides)
-- **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[1]` → Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo; `slides[2].dek` → Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo; `slides[3].copy[0]` → Rico Auto Industries paid for air freight. Its margin paid the bill.; `slides[3].copy[1]` → The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and
-- **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
-
-## Cover typography — failed in 6 of the last 10 posts
-- **Last seen:** evening-2026-12-16 — headline occupies over 32% of the cover height; tighten the copy or type block
-- **Cleared before** on midday-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on midday-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
-
-## Same artist — failed in 5 of the last 10 posts
-- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
-- **Last seen:** premarket-2026-12-16 — slide(s) 2:thermal, 3:thermal, 4:thermal, 5:thermal, 6:thermal, 7:thermal leave the cover art's medium (photo)
-- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].component` → data; `slides[1].copy[5]` → GIFT Nifty, the pre-open signal for Nifty, points lower.; `slides[1].layout` → centered-poster; `slides[1].medium` → photo
-- **Cleared before** on premarket-2026-12-16 by changing: `slides[1].image` → studio/carousels/premarket-2026-12-16/build/slide-2.png; `slides[1].kicker` → The set-up; `slides[1].leaderFace` → none; `slides[1].medium` → photo
 
 ## Follow visible — failed in 5 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
@@ -138,6 +126,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-16 — slide 3: name the affected group (who) in the dek
 - **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[0]` → STT is the securities transaction tax.; `slides[4].copy[1]` → India's toll is many times America's.
 - **Cleared before** on evening-2026-12-16 by changing: `slides[2].dek` → Per the study, India's index-futures market has the world's highest toll after A; `slides[6].bullets[0]` → **The bill** — 265× America's, on thin margins; `slides[6].bullets[1]` → **Possible, not certain** — firms could shrink India books; `slides[6].bullets[2]` → **Watch next** — thinner liquidity
+
+## Follow slide — failed in 5 of the last 10 posts
+- **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
+- **Last seen:** evening-2026-12-16 — figures on the follow slide (it is solo: the numbers stay in the story slides)
+- **Cleared before** on midday-2026-12-16 by changing: `slides[2].copy[1]` → Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo; `slides[2].dek` → Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo; `slides[3].copy[0]` → Rico Auto Industries paid for air freight. Its margin paid the bill.; `slides[3].copy[1]` → The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and
+- **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
 
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
@@ -160,6 +154,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-16 — no source: $550, $1  → data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)
 - **Cleared before** on midday-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-16-cover by changing: `coverTest.artMedium` → illustration; `coverTest.base` → assets/a-art.png; `coverTest.language.fresh` → recast as a toll gate: striped boom shuts across the road, red meter-sun behind,; `coverTest.language.kept` → the editor's paper-print texture, cobalt/butter/cream palette and hand-cut shape
+
+## Same artist — failed in 4 of the last 10 posts
+- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
+- **Last seen:** premarket-2026-12-16 — slide(s) 2:thermal, 3:thermal, 4:thermal, 5:thermal, 6:thermal, 7:thermal leave the cover art's medium (photo)
+- **Cleared before** on premarket-2026-12-11 by changing: `slides[1].component` → data; `slides[1].copy[5]` → GIFT Nifty, the pre-open signal for Nifty, points lower.; `slides[1].layout` → centered-poster; `slides[1].medium` → photo
+- **Cleared before** on premarket-2026-12-16 by changing: `slides[1].image` → studio/carousels/premarket-2026-12-16/build/slide-2.png; `slides[1].kicker` → The set-up; `slides[1].leaderFace` → none; `slides[1].medium` → photo
 
 ## Text on clear ground — failed in 4 of the last 10 posts
 - **Needs:** every line ≥ 4.5:1 (headings ≥ 3.0:1) against the pixels behind it, and no busy picture under body text — art never runs under the words (§4)

@@ -183,54 +183,6 @@
  ],
  "Editor art kept": [
   {
-   "post": "premarket-2026-12-11-cover",
-   "kind": "poster",
-   "at": "2026-12-13T00:21:12Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "coverTest.artMedium",
-     "from": null,
-     "to": "photo"
-    },
-    {
-     "path": "coverTest.language.fresh",
-     "from": null,
-     "to": "the words sit above the head on still lemon, two lines, the break word in signal"
-    },
-    {
-     "path": "coverTest.language.kept",
-     "from": null,
-     "to": "the editor's cracked-visor photograph: same lemon ground, same shallow focus, sa"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": null,
-     "to": "photo"
-    },
-    {
-     "path": "coverTest.mode",
-     "from": null,
-     "to": "reimagine"
-    },
-    {
-     "path": "coverTest.story.mode",
-     "from": "learn",
-     "to": "mix"
-    },
-    {
-     "path": "coverTest.story.news",
-     "from": "Wall Street's overnight crack sets India's opening print.",
-     "to": "Wall Street's overnight 3% fall sets India's open"
-    },
-    {
-     "path": "coverTest.story.shows",
-     "from": "A visor figure holding still under a headline on empty lemon, a red line running",
-     "to": "a cracked AI visor with one red falling line"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T03:35:47Z",
@@ -273,6 +225,59 @@
      "path": "coverTest.base",
      "from": "studio/posters/midday-2026-12-16-cover/assets/seedream/option-a-x2.10938.png",
      "to": "assets/seedream/option-a-x2.10938.png"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T03:42:02Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "concepts[1].display",
+     "from": null,
+     "to": "Bricolage Grotesque"
+    },
+    {
+     "path": "concepts[1].focal",
+     "from": null,
+     "to": "the processor at the top of its bounce"
+    },
+    {
+     "path": "concepts[1].from",
+     "from": null,
+     "to": "story"
+    },
+    {
+     "path": "concepts[1].ground",
+     "from": null,
+     "to": "chalk studio seamless, cool strobe"
+    },
+    {
+     "path": "concepts[1].id",
+     "from": null,
+     "to": "c"
+    },
+    {
+     "path": "concepts[1].lead",
+     "from": null,
+     "to": "Seedream 5.5 high-speed macro product photograph"
+    },
+    {
+     "path": "concepts[1].newMove",
+     "from": null,
+     "to": "a stock rebound shot as a sports photo: a processor frozen mid-bounce over its o"
+    },
+    {
+     "path": "concepts[1].why",
+     "from": null,
+     "to": "chips bounced back is the morning's one physical fact"
+    },
+    {
+     "path": "coverTest.artMedium",
+     "from": "3D product render",
+     "to": "photoreal 3D product render"
     }
    ]
   }
@@ -3062,17 +3067,6 @@
  ],
  "Cover typography": [
   {
-   "post": "evening-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T14:53:37Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T16:07:04Z",
@@ -3109,6 +3103,17 @@
    "post": "midday-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T16:22:15Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T03:42:22Z",
    "changed": 0,
    "changes": [
     {
