@@ -18,16 +18,20 @@
   {
    "stage": "plan",
    "at": "2026-12-17T07:17:39Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-17T07:19:25Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "plan",
- "next": "copy draft",
- "updated": "2026-12-17T07:17:39Z",
+ "stage": "copy",
+ "next": "fresh brief, cover options",
+ "updated": "2026-12-17T07:19:25Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "planner",
  "progress": ""
 }
