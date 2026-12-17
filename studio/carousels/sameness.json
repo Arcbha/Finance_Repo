@@ -109,7 +109,8 @@
     "headline plus body text block on top with a photo band dissolving at the foot",
     "picture band across the top",
     "solid colour band header over a picture strip",
-    "headline over body text with no art (slide 4)"
+    "headline over body text with no art (slide 4)",
+    "headline over body text with no art on slide 4"
    ],
    "concepts": [
     "frame",
@@ -148,7 +149,9 @@
     "sun disc on a horizon with clouds",
     "sun disc with rays above a card",
     "sunburst rays behind headline",
-    "red circular postmark ring over a stamp"
+    "red circular postmark ring over a stamp",
+    "red circular postmark ring over a stamp on slides 2, 3 and 6",
+    "red circular postmark over a stamp"
    ],
    "concepts": [
     "disc",
@@ -377,7 +380,8 @@
     "giant rupee numeral bleeding off the frame edge",
     "giant rupee numeral bleeding off the edge",
     "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
-    "giant numeral over headline (cover)"
+    "giant numeral over headline (cover)",
+    "giant numerals in numbered rows"
    ],
    "concepts": [
     "bars",
@@ -5840,7 +5844,8 @@
   "E734": {
    "name": "numbered rows list",
    "aliases": [
-    "numbered rows list with big numerals (slide 2-3)"
+    "numbered rows list with big numerals (slide 2-3)",
+    "numbered rows list with big numerals on slides 2-3"
    ],
    "concepts": [
     "list",
@@ -6572,7 +6577,9 @@
   "E809": {
    "name": "postage-stamp frames with perforated edges holding engraved animals",
    "aliases": [
-    "perforated postage-stamp frame holding an engraved animal print (moose, eagle, unicorn) on slides 1-7"
+    "perforated postage-stamp frame holding an engraved animal print (moose, eagle, unicorn) on slides 1-7",
+    "perforated postage-stamp frames holding engraved animal prints on the cover and slides 2-3",
+    "perforated postage-stamp frames holding engraved pictures"
    ],
    "concepts": [
     "animal",
@@ -6597,7 +6604,9 @@
   "E811": {
    "name": "letter with wax seal and pen on a stamped sheet",
    "aliases": [
-    "paper letter with pen and red wax seal (slide 6)"
+    "paper letter with pen and red wax seal (slide 6)",
+    "paper letter with pen and red wax seal on slide 6",
+    "wax seal beside fountain pen"
    ],
    "concepts": [
     "letter",
@@ -6666,7 +6675,9 @@
   },
   "E817": {
    "name": "purple engraved object prints (car, wine bottle, gears, shoe, fish, gem) inside stamp frames",
-   "aliases": [],
+   "aliases": [
+    "purple engraved object prints inside stamp frames on slides 2-7"
+   ],
    "concepts": [
     "bottle",
     "car",
@@ -6686,7 +6697,9 @@
   },
   "E818": {
    "name": "card grid of small stamp tiles (slide 5)",
-   "aliases": [],
+   "aliases": [
+    "card grid of small stamp tiles on slide 5"
+   ],
    "concepts": [
     "card",
     "grid",
@@ -6695,7 +6708,9 @@
   },
   "E819": {
    "name": "solo end card with text only",
-   "aliases": [],
+   "aliases": [
+    "solo end card with text only on slide 8"
+   ],
    "concepts": [
     "card",
     "end",
@@ -6743,6 +6758,63 @@
     "only",
     "solo",
     "text"
+   ]
+  },
+  "E824": {
+   "name": "red circular postmark ring over a stamp on slides 2, 3 and 6",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "postmark",
+    "red",
+    "stamp"
+   ]
+  },
+  "E825": {
+   "name": "headline over body text with no art on slide 4",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "body",
+    "headline",
+    "no",
+    "text"
+   ]
+  },
+  "E826": {
+   "name": "purple engraved animal and object prints (moose, eagle, horse, bull)",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "bull",
+    "eagle",
+    "engrav",
+    "horse",
+    "moose",
+    "object",
+    "print",
+    "purple"
+   ]
+  },
+  "E827": {
+   "name": "envelope with purple wash on a pale ground",
+   "aliases": [],
+   "concepts": [
+    "envelope",
+    "ground",
+    "pale",
+    "purple",
+    "wash"
+   ]
+  },
+  "E828": {
+   "name": "red circular postmark ring over a stamp",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "postmark",
+    "red",
+    "stamp"
    ]
   }
  },
@@ -7899,23 +7971,19 @@
   "evening-2026-12-17": {
    "elements": [
     "E809",
-    "E817",
-    "E820",
+    "E826",
+    "E828",
+    "E827",
     "E811",
-    "E734",
-    "E821",
-    "E822",
-    "E823"
+    "E030"
    ],
    "phrases": [
-    "perforated postage-stamp frame holding an engraved animal print (moose, eagle, unicorn) on slides 1-7",
-    "purple engraved object prints (car, wine bottle, gears, shoe, fish, gem) inside stamp frames",
+    "perforated postage-stamp frames holding engraved pictures",
+    "purple engraved animal and object prints (moose, eagle, horse, bull)",
     "red circular postmark ring over a stamp",
-    "paper letter with pen and red wax seal (slide 6)",
-    "numbered rows list with big numerals (slide 2-3)",
-    "headline over body text with no art (slide 4)",
-    "card grid of small stamp tiles (slide 5)",
-    "solo end card with text only"
+    "envelope with purple wash on a pale ground",
+    "wax seal beside fountain pen",
+    "giant numerals in numbered rows"
    ]
   }
  }

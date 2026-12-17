@@ -10,7 +10,7 @@ HOOK: India's 3 trade deals in 6 days: one signed.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast): Once in force, EU cars and wine get much cheaper in India.
 BODY 1 — insight: Three deals, three dates, three different stages; only the EU has legal documents signed.
-REHOOK 1: US tariff on eligible Indian goods falls to 17%; 1,850 categories exempt.
+REHOOK 1: US first stage: 17% tariff on eligible Indian goods; 1,850 exempt.
 BODY 2 — insight: Canada's talks ended, but nothing is signed; no duty cut until signing.
 REHOOK 2: EU access opens for Indian textiles, apparel, leather, marine and gems.
 BODY 3 — insight: The EU list stays a plan until both sides approve.

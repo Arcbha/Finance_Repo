@@ -88,14 +88,18 @@
   {
    "stage": "cover-loop",
    "at": "2026-12-17T17:11:33Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-17T17:25:19Z",
+   "note": "cold read score 3<4 after 2 rounds: approvals message repeated across slides 3/4/7/8, 250,000-vehicle quota unexplained, slide 5 $ figures without a total"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover-loop",
- "next": "fresh re-review, cold read",
- "updated": "2026-12-17T17:11:33Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-17T17:25:19Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

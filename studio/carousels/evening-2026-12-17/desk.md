@@ -19,3 +19,6 @@ Open for the planner:
 - Slide 3 follow footer sits at the very bottom edge of the frame; confirm it is not clipped in the full-size PNG.
 - Motion loop on slides 1–7 not inspected (stills only); slide-review.json marks it not inspected.
 - Cover loop gate ("Cover moves") and "Sameness review" still failed on the last audit; this reader does not clear them.
+
+## Final (round 3)
+**Verdict: PASS** after copy fixes (slide 5, 7 wording, Goyal named) and layout fixes (slides 3, 4, 5). Cold read: 2 rounds, score 3 < 4; remaining flags = repeat of the approvals message across slides (kept as the post thesis) and unexplained quota.

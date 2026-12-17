@@ -28,14 +28,14 @@ RULE = color["hairline"]
 F = "../../../../engine/runtime/fonts"
 ART = "../assets/seedream"
 # editor 2026-12-17 art swap: slide 3 = the bull looking back at the ringed calendar; slide 7 = the treaty and pen (literal)
-PICTURE = {3: "slide-3b.png", 4: "slide-4b.png", 7: "slide-7b.png"}   # 2026-12-17 fix-round2: slide 4 = blank peeled stamp on envelope (no animal)
+PICTURE = {3: "slide-3c.png", 4: "slide-4c.png", 7: "slide-7b.png"}   # 2026-12-17 fix-round2: slide 4 = blank peeled stamp on envelope (no animal)
 
 # picture zone per slide: art top offset T (px) in the 1080×1350 frame; plate = [y0, y1] full width carries the words.
 # The art is drawn at full width, so the stamps of each picture sit where the layout needs them.
 LAYOUT = {
     2: {"T": 523, "plate": (120, 1002), "pad": 30},    # numbered: words top, stamps below (bottom crop 0)
     3: {"T": 741, "plate": (120, 868), "pad": 16, "W": 973, "H": 1216, "L": 53},   # bullets: words top, stamps below, follow footer bottom
-    4: {"T": 505, "plate": (120, 702), "pad": 30},    # para: words top, moose stamp below (head whole, mane cropped)
+    4: {"T": 702, "plate": (120, 702), "pad": 30, "W": 1080, "H": 648, "L": 0},   # picture zone 702–1350: slide-4c = slide-4b cropped to the envelope + stamp (2026-12-17 fix-round3), aspect kept    # para: words top, moose stamp below (head whole, mane cropped)
     5: {"T": 404, "plate": (120, 1000), "pad": 30},    # numbered cards: words top, three stamps below (crop 50 px)
     6: {"T": 138, "plate": (120, 702), "pad": 30},    # para: words top, four stamps below
     7: {"T": 123, "plate": (120, 953), "pad": 30},    # bullets: words top, three stamps below (crop 119 px, heads whole)
@@ -124,8 +124,8 @@ def slide2(s):
 def slide3(s):
     pal = s["palette"]
     # the follow line sits on a plum-outlined postal label (followCarrier), never a bare footer sentence (V-01)
-    follow = (f'<div class="g-plate-full" style="position:absolute;left:0;right:0;top:1310px;height:40px;background:{pal["ground"]}">'
-              f'<div style="position:absolute;left:72px;top:2px;padding:4px 16px;border:2px solid {COUNTER};background:{pal["ground"]}">'
+    follow = (f'<div class="g-plate-full" style="position:absolute;left:0;right:0;top:1236px;height:66px;background:{pal["ground"]}">'
+              f'<div style="position:absolute;left:72px;top:12px;padding:4px 16px;border:2px solid {COUNTER};background:{pal["ground"]}">'
               f'<p style="margin:0;font-size:24px;line-height:1.3;font-weight:600;color:{COUNTER}">{mk(s["follow"])}</p></div></div>')
     return section(3, s, plate(3, head(s) + block(s), pal["ground"]) + follow)
 

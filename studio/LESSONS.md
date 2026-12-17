@@ -31,8 +31,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** evening-2026-12-17 — review is older than the latest render — review again
-- **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Picture resolution — failed in 8 of the last 10 posts
 - **Last seen:** evening-2026-12-17 — option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
@@ -59,9 +59,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 8 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** evening-2026-12-17 — slide 1: missing explanation on render
-- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
-- **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → bm-20261207-172447-shots-30-evening-2026-12-17; `artShelf.why` → postage stamps = goods crossing borders; three stamps for three deals, one postm
+- **Last seen:** evening-2026-12-17 — slide 5: name the subject in a short headline
+- **Cleared before** on evening-2026-12-17 by changing: `slides[4].heading` → Eligible Indian goods now face a 17% US tariff; 1,850 categories exempt.
+- **Cleared before** on evening-2026-12-17 by changing: `slides[4].heading` → US first stage: eligible Indian goods face 17% tariff; 1,850 categories exempt.
 
 ## Words per slide — failed in 7 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
@@ -110,6 +110,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 - **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 
+## Text on clear ground — failed in 6 of the last 10 posts
+- **Needs:** every line ≥ 4.5:1 (headings ≥ 3.0:1) against the pixels behind it, and no busy picture under body text — art never runs under the words (§4)
+- **Last seen:** evening-2026-12-17 — slide 5: “exports in 1,850+ catego” 1.71:1 over the picture (≥ 4.5)
+- **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-17 by changing: `slides[4].heading` → US first stage: 17% tariff on eligible Indian goods; 1,850 exempt.
+
 ## Follow visible — failed in 6 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
 - **Last seen:** postmarket-2026-12-17 — slide 3: "Follow The Rupee Magazine" not visible on the render
@@ -128,12 +134,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-16 by changing: `slides[1].image` → studio/carousels/premarket-2026-12-16/build/slide-2.png; `slides[1].kicker` → The set-up; `slides[1].leaderFace` → none; `slides[1].medium` → photo
 - **Cleared before** on postmarket-2026-12-17 by changing: `leaderFace.photo` → assets/leaders/ramdev-x4.png; `slides[0].chromeColors.swipeBg` → #F4BC1C; `slides[0].chromeColors.wmBg` → #F4BC1C; `slides[1].chromeColors.swipeBg` → #FAF1DE
 
-## Text on clear ground — failed in 5 of the last 10 posts
-- **Needs:** every line ≥ 4.5:1 (headings ≥ 3.0:1) against the pixels behind it, and no busy picture under body text — art never runs under the words (§4)
-- **Last seen:** premarket-2026-12-17 — slide 3: “Follow The Rupee Magazin” 4.38:1 over the picture (≥ 4.5)
-- **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
-
 ## Carousel chrome zones — failed in 5 of the last 10 posts
 - **Last seen:** postmarket-2026-12-17 — text in the bar/footer zone: Two down days, then   → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
 - **Cleared before** on postmarket-2026-12-17-cover by changing: `coverTest.base` → assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser; `coverTest.dek` → Two down days, then a flat close; the price worries stayed.; `dek` → Two down days, then a flat close; the price worries stayed.
@@ -144,6 +144,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-17 — slide 1: 112px 'India's 3 trade deals in'
 - **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → bm-20261207-172447-shots-30-evening-2026-12-17; `artShelf.why` → postage stamps = goods crossing borders; three stamps for three deals, one postm
+
+## Script words only — failed in 5 of the last 10 posts
+- **Needs:** every word on a slide comes from its public fields; briefs (art, artFact, look, motif, note, followCarrier …) never reach the picture (§7)
+- **Last seen:** evening-2026-12-17 — slide 7: “US deal protects:” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture
+- **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Grid crop — failed in 5 of the last 10 posts
 - **Last seen:** evening-2026-12-17 — 'India's 3 trade de' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges
@@ -161,12 +167,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-17 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [2, 4, 6, 8]
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[1].chromeColors.swipeBg` → #F8FAFB; `slides[1].chromeColors.wmBg` → #F8FAFB; `slides[1].dek` → For investors, two falling sessions came first; the index ended near where it be; `slides[1].palette.ground` → #F8FAFB
 - **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
-
-## Script words only — failed in 4 of the last 10 posts
-- **Needs:** every word on a slide comes from its public fields; briefs (art, artFact, look, motif, note, followCarrier …) never reach the picture (§7)
-- **Last seen:** postmarket-2026-12-17 — slide 2: “Yahoo and Mint both put Nifty's open” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 3: “Next: where it came from.” is not in the slide's script (heading/dek/kicker
-- **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[2]` → The toll counts fees, taxes and levies, and skips brokerage.; `slides[2].copy[3]` → The toll counts fees, taxes and levies, and skips brokerage.; `slides[2].dek` → India's index-futures traders pay the world's highest toll. April's tax hike did
-- **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Jargon explained — failed in 3 of the last 10 posts
 - **Needs:** a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12)
