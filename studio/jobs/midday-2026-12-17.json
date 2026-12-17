@@ -77,18 +77,22 @@
   {
    "stage": "render-1",
    "at": "2026-12-17T17:36:47Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-17T17:45:28Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "blocked",
- "stage": "render-1",
- "next": "carousel.py render, audit",
- "updated": "2026-12-17T17:36:47Z",
+ "stage": "review",
+ "next": "fix round 1 (freshness, desk, audit), re-render, cover loop last",
+ "updated": "2026-12-17T17:45:28Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "render 1",
+ "agent": "desk-editor",
+ "progress": "review: freshness + desk final",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,

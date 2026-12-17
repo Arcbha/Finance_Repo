@@ -22,6 +22,17 @@
         "subject": "a gold coin resting on a loan application form, a pledge stamp beside it",
         "kind": "metaphor",
         "why": "one idea: gold is the collateral behind the loan"
+      },
+      "chromeColors": {
+        "wm": "#16181D",
+        "brand": "#A8301A",
+        "swipe": "#16181D",
+        "wmBg": "#F6F5F0",
+        "swipeBg": "#D4A72C"
+      },
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#A8301A"
       }
     },
     {
@@ -59,7 +70,13 @@
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-17/assets/seedream/slide-2.png"
       ],
-      "artFact": "gold loans as a share of each lender's book: the first boat nearly all gold, the second about half"
+      "artFact": "gold loans as a share of each lender's book: the first boat nearly all gold, the second about half",
+      "frame": 0,
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#7E5B0C"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -106,7 +123,17 @@
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-17/assets/seedream/slide-3.png"
       ],
-      "artFact": "three RBI caps, one lower per loan size, drawn as the notched pier's three notches"
+      "artFact": "three RBI caps, one lower per loan size, drawn as the notched pier's three notches",
+      "frame": 0,
+      "palette": {
+        "ground": "#DCEBE2",
+        "accent": "#1F6B52"
+      },
+      "copy": [
+        "Follow The Rupee Magazine for the rule behind every gold loan."
+      ],
+      "followCarrier": "a small outlined azurite tag on the mint ground",
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -136,7 +163,13 @@
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-17/assets/seedream/slide-4.png"
       ],
-      "artFact": "a loan that outgrows its gold: the scale pan of gold is lifted above the banknotes"
+      "artFact": "a loan that outgrows its gold: the scale pan of gold is lifted above the banknotes",
+      "frame": 0,
+      "palette": {
+        "ground": "#E1E7F4",
+        "accent": "#A8301A"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -165,7 +198,13 @@
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-17/assets/seedream/slide-5.png"
       ],
-      "artFact": "a gold bar cracked across the lender's ledger: the lender's book carries the risk"
+      "artFact": "a gold bar cracked across the lender's ledger: the lender's book carries the risk",
+      "frame": 0,
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#A8301A"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -201,7 +240,13 @@
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-17/assets/seedream/slide-6.png"
       ],
-      "artFact": "two stacks of sealed pledge bundles of clearly different height, the lenders' growth"
+      "artFact": "two stacks of sealed pledge bundles of clearly different height, the lenders' growth",
+      "frame": 0,
+      "palette": {
+        "ground": "#DCEBE2",
+        "accent": "#7E5B0C"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "clip",
@@ -229,7 +274,13 @@
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-17/assets/seedream/slide-7.png"
       ],
-      "artFact": "many moored boats on one gold river: the whole sector rides on one level"
+      "artFact": "many moored boats on one gold river: the whole sector rides on one level",
+      "frame": 0,
+      "palette": {
+        "ground": "#E1E7F4",
+        "accent": "#2B4C8C"
+      },
+      "chromeInk": "dark"
     },
     {
       "type": "end",
@@ -244,8 +295,30 @@
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-17/assets/seedream/slide-8.png"
       ],
-      "artFact": "one gold wave crest: the cushion's edge"
+      "artFact": "one gold wave crest: the cushion's edge",
+      "palette": {
+        "ground": "#F6F5F0",
+        "accent": "#D4A72C"
+      },
+      "chromeInk": "dark"
     }
   ],
-  "caption": "Gold is the cushion under every gold loan. When it falls, the lender's book feels it.\nRBI caps a gold loan at 85%, 80% or 75% of the gold's value, by loan size, and the cap holds every day.\nFor education, not advice."
+  "caption": "Gold is the cushion under every gold loan. When it falls, the lender's book feels it.\nRBI caps a gold loan at 85%, 80% or 75% of the gold's value, by loan size, and the cap holds every day.\nFor education, not advice.",
+  "artShelf": {
+    "bookmark": "editor-pick:bm-20261207-172447-shots-14",
+    "why": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the collateral; the cover took it and the post carries its medium"
+  },
+  "acronyms": [
+    "IIFL"
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": 3,
+    "REHOOK 1": 4,
+    "BODY 2": 5,
+    "REHOOK 2": 6,
+    "BODY 3": 7,
+    "FOLLOW": 8
+  }
 }

@@ -326,64 +326,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T06:15:47Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "AMD"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": null,
-     "to": "Indian investors face a lower open."
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "More Fed hikes are feared, and that weighs on tech.",
-     "to": "More hikes are feared."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "Wall Street snapped a losing streak.",
-     "to": "Higher rates weigh on tech."
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "Chip stocks rallied on a US–China report.",
-     "to": "Chip stocks rallied on US–China report."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
-     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "More Fed hikes are feared, and that weighs on tech.",
-     "to": "More hikes are feared."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Wall Street snapped a losing streak.",
-     "to": "Higher rates weigh on tech."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
-     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "Chip stocks rallied on a US–China report.",
-     "to": "Chip stocks rallied on US–China report."
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:23:20Z",
    "changed": 7,
    "changes": [
@@ -468,42 +410,27 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:45:25Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#D4A72C"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#F6F5F0"
+    }
+   ]
   }
  ],
  "Type ladder": [
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:35:53Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "coverTest.claim",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "PRE-MARKET",
-     "to": "Pre-market"
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
-     "to": "The trade deal is on paper — and chips sold off again overnight."
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "title",
-     "from": "The trade deal is signed — the AI trade is not",
-     "to": "Trade deal signed. The chip is cooling."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -666,6 +593,49 @@
      "path": "artShelf.why",
      "from": null,
      "to": "postage stamps = goods crossing borders; three stamps for three deals, one postm"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:41:30Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[5].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[6].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[7].chromeInk",
+     "from": null,
+     "to": "dark"
     }
    ]
   }
@@ -2643,142 +2613,6 @@
  ],
  "Text contrast": [
   {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:31:50Z",
-   "changed": 73,
-   "changes": [
-    {
-     "path": "slides[1].component",
-     "from": "lock",
-     "to": "data"
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": "GIFT Nifty points lower.",
-     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
-    },
-    {
-     "path": "slides[1].layout",
-     "from": "split-vertical",
-     "to": "centered-poster"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
-     "to": "photo"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": "#E23A2E",
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FAF6C8",
-     "to": "#E3F0F5"
-    },
-    {
-     "path": "slides[1].slot",
-     "from": "lock-in",
-     "to": "data"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold about −4%, near $3,683 an ounce.",
-     "to": "Gold fell about 4%, to near $3,683 an ounce."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Dollar index +0.9%.",
-     "to": "The dollar index rose 0.9% on the day."
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
-     "to": "photo"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": "#E23A2E",
-     "to": "#155E87"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#F3EC7A",
-     "to": "#FAF6C8"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:12:24Z",
-   "changed": 16,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#D9EFEC"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#D9EFEC"
-    },
-    {
-     "path": "slides[3].chromeColors.swipeBg",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[4].chromeColors.swipeBg",
-     "from": null,
-     "to": "#D9EFEC"
-    },
-    {
-     "path": "slides[4].chromeColors.wmBg",
-     "from": null,
-     "to": "#D9EFEC"
-    },
-    {
-     "path": "slides[5].chromeColors.swipeBg",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[5].chromeColors.wmBg",
-     "from": null,
-     "to": "#ECE6F4"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:52:55Z",
@@ -2951,20 +2785,70 @@
      "to": "#E4F1EC"
     }
    ]
-  }
- ],
- "Header contrast (pixels)": [
+  },
   {
-   "post": "evening-2026-12-16",
+   "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-16T18:15:47Z",
-   "changed": 0,
+   "at": "2026-12-17T17:41:30Z",
+   "changed": 7,
    "changes": [
     {
-     "path": "(no spec change: assets, page or engine)"
+     "path": "slides[1].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[2].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[3].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[4].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[5].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[6].chromeInk",
+     "from": null,
+     "to": "dark"
+    },
+    {
+     "path": "slides[7].chromeInk",
+     "from": null,
+     "to": "dark"
     }
    ]
   },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:45:25Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#D4A72C"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#F6F5F0"
+    }
+   ]
+  }
+ ],
+ "Header contrast (pixels)": [
   {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
@@ -3201,47 +3085,37 @@
      "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:43:01Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IIFL"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#16181D"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#16181D"
+    }
+   ]
   }
  ],
  "Spacing": [
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:52:55Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#FFFFFF",
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "India raised it in April 2026 to cool a retail boom.",
-     "to": "In April 2026 India raised it to cool a retail boom."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": "dark",
-     "to": null
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "India raised it in April 2026 to cool a retail boom.",
-     "to": "In April 2026 India raised it to cool a retail boom."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
@@ -3379,6 +3253,74 @@
      "path": "artShelf.bookmark",
      "from": "bm-20261207-172447-shots-30-evening-2026-12-17",
      "to": "20261207-172447-shots-30"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:40:03Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "editor-pick:bm-20261207-172447-shots-14"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#7E5B0C"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the rule behind every gold loan."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small azurite tag on the bottom edge"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1F6B52"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCEBE2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#E1E7F4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
     }
    ]
   }
@@ -4304,74 +4246,6 @@
  ],
  "Artwork shelf": [
   {
-   "post": "midday-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T09:56:15Z",
-   "changed": 22,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": "bm-20261128-191440-shots-46-midday-2026-12-09",
-     "to": "20261128-191440-shots-46"
-    },
-    {
-     "path": "caption",
-     "from": "Swiggy touched a record intraday low of ₹169 on 9 Dec, then bounced up to 10% as",
-     "to": "Swiggy Limited touched a record intraday low of ₹169 on 9 Dec, then bounced up t"
-    },
-    {
-     "path": "coverTest.claim",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "coverTest.world.headline",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "dinnerNumber.slide",
-     "from": null,
-     "to": "2"
-    },
-    {
-     "path": "rupeeMaths.text",
-     "from": "For example, ₹1 lakh in Swiggy at the December-2025 closing high is worth about ",
-     "to": "For example, ₹1 lakh in Swiggy Limited at the December-2025 closing high is wort"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#4A5675",
-     "to": "#10203E"
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "NSE: SWIGGY",
-     "to": "NSE: SWIGGY LIMITED"
-    },
-    {
-     "path": "slides[0].story",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Swiggy hit a record low, then rallied 10%",
-     "to": "Swiggy Limited hit a record low, then rallied 10%"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Swiggy hit ₹169 today, its lowest ever",
-     "to": "Swiggy Limited hit ₹169 today, its lowest ever."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T10:15:32Z",
@@ -4577,77 +4451,77 @@
      "to": "20261207-172447-shots-30"
     }
    ]
-  }
- ],
- "Type case": [
+  },
   {
-   "post": "evening-2026-12-16",
+   "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-16T17:45:23Z",
-   "changed": 78,
+   "at": "2026-12-17T17:40:03Z",
+   "changed": 18,
    "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "STT"
-    },
     {
      "path": "artShelf.bookmark",
      "from": null,
-     "to": "20261130-173110-shots-09"
+     "to": "editor-pick:bm-20261207-172447-shots-14"
     },
     {
      "path": "artShelf.why",
      "from": null,
-     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
+     "to": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the"
     },
     {
-     "path": "slides[0].chromeInk",
+     "path": "slides[1].palette.accent",
      "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
-     "to": "A $1 million round trip costs $550 here — the world's highest toll."
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.date",
-     "from": "#474B5A",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": "#FFF4D6",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": "#FFF4D6",
-     "to": null
+     "to": "#7E5B0C"
     },
     {
      "path": "slides[1].palette.ground",
-     "from": "#FFF4D6",
-     "to": "#EAF0FB"
+     "from": null,
+     "to": "#F6F5F0"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the rule behind every gold loan."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small azurite tag on the bottom edge"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1F6B52"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCEBE2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#E1E7F4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
     }
    ]
-  },
+  }
+ ],
+ "Type case": [
   {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
@@ -4907,6 +4781,34 @@
      "path": "slides[3].heading",
      "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
      "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:43:01Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IIFL"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#16181D"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#16181D"
     }
    ]
   }
@@ -5272,74 +5174,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:36:53Z",
-   "changed": 19,
-   "changes": [
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#B3260A"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#3546D6"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#F4F5F7",
-     "to": "#E4F3F7"
-    },
-    {
-     "path": "slides[2].art",
-     "from": null,
-     "to": "a thermal open hand palm-up on a cold server-rack aisle, fingers relaxing as the"
-    },
-    {
-     "path": "slides[2].follow",
-     "from": null,
-     "to": "own"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a thermal gauge strip across the page foot, its tick marks sliding right, the fo"
-    },
-    {
-     "path": "slides[2].followStyle",
-     "from": null,
-     "to": "gauge-strip"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#E4F3F7",
-     "to": "#FDE8DE"
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": "#F4F5F7",
-     "to": "#E4F3F7"
-    },
-    {
-     "path": "slides[5].palette.ground",
-     "from": "#E4F3F7",
-     "to": "#FDE8DE"
-    },
-    {
-     "path": "slides[6].palette.ground",
-     "from": "#F4F5F7",
-     "to": "#E4F3F7"
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Tomorrow's open, read before 9:15.",
-     "to": "One page each morning, built from the same overnight numbers you just read."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T15:56:30Z",
@@ -5608,6 +5442,74 @@
      "path": "slides[6].palette.ground",
      "from": null,
      "to": "#F3E8F0"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:40:03Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "editor-pick:bm-20261207-172447-shots-14"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#7E5B0C"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the rule behind every gold loan."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small azurite tag on the bottom edge"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1F6B52"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCEBE2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#E1E7F4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
     }
    ]
   }
@@ -5942,24 +5844,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:31:34Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a paper toll ticket printed with the follow line, held up at the foot of the sli"
-    },
-    {
-     "path": "slides[2].followStyle",
-     "from": null,
-     "to": "ticket"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T19:01:30Z",
@@ -6143,6 +6027,74 @@
      "path": "slides[2].cta",
      "from": null,
      "to": "Follow The Rupee Magazine to see which duty cut lands first."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:40:03Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "editor-pick:bm-20261207-172447-shots-14"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#7E5B0C"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the rule behind every gold loan."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small azurite tag on the bottom edge"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1F6B52"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCEBE2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#E1E7F4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
     }
    ]
   }
@@ -7583,74 +7535,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T16:18:54Z",
-   "changed": 30,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": null,
-     "to": "A loss on the books, a gain on the screen."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": null,
-     "to": "For Rico Auto Industries, close was ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cr"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": null,
-     "to": "Close, 16 Dec ₹103.24"
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": null,
-     "to": "Prior day, 15 Dec ₹98.56"
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": null,
-     "to": "Quarter, Q2 FY27 ₹26.3 crore loss"
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": null,
-     "to": "Revenue, Q2 FY27 ₹852.4 crore"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
-     "to": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": null,
-     "to": "₹225 crore more revenue, a quarter that still lost money."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": null,
-     "to": "Rico Auto Industries turned ₹852.4 crore of revenue into a loss. Operating cost "
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": null,
-     "to": "Revenue, Q2 FY27 ₹852.4 crore"
-    },
-    {
-     "path": "slides[4].copy[3]",
-     "from": null,
-     "to": "Operating cost, elevated ₹46 crore"
-    },
-    {
-     "path": "slides[4].copy[4]",
-     "from": null,
-     "to": "EBITDA ₹5.9 crore"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T16:24:29Z",
    "changed": 14,
    "changes": [
@@ -7748,6 +7632,69 @@
      "path": "slides[4].heading",
      "from": "US first stage: eligible Indian goods face 17% tariff; 1,850 categories exempt.",
      "to": "US first stage: 17% tariff on eligible Indian goods; 1,850 exempt."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:44:24Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "a small azurite tag on the bottom edge",
+     "to": "a small outlined azurite tag on the mint ground"
+    },
+    {
+     "path": "structure.BODY 1",
+     "from": null,
+     "to": "3"
+    },
+    {
+     "path": "structure.BODY 2",
+     "from": null,
+     "to": "5"
+    },
+    {
+     "path": "structure.BODY 3",
+     "from": null,
+     "to": "7"
+    },
+    {
+     "path": "structure.FOLLOW",
+     "from": null,
+     "to": "8"
+    },
+    {
+     "path": "structure.HOOK",
+     "from": null,
+     "to": "1"
+    },
+    {
+     "path": "structure.LOCK-IN",
+     "from": null,
+     "to": "2"
+    },
+    {
+     "path": "structure.REHOOK 1",
+     "from": null,
+     "to": "4"
+    },
+    {
+     "path": "structure.REHOOK 2",
+     "from": null,
+     "to": "6"
     }
    ]
   }
@@ -7894,54 +7841,6 @@
   {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T12:24:14Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[2].dek",
-     "from": "Prices vs a year earlier: November inflation hit 6.17%, above the RBI's 6% upper",
-     "to": "For households, November prices were 6.17% above a year earlier, past the RBI's "
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "For importers and travellers, this is early-trade data, so the day's close may d",
-     "to": "For investors and importers, this is early-trade data, so the day's close may di"
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "Shareholders: a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
-     "to": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300."
-    },
-    {
-     "path": "slides[4].fact",
-     "from": "Patanjali Foods about −9% intraday to ₹300 (BSE) vs ₹330 on 16 December; buyback",
-     "to": "Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu"
-    },
-    {
-     "path": "slides[4].who",
-     "from": "Patanjali Foods shareholders",
-     "to": "shareholders"
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Each figure is against a year earlier, from the same print.",
-     "to": "For households, each figure is against a year earlier, from the same print."
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "Each is a question the next print or session will answer.",
-     "to": "For investors, each is a question the next print or session will answer."
-    },
-    {
-     "path": "slides[7].dek",
-     "from": "One page for a flat close that still carried the inflation worry.",
-     "to": "One page for investors on a flat close that still carried the inflation worry."
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T12:42:07Z",
    "changed": 3,
    "changes": [
@@ -8005,22 +7904,37 @@
      "to": "US first stage: eligible Indian goods face 17% tariff; 1,850 categories exempt."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:43:01Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "IIFL"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#16181D"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#16181D"
+    }
+   ]
   }
  ],
  "Script words only": [
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:59:14Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "On 15 Dec the Nifty closed 25,900.60 and Sensex 84,459.91 — flat. GIFT Nifty nea",
-     "to": "On 15 Dec Nifty closed 25,900.60, Sensex 84,459.91 — flat. Indian investors: GIF"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -8131,6 +8045,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:40:03Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "editor-pick:bm-20261207-172447-shots-14"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#7E5B0C"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the rule behind every gold loan."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a small azurite tag on the bottom edge"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1F6B52"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCEBE2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#E1E7F4"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#A8301A"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#F6F5F0"
     }
    ]
   }
