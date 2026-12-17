@@ -27,6 +27,7 @@
     {
       "type": "clip",
       "slot": "data",
+      "art": "two lacquered cargo boats seen from above on still gold-leaf water: the first loaded almost all gold, the second about half gold and half azurite bales (proportion only; the bars carry the figures)",
       "layout": "split-horizontal",
       "look": "ledger-share-bars",
       "motif": "bars",
@@ -57,6 +58,14 @@
     {
       "type": "clip",
       "slot": "signature-follow",
+      "art": "the notched stone pier close up, gold-leaf water lapping at the middle notch, one azurite boat roped tight; a gofun-mist plate behind the text, the still upper ground kept clear",
+      "textOn": "plate",
+      "coverEcho": {
+        "element": "the gold river and the two azurite moored boats on the notched pier",
+        "cover": "the cover's gold river drops under two moored azurite boats; three notches on the pier mark the cap",
+        "s3": "the water now laps the middle notch and one boat is roped taut: the same pier seen close, acting out the cap as a gauge",
+        "context": "the cushion-shrinks mechanism of the cover, carried into the RBI tier rows"
+      },
       "layout": "stack-bottom",
       "look": "rbi-tier-ticket",
       "motif": "ticket",
@@ -92,6 +101,7 @@
       "slot": "explainer",
       "layout": "stack-top-left",
       "look": "jeweller-scale-explainer",
+      "art": "a balance beam in Rinpa ink contour: a rising pile of gold-leaf ingots on one pan, azurite-wrapped note bundles on the other, the gold pan lifting",
       "motif": "machine",
       "heading": "A 10% gold fall can push a ₹75 loan past its cap.",
       "dek": "Gold-loan borrowers hold a cushion that a price fall can use up.",
@@ -113,6 +123,7 @@
     {
       "type": "clip",
       "slot": "wild",
+      "art": "a gold-leaf bar with a hairline vermilion crack lying diagonally across an open painted ledger with blank ink-ruled columns",
       "layout": "diagonal",
       "look": "cracked-ledger-wild",
       "motif": "table",

@@ -60,14 +60,19 @@
   {
    "stage": "cover-final",
    "at": "2026-12-17T08:01:05Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T08:31:44Z",
+   "note": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-final",
  "next": "slide art 2-8",
- "updated": "2026-12-17T08:01:05Z",
+ "updated": "2026-12-17T08:31:44Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -97,5 +102,6 @@
   "failovers": 0,
   "finished": "2026-12-17T07:30:21+00:00",
   "kind": "midday"
- }
+ },
+ "blocked": "Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop)."
 }
