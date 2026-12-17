@@ -9,23 +9,53 @@
   "created": "2026-12-17",
   "dateLabel": "17 December 2026 · explained",
   "status": "cover-options",
-  "size": [1080, 1350],
-  "scale": 2,
-  "references": ["studio/carousels/evening-2026-12-17/palette-seeds.jpg"],
-  "concepts": [
-    {"id": "a", "kind": "same-art", "from": "art", "what": "three stamps, one postmarked: the editor's stamp art reimagined"},
-    {"id": "c", "kind": "wild", "from": "story", "what": "one container landed on the quay deck, two still hang from the cranes"}
+  "size": [
+    1080,
+    1350
   ],
-  "moves": ["manes ripple on the two clean stamps", "cranes sway, boxes swing out of phase"],
+  "scale": 2,
+  "references": [
+    "studio/carousels/evening-2026-12-17/palette-seeds.jpg"
+  ],
+  "concepts": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "from": "art",
+      "what": "three stamps, one postmarked: the editor's stamp art reimagined"
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "from": "story",
+      "what": "one container landed on the quay deck, two still hang from the cranes"
+    }
+  ],
+  "moves": [
+    "manes ripple on the two clean stamps",
+    "cranes sway, boxes swing out of phase"
+  ],
   "newMove": "three national emblems on stamps, one cancelled by a terracotta postmark: a stamp series that carries the count",
   "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-17-cover/color.json",
-  "fonts": {"display": "Bricolage Grotesque (a) / Archivo (c)", "body": "Inter"},
+  "fonts": {
+    "display": "Bricolage Grotesque (a) / Archivo (c)",
+    "body": "Inter"
+  },
   "layers": [],
-  "html": "concepts/a.html",
+  "html": "poster.html",
   "facts": [
-    {"text": "3 deals", "cite": "Canada 12 Dec, US 14 Dec, EU 16 Dec — notes.md evening-2026-12-17"},
-    {"text": "6 days", "cite": "12–16 Dec window — notes.md evening-2026-12-17"},
-    {"text": "one signed", "cite": "EU legal documents signed 16 Dec; Canada and US unsigned — notes.md evening-2026-12-17"}
+    {
+      "text": "3 deals",
+      "cite": "Canada 12 Dec, US 14 Dec, EU 16 Dec — notes.md evening-2026-12-17"
+    },
+    {
+      "text": "6 days",
+      "cite": "12–16 Dec window — notes.md evening-2026-12-17"
+    },
+    {
+      "text": "one signed",
+      "cite": "EU legal documents signed 16 Dec; Canada and US unsigned — notes.md evening-2026-12-17"
+    }
   ],
   "credits": [],
   "caption": "",
@@ -44,7 +74,7 @@
     "mode": "reimagine",
     "route": "reimagine",
     "artIsDrawing": false,
-    "artMedium": "brush-wash postage-stamp print (Seedream 5.5, pixels)",
+    "artMedium": "brush-wash postage-stamp print",
     "world": {
       "place": "a sheet of brush-wash postage stamps on dotted paper, one cancelled (a); a container quay under overcast sky (c)",
       "number": "3 deals, 1 signed",
@@ -61,11 +91,16 @@
       "looked": "bm-20261207-172447-shots-30, bm-20261207-172447-shots-29, bm-20261130-173110-shots-17",
       "chose": "bm-20261207-172447-shots-30-evening-2026-12-17",
       "why": "Postage stamps are how goods and letters cross borders; three stamps for three deals, the postmark marks the one signed.",
-      "taste": {"from": ["bm-20261207-172447-shots-30"], "took": "brush-wash stamp series, perforated edges, airy dotted paper"}
+      "taste": {
+        "from": [
+          "bm-20261207-172447-shots-30"
+        ],
+        "took": "brush-wash stamp series, perforated edges, airy dotted paper"
+      }
     },
-    "base": "assets/seedream/option-a.png",
+    "base": "assets/seedream/option-a-up.png",
     "language": {
-      "medium": "brush-wash stamp print",
+      "medium": "brush-wash postage-stamp print",
       "kept": "perforated stamp edges, profile animals with closed eyes, flame-like manes, mottled grain, dotted paper",
       "fresh": "three national emblems (moose, eagle, bull) in plum ink; a terracotta postmark on one stamp only"
     }

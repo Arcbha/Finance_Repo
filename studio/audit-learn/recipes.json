@@ -1,24 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "postmarket-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T10:25:35Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "artifacts.art.src",
-     "from": "assets/seedream/option-a.png",
-     "to": "assets/seedream/option-a-x2.10938.png"
-    },
-    {
-     "path": "seedreamAsset",
-     "from": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a.png",
-     "to": "studio/posters/postmarket-2026-12-16-cover/assets/seedream/option-a-x2.10938.png"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T14:53:37Z",
@@ -137,6 +119,19 @@
      "to": "Two down days, then a flat close; the price worries stayed."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T16:22:21Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "html",
+     "from": "concepts/a.html",
+     "to": "poster.html"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -211,17 +206,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "evening-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T14:53:18Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16-cover",
    "kind": "poster",
@@ -321,6 +305,19 @@
      "path": "coverTest.baseNote",
      "from": null,
      "to": "Seedream 5.5 i2i on the ×4 upscale of the reserved bookmark"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T16:22:21Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "html",
+     "from": "concepts/a.html",
+     "to": "poster.html"
     }
    ]
   }
@@ -3881,17 +3878,6 @@
  ],
  "Grid crop": [
   {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T07:29:10Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T14:53:41Z",
@@ -3932,6 +3918,19 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T16:22:21Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "html",
+     "from": "concepts/a.html",
+     "to": "poster.html"
     }
    ]
   }
