@@ -318,7 +318,7 @@ class FlashFirstTests(unittest.TestCase):
         import os, studio_prompt
         primary = studio_models.routing()["primary"]
         self.assertEqual(primary["mode"], "planner")
-        self.assertEqual(primary["planner_order"], ["claude-sonnet", "sol"])     # Sonnet full → Sol, and vice versa
+        self.assertEqual(primary["planner_order"], ["sol", "claude-sonnet"])     # editor 2026-12-17: Sol first, Sonnet when Sol is full
         text = self.premarket_prompt("planner")
         self.assertIn("engine/flash_agent.py --stage", text)
         self.assertIn("copy_lines.py test", text)
