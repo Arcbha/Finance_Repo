@@ -18,16 +18,20 @@
   {
    "stage": "copy",
    "at": "2026-12-17T14:15:37Z"
+  },
+  {
+   "stage": "fresh-brief",
+   "at": "2026-12-17T14:16:23Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
+ "stage": "fresh-brief",
  "next": "cover options",
- "updated": "2026-12-17T14:15:37Z",
+ "updated": "2026-12-17T14:16:23Z",
  "branch": "main",
  "where": "github",
- "agent": "sonnet",
+ "agent": "flash",
  "progress": ""
 }
