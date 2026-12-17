@@ -154,9 +154,9 @@
         "why": "the scale is the loan-to-value in one picture"
       },
       "items": [
-        "Gold worth ₹100 backs a ₹75 loan: the loan is 75% of the gold (illustration).",
+        "Gold worth ₹100 backs a ₹75 loan (illustration).",
         "Gold falls 10%: the same gold is now worth ₹90.",
-        "The loan is now 83% of the gold's value, above the 75% cap."
+        "The loan is now 83% of the gold's value, above its cap."
       ],
       "src": "studio/carousels/midday-2026-12-17/build/slide-4.png",
       "medium": "editor-art",
@@ -179,10 +179,10 @@
       "look": "cracked-ledger-wild",
       "motif": "table",
       "heading": "Muthoot and IIFL carry the risk when gold falls.",
-      "dek": "A gold fall leaves each loan with less backing against its cap.",
+      "dek": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thins.",
       "block": "para",
       "copy": [
-        "The cap is measured on the day, so every price move counts."
+        "RBI measures the loan against the gold's price on that day, so every price move counts."
       ],
       "who": "lenders",
       "fact": "RBI directions: loan-to-value must hold through the whole tenor, measured on the day.",
@@ -212,7 +212,7 @@
       "look": "lender-cards-proof",
       "motif": "file",
       "heading": "Muthoot and IIFL grew their gold loans sharply in a year.",
-      "dek": "Gold-loan books, the loans each lender holds against gold, grew fast to 30 September 2026. More loans means more borrowers depending on gold's price.",
+      "dek": "Lenders grew their gold-loan books fast, to 30 September 2026. More loans means more borrowers depending on gold's price.",
       "block": "rows",
       "rows": [
         {
@@ -254,10 +254,10 @@
       "look": "watch-list-explainer",
       "motif": "object",
       "heading": "Muthoot and IIFL are only as safe as gold's price.",
-      "dek": "RBI's gold-loan cap had to be followed from 1 April 2026.",
+      "dek": "RBI's cap has applied to lenders since 1 April 2026.",
       "block": "para",
       "copy": [
-        "Each gold loan rests on the gold pledged for it."
+        "Each loan lenders hold rests on the gold pledged for it."
       ],
       "who": "lenders",
       "fact": "RBI directions: compliance no later than 1 April 2026; loan-to-value must hold through the tenor on each day.",
@@ -286,7 +286,7 @@
       "layout": "centered-poster",
       "look": "solo-follow-end",
       "follow": "own",
-      "line": "Gold is the collateral behind every gold loan.",
+      "line": "Gold is the collateral behind each loan. Watch its price.",
       "cta": "Follow The Rupee Magazine for the next lender story.",
       "src": "studio/carousels/midday-2026-12-17/build/slide-8.png",
       "medium": "editor-art",

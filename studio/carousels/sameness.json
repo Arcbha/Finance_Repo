@@ -116,7 +116,11 @@
     "banded picture strip on top with text below",
     "photo strip fading into the foot of the slide",
     "headline on top, photo strip fading into the foot",
-    "picture band at the top with headline and rows at the foot"
+    "picture band at the top with headline and rows at the foot",
+    "picture band at the top then headline over body over rate rows (slides 3, 6)",
+    "serif headline stacked at the foot under the photo strip",
+    "picture band above headline and rate rows",
+    "picture band above headline, body and rows (shared with evening-2026-12-11 slide 3)"
    ],
    "concepts": [
     "frame",
@@ -143,7 +147,10 @@
     "gold bar on open ledger book",
     "open ledger book at the foot",
     "balance scale with gold coins and cash",
-    "gold bar on a ledger book"
+    "gold bar on a ledger book",
+    "gold bar on a ledger at the foot (slide 5)",
+    "gold bar on a ledger at the foot",
+    "gold bar on ledger"
    ],
    "concepts": [
     "coin",
@@ -490,7 +497,11 @@
    "aliases": [
     "headline over a three-row list block on a light ground (slide 4)",
     "headline over two horizontal bars on a light ground",
-    "numbered three-row list under the headline"
+    "numbered three-row list under the headline",
+    "headline over two horizontal bars on a light ground (slide 2)",
+    "picture strip above headline over three-row rate list (slide 3)",
+    "numbered three-row list under the headline (slide 4)",
+    "numbered three-row list"
    ],
    "concepts": [
     "block",
@@ -637,7 +648,8 @@
     "photo crop window card at the top (slide 4)",
     "framed tote photo card above the closing line (slide 8)",
     "crop of the diorama as rounded photo card",
-    "rounded photo card of 3d machinery"
+    "rounded photo card of 3d machinery",
+    "photo crop window card at the top (slides 3, 6)"
    ],
    "concepts": [
     "card",
@@ -1405,7 +1417,10 @@
    "name": "serif headline stacked at the foot under the photo strip",
    "aliases": [
     "headline and rows of figures over picture foot, same stack as midday-2026-12-11 slide 05",
-    "headline and rows of figures over picture foot"
+    "headline and rows of figures over picture foot",
+    "headline over big figures rows (slide 6)",
+    "headline over two figure rows with percent growth (slide 6)",
+    "figure rows with growth"
    ],
    "concepts": [
     "foot",
@@ -5110,7 +5125,9 @@
   },
   "E629": {
    "name": "framed painted illustration card at the top of slides 2, 3, 6",
-   "aliases": [],
+   "aliases": [
+    "framed painted illustration card at the top of slides 3, 6"
+   ],
    "concepts": [
     "card",
     "frame",
@@ -6870,7 +6887,9 @@
   "E831": {
    "name": "balance scale holding gold",
    "aliases": [
-    "balance scale with gold heap and banknote pile"
+    "balance scale with gold heap and banknote pile",
+    "balance scale with gold and notes picture at the foot (slide 4)",
+    "balance scale picture"
    ],
    "concepts": [
     "balance",
@@ -7127,7 +7146,10 @@
   },
   "E857": {
    "name": "one gold-leaf screen painting cropped differently on every slide",
-   "aliases": [],
+   "aliases": [
+    "one painted gold-leaf screen cropped differently on every slide (photo-crop world)",
+    "gold-leaf screen painting cropped on every slide"
+   ],
    "concepts": [
     "cropp",
     "differently",
@@ -7144,6 +7166,91 @@
     "figure",
     "rows",
     "year-on-year"
+   ]
+  },
+  "E859": {
+   "name": "small framed note under headline on pale slide (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "headline",
+    "note",
+    "pale"
+   ]
+  },
+  "E860": {
+   "name": "gold bar on a ledger at the foot (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "gold",
+    "ledger"
+   ]
+  },
+  "E861": {
+   "name": "gold bar on a ledger at the foot",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "gold",
+    "ledger"
+   ]
+  },
+  "E862": {
+   "name": "gold bar on a ledger at the foot",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "gold",
+    "ledger"
+   ]
+  },
+  "E863": {
+   "name": "headline over bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline"
+   ]
+  },
+  "E864": {
+   "name": "grain",
+   "aliases": [],
+   "concepts": [
+    "grain"
+   ]
+  },
+  "E865": {
+   "name": "headline over bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline"
+   ]
+  },
+  "E866": {
+   "name": "grain",
+   "aliases": [],
+   "concepts": [
+    "grain"
+   ]
+  },
+  "E867": {
+   "name": "headline over bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline"
+   ]
+  },
+  "E868": {
+   "name": "grain",
+   "aliases": [],
+   "concepts": [
+    "grain"
    ]
   }
  },
@@ -8318,85 +8425,27 @@
   "midday-2026-12-17": {
    "elements": [
     "E857",
-    "E829",
+    "E867",
+    "E629",
+    "E037",
     "E039",
-    "E005",
-    "E087",
-    "E090",
-    "E117",
-    "E149",
-    "E159",
-    "E165",
-    "E172",
-    "E319",
-    "E320",
-    "E343",
-    "E358",
-    "E411",
-    "E416",
-    "E418",
-    "E456",
-    "E484",
-    "E486",
-    "E487",
-    "E504",
-    "E505",
-    "E506",
-    "E520",
-    "E537",
-    "E541",
-    "E547",
-    "E557",
-    "E558",
-    "E563",
-    "E566",
-    "E567",
-    "E568",
-    "E582",
-    "E583",
-    "E611",
-    "E619",
-    "E654",
-    "E655",
-    "E719",
-    "E721",
-    "E748",
-    "E758",
-    "E760",
-    "E766",
-    "E770",
-    "E782",
-    "E789",
-    "E796",
-    "E837",
-    "E838",
-    "E839",
-    "E840",
-    "E849",
-    "E851",
-    "E856",
+    "E831",
     "E006",
-    "E270",
-    "E462",
-    "E601",
-    "E668",
-    "E723",
-    "E808",
-    "E858",
-    "E598",
+    "E171",
+    "E868",
     "E632"
    ],
    "phrases": [
-    "one gold-leaf screen painting cropped differently on every slide",
-    "blue boat on gold waves",
-    "headline over two horizontal bars on a light ground",
-    "picture band at the top with headline and rows at the foot",
-    "balance scale with gold coins and cash",
-    "gold bar on a ledger book",
-    "numbered three-row list under the headline",
-    "figure rows with year-on-year deltas",
-    "headline in white box over picture on cover",
-    "plain headline and follow line on closing slide"
+    "gold-leaf screen painting cropped on every slide",
+    "headline over bars",
+    "framed painted illustration card at the top of slides 3, 6",
+    "white rounded text card over a cream ground",
+    "numbered three-row list",
+    "balance scale picture",
+    "gold bar on ledger",
+    "figure rows with growth",
+    "grain",
+    "closing slide headline over follow badge"
    ]
   }
  }

@@ -26,7 +26,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** evening-2026-12-17 — review is older than the latest render — review again
-- **Cleared before** on evening-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Editor art kept — failed in 9 of the last 10 posts
@@ -49,8 +49,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Edition copy — failed in 9 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** evening-2026-12-17 — slide 5: name the subject in a short headline
-- **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → The cap must hold every day, so a gold fall shrinks the cushion lenders hold.
-- **Cleared before** on midday-2026-12-17 by changing: `slides[1].dek` → Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a; `slides[2].dek` → Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh
+- **Cleared before** on midday-2026-12-17 by changing: `slides[5].dek` → Lenders grew their gold-loan books fast, to 30 September 2026. More loans means 
+- **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → A bigger share of gold backs each loan when gold falls, so lenders' cushion thin
 
 ## Picture resolution — failed in 8 of the last 10 posts
 - **Last seen:** evening-2026-12-17 — option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
@@ -78,8 +78,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Headline + dek — failed in 8 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
 - **Last seen:** evening-2026-12-17 — slide 1: the dek “India closed talks with Canada, the US a” is not on the slide
-- **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → The cap must hold every day, so a gold fall shrinks the cushion lenders hold.
 - **Cleared before** on midday-2026-12-17 by changing: `slides[1].dek` → Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a; `slides[2].dek` → Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh
+- **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → A bigger share of gold backs each loan when gold falls, so lenders' cushion thin
 
 ## Words per slide — failed in 7 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
@@ -105,6 +105,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-17 by changing: `slides[1].palette.accent` → #A8401F; `slides[1].palette.ground` → #F5F1E4; `slides[2].palette.accent` → #A8401F; `slides[2].palette.ground` → #F3E8F0
 
+## Follow slide — failed in 7 of the last 10 posts
+- **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
+- **Last seen:** postmarket-2026-12-17 — head "Follow The Rupee Magazine for the rupee and the next inflati" echoes midday-2026-12-16 sub ("Follow The Rupee Magazine for the next print.": 0.67 word overlap) — write a fresh line from this story; slide 3's follow line repeats the la
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
+- **Cleared before** on midday-2026-12-17 by changing: `slides[3].items[0]` → Gold worth ₹100 backs a ₹75 loan (illustration).; `slides[3].items[2]` → The loan is now 83% of the gold's value, above its cap.; `slides[4].dek` → A gold fall leaves each loan lenders hold with less backing against the cap.; `slides[6].copy[0]` → Each loan lenders hold rests on the gold pledged for it.
+
 ## Cover typography — failed in 6 of the last 10 posts
 - **Last seen:** midday-2026-12-17 — headline ink needs at least 54 px on each side for the grid crop
 - **Cleared before** on premarket-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
@@ -122,12 +128,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[2].bullets[2]`; `slides[2].foot` → Follow The Rupee Magazine
 - **Cleared before** on postmarket-2026-12-17 by changing: `caption` → Nifty ended flat after two down days, and inflation was still the thing investor; `leaderFace.photo` → studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png; `leaderFace.source` → https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg; `leaderFace.todo`
 
-## Follow slide — failed in 6 of the last 10 posts
-- **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
-- **Last seen:** postmarket-2026-12-17 — head "Follow The Rupee Magazine for the rupee and the next inflati" echoes midday-2026-12-16 sub ("Follow The Rupee Magazine for the next print.": 0.67 word overlap) — write a fresh line from this story; slide 3's follow line repeats the la
-- **Cleared before** on postmarket-2026-12-17 by changing: `slides[3].dek` → For investors and importers, a weaker rupee makes imports costlier; this is earl; `slides[5].heading` → Food prices rose 9.04%, the fastest of the three.; `slides[6].bullets[1]` → **Rupee:** whether it recovers Wednesday's level.; `slides[6].heading` → The rupee, inflation and Patanjali: what to watch.
-- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
-
 ## Type ladder — failed in 6 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 - **Last seen:** evening-2026-12-17 — slide 1: 112px 'India's 3 trade deals in'
@@ -137,8 +137,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Script words only — failed in 6 of the last 10 posts
 - **Needs:** every word on a slide comes from its public fields; briefs (art, artFact, look, motif, note, followCarrier …) never reach the picture (§7)
 - **Last seen:** evening-2026-12-17 — slide 7: “US deal protects:” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture
-- **Cleared before** on evening-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-17 by changing: `artShelf.bookmark` → editor-pick:bm-20261207-172447-shots-14; `artShelf.why` → the Rinpa gold-leaf painting whose line is "Gold is a neutral": gold leaf is the; `slides[1].palette.accent` → #7E5B0C; `slides[1].palette.ground` → #F6F5F0
+- **Cleared before** on midday-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Grid crop — failed in 6 of the last 10 posts
 - **Last seen:** evening-2026-12-17 — 'India's 3 trade de' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges

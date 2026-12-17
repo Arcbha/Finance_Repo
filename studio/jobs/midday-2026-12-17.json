@@ -85,14 +85,18 @@
   {
    "stage": "loop",
    "at": "2026-12-17T18:05:10Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-17T18:25:04Z",
+   "note": "Audit FAIL on 1 gate after 26 renders: Cover moves (slide 1 is the still; the cover loop was shot twice and reached 4.0 s seamless with the type clear, but peak motion 5% vs the 6% floor, so the loop was not attached). Desk-editor final: HOLD on the cold read (fresh reader score 3, needs 4: 'gold backs/is the collateral' and 'Muthoot and IIFL gold-loan dependence' told twice); desk's rename of the cover claim ('feel it' → sharper) not applied. Slide art 2–8 are Seedream (5.5 slide 2, 5.0 Flash 3–8); freshness PASS; grammar, spacing, editorial, follow, colour gates pass. Ledger stage art-2-5 and art-6-8 finished from this session."
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
- "status": "blocked",
- "stage": "loop",
- "next": "poster.py loop, review strip, clip on slide 1, final render",
- "updated": "2026-12-17T18:05:10Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-17T18:25:04Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",

@@ -1465,64 +1465,6 @@
  ],
  "Follow slide": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T15:58:54Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Rico Auto Industries flew parts as ocean transit stretched to ten weeks: about ₹",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Rico Auto paid for air freight. The margin took the bill.",
-     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
-     "to": null
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "The ₹46 crore landed in operating cost. EBITDA thinned to 0.7% on ₹852.4 crore r",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Rico Auto paid for air freight. The margin took the bill.",
-     "to": "Rico Auto Industries paid for air freight. Its margin paid the bill."
-    },
-    {
-     "path": "slides[3].para",
-     "from": "EBITDA was ₹5.9 crore, from ₹61.0 crore a year earlier.",
-     "to": null
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Follow The Rupee Magazine for the Q3 print and whether carmakers pay the freight",
-     "to": "Follow The Rupee Magazine for the next print."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "A ₹26.3 crore loss, a ₹46 crore freight bill, a stock up about 16% in a week.",
-     "to": "A loss the ledger booked, a rise the screen paid for."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:45:23Z",
@@ -1726,6 +1668,39 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
      "to": "Follow The Rupee Magazine for the rupee's next move after this close."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:11:12Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[3].items[0]",
+     "from": "Gold worth ₹100 backs a ₹75 loan: the loan is 75% of the gold (illustration).",
+     "to": "Gold worth ₹100 backs a ₹75 loan (illustration)."
+    },
+    {
+     "path": "slides[3].items[2]",
+     "from": "The loan is now 83% of the gold's value, above the 75% cap.",
+     "to": "The loan is now 83% of the gold's value, above its cap."
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "A gold fall leaves each loan with less backing against its cap.",
+     "to": "A gold fall leaves each loan lenders hold with less backing against the cap."
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "Each gold loan rests on the gold pledged for it.",
+     "to": "Each loan lenders hold rests on the gold pledged for it."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Gold is the collateral behind every gold loan.",
+     "to": "Gold is the collateral behind each loan. Watch its price."
     }
    ]
   }
@@ -3708,28 +3683,6 @@
  ],
  "Sameness review": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:10:48Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T18:21:35Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T06:33:28Z",
@@ -3755,6 +3708,28 @@
    "post": "midday-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:55:39Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:15:36Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:24:11Z",
    "changed": 0,
    "changes": [
     {
@@ -7415,74 +7390,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T05:57:22Z",
-   "changed": 19,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Sensex closed at 83,537.32, a fall of 1.09% on the day.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The Nifty 50 closed at 25,666.70, a fall of 0.90%.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The S&P 500 closed at 6,974.08, a gain of 1.17%.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "The Nasdaq closed at 23,448.50, a gain of 1.48%.",
-     "to": null
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex",
-     "to": "Wall Street's chipmakers rallied, but Indian investors face a lower open. The Se"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell ",
-     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
-    },
-    {
-     "path": "slides[2].fact",
-     "from": "AMD +9.30%, Micron +7.87% on 16 Dec; Fed raised rates a quarter-point last week;",
-     "to": "AMD 9.30% (+9.30%), Micron 7.87% (+7.87%) on 16 Dec; Fed raised rates a quarter-"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "For Indian IT investors, India signed three trade pacts in six days. Canada talk",
-     "to": "India signed three trade pacts in six days. Canada talks are nearly done, a firs"
-    },
-    {
-     "path": "slides[3].fact",
-     "from": "Three trade pacts in six days (12–16 Dec); Nifty IT +about 19% this quarter vs M",
-     "to": "Three trade pacts in six days (12–16 Dec); Nifty IT up 19% (+19%) this quarter v"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Nifty IT is up 19% this quarter. Asia's IT is down 28%.",
-     "to": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%."
-    },
-    {
-     "path": "slides[3].who",
-     "from": "Indian IT investors",
-     "to": "Indian IT stocks"
-    },
-    {
-     "path": "slides[4].bullets[0]",
-     "from": "Brent crude settled at $86.18 on 16 Dec, up from $83.17.",
-     "to": "Brent crude settled at $86.18 on 16 Dec, up 3.6% (+3.62%) from $83.17."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:34:17Z",
@@ -7539,6 +7446,19 @@
      "path": "slides[2].dek",
      "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
      "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:21:35Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].dek",
+     "from": "Each loan is a bigger share of its gold when gold falls, so lenders' cushion get",
+     "to": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thin"
     }
    ]
   }
@@ -7801,32 +7721,6 @@
  ],
  "Edition copy": [
   {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:17:50Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].heading",
-     "from": "Eligible Indian goods now face a 17% US tariff; 1,850 categories are exempt.",
-     "to": "Eligible Indian goods now face a 17% US tariff; 1,850 categories exempt."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:20:56Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].heading",
-     "from": "US first stage: eligible Indian goods face a 17% tariff; 1,850 categories exempt",
-     "to": "US first stage: eligible Indian goods face 17% tariff; 1,850 categories exempt."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:43:01Z",
@@ -7884,77 +7778,35 @@
      "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
     }
    ]
-  }
- ],
- "Script words only": [
+  },
   {
-   "post": "midday-2026-12-16",
+   "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-16T16:00:08Z",
-   "changed": 14,
+   "at": "2026-12-17T18:12:05Z",
+   "changed": 1,
    "changes": [
     {
-     "path": "slides[1].src",
-     "from": "studio/carousels/midday-2026-12-16/build/slide-2.png",
-     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png"
-    },
-    {
-     "path": "slides[1].srcSeedream",
-     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png",
-     "to": null
-    },
-    {
-     "path": "slides[2].src",
-     "from": "studio/carousels/midday-2026-12-16/build/slide-3.png",
-     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png"
-    },
-    {
-     "path": "slides[2].srcSeedream",
-     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png",
-     "to": null
-    },
-    {
-     "path": "slides[3].src",
-     "from": "studio/carousels/midday-2026-12-16/build/slide-4.png",
-     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png"
-    },
-    {
-     "path": "slides[3].srcSeedream",
-     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-4.png",
-     "to": null
-    },
-    {
-     "path": "slides[4].src",
-     "from": "studio/carousels/midday-2026-12-16/build/slide-5.png",
-     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png"
-    },
-    {
-     "path": "slides[4].srcSeedream",
-     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-5.png",
-     "to": null
-    },
-    {
-     "path": "slides[5].src",
-     "from": "studio/carousels/midday-2026-12-16/build/slide-6.png",
-     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png"
-    },
-    {
-     "path": "slides[5].srcSeedream",
-     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-6.png",
-     "to": null
-    },
-    {
-     "path": "slides[6].src",
-     "from": "studio/carousels/midday-2026-12-16/build/slide-7.png",
-     "to": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png"
-    },
-    {
-     "path": "slides[6].srcSeedream",
-     "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-7.png",
-     "to": null
+     "path": "slides[5].dek",
+     "from": "Gold-loan books, the loans each lender holds against gold, grew fast to 30 Septe",
+     "to": "Lenders grew their gold-loan books fast, to 30 September 2026. More loans means "
     }
    ]
   },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:21:35Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].dek",
+     "from": "Each loan is a bigger share of its gold when gold falls, so lenders' cushion get",
+     "to": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thin"
+    }
+   ]
+  }
+ ],
+ "Script words only": [
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
@@ -8065,6 +7917,17 @@
      "path": "slides[4].palette.ground",
      "from": null,
      "to": "#F6F5F0"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:18:36Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -9217,6 +9080,39 @@
      "path": "slides[2].dek",
      "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
      "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:11:12Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[3].items[0]",
+     "from": "Gold worth ₹100 backs a ₹75 loan: the loan is 75% of the gold (illustration).",
+     "to": "Gold worth ₹100 backs a ₹75 loan (illustration)."
+    },
+    {
+     "path": "slides[3].items[2]",
+     "from": "The loan is now 83% of the gold's value, above the 75% cap.",
+     "to": "The loan is now 83% of the gold's value, above its cap."
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "A gold fall leaves each loan with less backing against its cap.",
+     "to": "A gold fall leaves each loan lenders hold with less backing against the cap."
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "Each gold loan rests on the gold pledged for it.",
+     "to": "Each loan lenders hold rests on the gold pledged for it."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Gold is the collateral behind every gold loan.",
+     "to": "Gold is the collateral behind each loan. Watch its price."
     }
    ]
   }

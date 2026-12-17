@@ -25,3 +25,13 @@ Fixes
 3. Slide 3 dek and slide 8: slide 3 add what the cap is: "RBI caps the loan at a share of the gold's value: ₹75 on ₹100 of gold is 75%." Slide 8 "The loan book is the bet." becomes "The loan book rides on gold's price." Slide 2: label the bars "gold loans as % of loan book" in the dek ("Gold loans are 92% of Muthoot's loan book and 53% of IIFL's").
 Then re-run `python3 engine/cold_read.py run midday-2026-12-17`.
 Motion 1-8: Not reviewed (loop not shot).
+
+## Final (re-run 3)
+Verdict: HOLD (3 fixes). Fresh read re-run on the final exports (cold-read.json, hash current): score 3 < 4, so no PASS (E-105).
+Figures vs notes.md: all match. 92%/53% (C3, I3), 85/80/75 tiers (F8), Rs75 on Rs100 -> Rs90 -> 83% (75/90, labelled illustration), Rs1,93,212 cr +46% (C1), Rs65,729 cr +90% (I1), 1 April 2026 (F10). No Mint/Livemint or other outlet on screen. Slide 5 claims only the F9 rule (cap measured on the day); no top-up/auction or loss claim remains. Follow lines present (slide 3 accent, solo slide 8), no recap, no stale calendar hook.
+Cold read: NOT PASS. Slides 1, 3, 4, 5, 7 lose it; the same point (gold falls, lenders carry risk) is told on 2, 5, 7 and 1, 8.
+Fixes
+1. Slide 5 and 7 repeat slide 2/3. Slide 5 dek "A gold fall leaves each loan lenders hold with less backing against the cap." (garbled) becomes "When gold falls, each loan is a bigger share of its gold, so the gap RBI wants kept gets thinner." Slide 5 copy "The cap is measured on the day, so every price move counts." becomes "RBI measures the loan against the gold's price on that day, so every price move counts." Slide 7 heading and dek: keep the heading; dek "RBI's gold-loan cap had to be followed from 1 April 2026." becomes "RBI's cap has applied to lenders since 1 April 2026, so the gap is a rule, not a choice."
+2. Slide 3 dek: "Bigger loans get the lower cap, and it holds every day." becomes "The cap is the most RBI lets a lender lend against gold's value: ₹75 on ₹100 of gold is 75%. Bigger loans get a lower cap." Slide 4 first line "Gold worth ₹100 backs a ₹75 loan" becomes "Gold worth ₹100 backs a ₹75 loan (the above-₹5 lakh tier, 75%)"; leave the outcome unstated (F9 does not source top-up or auction).
+3. Slide 1 headline "feel it" is vague: use "When gold falls, Muthoot and IIFL's loans get riskier" or similar that names what they feel without a loss claim; slide 8 headline repeats slide 1, so change to "Gold's price sets how safe each gold loan is." Then re-run `python3 engine/cold_read.py run midday-2026-12-17` and re-run this desk.
+slide-review.json refreshed to the new export hash; motion1-8 stay "Not reviewed" (loop not in the post).

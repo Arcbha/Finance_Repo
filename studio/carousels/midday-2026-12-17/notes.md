@@ -74,7 +74,7 @@ BODY 2 — insight: Muthoot and IIFL carry the risk when gold falls.
 REHOOK 2: Muthoot and IIFL grew their gold loans sharply in a year.
 BODY 3 — insight: Muthoot and IIFL are only as safe as gold's price.
 CTA: Follow The Rupee Magazine for the rule behind every gold loan.
-FOLLOW: Gold is the collateral behind every gold loan.
+FOLLOW: Gold is the collateral behind each loan. Watch its price.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 
 ## Last line (provisional)
