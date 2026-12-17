@@ -1,47 +1,73 @@
 {
- "id": "premarket-2026-12-17",
- "started": "2026-12-17T03:18:29Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-17T03:18:29Z",
-   "note": "/premarket 2026-12-17"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-17T03:21:20Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-17T03:26:49Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-17T03:27:06Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-17T03:27:57Z"
-  },
-  {
-   "stage": "cover-pages",
-   "at": "2026-12-17T03:43:00Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-17T03:43:13Z",
-   "note": "COVER OPTIONS premarket-2026-12-17: two covers (a signal lamps · same art, c bouncing chip · wild) in RM Inbox → Studio → Cover options; pick one. Next: finish cover + loop, build slides 2–8 from cover-strategy.md (facts in notes.md; carousel.json holds slide 1 only)."
+  "id": "premarket-2026-12-17",
+  "started": "2026-12-17T03:18:29Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-17T03:18:29Z",
+      "note": "/premarket 2026-12-17"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-17T03:21:20Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-17T03:26:49Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-17T03:27:06Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-17T03:27:57Z"
+    },
+    {
+      "stage": "cover-pages",
+      "at": "2026-12-17T03:43:00Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T03:43:13Z",
+      "note": "COVER OPTIONS premarket-2026-12-17: two covers (a signal lamps · same art, c bouncing chip · wild) in RM Inbox → Studio → Cover options; pick one. Next: finish cover + loop, build slides 2–8 from cover-strategy.md (facts in notes.md; carousel.json holds slide 1 only)."
+    }
+  ],
+  "command": "/premarket 2026-12-17",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-pages",
+  "next": "carousel.py --options then block for cover pick",
+  "updated": "2026-12-17T03:43:13Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "poster-artist",
+  "progress": "",
+  "blocked": "COVER OPTIONS premarket-2026-12-17: two covers (a signal lamps · same art, c bouncing chip · wild) in RM Inbox → Studio → Cover options; pick one. Next: finish cover + loop, build slides 2–8 from cover-strategy.md (facts in notes.md; carousel.json holds slide 1 only).",
+  "cost": {
+    "session_pct": 49.0,
+    "weekly_pct": 4.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 49.0,
+        "weekly_pct": 4.0,
+        "minutes": 30.6
+      }
+    },
+    "tokens": {
+      "input": 44388,
+      "output": 84156,
+      "cache_read": 10153566,
+      "cache_write": 455233,
+      "total": 10737343
+    },
+    "minutes": 30.6,
+    "failovers": 0,
+    "finished": "2026-12-17T03:43:18+00:00",
+    "kind": "premarket"
   }
- ],
- "command": "/premarket 2026-12-17",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "cover-pages",
- "next": "carousel.py --options then block for cover pick",
- "updated": "2026-12-17T03:43:13Z",
- "branch": "main",
- "where": "github",
- "agent": "poster-artist",
- "progress": "",
- "blocked": "COVER OPTIONS premarket-2026-12-17: two covers (a signal lamps · same art, c bouncing chip · wild) in RM Inbox → Studio → Cover options; pick one. Next: finish cover + loop, build slides 2–8 from cover-strategy.md (facts in notes.md; carousel.json holds slide 1 only)."
 }
