@@ -26,16 +26,20 @@
   {
    "stage": "freshbrief",
    "at": "2026-12-17T07:20:15Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-17T07:24:17Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "freshbrief",
- "next": "cover options",
- "updated": "2026-12-17T07:20:15Z",
+ "stage": "cover-strategy",
+ "next": "cover assets",
+ "updated": "2026-12-17T07:24:17Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist",
  "progress": ""
 }
