@@ -1,0 +1,38 @@
+{
+ "slug": "postmarket-2026-12-17-cover",
+ "carousel": "postmarket-2026-12-17",
+ "created": "2026-12-17",
+ "status": "brief — Sol generates art (Seedream), writes a.html / c.html and renders",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Kept on edge",
+   "idea": "The editor's two-ink print figure pressing its temples, reimagined: a spirit level across the brow with its bubble dead centre (flat close) and a thermometer on the cap just past one tick (inflation over the 6% limit).",
+   "beats": "frontal stare; fingers rub the temples; level bubble centred; thermometer past the tick; claim on the flat turmeric band",
+   "route": "reimagine",
+   "mode": "reimagine",
+   "from": "story",
+   "storyMode": "metaphor",
+   "ref": "studio/editor-assets/postmarket-2026-12-17/cover-bm-20261130-173110-shots-19-postmarket-2026-12-17.jpg",
+   "artwork": {"chose": "bm-20261130-173110-shots-19-postmarket-2026-12-17", "looked": "bm-20261130-173110-shots-19"},
+   "html": "a.html",
+   "motion": {"action": "the fingertips press and rub the temples in small slow circles and the bubble in the spirit level trembles a hair left and right of centre, returning to centre", "still": "the face outline, the eyes, the thermometer, the turmeric field and the lower text band", "loop": "pingpong"}
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The level on the cooker",
+   "idea": "Real kitchen photograph: a turmeric-yellow spirit level balanced dead level on a steaming pressure cooker, tomatoes and a chilli beside it — the market held flat on top of the food-price heat.",
+   "beats": "wild because the market reading is a carpenter's tool on a household cooker: no figure, no chart, a photograph",
+   "route": "new",
+   "mode": "new",
+   "from": "story",
+   "storyMode": "metaphor",
+   "html": "c.html",
+   "motion": {"action": "a steady plume of steam rises and curls from the cooker's whistle and the bubble in the spirit level quivers around centre", "still": "the cooker body, the counter, the bowl, the tiles", "loop": "cycle"}
+  }
+ ],
+ "chosen": "a",
+ "why": "The cover is on the editor's art (60/40 share); the print's head-in-hands pose is the day's mood, and the level + thermometer act both numbers on one face."
+}
