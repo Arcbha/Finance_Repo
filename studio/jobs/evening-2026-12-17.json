@@ -22,16 +22,20 @@
   {
    "stage": "fresh-brief",
    "at": "2026-12-17T14:16:23Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-17T14:20:21Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fresh-brief",
+ "stage": "cover-strategy",
  "next": "cover options",
- "updated": "2026-12-17T14:16:23Z",
+ "updated": "2026-12-17T14:20:21Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist",
  "progress": ""
 }
