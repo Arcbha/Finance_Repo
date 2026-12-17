@@ -1,7 +1,7 @@
 {
   "primary": {"mode": "planner", "provider": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com/anthropic",
-              "workers": {"provider": "claude", "model": "haiku", "account_policy": "weekly-left",
-                          "note": "editor 2026-12-17: \"Whatever Deepseek was doing get it done via Haiku, lets see how it does. whatever other models were doing let them continue to do.\" Every Flash job (build stages via engine/flash_agent.py → the role server's worker, Market Now's Top 5, the copy-draft fallback, the reel builder) runs on Claude Haiku on the Claude plan accounts. Set provider back to \"deepseek\" to return to Flash."},
+              "workers": {"provider": "deepseek", "model": "haiku", "account_policy": "weekly-left",
+                          "note": "editor 2026-12-17: \"Whatever Deepseek was doing get it done via Haiku, lets see how it does. whatever other models were doing let them continue to do.\" Every Flash job (build stages via engine/flash_agent.py → the role server's worker, Market Now's Top 5, the copy-draft fallback, the reel builder) runs on Claude Haiku on the Claude plan accounts. Set provider back to \"deepseek\" to return to Flash.", "back_to_flash": "editor 2026-12-17 (evening): \"Nifty ended flat consumed almost 40% of the session … previously what deepseek used to consume .20 usd maybe was better fix this once and for all\" — the Haiku day: postmarket-2026-12-17 26M Claude tokens (108% of a session), premarket 31M, against ~$0.2–1 of Flash per post. Workers are DeepSeek Flash again; Flash balance below min_balance_usd → the Sol coordinator (Codex plan), never Haiku workers. Haiku workers also could not reach Seedream (no role-server socket: midday-2026-12-17 blocked)."},
               "planner_order": ["claude-sonnet", "sol"],
               "economics": {
                 "target_post_usd": 0.20,

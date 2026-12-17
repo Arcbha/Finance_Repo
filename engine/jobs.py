@@ -293,7 +293,10 @@ PICK_WAIT_MIN = 60
 STALL_RETRY_MIN = 30          # a GitHub job blocked by a worker limit waits this long, then is retried
 STALL_RETRY_DAYS = 2          # older posts are news gone stale: left for the editor
 WORKER_STALL = re.compile(r"call.?cap|call limit|\bturns\b|tool-call limit|budget|Sol coordinator|no report|without a completion|"
-                          r"rate.?limit|usage limit|needs the Sol", re.I)
+                          r"rate.?limit|usage limit|needs the Sol|"
+                          # 2026-12-17: midday-2026-12-17 (Muthoot) sat blocked on "role-server socket … timed out at 27 min with
+                          # no output" — a tool/infra failure, not an editor question, so it is retried like a worker limit
+                          r"timed? ?out|no output|role.?server|socket|HTTP 5\d\d|overloaded|crash", re.I)
 EDITOR_ASK = re.compile(r"COVER OPTIONS|\?\s*$|editor (to|must|should)|credits|sign-?off|which ", re.I)
 
 
@@ -386,7 +389,7 @@ def cover_pick_fallback(jobs, reqs):
 # ---------------------------------------------------------------- commands
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue"])
+    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue", "pickdue"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
@@ -492,6 +495,18 @@ def main():
             print("NONE" + (f" (still running elsewhere, lease {LEASE_MIN} min: " + ", ".join(j["id"] for j in open_) + ")" if open_ else ""))
     elif a.cmd == "autoqueue":
         print(f"QUEUED {autoqueue(all_jobs(not a.no_fetch))}")
+    elif a.cmd == "pickdue":
+        # 2026-12-17 (evening-2026-12-17 waited 100 min, not 60): the cover auto-pick and the stall retry only ran on the hourly
+        # schedule.yml / 2-hourly kick, so a pick fell due between clocks. build-now's half-hourly gate (:11/:41, already billed)
+        # runs this on main's jobs alone — no branch fetch, seconds — so a due pick is queued within 30 min of its hour.
+        jobs = {i: j | {"_ref": "local"} for i, j in local_jobs().items()}
+        reqs = []
+        for p in sorted(BUILD.glob("*.json")):
+            try:
+                reqs.append(json.loads(p.read_text()))
+            except ValueError:
+                pass
+        print(f"QUEUED {cover_pick_fallback(jobs, reqs) + worker_stall_retry(jobs, reqs)}")
     elif a.cmd in ("list", "brief"):
         jobs = all_jobs(not a.no_fetch)
         live = [j for j in jobs.values() if j.get("status") in ("open", "blocked")]

@@ -42,12 +42,34 @@ jobs:
           ref: main
           fetch-depth: 1
           filter: blob:none
+          # cover_pick_fallback reads the post's carousel.json + concepts.json for the studio's pick (text only, no media)
           sparse-checkout: |
-            engine
-            studio/schedule
-            studio/jobs
+            /engine/
+            /studio/schedule/
+            /studio/jobs/
+            /studio/carousels/*/carousel.json
+            /studio/posters/*/concepts/concepts.json
+          sparse-checkout-cone-mode: false
           lfs: false
           persist-credentials: false
+      - name: Cover picks and stalled jobs that fell due (every :11/:41)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 2026-12-17: evening-2026-12-17's 60-min cover auto-pick waited for the hourly schedule.yml and came 100 min after the
+          # block. This gate already runs twice an hour, so it queues a due pick / stall retry here (seconds; main's jobs only).
+          n=$(python3 engine/jobs.py pickdue | tee /dev/stderr | sed -n 's/^QUEUED //p')
+          [ "${n:-0}" -gt 0 ] || exit 0
+          git config user.name  "rm-scheduler[bot]"; git config user.email "rm-scheduler-bot@users.noreply.github.com"
+          git add -A studio/schedule/build studio/jobs
+          git diff --cached --quiet && exit 0
+          git commit -q -m "schedule: ${n} cover pick / stall retry queued for build-now"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:main && break
+            git pull -q --rebase "$url" main; sleep $((i*3))
+          done
       - name: Is anything waiting?
         id: q
         run: |

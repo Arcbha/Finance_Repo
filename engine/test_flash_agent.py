@@ -413,7 +413,10 @@ class HaikuWorkerTests(unittest.TestCase):
         import flash_agent
         from studio_role import family_dominant
         with unittest.mock.patch.dict(os.environ, {"RM_WORKERS": ""}):
-            self.assertEqual(flash_agent.worker_route()["provider"], "claude")
+            # editor 2026-12-17 evening: back to DeepSeek Flash after the Haiku day cost 26–31M Claude tokens a post
+            self.assertEqual(flash_agent.worker_route()["provider"], "deepseek")
+        with unittest.mock.patch.dict(os.environ, {"RM_WORKERS": "claude"}):
+            self.assertEqual(flash_agent.worker_route()["provider"], "claude")        # the Haiku path stays as a switch
         self.assertTrue(family_dominant({"claude-haiku-4-5": {"inputTokens": 99}, "claude-sonnet-x": {"inputTokens": 1}}, "haiku"))
         self.assertFalse(family_dominant({"claude-sonnet-x": {"inputTokens": 99}}, "haiku"))
         routing = json.loads((ROOT / "studio/model-routing.json").read_text())
