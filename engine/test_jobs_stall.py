@@ -41,6 +41,26 @@ class StallRetryTests(unittest.TestCase):
         self.assertEqual(self.run_([job("midday-2026-12-01", "Flash hit its call cap")]), 0)
         self.assertEqual(self.run_([job(f"evening-{self.today}", "Flash hit its call cap", where="chat")]), 0)
 
+    def test_tool_failure_is_retried(self):              # midday-2026-12-17 (Muthoot) sat blocked on a role-server timeout
+        why = ("Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket, and the retry "
+               "timed out at 27 min with no output. Needs the role server reachable from the worker.")
+        self.assertEqual(self.run_([job(f"midday-{self.today}", why)]), 1)
+
+
+class PickDueTests(unittest.TestCase):
+    def test_cover_pick_due_after_an_hour(self):
+        old = jobs.BUILD, jobs.JOBS
+        jobs.BUILD, jobs.JOBS = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
+        try:
+            j = job("evening-2026-12-17", "COVER OPTIONS evening-2026-12-17: two covers in RM Inbox", mins_ago=65)
+            self.assertEqual(jobs.cover_pick_fallback({j["id"]: j}, []), 1)
+            req = json.loads(next(jobs.BUILD.glob("*.json")).read_text())
+            self.assertEqual((req["kind"], req["by"], req["note"]), ("revise", "auto-pick", "Cover option a"))
+            j2 = job("evening-2026-12-18", "COVER OPTIONS evening-2026-12-18: two covers", mins_ago=40)
+            self.assertEqual(jobs.cover_pick_fallback({j2["id"]: j2}, []), 0)
+        finally:
+            jobs.BUILD, jobs.JOBS = old
+
 
 if __name__ == "__main__":
     unittest.main()
