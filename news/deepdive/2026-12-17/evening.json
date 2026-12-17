@@ -1,153 +1,153 @@
 {
-  "date": "2026-12-17",
-  "edition": "evening",
-  "status": "auto",
-  "made": "2026-12-17T18:41:51+05:30",
-  "decide_by": "2026-12-17T19:30:00+05:30",
-  "excluded": [
+ "date": "2026-12-17",
+ "edition": "evening",
+ "status": "building",
+ "made": "2026-12-17T18:41:51+05:30",
+ "decide_by": "2026-12-17T19:30:00+05:30",
+ "excluded": [
+  {
+   "subject": "Gold-loan lenders (Muthoot, Manappuram, IIFL)",
+   "why": "midday chosen"
+  },
+  {
+   "subject": "Nifty/Sensex two-day fall; Brent +5.5%; India 10-yr yield 7.2355%; CPI 6.17%",
+   "why": "postmarket picks"
+  },
+  {
+   "subject": "Rupee 92.41 and the day's dollar move",
+   "why": "postmarket pick; c2 takes the Fed-cycle read, not the day's move"
+  },
+  {
+   "subject": "Patanjali Foods buyback and -9% fall",
+   "why": "postmarket pick"
+  },
+  {
+   "subject": "Honasa / Mamaearth block deal",
+   "why": "postmarket pick"
+  },
+  {
+   "subject": "US chip rebound; GIFT Nifty; India trade pacts / Nifty IT vs Asia IT; Brent-Hormuz; Jio Financial",
+   "why": "premarket picks"
+  },
+  {
+   "subject": "Brent crude (one-day move)",
+   "why": "midday also-ran; no sharper evening angle"
+  },
+  {
+   "subject": "Unichem",
+   "why": "midday also-ran; one-day move"
+  },
+  {
+   "subject": "Siemens and the capital-goods rally",
+   "why": "midday also-ran; the 12% three-session rally has one outlet (Mint) and no second source found today, so not sourced twice"
+  },
+  {
+   "subject": "Tata Sons, HFCL, 10-yr bond, jewellery retailers, SAIL OFS, Carlsberg India IPO, CPI/RBI 6%, AJAX, Bima Sugam, GAIL, trading cost India vs US, Rico Auto",
+   "why": "deep-dive subjects 2026-12-10..16"
+  },
+  {
+   "subject": "Trade pacts (pre-market one line)",
+   "why": "allowed as c4: the one roundup-repeat, with a new angle"
+  }
+ ],
+ "top": "c4",
+ "candidates": [
+  {
+   "id": "c4",
+   "lens": "macro",
+   "subject": "India's three trade pacts in six days (Canada, US, EU)",
+   "title": "Three trade deals in six days: who gains, who pays",
+   "why_today": "Commerce Minister Piyush Goyal said on 16 December that India closed pacts with Canada, the US and the EU between 12 and 16 December.",
+   "angle": "Pre-market gave the headline in one line; this explains what each pact actually changes: which Indian exporters and listed sectors get access, what gets cheaper at home, and what is still unsigned (the US deal is only a first tranche).",
+   "not_a_repeat": "Pre-market carried it as one line; the deep dive goes far beyond it into sectors and listed companies. The one roundup-repeat allowed on this menu.",
+   "figures": [
+    "3 pacts in 6 days, 12-16 December",
+    "30 countries, about 2.5 billion people, about 50% of global GDP",
+    "India-EU legal documents signed 16 December; US deal is a first tranche"
+   ],
+   "sources": [
     {
-      "subject": "Gold-loan lenders (Muthoot, Manappuram, IIFL)",
-      "why": "midday chosen"
+     "outlet": "ET",
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-seals-3-trade-deals-in-6-days-links-30-nations-accounting-for-50-of-global-gdp-piyush-goyal/articleshow/136806637.cms"
     },
     {
-      "subject": "Nifty/Sensex two-day fall; Brent +5.5%; India 10-yr yield 7.2355%; CPI 6.17%",
-      "why": "postmarket picks"
-    },
-    {
-      "subject": "Rupee 92.41 and the day's dollar move",
-      "why": "postmarket pick; c2 takes the Fed-cycle read, not the day's move"
-    },
-    {
-      "subject": "Patanjali Foods buyback and -9% fall",
-      "why": "postmarket pick"
-    },
-    {
-      "subject": "Honasa / Mamaearth block deal",
-      "why": "postmarket pick"
-    },
-    {
-      "subject": "US chip rebound; GIFT Nifty; India trade pacts / Nifty IT vs Asia IT; Brent-Hormuz; Jio Financial",
-      "why": "premarket picks"
-    },
-    {
-      "subject": "Brent crude (one-day move)",
-      "why": "midday also-ran; no sharper evening angle"
-    },
-    {
-      "subject": "Unichem",
-      "why": "midday also-ran; one-day move"
-    },
-    {
-      "subject": "Siemens and the capital-goods rally",
-      "why": "midday also-ran; the 12% three-session rally has one outlet (Mint) and no second source found today, so not sourced twice"
-    },
-    {
-      "subject": "Tata Sons, HFCL, 10-yr bond, jewellery retailers, SAIL OFS, Carlsberg India IPO, CPI/RBI 6%, AJAX, Bima Sugam, GAIL, trading cost India vs US, Rico Auto",
-      "why": "deep-dive subjects 2026-12-10..16"
-    },
-    {
-      "subject": "Trade pacts (pre-market one line)",
-      "why": "allowed as c4: the one roundup-repeat, with a new angle"
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/economy/india-seals-3-trade-pacts-with-canada-us-eu-in-6-days-covering-50-of-global-gdp-eyes-30-trillion-economy-by-2047-11797471386650.html"
     }
-  ],
-  "top": "c4",
-  "candidates": [
+   ]
+  },
+  {
+   "id": "c1",
+   "lens": "stock",
+   "subject": "Anjali LabTech",
+   "title": "Anjali LabTech: the machine seller bets big on diamonds",
+   "why_today": "The IPO opens on 18 December, so how the business earns is the question to answer tonight.",
+   "angle": "Machines that grow diamonds are about a third of revenue but nearly two-thirds of segment profit; the risk is the diamond price, not the machine.",
+   "not_a_repeat": "No pre- or post-market story covered Anjali; the only earlier mention is the IPO-listing calendar, not its economics.",
+   "figures": [
+    "Diamond-growing machines: about a third of revenue (Mint standfirst; DRHP segment table: MPCVD Machinery 31.84% of FY26 revenue from operations)",
+    "MPCVD Machinery revenue Rs 1,960.01 million (Rs 196.00 crore) in FY26 (DRHP segment table)"
+   ],
+   "sources": [
     {
-      "id": "c4",
-      "lens": "macro",
-      "subject": "India's three trade pacts in six days (Canada, US, EU)",
-      "title": "Three trade deals in six days: who gains, who pays",
-      "why_today": "Commerce Minister Piyush Goyal said on 16 December that India closed pacts with Canada, the US and the EU between 12 and 16 December.",
-      "angle": "Pre-market gave the headline in one line; this explains what each pact actually changes: which Indian exporters and listed sectors get access, what gets cheaper at home, and what is still unsigned (the US deal is only a first tranche).",
-      "not_a_repeat": "Pre-market carried it as one line; the deep dive goes far beyond it into sectors and listed companies. The one roundup-repeat allowed on this menu.",
-      "figures": [
-        "3 pacts in 6 days, 12-16 December",
-        "30 countries, about 2.5 billion people, about 50% of global GDP",
-        "India-EU legal documents signed 16 December; US deal is a first tranche"
-      ],
-      "sources": [
-        {
-          "outlet": "ET",
-          "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-seals-3-trade-deals-in-6-days-links-30-nations-accounting-for-50-of-global-gdp-piyush-goyal/articleshow/136806637.cms"
-        },
-        {
-          "outlet": "Mint",
-          "url": "https://www.livemint.com/economy/india-seals-3-trade-pacts-with-canada-us-eu-in-6-days-covering-50-of-global-gdp-eyes-30-trillion-economy-by-2047-11797471386650.html"
-        }
-      ]
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/anjali-labtech-ipo-lgd-machinery-business-growth-risks-11797479611319.html"
     },
     {
-      "id": "c1",
-      "lens": "stock",
-      "subject": "Anjali LabTech",
-      "title": "Anjali LabTech: the machine seller bets big on diamonds",
-      "why_today": "The IPO opens on 18 December, so how the business earns is the question to answer tonight.",
-      "angle": "Machines that grow diamonds are about a third of revenue but nearly two-thirds of segment profit; the risk is the diamond price, not the machine.",
-      "not_a_repeat": "No pre- or post-market story covered Anjali; the only earlier mention is the IPO-listing calendar, not its economics.",
-      "figures": [
-        "Diamond-growing machines: about a third of revenue (Mint standfirst; DRHP segment table: MPCVD Machinery 31.84% of FY26 revenue from operations)",
-        "MPCVD Machinery revenue Rs 1,960.01 million (Rs 196.00 crore) in FY26 (DRHP segment table)"
-      ],
-      "sources": [
-        {
-          "outlet": "Mint",
-          "url": "https://www.livemint.com/market/stock-market-news/anjali-labtech-ipo-lgd-machinery-business-growth-risks-11797479611319.html"
-        },
-        {
-          "outlet": "Primary: SEBI DRHP, Anjali LabTech Limited",
-          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Anjali%20LabTech%20Limited-p_p.PDF"
-        }
-      ],
-      "sourcing_note": "Two-source figures: Mint standfirst (paywalled, standfirst only) + SEBI DRHP segment table (decoded text: MPCVD Machinery Rs 1,960.01 mn, 31.84% FY26). Not verified: 'nearly two-thirds of segment profit' (Mint only; no segment-profit table found in the DRHP text) — dropped from figures. IPO size is quoted as Rs 1,225 crore by one source and Rs 1,100 crore by another, so the title does not carry it until resolved."
-    },
-    {
-      "id": "c2",
-      "lens": "macro",
-      "subject": "US dollar and the rupee",
-      "title": "Dollar near a 21-month high: what a Fed hike bet means for the rupee",
-      "why_today": "The dollar index sits near a 21-month high and markets are pricing a US rate hike in January.",
-      "angle": "What the Fed-cycle bet does to the rupee, FPI flows and import bills over months, not the one-day move the postmarket post covered.",
-      "not_a_repeat": "Postmarket covered the day's rupee fall to 92.41; this explains the cycle behind it, not the day's move.",
-      "figures": [
-        "Dollar index near a 21-month high (ET and Mint both)"
-      ],
-      "sources": [
-        {
-          "outlet": "ET",
-          "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-28-paise-to-92-41-against-us-dollar-in-early-trade/articleshow/136810638.cms"
-        },
-        {
-          "outlet": "Mint",
-          "url": "https://www.livemint.com/market/stock-market-news/gold-price-forecast-us-dollar-at-21-month-high-fed-rate-hike-bets-rise-whats-next-for-yellow-metal-rates-key-levels-11797477136080.html"
-        }
-      ],
-      "sourcing_note": "Only one figure is two-source. Dropped: 106.19 dollar index (ET only; Mint says 106.65 overnight, highest since March 2025); 80.4% January-hike probability (CME FedWatch, Mint only; the earlier 83% was misread); US 10-yr near 4.90% (Mint only). Needs two sources for a second number before build (e.g. the CME FedWatch page and a Fed or Treasury source)."
-    },
-    {
-      "id": "c3",
-      "lens": "sector",
-      "subject": "Natural diamond miners",
-      "title": "Natural diamond miners squeezed as lab-grown prices fall",
-      "why_today": "Lab-grown stones keep getting cheaper, and the Anjali IPO opens tomorrow, so the diamond chain is in the frame.",
-      "angle": "Why supply that can be built in weeks, not millennia, splits diamonds into a rare-natural market and a cheap-scale market, and who pays for it.",
-      "not_a_repeat": "Not the Anjali company read and not the jewellery retailers covered 10-16 Dec; it is about the miners on the other side of the trade.",
-      "figures": [
-        "De Beers paused its Venetia underground mine for two years (Business Standard; mining.com)"
-      ],
-      "sources": [
-        {
-          "outlet": "Business Standard",
-          "url": "https://www.business-standard.com/industry/news/lab-grown-diamonds-putting-natural-diamond-miners-under-pressure-126071500599_1.html"
-        },
-        {
-          "outlet": "mining.com",
-          "url": "https://www.mining.com/?p=1210339"
-        }
-      ],
-      "sourcing_note": "Weak: one verified figure. Dropped: 'wholesale lab-grown prices down about 90% since 2019 (IMF)' — no IMF report found; the public trackers give different numbers (e.g. Golan index 96% since 2018), so no single price figure is shipped. Business Standard piece is dated 15 July 2026 (background). Mint had only the qualitative line, so Mint is removed as a source. Needs a second price figure before build."
+     "outlet": "Primary: SEBI DRHP, Anjali LabTech Limited",
+     "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Anjali%20LabTech%20Limited-p_p.PDF"
     }
-  ],
-  "chosen": "c4",
-  "chosen_at": "2026-12-17T19:32:52+05:30",
-  "by": "scheduler"
+   ],
+   "sourcing_note": "Two-source figures: Mint standfirst (paywalled, standfirst only) + SEBI DRHP segment table (decoded text: MPCVD Machinery Rs 1,960.01 mn, 31.84% FY26). Not verified: 'nearly two-thirds of segment profit' (Mint only; no segment-profit table found in the DRHP text) \u2014 dropped from figures. IPO size is quoted as Rs 1,225 crore by one source and Rs 1,100 crore by another, so the title does not carry it until resolved."
+  },
+  {
+   "id": "c2",
+   "lens": "macro",
+   "subject": "US dollar and the rupee",
+   "title": "Dollar near a 21-month high: what a Fed hike bet means for the rupee",
+   "why_today": "The dollar index sits near a 21-month high and markets are pricing a US rate hike in January.",
+   "angle": "What the Fed-cycle bet does to the rupee, FPI flows and import bills over months, not the one-day move the postmarket post covered.",
+   "not_a_repeat": "Postmarket covered the day's rupee fall to 92.41; this explains the cycle behind it, not the day's move.",
+   "figures": [
+    "Dollar index near a 21-month high (ET and Mint both)"
+   ],
+   "sources": [
+    {
+     "outlet": "ET",
+     "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-28-paise-to-92-41-against-us-dollar-in-early-trade/articleshow/136810638.cms"
+    },
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/gold-price-forecast-us-dollar-at-21-month-high-fed-rate-hike-bets-rise-whats-next-for-yellow-metal-rates-key-levels-11797477136080.html"
+    }
+   ],
+   "sourcing_note": "Only one figure is two-source. Dropped: 106.19 dollar index (ET only; Mint says 106.65 overnight, highest since March 2025); 80.4% January-hike probability (CME FedWatch, Mint only; the earlier 83% was misread); US 10-yr near 4.90% (Mint only). Needs two sources for a second number before build (e.g. the CME FedWatch page and a Fed or Treasury source)."
+  },
+  {
+   "id": "c3",
+   "lens": "sector",
+   "subject": "Natural diamond miners",
+   "title": "Natural diamond miners squeezed as lab-grown prices fall",
+   "why_today": "Lab-grown stones keep getting cheaper, and the Anjali IPO opens tomorrow, so the diamond chain is in the frame.",
+   "angle": "Why supply that can be built in weeks, not millennia, splits diamonds into a rare-natural market and a cheap-scale market, and who pays for it.",
+   "not_a_repeat": "Not the Anjali company read and not the jewellery retailers covered 10-16 Dec; it is about the miners on the other side of the trade.",
+   "figures": [
+    "De Beers paused its Venetia underground mine for two years (Business Standard; mining.com)"
+   ],
+   "sources": [
+    {
+     "outlet": "Business Standard",
+     "url": "https://www.business-standard.com/industry/news/lab-grown-diamonds-putting-natural-diamond-miners-under-pressure-126071500599_1.html"
+    },
+    {
+     "outlet": "mining.com",
+     "url": "https://www.mining.com/?p=1210339"
+    }
+   ],
+   "sourcing_note": "Weak: one verified figure. Dropped: 'wholesale lab-grown prices down about 90% since 2019 (IMF)' \u2014 no IMF report found; the public trackers give different numbers (e.g. Golan index 96% since 2018), so no single price figure is shipped. Business Standard piece is dated 15 July 2026 (background). Mint had only the qualitative line, so Mint is removed as a source. Needs a second price figure before build."
+  }
+ ],
+ "chosen": "c4",
+ "chosen_at": "2026-12-17T19:32:52+05:30",
+ "by": "scheduler"
 }
