@@ -520,6 +520,49 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-17",
+   "kind": "carousel",
+   "title": "Three trade deals in six days",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/evening-2026-12-17-cover/concepts/a.jpg",
+     "full": "studio/posters/evening-2026-12-17-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "Three trade deals in six days, and only one is signed. Here is what each one means for your money.",
+   "rendered": "2026-12-17T14:28:21Z",
+   "created": "2026-12-17T14:08:04Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-17-cover",
+    "chosen": null,
+    "why": "",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Three stamps, one postmark",
+      "idea": null,
+      "beats": "three stamps in a staggered row (moose, eagle, bull); only the bull stamp carries the terracotta postmark; headline in Bricolage 800 with 'one signed' in #A8401F",
+      "src": "studio/posters/evening-2026-12-17-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Two still in the air",
+      "idea": null,
+      "beats": "one container landed and lashed on deck; two hang on crane spreaders at different heights; the claim in condensed Archivo 800 in the empty sky",
+      "src": "studio/posters/evening-2026-12-17-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "postmarket-2026-12-17",
    "kind": "carousel",
    "title": "Nifty ended flat, but inflation kept the mood tense.",
