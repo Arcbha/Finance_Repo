@@ -61,10 +61,11 @@ class FlashAgentTests(unittest.TestCase):
         for i in range(30, 60):
             msgs.append({"role": "assistant", "content": [{"type": "tool_use", "id": f"t{i}", "name": "bash", "input": {}}]})
             msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 2500}]})
-        flash_agent.trim(msgs)
-        self.assertLessEqual(flash_agent.size(msgs), flash_agent.TRIM_TO)
+        after = flash_agent.trim(msgs)
+        self.assertLessEqual(after, flash_agent.CONTEXT_CHARS * 0.6)              # deep enough: no forced hand-over
         self.assertEqual(msgs[-1]["content"][0]["content"], "x" * 2500)
-        self.assertEqual(msgs[-19]["content"][0]["content"], "x" * 2500)          # the last 10 results stay whole
+        k = flash_agent.KEEP_RECENT
+        self.assertEqual(msgs[-(2 * k - 1)]["content"][0]["content"], "x" * 2500)  # the last KEEP_RECENT results stay whole
         self.assertTrue(msgs[2]["content"][0]["content"].startswith("x" * 160))   # an old one keeps its head
         before = json.dumps(msgs)
         flash_agent.trim(msgs)
@@ -207,6 +208,156 @@ class FailureMidLoopTests(unittest.TestCase):
         self.assertEqual(Strict.calls[0]["thinking"]["type"], "enabled")
         self.assertTrue(all(c["thinking"]["type"] == "disabled" for c in Strict.calls[1:]))
         self.assertIn("That step failed", json.dumps(Strict.calls[1]["messages"][-1]))
+
+
+def scripted(reply):
+    """a fake relay whose reply is reply(n, body) for the n-th request (1-based); records every body"""
+    bodies = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+            bodies.append(body)
+            code, out = reply(len(bodies), body)
+            data = json.dumps(out).encode()
+            self.send_response(code); self.send_header("content-length", str(len(data))); self.end_headers(); self.wfile.write(data)
+
+        def log_message(self, *a):
+            pass
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, bodies
+
+
+def run_agent(srv, brief="go", extra_env=None, args=()):
+    with tempfile.TemporaryDirectory() as t:
+        Path(t, "b.md").write_text(brief)
+        env = {**os.environ, "RM_FLASH_RELAY": f"http://127.0.0.1:{srv.server_port}", "RM_FLASH_LOG": str(Path(t, "l.jsonl")),
+               **(extra_env or {})}
+        r = subprocess.run([sys.executable, str(ROOT / "engine/flash_agent.py"), "--stage", "s", "--slug", "", *args,
+                            "--brief-file", str(Path(t, "b.md"))], env=env, capture_output=True, text=True, timeout=120)
+        rows = [json.loads(l) for l in Path(t, "l.jsonl").read_text().splitlines()] if Path(t, "l.jsonl").is_file() else []
+    srv.shutdown()
+    return r, rows
+
+
+def tool(n, command):
+    return {"content": [{"type": "tool_use", "id": f"u{n}", "name": "bash", "input": {"command": command}}],
+            "stop_reason": "tool_use", "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+
+def done(text="DONE · finished"):
+    return {"content": [{"type": "text", "text": text}], "stop_reason": "end_turn", "usage": {"input_tokens": 10, "output_tokens": 5}}
+
+
+class HandoverTests(unittest.TestCase):
+    """E-106: a long stage moves to a fresh context every HANDOVER_CALLS calls and keeps working — never a stop"""
+    def test_long_stage_hands_over_and_finishes(self):
+        def reply(n, body):
+            last = json.dumps(body["messages"][-1])
+            if "HAND-OVER:" in last:
+                return 200, done("HANDOVER · slides 2-4 done · next: slide 5 header")
+            if n >= 30:
+                return 200, done()
+            return 200, tool(n, f"echo step {n}")
+        srv, bodies = scripted(reply)
+        r, rows = run_agent(srv, "Fix every slide.", {"RM_FLASH_HANDOVER": "10"})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        fresh = [b for b in bodies[1:] if len(b["messages"]) == 1]
+        self.assertGreaterEqual(len(fresh), 2)                                      # handed over (twice by call 30)
+        first = fresh[0]["messages"][0]["content"]
+        self.assertIn("Fix every slide.", first)                                    # the brief survives
+        self.assertIn("Hand-over 1", first)
+        self.assertIn("slides 2-4 done", first)                                     # the worker's own note survives
+        self.assertEqual(fresh[0].get("thinking", {}).get("type"), "enabled")      # a fresh context may reason again (valid: no turns)
+        self.assertTrue(all(len(b["messages"]) <= 2 * 10 + 2 for b in bodies))     # the history never outgrows a segment
+        self.assertGreaterEqual(rows[-1]["handovers"], 2)
+
+    def test_deep_trim_cuts_the_workers_own_old_commands(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import flash_agent
+        msgs = [{"role": "user", "content": "brief"}]
+        for i in range(80):
+            msgs.append({"role": "assistant", "content": [{"type": "text", "text": "n" * 400},
+                                                          {"type": "tool_use", "id": f"t{i}", "name": "bash", "input": {"command": "c" * 900}}]})
+            msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 300}]})
+        self.assertGreater(flash_agent.size(msgs), flash_agent.CONTEXT_CHARS)      # results alone could never get it back down
+        before = flash_agent.size(msgs)
+        after = flash_agent.trim(msgs)
+        self.assertLess(after, before * 0.5)                                       # the old trim got this to ~0.9 × before
+        self.assertIn("older call trimmed", msgs[1]["content"][1]["input"]["command"])
+        self.assertEqual(msgs[-2]["content"][1]["input"]["command"], "c" * 900)    # recent calls stay whole
+
+
+class GateGuardTests(unittest.TestCase):
+    """E-106: a gate failing 3 audits in a row inside one stage is sent back to the planner (a loop guard, not a cap)"""
+    def test_same_gate_three_audits_is_sent_back(self):
+        audit = "printf '\\342\\234\\227 Header contrast · s2 · want 4.5\\n[1 failing gate(s)]\\n'; echo {n}"
+        def reply(n, body):
+            if "SEND BACK" in json.dumps(body["messages"][-1]):
+                return 200, done("DONE · SEND BACK: Header contrast — tried 3 grounds")
+            return 200, tool(n, audit.format(n=n)) if n < 8 else done()
+        srv, bodies = scripted(reply)
+        r, rows = run_agent(srv)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("SEND BACK", r.stdout)
+        self.assertEqual(len(bodies), 4)                                            # 3 audits, then the guard spoke
+        self.assertEqual(rows[-1]["sent_back"], ["Header contrast (s2)"])
+
+
+class GateKeyTests(unittest.TestCase):
+    def test_progress_on_slides_is_a_new_key(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from flash_agent import failing_gates
+        self.assertIsNone(failing_gates("exit 0\nrendered 8 slides"))
+        a = failing_gates("✗ Spacing · s2 12px, s5 9px · want 24\n[1 failing gate(s)]")
+        b = failing_gates("✗ Spacing · s5 9px · want 24\n[1 failing gate(s)]")
+        self.assertEqual(a, {"Spacing (s2,s5)"})
+        self.assertNotEqual(a, b)
+
+
+class RowAlwaysWrittenTests(unittest.TestCase):
+    """E-106: a 402 (balance empty) still leaves its stage row and says what to do"""
+    def test_402_writes_row_and_explains(self):
+        def reply(n, body):
+            if n == 1:
+                return 200, tool(n, "echo one")
+            return 402, {"error": {"message": "Insufficient Balance"}}
+        srv, _ = scripted(reply)
+        r, rows = run_agent(srv)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("balance is empty", r.stdout)
+        self.assertEqual(rows[-1]["status"], "no-balance")
+        self.assertEqual(rows[-1]["turns"], 1)
+        self.assertEqual(rows[-1]["input"], 100)
+
+
+class PackDoneTests(unittest.TestCase):
+    def test_pack_lists_finished_work_and_reader_material(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from flash_pack import pack
+        car = next(p.parent.name for p in sorted((ROOT / "studio/carousels").glob("*/notes.md"))[::-1]
+                   if (p.parent / "carousel.json").is_file())
+        facts = pack(car, "facts")
+        self.assertIn("Already done on disk", facts)
+        self.assertIn("notes.md (", facts)
+        self.assertIn("Reader material", pack(car, "desk", "desk-editor"))
+        self.assertNotIn("Reader material", pack(car, "fix-1", "builder"))
+
+
+class BalanceTests(unittest.TestCase):
+    def test_thresholds(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import flash_balance
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t, "b.json")
+            for total, code, word in (("0.40", 3, "below"), ("3", 0, "low"), ("50", 0, None)):
+                f.write_text(json.dumps({"balance": {"currency": "USD", "total": total}}))
+                c, note = flash_balance.check(f)
+                self.assertEqual(c, code)
+                self.assertTrue((word in note) if word else note == "")
+            f.write_text("{}")
+            self.assertEqual(flash_balance.check(f), (0, ""))                     # unreadable never stops a build
 
 
 if __name__ == "__main__":

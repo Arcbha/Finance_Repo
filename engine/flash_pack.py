@@ -40,7 +40,65 @@ def short(v, n=70):
     return s if len(s) <= n else s[:n - 1] + "…"
 
 
-def pack(slug, stage=''):
+def done_on_disk(d):
+    """what earlier runs already finished (E-106: every re-run of 2026-12-16 started discovery again — facts, picks, folder)"""
+    bits = []
+    notes = d / "notes.md"
+    if notes.is_file():
+        text = notes.read_text(errors="replace")
+        bits.append(f"notes.md ({text.count(chr(10))} lines, {text.count('http')} source links)")
+    for name in ("shortlist.md", "facts.md", "cover-strategy.md", "color.json", "storyboard.md", "desk.md", "sameness.md"):
+        if (d / name).is_file():
+            bits.append(name)
+    car = load(d / "carousel.json")
+    if car.get("slides"):
+        bits.append(f"carousel.json ({len(car['slides'])} slides planned)")
+    out = d / "out"
+    if out.is_dir():
+        n = sum(1 for _ in out.glob("*.png"))
+        if n:
+            bits.append(f"out/ ({n} rendered slides)")
+    art = [p for k in ("assets", "art") if (d / k).is_dir() for p in (d / k).iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".mp4")]
+    if art:
+        bits.append(f"{len(art)} pictures/clips in assets")
+    if not bits:
+        return ""
+    return ("Already done on disk (earlier runs or stages): " + " · ".join(bits) + ". Reuse it: never redo a finished file; fetch "
+            "or verify only what the brief names as missing.")
+
+
+def reader_material(slug, d, role):
+    """the reviewer's inputs, gathered once (E-106: one freshness review took 278 calls on 2026-12-16)"""
+    out = []
+    run = lambda *c: subprocess.run([sys.executable, *c], capture_output=True, text=True, cwd=ROOT, timeout=120).stdout.strip()
+    if role == "freshness":
+        pics = [p.name for p in (d / "contact.jpg", d / "recent.jpg") if p.is_file()]
+        out.append(f"Reader material · freshness: pictures {', '.join(pics) or 'contact.jpg (render first)'} in {d.relative_to(ROOT)}/. If you "
+                   "cannot view images, never decode or dump image bytes: judge from `sameness.py check <slug>` (measured, no words) "
+                   "and each slide's `picture` plan, and say so in sameness.md. Then `sameness.py record <slug> --elements \"a; b; c\"` → `sameness.py check <slug>` → write sameness.md.")
+        try:
+            rest = run(str(ROOT / "engine/sameness.py"), "resting", slug)
+            if rest:
+                out.append("Resting now (sameness.py resting):\n" + short_block(rest, 1400))
+        except Exception:          # noqa: BLE001
+            pass
+    elif role in ("desk-editor", "voice-coach", "critic"):
+        try:
+            lines = run(str(ROOT / "engine/copy_lines.py"), slug)
+            if lines:
+                out.append("Reader material · every printed line (copy_lines.py), check them against notes.md:\n" + short_block(lines, 2600))
+        except Exception:          # noqa: BLE001
+            pass
+        if (d / "contact.jpg").is_file():
+            out.append(f"Pictures: {d.relative_to(ROOT)}/contact.jpg (one view covers every slide).")
+    return "\n".join(out)
+
+
+def short_block(text, n):
+    return text if len(text) <= n else text[:n - 20] + "\n… [cut]"
+
+
+def pack(slug, stage='', role=''):
     d = post_dir(slug)
     if not d:
         return ""
@@ -52,11 +110,14 @@ def pack(slug, stage=''):
         last = (job.get("history") or [{}])[-1] if isinstance(job.get("history"), list) else {}
         nxt = short(last.get("next") or last.get("note") or "", 120) if isinstance(last, dict) else ""
         out.append(f"Job: status {job.get('status')} · stage {job.get('stage')}" + (f" · next: {nxt}" if nxt else ""))
+    done = done_on_disk(d)
+    if done:
+        out.append(done)
     phase = stage.lower().split("-")[0]
     if phase in ("facts", "picks", "research"):
         out.append("Available: " + ", ".join(p.name for p in sorted(d.iterdir()) if p.suffix in (".md", ".json")))
         out.append("Keep sources in notes.md. V2 carousel stories need fact, who, cite. No layout or art work.")
-        return "\n".join(out)[:1200]
+        return "\n".join(out)[:1800]
     files = []
     for p in sorted(d.iterdir()):
         if p.is_dir():
@@ -104,10 +165,12 @@ def pack(slug, stage=''):
     out.append(f"Commands: render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
                f"failing gates `python3 engine/audit_digest.py {slug}` · checkpoint `python3 engine/jobs.py stage {slug} <name> --agent flash`")
     text = "\n".join(out)
-    return text if len(text) <= LIMIT else text[:LIMIT - 40] + "\n… [pack cut]"
+    text = text if len(text) <= LIMIT else text[:LIMIT - 40] + "\n… [pack cut]"
+    reader = reader_material(slug, d, role) if role else ""
+    return text + ("\n" + reader if reader else "")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    print(pack(sys.argv[1]))
+    print(pack(sys.argv[1], *(sys.argv[2:4])))
