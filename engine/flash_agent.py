@@ -259,7 +259,7 @@ def failing_gates(out):
         return None
     keys = set()
     for line in GATE_LINE.findall(out):
-        name = re.split(r" · |:", line, 1)[0].strip()[:70]
+        name = re.split(r" · |:", line, maxsplit=1)[0].strip()[:70]
         slides = sorted(set(re.findall(r"\bs(\d{1,2})\b", line)), key=int)
         keys.add(name + (f" (s{',s'.join(slides)})" if slides else ""))
     return keys
@@ -295,6 +295,79 @@ def opening(stage, ctx, brief, hand=""):
             + (f"\n\n{hand}" if hand else "")}
 
 
+def worker_route():
+    """studio/model-routing.json primary.workers (editor 2026-12-17: "Whatever Deepseek was doing get it done via Haiku")"""
+    forced = os.environ.get("RM_WORKERS")     # "deepseek" | "claude": a one-run override (tests, a manual switch-back)
+    if forced == "deepseek":
+        return {"provider": "deepseek", "model": "deepseek-flash"}
+    route = dict(edition_budget._ROUTE.get("workers") or {"provider": "deepseek", "model": "deepseek-flash"})
+    if forced == "claude":
+        route = {"provider": "claude", "model": route.get("model") if route.get("provider") == "claude" else "haiku"}
+    return route
+
+
+CLAUDE_WORKER = """You are a build worker (Claude {model}) in The Rupee Magazine studio. You do ONE stage, exactly as the planner's brief
+says, then stop. Use your tools directly; work like a careful production engineer:
+- Start from the context pack at the top of the brief (folder, files, colour tokens, slides, failing gates): never re-discover it.
+- Read narrowly (grep, then the range you need); never read audit.txt — run `python3 engine/audit_digest.py <slug>`.
+- Edit files in place, one slide or block at a time; never rewrite a whole file to change part of it.
+- Run the checks the brief names and fix what fails, at most 3 rounds per gate; a gate still failing after 3 audits → stop on it
+  and report 'SEND BACK: <gate> — what you tried, why it still fails' so the planner re-plans it.
+- House rules that always hold: colours only from the post's color.json (the colorist's); no SVG/canvas-drawn figures, faces or
+  scenes (pictures are pixels); never name or show the news source; every figure on screen has two sources in notes.md; Inter for
+  body text; checkpoint with `python3 engine/jobs.py stage …` when the brief says so; never spend paid credits except the Seedream /
+  Seedance / role calls the brief asks for; never use subagents.
+- Final answer: a report of at most 12 lines: DONE or BLOCKED · files written (paths) · checks run with result · anything the
+  planner must decide. No preamble.
+{role}"""
+
+
+def run_claude_stage(a, brief, ctx, route):
+    """the stage on Claude (Haiku) through the run's role server, which holds the Claude accounts; one stage row as for Flash"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    model = route.get("model", "haiku")
+    text = CLAUDE_WORKER.format(model=model, role=role_text(a.role)) + "\n\n" + opening(a.stage, ctx, brief)["content"]
+    report, status, exit_code, detail = "", "failed", 1, {}
+    t0 = time.time()
+    try:
+        if not os.environ.get("RM_STUDIO_ROLE_SOCKET"):
+            raise RuntimeError("no role server in this run (it holds the Claude accounts)")
+        from studio_role import call_role_server
+        reply = call_role_server("worker", json.dumps({"stage": a.stage, "prompt": text}, ensure_ascii=False))
+        if reply.get("error"):
+            report = f"BLOCKED: Claude {model} could not run stage {a.stage}: {reply['error']}"
+            status, exit_code = ("limited" if reply.get("retry_at") else "failed"), 2
+        else:
+            report = str(reply.get("result") or "").strip() or "BLOCKED: no report"
+            detail = reply
+            status = "done"
+            exit_code = 0 if not report.startswith("BLOCKED") else 1
+    except (OSError, ValueError, RuntimeError, SystemExit) as exc:
+        report = f"BLOCKED: Claude {model} worker unavailable: {exc}"
+        status, exit_code = "relay-down", 2
+    finally:
+        u = detail.get("usage") or {}
+        row = {"stage": a.stage, "role": a.role, "status": status, "worker": f"claude-{model}", "turns": detail.get("num_turns"),
+               "input": int(u.get("input_tokens") or 0), "output": int(u.get("output_tokens") or 0),
+               "cache_read": int(u.get("cache_read_input_tokens") or 0), "cache_write": int(u.get("cache_creation_input_tokens") or 0),
+               "est_usd": 0, "api_equivalent_usd": detail.get("cost_usd"), "pack_chars": len(ctx),
+               "minutes": round((time.time() - t0) / 60, 1), "blocked": report.startswith("BLOCKED"),
+               "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
+        try:
+            with log.open("a") as f:
+                f.write(json.dumps(row) + "\n")
+        except OSError:
+            pass
+        report = report[-1500:]
+        if a.out:
+            Path(a.out).write_text(report)
+        print(report)
+        print(f"[{model} {a.stage}: {row['turns'] or '?'} turns · {row['input'] + row['cache_read'] + row['cache_write']:,} in · "
+              f"{row['output']:,} out · {row['minutes']} min · Claude plan usage]")
+    sys.exit(exit_code)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", default="job")
@@ -309,6 +382,9 @@ def main():
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
     ctx = context_pack(a.slug, a.stage, a.role)
+    route = worker_route()
+    if route.get("provider") == "claude":
+        run_claude_stage(a, brief, ctx, route)
     messages = [opening(a.stage, ctx, brief)]
     used = {"input": 0, "output": 0, "cache_read": 0}
     thinking, tools_run, think_calls, pointers = 0, 0, 0, 0

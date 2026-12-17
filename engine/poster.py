@@ -141,6 +141,9 @@ MEASURE_JS = """() => {
                l: r.left, r: r.right, t: r.top, b: r.bottom, cite: cite ? cite.getAttribute('data-cite') : '',
                bleed: e.hasAttribute('data-bleed'), hero: e.hasAttribute('data-hero'), sub: e.hasAttribute('data-sub'),
                fams: [...new Set([e, ...e.querySelectorAll('*')].filter(k => k.textContent.trim()).map(k => getComputedStyle(k).fontFamily.split(',')[0].replace(/["']/g, '').trim()))],
+               lh: (() => { const k = [e, ...e.querySelectorAll('*')].find(k => [...k.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) || e;
+                 const s = getComputedStyle(k), v = parseFloat(s.lineHeight), f = parseFloat(s.fontSize);
+                 return v && f ? +(v / f).toFixed(3) : 0 })(),   // leading ÷ size of the words (E-107); 0 = 'normal'
                squeeze: (() => { let k = e, sx = 1, sy = 1; while (k && k !== document.body) { const t = getComputedStyle(k).transform;
                  if (t && t !== 'none') { const m = new DOMMatrixReadOnly(t); sx *= Math.hypot(m.a, m.b); sy *= Math.hypot(m.c, m.d) } k = k.parentElement }
                  return Math.abs(sx / sy - 1) > 0.02 ? +(sx / sy).toFixed(3) : 0 })() });
@@ -1031,6 +1034,22 @@ def audit(slug, d, spec, m, png):
     sq = [f"'{x['text'][:18]}' ×{x['squeeze']}" for x in m["texts"] if x.get("squeeze")]
     check("Type style", len(fams) <= 2 and not sq, f"{' + '.join(fams) or '—'}" + (f" · squeezed: {', '.join(sq[:3])}" if sq else " · no squeezed type"),
           "≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut)")
+    # leading (E-107, editor 2026-12-17: "the heading of this cover was not readable" — postmarket-2026-12-16 set its 3-line headline
+    # at line-height .64, so every line sat inside the one above). A wrapped line of mixed case needs ≥ 0.9 × its size so ascenders
+    # (h, d, l) clear the descenders above (g, p); all-caps with no descenders may go to 0.82.
+    tight = []
+    for x in m["texts"]:
+        lh, px = x.get("lh") or 0, x.get("px") or 0
+        lines = round((x.get("b", 0) - x.get("t", 0)) / (lh * px)) if lh and px else 1
+        if x.get("role") == "chrome" or lines < 2 or not lh:
+            continue
+        text = x.get("text", "")
+        floor = 0.82 if text == text.upper() and not re.search(r"[gjpqyQJ,]", text) else 0.9
+        if lh < floor:
+            tight.append(f"'{text[:24]}' {lines} lines at {lh:.2f} (want ≥ {floor})")
+    if str(spec.get("created") or "") >= "2026-12-17":
+        check("Leading", not tight, "; ".join(tight) or "every wrapped line clears the one above",
+              "line-height ≥ 0.9 × size on wrapped mixed-case lines (≥ 0.82 all caps, no descenders)")
     if spec.get("for") == "carousel-cover" and str(spec.get("created") or "") >= "2026-12-06":
         type_issues = cover_type_problems(spec, m)
         check("Cover typography", not type_issues, "; ".join(type_issues) or "grid-safe headline with stable strokes at 360 px")

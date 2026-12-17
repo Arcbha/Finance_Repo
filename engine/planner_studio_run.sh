@@ -13,7 +13,13 @@
 # reset is in /tmp/codex_studio_reset and /tmp/planner_parked tells the Claude fallback step to stay out) · 1 failed.
 set -uo pipefail
 : "${RUNNER_TEMP:?GitHub runner temporary directory is missing}"
-[ -n "${DEEPSEEK_API_KEY:-}" ] || { echo "DeepSeek is not configured — the Sol coordinator runs this build."; exit 3; }
+# who does the stages: studio/model-routing.json primary.workers (editor 2026-12-17: Claude Haiku in place of DeepSeek Flash)
+workers=$(python3 -c 'import json;w=(json.load(open("studio/model-routing.json")).get("primary") or {}).get("workers") or {};print(w.get("provider","deepseek"))')
+if [ "$workers" = claude ]; then
+  [ -n "${CLAUDE_TOKEN_A:-}${CLAUDE_TOKEN_B:-}${OAUTH_SECRET:-}${KEY_SECRET:-}" ] || { echo "No Claude token for the Haiku workers — the Sol coordinator runs this build."; exit 3; }
+else
+  [ -n "${DEEPSEEK_API_KEY:-}" ] || { echo "DeepSeek is not configured — the Sol coordinator runs this build."; exit 3; }
+fi
 tmp="$RUNNER_TEMP/planner"; mkdir -p "$tmp/claude"; umask 077
 port=8787; role_server=; relay=; live=; snap=
 cleanup() {
@@ -25,6 +31,7 @@ python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet PyYAML
 rm -f /tmp/codex_studio_reset /tmp/claude.txt /tmp/planner_parked /tmp/flash-stages.jsonl "$RUNNER_TEMP/studio-roles-result.json"
 export RM_FLASH_LOG=/tmp/flash-stages.jsonl RM_FLASH_RELAY="http://127.0.0.1:$port"
 
+if [ "$workers" = deepseek ]; then
 # DeepSeek balance before; the after-snapshot waits in a helper that keeps the key (planner and workers never get it)
 python3 engine/provider_usage.py deepseek "$tmp/before.json" >/dev/null 2>&1 || echo '{}' > "$tmp/before.json"
 ( k="$DEEPSEEK_API_KEY"; while [ ! -f "$tmp/done" ]; do sleep 2; done
@@ -35,18 +42,22 @@ snap=$!
 bal=$(python3 engine/flash_balance.py "$tmp/before.json"); brc=$?
 [ -n "$bal" ] && echo "$bal" | tee "$RUNNER_TEMP/flash-balance-note"
 [ "$brc" -eq 3 ] && { echo "$bal — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3; }
+fi
 
 export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-roles.sock"
 rm -f -- "$RM_STUDIO_ROLE_SOCKET"
 env -u GH_TOKEN python3 engine/studio_role.py serve "$RM_STUDIO_ROLE_SOCKET" "$SLUG" "studio/schedule/build/$REQ.json" &
 role_server=$!
-env -u GH_TOKEN DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" python3 engine/deepseek_proxy.py "$port" "$tmp/usage.json" &
-relay=$!
+if [ "$workers" = deepseek ]; then
+  env -u GH_TOKEN DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" python3 engine/deepseek_proxy.py "$port" "$tmp/usage.json" &
+  relay=$!
+fi
 unset DEEPSEEK_API_KEY SEEDANCE_API_KEYS
 for _ in $(seq 1 30); do [ -S "$RM_STUDIO_ROLE_SOCKET" ] && break; sleep 0.2; done
 [ -S "$RM_STUDIO_ROLE_SOCKET" ] || { echo 'Role server could not start.' | tee /tmp/claude.txt; exit 3; }
-ok=
+ok=; [ "$workers" = claude ] && ok=1     # Haiku runs through the role server's Claude accounts: no relay to check
 for _ in 1 2 3 4 5; do
+  [ -n "$ok" ] && break
   code=$(curl -s -o "$tmp/preflight.json" -w '%{http_code}' -X POST "$RM_FLASH_RELAY/v1/messages" \
     -H 'content-type: application/json' -H 'anthropic-version: 2023-06-01' \
     -d '{"model":"deepseek-flash","max_tokens":8,"messages":[{"role":"user","content":"ok"}]}' || true)
@@ -119,8 +130,22 @@ done
 tail -c 400 "$tmp/result.txt" > /tmp/claude.txt 2>/dev/null || true
 [ -s "$RUNNER_TEMP/flash-balance-note" ] && { printf '\n'; cat "$RUNNER_TEMP/flash-balance-note"; } >> /tmp/claude.txt
 
-# Flash usage (relay totals + per-stage log) → deepseek-measurements.jsonl, so the run's analytics show it (role "flash-workers")
-touch "$tmp/done"; for _ in $(seq 1 20); do [ -f "$tmp/after.done" ] && break; sleep 1; done
+# Flash usage (relay totals + per-stage log) → deepseek-measurements.jsonl, so the run's analytics show it (role "flash-workers").
+# Haiku workers are Claude attempts (role "worker:<stage>") in the run's Claude record; their stage rows are summarised below.
+touch "$tmp/done"; for _ in $(seq 1 20); do [ "$workers" = claude ] || [ -f "$tmp/after.done" ] && break; sleep 1; done
+if [ "$workers" = claude ]; then
+python3 - <<'PY' || true
+import json
+from pathlib import Path
+f = Path("/tmp/flash-stages.jsonl")
+rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.is_file() else []
+for r in rows:
+    flag = "  ← long stage, split it next time" if (r.get("turns") or 0) > 120 or (r.get("minutes") or 0) > 20 else ""
+    print(f"Haiku stage {r.get('stage')}: {r.get('status')} · {r.get('turns')} turns · {r.get('minutes')} min{flag}")
+print(f"Haiku workers: {len(rows)} stages · {sum(r.get('input', 0) + r.get('cache_read', 0) + r.get('cache_write', 0) for r in rows):,} input tokens"
+      f" · {sum(r.get('output', 0) for r in rows):,} output (Claude plan usage, recorded per account)")
+PY
+else
 python3 - "$tmp" "$RUNNER_TEMP/deepseek-measurements.jsonl" <<'PY' || echo 'Could not record the Flash usage.'
 import json, sys
 from pathlib import Path
@@ -154,6 +179,7 @@ gap = post - sum(s.get("est_usd") or 0 for s in stages)
 if gap > 0.02:
     print(f"Flash spend outside stage rows: ${gap:.3f} (edition.py drafts, killed stages or relay-only calls)")
 PY
+fi
 
 if [ "$rc" -eq 75 ]; then
   python3 - "${resets[@]}" > /tmp/codex_studio_reset <<'PY'
@@ -169,5 +195,5 @@ fi
 if [ "$rc" -eq 0 ]; then
   python3 engine/studio_models.py /tmp --verify-roles "$RUNNER_TEMP" "$REQ" "$KIND" || rc=1
 fi
-[ "$rc" -eq 0 ] && echo "Planner $who directed the run; DeepSeek Flash did the work." | tee /tmp/coordinator_used_planner
+[ "$rc" -eq 0 ] && echo "Planner $who directed the run; $([ "$workers" = claude ] && echo 'Claude Haiku' || echo 'DeepSeek Flash') did the work." | tee /tmp/coordinator_used_planner
 exit "$rc"

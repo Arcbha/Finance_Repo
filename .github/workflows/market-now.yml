@@ -1,7 +1,7 @@
 # RM Inbox → Plan → "Top 5 now" (editor 2026-11-25: "an easy button that launches a Claude Code instruction to fetch the
 # top 5 news / generate 5 points for the current market"). The button commits studio/schedule/now/<stem>.json; this run
 # gathers the news, runs Codex Sol headless (engine/prompts/market-now.md) and commits news/morning/<date>/brief-<HHMM>.*.
-# Runs on DeepSeek Flash (engine/flash_run.sh, editor 2026-12-09), Codex Sol if Flash can't finish (editor 2026-12-04: Claude limit is only for Opus creative choices): the repository secret CODEX_AUTH_JSON is
+# Runs on the worker model (engine/flash_run.sh: Claude Haiku from 2026-12-17, was DeepSeek Flash), Codex Sol if it can't finish (editor 2026-12-04: Claude limit is only for Opus creative choices): the repository secret CODEX_AUTH_JSON is
 # the Codex login (engine/codex_run.sh). No git credentials reach the model (persist-credentials: false, GH_TOKEN unset for it).
 name: market-now
 on:
@@ -33,19 +33,24 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Tools
-        run: pip install -q beautifulsoup4 && npm install -g @openai/codex >/dev/null 2>&1 && codex --version
+        run: pip install -q beautifulsoup4 && npm install -g @openai/codex @anthropic-ai/claude-code >/dev/null 2>&1 && codex --version && claude --version
       - name: Pick the request
         id: req
         run: python engine/market_now.py prepare
       - name: Gather ET + Mint + Google News
         run: python engine/morning.py gather --date "${{ steps.req.outputs.date }}" --top 15
-      - name: Flash picks the top 5 (Sol if Flash is down)
+      - name: Haiku picks the top 5 (Sol if it can't)
         id: claude
         continue-on-error: true
         timeout-minutes: 15
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          # Claude Haiku does the Top 5 now (editor 2026-12-17; studio/model-routing.json primary.workers)
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
           GH_TOKEN: ${{ github.token }}
           DATE: ${{ steps.req.outputs.date }}
           HHMM: ${{ steps.req.outputs.hhmm }}
@@ -63,7 +68,7 @@ jobs:
           rm -f "$RM_CODEX_USAGE_LOG"
           # editor 2026-12-09: "Market Now should lead to Deepseek flash" — Sol only if Flash can't finish
           if ! bash engine/flash_run.sh /tmp/prompt.md /tmp/claude.txt 40; then
-            echo "::warning::Flash did not finish the Top 5 — Sol takes it."
+            echo "::warning::The worker (Haiku) did not finish the Top 5 — Sol takes it."
             unset DEEPSEEK_API_KEY
             bash engine/codex_run.sh /tmp/prompt.md /tmp/claude.txt low
           fi

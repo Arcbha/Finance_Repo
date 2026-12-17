@@ -195,11 +195,24 @@ THE WORKFLOW (for you to plan from; the workers follow the detail):
 """
 
 
+HAIKU_WORKERS = """
+WORKERS ARE CLAUDE HAIKU (editor 2026-12-17: "Whatever Deepseek was doing get it done via Haiku, lets see how it does"). Wherever
+this prompt says Flash, read the Haiku worker: the same `python3 engine/flash_agent.py --stage …` command runs the stage on Claude
+Haiku (Claude Code with Read/Write/Edit/Grep/Bash) through the role server, on the Claude plan accounts. A stage has a 27-minute
+limit and reports DONE / BLOCKED / SEND BACK like before. Haiku manages its own context, so no hand-overs; keep stages narrow and
+briefs exact all the same (it uses the same plan usage you do). Exit 2 = Claude unavailable for the worker (limit): `jobs.py block`
+with the reason and stop; never do the stage yourself.
+"""
+
+
 def planner(prompt):
     from studio_models import role_definitions, role_matrix
     routes = role_matrix(role_definitions())
     opus = ", ".join(sorted(name for name, route in routes.items() if route.get("model") == "opus")) or "poster-artist, colorist"
-    return PLANNER.replace("{{SLUG}}", os.environ.get("SLUG", "")).replace("{{OPUS}}", opus) + prompt
+    from studio_models import routing
+    primary = routing().get("primary") or {}
+    workers = HAIKU_WORKERS if (primary.get("workers") or {}).get("provider") == "claude" else ""
+    return PLANNER.replace("{{SLUG}}", os.environ.get("SLUG", "")).replace("{{OPUS}}", opus) + workers + prompt
 
 
 if __name__ == "__main__":

@@ -222,6 +222,9 @@ def request_copy(slug, spec, notes, brief, payload, cache):
         response = words_from_claude(payload)
         if response:
             writer = "claude-sonnet"
+        elif (flash_agent.worker_route().get("provider") == "claude"
+              and (response := words_from_claude(payload, role="worker"))):
+            writer = "claude-haiku"      # the fallback that was Flash's (editor 2026-12-17: Haiku does what DeepSeek did)
         else:
             response = flash_agent.call([{"role": "user", "content": payload}], system_prompt(), 2400, draft_only=True)
         cached = False
@@ -305,8 +308,9 @@ def system_prompt():
     return SYSTEM + lessons_text()
 
 
-def words_from_claude(payload):
-    """one call to the storyteller words role (Claude Sonnet) on the run's role server; None → the caller uses Flash"""
+def words_from_claude(payload, role="storyteller"):
+    """one call to the storyteller words role (Claude Sonnet) on the run's role server — or, with role="worker", the Haiku worker
+    (the old Flash fallback); None → the caller falls back"""
     import socket
     path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
     if not path or os.environ.get("RM_COPY_WRITER") == "flash":
@@ -317,7 +321,9 @@ def words_from_claude(payload):
         with socket.socket(socket.AF_UNIX) as client:
             client.settimeout(1900)
             client.connect(path)
-            client.sendall(json.dumps({"role": "storyteller", "brief": brief}, ensure_ascii=False).encode() + b"\n")
+            if role == "worker":
+                brief = json.dumps({"stage": "copy-v2", "prompt": brief}, ensure_ascii=False)
+            client.sendall(json.dumps({"role": role, "brief": brief}, ensure_ascii=False).encode() + b"\n")
             with client.makefile("rb") as stream:
                 reply = json.loads(stream.readline())
         text = str(reply.get("result") or "")
