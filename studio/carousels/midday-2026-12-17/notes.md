@@ -66,15 +66,15 @@ Internal notes. Never print the news source name on a slide.
 
 ## Structure
 
-HOOK: When gold falls, Muthoot and IIFL pay.
-LOCK-IN (proof): Gold is most of the loan book at Muthoot and IIFL.
+HOOK: When gold falls, Muthoot and IIFL feel it.
+LOCK-IN (proof): Gold is most of the loans at Muthoot and IIFL.
 BODY 1 — insight: RBI caps gold loans at 85%, 80% or 75% of gold's value.
 REHOOK 1: A 10% gold fall can push a ₹75 loan past its cap.
-BODY 2 — insight: Muthoot and IIFL must act when a loan outgrows its gold.
+BODY 2 — insight: Muthoot and IIFL carry the risk when gold falls.
 REHOOK 2: Muthoot and IIFL grew their gold loans sharply in a year.
 BODY 3 — insight: Muthoot and IIFL are only as safe as gold's price.
 CTA: Follow The Rupee Magazine for the rule behind every gold loan.
-FOLLOW: Gold is the collateral. The loan book is the bet.
+FOLLOW: Gold is the collateral behind every gold loan.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 
 ## Last line (provisional)

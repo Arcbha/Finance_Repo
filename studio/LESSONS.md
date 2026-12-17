@@ -26,8 +26,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** evening-2026-12-17 — review is older than the latest render — review again
-- **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on midday-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Editor art kept — failed in 9 of the last 10 posts
 - **Last seen:** evening-2026-12-17 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same me
@@ -49,8 +49,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Edition copy — failed in 9 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** evening-2026-12-17 — slide 5: name the subject in a short headline
-- **Cleared before** on evening-2026-12-17 by changing: `slides[4].heading` → US first stage: eligible Indian goods face 17% tariff; 1,850 categories exempt.
-- **Cleared before** on midday-2026-12-17 by changing: `acronyms[0]` → IIFL; `slides[0].chromeColors.brand` → #A8301A; `slides[0].chromeColors.swipe` → #16181D; `slides[0].chromeColors.wm` → #16181D
+- **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → The cap must hold every day, so a gold fall shrinks the cushion lenders hold.
+- **Cleared before** on midday-2026-12-17 by changing: `slides[1].dek` → Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a; `slides[2].dek` → Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh
 
 ## Picture resolution — failed in 8 of the last 10 posts
 - **Last seen:** evening-2026-12-17 — option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
@@ -75,6 +75,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on evening-2026-12-17 by changing: `slides[2].cta` → Follow The Rupee Magazine to see which duty cut lands first.
 - **Cleared before** on midday-2026-12-17 by changing: `artShelf.bookmark` → editor-pick:bm-20261207-172447-shots-14; `artShelf.why` → the Rinpa gold-leaf painting whose line is "Gold is a neutral": gold leaf is the; `slides[1].palette.accent` → #7E5B0C; `slides[1].palette.ground` → #F6F5F0
 
+## Headline + dek — failed in 8 of the last 10 posts
+- **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
+- **Last seen:** evening-2026-12-17 — slide 1: the dek “India closed talks with Canada, the US a” is not on the slide
+- **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → The cap must hold every day, so a gold fall shrinks the cushion lenders hold.
+- **Cleared before** on midday-2026-12-17 by changing: `slides[1].dek` → Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a; `slides[2].dek` → Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh
+
 ## Words per slide — failed in 7 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 - **Last seen:** postmarket-2026-12-17 — 8:line 14w · words/limit per slide 1:23/38 2:11/50 3:26/50 4:0/50 5:0/38 6:0/50 7:0/50 8:22/38
@@ -90,20 +96,14 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Text on clear ground — failed in 7 of the last 10 posts
 - **Needs:** every line ≥ 4.5:1 (headings ≥ 3.0:1) against the pixels behind it, and no busy picture under body text — art never runs under the words (§4)
 - **Last seen:** evening-2026-12-17 — slide 5: “exports in 1,850+ catego” 1.71:1 over the picture (≥ 4.5)
-- **Cleared before** on evening-2026-12-17 by changing: `slides[4].heading` → US first stage: 17% tariff on eligible Indian goods; 1,850 exempt.
 - **Cleared before** on midday-2026-12-17 by changing: `slides[0].palette.accent` → #A8301A; `slides[0].palette.ground` → #F6F5F0; `slides[2].followCarrier` → a small outlined azurite tag on the mint ground; `structure.BODY 1` → 3
+- **Cleared before** on midday-2026-12-17 by changing: `slides[1].dek` → Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a; `slides[2].dek` → Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh
 
 ## Follow accent — failed in 7 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
 - **Last seen:** evening-2026-12-17 — slide 3: the follow line sits at y 870 — put it in the footer (bottom quarter of the slide)
 - **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-17 by changing: `slides[1].palette.accent` → #A8401F; `slides[1].palette.ground` → #F5F1E4; `slides[2].palette.accent` → #A8401F; `slides[2].palette.ground` → #F3E8F0
-
-## Headline + dek — failed in 7 of the last 10 posts
-- **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
-- **Last seen:** evening-2026-12-17 — slide 1: the dek “India closed talks with Canada, the US a” is not on the slide
-- **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → bm-20261207-172447-shots-30-evening-2026-12-17; `artShelf.why` → postage stamps = goods crossing borders; three stamps for three deals, one postm
 
 ## Cover typography — failed in 6 of the last 10 posts
 - **Last seen:** midday-2026-12-17 — headline ink needs at least 54 px on each side for the grid crop
@@ -140,6 +140,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on evening-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-17 by changing: `artShelf.bookmark` → editor-pick:bm-20261207-172447-shots-14; `artShelf.why` → the Rinpa gold-leaf painting whose line is "Gold is a neutral": gold leaf is the; `slides[1].palette.accent` → #7E5B0C; `slides[1].palette.ground` → #F6F5F0
 
+## Grid crop — failed in 6 of the last 10 posts
+- **Last seen:** evening-2026-12-17 — 'India's 3 trade de' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges
+- **Cleared before** on evening-2026-12-17-cover by changing: `html` → poster.html
+- **Cleared before** on midday-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
+
 ## Same artist — failed in 5 of the last 10 posts
 - **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
 - **Last seen:** postmarket-2026-12-17 — slide(s) 3:two-ink screen-print poster illustration, 4:two-ink screen-print poster illustration, 5:riso, 6:two-ink screen-print poster illustration, 7:two-ink screen-print poster illustration leave the cover art's medium (two-ink screen-pri
@@ -150,11 +155,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-17 — text in the bar/footer zone: Two down days, then   → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
 - **Cleared before** on postmarket-2026-12-17-cover by changing: `coverTest.base` → assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser; `coverTest.dek` → Two down days, then a flat close; the price worries stayed.; `dek` → Two down days, then a flat close; the price worries stayed.
 - **Cleared before** on postmarket-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
-
-## Grid crop — failed in 5 of the last 10 posts
-- **Last seen:** evening-2026-12-17 — 'India's 3 trade de' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges
-- **Cleared before** on postmarket-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on evening-2026-12-17-cover by changing: `html` → poster.html
 
 ## Audit read every slide — failed in 4 of the last 10 posts
 - **Needs:** a gate that reads nothing fails instead of passing (E-060)

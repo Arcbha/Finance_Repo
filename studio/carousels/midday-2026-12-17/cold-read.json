@@ -1,0 +1,58 @@
+{
+  "export": "3521b8392c55786037ad8615790b822781260baf08b6fb4ffc404e935e486b97",
+  "reader": "sonnet",
+  "at": "2026-12-17T18:04:26+00:00",
+  "what": "Muthoot Finance and IIFL Finance, which lend mostly against pledged gold, are exposed to a gold price fall because RBI caps each loan at 75–85% of the gold's value.",
+  "why": "Each loan is limited to a share of the gold's current value, so a fall in gold's price can push a loan above its cap, and both lenders' gold loans have grown fast (Muthoot +46%, IIFL +90%).",
+  "soWhat": "If you hold Muthoot or IIFL, their risk follows gold's price, so a sharp gold fall is a risk to them.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "Gold backs every gold loan. A gold fall eats into the gap between loan and gold.",
+      "why": "'The gap between loan and gold' is never explained on this slide. I had to guess it means the cushion between the loan amount and the gold's value."
+    },
+    {
+      "slide": 3,
+      "line": "Gold-loan borrowers get a lower cap as the loan grows. Bigger loans get the lower cap, and it holds every day.",
+      "why": "'It holds every day' is unclear. It does not say whether the cap is rechecked daily or whether the lender must act when it is breached."
+    },
+    {
+      "slide": 4,
+      "line": "Gold worth ₹100 backs a ₹75 loan: the loan is 75% of the gold (illustration).",
+      "why": "The ₹75 example sits under the ₹5 lakh cap and 75% is the lowest cap, so I had to guess which tier it uses. The slide does not say what happens once the loan passes the cap, such as a margin call, a top-up or a sale."
+    },
+    {
+      "slide": 4,
+      "line": "A 10% gold fall can push a ₹75 loan past its cap.",
+      "why": "₹75 with no unit (rupees? lakh?) reads oddly next to the ₹ lakh tiers on the previous slide."
+    },
+    {
+      "slide": 5,
+      "line": "A gold fall leaves each loan with less backing against its cap. The cap is measured on the day, so every price move counts.",
+      "why": "It never says what 'carry the risk' means for the lender or investor: a loss, a forced sale, or a shortfall."
+    },
+    {
+      "slide": 7,
+      "line": "RBI's gold-loan cap had to be followed from 1 April 2026.",
+      "why": "It is not connected to the headline about safety. The date reads as a stray fact."
+    },
+    {
+      "slide": 5,
+      "line": "Muthoot and IIFL carry the risk when gold falls.",
+      "why": "The slide says nothing about today's gold price or what triggered the story. No current gold fall is shown, so 'why now' is missing."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        1,
+        5,
+        7,
+        8
+      ],
+      "figure": "Muthoot and IIFL carry risk when gold falls / gold backs every gold loan",
+      "why": "The same point is restated on slides 1, 5, 7 and 8 with nothing new each time."
+    }
+  ],
+  "score": 3
+}

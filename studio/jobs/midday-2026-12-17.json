@@ -81,18 +81,22 @@
   {
    "stage": "review",
    "at": "2026-12-17T17:45:28Z"
+  },
+  {
+   "stage": "loop",
+   "at": "2026-12-17T18:05:10Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "blocked",
- "stage": "review",
- "next": "fix round 1 (freshness, desk, audit), re-render, cover loop last",
- "updated": "2026-12-17T17:45:28Z",
+ "stage": "loop",
+ "next": "poster.py loop, review strip, clip on slide 1, final render",
+ "updated": "2026-12-17T18:05:10Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
- "progress": "review: freshness + desk final",
+ "agent": "poster-artist",
+ "progress": "cover loop",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,

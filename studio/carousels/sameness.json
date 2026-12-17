@@ -110,7 +110,13 @@
     "picture band across the top",
     "solid colour band header over a picture strip",
     "headline over body text with no art (slide 4)",
-    "headline over body text with no art on slide 4"
+    "headline over body text with no art on slide 4",
+    "picture band along the foot of the slide under text",
+    "picture band across the top under the wordmark",
+    "banded picture strip on top with text below",
+    "photo strip fading into the foot of the slide",
+    "headline on top, photo strip fading into the foot",
+    "picture band at the top with headline and rows at the foot"
    ],
    "concepts": [
     "frame",
@@ -133,7 +139,11 @@
     "curled results sheet beside a coin stack",
     "airbrushed trading room with ticker screen, curled results sheet and coin stack",
     "rupee coin on a slot box",
-    "rupee coin on a box"
+    "rupee coin on a box",
+    "gold bar on open ledger book",
+    "open ledger book at the foot",
+    "balance scale with gold coins and cash",
+    "gold bar on a ledger book"
    ],
    "concepts": [
     "coin",
@@ -478,7 +488,9 @@
   "E039": {
    "name": "headline over a three-row list block on a light ground",
    "aliases": [
-    "headline over a three-row list block on a light ground (slide 4)"
+    "headline over a three-row list block on a light ground (slide 4)",
+    "headline over two horizontal bars on a light ground",
+    "numbered three-row list under the headline"
    ],
    "concepts": [
     "block",
@@ -1391,7 +1403,10 @@
   },
   "E171": {
    "name": "serif headline stacked at the foot under the photo strip",
-   "aliases": [],
+   "aliases": [
+    "headline and rows of figures over picture foot, same stack as midday-2026-12-11 slide 05",
+    "headline and rows of figures over picture foot"
+   ],
    "concepts": [
     "foot",
     "headline",
@@ -4782,7 +4797,8 @@
    "aliases": [
     "gold serif headline over photo cover",
     "big headline on photo cover",
-    "serif headline on cover"
+    "serif headline on cover",
+    "headline in white box over picture on cover"
    ],
    "concepts": [
     "cover",
@@ -5127,7 +5143,9 @@
   },
   "E632": {
    "name": "closing slide headline over follow badge",
-   "aliases": [],
+   "aliases": [
+    "plain headline and follow line on closing slide"
+   ],
    "concepts": [
     "badge",
     "clos",
@@ -5926,7 +5944,9 @@
   },
   "E743": {
    "name": "flat pastel tint backgrounds",
-   "aliases": [],
+   "aliases": [
+    "flat pastel tinted page"
+   ],
    "concepts": [
     "background",
     "flat",
@@ -6314,7 +6334,10 @@
   },
   "E781": {
    "name": "headline over dek over rows layout",
-   "aliases": [],
+   "aliases": [
+    "headline over dek over data over picture layout",
+    "headline over dek over bar rows"
+   ],
    "concepts": [
     "dek",
     "headline",
@@ -6815,6 +6838,312 @@
     "postmark",
     "red",
     "stamp"
+   ]
+  },
+  "E829": {
+   "name": "folding-screen painting with blue boats and gold-leaf waves",
+   "aliases": [
+    "gold-leaf folding-screen painting with waves along the foot",
+    "blue boat on gold waves"
+   ],
+   "concepts": [
+    "blue",
+    "boat",
+    "folding-screen",
+    "gold-leaf",
+    "paint",
+    "wav"
+   ]
+  },
+  "E830": {
+   "name": "gold bars stacked in a boat",
+   "aliases": [
+    "stacked gold bars block"
+   ],
+   "concepts": [
+    "bars",
+    "boat",
+    "gold",
+    "stack"
+   ]
+  },
+  "E831": {
+   "name": "balance scale holding gold",
+   "aliases": [
+    "balance scale with gold heap and banknote pile"
+   ],
+   "concepts": [
+    "balance",
+    "gold",
+    "hold",
+    "scale"
+   ]
+  },
+  "E832": {
+   "name": "gold bar resting on a ledger grid",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "gold",
+    "grid",
+    "ledger",
+    "rest"
+   ]
+  },
+  "E833": {
+   "name": "horizontal bar rows data",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "horizontal",
+    "rows"
+   ]
+  },
+  "E834": {
+   "name": "numbered steps list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number",
+    "step"
+   ]
+  },
+  "E835": {
+   "name": "rows of label and figure",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "label",
+    "rows"
+   ]
+  },
+  "E836": {
+   "name": "bold cover headline over art",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bold",
+    "cover",
+    "headline"
+   ]
+  },
+  "E837": {
+   "name": "picture band along the foot of the slide under text",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "photo",
+    "streak",
+    "text"
+   ]
+  },
+  "E838": {
+   "name": "picture band across the top under the wordmark",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak",
+    "wordmark"
+   ]
+  },
+  "E839": {
+   "name": "picture band along the foot of the slide under text",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "photo",
+    "streak",
+    "text"
+   ]
+  },
+  "E840": {
+   "name": "picture band across the top under the wordmark",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak",
+    "wordmark"
+   ]
+  },
+  "E841": {
+   "name": "wooden boats on gold waves",
+   "aliases": [],
+   "concepts": [
+    "boat",
+    "gold",
+    "wav",
+    "wooden"
+   ]
+  },
+  "E842": {
+   "name": "stacked gold-wrapped bundles on screen painting",
+   "aliases": [],
+   "concepts": [
+    "bundl",
+    "gold-wrapp",
+    "paint",
+    "screen",
+    "stack"
+   ]
+  },
+  "E843": {
+   "name": "cargo boat fleet at a quay",
+   "aliases": [],
+   "concepts": [
+    "boat",
+    "cargo",
+    "fleet",
+    "quay"
+   ]
+  },
+  "E844": {
+   "name": "split-layout text over picture-foot",
+   "aliases": [],
+   "concepts": [
+    "picture-foot",
+    "split-layout",
+    "text"
+   ]
+  },
+  "E845": {
+   "name": "table rows with right-aligned figures",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "right-align",
+    "rows",
+    "table"
+   ]
+  },
+  "E846": {
+   "name": "plain end slide with type only",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "only",
+    "plain",
+    "type"
+   ]
+  },
+  "E847": {
+   "name": "red seal stamp",
+   "aliases": [],
+   "concepts": [
+    "red",
+    "seal",
+    "stamp"
+   ]
+  },
+  "E848": {
+   "name": "gold bar resting on an open ledger book",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "book",
+    "gold",
+    "ledger",
+    "open",
+    "rest"
+   ]
+  },
+  "E849": {
+   "name": "banded picture strip on top with text below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "photo",
+    "streak",
+    "strip",
+    "text"
+   ]
+  },
+  "E850": {
+   "name": "gold bar resting on an open ledger book",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "book",
+    "gold",
+    "ledger",
+    "open",
+    "rest"
+   ]
+  },
+  "E851": {
+   "name": "banded picture strip on top with text below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "photo",
+    "streak",
+    "strip",
+    "text"
+   ]
+  },
+  "E852": {
+   "name": "e604",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
+  },
+  "E853": {
+   "name": "e171",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
+  },
+  "E854": {
+   "name": "e837",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
+  },
+  "E855": {
+   "name": "gold bar resting on an open ledger book",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "book",
+    "gold",
+    "ledger",
+    "open",
+    "rest"
+   ]
+  },
+  "E856": {
+   "name": "banded picture strip on top with text below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "photo",
+    "streak",
+    "strip",
+    "text"
+   ]
+  },
+  "E857": {
+   "name": "one gold-leaf screen painting cropped differently on every slide",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "differently",
+    "gold-leaf",
+    "paint",
+    "screen"
+   ]
+  },
+  "E858": {
+   "name": "figure rows with year-on-year deltas",
+   "aliases": [],
+   "concepts": [
+    "delta",
+    "figure",
+    "rows",
+    "year-on-year"
    ]
   }
  },
@@ -7984,6 +8313,90 @@
     "envelope with purple wash on a pale ground",
     "wax seal beside fountain pen",
     "giant numerals in numbered rows"
+   ]
+  },
+  "midday-2026-12-17": {
+   "elements": [
+    "E857",
+    "E829",
+    "E039",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E006",
+    "E270",
+    "E462",
+    "E601",
+    "E668",
+    "E723",
+    "E808",
+    "E858",
+    "E598",
+    "E632"
+   ],
+   "phrases": [
+    "one gold-leaf screen painting cropped differently on every slide",
+    "blue boat on gold waves",
+    "headline over two horizontal bars on a light ground",
+    "picture band at the top with headline and rows at the foot",
+    "balance scale with gold coins and cash",
+    "gold bar on a ledger book",
+    "numbered three-row list under the headline",
+    "figure rows with year-on-year deltas",
+    "headline in white box over picture on cover",
+    "plain headline and follow line on closing slide"
    ]
   }
  }

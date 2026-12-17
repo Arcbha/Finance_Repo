@@ -3436,17 +3436,6 @@
  ],
  "Poster cover": [
   {
-   "post": "premarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T03:52:07Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-10",
    "kind": "carousel",
    "at": "2026-12-10T04:13:09Z",
@@ -3610,6 +3599,19 @@
      "to": "dark"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:49:09Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].dek",
+     "from": "The cap must hold every day, so a gold fall shrinks the cushion behind each loan",
+     "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
+    }
+   ]
   }
  ],
  "Cover moves": [
@@ -3708,17 +3710,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:06:40Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T17:10:48Z",
    "changed": 0,
    "changes": [
@@ -3759,20 +3750,20 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
-  }
- ],
- "Grid crop": [
+  },
   {
-   "post": "evening-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T14:53:41Z",
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:55:39Z",
    "changed": 0,
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
     }
    ]
-  },
+  }
+ ],
+ "Grid crop": [
   {
    "post": "postmarket-2026-12-16-cover",
    "kind": "poster",
@@ -3816,6 +3807,17 @@
      "path": "html",
      "from": "concepts/a.html",
      "to": "poster.html"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17-cover",
+   "kind": "poster",
+   "at": "2026-12-17T17:48:14Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -5168,6 +5170,19 @@
      "path": "slides[0].chromeInk",
      "from": "light",
      "to": "dark"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:49:09Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].dek",
+     "from": "The cap must hold every day, so a gold fall shrinks the cushion behind each loan",
+     "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
     }
    ]
   }
@@ -7400,40 +7415,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:48:11Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll counts fees, taxes and levies, and skips brokerage."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll counts fees, taxes and levies, and skips brokerage."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
-     "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:09:13Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T05:57:22Z",
@@ -7529,77 +7510,40 @@
      "to": "postage stamps = goods crossing borders; three stamps for three deals, one postm"
     }
    ]
-  }
- ],
- "Text on clear ground": [
+  },
   {
-   "post": "midday-2026-12-16",
+   "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-16T16:24:29Z",
-   "changed": 14,
+   "at": "2026-12-17T17:49:09Z",
+   "changed": 1,
    "changes": [
     {
-     "path": "slides[1].copy[1]",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,"
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24, up 4.75% from ₹98.56, on a ₹26.3 cro",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill.",
-     "to": "Freight ate the profit."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in",
-     "to": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before int"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in",
-     "to": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before int"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill.",
-     "to": "Freight ate the profit."
-    },
-    {
-     "path": "slides[5].bullets[2]",
-     "from": "Sea freight returns.",
-     "to": null
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Rico Auto Industries says air freight ends mid-Q3.",
-     "to": "Rico Auto Industries Ltd says air freight ends mid-Q3."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": "Sea freight returns.",
-     "to": null
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Rico Auto Industries says air freight ends mid-Q3.",
-     "to": "Rico Auto Industries Ltd says air freight ends mid-Q3."
-    },
-    {
-     "path": "slides[6].bullets[1]",
-     "from": "The freight split — how much of the bill is shared?",
-     "to": "The freight split — is the bill shared?"
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "Rico Auto Industries guides FY27 revenue above ₹3,200 crore. Will carmakers shar",
-     "to": "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore."
+     "path": "slides[4].dek",
+     "from": "The cap must hold every day, so a gold fall shrinks the cushion behind each loan",
+     "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
     }
    ]
   },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:00:10Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "Gold loans are 92% of Muthoot's loan book and 53% of IIFL's.",
+     "to": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
+     "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
+    }
+   ]
+  }
+ ],
+ "Text on clear ground": [
   {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
@@ -7695,6 +7639,24 @@
      "path": "structure.REHOOK 2",
      "from": null,
      "to": "6"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:00:10Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "Gold loans are 92% of Muthoot's loan book and 53% of IIFL's.",
+     "to": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
+     "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
     }
    ]
   }
@@ -7839,47 +7801,6 @@
  ],
  "Edition copy": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:42:07Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].fact",
-     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
-     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
-    },
-    {
-     "path": "slides[7].follow",
-     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
-     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
-     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T16:50:29Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "bm-20261207-172447-shots-30-evening-2026-12-17"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "postage stamps = goods crossing borders; three stamps for three deals, one postm"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:17:50Z",
@@ -7930,6 +7851,37 @@
      "path": "slides[0].chromeColors.wm",
      "from": null,
      "to": "#16181D"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T17:49:09Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].dek",
+     "from": "The cap must hold every day, so a gold fall shrinks the cushion behind each loan",
+     "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:00:10Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "Gold loans are 92% of Muthoot's loan book and 53% of IIFL's.",
+     "to": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
+     "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
     }
    ]
   }
@@ -9245,6 +9197,26 @@
      "path": "motion.action",
      "from": "the manes of the moose and the eagle on the two unmarked stamps ripple and strea",
      "to": "the long manes of the moose and the eagle on the two unmarked stamps whip and st"
+    }
+   ]
+  }
+ ],
+ "Writing": [
+  {
+   "post": "midday-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T18:00:10Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "Gold loans are 92% of Muthoot's loan book and 53% of IIFL's.",
+     "to": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
+     "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
     }
    ]
   }
