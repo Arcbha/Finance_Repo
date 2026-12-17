@@ -5,5 +5,6 @@
   "by": "stall-retry",
   "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage cover-final with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Cover option a finished (still, all cover gates pass). Slide art 2-8 not made: Haiku worker's Seedream call fails without the role-server socket (first run: 'No role server is configured'), and the retry with the socket set timed out at 27 min with no output. Needs the role server reachable from the worker, then re-run stage art-2-5 and art-6-8 (briefs: slide art, then carousel.py render, audit, desk, cold read, cover loop).",
   "added": "2026-12-17T22:28:33+05:30",
-  "status": "pending"
+  "status": "pending",
+  "kicked_at": "2026-12-17T22:54:07+05:30"
 }
