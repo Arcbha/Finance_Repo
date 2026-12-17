@@ -3,7 +3,10 @@
  "for": "carousel-cover",
  "carousel": "postmarket-2026-12-17",
  "mode": "learn",
- "size": [1080, 1350],
+ "size": [
+  1080,
+  1350
+ ],
  "status": "brief from the poster-artist; Sol fills layers, page and facts after generating the art",
  "concepts": [
   {
@@ -47,7 +50,11 @@
   "world": {
    "place": "the investor's head (a) · an Indian kitchen (c)",
    "number": "level bubble dead centre = −0.02%; thermometer past one tick = 6.17% over 6%",
-   "props": ["spirit level", "thermometer", "c: pressure cooker, tomatoes, chilli"],
+   "props": [
+    "spirit level",
+    "thermometer",
+    "c: pressure cooker, tomatoes, chilli"
+   ],
    "headline": "Nifty ended flat as inflation kept investors on edge."
   },
   "artwork": {
@@ -55,13 +62,25 @@
    "looked": "20261130-173110-shots-19, 20261130-173110-shots-24, 20261126-214040-shots",
    "chose": "bm-20261130-173110-shots-19-postmarket-2026-12-17",
    "why": "a figure pressing its temples = investors kept on edge; the editor's note 'Things not making sense to you' fits a flat close that did not feel calm (note taken)",
-   "taste": {"from": ["20261130-173110-shots-24"], "took": "two-ink linocut boldness for slide 5's wild art"}
+   "taste": {
+    "from": [
+     "20261130-173110-shots-24"
+    ],
+    "took": "two-ink linocut boldness for slide 5's wild art"
+   }
   },
   "lineage": "bookmark 20261130-173110-shots-19 → same pose and print hand, recast with a level and a thermometer; note taken as given",
   "style": "two-ink screen print"
  },
  "facts": [
-  {"text": "Nifty 50 roughly flat on 17 December (−0.02% vs 25,666.70)", "cite": "F1 — provisional, NSE close still to be read"},
-  {"text": "November CPI 6.17%, above the RBI's 6% upper limit", "cite": "F7 — MoSPI release + Swarajya"}
- ]
+  {
+   "text": "Nifty 50 roughly flat on 17 December (−0.02% vs 25,666.70)",
+   "cite": "F1 — provisional, NSE close still to be read"
+  },
+  {
+   "text": "November CPI 6.17%, above the RBI's 6% upper limit",
+   "cite": "F7 — MoSPI release + Swarajya"
+  }
+ ],
+ "created": "2026-12-17"
 }

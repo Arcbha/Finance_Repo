@@ -520,6 +520,49 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "title": "Nifty ended flat, but inflation kept the mood tense.",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-17-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-17-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "Nifty ended flat after two down days, and inflation was still the thing investors could not shake off.\n\nPatanjali Foods fell about 9% in intraday trade, even with a ₹965 crore buyback on the table. Honasa Consumer hit a record high in the same session.\n\nFive moves in one session. Watch the rupee and the next inflation print.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
+   "rendered": "2026-12-17T10:15:00Z",
+   "created": "2026-12-17T09:57:18Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-17-cover",
+    "chosen": "a",
+    "why": "The cover is on the editor's art (60/40 share); the print's head-in-hands pose is the day's mood, and the level + thermometer act both numbers on one face. Editor's tap decides; studio pick after 60 min.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Kept on edge",
+      "idea": "The editor's two-ink print figure pressing its temples, reimagined: a spirit level across the brow with its bubble dead centre (flat close) and a thermometer on the cap just past one tick (inflation over the 6% limit).",
+      "beats": "frontal stare; fingers press the temples; level bubble centred; thermometer past the tick; claim on the flat turmeric band",
+      "src": "studio/posters/postmarket-2026-12-17-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The level on the cooker",
+      "idea": "Real kitchen photograph: a turmeric-yellow spirit level balanced dead level on a steaming pressure cooker, tomatoes and a chilli beside it — the market held flat on top of the food-price heat.",
+      "beats": "wild because the market reading is a carpenter's tool on a household cooker: no figure, no chart, a photograph",
+      "src": "studio/posters/postmarket-2026-12-17-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-17",
    "kind": "carousel",
    "title": "When gold falls, the loan book shakes",
