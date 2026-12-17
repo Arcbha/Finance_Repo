@@ -116,15 +116,15 @@ Trend: Nifty closed 25,931.50 (14 Dec) → 25,900.60 (15 Dec, −0.12%) → 25,6
 
 ## Cites for carousel.json (planner brief, 17 Dec, words stage) — keys used by marketMoves and slide cites
 Closes are PROVISIONAL (Yahoo history rows; NSE 403). Baseline = previous close (16 Dec).
-- F1 Nifty 50: 25,662.55 vs previous close 25,666.70 → −0.02%. Source: Yahoo ^NSEI history (https://finance.yahoo.com/quote/%5ENSEI/history); TradingEconomics 25,621.40 DISAGREES by 0.16% → fails the 0.1% rule until NSE is read.
-- F2 Sensex: 83,525.82 vs previous close 83,537.32 → −0.01%. Source: Yahoo ^BSESN history (https://finance.yahoo.com/quote/%5EBSESN/history); TradingEconomics 83,459.02 (within 0.1%).
-- F3 Nifty Bank: 63,610.00 vs previous close 63,250.95 → +0.57%. Source: Yahoo ^NSEBANK history (https://finance.yahoo.com/quote/%5ENSEBANK/history); Yahoo live header 63,546.85 (15:22 IST). Second source still short of the 0.1% check.
-- F4 India VIX: 14.16 vs previous 14.58 → −2.88%. Source: Yahoo ^INDIAVIX history (https://finance.yahoo.com/quote/%5EINDIAVIX/history). Single source.
-- F5 Patanjali Foods: about −9% in intraday trade to ₹300 (BSE), against ₹330 on 16 Dec. Sources: PTI copy in Telangana Today (https://www.telanganatoday.com) and thehawk.in; Mint (https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-crash-9-despite-buyback-at-21-premium-should-shareholders-hold-or-exit-key-levels-to-watch-11797485737953.html).
-- F6 Patanjali buyback: up to ₹965 crore, maximum ₹400 a share, up to 2.41 crore shares, open market. Sources: PTI copy (Telangana Today, thehawk.in); Business Upturn; Mint.
-- F7 November CPI: 6.17%; food 9.04%; rural 6.74%; urban 5.46%; 13th straight monthly rise; above RBI's 6% upper tolerance. Sources: MoSPI release via PIB; Swarajya.
-- F8 Honasa Consumer: record ₹571.50 intraday; block deal 3.19 crore shares (9.78%) at ₹512, ≈₹1,636 crore. Source: Mint only (https://www.livemint.com/market/stock-market-news/record-high-mamaearth-shares-117-in-1-year-ghazal-alagh-led-honasa-consumer-up-8-rs-1-636-cr-block-deal-details-11797481619040.html). ONE SOURCE — needs a second.
-- F9 India–EU investment pact: not concluded. Source: Mint only. ONE SOURCE (no figure).
+- F01 Nifty 50: 25,662.55 vs previous close 25,666.70 → −0.02%. Source: Yahoo ^NSEI history (https://finance.yahoo.com/quote/%5ENSEI/history); TradingEconomics 25,621.40 DISAGREES by 0.16% → fails the 0.1% rule until NSE is read.
+- F02 Sensex: 83,525.82 vs previous close 83,537.32 → −0.01%. Source: Yahoo ^BSESN history (https://finance.yahoo.com/quote/%5EBSESN/history); TradingEconomics 83,459.02 (within 0.1%).
+- F03 Nifty Bank: 63,610.00 vs previous close 63,250.95 → +0.57%. Source: Yahoo ^NSEBANK history (https://finance.yahoo.com/quote/%5ENSEBANK/history); Yahoo live header 63,546.85 (15:22 IST). Second source still short of the 0.1% check.
+- F04 India VIX: 14.16 vs previous 14.58 → −2.88%. Source: Yahoo ^INDIAVIX history (https://finance.yahoo.com/quote/%5EINDIAVIX/history). Single source.
+- F05 Patanjali Foods: about −9% in intraday trade to ₹300 (BSE), against ₹330 on 16 Dec. Sources: PTI copy in Telangana Today (https://www.telanganatoday.com) and thehawk.in; Mint (https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-crash-9-despite-buyback-at-21-premium-should-shareholders-hold-or-exit-key-levels-to-watch-11797485737953.html).
+- F06 Patanjali buyback: up to ₹965 crore, maximum ₹400 a share, up to 2.41 crore shares, open market. Sources: PTI copy (Telangana Today, thehawk.in); Business Upturn; Mint.
+- F07 November CPI: 6.17%; food 9.04%; rural 6.74%; urban 5.46%; 13th straight monthly rise; above RBI's 6% upper tolerance. Sources: MoSPI release via PIB; Swarajya.
+- F08 Honasa Consumer: record ₹571.50 intraday; block deal 3.19 crore shares (9.78%) at ₹512, ≈₹1,636 crore. Source: Mint only (https://www.livemint.com/market/stock-market-news/record-high-mamaearth-shares-117-in-1-year-ghazal-alagh-led-honasa-consumer-up-8-rs-1-636-cr-block-deal-details-11797481619040.html). ONE SOURCE — needs a second.
+- F09 India–EU investment pact: not concluded. Source: Mint only. ONE SOURCE (no figure).
 - F10 India–US trade: tariff structure unclear after the deal. Source: Mint only. ONE SOURCE (no figure).
 - F11 Rupee: 92.41 early trade vs 92.13 Wednesday close. Sources: ET (https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-28-paise-to-92-41-against-us-dollar-in-early-trade/articleshow/136810638.cms); Yahoo INR=X 92.31 last tick.
 - F12 Nifty IT: −2.1% intraday, 32,244.65 (Mint). ONE SOURCE; a live report gave −0.65% midday → conflict.
@@ -133,3 +133,31 @@ Closes are PROVISIONAL (Yahoo history rows; NSE 403). Baseline = previous close 
 
 ## Assets (slide 5 leader photo, 2026-12-17 slides-build)
 - Baba Ramdev photo: https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg (Wikipedia "Ramdev" infobox, caption "Swami Ramdev c. 2016"; Commons file Swami_Ramdev_in_2016.jpg). Saved as assets/leaders/ramdev-src.jpg (385×482), upscaled ×4 to assets/leaders/ramdev-x4.png (1540×1928). No watermark or signature seen. Not yet riso-duotoned; not yet placed on slide 5.
+
+## Structure
+HOOK: Nifty ended flat as inflation kept investors on edge.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (proof): Nifty, Sensex and Nifty Bank barely moved, and India VIX eased.
+BODY 1 — insight: the index sat flat, but the inflation print kept investors' nerves on edge.
+REHOOK 1: Rural prices rose 6.74% and urban 5.46% compared with a year earlier.
+BODY 2 — insight: the monthly price rise, not the index close, is what the next session turns on.
+CTA: Follow The Rupee Magazine for the RBI's next inflation call.
+
+## Words-stage pass (fix-words, 17 Dec)
+- F01–F04 index rows: Yahoo daily rows now read 17 Dec close 25,660.25 (Nifty), 83,586.55 (Sensex), 63,579.75 (Bank Nifty), VIX 14.16; the 25,662.55 / 83,525.82 / 63,610.00 values above were intraday pulls and no longer match. NSE 403 (again). One search for a 17 Dec closing report found nothing. Slide 2 closes stay PROVISIONAL: no second source within 0.1 %.
+- Opening prints for 17 Dec (Yahoo daily Open): Nifty 25,596.20 (Mint 09:46: 25,596 agrees), Sensex 83,407.57, Bank Nifty 63,194.75.
+- F12 Nifty IT, F13 HDFC Bank: one search, no 17 Dec coverage found. Single source stays. Figures to drop from slide 4.
+- F08 Honasa record ₹571.50 and ₹1,636 cr block deal: one search, no 17 Dec coverage; the only Honasa block-deal reports found are from late September 2026 with different figures. Single source stays. Figures to drop from slide 6.
+- Slide 3 copy now states the base ("compared with a year earlier") and no unsourced cause.
+
+## Copy re-plan (replan-copy, 17 Dec) — what changed and why
+- Slide 2: index rows DROPPED. Nifty 25,662.55 (Yahoo history) vs later Yahoo daily 25,660.25 vs TradingEconomics 25,621.40 — no two sources agree within 0.1%; Sensex, Bank Nifty and India VIX rows had one source each. Kept only the Nifty opening level 25,596 (Yahoo 25,596.20 and Mint 09:46 agree).
+- Slide 2 headline "Nifty ended flat" rests on ONE source (Yahoo daily, 25,660.25 vs 25,666.70). Kept as the headline claim only; the cover says the same. Needs NSE close before a second check.
+- Slide 3: rural 6.74%, urban 5.46% and food 9.04% moved to slide 6 (one home each); the bond-price and rupee-92.41 line dropped (bond move single-source, rupee now on slide 4). Keeps 6.17% and the RBI 6% limit.
+- Slide 4: Nifty IT (F12) and HDFC Bank (F13) DROPPED (one source each). Now the rupee only: 92.41 early trade vs 92.13 Wednesday close (F11: ET; Yahoo last tick 92.31 is not printed — it differs by 0.1%).
+- Slide 6: Honasa (F08) DROPPED. Now food, rural, urban vs a year earlier (F07, MoSPI via PIB and Swarajya — two sources).
+- Slide 7: watch list only (RBI upper limit, rupee vs Wednesday, Patanjali buyback). No new figure.
+- Dropped everywhere: F08 Honasa, F09 India–EU, F10 India–US, F12 Nifty IT, F13 HDFC Bank, FII/DII, Brent (no close), breadth, tomorrow's calendar.
+- Caption: Honasa line and the "five moves" line removed; Food 9.04% added (F07).
+- Art refs: s4 seedreamAssets = postmarket-2026-12-17-s7.png (existing); s6 = -s6.png (exists, to be replaced by planner); s7 = -s7b.png (NOT yet generated — planner).
+- Checks: editorial.py (slide 1 headline flag stays: cover unchanged by brief); follow.py ✓; caption.py ✓; grammar.py — "Headline + dek" and "Script words only" fail on the stale out/ render (expected; re-render needed).

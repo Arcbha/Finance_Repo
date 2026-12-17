@@ -49,14 +49,18 @@
   {
    "stage": "slides-build",
    "at": "2026-12-17T11:50:58Z"
+  },
+  {
+   "stage": "replan-copy",
+   "at": "2026-12-17T12:00:01Z"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-build",
+ "stage": "replan-copy",
  "next": "editor picks cover option",
- "updated": "2026-12-17T11:50:58Z",
+ "updated": "2026-12-17T12:00:01Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

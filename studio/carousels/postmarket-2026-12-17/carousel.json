@@ -5,8 +5,8 @@
  "date": "2026-12-17",
  "title": "Nifty ended flat, but inflation kept the mood tense.",
  "story": "postmarket-2026-12-17",
- "status": "plan — closes PROVISIONAL (see notes.md F1–F3); not render-ready",
- "caption": "Nifty ended flat after two down days, and inflation was still the thing investors could not shake off.\n\nPatanjali Foods fell about 9% in intraday trade, even with a ₹965 crore buyback on the table. Honasa Consumer hit a record high in the same session.\n\nFive moves in one session. Watch the rupee and the next inflation print.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
+ "status": "plan — closes PROVISIONAL (see notes.md F01–F03); not render-ready",
+ "caption": "Nifty ended flat after two down days, and inflation was still the thing investors could not shake off.\n\nPatanjali Foods fell about 9% in intraday trade, even with a ₹965 crore buyback on the table. Food prices rose 9.04% on a year earlier.\n\nWatch the rupee and the next inflation print.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
  "structure": {
   "1": "signature",
   "2": "data",
@@ -20,9 +20,8 @@
  "leaderFace": {
   "person": "Baba Ramdev",
   "slide": 5,
-  "photo": "",
-  "source": "",
-  "todo": "real photo of Baba Ramdev (Patanjali founder) from any web source, upscaled, marks removed; not yet downloaded (COVER-PLAYBOOK §7h)"
+  "photo": "studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg"
  },
  "acronyms": [
   "NSE",
@@ -43,9 +42,9 @@
    "kicker": "17 December · Close",
    "title": "Nifty ended flat as inflation kept investors on edge.",
    "dek": "Two down days, then a flat close; the price worries stayed.",
-   "fact": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (provisional close, cite F1).",
+   "fact": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (provisional close, cite F01).",
    "who": "the market",
-   "cite": "F1",
+   "cite": "F01",
    "picture": {
     "subject": "a flat ink line drawn across an old paper ledger, a pencil lying beside it, no numbers",
     "kind": "metaphor",
@@ -59,65 +58,29 @@
    "slot": "data",
    "layout": "split-horizontal",
    "kind": "close",
-   "status": "provisional — NSE close not read; Nifty fails the two-source 0.1% check (F1)",
-   "heading": "Nifty, Sensex and Nifty Bank: the close, and the fear gauge.",
-   "dek": "Two indices barely moved, Bank Nifty rose, and India VIX eased.",
-   "block": "rows",
-   "rows": [
-    {
-     "name": "Nifty 50",
-     "value": "25,662.55",
-     "change": "−0.02% vs previous close",
-     "cite": "F1"
-    },
-    {
-     "name": "Sensex",
-     "value": "83,525.82",
-     "change": "−0.01% vs previous close",
-     "cite": "F2"
-    },
-    {
-     "name": "Nifty Bank",
-     "value": "63,610.00",
-     "change": "+0.57% vs previous close",
-     "cite": "F3"
-    },
-    {
-     "name": "India VIX",
-     "value": "14.16",
-     "change": "−2.88% vs previous close",
-     "cite": "F4"
-    }
-   ],
-   "marketMoves": {
-    "Nifty 50": {
-     "previousClose": 25666.7,
-     "value": 25662.55,
-     "cite": "F1"
-    },
-    "Sensex": {
-     "previousClose": 83537.32,
-     "value": 83525.82,
-     "cite": "F2"
-    },
-    "Nifty Bank": {
-     "previousClose": 63250.95,
-     "value": 63610.0,
-     "cite": "F3"
-    }
-   },
+   "status": "replan 17 Dec — index rows dropped (no two-source agreement); flat claim single-source (F01, see notes)",
+   "heading": "Nifty opened at 25,596 and ended roughly flat.",
+   "dek": "Two falling sessions came first; the index ended near where it began.",
+   "block": "para",
    "picture": {
     "subject": "a closed trading desk seen from the end, monitors dark, a half-empty water glass",
     "kind": "market",
     "why": "a finished session as one still desk scene, no screen numbers in the art"
    },
-   "fact": "Nifty 50 closed 25,662.55, −0.02% vs the 16 December close of 25,666.70; Sensex 83,525.82, −0.01% vs 83,537.32; Nifty Bank 63,610.00, +0.57% vs 63,250.95; India VIX 14.16, −2.88% vs 14.58. Breadth not found: not printed.",
+   "fact": "Nifty 50 opened 25,596 (Yahoo 25,596.20; Mint 09:46 25,596) and ended roughly flat on 17 December (Yahoo daily 25,660.25 vs prior close 25,666.70, −0.04%; single source for the close, see notes.md).",
    "who": "investors",
-   "cite": "F1",
+   "cite": "F01",
    "medium": "type",
    "textOn": "scrim",
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-2.png",
-   "frame": 0
+   "frame": 0,
+   "palette": {
+    "ground": "#FAF1DE",
+    "accent": "#A61E2A"
+   },
+   "copy": [
+    "Yahoo and Mint both put Nifty's opening level at 25,596."
+   ]
   },
   {
    "type": "clip",
@@ -125,59 +88,77 @@
    "layout": "split-vertical",
    "kind": "driver",
    "heading": "Prices rose for a 13th straight month, above the RBI's band.",
-   "dek": "November inflation hit 6.17%, above the Reserve Bank's 6% upper limit.",
+   "dek": "For households, November inflation hit 6.17%, above the Reserve Bank's 6% upper limit.",
    "picture": {
     "subject": "a folded printed price list on a kitchen table beside an empty market basket",
     "kind": "literal",
     "why": "the monthly price rise as an everyday object people recognise"
    },
-   "fact": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13th straight monthly rise; food 9.04%, rural 6.74%, urban 5.46% (cite F7).",
-   "who": "households and investors",
-   "cite": "F7",
-   "medium": "photo",
+   "fact": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13th straight monthly rise (cite F07).",
+   "who": "households",
+   "cite": "F07",
+   "medium": "two-ink screen-print poster illustration",
    "follow": "Follow The Rupee Magazine for the next inflation print and what it means for rates.",
    "textOn": "scrim",
    "block": "para",
    "copy": [
-    "Rural inflation was 6.74% and urban 5.46%. The rupee's slide and oil kept the index from finding a direction."
+    "The next slide splits the 6.17% into food, rural and urban prices.",
+    "Follow The Rupee Magazine for the next inflation print and what it means for rates."
    ],
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-3.png",
-   "frame": 0
+   "frame": 0,
+   "palette": {
+    "ground": "#FCEFC4",
+    "accent": "#A61E2A"
+   },
+   "art": "a folded printed price list on a kitchen table beside an empty market basket, drawn in two inks; the list's rising column sits at the right edge, clear of the copy",
+   "coverEcho": {
+    "element": "the pencil lying beside the flat ink line on the paper ledger",
+    "cover": "a pencil lies beside a flat ink line across an old paper ledger",
+    "s3": "the same pencil lifted off the ledger and resting on the price list, its tip on the rising column",
+    "context": "the monthly price rise is what the pencil is marking on the list"
+   }
   },
   {
    "type": "clip",
    "slot": "data",
    "layout": "magazine-columns",
-   "kind": "sectors",
-   "status": "SEND BACK — only single-source sector figures (F12, F13); leading sectors not sourced",
-   "heading": "Nifty IT and HDFC Bank slid in intraday trade.",
-   "dek": "Two sector moves dragged the index in intraday trade.",
+   "status": "replan 17 Dec — F11 rupee only (ET + Yahoo tick); Nifty IT and HDFC Bank dropped",
+   "heading": "The rupee slid past 92 to the dollar in early trade.",
+   "dek": "This is early-trade data, so the day's close may differ.",
    "block": "rows",
    "rows": [
     {
-     "name": "Nifty IT",
-     "value": "−2.1%",
-     "change": "32,244.65, intraday",
-     "cite": "F12"
+     "name": "Early trade",
+     "value": "92.41",
+     "change": "28 paise weaker than Wednesday",
+     "cite": "F11"
     },
     {
-     "name": "HDFC Bank",
-     "value": "−1.5%",
-     "change": "intraday, one source",
-     "cite": "F13"
+     "name": "Wednesday close",
+     "value": "92.13",
+     "change": "the earlier close",
+     "cite": "F11"
     }
    ],
    "picture": {
-    "subject": "a stack of blank IT laptop boxes and a closed bank passbook on one counter",
+    "subject": "a rupee coin tilting off a counter beside a vegetable bowl with a thermometer",
     "kind": "literal",
-    "why": "two lagging names as two real objects on one counter"
+    "why": "the rupee's slide as a coin, with the price pressure beside it"
    },
-   "fact": "Nifty IT −2.1% intraday to 32,244.65 (one source, F12); HDFC Bank −1.5% intraday (one source, F13). Leading sectors not sourced.",
-   "who": "IT and bank holders",
-   "cite": "F12",
-   "medium": "photo",
+   "fact": "Rupee 92.41 in early trade vs 92.13 Wednesday close (F11; ET, Yahoo last tick 92.31 not printed).",
+   "who": "investors",
+   "cite": "F11",
+   "medium": "two-ink screen-print poster illustration",
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-4.png",
-   "frame": 0
+   "frame": 0,
+   "palette": {
+    "ground": "#E4F1EC",
+    "accent": "#A61E2A"
+   },
+   "seedreamAssets": [
+    "postmarket-2026-12-17-s7.png"
+   ]
   },
   {
    "type": "clip",
@@ -198,63 +179,82 @@
     "why": "one consumer brand's stock, the shelf as the company"
    },
    "leader": "Baba Ramdev",
-   "fact": "Patanjali Foods about −9% intraday to ₹300 (BSE) vs ₹330 on 16 December; buyback up to ₹965 crore, maximum ₹400 a share, up to 2.41 crore shares (F5, F6). Intraday, not a close.",
+   "fact": "Patanjali Foods about −9% intraday to ₹300 (BSE) vs ₹330 on 16 December; buyback up to ₹965 crore, maximum ₹400 a share, up to 2.41 crore shares (F05, F06). Intraday, not a close.",
    "who": "Patanjali Foods shareholders",
-   "cite": "F5",
-   "medium": "photo",
+   "cite": "F05",
+   "medium": "riso",
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-5.png",
-   "frame": 0
+   "frame": 0,
+   "palette": {
+    "ground": "#FCEFC4",
+    "accent": "#A61E2A"
+   }
   },
   {
    "type": "clip",
    "slot": "explainer",
    "layout": "cards-grid",
    "kind": "explainer",
-   "status": "SEND BACK — items 01 and 03 are single-source (F8, F10); item 02 is one source with no figure",
-   "heading": "Honasa Consumer hit a record high, and a block deal changed hands.",
-   "dek": "Deals and trade talks made news, but none of them moved the index much.",
+   "status": "replan 17 Dec — Honasa dropped; the three CPI measures (F07)",
+   "heading": "Food led the November rise, ahead of rural and urban prices.",
+   "dek": "Each figure is against a year earlier, from the same print.",
    "block": "numbered",
    "items": [
-    "Honasa Consumer hit a record ₹571.50 intraday, and a block deal of about ₹1,636 crore changed hands.",
-    "The India–EU investment pact was not concluded, leaving the deal unsigned.",
-    "The India–US tariff structure is still unclear after the trade deal was signed."
+    "Food prices rose 9.04% on a year earlier.",
+    "Rural prices rose 6.74% on a year earlier.",
+    "Urban prices rose 5.46% on a year earlier."
    ],
    "picture": {
-    "subject": "three folded trade papers on a desk with one red pen across them",
-    "kind": "document",
-    "why": "three separate news items as three paper slips"
+    "subject": "a grocery receipt and an empty basket of vegetables on a kitchen counter",
+    "kind": "literal",
+    "why": "the food bill as a receipt"
    },
-   "fact": "Honasa record ₹571.50 intraday; block deal 3.19 crore shares, 9.78%, at ₹512, ≈₹1,636 crore (F8, one source); India–EU pact not concluded (F9); India–US tariff structure unclear (F10).",
-   "who": "Honasa and trade watchers",
-   "cite": "F8",
-   "medium": "document",
+   "fact": "Food 9.04%, rural 6.74%, urban 5.46%, each vs a year earlier (F07; MoSPI via PIB, Swarajya).",
+   "who": "households",
+   "cite": "F07",
+   "medium": "two-ink screen-print poster illustration",
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-6.png",
-   "frame": 0
+   "frame": 0,
+   "palette": {
+    "ground": "#FAF1DE",
+    "accent": "#11705C"
+   },
+   "seedreamAssets": [
+    "postmarket-2026-12-17-s6.png"
+   ]
   },
   {
    "type": "clip",
    "slot": "proof",
    "layout": "timeline-rail",
    "kind": "proof",
-   "heading": "The rupee slipped, and food prices rose 9.04%.",
-   "dek": "The rupee and the food bill are the two numbers to watch today.",
+   "heading": "The RBI's upper limit, the rupee and Patanjali: watch next.",
+   "dek": "Each is a question the next print or session will answer.",
    "block": "bullets",
    "bullets": [
-    "**Rupee:** it slipped past 92 to the dollar in early trade, from 92.13 on Wednesday.",
-    "**Food:** prices rose 9.04% in November, the biggest single part of the monthly rise.",
-    "**Watch:** the next inflation print and what the RBI does with its upper limit."
+    "**Inflation:** whether the next print stays above the RBI's upper limit.",
+    "**Rupee:** whether it climbs back to Wednesday's level after early losses.",
+    "**Patanjali Foods:** how the shares trade while the buyback runs."
    ],
    "picture": {
-    "subject": "a wall calendar with Thursday circled in pencil beside a cup of tea",
+    "subject": "a calendar page with one date circled in pencil beside a cup of tea",
     "kind": "literal",
-    "why": "the next session as a plain desk object"
+    "why": "the next print as a date on a calendar"
    },
-   "fact": "Rupee 92.41 in early trade vs 92.13 Wednesday close (F11); food prices 9.04%, November CPI 6.17% (F7).",
+   "fact": "Watch items only: RBI upper limit, 6% (F07); rupee vs Wednesday 92.13 (F11); Patanjali buyback running (F06).",
    "who": "investors",
-   "cite": "F11",
-   "medium": "editor-art",
+   "cite": "F07",
+   "medium": "two-ink screen-print poster illustration",
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-7.png",
-   "frame": 0
+   "frame": 0,
+   "palette": {
+    "ground": "#FCEFC4",
+    "accent": "#A61E2A"
+   },
+   "status": "replan 17 Dec — watch list; no figures already printed elsewhere",
+   "seedreamAssets": [
+    "postmarket-2026-12-17-s7b.png"
+   ]
   },
   {
    "type": "end",
@@ -265,7 +265,7 @@
    "dek": "One page for a flat close that still carried the inflation worry.",
    "block": "bullets",
    "line": "Follow The Rupee Magazine for the RBI's next inflation call.",
-   "cta": "We track the rupee and the 6% limit each session.",
+   "cta": "We track the rupee and the RBI's inflation band each session.",
    "follow": "Follow The Rupee Magazine for the RBI's next inflation call.",
    "picture": {
     "subject": "a folded newspaper and a phone face-down on a kitchen table",
@@ -277,7 +277,11 @@
    "cite": "",
    "medium": "photo",
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-8.png",
-   "frame": 0
+   "frame": 0,
+   "palette": {
+    "ground": "#FAF1DE",
+    "accent": "#A61E2A"
+   }
   }
  ]
 }
