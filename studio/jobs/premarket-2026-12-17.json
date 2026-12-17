@@ -47,18 +47,22 @@
   {
    "stage": "render-1",
    "at": "2026-12-17T05:42:36Z"
+  },
+  {
+   "stage": "audit-1",
+   "at": "2026-12-17T06:17:11Z"
   }
  ],
  "command": "/premarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render-1",
- "next": "carousel.py render + audit",
- "updated": "2026-12-17T05:42:36Z",
+ "stage": "audit-1",
+ "next": "freshness review + desk-editor final, then fixes",
+ "updated": "2026-12-17T06:17:11Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "slides 2-8 built, grammar PASS",
+ "progress": "audit: floor gates left: cover loop (paid, not run), spacing cover/logo, text on clear ground slide 3 (4.38), same artist slide 6 (real photo), sameness pending",
  "cost": {
   "session_pct": 49.0,
   "weekly_pct": 4.0,

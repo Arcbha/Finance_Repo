@@ -22,15 +22,15 @@ Single-source items are DROPPED from slides (Micron–Apple $8.5bn deal; RBI bon
 ## Fact table
 | key | figure | source 1 | source 2 | status |
 |---|---|---|---|---|
-| F1 | GIFT Nifty about 25,684 at 6:40 am IST, 45.5 pts below its previous close (25,729.5): −0.18% vs previous close, indicative | MINT-OUT (25,684, down 45.50 from Nifty futures previous close) | ET-LIVE (GIFT Nifty signals a negative start) | verified (indicative) |
-| F2 | Nifty 50 closed 25,666.70, −233.90, −0.90% on 16 Dec | NSE-IND | YAHOO ^NSEI | verified |
-| F3 | Sensex closed 83,537.32, −922.59, −1.09%; third straight fall | MINT-OUT | YAHOO ^BSESN | verified |
-| F4 | S&P 500 +1.2% to 6,974.08 (Wall St snapped its losing streak) | ET-GLOBAL | YAHOO ^GSPC (+1.17%) | verified |
-| F5 | Nasdaq Composite +1.5% to 23,448.50 | MINT-US | YAHOO ^IXIC (+1.48%) | verified |
-| F6 | Dow +about 200 pts to 47,916.42 after five losing sessions | MINT-US | YAHOO ^DJI (+202.9) | verified |
-| F7 | Brent settled 86.18 on 16 Dec, up about 3% (from 83.17); 86.68 early 17 Dec | ET-OIL (Brent $86.68, up 0.6%; about 3% gain Wednesday) | YAHOO BZ=F (83.17→86.18, +3.62%) | verified |
-| F8 | US 10-year yield about 4.9% after rising 7 bp Wednesday | ET-GLOBAL (4.90%) | YAHOO ^TNX (4.89) | verified |
-| F9 | AMD +9.3%, Micron +7.9% on 16 Dec | MINT-US | YAHOO AMD +9.30%, MU +7.87% | verified |
+| F01 | GIFT Nifty about 25,684 at 6:40 am IST, 45.5 pts below its previous close (25,729.5): −0.18% vs previous close, indicative | MINT-OUT (25,684, down 45.50 from Nifty futures previous close) | ET-LIVE (GIFT Nifty signals a negative start) | verified (indicative) |
+| F02 | Nifty 50 closed 25,666.70, −233.90, −0.90% on 16 Dec | NSE-IND | YAHOO ^NSEI | verified |
+| F03 | Sensex closed 83,537.32, −922.59, −1.09%; third straight fall | MINT-OUT | YAHOO ^BSESN | verified |
+| F04 | S&P 500 +1.2% to 6,974.08 (Wall St snapped its losing streak) | ET-GLOBAL | YAHOO ^GSPC (+1.17%) | verified |
+| F05 | Nasdaq Composite +1.5% to 23,448.50 | MINT-US | YAHOO ^IXIC (+1.48%) | verified |
+| F06 | Dow +about 200 pts to 47,916.42 after five losing sessions | MINT-US | YAHOO ^DJI (+202.9) | verified |
+| F07 | Brent settled 86.18 on 16 Dec, up about 3% (from 83.17); 86.68 early 17 Dec | ET-OIL (Brent $86.68, up 0.6%; about 3% gain Wednesday) | YAHOO BZ=F (83.17→86.18, +3.62%) | verified |
+| F08 | US 10-year yield about 4.9% after rising 7 bp Wednesday | ET-GLOBAL (4.90%) | YAHOO ^TNX (4.89) | verified |
+| F09 | AMD +9.3%, Micron +7.9% on 16 Dec | MINT-US | YAHOO AMD +9.30%, MU +7.87% | verified |
 | F10 | Chip rally helped by a report that Trump and Xi would cooperate on chips | MINT-US | ET-GLOBAL | verified (reported, not confirmed policy) |
 | F11 | Fed raised rates a quarter-point last week; more hikes are feared; this weighs on tech | ET-GLOBAL (last week's quarter-percentage point hike) | MINT-US (Fed's hawkish interest-rate outlook) | verified |
 | F12 | India concluded three trade pacts in six days (12–16 Dec): Canada talks substantially complete (12th), first tranche of US deal (14th), EU agreement legal documents signed (16th); 30 nations, about 50% of global GDP (Goyal) | MINT-TRADE | ET-TRADE | verified |
@@ -45,3 +45,19 @@ Single-source items are DROPPED from slides (Micron–Apple $8.5bn deal; RBI bon
 
 ## Lens
 Wall Street's chip rebound is not reaching India's open: GIFT Nifty points lower after a 1.09% Sensex fall, with US rate hikes and a oil spike as the weights. Evidence vs possible effects kept apart.
+
+## Structure
+```
+HOOK: US chip stocks bounced back. India's open looks lower.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): Wall Street's chipmakers rallied, but GIFT Nifty points to a lower India open.
+BODY 1 — insight: The Sensex fell a third straight day while the US chip rally ran on; India opens on its own signal.
+REHOOK 1: Indian investors face a lower open.
+BODY 2 — insight: The Fed's rate hikes and a costlier Brent weigh on India; the trade pacts and IT lead are the offsets.
+CTA: Follow The Rupee Magazine for the open, every morning. Nothing here is a buy or sell call.
+```
+
+## Taste calls
+- Slide 6: the leader's real photograph stays a photograph (E-097 needs a real face), set in a frame of the cover's signal colours; the "Same artist" gate reads this slide as a photo, not the cover's 3D render. Logged, not hidden.
+- Cover loop: not shot. Seedance is a paid call and the run has no editor sign-off for it; slide 1 stays a still (carousel gate "Cover moves" stays ✗ until the editor approves the take).
+

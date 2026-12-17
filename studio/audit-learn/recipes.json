@@ -284,39 +284,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:35:04Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Dow lost 3.13% of its value on the day, to 49,148.59.",
-     "to": "The Dow lost 3.13% of its value, to 49,148.59."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45.",
-     "to": "Nifty 50 lost 0.94% of its value, to 25,719.45."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold lost about 4% of its price, near $3,683 an ounce.",
-     "to": "Gold lost about 4% of its price, near $3,683."
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Cheap AI caps what India charges",
-     "to": "Cheap AI caps what India charges."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "An AI trade is money betting on chipmakers. The Nasdaq fell about 3% overnight a",
-     "to": "An AI trade is money betting on chipmakers. The Nasdaq lost about 3% of its valu"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T13:38:11Z",
@@ -450,6 +417,64 @@
      "path": "slides[4].copy[1]",
      "from": "India's toll is about 265 times America's.",
      "to": "India's toll is many times America's."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:15:47Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "AMD"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
     }
    ]
   }
@@ -763,92 +788,6 @@
  ],
  "Plain English": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:45:42Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
-     "to": "US investors sold tech after inflation data revived rate fears at the Fed, the U"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "US investors sold tech after inflation data revived rate fears at the Fed, the U",
-     "to": "US investors sold tech after inflation data revived rate fears at the Fed, the U"
-    },
-    {
-     "path": "slides[2].fact",
-     "from": "S&P 500 −1.3% to 6,893.46 and the Nasdaq 100 −0.86% to 25,728.48 on 15 Dec; the ",
-     "to": "S&P 500 −1.3% to 6,893.46 and the Nasdaq 100 −0.86% to 25,728.48 on 15 Dec; the "
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "The open is 9:15 am; today's US retail sales and the Brussels signing set what r",
-     "to": "The open is 9:15 am; US retail sales and the Brussels signing set what retail in"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:02:59Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": "bm-20261128-191440-shots-13-midday-2026-12-16",
-     "to": "20261128-191440-shots-13"
-    },
-    {
-     "path": "artShelf.why",
-     "from": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak",
-     "to": "COVER-PLAYBOOK §7e / cover-strategy.md Artwork decision: the painted speed scene"
-    },
-    {
-     "path": "slides[2].bullets[0]",
-     "from": "The bill was about ₹46 crore",
-     "to": "The bill was about ₹46 crore."
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "About ₹30 crore was temporary air freight."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "Carmakers cannot wait, so parts fly",
-     "to": "Carmakers cannot wait, so parts fly."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The bill was about ₹46 crore",
-     "to": "The bill was about ₹46 crore."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "About ₹30 crore was temporary air freight."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Carmakers cannot wait, so parts fly",
-     "to": "Carmakers cannot wait, so parts fly."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T16:30:28Z",
@@ -999,6 +938,112 @@
      "path": "leaderFace.none",
      "from": null,
      "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:54:55Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "GIFT"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
+     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
+     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
+     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
+     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
+     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
+     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
+     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:13:51Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "The Fed, the US central bank, raised rates a quarter-point last week; more hikes",
+     "to": "The Fed, the US central bank, raised rates a quarter-point last week."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "The 10-year US bond yield, the return on government debt, is about 4.9%.",
+     "to": "More Fed hikes are feared, and that weighs on tech."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "For US investors, chip stocks rose Wednesday: AMD 9.30%, Micron 7.87%. A report ",
+     "to": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation "
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": "The Fed, the US central bank, raised rates a quarter-point last week; more hikes",
+     "to": "The Fed, the US central bank, raised rates a quarter-point last week."
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "The 10-year US bond yield, the return on government debt, is about 4.9%.",
+     "to": "More Fed hikes are feared, and that weighs on tech."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "For US investors, chip stocks rose Wednesday: AMD 9.30%, Micron 7.87%. A report ",
+     "to": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation "
     }
    ]
   }
@@ -2407,37 +2452,6 @@
  ],
  "Words per slide": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:52:42Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[2].copy[5]",
-     "from": "Follow The Rupee Magazine for the next quarterly result and the cost behind it.",
-     "to": "Follow The Rupee Magazine for the next result and the cost behind it."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:00:18Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
-     "to": "Ocean transit stretched."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Ocean transit stretched from five to ten weeks, so Rico Auto Industries Ltd flew",
-     "to": "Ocean transit stretched."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:49:28Z",
@@ -2545,32 +2559,135 @@
      "to": "Watch the desks that make markets."
     }
    ]
-  }
- ],
- "Text contrast": [
+  },
   {
-   "post": "midday-2026-12-12",
+   "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-12T09:43:45Z",
-   "changed": 3,
+   "at": "2026-12-17T05:57:22Z",
+   "changed": 19,
    "changes": [
     {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
      "path": "slides[1].copy[1]",
-     "from": "So the floor is 8.8% below Wednesday's close (calculated).",
-     "to": "So the floor is 8.8% below the ₹162.25 close (calculated)."
+     "from": "The Sensex closed at 83,537.32, a fall of 1.09% on the day.",
+     "to": null
     },
     {
-     "path": "slides[4].copy[1]",
-     "from": "Retail could bid only on Friday, so you read the answer after the pros wrote it.",
-     "to": "By the time you can bid, the book is public."
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, a fall of 0.90%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, a gain of 1.17%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, a gain of 1.48%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex",
+     "to": "Wall Street's chipmakers rallied, but Indian investors face a lower open. The Se"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell ",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "AMD +9.30%, Micron +7.87% on 16 Dec; Fed raised rates a quarter-point last week;",
+     "to": "AMD 9.30% (+9.30%), Micron 7.87% (+7.87%) on 16 Dec; Fed raised rates a quarter-"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For Indian IT investors, India signed three trade pacts in six days. Canada talk",
+     "to": "India signed three trade pacts in six days. Canada talks are nearly done, a firs"
+    },
+    {
+     "path": "slides[3].fact",
+     "from": "Three trade pacts in six days (12–16 Dec); Nifty IT +about 19% this quarter vs M",
+     "to": "Three trade pacts in six days (12–16 Dec); Nifty IT up 19% (+19%) this quarter v"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Nifty IT is up 19% this quarter. Asia's IT is down 28%.",
+     "to": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%."
+    },
+    {
+     "path": "slides[3].who",
+     "from": "Indian IT investors",
+     "to": "Indian IT stocks"
+    },
+    {
+     "path": "slides[4].bullets[0]",
+     "from": "Brent crude settled at $86.18 on 16 Dec, up from $83.17.",
+     "to": "Brent crude settled at $86.18 on 16 Dec, up 3.6% (+3.62%) from $83.17."
     }
    ]
   },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:15:47Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "AMD"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
+    }
+   ]
+  }
+ ],
+ "Text contrast": [
   {
    "post": "evening-2026-12-11",
    "kind": "carousel",
@@ -2767,20 +2884,77 @@
      "to": "The toll covers exchange fees, taxes and levies."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:54:55Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "GIFT"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
+     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
+     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
+     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
+     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
+     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
+     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
+     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
+    }
+   ]
   }
  ],
  "Header contrast (pixels)": [
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:51:08Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -2913,6 +3087,74 @@
      "path": "slides[6].chromeColors.wmBg",
      "from": "#962019",
      "to": "#F5EAE7"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:54:55Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "GIFT"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
+     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
+     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
+     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
+     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
+     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
+     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
+     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
     }
    ]
   }
@@ -3513,74 +3755,6 @@
  ],
  "Say what happened": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T15:56:30Z",
-   "changed": 96,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
-     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[1].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[1].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:48:11Z",
@@ -3694,6 +3868,64 @@
      "path": "slides[6].text",
      "from": "Watch the desks that make the market.",
      "to": "Watch the desks that make markets."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:15:47Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "AMD"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
     }
    ]
   }
@@ -4096,107 +4328,6 @@
  ],
  "Type case": [
   {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:32:53Z",
-   "changed": 19,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": "#16181C",
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Dow −3.13%, at 49,148.59.",
-     "to": "The Dow fell 3.13% on the day, to 49,148.59."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "S&P 500 −2.91%, at 7,046.57.",
-     "to": "The S&P 500 fell 2.91% on the day, to 7,046.57."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "Nasdaq −3.03%, at 23,334.34.",
-     "to": "The Nasdaq fell 3.03% on the day, to 23,334.34."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Nifty 50 −0.94%, at 25,719.45, Thursday's close.",
-     "to": "Nifty 50 fell 0.94% on Thursday, to 25,719.45."
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": "GIFT Nifty, the pre-open signal for Nifty, points lower.",
-     "to": "Pre-open Nifty futures point lower."
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": "#16181C",
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold fell about 4%, to near $3,683 an ounce.",
-     "to": "Gold fell about 4% in a day, near $3,683 an ounce."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The dollar index rose 0.9% on the day.",
-     "to": "The dollar index rose 0.9% in a day."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "DeepSeek's reported $250 bn IPO target may spook Indian IT: our read, not a fact",
-     "to": "DeepSeek's reported IPO may spook Indian IT: our read."
-    },
-    {
-     "path": "slides[2].kicker",
-     "from": "THE FED",
-     "to": "The Fed"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:35:53Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "coverTest.claim",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "PRE-MARKET",
-     "to": "Pre-market"
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
-     "to": "The trade deal is on paper — and chips sold off again overnight."
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "title",
-     "from": "The trade deal is signed — the AI trade is not",
-     "to": "Trade deal signed. The chip is cooling."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T16:20:09Z",
@@ -4399,136 +4530,135 @@
      "to": "This post is an index wrap, not a company story: the only businesses named are T"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:54:55Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "GIFT"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
+     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
+     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
+     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
+     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
+     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
+     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
+     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:15:47Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "AMD"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
+    }
+   ]
   }
  ],
  "Follow accent": [
-  {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:41:59Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:40:00Z",
-   "changed": 26,
-   "changes": [
-    {
-     "path": "slides[1].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[1].image",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
-     "to": null
-    },
-    {
-     "path": "slides[1].src",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
-    },
-    {
-     "path": "slides[1].type",
-     "from": "photo",
-     "to": "clip"
-    },
-    {
-     "path": "slides[2].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[2].image",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
-     "to": null
-    },
-    {
-     "path": "slides[2].src",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
-    },
-    {
-     "path": "slides[2].type",
-     "from": "photo",
-     "to": "clip"
-    },
-    {
-     "path": "slides[3].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[3].image",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
-     "to": null
-    },
-    {
-     "path": "slides[3].src",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-4.png"
-    },
-    {
-     "path": "slides[3].type",
-     "from": "photo",
-     "to": "clip"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:28:38Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[2].chromeColors.ground",
-     "from": "#D9EFEC",
-     "to": null
-    },
-    {
-     "path": "slides[3].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[4].chromeColors.ground",
-     "from": "#D9EFEC",
-     "to": null
-    },
-    {
-     "path": "slides[5].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[6].chromeColors.ground",
-     "from": "#D9EFEC",
-     "to": null
-    },
-    {
-     "path": "slides[7].chromeColors.ground",
-     "from": "#F5F5F7",
-     "to": null
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -4551,6 +4681,46 @@
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T19:16:30Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:00:01Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:03:44Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Wall Street snapped a losing streak as the index rose on the day.",
+     "to": null
+    },
+    {
+     "path": "slides[2].foot",
+     "from": "Follow The Rupee Magazine for the chip story",
+     "to": "Follow The Rupee Magazine"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:10:34Z",
    "changed": 0,
    "changes": [
     {
@@ -5469,74 +5639,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "midday-2026-12-12",
-   "kind": "carousel",
-   "at": "2026-12-12T09:43:14Z",
-   "changed": 13,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#B23F0C",
-     "to": "#13284A"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "The seller set a ₹148 floor. Big funds piled in.",
-     "to": "Seller set a ₹148 floor. Big funds piled in."
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The floor is 8.8% below that close (₹148 against ₹162.25, calculated).",
-     "to": "So the floor is 8.8% below Wednesday's close (calculated)."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "They bid 6.74 times the shares on offer in the base sale.",
-     "to": "They bid 6.74 times the shares in the base sale."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The government used the extra 3.5% green shoe, so up to 7% of SAIL, about ₹4,279",
-     "to": "The government used its extra 3.5% green shoe: up to 7% of SAIL, about ₹4,279 cr"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": "a thin burnt-orange rule under the story text, the follow line set on a paper ta",
-     "to": "a cream paper hang-tag strip with a punched hole at the page foot, the follow li"
-    },
-    {
-     "path": "slides[2].followStyle",
-     "from": "accent-rule",
-     "to": "hang-tag"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Institutions bid 6.74 times the base size on Thursday.",
-     "to": "Institutions bid 6.74 times the shares on offer on Thursday."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Retail bids only on Friday.",
-     "to": "Retail could bid only on Friday, so you read the answer after the pros wrote it."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "By the time you can bid, the book is public — *you read the answer after the pro",
-     "to": null
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "Floor ₹148. Wednesday's close ₹162.25. The floor is 8.8% below it (calculated).",
-     "to": "The floor of ₹148 is 8.8% below Wednesday's close of ₹162.25 (calculated)."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Thursday's close ₹158.74. The floor is 6.8% below it (calculated).",
-     "to": "It is 6.8% below Thursday's close of ₹158.74 (calculated)."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:44:16Z",
@@ -5715,6 +5817,44 @@
      "path": "leaderFace.none",
      "from": null,
      "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:12:33Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": null,
+     "to": "Chip stocks rallied on a US–China report."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "For US investors, chip stocks rose Wednesday: AMD 9.30%, Micron 7.87%. A report "
+    },
+    {
+     "path": "slides[2].copy[2]",
+     "from": null,
+     "to": "The Fed, the US central bank, raised rates a quarter-point last week; more hikes"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": null,
+     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": null,
+     "to": "Wall Street snapped a losing streak."
+    },
+    {
+     "path": "slides[2].copy[5]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
     }
    ]
   }
@@ -6027,29 +6167,6 @@
  ],
  "Follow visible": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:16:09Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a small paper ticket stub tied to the courier's plum ribbon"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "the courier's returned scroll, its plum ribbon pointing toward the footer ticket"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:41:59Z",
@@ -6184,6 +6301,24 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:03:44Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Wall Street snapped a losing streak as the index rose on the day.",
+     "to": null
+    },
+    {
+     "path": "slides[2].foot",
+     "from": "Follow The Rupee Magazine for the chip story",
+     "to": "Follow The Rupee Magazine"
     }
    ]
   }
@@ -6891,24 +7026,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T16:05:40Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].title",
-     "from": "Rico Auto Industries lost money. Its stock rose.",
-     "to": "Rico Auto Industries Ltd lost money. Its stock rose."
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
-     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T16:25:40Z",
    "changed": 8,
    "changes": [
@@ -6998,42 +7115,77 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:57:22Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Sensex closed at 83,537.32, a fall of 1.09% on the day.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, a fall of 0.90%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, a gain of 1.17%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, a gain of 1.48%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex",
+     "to": "Wall Street's chipmakers rallied, but Indian investors face a lower open. The Se"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell ",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "AMD +9.30%, Micron +7.87% on 16 Dec; Fed raised rates a quarter-point last week;",
+     "to": "AMD 9.30% (+9.30%), Micron 7.87% (+7.87%) on 16 Dec; Fed raised rates a quarter-"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For Indian IT investors, India signed three trade pacts in six days. Canada talk",
+     "to": "India signed three trade pacts in six days. Canada talks are nearly done, a firs"
+    },
+    {
+     "path": "slides[3].fact",
+     "from": "Three trade pacts in six days (12–16 Dec); Nifty IT +about 19% this quarter vs M",
+     "to": "Three trade pacts in six days (12–16 Dec); Nifty IT up 19% (+19%) this quarter v"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Nifty IT is up 19% this quarter. Asia's IT is down 28%.",
+     "to": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%."
+    },
+    {
+     "path": "slides[3].who",
+     "from": "Indian IT investors",
+     "to": "Indian IT stocks"
+    },
+    {
+     "path": "slides[4].bullets[0]",
+     "from": "Brent crude settled at $86.18 on 16 Dec, up from $83.17.",
+     "to": "Brent crude settled at $86.18 on 16 Dec, up 3.6% (+3.62%) from $83.17."
+    }
+   ]
   }
  ],
  "Text on clear ground": [
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:35:53Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "coverTest.claim",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "slides[0].kicker",
-     "from": "PRE-MARKET",
-     "to": "Pre-market"
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "The trade deal is signed — the AI trade is not: a tariff pact on paper, and a se",
-     "to": "The trade deal is on paper — and chips sold off again overnight."
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Trade deal signed. AI trade is not.",
-     "to": "Trade deal signed. The chip is cooling."
-    },
-    {
-     "path": "title",
-     "from": "The trade deal is signed — the AI trade is not",
-     "to": "Trade deal signed. The chip is cooling."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -7248,6 +7400,17 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:07:28Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Closes on the follow slide": [
@@ -7390,50 +7553,6 @@
  ],
  "Edition copy": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:02:47Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:51:43Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#14161F",
-     "to": "#FFFFFF"
-    },
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#FFF4D6"
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll covers exchange fees, taxes and levies.",
-     "to": "The toll covers exchange fees, taxes and levies, and no brokerage."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll covers exchange fees, taxes and levies.",
-     "to": "The toll covers exchange fees, taxes and levies, and no brokerage."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "India's index-futures traders pay the world's highest toll after April's tax hik",
-     "to": "India's index-futures market pays the world's highest toll after April's hike."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:58:01Z",
@@ -7494,6 +7613,132 @@
      "path": "slides[6].dek",
      "from": "India's index-futures market is where the toll lands on the firms that supply it",
      "to": "India's index-futures market lands the toll on the firms that supply its liquidi"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:57:22Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Sensex closed at 83,537.32, a fall of 1.09% on the day.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, a fall of 0.90%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, a gain of 1.17%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, a gain of 1.48%.",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex",
+     "to": "Wall Street's chipmakers rallied, but Indian investors face a lower open. The Se"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell ",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "AMD +9.30%, Micron +7.87% on 16 Dec; Fed raised rates a quarter-point last week;",
+     "to": "AMD 9.30% (+9.30%), Micron 7.87% (+7.87%) on 16 Dec; Fed raised rates a quarter-"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For Indian IT investors, India signed three trade pacts in six days. Canada talk",
+     "to": "India signed three trade pacts in six days. Canada talks are nearly done, a firs"
+    },
+    {
+     "path": "slides[3].fact",
+     "from": "Three trade pacts in six days (12–16 Dec); Nifty IT +about 19% this quarter vs M",
+     "to": "Three trade pacts in six days (12–16 Dec); Nifty IT up 19% (+19%) this quarter v"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "Nifty IT is up 19% this quarter. Asia's IT is down 28%.",
+     "to": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%."
+    },
+    {
+     "path": "slides[3].who",
+     "from": "Indian IT investors",
+     "to": "Indian IT stocks"
+    },
+    {
+     "path": "slides[4].bullets[0]",
+     "from": "Brent crude settled at $86.18 on 16 Dec, up from $83.17.",
+     "to": "Brent crude settled at $86.18 on 16 Dec, up 3.6% (+3.62%) from $83.17."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:15:47Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "AMD"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Indian investors face a lower open."
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].copy[3]",
+     "from": "More Fed hikes are feared, and that weighs on tech.",
+     "to": "More hikes are feared."
+    },
+    {
+     "path": "slides[2].copy[4]",
+     "from": "Wall Street snapped a losing streak.",
+     "to": "Higher rates weigh on tech."
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
+     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Chip stocks rallied on a US–China report.",
+     "to": "Chip stocks rallied on US–China report."
     }
    ]
   }
@@ -7778,6 +8023,24 @@
      "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T06:05:37Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].bullets[0]",
+     "from": "The Fed, the US central bank, raised rates a quarter-point last week, and more h",
+     "to": "The Fed, the US central bank, raised rates a quarter-point last week; more hikes"
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": null,
+     "to": "Wall Street snapped a losing streak."
+    }
+   ]
   }
  ],
  "Picture sandwich": [
@@ -8018,6 +8281,74 @@
      "to": "The firms that priced these markets now pay it."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:54:55Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "GIFT"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F6F7F2"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
+     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
+     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
+     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
+     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
+     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
+     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
+     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
+     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
+    }
+   ]
   }
  ],
  "Caption": [
@@ -8086,6 +8417,76 @@
      "path": "leaderFace.none",
      "from": null,
      "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
+  }
+ ],
+ "Reader clarity": [
+  {
+   "post": "premarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T05:49:39Z",
+   "changed": 43,
+   "changes": [
+    {
+     "path": "slides[0].cite",
+     "from": "F1 F5 F9",
+     "to": "F1"
+    },
+    {
+     "path": "slides[0].motif",
+     "from": null,
+     "to": "signpost"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#F4B223"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#0F5285"
+    },
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "Two anodised signal lenses close up, green (US) and red (India), on flat sea blu"
+    },
+    {
+     "path": "slides[1].cite",
+     "from": "F1 F2 F3 F4 F5",
+     "to": "F1"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": null,
+     "to": "GIFT Nifty 25,684 −0.18% vs previous close (indicative)"
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "Sensex 83,537.32 −1.09% vs previous close"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": null,
+     "to": "Nifty 50 25,666.70 −0.90% vs previous close"
+    },
+    {
+     "path": "slides[1].copy[3]",
+     "from": null,
+     "to": "S&P 500 6,974.08 +1.17% vs previous close"
+    },
+    {
+     "path": "slides[1].copy[4]",
+     "from": null,
+     "to": "Nasdaq 23,448.50 +1.48% vs previous close"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Wall Street's chipmakers rallied. The Sensex fell a third straight day, and GIFT",
+     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex"
     }
    ]
   }

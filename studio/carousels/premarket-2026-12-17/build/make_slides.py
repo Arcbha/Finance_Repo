@@ -14,7 +14,7 @@ E = html.escape
 # geometry per layout: text box style + picture zone style (px on the 1080x1350 page)
 GEO = {
     "stack-top-left": {"text": "", "pic": "left:0;top:990px;width:1080px;height:250px"},
-    "split-vertical": {"text": "", "pic": "left:560px;top:124px;width:520px;height:1132px", "half": True},
+    "split-vertical": {"text": "", "pic": "left:600px;top:124px;width:480px;height:1132px", "half": True},
     "stack-bottom": {"text": "top:580px", "pic": "left:0;top:124px;width:1080px;height:416px"},
     "frame-in-frame": {"text": "top:600px", "pic": "left:72px;top:130px;width:936px;height:440px"},
     "inset-zoom": {"text": "", "pic": "left:600px;top:124px;width:408px;height:440px", "narrow": True},
@@ -98,21 +98,21 @@ def end_slide(i):
             f'<p class="g-dek">{E(s["sub"])}</p>'
             f'<div class="g-body" style="margin-top:28px">{body(s)}</div>'
             f'<p class="g-cta">{E(s["cta"])}</p>'
-            f'<div style="margin-top:26px;display:flex;align-items:center;gap:22px">{C.brand_logo(40)}'
-            f'<div class="g-tag">The Rupee Magazine</div></div></div></section>')
+            f'<div style="margin-top:26px">{C.brand_logo(40)}</div></div></section>')
 
 
 CSS = """
-.g-kicker{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g-soft);margin:0 0 22px}
+.g-kicker{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g-soft);margin:0 0 30px}
 .g-pic{position:absolute;object-fit:cover;object-position:center 40%}
 .g-cta{font-size:30px;line-height:1.3;font-weight:700;color:var(--g-accent);margin-top:26px}
-.g-dek{font-size:30px}
+.g-dek{font-size:30px;margin-top:34px}
+.g-foot{font-size:34px;font-weight:800;left:72px;right:auto;top:1212px;padding:0;border:0;background:none;color:var(--g-accent)}
 .g-title.m{font-size:70px}
 .g-text.half .g-title.m{font-size:54px}
 .g-rows span{font-size:26px}
 .g-rows .v{font-size:40px}
 .g-num .f{font-size:40px}
-.g-num p{font-size:23px;margin-top:4px}
+.g-num p{font-size:23px;margin-top:34px}
 .g-num>div{padding:14px 0}
 .g-rows .bar{position:relative;display:block;width:260px;height:26px;align-self:center}
 .g-rows .bar i{position:absolute;top:0;height:26px}

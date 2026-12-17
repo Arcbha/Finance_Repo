@@ -2,13 +2,13 @@
  "id": "engine-follow-on-slide-3",
  "kind": "engine",
  "gate": "Follow on slide 3",
- "why": "'Follow on slide 3' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, evening-2026-12-16): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)",
+ "why": "'Follow on slide 3' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-11, premarket-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: no \"Follow The Rupee Magazine\" on slide 3",
  "posts": [
   "postmarket-2026-12-11",
-  "evening-2026-12-16"
+  "premarket-2026-12-17"
  ],
  "status": "pending",
  "created": "2026-12-16T04:44:11Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-16T17:30:59Z"
+ "updated": "2026-12-17T06:10:34Z"
 }
