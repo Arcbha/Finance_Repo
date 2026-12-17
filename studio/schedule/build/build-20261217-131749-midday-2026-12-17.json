@@ -4,9 +4,39 @@
   "note": "Cover option a",
   "action": "studio-cover-pick",
   "added": "2026-12-17T07:47:49.585Z",
-  "status": "running",
+  "status": "failed",
   "by": "rm-inbox",
   "started": "2026-12-17T13:20:46+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "and `coverEcho`. No slide images exist yet. - **Not run:** the carousel render, audit, desk editor, cold read and cover loop all wait on the slide art. - **Job state:** blocked with the reason above. Slides 6–8 were not attempted, and the art-6-8 brief is at `/tmp/brief-5.md`. Once the role server is reachable from the worker, re-run `art-2-5` and `art-6-8`, then the render and the audit loop.",
+  "finished": "2026-12-17T14:01:53+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 77.6
+      }
+    },
+    "tokens": {
+      "input": 90,
+      "output": 27017,
+      "cache_read": 3177393,
+      "cache_write": 202886,
+      "total": 3407386
+    },
+    "minutes": 77.6,
+    "failovers": 0,
+    "finished": "2026-12-17T08:31:48+00:00",
+    "kind": "revise",
+    "total_pct": 41.0,
+    "runs": 2
+  }
 }
