@@ -23,17 +23,20 @@
    "stage": "blocked",
    "at": "2026-12-17T10:10:51Z",
    "note": "COVER OPTIONS postmarket-2026-12-17: Seedream cannot run in this build-worker session: engine/seedream.py exits with 'No role server is configured for this run.' (RM_STUDIO_ROLE_SOCKET unset) and SEEDANCE_API_KEYS is unset here. Needs a run that has the role server (build-now). Done so far: bookmark upscaled ×4 to studio/editor-assets/postmarket-2026-12-17/cover-bm-x4.png (976×756, no text or signature marks visible). Option c not attempted."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-17T10:11:07Z"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "cover-strategy",
  "next": "cover concept assets a/c",
- "updated": "2026-12-17T10:10:51Z",
+ "updated": "2026-12-17T10:11:07Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": "",
- "blocked": "COVER OPTIONS postmarket-2026-12-17: Seedream cannot run in this build-worker session: engine/seedream.py exits with 'No role server is configured for this run.' (RM_STUDIO_ROLE_SOCKET unset) and SEEDANCE_API_KEYS is unset here. Needs a run that has the role server (build-now). Done so far: bookmark upscaled ×4 to studio/editor-assets/postmarket-2026-12-17/cover-bm-x4.png (976×756, no text or signature marks visible). Option c not attempted."
+ "progress": ""
 }
