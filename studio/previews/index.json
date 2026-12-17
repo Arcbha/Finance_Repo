@@ -560,6 +560,32 @@
       "slides": []
      }
     ]
+   },
+   "cost": {
+    "session_pct": 30.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 30.0,
+      "weekly_pct": 3.0,
+      "minutes": 33.6
+     }
+    },
+    "tokens": {
+     "input": 349058,
+     "output": 142847,
+     "cache_read": 10178679,
+     "cache_write": 605987,
+     "total": 11276571
+    },
+    "minutes": 33.6,
+    "failovers": 0,
+    "finished": "2026-12-17T10:15:17+00:00",
+    "kind": "postmarket"
    }
   },
   {

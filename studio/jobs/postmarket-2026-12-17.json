@@ -1,52 +1,78 @@
 {
- "id": "postmarket-2026-12-17",
- "started": "2026-12-17T09:57:18Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-17T09:57:18Z",
-   "note": "/postmarket 2026-12-17"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-17T10:00:03Z"
-  },
-  {
-   "stage": "plan",
-   "at": "2026-12-17T10:04:53Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-17T10:09:27Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-17T10:10:51Z",
-   "note": "COVER OPTIONS postmarket-2026-12-17: Seedream cannot run in this build-worker session: engine/seedream.py exits with 'No role server is configured for this run.' (RM_STUDIO_ROLE_SOCKET unset) and SEEDANCE_API_KEYS is unset here. Needs a run that has the role server (build-now). Done so far: bookmark upscaled ×4 to studio/editor-assets/postmarket-2026-12-17/cover-bm-x4.png (976×756, no text or signature marks visible). Option c not attempted."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-17T10:11:07Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-17T10:15:11Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-17T10:15:11Z",
-   "note": "COVER OPTIONS postmarket-2026-12-17: two covers in RM Inbox"
+  "id": "postmarket-2026-12-17",
+  "started": "2026-12-17T09:57:18Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-17T09:57:18Z",
+      "note": "/postmarket 2026-12-17"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-17T10:00:03Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-17T10:04:53Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-17T10:09:27Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T10:10:51Z",
+      "note": "COVER OPTIONS postmarket-2026-12-17: Seedream cannot run in this build-worker session: engine/seedream.py exits with 'No role server is configured for this run.' (RM_STUDIO_ROLE_SOCKET unset) and SEEDANCE_API_KEYS is unset here. Needs a run that has the role server (build-now). Done so far: bookmark upscaled ×4 to studio/editor-assets/postmarket-2026-12-17/cover-bm-x4.png (976×756, no text or signature marks visible). Option c not attempted."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-17T10:11:07Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-17T10:15:11Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T10:15:11Z",
+      "note": "COVER OPTIONS postmarket-2026-12-17: two covers in RM Inbox"
+    }
+  ],
+  "command": "/postmarket 2026-12-17",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-options",
+  "next": "editor picks cover option",
+  "updated": "2026-12-17T10:15:11Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "poster-artist",
+  "progress": "",
+  "blocked": "COVER OPTIONS postmarket-2026-12-17: two covers in RM Inbox",
+  "cost": {
+    "session_pct": 30.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 30.0,
+        "weekly_pct": 3.0,
+        "minutes": 33.6
+      }
+    },
+    "tokens": {
+      "input": 349058,
+      "output": 142847,
+      "cache_read": 10178679,
+      "cache_write": 605987,
+      "total": 11276571
+    },
+    "minutes": 33.6,
+    "failovers": 0,
+    "finished": "2026-12-17T10:15:17+00:00",
+    "kind": "postmarket"
   }
- ],
- "command": "/postmarket 2026-12-17",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "cover-options",
- "next": "editor picks cover option",
- "updated": "2026-12-17T10:15:11Z",
- "branch": "main",
- "where": "github",
- "agent": "poster-artist",
- "progress": "",
- "blocked": "COVER OPTIONS postmarket-2026-12-17: two covers in RM Inbox"
 }
