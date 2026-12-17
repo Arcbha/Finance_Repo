@@ -329,29 +329,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:55:11Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[3].copy[0]",
-     "from": "A round-trip is one buy and one sell of the same contract.",
-     "to": "The toll is a ticket you can't skip."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "So each $1 million round-trip costs the desk about $550.",
-     "to": "A round-trip is one buy and one sell of the same contract."
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": null,
-     "to": "So each $1 million round-trip costs the desk about $550."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T18:06:05Z",
    "changed": 2,
    "changes": [
@@ -476,6 +453,29 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:40:56Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].fact",
+     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
+     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
+    },
+    {
+     "path": "slides[7].follow",
+     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
+     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
+     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
     }
    ]
   }
@@ -1555,62 +1555,6 @@
  ],
  "Follow slide": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:37:38Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[2].dek",
-     "from": "US investors sold technology after inflation data revived rate fears. The S&P 50",
-     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#FDE8DE",
-     "to": "#E4F3F7"
-    },
-    {
-     "path": "slides[5].palette.ground",
-     "from": "#FDE8DE",
-     "to": "#E4F3F7"
-    },
-    {
-     "path": "slides[6].bullets[0]",
-     "from": "9:15 am: the open — Nifty last closed at 25,900.60, GIFT Nifty sat near 25,885 a",
-     "to": "The open: the Nifty last closed at 25,900.60; GIFT Nifty sat near 25,885 at 6:35"
-    },
-    {
-     "path": "slides[7].copy[1]",
-     "from": "Tomorrow's open, read before 9:15.",
-     "to": "One page each morning, built from the same overnight numbers you just read."
-    },
-    {
-     "path": "slides[7].palette.ground",
-     "from": "#FDE8DE",
-     "to": "#E4F3F7"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:38:50Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Follow The Rupee Magazine — one page each morning, before the open.",
-     "to": "Follow The Rupee Magazine — the tariff list and the chip unwind, priced every mo"
-    },
-    {
-     "path": "slides[7].followStrict",
-     "from": "True",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T15:58:54Z",
@@ -1801,6 +1745,77 @@
      "path": "slides[1].chromeColors.swipe",
      "from": null,
      "to": "#17141A"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:39:05Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[3].dek",
+     "from": "For investors and importers, this is early-trade data, so the day's close may di",
+     "to": "For investors and importers, a weaker rupee makes imports costlier; this is earl"
+    },
+    {
+     "path": "slides[5].heading",
+     "from": "Food prices rose fastest in November.",
+     "to": "Food prices rose 9.04%, the fastest of the three."
+    },
+    {
+     "path": "slides[6].bullets[1]",
+     "from": "**Rupee:** whether it recovers Wednesday's level after early losses.",
+     "to": "**Rupee:** whether it recovers Wednesday's level."
+    },
+    {
+     "path": "slides[6].heading",
+     "from": "Three things to watch after today's close.",
+     "to": "The rupee, inflation and Patanjali: what to watch."
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "We track the rupee and the RBI's limit each session.",
+     "to": "We track the rupee and inflation each session."
+    },
+    {
+     "path": "slides[7].follow",
+     "from": "Follow The Rupee Magazine for tomorrow's market close.",
+     "to": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Follow for the next market close.",
+     "to": "Follow for the rupee and the RBI's next move."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for tomorrow's market close.",
+     "to": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:42:07Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].fact",
+     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
+     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
+    },
+    {
+     "path": "slides[7].follow",
+     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
+     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
+     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
     }
    ]
   }
@@ -2463,44 +2478,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:52:55Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#FFFFFF",
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "India raised it in April 2026 to cool a retail boom.",
-     "to": "In April 2026 India raised it to cool a retail boom."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": "dark",
-     "to": null
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "India raised it in April 2026 to cool a retail boom.",
-     "to": "In April 2026 India raised it to cool a retail boom."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T18:17:54Z",
    "changed": 5,
    "changes": [
@@ -2697,6 +2674,29 @@
      "path": "slides[7].sub",
      "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
      "to": "GIFT Nifty is an early read of the open. This page is information only."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:40:56Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].fact",
+     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
+     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
+    },
+    {
+     "path": "slides[7].follow",
+     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
+     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
+     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
     }
    ]
   }
@@ -7354,54 +7354,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T16:25:40Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
-    },
-    {
-     "path": "slides[5].bullets[1]",
-     "from": "Profitability improves from Q3, the company guides.",
-     "to": "Profitability improves from Q3, it guides."
-    },
-    {
-     "path": "slides[5].bullets[2]",
-     "from": null,
-     "to": "Sea freight returns."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
-     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Profitability improves from Q3, the company guides.",
-     "to": "Profitability improves from Q3, it guides."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": null,
-     "to": "Sea freight returns."
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
-     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T17:02:47Z",
    "changed": 0,
    "changes": [
@@ -7509,6 +7461,17 @@
      "path": "slides[4].bullets[0]",
      "from": "Brent crude settled at $86.18 on 16 Dec, up from $83.17.",
      "to": "Brent crude settled at $86.18 on 16 Dec, up 3.6% (+3.62%) from $83.17."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:34:17Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -7883,24 +7846,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T18:06:05Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].bullets[0]",
-     "from": "STT is the securities transaction tax on derivatives.",
-     "to": "STT is the securities transaction tax."
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "India's toll is about 265 times America's.",
-     "to": "India's toll is many times America's."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T18:14:07Z",
    "changed": 5,
    "changes": [
@@ -8104,6 +8049,29 @@
      "to": "One page for investors on a flat close that still carried the inflation worry."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:42:07Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].fact",
+     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
+     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
+    },
+    {
+     "path": "slides[7].follow",
+     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
+     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
+     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
+    }
+   ]
   }
  ],
  "Script words only": [
@@ -8208,6 +8176,17 @@
      "path": "slides[2].dek",
      "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
      "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T12:34:17Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

@@ -61,14 +61,18 @@
   {
    "stage": "cover-loop",
    "at": "2026-12-17T12:30:04Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-17T12:42:36Z",
+   "note": "Cover a + loop done, 8 slides. Left: slide 2 has no marketMoves rows (no 2-source index closes; NSE 403); 'ended flat' rests on Yahoo only (desk not PASS, cold reader 3/5); cover headline editorial flag; Date label / Follow accent are OCR-only misses (visible on render); Seedream/art ok"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover-loop",
- "next": "editor picks cover option",
- "updated": "2026-12-17T12:30:04Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-17T12:42:36Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

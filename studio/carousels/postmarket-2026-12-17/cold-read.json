@@ -1,0 +1,78 @@
+{
+  "export": "0d5080110feaff5f48d7012697947946ddf14d5d0453fa1add4e710c74039ba3",
+  "reader": "sonnet",
+  "at": "2026-12-17T12:39:45+00:00",
+  "what": "Nifty opened at 25,596 and ended roughly flat on 17 December, while inflation stayed above the RBI's limit, the rupee weakened past 92 per dollar in early trade, and Patanjali Foods fell about 9% despite a buyback.",
+  "why": "The slides give no link from inflation to the flat Nifty. They only say November prices were 6.17% above a year earlier, past the RBI's 6% limit, with food the fastest at 9.04%. The rupee's fall is given as early-trade data, and Patanjali's drop is set against a buyback at up to ₹400 a share.",
+  "soWhat": "Inflation staying high and a weaker rupee mean costlier imports and pressure on rates, so watch the next inflation print, whether the rupee recovers, and how Patanjali trades during the buyback.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "Two down days, then a flat close; the price worries stayed.",
+      "why": "Two down days of what? The line is never explained on later slides. It also gives a 'flat close' that slide 2 says is not confirmed."
+    },
+    {
+      "slide": 2,
+      "line": "Nifty opened at 25,596 and ended roughly flat.",
+      "why": "I can't tell how it ended flat when the subline says the close is not confirmed. There is no closing figure and no change figure."
+    },
+    {
+      "slide": 2,
+      "line": "Nifty's opening level was 25,596, the same on two market feeds.",
+      "why": "'Two market feeds' is jargon, and the line only repeats the headline figure without adding anything."
+    },
+    {
+      "slide": 3,
+      "line": "Prices rose for a 13th straight month, above the RBI's band.",
+      "why": "'Band' is never explained until the subline. 'Prices rose' is also unclear: the figure is year-on-year, so it is not clear whether prices rose month on month."
+    },
+    {
+      "slide": 3,
+      "line": "Rural, urban and food prices are split out on slide 6.",
+      "why": "A pointer to another slide instead of content. The 'Follow' box below is cut off at the bottom edge."
+    },
+    {
+      "slide": 4,
+      "line": "The rupee slid past 92 to the dollar in early trade.",
+      "why": "Nothing says whether this is the same day as the Nifty story. The table compares early trade with Wednesday's close, and it is unclear which day today is. It also doesn't say why the rupee fell."
+    },
+    {
+      "slide": 5,
+      "line": "Patanjali Foods fell about 9% despite a ₹965 crore buyback.",
+      "why": "It never says why a buyback should lift the price, or why it fell anyway. 'Intraday trade' is also compared with the 16 December close, which blurs whether this is the final move."
+    },
+    {
+      "slide": 5,
+      "line": "The buyback covers up to 2.41 crore shares, bought in the open market.",
+      "why": "Nothing says what this means for shareholders, and no link is made to the drop."
+    },
+    {
+      "slide": 7,
+      "line": "The rupee, inflation and Patanjali: what to watch.",
+      "why": "The subline says each one 'shows up in prices or in the share price'. That is vague, and it ignores Nifty and the RBI's next move."
+    },
+    {
+      "slide": 8,
+      "line": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
+      "why": "'RBI's next move on prices' is an unexplained jump. Nothing earlier said the RBI was expected to act."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        6
+      ],
+      "figure": "inflation vs a year earlier (6.17% / 9.04%, 6.74%, 5.46%)",
+      "why": "Slide 6 repeats on its own slide the 'compares prices with a year earlier' framing already given on slide 3. The 9.04%, 6.74% and 5.46% figures are new, so that part is not a repeat."
+    },
+    {
+      "slides": [
+        5
+      ],
+      "figure": "9% fall and ₹300",
+      "why": "The fall and the ₹300 price appear in the headline, subline, big -9% and row 01, with nothing new each time."
+    }
+  ],
+  "score": 3
+}

@@ -823,7 +823,9 @@
     "duotone portrait of person",
     "duotone portrait of a person",
     "framed portrait photo beside a giant numeral",
-    "framed portrait photo beside giant percent numeral"
+    "framed portrait photo beside giant percent numeral",
+    "illustrated face figure with hands at head on cover",
+    "duotone portrait photo beside a giant percent numeral"
    ],
    "concepts": [
     "disc",
@@ -1102,7 +1104,9 @@
   },
   "E139": {
    "name": "halftone dot texture ground over the whole frame",
-   "aliases": [],
+   "aliases": [
+    "ring lens over a window"
+   ],
    "concepts": [
     "disc",
     "frame",
@@ -6242,7 +6246,9 @@
   },
   "E775": {
    "name": "character carrying a basket on the head, echo of the cover character",
-   "aliases": [],
+   "aliases": [
+    "figure carrying a produce basket"
+   ],
    "concepts": [
     "basket",
     "carry",
@@ -6488,6 +6494,71 @@
     "photo",
     "red-on-ochre",
     "world"
+   ]
+  },
+  "E802": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E803": {
+   "name": "vegetable bag illustration",
+   "aliases": [],
+   "concepts": [
+    "bag",
+    "illustration",
+    "vegetable"
+   ]
+  },
+  "E804": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E805": {
+   "name": "plain type follow slide",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "plain",
+    "type"
+   ]
+  },
+  "E806": {
+   "name": "painted face figure with hands at head on cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "figure",
+    "hand",
+    "head",
+    "paint",
+    "portrait"
+   ]
+  },
+  "E807": {
+   "name": "ring lens over a window",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "frame",
+    "lens"
+   ]
+  },
+  "E808": {
+   "name": "rupee coin on a slot box",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "coin",
+    "rupee",
+    "slot"
    ]
   }
  },
@@ -7631,56 +7702,14 @@
   },
   "postmarket-2026-12-17": {
    "elements": [
-    "E249",
-    "E018",
-    "E095",
-    "E096",
-    "E106",
-    "E107",
-    "E113",
-    "E118",
-    "E251",
-    "E308",
-    "E317",
-    "E482",
-    "E633",
-    "E634",
-    "E635",
-    "E636",
-    "E637",
-    "E638",
-    "E639",
-    "E640",
-    "E647",
-    "E750",
-    "E759",
-    "E761",
-    "E783",
-    "E785",
-    "E792",
-    "E774",
-    "E798",
-    "E006",
-    "E270",
-    "E462",
-    "E601",
-    "E668",
-    "E723",
-    "E799",
-    "E734",
-    "E800",
-    "E801"
+    "E806",
+    "E807",
+    "E808"
    ],
    "phrases": [
-    "figure portrait with spirit level on head, headline over foot",
-    "spirit level tube",
-    "illustrated vegetable basket on head",
-    "rupee coin on a box",
-    "thermometer prop",
-    "framed portrait photo beside giant percent numeral",
-    "numbered rows list",
-    "bullet list over a window illustration",
-    "flat illustrated duotone red-on-ochre world"
+    "painted face figure with hands at head on cover",
+    "ring lens over a window",
+    "rupee coin on a slot box"
    ]
   }
  }

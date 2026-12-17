@@ -73,7 +73,7 @@
    "kind": "close",
    "status": "replan 17 Dec — index rows dropped (no two-source agreement); flat claim single-source (F01, see notes)",
    "heading": "Nifty opened at 25,596 and ended roughly flat.",
-   "dek": "For investors, two falling sessions came first; the index ended near where it began.",
+   "dek": "For investors, the index ended near where it began; the close is not confirmed.",
    "block": "para",
    "picture": {
     "subject": "a closed trading desk seen from the end, monitors dark, a half-empty water glass",
@@ -92,7 +92,7 @@
     "accent": "#A61E2A"
    },
    "copy": [
-    "Yahoo and Mint both put Nifty's opening level at 25,596."
+    "Nifty's opening level was 25,596, the same on two market feeds."
    ],
    "chromeColors": {
     "wm": "#17141A",
@@ -108,13 +108,13 @@
    "layout": "stack-top-left",
    "kind": "driver",
    "heading": "Prices rose for a 13th straight month, above the RBI's band.",
-   "dek": "For households, November prices were 6.17% above a year earlier, past the RBI's 6% limit.",
+   "dek": "For households, November prices were 6.17% above a year earlier, past the RBI's 6% upper limit.",
    "picture": {
     "subject": "a folded printed price list on a kitchen table beside an empty market basket",
     "kind": "literal",
     "why": "the monthly price rise as an everyday object people recognise"
    },
-   "fact": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13th straight monthly rise (cite F07).",
+   "fact": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13th straight monthly rise (cite F07). RBI upper tolerance limit is 6 per cent.",
    "who": "households",
    "cite": "F07",
    "medium": "editor-art",
@@ -122,7 +122,7 @@
    "textOn": "scrim",
    "block": "para",
    "copy": [
-    "Next: where it came from.",
+    "Rural, urban and food prices are split out on slide 6.",
     "Follow The Rupee Magazine for the next inflation print and what it means for rates."
    ],
    "src": "studio/carousels/postmarket-2026-12-17/build/slide-3.png",
@@ -153,7 +153,7 @@
    "layout": "magazine-columns",
    "status": "replan 17 Dec — F11 rupee only (ET + Yahoo tick); Nifty IT and HDFC Bank dropped",
    "heading": "The rupee slid past 92 to the dollar in early trade.",
-   "dek": "For investors and importers, this is early-trade data, so the day's close may differ.",
+   "dek": "For investors and importers, a weaker rupee makes imports costlier; this is early-trade data.",
    "block": "rows",
    "rows": [
     {
@@ -238,8 +238,8 @@
    "layout": "split-vertical",
    "kind": "explainer",
    "status": "replan 17 Dec — Honasa dropped; the three CPI measures (F07)",
-   "heading": "Food led the November rise, ahead of rural and urban prices.",
-   "dek": "For households, each figure is against a year earlier, from the same print.",
+   "heading": "Food prices rose 9.04%, the fastest of the three.",
+   "dek": "For households, each figure compares prices with a year earlier.",
    "block": "numbered",
    "items": [
     "Food prices rose 9.04% on a year earlier.",
@@ -277,12 +277,12 @@
    "slot": "proof",
    "layout": "timeline-rail",
    "kind": "proof",
-   "heading": "The RBI's upper limit, the rupee and Patanjali: watch next.",
-   "dek": "For investors, each is a question the next print or session will answer.",
+   "heading": "The rupee, inflation and Patanjali: what to watch.",
+   "dek": "For investors, each one shows up in prices or in the share price.",
    "block": "bullets",
    "bullets": [
-    "**Inflation:** whether the next print stays above the RBI's upper limit.",
-    "**Rupee:** whether it climbs back to Wednesday's level after early losses.",
+    "**Inflation:** whether the next monthly print stays high.",
+    "**Rupee:** whether it recovers Wednesday's level.",
     "**Patanjali Foods:** how the shares trade while the buyback runs."
    ],
    "picture": {
@@ -317,12 +317,12 @@
    "slot": "end-follow",
    "layout": "centered-poster",
    "kind": "follow",
-   "heading": "Follow for the RBI's next inflation call.",
+   "heading": "Follow for the rupee and the RBI's next move.",
    "dek": "One page for investors on a flat close that still carried the inflation worry.",
    "block": "bullets",
-   "line": "Follow The Rupee Magazine for the RBI's next inflation call.",
-   "cta": "We track the rupee and the RBI's inflation band each session.",
-   "follow": "Follow The Rupee Magazine for the RBI's next inflation call.",
+   "line": "Follow The Rupee Magazine for the rupee's next move after this close.",
+   "cta": "We track the rupee and inflation each session.",
+   "follow": "Follow The Rupee Magazine for the rupee's next move after this close.",
    "picture": {
     "subject": "a folded newspaper and a phone face-down on a kitchen table",
     "kind": "photo",

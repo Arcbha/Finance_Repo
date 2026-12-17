@@ -18,9 +18,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** postmarket-2026-12-17 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Food led the November rise, ahead of rural and urban prices.”
-- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
+- **Last seen:** postmarket-2026-12-17 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Next: where it came from.”
 - **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee and the next inflation print.; `slides[7].line` → Follow The Rupee Magazine for the rupee and the next inflation print.
 
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
@@ -45,6 +45,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-17-cover by changing: `coverTest.base` → assets/a-art-up.png; `coverTest.language.medium` → Rinpa gold-leaf and mineral-pigment painting
 - **Cleared before** on postmarket-2026-12-17-cover by changing: `coverTest.base` → assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser; `coverTest.dek` → Two down days, then a flat close; the price worries stayed.; `dek` → Two down days, then a flat close; the price worries stayed.
 
+## Words per slide — failed in 8 of the last 10 posts
+- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+- **Last seen:** postmarket-2026-12-17 — 8:line 14w · words/limit per slide 1:23/38 2:11/50 3:26/50 4:0/50 5:0/38 6:0/50 7:0/50 8:22/38
+- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee and the next inflation print.; `slides[7].line` → Follow The Rupee Magazine for the rupee and the next inflation print.
+
 ## Type case — failed in 8 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 - **Last seen:** premarket-2026-12-17 — 3: 'AMD's share price rose 9.30% and Micron''
@@ -61,12 +67,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-17 — headline ink needs at least 54 px on each side for the grid crop
 - **Cleared before** on premarket-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-17-cover by changing: `coverTest.base` → assets/a-art.png; `coverTest.inspiration[0].ours` → a falling gold river as the collateral; `coverTest.language.fresh` → a river of gold leaf whose level falls under the lenders boats; three notches on; `coverTest.language.kept` → pigments, gold leaf, flat gofun cloud band, restraint, dense painted foliage at 
-
-## Words per slide — failed in 7 of the last 10 posts
-- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** premarket-2026-12-17 — 3:51>50 · words/limit per slide 1:31/38 2:40/50 3:51/50 4:0/50 5:38/38 6:0/50 7:0/50 8:0/38
-- **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
-- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 
 ## Text contrast — failed in 7 of the last 10 posts
 - **Needs:** WCAG AA
@@ -94,9 +94,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 7 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** postmarket-2026-12-17 — slide 3: name the affected group (who) in the headline, dek or copy; slide 4: name the affected group (who) in the headline, dek or copy; slide 5: name the affected group (who) in the headline, dek or copy; slide 5: numbers outside fact ['9
-- **Cleared before** on premarket-2026-12-17 by changing: `acronyms[1]` → AMD; `slides[1].copy[1]` → Indian investors face a lower open.; `slides[2].bullets[1]` → More hikes are feared.; `slides[2].bullets[2]` → Higher rates weigh on tech.
+- **Last seen:** postmarket-2026-12-17 — slide 3: numbers outside fact ['6']
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].dek` → For households, November prices were 6.17% above a year earlier, past the RBI's ; `slides[3].dek` → For investors and importers, this is early-trade data, so the day's close may di; `slides[4].dek` → Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.; `slides[4].fact` → Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
 
 ## Say what happened — failed in 6 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -118,9 +118,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Follow slide — failed in 6 of the last 10 posts
 - **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
-- **Last seen:** postmarket-2026-12-17 — figures on the follow slide (it is solo: the numbers stay in the story slides)
-- **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
-- **Cleared before** on postmarket-2026-12-17 by changing: `caption` → Nifty ended flat after two down days, and inflation was still the thing investor; `leaderFace.photo` → studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png; `leaderFace.source` → https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg; `leaderFace.todo`
+- **Last seen:** postmarket-2026-12-17 — head "Follow The Rupee Magazine for the rupee and the next inflati" echoes midday-2026-12-16 sub ("Follow The Rupee Magazine for the next print.": 0.67 word overlap) — write a fresh line from this story; slide 3's follow line repeats the la
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[3].dek` → For investors and importers, a weaker rupee makes imports costlier; this is earl; `slides[5].heading` → Food prices rose 9.04%, the fastest of the three.; `slides[6].bullets[1]` → **Rupee:** whether it recovers Wednesday's level.; `slides[6].heading` → The rupee, inflation and Patanjali: what to watch.
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
+
+## Headline + dek — failed in 6 of the last 10 posts
+- **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
+- **Last seen:** postmarket-2026-12-17 — slide 2: the dek “For investors, the index ended near wher” is not on the slide
+- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[1]`; `slides[1].copy[2]`; `slides[1].copy[3]`; `slides[1].copy[4]`
+- **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Audit read every slide — failed in 5 of the last 10 posts
 - **Needs:** a gate that reads nothing fails instead of passing (E-060)
@@ -139,12 +145,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-17-cover by changing: `coverTest.base` → assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser; `coverTest.dek` → Two down days, then a flat close; the price worries stayed.; `dek` → Two down days, then a flat close; the price worries stayed.
 - **Cleared before** on postmarket-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
 
-## Headline + dek — failed in 5 of the last 10 posts
-- **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
-- **Last seen:** premarket-2026-12-17 — slide 2: dek 3 sentences / 17 words (≤ 2 / ≤ 26); slide 4: dek 2 sentences / 28 words (≤ 2 / ≤ 26)
-- **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[1]`; `slides[1].copy[2]`; `slides[1].copy[3]`; `slides[1].copy[4]`
-
 ## No earth / noir — failed in 4 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
 - **Last seen:** postmarket-2026-12-17 — earth grounds (warm black/espresso/brown/umber/tan/stone) on slides [2, 3, 5, 6, 7, 8]
@@ -155,6 +155,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 - **Last seen:** postmarket-2026-12-17 — slide 1: 36px '17 December · Close'
 - **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
+- **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+
+## Script words only — failed in 4 of the last 10 posts
+- **Needs:** every word on a slide comes from its public fields; briefs (art, artFact, look, motif, note, followCarrier …) never reach the picture (§7)
+- **Last seen:** postmarket-2026-12-17 — slide 2: “Yahoo and Mint both put Nifty's open” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 3: “Next: where it came from.” is not in the slide's script (heading/dek/kicker
+- **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[2]` → The toll counts fees, taxes and levies, and skips brokerage.; `slides[2].copy[3]` → The toll counts fees, taxes and levies, and skips brokerage.; `slides[2].dek` → India's index-futures traders pay the world's highest toll. April's tax hike did
 - **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
 ## Grid crop — failed in 4 of the last 10 posts
@@ -178,9 +184,3 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-16 — no source: $550, $1  → data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)
 - **Cleared before** on midday-2026-12-16-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-16-cover by changing: `coverTest.artMedium` → illustration; `coverTest.base` → assets/a-art.png; `coverTest.language.fresh` → recast as a toll gate: striped boom shuts across the road, red meter-sun behind,; `coverTest.language.kept` → the editor's paper-print texture, cobalt/butter/cream palette and hand-cut shape
-
-## Script words only — failed in 3 of the last 10 posts
-- **Needs:** every word on a slide comes from its public fields; briefs (art, artFact, look, motif, note, followCarrier …) never reach the picture (§7)
-- **Last seen:** evening-2026-12-16 — slide 3: “*STT, the securities transaction tax” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 3: “*The toll* — counted from exchange a” is not in the slide's script (heading
-- **Cleared before** on midday-2026-12-16 by changing: `slides[1].src` → studio/carousels/midday-2026-12-16/assets/seedream/slide-2.png; `slides[1].srcSeedream`; `slides[2].src` → studio/carousels/midday-2026-12-16/assets/seedream/slide-3.png; `slides[2].srcSeedream`
-- **Cleared before** on evening-2026-12-16 by changing: `slides[2].bullets[2]` → The toll counts fees, taxes and levies, and skips brokerage.; `slides[2].copy[3]` → The toll counts fees, taxes and levies, and skips brokerage.; `slides[2].dek` → India's index-futures traders pay the world's highest toll. April's tax hike did
