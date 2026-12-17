@@ -31,6 +31,10 @@
    "stage": "blocked",
    "at": "2026-12-17T03:43:13Z",
    "note": "COVER OPTIONS premarket-2026-12-17: two covers (a signal lamps · same art, c bouncing chip · wild) in RM Inbox → Studio → Cover options; pick one. Next: finish cover + loop, build slides 2–8 from cover-strategy.md (facts in notes.md; carousel.json holds slide 1 only)."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-17T05:30:23Z"
   }
  ],
  "command": "/premarket 2026-12-17",
@@ -38,7 +42,7 @@
  "status": "open",
  "stage": "cover-pages",
  "next": "carousel.py --options then block for cover pick",
- "updated": "2026-12-17T05:24:23Z",
+ "updated": "2026-12-17T05:30:23Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
