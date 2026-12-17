@@ -69,18 +69,22 @@
   {
    "stage": "art-2-5",
    "at": "2026-12-17T17:32:35Z"
+  },
+  {
+   "stage": "art-6-8",
+   "at": "2026-12-17T17:34:51Z"
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
  "status": "blocked",
- "stage": "art-2-5",
- "next": "Seedream slide art 2-8 (5.5 for slide 2, 5.0 Flash from slide 3)",
- "updated": "2026-12-17T17:32:35Z",
+ "stage": "art-6-8",
+ "next": "build slides.html with grammar.css, render",
+ "updated": "2026-12-17T17:34:51Z",
  "branch": "main",
  "where": "github",
  "agent": "sol",
- "progress": "slide art 2/8",
+ "progress": "slides 2-8 art done",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,
