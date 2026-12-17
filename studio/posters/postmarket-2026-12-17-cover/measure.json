@@ -1,0 +1,101 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "17 December · Close",
+   "px": 30,
+   "l": 74,
+   "r": 370,
+   "t": 846,
+   "b": 882,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.2,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Nifty ended flat as inflation kept investors on edge.",
+   "px": 120,
+   "l": 72,
+   "r": 1002,
+   "t": 888,
+   "b": 1212,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Host Grotesk"
+   ],
+   "lh": 0.9,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Two down days, then a flat close; the price worries stayed.",
+   "px": 28,
+   "l": 74,
+   "r": 1004,
+   "t": 1222,
+   "b": 1255.59375,
+   "cite": "F1, F7",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.2,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-up.png",
+   "nat": [
+    2700,
+    3375
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.8,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 867.40625,
+   "t": 862,
+   "b": 1022,
+   "family": "\"Host Grotesk\"",
+   "bridge": 4.49
+  },
+  {
+   "l": 72,
+   "r": 879.8125,
+   "t": 970,
+   "b": 1130,
+   "family": "\"Host Grotesk\"",
+   "bridge": 4.49
+  },
+  {
+   "l": 72,
+   "r": 1006.203125,
+   "t": 1078,
+   "b": 1238,
+   "family": "\"Host Grotesk\"",
+   "bridge": 4.49
+  }
+ ],
+ "readerIssues": []
+}

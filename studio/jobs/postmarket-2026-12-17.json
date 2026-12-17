@@ -41,17 +41,21 @@
    "stage": "adopted",
    "at": "2026-12-17T11:29:14Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-17T11:40:31Z"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
+ "stage": "cover-finish",
  "next": "editor picks cover option",
- "updated": "2026-12-17T11:29:14Z",
+ "updated": "2026-12-17T11:40:31Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
  "cost": {
   "session_pct": 30.0,
