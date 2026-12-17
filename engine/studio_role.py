@@ -1,4 +1,6 @@
-"""Dispatch the Claude Opus and DeepSeek roles without passing provider secrets to Codex."""
+"""Dispatch the Claude roles (Opus artist/colorist, Sonnet words, Haiku workers) and DeepSeek roles without passing provider
+secrets to the coordinator. `worker` runs one build stage on Claude Haiku (editor 2026-12-17: "Whatever Deepseek was doing get it
+done via Haiku"): engine/flash_agent.py sends it, claude_run.sh gives it account failover."""
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
@@ -23,7 +25,9 @@ from studio_models import CODEX_LIMIT, ROOT, allowed_models, codex_retry_at, rol
 CLAUDE_SECRETS = ("OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B")
 CREDENTIALS = (*CLAUDE_SECRETS, "DEEPSEEK_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN",
                "ANTHROPIC_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "CODEX_AUTH_JSON", "OPENAI_API_KEY", "SEEDANCE_API_KEYS")
-MAX_REQUEST = 48_000
+MAX_REQUEST = 72_000
+WORKER_BRIEF = 60_000        # a worker stage: system rules + role playbook + context pack + brief
+WORKER_BUDGET_S = 1650      # under the planner's 30-min Bash timeout, so a stage reports instead of being killed
 CAROUSEL_KINDS = {"carousel", "premarket", "postmarket", "midday", "evening"}
 CAROUSEL_COVER = """
 Lead the cover and downstream visual strategy. Write studio/carousels/<slug>/cover-strategy.md
@@ -91,28 +95,41 @@ def family_dominant(used, family):
     return total > 0 and sum(w for name, w in weight.items() if family in name.lower()) >= 0.9 * total
 
 
+ROLE_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch",
+              "Bash(python3:*)", "Bash(python:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(curl:*)",
+              "Bash(mkdir:*)", "Bash(cp:*)", "Bash(mv:*)", "Bash(ffmpeg:*)"]
+# a build worker needs the shell the DeepSeek worker had (render, audit, jobs.py, rg, head, sed …); the role server keeps every
+# provider key out of its environment except the Claude token claude_run.sh hands to the CLI, exactly as for the Opus roles
+WORKER_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "Bash"]
+
+
 def run_opus(directory, slug, role, model, brief, env):
+    return run_claude(directory, role["name"], model, role_prompt(slug, role, brief), env)
+
+
+def run_claude(directory, name, model, text, env, tools=ROLE_TOOLS, budget=1800, detail=None, own_tmp=False):
+    """one Claude Code run on <model> with account failover (claude_run.sh); returns the final reply text. `detail`, when given,
+    receives the run's usage (tokens, turns, notional cost) for the stage row."""
     credentials = {key: os.environ[key] for key in CLAUDE_SECRETS if key in os.environ}
-    with tempfile.TemporaryDirectory(dir=directory, prefix="opus-") as work:
+    with tempfile.TemporaryDirectory(dir=directory, prefix="claude-") as work:
         work = Path(work)
         prompt, log = work / "prompt.md", work / "result.txt"
-        prompt.write_text(role_prompt(slug, role, brief))
+        prompt.write_text(text)
         attempt_cost = work / "cost.json"
+        rt = work / "rt" if own_tmp else Path("/tmp")     # the Opus/Sonnet roles keep /tmp (build_now reads /tmp/claude_account)
+        rt.mkdir(exist_ok=True)
         proc = subprocess.run([
-            "bash", "engine/claude_run.sh", str(prompt), str(log),
-            "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch",
-            "Bash(python3:*)", "Bash(python:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(curl:*)",
-            "Bash(mkdir:*)", "Bash(cp:*)", "Bash(mv:*)", "Bash(ffmpeg:*)",
+            "bash", "engine/claude_run.sh", str(prompt), str(log), *tools,
         ], cwd=ROOT, env={
             **env, **credentials, "CLAUDE_MODEL": model, "CLAUDE_RUN_NOWAIT": "1",
-            "CLAUDE_RUN_BUDGET_S": "1800", "CLAUDE_RUN_MIN_RETRY_S": "240",
-            "CLAUDE_COST": str(attempt_cost),
-        }, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=1950)
+            "CLAUDE_RUN_BUDGET_S": str(budget), "CLAUDE_RUN_MIN_RETRY_S": "240",
+            "CLAUDE_COST": str(attempt_cost), **({"CLAUDE_RUN_TMP": str(rt)} if own_tmp else {}),
+        }, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=budget + 150)
         if attempt_cost.is_file():
             from claude_cost import COST, close, rj
             current = rj(attempt_cost)
             for attempt in current["attempts"]:
-                attempt["role"] = role["name"]
+                attempt["role"] = name
             previous = rj(COST)
             if previous:
                 current["started"] = previous["started"]
@@ -123,15 +140,19 @@ def run_opus(directory, slug, role, model, brief, env):
             COST.write_text(json.dumps({**total, "failovers": failovers}) + "\n")
         if proc.returncode == 75:
             raise RoleFailure(f"Both Claude accounts are unavailable for {model}.", opus_retry_at(credentials), "claude")
-        if proc.returncode or not log.is_file():
-            raise RoleFailure(f"Claude {model} {role['name']} did not complete. Check the Claude account pool.")
-        reply = json.loads(Path("/tmp/claude_out.json").read_text())
+        out = rt / "claude_out.json"
+        if proc.returncode or not log.is_file() or not out.is_file():
+            raise RoleFailure(f"Claude {model} {name} did not complete. Check the Claude account pool.")
+        reply = json.loads(out.read_text())
         used = reply.get("modelUsage") or {}
-        family = "sonnet" if "sonnet" in model else "opus"
+        family = next((f for f in ("haiku", "sonnet", "opus") if f in model.lower()), "opus")
         if not family_dominant(used, family):
-            raise RoleFailure(f"Claude {role['name']} reported a model other than {family.title()}.")
+            raise RoleFailure(f"Claude {name} reported a model other than {family.title()}.")
         if not reply.get("result"):
-            raise RoleFailure(f"Claude {model} {role['name']} returned no stage result.")
+            raise RoleFailure(f"Claude {model} {name} returned no stage result.")
+        if detail is not None:
+            detail.update({"usage": reply.get("usage") or {}, "num_turns": reply.get("num_turns"),
+                           "cost_usd": reply.get("total_cost_usd"), "model_usage": used})
         return reply["result"]
 
 
@@ -163,6 +184,12 @@ def run_astra(directory, slug, role, model, brief, env):
         if proc.returncode or not result.is_file() or not result.stat().st_size:
             raise RoleFailure(f"Codex Astra {role['name']} did not complete.")
         return result.read_text()
+
+
+def worker_route():
+    """studio/model-routing.json primary.workers: who does the build stages (editor 2026-12-17: Claude Haiku)"""
+    primary = json.loads((ROOT / "studio/model-routing.json").read_text()).get("primary") or {}
+    return primary.get("workers") or {"provider": "deepseek", "model": "deepseek-flash"}
 
 
 class RoleServer(socketserver.UnixStreamServer):
@@ -219,6 +246,25 @@ class RoleServer(socketserver.UnixStreamServer):
             raise RoleFailure("Codex Astra could not finish. The build can continue when Claude Opus resets.",
                               self.opus_retry.isoformat(), "claude") from exc
 
+    def run_worker(self, brief):
+        try:
+            job = json.loads(brief)
+            stage, text = str(job["stage"])[:60], job["prompt"]
+            if not isinstance(text, str) or not text.strip() or len(text) > WORKER_BRIEF:
+                raise ValueError
+        except (ValueError, TypeError, KeyError):
+            return {"error": f"Pass a worker job: JSON with stage and a prompt of up to {WORKER_BRIEF:,} characters."}
+        model = worker_route().get("model", "haiku")
+        detail = {}
+        try:
+            result = run_claude(self.directory, f"worker:{stage}", model, text, self.env, tools=WORKER_TOOLS,
+                                budget=WORKER_BUDGET_S, detail=detail, own_tmp=True)
+        except RoleFailure as exc:
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            return {"error": f"Claude {model} worker {stage} could not finish ({type(exc).__name__})."}
+        return {"model": model, "result": result[-20_000:], **detail}
+
     def run_deepseek(self, role, model, brief):
         before = usage_snapshot("deepseek")
         tokens = None
@@ -264,6 +310,8 @@ class RoleServer(socketserver.UnixStreamServer):
                 return {"error": str(exc)}
             except (OSError, ValueError, TypeError, KeyError, AttributeError):
                 return {"error": "Seedream could not complete the image request. Check the references and API availability."}
+        if role == "worker":                  # one build stage on Claude Haiku (editor 2026-12-17), sent by engine/flash_agent.py
+            return self.run_worker(brief)
         config = self.matrix.get(role)
         if not config or config["provider"] == "codex":
             return {"error": "Use the registered Codex agent for that role."}

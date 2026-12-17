@@ -1,5 +1,7 @@
 {
   "primary": {"mode": "planner", "provider": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com/anthropic",
+              "workers": {"provider": "claude", "model": "haiku", "account_policy": "weekly-left",
+                          "note": "editor 2026-12-17: \"Whatever Deepseek was doing get it done via Haiku, lets see how it does. whatever other models were doing let them continue to do.\" Every Flash job (build stages via engine/flash_agent.py → the role server's worker, Market Now's Top 5, the copy-draft fallback, the reel builder) runs on Claude Haiku on the Claude plan accounts. Set provider back to \"deepseek\" to return to Flash."},
               "planner_order": ["claude-sonnet", "sol"],
               "economics": {
                 "target_post_usd": 0.20,
@@ -15,6 +17,6 @@
   "roles": {
     "sonnet": {"provider": "codex", "model": "gpt-6.2-sol", "effort": "medium"},
     "opus": {"provider": "claude", "model": "opus", "rate_limit_fallback": "gpt-6.2-astra"},
-    "haiku": {"provider": "deepseek", "model": "deepseek-flash"}
+    "haiku": {"provider": "claude", "model": "haiku"}
   }
 }

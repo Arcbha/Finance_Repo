@@ -7,10 +7,12 @@ import sys
 import tempfile
 import threading
 import unittest
+import unittest.mock
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+os.environ["RM_WORKERS"] = "deepseek"      # these tests exercise the Flash loop (kept as the switch-back path); Haiku tests set "claude"
 
 
 class Fake(BaseHTTPRequestHandler):
@@ -358,6 +360,66 @@ class BalanceTests(unittest.TestCase):
                 self.assertTrue((word in note) if word else note == "")
             f.write_text("{}")
             self.assertEqual(flash_balance.check(f), (0, ""))                     # unreadable never stops a build
+
+
+class HaikuWorkerTests(unittest.TestCase):
+    """editor 2026-12-17: the worker stages run on Claude Haiku through the role server's `worker` job"""
+    def _serve(self, path, reply):
+        import socket
+        got = []
+        srv = socket.socket(socket.AF_UNIX)
+        srv.bind(path); srv.listen(1)
+
+        def loop():
+            conn, _ = srv.accept()
+            with conn, conn.makefile("rb") as r:
+                got.append(json.loads(r.readline()))
+                conn.sendall(json.dumps(reply).encode() + b"\n")
+            srv.close()
+        threading.Thread(target=loop, daemon=True).start()
+        return got
+
+    def _run(self, reply):
+        with tempfile.TemporaryDirectory() as t:
+            sock = str(Path(t, "r.sock"))
+            got = self._serve(sock, reply)
+            Path(t, "b.md").write_text("Fix slide 5.")
+            env = {**os.environ, "RM_STUDIO_ROLE_SOCKET": sock, "RM_FLASH_LOG": str(Path(t, "l.jsonl")), "RM_WORKERS": "claude"}
+            r = subprocess.run([sys.executable, str(ROOT / "engine/flash_agent.py"), "--stage", "fix", "--slug", "",
+                                "--role", "spacer", "--brief-file", str(Path(t, "b.md"))], env=env, capture_output=True,
+                               text=True, timeout=60)
+            row = json.loads(Path(t, "l.jsonl").read_text().splitlines()[-1])
+        return r, row, got
+
+    def test_stage_goes_to_the_worker_and_logs_a_row(self):
+        r, row, got = self._run({"model": "haiku", "result": "DONE · slide 5 fixed", "num_turns": 7,
+                                 "usage": {"input_tokens": 10, "output_tokens": 5, "cache_read_input_tokens": 900}})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(got[0]["role"], "worker")
+        job = json.loads(got[0]["brief"])
+        self.assertEqual(job["stage"], "fix")
+        self.assertIn("Fix slide 5.", job["prompt"])
+        self.assertIn("spacer", job["prompt"].lower())                       # the role playbook still goes in
+        self.assertEqual((row["worker"], row["turns"], row["cache_read"]), ("claude-haiku", 7, 900))
+
+    def test_claude_limit_is_exit_2_with_a_row(self):
+        r, row, _ = self._run({"error": "Both Claude accounts are unavailable for haiku.", "retry_at": "2026-12-17T10:00:00+00:00"})
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("BLOCKED", r.stdout)
+        self.assertEqual(row["status"], "limited")
+
+    def test_routing_and_model_check(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import flash_agent
+        from studio_role import family_dominant
+        with unittest.mock.patch.dict(os.environ, {"RM_WORKERS": ""}):
+            self.assertEqual(flash_agent.worker_route()["provider"], "claude")
+        self.assertTrue(family_dominant({"claude-haiku-4-5": {"inputTokens": 99}, "claude-sonnet-x": {"inputTokens": 1}}, "haiku"))
+        self.assertFalse(family_dominant({"claude-sonnet-x": {"inputTokens": 99}}, "haiku"))
+        routing = json.loads((ROOT / "studio/model-routing.json").read_text())
+        self.assertEqual(routing["roles"]["haiku"], {"provider": "claude", "model": "haiku"})
+        self.assertEqual(routing["words"]["model"], "sonnet")                 # the other models keep their jobs
+        self.assertEqual(routing["roles"]["opus"]["model"], "opus")
 
 
 if __name__ == "__main__":

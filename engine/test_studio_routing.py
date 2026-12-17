@@ -50,7 +50,7 @@ class StudioRoutingTests(unittest.TestCase):
         for name in ("poster-artist", "colorist"):
             self.assertEqual(matrix[name], {"provider": "claude", "model": "opus",
                                             "rate_limit_fallback": "gpt-6.2-astra"})
-        self.assertEqual(matrix["builder"], {"provider": "deepseek", "model": "deepseek-flash"})
+        self.assertEqual(matrix["builder"], {"provider": "claude", "model": "haiku"})   # editor 2026-12-17: Haiku does Flash's work
 
     def test_carousel_uses_one_cover_call_and_sol_owns_revisions(self):
         with patch.object(studio_role, "ROOT", self.root), \
@@ -76,7 +76,7 @@ class StudioRoutingTests(unittest.TestCase):
         reset = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
         opus_failure = studio_role.RoleFailure("limited", reset)
         with patch.dict(os.environ, {"RM_STUDIO_ROLE_SOCKET": str(path), "KEY_SECRET": "test"}), \
-             patch.object(studio_role, "run_opus", side_effect=[opus_failure, "chosen cover"]) as opus, \
+             patch.object(studio_role, "run_opus", side_effect=[opus_failure, "chosen cover", "rendered reel"]) as opus, \
              patch.object(studio_role, "usage_snapshot", return_value={}), \
              patch.object(studio_role, "run_builder", return_value="rendered reel") as builder, \
              studio_role.RoleServer(path, "test", {}) as server:
@@ -96,16 +96,17 @@ class StudioRoutingTests(unittest.TestCase):
                     request = json.loads((self.queue / "r.json").read_text())
                 self.assertEqual(request["status"], "limited")
                 self.assertEqual(studio_role.call_role_server("poster-artist", "cover")["model"], "opus")
-                self.assertEqual(studio_role.call_role_server("builder", "render")["model"], "deepseek-flash")
+                self.assertEqual(studio_role.call_role_server("builder", "render")["model"], "haiku")
             finally:
                 server.shutdown()
                 thread.join()
         marker = json.loads((self.root / "studio-roles-result.json").read_text())
-        self.assertEqual(marker["models"], {"poster-artist": "opus", "builder": "deepseek-flash"})
+        self.assertEqual(marker["models"], {"poster-artist": "opus", "builder": "haiku"})
         self.assertEqual(marker["failures"], {})
-        self.assertEqual(opus.call_args.args[3], "opus")
-        self.assertEqual(builder.call_args.args[3], "deepseek-flash")
-        self.assertNotIn("KEY_SECRET", builder.call_args.args[-1])
+        self.assertEqual(opus.call_args_list[1].args[3], "opus")
+        self.assertEqual(opus.call_args.args[3], "haiku")                      # the reel builder now runs on Claude Haiku
+        self.assertNotIn("KEY_SECRET", opus.call_args.args[-1])
+        builder.assert_not_called()
 
     def test_only_claude_quota_limits_trigger_astra_and_a_new_post_prefers_opus(self):
         reset = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
@@ -288,9 +289,9 @@ class CodexExhausted(unittest.TestCase):
         self.assertIsNone(studio_models.codex_exhausted({"windows": [{"left": 35, "resets_at": later}]}))
         self.assertIsNone(studio_models.codex_exhausted({}))
 
-    def test_fallback_is_claude_sonnet(self):
+    def test_fallback_is_claude_haiku(self):      # #325 (2026-12-17): the Sol fallback coordinator is Claude Haiku
         route = studio_models.routing()["coordinator_fallback"]
-        self.assertEqual((route["provider"], route["model"], route["account_policy"]), ("claude", "sonnet", "weekly-left"))
+        self.assertEqual((route["provider"], route["model"], route["account_policy"]), ("claude", "haiku", "weekly-left"))
 
 
 class FlashFirstTests(unittest.TestCase):

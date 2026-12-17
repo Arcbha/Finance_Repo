@@ -49,11 +49,17 @@ class ChatOnSolTests(unittest.TestCase):
         self.assertEqual(saved["status"], "limited")
 
     def test_no_claude_runner_in_the_two_workflows(self):
+        # market-now's Top 5 was DeepSeek's job; from 2026-12-17 the editor moved every Flash job to Claude Haiku ("Whatever
+        # Deepseek was doing get it done via Haiku"), so it may hold Claude tokens — only for engine/flash_run.sh's worker, Sol after
         for name in ("chat.yml", "market-now.yml"):
             text = (WORKFLOWS / name).read_text()
             self.assertIn("engine/codex_run.sh" if name == "market-now.yml" else "engine/chat.py run", text)
-            for needle in ("claude_run.sh", "CLAUDE_TOKEN", "anthropic-ai/claude-code"):
-                self.assertNotIn(needle, text, f"{name} still uses Claude: {needle}")
+            self.assertNotIn("claude_run.sh", text, f"{name} runs Claude directly")
+            if name == "chat.yml":
+                for needle in ("CLAUDE_TOKEN", "anthropic-ai/claude-code"):
+                    self.assertNotIn(needle, text, f"{name} still uses Claude: {needle}")
+            else:
+                self.assertLess(text.index("engine/flash_run.sh"), text.index("engine/codex_run.sh"))
 
 
 if __name__ == "__main__":
