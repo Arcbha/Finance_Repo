@@ -1,5 +1,5 @@
-FAIL — 8 gate(s)
-carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:46 UTC
+FAIL — 3 gate(s)
+carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:55 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -14,15 +14,15 @@ carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:4
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (ET, ET Markets, ETMarkets, Economic Times, LiveMint, Livemint, The Economic Times, economictimes, economictimes.indiatimes.com absent) · want never named or shown (T36)
-✗ Script rulebook · rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: BODY 3 needs a `REHOOK 2:` before it (§1); rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Extra 17% US tariff hits only eligible goods; 1,850 categori” · want studio/SCRIPT-RULEBOOK.md structure
+✗ Script rulebook · rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Extra 17% US tariff hits only eligible goods; 1,850 categori”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “EU access opens for Indian textiles, apparel, leather, marin” · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ◦ Look rotation · no `look` on any slide · taste signal — fix it or say in notes.md why the post is better without it · every slide declares `look`; neighbours never share one
 ◦ Palette rotation · no `palette` {ground, accent} on slide 1 · taste signal — fix it or say in notes.md why the post is better without it · every slide declares its palette; none repeats a recent post or reel
 ◦ Font rotation · no fonts.head · taste signal — fix it or say in notes.md why the post is better without it · one headline face per post, not used by the last 6 posts or 5 reels
-✗ Type ladder · slide 1: 112px 'India's 3 trade deals in' · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✗ Cover moves · slide 1 is a still · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
-◦ Depth (not flat) · slide 1 flat 61% · cinema 1.69; slide 2 flat 66% · cinema 0.96; slide 3 flat 65% · cinema 0.98; slide 5 flat 56% · cinema 1.76; slide 7 flat 72% · cinema 0.95; slide 8 flat 84% · cinema 0.81 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+◦ Depth (not flat) · slide 1 flat 57% · cinema 1.78; slide 2 flat 66% · cinema 0.96; slide 3 flat 65% · cinema 0.98; slide 5 flat 56% · cinema 1.76; slide 7 flat 72% · cinema 0.95; slide 8 flat 84% · cinema 0.81 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Reader clarity · copy and market comparisons checked · want state the event, keep each figure in one place and label the comparison base
 ✓ Writing: named, one home, no gloss · every headline names a fact, each figure once, no dangling 'this', no glued definition · want every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
 ✓ Header band clear in art · slide pictures leave the wordmark band to the chrome · want a slide's picture prints nothing in the top 124 px (edge ink ≤ 1.8%): the chrome draws the one wordmark (SLIDE-GRAMMAR)
@@ -40,7 +40,7 @@ carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:4
 ◦ Art carries facts · no artFact (the fact the drawing encodes): slide 2, slide 4, slide 5, slide 6, slide 7; no real photo (a slide's `photo`: a repo image of the real person, place or product) · taste signal — fix it or say in notes.md why the post is better without it · no decorative corner props: each slide's art carries one fact (artFact), charts/data art fill ≥ half the slide (chartArea), ≥ 1 real photo a post (SHAPES §4)
 ✓ Body ≤ 25 words · every body under 25 words · want under the heading, ≤ 25 words a slide — read at arm's length on a phone (SHAPES §6)
 ✓ Headline + CTA rest · no resting headline pattern · no CTA line (editor 2026-12-01) · want template headlines ('Three simple reasons.') rest 3 posts (SHAPES §6); no CTA line on the second-last slide since 2026-12-01
-✗ Artwork shelf · no artShelf {bookmark|none, why}: run `schedule.py art auto <date> --slot <edition>` and let the poster-artist choose by fit · want the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e)
+✓ Artwork shelf · 20261207-172447-shots-30 — postage stamps = goods crossing borders; three stamps for three deals, one postmarked · want the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e)
 ◦ Screenshot + loop · screenshot {slide, why}: the one slide made to be sent on WhatsApp alone; slide 1 is a still: a deep dive's cover is a 3–5 s loop (engine/poster.py loop → cover.clip) · taste signal — fix it or say in notes.md why the post is better without it · one slide passes the screenshot test (stands alone when forwarded); the deep-dive cover is a loop that opens and ends on the finished poster (SHAPES §5–6)
 ✓ Shareable · every video slide has audio · 5 MB in all · want every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
@@ -48,18 +48,18 @@ carousel evening-2026-12-17 · 8 slides · colour postal-plum · 2026-12-17 16:4
 ✓ Cover test · 5/5 ·  · focal: the three stamps, one postmarked (a) / one container landed, two hanging (c) · tension: one signed · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Cover drives the story · metaphor · shows: three stamps, only the EU one postmarked (a); one container landed, two hanging from the cranes (c) · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 9 words · 1 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
-✗ Spacing · slide 1: tag→hero gap 14 px < 28 — “17 December 2026 · expla” → “India's 3 trade”; slide 1: lines overlap (-16 px) “deals in 6 days:” / “one signed” · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 ✓ Body block · ok · want each body slide declares one block (rows · numbered · bullets · para) with its items; data slides with ≥ 2 figures use rows (§3)
 ✓ Close format · ok · want post-market slide 6 = numbered, slide 7 = bullets (§6)
 ✓ Picture sandwich · ok · want the picture keeps one whole zone: no full-width plate across the middle leaving two strips (§4)
 ✓ Header band · ok · want nothing but the wordmark in the top 124 px; the date label and every kicker start at the content top (studio/SLIDE-GRAMMAR.md §1)
-✗ Headline + dek · slide 1: the dek “India closed talks with Canada, the US a” is not on the slide · want every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
+✓ Headline + dek · ok · want every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
 ✓ Paragraphs · ok · want no paragraph past 3 lines: facts go into rows · numbered · bullets (§3)
 ✓ Text on clear ground · ok · want every line ≥ 4.5:1 (headings ≥ 3.0:1) against the pixels behind it, and no busy picture under body text — art never runs under the words (§4)
 ✓ Script words only · ok · want every word on a slide comes from its public fields; briefs (art, artFact, look, motif, note, followCarrier …) never reach the picture (§7)
 ✓ One picture, one slide · ok · want no slide shows another slide's picture or a crop of it, the cover's included (§5)
 ✓ Picture plan · ok · want every slide 2…n−1 declares picture {subject, kind, why}; metaphors only on the cover, slide 3 and the wild; no subject twice (§5)
-✗ Edition copy · slide 1: missing explanation on render · want studio/SLIDE-GRAMMAR.md
+✓ Edition copy · ok · want studio/SLIDE-GRAMMAR.md
 ✓ Brand logo · the editor's logo only · want the end card and every brand mark use the editor's logo (engine/brand.json `logo`: red disc, ₹, rule, serif caps) — never an “RM” disc
 ◦ Whitespace · slide 7: 14 lines of body text, 42% of the height is text · taste signal — fix it or say in notes.md why the post is better without it · ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Pictures load · every picture on every slide page loaded · want no broken-image icon or empty frame: every <img> on a slide page resolves (paths are relative to the page — build/slides.html needs ../assets/…, not ../../assets/…)

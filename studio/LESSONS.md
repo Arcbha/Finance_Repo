@@ -18,7 +18,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Script rulebook — failed in 9 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** evening-2026-12-17 — rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: BODY 3 needs a `REHOOK 2:` before it (§1); rulebook: the `REHOOK 1` sentence isn't in th
+- **Last seen:** evening-2026-12-17 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Extra 17% US tariff hits only eligible goods; 1,850 categori”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “EU access opens for Indian text
 - **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee and the next inflation print.; `slides[7].line` → Follow The Rupee Magazine for the rupee and the next inflation print.
 
@@ -53,15 +53,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** evening-2026-12-17 — slide 1: tag→hero gap 14 px < 28 — “17 December 2026 · expla” → “India's 3 trade”; slide 1: lines overlap (-16 px) “deals in 6 days:” / “one signed”
-- **Cleared before** on postmarket-2026-12-16 by changing: `(no spec change: assets, page or engine)`
+- **Last seen:** evening-2026-12-17 — slide 1: lines overlap (-12 px) “deals in 6 days:” / “one signed”; slide 1: hero→body gap 24 px < 28 — “one signed” → “India closed talks with ”
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].dek` → For households, November prices were 6.17% above a year earlier, past the RBI's ; `slides[3].dek` → For investors and importers, this is early-trade data, so the day's close may di; `slides[4].dek` → Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.; `slides[4].fact` → Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu
+- **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → 20261207-172447-shots-30
 
 ## Edition copy — failed in 8 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** evening-2026-12-17 — slide 1: missing explanation on render
-- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].dek` → For households, November prices were 6.17% above a year earlier, past the RBI's ; `slides[3].dek` → For investors and importers, this is early-trade data, so the day's close may di; `slides[4].dek` → Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.; `slides[4].fact` → Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu
 - **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
+- **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → bm-20261207-172447-shots-30-evening-2026-12-17; `artShelf.why` → postage stamps = goods crossing borders; three stamps for three deals, one postm
 
 ## Words per slide — failed in 7 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
@@ -90,8 +90,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Headline + dek — failed in 7 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
 - **Last seen:** evening-2026-12-17 — slide 1: the dek “India closed talks with Canada, the US a” is not on the slide
-- **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[1]`; `slides[1].copy[2]`; `slides[1].copy[3]`; `slides[1].copy[4]`
 - **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → bm-20261207-172447-shots-30-evening-2026-12-17; `artShelf.why` → postage stamps = goods crossing borders; three stamps for three deals, one postm
 
 ## Cover typography — failed in 6 of the last 10 posts
 - **Last seen:** midday-2026-12-17 — headline ink needs at least 54 px on each side for the grid crop
@@ -142,8 +142,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Type ladder — failed in 5 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 - **Last seen:** evening-2026-12-17 — slide 1: 112px 'India's 3 trade deals in'
-- **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
 - **Cleared before** on postmarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → bm-20261207-172447-shots-30-evening-2026-12-17; `artShelf.why` → postage stamps = goods crossing borders; three stamps for three deals, one postm
 
 ## Grid crop — failed in 5 of the last 10 posts
 - **Last seen:** evening-2026-12-17 — 'India's 3 trade de' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges
@@ -188,5 +188,5 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Artwork shelf — failed in 3 of the last 10 posts
 - **Needs:** the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e)
 - **Last seen:** evening-2026-12-17 — no artShelf {bookmark|none, why}: run `schedule.py art auto <date> --slot <edition>` and let the poster-artist choose by fit
-- **Cleared before** on midday-2026-12-16 by changing: `artShelf.bookmark` → 20261128-191440-shots-13; `artShelf.why` → COVER-PLAYBOOK §7e / cover-strategy.md Artwork decision: the painted speed scene; `slides[2].bullets[0]` → The bill was about ₹46 crore.; `slides[2].bullets[1]` → About ₹30 crore was temporary air freight.
 - **Cleared before** on evening-2026-12-16 by changing: `acronyms[0]` → STT; `artShelf.bookmark` → 20261130-173110-shots-09; `artShelf.why` → the cover reimagines the editor's psychedelic gateway poster as a toll gate.; `slides[0].chromeInk` → dark
+- **Cleared before** on evening-2026-12-17 by changing: `artShelf.bookmark` → 20261207-172447-shots-30

@@ -72,14 +72,18 @@
   {
    "stage": "fix-layout",
    "at": "2026-12-17T16:48:14Z"
+  },
+  {
+   "stage": "fix-cover",
+   "at": "2026-12-17T16:55:42Z"
   }
  ],
  "command": "/deepdive evening 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fix-layout",
- "next": "cover gates",
- "updated": "2026-12-17T16:48:14Z",
+ "stage": "fix-cover",
+ "next": "rulebook, freshness, desk",
+ "updated": "2026-12-17T16:55:42Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

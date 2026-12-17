@@ -8,10 +8,11 @@ Tolerance rule: a figure ships only with **two independent sources** naming an o
 
 HOOK: India's 3 trade deals in 6 days: one signed.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (before-after): Once in force, EU cars and wine get much cheaper in India.
+LOCK-IN (contrast): Once in force, EU cars and wine get much cheaper in India.
 BODY 1 — insight: Three deals, three dates, three different stages; only the EU has legal documents signed.
 REHOOK 1: Extra 17% US tariff hits only eligible goods; 1,850 categories exempt.
 BODY 2 — insight: Canada's talks ended, but nothing is signed; no duty cut until signing.
+REHOOK 2: EU access opens for Indian textiles, apparel, leather, marine and gems.
 BODY 3 — insight: The EU list stays a plan until both sides approve.
 CLOSING: Until both sides approve, the EU list is only a plan.
 CTA: Follow The Rupee Magazine for the day each deal goes live.

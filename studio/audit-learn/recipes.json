@@ -479,74 +479,6 @@
  ],
  "Type ladder": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:44:16Z",
-   "changed": 19,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": "#8B1A1E",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": "#1F1A1C",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": "dark",
-     "to": "light"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FDF0B8"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "Bond buyers had priced the ten-year yield near 7.22%.",
-     "to": "Bond buyers had priced a yield of about 7.22%."
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[1].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "The sale cleared at 7.21%, but the rate pressure stayed.",
-     "to": "The sale cleared at a yield of 7.21%, but the rate pressure stayed."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": null,
-     "to": "Follow The Rupee Magazine"
-    },
-    {
-     "path": "slides[2].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": "#FBF0CF",
-     "to": "#FDF0B8"
-    },
-    {
-     "path": "slides[3].palette.paper",
-     "from": "#FFFAEA",
-     "to": "#FFFDF6"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T13:35:53Z",
@@ -723,6 +655,24 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:50:29Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "bm-20261207-172447-shots-30-evening-2026-12-17"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "postage stamps = goods crossing borders; three stamps for three deals, one postm"
     }
    ]
   }
@@ -3262,24 +3212,6 @@
  ],
  "Spacing": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:05:40Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].title",
-     "from": "Rico Auto Industries lost money. Its stock rose.",
-     "to": "Rico Auto Industries Ltd lost money. Its stock rose."
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit ",
-     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:52:55Z",
@@ -3441,6 +3373,19 @@
      "path": "slides[7].dek",
      "from": "One page for a flat close that still carried the inflation worry.",
      "to": "One page for investors on a flat close that still carried the inflation worry."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:53:39Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": "bm-20261207-172447-shots-30-evening-2026-12-17",
+     "to": "20261207-172447-shots-30"
     }
    ]
   }
@@ -4644,6 +4589,19 @@
      "path": "slides[1].palette.ground",
      "from": "#FFF4D6",
      "to": "#EAF0FB"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:53:39Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": "bm-20261207-172447-shots-30-evening-2026-12-17",
+     "to": "20261207-172447-shots-30"
     }
    ]
   }
@@ -7506,17 +7464,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:02:47Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:48:11Z",
@@ -7626,6 +7573,24 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:50:29Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "bm-20261207-172447-shots-30-evening-2026-12-17"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "postage stamps = goods crossing borders; three stamps for three deals, one postm"
     }
    ]
   }
@@ -7998,39 +7963,6 @@
  ],
  "Edition copy": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T18:14:07Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[2].dek",
-     "from": "Per the study, India's toll is the world's highest after April's STT hike.",
-     "to": "Per the study, India's index-futures market has the world's highest toll after A"
-    },
-    {
-     "path": "slides[6].bullets[0]",
-     "from": "**Where the money goes** — a 265× bill that thin-margin firms cannot absorb",
-     "to": "**The bill** — 265× America's, on thin margins"
-    },
-    {
-     "path": "slides[6].bullets[1]",
-     "from": "**Possible, not certain** — high-frequency traders and market makers could shrin",
-     "to": "**Possible, not certain** — firms could shrink India books"
-    },
-    {
-     "path": "slides[6].bullets[2]",
-     "from": "**Watch next** — whether market makers shrink their India books and liquidity th",
-     "to": "**Watch next** — thinner liquidity"
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "India's index-futures market is where the toll lands on the firms that supply it",
-     "to": "India's index-futures market lands the toll on the firms that supply its liquidi"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T05:57:22Z",
@@ -8224,6 +8156,24 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
      "to": "Follow The Rupee Magazine for the rupee's next move after this close."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-17",
+   "kind": "carousel",
+   "at": "2026-12-17T16:50:29Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "bm-20261207-172447-shots-30-evening-2026-12-17"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "postage stamps = goods crossing borders; three stamps for three deals, one postm"
     }
    ]
   }
