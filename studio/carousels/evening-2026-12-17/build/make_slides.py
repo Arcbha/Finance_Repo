@@ -28,7 +28,7 @@ RULE = color["hairline"]
 F = "../../../../engine/runtime/fonts"
 ART = "../assets/seedream"
 # editor 2026-12-17 art swap: slide 3 = the bull looking back at the ringed calendar; slide 7 = the treaty and pen (literal)
-PICTURE = {3: "slide-3b.png", 7: "slide-7b.png"}
+PICTURE = {3: "slide-3b.png", 4: "slide-4b.png", 7: "slide-7b.png"}   # 2026-12-17 fix-round2: slide 4 = blank peeled stamp on envelope (no animal)
 
 # picture zone per slide: art top offset T (px) in the 1080×1350 frame; plate = [y0, y1] full width carries the words.
 # The art is drawn at full width, so the stamps of each picture sit where the layout needs them.
@@ -36,7 +36,7 @@ LAYOUT = {
     2: {"T": 523, "plate": (120, 1002), "pad": 30},    # numbered: words top, stamps below (bottom crop 0)
     3: {"T": 741, "plate": (120, 868), "pad": 16, "W": 973, "H": 1216, "L": 53},   # bullets: words top, stamps below, follow footer bottom
     4: {"T": 505, "plate": (120, 702), "pad": 30},    # para: words top, moose stamp below (head whole, mane cropped)
-    5: {"T": 404, "plate": (120, 921), "pad": 30},    # numbered cards: words top, three stamps below (crop 50 px)
+    5: {"T": 404, "plate": (120, 1000), "pad": 30},    # numbered cards: words top, three stamps below (crop 50 px)
     6: {"T": 138, "plate": (120, 702), "pad": 30},    # para: words top, four stamps below
     7: {"T": 123, "plate": (120, 953), "pad": 30},    # bullets: words top, three stamps below (crop 119 px, heads whole)
     8: {"T": -236, "plate": (816, 1262), "pad": 30},  # end card: stamp top, words and logo foot

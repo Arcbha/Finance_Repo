@@ -374,7 +374,8 @@
     "giant numeral over headline over body (slide 5)",
     "giant rupee numeral bleeding off the frame edge",
     "giant rupee numeral bleeding off the edge",
-    "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet"
+    "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
+    "giant numeral over headline (cover)"
    ],
    "concepts": [
     "bars",
@@ -1987,7 +1988,8 @@
    "aliases": [
     "portrait photo beside headline",
     "framed portrait beside a headline",
-    "figure portrait with spirit level on head, headline over foot"
+    "figure portrait with spirit level on head, headline over foot",
+    "large engraved purple-ink moose portrait in cream frame"
    ],
    "concepts": [
     "brimm",
@@ -5935,7 +5937,9 @@
   },
   "E745": {
    "name": "three numbered rows of big figures",
-   "aliases": [],
+   "aliases": [
+    "numbered rows 01 02 03 with big figures"
+   ],
    "concepts": [
     "figure",
     "number",
@@ -6559,6 +6563,97 @@
     "coin",
     "rupee",
     "slot"
+   ]
+  },
+  "E809": {
+   "name": "postage-stamp frames with perforated edges holding engraved animals",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "edg",
+    "engrav",
+    "fram",
+    "hold",
+    "perforat",
+    "postage-stamp"
+   ]
+  },
+  "E810": {
+   "name": "four-card grid of boxed facts",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "fact",
+    "four-card",
+    "grid"
+   ]
+  },
+  "E811": {
+   "name": "letter with wax seal and pen on a stamped sheet",
+   "aliases": [],
+   "concepts": [
+    "letter",
+    "pen",
+    "seal",
+    "sheet",
+    "stamp",
+    "wax"
+   ]
+  },
+  "E812": {
+   "name": "large engraved purple-ink moose portrait in cream frame",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "engrav",
+    "frame",
+    "moose",
+    "portrait",
+    "purple-ink"
+   ]
+  },
+  "E813": {
+   "name": "giant numeral over headline on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "giant",
+    "headline",
+    "numeral"
+   ]
+  },
+  "E814": {
+   "name": "large engraved purple-ink moose portrait in cream frame",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "engrav",
+    "frame",
+    "moose",
+    "portrait",
+    "purple-ink"
+   ]
+  },
+  "E815": {
+   "name": "giant numeral over headline on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "giant",
+    "headline",
+    "numeral"
+   ]
+  },
+  "E816": {
+   "name": "painted hero animal or figure filling the lower frame",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "figure",
+    "fill",
+    "frame",
+    "hero",
+    "paint"
    ]
   }
  },
@@ -7710,6 +7805,26 @@
     "painted face figure with hands at head on cover",
     "ring lens over a window",
     "rupee coin on a slot box"
+   ]
+  },
+  "evening-2026-12-17": {
+   "elements": [
+    "E809",
+    "E814",
+    "E745",
+    "E810",
+    "E811",
+    "E815",
+    "E816"
+   ],
+   "phrases": [
+    "postage-stamp frames with perforated edges holding engraved animals",
+    "large engraved purple-ink moose portrait in cream frame",
+    "numbered rows 01 02 03 with big figures",
+    "four-card grid of boxed facts",
+    "letter with wax seal and pen on a stamped sheet",
+    "giant numeral over headline on the cover",
+    "painted hero animal or figure filling the lower frame"
    ]
   }
  }

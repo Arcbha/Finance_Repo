@@ -30,7 +30,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 9 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** evening-2026-12-17 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** evening-2026-12-17 — review verdict is not PASS
 - **Cleared before** on evening-2026-12-16 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-17 by changing: `(no spec change: assets, page or engine)`
 
