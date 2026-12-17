@@ -14,16 +14,20 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-17T03:26:49Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-17T03:27:06Z"
   }
  ],
  "command": "/premarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-strategy",
- "next": "Sol: cover options a/c per cover-strategy.md (seedream.py cover option-a --ref the reserved bookmark, option-c new), poster.py render + concepts, carousel.py --options",
- "updated": "2026-12-17T03:26:49Z",
+ "next": "Seedream cover a/c, poster render, concepts, --options",
+ "updated": "2026-12-17T03:27:06Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": "2/8"
+ "progress": ""
 }
