@@ -9,7 +9,7 @@
               "note": "editor 2026-12-09: Sonnet (Sol when Sonnet is limited, and vice versa) plans and briefs; DeepSeek Flash workers (engine/flash_agent.py, a fresh small context per stage) do the work. Flash down → the Sol coordinator; words roles stay on Claude only in that fallback."},
   "words": {"provider": "claude", "model": "sonnet", "roles": ["storyteller", "pop-wit", "voice-coach", "cold-reader"]},
   "coordinator": "gpt-6.2-sol",
-  "coordinator_fallback": {"provider": "claude", "model": "sonnet", "account_policy": "weekly-left"},
+  "coordinator_fallback": {"provider": "claude", "model": "haiku", "account_policy": "weekly-left"},
   "roles": {
     "sonnet": {"provider": "codex", "model": "gpt-6.2-sol", "effort": "medium"},
     "opus": {"provider": "claude", "model": "opus", "rate_limit_fallback": "gpt-6.2-astra"},
