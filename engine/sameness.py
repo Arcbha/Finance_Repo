@@ -219,8 +219,13 @@ def _shingles(text):
 
 
 def _pages(slug):
+    """the post's own slide pages; pages written by engine/compose.py are the engine's shared builder, not a copied build (only
+    their custom-<n>.html sections are the post's own code), so they are left out (2026-12-17)"""
     d = CAR / slug / "build"
-    return sorted(d.glob("*.html")) if d.is_dir() else []
+    return sorted(p for p in d.glob("*.html") if COMPOSED not in p.read_text(errors="ignore")[:600]) if d.is_dir() else []
+
+
+COMPOSED = '<meta name="composer" content="engine/compose.py">'
 
 
 def skeleton(slug):

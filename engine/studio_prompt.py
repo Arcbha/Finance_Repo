@@ -147,6 +147,13 @@ keep layout fixes together. Separate picks (write shortlist immediately) from fa
 Separate cover assets from concept HTML and rendering. Never combine research, art and layout in one stage.
 On resume use existing plates and strategy, and never re-run a facts or picks stage when notes.md / shortlist.md exist (the pack's
 "Already done on disk" line): brief only the figures that are missing (E-106: every re-run of 2026-12-16 paid for discovery again).
+SLIDES AND FIXES (2026-12-17, editor: "build all four"). The engine builds every slide page: a slide-build stage only fills
+carousel.json (heading, dek, block items, picture + Seedream art, layout, follow lines) and runs `python3 engine/compose.py {{SLUG}}
+--audit` once — no worker writes a page builder (2026-12-16 each post's ~200-line make_pages.py cost hundreds of calls). After the
+first full render YOU run `python3 engine/autofix.py {{SLUG}}` (header contrast, spacing, paragraphs, text on ground, follow
+footer: rule-based, seconds, no worker). What it prints as still failing is the work list: ONE batched fix stage per family with
+every failing slide of that family in its brief, all edits first, then `python3 engine/compose.py {{SLUG}} --audit` ONCE at the
+end — never render or audit after each edit. Then autofix again if a mechanical gate came back.
 FIX STAGES (E-106: one fix stage ran 646 calls on 2026-12-16). Split fixes by gate family, one stage each, only the slides that
 fail: (a) words/copy gates · (b) header, contrast and spacing · (c) layout/grammar · (d) art/picture. A worker that reports
 "SEND BACK: <gate>" tried that gate for 3 audits: re-plan it (a different approach, or the planner's own ≤ 3 small edits), never run
