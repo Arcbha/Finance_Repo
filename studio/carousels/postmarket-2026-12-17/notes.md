@@ -130,3 +130,6 @@ Closes are PROVISIONAL (Yahoo history rows; NSE 403). Baseline = previous close 
 - F12 Nifty IT: −2.1% intraday, 32,244.65 (Mint). ONE SOURCE; a live report gave −0.65% midday → conflict.
 - F13 HDFC Bank: −1.5% intraday (Mint). ONE SOURCE.
 - DROPPED: Brent (no close, sources disagree); FII/DII 17 Dec (not found; 16 Dec figures conflict); tomorrow's calendar (not sourced); breadth (not found); −44% YTD (one source); 2036 yield, 5-yr OIS, DXY, RBI 75 bp (one source each); Nifty 50 leading sectors (not sourced).
+
+## Assets (slide 5 leader photo, 2026-12-17 slides-build)
+- Baba Ramdev photo: https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg (Wikipedia "Ramdev" infobox, caption "Swami Ramdev c. 2016"; Commons file Swami_Ramdev_in_2016.jpg). Saved as assets/leaders/ramdev-src.jpg (385×482), upscaled ×4 to assets/leaders/ramdev-x4.png (1540×1928). No watermark or signature seen. Not yet riso-duotoned; not yet placed on slide 5.

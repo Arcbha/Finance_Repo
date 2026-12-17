@@ -45,14 +45,18 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-17T11:40:31Z"
+  },
+  {
+   "stage": "slides-build",
+   "at": "2026-12-17T11:50:58Z"
   }
  ],
  "command": "/postmarket 2026-12-17",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-finish",
+ "stage": "slides-build",
  "next": "editor picks cover option",
- "updated": "2026-12-17T11:40:31Z",
+ "updated": "2026-12-17T11:50:58Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

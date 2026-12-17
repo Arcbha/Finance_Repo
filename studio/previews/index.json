@@ -524,16 +524,51 @@
    "kind": "carousel",
    "title": "Nifty ended flat, but inflation kept the mood tense.",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/postmarket-2026-12-17-cover/concepts/a.jpg",
-     "full": "studio/posters/postmarket-2026-12-17-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/postmarket-2026-12-17/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17/out/08.png"
     }
    ],
    "caption": "Nifty ended flat after two down days, and inflation was still the thing investors could not shake off.\n\nPatanjali Foods fell about 9% in intraday trade, even with a ₹965 crore buyback on the table. Honasa Consumer hit a record high in the same session.\n\nFive moves in one session. Watch the rupee and the next inflation print.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
-   "rendered": "2026-12-17T10:15:00Z",
+   "rendered": "2026-12-17T11:50:48Z",
    "created": "2026-12-17T09:57:18Z",
    "coverOptions": {
     "poster": "postmarket-2026-12-17-cover",
