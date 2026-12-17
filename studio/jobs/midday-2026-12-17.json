@@ -42,16 +42,22 @@
   {
    "stage": "cover-options",
    "at": "2026-12-17T07:30:15Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-17T07:30:16Z",
+   "note": "COVER OPTIONS midday-2026-12-17: two covers in RM Inbox (a same-art gold-leaf river · c wild iron safe on gold cushion). Pick one in Studio → Cover options; note option c's dek plate crops the safe top."
   }
  ],
  "command": "/deepdive midday 2026-12-17",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
  "next": "cover concepts",
- "updated": "2026-12-17T07:30:15Z",
+ "updated": "2026-12-17T07:30:16Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS midday-2026-12-17: two covers in RM Inbox (a same-art gold-leaf river · c wild iron safe on gold cushion). Pick one in Studio → Cover options; note option c's dek plate crops the safe top."
 }
