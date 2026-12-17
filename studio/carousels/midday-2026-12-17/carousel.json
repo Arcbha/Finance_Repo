@@ -1,0 +1,173 @@
+{
+  "slug": "midday-2026-12-17",
+  "kind": "carousel",
+  "edition": "explained",
+  "date": "2026-12-17",
+  "story": "midday-2026-12-17",
+  "title": "When gold falls, the loan book shakes",
+  "shape": "your-money",
+  "facts": "studio/carousels/midday-2026-12-17/notes.md",
+  "slides": [
+    {
+      "type": "cover",
+      "slot": "signature",
+      "layout": "centered-poster",
+      "look": "gold-loan-pledge-poster",
+      "motif": "object",
+      "title": "Gold falls, the loan book shakes.",
+      "kicker": "17 December 2026 · explained",
+      "dek": "When gold falls, lenders feel it: the cushion behind every gold loan shrinks.",
+      "picture": {
+        "subject": "a gold coin resting on a loan application form, a pledge stamp beside it",
+        "kind": "metaphor",
+        "why": "one idea: gold is the collateral behind the loan"
+      }
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "layout": "split-horizontal",
+      "look": "ledger-share-bars",
+      "motif": "bars",
+      "heading": "Gold is most of the loan book at Muthoot and IIFL.",
+      "dek": "A gold loan is a loan against gold's value, so gold-loan borrowers depend on gold's price.",
+      "block": "rows",
+      "rows": [
+        {"name": "Muthoot Finance", "value": "92%"},
+        {"name": "IIFL Finance", "value": "53%"}
+      ],
+      "graphic": "compare",
+      "comparison": "Gold loans as a share of consolidated loan AUM, both lenders, 30 Sep 2026 (C3 and I3)",
+      "who": "gold-loan borrowers",
+      "fact": "At 30 September 2026 gold loans were about 92% of Muthoot Finance's consolidated loan book and about 53% of IIFL Finance's.",
+      "cite": "muthoot_gold_share",
+      "picture": {
+        "subject": "a close view of a pledged gold bangle on a bank counter beside a pledge receipt",
+        "kind": "literal",
+        "why": "the gold a borrower hands over is the whole security"
+      }
+    },
+    {
+      "type": "clip",
+      "slot": "signature-follow",
+      "layout": "stack-bottom",
+      "look": "rbi-tier-ticket",
+      "motif": "ticket",
+      "heading": "RBI caps gold loans at 85%, 80% or 75% of gold's value.",
+      "dek": "Gold-loan borrowers get a lower cap as the loan grows, and the cap holds every day.",
+      "block": "rows",
+      "rows": [
+        {"name": "Up to ₹2.5 lakh", "value": "85%"},
+        {"name": "₹2.5–5 lakh", "value": "80%"},
+        {"name": "Above ₹5 lakh", "value": "75%"}
+      ],
+      "who": "gold-loan borrowers",
+      "fact": "RBI loan-to-value caps for gold loans: 85% up to ₹2.5 lakh, 80% for ₹2.5–5 lakh, 75% above ₹5 lakh, held every day.",
+      "cite": "rbi_ltv_tiers",
+      "follow3": "Follow The Rupee Magazine for the rule behind every gold loan.",
+      "picture": {
+        "subject": "a pawn-style ticket on a counter beside a stack of gold jewellery in a tray",
+        "kind": "metaphor",
+        "why": "the cap is the cushion every gold loan is cut from"
+      }
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "layout": "stack-top-left",
+      "look": "jeweller-scale-explainer",
+      "motif": "machine",
+      "heading": "A 10% gold fall can push a ₹75 loan past its cap.",
+      "dek": "Gold-loan borrowers hold a cushion that a price fall can use up.",
+      "block": "para",
+      "copy": [
+        "Illustration: you borrow ₹75 against gold worth ₹100.",
+        "Gold falls 10%, so the pledge is worth ₹90 and the loan is now 83% of it."
+      ],
+      "who": "gold-loan borrowers",
+      "fact": "Illustrative only: a ₹75 loan on gold worth ₹100; gold falls 10% to ₹90, so the loan is 83% of value, above the 75% cap. Loan-to-value is the outstanding loan divided by the pledged collateral's value that day.",
+      "cite": "rbi_ltv_definition",
+      "picture": {
+        "subject": "a jeweller's brass scale weighing a gold chain against a stack of banknotes",
+        "kind": "literal",
+        "why": "the scale is the loan-to-value in one picture"
+      }
+    },
+    {
+      "type": "clip",
+      "slot": "wild",
+      "layout": "diagonal",
+      "look": "cracked-ledger-wild",
+      "motif": "table",
+      "heading": "A falling gold price hits the lender's loan book too.",
+      "dek": "When the cushion shrinks, lenders must chase top-ups or auction gold, so the risk is theirs.",
+      "block": "para",
+      "copy": [
+        "The cap must hold every day through the loan's tenor.",
+        "A cushion below the cap means a top-up or an auction of the pledged gold."
+      ],
+      "who": "lenders",
+      "fact": "RBI directions: loan-to-value must hold through the whole tenor, measured on the day; a shortfall needs a top-up or the pledged gold can be auctioned.",
+      "cite": "rbi_ltv_definition",
+      "picture": {
+        "subject": "a cracked gold bar lying on an open bank ledger page with red column rules",
+        "kind": "metaphor",
+        "why": "the loss the lender's book carries, not the borrower's"
+      }
+    },
+    {
+      "type": "clip",
+      "slot": "proof",
+      "layout": "cards-grid",
+      "look": "lender-cards-proof",
+      "motif": "file",
+      "heading": "Gold loans are the engine at Muthoot and IIFL.",
+      "dek": "Both lenders' gold books grew fast to 30 September 2026, holding more pledged gold.",
+      "block": "rows",
+      "rows": [
+        {"name": "Muthoot Finance", "value": "₹1,93,212 cr", "change": "+46% YoY"},
+        {"name": "IIFL Finance", "value": "₹65,729 cr", "change": "+90% YoY"}
+      ],
+      "who": "lenders",
+      "fact": "Gold-loan AUM at 30 September 2026: Muthoot Finance ₹1,93,212 crore, +46% YoY; IIFL Finance ₹65,729 crore, +90% YoY.",
+      "cite": "muthoot_gold_aum",
+      "picture": {
+        "subject": "a branch counter with sealed gold-loan pledge files stacked in trays",
+        "kind": "literal",
+        "why": "the files are the loans the lenders hold"
+      }
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "layout": "split-vertical",
+      "look": "watch-list-explainer",
+      "motif": "object",
+      "heading": "When gold falls, the lenders' books take the hit.",
+      "dek": "RBI rules had to apply by 1 April 2026, so each gold fall reaches lenders' books.",
+      "block": "para",
+      "copy": [
+        "Watch the gold price and the lenders' next quarterly figures.",
+        "Each gold loan is only as safe as the gold behind it on that day."
+      ],
+      "who": "lenders",
+      "fact": "RBI directions: compliance no later than 1 April 2026; loan-to-value must hold through the tenor on each day.",
+      "cite": "rbi_compliance_date",
+      "picture": {
+        "subject": "a jewellery shop's gold price board on a wall, numbers unlit",
+        "kind": "literal",
+        "why": "where borrowers see the price that sets their cushion"
+      }
+    },
+    {
+      "type": "end",
+      "slot": "follow",
+      "layout": "centered-poster",
+      "look": "solo-follow-end",
+      "follow": "own",
+      "line": "Gold is the collateral. The loan book is the bet.",
+      "cta": "Follow The Rupee Magazine for the next lender story."
+    }
+  ],
+  "caption": "Gold is the cushion under every gold loan. When it falls, the lender's book feels it.\nRBI caps a gold loan at 85%, 80% or 75% of the gold's value, by loan size, and the cap holds every day.\nFor education, not advice."
+}

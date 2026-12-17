@@ -105,3 +105,10 @@ Internal notes. Never print the news source name on a slide.
 - IIFL Q2 FY27 (Free Press Journal): https://www.freepressjournal.in/business/iifl-finance-q2fy27-net-profit-climbs-93-to-805-crore-aum-crosses-124-lakh-crore
 - IIFL Q2 FY27 (Scanx): https://scanx.trade/stock-market-news/companies/iifl-finance-q2fy27-results-net-profit-jumps-93-yoy-805-crore/53607239
 - Share prices (Yahoo .NS history): https://finance.yahoo.com/quote/MUTHOOTFIN.NS/history/ · https://finance.yahoo.com/quote/MANAPPURAM.NS/history/ · https://finance.yahoo.com/quote/IIFL.NS/history/
+
+## Cite keys (slide cites; each key maps to a row above, same figures and status)
+- rbi_ltv_tiers → F8 (RBI LTV tiers 85 / 80 / 75 %, VERIFIED)
+- rbi_ltv_definition → F9 (LTV definition and tenor rule, VERIFIED)
+- rbi_compliance_date → F10 (compliance no later than 1 April 2026, VERIFIED)
+- muthoot_gold_aum → C1 (Muthoot gold-loan AUM ₹1,93,212 cr, +46% YoY, VERIFIED; IIFL's I1 sits beside it on slide 6)
+- muthoot_gold_share → C3 (gold ≈ 92% of Muthoot consolidated loan AUM, VERIFIED computed; I3 gives IIFL's 53%)
