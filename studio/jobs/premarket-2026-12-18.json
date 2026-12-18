@@ -30,16 +30,22 @@
   {
    "stage": "cover-options",
    "at": "2026-12-18T01:57:49Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-18T01:57:49Z",
+   "note": "COVER OPTIONS premarket-2026-12-18: two covers in RM Inbox"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
  "next": "editor picks cover a/c, then slides 2-8",
  "updated": "2026-12-18T01:57:49Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS premarket-2026-12-18: two covers in RM Inbox"
 }
