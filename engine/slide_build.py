@@ -239,23 +239,48 @@ def request(spec, nums, pack, allowed, brief, fails=None):
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
-            row["remaining_body_words"] = max(0, row["word_limit"] - words(s["lockedCopy"]))
+            remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)))
+            row["remaining_body_words"] = remaining
+            target = max(0, remaining - 3)
+            row["body_target"] = target
+            row["max_words_each_including_figures"] = {str(count): target // count for count in (3, 4, 5)}
         if fails:
             row["current"] = {k: s.get(k) for k in FIELDS if s.get(k)}
             row["fix"] = fails.get(n)
-            row["trim_at_least"] = max(0, visible_words(s) - row["word_limit"])
+            row["trim_at_least"] = max(0, visible_words(s) - row["word_limit"] + 2)
+            if s.get("lockedCopy"):
+                row["body_target"] = max(0, row["remaining_body_words"] - 4)
         want.append(row)
     used = {c for n in nums for c in cites(sl[n - 1])}
     table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK")} for k, v in pack.items() if k in used or not used]
     vis = "\n\n".join(brief[n] for n in nums if n in brief)
     from editorial_trial import voice_hints
-    return (f"{voice_hints()}\nFor keep_verbatim fields, leave wording untouched and use the remaining words for the body.\n"
+    return (f"{voice_hints()}\nFor keep_verbatim fields, omit heading and dek in your reply. They are locked. Body only: stay below body_target. Count ALL cells including changes. Never repeat the heading or dek. Use a short para for tight space unless the role requires a list. Keep every required story. No numeric prefixes on numbered items.\n"
             f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n"
             f"Story: {json.dumps(spec.get('structure') or spec.get('story') or '', ensure_ascii=False)[:600]}\n"
             f"Allowed layouts: {', '.join(allowed)}\n\nFact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
             f"Slides to {'fix (change only what each fix line names)' if fails else 'write'}:\n"
             f"{json.dumps(want, ensure_ascii=False, indent=0)}\n\nVisual brief:\n{vis or '(none: choose the picture yourself)'}\n\n"
             "Return the JSON object now.")
+
+
+def fit_body(s):
+    """Remove redundant wording only. Never truncate a row, number, required item or qualifier."""
+    if visible_words(s) <= slide_word_limit(s):
+        return
+    key = {"bullets": "bullets", "para": "copy", "numbered": "items"}.get(s.get("block"))
+    if not key or not isinstance(s.get(key), list):
+        return
+    seen = {x.strip() for x in (s.get("heading"), s.get("dek")) if isinstance(x, str)}
+    unique = []
+    for item in s[key]:
+        if isinstance(item, str):
+            if item.strip() in seen:
+                continue
+            seen.add(item.strip())
+        unique.append(item)
+    if unique and not s.get("blockFixed") and len(unique) >= (1 if key == "copy" else 3):
+        s[key] = unique
 
 
 def merge(spec, nums, answer):
@@ -272,6 +297,8 @@ def merge(spec, nums, answer):
                 s[k] = a[k]
         if fixed:
             s["block"] = fixed
+        if s.get("lockedCopy"):
+            fit_body(s)
         s["builtBy"] = "slide_build"
         got += 1
     return got
