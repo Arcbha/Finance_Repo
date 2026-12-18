@@ -78,6 +78,51 @@ class SlideBuild(unittest.TestCase):
         row = json.loads((self.d / "stages.jsonl").read_text().splitlines()[-1])
         self.assertEqual((row["stage"], row["calls"], row["status"]), ("slide-build", 2, "ok"))
 
+    def test_cross_story_direction_is_refused(self):
+        """review 2026-12-18 #2: a falling company may not become rising because another fact in the pack rose"""
+        (self.d / "facts.json").write_text(json.dumps({"facts": FACTS + [
+            {"id": "F04", "text": "Micron fell 5% on 17 Dec", "status": "OK"},
+            {"id": "F05", "text": "Infosys rose 2% on 17 Dec", "status": "OK"}]}))
+        pack = slide_build.facts(SLUG)
+        s = {"type": "clip", "cite": "F04", **good(2, "stack-bottom", "Micron rose 5% on 17 Dec.")}
+        self.assertTrue(any("went up" in p for p in slide_build.problems(2, s, None, None, pack, self.allowed)))
+        s["heading"] = "Micron fell 5% on 17 Dec."
+        self.assertEqual(slide_build.problems(2, s, None, None, pack, self.allowed), [])
+
+    def test_no_pictures_while_words_fail(self):
+        """review 2026-12-18 #3: no Seedream spend after the slide checks are exhausted"""
+        calls = []
+        orig_plan, orig_run = slide_build.plan, subprocess.run
+        slide_build.plan = lambda slug: 3
+        subprocess.run = lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0)
+        try:
+            self.assertEqual(slide_build.run(SLUG), 3)
+        finally:
+            slide_build.plan, subprocess.run = orig_plan, orig_run
+        self.assertEqual(calls, [])
+        s = {**self.spec["slides"][1], **good(2, "stack-bottom", "Nasdaq rose 4.1% on 17 Dec.")}     # a wrong figure
+        spec = {**self.spec, "slides": [self.spec["slides"][0], s, self.spec["slides"][2], self.spec["slides"][3]]}
+        (self.d / "carousel.json").write_text(json.dumps(spec))
+        subprocess.run = lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, "{}", "")
+        try:
+            self.assertEqual(slide_build.art(SLUG, [2]), 0)
+        finally:
+            subprocess.run = orig_run
+        self.assertEqual(calls, [])
+
+    def test_compose_failure_stops_the_run(self):
+        """review 2026-12-18 #4: a composer failure is never ignored"""
+        calls = []
+        orig = (slide_build.plan, slide_build.art, subprocess.run)
+        slide_build.plan = lambda slug: 0
+        slide_build.art = lambda slug: 0
+        subprocess.run = lambda cmd, **k: calls.append(cmd[1]) or subprocess.CompletedProcess(cmd, 2)
+        try:
+            self.assertEqual(slide_build.run(SLUG), 1)
+        finally:
+            slide_build.plan, slide_build.art, subprocess.run = orig
+        self.assertEqual([Path(c).name for c in calls], ["compose.py"])         # repair never ran
+
     def test_switch_off_refuses(self):
         r = subprocess.run([sys.executable, str(ROOT / "engine/slide_build.py"), "plan", SLUG], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
@@ -85,6 +130,19 @@ class SlideBuild(unittest.TestCase):
 
 
 class FactPack(unittest.TestCase):
+    def test_sign_flip_is_never_verified(self):
+        """review 2026-12-18 #1: both sources print −5%; "+5%" must not be verified"""
+        texts = {"S01": "Micron shares fell 5% in extended trading.", "S02": "Micron dropped −5% after a weak outlook; Nvidia rose 2%."}
+        rows = {r["id"]: r["status"] for r in fact_pack.check([
+            {"id": "F1", "text": "Micron +5% on 17 Dec"}, {"id": "F2", "text": "Micron fell 5% on 17 Dec"},
+            {"id": "F3", "text": "Nvidia fell 5%"}, {"id": "F4", "text": "Micron fell ₹5 cr"},
+            {"id": "F5", "text": "Micron fell 5 bps"}], texts)}
+        self.assertEqual(rows, {"F1": "DROPPED", "F2": "OK", "F3": "DROPPED", "F4": "DROPPED", "F5": "DROPPED"})
+
+    def test_index_names_keep_their_level(self):
+        self.assertIn(("25781", ""), fact_pack.norm_figs("GIFT Nifty 25,781 at 6:33 IST"))
+        self.assertNotIn(("500", ""), fact_pack.norm_figs("S&P 500 +2.88%"))
+
     def test_dates_are_not_figures(self):
         figs = sorted("".join(x) for x in fact_pack.norm_figs("Nasdaq +3.86% to 24,354 on Thu 17 Dec 2026 at 6:33 IST; S&P 500 up"))
         self.assertEqual(figs, ["24354", "3.86%"])

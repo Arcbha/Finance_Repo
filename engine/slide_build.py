@@ -46,7 +46,7 @@ what it means for the reader>", "block": "rows|numbered|bullets|para", "rows": [
 "why": "<why it tells this slide>", "medium": "<the post's medium>"}, "art": "<the image prompt: subject, composition,
 light, ground; no letters, numbers or logos in the picture>", "motif": "<the post's motif>"}}}.
 Rules: every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
-keep a figure's sign and direction; one body block a slide (≤ 4 rows / items / bullets, para ≤ 3 sentences); ≤ 50 words a
+keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); ≤ 50 words a
 slide in all; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
 
 
@@ -142,8 +142,9 @@ def problems(n, s, prev, nxt, pack, allowed):
         body = s.get({"numbered": "items", "para": "copy"}.get(b, b)) or []
         if not body:
             out.append(f"block {b} has no {({'numbered': 'items', 'para': 'copy'}.get(b, b))}")
-        if b != "para" and len(body) > 4:
-            out.append(f"block {b} has {len(body)} entries (≤ 4)")
+        cap = 5 if b in ("numbered", "bullets", "rows") else 99      # SLIDE-GRAMMAR §1: lists 3–5
+        if len(body) > cap:
+            out.append(f"block {b} has {len(body)} entries (≤ {cap})")
         if b == "rows" and any(not isinstance(r, dict) or not r.get("name") or not r.get("value") for r in body):
             out.append("every row needs a name and a value")
     total = words(public(s))
@@ -160,16 +161,23 @@ def problems(n, s, prev, nxt, pack, allowed):
     held = [r["id"] for r in rows if str(r.get("status", "OK")).upper() in ("HOLD", "DROPPED")]
     if held:
         out.append(f"fact {', '.join(held)} is not verified by two sources: it never goes on screen")
-    source = json.dumps([{k: r.get(k) for k in ("text", "figures")} for r in rows] + [s.get("fact") or ""], ensure_ascii=False)
+    source = json.dumps([r.get("text") for r in rows] + [s.get("fact") or ""], ensure_ascii=False)
     new = repair.numbers(public(s)) - repair.numbers(source)
     if new:
         out.append(f"figure(s) {sorted(new)[:4]} are not in this slide's fact rows")
-    # sign, unit and currency are checked against this slide's rows; a direction word may come from the post's other facts
-    # ("the rupee at 92.3 and the chip rally set the open": the rally is F03's)
-    story = json.dumps([r.get("text") for r in pack.values()], ensure_ascii=False)
-    meaning = repair.meaning_problem({"fact": source}, public(s), [story]) if rows else ""
-    if meaning:
-        out.append(meaning)
+    # what the figures say is judged against this slide's OWN cited rows only (2026-12-18 review: "Micron fell 5%" became
+    # "rose 5%" because another company rose elsewhere in the pack): sign, unit, currency, direction, whose figure it is
+    if rows:
+        import fig_meaning
+        refs = [r.get("text") or "" for r in rows] + [s.get("fact") or ""]
+        for f in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy"):
+            v = s.get(f)
+            if not v:
+                continue
+            text = "\n".join(" ".join(str(x) for x in (i.values() if isinstance(i, dict) else [i])) for i in v) \
+                if isinstance(v, list) else str(v)
+            for why in fig_meaning.compare(text, refs):
+                out.append(f"{f}: {why}")
     if OUTLETS.search(json.dumps(public(s), ensure_ascii=False)):
         out.append("names a news outlet")
     return out
@@ -289,8 +297,13 @@ def art(slug, nums=None):
     import compose
     N = len(spec["slides"])
     made = 0
+    pack, allowed = facts(slug), layouts()
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
+            continue
+        bad = problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)
+        if bad:                                     # never pay for a picture of words that still fail (2026-12-18 review)
+            print(f"slide {n}: no picture while its words fail — {bad[0]}")
             continue
         refs = [r for r in (s.get("artRefs") or []) if (ROOT / r).exists()]
         cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", f"{slug}-s{n}"[:80].lower(), "--slide-number", str(n),
@@ -309,11 +322,21 @@ def art(slug, nums=None):
 
 
 def run(slug):
+    """plan → art → compose → repair. No paid picture while the words still fail; a composer failure stops the run
+    (2026-12-18 review)."""
     code = plan(slug)
+    if code:
+        log_row(slug, "slide-build-run", 0, {}, "stopped", "slide words still failing: no Seedream spend, no compose")
+        print("STOPPED: slide words still fail their checks — no pictures bought; repair.py or the planner fixes the words first")
+        return code
     art(slug)
-    subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, "--audit"], cwd=ROOT)
+    comp = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, "--audit"], cwd=ROOT)
+    if comp.returncode:
+        log_row(slug, "slide-build-run", 0, {}, "failed", f"compose.py exit {comp.returncode}")
+        print(f"COMPOSE FAILED (exit {comp.returncode}): slides not built; repair not run")
+        return 1
     rep = subprocess.run([sys.executable, str(ROOT / "engine/repair.py"), slug], cwd=ROOT)
-    return rep.returncode or code
+    return rep.returncode
 
 
 def parse_nums(r):

@@ -101,11 +101,16 @@ class RepairAnswer(unittest.TestCase):
 
     def test_financial_meaning_is_locked(self):
         s = {"heading": "Profit fell -5% in the quarter.", "fact": "Net profit fell 5% (−5%) year on year."}
-        bad = {"Profit rose +5% in the quarter.": "sign", "Profit rose 5%.": "went up", "Profit did not fall 5%.": "negation",
+        bad = {"Profit rose +5% in the quarter.": "went up", "Profit rose 5%.": "went up", "Profit did not fall 5%.": "negation",
                "Profit fell 5 bps.": "unit"}
         for text, why in bad.items():
             self.assertIn(why, repair.check_patch(s, {"heading": text}, s["fact"])[1], text)
         self.assertEqual(repair.check_patch(s, {"heading": "Quarterly profit fell 5%."}, s["fact"])[1], "")
+
+    def test_another_story_never_lends_its_direction(self):
+        """2026-12-18 review: Micron's fall turned into a rise because Nvidia rose elsewhere"""
+        s = {"heading": "Micron fell 5% after the close.", "fact": "Micron fell 5% after the close; Nvidia rose 2%."}
+        self.assertIn("went up", repair.check_patch(s, {"heading": "Micron rose 5% after the close."}, s["fact"])[1])
 
     def test_a_crashed_audit_is_never_read(self):
         import tempfile

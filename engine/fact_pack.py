@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import fig_meaning  # noqa: E402
+
 FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b)?", re.I)
 SOURCE_PARA_CHARS = 2600      # per source: its number-bearing paragraphs, so the one call stays small
 MAX_SOURCES = 10
@@ -45,7 +47,7 @@ def folder(slug):
 
 NOT_FIGURES = re.compile(r"\b\d{1,2}\s?(?:st|nd|rd|th)?\s?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b|"
                          r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s\d{1,2}\b|\b(?:19|20)\d{2}\b|"
-                         r"\b(?:S&P|Nifty|Sensex|FTSE|Nikkei|Russell)\s?\d+\b|\b\d{1,2}[:.]\d{2}\s?(?:IST|am|pm|ET|GMT)\b|"
+                         r"(?:S&P|Nifty|Sensex|FTSE|Nikkei|Russell|Midcap|Smallcap)\s?(?:50|100|150|200|225|250|500|2000)\b(?![,.]\d)|\b\d{1,2}[:.]\d{2}\s?(?:IST|am|pm|ET|GMT)\b|"
                          r"\bQ[1-4]\b|\bFY\s?\d{2,4}\b|\b\d+(?:st|nd|rd|th)\b", re.I)
 
 
@@ -132,7 +134,9 @@ def check(facts, texts):
     out = []
     for f in facts:
         figs = norm_figs(f.get("text", ""))
-        backing = [sid for sid, t in texts.items() if figs and figs <= norm_figs(t)]
+        # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
+        # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
+        backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES)]
         cited = [s for s in f.get("sources") or [] if s in texts]
         status = "OK" if len(backing) >= 2 else ("HOLD" if backing else ("OK" if not figs and len(cited) >= 2 else "DROPPED"))
         out.append({**f, "figures": sorted("".join(x) for x in figs), "verified_in": backing, "cited": cited, "status": status})
@@ -176,14 +180,36 @@ def draft(slug, brief=""):
 
 
 def parse(slug):
-    """notes.md's fact table (| key | fact | who | source 1 | source 2 | status |) → facts.json"""
+    """notes.md's fact rows → facts.json (no AI). Reads the house table (| F01 | fact | who | source 1 | source 2 | status |)
+    and, for older posts, any table row or "- KEY text" line whose key a slide of carousel.json cites."""
     d = folder(slug)
-    rows = []
+    keys = set()
+    cj = d / "carousel.json"
+    if cj.exists():
+        for sl in json.loads(cj.read_text()).get("slides") or []:
+            c = sl.get("cite") or []
+            keys |= {c} if isinstance(c, str) else set(c)
+    rows, seen = [], set()
+
+    def add(key, text, who="", s1="", s2="", status="OK"):
+        if key in seen or not text:
+            return
+        seen.add(key)
+        rows.append({"id": key, "text": text, "who": who, "source1": s1, "source2": s2, "status": status,
+                     "figures": sorted("".join(x) for x in norm_figs(text))})
+
     for line in (d / "notes.md").read_text().splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 6 and re.fullmatch(r"F\d{1,3}", cells[0]):
-            rows.append({"id": cells[0], "text": cells[1], "who": cells[2], "source1": cells[3], "source2": cells[4],
-                         "status": cells[5].split()[0].strip("()") if cells[5] else "", "figures": sorted("".join(x) for x in norm_figs(cells[1]))})
+        t = line.strip()
+        if t.startswith("|"):
+            cells = [c.strip().strip("`") for c in t.strip("|").split("|")]
+            if len(cells) >= 6 and re.fullmatch(r"F\d{1,3}", cells[0]):
+                add(cells[0], cells[1], cells[2], cells[3], cells[4], cells[5].split()[0].strip("()") if cells[5] else "")
+            elif len(cells) >= 2 and cells[0] in keys:
+                add(cells[0], cells[1])
+            continue
+        m = re.match(r"[-*]\s+`?([\w.-]+)`?\s*[:—–-]?\s+(.+)", t)
+        if m and (m.group(1) in keys or re.fullmatch(r"F\d{1,3}", m.group(1))):
+            add(m.group(1), m.group(2))
     (d / "facts.json").write_text(json.dumps({"slug": slug, "from": "notes.md", "facts": rows}, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(rows)} fact row(s) → studio/carousels/{slug}/facts.json")
     return rows
