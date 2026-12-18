@@ -107,12 +107,21 @@ def corroborate(rows, quotes):
     """A dated index close is the authority for that index's figures (2026-12-18: Mint and ET both printed Nasdaq +3.86% /
     24,353.43 mid-session; the 17 Dec close was 24,420.18, +4.14%, and the slide called the wrong one "17 Dec close").
     Per fact: the index's level must round-match the close and its % the close-to-close change (same direction) —
-    a mismatch DROPS the fact whatever the news said; a fact whose every figure is the index's and matches is OK on the
+    a mismatch DROPS the fact whatever the news said; only a simple dated close can be verified by
     market data alone. Futures, intraday, GIFT Nifty and another day's figures are not judged."""
     import fig_meaning
     import fact_pack
     for row in rows:
         text = row.get("text", "")
+        # A separate GIFT/futures clause must not hide a wrong cash close in the same row.
+        parts = [part.strip() for part in text.split(";") if part.strip()]
+        if len(parts) > 1:
+            checks = [{"text": part, "status": "HOLD"} for part in parts]
+            corroborate(checks, quotes)
+            mismatch = next((part for part in checks if part["status"] == "DROPPED"), None)
+            if mismatch:
+                row.update(status="DROPPED", reason=mismatch["reason"])
+            continue
         for i, q in enumerate(quotes, 1):
             key = fig_meaning.canon({q["name"]}, q["name"])
             date = datetime.fromisoformat(q["date"])

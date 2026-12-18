@@ -249,6 +249,7 @@ def actions_from(files, thread, mid):
 
 
 def run(mid):
+    import tempfile
     p = find(mid)
     m = rj(p)
     tier, why = route(m["text"], m.get("mode", "auto"), len(m.get("images", [])))
@@ -257,14 +258,15 @@ def run(mid):
     reply, rc = "", 1
     before = snapshot()
     for _ in range(3):
-        Path("/tmp/chat_prompt.md").write_text(prompt_for(m))
-        Path("/tmp/chat_log.txt").unlink(missing_ok=True)
-        r = subprocess.run(["bash", "engine/codex_run.sh", "/tmp/chat_prompt.md", "/tmp/chat_log.txt", EFFORT[tier]], cwd=ROOT,
-                           capture_output=True, text=True)
-        sys.stdout.write(r.stdout)
-        sys.stderr.write(r.stderr[-2000:])
-        rc = r.returncode
-        reply = Path("/tmp/chat_log.txt").read_text(errors="ignore").strip() if Path("/tmp/chat_log.txt").exists() else ""
+        with tempfile.TemporaryDirectory(prefix="studio-chat-") as tmp:
+            prompt, log = Path(tmp) / "prompt.md", Path(tmp) / "reply.txt"
+            prompt.write_text(prompt_for(m))
+            r = subprocess.run(["bash", "engine/codex_run.sh", str(prompt), str(log), EFFORT[tier]], cwd=ROOT,
+                               capture_output=True, text=True)
+            sys.stdout.write(r.stdout)
+            sys.stderr.write(r.stderr[-2000:])
+            rc = r.returncode
+            reply = log.read_text(errors="ignore").strip() if log.exists() else ""
         first = (reply.splitlines() or [""])[0]
         if rc == 0 and first.upper().startswith("ESCALATE") and tier != "max" and len(escalated) < 2:
             escalated.append({"from": tier, "why": first.split(":", 1)[-1].strip()[:200]})
@@ -279,6 +281,9 @@ def run(mid):
              routed=start_tier, route_why=why, escalated=escalated, actions=acts)
     if rc == 0:
         m.update(status="done", reply=reply.strip()[:8000])
+    elif "Codex could not authenticate with the stored login" in reply:
+        m.update(status="failed", error="Codex authentication failed",
+                 reply="Codex login needs renewal. Update CODEX_AUTH_JSON in Finance_Repo before retrying.")
     elif rc == 75:
         reset = Path("/tmp/codex_studio_reset")
         m.update(status="limited", retry_at=reset.read_text().strip() if reset.is_file() else "",
