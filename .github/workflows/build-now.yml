@@ -205,6 +205,12 @@ jobs:
           KIND: ${{ steps.req.outputs.kind }}
           NOTE: ${{ steps.req.outputs.note }}
         run: bash engine/claude_studio_run.sh
+      - name: Save the refreshed Codex login
+        if: always()
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
       - name: Check and record
         if: always() && steps.req.outputs.slug != ''
         env:

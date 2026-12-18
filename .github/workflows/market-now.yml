@@ -72,6 +72,12 @@ jobs:
             unset DEEPSEEK_API_KEY
             bash engine/codex_run.sh /tmp/prompt.md /tmp/claude.txt low
           fi
+      - name: Save the refreshed Codex login
+        if: always()
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
       - name: Check, render, record
         if: always()
         run: CLAUDE_LOG=/tmp/claude.txt python engine/market_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true

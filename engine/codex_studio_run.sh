@@ -9,7 +9,7 @@ else
   auth_home=$(mktemp -d "$RUNNER_TEMP/rm-codex.XXXXXX")
 fi
 umask 077
-rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-roles-result.json" \
+rm -f /tmp/codex_studio_reset /tmp/codex_auth_failed /tmp/claude.txt "$RUNNER_TEMP/studio-roles-result.json" \
   "$RUNNER_TEMP/codex-before.json" "$RUNNER_TEMP/codex-studio-usage.json" "$RUNNER_TEMP/codex-measurements.json" \
   "$RUNNER_TEMP/codex-studio-events.jsonl" \
   "$RUNNER_TEMP/codex-usage-turns.jsonl"
@@ -21,6 +21,7 @@ cleanup() {
   [ -z "$live" ] || kill "$live" 2>/dev/null || true
   [ -z "$role_server" ] || kill "$role_server" 2>/dev/null || true
   if [ "${RUNNER_ENVIRONMENT:-}" != self-hosted ]; then
+    type codex_auth_keep >/dev/null 2>&1 && codex_auth_keep "$auth_home"
     rm -rf -- "$auth_home"
   fi
   if [ -n "${RM_STUDIO_ROLE_SOCKET:-}" ]; then
@@ -28,9 +29,9 @@ cleanup() {
   fi
 }
 trap cleanup EXIT
-if [ ! -s "$auth_home/auth.json" ]; then
-  : "${CODEX_AUTH_JSON:?Codex login secret is missing}"
-  printf '%s' "$CODEX_AUTH_JSON" > "$auth_home/auth.json"
+source engine/codex_auth.sh
+if [ ! -s "$auth_home/auth.json" ] || [ "${RUNNER_ENVIRONMENT:-}" != self-hosted ]; then
+  codex_auth_write "$auth_home"     # a login refreshed earlier in this job, else the secret (engine/codex_auth.sh)
 fi
 unset CODEX_AUTH_JSON
 if [ ! -f "$auth_home/config.toml" ]; then
@@ -81,7 +82,7 @@ python3 engine/studio_prompt.py "$RUNNER_TEMP/codex-build-prompt.md" "$RUNNER_TE
 ) &
 live=$!
 publish_quota() {
-  if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$1"; then
+  if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(not (d.get("windows") or d.get("reason") == "login"))' "$1"; then
     bash engine/usage_push.sh "$1" usage-codex || echo 'Could not publish the Codex quota snapshot.'
   fi
 }

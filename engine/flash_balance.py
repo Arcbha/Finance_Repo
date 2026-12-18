@@ -4,7 +4,7 @@
 On 2026-12-16 the balance ran out in the middle of postmarket's fix stage (HTTP 402): the post was left half-built and needed another
 run, which paid for its discovery again. This reads the snapshot planner_studio_run.sh already takes (engine/provider_usage.py
 deepseek) and compares it with studio/model-routing.json primary.economics:
-  below min_balance_usd  → prints why, exit 3 (Flash unavailable: the Sol coordinator runs the build, as when the relay is down)
+  below min_balance_usd (0 since 2026-12-18, editor: "Remove 1 USD rule": only an empty balance, ≤ $0.01) → prints why, exit 3 (Flash unavailable: the Sol coordinator runs the build, as when the relay is down)
   below low_balance_usd  → prints a top-up note for the run note, exit 0
   otherwise / unreadable → prints nothing, exit 0 (an unreadable balance never stops a build)
 Not a budget: nothing here limits what a running build spends.
@@ -25,9 +25,9 @@ def check(path):
         return 0, ""
     if cur != "USD":
         total /= 7.2                       # a CNY balance, roughly in dollars (only the thresholds use it)
-    low, floor = float(econ.get("low_balance_usd", 5)), float(econ.get("min_balance_usd", 1))
-    if total < floor:
-        return 3, f"DeepSeek balance ${total:.2f} is below ${floor:.2f}: top up DeepSeek (a build costs about $0.3–1.5 of Flash)"
+    low, floor = float(econ.get("low_balance_usd", 5)), float(econ.get("min_balance_usd", 0))
+    if total < floor or total <= 0.01:
+        return 3, f"DeepSeek balance ${total:.2f} is empty: top up DeepSeek (a build costs about $0.3–1.5 of Flash)"
     if total < low:
         return 0, f"DeepSeek balance low: ${total:.2f} left (top up below ${low:.2f} so no build runs out mid-way)"
     return 0, ""

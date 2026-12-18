@@ -1131,3 +1131,12 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   in the relay (HTTP 402 budget_exhausted); repairs by engine/repair.py first (no-AI + one tool-free call per slide, figures locked,
   ≤ 2 attempts); a worker fix stage needs the repair hand-on and stops at 40 calls; mandatory gates in studio/audit-classes.json.
   Tests: engine/test_post_budget.py.
+
+## E-111 · 2026-12-18 · Codex login died silently; posts parked as "a usage limit", RM Inbox Codex bars frozen
+- Symptom: midday, post-market and evening 12-18 parked "Codex reached a usage limit"; the Codex card still showed 14 Dec.
+- Cause: OpenAI rotates the refresh token on use; every hosted run wrote CODEX_AUTH_JSON into a temp CODEX_HOME and threw the
+  refreshed login away, so the stored one went stale (~14 Dec). Auth failure was recorded as a 12 h "reset", and the usage
+  reader (access-only) published nothing when the login failed, so the app kept the last good reading.
+- Rule: engine/codex_auth.sh carries a refreshed login through the job and a separate step saves it back to the secret
+  (RM_SECRETS_TOKEN, fine-grained, Secrets read+write); an auth failure writes /tmp/codex_auth_failed and build_now.py says
+  "Codex login expired"; provider_usage publishes reason "login" and RM Inbox shows the renew hint. Test: engine/test_codex_auth.py.

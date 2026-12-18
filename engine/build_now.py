@@ -283,8 +283,13 @@ def finish(rid, outcome):
             both = Path("/tmp/coordinator_limits").is_file()      # the Claude Sonnet fallback ran and every account was limited too
             who = ("Claude Sonnet and Sol reached" if Path("/tmp/planner_parked").is_file() else
                    "Sol and every Claude account reached" if both else "Codex reached")
-            r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
-                     error=f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
+            error = f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST."
+            if Path("/tmp/codex_auth_failed").is_file():
+                # a dead Codex login is not a usage limit (2026-12-18: three posts parked as "Codex reached a usage limit")
+                error = ("Codex login expired: run `codex login` on a computer and paste ~/.codex/auth.json into the "
+                         "CODEX_AUTH_JSON secret." + (" Every Claude account is at its limit too." if both else "") +
+                         f" Work is saved. Retry after {retry_at:%H:%M} IST.")
+            r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"), error=error)
         elif cover_checkpoint(r["slug"]) and outcome == "success":
             r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
         elif verdict == "Blocked":

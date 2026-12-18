@@ -28,7 +28,7 @@ cleanup() {
 }
 trap cleanup EXIT
 python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet PyYAML
-rm -f /tmp/codex_studio_reset /tmp/claude.txt /tmp/planner_parked /tmp/flash-stages.jsonl "$RUNNER_TEMP/studio-roles-result.json"
+rm -f /tmp/codex_studio_reset /tmp/codex_auth_failed /tmp/claude.txt /tmp/planner_parked /tmp/flash-stages.jsonl "$RUNNER_TEMP/studio-roles-result.json"
 export RM_FLASH_LOG=/tmp/flash-stages.jsonl RM_FLASH_RELAY="http://127.0.0.1:$port"
 
 if [ "$workers" = deepseek ]; then

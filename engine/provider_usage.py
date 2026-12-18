@@ -172,6 +172,9 @@ def usage_snapshot(provider, access_only=False):
         reason = str(exc) if str(exc) in reasons else type(exc).__name__
         print(f"{provider} usage unavailable ({reason})")
         snapshot["unavailable"] = True
+        if reason in ("stored Codex login has no access token", "stored Codex login needs renewal"):
+            # RM Inbox tells the editor to renew the login instead of showing a stale bar (2026-12-18)
+            snapshot["reason"] = "login"
     return snapshot
 
 
