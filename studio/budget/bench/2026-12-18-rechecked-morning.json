@@ -1,0 +1,203 @@
+{
+  "additional_links": 3,
+  "market_quotes": [
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1796983200&period2=1797674400",
+      "date": "2026-12-17",
+      "name": "Nasdaq",
+      "close": "24420.18",
+      "change": "+4.14%"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=1796983200&period2=1797674400",
+      "date": "2026-12-17",
+      "name": "S&P 500",
+      "close": "7196.60",
+      "change": "+3.19%"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&period1=1796983200&period2=1797674400",
+      "date": "2026-12-17",
+      "name": "Dow Jones",
+      "close": "48973.79",
+      "change": "+2.21%"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?interval=1d&period1=1796983200&period2=1797674400",
+      "date": "2026-12-17",
+      "name": "Nifty 50",
+      "close": "25660.25",
+      "change": "-0.03%"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&period1=1796983200&period2=1797674400",
+      "date": "2026-12-17",
+      "name": "Sensex",
+      "close": "83586.55",
+      "change": "+0.06%"
+    }
+  ],
+  "fetched": 8,
+  "independent": 8,
+  "OK": 0,
+  "HOLD": 6,
+  "DROPPED": 8,
+  "evidence": [
+    {
+      "id": "F01",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S02"
+      ],
+      "figure_count": 1
+    },
+    {
+      "id": "F02",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S02"
+      ],
+      "figure_count": 1
+    },
+    {
+      "id": "F03",
+      "reason": "single_match",
+      "verified_in": [
+        "S02"
+      ],
+      "cited": [
+        "S02"
+      ],
+      "figure_count": 1
+    },
+    {
+      "id": "F04",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S06"
+      ],
+      "figure_count": 2
+    },
+    {
+      "id": "F05",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S05",
+        "S06"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F06",
+      "reason": "single_match",
+      "verified_in": [
+        "S05"
+      ],
+      "cited": [
+        "S05"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F07",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S05"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F08",
+      "reason": "single_match",
+      "verified_in": [
+        "S05"
+      ],
+      "cited": [
+        "S05"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F09",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S08"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F10",
+      "reason": "single_match",
+      "verified_in": [
+        "S04",
+        "M05"
+      ],
+      "cited": [
+        "S04"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F11",
+      "reason": "market_mismatch: Nifty 50 17 Dec \u2014 0.03% (close: -0.03%)",
+      "verified_in": [
+        "S04"
+      ],
+      "cited": [
+        "S04"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F12",
+      "reason": "single_match",
+      "verified_in": [
+        "S04"
+      ],
+      "cited": [
+        "S04"
+      ],
+      "figure_count": 2
+    },
+    {
+      "id": "F13",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S04"
+      ],
+      "figure_count": 2
+    },
+    {
+      "id": "F14",
+      "reason": "single_match",
+      "verified_in": [
+        "S04",
+        "M01"
+      ],
+      "cited": [
+        "S01",
+        "S02",
+        "S04",
+        "S07"
+      ],
+      "figure_count": 1
+    }
+  ],
+  "usage": {
+    "requests": 1,
+    "input": 4090,
+    "output": 1098,
+    "cache_read": 0,
+    "cache_write": 0,
+    "model": "deepseek-flash",
+    "budget_tier": "normal",
+    "est_usd": 0.0011
+  }
+}

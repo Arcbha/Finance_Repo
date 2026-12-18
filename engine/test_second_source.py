@@ -43,6 +43,12 @@ class Discovery(unittest.TestCase):
         self.assertIn("M01", rows[1]["verified_in"])
         self.assertIn("close: +4.14%", rows[0]["reason"])
 
+    def test_wrong_cash_close_next_to_futures(self):
+        q = dict(name="Nasdaq", date="2026-12-17", close="24420.18", change="+4.14%")
+        row = dict(status="OK", text="GIFT Nifty 25,781 on 18 Dec; Nasdaq 24,353.43, +3.86% on 17 Dec")
+        src.corroborate([row], [q])
+        self.assertEqual(row["status"], "DROPPED")
+
     def test_keep_required_items(self):
         s = dict(heading="Big move", block="bullets", bullets=["Big move","Profit fell 5%", "other "*36,"Details"])
         slide_build.fit_body(s)

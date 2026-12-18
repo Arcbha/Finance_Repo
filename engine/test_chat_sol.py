@@ -26,7 +26,7 @@ class ChatOnSolTests(unittest.TestCase):
 
             def fake(cmd, **kwargs):
                 calls.append(cmd)
-                Path("/tmp/chat_log.txt").write_text(reply)
+                Path(cmd[3]).write_text(reply)
                 return subprocess.CompletedProcess(cmd, returncode, "", "")
 
             with patch.object(chat, "ROOT", root), patch.object(chat, "CHAT", root), \
@@ -43,6 +43,13 @@ class ChatOnSolTests(unittest.TestCase):
         self.assertEqual((saved["status"], saved["model"], saved["reply"]), ("done", "gpt-6.2-sol", "Hello."))
         self.assertEqual(calls[0][:2], ["bash", "engine/codex_run.sh"])
         self.assertEqual(calls[0][-1], "low")
+
+    def test_login_failure_is_not_a_limit(self):
+        saved, calls = self.run_chat("hi", 1, "Codex could not authenticate with the stored login. private diagnostic")
+        self.assertEqual(saved["status"], "failed")
+        self.assertIn("CODEX_AUTH_JSON", saved["reply"])
+        self.assertNotIn("private diagnostic", str(saved))
+        self.assertFalse(Path(calls[0][3]).exists())
 
     def test_usage_limit_parks_the_message(self):
         saved, _ = self.run_chat("hi", 75, "Codex usage limit reached.")
