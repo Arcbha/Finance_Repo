@@ -14,16 +14,20 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-18T01:41:44Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-18T01:42:26Z"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts-plan",
- "next": "draft copy",
- "updated": "2026-12-18T01:41:44Z",
+ "stage": "copy",
+ "next": "cover options (poster-artist)",
+ "updated": "2026-12-18T01:42:26Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "sonnet",
  "progress": ""
 }

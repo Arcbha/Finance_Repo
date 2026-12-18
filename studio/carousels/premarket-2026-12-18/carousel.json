@@ -22,7 +22,7 @@
    "kicker": "Pre-market",
    "label": "18 December · Open",
    "sub": "Wall Street's chip rally ran a second day, and GIFT Nifty points higher. Micron's own outlook fell short after the close.",
-   "dek": "Wall Street's chip rally ran a second day, and GIFT Nifty points higher. Micron's own outlook fell short after the close.",
+   "dek": "Wall Street's chip rally ran a second day. Micron's outlook fell short after the close.",
    "tensionWord": "UP",
    "fact": "Nasdaq Composite rose 3.86% to 24,353.43 on 17 Dec; GIFT Nifty at 25,781, up 0.29% vs previous close.",
    "who": "retail investors",
@@ -91,8 +91,8 @@
    "kind": "wild",
    "layout": "frame-in-frame",
    "kicker": "The services test",
-   "heading": "Accenture rose 7% on its revenue outlook.",
-   "dek": "For IT investors, Accenture's 3-6% revenue growth guidance lifted the shares pre-market.",
+   "heading": "Accenture guided 3-6% growth and its shares rose.",
+   "dek": "For IT investors, the outlook came with a Q1 revenue beat.",
    "fact": "Accenture shares rose 7% pre-market on a 3-6% constant-currency revenue growth outlook on 17 Dec.",
    "who": "IT investors",
    "cite": "F05"
@@ -115,8 +115,8 @@
    "kind": "watchlist",
    "layout": "corner-stack",
    "kicker": "What to watch",
-   "heading": "What to watch for the open today.",
-   "dek": "For retail investors, the rupee near 92.2 and tonight's US data set the tone.",
+   "heading": "The rupee near 92.2 and tonight's US data set the open.",
+   "dek": "For retail investors, two things to watch before Nifty moves: the rupee and tonight's US numbers.",
    "fact": "Rupee INR/USD 92.28 near 92.2 on 17 Dec (+0.2% weaker vs 92.095).",
    "who": "retail investors",
    "cite": "F08"
@@ -127,7 +127,9 @@
    "kind": "follow",
    "layout": "centered-poster",
    "heading": "The chip rally is on your screen this morning; the warning is in the follow-up.",
-   "cite": "F01"
+   "cite": "F01",
+   "line": "The chip rally is on your screen. The Micron warning is what comes next.",
+   "cta": "Follow The Rupee Magazine for the next open's one-line set-up."
   }
  ]
 }
