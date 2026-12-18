@@ -3,11 +3,11 @@
   {
    "role": "copy",
    "text": "18 December · Open",
-   "px": 30,
+   "px": 28,
    "l": 60,
-   "r": 355,
+   "r": 336,
    "t": 150,
-   "b": 186,
+   "b": 184,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -20,12 +20,12 @@
   },
   {
    "role": "headline",
-   "text": "Chip stocks surged overnight. India's open points up.",
-   "px": 72,
+   "text": "Chips",
+   "px": 96,
    "l": 60,
-   "r": 480,
-   "t": 214,
-   "b": 545.171875,
+   "r": 490,
+   "t": 222,
+   "b": 318,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -33,17 +33,71 @@
    "fams": [
     "Inter"
    ],
-   "lh": 0.92,
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "surged.",
+   "px": 96,
+   "l": 60,
+   "r": 490,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Nifty",
+   "px": 96,
+   "l": 60,
+   "r": 490,
+   "t": 414,
+   "b": 510,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "may rise.",
+   "px": 96,
+   "l": 60,
+   "r": 490,
+   "t": 510,
+   "b": 606,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
    "squeeze": 0
   },
   {
    "role": "copy",
-   "text": "Nvidia and chip stocks ran a second day on Wall Street, while Nifty futures pointed to a higher open in India.",
-   "px": 31,
+   "text": "Micron's outlook",
+   "px": 44,
    "l": 60,
-   "r": 450,
-   "t": 1040,
-   "b": 1225.9375,
+   "r": 460,
+   "t": 960,
+   "b": 1014,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -51,7 +105,25 @@
    "fams": [
     "Inter"
    ],
-   "lh": 1.2,
+   "lh": 1.15,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "fell short.",
+   "px": 44,
+   "l": 60,
+   "r": 460,
+   "t": 1014,
+   "b": 1068,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.15,
    "squeeze": 0
   }
  ],
@@ -74,57 +146,49 @@
  "title": [
   {
    "l": 60,
-   "r": 450.328125,
-   "t": 203,
-   "b": 290,
+   "r": 320.609375,
+   "t": 212,
+   "b": 328,
    "family": "Inter",
-   "bridge": 3.22
+   "bridge": 4.5
   },
   {
    "l": 60,
-   "r": 292.734375,
-   "t": 269.234375,
-   "b": 356.234375,
+   "r": 406.84375,
+   "t": 308,
+   "b": 424,
    "family": "Inter",
-   "bridge": 3.22
+   "bridge": 4.5
   },
   {
    "l": 60,
-   "r": 399.203125,
-   "t": 335.46875,
-   "b": 422.46875,
+   "r": 279.609375,
+   "t": 404,
+   "b": 520,
    "family": "Inter",
-   "bridge": 3.22
+   "bridge": 4.5
   },
   {
    "l": 60,
-   "r": 460.453125,
-   "t": 401.703125,
-   "b": 488.703125,
+   "r": 271.484375,
+   "t": 500,
+   "b": 616,
    "family": "Inter",
-   "bridge": 3.22
+   "bridge": 4.5
   },
   {
-   "l": 60,
-   "r": 281.84375,
-   "t": 467.9375,
-   "b": 554.9375,
+   "l": 271.484375,
+   "r": 439.96875,
+   "t": 500,
+   "b": 616,
    "family": "Inter",
-   "bridge": 3.22
+   "bridge": 4.5
   },
   {
-   "l": 281.84375,
-   "r": 368.09375,
-   "t": 467.9375,
-   "b": 554.9375,
-   "family": "Inter",
-   "bridge": 3.22
-  },
-  {
-   "l": 368.09375,
-   "r": 390.21875,
-   "t": 467.9375,
-   "b": 554.9375,
+   "l": 439.96875,
+   "r": 471.09375,
+   "t": 500,
+   "b": 616,
    "family": "Inter",
    "bridge": null
   }

@@ -1,0 +1,57 @@
+{
+  "export": "ef9ee69396c571eb19dc20862f72c6e5b8972db23c1530ef6bfe126ca85077e8",
+  "reader": "sonnet",
+  "at": "2026-12-18T04:21:14+00:00",
+  "what": "US chip stocks (Nvidia up 11%) rallied and GIFT Nifty points to a slightly higher Indian open, while Micron fell about 8% after the close on a weak outlook.",
+  "why": "Nvidia's run lifted the whole chip index for a second day and Nasdaq jumped, but Micron's weak outlook cooled the rally after hours.",
+  "soWhat": "Expect a modestly higher open, but the Micron warning is the thing to watch for chip and tech stocks, and the weaker rupee makes imports dearer.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "Micron's outlook fell short.",
+      "why": "Micron is never introduced on the cover, and 'fell short' of what (expectations?) is not said. Chips 'surged' and the line then says the outlook fell short, so the cover contradicts itself without explanation."
+    },
+    {
+      "slide": 1,
+      "line": "Chips surged. Nifty may rise.",
+      "why": "I could not tell how chips in the US connect to Nifty. The link is never stated on the cover."
+    },
+    {
+      "slide": 2,
+      "line": "GIFT Nifty vs previous close 25,706.5 / 25,781 +0.29%",
+      "why": "The 25,781 is not labelled as GIFT Nifty's current level. The Nasdaq row says 'vs prior close, 17 Dec' but gives no label for what 24,353.43 is."
+    },
+    {
+      "slide": 3,
+      "line": "Days of gains for the chip rally: 2",
+      "why": "'The chip index' is never named. I could not tell which index rose or by how much, only Nvidia's 11%."
+    },
+    {
+      "slide": 4,
+      "line": "Micron share price after the close −8%",
+      "why": "'Weak outlook' is not explained: what did Micron say, and which Indian stocks does this affect? The slide names 'Indian tech investors' with no link."
+    },
+    {
+      "slide": 5,
+      "line": "Accenture revenue vs estimates: Beat",
+      "why": "No figure is given for the beat, and the slide never says who Accenture is or what 'its outlook' was. Calling it an 'IT investors' story with no named Indian link left me guessing."
+    },
+    {
+      "slide": 6,
+      "line": "India's tariff lines covered 97%",
+      "why": "'Tariff lines' is never explained. I could not tell whether 97% means India cuts duties on 97% of products or that the EU does, or what it means for Indian stocks."
+    },
+    {
+      "slide": 7,
+      "line": "The rupee at 92.3 and the chip rally set the open.",
+      "why": "The rupee level is a bare number with no baseline beyond '0.2% weaker'. The slide also says the rupee and the rally set the open, while slide 2 pointed to GIFT Nifty."
+    },
+    {
+      "slide": 8,
+      "line": "The Micron warning is what's next.",
+      "why": "'Warning' is a new framing. Slide 4 called it a weak outlook and the slide never says what happens next or when."
+    }
+  ],
+  "repeats": [],
+  "score": 3
+}

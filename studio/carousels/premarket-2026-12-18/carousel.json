@@ -18,16 +18,24 @@
    "type": "cover",
    "slot": "signature",
    "kind": "signature",
-   "title": "Chip stocks surged overnight. India's open points up.",
+   "title": "Chips surged. Nifty may rise.",
    "kicker": "Pre-market",
    "label": "18 December · Open",
-   "sub": "Micron warned, yet the chip rally runs; the two sounds of one tape.",
-   "dek": "Micron's own outlook fell short after the close, even as chips ran.",
+   "sub": "Micron's outlook fell short.",
+   "dek": "Micron's outlook fell short.",
    "tensionWord": "UP",
    "fact": "Nasdaq Composite rose 3.86% to 24,353.43 on 17 Dec; GIFT Nifty at 25,781, up 0.29% vs previous close.",
    "who": "retail investors",
    "cite": "F01",
-   "poster": "premarket-2026-12-18-cover"
+   "chromeColors": {
+    "wm": "#17191E",
+    "brand": "#17191E",
+    "swipe": "#17191E"
+   },
+   "poster": "premarket-2026-12-18-cover",
+   "clip": {
+    "src": "studio/posters/premarket-2026-12-18-cover/loop.mp4"
+   }
   },
   {
    "type": "clip",
@@ -36,20 +44,20 @@
    "layout": "stack-top-left",
    "kicker": "The set-up",
    "heading": "GIFT Nifty points higher for India's open.",
-   "dek": "For retail investors, GIFT Nifty is up 0.29% and the Nasdaq jumped 3.86% overnight.",
+   "dek": "For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher open.",
    "rows": [
     {
-     "name": "GIFT Nifty vs prev close 25,706.5",
+     "name": "GIFT Nifty vs previous close 25,706.5",
      "value": "25,781",
      "change": "+0.29%"
     },
     {
-     "name": "Nasdaq 17 Dec close 24,353.43",
-     "value": "+3.86%",
-     "change": ""
+     "name": "Nasdaq vs prior close, 17 Dec",
+     "value": "24,353.43",
+     "change": "+3.86%"
     }
    ],
-   "fact": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43, +3.86% on 17 Dec.",
+   "fact": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43, +3.86% vs prior close on 17 Dec.",
    "who": "retail investors",
    "cite": "F02",
    "block": "rows",
@@ -94,9 +102,9 @@
    "kind": "metaphor",
    "layout": "split-vertical",
    "kicker": "The rally",
-   "heading": "Nvidia and chip stocks ran a second day.",
-   "dek": "For investors in US tech, Nvidia rose at least 8.5% in the session.",
-   "fact": "Nvidia +11% on 17 Dec; Philadelphia semis +7% on 17 Dec (chip index), a second day of gains; its dek notes at least 8.5%.",
+   "heading": "Nvidia rose 11% as chips ran a second day.",
+   "dek": "For investors in US tech, Nvidia's run lifted the whole chip index.",
+   "fact": "Nvidia +11% on 17 Dec (Mint/Reuters); 11% gain, chip stocks extended 2 days of gains.",
    "who": "investors in US tech",
    "cite": "F03",
    "follow": "own",
@@ -138,13 +146,8 @@
    "composition": "top",
    "rows": [
     {
-     "name": "Nvidia, 17 Dec",
-     "value": "+11%",
-     "change": ""
-    },
-    {
-     "name": "Philadelphia semis, 17 Dec",
-     "value": "+7%",
+     "name": "Days of gains for the chip rally",
+     "value": "2",
      "change": ""
     }
    ],
@@ -159,18 +162,17 @@
    "kind": "figure",
    "layout": "stack-bottom",
    "kicker": "The warning",
-   "heading": "Micron shares fell about 8% after the close.",
-   "dek": "For memory-chip holders, Micron's weak outlook cooled the rally after the close.",
+   "heading": "Micron, a memory-chip maker, fell about 8% after the close.",
+   "dek": "For memory-chip stock holders, Micron's weak outlook cooled the rally after the close.",
    "fact": "Micron shares fell about 8% (−8%) in extended trading on 17 Dec after a weak quarterly outlook.",
-   "who": "memory-chip holders",
+   "who": "memory-chip stock holders",
    "cite": "F04",
    "block": "rows",
    "rows": [
     {
      "name": "Micron share price after the close",
      "value": "−8%",
-     "pct": -8,
-     "change": "−8%"
+     "change": ""
     }
    ],
    "picture": {
@@ -205,15 +207,15 @@
    "kind": "wild",
    "layout": "frame-in-frame",
    "kicker": "The services test",
-   "heading": "Accenture beat revenue estimates and its shares rose 7%.",
-   "dek": "For IT investors, its outlook lifted the stock before the open.",
+   "heading": "Accenture beat revenue estimates; shares rose 7% pre-market.",
+   "dek": "For IT investors, its outlook lifted the stock in US pre-market trading.",
    "fact": "Accenture shares rose 7% (+7%) pre-market on 17 Dec after beating revenue estimates.",
    "who": "IT investors",
    "cite": "F05",
    "block": "rows",
    "bullets": [
-    "**Accenture beat revenue estimates.** Its shares rose 7% before the open.",
-    "**Its outlook lifted the stock.** The services test for the AI trade."
+    "**Its outlook lifted the stock.** US pre-market trading, 17 Dec.",
+    "**The services test for the AI trade.** Indian IT stocks watch it."
    ],
    "picture": {
     "subject": "a cobalt binder folder on a desk, one lid open with orange glow",
@@ -229,15 +231,9 @@
    ],
    "rows": [
     {
-     "name": "Accenture revenue, vs estimates",
+     "name": "Accenture revenue vs estimates",
      "value": "Beat",
-     "change": "beat"
-    },
-    {
-     "name": "Accenture share price before the open",
-     "value": "+7%",
-     "pct": 7,
-     "change": "+7%"
+     "change": ""
     }
    ],
    "src": "studio/carousels/premarket-2026-12-18/build/slide-5.png",
@@ -260,24 +256,22 @@
    "kind": "document",
    "layout": "inset-zoom",
    "kicker": "India's own file",
-   "heading": "India signed an FTA with the EU on Wednesday.",
-   "dek": "For exporters, India's deal covers 97% of its tariff lines and 99.5% of EU-bound trade value.",
+   "heading": "India signed a free trade agreement with the EU on Wednesday.",
+   "dek": "For exporters, almost every product line and nearly all EU-bound trade value is covered.",
    "fact": "India-EU FTA signed 16 Dec: 97% of India's tariff lines, 99.5% of trade value, 94% zero tariff, 91% of exports duty-free Day 1.",
    "who": "exporters",
    "cite": "F06",
    "block": "rows",
    "rows": [
     {
-     "name": "India's tariff lines covered by the EU deal",
+     "name": "India's tariff lines covered",
      "value": "97%",
-     "pct": 97,
-     "change": "97%"
+     "change": ""
     },
     {
      "name": "EU-bound trade value covered",
      "value": "99.5%",
-     "pct": 99.5,
-     "change": "99.5%"
+     "change": ""
     }
    ],
    "picture": {
@@ -312,10 +306,10 @@
    "kind": "watchlist",
    "layout": "corner-stack",
    "kicker": "What to watch",
-   "heading": "The rupee near 92.3 and the chip rally set the open.",
-   "dek": "What India is chasing: the EU trade deal signed on 16 Dec, rupee near 92.3.",
-   "fact": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec.",
-   "who": "India",
+   "heading": "The rupee at 92.3 and the chip rally set the open.",
+   "dek": "For importers and travellers, a weaker rupee makes imports dearer; the chip rally sets the tone.",
+   "fact": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% weaker vs 92.1 a day earlier (Yahoo INR=X).",
+   "who": "importers and travellers",
    "cite": "F08",
    "block": "rows",
    "picture": {
@@ -344,9 +338,9 @@
    },
    "rows": [
     {
-     "name": "Rupee vs US dollar, 17 Dec",
-     "value": "92.3",
-     "change": "92.3"
+     "name": "Rupee vs a day earlier, per US dollar",
+     "value": "0.2% weaker",
+     "change": ""
     }
    ],
    "medium": "editor-art"

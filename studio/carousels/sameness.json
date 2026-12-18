@@ -120,7 +120,9 @@
     "picture band at the top then headline over body over rate rows (slides 3, 6)",
     "serif headline stacked at the foot under the photo strip",
     "picture band above headline and rate rows",
-    "picture band above headline, body and rows (shared with evening-2026-12-11 slide 3)"
+    "picture band above headline, body and rows (shared with evening-2026-12-11 slide 3)",
+    "headline over data rows over body",
+    "photo in top half with text panel below"
    ],
    "concepts": [
     "frame",
@@ -7252,6 +7254,90 @@
    "concepts": [
     "grain"
    ]
+  },
+  "E869": {
+   "name": "lava lamp product photo",
+   "aliases": [],
+   "concepts": [
+    "lamp",
+    "lava",
+    "photo",
+    "product"
+   ]
+  },
+  "E870": {
+   "name": "retro tv set product photo",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "product",
+    "retro",
+    "set",
+    "tv"
+   ]
+  },
+  "E871": {
+   "name": "blue cooler boxes product photo",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "box",
+    "cooler",
+    "photo",
+    "product"
+   ]
+  },
+  "E872": {
+   "name": "blue binder on a shelf product photo",
+   "aliases": [],
+   "concepts": [
+    "binder",
+    "blue",
+    "photo",
+    "product",
+    "shelf"
+   ]
+  },
+  "E873": {
+   "name": "studio product shot on grey backdrop",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "grey",
+    "product",
+    "shot",
+    "studio"
+   ]
+  },
+  "E874": {
+   "name": "full-bleed blue slide with cropped lamp",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cropp",
+    "full-ble",
+    "lamp"
+   ]
+  },
+  "E875": {
+   "name": "headline over data rows over body",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "data",
+    "headline",
+    "rows"
+   ]
+  },
+  "E876": {
+   "name": "photo in top half with text panel below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "panel",
+    "photo",
+    "text"
+   ]
   }
  },
  "posts": {
@@ -8446,6 +8532,28 @@
     "figure rows with growth",
     "grain",
     "closing slide headline over follow badge"
+   ]
+  },
+  "premarket-2026-12-18": {
+   "elements": [
+    "E869",
+    "E870",
+    "E871",
+    "E872",
+    "E873",
+    "E875",
+    "E876",
+    "E874"
+   ],
+   "phrases": [
+    "lava lamp product photo",
+    "retro tv set product photo",
+    "blue cooler boxes product photo",
+    "blue binder on a shelf product photo",
+    "studio product shot on grey backdrop",
+    "headline over data rows over body",
+    "photo in top half with text panel below",
+    "full-bleed blue slide with cropped lamp"
    ]
   }
  }

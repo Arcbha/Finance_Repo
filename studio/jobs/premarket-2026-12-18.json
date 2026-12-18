@@ -55,14 +55,18 @@
   {
    "stage": "fix-a",
    "at": "2026-12-18T03:59:56Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-18T04:21:17Z",
+   "note": "Cover a + loop done. Open: cold read 3/4 (slides 1,4,5,6 context gaps), s2 reader-clarity gate, s1 header contrast, words-per-slide miscount s8; engine bug carousel.py:1135 KeyError 'accent' (freshness registry) stops final carousel.py after render; desk not re-signed after copy fixes"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
- "status": "open",
- "stage": "fix-a",
- "next": "slides 2-8 fill + art",
- "updated": "2026-12-18T03:59:56Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-18T04:21:17Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

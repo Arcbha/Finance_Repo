@@ -324,40 +324,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:26:21Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:40:56Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].fact",
-     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
-     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
-    },
-    {
-     "path": "slides[7].follow",
-     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
-     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
-     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T16:57:56Z",
@@ -423,77 +389,53 @@
      "to": "India"
     }
    ]
-  }
- ],
- "Type ladder": [
+  },
   {
-   "post": "midday-2026-12-16",
+   "post": "premarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-16T15:56:30Z",
-   "changed": 96,
+   "at": "2026-12-18T04:12:13Z",
+   "changed": 0,
    "changes": [
     {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
-     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[1].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[1].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:17:38Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Chips surged. GIFT Nifty is up.",
+     "to": "Chips surged. Nifty may rise."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig",
+     "to": "For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher "
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended a second day of gains",
+     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For holders of memory chips, Micron's weak outlook cooled the rally after the cl",
+     "to": "For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "A weaker rupee makes imports dearer; the chip rally sets the tone.",
+     "to": "For importers and travellers, a weaker rupee makes imports dearer; the chip rall"
+    }
+   ]
+  }
+ ],
+ "Type ladder": [
   {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
@@ -631,6 +573,29 @@
      "path": "slides[7].chromeInk",
      "from": null,
      "to": "dark"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:06:26Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
     }
    ]
   }
@@ -2800,74 +2765,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T05:54:55Z",
-   "changed": 16,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "GIFT"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
-     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
-     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
-     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
-     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
-     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
-     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
-     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
-     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:05:29Z",
@@ -3098,88 +2995,32 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:06:26Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    }
+   ]
   }
  ],
  "Spacing": [
-  {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:01:30Z",
-   "changed": 56,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "EU"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "DII"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "GDP"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "UPI"
-    },
-    {
-     "path": "caption",
-     "from": "",
-     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
-    },
-    {
-     "path": "leaderFace.none",
-     "from": null,
-     "to": "This post is an index wrap, not a company story: the only businesses named are T"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:16:30Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
@@ -3308,42 +3149,100 @@
      "to": "#F6F5F0"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:15:43Z",
+   "changed": 41,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Chips surged. India's up.",
+     "to": "Chips surged. GIFT Nifty is up."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "For retail investors, GIFT Nifty is up 0.29% and the Nasdaq jumped 3.86% overnig",
+     "to": "For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig"
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43",
+     "to": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43"
+    },
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "GIFT Nifty vs prev close 25,706.5",
+     "to": "GIFT Nifty vs previous close 25,706.5"
+    },
+    {
+     "path": "slides[1].rows[1].change",
+     "from": "",
+     "to": "+3.86%"
+    },
+    {
+     "path": "slides[1].rows[1].name",
+     "from": "Nasdaq 17 Dec close 24,353.43",
+     "to": "Nasdaq vs prior close, 17 Dec"
+    },
+    {
+     "path": "slides[1].rows[1].value",
+     "from": "+3.86%",
+     "to": "24,353.43"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "For investors in US tech, Nvidia rose at least 8.5% in the session.",
+     "to": "For investors in US tech, Nvidia's run lifted the whole chip index."
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag",
+     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended a second day of gains"
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Nvidia and chip stocks ran a second day.",
+     "to": "Nvidia rose 11% as chips ran a second day."
+    },
+    {
+     "path": "slides[2].rows[0].name",
+     "from": "Nvidia, 17 Dec",
+     "to": "Days of gains for the chip rally"
+    },
+    {
+     "path": "slides[2].rows[0].value",
+     "from": "+11%",
+     "to": "2"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:18:39Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].fact",
+     "from": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains.",
+     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); 11% gain, chip stocks extended 2 days of g"
+    },
+    {
+     "path": "slides[3].who",
+     "from": "memory-chip holders",
+     "to": "memory-chip stock holders"
+    },
+    {
+     "path": "slides[6].who",
+     "from": "India",
+     "to": "importers and travellers"
+    }
+   ]
   }
  ],
  "Cover typography": [
-  {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T16:07:15Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T16:17:01Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T16:22:15Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-17-cover",
    "kind": "poster",
@@ -3417,72 +3316,54 @@
      "to": "the gold river: the collateral itself is the painted water, its level dropped"
     }
    ]
-  }
- ],
- "Poster cover": [
+  },
   {
-   "post": "premarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T04:13:09Z",
-   "changed": 11,
+   "post": "premarket-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T04:05:34Z",
+   "changed": 0,
    "changes": [
     {
-     "path": "slides[0].coverTest.artwork.chose",
-     "from": null,
-     "to": "20261128-191440-shots-24"
-    },
-    {
-     "path": "slides[0].coverTest.artwork.looked",
-     "from": null,
-     "to": "20261128-191440-shots-24, 20261128-191440-shots-26, 20261130-173110-shots-01"
-    },
-    {
-     "path": "slides[0].coverTest.artwork.offered",
-     "from": null,
-     "to": "103"
-    },
-    {
-     "path": "slides[0].coverTest.artwork.taste.from[0]",
-     "from": null,
-     "to": "20261128-191440-shots-24"
-    },
-    {
-     "path": "slides[0].coverTest.artwork.taste.took",
-     "from": null,
-     "to": "the oxblood ribbon over a white marble render: one level focus band, everything "
-    },
-    {
-     "path": "slides[0].coverTest.artwork.why",
-     "from": null,
-     "to": "the marble dome with one level band while the jade bands climb carries a priced-"
-    },
-    {
-     "path": "slides[0].layout",
-     "from": null,
-     "to": "corner-stack"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "building"
-    },
-    {
-     "path": "slides[0].slot",
-     "from": null,
-     "to": "signature"
-    },
-    {
-     "path": "slides[4].heading",
-     "from": null,
-     "to": "Attacks on ships hold crude near $90"
-    },
-    {
-     "path": "slides[4].title",
-     "from": "Attacks on ships hold crude near $90",
-     "to": null
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   },
+  {
+   "post": "premarket-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T04:07:33Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T04:12:22Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "coverTest.claim",
+     "from": "Chips surged. India opens up.",
+     "to": "Chips surged. India's up."
+    },
+    {
+     "path": "coverTest.world.headline",
+     "from": "Chips surged. India opens up.",
+     "to": "Chips surged. India's up."
+    },
+    {
+     "path": "title",
+     "from": "Chips surged. India opens up.",
+     "to": "Chips surged. India's up."
+    }
+   ]
+  }
+ ],
+ "Poster cover": [
   {
    "post": "postmarket-2026-12-10",
    "kind": "carousel",
@@ -3597,22 +3478,22 @@
      "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
     }
    ]
-  }
- ],
- "Cover moves": [
+  },
   {
-   "post": "premarket-2026-12-16",
+   "post": "premarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-16T14:08:48Z",
+   "at": "2026-12-18T04:13:14Z",
    "changed": 1,
    "changes": [
     {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/premarket-2026-12-16-cover/loop.mp4"
+     "path": "slides[0].title",
+     "from": "Chips surged. India opens up.",
+     "to": "Chips surged. India's up."
     }
    ]
-  },
+  }
+ ],
+ "Cover moves": [
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -3687,6 +3568,29 @@
      "path": "slides[0].clip.src",
      "from": null,
      "to": "studio/posters/evening-2026-12-17-cover/loop.mp4"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:20:39Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/premarket-2026-12-18-cover/loop.mp4"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo",
+     "to": "For memory-chip stock holders, Micron's weak outlook cooled the rally after the "
+    },
+    {
+     "path": "slides[6].fact",
+     "from": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec.",
+     "to": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% "
     }
    ]
   }
@@ -4512,74 +4416,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T05:54:55Z",
-   "changed": 16,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "GIFT"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
-     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
-     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
-     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
-     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
-     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
-     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
-     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
-     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:15:47Z",
    "changed": 10,
    "changes": [
@@ -4796,6 +4632,39 @@
      "path": "slides[2].rows[0].change",
      "from": null,
      "to": "+11%"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:17:38Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Chips surged. GIFT Nifty is up.",
+     "to": "Chips surged. Nifty may rise."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig",
+     "to": "For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher "
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended a second day of gains",
+     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For holders of memory chips, Micron's weak outlook cooled the rally after the cl",
+     "to": "For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "A weaker rupee makes imports dearer; the chip rally sets the tone.",
+     "to": "For importers and travellers, a weaker rupee makes imports dearer; the chip rall"
     }
    ]
   }
@@ -7661,35 +7530,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:34:17Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T16:50:29Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "bm-20261207-172447-shots-30-evening-2026-12-17"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "postage stamps = goods crossing borders; three stamps for three deals, one postm"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:49:09Z",
@@ -7730,6 +7570,62 @@
      "path": "slides[4].dek",
      "from": "Each loan is a bigger share of its gold when gold falls, so lenders' cushion get",
      "to": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thin"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:06:26Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:17:38Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].title",
+     "from": "Chips surged. GIFT Nifty is up.",
+     "to": "Chips surged. Nifty may rise."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig",
+     "to": "For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher "
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended a second day of gains",
+     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For holders of memory chips, Micron's weak outlook cooled the rally after the cl",
+     "to": "For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "A weaker rupee makes imports dearer; the chip rally sets the tone.",
+     "to": "For importers and travellers, a weaker rupee makes imports dearer; the chip rall"
     }
    ]
   }
@@ -7994,34 +7890,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T17:43:01Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "IIFL"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8301A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#16181D"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#16181D"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T17:49:09Z",
    "changed": 1,
    "changes": [
@@ -8073,6 +7941,29 @@
      "path": "slides[4].dek",
      "from": "Each loan is a bigger share of its gold when gold falls, so lenders' cushion get",
      "to": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thin"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:20:39Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/premarket-2026-12-18-cover/loop.mp4"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo",
+     "to": "For memory-chip stock holders, Micron's weak outlook cooled the rally after the "
+    },
+    {
+     "path": "slides[6].fact",
+     "from": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec.",
+     "to": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% "
     }
    ]
   }
@@ -8746,6 +8637,29 @@
      "to": "GIFT Nifty is an early read of the open. This page is information only."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:06:26Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    }
+   ]
   }
  ],
  "Caption": [
@@ -8964,6 +8878,40 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T04:05:26Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T04:11:21Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "coverTest.claim",
+     "from": "Chip stocks surged overnight. India's open points up.",
+     "to": "Chips surged. India opens up."
+    },
+    {
+     "path": "coverTest.world.headline",
+     "from": "Chip stocks surged overnight. India's open points up. Micron warns.",
+     "to": "Chips surged. India opens up."
+    },
+    {
+     "path": "title",
+     "from": "Chip stocks surged overnight. India's open points up.",
+     "to": "Chips surged. India opens up."
     }
    ]
   }
@@ -9395,6 +9343,29 @@
      "path": "slides[7].line",
      "from": "Gold is the collateral behind every gold loan.",
      "to": "Gold is the collateral behind each loan. Watch its price."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T04:01:49Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].fact",
+     "from": "Nvidia +11% on 17 Dec; Philadelphia semis +7% on 17 Dec (chip index), a second d",
+     "to": "Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag"
+    },
+    {
+     "path": "slides[2].rows[1].name",
+     "from": "Philadelphia semis, 17 Dec",
+     "to": "Philadelphia semis index, second day"
+    },
+    {
+     "path": "slides[2].rows[1].value",
+     "from": "+7%",
+     "to": "Up again"
     }
    ]
   }
