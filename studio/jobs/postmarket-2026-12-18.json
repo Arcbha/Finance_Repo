@@ -34,16 +34,22 @@
   {
    "stage": "cover-options",
    "at": "2026-12-18T22:27:43Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-18T22:27:43Z",
+   "note": "COVER OPTIONS postmarket-2026-12-18: two covers in RM Inbox"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
  "updated": "2026-12-18T22:27:43Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "cover options a/c assets"
+ "next": "cover options a/c assets",
+ "blocked": "COVER OPTIONS postmarket-2026-12-18: two covers in RM Inbox"
 }
