@@ -3,10 +3,43 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-19T04:58:44+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "started": "2026-12-19T05:01:36+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "FAIL — 14 gate(s)",
+  "preview": "studio/carousels/postmarket-2026-12-18/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-19T05:18:00+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 14.9
+      }
+    },
+    "tokens": {
+      "input": 30,
+      "output": 6889,
+      "cache_read": 1026412,
+      "cache_write": 83985,
+      "total": 1117316
+    },
+    "minutes": 14.9,
+    "failovers": 0,
+    "finished": "2026-12-18T23:47:58+00:00",
+    "kind": "revise",
+    "total_pct": 54.0,
+    "runs": 2
+  }
 }
