@@ -22,16 +22,20 @@
   {
    "stage": "desk-picks",
    "at": "2026-12-18T22:20:37Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-18T22:23:44Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk-picks",
- "updated": "2026-12-18T22:20:37Z",
+ "stage": "cover-strategy",
+ "updated": "2026-12-18T22:23:44Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
+ "agent": "poster-artist",
  "progress": "",
- "next": "cover options (Opus poster-artist)"
+ "next": "Sol: Seedream art + render cover options a/c (concepts), carousel.py --options"
 }
