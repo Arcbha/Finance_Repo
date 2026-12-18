@@ -51,3 +51,25 @@ class Discovery(unittest.TestCase):
         s.update(blockFixed=True, bullets=["Big move"] + s["bullets"])
         slide_build.fit_body(s)
         self.assertEqual(len(s["bullets"]), 4)
+
+    def test_displayed_close(self):
+        from unittest.mock import patch
+        quote = dict(name="Nasdaq", date="2026-12-17", close="24420.18", change="+4.14%")
+        row = dict(name="Nasdaq vs prior close, 17 Dec", value="24,353.43", change="+3.86%")
+        def issues():
+            return src.check_rows("premarket-2026-12-18", [{"rows":[row]}])
+        with patch.object(src, "saved_quotes", return_value=[quote]):
+            self.assertTrue(issues())
+            row.update(value="24,420", change="+4.1%")
+            self.assertFalse(issues())
+            row.update(change="−4.1%")
+            self.assertTrue(issues())
+            row.update(name="GIFT Nifty vs prior close, 17 Dec")
+            self.assertFalse(issues())
+
+    def test_no_undated_or_mixed_claim_promotion(self):
+        q = dict(name="Nasdaq", date="2026-12-17", close="24420.18", change="+4.14%")
+        rows = [dict(text="Nasdaq closed at 24,420" + suffix, status="HOLD") for suffix in
+                ("", " on 17 Dec 2025", " on 17 Dec after a surprise rate cut")]
+        src.corroborate(rows, [q])
+        self.assertEqual([x["status"] for x in rows], ["HOLD"]*3)

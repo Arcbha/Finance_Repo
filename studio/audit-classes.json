@@ -1,7 +1,7 @@
 {
   "about": "Which carousel audit gates are mandatory (a post never goes out with one failing) and how each failure is repaired (editor 2026-12-18, Phase 0/1: 'Some failures must prevent publication' · financial accuracy, dates and prices, sources, legible text, nothing clipped or missing, a valid export, brand and compliance rules). Every gate not listed as mandatory is optional: repaired while the post's DeepSeek budget allows, otherwise listed in the done note. repair: mechanical = engine/autofix.py (no AI) · copy = engine/repair.py, one tool-free DeepSeek call for that slide's words, at most 2 attempts · agent = the planner's call (art, cover, review agents) · none = nothing to repair automatically. A gate missing from repair is treated as agent. Names match the start of the audit line.",
   "mandatory": [
-    "Every figure cited", "Two real sources", "Claims as sourced", "Source never shown", "Date label",
+    "Dated index close", "Every figure cited", "Two real sources", "Claims as sourced", "Source never shown", "Date label",
     "Text fits its box", "Safe area", "Text contrast", "Header contrast (pixels)", "Text on clear ground", "Pictures load",
     "Slide size", "Slide count", "Format slides", "Opens on a cover", "Closes on the follow slide", "Closes on the end card",
     "Follow visible", "Follow slide", "Brand logo", "End card clean", "No sound", "Shareable", "Audit read every slide",

@@ -24,3 +24,9 @@ class CopyLimits(unittest.TestCase):
                 self.assertEqual(slide_build.slide_word_limit(spec["slides"][n-1]), int(limits[str(n)]), (slug, n))
                 count += 1
         self.assertEqual(count, 47)
+
+    def test_locked_body_never_expands_limit(self):
+        s = dict(slot="proof", lockedCopy={"heading":"Keep"}, shippedWords=32)
+        self.assertEqual(slide_build.copy_limit(s), 32)
+        self.assertEqual(slide_build.copy_limit(dict(s, shippedWords=62)), 50)
+        self.assertEqual(slide_build.copy_limit(dict(s, shippedWords=0)), 50)

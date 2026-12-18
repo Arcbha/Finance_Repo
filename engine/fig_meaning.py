@@ -122,15 +122,12 @@ def read(text, skip=None):
 def same_number(a, b):
     """b equals a, or b is a rounded to b's last printed digit ("4.1%" for 4.14%, "24,420" for 24,420.18): a text may round
     its source, never print digits the source does not have"""
+    from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
     try:
-        x, y = float(a), float(b)
-    except ValueError:
-        return a == b
-    if x == y:
-        return True
-    places = lambda v: len(v.split(".")[1]) if "." in v else 0
-    p = places(b)
-    return p < places(a) and abs(x - y) <= 0.5 * 10 ** -p + 1e-9
+        source, printed = Decimal(a), Decimal(b)
+        return source.is_finite() and printed.is_finite() and source.quantize(printed, rounding=ROUND_HALF_UP) == printed
+    except InvalidOperation:
+        return False
 
 
 def match(f, refs, strict=False):
