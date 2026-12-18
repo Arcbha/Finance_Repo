@@ -38,15 +38,16 @@ Last line: "The chip rally is on your screen this morning; the warning is in the
 
 ## Structure
 ```
-HOOK: Chip stocks surged overnight. India's open points up — but the memory maker is telling a different story.
+HOOK: Chip stocks surged overnight. India's open points up.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (slide 2): GIFT Nifty 25,781, +0.29% vs previous close; Nasdaq +3.86%.
-REHOOK (slide 3): The chip rally ran on AI-demand headlines; Nvidia +11%, chip index +7%.
-BODY 1 (slide 4): Micron's warning — shares fell about 8% after the close even as it pledged a $25 bn New York plant.
-BODY 2 (slide 5): Accenture rose 7% pre-market on a 3–6% revenue outlook — the services test for the AI trade.
-BODY 3 (slide 6): India's own file — FTA with the EU signed 16 Dec: 97% of Indian tariff lines; rupee about 92.2; DIIs bought ₹1,350 cr on 17 Dec.
-BODY 4 (slide 7): What it means for the Nifty open — GIFT Nifty only slightly up, crude and rupee in the mix.
-LAST LINE (slide 8): "The chip rally is on your screen this morning; the warning is in the follow-up…"
+LOCK-IN (contrast): GIFT Nifty 25,781, +0.29% vs previous close; Nasdaq +3.86%.
+REHOOK 1: Nvidia and chip stocks ran a second day.
+BODY 1 — insight: Micron's warning — shares fell about 8% after the close even as it pledged a $25 bn New York plant.
+BODY 2 — insight: Accenture rose 7% pre-market on a 3–6% revenue outlook — the services test for the AI trade.
+REHOOK 2: What India is chasing: the EU trade deal signed on 16 Dec, rupee near 92.3.
+BODY 3 — insight: India's own file — FTA with the EU signed 16 Dec: 97% of Indian tariff lines; rupee about 92.2; DIIs bought ₹1,350 cr on 17 Dec.
+BODY 4 — insight: What it means for the Nifty open — GIFT Nifty only slightly up, crude and rupee in the mix.
+LAST LINE (slide 8): "The chip rally is on your screen. The Micron warning is what comes next."
 CTA: Follow The Rupee Magazine for the open, every morning. Nothing here is a buy or sell call.
 ```
 

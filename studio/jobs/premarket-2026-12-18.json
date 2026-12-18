@@ -47,14 +47,18 @@
   {
    "stage": "slides",
    "at": "2026-12-18T03:44:13Z"
+  },
+  {
+   "stage": "fix-a",
+   "at": "2026-12-18T03:59:51Z"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
+ "stage": "fix-a",
  "next": "slides 2-8 fill + art",
- "updated": "2026-12-18T03:44:13Z",
+ "updated": "2026-12-18T03:59:51Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

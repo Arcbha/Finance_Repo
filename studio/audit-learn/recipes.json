@@ -324,49 +324,6 @@
  ],
  "Script rulebook": [
   {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T06:23:20Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[1].copy[5]",
-     "from": null,
-     "to": "Indian investors face a lower open."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
-     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
-     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
-     "to": "Tankers reportedly hit near Hormuz; Brent rises."
-    },
-    {
-     "path": "slides[4].heading",
-     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
-     "to": "Tankers reportedly hit near Hormuz; Brent rises."
-    },
-    {
-     "path": "slides[5].heading",
-     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
-     "to": "Patanjali Foods approves a buyback."
-    },
-    {
-     "path": "slides[7].sub",
-     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
-     "to": "GIFT Nifty is an early read of the open. This page is information only."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:26:21Z",
@@ -426,6 +383,44 @@
      "path": "slides[0].chromeColors.wmBg",
      "from": null,
      "to": "#F6F5F0"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:58:05Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43",
+     "to": "GIFT Nifty 25,781, 0.29% higher vs previous close 25,706.5 on 18 Dec; Nasdaq 24,"
+    },
+    {
+     "path": "slides[2].fact",
+     "from": "Nvidia rose at least 8.5% on Thu 17 Dec (ET 8.5%; Mint about 11%); chip stocks e",
+     "to": "Nvidia 11% higher on 17 Dec; Philadelphia semis 7% higher on 17 Dec (chip index)"
+    },
+    {
+     "path": "slides[2].rows[0].value",
+     "from": "+11%",
+     "to": "11%"
+    },
+    {
+     "path": "slides[2].rows[1].value",
+     "from": "+7%",
+     "to": "7%"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "India's file: EU trade deal signed on 16 Dec, rupee near 92.3.",
+     "to": "What India is chasing: the EU trade deal signed on 16 Dec, rupee near 92.3."
+    },
+    {
+     "path": "slides[6].who",
+     "from": "retail investors",
+     "to": "India"
     }
    ]
   }
@@ -1969,74 +1964,6 @@
  ],
  "Same artist": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:53:25Z",
-   "changed": 94,
-   "changes": [
-    {
-     "path": "fonts.body",
-     "from": null,
-     "to": "Inter"
-    },
-    {
-     "path": "fonts.head",
-     "from": null,
-     "to": "Archivo"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#1C2E26"
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].medium",
-     "from": null,
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": null,
-     "to": "figure"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#D9503A"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#E6F0E4"
-    },
-    {
-     "path": "slides[1].art",
-     "from": null,
-     "to": "closing register on celadon: index names ink, falls loss_text, VIX in soft"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8352A"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-11T09:44:28Z",
@@ -2307,6 +2234,74 @@
      "to": "#E4F1EC"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:54:32Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "slides[0].sub",
+     "from": "Micron's outlook fell short after the close; the AI trade has two voices.",
+     "to": "Micron warned, yet the chip rally runs; the two sounds of one tape."
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty rose 0.29% to 25,781 at 6:33 IST on 18 Dec (vs previous close); Nasda",
+     "to": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 (indicative, 18 Dec 6:33 IS"
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.cite",
+     "from": "F02",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.label",
+     "from": "indicative, 6:33 am IST",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.pct",
+     "from": "+0.29",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.previousClose",
+     "from": "25706.5",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.value",
+     "from": "25781",
+     "to": null
+    },
+    {
+     "path": "slides[1].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "GIFT Nifty 25,781 vs previous close",
+     "to": "GIFT Nifty vs prev close 25,706.5"
+    },
+    {
+     "path": "slides[1].rows[0].pct",
+     "from": "0.29",
+     "to": null
+    },
+    {
+     "path": "slides[1].rows[0].value",
+     "from": "+0.29%",
+     "to": "25,781"
+    },
+    {
+     "path": "slides[1].rows[1].change",
+     "from": "+3.86%",
+     "to": ""
+    }
+   ]
   }
  ],
  "Words per slide": [
@@ -2538,44 +2533,6 @@
  ],
  "Text contrast": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:52:55Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#FFFFFF",
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "India raised it in April 2026 to cool a retail boom.",
-     "to": "In April 2026 India raised it to cool a retail boom."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": "dark",
-     "to": null
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "India raised it in April 2026 to cool a retail boom.",
-     "to": "In April 2026 India raised it to cool a retail boom."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll covers exchange fees, taxes and levies, and no brokerage.",
-     "to": "The toll covers exchange fees, taxes and levies."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T05:54:55Z",
@@ -2769,6 +2726,74 @@
      "path": "slides[0].chromeColors.wmBg",
      "from": null,
      "to": "#F6F5F0"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:45:28Z",
+   "changed": 42,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8231A"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": null,
+     "to": "#FFFFFF"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#16379C"
     }
    ]
   }
@@ -4485,74 +4510,6 @@
  ],
  "Type case": [
   {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:01:30Z",
-   "changed": 56,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "EU"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "DII"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "GDP"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "UPI"
-    },
-    {
-     "path": "caption",
-     "from": "",
-     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
-    },
-    {
-     "path": "leaderFace.none",
-     "from": null,
-     "to": "This post is an index wrap, not a company story: the only businesses named are T"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T05:54:55Z",
@@ -4773,20 +4730,77 @@
      "to": "#16181D"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:53:22Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "Chip stocks surged overnight. India's open points up.",
+     "to": "Micron's own outlook fell short after the close, even as chips ran."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "Wall Street's chip rally ran a second day, and GIFT Nifty points higher. Micron'",
+     "to": "Micron's outlook fell short after the close; the AI trade has two voices."
+    },
+    {
+     "path": "slides[1].picture.medium",
+     "from": null,
+     "to": "glossy 3D product render"
+    },
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "GIFT Nifty 25,781 (early read)",
+     "to": "GIFT Nifty 25,781 vs previous close"
+    },
+    {
+     "path": "slides[1].rows[1].name",
+     "from": "Nasdaq 24,353.43",
+     "to": "Nasdaq 24,353.43, 17 Dec close"
+    },
+    {
+     "path": "slides[2].block",
+     "from": "para",
+     "to": "rows"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a glowing amber lamp-base ring under the glass, the follow line set around it"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "wax blobs rising up the glass toward the lamp cap, one small camera tab lit at t"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "lamp-ring"
+    },
+    {
+     "path": "slides[2].picture.medium",
+     "from": null,
+     "to": "glossy 3D product render"
+    },
+    {
+     "path": "slides[2].rows[0].change",
+     "from": null,
+     "to": "+11%"
+    }
+   ]
   }
  ],
  "Follow accent": [
-  {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:16:30Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
@@ -4892,6 +4906,74 @@
      "path": "slides[6].palette.ground",
      "from": null,
      "to": "#F3E8F0"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:53:22Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "Chip stocks surged overnight. India's open points up.",
+     "to": "Micron's own outlook fell short after the close, even as chips ran."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "Wall Street's chip rally ran a second day, and GIFT Nifty points higher. Micron'",
+     "to": "Micron's outlook fell short after the close; the AI trade has two voices."
+    },
+    {
+     "path": "slides[1].picture.medium",
+     "from": null,
+     "to": "glossy 3D product render"
+    },
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "GIFT Nifty 25,781 (early read)",
+     "to": "GIFT Nifty 25,781 vs previous close"
+    },
+    {
+     "path": "slides[1].rows[1].name",
+     "from": "Nasdaq 24,353.43",
+     "to": "Nasdaq 24,353.43, 17 Dec close"
+    },
+    {
+     "path": "slides[2].block",
+     "from": "para",
+     "to": "rows"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "a glowing amber lamp-base ring under the glass, the follow line set around it"
+    },
+    {
+     "path": "slides[2].followPointer",
+     "from": null,
+     "to": "wax blobs rising up the glass toward the lamp cap, one small camera tab lit at t"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "lamp-ring"
+    },
+    {
+     "path": "slides[2].picture.medium",
+     "from": null,
+     "to": "glossy 3D product render"
+    },
+    {
+     "path": "slides[2].rows[0].change",
+     "from": null,
+     "to": "+11%"
     }
    ]
   }
@@ -5148,74 +5230,6 @@
   }
  ],
  "Colour plan followed": [
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T15:56:30Z",
-   "changed": 96,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "bm-20261128-191440-shots-13-midday-2026-12-16"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "Rico Auto posted a ₹26.3 crore Q2 loss. It closed at ₹103.24, up 4.75%, on 16 De",
-     "to": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103."
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#14171F"
-    },
-    {
-     "path": "slides[1].chromeColors.date",
-     "from": null,
-     "to": "#3F434E"
-    },
-    {
-     "path": "slides[1].chromeColors.ground",
-     "from": null,
-     "to": "#ECE6F4"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#3F434E"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
@@ -5485,6 +5499,74 @@
      "path": "slides[4].palette.ground",
      "from": null,
      "to": "#F6F5F0"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:45:28Z",
+   "changed": 42,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8231A"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": null,
+     "to": "#FFFFFF"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#16379C"
     }
    ]
   }
@@ -5815,77 +5897,77 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:54:32Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "slides[0].sub",
+     "from": "Micron's outlook fell short after the close; the AI trade has two voices.",
+     "to": "Micron warned, yet the chip rally runs; the two sounds of one tape."
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty rose 0.29% to 25,781 at 6:33 IST on 18 Dec (vs previous close); Nasda",
+     "to": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 (indicative, 18 Dec 6:33 IS"
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.cite",
+     "from": "F02",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.label",
+     "from": "indicative, 6:33 am IST",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.pct",
+     "from": "+0.29",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.previousClose",
+     "from": "25706.5",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.value",
+     "from": "25781",
+     "to": null
+    },
+    {
+     "path": "slides[1].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "GIFT Nifty 25,781 vs previous close",
+     "to": "GIFT Nifty vs prev close 25,706.5"
+    },
+    {
+     "path": "slides[1].rows[0].pct",
+     "from": "0.29",
+     "to": null
+    },
+    {
+     "path": "slides[1].rows[0].value",
+     "from": "+0.29%",
+     "to": "25,781"
+    },
+    {
+     "path": "slides[1].rows[1].change",
+     "from": "+3.86%",
+     "to": ""
+    }
+   ]
   }
  ],
  "Follow on slide 3": [
-  {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:01:30Z",
-   "changed": 56,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "EU"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "DII"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "GDP"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "UPI"
-    },
-    {
-     "path": "caption",
-     "from": "",
-     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
-    },
-    {
-     "path": "leaderFace.none",
-     "from": null,
-     "to": "This post is an index wrap, not a company story: the only businesses named are T"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
@@ -6070,6 +6152,74 @@
      "path": "slides[4].palette.ground",
      "from": null,
      "to": "#F6F5F0"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:54:32Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "slides[0].sub",
+     "from": "Micron's outlook fell short after the close; the AI trade has two voices.",
+     "to": "Micron warned, yet the chip rally runs; the two sounds of one tape."
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "GIFT Nifty rose 0.29% to 25,781 at 6:33 IST on 18 Dec (vs previous close); Nasda",
+     "to": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 (indicative, 18 Dec 6:33 IS"
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.cite",
+     "from": "F02",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.label",
+     "from": "indicative, 6:33 am IST",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.pct",
+     "from": "+0.29",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.previousClose",
+     "from": "25706.5",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.value",
+     "from": "25781",
+     "to": null
+    },
+    {
+     "path": "slides[1].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "GIFT Nifty 25,781 vs previous close",
+     "to": "GIFT Nifty vs prev close 25,706.5"
+    },
+    {
+     "path": "slides[1].rows[0].pct",
+     "from": "0.29",
+     "to": null
+    },
+    {
+     "path": "slides[1].rows[0].value",
+     "from": "+0.29%",
+     "to": "25,781"
+    },
+    {
+     "path": "slides[1].rows[1].change",
+     "from": "+3.86%",
+     "to": ""
     }
    ]
   }
@@ -6382,74 +6532,6 @@
  ],
  "Follow visible": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:40:00Z",
-   "changed": 26,
-   "changes": [
-    {
-     "path": "slides[1].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[1].image",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
-     "to": null
-    },
-    {
-     "path": "slides[1].src",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
-    },
-    {
-     "path": "slides[1].type",
-     "from": "photo",
-     "to": "clip"
-    },
-    {
-     "path": "slides[2].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[2].image",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-3.png",
-     "to": null
-    },
-    {
-     "path": "slides[2].src",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
-    },
-    {
-     "path": "slides[2].type",
-     "from": "photo",
-     "to": "clip"
-    },
-    {
-     "path": "slides[3].frame",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[3].image",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-4.png",
-     "to": null
-    },
-    {
-     "path": "slides[3].src",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-4.png"
-    },
-    {
-     "path": "slides[3].type",
-     "from": "photo",
-     "to": "clip"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T16:28:38Z",
@@ -6591,6 +6673,74 @@
      "path": "slides[1].chromeColors.swipe",
      "from": null,
      "to": "#17141A"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:45:28Z",
+   "changed": 42,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8231A"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": null,
+     "to": "#FFFFFF"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#16379C"
     }
    ]
   }
@@ -7301,6 +7451,74 @@
      "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:45:28Z",
+   "changed": 42,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8231A"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": null,
+     "to": "#FFFFFF"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#16379C"
+    }
+   ]
   }
  ],
  "Date label": [
@@ -7369,6 +7587,74 @@
      "path": "slides[2].image",
      "from": null,
      "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:45:28Z",
+   "changed": 42,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": null,
+     "to": "#A8231A"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": null,
+     "to": "#17191E"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EDEDE9"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": null,
+     "to": "#FFFFFF"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": null,
+     "to": "#F7F7F4"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": null,
+     "to": "#16379C"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#16379C"
     }
    ]
   }

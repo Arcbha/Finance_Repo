@@ -1,0 +1,14 @@
+{
+ "id": "engine-writing",
+ "kind": "engine",
+ "gate": "Writing",
+ "why": "'Writing' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-17, premarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: named, one home, no gloss · slide 5: 7 % already said on slide 3 — give it one home and say something new",
+ "posts": [
+  "postmarket-2026-12-17",
+  "premarket-2026-12-18"
+ ],
+ "status": "pending",
+ "created": "2026-12-18T03:55:22Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-18T03:59:49Z"
+}
