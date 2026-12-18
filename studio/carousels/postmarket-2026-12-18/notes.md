@@ -62,3 +62,6 @@ Second source: CNBC-TV18 (18 Dec) "Sensex, Nifty end higher as PSU banks rally; 
 - **FII via NSE API** — 301.
 - **Yahoo individual-stock closes** — rate-limited (Too Many Requests); NSE bhavdata + Mint used instead.
 - **$ level of Sensex 18 Dec** — single outlet (PTI/BSE via Mint); flagged SINGLE.
+
+## Previous closes (NSE ind_close_all_18122026.csv, Points Change column; key `prevcl`)
+Nifty 50 25,660.25 (25,728.55 − 68.30) · Nifty Bank 63,579.75 (63,909.60 − 329.85) · India VIX 14.16 (13.39 + 0.77). Sensex previous close not sourced: no % printed for Sensex. Sensex weekly −1.12% dropped (single outlet).

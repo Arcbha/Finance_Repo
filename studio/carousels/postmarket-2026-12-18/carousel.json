@@ -6,7 +6,7 @@
   "title": "",
   "story": "postmarket-2026-12-18",
   "status": "plan — facts only (facts-plan stage): headline/dek copy to be drafted by engine.py --draft",
-  "caption": "",
+  "caption": "Nifty rose 0.27% on Friday but still lost 0.75% on the week.\n\nPSU banks jumped 3.13%, Atomberg listed 40% above its IPO price, and foreign funds bought ₹4,126 crore.\n\nWatch the Sensex rejig on 21 December.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
   "structure": {
     "1": "signature",
     "2": "data",
@@ -72,7 +72,7 @@
         {
           "name": "Sensex",
           "value": "83,912.12",
-          "note": "−1.12% on the week"
+          "note": "BSE close, 18 December"
         },
         {
           "name": "Nifty Bank",
@@ -120,6 +120,23 @@
         "subject": "a closing bell board on an empty broker office wall at dusk, one desk lamp still on",
         "kind": "market",
         "why": "the lock-in of the session as a real place, no numbers in the art"
+      },
+      "marketMoves": {
+        "Nifty 50": {
+          "previousClose": 25660.25,
+          "value": 25728.55,
+          "cite": "prevcl"
+        },
+        "Nifty Bank": {
+          "previousClose": 63579.75,
+          "value": 63909.6,
+          "cite": "prevcl"
+        },
+        "India VIX": {
+          "previousClose": 14.16,
+          "value": 13.39,
+          "cite": "prevcl"
+        }
       }
     },
     {
@@ -129,15 +146,15 @@
       "motif": "arrow",
       "medium": "editor-art",
       "component": "BODY 1",
-      "cite": "psubk",
+      "cite": "nit",
       "block": "bullets",
       "follow": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
       "heading": "Tech snapped a six-day slide and helped Nifty rise",
       "dek": "If you hold IT stocks: Nifty IT gained 1.35%, its first rise in seven sessions.",
       "picture": {
-        "subject": "a brass bank sign board on a granite branch wall, the queue rope hanging slack",
-        "kind": "metaphor",
-        "why": "the day's driver as a public-sector bank branch you walk past"
+        "subject": "an empty IT-park office floor, rows of dark desks and a single lit monitor",
+        "kind": "place",
+        "why": "the tech sector's own workplace as the slide's real thing"
       },
       "factNote": "Public-sector banks drove the day: Nifty PSU Bank rose 3.13% to 9,575.10, the best sector on the board.",
       "bullets": [
@@ -145,7 +162,7 @@
           "text": "**Nifty IT:** up 1.35% to 32,692.70, after six straight falls"
         },
         {
-          "text": "**Weight:** IT is a heavy slice of the Nifty 50, so its bounce lifted the index"
+          "text": "**Index:** its bounce helped the Nifty 50 end Friday higher"
         },
         {
           "text": "**Streak:** the first rise in seven sessions"
@@ -203,13 +220,13 @@
       "component": "BODY 3",
       "who": "Atomberg Technologies and its new shareholders",
       "cite": "atom",
-      "heading": "Atomberg closed its first day 40% above its IPO price",
+      "heading": "Atomberg closed its first day 40% above its IPO band",
       "dek": "Investors who got shares at ₹127 saw ₹178.07 at the close of the debut.",
       "block": "numbered",
       "items": [
         {
           "value": "+40.21%",
-          "text": "Atomberg's close of ₹178.07 against its ₹127 IPO price"
+          "text": "Atomberg's close of ₹178.07 against its ₹127 IPO band"
         },
         {
           "value": "31%",

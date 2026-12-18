@@ -18,16 +18,20 @@
   {
    "stage": "copy",
    "at": "2026-12-18T22:19:26Z"
+  },
+  {
+   "stage": "desk-picks",
+   "at": "2026-12-18T22:20:37Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "updated": "2026-12-18T22:19:26Z",
+ "stage": "desk-picks",
+ "updated": "2026-12-18T22:20:37Z",
  "branch": "main",
  "where": "github",
- "agent": "sonnet",
+ "agent": "desk-editor",
  "progress": "",
- "next": "desk picks, freshness brief, cover options"
+ "next": "cover options (Opus poster-artist)"
 }
