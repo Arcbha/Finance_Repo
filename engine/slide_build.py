@@ -196,13 +196,15 @@ def check_all(spec, nums, pack, allowed):
 def ask(msg):
     """one tool-free DeepSeek call through the relay (the post budget holds there)"""
     import flash_agent
-    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=4000, draft_only=True)
+    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=8000, draft_only=True, think=False)
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     try:
         data = json.loads(m.group(0)) if m else {}
     except ValueError:
         data = {}
+    if not data.get("slides"):
+        print(f"no slides in the answer (stop: {r.get('stop_reason')}, {len(text)} chars of text): {text[:200]!r}")
     return data.get("slides") or {}, r.get("usage") or {}
 
 

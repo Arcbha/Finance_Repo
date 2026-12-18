@@ -83,7 +83,12 @@ def one(slug, port_usage):
     env = {**os.environ, "SLUG": b}
     relay = subprocess.Popen([sys.executable, str(ROOT / "engine/deepseek_proxy.py"), str(port), str(usage)], env=env, cwd=ROOT)
     os.environ["RM_FLASH_RELAY"] = f"http://127.0.0.1:{port}"
-    time.sleep(1.5)
+    for _ in range(60):                       # the relay is up when its port answers (the 2nd edition once raced it)
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=0.5).close()
+            break
+        except OSError:
+            time.sleep(0.25)
     t0 = time.time()
     try:
         code = slide_build.plan(b, overwrite=False)
@@ -158,7 +163,11 @@ def main():
         if spent + worst * 1.5 > a.budget:
             print(f"STOP before {slug}: ${spent:.4f} spent, the next could pass the ${a.budget:.2f} budget")
             break
-        r = one(slug, tmp)
+        try:
+            r = one(slug, tmp)
+        except Exception as exc:              # one edition failing never loses the others' results
+            print(f"{slug}: FAILED — {type(exc).__name__}: {exc}")
+            continue
         results.append(r)
         spent += r["est_usd"]
         worst = max(worst, r["est_usd"])
