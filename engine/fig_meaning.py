@@ -113,6 +113,8 @@ def conflict(f, cands, strict=False):
         return f"{f['cur']}{f['num']} changes its currency"
     if f["dir"]:
         stated = [r for r in curs if r["dir"]]
+        if strict and not stated:
+            return "no direction confirmed in the source"
         if stated and not any(r["dir"] == f["dir"] for r in stated):
             word = "up" if f["dir"] == "+" else "down"
             return f"“{f['clause'][:60]}” says {f['num']}{f['unit']} went {word}; the source says the opposite"

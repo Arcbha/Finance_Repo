@@ -78,6 +78,18 @@ class SlideBuild(unittest.TestCase):
         row = json.loads((self.d / "stages.jsonl").read_text().splitlines()[-1])
         self.assertEqual((row["stage"], row["calls"], row["status"]), ("slide-build", 2, "ok"))
 
+    def test_unchanged_invalid_answer_stops_after_one_retry(self):
+        from unittest.mock import patch
+        reply = {"2": good(2, "stack-bottom", "Nasdaq rose 99%")}
+        with patch.object(slide_build, "ask", return_value=(reply, {})) as ask:
+            self.assertEqual(slide_build.plan(SLUG, nums=[2]), 3)
+        self.assertEqual(ask.call_count, 2)
+
+    def test_one_valid_citation_cannot_hide_missing_one(self):
+        slide = {**good(2, "stack-bottom", "Nasdaq rose 3.86%"), "cite": ["F01", "F99"]}
+        problems = slide_build.problems(2, slide, None, None, slide_build.facts(SLUG), self.allowed)
+        self.assertTrue(any("F99" in p for p in problems))
+
     def test_cross_story_direction_is_refused(self):
         """review 2026-12-18 #2: a falling company may not become rising because another fact in the pack rose"""
         (self.d / "facts.json").write_text(json.dumps({"facts": FACTS + [
@@ -154,6 +166,14 @@ class FactPack(unittest.TestCase):
     def test_index_names_keep_their_level(self):
         self.assertIn(("25781", ""), fact_pack.norm_figs("GIFT Nifty 25,781 at 6:33 IST"))
         self.assertNotIn(("500", ""), fact_pack.norm_figs("S&P 500 +2.88%"))
+
+    def test_no_evidence_for_direction_or_unchecked_prose(self):
+        rows = fact_pack.check([{"text": "Micron rose 5%"},
+                                {"text": "Micron announced a split", "sources": ["A", "B"]}],
+                               {"A": "Micron rose 5%", "B": "Micron did not rise 5%"})
+        self.assertEqual([r["status"] for r in rows], ["HOLD", "HOLD"])
+        self.assertEqual(rows[0]["verified_in"], ["A"])
+        self.assertEqual(rows[1]["reason"], "no_checkable_figure")
 
     def test_dates_are_not_figures(self):
         figs = sorted("".join(x) for x in fact_pack.norm_figs("Nasdaq +3.86% to 24,354 on Thu 17 Dec 2026 at 6:33 IST; S&P 500 up"))
