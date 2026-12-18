@@ -102,38 +102,24 @@ def figures(text):
 
 
 def meaning_problem(s, clean, sources):
-    """a rewrite may change words, never what the figures say: no figure with a new sign or unit, no new direction (up/down)
-    the slide and its fact never stated, no new negation"""
-    old_text = json.dumps(public(s), ensure_ascii=False) + " " + json.dumps(sources, ensure_ascii=False)
-    old_figs = figures(old_text)
+    """a rewrite may change words, never what the figures say (engine/fig_meaning.py): no figure with a new sign, unit,
+    currency or direction, judged in the figure's own clause against what the slide and its fact said; no new negation"""
+    import fig_meaning
+    refs = [json.dumps(public(s), ensure_ascii=False)] + [x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
+                                                         for x in (sources if isinstance(sources, list) else [sources])]
+    refs = [re.sub(r'\\n|[{}\[\]"]', lambda m: "\n" if m.group(0) == "\\n" else " ", r) for r in refs]
     for field, value in clean.items():
-        old_field = json.dumps(s.get(field, ""), ensure_ascii=False)
-        new = json.dumps(value, ensure_ascii=False)
-        for sign, cur, num, unit in figures(new):
-            same = [f for f in old_figs if f[2] == num]
-            if not same:
-                continue
-            if sign and not any(f[0] == sign for f in same):
-                return f"figure {sign}{num}{unit} changes its sign"
-            if unit and not any(f[3] == unit for f in same):
-                return f"figure {num}{unit} changes its unit"
-            if cur and not any(f[1] == cur for f in same):
-                return f"figure {cur}{num} changes its currency"
-        # direction and negation are judged where a figure is: a sentence that carries a number (words around a story,
-        # "cooled the chip rally", stay free)
-        with_fig = " ".join(x for x in re.split(r"(?<=[.!?;])\s+|\\n", new) if NUM.search(x))
-        old_fig = " ".join(x for x in re.split(r"(?<=[.!?;])\s+|\\n", old_field) if NUM.search(x))
-        if not with_fig:
-            continue
-        signs = {f[0] for f in old_figs}          # a signed figure states its direction: "+3.86%" lets "rose" stand
-        for word, rx, sign in (("up", UP, {"+"}), ("down", DOWN, {"-", "−", "–"})):
-            if rx.search(with_fig) and not rx.search(old_text) and not signs & sign:
-                return f"field {field} says the figure went {word}; the slide and its fact never did"
-        if len(NEG.findall(with_fig)) > len(NEG.findall(old_fig)):
+        new = value if isinstance(value, str) else "\n".join(
+            " ".join(str(x) for x in (i.values() if isinstance(i, dict) else [i])) for i in value)
+        why = fig_meaning.compare(new, refs)
+        if why:
+            return f"field {field}: {why[0]}"
+        old = s.get(field, "")
+        old = old if isinstance(old, str) else json.dumps(old, ensure_ascii=False)
+        with_fig = " ".join(x for x in fig_meaning.clauses(new) if NUM.search(x))
+        old_fig = " ".join(x for x in fig_meaning.clauses(old) if NUM.search(x))
+        if with_fig and len(NEG.findall(with_fig)) > len(NEG.findall(old_fig)):
             return f"field {field} adds a negation next to a figure"
-        if (UP.search(with_fig) and DOWN.search(old_fig) and not UP.search(old_fig)) or \
-                (DOWN.search(with_fig) and UP.search(old_fig) and not DOWN.search(old_fig)):
-            return f"field {field} turns the direction of a figure around"
     return ""
 
 
