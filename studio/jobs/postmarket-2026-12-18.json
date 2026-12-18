@@ -14,16 +14,20 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-18T22:13:18Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-18T22:19:26Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts-plan",
- "updated": "2026-12-18T22:13:18Z",
+ "stage": "copy",
+ "updated": "2026-12-18T22:19:26Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "sonnet",
  "progress": "",
- "next": "draft copy"
+ "next": "desk picks, freshness brief, cover options"
 }

@@ -47,7 +47,9 @@
         "subject": "a row of bank passbook leaves stacked like a rising step on a marble counter, one leaf pulled half out",
         "kind": "metaphor",
         "why": "a step-up close with the one leg holding it: the verdict in one object"
-      }
+      },
+      "title": "Nifty lost the week, PSU banks didn't",
+      "dek": "Nifty rose 0.27% on Friday but still ended the week 0.75% lower."
     },
     {
       "type": "clip",
@@ -58,34 +60,29 @@
       "component": "LOCK-IN",
       "who": "Indian equity investors",
       "cite": "n50cl",
-      "heading": "",
-      "dek": "",
+      "heading": "Nifty rose 0.27% Friday, yet lost 0.75% on the week",
+      "dek": "If you hold Indian stocks, Friday's gain left the week lower and the fear gauge down.",
       "block": "rows",
       "rows": [
         {
           "name": "Nifty 50",
           "value": "25,728.55",
-          "note": "up on the day"
+          "note": "+0.27% vs previous close"
         },
         {
           "name": "Sensex",
           "value": "83,912.12",
-          "note": "18 December close"
+          "note": "−1.12% on the week"
         },
         {
           "name": "Nifty Bank",
           "value": "63,909.60",
-          "note": "up on the day"
+          "note": "+0.52% vs previous close"
         },
         {
           "name": "India VIX",
           "value": "13.39",
-          "note": "down on the day"
-        },
-        {
-          "name": "Nifty Midcap 150 / Smallcap 250",
-          "value": "both up",
-          "note": "midcaps and smallcaps both rose"
+          "note": "−5.44% vs previous close"
         }
       ],
       "figures": [
@@ -132,18 +129,29 @@
       "motif": "arrow",
       "medium": "editor-art",
       "component": "BODY 1",
-      "who": "PSU bank shareholders and Nifty IT investors",
       "cite": "psubk",
-      "block": "para",
-      "follow": "Follow The Rupee Magazine for the next session's close.",
-      "heading": "",
-      "dek": "",
-      "fact": "Public-sector banks drove the day: Nifty PSU Bank rose 3.13% to 9,575.10 (NSE ind_close_all), the best sector on the board. CNBC-TV18 (18 December) also flagged Nifty IT gaining 1.35% to 32,692.70 and snapping a six-day losing streak.",
+      "block": "bullets",
+      "follow": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
+      "heading": "Tech snapped a six-day slide and helped Nifty rise",
+      "dek": "If you hold IT stocks: Nifty IT gained 1.35%, its first rise in seven sessions.",
       "picture": {
         "subject": "a brass bank sign board on a granite branch wall, the queue rope hanging slack",
         "kind": "metaphor",
         "why": "the day's driver as a public-sector bank branch you walk past"
-      }
+      },
+      "factNote": "Public-sector banks drove the day: Nifty PSU Bank rose 3.13% to 9,575.10, the best sector on the board.",
+      "bullets": [
+        {
+          "text": "**Nifty IT:** up 1.35% to 32,692.70, after six straight falls"
+        },
+        {
+          "text": "**Weight:** IT is a heavy slice of the Nifty 50, so its bounce lifted the index"
+        },
+        {
+          "text": "**Streak:** the first rise in seven sessions"
+        }
+      ],
+      "who": "IT stock holders"
     },
     {
       "type": "clip",
@@ -154,8 +162,8 @@
       "component": "BODY 2",
       "who": "sector investors and traders",
       "cite": "psubk",
-      "heading": "",
-      "dek": "",
+      "heading": "PSU banks and pharma led; realty and private banks lagged",
+      "dek": "If you follow sectors, Nifty PSU Bank rose 3.13% while Nifty Realty fell 1.83%.",
       "block": "rows",
       "rows": [
         {
@@ -195,21 +203,21 @@
       "component": "BODY 3",
       "who": "Atomberg Technologies and its new shareholders",
       "cite": "atom",
-      "heading": "",
-      "dek": "",
+      "heading": "Atomberg closed its first day 40% above its IPO price",
+      "dek": "Investors who got shares at ₹127 saw ₹178.07 at the close of the debut.",
       "block": "numbered",
       "items": [
         {
-          "value": "40.21%",
-          "text": "Atomberg's close, 178.07, was this far above its 127 IPO band"
+          "value": "+40.21%",
+          "text": "Atomberg's close of ₹178.07 against its ₹127 IPO price"
         },
         {
           "value": "31%",
-          "text": "the premium at which the stock opened on listing"
+          "text": "the premium at which it listed"
         },
         {
-          "value": "178.07",
-          "text": "the closing price of Atomberg on its debut day"
+          "value": "₹178.07",
+          "text": "the closing price on its first day"
         }
       ],
       "fact": "Atomberg Technologies listed and closed its debut day on 18 December at 178.07 (NSE sec_bhavdata_full_18122026.csv), 40.21% above its 127 IPO band; Business Standard and YourStory report the stock listed at a 31% premium and closed 40% higher than the issue price. The debut day was its first session on the exchanges.",
@@ -228,29 +236,29 @@
       "component": "BODY 4",
       "who": "investors in the day's news stocks",
       "cite": "kotak",
-      "heading": "",
-      "dek": "",
+      "heading": "Kotak's RBI nod and Urban Company's record led the stocks in the news",
+      "dek": "If you own these names: Krsnaa rose 15.39% and Waaree Energies fell 8.28%.",
       "block": "numbered",
       "items": [
         {
-          "value": "9.99%",
-          "text": "the IndusInd Bank stake the RBI letter lets Kotak Mahindra Bank buy; IndusInd closed higher on the day"
+          "value": "+3.02%",
+          "text": "IndusInd Bank, after the RBI let Kotak Mahindra Bank buy up to 9.99%"
         },
         {
-          "value": "206.25",
-          "text": "Urban Company's record close on no news, up more than half this year"
+          "value": "+7.79%",
+          "text": "Urban Company, a record close of ₹206.25 with no news trigger"
         },
         {
-          "value": "584.85",
-          "text": "Krsnaa Diagnostics' close, the day's best among the named stocks"
+          "value": "+15.39%",
+          "text": "Krsnaa Diagnostics, the best of these, closing at ₹584.85"
+        },
+        {
+          "value": "−8.28%",
+          "text": "Waaree Energies, a 52-week low at ₹2,119.00 after a scheme update"
         },
         {
           "value": "+2.00%",
-          "text": "Shriram Finance's gain as it enters the Sensex and Trent falls out, effective 21 December"
-        },
-        {
-          "value": "2,119.00",
-          "text": "Waaree Energies' close, a 52-week low after a scheme update"
+          "text": "Shriram Finance, which joins the Sensex on 21 December as Trent leaves"
         }
       ],
       "fact": "Moves in the news on 18 December (NSE sec_bhavdata_full_18122026.csv; second outlet): Kotak Mahindra Bank got the RBI's 18 December letter to buy up to 9.99% of IndusInd Bank, IndusInd closed 1,015.45, +3.02% (Mint, ET); Urban Company closed at a record 206.25, +7.79%, the most in the Nifty 500, on 31.2 million shares, 4.52x its weekly average, +54% this year, with no trigger (Mint, NSE); Krsnaa Diagnostics closed 584.85, +15.39%, the day's best among these names (Moneycontrol 'rise up to 16%'); Waaree Energies closed 2,119.00, -8.28%, a 52-week low after a PM Surya Ghar update (Mint 'crashes 8.36%'); Shriram Finance +2.00% in and Trent -0.78% out of the Sensex from 21 December (NSE, Mint). Crude Brent $88.19, -1.64% from 89.66 on 17 December (Yahoo BZ=F), and the rupee 92.3050, low 92.4875 (ET; Reuters 92.295).",
@@ -269,21 +277,24 @@
       "component": "BODY 5",
       "who": "the week ahead",
       "cite": "fii",
-      "heading": "",
-      "dek": "",
+      "heading": "Foreign funds bought ₹4,126 crore as the week closed",
+      "dek": "If you trade the open on Monday: domestic funds sold ₹151 crore on provisional data.",
       "block": "bullets",
       "bullets": [
         {
-          "text": "**Flows:** FIIs bought provisional on 18 December while domestic funds sold"
+          "text": "**Flows:** foreign funds bought ₹4,126 crore, domestic funds sold ₹151 crore, provisional"
         },
         {
-          "text": "**Rupee:** closed flat, Brent at its low for the year so far"
+          "text": "**Rupee:** closed at 92.3050 per dollar"
         },
         {
-          "text": "**The world:** Wall Street edged higher, Micron's outlook hit chip and AI names, Asia mixed"
+          "text": "**Oil:** Brent fell 1.64% to $88.19"
         },
         {
-          "text": "**Next week:** Sensex rejig, IPO subscriptions over the weekend, Vedanta Aluminium buyback board meeting"
+          "text": "**World:** Wall Street edged higher, while Micron fell 11% on its outlook"
+        },
+        {
+          "text": "**Next week:** Sensex rejig on 21 December, Vedanta Aluminium buyback board on 22 December"
         }
       ],
       "fact": "Flows on 18 December (Financial Express, CNBC-TV18): FII bought 4,126 crore provisional, DII sold 151 crore. Crude Brent $88.19, -1.64% from 89.66 on 17 December (Yahoo BZ=F); rupee 92.3050, low 92.4875 (ET; Reuters 92.295). Wall Street edged higher, Micron fell -11% on its outlook and dragged AI names, Asia mixed (ET, Mint). Next week: Sensex rejig from 21 December, IPOs of Sagar Defence, Krishna Buildspace and Supreet Chemicals with APPL Containers Day 2 at 3.73x, Vedanta Aluminium buyback board meeting 22 December (NSE, Mint).",
@@ -302,19 +313,17 @@
       "component": "CTA",
       "who": "The Rupee Magazine readers",
       "cite": "n50cl",
-      "block": "bullets",
-      "bullets": [
-        "**Follow:** The Rupee Magazine for every close, explained",
-        "**Words only:** education, not advice",
-        "**Next post:** Monday, after the open"
-      ],
       "fact": "Closing card of the 18 December post-market edition; no figures on this slide.",
-      "follow": "Follow The Rupee Magazine for the next session's close.",
+      "follow": "Follow The Rupee Magazine for the week Nifty lost and PSU banks won.",
       "picture": {
         "subject": "an old stock-exchange ticker drum and a printed share certificate pinned to a board",
         "kind": "document",
         "why": "an archive print of the trading world to close the edition"
-      }
+      },
+      "heading": "Nifty lost the week; PSU banks won Friday",
+      "dek": "One page on Friday's close, before Monday's open.",
+      "line": "Follow The Rupee Magazine for the week Nifty lost and PSU banks won.",
+      "cta": "We read every close for you."
     }
   ]
 }
