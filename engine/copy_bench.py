@@ -6,8 +6,8 @@ $1 DeepSeek testing budget. Report the results before activating production swit
   python3 engine/copy_bench.py run [--budget 1.00] [slug …]      (GitHub: .github/workflows/copy-bench.yml holds the key)
 For every edition: a scratch copy (studio/carousels/bench-<slug>, never committed) with slides 2..N-1 emptied of their words,
 picture plan and layout; slide_build.plan writes them through its own relay (the $0.20 post ceiling holds per edition); the
-whole bench stops before an edition that could pass the budget (estimate at the table price × the budget factor, never
-under-counted), and the DeepSeek balance before/after gives the billed truth. Shipped slides and DeepSeek slides are judged by
+whole bench stops before an edition that could pass the budget (estimate at table price × budget factor,
+not a guarantee). A run balance delta is provisional until daily reconciliation. Shipped slides and DeepSeek slides are judged by
 the same engine checks (slide_build.problems against the same fact rows) and printed side by side for the editor.
 → studio/budget/bench/<date>-copy.md + .json
 """
@@ -91,6 +91,8 @@ def morning(date, tmp):
     if counts["independent"] >= 2:
         rows = with_relay(b, tmp / f"{b}.json", lambda: fact_pack.draft(b))
         counts.update({k: sum(r["status"] == k for r in rows) for k in ("OK", "HOLD", "DROPPED")})
+        counts["evidence"] = [{"id": r.get("id"), "reason": r["reason"], "verified_in": r["verified_in"],
+                               "cited": r["cited"], "figure_count": len(r["figures"])} for r in rows]
         counts["usage"] = json.loads((tmp / f"{b}.json").read_text())
     print(counts)
     OUT.mkdir(parents=True, exist_ok=True)

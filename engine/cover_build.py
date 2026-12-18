@@ -268,7 +268,14 @@ def picture(slug, o):
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
     if r.returncode:
         raise SystemExit(f"option {o['id']}: Seedream failed — {(r.stderr or r.stdout).strip()[-300:]}")
-    return json.loads(r.stdout.strip().splitlines()[-1])["path"]
+    reply = json.loads(r.stdout.strip().splitlines()[-1])
+    # Separate the cover trial from slide costs. The provider ledger already counts the purchase.
+    usage = reply.get("usage") or {}
+    with (d / "cover-image-trial.jsonl").open("a") as log:
+        print(json.dumps({"option": o["id"], "path": reply["path"], "model": reply.get("model"),
+                          "reused": bool(reply.get("reused")), "estimated_usd": 0 if reply.get("reused")
+                          else usage.get("spend")}), file=log)
+    return reply["path"]
 
 
 def kind_of(slug):
@@ -309,6 +316,11 @@ def options(slug):
 
 def finish(slug, pick=None):
     d, spec, color = load(slug)
+    # A direct finish can buy artwork without going through options().
+    bad = problems(spec, color, kind_of(slug))
+    if bad:
+        print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
+        return 3
     pick = pick or spec.get("chosen")
     o = next((x for x in spec["options"] if x["id"] == pick), None)
     if not o:

@@ -174,8 +174,11 @@ def problems(n, s, prev, nxt, pack, allowed):
     if not s.get("art") and not s.get("seedreamAssets"):
         out.append("no art prompt")
     rows = [pack[c] for c in cites(s) if c in pack]
-    if cites(s) and not rows:
-        out.append(f"cite {cites(s)} is not in the fact table")
+    missing = [c for c in cites(s) if c not in pack]
+    if missing:
+        out.append(f"cite {missing} is not in the fact table")
+    if pack and not cites(s):
+        out.append("missing fact citation")
     held = [r["id"] for r in rows if str(r.get("status", "OK")).upper() in ("HOLD", "DROPPED")]
     if held:
         out.append(f"fact {', '.join(held)} is not verified by two sources: it never goes on screen")
@@ -236,9 +239,11 @@ def request(spec, nums, pack, allowed, brief, fails=None):
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
+            row["remaining_body_words"] = max(0, row["word_limit"] - words(s["lockedCopy"]))
         if fails:
             row["current"] = {k: s.get(k) for k in FIELDS if s.get(k)}
             row["fix"] = fails.get(n)
+            row["trim_at_least"] = max(0, visible_words(s) - row["word_limit"])
         want.append(row)
     used = {c for n in nums for c in cites(sl[n - 1])}
     table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK")} for k, v in pack.items() if k in used or not used]
@@ -295,14 +300,20 @@ def plan(slug, nums=None, overwrite=False):
         if s.get("block") in ("numbered", "bullets") and not s.get("heading"):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
     calls, used, fails = 0, {"input": 0, "output": 0}, None
+    unchanged = set()
     for rnd in range(1 + MAX_ROUNDS):
-        ask_nums = todo if fails is None else sorted(fails)
+        ask_nums = todo if fails is None else sorted(set(fails) - unchanged)
+        if not ask_nums:
+            break
+        before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
         answer, u = ask(request(spec, ask_nums, pack, allowed, brief, fails))
         calls += 1
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
         fails = check_all(spec, todo, pack, allowed)
+        if rnd:
+            unchanged.update(n for n in ask_nums if n in fails and before[n] == spec["slides"][n - 1])
         print(f"round {rnd + 1}: {len(ask_nums)} slide(s) asked, {len(todo) - len(fails)}/{len(todo)} valid")
         if not fails:
             break

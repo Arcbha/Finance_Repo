@@ -71,12 +71,35 @@ class CoverBuild(unittest.TestCase):
             subprocess.run = lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, "{}", "")
             try:
                 self.assertEqual(cover_build.options("zz-cover-build-test"), 3)
+                self.assertEqual(cover_build.finish("zz-cover-build-test"), 3)
             finally:
                 subprocess.run = orig
             self.assertEqual(calls, [])
             self.assertEqual(json.loads((d / "cover-spec.json").read_text()), bad)          # the artist's spec is never rewritten
         finally:
             shutil.rmtree(d, ignore_errors=True)
+
+    def test_single_option_records_only_one_purchase(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp, patch.object(cover_build, "ROOT", Path(temp)):
+            d = cover_build.folder("trial")
+            asset = d / "assets/seedream/option-a.png"
+            asset.parent.mkdir(parents=True)
+            (d / "cover-spec.json").write_text(json.dumps(self.spec))
+            (d / "color.json").write_text(json.dumps(COLOR))
+            def fake(cmd, **kwargs):
+                if cmd[1].endswith("seedream.py"):
+                    Image.new("RGB", (1080, 1350), "#EDEDE9").save(asset)
+                    receipt = {"path": str(asset.relative_to(temp)), "usage": {"spend": 0.035}}
+                    return subprocess.CompletedProcess(cmd, 0, json.dumps(receipt), "")
+                return subprocess.CompletedProcess(cmd, 0)
+            with patch.object(subprocess, "run", side_effect=fake):
+                self.assertEqual(cover_build.finish("trial"), 0)
+                self.assertEqual(cover_build.finish("trial"), 0)
+            receipt = json.loads((d / "cover-image-trial.jsonl").read_text())
+            self.assertEqual(receipt["estimated_usd"], 0.035)
+            self.assertTrue((d / "poster.html").is_file())
 
     def test_switch_off_refuses(self):
         r = subprocess.run([sys.executable, str(ROOT / "engine/cover_build.py"), "options", "zz-none"], capture_output=True, text=True)
