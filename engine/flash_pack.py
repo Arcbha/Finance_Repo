@@ -161,15 +161,15 @@ def pack(slug, stage='', role=''):
                    "build/slide-<n>.png from carousel.json (heading, dek, block items, picture/seedreamAssets, layout, follow3, line/cta), "
                    "renders, audits and prints only the failing gates. Never write a make_pages.py or edit build/slides.html; change "
                    "carousel.json fields, then run that one command once for all your edits. A bespoke WILD slide only: its own "
-                   "section in build/custom-<n>.html. Mechanical gates (header contrast, spacing, paragraphs, text on ground, follow "
-                   "footer): `python3 engine/autofix.py " + slug + "` — never by hand.")
+                   "section in build/custom-<n>.html. Repairs are the engine's: `python3 engine/repair.py " + slug + "` (mechanical + "
+                   "one-call copy fixes) — never by hand, never a render-audit-edit loop. A fix stage works only on what it lists.")
     if car and phase != "art" and not (d / "build" / "slides.html").is_file():
         out.append("Slide grammar (studio/SLIDE-GRAMMAR.md; link engine/runtime/grammar.css, colours as --g-* from color.json): "
                    "nothing above 124 px but the wordmark, text zone from 136 px · headline then `dek` · body = the slide's `block` "
                    "(rows · numbered · bullets · para ≤ 3 lines) · text and picture in separate zones, never art under words · print "
                    "only public copy, never fact/who/cite/art notes · unique picture per slide, never a crop of "
                    "another · `python3 engine/grammar.py <slug>`; a slide failing twice → STOP, the planner re-plans it")
-    out.append(f"Commands: build slides `python3 engine/compose.py {slug} --audit` · mechanical fixes `python3 engine/autofix.py {slug}` · render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
+    out.append(f"Commands: build slides `python3 engine/compose.py {slug} --audit` · repairs `python3 engine/repair.py {slug}` · render+audit `python3 engine/carousel.py {slug}` · audit only `python3 engine/carousel.py {slug} --audit` · "
                f"failing gates `python3 engine/audit_digest.py {slug}` · checkpoint `python3 engine/jobs.py stage {slug} <name> --agent flash`")
     text = "\n".join(out)
     text = text if len(text) <= LIMIT else text[:LIMIT - 40] + "\n… [pack cut]"

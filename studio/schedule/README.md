@@ -205,6 +205,14 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 
 ## Production models (editor 2026-12-04 — one routing, no groups)
 
+**DeepSeek budget per post** (editor 2026-12-18): $0.20 ceiling for DeepSeek per completed post, retries and failed attempts
+included; target $0.08–0.12. `engine/post_budget.py` reads the billed spend of every run of the post (balance deltas) and a
+calibrated estimate for the run in progress; the relay (`engine/deepseek_proxy.py`) refuses requests past the ceiling and optional
+work past $0.12, and the engine finishes the post. Images are tracked apart and reported combined:
+`python3 engine/post_budget.py report [YYYY-MM]`. Repairs are the engine's (`engine/repair.py`: no-AI fixes, then one tool-free
+call per slide for copy; mandatory gates in `studio/audit-classes.json`); a worker fix stage runs only after it, ≤ 40 calls.
+The work never moves to Claude or GPT when the budget runs out.
+
 `studio/model-routing.json` is the only routing. Every Build now request (pre-market, midday, post-market, evening, menus,
 revisions, resumes — scheduled or from Studio buttons) runs it:
 
