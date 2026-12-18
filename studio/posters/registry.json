@@ -2878,5 +2878,32 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-12-18-cover": {
+  "date": "2026-12-18",
+  "title": "Nifty lost the week; state-run banks rescued Friday",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-18",
+  "story": "postmarket-2026-12-18",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "comic-splash-rescue",
+   "weekday-blocks-still-life"
+  ],
+  "newMove": "weekday-blocks-still-life",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter"
+  },
+  "references": [
+   "bm-20261128-191440-shots-36-postmarket-2026-12-18"
+  ],
+  "file": "studio/posters/postmarket-2026-12-18-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

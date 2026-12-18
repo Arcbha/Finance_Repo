@@ -6045,74 +6045,6 @@
  ],
  "Figures cited": [
   {
-   "post": "midday-2026-12-12-cover",
-   "kind": "poster",
-   "at": "2026-12-12T09:30:31Z",
-   "changed": 18,
-   "changes": [
-    {
-     "path": "facts[0].cite",
-     "from": null,
-     "to": "ET + Mint sale notice: floor ₹148 (notes.md fact 1, sources B/C)"
-    },
-    {
-     "path": "facts[0].label",
-     "from": "floor price per share (a reserve, not an offer price)",
-     "to": null
-    },
-    {
-     "path": "facts[0].sources[0]",
-     "from": "source B",
-     "to": null
-    },
-    {
-     "path": "facts[0].sources[1]",
-     "from": "source C",
-     "to": null
-    },
-    {
-     "path": "facts[0].text",
-     "from": null,
-     "to": "₹148"
-    },
-    {
-     "path": "facts[0].value",
-     "from": "₹148",
-     "to": null
-    },
-    {
-     "path": "facts[0].where",
-     "from": "notes.md figure 1",
-     "to": null
-    },
-    {
-     "path": "facts[1].label",
-     "from": "stake sold, 28.91 crore shares",
-     "to": null
-    },
-    {
-     "path": "facts[1].sources[0]",
-     "from": "source B",
-     "to": null
-    },
-    {
-     "path": "facts[1].sources[1]",
-     "from": "source C",
-     "to": null
-    },
-    {
-     "path": "facts[1].value",
-     "from": "7%",
-     "to": null
-    },
-    {
-     "path": "facts[1].where",
-     "from": "notes.md figure 4",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-15-cover",
    "kind": "poster",
    "at": "2026-12-15T14:39:45Z",
@@ -6207,6 +6139,44 @@
      "path": "facts[0].text",
      "from": null,
      "to": "RBI letter dated 18 Dec 2026 lets Kotak Mahindra Bank hold up to 9.99% of IndusI"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T23:34:32Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "facts[0].cite[0]",
+     "from": null,
+     "to": "https://nsearchives.nseindia.com/content/indices/ind_close_all_18122026.csv"
+    },
+    {
+     "path": "facts[0].cite[1]",
+     "from": null,
+     "to": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI"
+    },
+    {
+     "path": "facts[0].text",
+     "from": null,
+     "to": "Nifty 50 +0.27% on Friday (25,728.55)"
+    },
+    {
+     "path": "facts[1].cite[0]",
+     "from": null,
+     "to": "https://nsearchives.nseindia.com/content/indices/ind_close_all_18122026.csv"
+    },
+    {
+     "path": "facts[1].cite[1]",
+     "from": null,
+     "to": "https://www.livemint.com/market/stock-market-news/indian-stock-market-sensex-nif"
+    },
+    {
+     "path": "facts[1].text",
+     "from": null,
+     "to": "Nifty -0.75% on the week"
     }
    ]
   }
