@@ -51,6 +51,10 @@ def plain(s):
     return re.sub(r"\*(\^|_)?([^*]+?)\*", r"\2", str(s or ""))
 
 
+def slide_word_limit(s):
+    return LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
+
+
 def words(s):
     return len(re.findall(r"[\w₹$%.,'’+−-]+", plain(s)))
 
@@ -1831,7 +1835,7 @@ def audit(slug, d, spec, slides, theme, meas):
             lcap = LIMITS["label_words_data"] if s.get("kind") in DATA_KINDS else LIMITS["label_words"]   # a table/chart needs its cells (editor 2026-11-29)
             if lw > lcap:
                 heavy.append(f"{i}: labels {lw}>{lcap}")
-        cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
+        cap = slide_word_limit(s)
         counts.append(f"{i}:{n_words}/{cap}")
         if n_words > cap:
             heavy.append(f"{i}:{n_words}>{cap}")

@@ -129,15 +129,34 @@ def digest(text, limit=SOURCE_PARA_CHARS):
     return out
 
 
+def independent_sources(texts):
+    """Keep one copy of a syndicated body even under different headlines and footers."""
+    kept = {}
+    for sid, text in texts.items():
+        body = text.partition("\n\n")[2] if text.startswith("# ") else text
+        tokens = tuple(re.findall(r"[+−%-]|\w+", body.casefold().replace("−", "-")))
+        if not tokens:
+            continue
+        # Compare overlapping five-word phrases. Short items require an exact match.
+        grams = set(zip(*(tokens[i:] for i in range(5))))
+        if any(tokens == prev or (min(len(grams), len(other)) >= 20 and
+               len(grams & other) >= 0.8 * min(len(grams), len(other)))
+               for prev, other in kept.values()):
+            continue
+        kept[sid] = tokens, grams
+    return {sid: texts[sid] for sid in kept}
+
+
 def check(facts, texts):
     """each fact's figures against the fetched texts: sources that print every figure of the row"""
+    texts = independent_sources(texts)
     out = []
     for f in facts:
         figs = norm_figs(f.get("text", ""))
         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
         backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES)]
-        cited = [s for s in f.get("sources") or [] if s in texts]
+        cited = list(dict.fromkeys(s for s in f.get("sources") or [] if s in texts))
         status = "OK" if len(backing) >= 2 else ("HOLD" if backing else ("OK" if not figs and len(cited) >= 2 else "DROPPED"))
         out.append({**f, "figures": sorted("".join(x) for x in figs), "verified_in": backing, "cited": cited, "status": status})
     return out
@@ -156,7 +175,7 @@ def table(rows, texts_reg):
 
 def draft(slug, brief=""):
     import flash_agent
-    texts = source_texts(slug)
+    texts = independent_sources(source_texts(slug))
     if len(texts) < 2:
         sys.exit("fewer than two sources fetched — run `fact_pack.py sources` first")
     ids = sorted(texts)[:MAX_SOURCES]

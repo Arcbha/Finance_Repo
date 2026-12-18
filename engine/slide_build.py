@@ -33,7 +33,9 @@ import post_budget  # noqa: E402
 
 BLOCKS = ("rows", "numbered", "bullets", "para")
 FIELDS = ("layout", "kicker", "heading", "dek", "block", "rows", "items", "bullets", "copy", "picture", "art", "motif")
-HEAD_WORDS, SLIDE_WORDS, DEK_WORDS, DEK_SENT_WORDS, DEK_SENTS = 12, 50, 26, 16, 2
+from carousel import slide_word_limit
+
+HEAD_WORDS, DEK_WORDS, DEK_SENT_WORDS, DEK_SENTS = 12, 26, 16, 2
 MAX_ROUNDS = 2
 OUTLETS = re.compile(r"\b(Economic Times|ET Markets|ET Now|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|Business Standard)\b")
 SYSTEM = """You write the slides of ONE Instagram carousel for Indian retail investors (The Rupee Magazine). Plain words a
@@ -47,10 +49,8 @@ what it means for the reader>", "block": "rows|numbered|bullets|para", "rows": [
 light, ground; no letters, numbers or logos in the picture>", "motif": "<the post's motif>"}}}.
 Rules: each slide keeps its ROLE (e.g. "five moves" = a numbered list of five moves, "what to watch" = tomorrow's triggers),
 never one fact in its place; a heading says what happened and why it matters in plain words, the figure where it helps — not a
-data label; explain any term a 14-year-old would not know (ISDS, GIFT Nifty, buyback) or leave it out; count words over kicker,
-heading, dek and every row cell, item and bullet (≤ 50); every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
-keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); ≤ 50 words a
-slide in all; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
+data label; explain any term a 14-year-old would not know (ISDS, GIFT Nifty, buyback) or leave it out; count words over heading, dek and every row cell, item and bullet (respect each word_limit); every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
+keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
 
 
 def folder(slug):
@@ -117,6 +117,18 @@ def open_slides(spec, nums=None, overwrite=False):
     return out
 
 
+def visible_words(s):
+    """Count the active composer block. Historical copy arrays can mirror the entire slide."""
+    key = {"numbered": "items", "para": "copy"}.get(s.get("block"), s.get("block"))
+    body = s.get(key) or []
+    if key == "copy":
+        body = [x for x in body if x not in (s.get("heading"), s.get("dek"))]
+    hero = s.get("hero")
+    if isinstance(hero, dict):
+        hero = hero.get("value")
+    return words([s.get("heading") or s.get("line"), s.get("dek"), hero, body])
+
+
 def public(s):
     return {k: s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy") if s.get(k)}
 
@@ -152,9 +164,10 @@ def problems(n, s, prev, nxt, pack, allowed):
             out.append(f"block {b} has {len(body)} entries (≤ {cap})")
         if b == "rows" and any(not isinstance(r, dict) or not r.get("name") or not r.get("value") for r in body):
             out.append("every row needs a name and a value")
-    total = words(public(s))
-    if total > SLIDE_WORDS:
-        out.append(f"{total} words on the slide (≤ {SLIDE_WORDS})")
+    total = visible_words(s)
+    limit = slide_word_limit(s)
+    if total > limit:
+        out.append(f"{total} words on the slide (≤ {limit})")
     pic = s.get("picture") if isinstance(s.get("picture"), dict) else {}
     if not all(pic.get(k) for k in ("subject", "kind", "why")):
         out.append("picture needs subject, kind and why")
@@ -218,7 +231,7 @@ def request(spec, nums, pack, allowed, brief, fails=None):
     want = []
     for n in nums:
         s = sl[n - 1]
-        row = {"n": n, "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
+        row = {"n": n, "word_limit": slide_word_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
                "fixed_block": s.get("block") if s.get("blockFixed") else None,
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
         if fails:

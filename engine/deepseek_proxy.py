@@ -6,7 +6,7 @@ Claude Code runs as the coordinator with ANTHROPIC_BASE_URL=http://127.0.0.1:<po
 Anthropic-compatible API (studio/model-routing.json `primary.base_url`) and adds the key itself, so the coordinator, its Bash and
 anything a news article could talk it into never see DEEPSEEK_API_KEY (the same reason the role server holds the other keys).
 It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write}.
-The post budget (editor 2026-12-18, engine/post_budget.py): with SLUG set, every request is checked before it is sent: the post's
+The post budget (editor 2026-12-18, engine/post_budget.py): when enforcement is enabled and SLUG set, every request is checked before it is sent: the post's
 spend in earlier runs (billed) + this run's (calibrated) + a reservation for every request in flight + this request's conservative
 estimate. Past the ceiling, or an optional request (header x-rm-essential: 0) past the essential mark, the relay answers HTTP 402
 {"error": {"type": "budget_exhausted"}} without calling DeepSeek, so no worker or prompt can spend past the post's budget.
@@ -97,7 +97,13 @@ class Relay(BaseHTTPRequestHandler):
                 essential = self.headers.get("x-rm-essential", "1") != "0"
                 with LOCK:
                     spent = PAST + post_budget.calibrated(USAGE) + RESERVED[0]
-                    ok, why = post_budget.decide(spent, est, essential)
+                    cfg = post_budget.config()
+                    if SLUG.startswith("bench-"):
+                        cfg["enforce"] = True
+                        if SLUG.startswith("bench-morning-"):
+                            cfg["ceiling"] = 0.05
+                    USAGE["budget_tier"] = post_budget.tier(spent, cfg)
+                    ok, why = post_budget.decide(spent, est, essential, cfg)
                     if ok:
                         RESERVED[0] += est
                         hold = est
