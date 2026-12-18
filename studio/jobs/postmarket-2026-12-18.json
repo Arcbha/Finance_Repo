@@ -48,18 +48,22 @@
    "stage": "adopted",
    "at": "2026-12-18T23:33:46Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "cover-pick",
+   "at": "2026-12-18T23:34:00Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "updated": "2026-12-18T23:33:46Z",
+ "stage": "cover-pick",
+ "updated": "2026-12-18T23:34:00Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
- "next": "cover options a/c assets",
+ "next": "finish cover a",
  "cost": {
   "session_pct": 51.0,
   "weekly_pct": 4.0,
