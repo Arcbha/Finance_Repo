@@ -82,7 +82,8 @@ def one(slug, port_usage):
     usage = Path(port_usage) / f"{b}.json"
     env = {**os.environ, "SLUG": b}
     relay = subprocess.Popen([sys.executable, str(ROOT / "engine/deepseek_proxy.py"), str(port), str(usage)], env=env, cwd=ROOT)
-    os.environ["RM_FLASH_RELAY"] = f"http://127.0.0.1:{port}"
+    import flash_agent
+    os.environ["RM_FLASH_RELAY"] = flash_agent.RELAY = f"http://127.0.0.1:{port}"   # RELAY is read once at import
     for _ in range(60):                       # the relay is up when its port answers (the 2nd edition once raced it)
         try:
             socket.create_connection(("127.0.0.1", port), timeout=0.5).close()
