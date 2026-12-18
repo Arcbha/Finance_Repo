@@ -43,13 +43,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-18T23:33:27Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-18T23:33:46Z",
+   "note": "from main into main"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-options",
- "updated": "2026-12-18T23:33:27Z",
+ "updated": "2026-12-18T23:33:46Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -80,6 +85,5 @@
   "failovers": 0,
   "finished": "2026-12-18T22:27:50+00:00",
   "kind": "postmarket"
- },
- "_ref": "local"
+ }
 }
