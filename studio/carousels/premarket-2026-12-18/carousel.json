@@ -1,0 +1,133 @@
+{
+ "slug": "premarket-2026-12-18",
+ "kind": "premarket",
+ "edition": "pre",
+ "date": "2026-12-18",
+ "title": "Chip stocks surged overnight. India's open points up.",
+ "story": "premarket-2026-12-18",
+ "facts": "studio/carousels/premarket-2026-12-18/notes.md",
+ "caption": "Chip stocks surged overnight and GIFT Nifty points higher into India's open. The memory maker warned about what comes next.",
+ "structure": {
+  "THEME": "A chip rally abroad, a warning about memory",
+  "TENSION": "UP, with a warning",
+  "LAST LINE": "The chip rally is on your screen this morning; the warning is in the follow-up.",
+  "CALL TO ACTION": "Follow The Rupee Magazine for the open, every morning."
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "slot": "signature",
+   "kind": "signature",
+   "title": "Chip stocks surged overnight. India's open points up.",
+   "kicker": "Pre-market",
+   "label": "18 December · Open",
+   "sub": "Wall Street's chip rally ran a second day, and GIFT Nifty points higher. Micron's own outlook fell short after the close.",
+   "dek": "Wall Street's chip rally ran a second day, and GIFT Nifty points higher. Micron's own outlook fell short after the close.",
+   "tensionWord": "UP",
+   "fact": "Nasdaq Composite rose 3.86% to 24,353.43 on 17 Dec; GIFT Nifty at 25,781, up 0.29% vs previous close.",
+   "who": "retail investors",
+   "cite": "F01"
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "kind": "market",
+   "layout": "stack-top-left",
+   "kicker": "The set-up",
+   "heading": "GIFT Nifty points higher for India's open.",
+   "dek": "For retail investors, GIFT Nifty is up 0.29% and the Nasdaq jumped 3.86% overnight.",
+   "marketMoves": {
+    "GIFT Nifty": {
+     "previousClose": 25706.5,
+     "value": 25781,
+     "cite": "F02",
+     "label": "indicative, 6:33 am IST",
+     "pct": "+0.29"
+    }
+   },
+   "rows": [
+    {
+     "name": "GIFT Nifty 25,781 (early read)",
+     "value": "0.29%",
+     "pct": 0.29
+    },
+    {
+     "name": "Nasdaq 24,353.43",
+     "value": "3.86%",
+     "pct": 3.86
+    }
+   ],
+   "fact": "GIFT Nifty rose 0.29% to 25,781 at 6:33 IST on 18 Dec (vs previous close); Nasdaq jumped 3.86% to 24,353.43 on 17 Dec.",
+   "who": "retail investors",
+   "cite": "F02"
+  },
+  {
+   "type": "clip",
+   "slot": "signature-follow",
+   "kind": "metaphor",
+   "layout": "split-vertical",
+   "kicker": "The rally",
+   "heading": "Nvidia and chip stocks ran a second day.",
+   "dek": "For investors in US tech, Nvidia rose more than 11% and the chip index rose 7%.",
+   "fact": "Nvidia rose more than 11% and the Philadelphia chip index rose 7% on 17 Dec, a second straight day of gains.",
+   "who": "investors in US tech",
+   "cite": "F03"
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "kind": "figure",
+   "layout": "stack-bottom",
+   "kicker": "The warning",
+   "heading": "Micron shares fell about 8% after the close.",
+   "dek": "For memory-chip holders, Micron's weak outlook followed a $25 billion New York plant pledge.",
+   "fact": "Micron fell about 8% in extended trading on a weak quarterly outlook, after unveiling a $25 billion New York chip-packaging plant.",
+   "who": "memory-chip holders",
+   "cite": "F04"
+  },
+  {
+   "type": "clip",
+   "slot": "wild",
+   "kind": "wild",
+   "layout": "frame-in-frame",
+   "kicker": "The services test",
+   "heading": "Accenture rose 7% on its revenue outlook.",
+   "dek": "For IT investors, Accenture's 3-6% revenue growth guidance lifted the shares pre-market.",
+   "fact": "Accenture shares rose 7% pre-market on a 3-6% constant-currency revenue growth outlook on 17 Dec.",
+   "who": "IT investors",
+   "cite": "F05"
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "kind": "document",
+   "layout": "inset-zoom",
+   "kicker": "India's own file",
+   "heading": "India signed an FTA with the EU on Wednesday.",
+   "dek": "For exporters, India's deal covers 97% of its tariff lines and 99.5% of EU-bound trade value.",
+   "fact": "India-EU FTA signed 16 Dec: 97% of India's tariff lines, 99.5% of trade value, 94% zero tariff, 91% of exports duty-free Day 1.",
+   "who": "exporters",
+   "cite": "F06"
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "kind": "watchlist",
+   "layout": "corner-stack",
+   "kicker": "What to watch",
+   "heading": "What to watch for the open today.",
+   "dek": "For retail investors, the rupee near 92.2 and tonight's US data set the tone.",
+   "fact": "Rupee INR/USD 92.28 near 92.2 on 17 Dec (+0.2% weaker vs 92.095).",
+   "who": "retail investors",
+   "cite": "F08"
+  },
+  {
+   "type": "end",
+   "slot": "end",
+   "kind": "follow",
+   "layout": "centered-poster",
+   "heading": "The chip rally is on your screen this morning; the warning is in the follow-up.",
+   "cite": "F01"
+  }
+ ]
+}

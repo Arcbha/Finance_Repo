@@ -10,14 +10,18 @@
   {
    "stage": "picks",
    "at": "2026-12-18T01:37:13Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-18T01:41:44Z"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "next": "desk picks, facts",
- "updated": "2026-12-18T01:37:13Z",
+ "stage": "facts-plan",
+ "next": "draft copy",
+ "updated": "2026-12-18T01:41:44Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
