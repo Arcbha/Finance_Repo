@@ -342,6 +342,17 @@ def worker_stall_retry(jobs, reqs):
     return n
 
 
+def pick_wait_seconds(jobs, at=None):
+    """seconds until the earliest GitHub job blocked on COVER OPTIONS reaches PICK_WAIT_MIN (+60 s slack), 0 if one is due,
+    "NONE" if nothing waits for a pick (the cover-timer workflow sleeps this long, then runs pickdue)."""
+    at = at or datetime.now(timezone.utc)
+    waits = [(ts(j.get("updated", "")) + timedelta(minutes=PICK_WAIT_MIN, seconds=60) - at).total_seconds()
+             for j in jobs.values()
+             if j.get("status") == "blocked" and j.get("where") != "chat"
+             and re.match(r"COVER OPTIONS (\S+):", str(j.get("blocked", "")))]
+    return "NONE" if not waits else max(0, int(min(waits)))
+
+
 def cover_pick_fallback(jobs, reqs):
     """three cover options waiting for the editor (COVER-PLAYBOOK §11, editor 2026-12-01): a job blocked with
     "COVER OPTIONS <post slug>: …" and no pick after PICK_WAIT_MIN → a build-now revise "Cover option <studio's pick>" so the post
@@ -389,7 +400,7 @@ def cover_pick_fallback(jobs, reqs):
 # ---------------------------------------------------------------- commands
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue", "pickdue"])
+    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue", "pickdue", "pickwait"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
@@ -507,6 +518,10 @@ def main():
             except ValueError:
                 pass
         print(f"QUEUED {cover_pick_fallback(jobs, reqs) + worker_stall_retry(jobs, reqs)}")
+    elif a.cmd == "pickwait":
+        # 2026-12-18: GitHub ran 2 of build-now's 48 :11/:41 crons that day, so premarket-2026-12-18's pick still came 87 min
+        # after the block. engine/cover_timer: seconds until the earliest GitHub cover block falls due (+1 min), or NONE.
+        print(pick_wait_seconds(local_jobs()))
     elif a.cmd in ("list", "brief"):
         jobs = all_jobs(not a.no_fetch)
         live = [j for j in jobs.values() if j.get("status") in ("open", "blocked")]
