@@ -2,13 +2,13 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (premarket-2026-12-17, evening-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: lines overlap (-12 px) “deals in 6 days:” / “one signed”; slide 1: hero→body gap 24 px < 28 — “one signed” → “India closed talks with ”",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (premarket-2026-12-17, premarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: text outside the safe area (60–460 px of 1080) — “Chip stocks surged overnight. In”: rewrap or shorten",
  "posts": [
   "premarket-2026-12-17",
-  "evening-2026-12-17"
+  "premarket-2026-12-18"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-17T16:52:34Z"
+ "updated": "2026-12-18T03:43:44Z"
 }

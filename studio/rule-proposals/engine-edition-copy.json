@@ -2,13 +2,13 @@
  "id": "engine-edition-copy",
  "kind": "engine",
  "gate": "Edition copy",
- "why": "'Edition copy' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, midday-2026-12-17): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 5: name the subject in a short headline",
+ "why": "'Edition copy' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, premarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: dek repeats headline; slide 2: numbers outside fact ['+0.29%', '+3.86%']; slide 4: numbers outside fact ['−8%']; slide 5: numbers outside fact ['+7%']",
  "posts": [
   "postmarket-2026-12-16",
-  "midday-2026-12-17"
+  "premarket-2026-12-18"
  ],
  "status": "pending",
  "created": "2026-12-17T05:52:24Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-17T18:20:06Z"
+ "updated": "2026-12-18T03:43:44Z"
 }

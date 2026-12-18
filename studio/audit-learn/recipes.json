@@ -642,74 +642,6 @@
  ],
  "Plain English": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:45:23Z",
-   "changed": 78,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "STT"
-    },
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261130-173110-shots-09"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
-     "to": "A $1 million round trip costs $550 here — the world's highest toll."
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.date",
-     "from": "#474B5A",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": "#FFF4D6",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": "#FFF4D6",
-     "to": null
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FFF4D6",
-     "to": "#EAF0FB"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T19:01:30Z",
@@ -948,6 +880,24 @@
      "path": "slides[3].chromeColors.wmBg",
      "from": "#E4F1EC",
      "to": "#E1F2EB"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:42:34Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].copy[1]",
+     "from": "*Follow The Rupee Magazine for the morning read before the bell.*",
+     "to": "Follow The Rupee Magazine for the morning read before the bell."
+    },
+    {
+     "path": "slides[7].fact",
+     "from": null,
+     "to": ""
     }
    ]
   }
@@ -2825,39 +2775,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:03:38Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[6].chromeColors.brand",
-     "from": "#FBF7F2",
-     "to": "#22171B"
-    },
-    {
-     "path": "slides[6].chromeColors.swipe",
-     "from": "#FBF7F2",
-     "to": "#22171B"
-    },
-    {
-     "path": "slides[6].chromeColors.swipeBg",
-     "from": "#962019",
-     "to": "#F5EAE7"
-    },
-    {
-     "path": "slides[6].chromeColors.wm",
-     "from": "#FBF7F2",
-     "to": "#22171B"
-    },
-    {
-     "path": "slides[6].chromeColors.wmBg",
-     "from": "#962019",
-     "to": "#F5EAE7"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T05:54:55Z",
@@ -3086,6 +3003,74 @@
      "path": "slides[0].chromeColors.wm",
      "from": null,
      "to": "#16181D"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T03:41:05Z",
+   "changed": 35,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#17191E",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#17191E",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#17191E",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": "#17191E",
+     "to": null
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#17191E",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#F7F7F4",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#F7F7F4",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#F7F7F4",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": "#F7F7F4",
+     "to": null
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#F7F7F4",
+     "to": null
+    },
+    {
+     "path": "slides[3].chromeColors.brand",
+     "from": "#17191E",
+     "to": null
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#17191E",
+     "to": null
     }
    ]
   }

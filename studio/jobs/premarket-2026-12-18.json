@@ -43,18 +43,22 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-18T03:32:51Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-18T03:44:13Z"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-finish",
+ "stage": "slides",
  "next": "slides 2-8 fill + art",
- "updated": "2026-12-18T03:32:51Z",
+ "updated": "2026-12-18T03:44:13Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "1/8",
+ "progress": "",
  "cost": {
   "session_pct": 26.0,
   "weekly_pct": 2.0,
