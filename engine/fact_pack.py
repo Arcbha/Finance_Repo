@@ -184,13 +184,17 @@ def table(rows, texts_reg):
     return "\n".join(lines) + "\n"
 
 
-def draft(slug, brief=""):
+def draft(slug, brief="", quotes=()):
     import flash_agent
     texts = independent_sources(source_texts(slug))
     if len(texts) < 2:
         sys.exit("fewer than two sources fetched — run `fact_pack.py sources` first")
     ids = sorted(texts)[:MAX_SOURCES]
     body = "\n\n".join(f"=== {sid} ===\n{digest(texts[sid])}" for sid in ids)
+    if quotes:
+        brief += "\nUse dated market closes only if the exact close also appears in an article. Write '[index] closed at [value] on [day Mon]'."
+        for q in quotes:
+            brief += f"\n{q['name']} close {q['close']} on {q['date']}"
     msg = (f"Edition: {slug}. {brief}\n\n{body}\n\nReturn the JSON object now.")
     r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False)
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
@@ -199,6 +203,11 @@ def draft(slug, brief=""):
     rows = check(data.get("facts") or [], {k: texts[k] for k in ids})
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text())
+    if quotes:
+        from second_source import corroborate
+        corroborate(rows, quotes)
+        reg.extend(dict(q, id=f"M{i:02}") for i, q in enumerate(quotes, 1))
+        (d / "market-evidence.json").write_text(json.dumps(quotes, indent=2))
     (d / "facts.json").write_text(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "facts": rows,
                                               "usage": r.get("usage")}, indent=1, ensure_ascii=False) + "\n")
     (d / "facts.md").write_text(table(rows, reg))

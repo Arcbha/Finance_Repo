@@ -85,11 +85,13 @@ def morning(date, tmp):
     """Run in a scratch edition. Export verification counts only, never article bodies."""
     import fact_pack
     b = f"bench-morning-{date}"
-    fact_pack.sources(b, fact_pack.candidate_urls(b, 5))
+    import second_source
+    extra, quotes = second_source.discover(date)
+    fact_pack.sources(b, fact_pack.candidate_urls(b, 5) + extra)
     texts = fact_pack.source_texts(b)
-    counts = {"fetched": len(texts), "independent": len(fact_pack.independent_sources(texts))}
+    counts = {"additional_links": len(extra), "market_quotes": quotes, "fetched": len(texts), "independent": len(fact_pack.independent_sources(texts))}
     if counts["independent"] >= 2:
-        rows = with_relay(b, tmp / f"{b}.json", lambda: fact_pack.draft(b))
+        rows = with_relay(b, tmp / f"{b}.json", lambda: fact_pack.draft(b, quotes=quotes))
         counts.update({k: sum(r["status"] == k for r in rows) for k in ("OK", "HOLD", "DROPPED")})
         counts["evidence"] = [{"id": r.get("id"), "reason": r["reason"], "verified_in": r["verified_in"],
                                "cited": r["cited"], "figure_count": len(r["figures"])} for r in rows]
@@ -141,7 +143,7 @@ def report(results, billed, budget):
     # A balance delta may belong to an earlier run. Only the daily ledger reconciles it.
     day = time.strftime("%Y-%m-%d")
     if results and results[0].get("hybrid"):
-        day += "-hybrid"
+        day += "-fit-hybrid"
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{day}-copy.json").write_text(json.dumps({"budget": budget, "balance_delta_usd": billed, "billed_usd": None, "results": results}, indent=1,
                                                       ensure_ascii=False) + "\n")
