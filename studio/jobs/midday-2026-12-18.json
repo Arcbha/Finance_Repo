@@ -14,14 +14,18 @@
   {
    "stage": "copy-fix",
    "at": "2026-12-18T19:44:57Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-18T19:45:12Z"
   }
  ],
  "command": "/deepdive midday 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy-fix",
- "next": "colorist+cover options",
- "updated": "2026-12-18T19:44:57Z",
+ "stage": "copy",
+ "next": "colorist + cover options",
+ "updated": "2026-12-18T19:45:12Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
