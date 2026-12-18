@@ -125,8 +125,9 @@ def meaning_problem(s, clean, sources):
         old_fig = " ".join(x for x in re.split(r"(?<=[.!?;])\s+|\\n", old_field) if NUM.search(x))
         if not with_fig:
             continue
-        for word, rx in (("up", UP), ("down", DOWN)):
-            if rx.search(with_fig) and not rx.search(old_text):
+        signs = {f[0] for f in old_figs}          # a signed figure states its direction: "+3.86%" lets "rose" stand
+        for word, rx, sign in (("up", UP, {"+"}), ("down", DOWN, {"-", "−", "–"})):
+            if rx.search(with_fig) and not rx.search(old_text) and not signs & sign:
                 return f"field {field} says the figure went {word}; the slide and its fact never did"
         if len(NEG.findall(with_fig)) > len(NEG.findall(old_fig)):
             return f"field {field} adds a negation next to a figure"

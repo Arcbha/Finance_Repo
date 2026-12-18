@@ -43,6 +43,13 @@ def config():
             "essential_from": float(b.get("essential_from_usd", 0.12)), "margin": float(b.get("next_call_margin", 1.25))}
 
 
+def phase_on(name):
+    """a phase switch in economics.budget.phases is on when its value starts with "on" (2026-12-18: Phases 2 and 3 are built
+    behind switches and stay off until their measured reports)"""
+    econ = edition_budget.ECON or {}
+    return str(((econ.get("budget") or {}).get("phases") or {}).get(name, "")).lower().startswith("on")
+
+
 def factor():
     """the price factor for budget decisions: the DAYTIME rate (2026-12-18: DeepSeek bills about half from 16:30 to 00:30 UTC,
     full table price in the day; the old 0.57 average under-counted a daytime post — premarket-2026-12-18 $0.49 vs $0.77
