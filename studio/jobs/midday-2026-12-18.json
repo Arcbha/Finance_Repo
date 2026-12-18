@@ -1,93 +1,95 @@
 {
- "id": "midday-2026-12-18",
- "started": "2026-12-18T19:40:39Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-18T19:40:39Z",
-   "note": "/deepdive midday 2026-12-18"
-  },
-  {
-   "stage": "facts-plan",
-   "at": "2026-12-18T19:43:38Z"
-  },
-  {
-   "stage": "copy-fix",
-   "at": "2026-12-18T19:44:57Z"
-  },
-  {
-   "stage": "copy",
-   "at": "2026-12-18T19:45:12Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-18T19:45:20Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-18T19:58:16Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-18T19:58:59Z",
-   "note": "COVER OPTIONS midday-2026-12-18: two covers in RM Inbox (a stamp sheet · c Uday Kotak + hourglass)"
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-18T21:06:18Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-18T21:06:18Z"
-  },
-  {
-   "stage": "cover-finish",
-   "at": "2026-12-18T21:08:49Z"
-  },
-  {
-   "stage": "slides",
-   "at": "2026-12-18T21:19:15Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-18T21:25:11Z",
-   "note": "Cover a finished, loop shot. Left: cover type-over-motion 17% (≤15), cover headline 10 words, kicker/headline spacing, slide 1 type ladder, body/paragraph limits slides 3-4, Say-what-happened slides 3,4,7, no sameness review or desk final (Flash budget spent), Business face (no Uday Kotak photo), artShelf, slide-3 art/coverEcho, rulebook CTA line; cold read 3<4 (defined terms, 9.99% told twice)."
-  }
- ],
- "command": "/deepdive midday 2026-12-18",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-18T21:25:11Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "cost": {
-  "session_pct": 23.0,
-  "weekly_pct": 2.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-18",
+  "started": "2026-12-18T19:40:39Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-18T19:40:39Z",
+      "note": "/deepdive midday 2026-12-18"
+    },
+    {
+      "stage": "facts-plan",
+      "at": "2026-12-18T19:43:38Z"
+    },
+    {
+      "stage": "copy-fix",
+      "at": "2026-12-18T19:44:57Z"
+    },
+    {
+      "stage": "copy",
+      "at": "2026-12-18T19:45:12Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-18T19:45:20Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-18T19:58:16Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-18T19:58:59Z",
+      "note": "COVER OPTIONS midday-2026-12-18: two covers in RM Inbox (a stamp sheet · c Uday Kotak + hourglass)"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-18T21:06:18Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-18T21:06:18Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-18T21:08:49Z"
+    },
+    {
+      "stage": "slides",
+      "at": "2026-12-18T21:19:15Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-18T21:25:11Z",
+      "note": "Cover a finished, loop shot. Left: cover type-over-motion 17% (≤15), cover headline 10 words, kicker/headline spacing, slide 1 type ladder, body/paragraph limits slides 3-4, Say-what-happened slides 3,4,7, no sameness review or desk final (Flash budget spent), Business face (no Uday Kotak photo), artShelf, slide-3 art/coverEcho, rulebook CTA line; cold read 3<4 (defined terms, 9.99% told twice)."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 23.0,
+  "command": "/deepdive midday 2026-12-18",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-18T21:25:11Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
+    "session_pct": 9.0,
     "weekly_pct": 2.0,
-    "minutes": 22.8
-   }
-  },
-  "tokens": {
-   "input": 110,
-   "output": 34818,
-   "cache_read": 4501628,
-   "cache_write": 177891,
-   "total": 4714447
-  },
-  "minutes": 22.8,
-  "failovers": 0,
-  "finished": "2026-12-18T19:59:05+00:00",
-  "kind": "midday"
- }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 9.0,
+        "weekly_pct": 2.0,
+        "minutes": 20.3
+      }
+    },
+    "tokens": {
+      "input": 80,
+      "output": 18266,
+      "cache_read": 3207311,
+      "cache_write": 163175,
+      "total": 3388832
+    },
+    "minutes": 20.3,
+    "failovers": 0,
+    "finished": "2026-12-18T21:25:17+00:00",
+    "kind": "revise",
+    "total_pct": 32.0,
+    "runs": 2
+  }
 }
