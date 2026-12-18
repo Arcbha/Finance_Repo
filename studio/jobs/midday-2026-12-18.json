@@ -18,16 +18,20 @@
   {
    "stage": "copy",
    "at": "2026-12-18T19:45:12Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-18T19:45:20Z"
   }
  ],
  "command": "/deepdive midday 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "next": "colorist + cover options",
- "updated": "2026-12-18T19:45:12Z",
+ "stage": "cover-options",
+ "next": "editor picks cover a or c",
+ "updated": "2026-12-18T19:45:20Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "poster-artist",
  "progress": ""
 }
