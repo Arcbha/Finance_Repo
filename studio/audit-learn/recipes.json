@@ -2154,39 +2154,6 @@
  ],
  "Words per slide": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T18:17:54Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[6].bullets[1]",
-     "from": "**Possible, not certain** — firms could shrink India books",
-     "to": "**The risk** — firms could shrink India books"
-    },
-    {
-     "path": "slides[6].copy[0]",
-     "from": "Watch the desks that make the market.",
-     "to": "Watch the desks that make markets."
-    },
-    {
-     "path": "slides[6].copy[3]",
-     "from": "Possible, not certain — firms could shrink India books",
-     "to": "The risk — firms could shrink India books"
-    },
-    {
-     "path": "slides[6].heading",
-     "from": "Watch the desks that make the market.",
-     "to": "Watch the desks that make markets."
-    },
-    {
-     "path": "slides[6].text",
-     "from": "Watch the desks that make the market.",
-     "to": "Watch the desks that make markets."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T05:57:22Z",
@@ -2375,6 +2342,39 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
      "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T23:45:58Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "If you hold Indian stocks, Friday's gain left the week lower and the fear gauge ",
+     "to": "For Indian stock investors, Friday's gains still left the week lower and the fea"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Nifty rose 0.27% Friday, yet lost 0.75% on the week",
+     "to": "Nifty 50 rose 0.27% Friday, yet lost 0.75% on the week"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "If you hold IT stocks: Nifty IT gained 1.35%, its first rise in seven sessions.",
+     "to": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide an"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "If you follow sectors, Nifty PSU Bank rose 3.13% while Nifty Realty fell 1.83%.",
+     "to": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%. Nifty Pharma gained 1.48%"
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for the week Nifty lost and PSU banks won.",
+     "to": "Follow The Rupee Magazine for next week's market cards."
     }
    ]
   }
@@ -7482,19 +7482,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T17:49:09Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].dek",
-     "from": "The cap must hold every day, so a gold fall shrinks the cushion behind each loan",
-     "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:00:10Z",
    "changed": 2,
    "changes": [
@@ -7576,6 +7563,69 @@
      "path": "slides[6].dek",
      "from": "A weaker rupee makes imports dearer; the chip rally sets the tone.",
      "to": "For importers and travellers, a weaker rupee makes imports dearer; the chip rall"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T23:47:06Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "For Indian stock investors, Friday's gains still left the week lower and the fea",
+     "to": "For Indian stock investors, Friday's gains still left the week lower. The fear g"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Nifty 50 rose 0.27% Friday, yet lost 0.75% on the week",
+     "to": "Indian stock investors: Nifty 50 rose 0.27% Friday, lost 0.75% for the week"
+    },
+    {
+     "path": "slides[2].bullets[0]",
+     "from": null,
+     "to": "**Nifty IT:** the first rise in seven sessions, after six straight falls"
+    },
+    {
+     "path": "slides[2].bullets[0].text",
+     "from": "**Nifty IT:** up 1.35% to 32,692.70, after six straight falls",
+     "to": null
+    },
+    {
+     "path": "slides[2].bullets[1]",
+     "from": null,
+     "to": "**Index:** its bounce helped the Nifty 50 end Friday higher"
+    },
+    {
+     "path": "slides[2].bullets[1].text",
+     "from": "**Index:** its bounce helped the Nifty 50 end Friday higher",
+     "to": null
+    },
+    {
+     "path": "slides[2].bullets[2]",
+     "from": null,
+     "to": "**Who it affects:** people who hold IT stocks"
+    },
+    {
+     "path": "slides[2].bullets[2].text",
+     "from": "**Streak:** the first rise in seven sessions",
+     "to": null
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide an",
+     "to": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide. I"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%. Nifty Pharma gained 1.48%",
+     "to": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%, the biggest moves among s"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "PSU banks and pharma led; realty and private banks lagged",
+     "to": "Sector indices: PSU banks and pharma rose, realty and private banks fell"
     }
    ]
   }

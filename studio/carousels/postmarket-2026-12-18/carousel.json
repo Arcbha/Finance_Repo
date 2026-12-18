@@ -49,7 +49,14 @@
     "why": "the week fell; one group of banks held Friday up"
    },
    "title": "Nifty lost the week; state-run banks rescued Friday",
-   "dek": "Nifty slipped 0.75% this week, then rose 0.27% Friday as state-run banks led the rebound."
+   "dek": "Nifty slipped 0.75% this week, then rose 0.27% Friday as state-run banks led the rebound.",
+   "chromeColors": {
+    "wm": "#000000",
+    "brand": "#000000",
+    "swipe": "#FFFFFF",
+    "wmBg": "#E2F2EE",
+    "swipeBg": "#465063"
+   }
   },
   {
    "type": "clip",
@@ -60,8 +67,8 @@
    "component": "LOCK-IN",
    "who": "Indian equity investors",
    "cite": "n50cl",
-   "heading": "Nifty rose 0.27% Friday, yet lost 0.75% on the week",
-   "dek": "If you hold Indian stocks, Friday's gain left the week lower and the fear gauge down.",
+   "heading": "Indian stock investors: Nifty 50 rose 0.27% Friday, lost 0.75% for the week",
+   "dek": "For Indian stock investors, Friday's gains still left the week lower. The fear gauge also fell, showing calmer sentiment.",
    "block": "rows",
    "rows": [
     {
@@ -164,7 +171,7 @@
    "block": "bullets",
    "follow": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
    "heading": "Tech snapped a six-day slide and helped Nifty rise",
-   "dek": "If you hold IT stocks: Nifty IT gained 1.35%, its first rise in seven sessions.",
+   "dek": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide. It helped the Nifty 50 close higher on Friday.",
    "picture": {
     "subject": "an empty IT-park office floor, rows of dark desks and a single lit monitor",
     "kind": "place",
@@ -173,15 +180,9 @@
    },
    "factNote": "Public-sector banks drove the day: Nifty PSU Bank rose 3.13% to 9,575.10, the best sector on the board.",
    "bullets": [
-    {
-     "text": "**Nifty IT:** up 1.35% to 32,692.70, after six straight falls"
-    },
-    {
-     "text": "**Index:** its bounce helped the Nifty 50 end Friday higher"
-    },
-    {
-     "text": "**Streak:** the first rise in seven sessions"
-    }
+    "**Nifty IT:** the first rise in seven sessions, after six straight falls",
+    "**Index:** its bounce helped the Nifty 50 end Friday higher",
+    "**Who it affects:** people who hold IT stocks"
    ],
    "who": "IT stock holders",
    "src": "studio/carousels/postmarket-2026-12-18/build/slide-3.png",
@@ -207,8 +208,8 @@
    "component": "BODY 2",
    "who": "sector investors and traders",
    "cite": "psubk",
-   "heading": "PSU banks and pharma led; realty and private banks lagged",
-   "dek": "If you follow sectors, Nifty PSU Bank rose 3.13% while Nifty Realty fell 1.83%.",
+   "heading": "Sector indices: PSU banks and pharma rose, realty and private banks fell",
+   "dek": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%, the biggest moves among sector indices. Nifty Pharma gained 1.48% and Nifty Private Bank lost 0.46%.",
    "block": "rows",
    "rows": [
     {
@@ -424,7 +425,7 @@
    },
    "heading": "Nifty lost the week; PSU banks won Friday",
    "dek": "One page on Friday's close, before Monday's open.",
-   "line": "Follow The Rupee Magazine for the week Nifty lost and PSU banks won.",
+   "line": "Follow The Rupee Magazine for next week's market cards.",
    "cta": "We read every close for you.",
    "src": "studio/carousels/postmarket-2026-12-18/build/slide-8.png",
    "frame": 0,
