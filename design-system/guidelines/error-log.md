@@ -1140,3 +1140,12 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Rule: engine/codex_auth.sh carries a refreshed login through the job and a separate step saves it back to the secret
   (RM_SECRETS_TOKEN, fine-grained, Secrets read+write); an auth failure writes /tmp/codex_auth_failed and build_now.py says
   "Codex login expired"; provider_usage publishes reason "login" and RM Inbox shows the renew hint. Test: engine/test_codex_auth.py.
+
+## E-112 · 2026-12-18 · A mid-session index figure shipped as "17 Dec close"; fact checks verified 0 of 9 facts
+- Symptom: premarket-2026-12-18 slide 2 said "Nasdaq +3.86% 24,353.43 (17 Dec close)"; the close was 24,420.18, +4.14%.
+  The discovery bench verified 0 of 9 facts (5 single, 4 no match, even against the cited source).
+- Cause: Mint and ET both printed the same pre-close reading, so two-source agreement passed it; fig_meaning wanted the
+  exact digits ("4.1%" ≠ 4.14%) and the exact name ("FIIs" ≠ "foreign portfolio investors", "Nifty" ≠ "Nifty50").
+- Rule: a dated index close (second_source.corroborate, Yahoo) decides that index's level and % whatever the news said —
+  a mismatch drops the fact; a text may round its source (never add digits); names fold through fig_meaning.ALIASES.
+  Tests: engine/test_fig_meaning.py, engine/test_second_source.py test_close_overrides_news.
