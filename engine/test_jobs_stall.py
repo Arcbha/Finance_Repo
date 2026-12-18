@@ -61,6 +61,13 @@ class PickDueTests(unittest.TestCase):
         finally:
             jobs.BUILD, jobs.JOBS = old
 
+    def test_pick_wait_seconds(self):
+        j = job("midday-2026-12-18", "COVER OPTIONS midday-2026-12-18: two covers", mins_ago=40)
+        self.assertTrue(1200 <= jobs.pick_wait_seconds({j["id"]: j}) <= 1270)
+        due = job("evening-2026-12-18", "COVER OPTIONS evening-2026-12-18: two covers", mins_ago=70)
+        self.assertEqual(jobs.pick_wait_seconds({j["id"]: j, due["id"]: due}), 0)
+        self.assertEqual(jobs.pick_wait_seconds({}), "NONE")
+
 
 if __name__ == "__main__":
     unittest.main()

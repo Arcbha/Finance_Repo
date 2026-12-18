@@ -59,17 +59,7 @@ jobs:
         run: |
           # 2026-12-17: evening-2026-12-17's 60-min cover auto-pick waited for the hourly schedule.yml and came 100 min after the
           # block. This gate already runs twice an hour, so it queues a due pick / stall retry here (seconds; main's jobs only).
-          n=$(python3 engine/jobs.py pickdue | tee /dev/stderr | sed -n 's/^QUEUED //p')
-          [ "${n:-0}" -gt 0 ] || exit 0
-          git config user.name  "rm-scheduler[bot]"; git config user.email "rm-scheduler-bot@users.noreply.github.com"
-          git add -A studio/schedule/build studio/jobs
-          git diff --cached --quiet && exit 0
-          git commit -q -m "schedule: ${n} cover pick / stall retry queued for build-now"
-          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
-          for i in 1 2 3 4; do
-            git push -q "$url" HEAD:main && break
-            git pull -q --rebase "$url" main; sleep $((i*3))
-          done
+          bash engine/pickdue_push.sh || true
       - name: Is anything waiting?
         id: q
         run: |
@@ -262,6 +252,8 @@ jobs:
         run: |
           git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
           if [ "$(python engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "next request"; fi
+          # a post now waiting on the editor's cover pick: start its 60-min timer (GitHub's :11/:41 cron fires ~1 in 20, E-109)
+          if [ "$(python engine/jobs.py pickwait)" != "NONE" ]; then bash engine/dispatch.sh cover-timer.yml "cover pick timer"; fi
       - name: Refresh DeepSeek balance
         if: always() && steps.req.outputs.slug != ''
         continue-on-error: true

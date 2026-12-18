@@ -1116,3 +1116,9 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Symptom: 2026-12-16 posts cost $1.49–2.78 of DeepSeek each; five fix stages took 1,606 calls and $2.53 (midday fix-1 alone 646 calls, $1.32). The cheap 14–15 Dec runs had stopped at caps before finishing; finished posts on 10–11 Dec cost $0.43–0.81.
 - Cause: every worker wrote its own ~200-line build/make_pages.py per post (the day's two were ~90 % the same) and fixed the mechanical gates (header contrast, spacing, paragraphs, text on ground, follow footer) by hand, rendering and auditing after each edit.
 - Rule: the engine builds the slide pages (`engine/compose.py <slug> --audit`, mechanical gates pass by construction) and fixes what a rule can settle (`engine/autofix.py <slug>`, run by the planner after the first render); a fix stage batches all its edits and renders once; every run's stage rows are kept with the post and summarised in the run note (`engine/stage_report.py`, long stages flagged). Checks: engine/test_compose.py; gate "Fresh build" leaves engine-composed pages out (engine/sameness.py). No cap or stop was added (editor 2026-12-15).
+
+## E-109 · 2026-12-18 · the 60-min cover auto-pick still came at 87 min
+- Symptom: premarket-2026-12-18 blocked for cover options at 07:27 IST; the studio's pick was queued at 08:55 (87 min).
+- Cause: the pick ran only on clocks: build-now's :11/:41 cron (GitHub ran 2 of 48 that day), hourly schedule.yml, the 2-hourly kick.
+- Rule: a build that ends on a cover block starts `cover-timer.yml` (jobs.py pickwait → sleep → engine/pickdue_push.sh → build-now),
+  so the pick no longer depends on any cron. Test: engine/test_jobs_stall.py test_pick_wait_seconds.
