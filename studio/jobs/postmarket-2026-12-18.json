@@ -10,16 +10,20 @@
   {
    "stage": "picks-facts",
    "at": "2026-12-18T22:08:07Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-18T22:13:18Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks-facts",
- "updated": "2026-12-18T22:08:07Z",
+ "stage": "facts-plan",
+ "updated": "2026-12-18T22:13:18Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "desk picks, art auto, colorist/cover options"
+ "next": "draft copy"
 }
