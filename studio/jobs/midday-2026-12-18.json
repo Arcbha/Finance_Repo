@@ -40,14 +40,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-18T21:06:18Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-18T21:08:49Z"
   }
  ],
  "command": "/deepdive midday 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "next": "editor picks cover a or c",
- "updated": "2026-12-18T21:06:18Z",
+ "stage": "cover-finish",
+ "next": "slides 2-8 art + compose",
+ "updated": "2026-12-18T21:08:49Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

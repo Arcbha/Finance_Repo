@@ -2835,5 +2835,48 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-18-cover": {
+  "date": "2026-12-18",
+  "title": "Kotak can buy 9.99% of IndusInd. It has one year.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-18",
+  "story": "RBI's letter to Kotak Mahindra Bank lets it hold up to 9.99% of IndusInd Bank for one year; below 5% it has to ask RBI again. No price, no share count, no buyer, no date.",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "stamp sheet with hourglasses, the top row tears off as the 9.99% stake against a red postmark (a)"
+  ],
+  "newMove": null,
+  "palette": {
+   "ground": [
+    "#F2F1EC",
+    "#DCE6FA",
+    "#FBE3D2"
+   ],
+   "base": "#F2F1EC",
+   "type": "#121317",
+   "type_soft": "#44474F",
+   "accent": "#E2491B",
+   "accent_text": "#B83A0E",
+   "accent_hi": "#E2491B",
+   "counter": "#1F4BD1",
+   "counter_hi": "#1F4BD1",
+   "gain": "#1A3FB0",
+   "loss": "#B83A0E",
+   "hairline": "rgba(18,19,23,0.16)"
+  },
+  "fonts": [
+   "Archivo",
+   "Inter"
+  ],
+  "references": [
+   "studio/editor-assets/midday-2026-12-18/cover-bm-20261207-172447-shots-29"
+  ],
+  "file": "studio/posters/midday-2026-12-18-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

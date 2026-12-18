@@ -136,19 +136,6 @@
  ],
  "Carousel chrome zones": [
   {
-   "post": "evening-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T14:52:21Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "coverTest.language.medium",
-     "from": "risograph paper-print illustration",
-     "to": "illustration"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T18:58:27Z",
@@ -203,22 +190,20 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T21:08:42Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Editor art kept": [
-  {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T15:38:38Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/midday-2026-12-16-cover/assets/seedream/option-a-x2.10938.png",
-     "to": "assets/seedream/option-a-x2.10938.png"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-17-cover",
    "kind": "poster",
@@ -318,6 +303,19 @@
      "path": "html",
      "from": "concepts/a.html",
      "to": "poster.html"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T21:08:05Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "midday-2026-12-18-cover-a.png",
+     "to": "/studio/posters/midday-2026-12-18-cover/assets/seedream/midday-2026-12-18-cover-"
     }
    ]
   }
@@ -6095,17 +6093,6 @@
  ],
  "Figures cited": [
   {
-   "post": "premarket-2026-12-10-cover",
-   "kind": "poster",
-   "at": "2026-12-10T04:12:43Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12-cover",
    "kind": "poster",
    "at": "2026-12-12T09:30:31Z",
@@ -6245,6 +6232,29 @@
      "path": "facts[1].text",
      "from": null,
      "to": "$1 million"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T21:07:51Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": null,
+     "to": "assets/seedream/midday-2026-12-18-cover-a.png"
+    },
+    {
+     "path": "facts[0].cite",
+     "from": null,
+     "to": "Business Standard https://www.business-standard.com/companies/news/rbi-allows-ko"
+    },
+    {
+     "path": "facts[0].text",
+     "from": null,
+     "to": "RBI letter dated 18 Dec 2026 lets Kotak Mahindra Bank hold up to 9.99% of IndusI"
     }
    ]
   }
@@ -8847,30 +8857,6 @@
  ],
  "Cover readability": [
   {
-   "post": "postmarket-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-17T06:57:18Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "dek",
-     "from": "The India–EU investment pact ended without a deal. The Sensex slid 861 points, a",
-     "to": "The India–EU investment pact ended without a deal."
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T12:02:22Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18-cover",
    "kind": "poster",
    "at": "2026-12-18T03:32:23Z",
@@ -8912,6 +8898,85 @@
      "path": "title",
      "from": "Chip stocks surged overnight. India's open points up.",
      "to": "Chips surged. India opens up."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T21:07:38Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "coverTest.artwork.chose",
+     "from": null,
+     "to": "bm-20261207-172447-shots-29"
+    },
+    {
+     "path": "coverTest.artwork.looked",
+     "from": null,
+     "to": "bm-20261207-172447-shots-29"
+    },
+    {
+     "path": "coverTest.focal",
+     "from": "the torn top stamp row lifting off the sheet under the postmark (a) / Uday Kotak",
+     "to": "the torn top stamp row lifting off the sheet under the red postmark"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": null,
+     "to": "the top row of stamps tears off the sheet against the postmark; the headline set"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": null,
+     "to": "perforated sheet of hourglass stamps in fine black ink stipple, plain stamp pape"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": null,
+     "to": "stipple ink on stamp paper"
+    },
+    {
+     "path": "coverTest.mode",
+     "from": null,
+     "to": "reimagine"
+    },
+    {
+     "path": "coverTest.style",
+     "from": "stippled ink on stamp paper (a) / two-ink riso print on paper (c)",
+     "to": "stippled ink on stamp paper"
+    },
+    {
+     "path": "coverTest.why",
+     "from": null,
+     "to": "editor final pick: option a, the stamp sheet"
+    },
+    {
+     "path": "motion.action",
+     "from": null,
+     "to": "the torn top row of stamps lifts and tears slowly upward off the perforated shee"
+    },
+    {
+     "path": "motion.engine",
+     "from": null,
+     "to": "seedance"
+    },
+    {
+     "path": "motion.loop",
+     "from": null,
+     "to": "cycle"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-18T21:08:37Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
