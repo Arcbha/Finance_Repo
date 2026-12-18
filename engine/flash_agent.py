@@ -41,7 +41,7 @@ KEEP_RECENT = 8            # tool results (and their calls) that are never trimm
 HANDOVER_CALLS = int(os.environ.get("RM_FLASH_HANDOVER") or edition_budget.ECON.get("handover_calls") or 50)  # fresh context every N calls: the work goes on, never a stop
 FIX_STAGE = re.compile(r"^(fix|repair)", re.I)   # editor 2026-12-18 (Phase 1): repairs are the engine's (engine/repair.py) first
 FIX_TURNS = 40             # a worker fix stage after the engine repair: one targeted pass, never the 344-call loop of 2026-12-18
-ESSENTIAL = ["1"]          # x-rm-essential on every request of this stage (engine/post_budget.py: optional work stops at $0.12)
+ESSENTIAL = ["1"]          # x-rm-essential on every request of this stage (engine/post_budget.py: optional work stops at $0.12 only under enforcement)
 GATE_ROUNDS = 3            # a gate failing this many audits in a row inside one stage goes back to the planner (loop guard)
 READER_ROLES = {"freshness", "desk-editor", "cold-reader", "critic", "voice-coach"}
 

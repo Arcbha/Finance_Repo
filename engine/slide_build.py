@@ -234,6 +234,8 @@ def request(spec, nums, pack, allowed, brief, fails=None):
         row = {"n": n, "word_limit": slide_word_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
                "fixed_block": s.get("block") if s.get("blockFixed") else None,
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
+        if s.get("lockedCopy"):
+            row["keep_verbatim"] = s["lockedCopy"]
         if fails:
             row["current"] = {k: s.get(k) for k in FIELDS if s.get(k)}
             row["fix"] = fails.get(n)
@@ -241,7 +243,9 @@ def request(spec, nums, pack, allowed, brief, fails=None):
     used = {c for n in nums for c in cites(sl[n - 1])}
     table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK")} for k, v in pack.items() if k in used or not used]
     vis = "\n\n".join(brief[n] for n in nums if n in brief)
-    return (f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n"
+    from editorial_trial import voice_hints
+    return (f"{voice_hints()}\nFor keep_verbatim fields, leave wording untouched and use the remaining words for the body.\n"
+            f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n"
             f"Story: {json.dumps(spec.get('structure') or spec.get('story') or '', ensure_ascii=False)[:600]}\n"
             f"Allowed layouts: {', '.join(allowed)}\n\nFact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
             f"Slides to {'fix (change only what each fix line names)' if fails else 'write'}:\n"
@@ -259,7 +263,7 @@ def merge(spec, nums, answer):
         s = sl[n - 1]
         fixed = s.get("block") if s.get("blockFixed") else None
         for k in FIELDS:
-            if k in a and a[k] not in (None, "", [], {}):
+            if k not in (s.get("lockedCopy") or {}) and k in a and a[k] not in (None, "", [], {}):
                 s[k] = a[k]
         if fixed:
             s["block"] = fixed
@@ -325,6 +329,15 @@ def art(slug, nums=None):
         if bad:                                     # never pay for a picture of words that still fail (2026-12-18 review)
             print(f"slide {n}: no picture while its words fail — {bad[0]}")
             continue
+        trial = post_budget.phase_on("6_image_trial")
+        if trial:
+            import image_trial
+            echo = image_trial.echo(ROOT, slug, n, s)
+            if echo:
+                s["seedreamAssets"] = [echo]
+                save(slug, spec)
+                image_trial.record(folder(slug), n, "cover-echo", echo)
+                continue
         refs = [r for r in (s.get("artRefs") or []) if (ROOT / r).exists()]
         cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", f"{slug}-s{n}"[:80].lower(), "--slide-number", str(n),
                "--prompt", s["art"]] + sum((["--ref", r] for r in refs), [])
@@ -332,9 +345,12 @@ def art(slug, nums=None):
         if r.returncode:
             print(f"slide {n}: Seedream failed: {(r.stderr or r.stdout).strip()[-200:]}")
             continue
-        path = json.loads(r.stdout.strip().splitlines()[-1]).get("path")
+        result = json.loads(r.stdout.strip().splitlines()[-1])
+        path = result.get("path")
         if path:
             s["seedreamAssets"] = [path]
+            if trial:
+                image_trial.record(folder(slug), n, "reused" if result.get("reused") else "generated", path, result.get("usage"))
             made += 1
             save(slug, spec)
     print(f"{made} picture(s) made")
