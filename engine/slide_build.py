@@ -64,11 +64,13 @@ def layouts():
 
 
 def words(x):
-    if isinstance(x, dict):
-        return sum(words(v) for k, v in x.items() if k in ("name", "value", "change", "text"))
+    if isinstance(x, dict):            # a row / item: its printed cells; a slide's public fields: all of them
+        keys = ("name", "value", "change", "text") if any(k in x for k in ("name", "value", "text")) else x.keys()
+        return sum(words(x[k]) for k in keys if k in x)
     if isinstance(x, list):
         return sum(words(i) for i in x)
-    return len(re.findall(r"[\w₹$%.,+\-−]+", str(x or "")))
+    import carousel
+    return carousel.words(str(x or "").replace("*", ""))       # the audit's own count ("Words per slide")
 
 
 def facts(slug):
