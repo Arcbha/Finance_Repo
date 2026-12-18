@@ -57,6 +57,8 @@ def prepare(slug, hybrid=False):
         s = spec["slides"][n - 1]
         if s.get("block") in ("numbered", "bullets") and n in (6, 7) and str(spec.get("kind", slug)).startswith("postmarket"):
             s["blockFixed"] = True                          # post-market 6 and 7 are permanent formats
+        if hybrid:
+            s["shippedWords"] = slide_build.visible_words(s)
         s["role"] = s.get("kicker") or s.get("slot")          # the planner's skeleton names each slide's role
         for k in WORDS:
             s.pop(k, None)
@@ -143,7 +145,7 @@ def report(results, billed, budget):
     # A balance delta may belong to an earlier run. Only the daily ledger reconciles it.
     day = time.strftime("%Y-%m-%d")
     if results and results[0].get("hybrid"):
-        day += "-fit-hybrid"
+        day += "-bounded-hybrid"
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{day}-copy.json").write_text(json.dumps({"budget": budget, "balance_delta_usd": billed, "billed_usd": None, "results": results}, indent=1,
                                                       ensure_ascii=False) + "\n")

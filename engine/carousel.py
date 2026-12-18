@@ -1883,6 +1883,10 @@ def audit(slug, d, spec, slides, theme, meas):
         vals += [s] if s["type"] == "cover" and s.get("figure") else []
         uncited += [f"{i}" for v in vals if not str(v.get("cite", "")).strip()]
     check("Every figure cited", not uncited, ("uncited on slide " + ", ".join(sorted(set(uncited)))) if uncited else "all cite notes", "cite on every value")
+    import second_source
+    close_errors = second_source.check_rows(slug, slides)
+    if close_errors:
+        check("Dated index close", False, "; ".join(close_errors), "match the dated market close and change")
     heroes = {}
     for i, m in enumerate(meas, 1):
         for x in m:

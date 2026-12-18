@@ -117,6 +117,14 @@ def open_slides(spec, nums=None, overwrite=False):
     return out
 
 
+def copy_limit(s):
+    limit = slide_word_limit(s)
+    original = s.get("shippedWords")
+    if s.get("lockedCopy") and isinstance(original, int) and original > 0:
+        return min(limit, original)
+    return limit
+
+
 def visible_words(s):
     """Count the active composer block. Historical copy arrays can mirror the entire slide."""
     key = {"numbered": "items", "para": "copy"}.get(s.get("block"), s.get("block"))
@@ -166,6 +174,8 @@ def problems(n, s, prev, nxt, pack, allowed):
             out.append("every row needs a name and a value")
     total = visible_words(s)
     limit = slide_word_limit(s)
+    if total > copy_limit(s) and total <= limit:
+        out.append(f"{total} words exceed the shipped length of {copy_limit(s)}")
     if total > limit:
         out.append(f"{total} words on the slide (≤ {limit})")
     pic = s.get("picture") if isinstance(s.get("picture"), dict) else {}
@@ -234,14 +244,14 @@ def request(spec, nums, pack, allowed, brief, fails=None):
     want = []
     for n in nums:
         s = sl[n - 1]
-        row = {"n": n, "word_limit": slide_word_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
+        row = {"n": n, "word_limit": copy_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
                "fixed_block": s.get("block") if s.get("blockFixed") else None,
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
             remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)))
             row["remaining_body_words"] = remaining
-            target = max(0, remaining - 3)
+            target = max(0, remaining - 4)
             row["body_target"] = target
             row["max_words_each_including_figures"] = {str(count): target // count for count in (3, 4, 5)}
         if fails:
@@ -266,7 +276,7 @@ def request(spec, nums, pack, allowed, brief, fails=None):
 
 def fit_body(s):
     """Remove redundant wording only. Never truncate a row, number, required item or qualifier."""
-    if visible_words(s) <= slide_word_limit(s):
+    if visible_words(s) <= copy_limit(s):
         return
     key = {"bullets": "bullets", "para": "copy", "numbered": "items"}.get(s.get("block"))
     if not key or not isinstance(s.get(key), list):

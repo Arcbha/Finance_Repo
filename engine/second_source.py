@@ -76,23 +76,26 @@ def closes(name, symbol, day, fetch=morning.fetch):
             "change": f"{100*(close/previous-1):+.2f}%"}
 
 
-def discover(date):
-    snapshot = json.loads((morning.OUT / date / "candidates.json").read_text())
-    feeds = json.loads(morning.CFG.read_text())["feeds"] + OFFICIAL
-    day = datetime.fromisoformat(snapshot["since"])
-    title = " ".join(c["headline"] for c in snapshot["candidates"][:5])
+def session_quotes(day, names=None):
     def market(pair):
         name, symbol = pair
-        import fig_meaning
-        if not fig_meaning.canon({name}, name) & fig_meaning.canon(fig_meaning.names(title), title):
-            return None                       # "Nifty 50" is "Nifty" in a headline, "Dow Jones" is "Dow"
+        if names is not None and name not in names:
+            return None
         try:
             return closes(name, symbol, day)
         except (ValueError, OSError, KeyError, IndexError, TypeError):
             return None
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        return list(filter(None, pool.map(market, INDICES.items())))
+
+
+def discover(date):
+    snapshot = json.loads((morning.OUT / date / "candidates.json").read_text())
+    feeds = json.loads(morning.CFG.read_text())["feeds"] + OFFICIAL
+    day = datetime.fromisoformat(snapshot["since"])
     with ThreadPoolExecutor(max_workers=4) as pool:
         groups = list(pool.map(feed_items, feeds))
-        quotes = list(filter(None, pool.map(market, INDICES.items())))
+    quotes = session_quotes(day)
     return related(snapshot, [item for group in groups for item in group]), quotes
 
 
@@ -114,8 +117,11 @@ def corroborate(rows, quotes):
             key = fig_meaning.canon({q["name"]}, q["name"])
             date = datetime.fromisoformat(q["date"])
             days = {(int(d), m[:3].lower()) for d, m in DAY.findall(text)}
-            if days and (date.day, f"{date:%b}".lower()) not in days:
+            years = set(re.findall(r"\b(?:19|20)\d{2}\b", text))
+            if days != {(date.day, f"{date:%b}".lower())} or (years and years != {str(date.year)}):
                 continue                                   # the fact is about another session
+            if NOT_CLOSE.search(text) or re.search(r"\b(?:Nasdaq[ -]?100|Nifty (?:IT|Bank|Auto|Midcap|Next)|Bank Nifty|YTD|year.on.year|weekly|month.to.date)\b", text, re.I):
+                continue
             figures = fig_meaning.read(text, fact_pack.NOT_FIGURES)
             mine = [f for f in figures if f["names"] & key and not NOT_CLOSE.search(f["clause"])
                     and f["unit"] in ("", "%")]
@@ -139,6 +145,65 @@ def corroborate(rows, quotes):
             row.setdefault("verified_in", [])
             if f"M{i:02}" not in row["verified_in"]:
                 row["verified_in"].append(f"M{i:02}")
-            if len(mine) == len(figures):
+            # A price feed cannot verify a causal explanation or an unrelated company claim.
+            bare_close = re.fullmatch(re.escape(q["name"]) + r" (?:closed|ended) at [\d,.]+ on \d{1,2} [a-z]+(?: \d{4})?\.?", text, re.I)
+            if len(mine) == len(figures) and bare_close:
                 row.update(status="OK", reason="dated_market_close")
-            break
+
+
+def saved_quotes(slug):
+    if not re.fullmatch(r"premarket-\d{4}-\d{2}-\d{2}", slug):
+        return []
+    try:
+        snapshot = json.loads((morning.OUT / slug[-10:] / "candidates.json").read_text())
+        day = datetime.fromisoformat(snapshot["since"])
+    except (OSError, ValueError, KeyError):
+        from datetime import date
+        day = morning.last_close(date.fromisoformat(slug[-10:]))
+    path = morning.ROOT / "studio/carousels" / slug / "market-evidence.json"
+    if path.exists():
+        quotes = json.loads(path.read_text())
+        if quotes and all(q.get("date") == day.date().isoformat() for q in quotes):
+            return quotes
+    quotes = session_quotes(day)
+    if quotes:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(quotes, indent=2) + "\n")
+    return quotes
+
+
+INDEX_LABEL = re.compile(r"^(Nasdaq(?: Composite)?|S&P 500|Dow(?: Jones)?|Nifty(?: 50)?|Sensex)(?:\s+vs\.? (?:prior|previous) close|\s+close)?[,]?\s+(?:on )?\d{1,2} [A-Za-z]+(?: \d{4})?$", re.I)
+
+
+def check_rows(slug, slides):
+    """Validate displayed dated close rows even when facts were prepared manually."""
+    if not re.fullmatch(r"premarket-\d{4}-\d{2}-\d{2}", slug):
+        return []
+    from fig_meaning import same_number
+    problems = []
+    quotes = None
+    for i, slide in enumerate(slides, 1):
+        for row in slide.get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            label = str(row.get("name", "")).replace("*", "").strip()
+            match = INDEX_LABEL.fullmatch(label)
+            if not match:
+                continue
+            if quotes is None:
+                quotes = saved_quotes(slug)
+            symbol = match[1].lower().replace(" composite", "")
+            symbol = {"dow": "dow jones", "nifty": "nifty 50"}.get(symbol, symbol)
+            q = next((x for x in quotes if x["name"].lower() == symbol), None)
+            date = datetime.fromisoformat(q["date"]) if q else None
+            day = DAY.search(label)
+            if not date or not day or (int(day[1]), day[2].lower()) != (date.day, date.strftime("%b").lower()) or (
+                    re.search(r"\d{4}$", label) and not label.endswith(str(date.year))):
+                problems.append(f"slide {i} {label}: no matching session evidence")
+                continue
+            level, change = (str(row.get(k) or "").replace(",", "").replace("−", "-").replace("*", "").strip()
+                             for k in ("value", "change"))
+            if not same_number(q["close"], level) or (change and (not change.endswith("%") or
+                    not same_number(q["change"][:-1], change[:-1]))):
+                problems.append(f"slide {i} {label}: expected {q['close']} ({q['change']})")
+    return problems

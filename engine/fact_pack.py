@@ -184,7 +184,10 @@ def table(rows, texts_reg):
     return "\n".join(lines) + "\n"
 
 
-def draft(slug, brief="", quotes=()):
+def draft(slug, brief="", quotes=None):
+    if quotes is None:
+        import second_source
+        quotes = second_source.saved_quotes(slug)
     import flash_agent
     texts = independent_sources(source_texts(slug))
     if len(texts) < 2:
@@ -192,7 +195,7 @@ def draft(slug, brief="", quotes=()):
     ids = sorted(texts)[:MAX_SOURCES]
     body = "\n\n".join(f"=== {sid} ===\n{digest(texts[sid])}" for sid in ids)
     if quotes:
-        brief += "\nUse dated market closes only if the exact close also appears in an article. Write '[index] closed at [value] on [day Mon]'."
+        brief += "\nFor indices discussed in the articles, use the dated exchange-session close below. Never label an intraday figure as the close. Do not invent a news citation. Write '[index] closed at [value] on [day Mon]'."
         for q in quotes:
             brief += f"\n{q['name']} close {q['close']} on {q['date']}"
     msg = (f"Edition: {slug}. {brief}\n\n{body}\n\nReturn the JSON object now.")
