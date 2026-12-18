@@ -57,6 +57,7 @@ def prepare(slug):
         s = spec["slides"][n - 1]
         if s.get("block") in ("numbered", "bullets") and n in (6, 7) and str(spec.get("kind", slug)).startswith("postmarket"):
             s["blockFixed"] = True                          # post-market 6 and 7 are permanent formats
+        s["role"] = s.get("kicker") or s.get("slot")          # the planner's skeleton names each slide's role
         for k in WORDS:
             s.pop(k, None)
         if not s.get("blockFixed"):

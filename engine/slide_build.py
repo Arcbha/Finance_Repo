@@ -45,7 +45,10 @@ what it means for the reader>", "block": "rows|numbered|bullets|para", "rows": [
 "items": ["…"], "bullets": ["…"], "copy": ["…"], "picture": {"subject": "<what the picture shows>", "kind": "literal|metaphor",
 "why": "<why it tells this slide>", "medium": "<the post's medium>"}, "art": "<the image prompt: subject, composition,
 light, ground; no letters, numbers or logos in the picture>", "motif": "<the post's motif>"}}}.
-Rules: every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
+Rules: each slide keeps its ROLE (e.g. "five moves" = a numbered list of five moves, "what to watch" = tomorrow's triggers),
+never one fact in its place; a heading says what happened and why it matters in plain words, the figure where it helps — not a
+data label; explain any term a 14-year-old would not know (ISDS, GIFT Nifty, buyback) or leave it out; count words over kicker,
+heading, dek and every row cell, item and bullet (≤ 50); every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
 keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); ≤ 50 words a
 slide in all; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
 
@@ -215,7 +218,7 @@ def request(spec, nums, pack, allowed, brief, fails=None):
     want = []
     for n in nums:
         s = sl[n - 1]
-        row = {"n": n, "slot": s.get("slot"), "kind": s.get("kind"), "cite": cites(s), "who": s.get("who"),
+        row = {"n": n, "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
                "fixed_block": s.get("block") if s.get("blockFixed") else None,
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
         if fails:
