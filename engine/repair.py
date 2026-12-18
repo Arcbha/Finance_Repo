@@ -12,7 +12,8 @@ Why: premarket-2026-12-18's two fix stages were DeepSeek workers in a shell loop
      (art, cover, review agents). A worker fix stage (engine/flash_agent.py --stage fix…) runs only after this, capped at 40 calls.
 Every DeepSeek call goes through the relay, so the post budget (engine/post_budget.py) holds: past the ceiling the copy step is
 skipped and the hand-on says so; optional gates are skipped past the essential mark.
-Exit 0 nothing mandatory left · 3 mandatory gate(s) still failing (the planner blocks the job with them) · 1 error.
+Exit 0 nothing mandatory left · 3 mandatory gate(s) still failing (the planner blocks the job with them) · 1 error, or the audit
+crashed / wrote no fresh audit.txt (a repair is accepted only on a finished audit; a copy repair whose audit fails is rolled back).
 
   python3 engine/repair.py <slug> [--no-ai] [--attempts 2]
 """
@@ -34,6 +35,14 @@ CLASSES = json.loads((ROOT / "studio/audit-classes.json").read_text())
 TEXT_FIELDS = ("title", "sub", "dek", "heading", "line", "kicker", "para", "head", "text", "followLine")
 LIST_FIELDS = ("items", "bullets")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+# a figure with its sign and unit (2026-12-18 review: "Profit fell -5%" → "Profit rose +5%" passed a digits-only check)
+FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|x\b|pts|points|"
+                 r"trillion|tn\b)?", re.I)
+UP = re.compile(r"\b(rose|rise|rises|rising|up|gain|gains|gained|higher|jump|jumped|jumps|surge|surged|surges|climb|climbed|"
+                r"rally|rallied|increase|increased|grew|grow|growth|advance|advanced|beat|beats|record high|soar|soared|boost|lifted|lift)\b", re.I)
+DOWN = re.compile(r"\b(fell|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|slump|slumped|slid|slide|lose|lost|"
+                  r"loss|losses|cut|shrank|shrink|miss|missed|weak|weaker|plunge|plunged|sank|sink|tumble|tumbled|cooled|warning)\b", re.I)
+NEG = re.compile(r"\b(not|no|never|none|without)\b|n't", re.I)
 SYSTEM = """You fix the words of ONE slide of an Instagram carousel for Indian retail investors (The Rupee Magazine).
 Return ONLY a JSON object, no prose: {"set": {"<field>": <new value>}, "why": "<one line>"}.
 Change only the fields needed to clear the listed failures; leave everything else out of "set".
@@ -83,6 +92,50 @@ def numbers(x):
     return set(n.replace(",", "") for n in NUM.findall(json.dumps(x, ensure_ascii=False)))
 
 
+def figures(text):
+    """{(sign, currency, number, unit)} — a figure keeps its sign, currency and unit"""
+    out = set()
+    for sign, cur, num, unit in FIG.findall(text):
+        sign = {"−": "-", "–": "-"}.get(sign, sign)
+        out.add((sign, cur, num.replace(",", ""), (unit or "").lower()))
+    return out
+
+
+def meaning_problem(s, clean, sources):
+    """a rewrite may change words, never what the figures say: no figure with a new sign or unit, no new direction (up/down)
+    the slide and its fact never stated, no new negation"""
+    old_text = json.dumps(public(s), ensure_ascii=False) + " " + json.dumps(sources, ensure_ascii=False)
+    old_figs = figures(old_text)
+    for field, value in clean.items():
+        old_field = json.dumps(s.get(field, ""), ensure_ascii=False)
+        new = json.dumps(value, ensure_ascii=False)
+        for sign, cur, num, unit in figures(new):
+            same = [f for f in old_figs if f[2] == num]
+            if not same:
+                continue
+            if sign and not any(f[0] == sign for f in same):
+                return f"figure {sign}{num}{unit} changes its sign"
+            if unit and not any(f[3] == unit for f in same):
+                return f"figure {num}{unit} changes its unit"
+            if cur and not any(f[1] == cur for f in same):
+                return f"figure {cur}{num} changes its currency"
+        # direction and negation are judged where a figure is: a sentence that carries a number (words around a story,
+        # "cooled the chip rally", stay free)
+        with_fig = " ".join(x for x in re.split(r"(?<=[.!?;])\s+|\\n", new) if NUM.search(x))
+        old_fig = " ".join(x for x in re.split(r"(?<=[.!?;])\s+|\\n", old_field) if NUM.search(x))
+        if not with_fig:
+            continue
+        for word, rx in (("up", UP), ("down", DOWN)):
+            if rx.search(with_fig) and not rx.search(old_text):
+                return f"field {field} says the figure went {word}; the slide and its fact never did"
+        if len(NEG.findall(with_fig)) > len(NEG.findall(old_fig)):
+            return f"field {field} adds a negation next to a figure"
+        if (UP.search(with_fig) and DOWN.search(old_fig) and not UP.search(old_fig)) or \
+                (DOWN.search(with_fig) and UP.search(old_fig) and not DOWN.search(old_fig)):
+            return f"field {field} turns the direction of a figure around"
+    return ""
+
+
 def check_patch(s, patch, sources):
     """(clean patch, problem) — only word fields, figures locked"""
     if not isinstance(patch, dict) or not patch:
@@ -106,6 +159,9 @@ def check_patch(s, patch, sources):
     new_nums = numbers(clean) - numbers(public(s)) - numbers(sources)
     if new_nums:
         return None, f"new figure(s) {sorted(new_nums)[:4]} not in the slide or its fact"
+    meaning = meaning_problem(s, clean, sources)
+    if meaning:
+        return None, meaning
     if re.search(r"\b(Economic Times|ET Markets|Mint|Livemint|Moneycontrol|Reuters|Bloomberg)\b", json.dumps(clean)):
         return None, "names a news source"
     return clean, ""
@@ -128,8 +184,20 @@ def ask(slide_json, lines):
         return {}, used
 
 
+class AuditFailed(Exception):
+    """carousel.py crashed or wrote no new audit.txt: its verdict cannot be trusted (2026-12-18 review)"""
+
+
 def audit(slug):
-    subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), slug, "--no-preview"], cwd=ROOT, capture_output=True, text=True)
+    """one render + audit; raises AuditFailed unless it finished and wrote a fresh audit.txt"""
+    f = ROOT / "studio/carousels" / slug / "audit.txt"
+    before = f.stat().st_mtime if f.exists() else 0
+    r = subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), slug, "--no-preview"], cwd=ROOT, capture_output=True,
+                       text=True)
+    err = (r.stderr or "") + (r.stdout or "")
+    if "Traceback (most recent call last)" in err or not f.exists() or f.stat().st_mtime <= before:
+        tail = [l for l in err.strip().splitlines() if l.strip()][-1:] or [f"exit {r.returncode}"]
+        raise AuditFailed(f"the audit did not finish ({tail[0][:200]})")
 
 
 def log_row(slug, calls, used, status, notes):
@@ -155,8 +223,12 @@ def main():
     cj = d / "carousel.json"
     if not cj.is_file():
         sys.exit(f"no {cj}")
-    if not (d / "audit.txt").is_file():
-        audit(a.slug)
+    try:
+        if not (d / "audit.txt").is_file():
+            audit(a.slug)
+    except AuditFailed as exc:
+        print(f"AUDIT FAILED: {exc} — nothing repaired")
+        sys.exit(1)
 
     # 1 · mechanical (no AI)
     r = subprocess.run([sys.executable, str(ROOT / "engine/autofix.py"), a.slug], cwd=ROOT, capture_output=True, text=True)
@@ -164,7 +236,10 @@ def main():
 
     # 2 · copy, one tool-free call per slide, at most --attempts, stop on no progress
     used = {"input": 0, "output": 0, "cache_read": 0}
-    calls, tries, budget_note = 0, {}, ""
+    calls, tries, budget_note, audit_failed = 0, {}, "", ""
+    if r.returncode != 0:
+        audit_failed = ([l for l in r.stdout.splitlines() if l.startswith("AUDIT FAILED")]
+                                        or ["autofix did not finish: " + ((r.stderr or "").strip().splitlines() or ["?"])[-1][:200]])[0]
     last = {}
     for attempt in range(a.attempts):
         bad = autofix.failing(d)
@@ -178,7 +253,7 @@ def main():
                 if compose.composable(S[n - 1], n, N) and not (d / "build" / f"custom-{n}.html").exists():
                     per_slide.setdefault(n, []).append(line[2:])
         todo = {n: ls for n, ls in per_slide.items() if last.get(n) != ls and tries.get(n, 0) < a.attempts}
-        if not todo or a.no_ai or budget_note:
+        if not todo or a.no_ai or budget_note or audit_failed:
             break
         changed = []
         for n, lines in sorted(todo.items()):
@@ -205,23 +280,36 @@ def main():
             notes.append(f"slide {n}: {', '.join(patch)} rewritten — {str(answer.get('why', ''))[:90]}")
         if not changed:
             break
+        backup = cj.read_text()
         cj.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
         subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), a.slug, "--slides", ",".join(map(str, changed))],
                        cwd=ROOT, capture_output=True, text=True)
-        audit(a.slug)
+        try:
+            audit(a.slug)
+        except AuditFailed as exc:
+            # a repair whose audit cannot be read is not accepted: put the words back and re-render those slides
+            cj.write_text(backup)
+            subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), a.slug, "--slides", ",".join(map(str, changed))],
+                           cwd=ROOT, capture_output=True, text=True)
+            notes.append(f"AUDIT FAILED after the copy repair of slide(s) {','.join(map(str, changed))}: {exc} — rolled back")
+            audit_failed = str(exc)
+            break
 
     # 3 · the hand-on: what is left, mandatory first
     left = autofix.failing(d)
     rows = [{"gate": g, "mandatory": mandatory(g), "repair": kind(g), "line": l[2:][:300]} for g, l in left.items()]
     rows.sort(key=lambda r: (not r["mandatory"], r["repair"]))
     hand = {"slug": a.slug, "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "left": rows, "ai_calls": calls, "budget": budget_note,
-            "notes": notes}
+            "audit_failed": audit_failed, "notes": notes}
     out = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"repair-{a.slug}.json"
     out.write_text(json.dumps(hand, indent=1, ensure_ascii=False) + "\n")
     log_row(a.slug, calls, used, "budget" if budget_note else "done", notes)
     print("\n".join(notes) or "nothing repaired")
     if budget_note:
         print(f"BUDGET: {budget_note}")
+    if audit_failed:
+        print(f"AUDIT FAILED: {audit_failed} — the gate list below is from the last good audit; fix the audit before trusting it")
+        sys.exit(1)
     must = [r for r in rows if r["mandatory"]]
     print(f"repair: {calls} DeepSeek call(s) · {len(rows)} gate(s) left · {len(must)} mandatory"
           + (": " + "; ".join(r["gate"] for r in must) if must else ""))

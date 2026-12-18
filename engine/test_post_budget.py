@@ -99,6 +99,25 @@ class RepairAnswer(unittest.TestCase):
         self.assertEqual(repair.kind("Reader clarity"), "copy")
         self.assertEqual(repair.kind("Something new"), "agent")
 
+    def test_financial_meaning_is_locked(self):
+        s = {"heading": "Profit fell -5% in the quarter.", "fact": "Net profit fell 5% (−5%) year on year."}
+        bad = {"Profit rose +5% in the quarter.": "sign", "Profit rose 5%.": "went up", "Profit did not fall 5%.": "negation",
+               "Profit fell 5 bps.": "unit"}
+        for text, why in bad.items():
+            self.assertIn(why, repair.check_patch(s, {"heading": text}, s["fact"])[1], text)
+        self.assertEqual(repair.check_patch(s, {"heading": "Quarterly profit fell 5%."}, s["fact"])[1], "")
+
+    def test_a_crashed_audit_is_never_read(self):
+        import tempfile
+        from unittest import mock
+        d = Path(tempfile.mkdtemp()) / "studio/carousels/zz"
+        d.mkdir(parents=True)
+        (d / "audit.txt").write_text("old")
+        crash = subprocess.CompletedProcess([], 1, "", "Traceback (most recent call last):\nKeyError: 'accent'")
+        with mock.patch.object(repair, "ROOT", d.parents[2]), mock.patch.object(repair.subprocess, "run", return_value=crash):
+            with self.assertRaises(repair.AuditFailed):
+                repair.audit("zz")
+
 
 if __name__ == "__main__":
     unittest.main()
