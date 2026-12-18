@@ -4,6 +4,9 @@
 # (studio/budget/bench/<date>-copy.md + .json); Claude Code reads it there and reports it before any switch goes on.
 name: copy-bench
 on:
+  push:                      # a chat session cannot dispatch: it asks by committing studio/budget/bench-request.json
+    branches: [main]
+    paths: ['studio/budget/bench-request.json']
   workflow_dispatch:
     inputs:
       slugs:
@@ -36,6 +39,10 @@ jobs:
           SLUGS: ${{ inputs.slugs }}
           BUDGET: ${{ inputs.budget }}
         run: |
+          if [ -z "$SLUGS$BUDGET" ] && [ -f studio/budget/bench-request.json ]; then
+            SLUGS=$(python3 -c 'import json;print(" ".join(json.load(open("studio/budget/bench-request.json")).get("slugs") or []))')
+            BUDGET=$(python3 -c 'import json;print(min(1.0, float(json.load(open("studio/budget/bench-request.json")).get("budget", 1.0))))')
+          fi
           pip install -q pillow pyyaml
           python3 engine/copy_bench.py run --budget "${BUDGET:-1.00}" $SLUGS
       - name: Publish the report on the bench branch
