@@ -338,7 +338,8 @@ class RoleServer(socketserver.UnixStreamServer):
                 brief += ("\nDirect the slide 1 edit using the approved palette. Return an image brief and reference paths. "
                           "Read COVER-PLAYBOOK §7c. Sol calls Seedream and renders the cover. Keep other slides out of scope.")
             else:
-                brief = f"{brief}\n\n{CAROUSEL_COVER}"
+                import cover_trial
+                brief = f"{brief}\n\n{CAROUSEL_COVER}" + cover_trial.brief(self.slug)
         if role == "poster-artist":
             brief += ("\nAs visual strategist, write or return the image brief and references, layout direction and palette. "
                       "Sol alone calls Seedream and renders the production artwork. Do not draw, generate or edit image files.\n\n"

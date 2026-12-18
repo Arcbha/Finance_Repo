@@ -8,7 +8,7 @@ studio/editor-assets/<slug>/cover-inspiration.<ext>, and studio/schedule/build/<
 .github/workflows/build-now.yml runs the studio headless (Sol coordinates, Opus for poster-artist and colorist, DeepSeek builder — studio/model-routing.json) with engine/prompts/build-now.md (the full /carousel, /poster or
 /reel visual pipeline, agents included) and pushes the result to main, where RM Inbox → Studio shows it.
 
-    python3 engine/build_now.py request <slug> [--kind carousel] [--note "…"]
+    python3 engine/build_now.py request <slug> [--kind carousel] [--note "…"] [--cover-trial]
     python3 engine/build_now.py prepare                  CI: newest pending request → GITHUB_OUTPUT (id, slug, kind, note)
     python3 engine/build_now.py finish <id> <outcome>    CI: check the output exists, read its audit, mark done / failed / limited
     python3 engine/build_now.py check <id>               CI: exit 0 if the request's output exists (claude_run.sh CLAUDE_RUN_CHECK)
@@ -53,7 +53,11 @@ def wj(p, d):
     p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
 
 
-def request(slug, kind="carousel", note="", item="", by="chat", prefer="", reference_actions=(), cover_only=False):
+def request(slug, kind="carousel", note="", item="", by="chat", prefer="", reference_actions=(), cover_only=False, cover_trial=False):
+    if cover_trial:
+        from cover_trial import KINDS as trial_kinds
+        if kind not in trial_kinds:
+            sys.exit("--cover-trial is for a new carousel edition only")
     if kind not in KINDS:
         sys.exit(f"kind must be one of {KINDS}")
     if kind in ("carousel", "poster", "reel") and not item and not (ROOT / "news/inbox" / slug).is_dir():
@@ -63,6 +67,7 @@ def request(slug, kind="carousel", note="", item="", by="chat", prefer="", refer
     stem = f"build-{datetime.now(IST):%Y%m%d-%H%M%S}-{slug}"[:90]
     wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, **({"item": item} if item else {}), **({"prefer": prefer} if prefer else {}),
                            **({"cover_only": True} if cover_only else {}),
+                           **({"trial": "4_cover_build"} if cover_trial else {}),
                            **({"reference_actions": list(reference_actions)} if reference_actions else {}), "added": now(), "status": "pending", "by": by})
     print(f"✓ {stem} — push to main and the build-now Action runs it")
 
@@ -415,7 +420,7 @@ if __name__ == "__main__":
     if a[0] == "request":
         kind = a[a.index("--kind") + 1] if "--kind" in a else "carousel"
         note = a[a.index("--note") + 1] if "--note" in a else ""
-        request(a[1], kind, note, cover_only="--cover-only" in a)
+        request(a[1], kind, note, cover_only="--cover-only" in a, cover_trial="--cover-trial" in a)
     elif a[0] == "prepare":
         prepare()
     else:
