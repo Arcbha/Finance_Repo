@@ -353,7 +353,8 @@ class BalanceTests(unittest.TestCase):
         import flash_balance
         with tempfile.TemporaryDirectory() as t:
             f = Path(t, "b.json")
-            for total, code, word in (("0.40", 3, "below"), ("3", 0, "low"), ("50", 0, None)):
+            # editor 2026-12-18 "Remove 1 USD rule": $0.40 builds on Flash; only an empty balance hands over
+            for total, code, word in (("0.00", 3, "empty"), ("0.40", 0, "low"), ("3", 0, "low"), ("50", 0, None)):
                 f.write_text(json.dumps({"balance": {"currency": "USD", "total": total}}))
                 c, note = flash_balance.check(f)
                 self.assertEqual(c, code)

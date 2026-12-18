@@ -8,9 +8,10 @@ prompt=${1:?prompt file} log=${2:?log file} effort=${3:-medium}
 model=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"))["coordinator"])')
 home=$(mktemp -d "${RUNNER_TEMP:-/tmp}/rm-codex.XXXXXX")
 work=
-trap 'rm -rf -- "$home"; if [ -n "$work" ]; then rm -rf -- "$work"; fi' EXIT
+source engine/codex_auth.sh
+trap 'codex_auth_keep "$home"; rm -rf -- "$home"; if [ -n "$work" ]; then rm -rf -- "$work"; fi' EXIT
 umask 077
-printf '%s' "$CODEX_AUTH_JSON" > "$home/auth.json"
+codex_auth_write "$home"            # a login refreshed earlier in this job, else the secret (engine/codex_auth.sh)
 printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
 export CODEX_HOME="$home"
 unset CODEX_AUTH_JSON OAUTH_SECRET KEY_SECRET CLAUDE_TOKEN_A CLAUDE_TOKEN_B
@@ -28,7 +29,7 @@ env -u GH_TOKEN codex -a never exec --model "$model" -c "model_reasoning_effort=
   --json --output-last-message "$log" - < "$prompt" > "$work/codex-studio-events.jsonl" 2> "$work/err.txt" || rc=$?
 env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/codex-studio-usage.json" >/dev/null 2>&1 || true
 if [ -s "$work/codex-studio-usage.json" ] && [ -n "${GH_TOKEN:-}" ]; then
-  python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$work/codex-studio-usage.json" &&
+  python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(not (d.get("windows") or d.get("reason") == "login"))' "$work/codex-studio-usage.json" &&
     bash engine/usage_push.sh "$work/codex-studio-usage.json" usage-codex || true
 fi
 if [ -n "${RM_CODEX_USAGE_LOG:-}" ]; then
@@ -61,6 +62,10 @@ except (OSError, ValueError):
 PY
     echo "Codex usage limit reached." >> "$log"
     exit 75
+  fi
+  if grep -qiE '401|invalid_grant|refresh_token_(expired|reused|invalidated)|not logged in|could not authenticate' "$work/codex-studio-events.jsonl" "$work/err.txt"; then
+    echo 1 > /tmp/codex_auth_failed      # build_now.py finish / RM Inbox say "Codex login expired", not a usage limit
+    echo "Codex could not authenticate with the stored login (renew CODEX_AUTH_JSON)." >> "$log"
   fi
   tail -c 600 "$work/err.txt" >> "$log" 2>/dev/null || true
   exit 1

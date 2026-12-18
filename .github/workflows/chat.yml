@@ -60,6 +60,12 @@ jobs:
         run: |
           rm -f "$RM_CODEX_USAGE_LOG"
           python3 engine/chat.py run "${{ steps.msg.outputs.id }}"
+      - name: Save the refreshed Codex login
+        if: always()
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
       - name: Ship app changes
         if: steps.msg.outputs.id != ''
         run: python3 engine/chat.py ship-app "${{ steps.msg.outputs.id }}"

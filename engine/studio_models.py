@@ -144,6 +144,7 @@ def record_result(codex_home, directory, status):
             Path("/tmp/codex_studio_reset").write_text(codex_retry_at(snapshot))
         elif re.search(r"401|invalid_grant|refresh_token|authentication", errors, re.I):
             print("Codex could not authenticate with the stored login.")
+            Path("/tmp/codex_auth_failed").write_text("1\n")    # build_now.py finish names the real cause, not "a usage limit"
             # a dead Codex login is a Sol outage: hand the build to the Claude Sonnet coordinator (engine/claude_studio_run.sh)
             # instead of failing the post. The reset is far out so "all Claude limited" parks on the Claude reset, not on Sol.
             from datetime import datetime, timedelta, timezone

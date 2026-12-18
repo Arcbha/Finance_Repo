@@ -105,6 +105,10 @@ jobs:
     if: vars.RM_CODEX_PERSISTENT_RUNNER != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    # the same login as every build: one reader at a time, so a refresh here never races a build's (2026-12-18)
+    concurrency:
+      group: rm-codex-account
+      queue: max
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
@@ -116,15 +120,32 @@ jobs:
         id: codex-snapshot
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          CAN_SAVE: ${{ secrets.RM_SECRETS_TOKEN != '' }}
         run: |
           umask 077
           export CODEX_HOME
           CODEX_HOME=$(mktemp -d "$RUNNER_TEMP/rm-codex-usage.XXXXXX")
-          trap 'rm -rf -- "$CODEX_HOME"' EXIT
-          python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json" --access-only
-          if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$RUNNER_TEMP/codex-usage.json"; then
+          source engine/codex_auth.sh
+          if [ "$CAN_SAVE" = true ]; then
+            # full login: Codex may refresh it, and the next step saves the refreshed one back (engine/codex_auth.sh)
+            trap 'codex_auth_keep "$CODEX_HOME"; rm -rf -- "$CODEX_HOME"' EXIT
+            codex_auth_write "$CODEX_HOME"
+            printf '%s\n' 'cli_auth_credentials_store = "file"' > "$CODEX_HOME/config.toml"
+            python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json"
+          else
+            trap 'rm -rf -- "$CODEX_HOME"' EXIT
+            python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json" --access-only
+          fi
+          # publish the bars, or the "login expired" notice so RM Inbox stops showing a frozen reading
+          if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(not (d.get("windows") or d.get("reason") == "login"))' "$RUNNER_TEMP/codex-usage.json"; then
             echo 'available=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Save the refreshed Codex login
+        if: always()
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
       - name: Publish Codex plan usage
         if: steps.codex-snapshot.outputs.available == 'true'
         env:
