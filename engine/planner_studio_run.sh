@@ -193,6 +193,11 @@ for base in ("studio/carousels", "studio/flowviz"):
 PY
 fi
 [ -n "${SLUG:-}" ] && python3 engine/stage_report.py "$SLUG" --note /tmp/claude.txt 2>/dev/null | tail -12 || true
+# the post's DeepSeek budget across all its runs (editor 2026-12-18, engine/post_budget.py) + the price factor re-measured from the bills
+if [ -n "${SLUG:-}" ] && [ "$workers" = deepseek ]; then
+  python3 engine/post_budget.py calibrate >/dev/null 2>&1 || true
+  python3 engine/post_budget.py status "$SLUG" --live "$tmp/usage.json" 2>/dev/null | tee -a /tmp/claude.txt || true
+fi
 
 if [ "$rc" -eq 75 ]; then
   python3 - "${resets[@]}" > /tmp/codex_studio_reset <<'PY'

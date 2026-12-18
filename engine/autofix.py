@@ -54,12 +54,29 @@ def band_pixels(d, n, box):
     """the rendered slide's pixels inside box (x0, y0, x1, y1) as an RGB array"""
     import numpy as np
     from PIL import Image
-    f = d / "out" / f"{n:02d}.png"
-    if not f.exists():
-        return None
-    im = np.asarray(Image.open(f).convert("RGB").resize((1080, 1350)))
     x0, y0, x1, y1 = box
-    return im[y0:y1, x0:x1].reshape(-1, 3)
+    f = d / "out" / f"{n:02d}.png"
+    if f.exists():
+        frames = [Image.open(f)]
+    else:          # a video slide (the cover loop): the band over its first, middle and last frames, the words sit on all of them
+        v = d / "out" / f"{n:02d}.mp4"
+        if not v.exists():
+            return None
+        import tempfile
+        frames = []
+        with tempfile.TemporaryDirectory() as t:
+            dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(v)],
+                                 capture_output=True, text=True).stdout.strip()
+            dur = float(dur) if dur else 0.0
+            for i, at in enumerate((0.0, dur / 2, max(0.0, dur - 0.2))):
+                png = Path(t) / f"{i}.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.2f}", "-i", str(v), "-frames:v", "1", str(png)],
+                               capture_output=True)
+                if png.exists():
+                    frames.append(Image.open(png).convert("RGB").copy())
+        if not frames:
+            return None
+    return np.concatenate([np.asarray(im.convert("RGB").resize((1080, 1350)))[y0:y1, x0:x1].reshape(-1, 3) for im in frames])
 
 
 def best_ink(pixels, pool):
@@ -99,7 +116,7 @@ def main():
 
     for gate in [g for g in bad if g.startswith(("Header contrast", "Text contrast"))]:
         for n in slides_in(bad[gate]) or []:
-            if not 1 < n <= N:
+            if not 1 <= n <= N:      # the cover too (2026-12-18: premarket's slide-1 wordmark read 1.2:1 and nothing fixed it)
                 continue
             s = S[n - 1]
             if compose.composable(s, n, N) and not (d / "build" / f"custom-{n}.html").exists():

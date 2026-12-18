@@ -6,13 +6,17 @@ Claude Code runs as the coordinator with ANTHROPIC_BASE_URL=http://127.0.0.1:<po
 Anthropic-compatible API (studio/model-routing.json `primary.base_url`) and adds the key itself, so the coordinator, its Bash and
 anything a news article could talk it into never see DEEPSEEK_API_KEY (the same reason the role server holds the other keys).
 It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write}.
-It never refuses a request for cost (editor 2026-12-15: no gates or budgets; economics live in flash_agent.py).
+The post budget (editor 2026-12-18, engine/post_budget.py): with SLUG set, every request is checked before it is sent: the post's
+spend in earlier runs (billed) + this run's (calibrated) + a reservation for every request in flight + this request's conservative
+estimate. Past the ceiling, or an optional request (header x-rm-essential: 0) past the essential mark, the relay answers HTTP 402
+{"error": {"type": "budget_exhausted"}} without calling DeepSeek, so no worker or prompt can spend past the post's budget.
 """
 import json
 import os
 import sys
 import threading
 import edition_budget
+import post_budget
 import urllib.parse
 from http.client import HTTPSConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -25,6 +29,9 @@ KEY = os.environ.pop("DEEPSEEK_API_KEY", "").strip()
 PRICE = ROUTE.get("price_per_m") or {"input": 0.20, "cache_read": 0.02, "output": 0.30}
 LOCK = threading.Lock()
 USAGE = {"requests": 0, "input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "model": ROUTE["model"]}
+SLUG = os.environ.get("SLUG", "")
+PAST = post_budget.past(SLUG) if SLUG else 0.0          # finished runs of this post (first build, picks, revisions, retries)
+RESERVED = [0.0]                                         # requests in flight (the relay is threaded)
 HOP = {"host", "connection", "keep-alive", "transfer-encoding", "content-length", "authorization", "x-api-key", "accept-encoding"}
 
 
@@ -65,18 +72,50 @@ class Relay(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def _refuse(self, why):
+        data = json.dumps({"type": "error", "error": {"type": "budget_exhausted", "message": why}}).encode()
+        self.send_response(402)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def _relay(self):
         body = self.rfile.read(int(self.headers.get("content-length") or 0))
+        hold = 0.0
         if self.command == "POST" and self.path.split("?")[0].endswith("/messages"):
+            max_tokens = 0
             try:                                   # every model alias Claude Code sends becomes the routed Flash model
                 j = json.loads(body)
                 j["model"] = ROUTE["model"]
+                max_tokens = int(j.get("max_tokens") or 0)
                 body = json.dumps(j).encode()
             except ValueError:
                 pass
-            with LOCK:                             # no ceilings (editor 2026-12-15): the relay counts, it never refuses
+            if SLUG:                               # the post budget (editor 2026-12-18)
+                est = post_budget.request_estimate(len(body), max_tokens)
+                essential = self.headers.get("x-rm-essential", "1") != "0"
+                with LOCK:
+                    spent = PAST + post_budget.calibrated(USAGE) + RESERVED[0]
+                    ok, why = post_budget.decide(spent, est, essential)
+                    if ok:
+                        RESERVED[0] += est
+                        hold = est
+                if not ok:
+                    USAGE["refused"] = USAGE.get("refused", 0) + 1
+                    OUT.write_text(json.dumps(USAGE) + "\n")
+                    return self._refuse(why)
+            with LOCK:
                 USAGE["requests"] += 1
-        headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
+        try:
+            self._forward(body)
+        finally:
+            if hold:
+                with LOCK:
+                    RESERVED[0] = max(0.0, RESERVED[0] - hold)
+
+    def _forward(self, body):
+        headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP and k.lower() != "x-rm-essential"}
         headers.update({"x-api-key": KEY, "authorization": f"Bearer {KEY}", "content-length": str(len(body))})
         conn = HTTPSConnection(TARGET.hostname, TARGET.port or 443, timeout=600)
         conn.request(self.command, TARGET.path.rstrip("/") + self.path, body=body, headers=headers)
