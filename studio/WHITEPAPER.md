@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-17 07:43 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-18 20:35 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -158,7 +158,7 @@ The cover is slide 1. Daily News uses slides 2–8 for submitted stories, one pe
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (88)
+### Audit gates — carousel (89)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -195,6 +195,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Format slides |  |
 | Daily News slides | one story per slide after the cover |
 | Cover plain words | the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b) |
+| Dated index close | match the dated market close and change |
 | Source never shown | never named or shown (T36) |
 | Script rulebook | studio/SCRIPT-RULEBOOK.md structure |
 | Look rotation | every slide declares `look`; neighbours never share one |
