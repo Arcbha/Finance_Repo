@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""engine/post_budget.py — one DeepSeek budget per completed post (editor 2026-12-18, Phase 0).
+
+The editor: "The $0.20 ceiling is for DeepSeek alone per completed post, including retries and failed attempts. Track image costs
+separately and report combined expenditure. Target $0.08–0.12 average."
+
+Where the money is read from
+  · billed  = the DeepSeek balance before minus after a run (engine/carousel_usage.py deepseek_measurement). Builds run one at a
+              time (build-now concurrency group), so a run's balance delta is that run's own bill. It is the truth.
+  · estimate = tokens × studio/model-routing.json price_per_m × the calibration factor. The price table overstates the bill
+              (86 runs to 2026-12-18: $10.87 billed vs $19.32 at table prices, factor 0.56); `calibrate` re-measures it from the
+              committed ledger. Used for a run still going (its bill is only known at the end) and runs with no balance reading.
+  · a post   = every run whose slug is the post (first build, cover pick, revisions, resumes, retries, failed attempts), read from
+              studio/model-usage/*.json, so it survives restarts, plus the live run (the relay's usage file).
+
+Tiers (primary.economics.budget): under essential_from_usd → normal · up to ceiling_usd → essential work only · at the ceiling →
+no paid DeepSeek request; the engine (compose, autofix, repair fallbacks, render, audit) carries on. engine/deepseek_proxy.py
+enforces this on every request, so no worker or prompt can go round it.
+
+  python3 engine/post_budget.py calibrate                 re-measure the price factor → studio/budget/calibration.json
+  python3 engine/post_budget.py status <slug> [--live F]  spent so far, tier
+  python3 engine/post_budget.py report [YYYY-MM] [--last N] [--json]   per post: DeepSeek billed/est · images · combined
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+import edition_budget  # noqa: E402
+
+USAGE_DIR = ROOT / "studio/model-usage"
+CALIBRATION = ROOT / "studio/budget/calibration.json"
+OPTIONAL_STAGE = re.compile(r"polish|extra|variant|explor|optional|taste|nice", re.I)
+
+
+def config():
+    econ = edition_budget.ECON or {}
+    b = econ.get("budget") or {}
+    return {"enforce": bool(b.get("enforce", True)), "ceiling": float(b.get("ceiling_usd", econ.get("target_post_usd", 0.20))),
+            "essential_from": float(b.get("essential_from_usd", 0.12)), "margin": float(b.get("next_call_margin", 1.25))}
+
+
+def factor():
+    try:
+        f = float(json.loads(CALIBRATION.read_text())["factor"])
+        return min(max(f, 0.3), 1.5)
+    except (OSError, ValueError, KeyError, TypeError):
+        return 1.0                     # no calibration yet: the table price (it overstates the bill, so it is the safe side)
+
+
+def calibrated(usage):
+    return edition_budget.cost(usage or {}) * factor()
+
+
+def _runs():
+    out = []
+    for f in sorted(USAGE_DIR.glob("*.json")):
+        try:
+            runs = json.loads(f.read_text()).get("runs") or {}
+        except (OSError, ValueError):
+            continue
+        for key, r in runs.items():
+            if isinstance(r, dict):
+                out.append((key, r))
+    return sorted(out, key=lambda kv: str(kv[1].get("at", "")))
+
+
+def run_cost(run, f=None):
+    """{deepseek, deepseek_billed, deepseek_est, images, calls} for one ledger run"""
+    f = factor() if f is None else f
+    ds = billed = est = images = 0.0
+    calls, has_bill = 0, True
+    for m in run.get("measurements") or []:
+        model = str(m.get("model", ""))
+        if model == "deepseek":
+            e = edition_budget.cost(m.get("detail") or {}) * f
+            est += e
+            calls += int(m.get("requests") or 0)
+            if m.get("spend") is not None:
+                billed += float(m["spend"])
+                ds += float(m["spend"])
+            else:
+                has_bill = False
+                ds += e
+        elif model.startswith(("seedream", "seedance")) and m.get("spend") is not None:
+            images += float(m["spend"])
+    return {"deepseek": ds, "deepseek_billed": billed if has_bill else None, "deepseek_est": est, "images": images, "calls": calls}
+
+
+def past(slug):
+    """DeepSeek USD already spent on this post by finished runs (billed where measured)"""
+    return sum(run_cost(r)["deepseek"] for _, r in _runs() if r.get("slug") == slug)
+
+
+def live_usage(path):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def tier(spent, cfg=None):
+    cfg = cfg or config()
+    if spent >= cfg["ceiling"]:
+        return "stop"
+    return "essential" if spent >= cfg["essential_from"] else "normal"
+
+
+def essential_stage(stage):
+    return not OPTIONAL_STAGE.search(stage or "")
+
+
+def decide(spent, next_usd, essential, cfg=None):
+    """(ok, why) for one more paid DeepSeek request"""
+    cfg = cfg or config()
+    if not cfg["enforce"]:
+        return True, ""
+    after = spent + next_usd * cfg["margin"]
+    if after > cfg["ceiling"]:
+        return False, (f"post budget: ${spent:.3f} of ${cfg['ceiling']:.2f} DeepSeek spent and the next request (~${next_usd:.3f}) "
+                       "would pass the ceiling — no more paid DeepSeek on this post; the engine finishes it")
+    if not essential and spent >= cfg["essential_from"]:
+        return False, (f"post budget: ${spent:.3f} spent, past ${cfg['essential_from']:.2f} — essential work only; this optional "
+                       "request is skipped")
+    return True, ""
+
+
+def request_estimate(chars, max_tokens):
+    """a conservative USD estimate for one request: every input token uncached, the full output allowance"""
+    p = edition_budget.PRICE
+    return ((chars / 3.5) * p["input"] + int(max_tokens or 0) * p["output"]) / 1e6 * factor()
+
+
+def calibrate(last=60, write=True):
+    rows = []
+    for _, r in _runs():
+        for m in r.get("measurements") or []:
+            if m.get("model") == "deepseek" and m.get("spend") is not None and m.get("detail"):
+                est = edition_budget.cost(m["detail"])
+                if est > 0.005:
+                    rows.append((float(m["spend"]), est))
+    rows = rows[-last:]
+    if len(rows) < 5:
+        return None
+    billed, est = sum(b for b, _ in rows), sum(e for _, e in rows)
+    out = {"factor": round(billed / est, 4), "runs": len(rows), "billed_usd": round(billed, 2), "table_usd": round(est, 2),
+           "about": "DeepSeek billed (balance delta) ÷ table-price estimate over the last runs (engine/post_budget.py calibrate)"}
+    if write:
+        CALIBRATION.parent.mkdir(parents=True, exist_ok=True)
+        CALIBRATION.write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
+POST_PREFIX = re.compile(r"^(premarket|postmarket|midday|evening|flow|stock|carousel|poster)-")
+
+
+def report(month=None, last=None, as_json=False):
+    posts = {}
+    for key, r in _runs():
+        if month and not str(r.get("at", "")).startswith(month):
+            continue
+        slug = r.get("slug") or ""
+        c = run_cost(r)
+        p = posts.setdefault(slug, {"slug": slug, "runs": 0, "deepseek": 0.0, "billed_runs": 0, "images": 0.0, "calls": 0,
+                                    "status": "", "kind": r.get("kind")})
+        p["runs"] += 1
+        p["deepseek"] += c["deepseek"]
+        p["billed_runs"] += c["deepseek_billed"] is not None
+        p["images"] += c["images"]
+        p["calls"] += c["calls"]
+        p["status"] = r.get("status") or p["status"]
+    rows = [p for p in posts.values() if POST_PREFIX.match(p["slug"]) and (p["deepseek"] or p["images"])]
+    rows = rows[-last:] if last else rows
+    cfg = config()
+    if as_json:
+        print(json.dumps(rows, indent=1))
+        return rows
+    print(f"{'post':34} runs  calls  DeepSeek  images  combined")
+    for p in rows:
+        flag = " over" if p["deepseek"] > cfg["ceiling"] else ""
+        print(f"{p['slug'][:34]:34} {p['runs']:4} {p['calls']:6}  ${p['deepseek']:.3f}   ${p['images']:.3f}  ${p['deepseek'] + p['images']:.3f}{flag}")
+    if rows:
+        n = len(rows)
+        ds = sum(p["deepseek"] for p in rows) / n
+        im = sum(p["images"] for p in rows) / n
+        within = sum(p["deepseek"] <= cfg["ceiling"] for p in rows)
+        print(f"average a post: DeepSeek ${ds:.3f} · images ${im:.3f} · combined ${ds + im:.3f} · {within}/{n} within the "
+              f"${cfg['ceiling']:.2f} DeepSeek ceiling · target $0.08–0.12 · price factor {factor():.2f}")
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["calibrate", "status", "report"])
+    ap.add_argument("arg", nargs="?")
+    ap.add_argument("--live")
+    ap.add_argument("--last", type=int)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    if a.cmd == "calibrate":
+        out = calibrate()
+        print(json.dumps(out) if out else "too few billed runs to calibrate")
+    elif a.cmd == "status":
+        spent = past(a.arg) + (calibrated(live_usage(a.live)) if a.live else 0)
+        print(f"{a.arg}: DeepSeek ${spent:.3f} of ${config()['ceiling']:.2f} · tier {tier(spent)}")
+    else:
+        report(a.arg, a.last, a.json)
+
+
+if __name__ == "__main__":
+    main()

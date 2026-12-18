@@ -1122,3 +1122,12 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Cause: the pick ran only on clocks: build-now's :11/:41 cron (GitHub ran 2 of 48 that day), hourly schedule.yml, the 2-hourly kick.
 - Rule: a build that ends on a cover block starts `cover-timer.yml` (jobs.py pickwait → sleep → engine/pickdue_push.sh → build-now),
   so the pick no longer depends on any cron. Test: engine/test_jobs_stall.py test_pick_wait_seconds.
+
+## E-110 · 2026-12-18 · DeepSeek cost $0.68–1.39 a post against a $0.20 budget
+- Symptom: premarket-2026-12-18 billed $0.77 for 1,432 Flash calls; the two fix stages alone 585 calls. 12-16 posts $0.68–1.39.
+- Cause: workers worked as shell programmers (throwaway Python heredocs, render-audit-edit loops) and nothing bounded a post's spend;
+  the $0.20 target was a yardstick only, and the stage estimates used a price table 1.75× the bill.
+- Rule: one DeepSeek budget per post across all its runs (engine/post_budget.py, billed spend + calibrated live estimate), enforced
+  in the relay (HTTP 402 budget_exhausted); repairs by engine/repair.py first (no-AI + one tool-free call per slide, figures locked,
+  ≤ 2 attempts); a worker fix stage needs the repair hand-on and stops at 40 calls; mandatory gates in studio/audit-classes.json.
+  Tests: engine/test_post_budget.py.

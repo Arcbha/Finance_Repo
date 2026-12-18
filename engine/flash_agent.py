@@ -39,6 +39,9 @@ CONTEXT_CHARS = 90_000     # ≈ 25 k tokens: past this, ONE deep trim (results 
 TRIM_TO = 36_000           # deep, so the next trim is ~20 calls away (each trim re-sends the tail uncached; cached input costs 1/10)
 KEEP_RECENT = 8            # tool results (and their calls) that are never trimmed
 HANDOVER_CALLS = int(os.environ.get("RM_FLASH_HANDOVER") or edition_budget.ECON.get("handover_calls") or 50)  # fresh context every N calls: the work goes on, never a stop
+FIX_STAGE = re.compile(r"^(fix|repair)", re.I)   # editor 2026-12-18 (Phase 1): repairs are the engine's (engine/repair.py) first
+FIX_TURNS = 40             # a worker fix stage after the engine repair: one targeted pass, never the 344-call loop of 2026-12-18
+ESSENTIAL = ["1"]          # x-rm-essential on every request of this stage (engine/post_budget.py: optional work stops at $0.12)
 GATE_ROUNDS = 3            # a gate failing this many audits in a row inside one stage goes back to the planner (loop guard)
 READER_ROLES = {"freshness", "desk-editor", "cold-reader", "critic", "voice-coach"}
 
@@ -144,6 +147,10 @@ def run_tool(name, args):
 THINK_PARAM = [True]   # False once the API refuses the `thinking` field: then every call runs at the model's default
 
 
+class BudgetStop(Exception):
+    """the relay refused a request: the post's DeepSeek budget (engine/post_budget.py) is spent for this kind of work"""
+
+
 def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
     """one Flash call. think=False asks for no reasoning. Reasoning is valid only on a stage's FIRST call: once an assistant tool_use
     turn is in the history without its thinking block (old reasoning is never replayed), a thinking-enabled request is refused with
@@ -161,7 +168,8 @@ def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
         body = json.dumps(payload).encode()
         try:
             req = urllib.request.Request(RELAY + "/v1/messages", data=body, headers={
-                "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay"})
+                "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay",
+                "x-rm-essential": ESSENTIAL[0]})
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
         except urllib.error.HTTPError as exc:
@@ -179,6 +187,12 @@ def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
                 THINK_PARAM[0] = False   # this API does not take the field at all: drop it and send again at once
                 continue
             if draft_only or (exc.code < 500 and exc.code != 429):
+                if exc.code == 402 and "budget_exhausted" in why:
+                    try:
+                        msg = json.loads(why).get("error", {}).get("message", why)
+                    except ValueError:
+                        msg = why
+                    raise BudgetStop(msg) from None
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt == attempts - 1:
@@ -379,6 +393,16 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--slug", default=os.environ.get("SLUG", ""))   # context pack (engine/flash_pack.py); --slug '' turns it off
     a = ap.parse_args()
+    import post_budget
+    ESSENTIAL[0] = "1" if post_budget.essential_stage(a.stage) else "0"
+    if FIX_STAGE.match(a.stage) and a.slug:
+        # editor 2026-12-18 (Phase 1): the engine repairs first; a worker fix stage only takes what engine/repair.py hands on
+        hand = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"repair-{a.slug}.json"
+        if not hand.is_file() and os.environ.get("RM_FIX_WITHOUT_REPAIR") != "1":
+            print(f"BLOCKED: run `python3 engine/repair.py {a.slug}` first — the engine fixes what it can for free and lists what is "
+                  "left for a worker (it writes the hand-on this stage needs).")
+            sys.exit(1)
+        a.max_turns = min(a.max_turns or FIX_TURNS, FIX_TURNS)
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
     ctx = context_pack(a.slug, a.stage, a.role)
@@ -519,6 +543,11 @@ def main():
             files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
             report = f"BLOCKED: stage {a.stage} reached --max-turns {a.max_turns}. Files changed: {files}."
         exit_code = 0 if status == "done" and not report.startswith("BLOCKED") else 1
+    except BudgetStop as exc:
+        files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
+        report = (f"BUDGET: {exc}. Stage {a.stage} stopped cleanly; files changed: {files}. Do not brief another Flash stage for "
+                  "this work and do not do it yourself: finish with the engine (compose, repair, render, audit) or report what is left.")
+        status, exit_code = "budget", 4
     except (urllib.error.URLError, RuntimeError, ConnectionError) as exc:
         code = getattr(exc, "code", None)
         if code == 402:

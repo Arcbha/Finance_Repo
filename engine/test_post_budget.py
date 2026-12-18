@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""tests for the per-post DeepSeek budget (engine/post_budget.py), the relay's refusal and the repair engine's answer check"""
+import http.client
+import json
+import os
+import subprocess
+import sys
+import time
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+import post_budget  # noqa: E402
+import repair  # noqa: E402
+
+CFG = {"enforce": True, "ceiling": 0.20, "essential_from": 0.12, "margin": 1.25}
+
+
+class Budget(unittest.TestCase):
+    def test_tiers(self):
+        self.assertEqual(post_budget.tier(0.05, CFG), "normal")
+        self.assertEqual(post_budget.tier(0.15, CFG), "essential")
+        self.assertEqual(post_budget.tier(0.20, CFG), "stop")
+
+    def test_decide(self):
+        self.assertTrue(post_budget.decide(0.05, 0.004, True, CFG)[0])
+        self.assertFalse(post_budget.decide(0.13, 0.004, False, CFG)[0])      # optional work stops at $0.12
+        self.assertTrue(post_budget.decide(0.13, 0.004, True, CFG)[0])        # essential work goes on
+        ok, why = post_budget.decide(0.198, 0.004, True, CFG)                  # the next request would pass $0.20
+        self.assertFalse(ok)
+        self.assertIn("ceiling", why)
+        self.assertTrue(post_budget.decide(5.0, 1.0, True, {**CFG, "enforce": False})[0])
+
+    def test_run_cost_prefers_the_bill(self):
+        run = {"measurements": [{"model": "deepseek", "spend": 0.31, "detail": {"input": 10**6, "cache_read": 0, "output": 0}},
+                                {"model": "seedream-5.5", "spend": 0.08}, {"model": "seedance", "spend": 0.09}]}
+        c = post_budget.run_cost(run, f=0.5)
+        self.assertAlmostEqual(c["deepseek"], 0.31)
+        self.assertAlmostEqual(c["images"], 0.17)
+        run["measurements"][0]["spend"] = None                                 # no balance reading → calibrated estimate
+        self.assertAlmostEqual(post_budget.run_cost(run, f=0.5)["deepseek"], 0.10)
+
+    def test_optional_stage_names(self):
+        self.assertTrue(post_budget.essential_stage("fix-a"))
+        self.assertTrue(post_budget.essential_stage("slides"))
+        self.assertFalse(post_budget.essential_stage("polish-cover"))
+
+
+class Relay(unittest.TestCase):
+    def test_refuses_past_the_ceiling_without_calling_deepseek(self):
+        out = Path(os.environ.get("TMPDIR", "/tmp")) / f"relay-usage-{os.getpid()}.json"
+        env = {**os.environ, "DEEPSEEK_API_KEY": "test", "SLUG": "zz-no-such-post"}
+        port = 18000 + os.getpid() % 1000
+        code = ("import sys,post_budget;post_budget.past=lambda s:0.2;sys.argv=['x','%d','%s'];"
+                "import runpy;runpy.run_path('engine/deepseek_proxy.py',run_name='__main__')") % (port, out)
+        p = subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env={**env, "PYTHONPATH": str(ROOT / "engine")})
+        r = None
+        try:
+            for _ in range(50):
+                try:
+                    c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                    c.request("POST", "/v1/messages", body=json.dumps({"model": "x", "max_tokens": 800, "messages": [
+                        {"role": "user", "content": "hello " * 200}]}), headers={"content-type": "application/json"})
+                    r = c.getresponse()
+                    break
+                except ConnectionRefusedError:
+                    time.sleep(0.1)
+            self.assertEqual(r.status, 402)
+            self.assertIn("budget_exhausted", r.read().decode())
+            self.assertEqual(json.loads(out.read_text()).get("refused"), 1)
+        finally:
+            p.kill()
+            out.unlink(missing_ok=True)
+
+
+class RepairAnswer(unittest.TestCase):
+    S = {"heading": "Micron, a memory-chip maker, fell about 8% after the close.", "dek": "Long dek.",
+         "rows": [{"name": "Micron share price after the close", "value": "−8%", "change": ""}],
+         "fact": "Micron shares fell about 8% (−8%) in extended trading on 17 Dec."}
+
+    def test_words_only_and_figures_locked(self):
+        ok, why = repair.check_patch(self.S, {"dek": "Micron's weak outlook cooled the chip rally."}, self.S["fact"])
+        self.assertEqual(why, "")
+        self.assertEqual(ok, {"dek": "Micron's weak outlook cooled the chip rally."})
+        self.assertIn("new figure", repair.check_patch(self.S, {"dek": "Micron fell 12%."}, self.S["fact"])[1])
+        self.assertIn("may not change", repair.check_patch(self.S, {"cite": "F09"}, "")[1])
+        rows = repair.check_patch(self.S, {"rows": [{"name": "Micron after hours", "value": "+50%"}]}, "")[0]["rows"]
+        self.assertEqual(rows[0]["value"], "−8%")                              # values never change, only the row name
+        self.assertIn("source", repair.check_patch(self.S, {"dek": "Reuters says Micron fell."}, "")[1])
+
+    def test_words_per_slide_names_only_the_heavy_slides(self):
+        line = "✗ Words per slide · 8:line 13w · words/limit per slide 1:12/38 2:0/50 8:23/38 · want ≤ 38"
+        self.assertEqual(repair.slides_for("Words per slide", line, 8), [8])
+
+    def test_classes(self):
+        self.assertTrue(repair.mandatory("Text contrast"))
+        self.assertFalse(repair.mandatory("Sameness review"))
+        self.assertEqual(repair.kind("Reader clarity"), "copy")
+        self.assertEqual(repair.kind("Something new"), "agent")
+
+
+if __name__ == "__main__":
+    unittest.main()

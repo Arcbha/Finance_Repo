@@ -147,24 +147,30 @@ keep layout fixes together. Separate picks (write shortlist immediately) from fa
 Separate cover assets from concept HTML and rendering. Never combine research, art and layout in one stage.
 On resume use existing plates and strategy, and never re-run a facts or picks stage when notes.md / shortlist.md exist (the pack's
 "Already done on disk" line): brief only the figures that are missing (E-106: every re-run of 2026-12-16 paid for discovery again).
-SLIDES AND FIXES (2026-12-17, editor: "build all four"). The engine builds every slide page: a slide-build stage only fills
-carousel.json (heading, dek, block items, picture + Seedream art, layout, follow lines) and runs `python3 engine/compose.py {{SLUG}}
---audit` once — no worker writes a page builder (2026-12-16 each post's ~200-line make_pages.py cost hundreds of calls). After the
-first full render YOU run `python3 engine/autofix.py {{SLUG}}` (header contrast, spacing, paragraphs, text on ground, follow
-footer: rule-based, seconds, no worker). What it prints as still failing is the work list: ONE batched fix stage per family with
-every failing slide of that family in its brief, all edits first, then `python3 engine/compose.py {{SLUG}} --audit` ONCE at the
-end — never render or audit after each edit. Then autofix again if a mechanical gate came back.
-FIX STAGES (E-106: one fix stage ran 646 calls on 2026-12-16). Split fixes by gate family, one stage each, only the slides that
-fail: (a) words/copy gates · (b) header, contrast and spacing · (c) layout/grammar · (d) art/picture. A worker that reports
-"SEND BACK: <gate>" tried that gate for 3 audits: re-plan it (a different approach, or the planner's own ≤ 3 small edits), never run
-the same brief again. Freshness and desk stages are READERS: brief the verdict only, never fixes inside them.
+SLIDES AND FIXES (2026-12-17; repairs 2026-12-18, editor: "the production engine must own execution"). The engine builds every
+slide page: a slide-build stage only fills carousel.json (heading, dek, block items, picture + Seedream art, layout, follow lines)
+and runs `python3 engine/compose.py {{SLUG}} --audit` once — no worker writes a page builder. After the first full render YOU run
+`python3 engine/repair.py {{SLUG}}` (one command): it fixes the mechanical gates with no AI, rewrites failing slide copy with one
+tool-free DeepSeek call per slide (figures locked, at most 2 attempts), audits once and prints what is left, MANDATORY first.
+Exit 0 = nothing mandatory left. Exit 3 = a mandatory gate (figures, sources, legibility, clipping, export, brand) still fails.
+FIX STAGES only for what repair.py lists as `agent` (art, picture, cover, a review) or a mandatory gate it could not clear: ONE
+stage per family, only those slides, at most 40 calls (engine/flash_agent.py caps a fix stage and refuses one before repair.py ran).
+Optional gates left after repair are listed in the done note, never chased with more stages. A mandatory gate still failing after
+one fix stage → `python3 engine/jobs.py block {{SLUG}} "MANDATORY <gate>: <one line>"` and stop. A worker reporting "SEND BACK:
+<gate>" tried it 3 times: re-plan it or list it, never re-run the same brief. Freshness and desk stages are READERS: brief the
+verdict only, never fixes inside them.
+POST BUDGET (editor 2026-12-18, engine/post_budget.py): DeepSeek has a ceiling of $0.20 per post across every run (target
+$0.08–0.12); the relay refuses requests past it, and optional work past $0.12. A stage that reports "BUDGET:" stopped cleanly: do
+NOT brief another Flash stage and do NOT do the worker's work yourself (that moves the cost to Claude/GPT, which the editor forbids);
+finish with engine commands only (compose, repair --no-ai, carousel.py) and list what is left in the done note, or block on a
+mandatory gate.
 A stage hands itself over to a fresh context every 50 calls by itself (same stage, nothing lost) — never split a stage just for that.
 Run plain commands yourself
 (a render, `carousel.py --audit`, `audit_digest.py`, `jobs.py`): a stage only to run a command and report costs ~10 calls.
 A brief says: the goal in one line; the slug and the exact files to read and write; the decisions already taken (palette tokens,
 the cover option, layouts, the facts with their source file); the commands that prove it is done (render, audit, the gate names);
 what must not change; the stop condition. Run every stage in the foreground and wait for it (never in the background, never poll or sleep). Target 12–18 turns per deliverable. Split big work (slides 2–4, then 5–8). Read the report (≤ 12
-lines). Flash has no budget or gate (editor 2026-12-15); cost is kept low by design — target $0.20 of Flash a post: few stages, a brief that names the exact files and lines so the worker never explores, plain commands run by you. Give each stage a narrow slice and use `python3 engine/audit_digest.py {{SLUG}}` (failing gates only) in fix briefs, never the whole audit. Never redo a worker's finished work yourself (E-098: Sonnet redoing stages took Claude from ~20 % to ~85 % of a run's tokens). On FAILED or BLOCKED because it repeated itself or changed no file, do NOT re-run it with the same approach: make a fix of at most 3 small edits yourself, otherwise `jobs.py block`. On other failures write a sharper brief and run it again — at most once — then
+lines). Flash spends from the post budget above (target $0.08–0.12 a post): few stages, a brief that names the exact files and lines so the worker never explores, plain commands run by you. Give each stage a narrow slice and use `python3 engine/audit_digest.py {{SLUG}}` (failing gates only) in fix briefs, never the whole audit. Never redo a worker's finished work yourself (E-098: Sonnet redoing stages took Claude from ~20 % to ~85 % of a run's tokens). On FAILED or BLOCKED because it repeated itself or changed no file, do NOT re-run it with the same approach: make a fix of at most 3 small edits yourself, otherwise `jobs.py block`. On other failures write a sharper brief and run it again — at most once — then
 `python3 engine/jobs.py block {{SLUG}} "<one line>"` and stop. After each finished stage: `python3 engine/jobs.py stage {{SLUG}} <name> --agent flash`.
 
 CAROUSELS. After facts, if engine/popculture.py offer has ready cues, have the facts worker apply
