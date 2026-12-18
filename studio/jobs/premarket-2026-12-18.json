@@ -1,77 +1,77 @@
 {
-  "id": "premarket-2026-12-18",
-  "started": "2026-12-18T01:36:29Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-18T01:36:29Z",
-      "note": "/premarket 2026-12-18"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-18T01:37:13Z"
-    },
-    {
-      "stage": "facts-plan",
-      "at": "2026-12-18T01:41:44Z"
-    },
-    {
-      "stage": "copy",
-      "at": "2026-12-18T01:42:26Z"
-    },
-    {
-      "stage": "cover-strategy",
-      "at": "2026-12-18T01:47:27Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-18T01:57:43Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-18T01:57:49Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-18T01:57:49Z",
-      "note": "COVER OPTIONS premarket-2026-12-18: two covers in RM Inbox"
-    }
+ "id": "premarket-2026-12-18",
+ "started": "2026-12-18T01:36:29Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-18T01:36:29Z",
+   "note": "/premarket 2026-12-18"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-18T01:37:13Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-18T01:41:44Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-18T01:42:26Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-18T01:47:27Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-18T01:57:43Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-18T01:57:49Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-18T01:57:49Z",
+   "note": "COVER OPTIONS premarket-2026-12-18: two covers in RM Inbox"
+  }
+ ],
+ "command": "/premarket 2026-12-18",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "editor picks cover a/c, then slides 2-8",
+ "updated": "2026-12-18T03:24:10Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "cost": {
+  "session_pct": 26.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-18",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "editor picks cover a/c, then slides 2-8",
-  "updated": "2026-12-18T01:57:49Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "blocked": "COVER OPTIONS premarket-2026-12-18: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 26.0,
     "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 26.0,
-        "weekly_pct": 2.0,
-        "minutes": 26.4
-      }
-    },
-    "tokens": {
-      "input": 92,
-      "output": 37577,
-      "cache_read": 3585502,
-      "cache_write": 240457,
-      "total": 3863628
-    },
-    "minutes": 26.4,
-    "failovers": 0,
-    "finished": "2026-12-18T01:57:55+00:00",
-    "kind": "premarket"
-  }
+    "minutes": 26.4
+   }
+  },
+  "tokens": {
+   "input": 92,
+   "output": 37577,
+   "cache_read": 3585502,
+   "cache_write": 240457,
+   "total": 3863628
+  },
+  "minutes": 26.4,
+  "failovers": 0,
+  "finished": "2026-12-18T01:57:55+00:00",
+  "kind": "premarket"
+ },
+ "_ref": "local"
 }
