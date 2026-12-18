@@ -2,13 +2,13 @@
  "id": "engine-script-rulebook",
  "kind": "engine",
  "gate": "Script rulebook",
- "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, premarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “What India is chasing: the EU trade deal signed on 16 Dec, r”",
+ "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: structure map has no `CTA:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type",
  "posts": [
   "postmarket-2026-12-16",
-  "premarket-2026-12-18"
+  "midday-2026-12-18"
  ],
  "status": "pending",
  "created": "2026-12-10T16:16:09Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-18T04:16:45Z"
+ "updated": "2026-12-18T21:19:12Z"
 }

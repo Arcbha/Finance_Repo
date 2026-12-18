@@ -40,7 +40,14 @@
     "why": "the whole story is one letter from a regulator; the sheet is what the news is",
     "medium": "editor-art"
    },
-   "poster": "midday-2026-12-18-cover"
+   "poster": "midday-2026-12-18-cover",
+   "chromeColors": {
+    "wm": "#000000",
+    "brand": "#000000",
+    "swipe": "#000000",
+    "wmBg": "#F2F1EC",
+    "swipeBg": "#FBE3D2"
+   }
   },
   {
    "type": "clip",
@@ -62,7 +69,25 @@
     "subject": "a tall stack of share certificates seen edge-on, one thin red band at the 9.99% mark, the top few papers lifted",
     "kind": "document",
     "why": "the height of the stack is the cap the letter sets",
-    "medium": "editor-art"
+    "medium": "editor-art",
+    "src": "studio/carousels/midday-2026-12-18/assets/seedream/slide-2.png",
+    "art": "a tall stack of share certificates seen edge-on, one thin red band at the 9.99% mark, the top few papers lifted"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-18/assets/seedream/slide-2.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-18/build/slide-2.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#121317",
+    "brand": "#B83A0E",
+    "swipe": "#44474F",
+    "wmBg": "#F2F1EC",
+    "swipeBg": "#F2F1EC"
+   },
+   "palette": {
+    "ground": "#F2F1EC",
+    "accent": "#B83A0E"
    }
   },
   {
@@ -70,8 +95,8 @@
    "slot": "signature-follow",
    "layout": "split-vertical",
    "medium": "editor-art",
-   "heading": "Kotak Mahindra Bank's nod sits in IndusInd Bank's filing.",
-   "dek": "IndusInd Bank put the letter on record with the exchanges. It allows a purchase; it reports none.",
+   "heading": "IndusInd Bank letter approves Kotak Mahindra Bank stake up to 9.99%",
+   "dek": "IndusInd Bank filed the letter with the exchanges. The letter approves Kotak Mahindra Bank buying up to 9.99%.",
    "who": "Kotak Mahindra Bank",
    "cite": "rbi_proposal_not_purchase",
    "fact": "IndusInd Bank filing on Friday 18 Dec 2026 quotes RBI's letter dated 18 Dec 2026 approving Kotak Mahindra Bank's proposal to acquire up to 9.99% of the bank. The letter follows an application by Kotak; it permits the acquisition and does not say a purchase was made.",
@@ -85,21 +110,42 @@
     "subject": "a bank notice board with one clipped exchange filing, the stamp of the date visible",
     "kind": "document",
     "why": "the filing is how the market learned of the letter",
-    "medium": "editor-art"
+    "medium": "editor-art",
+    "src": "studio/carousels/midday-2026-12-18/assets/seedream/slide-3.png",
+    "art": "a bank notice board with one clipped exchange filing, the stamp of the date visible"
    },
    "follow": {
     "text": "Follow The Rupee Magazine",
     "line": "What RBI set as a limit, and the date it runs out.",
     "target": "own"
-   }
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-18/assets/seedream/slide-3.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-18/build/slide-3.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#121317",
+    "brand": "#1A3FB0",
+    "swipe": "#44474F",
+    "wmBg": "#DCE6FA",
+    "swipeBg": "#DCE6FA"
+   },
+   "composition": "top",
+   "palette": {
+    "ground": "#DCE6FA",
+    "accent": "#1A3FB0"
+   },
+   "textOn": "plate",
+   "follow3": "Follow The Rupee Magazine"
   },
   {
    "type": "clip",
    "slot": "explainer",
    "layout": "statement",
    "medium": "editor-art",
-   "heading": "RBI tells Kotak: sell down too far and ask again",
-   "dek": "The letter sets a line for Kotak Mahindra Bank, not a promise to buy.",
+   "heading": "RBI caps Kotak stake at 9.99% and asks it to seek fresh nod",
+   "dek": "The letter sets a line for Kotak Mahindra Bank.",
    "who": "Kotak Mahindra Bank",
    "cite": "rbi_below_5",
    "fact": "RBI letter caps the holding at 9.99% at all times and requires fresh RBI approval to go back to 5% or more if the holding falls below 5%; the letter states no price, share count or purchase date.",
@@ -113,7 +159,26 @@
     "subject": "a measuring gauge with two marks, 9.99% at the top and 5% at the bottom, a single needle resting between them",
     "kind": "document",
     "why": "the two numbers are the two ends of the rule",
-    "medium": "editor-art"
+    "medium": "editor-art",
+    "src": "studio/carousels/midday-2026-12-18/assets/seedream/slide-4.png",
+    "art": "a measuring gauge with two marks, 9.99% at the top and 5% at the bottom, a single needle resting between them"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-18/assets/seedream/slide-4.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-18/build/slide-4.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#121317",
+    "brand": "#B83A0E",
+    "swipe": "#44474F",
+    "wmBg": "#F2F1EC",
+    "swipeBg": "#F2F1EC"
+   },
+   "para": "RBI's letter caps the holding at 9.99% at all times and requires fresh RBI approval for 5% or more if the holding falls below 5%. The letter records a permission and states no price, share count or purchase date.",
+   "palette": {
+    "ground": "#F2F1EC",
+    "accent": "#B83A0E"
    }
   },
   {
@@ -149,14 +214,32 @@
     "subject": "four printed cards laid in a grid, a red roof line drawn across the top edge of one card, the cards mostly blank",
     "kind": "document",
     "why": "a ceiling drawn as a roof line, the rest of the cards empty",
-    "medium": "editor-art"
+    "medium": "editor-art",
+    "src": "studio/carousels/midday-2026-12-18/assets/seedream/slide-5.png",
+    "art": "four printed cards laid in a grid, a red roof line drawn across the top edge of one card, the cards mostly blank"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-18/assets/seedream/slide-5.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-18/build/slide-5.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#121317",
+    "brand": "#1A3FB0",
+    "swipe": "#44474F",
+    "wmBg": "#F2F1EC",
+    "swipeBg": "#F2F1EC"
+   },
+   "palette": {
+    "ground": "#F2F1EC",
+    "accent": "#1A3FB0"
    }
   },
   {
    "type": "clip",
    "slot": "proof",
    "layout": "frame-in-frame",
-   "medium": "photo",
+   "medium": "editor-art",
    "heading": "RBI ties Kotak Mahindra Bank's approval to four sets of rules.",
    "dek": "Each set already binds IndusInd Bank's approval: one law, RBI directions, currency and market rules.",
    "who": "Kotak Mahindra Bank",
@@ -173,7 +256,25 @@
     "subject": "a steel bank vault door opening onto a wall of legal rule binders, one ledger pulled out on a desk in front",
     "kind": "literal",
     "why": "the approval lives inside a stack of banking rules",
-    "medium": "photo"
+    "medium": "editor-art",
+    "src": "studio/carousels/midday-2026-12-18/assets/seedream/slide-6.png",
+    "art": "a steel bank vault door opening onto a wall of legal rule binders, one ledger pulled out on a desk in front"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-18/assets/seedream/slide-6.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-18/build/slide-6.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#121317",
+    "brand": "#B83A0E",
+    "swipe": "#44474F",
+    "wmBg": "#DCE6FA",
+    "swipeBg": "#DCE6FA"
+   },
+   "palette": {
+    "ground": "#DCE6FA",
+    "accent": "#B83A0E"
    }
   },
   {
@@ -181,8 +282,8 @@
    "slot": "explainer",
    "layout": "split-horizontal",
    "medium": "editor-art",
-   "heading": "IndusInd Bank holders will see Kotak's stake only in a filing.",
-   "dek": "Until Kotak Mahindra Bank files a purchase report, IndusInd Bank holders hold a permission.",
+   "heading": "Kotak Mahindra Bank's stake in IndusInd Bank will show up in a filing.",
+   "dek": "Kotak Mahindra Bank needs a purchase report to show its stake, while IndusInd Bank holders hold a permission.",
    "who": "IndusInd Bank shareholders",
    "cite": "rbi_cap_not_price",
    "fact": "RBI's letter caps the holding at 9.99% at all times for one year and names a 5% floor; the filing discloses no purchase, price or share count.",
@@ -196,7 +297,26 @@
     "subject": "a desk calendar with one page turned, a folded approval letter beside it, the blank sheet in front",
     "kind": "document",
     "why": "a one-year window is a calendar; the letter alone is the permission",
-    "medium": "editor-art"
+    "medium": "editor-art",
+    "src": "studio/carousels/midday-2026-12-18/assets/seedream/slide-7.png",
+    "art": "a desk calendar with one page turned, a folded approval letter beside it, the blank sheet in front"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-18/assets/seedream/slide-7.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-18/build/slide-7.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#121317",
+    "brand": "#1A3FB0",
+    "swipe": "#44474F",
+    "wmBg": "#F2F1EC",
+    "swipeBg": "#F2F1EC"
+   },
+   "composition": "top",
+   "palette": {
+    "ground": "#F2F1EC",
+    "accent": "#1A3FB0"
    }
   },
   {
@@ -204,18 +324,36 @@
    "slot": "end",
    "layout": "centered-poster",
    "medium": "editor-art",
-   "heading": "RBI gave Kotak a limit, not a deal.",
+   "heading": "RBI set a limit on how much Kotak can buy in IndusInd Bank.",
    "cite": "rbi_letter_999",
-   "line": "RBI gave Kotak a limit, not a deal.",
+   "line": "Kotak can buy up to the limit RBI set in IndusInd Bank.",
    "cta": "Follow The Rupee Magazine for the rules behind big share deals.",
    "follow": "own",
    "picture": {
     "subject": "a red seal resting on a blank sheet in the centre of a pale frame, one faint stamp outline",
     "kind": "metaphor",
     "why": "the follow sign-off on the same letter",
-    "medium": "editor-art"
+    "medium": "editor-art",
+    "src": "studio/carousels/midday-2026-12-18/assets/seedream/slide-8.png",
+    "art": "a red seal resting on a blank sheet in the centre of a pale frame, one faint stamp outline"
    },
-   "who": "Kotak Mahindra Bank shareholders"
+   "who": "Kotak Mahindra Bank shareholders",
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-18/assets/seedream/slide-8.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-18/build/slide-8.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#121317",
+    "brand": "#E2491B",
+    "swipe": "#44474F",
+    "wmBg": "#F2F1EC",
+    "swipeBg": "#F2F1EC"
+   },
+   "palette": {
+    "ground": "#F2F1EC",
+    "accent": "#E2491B"
+   }
   }
  ],
  "leaderFace": [

@@ -1617,74 +1617,6 @@
   {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T13:32:39Z",
-   "changed": 52,
-   "changes": [
-    {
-     "path": "slides[1].image",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
-    },
-    {
-     "path": "slides[1].kicker",
-     "from": null,
-     "to": "The set-up"
-    },
-    {
-     "path": "slides[1].leaderFace",
-     "from": null,
-     "to": "none"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "thermal",
-     "to": "photo"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#E4F3F7",
-     "to": "#F4F5F7"
-    },
-    {
-     "path": "slides[1].src",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
-     "to": null
-    },
-    {
-     "path": "slides[1].type",
-     "from": "clip",
-     "to": "photo"
-    },
-    {
-     "path": "slides[2].coverEcho.context",
-     "from": null,
-     "to": "the cover's hand that held the deal, now let go — the AI trade slipping out of i"
-    },
-    {
-     "path": "slides[2].coverEcho.cover",
-     "from": null,
-     "to": "premarket-2026-12-16-cover"
-    },
-    {
-     "path": "slides[2].coverEcho.element",
-     "from": null,
-     "to": "open hand"
-    },
-    {
-     "path": "slides[2].coverEcho.s3",
-     "from": null,
-     "to": "the same open hand, palm up and cooling, on the server-rack aisle"
-    },
-    {
-     "path": "slides[2].image",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T13:37:38Z",
    "changed": 6,
    "changes": [
@@ -1923,77 +1855,47 @@
      "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:18:29Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#FBE3D2",
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#FBE3D2",
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": "#FBE3D2",
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[6].chromeColors.swipeBg",
+     "from": "#FBE3D2",
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[6].chromeColors.wmBg",
+     "from": "#FBE3D2",
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": "#FBE3D2",
+     "to": "#F2F1EC"
+    }
+   ]
   }
  ],
  "Same artist": [
-  {
-   "post": "midday-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-11T09:44:28Z",
-   "changed": 87,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[0].motif",
-     "from": "tin",
-     "to": "object"
-    },
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#EEF1F6"
-    },
-    {
-     "path": "slides[0].source",
-     "from": null,
-     "to": "notes.md facts table"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#4A5670"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#0E1E3F"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Kalyan Jewellers down more than 6%. PC Jeweller about 6%. Titan about 1%. Gold a",
-     "to": "Since Thursday's close, Kalyan Jewellers is down more than 6%, P.C. Jeweller abo"
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The counter fell hardest. The metal fell least.",
-     "to": "The shops fell harder than the metal they sell."
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
@@ -2263,6 +2165,24 @@
      "path": "slides[1].rows[1].change",
      "from": "+3.86%",
      "to": ""
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:12:51Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[5].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[5].picture.medium",
+     "from": "photo",
+     "to": "editor-art"
     }
    ]
   }
@@ -2763,74 +2683,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:05:29Z",
-   "changed": 138,
-   "changes": [
-    {
-     "path": "caption",
-     "from": "Nifty ended flat after two down days, and inflation was still the thing investor",
-     "to": "Nifty ended flat after two down days, and inflation was still the thing investor"
-    },
-    {
-     "path": "leaderFace.photo",
-     "from": "",
-     "to": "studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png"
-    },
-    {
-     "path": "leaderFace.source",
-     "from": "",
-     "to": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg"
-    },
-    {
-     "path": "leaderFace.todo",
-     "from": "real photo of Baba Ramdev (Patanjali founder) from any web source, upscaled, mar",
-     "to": null
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].cite",
-     "from": "F1",
-     "to": "F01"
-    },
-    {
-     "path": "slides[0].fact",
-     "from": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr",
-     "to": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr"
-    },
-    {
-     "path": "slides[1].block",
-     "from": "rows",
-     "to": "para"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T16:45:23Z",
@@ -3014,6 +2866,49 @@
      "path": "slides[0].chromeColors.wm",
      "from": null,
      "to": "#17191E"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:13:39Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#FBE3D2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[2].composition",
+     "from": null,
+     "to": "top"
+    },
+    {
+     "path": "slides[6].composition",
+     "from": null,
+     "to": "top"
     }
    ]
   }
@@ -4671,17 +4566,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T06:00:01Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:03:44Z",
    "changed": 2,
    "changes": [
@@ -4841,6 +4725,74 @@
      "path": "slides[2].rows[0].change",
      "from": null,
      "to": "+11%"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:16:08Z",
+   "changed": 28,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#B83A0E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#B83A0E",
+     "to": "#1A3FB0"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#F2F1EC",
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#F2F1EC",
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out."
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1A3FB0"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": null,
+     "to": "plate"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#F2F1EC",
+     "to": "#FBE3D2"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#F2F1EC",
+     "to": "#FBE3D2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#B83A0E"
     }
    ]
   }
@@ -5097,74 +5049,6 @@
   }
  ],
  "Colour plan followed": [
-  {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:01:30Z",
-   "changed": 56,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "EU"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "DII"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "GDP"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "UPI"
-    },
-    {
-     "path": "caption",
-     "from": "",
-     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
-    },
-    {
-     "path": "leaderFace.none",
-     "from": null,
-     "to": "This post is an index wrap, not a company story: the only businesses named are T"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
@@ -5434,6 +5318,74 @@
      "path": "slides[2].palette.ground",
      "from": null,
      "to": "#16379C"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:16:08Z",
+   "changed": 28,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#B83A0E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#B83A0E",
+     "to": "#1A3FB0"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#F2F1EC",
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#F2F1EC",
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out."
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1A3FB0"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": null,
+     "to": "plate"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#F2F1EC",
+     "to": "#FBE3D2"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#F2F1EC",
+     "to": "#FBE3D2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#B83A0E"
     }
    ]
   }
@@ -6411,54 +6363,6 @@
  ],
  "Follow visible": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:28:38Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[2].chromeColors.ground",
-     "from": "#D9EFEC",
-     "to": null
-    },
-    {
-     "path": "slides[3].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[4].chromeColors.ground",
-     "from": "#D9EFEC",
-     "to": null
-    },
-    {
-     "path": "slides[5].chromeColors.ground",
-     "from": "#ECE6F4",
-     "to": null
-    },
-    {
-     "path": "slides[6].chromeColors.ground",
-     "from": "#D9EFEC",
-     "to": null
-    },
-    {
-     "path": "slides[7].chromeColors.ground",
-     "from": "#F5F5F7",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T19:11:39Z",
@@ -6620,6 +6524,74 @@
      "path": "slides[2].palette.ground",
      "from": null,
      "to": "#16379C"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:16:08Z",
+   "changed": 28,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#B83A0E"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F2F1EC"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#B83A0E",
+     "to": "#1A3FB0"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#F2F1EC",
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#F2F1EC",
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out."
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#1A3FB0"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#DCE6FA"
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": null,
+     "to": "plate"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#F2F1EC",
+     "to": "#FBE3D2"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#F2F1EC",
+     "to": "#FBE3D2"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#B83A0E"
     }
    ]
   }
@@ -7980,29 +7952,6 @@
  ],
  "Script words only": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:48:11Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll counts fees, taxes and levies, and skips brokerage."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The toll counts fees, taxes and levies, not brokerage.",
-     "to": "The toll counts fees, taxes and levies, and skips brokerage."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "India's index-futures toll is now the world's highest. April's tax hike did it.",
-     "to": "India's index-futures traders pay the world's highest toll. April's tax hike did"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:34:17Z",
@@ -8100,6 +8049,19 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:16:57Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[2].follow3",
+     "from": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out.",
+     "to": "Follow The Rupee Magazine"
     }
    ]
   }

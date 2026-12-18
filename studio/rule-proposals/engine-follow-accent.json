@@ -2,13 +2,13 @@
  "id": "engine-follow-accent",
  "kind": "engine",
  "gate": "Follow accent",
- "why": "'Follow accent' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-17, premarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: \"Follow The Rupee Magazine\" is in the body colour (ink (239, 241, 241) vs body (247, 247, 244), ΔE 3 < 25) — set it in the post's contrasting accent",
+ "why": "'Follow accent' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-17, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: \"Follow The Rupee Magazine\" not found on the render",
  "posts": [
   "postmarket-2026-12-17",
-  "premarket-2026-12-18"
+  "midday-2026-12-18"
  ],
  "status": "pending",
  "created": "2026-12-16T04:44:11Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-18T03:46:20Z"
+ "updated": "2026-12-18T21:15:14Z"
 }
