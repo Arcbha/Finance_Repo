@@ -72,15 +72,29 @@ def judge(spec, nums, pack, allowed):
     for n in nums:
         s = sl[n - 1]
         p = slide_build.problems(n, s, sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
-        out[n] = {"problems": p, "words": slide_build.words(slide_build.public(s)), "heading": s.get("heading", ""),
+        out[n] = {"problems": p, "words": slide_build.visible_words(s), "limit": slide_build.slide_word_limit(s), "heading": s.get("heading", ""),
                   "dek": s.get("dek", ""), "layout": s.get("layout"), "block": s.get("block")}
     return out
 
 
-def one(slug, port_usage):
-    b, shipped = prepare(slug)
+def morning(date, tmp):
+    """Run in a scratch edition. Export verification counts only, never article bodies."""
+    import fact_pack
+    b = f"bench-morning-{date}"
+    fact_pack.sources(b, fact_pack.candidate_urls(b, 5))
+    texts = fact_pack.source_texts(b)
+    counts = {"fetched": len(texts), "independent": len(fact_pack.independent_sources(texts))}
+    if counts["independent"] >= 2:
+        rows = with_relay(b, tmp / f"{b}.json", lambda: fact_pack.draft(b))
+        counts.update({k: sum(r["status"] == k for r in rows) for k in ("OK", "HOLD", "DROPPED")})
+        counts["usage"] = json.loads((tmp / f"{b}.json").read_text())
+    print(counts)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{date}-morning.json").write_text(json.dumps(counts, indent=2) + "\n")
+
+
+def with_relay(b, usage, task):
     port = free_port()
-    usage = Path(port_usage) / f"{b}.json"
     env = {**os.environ, "SLUG": b}
     relay = subprocess.Popen([sys.executable, str(ROOT / "engine/deepseek_proxy.py"), str(port), str(usage)], env=env, cwd=ROOT)
     import flash_agent
@@ -91,12 +105,18 @@ def one(slug, port_usage):
             break
         except OSError:
             time.sleep(0.25)
-    t0 = time.time()
     try:
-        code = slide_build.plan(b, overwrite=False)
+        return task()
     finally:
         relay.terminate()
         relay.wait(timeout=10)
+
+
+def one(slug, port_usage):
+    b, shipped = prepare(slug)
+    usage = Path(port_usage) / f"{b}.json"
+    t0 = time.time()
+    code = with_relay(b, usage, lambda: slide_build.plan(b, overwrite=False))
     spec = json.loads((ROOT / "studio/carousels" / b / "carousel.json").read_text())
     nums = slide_build.open_slides(shipped, overwrite=True)
     pack, allowed = slide_build.facts(b), slide_build.layouts()
@@ -112,13 +132,14 @@ def one(slug, port_usage):
 
 
 def report(results, billed, budget):
+    billed = billed if billed and billed > 0 else None
     day = time.strftime("%Y-%m-%d")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{day}-copy.json").write_text(json.dumps({"budget": budget, "billed_usd": billed, "results": results}, indent=1,
                                                       ensure_ascii=False) + "\n")
     L = [f"# Copy benchmark · {day}", "",
          f"DeepSeek slide copy (engine/slide_build.py, one tool-free call + re-asks) against the shipped copy, judged by the same",
-         f"engine checks. Budget ${budget:.2f}; billed {('$%.4f' % billed) if billed is not None else 'n/a (balance not read)'}; "
+         f"engine checks. Budget ${budget:.2f}; billed {('$%.4f' % billed) if billed is not None else 'pending daily reconciliation'}; "
          f"estimated ${sum(r['est_usd'] for r in results):.4f}.", "",
          "| edition | calls | tokens in/out | est $ | DeepSeek slides valid | shipped slides valid |", "|---|---|---|---|---|---|"]
     for r in results:
@@ -126,6 +147,8 @@ def report(results, billed, budget):
         sv = sum(not v["problems"] for v in r["shipped"].values())
         L.append(f"| {r['slug']} | {r['calls']} | {r['tokens']['input']}/{r['tokens']['output']} | {r['est_usd']:.4f} | "
                  f"{dv}/{len(r['deepseek'])} | {sv}/{len(r['shipped'])} |")
+    total = sum(len(r["deepseek"]) for r in results)
+    L += ["", f"{total} slides across {len(results)} editions. Counts estimate composed text before rendering."]
     for r in results:
         L += ["", f"## {r['slug']}", "", "| slide | shipped heading · dek | DeepSeek heading · dek | DeepSeek checks |", "|---|---|---|---|"]
         for n in sorted(r["deepseek"], key=int):
@@ -177,6 +200,11 @@ def main():
     after = balance()
     billed = round(before - after, 4) if before is not None and after is not None else None
     report(results, billed, a.budget)
+    request = ROOT / "studio/budget/bench-request.json"
+    if request.exists() and os.environ.get("GITHUB_EVENT_NAME") == "push":
+        date = json.loads(request.read_text()).get("morning")
+        if date and time.strftime("%Y-%m-%d", time.strptime(date, "%Y-%m-%d")) == date:
+            morning(date, tmp)
     for slug in slugs:
         shutil.rmtree(ROOT / "studio/carousels" / f"bench-{slug}", ignore_errors=True)
 

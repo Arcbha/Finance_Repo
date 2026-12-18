@@ -13,9 +13,8 @@ Where the money is read from
   · a post   = every run whose slug is the post (first build, cover pick, revisions, resumes, retries, failed attempts), read from
               studio/model-usage/*.json, so it survives restarts, plus the live run (the relay's usage file).
 
-Tiers (primary.economics.budget): under essential_from_usd → normal · up to ceiling_usd → essential work only · at the ceiling →
-no paid DeepSeek request; the engine (compose, autofix, repair fallbacks, render, audit) carries on. engine/deepseek_proxy.py
-enforces this on every request, so no worker or prompt can go round it.
+Production uses advisory tiers while enforce is false. The relay keeps accounting past both thresholds.
+Benchmarks retain independent enforced limits.
 
   python3 engine/post_budget.py calibrate                 re-measure the price factor → studio/budget/calibration.json
   python3 engine/post_budget.py status <slug> [--live F]  spent so far, tier
@@ -115,6 +114,8 @@ def live_usage(path):
 
 def tier(spent, cfg=None):
     cfg = cfg or config()
+    if not cfg["enforce"]:
+        return "over-target" if spent >= cfg["ceiling"] else ("watch" if spent >= cfg["essential_from"] else "normal")
     if spent >= cfg["ceiling"]:
         return "stop"
     return "essential" if spent >= cfg["essential_from"] else "normal"
@@ -238,7 +239,7 @@ def report(month=None, last=None, as_json=False):
         im = sum(p["images"] for p in rows) / n
         within = sum(p["deepseek"] <= cfg["ceiling"] for p in rows)
         print(f"average a post: DeepSeek ${ds:.3f} · images ${im:.3f} · combined ${ds + im:.3f} · {within}/{n} within the "
-              f"${cfg['ceiling']:.2f} DeepSeek ceiling · target $0.08–0.12 · budget price factor {factor():.2f}")
+              f"${cfg['ceiling']:.2f} DeepSeek threshold · target $0.08–0.12 · budget price factor {factor():.2f}")
     return rows
 
 

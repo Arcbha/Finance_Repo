@@ -23,6 +23,11 @@ class Budget(unittest.TestCase):
         self.assertEqual(post_budget.tier(0.15, CFG), "essential")
         self.assertEqual(post_budget.tier(0.20, CFG), "stop")
 
+    def test_soft_threshold(self):
+        cfg = {**CFG, "enforce": False}
+        self.assertEqual(post_budget.tier(.25, cfg), "over-target")
+        self.assertTrue(post_budget.decide(.25, .01, True, cfg)[0])
+
     def test_decide(self):
         self.assertTrue(post_budget.decide(0.05, 0.004, True, CFG)[0])
         self.assertFalse(post_budget.decide(0.13, 0.004, False, CFG)[0])      # optional work stops at $0.12
@@ -52,7 +57,7 @@ class Relay(unittest.TestCase):
         out = Path(os.environ.get("TMPDIR", "/tmp")) / f"relay-usage-{os.getpid()}.json"
         env = {**os.environ, "DEEPSEEK_API_KEY": "test", "SLUG": "zz-no-such-post"}
         port = 18000 + os.getpid() % 1000
-        code = ("import sys,post_budget;post_budget.past=lambda s:0.2;sys.argv=['x','%d','%s'];"
+        code = ("import sys,post_budget;post_budget.past=lambda s:0.2;post_budget.config=lambda: {'enforce': True, 'ceiling': 0.2, 'essential_from': 0.12, 'margin': 1.25};sys.argv=['x','%d','%s'];"
                 "import runpy;runpy.run_path('engine/deepseek_proxy.py',run_name='__main__')") % (port, out)
         p = subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env={**env, "PYTHONPATH": str(ROOT / "engine")})
         r = None
@@ -71,6 +76,8 @@ class Relay(unittest.TestCase):
             self.assertEqual(json.loads(out.read_text()).get("refused"), 1)
         finally:
             p.kill()
+            p.wait()
+            c.close()
             out.unlink(missing_ok=True)
 
 

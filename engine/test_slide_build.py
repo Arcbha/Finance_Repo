@@ -130,6 +130,18 @@ class SlideBuild(unittest.TestCase):
 
 
 class FactPack(unittest.TestCase):
+    def test_wire_copies_and_conflict(self):
+        wire = ("Micron fell 5% in extended trading after the company reported lower than expected sales "
+                "for the quarter and reduced its outlook for memory chip demand next year.")
+        texts = {"A": "# Market news\nMonday\n\n" + wire, "B": "# Another headline\nTuesday\n\n" + wire + " Read more.",
+                 "C": "Micron rose 5% in early trade."}
+        row = {"text": "Micron fell 5%", "sources": ["A", "B"]}
+        self.assertEqual(fact_pack.check([row], texts)[0]["status"], "HOLD")
+        texts["D"] = "Micron shares dropped 5% after hours."
+        self.assertEqual(fact_pack.check([row], texts)[0]["verified_in"], ["A", "D"])
+        row = {"text": "Micron issued guidance", "sources": ["A", "A", "B"]}
+        self.assertNotEqual(fact_pack.check([row], texts)[0]["status"], "OK")
+
     def test_sign_flip_is_never_verified(self):
         """review 2026-12-18 #1: both sources print −5%; "+5%" must not be verified"""
         texts = {"S01": "Micron shares fell 5% in extended trading.", "S02": "Micron dropped −5% after a weak outlook; Nvidia rose 2%."}
