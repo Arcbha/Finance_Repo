@@ -27,7 +27,21 @@ class Discovery(unittest.TestCase):
                 ["closed at 105 on 17 Dec", "closed at 105 on 16 Dec", "futures closed at 105 on 17 Dec",
                  "closed at 106 on 17 Dec"]]
         src.corroborate(rows, [q])
-        self.assertEqual([r["status"] for r in rows], ["OK","HOLD","HOLD","HOLD"])
+        self.assertEqual([r["status"] for r in rows], ["OK","HOLD","HOLD","DROPPED"])
+
+    def test_close_overrides_news(self):
+        # 2026-12-18: two outlets printed the mid-session Nasdaq; the close was 24,420.18, +4.14%
+        q = dict(name="Nasdaq", date="2026-12-17", close="24420.18", change="+4.14%")
+        rows = [dict(status="OK", text=t, verified_in=["S01", "S02"]) for t in (
+            "Nasdaq Composite rose 3.86% to 24,353.43 on 17 Dec",
+            "Nasdaq Composite rose 4.1% to 24,420 on 17 Dec",
+            "Nasdaq jumped 4.14% on 17 Dec; GIFT Nifty at 25,781",
+            "Nasdaq fell 4.14% on 17 Dec",
+            "Nasdaq futures rose 0.5%")]
+        src.corroborate(rows, [q])
+        self.assertEqual([r["status"] for r in rows], ["DROPPED", "OK", "OK", "DROPPED", "OK"])
+        self.assertIn("M01", rows[1]["verified_in"])
+        self.assertIn("close: +4.14%", rows[0]["reason"])
 
     def test_keep_required_items(self):
         s = dict(heading="Big move", block="bullets", bullets=["Big move","Profit fell 5%", "other "*36,"Details"])

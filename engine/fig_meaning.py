@@ -41,7 +41,7 @@ def named_clauses(text):
     for sent in SENTENCE.split(str(text or "")):
         last = set()
         for c in clauses(sent):
-            n = names(c) or last
+            n = canon(names(c), c) or last
             last = n
             out.append((c, n))
     return out
@@ -49,6 +49,42 @@ def named_clauses(text):
 
 def names(clause):
     return {w.strip(".'’") for w in NAME.findall(clause) if w.strip(".'’") not in NOT_NAME}
+
+
+# one name, many spellings (2026-12-18 discovery bench: 0 of 9 facts verified — the fact said "FIIs", the source "foreign
+# portfolio investors"; "Nifty" vs "Nifty50"). Lower-case keys; a phrase is looked up in the clause, a word in its names.
+ALIASES = {
+    "fii": ("fii", "fiis", "fpi", "fpis", "foreign institutional investors", "foreign portfolio investors", "foreign investors",
+            "overseas investors"),
+    "dii": ("dii", "diis", "domestic institutional investors", "domestic institutions", "domestic investors"),
+    "nifty": ("nifty", "nifty50", "nifty 50", "nse nifty"),
+    "sensex": ("sensex", "bse sensex", "s&p bse sensex"),
+    "rbi": ("rbi", "reserve bank", "reserve bank of india"),
+    "us": ("us", "u.s", "u.s.", "united states", "america"),
+    "nasdaq": ("nasdaq", "nasdaq composite"),
+    "dow": ("dow", "dow jones", "djia"),
+    "s&p 500": ("s&p", "s&p 500", "s&p500"),
+    "rupee": ("rupee", "inr", "₹"),
+    "dollar": ("dollar", "usd", "greenback"),
+    "brent": ("brent", "brent crude"),
+    "gift nifty": ("gift", "gift nifty", "sgx nifty"),
+}
+_ALIAS = {v: k for k, vs in ALIASES.items() for v in vs}
+
+
+def canon(names_, clause=""):
+    """the canonical names of a clause: aliases folded, plurals and possessives dropped, phrases read from the clause"""
+    out = set()
+    for n in names_:
+        w = n.lower().strip(".'’")
+        w = re.sub(r"['’]s$", "", w)
+        out.add(_ALIAS.get(w) or _ALIAS.get(w[:-1] if w.endswith("s") and len(w) > 3 else w) or
+                (w[:-1] if w.endswith("s") and len(w) > 3 else w))
+    low = f" {clause.lower()} "
+    for phrase, key in _ALIAS.items():
+        if " " in phrase and f" {phrase} " in low:
+            out.add(key)
+    return out
 
 
 CHANGE = ("%", "bps", "pts")
@@ -84,19 +120,26 @@ def read(text, skip=None):
 
 
 def same_number(a, b):
+    """b equals a, or b is a rounded to b's last printed digit ("4.1%" for 4.14%, "24,420" for 24,420.18): a text may round
+    its source, never print digits the source does not have"""
     try:
-        return float(a) == float(b)
+        x, y = float(a), float(b)
     except ValueError:
         return a == b
+    if x == y:
+        return True
+    places = lambda v: len(v.split(".")[1]) if "." in v else 0
+    p = places(b)
+    return p < places(a) and abs(x - y) <= 0.5 * 10 ** -p + 1e-9
 
 
 def match(f, refs, strict=False):
     """the reference figures that state f's number — narrowed to f's own name when the number belongs to several names
     (strict: a named figure must be the same name's in the reference)"""
     cands = [r for r in refs if same_number(r["num"], f["num"])]
-    lower = {n.lower() for n in f["names"]}
-    named = [r for r in cands if lower & {n.lower() for n in r["names"]}]
+    named = [r for r in cands if f["names"] & r["names"]]
     if strict and f["names"]:
+        # the owner may be named a clause away in the source ("Foreign investors were net sellers, offloading ₹3,000 crore")
         return named
     return named or cands
 

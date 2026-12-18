@@ -83,8 +83,9 @@ def discover(date):
     title = " ".join(c["headline"] for c in snapshot["candidates"][:5])
     def market(pair):
         name, symbol = pair
-        if name not in title:
-            return None
+        import fig_meaning
+        if not fig_meaning.canon({name}, name) & fig_meaning.canon(fig_meaning.names(title), title):
+            return None                       # "Nifty 50" is "Nifty" in a headline, "Dow Jones" is "Dow"
         try:
             return closes(name, symbol, day)
         except (ValueError, OSError, KeyError, IndexError, TypeError):
@@ -95,22 +96,49 @@ def discover(date):
     return related(snapshot, [item for group in groups for item in group]), quotes
 
 
+DAY = re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b", re.I)
+NOT_CLOSE = re.compile(r"\b(futures?|intraday|gift|sgx|pre-?market|opened|opening|at one point|session high|session low)\b", re.I)
+
+
 def corroborate(rows, quotes):
-    """One matched news article plus one exact dated index close. Intraday and futures are excluded."""
+    """A dated index close is the authority for that index's figures (2026-12-18: Mint and ET both printed Nasdaq +3.86% /
+    24,353.43 mid-session; the 17 Dec close was 24,420.18, +4.14%, and the slide called the wrong one "17 Dec close").
+    Per fact: the index's level must round-match the close and its % the close-to-close change (same direction) —
+    a mismatch DROPS the fact whatever the news said; a fact whose every figure is the index's and matches is OK on the
+    market data alone. Futures, intraday, GIFT Nifty and another day's figures are not judged."""
     import fig_meaning
     import fact_pack
     for row in rows:
-        if row["status"] != "HOLD" or len(row["verified_in"]) != 1:
-            continue
-        text = row["text"]
+        text = row.get("text", "")
         for i, q in enumerate(quotes, 1):
+            key = fig_meaning.canon({q["name"]}, q["name"])
             date = datetime.fromisoformat(q["date"])
-            day = f"{date.day} {date:%b}"
-            if not re.fullmatch(re.escape(q["name"]) + r" (?:closed|ended) at [\d,.]+ on " +
-                                re.escape(day) + r"\.?", text, re.I):
-                continue
+            days = {(int(d), m[:3].lower()) for d, m in DAY.findall(text)}
+            if days and (date.day, f"{date:%b}".lower()) not in days:
+                continue                                   # the fact is about another session
             figures = fig_meaning.read(text, fact_pack.NOT_FIGURES)
-            if len(figures) == 1 and fig_meaning.same_number(figures[0]["num"], q["close"]):
-                row["verified_in"].append(f"M{i:02}")
-                row.update(status="OK", reason="dated_market_close")
+            mine = [f for f in figures if f["names"] & key and not NOT_CLOSE.search(f["clause"])
+                    and f["unit"] in ("", "%")]
+            if not mine:
+                continue
+            change = float(q["change"].rstrip("%"))
+            bad = []
+            for f in mine:
+                if f["unit"] == "%":
+                    ok = (fig_meaning.same_number(f"{abs(change):.2f}", f["num"]) and
+                          (f["dir"] or "+") == ("+" if change >= 0 else "-"))
+                    got = f"{change:+.2f}%"
+                else:
+                    ok = fig_meaning.same_number(q["close"], f["num"])
+                    got = q["close"]
+                if not ok:
+                    bad.append(f"{f['num']}{f['unit']} (close: {got})")
+            if bad:
+                row.update(status="DROPPED", reason=f"market_mismatch: {q['name']} {date.day} {date:%b} — " + "; ".join(bad))
                 break
+            row.setdefault("verified_in", [])
+            if f"M{i:02}" not in row["verified_in"]:
+                row["verified_in"].append(f"M{i:02}")
+            if len(mine) == len(figures):
+                row.update(status="OK", reason="dated_market_close")
+            break
