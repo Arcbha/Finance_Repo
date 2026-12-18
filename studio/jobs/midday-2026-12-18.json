@@ -10,14 +10,18 @@
   {
    "stage": "facts-plan",
    "at": "2026-12-18T19:43:38Z"
+  },
+  {
+   "stage": "copy-fix",
+   "at": "2026-12-18T19:44:57Z"
   }
  ],
  "command": "/deepdive midday 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts-plan",
+ "stage": "copy-fix",
  "next": "colorist+cover options",
- "updated": "2026-12-18T19:43:38Z",
+ "updated": "2026-12-18T19:44:57Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

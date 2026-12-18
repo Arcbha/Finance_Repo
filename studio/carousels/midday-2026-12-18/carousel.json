@@ -30,10 +30,10 @@
    "medium": "editor-art",
    "kicker": "18 December 2026 · explained",
    "title": "RBI caps Kotak's IndusInd stake at 9.99%",
-   "dek": "The banking regulator lets Kotak Mahindra Bank hold up to 9.99% of IndusInd Bank. The permission runs one year.",
+   "dek": "Kotak Mahindra Bank may buy up to 9.99% of IndusInd Bank, for one year. The letter names no price.",
    "who": "Kotak Mahindra Bank shareholders",
    "cite": "rbi_letter_999",
-   "fact": "RBI letter dated 18 Dec 2026 approves Kotak Mahindra Bank an aggregate holding of up to 9.99% of paid-up share capital or voting rights in IndusInd Bank, valid for one year.",
+   "fact": "RBI letter dated 18 Dec 2026 approves Kotak Mahindra Bank an aggregate holding of up to 9.99% of paid-up share capital or voting rights in IndusInd Bank, valid for one year; no price stated.",
    "picture": {
     "subject": "a single formal approval letter on a pale sheet, centred, one bold red seal at the foot",
     "kind": "document",
@@ -46,16 +46,16 @@
    "slot": "data",
    "layout": "numeral-bleed",
    "medium": "editor-art",
-   "heading": "RBI caps Kotak's IndusInd stake at 9.99%.",
-   "dek": "Below 5%, Kotak Mahindra Bank shareholders see a fresh RBI test. A cap, one year and a floor apply.",
-   "who": "Kotak Mahindra Bank shareholders",
+   "heading": "RBI gives Kotak three limits: 9.99%, one year, a 5% floor.",
+   "dek": "Kotak Mahindra Bank gets a cap, a clock and a floor. Miss them, and it needs RBI again.",
+   "who": "Kotak Mahindra Bank",
    "cite": "rbi_one_year",
    "fact": "Holding limited to 9.99% at all times. Approval valid for one year from the 18 Dec 2026 letter; cancelled if the major shareholding is not acquired in that time. If the holding falls below 5%, fresh RBI approval is needed to go back to 5% or more.",
    "block": "bullets",
    "bullets": [
-    "**Cap at all times:** 9.99% of IndusInd Bank's paid-up share capital or voting rights.",
-    "**One year to buy:** the RBI nod lapses if Kotak does not buy the major shareholding in that time.",
-    "**Floor at 5%:** below 5%, Kotak needs a fresh RBI nod to go back to 5% or more."
+    "**Cap at all times:** 9.99% of IndusInd Bank's paid-up capital or voting rights.",
+    "**Clock: one year** from the letter. It lapses if Kotak does not buy the major shareholding in that time.",
+    "**Floor: 5%.** Fall below it, and Kotak needs fresh RBI approval to go back to 5% or more."
    ],
    "picture": {
     "subject": "a tall stack of share certificates seen edge-on, one thin red band at the 9.99% mark, the top few papers lifted",
@@ -69,16 +69,16 @@
    "slot": "signature-follow",
    "layout": "split-vertical",
    "medium": "editor-art",
-   "heading": "IndusInd Bank's filing put the RBI letter on record.",
-   "dek": "IndusInd Bank told exchanges of an RBI letter dated 18 December 2026. Kotak Mahindra Bank shareholders should read it as a permission.",
-   "who": "Kotak Mahindra Bank shareholders",
+   "heading": "Kotak Mahindra Bank's nod sits in IndusInd Bank's filing.",
+   "dek": "IndusInd Bank put the letter on record with the exchanges. It allows a purchase; it reports none.",
+   "who": "Kotak Mahindra Bank",
    "cite": "rbi_proposal_not_purchase",
    "fact": "IndusInd Bank filing on Friday 18 Dec 2026 quotes RBI's letter dated 18 Dec 2026 approving Kotak Mahindra Bank's proposal to acquire up to 9.99% of the bank. The letter follows an application by Kotak; it permits the acquisition and does not say a purchase was made.",
    "block": "para",
    "copy": [
-    "IndusInd Bank told the exchanges about the letter on Friday.",
-    "A filing is a record of a permission, not of a purchase.",
-    "Kotak had applied to RBI for the stake."
+    "Kotak Mahindra Bank applied; IndusInd Bank's filing made the letter public.",
+    "A filing records a permission, not a purchase. No shares changed hands in it.",
+    "Kotak Mahindra Bank had applied to RBI for the stake."
    ],
    "picture": {
     "subject": "a bank notice board with one clipped exchange filing, the stamp of the date visible",
@@ -88,7 +88,7 @@
    },
    "follow": {
     "text": "Follow The Rupee Magazine",
-    "line": "Rules the regulator sets, in plain words.",
+    "line": "What RBI set as a limit, and the date it runs out.",
     "target": "own"
    }
   },
@@ -97,16 +97,16 @@
    "slot": "explainer",
    "layout": "statement",
    "medium": "editor-art",
-   "heading": "Fall under 5%, and Kotak needs RBI again.",
-   "dek": "Kotak Mahindra Bank shareholders should read this as a floor. Kotak cannot step back up to 5% or more without a fresh RBI nod.",
-   "who": "Kotak Mahindra Bank shareholders",
+   "heading": "A floor binds Kotak Mahindra Bank's stake; holders get no buyer.",
+   "dek": "IndusInd Bank shareholders are promised no buyer, and no sale needs their consent.",
+   "who": "Kotak Mahindra Bank",
    "cite": "rbi_below_5",
-   "fact": "The RBI approval states that if Kotak Mahindra Bank's holding in IndusInd Bank falls below 5%, the bank will need fresh RBI approval to increase the stake to 5% or more. The same letter caps the holding at 9.99%.",
+   "fact": "RBI letter caps the holding at 9.99% at all times and requires fresh RBI approval to go back to 5% or more if the holding falls below 5%; the letter states no price, share count or purchase date.",
    "block": "para",
    "copy": [
-    "A cap sets how much Kotak may hold.",
-    "The same letter sets a floor for Kotak: stay above 5% or ask RBI again.",
-    "A sale below that line would leave no short cut back."
+    "A cap says how much Kotak may hold; a floor says how little it keeps.",
+    "Slip below the floor and Kotak cannot climb back without fresh RBI approval.",
+    "No line commits Kotak Mahindra Bank to buy from any IndusInd Bank shareholder."
    ],
    "picture": {
     "subject": "a measuring gauge with two marks, 9.99% at the top and 5% at the bottom, a single needle resting between them",
@@ -120,28 +120,28 @@
    "slot": "wild",
    "layout": "cards-grid",
    "medium": "editor-art",
-   "heading": "A regulator's nod is a ceiling, not a purchase.",
-   "dek": "A regulator's nod is a ceiling, not a purchase. Kotak Mahindra Bank shareholders get limits, no price.",
+   "heading": "RBI gives Kotak Mahindra Bank shareholders an approval, not an order.",
+   "dek": "The letter names no rate, no share count and no purchase date for Kotak's possible stake.",
    "who": "Kotak Mahindra Bank shareholders",
    "cite": "rbi_cap_not_price",
    "fact": "RBI's letter approves a holding of up to 9.99% at all times, valid for one year. It is an approval of a proposal; no price, number of shares or purchase date is stated in the filing text. If the holding falls below 5%, fresh RBI approval is needed to go back to 5% or more. Kotak Mahindra Bank shareholders should read the conditions.",
    "block": "numbered",
    "items": [
     {
-     "value": "9.99%",
-     "text": "the ceiling on Kotak's holding, paid-up capital or voting rights"
+     "value": "A ceiling",
+     "text": "the most Kotak may hold of IndusInd Bank, at any time"
     },
     {
-     "value": "One year",
-     "text": "the window that runs from the dated letter"
+     "value": "A deadline",
+     "text": "one year from the letter, or the approval lapses"
     },
     {
-     "value": "5%",
-     "text": "the floor below which Kotak needs fresh RBI approval"
+     "value": "A floor",
+     "text": "a level Kotak may not drop under without asking RBI again"
     },
     {
-     "value": "No price",
-     "text": "the letter fixes no rate, no share count, no buying date"
+     "value": "A silence",
+     "text": "no rate, no share count, no purchase date anywhere in the letter"
     }
    ],
    "picture": {
@@ -156,17 +156,17 @@
    "slot": "proof",
    "layout": "frame-in-frame",
    "medium": "photo",
-   "heading": "RBI's terms sit beside five sets of banking rules.",
-   "dek": "The approval carries conditions. Kotak Mahindra Bank shareholders can list them: banking regulation, RBI directions, FEMA and SEBI rules.",
-   "who": "Kotak Mahindra Bank shareholders",
+   "heading": "RBI ties Kotak Mahindra Bank's approval to four sets of rules.",
+   "dek": "Each set already binds IndusInd Bank's approval: one law, RBI directions, currency and market rules.",
+   "who": "Kotak Mahindra Bank",
    "cite": "rbi_conditions",
    "fact": "The approval is subject to the Banking Regulation Act, 1949, RBI's Commercial Banks – Acquisition and Holding of Shares or Voting Rights Directions, 2025, FEMA, 1999 and SEBI regulations and other applicable laws.",
    "block": "bullets",
    "bullets": [
-    "**Banking Regulation Act, 1949:** the base law for bank shareholdings.",
-    "**RBI directions, 2025:** rules on how Kotak Mahindra Bank and IndusInd Bank may be held.",
-    "**FEMA, 1999 and SEBI rules:** foreign-exchange rules and stock-market rules also apply.",
-    "**Kotak Mahindra Bank shareholders:** the list of rules the letter binds the approval to."
+    "**Banking Regulation Act, 1949:** the base law for how much of a bank may be held, Kotak Mahindra Bank included.",
+    "**RBI directions, 2025:** rules for acquiring shares or voting rights in a commercial bank.",
+    "**FEMA, 1999:** the foreign-exchange rules that also apply to the stake.",
+    "**SEBI regulations:** the stock-market rules that cover a listed bank's shares."
    ],
    "picture": {
     "subject": "a steel bank vault door opening onto a wall of legal rule binders, one ledger pulled out on a desk in front",
@@ -180,16 +180,16 @@
    "slot": "explainer",
    "layout": "split-horizontal",
    "medium": "editor-art",
-   "heading": "The letter sets a cap and a clock, no price.",
-   "dek": "Until a purchase filing shows Kotak Mahindra Bank's IndusInd stake, shareholders hold a permission. The thing to watch is a purchase, not the price.",
-   "who": "Kotak Mahindra Bank shareholders",
+   "heading": "IndusInd Bank holders will see Kotak's stake only in a filing.",
+   "dek": "Until Kotak Mahindra Bank files a purchase report, IndusInd Bank holders hold a permission.",
+   "who": "IndusInd Bank shareholders",
    "cite": "rbi_cap_not_price",
    "fact": "RBI's letter caps the holding at 9.99% at all times for one year and names a 5% floor; the filing discloses no purchase, price or share count.",
    "block": "para",
    "copy": [
-    "A permission only becomes a stake when shares change hands.",
-    "The next verifiable news is a purchase filing, not a headline.",
-    "Kotak Mahindra Bank shareholders should read the rules first, then the buying."
+    "A permission becomes a stake only when shares change hands.",
+    "For IndusInd Bank shareholders, the next checkable news is a purchase filing, not a headline.",
+    "Kotak Mahindra Bank's own disclosure will carry the rate and the share count."
    ],
    "picture": {
     "subject": "a desk calendar with one page turned, a folded approval letter beside it, the blank sheet in front",
@@ -203,10 +203,10 @@
    "slot": "end",
    "layout": "centered-poster",
    "medium": "editor-art",
-   "heading": "A nod from RBI is a limit, not a deal.",
+   "heading": "RBI gave Kotak a limit, not a deal.",
    "cite": "rbi_letter_999",
-   "line": "A nod from RBI is a limit, not a deal.",
-   "cta": "Follow The Rupee Magazine for the rules behind big share talks.",
+   "line": "RBI gave Kotak a limit, not a deal.",
+   "cta": "Follow The Rupee Magazine for the rules behind big share deals.",
    "follow": "own",
    "picture": {
     "subject": "a red seal resting on a blank sheet in the centre of a pale frame, one faint stamp outline",
