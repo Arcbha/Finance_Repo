@@ -72,13 +72,18 @@
   {
    "stage": "repair",
    "at": "2026-12-18T23:47:13Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-18T23:47:52Z",
+   "note": "MANDATORY gates open after one fix stage (worker hit 40-call cap, no edits): Voice not copied ('the nifty it index'), Follow slide (slide 8 share no word with post), Colour plan followed (color.json slides 2-8 lack palette.ground/accent), Header contrast (cover wordmark 1.7:1), Follow visible (slide 3 footer not rendered). Cover a chosen and finished as still, slides 2-8 art + compose done; cover loop not shot; freshness/desk/cold-read not run."
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "repair",
- "updated": "2026-12-18T23:47:13Z",
+ "updated": "2026-12-18T23:47:52Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -109,5 +114,6 @@
   "failovers": 0,
   "finished": "2026-12-18T22:27:50+00:00",
   "kind": "postmarket"
- }
+ },
+ "blocked": "MANDATORY gates open after one fix stage (worker hit 40-call cap, no edits): Voice not copied ('the nifty it index'), Follow slide (slide 8 share no word with post), Colour plan followed (color.json slides 2-8 lack palette.ground/accent), Header contrast (cover wordmark 1.7:1), Follow visible (slide 3 footer not rendered). Cover a chosen and finished as still, slides 2-8 art + compose done; cover loop not shot; freshness/desk/cold-read not run."
 }
