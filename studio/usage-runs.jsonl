@@ -190,3 +190,4 @@
 {"at": "2026-12-18T04:21:23+00:00", "kind": "revise", "slug": "premarket-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 15.0, "weekly_pct": 27.0, "tokens": 4329388, "minutes": 52.0, "status": "done"}
 {"at": "2026-12-18T06:47:39+00:00", "kind": "flowviz", "slug": "flow-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 1008339, "minutes": 38.9, "status": "done"}
 {"at": "2026-12-18T19:35:51+00:00", "kind": "menu", "slug": "menu-midday-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 394975, "minutes": 5.0, "status": "done"}
+{"at": "2026-12-18T19:59:05+00:00", "kind": "midday", "slug": "midday-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 23.0, "weekly_pct": 2.0, "tokens": 4714447, "minutes": 22.8, "status": "failed"}
