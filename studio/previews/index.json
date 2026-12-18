@@ -562,6 +562,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-18",
+   "kind": "carousel",
+   "title": "RBI caps Kotak's IndusInd stake at 9.99%",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-18-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-18-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "India's banking regulator let Kotak Mahindra Bank hold up to 9.99% of IndusInd Bank, for one year. It set a cap and a clock, and no price.",
+   "rendered": "2026-12-18T19:58:57Z",
+   "created": "2026-12-18T19:40:39Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-18-cover",
+    "chosen": "a",
+    "why": "Studio pick a: built on the editor's bookmark art (shots-29) and the stamp-sheet metaphor; c kept as the editor's alternative with the real leader face.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The stamp sheet",
+      "idea": null,
+      "beats": "perforated stamp sheet of hourglasses with the top row tearing off against a red postmark; headline in dark ink over the plain stamp paper, 'one year' in postmark red",
+      "src": "studio/posters/midday-2026-12-18-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The portrait and the hourglass",
+      "idea": null,
+      "beats": "real photo of Uday Kotak multiplied over a cobalt two-ink block bottom-right; a cut-out glass hourglass with red sand runs lower-left; headline in dark ink on the plain paper above",
+      "src": "studio/posters/midday-2026-12-18-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "premarket-2026-12-18",
    "kind": "carousel",
    "title": "Chip stocks surged overnight. India's open points up.",

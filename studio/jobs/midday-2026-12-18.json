@@ -26,16 +26,22 @@
   {
    "stage": "cover-options",
    "at": "2026-12-18T19:58:16Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-18T19:58:59Z",
+   "note": "COVER OPTIONS midday-2026-12-18: two covers in RM Inbox (a stamp sheet · c Uday Kotak + hourglass)"
   }
  ],
  "command": "/deepdive midday 2026-12-18",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
  "next": "editor picks cover a or c",
- "updated": "2026-12-18T19:58:16Z",
+ "updated": "2026-12-18T19:58:59Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS midday-2026-12-18: two covers in RM Inbox (a stamp sheet · c Uday Kotak + hourglass)"
 }
