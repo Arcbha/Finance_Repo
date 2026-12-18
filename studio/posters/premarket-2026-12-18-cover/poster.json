@@ -1,0 +1,62 @@
+{
+ "title": "Chip stocks surged overnight. India's open points up.",
+ "story": "US chip stocks surged for a second day overnight (Nasdaq +3.86%, S&P 500 +2.88%, Nvidia +11%; GIFT Nifty +0.29% vs previous close) but Micron fell about 8% after the close on a weak outlook — India's open points up, with a warning from the memory side.",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "premarket-2026-12-18",
+ "size": [1080, 1350],
+ "scale": 1,
+ "created": "2026-12-18",
+ "references": [
+  "bm-20261207-172447-shots-24-premarket-2026-12-18"
+ ],
+ "concepts": ["a", "c"],
+ "palette": {
+  "ground": ["#EDEDE9", "#E0E1DC"],
+  "base": "#EDEDE9",
+  "type": "#17191E",
+  "type_soft": "#55595F",
+  "accent": "#EE5520",
+  "accent_text": "#A8231A",
+  "accent_hi": "#F9B52C",
+  "gain": "#186A40",
+  "loss": "#A8231A"
+ },
+ "fonts": ["Bricolage Grotesque", "Inter"],
+ "coverTest": {
+  "claim": "Chip stocks surged overnight. India's open points up.",
+  "tension": "up, with Micron's warning",
+  "tensionWord": "Micron warns",
+  "focal": "the surge inside the lamp (a) / the leaning stack (c)",
+  "oneThing": "the surge, with a red warning note",
+  "gap": "how far up, and who warns? (slide 2)",
+  "typePx": 104,
+  "style": "glossy 3D product render on pale grey seamless (a, same hand as the editor's artwork); flat-lit macro product photograph on pale paper (c, wild)",
+  "label": "18 December · Open",
+  "route": "same-art",
+  "artMedium": "glossy 3D product render; macro product photograph",
+  "artIsDrawing": false,
+  "base": "studio/posters/premarket-2026-12-18-cover/assets/seedream/option-a.png",
+  "artwork": {
+   "offered": "bm-20261207-172447-shots-24-premarket-2026-12-18",
+   "looked": ["bm-20261207-172447-shots-24-premarket-2026-12-18"],
+   "chose": "a",
+   "why": "Option a keeps the editor's own glossy cobalt-and-orange studio world, so one artist's hand runs cover to slide 8; option c (a warm-less stack of real processors) stays as the wild contrast for the editor to pick.",
+   "taste": {
+    "from": ["bm-20261207-172447-shots-24-premarket-2026-12-18"],
+    "took": "glossy 3D object on a flat pale seamless, one saturated blue and warm orange, product light, words on clean ground"
+   }
+  },
+  "language": {
+   "medium": "glossy 3D product render",
+   "kept": "cobalt glass, warm orange wax, pale grey seamless, flat studio light, glossy plastic props",
+   "fresh": "wax caught mid-surge with a memory stick riding it, a red lamp glowing on the retro TV, no letters"
+  },
+  "world": {
+   "place": "a studio table with the lamp, the TV and chips",
+   "number": "rising wax = the overnight surge; red lamp = Micron's warning; blue dial = India's open",
+   "props": "memory stick riding the surge = chips; red lamp = warning; GIFT dial = India's open",
+   "headline": "Chip stocks surged overnight. India's open points up. Micron warns."
+  }
+ }
+}
