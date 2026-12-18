@@ -100,3 +100,9 @@ kept as the figures key: PAT/PBT are per the pre-bullion total 20,533, same basi
    Screener carries no segment table for Titan, so segment figures are cross-checked against InvestyWise.
 
 Primary for every figure is (1); (2) is the independent check per line; (3) confirms the consolidated top line.
+
+## Caption (3 lines)
+
+1. For every ₹100 Titan takes in this quarter, about ₹86 comes from jewellery — Tanishq, CaratLane, Zoya, Mia — while watches bring ₹9 and everything else (EyeCare, TEAL, Taneira) just ₹4.
+2. Watches, eyewear and the new businesses together are only about a tenth of the company: the growth of Titan is the growth of its jewellery counters.
+3. For an everyday buyer that means gold prices and wedding-season demand reach your jewellery bill first — and a Titan watch or Titan Eye+ pair rides along on that same business.
