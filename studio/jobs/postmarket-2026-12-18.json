@@ -39,13 +39,17 @@
    "stage": "blocked",
    "at": "2026-12-18T22:27:43Z",
    "note": "COVER OPTIONS postmarket-2026-12-18: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-18T23:33:27Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-options",
- "updated": "2026-12-18T23:28:44Z",
+ "updated": "2026-12-18T23:33:27Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
