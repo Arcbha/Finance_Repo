@@ -5,13 +5,12 @@
   "item": "2026-12-18-postmarket",
   "prefer": "main",
   "added": "2026-12-18T15:22:52+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "scheduler",
   "kicked_at": "2026-12-18T15:22:58+05:30",
-  "started": "2026-12-18T15:27:00+05:30",
-  "attempts": 1,
+  "started": "2026-12-19T03:33:23+05:30",
+  "attempts": 2,
   "provider": "studio",
   "retry_at": "2026-12-19T03:28:17+05:30",
-  "error": "Codex reached a usage limit. Work is saved. Retry after 03:28 IST.",
   "finished": "2026-12-18T15:28:22+05:30"
 }
