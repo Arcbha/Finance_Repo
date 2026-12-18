@@ -5,6 +5,9 @@
   "item": "2026-12-18-premarket",
   "prefer": "main",
   "added": "2026-12-18T07:01:44+05:30",
-  "status": "pending",
-  "by": "scheduler"
+  "status": "running",
+  "by": "scheduler",
+  "started": "2026-12-18T07:04:36+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
