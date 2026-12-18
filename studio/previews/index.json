@@ -10,12 +10,38 @@
    "moves": 0,
    "duration": 6.25,
    "timing": "loop",
-   "audit": "FAIL",
+   "audit": "PASS",
    "critic": "—",
    "mp4": "studio/previews/flow-2026-12-18.mp4",
    "poster": "studio/previews/flow-2026-12-18.jpg",
    "mb": 0.6,
-   "rendered": "2026-12-18T06:45:22Z"
+   "rendered": "2026-12-18T06:47:33Z",
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 38.9
+     }
+    },
+    "tokens": {
+     "input": 34,
+     "output": 5945,
+     "cache_read": 932875,
+     "cache_write": 69485,
+     "total": 1008339
+    },
+    "minutes": 38.9,
+    "failovers": 0,
+    "finished": "2026-12-18T06:47:39+00:00",
+    "kind": "flowviz"
+   }
   },
   {
    "slug": "flow-2026-12-16",
