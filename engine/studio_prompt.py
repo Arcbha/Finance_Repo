@@ -225,6 +225,8 @@ def planner(prompt):
     from studio_models import routing
     primary = routing().get("primary") or {}
     workers = HAIKU_WORKERS if (primary.get("workers") or {}).get("provider") == "claude" else ""
+    import cover_trial
+    prompt += cover_trial.planner(os.environ.get("SLUG", ""))
     return PLANNER.replace("{{SLUG}}", os.environ.get("SLUG", "")).replace("{{OPUS}}", opus) + workers + prompt
 
 

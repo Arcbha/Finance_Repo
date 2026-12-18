@@ -263,6 +263,14 @@ def picture(slug, o):
     have = d / "assets/seedream" / f"option-{o['id']}.png"
     if have.exists():
         return have.relative_to(ROOT).as_posix()
+    import cover_trial
+    if cover_trial.active(slug):
+        # The marker survives restarts. The provider may have billed a request even on timeout.
+        try:
+            with (d / "cover-trial-attempt.json").open("x") as marker:
+                json.dump({"option": o["id"]}, marker)
+        except FileExistsError:
+            raise SystemExit("Cover trial already attempted one purchase. Check the saved receipt before continuing.")
     cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "cover", f"option-{o['id']}", "--prompt", art["prompt"],
            "--size", art.get("size", "1280x1600")] + sum((["--ref", r] for r in art.get("ref") or [] if (ROOT / r).exists()), [])
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
@@ -283,6 +291,12 @@ def kind_of(slug):
     return m.group(1) if m else ""
 
 
+def provenance(slug, src):
+    if (ROOT / src).resolve().is_relative_to((folder(slug) / "assets/seedream").resolve()):
+        return {"seedreamAsset": src}
+    return {"artworkReference": src}
+
+
 def options(slug):
     d, spec, color = load(slug)
     spec = json.loads(json.dumps(spec))
@@ -290,6 +304,18 @@ def options(slug):
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
         return 3                                  # never buy a picture for a spec that fails (2026-12-18 review)
+    import cover_trial
+    if cover_trial.active(slug):
+        import seedream
+        for option in spec["options"]:
+            src = (option.get("art") or {}).get("src")
+            if src:
+                seedream.require_cover_art(ROOT, provenance(slug, src), d / "assets/seedream", slug)
+        missing = [o for o in spec["options"] if not ((o.get("art") or {}).get("src") and
+                   (ROOT / o["art"]["src"]).is_file()) and not (d / "assets/seedream" / f"option-{o['id']}.png").is_file()]
+        if len(missing) > 1:
+            print("Trial needs an approved existing image for one option before any purchase.")
+            return 3
     cd = d / "concepts"
     cd.mkdir(exist_ok=True)
     concepts, notes = [], []
@@ -299,7 +325,7 @@ def options(slug):
         (cd / f"{o['id']}.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
         concepts.append({"id": o["id"], "kind": o["kind"], "from": "art" if o["kind"] == "same-art" else "story",
                          "title": o.get("title", ""), "idea": o.get("idea", ""), "beats": o.get("beats", ""),
-                         "html": f"{o['id']}.html", "seedreamAsset": src, "builtBy": "cover_build"})
+                         "html": f"{o['id']}.html", **provenance(slug, src), "builtBy": "cover_build"})
         if o["id"] == spec["chosen"]:            # the studio's pick is the poster until the editor picks (finish)
             (d / "poster.html").write_text((cd / f"{o['id']}.html").read_text())
     (cd / "concepts.json").write_text(json.dumps({"concepts": concepts, "chosen": spec["chosen"], "why": spec.get("why", "")},
@@ -326,13 +352,16 @@ def finish(slug, pick=None):
     if not o:
         raise SystemExit(f"no option {pick!r} in cover-spec.json")
     cj = d / "concepts/concepts.json"
-    src = next((c["seedreamAsset"] for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
+    src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
     src = src or picture(slug, o)
     notes = settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
     (d / "poster.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"
     p = json.loads(pj.read_text()) if pj.exists() else {}
     p.setdefault("coverTest", {})["base"] = src
+    p.pop("artworkReference", None)
+    p.pop("seedreamAsset", None)
+    p.update(provenance(slug, src))
     p["chosenOption"] = pick
     pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
     for n in notes:
@@ -356,7 +385,8 @@ def main():
         bad = problems(spec, color, kind_of(a.slug))
         print("\n".join("✗ " + b for b in bad) or "✓ cover-spec.json")
         sys.exit(3 if bad else 0)
-    if not (a.force or post_budget.phase_on("4_cover_build")):
+    import cover_trial
+    if not (a.force or post_budget.phase_on("4_cover_build") or cover_trial.active(a.slug)):
         sys.exit("Phase 4 is off (studio/model-routing.json economics.budget.phases \"4_cover_build\"); --force to run anyway")
     sys.exit(options(a.slug) if a.cmd == "options" else finish(a.slug, a.pick))
 

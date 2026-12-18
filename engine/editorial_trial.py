@@ -23,6 +23,10 @@ def voice_hints():
     if headings:
         sizes = sorted(len(h.split()) for h in headings)
         rules.append(f"Typical headline length in liked editions: {sizes[len(sizes)//2]} words. Use fresh phrasing.")
+    # The blind vote split evenly. Carry forward the winning structures without replaying old headlines.
+    rules.insert(0, "For results and prices, lead with the specific number and its context. "
+                    "For policy, name the condition that still has to be met. For explainers, "
+                    "lead with who is affected or what changed. Avoid unexplained acronyms.")
     return "\n".join(rules)[:750]
 
 
