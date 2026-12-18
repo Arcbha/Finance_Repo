@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""engine/slide_build.py — the engine builds slides 2..N from the planner's skeleton (editor 2026-12-18, Phase 2; switch
+economics.budget.phases "2_slide_build", off until its measured report).
+
+Why: on premarket-2026-12-18 the slides stage was a DeepSeek worker in a tool loop (hundreds of calls) writing fields one by
+one, then fix stages chasing the gates. Here the words of every open slide come from ONE tool-free DeepSeek call; the engine
+validates each slide against the fact pack and the house limits, re-asks only the slides that failed (≤ 2 rounds, one call
+each), gets the art (engine/seedream.py, images billed separately), composes (engine/compose.py) and repairs (engine/repair.py).
+
+  python3 engine/slide_build.py plan <slug> [--slides 2-7] [--overwrite] [--force]
+        the open slides' words, layout, picture plan and Seedream prompt → carousel.json (validated; figures locked to facts)
+  python3 engine/slide_build.py art <slug> [--slides …] [--force]     one Seedream image per slide without seedreamAssets
+  python3 engine/slide_build.py run <slug> [--force]                  plan → art → compose --audit → repair
+  python3 engine/slide_build.py check <slug>                          validate carousel.json's slides, no AI
+
+The planner (Sol / Sonnet) still writes the skeleton: every slide's type, slot, kind and cite (which fact it tells), and any
+fixed block ("numbered" on post-market slide 6, "bullets" on 7). cover-strategy.md's "### Slide N" sections are the visual
+briefs. A slide that already has a heading is left alone unless --overwrite. Slide 1 (cover) and custom/bespoke slides
+(compose false, a clip src) are never touched. The follow lines stay the planner's (engine/follow.py check owns them).
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+
+import post_budget  # noqa: E402
+
+BLOCKS = ("rows", "numbered", "bullets", "para")
+FIELDS = ("layout", "kicker", "heading", "dek", "block", "rows", "items", "bullets", "copy", "picture", "art", "motif")
+HEAD_WORDS, SLIDE_WORDS, DEK_WORDS, DEK_SENT_WORDS, DEK_SENTS = 12, 50, 26, 16, 2
+MAX_ROUNDS = 2
+OUTLETS = re.compile(r"\b(Economic Times|ET Markets|ET Now|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|Business Standard)\b")
+SYSTEM = """You write the slides of ONE Instagram carousel for Indian retail investors (The Rupee Magazine). Plain words a
+14-year-old follows; talk to one reader; no hype, no advice to buy or sell; never name a news outlet.
+You get the fact table (F01 …), the slides to write (their slot, kind and the fact each tells) and the visual brief.
+Return ONLY JSON: {"slides": {"<n>": {"layout": "<one of the allowed layouts>", "kicker": "<2–4 words>",
+"heading": "<≤ 12 words, the news in one line, with its figure>", "dek": "<1–2 sentences, ≤ 26 words, ≤ 16 a sentence:
+what it means for the reader>", "block": "rows|numbered|bullets|para", "rows": [{"name": "…", "value": "…", "change": "…"}],
+"items": ["…"], "bullets": ["…"], "copy": ["…"], "picture": {"subject": "<what the picture shows>", "kind": "literal|metaphor",
+"why": "<why it tells this slide>", "medium": "<the post's medium>"}, "art": "<the image prompt: subject, composition,
+light, ground; no letters, numbers or logos in the picture>", "motif": "<the post's motif>"}}}.
+Rules: every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
+keep a figure's sign and direction; one body block a slide (≤ 4 rows / items / bullets, para ≤ 3 sentences); ≤ 50 words a
+slide in all; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
+
+
+def folder(slug):
+    return ROOT / "studio/carousels" / slug
+
+
+def load(slug):
+    return json.loads((folder(slug) / "carousel.json").read_text())
+
+
+def layouts():
+    import carousel
+    return sorted(carousel.LAYOUTS)
+
+
+def words(x):
+    if isinstance(x, dict):
+        return sum(words(v) for k, v in x.items() if k in ("name", "value", "change", "text"))
+    if isinstance(x, list):
+        return sum(words(i) for i in x)
+    return len(re.findall(r"[\w₹$%.,+\-−]+", str(x or "")))
+
+
+def facts(slug):
+    """the fact pack (fact_pack.py) or, without one, notes.md's fact table (parsed, no AI)"""
+    import fact_pack
+    p = folder(slug) / "facts.json"
+    if not p.exists() and (folder(slug) / "notes.md").exists():
+        fact_pack.parse(slug)
+    rows = json.loads(p.read_text()).get("facts", []) if p.exists() else []
+    return {r["id"]: r for r in rows if r.get("id")}
+
+
+def briefs(slug):
+    """cover-strategy.md "### Slide N" sections → {n: text}"""
+    p = folder(slug) / "cover-strategy.md"
+    out = {}
+    if p.exists():
+        for m in re.finditer(r"^### Slide (\d+)(.*?)(?=^### |\Z)", p.read_text(), re.S | re.M):
+            out[int(m.group(1))] = (m.group(1) + m.group(2)).strip()[:1400]
+    return out
+
+
+def cites(s):
+    c = s.get("cite") or []
+    return [c] if isinstance(c, str) else list(c)
+
+
+def open_slides(spec, nums=None, overwrite=False):
+    import compose
+    sl = spec["slides"]
+    N = len(sl)
+    out = []
+    for n, s in enumerate(sl, 1):
+        if nums and n not in nums:
+            continue
+        if not compose.composable(s, n, N) or s.get("type") == "end":
+            continue
+        if s.get("heading") and not overwrite:
+            continue
+        out.append(n)
+    return out
+
+
+def public(s):
+    return {k: s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy") if s.get(k)}
+
+
+def problems(n, s, prev, nxt, pack, allowed):
+    """everything wrong with one slide, as lines the model can act on"""
+    import repair
+    out = []
+    if s.get("layout") not in allowed:
+        out.append(f"layout {s.get('layout')!r} is not one of the allowed layouts")
+    for side, other in (("previous", prev), ("next", nxt)):
+        if other and other.get("layout") and other.get("layout") == s.get("layout"):
+            out.append(f"layout {s.get('layout')} repeats the {side} slide's")
+    if not s.get("heading"):
+        out.append("no heading")
+    elif words(s["heading"]) > HEAD_WORDS:
+        out.append(f"heading {words(s['heading'])} words (≤ {HEAD_WORDS})")
+    dek = s.get("dek") or ""
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", dek.strip()) if x]
+    if not dek:
+        out.append("no dek")
+    elif len(sents) > DEK_SENTS or words(dek) > DEK_WORDS or any(len(x.split()) > DEK_SENT_WORDS for x in sents):
+        out.append(f"dek {len(sents)} sentence(s) / {words(dek)} words (≤ {DEK_SENTS} / ≤ {DEK_WORDS}, ≤ {DEK_SENT_WORDS} a sentence)")
+    b = s.get("block")
+    if b not in BLOCKS:
+        out.append(f"block {b!r} is not one of {', '.join(BLOCKS)}")
+    else:
+        body = s.get({"numbered": "items", "para": "copy"}.get(b, b)) or []
+        if not body:
+            out.append(f"block {b} has no {({'numbered': 'items', 'para': 'copy'}.get(b, b))}")
+        if b != "para" and len(body) > 4:
+            out.append(f"block {b} has {len(body)} entries (≤ 4)")
+        if b == "rows" and any(not isinstance(r, dict) or not r.get("name") or not r.get("value") for r in body):
+            out.append("every row needs a name and a value")
+    total = words(public(s))
+    if total > SLIDE_WORDS:
+        out.append(f"{total} words on the slide (≤ {SLIDE_WORDS})")
+    pic = s.get("picture") if isinstance(s.get("picture"), dict) else {}
+    if not all(pic.get(k) for k in ("subject", "kind", "why")):
+        out.append("picture needs subject, kind and why")
+    if not s.get("art") and not s.get("seedreamAssets"):
+        out.append("no art prompt")
+    rows = [pack[c] for c in cites(s) if c in pack]
+    if cites(s) and not rows:
+        out.append(f"cite {cites(s)} is not in the fact table")
+    held = [r["id"] for r in rows if str(r.get("status", "OK")).upper() in ("HOLD", "DROPPED")]
+    if held:
+        out.append(f"fact {', '.join(held)} is not verified by two sources: it never goes on screen")
+    source = json.dumps([{k: r.get(k) for k in ("text", "figures")} for r in rows] + [s.get("fact") or ""], ensure_ascii=False)
+    new = repair.numbers(public(s)) - repair.numbers(source)
+    if new:
+        out.append(f"figure(s) {sorted(new)[:4]} are not in this slide's fact rows")
+    # sign, unit and currency are checked against this slide's rows; a direction word may come from the post's other facts
+    # ("the rupee at 92.3 and the chip rally set the open": the rally is F03's)
+    story = json.dumps([r.get("text") for r in pack.values()], ensure_ascii=False)
+    meaning = repair.meaning_problem({"fact": source}, public(s), [story]) if rows else ""
+    if meaning:
+        out.append(meaning)
+    if OUTLETS.search(json.dumps(public(s), ensure_ascii=False)):
+        out.append("names a news outlet")
+    return out
+
+
+def check_all(spec, nums, pack, allowed):
+    sl = spec["slides"]
+    bad = {}
+    for n in nums:
+        p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
+        if p:
+            bad[n] = p
+    return bad
+
+
+def ask(msg):
+    """one tool-free DeepSeek call through the relay (the post budget holds there)"""
+    import flash_agent
+    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=4000, draft_only=True)
+    text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        data = json.loads(m.group(0)) if m else {}
+    except ValueError:
+        data = {}
+    return data.get("slides") or {}, r.get("usage") or {}
+
+
+def request(spec, nums, pack, allowed, brief, fails=None):
+    sl = spec["slides"]
+    want = []
+    for n in nums:
+        s = sl[n - 1]
+        row = {"n": n, "slot": s.get("slot"), "kind": s.get("kind"), "cite": cites(s), "who": s.get("who"),
+               "fixed_block": s.get("block") if s.get("blockFixed") else None,
+               "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
+        if fails:
+            row["current"] = {k: s.get(k) for k in FIELDS if s.get(k)}
+            row["fix"] = fails.get(n)
+        want.append(row)
+    used = {c for n in nums for c in cites(sl[n - 1])}
+    table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK")} for k, v in pack.items() if k in used or not used]
+    vis = "\n\n".join(brief[n] for n in nums if n in brief)
+    return (f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n"
+            f"Story: {json.dumps(spec.get('structure') or spec.get('story') or '', ensure_ascii=False)[:600]}\n"
+            f"Allowed layouts: {', '.join(allowed)}\n\nFact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
+            f"Slides to {'fix (change only what each fix line names)' if fails else 'write'}:\n"
+            f"{json.dumps(want, ensure_ascii=False, indent=0)}\n\nVisual brief:\n{vis or '(none: choose the picture yourself)'}\n\n"
+            "Return the JSON object now.")
+
+
+def merge(spec, nums, answer):
+    sl = spec["slides"]
+    got = 0
+    for n in nums:
+        a = answer.get(str(n)) or answer.get(n)
+        if not isinstance(a, dict):
+            continue
+        s = sl[n - 1]
+        fixed = s.get("block") if s.get("blockFixed") else None
+        for k in FIELDS:
+            if k in a and a[k] not in (None, "", [], {}):
+                s[k] = a[k]
+        if fixed:
+            s["block"] = fixed
+        s["builtBy"] = "slide_build"
+        got += 1
+    return got
+
+
+def save(slug, spec):
+    (folder(slug) / "carousel.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+
+
+def log_row(slug, stage, calls, usage, status, notes):
+    row = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "stage": stage, "agent": "engine+deepseek",
+           "calls": calls, "input": usage.get("input", 0), "output": usage.get("output", 0), "status": status, "notes": notes}
+    with open(folder(slug) / "stages.jsonl", "a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
+def plan(slug, nums=None, overwrite=False):
+    spec = load(slug)
+    todo = open_slides(spec, nums, overwrite)
+    if not todo:
+        print("no open slides (every composable slide has its heading; --overwrite to redo)")
+        return 0
+    pack, allowed, brief = facts(slug), layouts(), briefs(slug)
+    for n in todo:
+        s = spec["slides"][n - 1]
+        if s.get("block") in ("numbered", "bullets") and not s.get("heading"):
+            s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
+    calls, used, fails = 0, {"input": 0, "output": 0}, None
+    for rnd in range(1 + MAX_ROUNDS):
+        ask_nums = todo if fails is None else sorted(fails)
+        answer, u = ask(request(spec, ask_nums, pack, allowed, brief, fails))
+        calls += 1
+        used["input"] += int(u.get("input_tokens") or 0)
+        used["output"] += int(u.get("output_tokens") or 0)
+        merge(spec, ask_nums, answer)
+        fails = check_all(spec, todo, pack, allowed)
+        print(f"round {rnd + 1}: {len(ask_nums)} slide(s) asked, {len(todo) - len(fails)}/{len(todo)} valid")
+        if not fails:
+            break
+    save(slug, spec)
+    status = "ok" if not fails else "left"
+    notes = "; ".join(f"slide {n}: {' · '.join(p[:2])}" for n, p in sorted((fails or {}).items()))
+    log_row(slug, "slide-build", calls, used, status, notes or f"{len(todo)} slide(s) written")
+    print(f"{calls} DeepSeek call(s), {used['input']} in / {used['output']} out → carousel.json"
+          + (f"\nSTILL FAILING (repair.py / a fix stage takes these): {notes}" if fails else ""))
+    return 0 if not fails else 3
+
+
+def art(slug, nums=None):
+    """one Seedream image per open slide (images are billed separately, studio/model-usage)"""
+    spec = load(slug)
+    import compose
+    N = len(spec["slides"])
+    made = 0
+    for n, s in enumerate(spec["slides"], 1):
+        if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
+            continue
+        refs = [r for r in (s.get("artRefs") or []) if (ROOT / r).exists()]
+        cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", f"{slug}-s{n}"[:80].lower(), "--slide-number", str(n),
+               "--prompt", s["art"]] + sum((["--ref", r] for r in refs), [])
+        r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+        if r.returncode:
+            print(f"slide {n}: Seedream failed: {(r.stderr or r.stdout).strip()[-200:]}")
+            continue
+        path = json.loads(r.stdout.strip().splitlines()[-1]).get("path")
+        if path:
+            s["seedreamAssets"] = [path]
+            made += 1
+            save(slug, spec)
+    print(f"{made} picture(s) made")
+    return made
+
+
+def run(slug):
+    code = plan(slug)
+    art(slug)
+    subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, "--audit"], cwd=ROOT)
+    rep = subprocess.run([sys.executable, str(ROOT / "engine/repair.py"), slug], cwd=ROOT)
+    return rep.returncode or code
+
+
+def parse_nums(r):
+    if not r:
+        return None
+    a, _, b = r.partition("-")
+    return list(range(int(a), int(b or a) + 1))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["plan", "art", "run", "check"])
+    ap.add_argument("slug")
+    ap.add_argument("--slides")
+    ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--force", action="store_true", help="run although the 2_slide_build switch is off (benchmarks, tests)")
+    a = ap.parse_args()
+    nums = parse_nums(a.slides)
+    if a.cmd == "check":
+        spec = load(a.slug)
+        import compose
+        N = len(spec["slides"])
+        todo = [n for n in (nums or range(1, N + 1)) if compose.composable(spec["slides"][n - 1], n, N)
+                and spec["slides"][n - 1].get("type") != "end"]
+        bad = check_all(spec, todo, facts(a.slug), layouts())
+        for n, p in sorted(bad.items()):
+            print(f"✗ slide {n}: " + " · ".join(p))
+        print(f"{len(todo) - len(bad)}/{len(todo)} slide(s) valid")
+        sys.exit(3 if bad else 0)
+    if not (a.force or post_budget.phase_on("2_slide_build")):
+        sys.exit("Phase 2 is off (studio/model-routing.json economics.budget.phases \"2_slide_build\"); --force to run anyway")
+    if a.cmd == "plan":
+        sys.exit(plan(a.slug, nums, a.overwrite))
+    if a.cmd == "art":
+        art(a.slug, nums)
+    else:
+        sys.exit(run(a.slug))
+
+
+if __name__ == "__main__":
+    main()
