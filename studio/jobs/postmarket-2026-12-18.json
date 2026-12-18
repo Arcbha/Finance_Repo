@@ -6,13 +6,20 @@
    "stage": "start",
    "at": "2026-12-18T22:04:57Z",
    "note": "/postmarket 2026-12-18"
+  },
+  {
+   "stage": "picks-facts",
+   "at": "2026-12-18T22:08:07Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "updated": "2026-12-18T22:04:57Z",
+ "stage": "picks-facts",
+ "updated": "2026-12-18T22:08:07Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "next": "desk picks, art auto, colorist/cover options"
 }
