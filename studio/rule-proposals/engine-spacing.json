@@ -2,7 +2,7 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (premarket-2026-12-17, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: blocks overlap (-6 px) — “18 December 2026 · expla” / “Kotak can buy”",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 2 posts (premarket-2026-12-17, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: tag→heading gap 16 px < 28 — “18 December · Close” → “Nifty lostthe week;state”",
  "posts": [
   "premarket-2026-12-17",
   "midday-2026-12-18"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-18T23:34:46Z"
+ "updated": "2026-12-18T23:43:34Z"
 }

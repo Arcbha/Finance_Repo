@@ -1897,74 +1897,6 @@
  ],
  "Same artist": [
   {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:31:50Z",
-   "changed": 73,
-   "changes": [
-    {
-     "path": "slides[1].component",
-     "from": "lock",
-     "to": "data"
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": "GIFT Nifty points lower.",
-     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
-    },
-    {
-     "path": "slides[1].layout",
-     "from": "split-vertical",
-     "to": "centered-poster"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
-     "to": "photo"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": "#E23A2E",
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FAF6C8",
-     "to": "#E3F0F5"
-    },
-    {
-     "path": "slides[1].slot",
-     "from": "lock-in",
-     "to": "data"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold about −4%, near $3,683 an ounce.",
-     "to": "Gold fell about 4%, to near $3,683 an ounce."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Dollar index +0.9%.",
-     "to": "The dollar index rose 0.9% on the day."
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
-     "to": "photo"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": "#E23A2E",
-     "to": "#155E87"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#F3EC7A",
-     "to": "#FAF6C8"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T13:32:39Z",
@@ -2182,6 +2114,39 @@
     {
      "path": "slides[5].picture.medium",
      "from": "photo",
+     "to": "editor-art"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T23:43:34Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "Market wrap: the story is Friday's close across Nifty, Sensex and Bank Nifty, no"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "collage",
      "to": "editor-art"
     }
    ]
@@ -7060,6 +7025,39 @@
      "path": "slides[3].chromeColors.wmBg",
      "from": null,
      "to": "#E4F1EC"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T23:43:34Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "leaderFace.none",
+     "from": null,
+     "to": "Market wrap: the story is Friday's close across Nifty, Sensex and Bank Nifty, no"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "collage",
+     "to": "editor-art"
     }
    ]
   }

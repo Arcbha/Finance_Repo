@@ -2,7 +2,7 @@
  "id": "engine-script-rulebook",
  "kind": "engine",
  "gate": "Script rulebook",
- "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: structure map has no `CTA:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA); rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type",
+ "why": "'Script rulebook' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9)",
  "posts": [
   "postmarket-2026-12-16",
   "midday-2026-12-18"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-10T16:16:09Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-18T23:34:46Z"
+ "updated": "2026-12-18T23:43:34Z"
 }

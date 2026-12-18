@@ -2,7 +2,7 @@
  "id": "engine-edition-copy",
  "kind": "engine",
  "gate": "Edition copy",
- "why": "'Edition copy' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: name the subject in a short headline; slide 7: name the subject in a short headline; slide 7: missing explanation on render",
+ "why": "'Edition copy' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, midday-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: name the affected group (who) in the headline, dek or copy; slide 2: numbers outside fact ['0.27%', '0.75%']; slide 3: missing approved fact; slide 4: ",
  "posts": [
   "postmarket-2026-12-16",
   "midday-2026-12-18"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-17T05:52:24Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-18T23:34:46Z"
+ "updated": "2026-12-18T23:43:34Z"
 }
