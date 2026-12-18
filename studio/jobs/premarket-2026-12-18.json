@@ -39,18 +39,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-18T03:30:52Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-18T03:32:51Z"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options",
- "next": "editor picks cover a/c, then slides 2-8",
- "updated": "2026-12-18T03:30:52Z",
+ "stage": "cover-finish",
+ "next": "slides 2-8 fill + art",
+ "updated": "2026-12-18T03:32:51Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
- "progress": "",
+ "progress": "1/8",
  "cost": {
   "session_pct": 26.0,
   "weekly_pct": 2.0,

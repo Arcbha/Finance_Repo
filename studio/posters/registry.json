@@ -2796,5 +2796,44 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "premarket-2026-12-18-cover": {
+  "date": "2026-12-18",
+  "title": "Chip stocks surged overnight. India's open points up.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-18",
+  "story": "US chip stocks surged for a second day overnight (Nasdaq +3.86%, S&P 500 +2.88%, Nvidia +11%; GIFT Nifty +0.29% vs previous close) but Micron fell about 8% after the close on a weak outlook — India's open points up, with a warning from the memory side.",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "chip plate stack mid-surge: top plate fanned off the stack, wax core lit from inside"
+  ],
+  "newMove": null,
+  "palette": {
+   "ground": [
+    "#EDEDE9",
+    "#E0E1DC"
+   ],
+   "base": "#EDEDE9",
+   "type": "#17191E",
+   "type_soft": "#55595F",
+   "accent": "#EE5520",
+   "accent_text": "#A8231A",
+   "accent_hi": "#F9B52C",
+   "gain": "#186A40",
+   "loss": "#A8231A"
+  },
+  "fonts": [
+   "Bricolage Grotesque",
+   "Inter"
+  ],
+  "references": [
+   "bm-20261207-172447-shots-24-premarket-2026-12-18"
+  ],
+  "file": "studio/posters/premarket-2026-12-18-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

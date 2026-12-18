@@ -1,0 +1,133 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "18 December · Open",
+   "px": 30,
+   "l": 60,
+   "r": 355,
+   "t": 150,
+   "b": 186,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 0,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Chip stocks surged overnight. India's open points up.",
+   "px": 72,
+   "l": 60,
+   "r": 480,
+   "t": 214,
+   "b": 545.171875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 0.92,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Nvidia and chip stocks ran a second day on Wall Street, while Nifty futures pointed to a higher open in India.",
+   "px": 31,
+   "l": 60,
+   "r": 450,
+   "t": 1040,
+   "b": 1225.9375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.2,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 450.328125,
+   "t": 203,
+   "b": 290,
+   "family": "Inter",
+   "bridge": 3.22
+  },
+  {
+   "l": 60,
+   "r": 292.734375,
+   "t": 269.234375,
+   "b": 356.234375,
+   "family": "Inter",
+   "bridge": 3.22
+  },
+  {
+   "l": 60,
+   "r": 399.203125,
+   "t": 335.46875,
+   "b": 422.46875,
+   "family": "Inter",
+   "bridge": 3.22
+  },
+  {
+   "l": 60,
+   "r": 460.453125,
+   "t": 401.703125,
+   "b": 488.703125,
+   "family": "Inter",
+   "bridge": 3.22
+  },
+  {
+   "l": 60,
+   "r": 281.84375,
+   "t": 467.9375,
+   "b": 554.9375,
+   "family": "Inter",
+   "bridge": 3.22
+  },
+  {
+   "l": 281.84375,
+   "r": 368.09375,
+   "t": 467.9375,
+   "b": 554.9375,
+   "family": "Inter",
+   "bridge": 3.22
+  },
+  {
+   "l": 368.09375,
+   "r": 390.21875,
+   "t": 467.9375,
+   "b": 554.9375,
+   "family": "Inter",
+   "bridge": null
+  }
+ ],
+ "readerIssues": []
+}
