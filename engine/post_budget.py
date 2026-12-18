@@ -44,11 +44,15 @@ def config():
 
 
 def factor():
+    """the price factor for budget decisions: the DAYTIME rate (2026-12-18: DeepSeek bills about half from 16:30 to 00:30 UTC,
+    full table price in the day; the old 0.57 average under-counted a daytime post — premarket-2026-12-18 $0.49 vs $0.77
+    billed). The budget never under-counts, so it uses the larger of the two measured rates."""
     try:
-        f = float(json.loads(CALIBRATION.read_text())["factor"])
-        return min(max(f, 0.3), 1.5)
+        c = json.loads(CALIBRATION.read_text())
+        f = float(c.get("enforce", c.get("factor")))
+        return min(max(f, 0.5), 1.5)
     except (OSError, ValueError, KeyError, TypeError):
-        return 1.0                     # no calibration yet: the table price (it overstates the bill, so it is the safe side)
+        return 1.0                     # no calibration yet: the table price
 
 
 def calibrated(usage):
@@ -134,24 +138,63 @@ def request_estimate(chars, max_tokens):
     return ((chars / 3.5) * p["input"] + int(max_tokens or 0) * p["output"]) / 1e6 * factor()
 
 
-def calibrate(last=60, write=True):
-    rows = []
+def offpeak(at):
+    """DeepSeek's discount window, 16:30-00:30 UTC (a run is counted by when it ended)"""
+    from datetime import datetime, timezone
+    try:
+        t = datetime.fromisoformat(str(at)).astimezone(timezone.utc)
+    except ValueError:
+        return False
+    m = t.hour * 60 + t.minute
+    return m >= 16 * 60 + 30 or m < 30
+
+
+def calibrate(last=80, write=True, min_est=0.10):
+    """billed ÷ table price, apart for daytime and off-peak runs; only runs of ≥ min_est (the balance reads in whole cents, so a
+    $0.03 run's ratio is noise)"""
+    rows = {"peak": [], "offpeak": []}
     for _, r in _runs():
         for m in r.get("measurements") or []:
             if m.get("model") == "deepseek" and m.get("spend") is not None and m.get("detail"):
                 est = edition_budget.cost(m["detail"])
-                if est > 0.005:
-                    rows.append((float(m["spend"]), est))
-    rows = rows[-last:]
-    if len(rows) < 5:
+                if est >= min_est:
+                    rows["offpeak" if offpeak(r.get("at")) else "peak"].append((float(m["spend"]), est))
+    out = {"about": "DeepSeek billed (balance delta) ÷ table-price estimate, runs ≥ $%.2f (engine/post_budget.py calibrate); the "
+                    "budget uses `enforce` = the larger rate, so it never under-counts" % min_est}
+    for k, v in rows.items():
+        v = v[-last:]
+        if len(v) >= 3:
+            out[k] = {"factor": round(sum(b for b, _ in v) / sum(e for _, e in v), 4), "runs": len(v),
+                      "billed_usd": round(sum(b for b, _ in v), 2), "table_usd": round(sum(e for _, e in v), 2)}
+    if "peak" not in out and "offpeak" not in out:
         return None
-    billed, est = sum(b for b, _ in rows), sum(e for _, e in rows)
-    out = {"factor": round(billed / est, 4), "runs": len(rows), "billed_usd": round(billed, 2), "table_usd": round(est, 2),
-           "about": "DeepSeek billed (balance delta) ÷ table-price estimate over the last runs (engine/post_budget.py calibrate)"}
+    # per-run bills swing 0.15–1.24× the estimate even in the day (the balance updates with a lag, so cost slides between
+    # neighbouring runs); only a day's total is reliable. The budget therefore uses the table price or the 80th percentile of
+    # recent daytime ratios, whichever is higher: it may stop a little early, it never lets a post run past its ceiling.
+    peak_ratios = sorted(b / e for b, e in rows["peak"][-20:])
+    p80 = peak_ratios[int(0.8 * (len(peak_ratios) - 1))] if peak_ratios else 1.0
+    out["enforce"] = round(max(1.0, p80), 3)
     if write:
         CALIBRATION.parent.mkdir(parents=True, exist_ok=True)
         CALIBRATION.write_text(json.dumps(out, indent=1) + "\n")
     return out
+
+
+def reconcile(days=7):
+    """per day: the sum of the bills against the sum of the table estimates (a day's total is immune to the balance lag)"""
+    by = {}
+    for _, r in _runs():
+        for m in r.get("measurements") or []:
+            if m.get("model") == "deepseek" and m.get("detail"):
+                d = by.setdefault(str(r.get("at", ""))[:10], [0.0, 0.0, 0])
+                d[1] += edition_budget.cost(m["detail"])
+                if m.get("spend") is not None:
+                    d[0] += float(m["spend"])
+                else:
+                    d[2] += 1
+    for day in sorted(by)[-days:]:
+        b, e, miss = by[day]
+        print(f"{day}  billed ${b:.2f}  table ${e:.2f}  ratio {b / e if e else 0:.2f}" + (f"  ({miss} run(s) without a bill)" if miss else ""))
 
 
 POST_PREFIX = re.compile(r"^(premarket|postmarket|midday|evening|flow|stock|carousel|poster)-")
@@ -188,13 +231,13 @@ def report(month=None, last=None, as_json=False):
         im = sum(p["images"] for p in rows) / n
         within = sum(p["deepseek"] <= cfg["ceiling"] for p in rows)
         print(f"average a post: DeepSeek ${ds:.3f} · images ${im:.3f} · combined ${ds + im:.3f} · {within}/{n} within the "
-              f"${cfg['ceiling']:.2f} DeepSeek ceiling · target $0.08–0.12 · price factor {factor():.2f}")
+              f"${cfg['ceiling']:.2f} DeepSeek ceiling · target $0.08–0.12 · budget price factor {factor():.2f}")
     return rows
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["calibrate", "status", "report"])
+    ap.add_argument("cmd", choices=["calibrate", "status", "report", "reconcile"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--live")
     ap.add_argument("--last", type=int)
@@ -206,6 +249,8 @@ def main():
     elif a.cmd == "status":
         spent = past(a.arg) + (calibrated(live_usage(a.live)) if a.live else 0)
         print(f"{a.arg}: DeepSeek ${spent:.3f} of ${config()['ceiling']:.2f} · tier {tier(spent)}")
+    elif a.cmd == "reconcile":
+        reconcile()
     else:
         report(a.arg, a.last, a.json)
 

@@ -148,7 +148,13 @@ def main():
     print("\n".join(done) or "nothing mechanical to fix")
     if a.no_audit:
         return
-    subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), a.slug, "--no-preview"], cwd=ROOT, capture_output=True, text=True)
+    f = d / "audit.txt"
+    before = f.stat().st_mtime if f.exists() else 0
+    r = subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), a.slug, "--no-preview"], cwd=ROOT, capture_output=True, text=True)
+    if "Traceback (most recent call last)" in (r.stderr or "") or not f.exists() or f.stat().st_mtime <= before:
+        last = ([l for l in (r.stderr or "").strip().splitlines() if l.strip()] or [f"exit {r.returncode}"])[-1]
+        print(f"AUDIT FAILED: the audit did not finish ({last[:200]}) — its gate list is stale")
+        sys.exit(1)
     left = failing(d)
     mech = [g for g in left if g.startswith(("Header contrast",) + LAYOUT_GATES + FOLLOW_GATES)]
     print(f"after autofix: {len(left)} failing gate(s)" + (f" · still mechanical: {', '.join(mech)} → a layout stage" if mech else ""))

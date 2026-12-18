@@ -1085,7 +1085,7 @@ def same_post(a, b):
 def palette_history(slug, n_posts=5, n_reels=5):
     """the slides of the last n carousels (palettes.json) + the last n reels' color.json (ground, accent)"""
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
-    hist = [(f"{k} slide {e['slide']}", e["ground"], e["accent"]) for k in [k for k in reg if not same_post(k, slug)][-n_posts:] for e in reg[k]]
+    hist = [(f"{k} slide {e['slide']}", e["ground"], e.get("accent") or e["ground"]) for k in [k for k in reg if not same_post(k, slug)][-n_posts:] for e in reg[k]]
     reels = sorted((ROOT / "studio/reels").glob("*/color.json"), key=lambda q: q.stat().st_mtime)[-n_reels:]
     for c in reels:
         try:
@@ -1124,7 +1124,7 @@ def freshness(slug, d, spec, slides):
          f"| Headline face | {lf.get('head', '—')} | {f.get('head', '—')} | {'✓ new' if lf.get('head') != f.get('head') else '✗ same'} |",
          f"| Body face | {lf.get('body', '—')} | {f.get('body', '—')} | {'✓ new' if lf.get('body') != f.get('body') else '= fixed by the editor (roster.fixed.body)'} |"]
     lp = preg.get(last, []) if last else []
-    def fmt(e): return f"`{e.get('look')}` {e['ground']} / {e['accent']}"
+    def fmt(e): return f"`{e.get('look')}` {e['ground']} / {e.get('accent') or '—'}"
     for n, sl in enumerate(slides, 1):
         pl = sl.get("palette")
         old = next((e for e in lp if e["slide"] == n), None)
@@ -1132,17 +1132,17 @@ def freshness(slug, d, spec, slides):
             L.append(f"| Slide {n} | {fmt(old) if old else '—'} | `{sl.get('look')}` ({sl.get('source', '')}) | ✓ {'meme format ' + sl.get('format', '') if sl['type'] == 'meme' else ''} |")
             continue
         if old:
-            dg, da = delta_e(pl["ground"], old["ground"]), delta_e(pl["accent"], old["accent"])
+            dg, da = delta_e(pl["ground"], old["ground"]), (delta_e(pl["accent"], old["accent"]) if pl.get("accent") and old.get("accent") else 99)
             ok = dg >= 25 or da >= 20
-            L.append(f"| Slide {n} | {fmt(old)} | `{sl.get('look')}` {pl['ground']} / {pl['accent']} | {'✓' if ok else '✗'} ground ΔE {dg:.0f} · accent ΔE {da:.0f} |")
+            L.append(f"| Slide {n} | {fmt(old)} | `{sl.get('look')}` {pl['ground']} / {pl.get('accent', '—')} | {'✓' if ok else '✗'} ground ΔE {dg:.0f} · accent ΔE {da:.0f} |")
         else:
-            L.append(f"| Slide {n} | — | `{sl.get('look')}` {pl['ground']} / {pl['accent']} | ✓ |")
+            L.append(f"| Slide {n} | — | `{sl.get('look')}` {pl['ground']} / {pl.get('accent', '—')} | ✓ |")
     L += ["", "## Slide to slide (the swipe must change ground, medium or scale)", "| swipe | from | to | ground ΔE | accent ΔE |", "|---|---|---|---|---|"]
     for n in range(1, len(slides)):
         a, b = slides[n - 1], slides[n]
         pa, pb = a.get("palette"), b.get("palette")
         dg = f"{delta_e(pa['ground'], pb['ground']):.0f}" if pa and pb else "photo"
-        da = f"{delta_e(pa['accent'], pb['accent']):.0f}" if pa and pb else "—"
+        da = f"{delta_e(pa['accent'], pb['accent']):.0f}" if pa and pb and pa.get('accent') and pb.get('accent') else "—"
         L.append(f"| {n} → {n + 1} | `{a.get('look')}` | `{b.get('look')}` | {dg} | {da} |")
     (d / "freshness.md").write_text("\n".join(L) + "\n")
     return d / "freshness.md"
@@ -1991,7 +1991,7 @@ def audit(slug, d, spec, slides, theme, meas):
         hist, hits = palette_history(slug), []
         for n, pl in pals:
             for who, g, a in hist:
-                dg, da = delta_e(pl["ground"], g), delta_e(pl["accent"], a)
+                dg, da = delta_e(pl["ground"], g), (delta_e(pl["accent"], a) if pl.get("accent") else 99)
                 if dg < 25 and da < 20:
                     hits.append(f"slide {n} ≈ {who} (ground ΔE {dg:.0f}, accent ΔE {da:.0f})")
         nb = [f"{a[0]}→{b[0]}" for a, b in zip(pals, pals[1:]) if delta_e(a[1]["ground"], b[1]["ground"]) < 25]
@@ -3104,7 +3104,7 @@ def main():
             if ok:                                   # rotation memory is written only for a post that passes its gates
                 preg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
                 preg.pop(a.slug, None)
-                preg[a.slug] = [{"slide": n, "look": s.get("look"), **{k: s["palette"][k] for k in ("ground", "accent")}}
+                preg[a.slug] = [{"slide": n, "look": s.get("look"), **{k: s["palette"][k] for k in ("ground", "accent") if k in s["palette"]}}
                                 for n, s in enumerate(slides, 1) if isinstance(s.get("palette"), dict)]
                 PALETTE_REG.write_text(json.dumps(preg, indent=1, ensure_ascii=False) + "\n")
                 if a.slug not in GRANDFATHERED_1130:  # the motif ledger: next posts' round-design budget reads it (E-076)

@@ -398,6 +398,11 @@ def main():
     if FIX_STAGE.match(a.stage) and a.slug:
         # editor 2026-12-18 (Phase 1): the engine repairs first; a worker fix stage only takes what engine/repair.py hands on
         hand = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"repair-{a.slug}.json"
+        stale = hand.is_file() and json.loads(hand.read_text()).get("audit_failed")
+        if stale and os.environ.get("RM_FIX_WITHOUT_REPAIR") != "1":
+            print(f"BLOCKED: the last audit did not finish ({stale}) — fix the audit first; a fix stage on a stale gate list "
+                  "chases gates that may not fail.")
+            sys.exit(1)
         if not hand.is_file() and os.environ.get("RM_FIX_WITHOUT_REPAIR") != "1":
             print(f"BLOCKED: run `python3 engine/repair.py {a.slug}` first — the engine fixes what it can for free and lists what is "
                   "left for a worker (it writes the hand-on this stage needs).")
