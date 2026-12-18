@@ -5,12 +5,43 @@
   "item": "2026-12-18-postmarket",
   "prefer": "main",
   "added": "2026-12-18T15:22:52+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-18T15:22:58+05:30",
   "started": "2026-12-19T03:33:23+05:30",
   "attempts": 2,
   "provider": "studio",
   "retry_at": "2026-12-19T03:28:17+05:30",
-  "finished": "2026-12-18T15:28:22+05:30"
+  "finished": "2026-12-19T03:57:57+05:30",
+  "role_models_used": {
+    "storyteller": "sonnet",
+    "poster-artist": "opus"
+  },
+  "error": "Record the Seedream artwork path before finishing.",
+  "cost": {
+    "session_pct": 51.0,
+    "weekly_pct": 4.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 51.0,
+        "weekly_pct": 4.0,
+        "minutes": 33.6
+      }
+    },
+    "tokens": {
+      "input": 176,
+      "output": 53849,
+      "cache_read": 6298119,
+      "cache_write": 681195,
+      "total": 7033339
+    },
+    "minutes": 33.6,
+    "failovers": 0,
+    "finished": "2026-12-18T22:27:50+00:00",
+    "kind": "postmarket"
+  }
 }
