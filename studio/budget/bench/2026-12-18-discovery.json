@@ -1,0 +1,131 @@
+{
+  "additional_links": 3,
+  "market_quotes": [
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1796983200&period2=1797674400",
+      "date": "2026-12-17",
+      "name": "Nasdaq",
+      "close": "24420.18",
+      "change": "+4.14%"
+    },
+    {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&period1=1796983200&period2=1797674400",
+      "date": "2026-12-17",
+      "name": "Sensex",
+      "close": "83586.55",
+      "change": "+0.06%"
+    }
+  ],
+  "fetched": 8,
+  "independent": 8,
+  "OK": 0,
+  "HOLD": 5,
+  "DROPPED": 4,
+  "evidence": [
+    {
+      "id": "F01",
+      "reason": "single_match",
+      "verified_in": [
+        "S04"
+      ],
+      "cited": [
+        "S04"
+      ],
+      "figure_count": 1
+    },
+    {
+      "id": "F02",
+      "reason": "single_match",
+      "verified_in": [
+        "S07"
+      ],
+      "cited": [
+        "S07",
+        "S02"
+      ],
+      "figure_count": 1
+    },
+    {
+      "id": "F03",
+      "reason": "single_match",
+      "verified_in": [
+        "S01"
+      ],
+      "cited": [
+        "S01",
+        "S04"
+      ],
+      "figure_count": 1
+    },
+    {
+      "id": "F04",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S06",
+        "S05"
+      ],
+      "figure_count": 2
+    },
+    {
+      "id": "F05",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S06",
+        "S05"
+      ],
+      "figure_count": 3
+    },
+    {
+      "id": "F06",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S08"
+      ],
+      "figure_count": 2
+    },
+    {
+      "id": "F07",
+      "reason": "no_match",
+      "verified_in": [],
+      "cited": [
+        "S08"
+      ],
+      "figure_count": 2
+    },
+    {
+      "id": "F08",
+      "reason": "single_match",
+      "verified_in": [
+        "S08"
+      ],
+      "cited": [
+        "S08"
+      ],
+      "figure_count": 2
+    },
+    {
+      "id": "F09",
+      "reason": "single_match",
+      "verified_in": [
+        "S04"
+      ],
+      "cited": [
+        "S04"
+      ],
+      "figure_count": 2
+    }
+  ],
+  "usage": {
+    "requests": 1,
+    "input": 4017,
+    "output": 675,
+    "cache_read": 0,
+    "cache_write": 0,
+    "model": "deepseek-flash",
+    "budget_tier": "normal",
+    "est_usd": 0.001
+  }
+}
