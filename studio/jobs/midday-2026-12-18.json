@@ -1,73 +1,73 @@
 {
-  "id": "midday-2026-12-18",
-  "started": "2026-12-18T19:40:39Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-18T19:40:39Z",
-      "note": "/deepdive midday 2026-12-18"
-    },
-    {
-      "stage": "facts-plan",
-      "at": "2026-12-18T19:43:38Z"
-    },
-    {
-      "stage": "copy-fix",
-      "at": "2026-12-18T19:44:57Z"
-    },
-    {
-      "stage": "copy",
-      "at": "2026-12-18T19:45:12Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-18T19:45:20Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-18T19:58:16Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-18T19:58:59Z",
-      "note": "COVER OPTIONS midday-2026-12-18: two covers in RM Inbox (a stamp sheet · c Uday Kotak + hourglass)"
-    }
+ "id": "midday-2026-12-18",
+ "started": "2026-12-18T19:40:39Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-18T19:40:39Z",
+   "note": "/deepdive midday 2026-12-18"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-18T19:43:38Z"
+  },
+  {
+   "stage": "copy-fix",
+   "at": "2026-12-18T19:44:57Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-12-18T19:45:12Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-18T19:45:20Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-18T19:58:16Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-18T19:58:59Z",
+   "note": "COVER OPTIONS midday-2026-12-18: two covers in RM Inbox (a stamp sheet · c Uday Kotak + hourglass)"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-18",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "next": "editor picks cover a or c",
+ "updated": "2026-12-18T21:00:00Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "cost": {
+  "session_pct": 23.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-18",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "next": "editor picks cover a or c",
-  "updated": "2026-12-18T19:58:59Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "flash",
-  "progress": "",
-  "blocked": "COVER OPTIONS midday-2026-12-18: two covers in RM Inbox (a stamp sheet · c Uday Kotak + hourglass)",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 23.0,
     "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 23.0,
-        "weekly_pct": 2.0,
-        "minutes": 22.8
-      }
-    },
-    "tokens": {
-      "input": 110,
-      "output": 34818,
-      "cache_read": 4501628,
-      "cache_write": 177891,
-      "total": 4714447
-    },
-    "minutes": 22.8,
-    "failovers": 0,
-    "finished": "2026-12-18T19:59:05+00:00",
-    "kind": "midday"
-  }
+    "minutes": 22.8
+   }
+  },
+  "tokens": {
+   "input": 110,
+   "output": 34818,
+   "cache_read": 4501628,
+   "cache_write": 177891,
+   "total": 4714447
+  },
+  "minutes": 22.8,
+  "failovers": 0,
+  "finished": "2026-12-18T19:59:05+00:00",
+  "kind": "midday"
+ },
+ "_ref": "local"
 }
