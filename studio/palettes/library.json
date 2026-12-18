@@ -5209,6 +5209,10 @@
     {
      "slug": "postmarket-2026-12-16",
      "date": "2026-12-16"
+    },
+    {
+     "slug": "premarket-2026-12-18",
+     "date": "2026-12-18"
     }
    ],
    "source": {
@@ -5452,6 +5456,10 @@
     {
      "slug": "postmarket-2026-12-16",
      "date": "2026-12-16"
+    },
+    {
+     "slug": "premarket-2026-12-18",
+     "date": "2026-12-18"
     }
    ],
    "source": {
@@ -6052,7 +6060,12 @@
     "Coolors: Trending"
    ],
    "likes": "12K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "premarket-2026-12-18",
+     "date": "2026-12-18"
+    }
+   ],
    "source": {
     "name": "Coolors",
     "page": "Trending",

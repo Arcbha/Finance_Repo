@@ -18,16 +18,20 @@
   {
    "stage": "copy",
    "at": "2026-12-18T01:42:26Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-18T01:47:27Z"
   }
  ],
  "command": "/premarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "next": "cover options (poster-artist)",
- "updated": "2026-12-18T01:42:26Z",
+ "stage": "cover-strategy",
+ "next": "cover option stills a/c",
+ "updated": "2026-12-18T01:47:27Z",
  "branch": "main",
  "where": "github",
- "agent": "sonnet",
+ "agent": "poster-artist",
  "progress": ""
 }
