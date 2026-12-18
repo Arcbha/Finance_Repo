@@ -1,0 +1,77 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A regulator's nod is a stamp. Colour as a post office: stipple-black ink on white stamp paper (the editor's bookmark 20261207-172447-shots-29), one postmark vermilion for the cap and the clock, one cobalt counter for Kotak Mahindra Bank's side (the buyer). Light paper grounds only; the stipple grain is the texture, never a dark ground.",
+  "news": "Midday deep dive 18 Dec: RBI letter lets Kotak Mahindra Bank hold up to 9.99% of IndusInd Bank, valid one year; below 5% it needs RBI again; no price, no share count, no purchase yet.",
+  "brand": "No bank brand cues: Kotak red/blue and IndusInd maroon are not used as identity colours. Vermilion is the postmark ink, cobalt is the counter for the buyer side only.",
+  "sector": "private banks and the regulator: ink and paper for the letter and the filing, vermilion for the RBI's limits (cap 9.99%, one year), cobalt for Kotak's stake.",
+  "moment": "midday, no sky-time: no sun, no dawn/dusk; flat studio light on paper.",
+  "hook_word": "'one year' in vermilion_text #B83A0E on paper (5.1:1); vermilion #E2491B only as postmark/object paint and display ≥ 48 px; cobalt_text #1A3FB0 for Kotak figures (7.8:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0010", "p0459", "p0016"],
+  "how": "p0010: FF5500 pulled redder and darker to postmark vermilion E2491B, darkened again to vermilion_text B83A0E; its FFBF00/indigo dropped. p0459: 47A8FF/8AD4FF deepened to cobalt 1F4BD1 and cobalt_text 1A3FB0, its pale blue turned to cobalt mist DCE6FA; its pinks dropped. p0016: FFD166 pushed to a pale lava mist FBE3D2 (warm second ground, hue ~25, not earth). Paper F2F1EC, stamp white, ink and soft are neutrals of my own. No seed has more than one token within ΔE 6."
+ },
+ "theme": "stamp-paper-postmark",
+ "accent": "#E2491B",
+ "accent_text": "#B83A0E",
+ "accent_hi": "#E2491B",
+ "counter": "#1F4BD1",
+ "counter_text": "#1A3FB0",
+ "counter_hi": "#1F4BD1",
+ "gain": "#1A3FB0",
+ "loss": "#B83A0E",
+ "ground": ["#F2F1EC", "#DCE6FA", "#FBE3D2"],
+ "base": "#F2F1EC",
+ "type": "#121317",
+ "type_soft": "#44474F",
+ "scrim": "rgba(242,241,236,0.94)",
+ "hairline": "rgba(18,19,23,0.16)",
+ "roles": {
+  "paper": {"hex": "#F2F1EC", "role": "main light ground: the stamp album page (cover, slides 2, 5, 8) and every text plate. ink 16.4:1, soft 8.2:1, cobalt_text 7.8:1, vermilion_text 5.1:1"},
+  "stamp": {"hex": "#FFFFFF", "role": "the stamp paper inside the perforations; neutral"},
+  "cobmist": {"hex": "#DCE6FA", "role": "pale cobalt ground (slides 3, 6). ink 14.8:1, soft 7.4:1, cobalt_text 7.0:1, vermilion_text 4.6:1 (vermilion_text ≥ 24 px here)"},
+  "lavamist": {"hex": "#FBE3D2", "role": "pale vermilion-mist ground (slides 4, 7). ink 15.0:1, soft 7.5:1, cobalt_text 7.1:1, vermilion_text 4.7:1 (≥ 24 px)"},
+  "ink": {"hex": "#121317", "role": "all type, wordmark, Swipe, figures, and the stipple grain of every stamp picture"},
+  "soft": {"hex": "#44474F", "role": "kicker, sources, sub-lines (≥ 7.4:1 on every ground)"},
+  "vermilion": {"hex": "#E2491B", "role": "OBJECT paint only: the postmark ring, the perforation tear, the 9.99% cap band, the 5% floor tick; display ≥ 48 px only"},
+  "vermilion_text": {"hex": "#B83A0E", "role": "the RBI's limits as words: 'one year', 9.99%, 5%, 'ask again'; any size on paper"},
+  "cobalt": {"hex": "#1F4BD1", "role": "Kotak Mahindra Bank's side: the lifted strip's tint, Kotak's bar on slide 2, chips with white text (white on cobalt 7.0:1)"},
+  "cobalt_text": {"hex": "#1A3FB0", "role": "Kotak Mahindra Bank as a name or figure on rows; any size"}
+ },
+ "chromeColors": {
+  "swipe": "#121317",
+  "wordmark": "#121317",
+  "date": "#44474F",
+  "note": "Ink chrome straight on the paper, no plate, no box behind Swipe (E-092). Covers keep the top 124 px plain paper and the bottom-right calm paper."
+ },
+ "explainer": {
+  "ground": ["#F2F1EC", "#DCE6FA", "#FBE3D2"],
+  "type": "#121317",
+  "type_soft": "#44474F",
+  "accent_role": "vermilion E2491B as cap/clock bands and postmarks; vermilion_text B83A0E for the RBI's numbers as text",
+  "counter_role": "cobalt 1F4BD1 for Kotak's stake bar and chips; cobalt_text 1A3FB0 for Kotak's name/figures",
+  "hairline": "rgba(18,19,23,0.16)"
+ },
+ "seedream": "Stippled spray-grain illustration in the language of the editor's bookmark 20261207-172447-shots-29: subjects built from fine black ink particles (airbrush stipple, dense in the shadows, dissolving into loose dust at the edges), on bright white postage-stamp paper with real perforated deckled edges, laid on a pale warm paper ground F2F1EC with soft contact shadows, flat even studio light. Ink 121317 only; postmark vermilion E2491B and cobalt 1F4BD1 appear only as a single postmark ring or a tint on one strip. No lettering, no numbers, no logos, no bank branding, no faces of real people, no sun, no sky.",
+ "seedream_c": "Real studio still-life photograph, 85 mm lens, one hard key light from the upper left, crisp contact shadow, fine film grain, seamless pale paper F2F1EC sweep. A tall clear glass hourglass with dark iron-grey (neutral) frame, vermilion E2491B sand. No lettering, no numbers, no logos, no people.",
+ "grade_vf": "eq=contrast=1.04:saturation=1.0:gamma=1.0,noise=alls=4:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "#F2F1EC", "accent": "#B83A0E"}, "note": "cover a: stipple stamp sheet of 100, a strip of ten (cobalt-tinted) lifting off, vermilion postmark; cover c: hourglass of vermilion sand beside Uday Kotak's riso-cobalt portrait. Claim in ink, 'one year' in vermilion_text"},
+  "2": {"palette": {"ground": "#F2F1EC", "accent": "#B83A0E"}, "note": "data: bars from 0 to 10% — 5% floor tick and 9.99% cap in vermilion, Kotak's room in cobalt; labels ink"},
+  "3": {"palette": {"ground": "#DCE6FA", "accent": "#1A3FB0"}, "note": "signature-follow on cobalt mist: the filing as a stamped envelope (coverEcho: the stamp strip); text on a paper plate over still ground; follow footer in vermilion_text, no arrow"},
+  "4": {"palette": {"ground": "#FBE3D2", "accent": "#B83A0E"}, "note": "explainer: the 5% floor — a stamp album's lower ruled line; 'ask again' in vermilion_text"},
+  "5": {"palette": {"ground": "#F2F1EC", "accent": "#1A3FB0"}, "note": "leader slide: Uday Kotak real photo, cobalt riso duotone, beside an unfranked stamp (a nod, not an order)"},
+  "6": {"palette": {"ground": "#DCE6FA", "accent": "#B83A0E"}, "note": "four rulebooks as four stamp denominations; rule names ink, the letter's date vermilion_text"},
+  "7": {"palette": {"ground": "#FBE3D2", "accent": "#1A3FB0"}, "note": "closing: the next filing envelope still unposted; no CTA line"},
+  "8": {"palette": {"ground": "#F2F1EC", "accent": "#E2491B"}, "note": "solo follow on paper with one stamp from the cover's sheet; the editor's logo on the end card"}
+ },
+ "rhythm": "1 paper · 2 paper · 3 cobalt mist · 4 vermilion mist · 5 paper · 6 cobalt mist · 7 vermilion mist · 8 paper. All light; the stipple ink is the only dark mass.",
+ "rejected": "the bookmark 20261207-172447-shots-24 (cobalt + lava glass) — already used by premarket-2026-12-18; black stamp ground of the reference's stamp 01 as a slide ground (noir); cream/butter/tan grounds (earth); navy velvet (V-04); indigo + mulberry (rated wrong); Kotak red and IndusInd maroon as brand cues; gold-leaf/malachite of midday-2026-12-17",
+ "approved": [
+  "#121317", "#44474F", "#E2491B", "#B83A0E", "#1F4BD1", "#1A3FB0",
+  "#F2F1EC", "#DCE6FA", "#FBE3D2", "#FFFFFF",
+  "rgba(242,241,236,0.94)", "rgba(18,19,23,0.16)"
+ ]
+}

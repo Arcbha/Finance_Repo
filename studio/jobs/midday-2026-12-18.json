@@ -22,6 +22,10 @@
   {
    "stage": "cover-options",
    "at": "2026-12-18T19:45:20Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-18T19:58:16Z"
   }
  ],
  "command": "/deepdive midday 2026-12-18",
@@ -29,9 +33,9 @@
  "status": "open",
  "stage": "cover-options",
  "next": "editor picks cover a or c",
- "updated": "2026-12-18T19:45:20Z",
+ "updated": "2026-12-18T19:58:16Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": ""
 }

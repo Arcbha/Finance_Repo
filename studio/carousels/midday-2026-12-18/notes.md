@@ -62,3 +62,8 @@ FOLLOW (8): Follow The Rupee Magazine for the rules behind big share deals.
 - rbi_conditions → F5 (applicable statutes and directions, VERIFIED)
 - rbi_proposal_not_purchase → F6 + F7 (application; approval is a permit, VERIFIED)
 - rbi_cap_not_price → F2 + F7 (cap at all times; no price, VERIFIED)
+
+## Cover assets (cover-options)
+- Uday Kotak (Chairman, Kotak Mahindra Bank) photo: Wikimedia Commons file `Uday_Kotak.jpeg`, licence GODL-India, https://commons.wikimedia.org/wiki/File:Uday_Kotak.jpeg — downloaded to `studio/posters/midday-2026-12-18-cover/assets/uday-kotak.jpg` (542×661), upscaled ×4 with `engine/upscale.py` → `uday-kotak-x4.png` (2168×2644), greyscale and multiplied over the cobalt plate in option c.
+- Figures on cover: 9.99% (capped stake) — F2 (cap at all times) + F7 (approval is a permit, no price); one year — F3 (one-year window); 5% floor — F4.
+- Cover art: option a stamp-sheet hourglasses `assets/seedream/midday-2026-12-18-cover-a.png` (editor bookmark shots-29 reimagined); option c hourglass cutout `assets/hourglass-c.png` from `assets/seedream/midday-2026-12-18-cover-c.png`.

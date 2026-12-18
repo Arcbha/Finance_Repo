@@ -1,0 +1,62 @@
+{
+ "title": "Kotak can buy 9.99% of IndusInd. It has one year.",
+ "story": "RBI's letter to Kotak Mahindra Bank lets it hold up to 9.99% of IndusInd Bank for one year; below 5% it has to ask RBI again. No price, no share count, no buyer, no date.",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "midday-2026-12-18",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 1,
+ "created": "2026-12-18",
+ "references": [
+  "studio/editor-assets/midday-2026-12-18/cover-bm-20261207-172447-shots-29"
+ ],
+ "concepts": [
+  "a",
+  "c"
+ ],
+ "palette": {
+  "ground": [
+   "#F2F1EC",
+   "#DCE6FA",
+   "#FBE3D2"
+  ],
+  "base": "#F2F1EC",
+  "type": "#121317",
+  "type_soft": "#44474F",
+  "accent": "#E2491B",
+  "accent_text": "#B83A0E",
+  "accent_hi": "#E2491B",
+  "counter": "#1F4BD1",
+  "counter_hi": "#1F4BD1",
+  "gain": "#1A3FB0",
+  "loss": "#B83A0E",
+  "hairline": "rgba(18,19,23,0.16)"
+ },
+ "fonts": [
+  "Archivo",
+  "Inter"
+ ],
+ "coverTest": {
+  "claim": "Kotak can buy 9.99% of IndusInd. It has one year.",
+  "tension": "one year",
+  "tensionWord": "ONE YEAR",
+  "focal": "the torn top stamp row lifting off the sheet under the postmark (a) / Uday Kotak's two-ink portrait behind a red-sand hourglass (c)",
+  "oneThing": "RBI gave Kotak a cap of 9.99% and one year to use it",
+  "gap": "what the letter does and does not say (slide 2)",
+  "typePx": 124,
+  "style": "stippled ink on stamp paper (a) / two-ink riso print on paper (c)",
+  "label": "18 December 2026 · explained",
+  "route": "same-art",
+  "artMedium": "stipple ink on stamp paper",
+  "artIsDrawing": false
+ },
+ "status": "cover-options",
+ "palette_note": "colour tokens come from the colorist: studio/carousels/midday-2026-12-18/color.json",
+ "moves": [
+  "stamp sheet with hourglasses, the top row tears off as the 9.99% stake against a red postmark (a)"
+ ],
+ "html": "poster.html"
+}
