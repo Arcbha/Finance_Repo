@@ -14,12 +14,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 10 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** midday-2026-12-18 — slide 1 is a still
-- **Cleared before** on evening-2026-12-17 by changing: `slides[0].clip.src` → studio/posters/evening-2026-12-17-cover/loop.mp4
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].clip.src` → studio/posters/premarket-2026-12-18-cover/loop.mp4; `slides[3].dek` → For memory-chip stock holders, Micron's weak outlook cooled the rally after the ; `slides[6].fact` → Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% 
+- **Cleared before** on midday-2026-12-18 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/midday-2026-12-18-cover/loop.mp4; `slides[0].clip.to` → 4
 
 ## Spacing — failed in 10 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** midday-2026-12-18 — slide 1: tag→hero gap -2 px < 28 — “18 December 2026 · expla” → “Kotak can buy”
+- **Last seen:** midday-2026-12-18 — slide 1: blocks overlap (-6 px) — “18 December 2026 · expla” / “Kotak can buy”
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. GIFT Nifty is up.; `slides[1].dek` → For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig; `slides[1].fact` → GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43; `slides[1].rows[0].name` → GIFT Nifty vs previous close 25,706.5
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[2].fact` → Nvidia +11% on 17 Dec (Mint/Reuters); 11% gain, chip stocks extended 2 days of g; `slides[3].who` → memory-chip stock holders; `slides[6].who` → importers and travellers
 
@@ -37,7 +37,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 10 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** midday-2026-12-18 — slide 1: name the subject in a short headline; slide 4: name the subject in a short headline; slide 7: a dek sentence of 18 words (≤ 16: a child reads it in one breath); slide 7: name the subject in a short headline
+- **Last seen:** midday-2026-12-18 — slide 1: name the subject in a short headline; slide 7: name the subject in a short headline; slide 7: missing explanation on render
 - **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → A bigger share of gold backs each loan when gold falls, so lenders' cushion thin
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].clip.src` → studio/posters/premarket-2026-12-18-cover/loop.mp4; `slides[3].dek` → For memory-chip stock holders, Micron's weak outlook cooled the rally after the ; `slides[6].fact` → Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% 
 
@@ -66,7 +66,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Type ladder — failed in 8 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-- **Last seen:** midday-2026-12-18 — slide 1: 34px 'RBI let Kotak Mahindra B'
+- **Last seen:** midday-2026-12-18 — slide 1: 112px 'Kotak can buy 9.99% of I', 34px 'RBI let Kotak Mahindra B'
 - **Cleared before** on midday-2026-12-17 by changing: `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark; `slides[3].chromeInk` → dark; `slides[4].chromeInk` → dark
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].chromeColors.brand` → #17191E; `slides[0].chromeColors.swipe` → #17191E; `slides[0].chromeColors.wm` → #17191E
 
@@ -98,6 +98,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[1].chromeColors.brand` → #A8231A; `slides[1].chromeColors.swipe` → #17191E; `slides[1].chromeColors.swipeBg` → #EDEDE9; `slides[1].chromeColors.wm` → #17191E
 - **Cleared before** on midday-2026-12-18 by changing: `slides[1].palette.accent` → #B83A0E; `slides[1].palette.ground` → #F2F1EC; `slides[2].chromeColors.brand` → #1A3FB0; `slides[2].chromeColors.swipeBg` → #DCE6FA
 
+## Follow slide — failed in 7 of the last 10 posts
+- **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
+- **Last seen:** midday-2026-12-18 — figures on the follow slide (it is solo: the numbers stay in the story slides)
+- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
+- **Cleared before** on midday-2026-12-17 by changing: `slides[3].items[0]` → Gold worth ₹100 backs a ₹75 loan (illustration).; `slides[3].items[2]` → The loan is now 83% of the gold's value, above its cap.; `slides[4].dek` → A gold fall leaves each loan lenders hold with less backing against the cap.; `slides[6].copy[0]` → Each loan lenders hold rests on the gold pledged for it.
+
 ## Plain English — failed in 7 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 - **Last seen:** premarket-2026-12-18 — slide 3: not a full sentence: '*Follow The Rupee Magazine for the morni'
@@ -120,12 +126,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-18 — slide 3: 'A filing records a permission, not a purchas'; slide 4: 'Nothing in the letter commits Kotak to buy f'; slide 7: 'For IndusInd Bank shareholders, the next che'
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 - **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
-
-## Follow slide — failed in 6 of the last 10 posts
-- **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
-- **Last seen:** postmarket-2026-12-17 — head "Follow The Rupee Magazine for the rupee and the next inflati" echoes midday-2026-12-16 sub ("Follow The Rupee Magazine for the next print.": 0.67 word overlap) — write a fresh line from this story; slide 3's follow line repeats the la
-- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
-- **Cleared before** on midday-2026-12-17 by changing: `slides[3].items[0]` → Gold worth ₹100 backs a ₹75 loan (illustration).; `slides[3].items[2]` → The loan is now 83% of the gold's value, above its cap.; `slides[4].dek` → A gold fall leaves each loan lenders hold with less backing against the cap.; `slides[6].copy[0]` → Each loan lenders hold rests on the gold pledged for it.
 
 ## Text on clear ground — failed in 6 of the last 10 posts
 - **Needs:** every line ≥ 4.5:1 (headings ≥ 3.0:1) against the pixels behind it, and no busy picture under body text — art never runs under the words (§4)
@@ -196,6 +196,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** premarket-2026-12-18 — cover: no render to read
 - **Cleared before** on premarket-2026-12-16 by changing: `slides[1].image` → studio/carousels/premarket-2026-12-16/build/slide-2.png; `slides[1].kicker` → The set-up; `slides[1].leaderFace` → none; `slides[1].medium` → photo
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[1].chromeColors.brand` → #A8231A; `slides[1].chromeColors.swipe` → #17191E; `slides[1].chromeColors.swipeBg` → #EDEDE9; `slides[1].chromeColors.wm` → #17191E
+
+## Loop type clear — failed in 3 of the last 10 posts
+- **Last seen:** midday-2026-12-18 — type over motion 0.166
+- **Cleared before** on premarket-2026-12-16-cover by changing: `motion.review` → pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, 
+- **Cleared before** on evening-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Figures cited — failed in 3 of the last 10 posts
 - **Last seen:** midday-2026-12-18 — no source: 9.99%  → data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)

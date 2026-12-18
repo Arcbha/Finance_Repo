@@ -48,14 +48,18 @@
   {
    "stage": "slides",
    "at": "2026-12-18T21:19:15Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-18T21:25:11Z",
+   "note": "Cover a finished, loop shot. Left: cover type-over-motion 17% (≤15), cover headline 10 words, kicker/headline spacing, slide 1 type ladder, body/paragraph limits slides 3-4, Say-what-happened slides 3,4,7, no sameness review or desk final (Flash budget spent), Business face (no Uday Kotak photo), artShelf, slide-3 art/coverEcho, rulebook CTA line; cold read 3<4 (defined terms, 9.99% told twice)."
   }
  ],
  "command": "/deepdive midday 2026-12-18",
  "pipeline": "carousel",
- "status": "open",
- "stage": "slides",
- "next": "cover loop, reviews",
- "updated": "2026-12-18T21:19:15Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-18T21:25:11Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

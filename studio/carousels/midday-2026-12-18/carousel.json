@@ -47,6 +47,11 @@
     "swipe": "#000000",
     "wmBg": "#F2F1EC",
     "swipeBg": "#FBE3D2"
+   },
+   "clip": {
+    "src": "studio/posters/midday-2026-12-18-cover/loop.mp4",
+    "from": 0,
+    "to": 4
    }
   },
   {
@@ -144,7 +149,7 @@
    "slot": "explainer",
    "layout": "statement",
    "medium": "editor-art",
-   "heading": "RBI caps Kotak stake at 9.99% and asks it to seek fresh nod",
+   "heading": "RBI caps Kotak's IndusInd stake at 9.99%",
    "dek": "The letter sets a line for Kotak Mahindra Bank.",
    "who": "Kotak Mahindra Bank",
    "cite": "rbi_below_5",
@@ -283,7 +288,7 @@
    "layout": "split-horizontal",
    "medium": "editor-art",
    "heading": "Kotak Mahindra Bank's stake in IndusInd Bank will show up in a filing.",
-   "dek": "Kotak Mahindra Bank needs a purchase report to show its stake, while IndusInd Bank holders hold a permission.",
+   "dek": "A purchase report from Kotak Mahindra Bank would turn the permission into a stake.",
    "who": "IndusInd Bank shareholders",
    "cite": "rbi_cap_not_price",
    "fact": "RBI's letter caps the holding at 9.99% at all times for one year and names a 5% floor; the filing discloses no purchase, price or share count.",
@@ -326,7 +331,7 @@
    "medium": "editor-art",
    "heading": "RBI set a limit on how much Kotak can buy in IndusInd Bank.",
    "cite": "rbi_letter_999",
-   "line": "Kotak can buy up to the limit RBI set in IndusInd Bank.",
+   "line": "Kotak can buy up to 9.99% of IndusInd Bank, for one year.",
    "cta": "Follow The Rupee Magazine for the rules behind big share deals.",
    "follow": "own",
    "picture": {

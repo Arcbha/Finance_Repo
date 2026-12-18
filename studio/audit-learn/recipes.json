@@ -3388,29 +3388,6 @@
  ],
  "Cover moves": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:09:32Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/midday-2026-12-16-cover/loop.mp4"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T18:10:05Z",
@@ -3484,6 +3461,29 @@
      "path": "slides[6].fact",
      "from": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec.",
      "to": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% "
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-18T21:22:39Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-18-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
     }
    ]
   }

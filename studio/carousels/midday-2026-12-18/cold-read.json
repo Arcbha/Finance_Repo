@@ -1,0 +1,83 @@
+{
+  "export": "ab4fa872f41bad0449cfb0bd31a6dad7fcad855d97f25486d20a6965379fb99a",
+  "reader": "sonnet",
+  "at": "2026-12-18T21:23:33+00:00",
+  "what": "RBI has allowed Kotak Mahindra Bank to buy up to 9.99% of IndusInd Bank within one year, and IndusInd filed the approval letter with the exchanges.",
+  "why": "Kotak applied to RBI for the stake and RBI gave permission with conditions (a 9.99% cap, a one-year clock and a 5% floor). The slides do not say why Kotak wants the stake.",
+  "soWhat": "Nothing has been bought yet and the letter names no price, share count or date, so IndusInd holders should wait for a purchase filing from Kotak rather than treat this as a done deal.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "The Rupee Magazine (printed twice, overlapping)",
+      "why": "The wordmark is doubled and overprinted at the top, so it looks like a rendering glitch."
+    },
+    {
+      "slide": 1,
+      "line": "It has one year.",
+      "why": "'It' is only clear after reading the headline twice. The one-year deadline is not explained on this slide, and the hourglass stamps are a metaphor to decode."
+    },
+    {
+      "slide": 2,
+      "line": "It lapses if Kotak does not buy the major shareholding in that time.",
+      "why": "'Major shareholding' is never defined. It is unclear whether it means the full 9.99% or some other threshold."
+    },
+    {
+      "slide": 2,
+      "line": "Floor: 5%. Fall below it, and Kotak needs fresh RBI approval to go back to 5% or more.",
+      "why": "A floor only makes sense after Kotak holds shares, yet no stake exists yet. The slide does not say that the 5% matters only once Kotak has bought in."
+    },
+    {
+      "slide": 4,
+      "line": "RBI caps Kotak stake at 9.99% and asks it to seek fresh nod",
+      "why": "'Fresh nod' contradicts slide 1 and slide 3, which present the approval as already given. The body shows the fresh nod applies only if Kotak falls below the floor, so the headline overstates it."
+    },
+    {
+      "slide": 5,
+      "line": "A silence",
+      "why": "The item is a metaphor for what the letter leaves out. It is not a limit like the other three, so it is odd to list it alongside them."
+    },
+    {
+      "slide": 6,
+      "line": "RBI ties Kotak Mahindra Bank's approval to four sets of rules. / Each set already binds IndusInd Bank's approval",
+      "why": "The headline says Kotak's approval and the subline says IndusInd's approval. It is unclear whose approval is meant, or how these laws are 'tied' to it."
+    },
+    {
+      "slide": 6,
+      "line": "FEMA, 1999: the foreign-exchange rules that also apply to the stake.",
+      "why": "It is never said why foreign-exchange rules apply to a stake held by an Indian bank."
+    },
+    {
+      "slide": 7,
+      "line": "Kotak Mahindra Bank needs a purchase report to show its stake, while IndusInd Bank holders hold a permission.",
+      "why": "'IndusInd holders hold a permission' is wrong or muddled. The permission is Kotak's, not IndusInd shareholders'."
+    },
+    {
+      "slide": 8,
+      "line": "Kotak can buy up to the limit RBI set in IndusInd Bank.",
+      "why": "'The limit RBI set' is not named here, so the line does not state the 9.99% figure."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "figure": "9.99% cap / one year / 5% floor",
+      "why": "The cap, the clock and the floor are restated on slides 2, 4 and 5, with slide 3 repeating the cap, and slides 2 and 5 are nearly the same list. Only slide 5 adds something new (the silence on price)."
+    },
+    {
+      "slides": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "figure": "No price, no share count, no purchase date",
+      "why": "The letter names no price (slide 1), no rate, share count or purchase date (slide 5), no purchase has happened (slide 3) and the next filing will carry the rate and share count (slide 7), so this is said repeatedly with little added."
+    }
+  ],
+  "score": 3
+}
