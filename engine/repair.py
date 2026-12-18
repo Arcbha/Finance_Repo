@@ -159,7 +159,7 @@ def ask(slide_json, lines):
     import flash_agent
     msg = ("Failing checks for this slide:\n- " + "\n- ".join(lines) + "\n\nThe slide (JSON):\n"
            + json.dumps(slide_json, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now.")
-    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=900, draft_only=True)
+    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=1500, draft_only=True, think=False)
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     u = r.get("usage") or {}
     used = {"input": int(u.get("input_tokens") or 0), "output": int(u.get("output_tokens") or 0),

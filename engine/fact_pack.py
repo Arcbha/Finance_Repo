@@ -162,7 +162,7 @@ def draft(slug, brief=""):
     ids = sorted(texts)[:MAX_SOURCES]
     body = "\n\n".join(f"=== {sid} ===\n{digest(texts[sid])}" for sid in ids)
     msg = (f"Edition: {slug}. {brief}\n\n{body}\n\nReturn the JSON object now.")
-    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=3000, draft_only=True)
+    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False)
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}

@@ -163,6 +163,10 @@ def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
     for attempt in range(attempts):
         if THINK_PARAM[0] and not draft_only:
             payload["thinking"] = {"type": "enabled", "budget_tokens": 4000} if think else {"type": "disabled"}
+        elif THINK_PARAM[0] and not think:
+            # an engine call that asks for JSON only (slide_build, fact_pack, repair): reasoning switched off explicitly —
+            # left to the API default it spent all 4,000 output tokens thinking and returned no JSON (copy bench 2026-12-18)
+            payload["thinking"] = {"type": "disabled"}
         else:
             payload.pop("thinking", None)
         body = json.dumps(payload).encode()
