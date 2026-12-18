@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
 """engine/post_budget.py — one DeepSeek budget per completed post (editor 2026-12-18, Phase 0).
 
-The editor: "The $0.20 ceiling is for DeepSeek alone per completed post, including retries and failed attempts. Track image costs
-separately and report combined expenditure. Target $0.08–0.12 average."
-
-Where the money is read from
-  · billed  = the DeepSeek balance before minus after a run (engine/carousel_usage.py deepseek_measurement). Builds run one at a
-              time (build-now concurrency group), so a run's balance delta is that run's own bill. It is the truth.
-  · estimate = tokens × studio/model-routing.json price_per_m × the calibration factor. The price table overstates the bill
-              (86 runs to 2026-12-18: $10.87 billed vs $19.32 at table prices, factor 0.56); `calibrate` re-measures it from the
-              committed ledger. Used for a run still going (its bill is only known at the end) and runs with no balance reading.
-  · a post   = every run whose slug is the post (first build, cover pick, revisions, resumes, retries, failed attempts), read from
-              studio/model-usage/*.json, so it survives restarts, plus the live run (the relay's usage file).
+Targets apply to the entire post, including revisions, retries and failed attempts.
+Keep image spending separate. A balance delta can arrive late, so compare daily totals
+and treat individual run deltas as provisional.
 
 Production uses advisory tiers while enforce is false. The relay keeps accounting past both thresholds.
 Benchmarks retain independent enforced limits.

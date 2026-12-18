@@ -41,7 +41,7 @@ def free_port():
     return p
 
 
-def prepare(slug):
+def prepare(slug, hybrid=False):
     """a scratch copy whose open slides have no words; returns (bench slug, shipped spec)"""
     src, b = ROOT / "studio/carousels" / slug, f"bench-{slug}"
     dst = ROOT / "studio/carousels" / b
@@ -60,6 +60,10 @@ def prepare(slug):
         s["role"] = s.get("kicker") or s.get("slot")          # the planner's skeleton names each slide's role
         for k in WORDS:
             s.pop(k, None)
+        if hybrid:
+            locked = {k: shipped["slides"][n - 1][k] for k in ("heading", "dek") if shipped["slides"][n - 1].get(k)}
+            s.update(locked)
+            s["lockedCopy"] = locked
         if not s.get("blockFixed"):
             s.pop("block", None)
     (dst / "carousel.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
@@ -112,11 +116,11 @@ def with_relay(b, usage, task):
         relay.wait(timeout=10)
 
 
-def one(slug, port_usage):
-    b, shipped = prepare(slug)
+def one(slug, port_usage, hybrid=False):
+    b, shipped = prepare(slug, hybrid)
     usage = Path(port_usage) / f"{b}.json"
     t0 = time.time()
-    code = with_relay(b, usage, lambda: slide_build.plan(b, overwrite=False))
+    code = with_relay(b, usage, lambda: slide_build.plan(b, overwrite=hybrid))
     spec = json.loads((ROOT / "studio/carousels" / b / "carousel.json").read_text())
     nums = slide_build.open_slides(shipped, overwrite=True)
     pack, allowed = slide_build.facts(b), slide_build.layouts()
@@ -132,16 +136,20 @@ def one(slug, port_usage):
 
 
 def report(results, billed, budget):
-    billed = billed if billed and billed > 0 else None
+    # A balance delta may belong to an earlier run. Only the daily ledger reconciles it.
     day = time.strftime("%Y-%m-%d")
+    if results and results[0].get("hybrid"):
+        day += "-hybrid"
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{day}-copy.json").write_text(json.dumps({"budget": budget, "billed_usd": billed, "results": results}, indent=1,
+    (OUT / f"{day}-copy.json").write_text(json.dumps({"budget": budget, "balance_delta_usd": billed, "billed_usd": None, "results": results}, indent=1,
                                                       ensure_ascii=False) + "\n")
     L = [f"# Copy benchmark · {day}", "",
          f"DeepSeek slide copy (engine/slide_build.py, one tool-free call + re-asks) against the shipped copy, judged by the same",
-         f"engine checks. Budget ${budget:.2f}; billed {('$%.4f' % billed) if billed is not None else 'pending daily reconciliation'}; "
-         f"estimated ${sum(r['est_usd'] for r in results):.4f}.", "",
+         f"engine checks. Budget ${budget:.2f}. Billing pending daily reconciliation. "
+         f"Estimated ${sum(r['est_usd'] for r in results):.4f}.", "",
          "| edition | calls | tokens in/out | est $ | DeepSeek slides valid | shipped slides valid |", "|---|---|---|---|---|---|"]
+    if results and results[0].get("hybrid"):
+        L[0] += " (replayed shipped headlines and deks, DeepSeek body and visual plan)"
     for r in results:
         dv = sum(not v["problems"] for v in r["deepseek"].values())
         sv = sum(not v["problems"] for v in r["shipped"].values())
@@ -179,6 +187,11 @@ def main():
         sys.exit("no DEEPSEEK_API_KEY — run it in .github/workflows/copy-bench.yml")
     slugs = a.slugs or DEFAULT
     tmp = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
+    request = ROOT / "studio/budget/bench-request.json"
+    opts = json.loads(request.read_text()) if request.exists() and os.environ.get("GITHUB_EVENT_NAME") == "push" else {}
+    hybrid = opts.get("hybrid") is True
+    if hybrid:
+        print("Hybrid replay using saved headings and deks. No new Claude call.")
     before = balance()
     spent, worst, results = 0.0, 0.05, []
     for slug in slugs:
@@ -189,7 +202,8 @@ def main():
             print(f"STOP before {slug}: ${spent:.4f} spent, the next could pass the ${a.budget:.2f} budget")
             break
         try:
-            r = one(slug, tmp)
+            r = one(slug, tmp, hybrid)
+            r["hybrid"] = hybrid
         except Exception as exc:              # one edition failing never loses the others' results
             print(f"{slug}: FAILED — {type(exc).__name__}: {exc}")
             continue
@@ -200,9 +214,8 @@ def main():
     after = balance()
     billed = round(before - after, 4) if before is not None and after is not None else None
     report(results, billed, a.budget)
-    request = ROOT / "studio/budget/bench-request.json"
-    if request.exists() and os.environ.get("GITHUB_EVENT_NAME") == "push":
-        date = json.loads(request.read_text()).get("morning")
+    if opts:
+        date = opts.get("morning")
         if date and time.strftime("%Y-%m-%d", time.strptime(date, "%Y-%m-%d")) == date:
             morning(date, tmp)
     for slug in slugs:

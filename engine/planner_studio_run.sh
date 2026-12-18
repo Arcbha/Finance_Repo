@@ -161,6 +161,7 @@ stages = [json.loads(l) for l in Path("/tmp/flash-stages.jsonl").read_text().spl
 row = {**deepseek_measurement(read("before.json"), read("after.json"),
                               sum(int(u.get(k) or 0) for k in ("input", "output", "cache_read", "cache_write")) or None),
        "role": "flash-workers", "requests": u.get("requests"), "stages": len(stages),
+       "refused": u.get("refused", 0), "budget_tier": u.get("budget_tier"),
        "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")},
        # one compact row per stage (2026-12-10: only run totals were kept, so nobody could see which stage burned the tokens)
        "per_stage": [{k: s.get(k) for k in ("stage", "role", "status", "turns", "tools", "est_usd", "input", "cache_read", "output", "thinking_chars",

@@ -10,8 +10,7 @@ Why: premarket-2026-12-18's two fix stages were DeepSeek workers in a shell loop
      At most 2 attempts per slide; a failure that reads the same after an attempt is not tried again (no progress).
   3. what is left goes in the hand-on ($RUNNER_TEMP/repair-<slug>.json): mandatory vs optional, and which need the planner
      (art, cover, review agents). A worker fix stage (engine/flash_agent.py --stage fix…) runs only after this, capped at 40 calls.
-Every DeepSeek call goes through the relay, so the post budget (engine/post_budget.py) holds: past the ceiling the copy step is
-skipped and the hand-on says so; optional gates are skipped past the essential mark.
+The relay tracks every copy call. Paid work is refused at thresholds only when enforcement is enabled.
 Exit 0 nothing mandatory left · 3 mandatory gate(s) still failing (the planner blocks the job with them) · 1 error, or the audit
 crashed / wrote no fresh audit.txt (a repair is accepted only on a finished audit; a copy repair whose audit fails is rolled back).
 

@@ -72,6 +72,10 @@ def slide_route(spec):
         raise ImageError("Pass --slide-number with the actual slide number (2 or higher).")
     if reason is not None and (not isinstance(reason, str) or not reason.strip() or len(reason) > 300):
         raise ImageError("Give a short visual review reason when refining a slide with 5.5.")
+    if number == 2 and not reason:
+        import post_budget
+        if post_budget.phase_on("6_image_trial"):
+            return FLASH, number
     return (FLASH if number >= 3 and not reason else MODEL), number
 
 
