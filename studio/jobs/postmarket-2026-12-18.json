@@ -30,16 +30,20 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-18T22:24:02Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-18T22:27:43Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy",
- "updated": "2026-12-18T22:24:02Z",
+ "stage": "cover-options",
+ "updated": "2026-12-18T22:27:43Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
  "next": "cover options a/c assets"
 }
