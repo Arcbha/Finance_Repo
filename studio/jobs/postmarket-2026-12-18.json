@@ -90,16 +90,20 @@
   {
    "stage": "repair",
    "at": "2026-12-19T01:07:14Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-19T01:08:19Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
- "stage": "repair",
- "updated": "2026-12-19T01:07:14Z",
+ "stage": "desk",
+ "updated": "2026-12-19T01:08:19Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "flash",
  "progress": "",
  "next": "freshness + desk review, then cover loop",
  "cost": {

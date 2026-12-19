@@ -541,7 +541,8 @@
     "every slide on the same pale lavender paper ground",
     "top-left headline stack over body beneath",
     "plain pale paper slide with headline over body",
-    "headline over body text stack"
+    "headline over body text stack",
+    "cover still poster headline stacked top-left (no loop)"
    ],
    "concepts": [
     "block",
@@ -858,7 +859,8 @@
     "framed portrait photo beside a giant numeral",
     "framed portrait photo beside giant percent numeral",
     "illustrated face figure with hands at head on cover",
-    "duotone portrait photo beside a giant percent numeral"
+    "duotone portrait photo beside a giant percent numeral",
+    "giant numeral bleed with percent items beside the photo (slide 5)"
    ],
    "concepts": [
     "disc",
@@ -7338,6 +7340,500 @@
     "photo",
     "text"
    ]
+  },
+  "E877": {
+   "name": "comic splash illustration photo scene on the slides",
+   "aliases": [],
+   "concepts": [
+    "comic",
+    "illustration",
+    "photo",
+    "scene",
+    "splash"
+   ]
+  },
+  "E878": {
+   "name": "one photo per slide as the slide's picture",
+   "aliases": [],
+   "concepts": [
+    "per",
+    "photo",
+    "s"
+   ]
+  },
+  "E879": {
+   "name": "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "board",
+    "card",
+    "hand-paint",
+    "lobby",
+    "notice",
+    "weekday",
+    "wooden"
+   ]
+  },
+  "E880": {
+   "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "desk",
+    "empty",
+    "foot",
+    "it-park",
+    "lit",
+    "monitor",
+    "office",
+    "rows"
+   ]
+  },
+  "E881": {
+   "name": "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "brochure",
+    "carton",
+    "counter",
+    "house",
+    "medicine",
+    "model",
+    "pharmacy",
+    "shelf",
+    "tap"
+   ]
+  },
+  "E882": {
+   "name": "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bedroom",
+    "box",
+    "ceil",
+    "fan",
+    "lean",
+    "plain",
+    "spinn",
+    "wall"
+   ]
+  },
+  "E883": {
+   "name": "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "letter",
+    "open",
+    "pad",
+    "page",
+    "register",
+    "shareholder",
+    "sign",
+    "stamp",
+    "teak"
+   ]
+  },
+  "E884": {
+   "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "cup",
+    "date",
+    "desk",
+    "diary",
+    "document",
+    "laptop",
+    "monday",
+    "open",
+    "tea"
+   ]
+  },
+  "E885": {
+   "name": "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "counter",
+    "fold",
+    "newspaper",
+    "rubber",
+    "stack",
+    "stamp"
+   ]
+  },
+  "E886": {
+   "name": "weekday board notice acting as a timeline rail",
+   "aliases": [],
+   "concepts": [
+    "act",
+    "board",
+    "notice",
+    "rail",
+    "timeline",
+    "weekday"
+   ]
+  },
+  "E887": {
+   "name": "split-horizontal photo beside text rows (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "rows",
+    "split-horizontal",
+    "text"
+   ]
+  },
+  "E888": {
+   "name": "centered closing poster over photo (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "center",
+    "clos",
+    "photo",
+    "poster"
+   ]
+  },
+  "E889": {
+   "name": "comic splash illustration photo scene on the slides",
+   "aliases": [],
+   "concepts": [
+    "comic",
+    "illustration",
+    "photo",
+    "scene",
+    "splash"
+   ]
+  },
+  "E890": {
+   "name": "one photo per slide as the slide's picture",
+   "aliases": [],
+   "concepts": [
+    "per",
+    "photo",
+    "s"
+   ]
+  },
+  "E891": {
+   "name": "cover still poster headline stacked top-left (no loop)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "loop",
+    "no",
+    "poster",
+    "stack",
+    "still",
+    "top-left"
+   ]
+  },
+  "E892": {
+   "name": "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "board",
+    "card",
+    "hand-paint",
+    "lobby",
+    "notice",
+    "weekday",
+    "wooden"
+   ]
+  },
+  "E893": {
+   "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "desk",
+    "empty",
+    "foot",
+    "it-park",
+    "lit",
+    "monitor",
+    "office",
+    "rows"
+   ]
+  },
+  "E894": {
+   "name": "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "brochure",
+    "carton",
+    "counter",
+    "house",
+    "medicine",
+    "model",
+    "pharmacy",
+    "shelf",
+    "tap"
+   ]
+  },
+  "E895": {
+   "name": "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bedroom",
+    "box",
+    "ceil",
+    "fan",
+    "lean",
+    "plain",
+    "spinn",
+    "wall"
+   ]
+  },
+  "E896": {
+   "name": "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "letter",
+    "open",
+    "pad",
+    "page",
+    "register",
+    "shareholder",
+    "sign",
+    "stamp",
+    "teak"
+   ]
+  },
+  "E897": {
+   "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "cup",
+    "date",
+    "desk",
+    "diary",
+    "document",
+    "laptop",
+    "monday",
+    "open",
+    "tea"
+   ]
+  },
+  "E898": {
+   "name": "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "counter",
+    "fold",
+    "newspaper",
+    "rubber",
+    "stack",
+    "stamp"
+   ]
+  },
+  "E899": {
+   "name": "giant numeral bleed with percent items beside the photo",
+   "aliases": [],
+   "concepts": [
+    "ble",
+    "giant",
+    "item",
+    "numeral",
+    "percent",
+    "photo"
+   ]
+  },
+  "E900": {
+   "name": "weekday board notice acting as a timeline rail",
+   "aliases": [],
+   "concepts": [
+    "act",
+    "board",
+    "notice",
+    "rail",
+    "timeline",
+    "weekday"
+   ]
+  },
+  "E901": {
+   "name": "split-horizontal photo beside text rows (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "rows",
+    "split-horizontal",
+    "text"
+   ]
+  },
+  "E902": {
+   "name": "centered closing poster over photo (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "center",
+    "clos",
+    "photo",
+    "poster"
+   ]
+  },
+  "E903": {
+   "name": "cover still poster headline stacked top-left (no loop)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "loop",
+    "no",
+    "poster",
+    "stack",
+    "still",
+    "top-left"
+   ]
+  },
+  "E904": {
+   "name": "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "board",
+    "card",
+    "hand-paint",
+    "lobby",
+    "notice",
+    "weekday",
+    "wooden"
+   ]
+  },
+  "E905": {
+   "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "desk",
+    "empty",
+    "foot",
+    "it-park",
+    "lit",
+    "monitor",
+    "office",
+    "rows"
+   ]
+  },
+  "E906": {
+   "name": "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "brochure",
+    "carton",
+    "counter",
+    "house",
+    "medicine",
+    "model",
+    "pharmacy",
+    "shelf",
+    "tap"
+   ]
+  },
+  "E907": {
+   "name": "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bedroom",
+    "box",
+    "ceil",
+    "fan",
+    "lean",
+    "plain",
+    "spinn",
+    "wall"
+   ]
+  },
+  "E908": {
+   "name": "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "letter",
+    "open",
+    "pad",
+    "page",
+    "register",
+    "shareholder",
+    "sign",
+    "stamp",
+    "teak"
+   ]
+  },
+  "E909": {
+   "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "cup",
+    "date",
+    "desk",
+    "diary",
+    "document",
+    "laptop",
+    "monday",
+    "open",
+    "tea"
+   ]
+  },
+  "E910": {
+   "name": "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "counter",
+    "fold",
+    "newspaper",
+    "rubber",
+    "stack",
+    "stamp"
+   ]
+  },
+  "E911": {
+   "name": "giant numeral bleed with percent items beside the photo",
+   "aliases": [],
+   "concepts": [
+    "ble",
+    "giant",
+    "item",
+    "numeral",
+    "percent",
+    "photo"
+   ]
+  },
+  "E912": {
+   "name": "weekday board notice acting as a timeline rail",
+   "aliases": [],
+   "concepts": [
+    "act",
+    "board",
+    "notice",
+    "rail",
+    "timeline",
+    "weekday"
+   ]
+  },
+  "E913": {
+   "name": "split-horizontal photo beside text rows (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "rows",
+    "split-horizontal",
+    "text"
+   ]
+  },
+  "E914": {
+   "name": "centered closing poster over photo (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "center",
+    "clos",
+    "photo",
+    "poster"
+   ]
   }
  },
  "posts": {
@@ -8554,6 +9050,40 @@
     "headline over data rows over body",
     "photo in top half with text panel below",
     "full-bleed blue slide with cropped lamp"
+   ]
+  },
+  "postmarket-2026-12-18": {
+   "elements": [
+    "E877",
+    "E878",
+    "E903",
+    "E904",
+    "E905",
+    "E906",
+    "E907",
+    "E908",
+    "E909",
+    "E910",
+    "E911",
+    "E912",
+    "E913",
+    "E914"
+   ],
+   "phrases": [
+    "comic splash illustration photo scene on the slides",
+    "one photo per slide as the slide's picture",
+    "cover still poster headline stacked top-left (no loop)",
+    "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+    "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+    "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+    "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+    "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+    "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+    "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+    "giant numeral bleed with percent items beside the photo",
+    "weekday board notice acting as a timeline rail",
+    "split-horizontal photo beside text rows (slide 2)",
+    "centered closing poster over photo (slide 8)"
    ]
   }
  }
