@@ -349,3 +349,35 @@ class CoverFigures(unittest.TestCase):
         self.assertEqual((list(cited), missing), (["₹8,000 cr"], []))   # the gate's own token (poster.NUM reads "cr" in "crore")
         o["dek"]["lines"] = ["about ₹9,100 crore"]
         self.assertEqual(cover_build.cite_figures(o, slug)[1], ["₹9,100 cr"])
+
+
+class CreativeTrialRouting(unittest.TestCase):
+    """the poster-artist role on a creative trial slug: one structured call, or the agent as before"""
+
+    def _server(self):
+        from types import SimpleNamespace
+        return SimpleNamespace(slug="evening-2026-12-19", env={}, models={})
+
+    def test_valid_answer_hands_the_planner_the_engine_steps(self):
+        from unittest.mock import patch
+        import creative_director
+        import studio_role
+        with patch.object(creative_director, "direct", lambda slug, **k: ({"color": {}}, [], 1, [])):
+            got = studio_role.RoleServer.run_creative_director(self._server())
+        self.assertIn("cover_build.py options evening-2026-12-19 --force", got["result"])
+
+    def test_problems_or_errors_fall_back_to_the_agent(self):
+        from unittest.mock import patch
+        import creative_director
+        import studio_role
+        cls = studio_role.RoleServer
+        with patch.object(creative_director, "direct", lambda slug, **k: ({"color": {}}, ["x"], 2, [])):
+            self.assertIsNone(cls.run_creative_director(self._server()))
+        def boom(slug, **k):
+            raise RuntimeError("limit")
+        with patch.object(creative_director, "direct", boom):
+            self.assertIsNone(cls.run_creative_director(self._server()))
+
+    def test_trial_list_starts_empty(self):
+        import creative_director
+        self.assertFalse(creative_director.trial("postmarket-2026-12-21"))
