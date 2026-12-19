@@ -233,6 +233,8 @@ def planner(prompt):
     workers = HAIKU_WORKERS if (primary.get("workers") or {}).get("provider") == "claude" else ""
     import cover_trial
     prompt += cover_trial.planner(os.environ.get("SLUG", ""))
+    import editorial_coordinator                       # Phase 7 P1B: empty while studio/model-routing.json keeps it off
+    prompt += editorial_coordinator.planner(os.environ.get("SLUG", ""))
     return PLANNER.replace("{{SLUG}}", os.environ.get("SLUG", "")).replace("{{OPUS}}", opus) + workers + prompt
 
 

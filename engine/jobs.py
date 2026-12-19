@@ -123,6 +123,21 @@ def taken_over(jid, held=""):
     return ""
 
 
+def publish_state(slug, state, issues=()):
+    """built → needs-repair | ready → published, on the post's card in studio/previews/index.json (RM Inbox → Studio)"""
+    p = ROOT / "studio/previews/index.json"
+    try:
+        idx = json.loads(p.read_text())
+    except (OSError, ValueError):
+        return
+    e = next((x for x in idx.get("carousels", []) if x.get("slug") == slug), None)
+    if e is None:
+        return
+    e["state"] = state
+    e["issues"] = [str(i)[:200] for i in issues][:12]
+    p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+
+
 def save(j, msg):
     why = taken_over(j["id"], j.get("updated", "")) if os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID") else ""
     if why:
@@ -400,7 +415,7 @@ def cover_pick_fallback(jobs, reqs):
 # ---------------------------------------------------------------- commands
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue", "pickdue", "pickwait"])
+    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue", "pickdue", "pickwait", "published"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
@@ -460,7 +475,8 @@ def main():
     elif a.cmd == "done":
         j = load(A[0])
         cd = ROOT / "studio/carousels" / A[0]
-        if cd.is_dir() and (cd / "carousel.json").exists() and not a.force:   # E-065/E-066: a carousel is done only at audit PASS + desk-editor PASS
+        why = []
+        if cd.is_dir() and (cd / "carousel.json").exists():   # E-065/E-066: a carousel is done only at audit PASS + desk-editor PASS
             au = (cd / "audit.txt").read_text(errors="ignore") if (cd / "audit.txt").exists() else ""
             dk = (cd / "desk.md").read_text(errors="ignore") if (cd / "desk.md").exists() else ""
             fin = dk.rsplit("## Final", 1)[1] if "## Final" in dk else ""
@@ -481,7 +497,10 @@ def main():
                     why.extend(cold_read.problems(cd))
             except (OSError, ValueError) as exc:
                 why.append(f"cannot verify the fresh read: {exc}")
-            if why:
+            au_t = (cd / "audit.txt").stat().st_mtime if (cd / "audit.txt").exists() else 0
+            if au_t and au_t < (cd / "carousel.json").stat().st_mtime - 5:
+                why.append("audit.txt is older than carousel.json (re-run the audit)")
+            if why and not a.force:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
         if cd.is_dir() and (cd / "carousel.json").exists():   # Phase 7E (2026-12-19): a figure no cited fact holds blocks, --force or not
             import preflight
@@ -492,8 +511,16 @@ def main():
             if money:
                 sys.exit("not done (financial, --force does not pass it): " + "; ".join(money) +
                          " — fix the copy or the facts, then python3 engine/preflight.py " + A[0])
+        if cd.is_dir() and (cd / "carousel.json").exists():
+            # Phase 7 P1 (2026-12-19): done = built; publication readiness is its own state, shown in RM Inbox → Studio
+            j["publish"] = "needs-repair" if why else "ready"
+            j["issues"] = why
+            publish_state(A[0], j["publish"], why)
         j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)
         history(j, "done", a.note); save(j, f"job {A[0]}: done")
+    elif a.cmd == "published":        # the editor posted it (RM Inbox / rate): the last publication state
+        publish_state(A[0], "published")
+        print(f"{A[0]}: published")
     elif a.cmd == "merge":
         j = load(A[0]); j["merge_requested"] = now()
         history(j, "merge requested"); save(j, f"job {A[0]}: merge into main requested")

@@ -3024,6 +3024,16 @@ def main():
     if a.options:
         options_preview(a.slug)
         return
+    if not (a.audit or a.cover or a.publish_cover) and os.environ.get("RM_PREFLIGHT") != "off":
+        # Phase 7 P1 (2026-12-19): the engine, not the planner's instructions, runs preflight before every full render —
+        # mechanical problems are fixed in the spec, a figure no cited fact holds stops the render
+        sys.path.insert(0, str(ROOT / "engine"))
+        import preflight
+        for line in preflight.fix(a.slug):
+            print(f"· preflight fixed {line}")
+        money = preflight.financial(preflight.check(a.slug) or {})
+        if money:
+            sys.exit("✗ preflight (financial): " + "; ".join(money) + " — fix the copy or the facts; nothing was rendered")
     try:
         d, spec, slides, theme = load(a.slug)
         sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)

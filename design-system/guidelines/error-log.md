@@ -1161,3 +1161,17 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   (model-routing `stage_safeguards`), stops at 150 calls or 25 calls with no progress; `jobs.py block` refuses a budget
   reason while `budget.enforce` is false; FTSE and other market acronyms join carousel.ACRONYMS.
   Tests: engine/test_preflight.py, engine/test_flash_agent.py SafeguardTests, engine/test_post_budget.py Advisory.
+
+## E-114 · 2026-12-19 · Checks only at the end, "done" meant "published", the planner re-read 21k tokens a turn
+- Symptom: a post closed as done with 7 failing gates and RM Inbox showed it like any finished post; a worker could write
+  facts and plan in one stage under a new name; one failure repeated until the idle stop; the planner spent 21–69 % of a
+  Claude session a post.
+- Cause: preflight was an instruction, not code; one status for built and ready; stage separation went by stage name only;
+  the planner works as an agent loop with the house rules re-sent every turn.
+- Rule: carousel.py runs preflight `--fix` before every full render and refuses a financial line; `preflight.py --visual`
+  measures cover/slide pages with placeholder art before Seedream; jobs.py done writes `ready` / `needs-repair` (+ issues),
+  `published` by command, shown in RM Inbox → Studio; done also needs an audit newer than carousel.json; flash_agent refuses
+  a plan write in a stage that wrote facts (any name) and stops on the same failure 3 times in 5; the editorial coordinator
+  (engine/editorial_coordinator.py, off) plans the post in 1–3 bare calls (claude_run.sh CLAUDE_RUN_BARE, codex_run.sh
+  CODEX_RUN_BARE: no tools, no CLAUDE.md/AGENTS.md). Tests: test_preflight, test_flash_agent LoopGuardTests, test_recovery,
+  test_editorial_coordinator.
