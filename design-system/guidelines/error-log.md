@@ -1206,3 +1206,9 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   spend_audit.py reconciles IST days by default (`--tz cn` kept) and usage.yml reads the balance at 00:04 IST. The $0.69 China-day
   match was a coincidence. evening-2026-12-19 has no bill (the balance was topped up mid-run), so its $0.573 is an estimate; the
   dashboard's evening bars read ≈ $0.31.
+
+## 2026-12-19 · Evening cover stall and empty paragraphs
+- Essar's saved poster showed a generated plate without the required visible editor base. A correction spent
+  40 turns without an edit. Different shell commands counted as progress. Track cover source changes separately.
+- The archived export has empty paragraph lists on slides 5 and 7. Structured planning must keep approved
+  headings while completing the bodies. Reject a copy repair if composition fails or the audit regresses.

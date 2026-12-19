@@ -210,3 +210,6 @@ exactly how E-008 happened.
 
 ## Poster credits in carousels
 - [ ] Every entry in the cover's `poster.json` credits list is a caption-ready string. Detailed asset provenance is recorded in the source notes.
+
+- Check body lists independently of headline presence. For editor-sourced covers verify the original base
+  is visible under the artwork rule, even for reimagined artwork. Recheck the actual export after repairs.
