@@ -5,13 +5,12 @@
   "item": "2026-12-18-evening",
   "prefer": "B",
   "added": "2026-12-18T19:32:58+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "scheduler",
   "kicked_at": "2026-12-19T08:54:11+05:30",
-  "started": "2026-12-18T19:36:08+05:30",
-  "attempts": 1,
+  "started": "2026-12-19T08:59:56+05:30",
+  "attempts": 2,
   "provider": "studio",
   "retry_at": "2026-12-19T07:37:20+05:30",
-  "error": "Codex reached a usage limit. Work is saved. Retry after 07:37 IST.",
   "finished": "2026-12-18T19:37:25+05:30"
 }
