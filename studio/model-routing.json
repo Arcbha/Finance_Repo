@@ -6,6 +6,9 @@
               "economics": {
                 "target_post_usd": 0.20,
                 "low_balance_usd": 5.0, "min_balance_usd": 0.0, "handover_calls": 50,
+                "stage_safeguards": {"mode": "observe", "limits": {"selection": 20, "facts": 60, "planning": 15, "slides": 40, "cover": 40, "repairs": 20},
+                                     "emergency_calls": 150, "idle_calls": 25,
+                                     "note": "Phase 7 P0 (editor + GPT + Claude, 2026-12-19). mode observe: a stage past its kind's limit is flagged in its stage row and the run note, never stopped; set mode enforce once a week of rows shows the limits fit. Always enforced: the emergency stop at emergency_calls (evening-2026-12-18: one facts-plan stage ran 555 calls, $0.317), a stage with no new file and no new call for idle_calls calls, and a stage that mixes research and planning (engine/flash_agent.py stage_kind). Each stop writes the stage row and its report and returns to the planner; never an automatic full rerun."},
                 "budget": {"enforce": false, "ceiling_usd": 0.20, "essential_from_usd": 0.12, "next_call_margin": 1.25,
                            "phases": {"0_budget": "on 2026-12-18", "1_repair_engine": "on 2026-12-18", "2_slide_build": "off (built 2026-12-18; validation fixed after review; on after its copy benchmark and three live posts of Phases 0–1)", "3_fact_pack": "off (built 2026-12-18; financial verification fixed after review; on after its measured report)", "6_image_trial": "off (verified cover echoes and Flash on slide 2)", "4_cover_build": "off (built 2026-12-18; on after its measured report)"},
                            "note": "Production tracks $0.12 and $0.20 without refusing requests. Restore enforce=true for hard limits. Benchmarks keep separate limits. Repair stages retain their call limits."},

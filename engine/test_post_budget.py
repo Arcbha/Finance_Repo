@@ -81,6 +81,58 @@ class Relay(unittest.TestCase):
             out.unlink(missing_ok=True)
 
 
+class Advisory(unittest.TestCase):
+    """Phase 7 P0 (2026-12-19): with enforce off the budget never stops a post — the relay forwards past $0.20, and the
+    planner's instructions never call the $0.20 line a stop (evening-2026-12-18 was blocked by a stale prompt line)."""
+    def test_relay_forwards_past_the_ceiling_when_advisory(self):
+        out = Path(os.environ.get("TMPDIR", "/tmp")) / f"relay-adv-{os.getpid()}.json"
+        port = 19000 + os.getpid() % 1000
+        fake = ("import http.client,json\n"
+                "class R:\n status=200\n def getheader(self,k,d=None): return 'application/json'\n"
+                " def getheaders(self): return [('content-type','application/json')]\n"
+                " def read(self,*a):\n  b=getattr(self,'b',None)\n  self.b=b''\n"
+                "  return json.dumps({'content':[{'type':'text','text':'ok'}],'usage':{'input_tokens':5,'output_tokens':1}}).encode() if b is None else b''\n"
+                "class C:\n def __init__(self,*a,**k): pass\n def request(self,*a,**k): pass\n def getresponse(self): return R()\n def close(self): pass\n"
+                "http.client.HTTPSConnection=C\n")
+        code = fake + ("import sys,post_budget;post_budget.past=lambda s:5.0;post_budget.config=lambda: {'enforce': False, 'ceiling': 0.2, "
+                       "'essential_from': 0.12, 'margin': 1.25};sys.argv=['x','%d','%s'];"
+                       "import runpy;runpy.run_path('engine/deepseek_proxy.py',run_name='__main__')") % (port, out)
+        env = {**os.environ, "DEEPSEEK_API_KEY": "test", "SLUG": "zz-no-such-post", "PYTHONPATH": str(ROOT / "engine")}
+        p = subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env=env)
+        r = c = None
+        try:
+            for _ in range(50):
+                try:
+                    c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                    c.request("POST", "/v1/messages", body=json.dumps({"model": "x", "max_tokens": 800, "messages": [
+                        {"role": "user", "content": "hello"}]}), headers={"content-type": "application/json", "x-rm-essential": "0"})
+                    r = c.getresponse()
+                    break
+                except ConnectionRefusedError:
+                    time.sleep(0.1)
+            self.assertEqual(r.status, 200)
+            self.assertNotIn("budget_exhausted", r.read().decode())
+        finally:
+            p.kill()
+            p.wait()
+            if c:
+                c.close()
+            out.unlink(missing_ok=True)
+
+    def test_instructions_match_the_switch(self):
+        import studio_prompt
+        if post_budget.config()["enforce"]:
+            self.skipTest("budget is enforced: a hard stop is the rule")
+        text = Path(ROOT / "engine/studio_prompt.py").read_text()
+        block = text[text.index("POST BUDGET"):text.index("POST BUDGET") + 900]
+        self.assertIn("ADVISORY", block)
+        self.assertIn("NEVER a reason to block", block)
+        for f in ("engine/prompts/build-now.md", ".claude/commands/postmarket.md", ".claude/commands/premarket.md",
+                  ".claude/commands/deepdive.md", ".claude/commands/carousel.md"):
+            body = (ROOT / f).read_text() if (ROOT / f).exists() else ""
+            self.assertNotRegex(body, r"(?i)(refuses?|stops?|blocks?)[^.\n]{0,40}past \$0\.20", f)
+
+
 class RepairAnswer(unittest.TestCase):
     S = {"heading": "Micron, a memory-chip maker, fell about 8% after the close.", "dek": "Long dek.",
          "rows": [{"name": "Micron share price after the close", "value": "−8%", "change": ""}],

@@ -1149,3 +1149,15 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Rule: a dated index close (second_source.corroborate, Yahoo) decides that index's level and % whatever the news said —
   a mismatch drops the fact; a text may round its source (never add digits); names fold through fig_meaning.ALIASES.
   Tests: engine/test_fig_meaning.py, engine/test_second_source.py test_close_overrides_news.
+
+## E-113 · 2026-12-19 · A post marked done with 7 failing gates; one 555-call stage; a budget note blocked a post
+- Symptom: midday-2026-12-19 closed with Edition copy (a figure no fact held), Follow slide 3, Script rulebook and Type case
+  failing — all readable from carousel.json before any render; evening-2026-12-18 ran one facts-plan stage of 555 calls and
+  then blocked itself at $0.317 on an advisory budget.
+- Cause: those checks ran only in the final audit, after the art was bought; `done --force` passed everything; Flash stages
+  had no per-kind limit, no idle stop, and research and planning shared one stage; "BUDGET" was still a block reason.
+- Rule: `engine/preflight.py <slug>` runs the spec-only checks before the first render (planner prompt); a FINANCIAL line
+  blocks `jobs.py done` even with --force; flash_agent refuses a facts+plan stage, observes per-kind limits
+  (model-routing `stage_safeguards`), stops at 150 calls or 25 calls with no progress; `jobs.py block` refuses a budget
+  reason while `budget.enforce` is false; FTSE and other market acronyms join carousel.ACRONYMS.
+  Tests: engine/test_preflight.py, engine/test_flash_agent.py SafeguardTests, engine/test_post_budget.py Advisory.

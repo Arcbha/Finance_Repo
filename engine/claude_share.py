@@ -30,15 +30,69 @@ def bucket(m):
     return None
 
 
+SPLIT = ("input", "cache_read", "cache_write", "output", "reasoning", "turns", "tool_calls", "minutes")
+
+
+def split_of(measurements):
+    """{bucket: {input, cache_read, cache_write, output, reasoning, turns, tool_calls, minutes, session_pct}} (7A, 2026-12-19)"""
+    out = {}
+    for m in measurements:
+        b = bucket(m)
+        if not b or b in ("seedream", "seedance"):
+            continue
+        d = out.setdefault(b, dict.fromkeys(SPLIT + ("session_pct",), 0))
+        for k, v in {**(m.get("detail") or {}), **(m.get("attempt") or {})}.items():
+            if k in SPLIT and isinstance(v, (int, float)):
+                d[k] += v
+        d["session_pct"] += float(m.get("session_pct") or 0)
+    return out
+
+
+def fmt(b, d):
+    if not any(d[k] for k in SPLIT):
+        return f"{b:<22} split not recorded (run before 7A)" + (f" · {d['session_pct']:.1f} % session" if d["session_pct"] else "")
+    parts = [f"new {d['input']:,}", f"cached {d['cache_read']:,}"]
+    parts += [f"cache-write {d['cache_write']:,}"] if d["cache_write"] else []
+    parts += [f"out {d['output']:,}"] + ([f"reasoning {d['reasoning']:,}"] if d["reasoning"] else [])
+    parts += [f"{d['turns']:.0f} turns"] if d["turns"] else []
+    parts += [f"{d['tool_calls']:.0f} tool calls"] if d["tool_calls"] else []
+    parts += [f"{d['minutes']:.0f} min"] if d["minutes"] else []
+    parts += [f"{d['session_pct']:.1f} % session"] if d["session_pct"] else []
+    return f"{b:<22} " + " · ".join(parts)
+
+
+def detail_lines(r):
+    return [fmt(b, d) for b, d in sorted(split_of(r.get("measurements", [])).items())]
+
+
+def by_post(rows):
+    posts = {}
+    for r in rows:
+        p = posts.setdefault(r["slug"], {"runs": 0, "statuses": [], "measurements": []})
+        p["runs"] += 1
+        p["statuses"].append(r.get("status", ""))
+        p["measurements"] += r.get("measurements", [])
+    for slug, p in posts.items():
+        flash = sum(float(m.get("spend") or 0) for m in p["measurements"] if (bucket(m) or "").startswith("flash"))
+        print(f"{slug:<28} {p['runs']} run(s) [{', '.join(p['statuses'])}] · Flash ${flash:.2f}")
+        for b, d in sorted(split_of(p["measurements"]).items()):
+            if b.startswith(("claude", "codex", "sol")):
+                print("      " + fmt(b, d))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2026-12-09")
     ap.add_argument("--last", type=int, default=0)
+    ap.add_argument("--detail", action="store_true", help="7A: per role new / cached / output tokens, turns, tool calls")
+    ap.add_argument("--by-post", action="store_true", help="7A: every attempt of a post summed under its slug")
     a = ap.parse_args()
     runs = json.loads((ROOT / "studio/carousel-usage.json").read_text()).get("runs", {})
     rows = sorted((r for r in runs.values() if r["at"][:10] >= a.since), key=lambda r: r["at"])
     if a.last:
         rows = rows[-a.last:]
+    if a.by_post:
+        return by_post(rows)
     total = defaultdict(lambda: {"tokens": 0, "pct": 0.0, "usd": 0.0})
     for r in rows:
         per = defaultdict(lambda: {"tokens": 0, "pct": 0.0, "usd": 0.0})
@@ -56,6 +110,9 @@ def main():
               f"({100 * claude / allt:4.1f} % of LLM tokens) · " +
               " · ".join(f"{k} {v['tokens']:,}" + (f" ({v["pct"]:.0f} % session)" if v["pct"] else "") + (f" ${v['usd']:.2f}" if v["usd"] else "")
                          for k, v in sorted(per.items())))
+        if a.detail:
+            for line in detail_lines(r):
+                print("      " + line)
     if rows:
         claude = sum(v["tokens"] for k, v in total.items() if k.startswith("claude"))
         allt = sum(v["tokens"] for k, v in total.items() if k not in ("seedream", "seedance")) or 1

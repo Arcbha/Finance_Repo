@@ -92,6 +92,9 @@ def model_usage_of(stdout_path):
         name: {
             "tokens": token_count(row, "inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens"),
             "weight": row.get("costUSD") or 0,
+            # 7A (2026-12-19): keep the split, so a planner's millions read as re-sent cache vs new work
+            "detail": {"input": int(row.get("inputTokens") or 0), "cache_read": int(row.get("cacheReadInputTokens") or 0),
+                       "cache_write": int(row.get("cacheCreationInputTokens") or 0), "output": int(row.get("outputTokens") or 0)},
         }
         for name, row in (models or {}).items()
     }
