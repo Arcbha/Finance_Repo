@@ -198,9 +198,15 @@ def nums(text):
 
 
 def fact_with_values(line):
-    """the notes line plus its numbers sign-free: the notes write "+0.27%", a slide says "rose 0.27%" (same figure)"""
-    vals = sorted(nums(line))
-    return line + (" · values " + " ".join(vals) if vals else "")
+    """the notes line plus its numbers as a slide may type them: sign-free ("+0.27%" in the notes, "rose 0.27%" on a slide) and,
+    for a figure the notes write negative, the same negative in either minus glyph ("−33%" / "-33%"). A sign is never added
+    or flipped: a positive or unsigned figure never gains a minus (O11, sign flips are the financial error the gates stop)."""
+    import edition
+    vals = set(nums(line))
+    for x in edition.NUMBER.findall(line or ""):
+        if x[:1] in "−-":
+            vals |= {"-" + x[1:], "−" + x[1:]}
+    return line + (" · values " + " ".join(sorted(vals)) if vals else "")
 
 
 def validate(plan, n, notes, slug="", skeleton=None):
