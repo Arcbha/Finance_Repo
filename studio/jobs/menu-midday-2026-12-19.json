@@ -10,14 +10,17 @@
   {
    "stage": "write",
    "at": "2026-12-19T06:44:59Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-19T06:45:23Z"
   }
  ],
  "command": "/deepdive-menu midday 2026-12-19",
  "pipeline": "carousel",
- "status": "open",
- "stage": "write",
- "next": "gather",
- "updated": "2026-12-19T06:44:59Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-19T06:45:23Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",

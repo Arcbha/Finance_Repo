@@ -27,15 +27,40 @@
    "why": "none built: Saturday, market closed"
   }
  ],
- "top": "c1",
+ "top": "c2",
  "candidates": [
+  {
+   "id": "c2",
+   "lens": "stock",
+   "subject": "Vedanta Aluminium Metal",
+   "title": "Vedanta Aluminium: index entry, down 33% anyway",
+   "why_today": "It joins FTSE Russell's global index after Friday's close (~$320 million passive buying est. by Nuvama), and its board meets Monday on a buyback.",
+   "angle": "Passive money buys because of an index rule, not a view - and why it hasn't stopped a one-third fall in 2026 since the June 15 listing after the four-way demerger; the board meets Dec 22 on a buyback.",
+   "not_a_repeat": "Not in any post this week; Vedanta appeared in none of the last 7 days' deep dives.",
+   "figures": [
+    "Stock down ~33% in 2026, near its 52-week low",
+    "~$320 million estimated passive buying (second-largest of this month's Sensex/FTSE changes, after Shriram Finance)",
+    "Listed June 15, 2026 after Vedanta split into four companies",
+    "Board meets Dec 22 to consider a buyback (no terms announced)"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-shares-down-33-in-2026-can-ftse-inclusion-trigger-320-million-buying-for-anil-agarwal-led-stock-11797655039190.html"
+    },
+    {
+     "outlet": "Vedanta Aluminium exchange filing / FTSE Russell notice (to confirm at build)",
+     "url": "https://www.bseindia.com"
+    }
+   ]
+  },
   {
    "id": "c1",
    "lens": "macro",
    "subject": "Eighth Pay Commission and the Centre's fiscal room",
    "title": "The pay panel's bill: 0.5% of GDP, mostly arrears",
    "why_today": "Morgan Stanley's note landed this morning and sizes the cost for 4.85 million employees and 6.87 million pensioners.",
-   "angle": "Nobody's headline separated the permanent wage rise (~0.2% of GDP a year) from the one-off 18-month arrears (~0.3%) — and why the 4.3% FY28 deficit target survives.",
+   "angle": "Morgan Stanley splits the bill: a permanent wage rise (~0.2% of GDP a year) versus one-off 18-month arrears (~0.3%) - and why it expects the 4.3% FY28 deficit target to hold.",
    "not_a_repeat": "No earlier post covered the pay commission; RBI minutes and trade pacts were other macro forces.",
    "figures": [
     "10% pay-bill rise = ~0.5% of GDP gross over FY28-29 (~0.2% annual + ~0.3% arrears)",
@@ -50,30 +75,6 @@
     {
      "outlet": "Union Budget / Ministry of Finance fiscal-deficit page (to confirm at build)",
      "url": "https://www.indiabudget.gov.in"
-    }
-   ]
-  },
-  {
-   "id": "c2",
-   "lens": "stock",
-   "subject": "Vedanta Aluminium Metal",
-   "title": "Vedanta Aluminium: index entry, down 33% anyway",
-   "why_today": "It joins FTSE Russell's global index after Friday's close, with ~$320 million of passive buying estimated.",
-   "angle": "Passive money buys because of an index rule, not a view — and why it hasn't stopped a one-third fall since the June 15 listing after the four-way demerger.",
-   "not_a_repeat": "Not in any post this week; Vedanta appeared in none of the last 7 days' deep dives.",
-   "figures": [
-    "Stock down ~33% in 2026, near its 52-week low",
-    "~$320 million estimated passive buying (second-largest of this month's Sensex/FTSE changes, after Shriram Finance)",
-    "Listed June 15, 2026 after Vedanta split into four companies"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-shares-down-33-in-2026-can-ftse-inclusion-trigger-320-million-buying-for-anil-agarwal-led-stock-11797655039190.html"
-    },
-    {
-     "outlet": "Vedanta Aluminium exchange filing / FTSE Russell notice (to confirm at build)",
-     "url": "https://www.bseindia.com"
     }
    ]
   },
