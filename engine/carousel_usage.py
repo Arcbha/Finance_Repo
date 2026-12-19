@@ -80,12 +80,22 @@ def claude_measurements(cost):
     rows = []
     for attempt in cost.get("attempts", []):
         models = {}
+        details = {}
         for name, item in attempt.get("models", {}).items():
-            model = models.setdefault(model_name(name) or "claude-other", {"tokens": 0, "weight": 0})
+            key = model_name(name) or "claude-other"
+            model = models.setdefault(key, {"tokens": 0, "weight": 0})
             model["tokens"] += item["tokens"]
             model["weight"] += item.get("weight", 0)
+            for k, v in (item.get("detail") or {}).items():
+                details.setdefault(key, {}).setdefault(k, 0)
+                details[key][k] += v
         total = attempt.get("session_pct") if not attempt.get("window_reset") else None
         measured = split_window(total, models, "claude-other")
+        # 7A: the token split per model, and once per attempt its turns / minutes / account / outcome (never summed twice)
+        measured = [{**row, **({"detail": details[row["model"]]} if row["model"] in details else {})} for row in measured]
+        meta = {k: attempt[k] for k in ("turns", "minutes", "account", "outcome") if attempt.get(k) is not None}
+        if measured and meta:
+            measured[0] = {**measured[0], "attempt": meta}
         if attempt.get("role"):
             measured = [{**row, "role": attempt["role"]} for row in measured]
         rows.extend(measured)
@@ -96,12 +106,24 @@ def cli_codex_turn(log, model):
     root = None
     tokens = None
     spawns = {}
+    detail = {"input": 0, "cache_read": 0, "output": 0, "reasoning": 0, "turns": 0, "tool_calls": 0}
     for event in events(log):
         if event.get("type") == "thread.started":
             root = event.get("thread_id")
         if event.get("type") == "turn.completed":
-            tokens = (tokens or 0) + token_count(event.get("usage", {}), "input_tokens", "output_tokens")
+            usage = event.get("usage", {})
+            tokens = (tokens or 0) + token_count(usage, "input_tokens", "output_tokens")
+            # 7A (2026-12-19): cached vs new input, output, reasoning, turns
+            cached = int(usage.get("cached_input_tokens") or 0)
+            detail["cache_read"] += cached
+            detail["input"] += max(0, int(usage.get("input_tokens") or 0) - cached)
+            detail["output"] += int(usage.get("output_tokens") or 0)
+            detail["reasoning"] += int(usage.get("reasoning_output_tokens") or 0)
+            detail["turns"] += 1
         item = event.get("item") or {}
+        if event.get("type") == "item.completed" and item.get("type") in (
+                "command_execution", "mcp_tool_call", "file_change", "web_search", "collab_tool_call"):
+            detail["tool_calls"] += 1
         if (item.get("type") in ("collab_tool_call", "multi_agent_tool_call")
                 and item.get("tool") in (None, "spawn_agent")):
             spawn = item.get("id") or f"unidentified-{len(spawns)}"
@@ -110,7 +132,7 @@ def cli_codex_turn(log, model):
                 spawns[spawn] = receivers
             else:
                 spawns.setdefault(spawn, [])
-    return {"thread": root, "model": model_name(model), "tokens": tokens,
+    return {"thread": root, "model": model_name(model), "tokens": tokens, "detail": detail,
             "workers": sorted({thread for group in spawns.values() for thread in group}),
             "workers_unknown": any(not group for group in spawns.values())}
 
@@ -205,6 +227,16 @@ def capture_codex(directory, home, model, *, pending=False):
     rows = [{"model": name, "tokens": tokens, "session_pct": None, "tokens_partial": incomplete or pending,
              **({"role": role} if role else {})}
             for (name, role), tokens in models.items()]
+    # 7A: each root turn's split rides on the first row of its role (once, never summed twice)
+    split = {}
+    for turn in [*roots.values(), *unidentified]:
+        for k, v in (turn.get("detail") or {}).items():
+            split.setdefault(turn.get("role"), {}).setdefault(k, 0)
+            split[turn.get("role")][k] += v
+    for role, d in split.items():
+        row = next((r for r in rows if r.get("role") == role), rows[0] if rows else None)
+        if row is not None and any(d.values()):
+            row["attempt"] = d
     before = read_json(directory / "codex-before.json", {})
     after = read_json(directory / "codex-studio-usage.json", {})
     quota = codex_quota(before, after, pending=pending)

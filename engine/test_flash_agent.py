@@ -252,6 +252,45 @@ def done(text="DONE · finished"):
     return {"content": [{"type": "text", "text": text}], "stop_reason": "end_turn", "usage": {"input_tokens": 10, "output_tokens": 5}}
 
 
+class SafeguardTests(unittest.TestCase):
+    """Phase 7 P0 (2026-12-19): emergency stop, idle stop, research kept apart from planning, observed kind limits"""
+    def test_emergency_stop(self):
+        srv, bodies = scripted(lambda n, body: (200, tool(n, f"echo step {n}")))
+        r, rows = run_agent(srv, extra_env={"RM_FLASH_EMERGENCY": "12"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("emergency stop", r.stdout)
+        self.assertEqual(len(bodies), 12)
+        self.assertTrue(rows[-1]["blocked"])
+
+    def test_idle_stop_before_the_repeat_guard(self):
+        srv, bodies = scripted(lambda n, body: (200, tool(n, "echo a" if n % 2 else "echo b")))
+        r, rows = run_agent(srv, extra_env={"RM_FLASH_IDLE": "4"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("no new file and no new call for 4 calls", r.stdout)
+        self.assertEqual(len(bodies), 6)
+
+    def test_research_and_planning_refused(self):
+        srv, bodies = scripted(lambda n, body: (200, done()))
+        r, _ = run_agent(srv, args=("--stage", "facts-plan"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("mixes research and planning", r.stdout)
+        self.assertEqual(bodies, [])
+
+    def test_kind_limit_is_observed_not_enforced(self):
+        def reply(n, body):
+            return 200, (done() if n > 18 else tool(n, f"echo pick {n}"))
+        srv, bodies = scripted(reply)
+        r, rows = run_agent(srv, args=("--stage", "picks"), extra_env={"RM_FLASH_SAFEGUARDS": "observe"})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(rows[-1]["kind"], "selection")
+        self.assertFalse(rows[-1]["over_limit"])
+        srv, bodies = scripted(lambda n, body: (200, done() if n > 25 else tool(n, f"echo pick {n}")))
+        r, rows = run_agent(srv, args=("--stage", "picks"), extra_env={"RM_FLASH_SAFEGUARDS": "observe"})
+        self.assertEqual(r.returncode, 0)
+        self.assertTrue(rows[-1]["over_limit"])
+        self.assertIn("observed, not stopped", r.stderr)
+
+
 class HandoverTests(unittest.TestCase):
     """E-106: a long stage moves to a fresh context every HANDOVER_CALLS calls and keeps working — never a stop"""
     def test_long_stage_hands_over_and_finishes(self):

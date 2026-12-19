@@ -441,7 +441,16 @@ def main():
             JOBS.joinpath(f"{i}.json").write_text(json.dumps(j | {"updated": now(), "branch": branch()}, indent=1, ensure_ascii=False) + "\n")
         checkpoint("jobs: heartbeat " + " ".join(ids))
     elif a.cmd == "block":
-        j = load(A[0]); j["status"] = "blocked"; j["blocked"] = " ".join(A[1:]) or "needs the editor"
+        why = " ".join(A[1:])
+        if re.search(r"\bBUDGET\b|post budget|DeepSeek (post )?ceiling|past the \$0\.20", why, re.I) and not re.search(
+                r"balance is empty|402|budget_exhausted", why, re.I):
+            sys.path.insert(0, str(ROOT / "engine"))
+            import post_budget
+            if not post_budget.config()["enforce"]:
+                # Phase 7 P0 (2026-12-19): evening-2026-12-18 was blocked at $0.317 on an advisory line — spend is a note, not a stop
+                sys.exit("REFUSED: the DeepSeek budget is advisory (studio/model-routing.json budget.enforce false): spend past "
+                         "$0.20 never blocks a post. Finish it with engine commands and name the spend in the done note.")
+        j = load(A[0]); j["status"] = "blocked"; j["blocked"] = why or "needs the editor"
         history(j, "blocked", j["blocked"]); save(j, f"job {A[0]}: waiting on the editor")
         if j.get("where") == "chat":
             print(f"RM Inbox shows this question with a button that opens this chat: {j['session_url']}")
@@ -474,6 +483,15 @@ def main():
                 why.append(f"cannot verify the fresh read: {exc}")
             if why:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
+        if cd.is_dir() and (cd / "carousel.json").exists():   # Phase 7E (2026-12-19): a figure no cited fact holds blocks, --force or not
+            import preflight
+            try:
+                money = preflight.financial(preflight.check(A[0]) or {})
+            except Exception as exc:  # noqa: BLE001
+                money = [f"preflight could not read the post: {type(exc).__name__} {exc}"]
+            if money:
+                sys.exit("not done (financial, --force does not pass it): " + "; ".join(money) +
+                         " — fix the copy or the facts, then python3 engine/preflight.py " + A[0])
         j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)
         history(j, "done", a.note); save(j, f"job {A[0]}: done")
     elif a.cmd == "merge":

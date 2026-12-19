@@ -1322,7 +1322,10 @@ def english_problems(s, texts):
 # ---------------------------------------------------------------- audit
 # real acronyms stay in capitals; anything else in caps is shouting (editor 2026-11-18). A post adds its own in carousel.json `acronyms`.
 ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD INR LIC SBI HDFC ICICI TCS IT PAT EBITDA PE EPS ETF "
-               "CEO CFO MD OMC PSU MSP FRP ESY PLA PET CAGR YoY QoQ GST UPI NBFC AMC SIP NAV MF DLF ONGC NTPC BPCL HPCL IOC".split())
+               "CEO CFO MD OMC PSU MSP FRP ESY PLA PET CAGR YoY QoQ GST UPI NBFC AMC SIP NAV MF DLF ONGC NTPC BPCL HPCL IOC "
+               # market names that are acronyms (midday-2026-12-19 failed "Type case" on FTSE Russell)
+               "FTSE MSCI IMF OPEC LME ADR GDR OECD WTO FOMC ECB BOJ NYSE ESG REIT AUM NPA CASA NII NIM ARPU EBIT ROE ROCE "
+               "PMI WPI IIP FDI LTCG STCG STT TDS IRDAI PFRDA NCLT SAT CCI MCX NCDEX VIX SEZ PLI".split())
 CAPS_OK = re.compile(r"^(?:FY\d\d|Q[1-4]|H[12]|[A-Z])$")
 
 

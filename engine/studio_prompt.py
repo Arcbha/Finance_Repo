@@ -189,7 +189,12 @@ pages themselves. Then run
 `python3 engine/copy_lines.py {{SLUG}}` and read every line as the desk would: plain words, numbers over adjectives, one friend
 ("you"), no hype, nothing a source does not say. Then `python3 engine/editorial.py check {{SLUG}}` (free, no render): every
 headline names who did what, each figure has one home in the post, no dangling "this", no "X is the Y" definition — fix
-every line it prints before the first render (studio/COPY-LESSONS.md has the editor's before/after pairs; brief workers with it). Rewrite weak lines yourself with one Edit to carousel.json or the cover's poster.json;
+every line it prints before the first render. Then `python3 engine/preflight.py {{SLUG}}` (free, no render, Phase 7E): edition
+copy, follow slide 3, script rulebook and type case read from carousel.json + notes.md alone — fix every ✗ in the spec before
+any cover option, art call or render; a FINANCIAL line (a figure no cited fact holds) blocks the post until the copy or the
+facts agree. Stages: the engine refuses a stage that mixes research and planning (run `facts` then `plan` as two stages) and stops
+any Flash stage at 150 calls or after 25 calls with no new file — re-plan the rest as smaller stages, never a full rerun
+(studio/COPY-LESSONS.md has the editor's before/after pairs; brief workers with it). Rewrite weak lines yourself with one Edit to carousel.json or the cover's poster.json;
 both follow lines must pass `python3 engine/follow.py check {{SLUG}}`. The Instagram caption (carousel.json `caption`) follows engine/CAROUSEL.md § Caption: an intriguing first sentence ≤ 125 chars, words for the reader only, never sources or image credits — check with `python3 engine/caption.py check studio/carousels/{{SLUG}}/carousel.json`. Never show or name the news source.
 
 STAYS ON THE ROLE SERVER (not Flash): {{OPUS}} — run `python3 engine/studio_role.py run <role> --brief '<the exact stage brief>'`

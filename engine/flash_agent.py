@@ -44,6 +44,26 @@ FIX_TURNS = 40             # a worker fix stage after the engine repair: one tar
 ESSENTIAL = ["1"]          # x-rm-essential on every request of this stage (engine/post_budget.py: optional work stops at $0.12 only under enforcement)
 GATE_ROUNDS = 3            # a gate failing this many audits in a row inside one stage goes back to the planner (loop guard)
 READER_ROLES = {"freshness", "desk-editor", "cold-reader", "critic", "voice-coach"}
+# Phase 7 P0 (2026-12-19): per-kind call limits (observed, then enforced), an enforced emergency stop, an idle stop, and research
+# kept apart from planning (evening-2026-12-18: one "facts-plan" stage ran 555 calls, $0.317) — studio/model-routing.json
+SAFE = edition_budget.ECON.get("stage_safeguards") or {}
+KINDS = [("repairs", r"^(fix|repair)|[-_](fix|repair)\b"), ("cover", r"cover|poster|\bart\b|^art[-_]"),
+         ("facts", r"fact|research|verif|source"), ("planning", r"plan|outline|storyboard"),
+         ("selection", r"pick|shortlist|menu|select|candidate"), ("slides", r"slide|copy|layout|compose|words|body")]
+
+
+def stage_kinds(stage):
+    """every kind a stage name claims, in priority order (the first is the kind whose limit applies)"""
+    return [k for k, rx in KINDS if re.search(rx, stage or "", re.I)]
+
+
+def safeguards(stage):
+    """(kind, observed limit, emergency calls, idle calls, enforce?)"""
+    kinds = stage_kinds(stage)
+    kind = kinds[0] if kinds else None
+    env = os.environ.get
+    return (kind, (SAFE.get("limits") or {}).get(kind), int(env("RM_FLASH_EMERGENCY") or SAFE.get("emergency_calls") or 150),
+            int(env("RM_FLASH_IDLE") or SAFE.get("idle_calls") or 25), (env("RM_FLASH_SAFEGUARDS") or SAFE.get("mode")) == "enforce")
 
 SYSTEM = """You are a DeepSeek Flash worker in The Rupee Magazine studio (repo: {root}). You do ONE stage, exactly as the planner's
 brief says, then stop. Work like a careful production engineer:
@@ -412,6 +432,13 @@ def main():
                   "left for a worker (it writes the hand-on this stage needs).")
             sys.exit(1)
         a.max_turns = min(a.max_turns or FIX_TURNS, FIX_TURNS)
+    if {"facts", "planning"} <= set(stage_kinds(a.stage)):
+        print(f"BLOCKED: stage '{a.stage}' mixes research and planning. Run the facts stage first (it writes notes.md), then a "
+              "separate planning stage that reads notes.md (Phase 7, 2026-12-19: one facts-plan stage ran 555 calls).")
+        sys.exit(1)
+    kind, limit, emergency, idle_calls, enforce = safeguards(a.stage)
+    if enforce and limit:
+        a.max_turns = min(a.max_turns or limit, limit)
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
     ctx = context_pack(a.slug, a.stage, a.role)
@@ -429,6 +456,7 @@ def main():
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
     touched = []
     gate_runs, gates_sent_back = {}, set()   # gate → failing audits in a row in this stage (E-106 loop guard)
+    idle, over_limit = 0, False              # calls with no new file and no new call · past the kind's observed limit
     exit_code = 1
 
     def on_term(signum, _frame):                 # the planner's timeout or a cancelled run still leaves its stage row (E-106)
@@ -467,6 +495,14 @@ def main():
                 trims += 1
                 compacted += max(0, before - after)
                 need_handover = after > CONTEXT_CHARS * 0.6     # the floor is too high to trim: hand over on the next round
+            if turns >= emergency:
+                files = ", ".join(dict.fromkeys(f for f in touched if f)) or "none"
+                report = (f"BLOCKED: stage {a.stage} reached the {emergency}-call emergency stop. Files changed: {files}. Re-plan the "
+                          "rest as smaller stages from what is on disk; do not re-run this brief.")
+                break
+            if limit and turns == limit and not over_limit:
+                over_limit = True
+                print(f"[flash {a.stage}: past the {kind} safeguard of {limit} calls (observed, not stopped)]", file=sys.stderr)
             r = call(messages, system, think=think)
             turns += 1
             seg_calls += 1
@@ -499,6 +535,7 @@ def main():
                 break
             results, failed, stuck = [], False, None
             tools_run += len(calls)
+            progress = False
             audits = []
             for b in calls:
                 inp = b.get("input") or {}
@@ -515,6 +552,7 @@ def main():
                     bool(re.match(r"exit [1-9]", out) and re.search(r"Traceback|Error|FAIL", out))
                 ask = (b["name"], json.dumps(inp, sort_keys=True))
                 seen[ask] = seen.get(ask, 0) + 1
+                progress = progress or seen[ask] == 1 or (b["name"] in ("write", "edit") and not out.startswith("edit failed"))
                 prev = results_by_key.get(ask + (out,))
                 block = {"type": "tool_result", "tool_use_id": b["id"], "content": out}
                 if prev is not None and not str(prev.get("content", "")).endswith("[older output trimmed]"):
@@ -538,9 +576,12 @@ def main():
                         f"These gates have failed {GATE_ROUNDS} audits in a row in this stage: {'; '.join(back)}. Stop working "
                         "on them: finish the other gates, then report them as 'SEND BACK: <gate> — what you tried, why it still "
                         "fails' so the planner re-plans them.")})
+            idle = 0 if progress else idle + 1
+            if idle >= idle_calls and not stuck:
+                stuck = f"no new file and no new call for {idle} calls"
             if stuck:          # not a budget: the worker is going round in circles and more calls will not change that
-                report = (f"BLOCKED: stage {a.stage} is stuck — it asked for the same thing 5 times ({stuck}). The brief needs a "
-                          "different approach, not another run.")
+                why = stuck if stuck.startswith("no new file") else f"it asked for the same thing 5 times ({stuck})"
+                report = (f"BLOCKED: stage {a.stage} is stuck — {why}. The brief needs a different approach, not another run.")
                 break
             if max(seen.values()) == 3:
                 messages[-1]["content"].append({"type": "text", "text": "You have made one of these calls 3 times. Its answer "
@@ -576,7 +617,8 @@ def main():
                "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls,
                "pointers": pointers, "trims": trims, "handovers": handovers, "sent_back": sorted(gates_sent_back),
                "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:],
-               "blocked": report.startswith("BLOCKED"), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+               "blocked": report.startswith("BLOCKED"), "kind": kind, "limit": limit, "over_limit": over_limit or bool(limit and turns > limit),
+               "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
         try:
             with log.open("a") as f:
