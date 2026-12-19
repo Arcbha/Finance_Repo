@@ -1,0 +1,118 @@
+{
+ "run": "run-50529500866",
+ "label": "R1 \u00b7 fresh read + freshness in one blind Sonnet call \u00b7 5 shipped posts",
+ "posts": [
+  {
+   "slug": "evening-2026-12-17",
+   "ok": true,
+   "score": 3,
+   "score_shipped": 3,
+   "confusions": 7,
+   "confusions_shipped": 7,
+   "fresh_verdict": "PASS",
+   "fresh_verdict_shipped": "PASS",
+   "elements": 15,
+   "elements_shipped": 6,
+   "elements_shared": 1,
+   "seconds": 23,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 31228,
+    "cache_write": 25970,
+    "output": 2375
+   }
+  },
+  {
+   "slug": "midday-2026-12-19",
+   "ok": true,
+   "score": 2,
+   "score_shipped": 2,
+   "confusions": 9,
+   "confusions_shipped": 12,
+   "fresh_verdict": "PASS",
+   "fresh_verdict_shipped": "PASS",
+   "elements": 11,
+   "elements_shipped": 66,
+   "elements_shared": 1,
+   "seconds": 23,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 31220,
+    "cache_write": 25966,
+    "output": 2492
+   }
+  },
+  {
+   "slug": "postmarket-2026-12-18",
+   "ok": true,
+   "score": 3,
+   "score_shipped": 3,
+   "confusions": 12,
+   "confusions_shipped": 12,
+   "fresh_verdict": "PASS",
+   "fresh_verdict_shipped": "PASS",
+   "elements": 13,
+   "elements_shipped": 14,
+   "elements_shared": 0,
+   "seconds": 32,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 31276,
+    "cache_write": 26004,
+    "output": 3663
+   }
+  },
+  {
+   "slug": "premarket-2026-12-18",
+   "ok": true,
+   "score": 3,
+   "score_shipped": 3,
+   "confusions": 6,
+   "confusions_shipped": 9,
+   "fresh_verdict": "PASS",
+   "fresh_verdict_shipped": "PASS",
+   "elements": 10,
+   "elements_shipped": 8,
+   "elements_shared": 2,
+   "seconds": 20,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 31252,
+    "cache_write": 25987,
+    "output": 1901
+   }
+  },
+  {
+   "slug": "evening-2026-12-19",
+   "ok": true,
+   "score": 3,
+   "score_shipped": 2,
+   "confusions": 8,
+   "confusions_shipped": 13,
+   "fresh_verdict": "PASS",
+   "fresh_verdict_shipped": null,
+   "elements": 12,
+   "elements_shipped": 0,
+   "elements_shared": 0,
+   "seconds": 23,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 31220,
+    "cache_write": 25966,
+    "output": 2549
+   }
+  }
+ ],
+ "verdict": "PASS",
+ "consumption": "measured"
+}

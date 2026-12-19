@@ -1,0 +1,76 @@
+{
+ "reply": {
+  "what": "Chip stocks rallied in the US (Nvidia up 11%) while Micron fell about 8% after the close on a weak outlook, and GIFT Nifty points to a slightly higher open for India.",
+  "why": "Nvidia's run lifted the whole chip index for a second day and Accenture beat estimates, while Micron's weak outlook cooled the rally.",
+  "soWhat": "An Indian investor in IT or chip-linked stocks can expect a mildly positive open, but the Micron warning could cool the chip rally, and the rupee at 92.3 makes imports dearer.",
+  "confusions": [
+   {
+    "slide": 1,
+    "line": "Chips surged. Nifty may rise.",
+    "why": "The headline does not say that Micron fell. The cover's lava lamp and TV art is a metaphor I had to decode."
+   },
+   {
+    "slide": 3,
+    "line": "Follow The Rupee Magazine",
+    "why": "A follow prompt sits in the middle of the story on slide 3, and I could not tell why."
+   },
+   {
+    "slide": 3,
+    "line": "Days of gains for the chip rally 2",
+    "why": "The lone figure '2' has no unit or context, and I could not tell which index it refers to."
+   },
+   {
+    "slide": 5,
+    "line": "Accenture beat revenue estimates; shares rose 7% pre-market.",
+    "why": "It is never said why an IT services firm matters to Indian investors. The slide also does not make clear that the pre-market gain is in US trading."
+   },
+   {
+    "slide": 6,
+    "line": "India signed a free trade agreement with the EU on Wednesday.",
+    "why": "This is a jump from the chip story, and nothing says what it means for the market or for stocks. 'Tariff lines' is also never explained."
+   },
+   {
+    "slide": 8,
+    "line": "The Micron warning is what's next.",
+    "why": "I could not tell what 'what's next' means, because the slides never say that Micron's fall hits the open."
+   }
+  ],
+  "repeats": [
+   {
+    "slides": [
+     1,
+     4
+    ],
+    "figure": "Micron outlook fell short / -8%",
+    "why": "The cover says Micron's outlook fell short, and slide 4 gives the same news with only the 8% added."
+   },
+   {
+    "slides": [
+     3,
+     7
+    ],
+    "figure": "chip rally",
+    "why": "Slide 7 repeats the chip rally framing without adding new facts."
+   }
+  ],
+  "score": 3,
+  "freshness": {
+   "elements": [
+    "giant lava lamp painted on the cover, tall at the right edge",
+    "small retro TV with a drop shadow, left of the cover headline",
+    "kicker date line above a four-line headline in the upper left",
+    "photographic 3D product renders in blue and orange (lava lamps, TV, binder, coolers)",
+    "picture band across the upper half above a headline, body and a single-row data block",
+    "three lava lamps of different heights in a row on a grey ground",
+    "cropped lava lamp base on a solid blue panel",
+    "single-row data strip with hairline rules and a numeral on the right",
+    "cover rendered in a flat pop-art style with a long cast shadow",
+    "closing slide with only text and a round logo on a plain grey ground"
+   ],
+   "resting_hits": [],
+   "verdict": "PASS",
+   "why": "None of the recent posts used a lava lamp or retro-gadget world, and the upper-half picture band over a small data strip looks different from the painted, ledger and showman scenes in the recent sheet."
+  }
+ },
+ "raw": "{\"what\":\"Chip stocks rallied in the US (Nvidia up 11%) while Micron fell about 8% after the close on a weak outlook, and GIFT Nifty points to a slightly higher open for India.\",\"why\":\"Nvidia's run lifted the whole chip index for a second day and Accenture beat estimates, while Micron's weak outlook cooled the rally.\",\"soWhat\":\"An Indian investor in IT or chip-linked stocks can expect a mildly positive open, but the Micron warning could cool the chip rally, and the rupee at 92.3 makes imports dearer.\",\"confusions\":[{\"slide\":1,\"line\":\"Chips surged. Nifty may rise.\",\"why\":\"The headline does not say that Micron fell. The cover's lava lamp and TV art is a metaphor I had to decode.\"},{\"slide\":3,\"line\":\"Follow The Rupee Magazine\",\"why\":\"A follow prompt sits in the middle of the story on slide 3, and I could not tell why.\"},{\"slide\":3,\"line\":\"Days of gains for the chip rally 2\",\"why\":\"The lone figure '2' has no unit or context, and I could not tell which index it refers to.\"},{\"slide\":5,\"line\":\"Accenture beat revenue estimates; shares rose 7% pre-market.\",\"why\":\"It is never said why an IT services firm matters to Indian investors. The slide also does not make clear that the pre-market gain is in US trading.\"},{\"slide\":6,\"line\":\"India signed a free trade agreement with the EU on Wednesday.\",\"why\":\"This is a jump from the chip story, and nothing says what it means for the market or for stocks. 'Tariff lines' is also never explained.\"},{\"slide\":8,\"line\":\"The Micron warning is what's next.\",\"why\":\"I could not tell what 'what's next' means, because the slides never say that Micron's fall hits the open.\"}],\"repeats\":[{\"slides\":[1,4],\"figure\":\"Micron outlook fell short / -8%\",\"why\":\"The cover says Micron's outlook fell short, and slide 4 gives the same news with only the 8% added.\"},{\"slides\":[3,7],\"figure\":\"chip rally\",\"why\":\"Slide 7 repeats the chip rally framing without adding new facts.\"}],\"score\":3,\"freshness\":{\"elements\":[\"giant lava lamp painted on the cover, tall at the right edge\",\"small retro TV with a drop shadow, left of the cover headline\",\"kicker date line above a four-line headline in the upper left\",\"photographic 3D product renders in blue and orange (lava lamps, TV, binder, coolers)\",\"picture band across the upper half above a headline, body and a single-row data block\",\"three lava lamps of different heights in a row on a grey ground\",\"cropped lava lamp base on a solid blue panel\",\"single-row data strip with hairline rules and a numeral on the right\",\"cover rendered in a flat pop-art style with a long cast shadow\",\"closing slide with only text and a round logo on a plain grey ground\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"None of the recent posts used a lava lamp or retro-gadget world, and the upper-half picture band over a small data strip looks different from the painted, ledger and showman scenes in the recent sheet.\"}}"
+}

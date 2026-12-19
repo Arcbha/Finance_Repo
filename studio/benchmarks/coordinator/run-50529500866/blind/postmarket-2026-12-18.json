@@ -1,0 +1,125 @@
+{
+ "reply": {
+  "what": "Nifty 50 fell 0.75% over the week but rose 0.27% on Friday, led by a 3.13% jump in state-run bank stocks, IT stocks rising for the first time in seven sessions, and a 40% first-day gain for the Atomberg IPO.",
+  "why": "The slides say PSU banks led the Friday rebound, and that IT stocks ending a six-day slide helped lift the Nifty 50. They give no reason for the week's decline.",
+  "soWhat": "Friday's gains still left the week lower, so an investor holding IT, PSU bank or pharma stocks gained while realty and private bank holders lost, and Monday's open will react to foreign and domestic fund flows.",
+  "confusions": [
+   {
+    "slide": 1,
+    "line": "state-run banks rescued Friday",
+    "why": "'Rescued' is a metaphor I had to decode. The comic of two caped men holding up a cracking red pillar does not say what was being rescued, and the body line only says banks 'led the rebound'."
+   },
+   {
+    "slide": 2,
+    "line": "Nifty 50 and Nifty Bank rose Friday",
+    "why": "The headline gives no size for the rise. The numbers below are bare index levels with no change shown, so I cannot tell how much they rose."
+   },
+   {
+    "slide": 2,
+    "line": "The fear gauge also fell, showing calmer sentiment.",
+    "why": "'Fear gauge' is not named as India VIX until the list below it. 13.39 has no 'before' value, so I cannot see that it fell."
+   },
+   {
+    "slide": 3,
+    "line": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
+    "why": "A follow call-to-action sits in the middle of the deck, on slide 3 of 8, and has nothing to do with the closing slide."
+   },
+   {
+    "slide": 5,
+    "line": "the premium at which it listed",
+    "why": "This is a fragment with no figure. It reads as a label with no subject and no number, and I could not tell what it refers to."
+   },
+   {
+    "slide": 5,
+    "line": "the closing price on its first day",
+    "why": "This is a label fragment that repeats the headline without a figure."
+   },
+   {
+    "slide": 5,
+    "line": "Atomberg closed its first day 40% above its IPO band",
+    "why": "The headline says 'IPO band' but the body says 'IPO price' (₹127). A band is a range, so which number is meant is unclear. Atomberg is also never explained."
+   },
+   {
+    "slide": 6,
+    "line": "IndusInd Bank, after the RBI let Kotak Mahindra Bank buy up to 9.99%",
+    "why": "It does not say whether IndusInd rose or fell. It also does not say what 'buy up to 9.99%' refers to, which I guessed was a stake."
+   },
+   {
+    "slide": 6,
+    "line": "Waaree Energies, a 52-week low at ₹2,119.00 after a scheme update",
+    "why": "'Scheme update' is never explained, and I could not tell what scheme it means."
+   },
+   {
+    "slide": 7,
+    "line": "Sensex rejig on 21 December, Vedanta Aluminium buyback board on 22 December",
+    "why": "'Rejig' and 'buyback board' are jargon that is not explained. I also could not tell why they matter to an investor."
+   },
+   {
+    "slide": 7,
+    "line": "Micron fell 11% on its outlook",
+    "why": "Micron is not introduced, so I could not tell who it is or why it is in an Indian market wrap."
+   },
+   {
+    "slide": 7,
+    "line": "domestic funds sold ₹151 crore on provisional data",
+    "why": "'Provisional' is not explained."
+   }
+  ],
+  "repeats": [
+   {
+    "slides": [
+     3,
+     3
+    ],
+    "figure": "first rise in seven sessions",
+    "why": "The headline, the subline ('six-day slide') and the first bullet all say the same thing."
+   },
+   {
+    "slides": [
+     2,
+     3
+    ],
+    "figure": "Nifty 50 ended Friday higher",
+    "why": "Slide 2 already said the Nifty 50 rose Friday, and slide 3's 'Index' bullet says it again."
+   },
+   {
+    "slides": [
+     5,
+     5
+    ],
+    "figure": "₹178.07 vs ₹127",
+    "why": "The subline and bullet 01 give the same two prices, and bullets 02 and 03 add nothing new."
+   },
+   {
+    "slides": [
+     7,
+     7
+    ],
+    "figure": "₹4,126 crore / ₹151 crore",
+    "why": "The headline, the subline and the 'Flows' bullet give the same figures three times."
+   }
+  ],
+  "score": 3,
+  "freshness": {
+   "elements": [
+    "two caped office men pushing a cracking red pillar, in a comic scene",
+    "full-bleed comic render behind headline and body (cover)",
+    "pale translucent rectangles behind the headline and body on the cover",
+    "picture band across the top of slides 2, 3, 4, 5 and 7",
+    "picture band cropped to a corner or edge object (pinned slips on an orange board, fighter in a dark room, green crates, fan unit, coffee cup and laptop)",
+    "five pinned blank paper slips on an orange board",
+    "hairline-ruled data rows with right-aligned numerals",
+    "numbered 01-04 list rows with hairline rules",
+    "dot-bullet rows with bold labels",
+    "tall open ledger book with stamp and envelope on a desk in a right-hand render column beside the headline (slide 6)",
+    "headline stacked in a narrow left column beside the render (slide 6)",
+    "pale lilac and mint alternating grounds",
+    "plain text-only follow slide with a round logo badge"
+   ],
+   "resting_hits": [],
+   "verdict": "PASS",
+   "why": "No element is resting. The ledger book and pinned slips each show up in only one recent post (premarket 12-09), and the caped-men comic cover is new. The deck's layout of top picture band, headline, body and hairline list rows does resemble recent decks, though the art world differs."
+  }
+ },
+ "raw": "```json\n{\n  \"what\": \"Nifty 50 fell 0.75% over the week but rose 0.27% on Friday, led by a 3.13% jump in state-run bank stocks, IT stocks rising for the first time in seven sessions, and a 40% first-day gain for the Atomberg IPO.\",\n  \"why\": \"The slides say PSU banks led the Friday rebound, and that IT stocks ending a six-day slide helped lift the Nifty 50. They give no reason for the week's decline.\",\n  \"soWhat\": \"Friday's gains still left the week lower, so an investor holding IT, PSU bank or pharma stocks gained while realty and private bank holders lost, and Monday's open will react to foreign and domestic fund flows.\",\n  \"confusions\": [\n    {\"slide\": 1, \"line\": \"state-run banks rescued Friday\", \"why\": \"'Rescued' is a metaphor I had to decode. The comic of two caped men holding up a cracking red pillar does not say what was being rescued, and the body line only says banks 'led the rebound'.\"},\n    {\"slide\": 2, \"line\": \"Nifty 50 and Nifty Bank rose Friday\", \"why\": \"The headline gives no size for the rise. The numbers below are bare index levels with no change shown, so I cannot tell how much they rose.\"},\n    {\"slide\": 2, \"line\": \"The fear gauge also fell, showing calmer sentiment.\", \"why\": \"'Fear gauge' is not named as India VIX until the list below it. 13.39 has no 'before' value, so I cannot see that it fell.\"},\n    {\"slide\": 3, \"line\": \"Follow The Rupee Magazine to see which sector turns next after a week like this.\", \"why\": \"A follow call-to-action sits in the middle of the deck, on slide 3 of 8, and has nothing to do with the closing slide.\"},\n    {\"slide\": 5, \"line\": \"the premium at which it listed\", \"why\": \"This is a fragment with no figure. It reads as a label with no subject and no number, and I could not tell what it refers to.\"},\n    {\"slide\": 5, \"line\": \"the closing price on its first day\", \"why\": \"This is a label fragment that repeats the headline without a figure.\"},\n    {\"slide\": 5, \"line\": \"Atomberg closed its first day 40% above its IPO band\", \"why\": \"The headline says 'IPO band' but the body says 'IPO price' (₹127). A band is a range, so which number is meant is unclear. Atomberg is also never explained.\"},\n    {\"slide\": 6, \"line\": \"IndusInd Bank, after the RBI let Kotak Mahindra Bank buy up to 9.99%\", \"why\": \"It does not say whether IndusInd rose or fell. It also does not say what 'buy up to 9.99%' refers to, which I guessed was a stake.\"},\n    {\"slide\": 6, \"line\": \"Waaree Energies, a 52-week low at ₹2,119.00 after a scheme update\", \"why\": \"'Scheme update' is never explained, and I could not tell what scheme it means.\"},\n    {\"slide\": 7, \"line\": \"Sensex rejig on 21 December, Vedanta Aluminium buyback board on 22 December\", \"why\": \"'Rejig' and 'buyback board' are jargon that is not explained. I also could not tell why they matter to an investor.\"},\n    {\"slide\": 7, \"line\": \"Micron fell 11% on its outlook\", \"why\": \"Micron is not introduced, so I could not tell who it is or why it is in an Indian market wrap.\"},\n    {\"slide\": 7, \"line\": \"domestic funds sold ₹151 crore on provisional data\", \"why\": \"'Provisional' is not explained.\"}\n  ],\n  \"repeats\": [\n    {\"slides\": [3, 3], \"figure\": \"first rise in seven sessions\", \"why\": \"The headline, the subline ('six-day slide') and the first bullet all say the same thing.\"},\n    {\"slides\": [2, 3], \"figure\": \"Nifty 50 ended Friday higher\", \"why\": \"Slide 2 already said the Nifty 50 rose Friday, and slide 3's 'Index' bullet says it again.\"},\n    {\"slides\": [5, 5], \"figure\": \"₹178.07 vs ₹127\", \"why\": \"The subline and bullet 01 give the same two prices, and bullets 02 and 03 add nothing new.\"},\n    {\"slides\": [7, 7], \"figure\": \"₹4,126 crore / ₹151 crore\", \"why\": \"The headline, the subline and the 'Flows' bullet give the same figures three times.\"}\n  ],\n  \"score\": 3,\n  \"freshness\": {\n    \"elements\": [\n      \"two caped office men pushing a cracking red pillar, in a comic scene\",\n      \"full-bleed comic render behind headline and body (cover)\",\n      \"pale translucent rectangles behind the headline and body on the cover\",\n      \"picture band across the top of slides 2, 3, 4, 5 and 7\",\n      \"picture band cropped to a corner or edge object (pinned slips on an orange board, fighter in a dark room, green crates, fan unit, coffee cup and laptop)\",\n      \"five pinned blank paper slips on an orange board\",\n      \"hairline-ruled data rows with right-aligned numerals\",\n      \"numbered 01-04 list rows with hairline rules\",\n      \"dot-bullet rows with bold labels\",\n      \"tall open ledger book with stamp and envelope on a desk in a right-hand render column beside the headline (slide 6)\",\n      \"headline stacked in a narrow left column beside the render (slide 6)\",\n      \"pale lilac and mint alternating grounds\",\n      \"plain text-only follow slide with a round logo badge\"\n    ],\n    \"resting_hits\": [],\n    \"verdict\": \"PASS\",\n    \"why\": \"No element is resting. The ledger book and pinned slips each show up in only one recent post (premarket 12-09), and the caped-men comic cover is new. The deck's layout of top picture band, headline, body and hairline list rows does resemble recent decks, though the art world differs.\"\n  }\n}\n```"
+}

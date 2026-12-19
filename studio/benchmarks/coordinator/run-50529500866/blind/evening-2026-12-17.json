@@ -1,0 +1,88 @@
+{
+ "reply": {
+  "what": "India finished trade-deal talks with Canada, the US and the EU in six days, but only the EU legal documents are signed and none of the duty cuts is in force yet.",
+  "why": "Each deal is at a different stage: Canada's talks are concluded but not signed, the US has finished a first stage, and the EU deal is signed but both sides must still approve it.",
+  "soWhat": "An Indian buyer or exporter should not expect cheaper EU cars and wine, or new export access, until each deal is signed and approved, so the approval dates matter more than the signing headlines.",
+  "confusions": [
+   {
+    "slide": 1,
+    "line": "India's 3 trade deals in 6 days: one signed",
+    "why": "The headline says one deal is signed, but the body says only that talks closed. Which deal is signed is never named on the cover."
+   },
+   {
+    "slide": 3,
+    "line": "US, 14 Dec: first stage concluded; final signatures still needed.",
+    "why": "'First stage' is never explained. Nothing says what the stages are or what the later ones cover."
+   },
+   {
+    "slide": 5,
+    "line": "$10 bn / $30 bn / $16 bn",
+    "why": "The three figures sit side by side with no sense of how they relate. It is unclear whether $10 bn is part of the $30 bn, and whether the $16 bn is exempt or taxed at 17%."
+   },
+   {
+    "slide": 5,
+    "line": "US first stage: 17% tariff on eligible Indian goods; 1,850 exempt.",
+    "why": "It does not say whether 17% is the new tariff or a cut from an earlier rate. 'The extra tariff' on the third row is also never defined."
+   },
+   {
+    "slide": 7,
+    "line": "US deal shields these Indian farm sectors: dairy, meat, poultry, maize, cereals, millets, GM foods, fuel ethanol and tobacco.",
+    "why": "It jumps from the EU start date to the US deal with no setup. 'Shields' is not explained: shielded from what, and does this mean those goods are kept out of the deal?"
+   },
+   {
+    "slide": 7,
+    "line": "Possible: analysts warn cheaper EU cars and wine could pressure Indian makers.",
+    "why": "The label 'Possible' hangs without a noun. It is also an abrupt switch from exporters gaining to domestic makers losing."
+   },
+   {
+    "slide": 8,
+    "line": "Each deal goes live only after its signing and approvals.",
+    "why": "'Goes live' is a new term. Slide 2 said the duty cuts apply 'once in force', so the link is a guess."
+   }
+  ],
+  "repeats": [
+   {
+    "slides": [
+     1,
+     3,
+     4,
+     8
+    ],
+    "figure": "none signed / not in force yet",
+    "why": "The point that nothing is in force until signing and approval is restated on slides 1, 2, 3, 4, 7 and 8 with little new each time."
+   },
+   {
+    "slides": [
+     3,
+     4
+    ],
+    "figure": "Canada, 12 Dec, signing targeted for 2027",
+    "why": "Slide 4 repeats the Canada bullet from slide 3 almost word for word and adds only the Goyal quote."
+   }
+  ],
+  "score": 3,
+  "freshness": {
+   "elements": [
+    "three perforated postage stamps in a row across the upper half of the cover (moose, eagle, bull)",
+    "postmark circle with wavy cancellation lines stamped over the stamps",
+    "purple and pink watercolour animal and object illustrations",
+    "stamp row at the foot of the slide under a list (slides 2 and 5)",
+    "three stamps in a row (car, wine bottle, gear) with small lion heads",
+    "stamps with a cotton crate, a grid of tiny stamps and a curled-corner stamp",
+    "giant bull stamp beside a calendar grid with circled dates, cropped under a follow box (slide 3)",
+    "blank white envelope with one large abstract-watercolour stamp (slide 4)",
+    "four-stamp row (shirt, shoe, fish, gem) above empty dotted paper (slide 6)",
+    "fountain pen and orange wax seal on a perforated paper sheet over a pink wash (slide 7)",
+    "dotted-grid cream paper ground",
+    "headline over a three-row list block with hairline rules and numbered rows on light tinted grounds (slides 2 and 5)",
+    "bullet list with thin rules between rows (slides 3 and 7)",
+    "pastel mint, lilac and white alternating grounds",
+    "plain text-only closing slide with a soft glow in the top corner"
+   ],
+   "resting_hits": [],
+   "verdict": "PASS",
+   "why": "No element is on the resting list. The postage-stamp and philately world, with its perforated stamps, postmark, envelope and wax seal, is new beside the recent posts: the toll-gate poster, the manga bond man, gold photos, the apple-tree bear and the wrestler. The light list-block layout echoes earlier posts but is not a repeated shape."
+  }
+ },
+ "raw": "{\"what\":\"India finished trade-deal talks with Canada, the US and the EU in six days, but only the EU legal documents are signed and none of the duty cuts is in force yet.\",\"why\":\"Each deal is at a different stage: Canada's talks are concluded but not signed, the US has finished a first stage, and the EU deal is signed but both sides must still approve it.\",\"soWhat\":\"An Indian buyer or exporter should not expect cheaper EU cars and wine, or new export access, until each deal is signed and approved, so the approval dates matter more than the signing headlines.\",\"confusions\":[{\"slide\":1,\"line\":\"India's 3 trade deals in 6 days: one signed\",\"why\":\"The headline says one deal is signed, but the body says only that talks closed. Which deal is signed is never named on the cover.\"},{\"slide\":3,\"line\":\"US, 14 Dec: first stage concluded; final signatures still needed.\",\"why\":\"'First stage' is never explained. Nothing says what the stages are or what the later ones cover.\"},{\"slide\":5,\"line\":\"$10 bn / $30 bn / $16 bn\",\"why\":\"The three figures sit side by side with no sense of how they relate. It is unclear whether $10 bn is part of the $30 bn, and whether the $16 bn is exempt or taxed at 17%.\"},{\"slide\":5,\"line\":\"US first stage: 17% tariff on eligible Indian goods; 1,850 exempt.\",\"why\":\"It does not say whether 17% is the new tariff or a cut from an earlier rate. 'The extra tariff' on the third row is also never defined.\"},{\"slide\":7,\"line\":\"US deal shields these Indian farm sectors: dairy, meat, poultry, maize, cereals, millets, GM foods, fuel ethanol and tobacco.\",\"why\":\"It jumps from the EU start date to the US deal with no setup. 'Shields' is not explained: shielded from what, and does this mean those goods are kept out of the deal?\"},{\"slide\":7,\"line\":\"Possible: analysts warn cheaper EU cars and wine could pressure Indian makers.\",\"why\":\"The label 'Possible' hangs without a noun. It is also an abrupt switch from exporters gaining to domestic makers losing.\"},{\"slide\":8,\"line\":\"Each deal goes live only after its signing and approvals.\",\"why\":\"'Goes live' is a new term. Slide 2 said the duty cuts apply 'once in force', so the link is a guess.\"}],\"repeats\":[{\"slides\":[1,3,4,8],\"figure\":\"none signed / not in force yet\",\"why\":\"The point that nothing is in force until signing and approval is restated on slides 1, 2, 3, 4, 7 and 8 with little new each time.\"},{\"slides\":[3,4],\"figure\":\"Canada, 12 Dec, signing targeted for 2027\",\"why\":\"Slide 4 repeats the Canada bullet from slide 3 almost word for word and adds only the Goyal quote.\"}],\"score\":3,\"freshness\":{\"elements\":[\"three perforated postage stamps in a row across the upper half of the cover (moose, eagle, bull)\",\"postmark circle with wavy cancellation lines stamped over the stamps\",\"purple and pink watercolour animal and object illustrations\",\"stamp row at the foot of the slide under a list (slides 2 and 5)\",\"three stamps in a row (car, wine bottle, gear) with small lion heads\",\"stamps with a cotton crate, a grid of tiny stamps and a curled-corner stamp\",\"giant bull stamp beside a calendar grid with circled dates, cropped under a follow box (slide 3)\",\"blank white envelope with one large abstract-watercolour stamp (slide 4)\",\"four-stamp row (shirt, shoe, fish, gem) above empty dotted paper (slide 6)\",\"fountain pen and orange wax seal on a perforated paper sheet over a pink wash (slide 7)\",\"dotted-grid cream paper ground\",\"headline over a three-row list block with hairline rules and numbered rows on light tinted grounds (slides 2 and 5)\",\"bullet list with thin rules between rows (slides 3 and 7)\",\"pastel mint, lilac and white alternating grounds\",\"plain text-only closing slide with a soft glow in the top corner\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"No element is on the resting list. The postage-stamp and philately world, with its perforated stamps, postmark, envelope and wax seal, is new beside the recent posts: the toll-gate poster, the manga bond man, gold photos, the apple-tree bear and the wrestler. The light list-block layout echoes earlier posts but is not a repeated shape.\"}}"
+}

@@ -1,0 +1,120 @@
+{
+ "reply": {
+  "what": "Essar Ports won a letter of award from DMIC IITGNL, the Greater Noida developer, to build its first inland hub at Dadri, a 769-acre site costing about ₹8,000 crore.",
+  "why": "The slides say the site sits where the Eastern and Western freight rail lines meet and links by rail to the JNPA, Mundra, Kandla and Pipavav ports, so goods from both regions can reach it.",
+  "soWhat": "The slides never say what it means for an investor beyond Essar's own estimates of the ₹8,000 crore cost and about 20,000 jobs. There is no stock, listing or price move, so I would have to guess the investing angle.",
+  "confusions": [
+   {
+    "slide": 1,
+    "line": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer.",
+    "why": "DMIC IITGNL is never explained. A letter of award is not explained either, so I could not tell whether the deal is final."
+   },
+   {
+    "slide": 2,
+    "line": "Essar Ports steps beyond its port business",
+    "why": "The headline claims a shift in business, but the body only says the hub is linked by rail to four ports. The jump from 'beyond ports' to 'rail links' is not set up."
+   },
+   {
+    "slide": 2,
+    "line": "Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav ports.",
+    "why": "'jnpa' is in lowercase here but 'JNPA' in the caption above, and it is never spelled out. The slide also repeats the caption's content."
+   },
+   {
+    "slide": 3,
+    "line": "Final bills can differ from an estimate once the building starts. Follow The Rupee Magazine",
+    "why": "A follow call-to-action sits in the middle of the story on slide 3, and it appears again as a red line below. The story is not over, so it is a jump."
+   },
+   {
+    "slide": 6,
+    "line": "eleven times the cold storage",
+    "why": "The note sits beside the warehousing row in a table with empty cells. It restates the 'one-eleventh as big' line above it, and a stray ruled cell sits beside the cold storage row."
+   },
+   {
+    "slide": 5,
+    "line": "A teu is one twenty-foot box.",
+    "why": "Explained, but the slide gives no benchmark for whether 1.44 million teu is big, so the figure means little to a newcomer."
+   },
+   {
+    "slide": 7,
+    "line": "Essar says job seekers near Greater Noida may see around 20,000 jobs",
+    "why": "The 20,000 is Essar's own estimate, and the slide does not say whether it is construction or permanent jobs. The yellow hard hat on a fence post does not help me read it."
+   },
+   {
+    "slide": 8,
+    "line": "Follow The Rupee Magazine for the next inland logistics deal.",
+    "why": "It appears as a headline and again as body text on the same slide. Nothing is added."
+   }
+  ],
+  "repeats": [
+   {
+    "slides": [
+     1,
+     3
+    ],
+    "figure": "₹8,000 crore",
+    "why": "The figure on slide 1 comes back on slide 3 with only the caveat that it is an estimate."
+   },
+   {
+    "slides": [
+     2,
+     2
+    ],
+    "figure": "JNPA, Mundra, Kandla and Pipavav",
+    "why": "The caption and the body line say the same thing within one slide."
+   },
+   {
+    "slides": [
+     5,
+     5
+    ],
+    "figure": "1.44 million teu",
+    "why": "The figure is in the headline and again in the body."
+   },
+   {
+    "slides": [
+     6,
+     6
+    ],
+    "figure": "5.5 million vs 0.5 million sq ft",
+    "why": "The body, the table and the 'eleven times' note all state the same ratio."
+   },
+   {
+    "slides": [
+     7,
+     7
+    ],
+    "figure": "20,000 jobs",
+    "why": "The headline and the body say it twice."
+   },
+   {
+    "slides": [
+     3,
+     8
+    ],
+    "figure": "Follow The Rupee Magazine",
+    "why": "The follow line appears on slide 3 and again twice on slide 8."
+   }
+  ],
+  "score": 3,
+  "freshness": {
+   "elements": [
+    "sun-less pale sky and cloud outline world in a flat storybook style",
+    "bearded fisherman in a yellow raincoat and beanie carrying a shipping container on the cover, with seagulls",
+    "seagulls perched on props",
+    "same fisherman character drawn working with a pencil on a crate, cropped at the top of the picture",
+    "picture band across the upper half above a headline on a pale ground (slides 2, 3, 4, 7)",
+    "portrait of a man in a suit in front of a rail landscape",
+    "one-point perspective of two freight trains converging on a hub",
+    "wide container-crane harbour strip at the foot of the slide with a headline above it",
+    "warehouse shed and hills strip at the foot of the slide beneath a two-row data table",
+    "hard hat on a fence post in a desert with a railway line and a line of posts",
+    "headline over two-row table with a thin rule on a light ground",
+    "solid pale-yellow closing slide with a glow in the corner and a follow badge"
+   ],
+   "resting_hits": [],
+   "verdict": "PASS",
+   "why": "None of the listed visuals (flat storybook fisherman, converging freight trains, container-crane strip, hard hat on a fence post) repeats in the recent sheet, and the overall look is different from the previous posts."
+  }
+ },
+ "raw": "{\"what\": \"Essar Ports won a letter of award from DMIC IITGNL, the Greater Noida developer, to build its first inland hub at Dadri, a 769-acre site costing about ₹8,000 crore.\", \"why\": \"The slides say the site sits where the Eastern and Western freight rail lines meet and links by rail to the JNPA, Mundra, Kandla and Pipavav ports, so goods from both regions can reach it.\", \"soWhat\": \"The slides never say what it means for an investor beyond Essar's own estimates of the ₹8,000 crore cost and about 20,000 jobs. There is no stock, listing or price move, so I would have to guess the investing angle.\", \"confusions\": [{\"slide\": 1, \"line\": \"Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer.\", \"why\": \"DMIC IITGNL is never explained. A letter of award is not explained either, so I could not tell whether the deal is final.\"}, {\"slide\": 2, \"line\": \"Essar Ports steps beyond its port business\", \"why\": \"The headline claims a shift in business, but the body only says the hub is linked by rail to four ports. The jump from 'beyond ports' to 'rail links' is not set up.\"}, {\"slide\": 2, \"line\": \"Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav ports.\", \"why\": \"'jnpa' is in lowercase here but 'JNPA' in the caption above, and it is never spelled out. The slide also repeats the caption's content.\"}, {\"slide\": 3, \"line\": \"Final bills can differ from an estimate once the building starts. Follow The Rupee Magazine\", \"why\": \"A follow call-to-action sits in the middle of the story on slide 3, and it appears again as a red line below. The story is not over, so it is a jump.\"}, {\"slide\": 6, \"line\": \"eleven times the cold storage\", \"why\": \"The note sits beside the warehousing row in a table with empty cells. It restates the 'one-eleventh as big' line above it, and a stray ruled cell sits beside the cold storage row.\"}, {\"slide\": 5, \"line\": \"A teu is one twenty-foot box.\", \"why\": \"Explained, but the slide gives no benchmark for whether 1.44 million teu is big, so the figure means little to a newcomer.\"}, {\"slide\": 7, \"line\": \"Essar says job seekers near Greater Noida may see around 20,000 jobs\", \"why\": \"The 20,000 is Essar's own estimate, and the slide does not say whether it is construction or permanent jobs. The yellow hard hat on a fence post does not help me read it.\"}, {\"slide\": 8, \"line\": \"Follow The Rupee Magazine for the next inland logistics deal.\", \"why\": \"It appears as a headline and again as body text on the same slide. Nothing is added.\"}], \"repeats\": [{\"slides\": [1, 3], \"figure\": \"₹8,000 crore\", \"why\": \"The figure on slide 1 comes back on slide 3 with only the caveat that it is an estimate.\"}, {\"slides\": [2, 2], \"figure\": \"JNPA, Mundra, Kandla and Pipavav\", \"why\": \"The caption and the body line say the same thing within one slide.\"}, {\"slides\": [5, 5], \"figure\": \"1.44 million teu\", \"why\": \"The figure is in the headline and again in the body.\"}, {\"slides\": [6, 6], \"figure\": \"5.5 million vs 0.5 million sq ft\", \"why\": \"The body, the table and the 'eleven times' note all state the same ratio.\"}, {\"slides\": [7, 7], \"figure\": \"20,000 jobs\", \"why\": \"The headline and the body say it twice.\"}, {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow line appears on slide 3 and again twice on slide 8.\"}], \"score\": 3, \"freshness\": {\"elements\": [\"sun-less pale sky and cloud outline world in a flat storybook style\", \"bearded fisherman in a yellow raincoat and beanie carrying a shipping container on the cover, with seagulls\", \"seagulls perched on props\", \"same fisherman character drawn working with a pencil on a crate, cropped at the top of the picture\", \"picture band across the upper half above a headline on a pale ground (slides 2, 3, 4, 7)\", \"portrait of a man in a suit in front of a rail landscape\", \"one-point perspective of two freight trains converging on a hub\", \"wide container-crane harbour strip at the foot of the slide with a headline above it\", \"warehouse shed and hills strip at the foot of the slide beneath a two-row data table\", \"hard hat on a fence post in a desert with a railway line and a line of posts\", \"headline over two-row table with a thin rule on a light ground\", \"solid pale-yellow closing slide with a glow in the corner and a follow badge\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"None of the listed visuals (flat storybook fisherman, converging freight trains, container-crane strip, hard hat on a fence post) repeats in the recent sheet, and the overall look is different from the previous posts.\"}}"
+}
