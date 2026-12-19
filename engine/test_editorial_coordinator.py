@@ -138,6 +138,15 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class Signs(unittest.TestCase):
+    def test_minus_glyphs_match_but_signs_never_flip(self):
+        import edition
+        f = ec.fact_with_values("| close ₹349.80 (−4.19%) · up 0.27% | `x` |")
+        have = set(edition.NUMBER.findall(f))
+        self.assertTrue({"-4.19%", "−4.19%", "4.19%", "0.27%"} <= have)
+        self.assertFalse({"-0.27%", "−0.27%"} & have)
+
+
 class NoDuplicateCopy(unittest.TestCase):
     def test_draft_skips_when_the_coordinator_wrote_the_words(self):
         import edition
