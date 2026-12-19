@@ -328,6 +328,21 @@ class RoleServer(socketserver.UnixStreamServer):
                 return {"error": f"Sol coordinator call failed (exit {proc.returncode}): {tail}"}
             return {"model": model, "result": result.read_text()}
 
+    def run_creative_director(self):
+        """Phase 8 trial (creative_director.trial_slugs): the poster-artist's work as one structured Opus call. None when it
+        cannot finish with a valid answer: the normal poster-artist agent then runs, so a trial never leaves a post worse."""
+        import creative_director
+        try:
+            reply, issues, calls, _ = creative_director.direct(self.slug, local_env=self.env)
+        except (RuntimeError, OSError, ValueError, KeyError, RoleFailure) as exc:
+            print(f"creative director: fell back to the poster-artist agent ({str(exc)[:200]})", file=sys.stderr)
+            return None
+        if issues or not reply:
+            print(f"creative director: fell back to the poster-artist agent ({len(issues)} open problem(s))", file=sys.stderr)
+            return None
+        self.models["poster-artist"] = "opus (creative-director)"
+        return {"model": "opus", "result": creative_director.HANDOFF.format(slug=self.slug, calls=f", {calls} call(s)")}
+
     def run_creative_call(self, brief):
         """engine/creative_director.py's Opus call from inside a build: the Read tool only, on this post's own contact sheets"""
         try:
@@ -435,6 +450,14 @@ class RoleServer(socketserver.UnixStreamServer):
                       "follow lines, closing, caption, picks' wording) and save them where the brief says. Read studio/VOICE.md "
                       "and studio/SCRIPT-RULEBOOK.md. Do not render, audit, build layouts or touch images.")
         elif self.carousel_job and config["provider"] == "claude":
+            if role == "poster-artist" and not self.carousel_edit and not self.cover_only and not self.cover_result \
+                    and not (ROOT / "studio/carousels" / self.slug / "cover-strategy.md").is_file():   # a resume keeps its plan
+                import creative_director
+                if creative_director.trial(self.slug):
+                    got = self.run_creative_director()
+                    if got:
+                        self.cover_result = got
+                        return got
             if self.carousel_edit and not self.cover_only:
                 return {"error": "Sol handles carousel revisions using the saved cover and palette."}
             if role != "poster-artist":

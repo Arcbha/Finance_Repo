@@ -57,6 +57,25 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - Freshness: nothing that appears on the recent sheet twice comes back (a prop, a layout, an effect)."""
 
 
+def trial(slug):
+    """the creative call replaces the poster-artist agent for this post (studio/model-routing.json creative_director.trial_slugs;
+    empty until the controlled trial after B4)"""
+    try:
+        c = json.loads((ROOT / "studio/model-routing.json").read_text()).get("creative_director") or {}
+    except (OSError, ValueError):
+        return False
+    return slug in (c.get("trial_slugs") or [])
+
+
+HANDOFF = """The creative director (Opus, one structured call{calls}) wrote this post's palette and cover plan:
+studio/carousels/{slug}/color.json (chosen_by colorist), studio/posters/{slug}-cover/color.json, cover-spec.json and
+studio/carousels/{slug}/cover-strategy.md. Do not call the poster-artist again and do not write cover pages by hand.
+Next: `python3 engine/cover_build.py options {slug} --force` — the engine buys only the missing pictures (Seedream, through the
+role server), sets the type, keeps words off busy art and renders both options (poster.py concepts). Then continue at the
+cover-options checkpoint as usual; after the pick, `python3 engine/cover_build.py finish {slug} [a|c] --force`. The slides reuse
+the approved color.json tokens and cover-strategy.md."""
+
+
 def cover_dir(slug):
     return ROOT / "studio/posters" / f"{slug}-cover"
 
@@ -220,6 +239,11 @@ def problems(reply, slug):
         out.append("cover_spec carries a hex: inks are color.json token names")
     kind = (re.match(r"(premarket|postmarket|midday|evening)", slug) or [None, ""])[1]
     out += cover_build.problems(spec, color, kind)
+    for o in spec.get("options") or []:                  # zero financial errors: a cover figure is a confirmed notes fact
+        _, missing = cover_build.cite_figures(o, slug)
+        if missing:
+            out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
+                       "figures from the confirmed facts above, as written there")
     offered = {a["src"] for a in offered_art(slug)}
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in spec.get("options") or []:
@@ -305,11 +329,12 @@ def repair_prompt(reply, issues, raw=""):
             + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + body)
 
 
-def call(text, sheets, log_rows, model="opus"):
-    """one Opus call: Read only, scoped to the sheets' folder (inside a build, through the role server, which holds the keys)"""
+def call(text, sheets, log_rows, model="opus", local_env=None):
+    """one Opus call: Read only, scoped to the sheets' folder (inside a build, through the role server, which holds the keys;
+    local_env: the role server itself, which calls Claude directly with its own environment)"""
     import os
     t0 = time.time()
-    if os.environ.get("RM_STUDIO_ROLE_SOCKET"):
+    if os.environ.get("RM_STUDIO_ROLE_SOCKET") and local_env is None:
         import studio_role
         got = studio_role.call_role_server("creative-call", json.dumps({"prompt": text, "sheets": sheets}, ensure_ascii=False))
         rc, reply, rows, error = (75 if got.get("retry_at") else 1 if got.get("error") else 0), got.get("result") or "", [], \
@@ -318,7 +343,7 @@ def call(text, sheets, log_rows, model="opus"):
         import studio_role
         det, rc, reply, error = {}, 0, "", ""
         try:
-            reply = run_vision(text, sheets, os.environ, det, model)
+            reply = run_vision(text, sheets, local_env if local_env is not None else os.environ, det, model)
         except studio_role.RoleFailure as exc:
             rc, error = (75 if exc.retry_at else 1), str(exc)[:400]
         rows = [det] if det else []
@@ -341,7 +366,7 @@ def run_vision(text, sheets, env, detail, model="opus"):
                                   tools=["Read"], budget=900, detail=detail)
 
 
-def direct(slug, *, write=True, replies=None, context="production"):
+def direct(slug, *, write=True, replies=None, context="production", local_env=None):
     """→ (reply, problems, calls, log_rows). replies: recorded answers replayed instead of calls (tests, the regression set)."""
     text, sheets = brief(slug)
     log_rows, reply, issues, calls, raw, raws, seen = [], None, None, 0, "", [], []
@@ -352,7 +377,7 @@ def direct(slug, *, write=True, replies=None, context="production"):
             raw = replies.pop(0)
         else:
             first = calls == 0
-            raw = call(text if first else repair_prompt(reply, issues, raw), sheets if first else [], log_rows)
+            raw = call(text if first else repair_prompt(reply, issues, raw), sheets if first else [], log_rows, local_env=local_env)
         calls += 1
         raws.append((raw or "")[-40000:])
         try:
