@@ -1,0 +1,145 @@
+{
+ "day": "2026-12-19",
+ "billing_window": "2026-12-19T00:00:00+08:00 \u2192 2026-12-20T00:00:00+08:00 (China time, DeepSeek's dashboard day)",
+ "production": 0.1,
+ "repair": 0.17,
+ "failed-recovered": 0.29,
+ "failed-wasted": 0.13,
+ "testing": 0.0,
+ "testing_runs": [
+  {
+   "workflow": "copy-bench.yml",
+   "run": "50374721455",
+   "started": "2026-12-18T19:45:30Z",
+   "conclusion": "success"
+  },
+  {
+   "workflow": "copy-bench.yml",
+   "run": "50350850516",
+   "started": "2026-12-18T17:34:29Z",
+   "conclusion": "success"
+  },
+  {
+   "workflow": "copy-bench.yml",
+   "run": "50342061194",
+   "started": "2026-12-18T16:48:03Z",
+   "conclusion": "success"
+  },
+  {
+   "workflow": "copy-bench.yml",
+   "run": "50340968057",
+   "started": "2026-12-18T16:42:15Z",
+   "conclusion": "success"
+  }
+ ],
+ "testing_unmetered": 4,
+ "recorded": 0.69,
+ "reference": 0.85,
+ "reference_source": "dashboard",
+ "balance": {
+  "burn": null,
+  "topup": false,
+  "why": "no balance snapshots around the day boundary"
+ },
+ "runs_without_a_bill": 0,
+ "runs": {
+  "production": [
+   {
+    "run": "build-20261218-113305-menu-midday-2026-12-18:2",
+    "slug": "menu-midday-2026-12-18",
+    "usd": 0.01,
+    "billed": true,
+    "status": "done",
+    "phase": "continuation"
+   },
+   {
+    "run": "build-20261218-183310-menu-evening-2026-12-18:2",
+    "slug": "menu-evening-2026-12-18",
+    "usd": 0.01,
+    "billed": true,
+    "status": "done",
+    "phase": "continuation"
+   },
+   {
+    "run": "build-20261219-113253-flow-2026-12-19:1",
+    "slug": "flow-2026-12-19",
+    "usd": 0.08,
+    "billed": true,
+    "status": "done",
+    "phase": "first-build"
+   }
+  ],
+  "repair": [
+   {
+    "run": "build-20261219-023000-midday-2026-12-18:1",
+    "slug": "midday-2026-12-18",
+    "usd": 0.03,
+    "billed": true,
+    "status": "done",
+    "phase": "cover-selection"
+   },
+   {
+    "run": "build-20261219-045844-postmarket-2026-12-18:1",
+    "slug": "postmarket-2026-12-18",
+    "usd": 0.04,
+    "billed": true,
+    "status": "done",
+    "phase": "cover-selection"
+   },
+   {
+    "run": "build-20261219-060801-resume-postmarket-2026-12-18:1",
+    "slug": "postmarket-2026-12-18",
+    "usd": 0.03,
+    "billed": true,
+    "status": "done",
+    "phase": "continuation"
+   },
+   {
+    "run": "build-20261219-135944-midday-2026-12-19:1",
+    "slug": "midday-2026-12-19",
+    "usd": 0.07,
+    "billed": true,
+    "status": "done",
+    "phase": "cover-selection"
+   }
+  ],
+  "failed-recovered": [
+   {
+    "run": "build-20261218-123252-midday-2026-12-18:2",
+    "slug": "midday-2026-12-18",
+    "usd": 0.11,
+    "billed": true,
+    "status": "failed",
+    "phase": "continuation"
+   },
+   {
+    "run": "build-20261218-152252-postmarket-2026-12-18:2",
+    "slug": "postmarket-2026-12-18",
+    "usd": 0.07,
+    "billed": true,
+    "status": "failed",
+    "phase": "continuation"
+   },
+   {
+    "run": "build-20261219-123255-midday-2026-12-19:1",
+    "slug": "midday-2026-12-19",
+    "usd": 0.11,
+    "billed": true,
+    "status": "failed",
+    "phase": "first-build"
+   }
+  ],
+  "failed-wasted": [
+   {
+    "run": "build-20261218-193258-evening-2026-12-18:2",
+    "slug": "evening-2026-12-18",
+    "usd": 0.13,
+    "billed": true,
+    "status": "failed",
+    "phase": "continuation"
+   }
+  ]
+ },
+ "unattributed": 0.16,
+ "alert": true
+}

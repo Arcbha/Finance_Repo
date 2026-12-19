@@ -27,13 +27,18 @@
       "stage": "blocked",
       "at": "2026-12-14T10:10:43Z",
       "note": "Seedream 5.5 HTTP 403 (model activation / project access); picks, desk, palette and cover strategy ready, statue x4 crop prepared. Restore access, re-run stage cover-options (a i2i + c new, poster.py render+concepts, carousel.py --options)."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-14, more than 3 days old, left blocked at cover-strategy (Seedream 5.5 HTTP 403 (model activation / project access); picks, desk, palette and cover strategy ready, statue x4 crop prepared. Restore access, re-run stage cover-options (a i2i + c new, poster.py )"
     }
   ],
   "command": "/postmarket 2026-12-14",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "cover-strategy",
-  "updated": "2026-12-14T10:10:43Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "opus",
@@ -65,5 +70,6 @@
     "failovers": 0,
     "finished": "2026-12-14T10:10:48+00:00",
     "kind": "postmarket"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-14, more than 3 days old, left blocked at cover-strategy (Seedream 5.5 HTTP 403 (model activation / project access); picks, desk, palette and cover strategy ready, statue x4 crop prepared. Restore access, re-run stage cover-options (a i2i + c new, poster.py )"
 }

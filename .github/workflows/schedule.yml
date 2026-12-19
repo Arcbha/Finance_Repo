@@ -71,6 +71,7 @@ jobs:
           python engine/schedule.py ingest
           python engine/whitepaper.py || true          # RM Inbox → More → Rulebook stays in step with the repo
           n=$(python engine/schedule.py github-queue | tee /dev/stderr | sed -n 's/^QUEUED //p')
+          python engine/jobs.py reap || true           # stale dated jobs (> 3 days) die: never retried, never listed (E-115)
           c=$(python engine/jobs.py autoqueue | tee /dev/stderr | sed -n 's/^QUEUED //p') || c=0   # chat runs that stopped → continue (2026-11-28)
           echo "n=$(( ${n:-0} + ${c:-0} ))" >> "$GITHUB_OUTPUT"
       - name: Commit, push, start the build
@@ -79,7 +80,7 @@ jobs:
         run: |
           git config user.name  "rm-scheduler[bot]"
           git config user.email "rm-scheduler-bot@users.noreply.github.com"
-          git add -A studio/schedule studio/artwork studio/WHITEPAPER.md news/deepdive
+          git add -A studio/schedule studio/artwork studio/WHITEPAPER.md news/deepdive studio/jobs
           if git diff --cached --quiet; then echo "nothing due"
           else
             git commit -q -m "schedule: ${{ steps.q.outputs.n }} run(s) queued for build-now"

@@ -17,6 +17,7 @@ on WHICH branch, and what the next step was.
                                             (RM Inbox's live bar shows it: answered in the app for GitHub runs; a chat run
                                             shows "Open the chat" — the job records where it runs and the chat's link)
     python3 engine/jobs.py unblock <id>
+    python3 engine/jobs.py reap              stale dated jobs (> 3 days, open or blocked) → dead: never retried again (E-115)
     python3 engine/jobs.py done <id> [--note "…"]
     python3 engine/jobs.py next [--any]     → "RESUME <id> …" for the job to continue, or "NONE"
                                             scans this checkout AND every claude/* branch + main on GitHub; newest copy of
@@ -357,6 +358,34 @@ def worker_stall_retry(jobs, reqs):
     return n
 
 
+DEAD_AFTER_DAYS = STALL_RETRY_DAYS + 1   # a dated post this old is stale news: its job dies instead of waiting to be retried
+
+
+def reap(jobs=None, now=None):
+    """E-115 (editor 2026-12-19: "failed runs getting dead and not working"): an open or blocked job whose id carries a date more
+    than DEAD_AFTER_DAYS old is marked dead — nothing (autoqueue, stall-retry, cover auto-pick, build-now's automatic retries)
+    picks it up again, and the SessionStart list stops showing it. The editor can still revive one with `jobs.py unblock`."""
+    now = now or datetime.now(timezone.utc)
+    jobs = local_jobs() if jobs is None else jobs
+    dead = []
+    for jid, j in jobs.items():
+        if j.get("status") not in ("open", "blocked") or j.get("dead_why"):   # dead_why on an open job = the editor revived it
+            continue
+        m = re.search(r"\d{4}-\d{2}-\d{2}", str(j.get("id", jid)))
+        if not m or datetime.fromisoformat(m.group(0)).replace(tzinfo=timezone.utc) >= now - timedelta(days=DEAD_AFTER_DAYS):
+            continue
+        j["dead_why"] = f"stale: dated {m.group(0)}, more than {DEAD_AFTER_DAYS} days old, left {j.get('status')} at {j.get('stage')}" + \
+            (f" ({str(j.get('blocked'))[:200]})" if j.get("blocked") else "")
+        j["status"] = "dead"
+        history(j, "dead", j["dead_why"])
+        j["updated"] = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+        p = JOBS / f"{j.get('id', jid)}.json"
+        if p.is_file():
+            p.write_text(json.dumps({k: v for k, v in j.items() if not k.startswith("_")}, indent=2, ensure_ascii=False) + "\n")
+        dead.append(j.get("id", jid))
+    return dead
+
+
 def pick_wait_seconds(jobs, at=None):
     """seconds until the earliest GitHub job blocked on COVER OPTIONS reaches PICK_WAIT_MIN (+60 s slack), 0 if one is due,
     "NONE" if nothing waits for a pick (the cover-timer workflow sleeps this long, then runs pickdue)."""
@@ -415,7 +444,7 @@ def cover_pick_fallback(jobs, reqs):
 # ---------------------------------------------------------------- commands
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue", "pickdue", "pickwait", "published"])
+    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue", "pickdue", "pickwait", "published", "reap"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
@@ -445,6 +474,9 @@ def main():
             j["next"] = a.next
         history(j, A[1], a.note)
         save(j, f"job {A[0]}: stage {A[1]}")
+    elif a.cmd == "reap":
+        for i in reap():
+            print(f"DEAD {i}")
     elif a.cmd == "beat":
         ids = A or [i for i, j in local_jobs().items() if j.get("status") == "open"]
         for i in ids:

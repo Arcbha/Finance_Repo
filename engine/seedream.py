@@ -266,11 +266,30 @@ def require_editor_art(root, name, slug):
         image.verify()
 
 
+def cover_source(root, spec, folder):
+    """The cover's Seedream source: `seedreamAsset`, else the path the page already uses (`art`, `art.src`,
+    `coverTest.base`) when it sits in the cover's assets/seedream folder. Workers often record only the page's
+    path; four posts on 18-19 Dec failed the finishing gate for that alone, after all their spend (E-115)."""
+    if isinstance(spec.get("seedreamAsset"), str):
+        return spec["seedreamAsset"]
+    art = spec.get("art")
+    candidates = [art.get("src") if isinstance(art, dict) else art, (spec.get("coverTest") or {}).get("base")]
+    cover = folder.parent.parent                         # studio/posters/<cover>/assets/seedream → the cover folder
+    for name in candidates:
+        if not isinstance(name, str) or not name.strip():
+            continue
+        name = name.strip().lstrip("/")
+        for path in ((root / name), (cover / name)):
+            if path.resolve().parent == folder.resolve() and path.is_file():
+                return str(path.resolve().relative_to(root.resolve()))
+    return None
+
+
 def require_cover_art(root, spec, folder, slug):
     if spec.get("artworkReference"):
         require_editor_art(root, spec["artworkReference"], slug)
     else:
-        require_asset(root, spec.get("seedreamAsset"), folder)
+        require_asset(root, cover_source(root, spec, folder), folder)
 
 
 def verify_build(root, request, directory):

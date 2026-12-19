@@ -1175,3 +1175,19 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   (engine/editorial_coordinator.py, off) plans the post in 1–3 bare calls (claude_run.sh CLAUDE_RUN_BARE, codex_run.sh
   CODEX_RUN_BARE: no tools, no CLAUDE.md/AGENTS.md). Tests: test_preflight, test_flash_agent LoopGuardTests, test_recovery,
   test_editorial_coordinator.
+
+## E-115 · 2026-12-19 · Spend on "failed" runs, a dashboard gap of 18.8 %, stale jobs that never died
+- Symptom: DeepSeek's dashboard showed $0.85 for 19 Dec while the repo recorded $0.69; $0.42 of it sat on "failed" runs.
+  midday-18, postmarket-18, midday-19 (and premarket-18) failed at the very end on "Record the Seedream artwork path before
+  finishing." after all their spend; evening-18 died at its budget; 21 open/blocked jobs from 1–18 Dec stayed listed.
+- Cause: the finishing gate read only `seedreamAsset`, which the workers rarely write (the page's `art` / `coverTest.base`
+  already pointed at the verified file); the old reconcile used IST dates while DeepSeek bills China days (UTC+8) and
+  benchmark workflows spend from the same key outside the ledger; "failed" mixed recovered work with waste; nothing ever
+  retired a stale job, and build-now retried a died runner's request three times regardless of the post's history.
+- Rule: seedream.cover_source takes the cover's Seedream path from `seedreamAsset`, else `art`/`art.src`/`coverTest.base` when it
+  sits in the cover's assets/seedream folder (real misses still fail); `jobs.py reap` (hourly schedule + kick) marks open or
+  blocked jobs dated > 3 days dead — never retried, never listed; build-now buries the studio's own retries (auto-resume,
+  stall-retry) once the job is dead, the post failed 2 runs or spent 2× the $0.20 advisory (an editor request always runs; the
+  cover auto-pick always runs); `spend_audit.py day` reconciles each China billing day: production · repair · failed-recovered ·
+  failed-wasted · testing · unattributed, alert over 5 % or $0.02; usage.yml keeps a 35-day balance history and reads it at
+  21:34 IST. Tests: test_dead_runs.

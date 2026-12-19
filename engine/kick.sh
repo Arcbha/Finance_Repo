@@ -19,6 +19,7 @@ echo "$out"
 n=$(sed -n 's/^QUEUED //p' <<<"$out")
 python3 engine/schedule.py missed || true
 # chat runs that stopped (usage limit, closed chat) → a build-now "continue" request each (editor 2026-11-28)
+python3 engine/jobs.py reap 2>/dev/null || true   # stale dated jobs (> 3 days) die: never retried (E-115)
 c=$(python3 engine/jobs.py autoqueue 2>/dev/null | tee /dev/stderr | sed -n 's/^QUEUED //p')
 n=$(( ${n:-0} + ${c:-0} ))
 # requests parked at a usage limit whose reset has passed, or pending ones whose start was lost: nudge the oldest so the
@@ -35,10 +36,10 @@ echo "${pal:-✗ palettes daily · no answer}"
 aud=$(timeout 120 python3 engine/palette_seeds.py audit 2>/dev/null | tail -1 || true)
 echo "${aud:-✗ palette audit · no answer}"
 p=0; [ -n "$(git status --porcelain studio/palettes)" ] && p=1
-if { [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork news/deepdive)" ]; } && [ "$p" = "0" ]; then
+if { [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork news/deepdive studio/jobs)" ]; } && [ "$p" = "0" ]; then
   echo "KICK nothing due"; exit 0
 fi
-git add -A studio/schedule studio/artwork news/deepdive studio/palettes
+git add -A studio/schedule studio/artwork news/deepdive studio/palettes studio/jobs
 if [ "${n:-0}" = "0" ]; then git commit -q -m "schedule: kick — palettes $(date +%F)"
 else git commit -q -m "schedule: kick — ${n} run(s) queued for build-now"; fi
 ok=""

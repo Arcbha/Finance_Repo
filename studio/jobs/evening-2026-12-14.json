@@ -11,14 +11,19 @@
       "stage": "blocked",
       "at": "2026-12-14T14:07:29Z",
       "note": "Seedream 5.5 returns HTTP 403 (model activation / project access) — same as every run today. Evening deep dive c1 (Inflation stays above 6%, RBI cornered) is chosen; no story/cover built. Restore Seedream access, then rerun."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-14, more than 3 days old, left blocked at start (Seedream 5.5 returns HTTP 403 (model activation / project access) — same as every run today. Evening deep dive c1 (Inflation stays above 6%, RBI cornered) is chosen; no story/cover built. Restore Seed)"
     }
   ],
   "command": "/deepdive evening 2026-12-14",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "start",
   "next": "story",
-  "updated": "2026-12-14T14:07:29Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "blocked": "Seedream 5.5 returns HTTP 403 (model activation / project access) — same as every run today. Evening deep dive c1 (Inflation stays above 6%, RBI cornered) is chosen; no story/cover built. Restore Seedream access, then rerun.",
@@ -47,5 +52,6 @@
     "failovers": 0,
     "finished": "2026-12-14T14:07:33+00:00",
     "kind": "evening"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-14, more than 3 days old, left blocked at start (Seedream 5.5 returns HTTP 403 (model activation / project access) — same as every run today. Evening deep dive c1 (Inflation stays above 6%, RBI cornered) is chosen; no story/cover built. Restore Seed)"
 }
