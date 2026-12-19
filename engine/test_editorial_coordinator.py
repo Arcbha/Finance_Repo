@@ -1,5 +1,6 @@
 """Phase 7 P1B: the structured editorial coordinator — off by default, shape-checked, merged, repaired in ≤ max_calls calls."""
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -264,6 +265,72 @@ class Repairs(unittest.TestCase):
             mixed = ["slide 2: numbers not in fact", "picks: x2 picked but on no slide"]
             self.assertEqual(ec.local_repairs(p, mixed, 4, NOTES, "", None), (p, mixed))      # never beside a words/figure problem
 
+
+
+class Gaps(unittest.TestCase):
+    """B3 (2026-12-19): two plans passed with a defect a reader would catch"""
+    def test_superseded_figures_and_spelled_numbers(self):
+        notes = """- F01 Nifty 50: 25,662.55 vs 25,666.70. Sources: Yahoo, TE.
+- F02 Sensex: 83,525.82. Sources: Yahoo, TE.
+- F05 Rupee 92.41. Sources: ET, Yahoo.
+- F01–F02 index rows: now read 25,660.25; the values above were intraday pulls and no longer match.
+"""
+        self.assertEqual(ec.provisional(notes), {"F01", "F02"})
+        sk = [{}] * 4
+        p = plan()
+        p["slides"][1].update({"cite": "F01", "heading": "Nifty 50 ended at 25,662.55", "who": "Indian stock investors",
+                               "dek": "Indian stock investors saw a flat day."})
+        self.assertTrue(any("provisional" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))
+        p["slides"][1].update({"heading": "Nifty 50 close still unconfirmed"})
+        self.assertFalse(any("provisional" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))   # "Nifty 50" is a name
+        p["slides"][1].update({"heading": "Duty falls from a hundred and ten rupees"})
+        self.assertTrue(any("digits" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))
+
+    def test_one_named_trial_post(self):
+        with patch.object(ec, "config", lambda: {"enabled": False, "editions": [], "trial_slugs": ["postmarket-2099-01-02"]}):
+            self.assertTrue(ec.enabled("postmarket-2099-01-02"))
+            self.assertFalse(ec.enabled("postmarket-2099-01-03"))
+
+
+class InsideABuild(unittest.TestCase):
+    """B4 prep: in build-now the planner holds no keys — the coordinator calls through the role server, and a Sol failure
+    falls back to Sonnet"""
+    def test_calls_go_through_the_role_server(self):
+        import studio_role
+        seen = []
+        with patch.dict("os.environ", {"RM_STUDIO_ROLE_SOCKET": "/tmp/x.sock"}, clear=False), \
+                patch.object(studio_role, "call_role_server", lambda role, brief: seen.append((role, json.loads(brief))) or {"result": "{}"}):
+            for k in ("CODEX_AUTH_JSON", "OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B"):
+                os.environ.pop(k, None)
+            rows = []
+            self.assertEqual(ec.call("prompt", "sol", {"claude_model": "sonnet"}, rows), "{}")
+        self.assertEqual(seen[0][0], "coordinator-call")
+        self.assertEqual(seen[0][1]["provider"], "sol")
+        self.assertEqual(rows[0]["via"], "role-server")
+
+    def test_a_sol_failure_falls_back_to_sonnet(self):
+        good = plan()
+        calls = []
+
+        def fake(text, provider, cfg, log_rows):
+            calls.append(provider)
+            log_rows.append({"provider": provider, "rc": 1 if provider == "sol" else 0})
+            if provider == "sol":
+                raise RuntimeError("sol failed (exit 1)")
+            return json.dumps(good)
+        slug = "postmarket-2099-01-07"
+        d = ROOT / "studio/carousels" / slug
+        d.mkdir(parents=True, exist_ok=True)
+        try:
+            (d / "notes.md").write_text(NOTES)
+            (d / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, {"type": "clip"}, {"type": "clip"}, {"type": "end"}]}))
+            with patch.object(ec, "call", fake), patch.object(ec, "validate", lambda *a, **k: []), \
+                    patch.object(ec, "config", lambda: {"order": ["sol", "claude-sonnet"], "max_calls": 3, "claude_model": "sonnet"}), \
+                    patch.object(ec, "record"):
+                plan_, problems, n, _ = ec.plan_post(slug, write=False)
+            self.assertEqual((calls, problems, n), (["sol", "claude-sonnet"], [], 1))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
 
 if __name__ == "__main__":
