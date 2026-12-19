@@ -1207,6 +1207,19 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   match was a coincidence. evening-2026-12-19 has no bill (the balance was topped up mid-run), so its $0.573 is an estimate; the
   dashboard's evening bars read ≈ $0.31.
 
+## E-117 · 2026-12-19 · A cover plan that could never pass "Editor art kept"; a workflow file that did not parse
+- Symptom: Essar's cover (evening-2026-12-19) chose an editor picture, then had Seedream redraw it as a generated plate; the
+  finish gate "Editor art kept" failed and a 40-turn fix changed nothing. Separately, usage.yml broke on an unquoted
+  `Accept: …` in a plain run line and every balance reading stopped until PR #375.
+- Cause: nothing checked, before money was spent, that the plan's chosen editor picture is the art itself (the gate wants a
+  visible `<img>` of the editor's pixels in keep and reimagine modes); the option's coverTest never reached poster.json; no
+  test parsed the workflows.
+- Rule: creative_director.problems() rejects, before any purchase, an editor picture used only as a Seedream reference, an
+  option without `coverTest.artwork {offered, chose, why, taste}` or a mode, `artwork.chose` ≠ the editor art.src, and a
+  reimagine without `language {medium, kept, fresh}`; cover_build.finish() carries the option's coverTest into poster.json and
+  sets `base` to the art. engine/test_workflows.py yaml-parses every workflow (jobs, triggers, no run line read as a mapping).
+  The creative bench records each call's problems (`first_pass_rate`).
+
 ## 2026-12-19 · Evening cover stall and empty paragraphs
 - Essar's saved poster showed a generated plate without the required visible editor base. A correction spent
   40 turns without an edit. Different shell commands counted as progress. Track cover source changes separately.

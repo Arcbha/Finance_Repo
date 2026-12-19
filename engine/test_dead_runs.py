@@ -186,7 +186,9 @@ class CreativeDirector(unittest.TestCase):
                             "art": {"prompt": "photo, no text, no letters, no logos"},
                             "label": {"text": "18 December · Close", "x": 60, "y": 150, "size": 28},
                             "claim": {"lines": ["Banks *rescued*"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type"},
-                            "dek": {"lines": ["Nifty still fell."], "x": 60, "y": 980, "w": 520, "size": 44, "ink": ink}}
+                            "dek": {"lines": ["Nifty still fell."], "x": 60, "y": 980, "w": 520, "size": 44, "ink": ink},
+                            "coverTest": {"mode": "own", "artwork": {"offered": [], "chose": None, "why": "w",
+                                                                     "taste": {"from": "x", "took": "y"}}}}
         return {"color": color, "cover_spec": {"options": [opt("a", "same-art"), opt("c", "wild")], "chosen": "a", "why": "w"},
                 "strategy": "s"}
 
@@ -199,6 +201,15 @@ class CreativeDirector(unittest.TestCase):
         self.assertEqual((issues, calls), ([], 2))
         self.assertIn("hex", " ".join(cd.problems(json.loads(bad), self.SLUG)))
         self.assertIn("cover_spec", cd.repair_prompt(json.loads(bad), ["x"]))
+
+    def test_editor_picture_must_be_the_art_itself(self):
+        import creative_director as cd
+        r = self.reply()
+        r["cover_spec"]["options"][0]["art"] = {"prompt": "reimagine, no text, no letters, no logos",
+                                                "ref": ["studio/artwork/bm-x/01.jpg"]}
+        self.assertTrue(any("Editor art kept" in p for p in cd.problems(r, self.SLUG)))
+        del r["cover_spec"]["options"][1]["coverTest"]
+        self.assertTrue(any("Artwork 60/40" in p for p in cd.problems(r, self.SLUG)))
 
     def test_brief_never_shows_the_posts_own_palette(self):
         import creative_director as cd

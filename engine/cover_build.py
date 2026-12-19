@@ -358,7 +358,10 @@ def finish(slug, pick=None):
     (d / "poster.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"
     p = json.loads(pj.read_text()) if pj.exists() else {}
-    p.setdefault("coverTest", {})["base"] = src
+    ct = p.setdefault("coverTest", {})
+    for k, v in (o.get("coverTest") or {}).items():   # the creative call's record (mode, language, artwork 60/40): E-117
+        ct.setdefault(k, v)
+    ct["base"] = src
     p.pop("artworkReference", None)
     p.pop("seedreamAsset", None)
     p.update(provenance(slug, src))

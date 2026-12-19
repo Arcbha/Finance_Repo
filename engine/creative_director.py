@@ -35,8 +35,9 @@ TOKENS = ("accent", "accent_text", "counter", "counter_text", "gain", "loss", "b
 EXAMPLES = ("postmarket-2026-12-18", "midday-2026-12-18")   # shipped colorist palettes: the shape the engine reads (never the post's own)
 
 RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine checks every line it can):
-- Two options, exactly: id "a" kind "same-art" (the editor's artwork as the base — keep it, upscaled, or reimagine it in its own
-  medium — or the taste sheet's language when no artwork fits) and id "c" kind "wild" (any PIXEL medium: photo, archive print,
+- Two options, exactly: id "a" kind "same-art" (the editor's artwork as the base — then that picture IS art.src: the engine
+  upscales it and sets our words in its type language; mode "keep", or "reimagine" with a fresh crop/framing of the same
+  pixels — never a Seedream redraw of it — or, when no artwork fits, a Seedream picture in the taste sheet's language) and id "c" kind "wild" (any PIXEL medium: photo, archive print,
   3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
 - Claim: ≤ 12 words, ≥ 80 px (huge type), one tension word marked *like this*. Dek: ≤ 26 words, a child could repeat it.
@@ -133,7 +134,10 @@ def brief(slug):
         '        or {"prompt": "…", "ref": ["<artwork path>"], "size": "1280x1600", "position": "50% 50%"},',
         '     "label": {"text": "…", "x": 60, "y": 150, "size": 28},',
         '     "claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type", "emph": "accent_text"},',
-        '     "dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44, "ink": "type"}},',
+        '     "dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44, "ink": "type"},',
+        '     "coverTest": {"mode": "keep|reimagine|own", "language": {"medium": "…", "kept": "…", "fresh": "…"},',
+        '       "artwork": {"offered": [<offered ids>], "chose": "<art.src path or null>", "why": "…",',
+        '                   "taste": {"from": "<taste-sheet picture id>", "took": "<what you took from it>"}}}},',
         '   {"id": "c", "kind": "wild", …}], "chosen": "a" or "c", "why": "…"},',
         ' "strategy": "<markdown, ≤ 40 lines: the idea, why this picture tells the news, the palette story, what each later slide',
         '   should carry from the cover (the series), and the slide-3 character echo>"}',
@@ -164,10 +168,29 @@ def problems(reply, slug):
     kind = (re.match(r"(premarket|postmarket|midday|evening)", slug) or [None, ""])[1]
     out += cover_build.problems(spec, color, kind)
     offered = {a["src"] for a in offered_art(slug)}
+    editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in spec.get("options") or []:
-        src = (o.get("art") or {}).get("src")
+        oid, art, ct = o.get("id"), o.get("art") or {}, o.get("coverTest") or {}
+        src = art.get("src")
         if src and src not in offered and not (ROOT / src).is_file():
-            out.append(f"{o.get('id')}: art.src {src} is not an offered picture")
+            out.append(f"{oid}: art.src {src} is not an offered picture")
+        # evening-2026-12-19 (E-117): option a sent a Seedream "reimagine" of the editor's picture, and the poster then failed
+        # "Editor art kept" — that gate wants the editor's own pixels on the page. A chosen editor picture is the art itself.
+        refs = [r for r in art.get("ref") or [] if editor.match(str(r))]
+        if refs and not (src and editor.match(src)):
+            out.append(f"{oid}: an editor picture ({refs[0]}) is the base, so it must be art.src (kept, upscaled by the engine), "
+                       "not a Seedream reference: a generated reimagine fails 'Editor art kept' (E-086)")
+        art_rec = ct.get("artwork") if isinstance(ct.get("artwork"), dict) else None
+        if not art_rec or not all(k in art_rec for k in ("offered", "chose", "why", "taste")):
+            out.append(f"{oid}: coverTest.artwork needs offered, chose, why and taste (gate 'Artwork 60/40')")
+        mode = ct.get("mode")
+        if src and editor.match(src):
+            if mode not in ("keep", "reimagine"):
+                out.append(f'{oid}: coverTest.mode "keep" or "reimagine" with an editor picture as art.src')
+            if art_rec and art_rec.get("chose") != src:
+                out.append(f"{oid}: coverTest.artwork.chose must be the art.src it uses")
+            if mode == "reimagine" and not all(str((ct.get("language") or {}).get(k, "")).strip() for k in ("medium", "kept", "fresh")):
+                out.append(f"{oid}: reimagine needs coverTest.language medium, kept and fresh")
     with tempfile.TemporaryDirectory() as t:              # the colorist's seed checks, on a scratch copy
         t = Path(t) / slug
         t.mkdir()
@@ -264,7 +287,7 @@ def run_vision(text, sheets, env, detail, model="opus"):
 def direct(slug, *, write=True, replies=None, context="production"):
     """→ (reply, problems, calls, log_rows). replies: recorded answers replayed instead of calls (tests, the regression set)."""
     text, sheets = brief(slug)
-    log_rows, reply, issues, calls, raw, raws = [], None, None, 0, "", []
+    log_rows, reply, issues, calls, raw, raws, seen = [], None, None, 0, "", [], []
     while calls < 2:
         if replies is not None:
             if not replies:
@@ -279,12 +302,16 @@ def direct(slug, *, write=True, replies=None, context="production"):
             got = extract(raw)
         except ValueError as exc:
             issues = [str(exc)]
+            seen.append(issues)
             continue
         reply, issues = got, problems(got, slug)
+        seen.append(issues)
         if not issues:
             break
     if log_rows:
         log_rows[-1]["raw"] = raws          # the bench report keeps the replies; the production ledger never does
+        for row, found in zip(log_rows, seen):
+            row["problems_found"] = found[:12]   # first-pass rate = calls whose answer needed no repair
     if write and reply and not issues:
         save(slug, reply)
     record(slug, log_rows, calls, issues, context)
@@ -331,7 +358,9 @@ def bench(slugs, run_id=None):
         claude = u["providers"].get("claude", {})
         (out / f"{slug}.json").write_text(json.dumps({"reply": reply, "problems": issues, "calls": log_rows}, indent=1,
                                                      ensure_ascii=False) + "\n")
-        rows.append({"slug": slug, "calls": calls, "problems": len(issues), "seconds": round(time.time() - t0),
+        first = (log_rows[0].get("problems_found") if log_rows else None)
+        rows.append({"slug": slug, "calls": calls, "problems": len(issues), "first_pass": first == [],
+                     "first_problems": first or [], "seconds": round(time.time() - t0),
                      "claude_pct": claude.get("session_pct"), "claude_state": claude.get("state"),
                      "tokens": {k: u[k] for k in ("input", "cache_read", "cache_write", "output")},
                      "verdict": "PASS" if not issues and calls <= 2 else "FAIL"})
@@ -339,6 +368,7 @@ def bench(slugs, run_id=None):
               f"{claude.get('session_pct')} % ({claude.get('state')})" + "".join(f"\n  ✗ {p}" for p in issues[:8]))
     measured = all(r["claude_state"] == "measured" for r in rows)
     report = {"run": run_id, "label": __import__("os").environ.get("RM_BENCH_LABEL", ""), "posts": rows,
+              "first_pass_rate": round(sum(r["first_pass"] for r in rows) / len(rows), 2) if rows else None,
               "verdict": "PASS" if rows and all(r["verdict"] == "PASS" for r in rows) and measured else "FAIL",
               "consumption": "measured" if measured else "partial"}
     (out / "report.json").write_text(json.dumps(report, indent=1) + "\n")
