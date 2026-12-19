@@ -1,0 +1,212 @@
+{
+  "slug": "midday-2026-12-19",
+  "kind": "carousel",
+  "edition": "explained",
+  "date": "2026-12-19",
+  "postDate": "2026-12-19",
+  "title": "Vedanta Aluminium Metal joins a FTSE Russell index, 33% down in 2026",
+  "story": "midday-2026-12-19",
+  "shape": "stock",
+  "facts": "studio/carousels/midday-2026-12-19/notes.md",
+  "caption": "Vedanta Aluminium Metal is down about 33% in 2026 and enters a FTSE Russell global index. Nuvama estimates ~$320 million of passive buying. Index funds buy by weight, not by view. Board meets 22 December on a buyback.",
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": 3,
+    "REHOOK 1": 4,
+    "BODY 2": 5,
+    "REHOOK 2": 6,
+    "BODY 3": 7,
+    "FOLLOW": 8
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "slot": "signature",
+      "layout": "centered-poster",
+      "medium": "editor-art",
+      "kicker": "19 December 2026 · explained",
+      "title": "Vedanta Aluminium Metal: down 33%, in FTSE Russell",
+      "dek": "Passive funds tracking the index must buy it. Nuvama estimates about $320 million.",
+      "heading": "Vedanta Aluminium Metal is down 33% in 2026 and joins a FTSE Russell index.",
+      "who": "Vedanta Aluminium Metal shareholders",
+      "cite": "fall_33",
+      "fact": "Vedanta Aluminium Metal stock fell about 33% in 2026; close Friday ₹349.80 (BSE, -4.19%). FTSE Russell index inclusion; Nuvama est. ~$320 mn passive inflow.",
+      "picture": {
+        "subject": "a stock exchange index board on a wall, one new row lighting up, a cold aluminium ingot stacked below",
+        "kind": "literal",
+        "why": "the whole story is one stock joining a board of index names",
+        "medium": "editor-art"
+      },
+      "poster": "midday-2026-12-19-cover"
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "layout": "numeral-bleed",
+      "medium": "editor-art",
+      "block": "rows",
+      "graphic": "markets",
+      "heading": "Vedanta Aluminium Metal shareholders fell 33% in 2026.",
+      "dek": "Index funds buy by weight, not by view. The estimate is Nuvama's.",
+      "who": "Vedanta Aluminium Metal shareholders",
+      "cite": "fall_33",
+      "comparison": "The 2026 fall, the 3-month fall and the 1-week fall of the same stock, all percentages.",
+      "fact": "2026 fall ~33%, 3-month -16%, 1-week -6%; Nuvama est. ~$320 mn passive inflow on FTSE Russell inclusion. 2026 fall -33%.",
+      "rows": [
+        {
+          "name": "2026",
+          "value": "-33%"
+        },
+        {
+          "name": "3 months",
+          "value": "-16%"
+        },
+        {
+          "name": "1 week",
+          "value": "-6%"
+        }
+      ],
+      "picture": {
+        "subject": "a stack of aluminium ingots in a warehouse, printed index sheet under them",
+        "kind": "literal",
+        "why": "aluminium is the company; the sheet is the index it joins",
+        "medium": "editor-art"
+      },
+      "copy": []
+    },
+    {
+      "type": "clip",
+      "slot": "signature-follow",
+      "layout": "split-vertical",
+      "medium": "editor-art",
+      "heading": "Vedanta Aluminium Metal listed 15 June after a four-way demerger.",
+      "dek": "The demerger split Vedanta into four listed companies. Vedanta Aluminium Metal shareholders opened at ₹495.90 and closed Friday at ₹349.15.",
+      "who": "Vedanta Aluminium Metal shareholders",
+      "cite": "listing_jun15",
+      "fact": "Vedanta Aluminium Metal listed 15 Jun 2026 after four-way demerger (Aluminium, Power, Oil & Gas, Iron & Steel); first close ₹495.90; 18 Dec close ₹349.15.",
+      "copy": [
+        "Vedanta Aluminium Metal listed on 15 June 2026, the largest of four demerged Vedanta arms.",
+        "It closed its first day at ₹495.90 and ended Friday at ₹349.15.",
+        "Follow The Rupee Magazine for how index weights move stocks."
+      ],
+      "follow": "follow the rupee magazine for how index changes move real stocks",
+      "picture": {
+        "subject": "a factory gate with a nameplate, a single aluminium ingot on a pallet in front",
+        "kind": "literal",
+        "why": "the listing of one aluminium unit",
+        "medium": "editor-art"
+      },
+      "block": "para"
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "layout": "statement",
+      "medium": "editor-art",
+      "heading": "Nuvama sees $320 million of passive index fund investors buying.",
+      "dek": "A fund tracking an index does not pick stocks. When a stock enters the index, passive index fund investors must hold it.",
+      "who": "passive index fund investors",
+      "cite": "ftse_inclusion",
+      "fact": "Passive index funds replicate an index by weight; on inclusion they must buy the new constituent to match its weight, usually across a short rebalance window. Example: a ₹100 fund in a stock at 1% weight holds ₹1. Estimate ~$320 million.",
+      "picture": {
+        "subject": "a wall chart of a list of names with one row newly added, a hand pointing",
+        "kind": "literal",
+        "why": "the index is a list; the fund copies it",
+        "medium": "editor-art"
+      },
+      "block": "bullets",
+      "bullets": [
+        "An index is a list with weights. Passive index fund investors copy those weights.",
+        "On inclusion they add the name, buying enough to match its weight.",
+        "The estimate of ~$320 million is Nuvama's, not a disclosed figure."
+      ]
+    },
+    {
+      "type": "clip",
+      "slot": "wild",
+      "layout": "cards-grid",
+      "medium": "editor-art",
+      "heading": "Nuvama pegs $320 million of passive buying for Vedanta Aluminium Metal.",
+      "dek": "Weight is set by market value, not by opinion. Passive index fund investors get the same dollar per index weight.",
+      "who": "passive index fund investors",
+      "cite": "passive_320",
+      "fact": "Passive funds buy to match index weight (fixed % of the index); weight is set from market value/float; a cheaper stock means the fund buys more shares for the same dollars. Estimate $320 million is Nuvama's for Vedanta Aluminium Metal (2026 fall ~33%, not repeated here; 52-wk high ₹537, low ₹334).",
+      "picture": {
+        "subject": "a balance scale with two identical aluminium ingots, index sheet behind",
+        "kind": "metaphor",
+        "why": "weight, not opinion, decides the buy",
+        "medium": "editor-art"
+      },
+      "block": "bullets",
+      "bullets": [
+        "Coverage asks if the buyback lifts the price; index money arrives anyway.",
+        "For each index weight, a cheaper stock means more shares for passive index fund investors.",
+        "The $320 million is Nuvama's estimate, not a disclosed figure."
+      ]
+    },
+    {
+      "type": "clip",
+      "slot": "proof",
+      "layout": "frame-in-frame",
+      "medium": "editor-art",
+      "heading": "Vedanta Aluminium Metal shareholders: ₹537 high now a distant memory.",
+      "dek": "The 52-week range runs ₹537 to ₹334. Vedanta Aluminium Metal shareholders are near the low end.",
+      "who": "Vedanta Aluminium Metal shareholders",
+      "cite": "listing_jun15",
+      "fact": "Yahoo VAML.NS: first close 15 Jun 2026 ₹495.90; 18 Dec close ₹349.15; 52-wk high ₹537, low ₹334; 2026 low close ₹344.35 (23 Oct).",
+      "copy": [
+        "52-week high ₹537 (June), low ₹334 (October).",
+        "The 2026 low close was ₹344.35 on 23 October."
+      ],
+      "picture": {
+        "subject": "a tall bar chart drawn as stacked aluminium ingots, one bar shorter",
+        "kind": "literal",
+        "why": "the history of one stock price",
+        "medium": "editor-art"
+      },
+      "block": "para"
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "layout": "split-horizontal",
+      "medium": "editor-art",
+      "heading": "Vedanta Aluminium Metal shareholders watch a 22 December buyback meeting.",
+      "dek": "Vedanta Aluminium Metal's board meets 22 December to consider a buyback. No terms are disclosed yet.",
+      "who": "Vedanta Aluminium Metal shareholders",
+      "cite": "buyback_dec22",
+      "fact": "Exchange filing 17 Dec 2026; board meets 22 Dec 2026 to consider buyback under Companies Act 2013 and SEBI Buy-back Regulations 2018; no price/size/method/record date; trading window closed.",
+      "copy": [
+        "Board meets 22 December 2026 to consider a share buyback.",
+        "No price, size, method or record date has been disclosed.",
+        "Also watch: the index date for the FTSE Russell inclusion."
+      ],
+      "picture": {
+        "subject": "a calendar page with 22 December marked, a clipboard beside it",
+        "kind": "literal",
+        "why": "a board meeting date is the next event",
+        "medium": "editor-art"
+      }
+    },
+    {
+      "type": "end",
+      "slot": "end",
+      "layout": "centered-poster",
+      "medium": "editor-art",
+      "heading": "Index funds buy by weight. That is not a view on price.",
+      "dek": "Vedanta Aluminium Metal is in a FTSE Russell index and down 33% in 2026.",
+      "who": "Vedanta Aluminium Metal shareholders",
+      "cite": "fall_33",
+      "line": "Index funds buy by weight. That is not a view on price.",
+      "cta": "Follow The Rupee Magazine for the next index night, before the bell.",
+      "follow": "own",
+      "picture": {
+        "subject": "an index sheet with one row highlighted, an aluminium ingot beside it",
+        "kind": "metaphor",
+        "why": "the follow sign-off on the same story",
+        "medium": "editor-art"
+      }
+    }
+  ]
+}

@@ -10,16 +10,20 @@
   {
    "stage": "story",
    "at": "2026-12-19T07:08:23Z"
+  },
+  {
+   "stage": "facts-plan",
+   "at": "2026-12-19T07:14:34Z"
   }
  ],
  "command": "/deepdive midday 2026-12-19",
  "pipeline": "carousel",
  "status": "open",
- "stage": "story",
- "updated": "2026-12-19T07:08:23Z",
+ "stage": "facts-plan",
+ "updated": "2026-12-19T07:14:34Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "",
  "progress": "",
  "next": "facts-plan"
 }
