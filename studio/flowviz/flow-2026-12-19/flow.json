@@ -1,0 +1,403 @@
+{
+ "id": "flow-2026-12-19",
+ "about": "Tata Motors Passenger Vehicles (TMPV, NSE: TMPV) took in ₹96,920 crore of revenue in Q2 FY27 (quarter ended 30 Sep 2026), consolidated: ₹20,422 crore from Tata and other-brand passenger vehicles and ₹75,420 crore from JLR (Jaguar Land Rover) after segment eliminations (₹21.07 and ₹77.82 of every ₹100). Of every ₹100, ₹41.77 went on steel, parts and materials, ₹20.66 on other running costs, ₹15.68 on employees, ₹11.13 on interest and other items (a balancing line) and ₹5.13 on depreciation — and the quarter ended in a net loss attributable to owners of ₹5,451 crore (₹5.63 of every ₹100; total net loss incl. minorities ₹5,531 crore).",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 6.58,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "Tata Motors: ₹5.63 lost\nof every ₹100 in",
+  "x": 44,
+  "y": 150
+ },
+ "subtitle": {
+  "text": "Where ₹100 of Tata Motors PV revenue went · Q2 FY27",
+  "x": 44,
+  "y": 236
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pv",
+   "col": "L",
+   "value": 21.07,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "21.07",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Tata & other-brand PVs",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹20,422 cr, net of eliminations",
+      "s": "note"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "jlr",
+   "col": "L",
+   "value": 77.82,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "77.82",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Jaguar Land Rover",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹75,420 cr, net of eliminations",
+      "s": "note"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100.0,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "100",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "of every ₹100 in",
+      "s": "hubNote"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "mat",
+   "col": "R",
+   "value": 41.77,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "41.77",
+      "s": "valueXL",
+      "c": "red",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Steel, parts & materials",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹40,480 cr, gross-cost share",
+      "s": "note"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "other",
+   "col": "R",
+   "value": 20.66,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "20.66",
+      "s": "value"
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "name"
+     }
+    ],
+    [
+     {
+      "t": "marketing, warranty, dealer",
+      "s": "note"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "staff",
+   "col": "R",
+   "value": 15.68,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "15.68",
+      "s": "value"
+     }
+    ],
+    [
+     {
+      "t": "Employee costs",
+      "s": "name"
+     }
+    ],
+    [
+     {
+      "t": "factories, engineers, R&D",
+      "s": "note"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "tax",
+   "col": "R",
+   "value": 11.13,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "11.13",
+      "s": "value"
+     }
+    ],
+    [
+     {
+      "t": "Interest & other items",
+      "s": "name"
+     }
+    ],
+    [
+     {
+      "t": "finance cost, tax, exceptional items; balancing line",
+      "s": "note"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "dep",
+   "col": "R",
+   "value": 5.13,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "5.13",
+      "s": "value"
+     }
+    ],
+    [
+     {
+      "t": "Depreciation",
+      "s": "name"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  },
+  {
+   "id": "loss",
+   "col": "R",
+   "value": 5.63,
+   "color": "yellow",
+   "gapBefore": 17,
+   "label": [
+    [
+     {
+      "t": "5.63",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Net loss, attributable to owners",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "(–₹5,451 cr; total incl. minorities –₹5,531 cr)",
+      "s": "note"
+     }
+    ]
+   ],
+   "labelUnit": 1
+  }
+ ],
+ "links": [
+  {
+   "from": "pv",
+   "to": "hub",
+   "value": 21.07
+  },
+  {
+   "from": "jlr",
+   "to": "hub",
+   "value": 77.82
+  },
+  {
+   "from": "hub",
+   "to": "mat",
+   "value": 41.77
+  },
+  {
+   "from": "hub",
+   "to": "other",
+   "value": 20.66
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 15.68
+  },
+  {
+   "from": "hub",
+   "to": "tax",
+   "value": 11.13
+  },
+  {
+   "from": "hub",
+   "to": "dep",
+   "value": 5.13
+  },
+  {
+   "from": "hub",
+   "to": "loss",
+   "value": 5.63
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "₹5.63 lost per ₹100, vs a one-off profit a year ago",
+  "source": "Source: Tata Motors PV Q2 FY27 consolidated results (BSE) · stockanalysis.com NSE:TMPV · screener.in · ÷ 969.2 cr",
+  "x": 44,
+  "y": 1027,
+  "sourceDy": 33
+ },
+ "brand": {
+  "x": 548,
+  "y": 1034,
+  "r": 16,
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ],
+  "letter": "R"
+ },
+ "look": "A",
+ "topic": {
+  "subject": "",
+  "side": "company|macro"
+ },
+ "sources": [
+  {
+   "name": "stockanalysis.com · Tata Motors Passenger Vehicles (NSE:TMPV) quarterly financials, Q2 FY27 (Sep 2026)",
+   "url": "https://stockanalysis.com/quote/nse/TMPV/financials/?p=quarterly",
+   "figures": "Revenue 969,200 mn (₹96,920 cr); gross profit 404,800 mn; operating income 12,600 mn; net income –55,310 mn; EPS –15.02. Segments: Tata & other-brand PV 204,220 mn; JLR 754,200 mn; others 16,990 mn; corporate 540 mn; inter-segment eliminations –6,750 mn. Q2 FY26: revenue 723,490 mn, net 761,700 mn. Reconciliation: gross profit 404,800 mn + employee ~152,000 mn + finance 8,010 mn + depreciation 49,720 mn + other operating costs ~306,010 mn = 920,540 mn expenses; net income –55,310 mn is TOTAL net loss (incl. minorities); Screen shows –55,310 too. Segment shares: pv 20,422/96,920 = 21.07, jlr 75,420/96,920 = 77.82 (eliminations –6,750 cr and others/corporate 1,753 cr make the hub 100). Q2 FY26 net 761,700 mn = ₹76,170 cr, one-off inflated by the demerger/JLR gain."
+  },
+  {
+   "name": "screener.in · TMPV consolidated quarterly results (Sep 2026 column)",
+   "url": "https://www.screener.in/company/TMPV/consolidated/",
+   "figures": "Sales 96,920; expenses 92,054; operating profit 4,866; other income –5,428; interest 801; depreciation 4,972; PBT –6,335; net profit –5,451; EPS –15.02; sales +34% YoY (96,920 vs 72,349); Q2 FY26 net 76,248. Net profit –5,451 is ATTRIBUTABLE TO OWNERS; total net loss incl. minorities = 5,451 + 80 = 5,531, which ties to StockAnalysis –55,310 mn (EPS –15.02 on both). Q2 FY26 net 76,248 vs StockAnalysis 76,170 = 0.10% gap (attributable vs total); ONE-OFF, not a 0.1% margin: reported margin 0.1% only because of the demerger gain. Say 'net loss attributable to owners'."
+  }
+ ],
+ "labelUnit": 1,
+ "tolerance": 0.03
+}
