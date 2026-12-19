@@ -1,0 +1,134 @@
+{
+ "engine": "ingest v1",
+ "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap \u22641.5s) \u2014 one reel; /consolidate refits on exemplars",
+ "duration_s": 9.27,
+ "analysed_s": 9.27,
+ "fps": 30.0,
+ "width": 720,
+ "height": 1280,
+ "aspect": "9:16",
+ "truncated": false,
+ "pan_frames_pct": 0.0,
+ "direction_reversals_per_s": 0.0,
+ "mean_motion": 2.49,
+ "still_frames_pct": 0.7,
+ "hard_cuts": 7,
+ "cut_times_s": [
+  1.57,
+  1.63,
+  2.73,
+  2.93,
+  3.0,
+  3.67,
+  3.73
+ ],
+ "avg_shot_s": 1.16,
+ "content_events": 26,
+ "events_per_s": 2.81,
+ "max_gap_between_events_s": 0.6,
+ "median_gap_s": 0.3,
+ "event_times_s": [
+  0.1,
+  0.7,
+  0.9,
+  1.3,
+  1.6,
+  2.13,
+  2.37,
+  2.97,
+  3.33,
+  3.7,
+  4.1,
+  4.57,
+  4.87,
+  5.2,
+  5.57,
+  5.83,
+  6.03,
+  6.3,
+  6.57,
+  6.8,
+  7.1,
+  7.57,
+  8.0,
+  8.5,
+  8.77,
+  9.07
+ ],
+ "push_in_pct_per_s": 0.14,
+ "per_second": [
+  {
+   "t": 0,
+   "motion": 2.79,
+   "pan": 0.0,
+   "zoom_pct_s": 1.7,
+   "events": 3
+  },
+  {
+   "t": 1,
+   "motion": 3.42,
+   "pan": 0.0,
+   "zoom_pct_s": 1.1,
+   "events": 2
+  },
+  {
+   "t": 2,
+   "motion": 4.41,
+   "pan": 0.0,
+   "zoom_pct_s": -0.0,
+   "events": 3
+  },
+  {
+   "t": 3,
+   "motion": 3.51,
+   "pan": 0.0,
+   "zoom_pct_s": -0.0,
+   "events": 2
+  },
+  {
+   "t": 4,
+   "motion": 1.77,
+   "pan": 0.0,
+   "zoom_pct_s": -0.4,
+   "events": 3
+  },
+  {
+   "t": 5,
+   "motion": 1.79,
+   "pan": 0.0,
+   "zoom_pct_s": -0.4,
+   "events": 3
+  },
+  {
+   "t": 6,
+   "motion": 1.66,
+   "pan": 0.0,
+   "zoom_pct_s": -0.4,
+   "events": 4
+  },
+  {
+   "t": 7,
+   "motion": 1.71,
+   "pan": 0.0,
+   "zoom_pct_s": -0.5,
+   "events": 2
+  },
+  {
+   "t": 8,
+   "motion": 1.61,
+   "pan": 0.0,
+   "zoom_pct_s": 0.1,
+   "events": 3
+  },
+  {
+   "t": 9,
+   "motion": 1.44,
+   "pan": 0.0,
+   "zoom_pct_s": 0.0,
+   "events": 1
+  }
+ ],
+ "sha256": "44085eccf6cbc0ba067843d2fb5a26775555b940c85f08a5fd8ff67f4dd684a2",
+ "measured": "2026-11-04T03:02:46+00:00",
+ "clip_start_s": 2.0
+}

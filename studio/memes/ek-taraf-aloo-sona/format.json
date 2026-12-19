@@ -1,0 +1,32 @@
+{
+ "id": "ek-taraf-aloo-sona",
+ "name": "Ek taraf se aloo, doosri taraf se sona",
+ "origin": "Rahul Gandhi, Gujarat rally speech, Nov 2017: a 'machine' where potatoes go in one side and gold comes out the other",
+ "layout": "top-bottom",
+ "captions": {
+  "top": "EK TARAF SE {IN} DAALO",
+  "bottom": "DOOSRI TARAF SE {OUT} NIKLEGA"
+ },
+ "font": {
+  "family": "Anton",
+  "case": "upper",
+  "size": 84,
+  "fill": "#FFFFFF",
+  "stroke": "#000000",
+  "stroke_px": 10
+ },
+ "use_when": [
+  "how-it-works",
+  "concept",
+  "growth",
+  "launch"
+ ],
+ "mood": [
+  "absurd",
+  "wordplay",
+  "politics"
+ ],
+ "find": "a CC BY / CC BY-SA portrait of Rahul Gandhi on Wikimedia Commons (search 'Rahul Gandhi' on commons.wikimedia.org)",
+ "credit": "File:Rahul Gandhi speaking.jpg · Wikimedia Commons · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Rahul_Gandhi_speaking.jpg (960 px thumbnail)",
+ "focus": "64% 38%"
+}

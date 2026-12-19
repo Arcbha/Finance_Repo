@@ -1,0 +1,130 @@
+{
+ "slug": "carousel:premarket-2026-12-07",
+ "date": "2026-12-07",
+ "story": [
+  "price-move"
+ ],
+ "sector": [
+  "markets"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "caption-news",
+   "score": 7.75,
+   "name": "Caption News",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story price-move",
+    "sector markets"
+   ],
+   "idea": "figures carry the story muted: the headline number counts, the 'yet' number flips it",
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "dataviz",
+   "score": 7.75,
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story price-move",
+    "sector markets"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  },
+  {
+   "style": "news-package",
+   "score": 7.75,
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story price-move",
+    "sector markets"
+   ],
+   "idea": "full on-air package: rundown, strap, price board — results day, budget, RBI",
+   "needs": [
+    "generated images",
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "bauhaus-shapes",
+   "score": 6.25,
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "sector markets"
+   ],
+   "idea": "shapes do the maths — compounding, doubling, inflation eating returns",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 0
+  },
+  {
+   "style": "flow-field",
+   "score": 6.25,
+   "name": "Flow-field Wind Lines",
+   "category": "Light & Lines",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story price-move",
+    "sector markets"
+   ],
+   "idea": "thousands of wind lines — FII/DII money flows, capital rushing in or out",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  }
+ ],
+ "wildcard": {
+  "style": "pen-plotter",
+  "score": 6.25,
+  "name": "Pen Plotter",
+  "category": "Line Diagrams",
+  "sections": [
+   "S3"
+  ],
+  "prior": 2,
+  "why": [
+   "story price-move",
+   "sector markets"
+  ],
+  "idea": "a plotter draws the real price series on paper under a lamp",
+  "needs": [
+   "three.js 3D",
+   "archive footage"
+  ],
+  "tone": "mid",
+  "story_hits": 1
+ },
+ "resting": {}
+}

@@ -1,0 +1,43 @@
+:root{
+--black:#000000;
+--white:#ffffff;
+--blue-50:#eaf0ff;
+--blue-100:#c9d9ff;
+--blue-300:#7d9dff;
+--blue-500:#2f5cff;
+--blue-600:#1e46e0;
+--blue-700:#142f9e;
+--blue-900:#0a1550;
+--ink-900:#050505;
+--ink-800:#111113;
+--ink-700:#1c1c1f;
+--ink-600:#2a2a2e;
+--gray-500:#7a7a80;
+--gray-300:#a8a8ae;
+--gray-100:#e4e4e7;
+--green-500:#1fcb6b;
+--green-600:#149650;
+--red-500:#ff3b3b;
+--red-600:#d92626;
+--bg-primary:var(--black);
+--bg-surface:var(--ink-800);
+--bg-elevated:var(--ink-700);
+--bg-elevated-hover:var(--ink-600);
+/* --text-primary / --text-secondary / --text-tertiary / --text-hero live in
+   tokens/contrast.css: they are APCA-checked tiers that re-resolve per canvas
+   theme. Do not redeclare them here or a canvas switch stops working. */
+--text-muted:var(--gray-500);
+--accent-primary:var(--blue-500);
+--accent-primary-hover:var(--blue-600);
+--accent-primary-active:var(--blue-700);
+--accent-tint:var(--blue-50);
+--accent-on-accent:var(--white);
+--positive:var(--green-500);
+--positive-hover:var(--green-600);
+--negative:var(--red-500);
+--negative-hover:var(--red-600);
+--border-subtle:rgba(255,255,255,.10);
+--border-strong:rgba(255,255,255,.22);
+--border-accent:rgba(47,92,255,.55);
+--overlay-scrim:rgba(0,0,0,.6)
+}

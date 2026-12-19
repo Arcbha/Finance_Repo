@@ -1,0 +1,181 @@
+{
+ "slug": "amd-google-epyc-rally-d",
+ "theme": "noir",
+ "background": "column-page",
+ "camera": "v2",
+ "signature": "GridCover",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "levels": [
+   0.0,
+   0.006,
+   0.012,
+   0.018
+  ],
+  "rotation": [
+   "folio-line"
+  ]
+ },
+ "shots": [
+  {
+   "type": "GridCover",
+   "props": {
+    "fig": "figures:amd_mon_close_pct",
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "amd": "word:AMD",
+    "in2": "word:in",
+    "your": "word:your",
+    "nasdaq": "word:Nasdaq",
+    "fund": "word:fund",
+    "it": "word:It",
+    "just": "word:just",
+    "jumped": "word:jumped",
+    "thirteen": "word:thirteen",
+    "percent": "word:percent",
+    "exit": "end:percent+0.06",
+    "google": "word:Google",
+    "until": "word:That's"
+   }
+  },
+  {
+   "type": "SpreadPick",
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:Google-0.12",
+    "google": "word:Google",
+    "makes": "word:makes",
+    "own": "word:own",
+    "ai": "word:AI",
+    "chips": "word:chips",
+    "but": "word:but",
+    "still": "word:still",
+    "picked": "word:picked",
+    "amd": "word:AMD",
+    "until": "word:That's"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD's claim · host CPU",
+    "value": "figures:epyc_host_customers"
+   },
+   "anchors": {
+    "in": "word:That's"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD · Monday close",
+    "value": "figures:amd_mon_close_pct"
+   },
+   "anchors": {
+    "in": "word:Whoever's"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "opener": {
+  "style": "minimal",
+  "design_language": "editorial-swiss",
+  "company": [
+   "AMD",
+   "AMD"
+  ],
+  "texts": [
+   {
+    "text": "AMD",
+    "purpose": "company"
+   },
+   {
+    "text": "NASDAQ: AMD",
+    "purpose": "company"
+   },
+   {
+    "text": "01",
+    "purpose": "context"
+   },
+   {
+    "text": "MON 09 NOV 2026",
+    "purpose": "context"
+   },
+   {
+    "text": "In your Nasdaq-100 fund.",
+    "purpose": "tension"
+   },
+   {
+    "text": "FRI → MON CLOSE",
+    "purpose": "context"
+   },
+   {
+    "text": "+13.3%",
+    "purpose": "figure"
+   },
+   {
+    "text": "02",
+    "purpose": "context"
+   },
+   {
+    "text": "GOOGLE",
+    "purpose": "payoff"
+   }
+  ],
+  "moves": {
+   "leader": "grid-led: twelve grey column rules draw down the page at uneven offsets and every word is uncovered by a mask that opens one column wide on its spoken word, sliding exactly one column; dateline and index digits roll once inside their own cells",
+   "impact": "the figure cells open: six empty cells snap from 58 to 100 percent width on 'jumped', then the digits of +13.3% roll once into their own cells on 'thirteen' (whole in 0.13 s, no count-up), the numeral bleeding off the right edge; chartreuse wipes through the glyphs only on 'percent'",
+   "ground": "a warm-black editorial page: a visible twelve-column rule grid in grey, one soft key light from the upper left, negative space as the drama, no texture",
+   "exit": "regrid: the twelve columns glide into a two-column spread with a gutter while the masthead shrinks into the right column head and the giant figure shrinks into that column as its folio; the cover becomes the next page",
+   "type": "Space Grotesk flush-left: a 300 px masthead, deck at the subtitle size word by word, 30 px index numbers, dateline and ticker code, one enormous tabular numeral; one colour only on the figure, nothing bounces, no glow",
+   "layout": "asymmetric swiss grid: masthead top-left in columns 1-9 boxed as the fund cell, running head across the top (index, dateline, ticker code), negative space in the middle band, the enormous figure low across the page bleeding off the right edge"
+  }
+ },
+ "novelty": [
+  {
+   "id": "grid-cover",
+   "kind": "shot",
+   "what": "editorial-swiss hook: a magazine cover in motion on a 12-column rule grid; AMD masthead boxed by the fund cell on 'fund', empty figure cells open on 'jumped' and +13.3% rolls once into its own cells, bleeding off the edge; the only colour arrives on 'percent'"
+  },
+  {
+   "id": "regrid-exit",
+   "kind": "transition",
+   "what": "the twelve column rules glide into a two-column spread while the masthead and the giant figure shrink into the new page's column head and folio: the cover becomes the next spread, no cut"
+  },
+  {
+   "id": "cell-roll",
+   "kind": "shot",
+   "what": "every figure and index digit sits in its own masked cell and rolls in once from above (never through other digits), the index 01 rolls to 02 in place at the chapter turn"
+  },
+  {
+   "id": "editorial-spread",
+   "kind": "shot",
+   "what": "second frames as a two-column magazine spread: GOOGLE vs AMD heads, line drawings of the TPU and the CPU drawing pin by pin, a gutter bar on 'but', a pull-quote line building across the foot, a feed rule CPU to TPU"
+  },
+  {
+   "id": "column-page",
+   "kind": "background",
+   "what": "warm-black editorial page with one slow-drifting soft key light from the upper left, no grain or vignette so the grid rules stay sharp"
+  },
+  {
+   "id": "caption-folio-line",
+   "kind": "caption",
+   "what": "flush-left Space Grotesk subtitle sitting on a grey rule that draws along the column grid, with a small running index number; words unmask from below on their spoken time"
+  }
+ ],
+ "motionRef": []
+}

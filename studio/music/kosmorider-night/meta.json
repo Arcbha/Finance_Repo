@@ -1,0 +1,17 @@
+{
+ "id": "kosmorider-night",
+ "title": "Night",
+ "creator": "Kosmorider",
+ "genre": ["synthwave", "retrowave"],
+ "license": "by",
+ "license_version": "4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "source": "https://archive.org/details/kosmorider-night",
+ "artist_page": "https://soundcloud.com/kosmorider/night-by-kosmorider-creative-commons-free-music-synthwave",
+ "uploader": "auboutdufil.com (curates Creative Commons music)",
+ "credit": "Music: \"Night\" by Kosmorider (CC BY 4.0)",
+ "duration": 151.25,
+ "loudness_6s": {"0": -23.0, "30": -18.6, "42": -17.6, "84": -16.4, "90": -13.4, "96": -13.2, "114": -13.1, "126": -17.5, "144": -22.2},
+ "sections": {"intro": [0, 30], "build": [30, 84], "peak": [84, 126], "outro": [126, 151]},
+ "boostable": true
+}

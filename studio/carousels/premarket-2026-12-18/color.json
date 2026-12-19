@@ -1,0 +1,165 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Abroad up, India's open up a little: Nasdaq +3.86%, S&P 500 +2.88%, GIFT Nifty +0.29% vs previous close (indicative); Micron about -8% after hours on a weak outlook. One warm surge colour (lava orange + wax amber) for the rally, one red for the warning only",
+  "news": "Pre-market 18 December: Wall Street's chip rally ran a second day (Nvidia, chip index), GIFT Nifty points higher; Micron, a memory-chip maker, gave a weak outlook after the close",
+  "brand": "no chipmaker colours (no Nvidia green, no Micron blue); the editor's bookmark 20261207-172447-shots-24 (grainy lava lamp and retro TV, cobalt + orange on pale grey) lends cobalt bodies, an orange lava world, black cast shadows and a pale grey sheet; its cobalt is brightened, its orange pushed toward molten lava",
+  "sector": "the rally = lava orange and wax amber (art), gain green on figures; Micron's warning = loss red (one place per slide); India = ink on pale grey",
+  "moment": "pre-market, no dawn and no sunrise: the light is the lamp itself, a warm glow inside the glass, everything else flat even daylight on grey paper",
+  "hook_word": "WARNS: the claim's last group in loss red; the lava glow is the brightest colour, the red the sharpest"
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0518",
+   "p0545",
+   "p0525"
+  ],
+  "how": "p0518 gave the warm axis: EB5E28 pushed to lava EE5520, 252422 cooled to ink 17191E, FFFCF2 cooled and greyed to paper EDEDE9 (no cream); p0545 gave the blue: 00509D lifted to cobalt 2350D2, 003F88 to cobalt_deep 16379C; FDC500 warmed to wax F9B52C. p0525 gave the warning: D62828 darkened to loss A8231A. gain 186A40, soft 55595F, paper2 E0E1DC and chalk F7F7F4 are mine. Reshaped, not copied."
+ },
+ "theme": "lava-lamp-cobalt-on-grey",
+ "accent": "#EE5520",
+ "accent_text": "#A8231A",
+ "accent_hi": "#F9B52C",
+ "counter": "#2350D2",
+ "counter_hi": "#16379C",
+ "gain": "#186A40",
+ "loss": "#A8231A",
+ "ground": [
+  "#EDEDE9",
+  "#E0E1DC"
+ ],
+ "base": "#EDEDE9",
+ "type": "#17191E",
+ "type_soft": "#55595F",
+ "plate": "#F7F7F4",
+ "tint": "#E0E1DC",
+ "scrim": "rgba(237,237,233,0.94)",
+ "hairline": "rgba(23,25,30,0.16)",
+ "roles": {
+  "paper": {
+   "hex": "#EDEDE9",
+   "role": "main ground: cover a and c sheet, slides 2, 4, 6, 8; ink 15.0:1, soft 6.0:1, loss 6.2:1, gain 5.9:1, cobalt 5.7:1"
+  },
+  "paper2": {
+   "hex": "#E0E1DC",
+   "role": "second light: slide 7, panels, table bands; ink 13.4:1, loss 5.5:1"
+  },
+  "chalk": {
+   "hex": "#F7F7F4",
+   "role": "type on cobalt / cobalt_deep; plates and card faces"
+  },
+  "ink": {
+   "hex": "#17191E",
+   "role": "all type on light grounds and on wax; the hard cast shadows in art (the reference's black shadows)"
+  },
+  "soft": {
+   "hex": "#55595F",
+   "role": "secondary type: date label on c, sources, baselines (6.0:1 on paper)"
+  },
+  "cobalt": {
+   "hex": "#2350D2",
+   "role": "the lamp base and cap, the TV cabinet in art; chart accents; chalk on it 6.2:1 (>= 24 px)"
+  },
+  "cobalt_deep": {
+   "hex": "#16379C",
+   "role": "slide 3 ground (chalk 9.5:1, wax footer 5.7:1); the shaded side of cobalt objects in art"
+  },
+  "lava": {
+   "hex": "#EE5520",
+   "role": "the molten liquid in the lamp; bars in charts (art and bars only, never body text: 3.0:1 on paper)"
+  },
+  "wax": {
+   "hex": "#F9B52C",
+   "role": "the rising wax blobs; slide 5 ground with ink type 9.8:1; slide 3 follow footer on cobalt_deep"
+  },
+  "loss": {
+   "hex": "#A8231A",
+   "role": "Micron and the warning only: the tension group 'Micron warns.', the one warning LED in art, Micron's -8% figure; one place per slide at most"
+  },
+  "gain": {
+   "hex": "#186A40",
+   "role": "gain figures and signed % text on light grounds (Nasdaq, S&P 500, GIFT Nifty, Nvidia)"
+  }
+ },
+ "chrome": {
+  "paper": {
+   "wordmark": "#17191E",
+   "swipe": "#17191E"
+  },
+  "cobalt_deep": {
+   "wordmark": "#F7F7F4",
+   "swipe": "#F7F7F4"
+  },
+  "wax": {
+   "wordmark": "#17191E",
+   "swipe": "#17191E"
+  },
+  "note": "chrome sits on flat ground, never over the lamp glass or a cast shadow; 10th-percentile pixel under the wordmark >= 3:1"
+ },
+ "slides": {
+  "1": {
+   "ground": "#EDEDE9",
+   "type": "#17191E",
+   "note": "both options on paper; tension group 'Micron warns.' in loss #A8231A; date label ink (a) / soft (c)"
+  },
+  "2": {
+   "ground": "#EDEDE9",
+   "type": "#17191E",
+   "note": "market moves: signed % in gain #186A40, bars lava #EE5520, axis ink"
+  },
+  "3": {
+   "ground": "#16379C",
+   "type": "#F7F7F4",
+   "note": "signature-follow: the lamp back in a new pose; follow footer wax #F9B52C"
+  },
+  "4": {
+   "ground": "#EDEDE9",
+   "type": "#17191E",
+   "note": "Micron: the one loss-red figure"
+  },
+  "5": {
+   "ground": "#F9B52C",
+   "type": "#17191E",
+   "note": "wild: the wax slide"
+  },
+  "6": {
+   "ground": "#EDEDE9",
+   "type": "#17191E"
+  },
+  "7": {
+   "ground": "#E0E1DC",
+   "type": "#17191E"
+  },
+  "8": {
+   "ground": "#EDEDE9",
+   "type": "#17191E"
+  }
+ },
+ "journey": "pale grey sheet with a glowing orange lamp on a cobalt base (the surge) and one red group of words (the warning) -> grey reading slides, gain green on what rose, red only on Micron -> deep cobalt at slide 3 for the lamp's return -> one wax-amber slide at the wild -> grey close.",
+ "grade": "the reference's print feel: fine 3-4% monochrome grain over everything, flat even daylight, hard black cast shadows falling to one side, the only glow is inside the lamp glass; no bloom halos, no dawn warmth",
+ "avoid": [
+  "sea blue / cerulean signal-lamp look (premarket-2026-12-17)",
+  "navy / violet velvet grounds (V-04)",
+  "full-bleed hot magenta (V-02)",
+  "cream / yellow paper grounds (evening-2026-12-11)",
+  "crimson world (postmarket-2026-12-16)",
+  "teal / mint grounds",
+  "dawn / sunrise light",
+  "Nvidia green, Micron blue"
+ ],
+ "approved": [
+  "#EE5520",
+  "#A8231A",
+  "#F9B52C",
+  "#2350D2",
+  "#16379C",
+  "#186A40",
+  "#EDEDE9",
+  "#E0E1DC",
+  "#17191E",
+  "#55595F",
+  "#F7F7F4"
+ ],
+ "approved_note": "chrome hexes from the colorist's own chrome tokens."
+}

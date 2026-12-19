@@ -1,0 +1,181 @@
+{
+ "title": "India's US tariff: 25% or 17%? Decided this week.",
+ "story": "midday-2026-11-30",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "midday-2026-11-30",
+ "created": "2026-11-30",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/editor-assets/midday-2026-11-30/cover-bm-20261128-191440-shots-49-midday-2026-11-30.jpg",
+  "ig-DTuwsd6DuuV"
+ ],
+ "referenceNotes": [
+  {
+   "ref": "bookmark 20261128-191440-shots-49 (tote bag)",
+   "took": "the composition (a headless back-three-quarter crop, a cotton tote hanging from the shoulder, the arm and hand at its left edge), the vertical light-to-dark gradient dye on the cloth, and the editor's note: the bag's print becomes the headline"
+  },
+  {
+   "ref": "ig-DTuwsd6DuuV (50 design styles)",
+   "took": "Swiss grammar: a flush-left grotesk stack where one numeral line is the picture, nothing decorative around it"
+  }
+ ],
+ "concepts": [
+  {
+   "name": "The bag is the shipment",
+   "from": "bookmark 20261128-191440-shots-49 + story",
+   "recipe": "cotton-weave (own) under a code-drawn figure and tote",
+   "ground": "harbour-teal field; the bag dyed from pale sea-glass to deep petrol, the print cream; one counter-colour on the 17 only",
+   "display": "Instrument Sans 700 at 80% width (a real condensed axis)",
+   "focal": "the tote's print: 25% or 17%?",
+   "newMove": "headline-screenprinted-on-a-tote",
+   "why": "India's tariff falls on cotton goods, shirts and towels: a cotton tote carrying them to the US is the story's own object, and the price of that trip is printed on it"
+  },
+  {
+   "name": "Departure board",
+   "from": "story",
+   "recipe": "typeset split-flap board (document medium)",
+   "ground": "dark board, pale flaps, the counter-colour on the India row",
+   "display": "Big Shoulders-like condensed on flaps",
+   "focal": "the India row's tariff flaps mid-turn between 25 and 17",
+   "newMove": "flap-mid-turn-between-two-rates",
+   "why": "rows of shipments (Dhaka shirts 18%, Delhi shirts 25% or 17%) make the rival line-up without a bar chart; the US team's 2 Dec flight as the last row"
+  },
+  {
+   "name": "The one-point cut",
+   "from": "story",
+   "recipe": "type as picture + two duotone photo halves",
+   "ground": "hard split, cool half and warm-ink half",
+   "display": "a giant cropped 1 as the dividing wall",
+   "focal": "the 1 between India 17 and Bangladesh 18",
+   "newMove": "giant-cropped-1-as-the-split",
+   "why": "the whole edge is 1 point; but it gives the answer away and is slide 2's job, so the cover keeps the question"
+  }
+ ],
+ "chosen": "The bag is the shipment",
+ "moves": [
+  "headline-screenprinted-on-a-tote",
+  "headless-back-three-quarter-crop",
+  "dip-dye-gradient-cloth",
+  "plain-weave-overlay-map",
+  "exports-peek-from-the-bag",
+  "flat-customs-label-on-the-bag",
+  "sheen-breath-cover-loop"
+ ],
+ "newMove": "headline-screenprinted-on-a-tote",
+ "palette": "colour tokens come from color.json (the colorist): harbour-shrimp-one-point",
+ "fonts": {
+  "display": "Instrument Sans 600/700, width 80–88% (the print on the bag)",
+  "body": "Satoshi 500/700 (the customs label)"
+ },
+ "layers": [
+  {
+   "recipe": "cotton-weave",
+   "out": "weave.png",
+   "pitch": 3.2,
+   "slub": 0.6,
+   "seed": 11,
+   "folds": [
+    [
+     300,
+     40,
+     0.35
+    ],
+    [
+     395,
+     26,
+     -0.45
+    ],
+    [
+     610,
+     60,
+     0.25
+    ],
+    [
+     720,
+     30,
+     -0.35
+    ],
+    [
+     860,
+     36,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "25%",
+   "cite": "US Trade Representative release, 25 Nov 2026 ('tariffs of up to 25 percent on all goods of India'), einpresswire.com/article/958999346 + ustr.gov India FRN; Baker McKenzie Global Import Blog, 25 Nov 2026"
+  },
+  {
+   "text": "17%",
+   "cite": "US Trade Representative release, 25 Nov 2026 (17% 'were India to reach an Agreement on Reciprocal Trade'); Baker McKenzie table + CM Trade Law, 25 Nov 2026"
+  },
+  {
+   "text": "Decided this week",
+   "cite": "talks in New Delhi 30 Nov to 2 Dec 2026: input article (PTI) + Business Today, 30 Nov 2026; the rates are a proposal (comments due 5 Jan 2027, hearings 25 Jan 2027: USTR release + Baker McKenzie + KPMG)"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": true,
+  "tension": "decided",
+  "focal": "a cotton tote bag on a shoulder, its print reading 25% or 17%?",
+  "oneThing": "This week's talks decide whether India's goods pay a 25% or a 17% US tariff.",
+  "gap": "Why does a deal move it 8 points, and who pays less than India today?",
+  "typePx": 239,
+  "contrast": 11.7,
+  "score": 5,
+  "style": "code-drawn illustration with a printed-cloth texture: product-on-a-person poster, Swiss flush-left print",
+  "build": "code",
+  "face": "none (headless crop)",
+  "route": "code-rebuild",
+  "story": {
+   "news": "The US proposed a tariff of up to 25% on Indian goods, cut to 17% if India signs a trade deal; talks run in Delhi 30 Nov to 2 Dec",
+   "shows": "a cotton tote, the kind India sends to US shops, hanging from a shoulder with a towel and a shirt collar inside; its print reads India's US tariff 25% or 17%?",
+   "mode": "mix",
+   "why": "the tariff falls on exactly these goods (garments, towels, cotton): the bag is the shipment, and the price of its trip to the US is printed on it, with the deal's number in the counter-colour"
+  },
+  "world": {
+   "place": "India's exports as one cotton tote on its way to a US shop: the shoulder carrying it is the exporter",
+   "number": "the tariff is printed on the bag itself, 25% in cream and the deal's 17% in coral: the tax travels with the goods",
+   "props": "a folded towel and a shirt collar peeking from the bag (towel and garment exporters), a flat customs label 'Made in India / Ship to: United States' stuck on the bag",
+   "headline": "the picture alone says it: an Indian cotton bag bound for the US, and two prices on it; which one it pays is still open"
+  },
+  "inspiration": [
+   {
+    "ref": "bookmark 20261128-191440-shots-49",
+    "took": "headless back-three-quarter crop, the tote on the shoulder, the dip-dye gradient cloth, the print in the bag's dark lower half (the editor's note: replace the bag's text with a headline)",
+    "ours": "rebuilt in code at full size in the colorist's harbour palette: the claim as the print, the coral 17, the towel and shirt inside, the flat Made in India customs label; none of the original's words or brand"
+   },
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "Swiss flush-left grotesk stack, one numeral line as the picture",
+    "ours": "the 25% / 17% stack on cloth, a true condensed width"
+   }
+  ],
+  "artwork": {
+   "offered": 50,
+   "looked": "20261128-191440-shots-49, 20261128-191440-shots-18, 20261128-191440-shots-01",
+   "chose": "bm-20261128-191440-shots-49-midday-2026-11-30",
+   "why": "The share was 40% of the last 10 posts, so this post takes a picture. The tote bag fits best: a cotton bag is India's own export to the US (garments, towels), the editor's note asks for a headline on the bag, and its teal dip-dye already sits in today's harbour palette. shots-18 (a tin held in two hands) was the shrimp route but its red-gold label fights the palette; shots-01 (two billboards) suits two stories, not one duel.",
+   "taste": {
+    "from": [
+     "20261128-191440-shots-49",
+     "20261128-191440-shots-18"
+    ],
+    "took": "the product on a person as the poster, the object's own print carrying the words (shots-18's label-as-hero)"
+   }
+  },
+  "lineage": "From the tote picture: the crop (headless, back three-quarter, hand at the bag's left edge), the cloth's light-to-dark dye and the print in its dark half. Note taken: the bag's text became the headline. Added: the claim with a coral 17, a towel and shirt collar inside the bag, a flat Made in India customs label, a woven-cotton texture, the harbour palette, a full-size code redraw (the 504 px picture never reaches the post).",
+  "contrastNote": "measured on poster.png: cream print vs the cloth between the letters; hero line 11.7, lead line 7.7, last line 12.7"
+ }
+}

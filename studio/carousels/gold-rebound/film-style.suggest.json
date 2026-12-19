@@ -1,0 +1,121 @@
+{
+ "slug": "carousel:gold-rebound",
+ "date": "2026-11-27",
+ "story": [
+  "commodity"
+ ],
+ "sector": [
+  "metals"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "map-explainer",
+   "score": 10.25,
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity",
+    "sector metals"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "satellite-briefing",
+   "score": 10.25,
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity",
+    "sector metals"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "circuit-board",
+   "score": 6.75,
+   "name": "Circuit Board",
+   "category": "Light & Lines",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story commodity"
+   ],
+   "idea": "rivers become copper traces — power from plant to plug",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "flow-field",
+   "score": 6.75,
+   "name": "Flow-field Wind Lines",
+   "category": "Light & Lines",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story commodity"
+   ],
+   "idea": "thousands of wind lines — FII/DII money flows, capital rushing in or out",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  },
+  {
+   "style": "ipad-sketch",
+   "score": 6.75,
+   "name": "Tablet Sketch Explainer",
+   "category": "Sketch & Board",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story commodity"
+   ],
+   "idea": "tablet sketch follows a product back to its source",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  }
+ ],
+ "wildcard": {
+  "style": "watercolor",
+  "score": 5.25,
+  "name": "Watercolor Brush",
+  "category": "Painting & Illustration",
+  "sections": [
+   "S3"
+  ],
+  "prior": 1,
+  "why": [
+   "story commodity"
+  ],
+  "idea": "follow a commodity across the land in one painted move (monsoon → sugar → ethanol)",
+  "needs": [],
+  "tone": "light",
+  "story_hits": 1
+ },
+ "resting": {}
+}

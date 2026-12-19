@@ -1,0 +1,35 @@
+{
+  "_comment": "DEMO DATA — fictional company, invented closes. Real reels: every close in `checks` read off NSE AND Yahoo Finance.",
+  "ticker": "ACME.NS",
+  "readAt": "2026-09-25",
+  "corporateActions": "none (demo)",
+  "lastTrade": "2026-09-24",
+  "traded": true,
+  "windowLabel": "YEAR TO DATE",
+  "reactionLabel": "SINCE THE DEAL · 2 SESSIONS",
+  "splitDate": "2026-09-22",
+  "points": [
+    { "date": "2025-12-31", "close": 1000.0 },
+    { "date": "2026-01-30", "close": 982.4 },
+    { "date": "2026-02-27", "close": 941.0 },
+    { "date": "2026-03-19", "close": 902.7 },
+    { "date": "2026-03-31", "close": 868.2 },
+    { "date": "2026-04-30", "close": 884.9 },
+    { "date": "2026-05-29", "close": 842.1 },
+    { "date": "2026-06-30", "close": 811.6 },
+    { "date": "2026-07-31", "close": 826.3 },
+    { "date": "2026-08-27", "close": 771.8 },
+    { "date": "2026-09-22", "close": 729.5 },
+    { "date": "2026-09-23", "close": 741.2 },
+    { "date": "2026-09-24", "close": 754.3 }
+  ],
+  "events": [
+    { "date": "2026-03-19", "label": "19 MAR · Q4 miss" },
+    { "date": "2026-08-27", "label": "27 AUG · sale talks" }
+  ],
+  "checks": [
+    { "date": "2025-12-31", "nse": 1000.0, "yahoo": 1000.0 },
+    { "date": "2026-09-22", "nse": 729.5, "yahoo": 729.5 },
+    { "date": "2026-09-24", "nse": 754.3, "yahoo": 754.3 }
+  ]
+}

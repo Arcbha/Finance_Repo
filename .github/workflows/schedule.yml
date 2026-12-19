@@ -1,0 +1,96 @@
+# The hourly scheduler for carousel-kind posts (editor 2026-11-26: "carousels: everything from the app"). At :45 IST every hour
+# it starts every due carousel / poster / premarket / postmarket / deep-dive menu / midday / evening run (studio/schedule: recurring.json + items from RM Inbox →
+# Newsroom → Schedule) and hands each to the build-now Action as a request — so they use the Claude account pool with
+# failover (engine/claude_run.sh) and show in RM Inbox's live bar. Reels and custom runs stay with /run-due (no scheduled task: by hand or a one-shot task). Second clock: the RM kick tasks → engine/kick.sh.
+# No Claude here: a few seconds of Python when nothing is due.
+name: schedule
+on:
+  schedule:
+    # Off the :00/:30 minutes, where GitHub drops most scheduled events (27 Nov: 2 of ~25 fired, E-057/E-059). Each timer
+    # fires a few minutes AFTER its run's start time, because schedule.py only queues a run once its time has come.
+    - cron: '17 * * * *'            # :47 IST hourly catch-up
+    - cron: '33 1 * * 1-5'          # 07:03 IST Mon–Fri — the pre-market carousel (run at 07:00)
+    - cron: '53 9 * * 1-5'          # 15:23 IST Mon–Fri — the post-market carousel (run at 15:20)
+    - cron: '33 5 * * *'           # 11:03 IST every day — the daily flow chart reel (run at 11:00, editor 2026-12-10)
+    - cron: '3 6,7 * * *'           # 11:33 / 12:33 IST every day — midday deep-dive menu and build (also weekends/holidays, editor 2026-11-29)
+    - cron: '3 13,14 * * 1-5'       # 18:33 / 19:33 IST Mon–Fri — evening deep-dive menu and build (studio/schedule/DEEPDIVE.md)
+  workflow_dispatch:
+concurrency:
+  group: schedule
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  due:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        # editor 2026-12-08 (Actions minutes): the repo is ~3 GB and this job reads only text/JSON, so skip every media file (blobless +
+        # sparse by extension, ~6 s instead of ~140 s). Tested: ingest / whitepaper / github-queue / autoqueue / more give the same
+        # result as a full checkout (WHITEPAPER.md byte-identical). A new media extension just stays out of this job's tree.
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !*.png
+            !*.jpg
+            !*.jpeg
+            !*.webp
+            !*.gif
+            !*.mp4
+            !*.mov
+            !*.webm
+            !*.wav
+            !*.mp3
+            !*.woff2
+            !*.ttf
+            !*.otf
+            !*.glb
+            !*.hdr
+            !*.pdf
+            !*.zip
+            !/studio/reels/
+          sparse-checkout-cone-mode: false
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Queue what is due
+        id: q
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"   # jobs.py autoqueue reads claude/* branches
+          python engine/schedule.py ingest
+          python engine/whitepaper.py || true          # RM Inbox → More → Rulebook stays in step with the repo
+          n=$(python engine/schedule.py github-queue | tee /dev/stderr | sed -n 's/^QUEUED //p')
+          c=$(python engine/jobs.py autoqueue | tee /dev/stderr | sed -n 's/^QUEUED //p') || c=0   # chat runs that stopped → continue (2026-11-28)
+          echo "n=$(( ${n:-0} + ${c:-0} ))" >> "$GITHUB_OUTPUT"
+      - name: Commit, push, start the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "rm-scheduler[bot]"
+          git config user.email "rm-scheduler-bot@users.noreply.github.com"
+          git add -A studio/schedule studio/artwork studio/WHITEPAPER.md news/deepdive
+          if git diff --cached --quiet; then echo "nothing due"
+          else
+            git commit -q -m "schedule: ${{ steps.q.outputs.n }} run(s) queued for build-now"
+            url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+            for i in 1 2 3 4; do
+              git push -q "$url" HEAD:main && break
+              git pull -q --rebase "$url" main; sleep $((i*3))
+            done
+          fi
+          # a push made with the workflow token starts no other workflow, so start build-now explicitly
+          # watchdog (E-088): start build-now / chat whenever anything waits — also requests a failed dispatch left behind
+          [ "$(python3 engine/build_now.py more)" = "yes" ] && bash engine/dispatch.sh build-now.yml "requests waiting (schedule)"
+          [ "$(python3 engine/chat.py more)" = "yes" ] && bash engine/dispatch.sh chat.yml "chat messages waiting"
+          true

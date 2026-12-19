@@ -1,0 +1,71 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "2 December · Close",
+   "px": 30,
+   "l": 74,
+   "r": 351,
+   "t": 120,
+   "b": 150,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The Sensex fell 1%.",
+   "px": 119.763,
+   "l": 70,
+   "r": 1006.5,
+   "t": 190,
+   "b": 309.765625,
+   "cite": "Sensex −1.01% at 83,630.69: Kotak Neo close report + Mint (fall past 1%, 2nd day)",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Cabinet Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Who pushed it?",
+   "px": 96,
+   "l": 72,
+   "r": 709.125,
+   "t": 334,
+   "b": 430,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Cabinet Grotesk"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "art-x4.png",
+   "nat": [
+    2056,
+    1584
+   ],
+   "shown": [
+    1180,
+    909
+   ],
+   "up": 1.15,
+   "ok": false
+  }
+ ]
+}

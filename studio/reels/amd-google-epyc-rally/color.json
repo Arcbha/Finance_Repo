@@ -1,0 +1,25 @@
+{
+  "theme": "noir",
+  "accent": "#B07CFF",
+  "accentHi": "#EFE4FF",
+  "accentDeep": "#5A2BD6",
+  "counter": "#FF5A3C",
+  "ground": [
+    "#10202A",
+    "#0B0D10",
+    "#070504"
+  ],
+  "type": "#EEE8FA",
+  "typeWarm": "#F5EADC",
+  "grade_vf": "eq=contrast=1.08:saturation=1.1:gamma=0.97,curves=all='0/0 0.1/0.06 0.5/0.52 0.88/0.93 1/1':r='0/0 0.15/0.14 1/1',colorbalance=rs=0.03:bs=-0.01:rm=0.01:bm=0.0:rh=-0.01:bh=0.02,vignette=PI/5,noise=alls=7:allf=t",
+  "why": "A warm-dark room lit by one cool pool of light; the only thing that glows is EUV violet — the ultraviolet light chips like AMD's are printed with — and ember coral appears only when the stake turns to loss.",
+  "signals": {
+    "move": "+13.3% in a day: hot, saturated, emissive",
+    "news": "deal (Google picks AMD's EPYC): clean, bright",
+    "brand": "AMD's own red stays out of the accent; coral is held for loss",
+    "sector": "semiconductors: lithography light, glass, cleanroom cool",
+    "moment": "none forced",
+    "hook_word": "JUMPED: light bursting out of glass",
+    "revision": "2026-11-10 v3: jade → EUV violet, because the jade hook measured too close to the rejected LithoHook (colour 0.648); type + glass tinted lavender-white (the UV lamp) instead of cyan-white"
+  }
+}

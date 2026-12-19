@@ -1,0 +1,129 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "₹ ?",
+   "px": 48,
+   "l": 442.9613037109375,
+   "r": 521.3807373046875,
+   "t": 941.3348388671875,
+   "b": 1019.6048583984375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "HIGH COURT · 27 NOV",
+   "px": 13,
+   "l": 493.9814147949219,
+   "r": 646.9387817382812,
+   "t": 976.8446044921875,
+   "b": 1065.335205078125,
+   "cite": "F2: ETV Bharat (verbatim) + input article",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "SUBJECT TO FINAL ORDERS",
+   "px": 13,
+   "l": 490.35980224609375,
+   "r": 665.9960327148438,
+   "t": 986.2139892578125,
+   "b": 1086.2601318359375,
+   "cite": "F2: ETV Bharat (verbatim) + input article",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Noel Tata Tata Trusts chairman",
+   "px": 20,
+   "l": 860,
+   "r": 1055.65625,
+   "t": 1150,
+   "b": 1198,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Venu Srinivasan Tata Sons director",
+   "px": 20,
+   "l": 652,
+   "r": 823.1875,
+   "t": 524,
+   "b": 572,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "N. Chandrasekaran Tata Sons chairman",
+   "px": 20,
+   "l": 819.5,
+   "r": 1004.203125,
+   "t": 468,
+   "b": 516,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

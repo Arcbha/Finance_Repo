@@ -1,0 +1,1395 @@
+{
+ "slug": "eaaa-india-alternatives-q2",
+ "duration": 41.481,
+ "voiceEnd": 42.644,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "paper",
+  "label": "newsprint, black ink, marigold marker",
+  "dark": false,
+  "canvas": [
+   "#f6f2e8",
+   "#eee7d8",
+   "#e2d9c6"
+  ],
+  "ink": "#151413",
+  "inkRGB": "21,20,19",
+  "sub": "#6f685c",
+  "shadowRGB": "40,30,20",
+  "accent": "#f5b301",
+  "accentRGB": "245,179,1",
+  "accentHi": "#ffd65c",
+  "onAccent": "#151413",
+  "surf0": "#fcfaf4",
+  "surf1": "#f5f0e5",
+  "track": "#e3dccd",
+  "chip": "#efe8da",
+  "line": "#e6dfd1",
+  "gain": "#237a4b",
+  "gainRGB": "35,122,75",
+  "gainHi": "#7cc79c",
+  "loss": "#c9231a",
+  "lossRGB": "201,35,26",
+  "lossHi": "#f07a6c",
+  "field": [
+   "#e29a00",
+   "#f5b301",
+   "#ffd866"
+  ],
+  "fieldGlow": "#fff6d6",
+  "fieldDeep": "#a86d00",
+  "onField": "#151413",
+  "onFieldRGB": "21,20,19",
+  "cells": "90,60,0",
+  "cellsBg": [
+   "#f5b301",
+   "#c98a00",
+   "#5a3b00"
+  ],
+  "capGlow": "246,242,232",
+  "capField": [
+   "#151413",
+   "#151413",
+   "#9e170d",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffd65c",
+   "#ff9a8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#151413",
+  "capLight": [
+   "#151413",
+   "#151413",
+   "#c9231a",
+   "#237a4b"
+  ],
+  "capMarker": true,
+  "fieldCapMode": "blue"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "step",
+   "at": 2.453,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 4.478,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 6.338,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 9.748,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 11.162,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 13.063,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 14.298,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 16.284,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 17.845,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 19.2,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 21.07,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 23.545,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 23.87,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 28.99,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 29.183,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 33.876,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 35.369,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 37.548,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 39.781,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 40.106,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  }
+ ],
+ "broll": [],
+ "localShots": [
+  "FundVault",
+  "LedgerPost",
+  "ShadowShow"
+ ],
+ "localFiles": [
+  "FundVault",
+  "LedgerPost",
+  "LedgerWorld",
+  "ShadowShow"
+ ],
+ "background": null,
+ "novelty": [
+  {
+   "id": "shadow-theatre-hook",
+   "kind": "shot",
+   "what": "the hook as a shadow play: leather word-puppets cast on a lamp-lit cloth; the 140% is a shadow bigger than what casts it"
+  },
+  {
+   "id": "depth-focus-leader",
+   "kind": "camera",
+   "what": "words arrive out of depth: a shadow shrinks from a vast soft haze to a hard edge as its puppet meets the cloth (m = D/(D-z) physics)"
+  },
+  {
+   "id": "cloth-slap-impact",
+   "kind": "transition",
+   "what": "the stake word smacked against a backlit cloth: the fabric bellies and rings of lamplight run out through the weave"
+  },
+  {
+   "id": "lamp-draw-back-exit",
+   "kind": "transition",
+   "what": "the lamp is pulled away: every shadow tightens toward true size and the cloth becomes an even pale wash for the next world"
+  },
+  {
+   "id": "coin-iris-mint",
+   "kind": "transition",
+   "what": "the hook's last frame is minted: a coin rim irises in and shrinks the whole lit cloth onto a small brass coin while ledger paper floods in outside it"
+  },
+  {
+   "id": "ledger-post-sum",
+   "kind": "shot",
+   "what": "the explainer as an account book: a coin struck ₹5, the 140% lifted off its rim into a × row, a double-ruled total struck as a ₹7 coin 1.4× the size"
+  },
+  {
+   "id": "coin-pen-chart",
+   "kind": "shot",
+   "what": "the payout coin is the pen: it rolls along and draws the price line, then is squashed to its true height in rupees on that chart"
+  },
+  {
+   "id": "fund-vault-cutaway",
+   "kind": "shot",
+   "what": "a closed-ended fund as a cut-away steel vault: capital calls through investor valves, drawdown pipes to a loan file, an office tower and a toll plaza, flows reversing as they pay back, a yearly ratchet clicking fee coins out"
+  },
+  {
+   "id": "coin-dive-match",
+   "kind": "transition",
+   "what": "dive into the last shot's coin until its brass fills the frame, then pull back out of the same coin inside a new world"
+  },
+  {
+   "id": "rupee-coin-eclipse",
+   "kind": "shot",
+   "what": "a pierced rupee-coin puppet eclipses the lamp on its way to the cloth: the flame gutters twice, then the ₹ shows in lamplight through the leather"
+  }
+ ],
+ "signature": "ShadowShow",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "ShadowShow",
+   "in": null,
+   "props": {
+    "company": "EAAA",
+    "name": "EDELWEISS ALTERNATIVES",
+    "ticker": "NSE: EDELALTS",
+    "figure": {
+     "value": 140,
+     "unit": "% of face value",
+     "display": "140%",
+     "basis": "₹7 / ₹5 face value = 140 %",
+     "sources": [
+      "Company press release 2026-11-11 in the results filing: 'interim dividend of ₹7 per equity share (140%) of face value ₹5 each'",
+      "hdfcsky.com 2026-11-11 (140% of the ₹5 face value)"
+     ]
+    },
+    "stake": "DIVIDEND",
+    "kinetic": true,
+    "aroll": true
+   },
+   "at": {
+    "in": 0.0,
+    "name": 0.2,
+    "alt": 1.007,
+    "declared": 1.863,
+    "figure": 2.633,
+    "figEnd": 3.745,
+    "stake": 3.648,
+    "stakeEnd": 4.327
+   }
+  },
+  {
+   "type": "LedgerPost",
+   "in": null,
+   "props": {
+    "face": {
+     "value": 5,
+     "unit": "₹",
+     "display": "₹5 FACE VALUE",
+     "sources": [
+      "Company filing 2026-11-11 (equity share of face value ₹5 each)",
+      "chittorgarh.com IPO page (face value ₹5 per share)"
+     ]
+    },
+    "dps": {
+     "value": 7,
+     "unit": "₹ per share",
+     "display": "₹7 / SHARE",
+     "basis": "second interim dividend FY2026-27, declared 11 Nov 2026",
+     "sources": [
+      "Company filing 2026-11-11 'Declaration of Interim Dividend and Intimation of Record Date' — bseindia.com/xml-data/corpfiling/AttachLive/1d00774b-a369-41bf-8d2d-8b4573e5434b.pdf",
+      "hdfcsky.com/news/edelweiss-alternatives-shares-gain-4-2percent-as-profit-rises-27-percent (2026-11-11: 'second interim dividend of ₹7 per equity share')",
+      "multibagg.ai 2026-11-11 'Edelweiss Alternatives adds roads, office and chip exposure' (₹7 per equity share, face value ₹5)"
+     ]
+    },
+    "pct": {
+     "value": 140,
+     "unit": "% of face value",
+     "display": "140%",
+     "basis": "₹7 / ₹5 face value = 140 %",
+     "sources": [
+      "Company press release 2026-11-11 in the results filing: 'interim dividend of ₹7 per equity share (140%) of face value ₹5 each'",
+      "hdfcsky.com 2026-11-11 (140% of the ₹5 face value)"
+     ]
+    },
+    "issue": {
+     "value": 1665,
+     "unit": "₹ per share",
+     "display": "IPO ₹1,665",
+     "basis": "IPO issue price (100% offer for sale of 72,07,207 shares, ₹1,200 Cr); listed 2 Nov 2026",
+     "sources": [
+      "Company filing to NSE/BSE 2026-11-11 (consolidated results, note 2): 'offer for sale of 72,07,207 equity shares of face value Rs. 5 each at an issue price of Rs. 1665 per share … listed … on November 2, 2026' — bseindia.com/xml-data/corpfiling/AttachLive/5096e640-47cd-41f5-a6f7-dfc34a12608b.pdf",
+      "chittorgarh.com/ipo/eaaa-india-alternatives-ipo/2061 (issue price ₹1,665, band ₹1,585–1,665, listing Mon 2 Nov 2026)",
+      "5paisa.com/blog/eaaa-india-alternatives-ipo-listing (issue price ₹1,665)"
+     ]
+    },
+    "stock": {
+     "symbol": "EAAA India Alternatives",
+     "first": 1727.8,
+     "last": 1746.0,
+     "firstDate": "2026-11-02",
+     "lastDate": "2026-11-11",
+     "pct": 1.0534,
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2026-11-02",
+       "close": 1727.8
+      },
+      {
+       "date": "2026-11-03",
+       "close": 1722.3
+      },
+      {
+       "date": "2026-11-04",
+       "close": 1689.9
+      },
+      {
+       "date": "2026-11-05",
+       "close": 1700.1
+      },
+      {
+       "date": "2026-11-06",
+       "close": 1682.2
+      },
+      {
+       "date": "2026-11-09",
+       "close": 1695.5
+      },
+      {
+       "date": "2026-11-11",
+       "close": 1746.0
+      }
+     ]
+    },
+    "nifty": {
+     "symbol": "Nifty 50",
+     "first": 23440.8,
+     "last": 25255.05,
+     "firstDate": "2026-11-02",
+     "lastDate": "2026-11-11",
+     "pct": 7.7397,
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2026-11-02",
+       "close": 23440.8
+      },
+      {
+       "date": "2026-11-03",
+       "close": 23810.85
+      },
+      {
+       "date": "2026-11-04",
+       "close": 23960.6
+      },
+      {
+       "date": "2026-11-05",
+       "close": 24536.6
+      },
+      {
+       "date": "2026-11-06",
+       "close": 25030.35
+      },
+      {
+       "date": "2026-11-09",
+       "close": 25044.65
+      },
+      {
+       "date": "2026-11-11",
+       "close": 25255.05
+      }
+     ]
+    },
+    "record": {
+     "value": 20261117,
+     "unit": "yyyymmdd",
+     "display": "RECORD DATE 17 NOV",
+     "basis": "record date for the ₹7 interim dividend (Tue 17 Nov 2026); screen-only fact tag, never a countdown or a reason to act",
+     "sources": [
+      "Company filing 2026-11-11 (Regulation 42): 'fixed the Record Date as Tuesday, November 17, 2026'",
+      "screener.in/company/EDELALTS/consolidated (announcements: second interim dividend ₹7, record date 17 Nov 2026)"
+     ]
+    },
+    "faceLabel": "FACE VALUE",
+    "divLabel": "DIVIDEND",
+    "perLabel": "/ SHARE",
+    "niftyLabel": "NIFTY",
+    "ipoLabel": "IPO",
+    "kinetic": true,
+    "aroll": true,
+    "explain": true
+   },
+   "at": {
+    "in": 4.478,
+    "but": 4.598,
+    "five": 5.621,
+    "face": 6.338,
+    "so": 7.425,
+    "seven": 7.877,
+    "share": 8.906,
+    "the": 9.748,
+    "stock": 10.007,
+    "pct": 10.982,
+    "ipo": 11.813,
+    "price": 12.072,
+    "end": 12.416
+   }
+  },
+  {
+   "type": "FundVault",
+   "in": null,
+   "props": {
+    "dps": {
+     "value": 7,
+     "unit": "₹ per share",
+     "display": "₹7 / SHARE",
+     "basis": "second interim dividend FY2026-27, declared 11 Nov 2026",
+     "sources": [
+      "Company filing 2026-11-11 'Declaration of Interim Dividend and Intimation of Record Date' — bseindia.com/xml-data/corpfiling/AttachLive/1d00774b-a369-41bf-8d2d-8b4573e5434b.pdf",
+      "hdfcsky.com/news/edelweiss-alternatives-shares-gain-4-2percent-as-profit-rises-27-percent (2026-11-11: 'second interim dividend of ₹7 per equity share')",
+      "multibagg.ai 2026-11-11 'Edelweiss Alternatives adds roads, office and chip exposure' (₹7 per equity share, face value ₹5)"
+     ]
+    },
+    "fpaum": {
+     "value": 49164,
+     "unit": "₹ crore",
+     "display": "₹49,164 Cr",
+     "basis": "fee-paying AUM at 30 Sep 2026 (₹38,552 Cr a year earlier)",
+     "sources": [
+      "Company press release 2026-11-11 in the results filing ('grew to ₹49,164 Cr as at September 30, 2026 from ₹38,552 Cr a year earlier, representing a growth of 28% YoY')",
+      "hdfcsky.com 2026-11-11 (₹49,164 crore vs ₹38,552 crore, 28%)",
+      "multibagg.ai 2026-11-11 (₹49,164 crore, up 28% from ₹38,552 crore)"
+     ]
+    },
+    "raiseLabel": "RAISE",
+    "deployLabel": "DEPLOY",
+    "feeLabel": "FEE",
+    "aroll": true,
+    "explain": true
+   },
+   "at": {
+    "in": 13.063,
+    "money": 13.906,
+    "fees": 14.683,
+    "raises": 15.501,
+    "big": 16.61,
+    "investors": 16.868,
+    "puts": 17.845,
+    "loans": 18.688,
+    "offices": 19.2,
+    "toll": 19.983,
+    "roads": 20.308,
+    "and": 21.07,
+    "charges": 21.329,
+    "every": 22.178,
+    "year": 22.57,
+    "end": 22.856
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": null,
+   "props": {
+    "title": "FEE-PAYING MONEY",
+    "value": {
+     "value": 49164,
+     "unit": "₹ crore",
+     "display": "₹49,164 Cr",
+     "basis": "fee-paying AUM at 30 Sep 2026 (₹38,552 Cr a year earlier)",
+     "sources": [
+      "Company press release 2026-11-11 in the results filing ('grew to ₹49,164 Cr as at September 30, 2026 from ₹38,552 Cr a year earlier, representing a growth of 28% YoY')",
+      "hdfcsky.com 2026-11-11 (₹49,164 crore vs ₹38,552 crore, 28%)",
+      "multibagg.ai 2026-11-11 (₹49,164 crore, up 28% from ₹38,552 crore)"
+     ]
+    },
+    "sub": "+28% YoY"
+   },
+   "at": {
+    "in": 23.87
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": null,
+   "props": {
+    "title": "PROFIT",
+    "value": {
+     "value": 26.9,
+     "unit": "% YoY",
+     "display": "PROFIT +26.9%",
+     "basis": "consolidated net profit Q2 FY27 ₹88.10 Cr vs Q2 FY26 ₹69.43 Cr = +26.89 %; said as '27%'",
+     "sources": [
+      "Company filing 2026-11-11 consolidated results (net profit 88.10 vs 69.43); press release 'Q2FY27 PAT at ₹88 Cr, up 27%'",
+      "sahi.com 2026-11-11 ('₹88.1 crore compared to ₹69.43 crore', 26.89%); hdfcsky.com 2026-11-11 (Q2 PAT ₹88 crore, up 27%)"
+     ]
+    },
+    "sub": "REVENUE +12.9%"
+   },
+   "at": {
+    "in": 29.183
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": null,
+   "props": {
+    "title": "WATCH",
+    "value": {
+     "value": 49164,
+     "unit": "₹ crore",
+     "display": "₹49,164 Cr",
+     "basis": "fee-paying AUM at 30 Sep 2026 (₹38,552 Cr a year earlier)",
+     "sources": [
+      "Company press release 2026-11-11 in the results filing ('grew to ₹49,164 Cr as at September 30, 2026 from ₹38,552 Cr a year earlier, representing a growth of 28% YoY')",
+      "hdfcsky.com 2026-11-11 (₹49,164 crore vs ₹38,552 crore, 28%)",
+      "multibagg.ai 2026-11-11 (₹49,164 crore, up 28% from ₹38,552 crore)"
+     ]
+    },
+    "sub": "FEE-PAYING MONEY"
+   },
+   "at": {
+    "in": 33.876
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": null,
+   "props": {},
+   "at": {
+    "in": 39.781
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Edelweiss Alternatives declared",
+   "words": [
+    {
+     "t": "Edelweiss",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "Alternatives",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "declared",
+     "k": "",
+     "sp": false,
+     "at": 0.35
+    }
+   ],
+   "out": 2.453,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 2.453,
+   "text": "a 140% *dividend.*",
+   "words": [
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 2.453
+    },
+    {
+     "t": "140%",
+     "k": "",
+     "sp": true,
+     "at": 2.453
+    },
+    {
+     "t": "dividend.",
+     "k": "a",
+     "sp": false,
+     "at": 2.453
+    }
+   ],
+   "out": 4.598,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 4.598,
+   "text": "But that's on a ₹5",
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 4.598
+    },
+    {
+     "t": "that's",
+     "k": "",
+     "sp": true,
+     "at": 4.598
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 5.249
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 5.249
+    },
+    {
+     "t": "₹5",
+     "k": "",
+     "sp": false,
+     "at": 5.249
+    }
+   ],
+   "out": 6.338,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 6.338,
+   "text": "*face* *value,*",
+   "words": [
+    {
+     "t": "face",
+     "k": "a",
+     "sp": true,
+     "at": 6.338
+    },
+    {
+     "t": "value,",
+     "k": "a",
+     "sp": false,
+     "at": 6.338
+    }
+   ],
+   "out": 7.425,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 7.425,
+   "text": "so it's ₹7 a share.",
+   "words": [
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 7.425
+    },
+    {
+     "t": "it's",
+     "k": "",
+     "sp": true,
+     "at": 7.425
+    },
+    {
+     "t": "₹7",
+     "k": "",
+     "sp": true,
+     "at": 7.425
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 8.726
+    },
+    {
+     "t": "share.",
+     "k": "",
+     "sp": false,
+     "at": 8.726
+    }
+   ],
+   "out": 9.748,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 9.748,
+   "text": "The stock is about *5%*",
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 9.748
+    },
+    {
+     "t": "stock",
+     "k": "",
+     "sp": true,
+     "at": 9.748
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 10.398
+    },
+    {
+     "t": "about",
+     "k": "",
+     "sp": true,
+     "at": 10.398
+    },
+    {
+     "t": "5%",
+     "k": "a",
+     "sp": false,
+     "at": 10.398
+    }
+   ],
+   "out": 11.162,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 11.162,
+   "text": "above its IPO price.",
+   "words": [
+    {
+     "t": "above",
+     "k": "",
+     "sp": true,
+     "at": 11.162
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 11.162
+    },
+    {
+     "t": "IPO",
+     "k": "",
+     "sp": true,
+     "at": 11.813
+    },
+    {
+     "t": "price.",
+     "k": "",
+     "sp": false,
+     "at": 11.813
+    }
+   ],
+   "out": 13.063,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 13.063,
+   "text": "But the real money",
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 13.063
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 13.063
+    },
+    {
+     "t": "real",
+     "k": "",
+     "sp": true,
+     "at": 13.581
+    },
+    {
+     "t": "money",
+     "k": "",
+     "sp": false,
+     "at": 13.581
+    }
+   ],
+   "out": 14.298,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 14.298,
+   "text": "is in *fees.*",
+   "words": [
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 14.298
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 14.298
+    },
+    {
+     "t": "fees.",
+     "k": "a",
+     "sp": false,
+     "at": 14.298
+    }
+   ],
+   "out": 15.309,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 15.309,
+   "text": "It raises cash",
+   "words": [
+    {
+     "t": "It",
+     "k": "",
+     "sp": true,
+     "at": 15.309
+    },
+    {
+     "t": "raises",
+     "k": "",
+     "sp": true,
+     "at": 15.309
+    },
+    {
+     "t": "cash",
+     "k": "",
+     "sp": false,
+     "at": 15.309
+    }
+   ],
+   "out": 16.284,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 16.284,
+   "text": "from big investors,",
+   "words": [
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 16.284
+    },
+    {
+     "t": "big",
+     "k": "",
+     "sp": true,
+     "at": 16.284
+    },
+    {
+     "t": "investors,",
+     "k": "",
+     "sp": false,
+     "at": 16.284
+    }
+   ],
+   "out": 17.845,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 17.845,
+   "text": "puts it into loans,",
+   "words": [
+    {
+     "t": "puts",
+     "k": "",
+     "sp": true,
+     "at": 17.845
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 17.845
+    },
+    {
+     "t": "into",
+     "k": "",
+     "sp": true,
+     "at": 18.363
+    },
+    {
+     "t": "loans,",
+     "k": "",
+     "sp": false,
+     "at": 18.363
+    }
+   ],
+   "out": 19.2,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 19.2,
+   "text": "offices and toll roads,",
+   "words": [
+    {
+     "t": "offices",
+     "k": "",
+     "sp": true,
+     "at": 19.2
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 19.2
+    },
+    {
+     "t": "toll",
+     "k": "",
+     "sp": true,
+     "at": 19.983
+    },
+    {
+     "t": "roads,",
+     "k": "",
+     "sp": false,
+     "at": 19.983
+    }
+   ],
+   "out": 21.07,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 21.07,
+   "text": "and charges them *every* year.",
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 21.07
+    },
+    {
+     "t": "charges",
+     "k": "",
+     "sp": true,
+     "at": 21.07
+    },
+    {
+     "t": "them",
+     "k": "",
+     "sp": true,
+     "at": 21.07
+    },
+    {
+     "t": "every",
+     "k": "a",
+     "sp": true,
+     "at": 22.178
+    },
+    {
+     "t": "year.",
+     "k": "",
+     "sp": false,
+     "at": 22.178
+    }
+   ],
+   "out": 23.545,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 23.545,
+   "text": "That fee-paying money grew 28%,",
+   "words": [
+    {
+     "t": "That",
+     "k": "",
+     "sp": true,
+     "at": 23.545
+    },
+    {
+     "t": "fee-paying",
+     "k": "",
+     "sp": true,
+     "at": 23.545
+    },
+    {
+     "t": "money",
+     "k": "",
+     "sp": true,
+     "at": 23.545
+    },
+    {
+     "t": "grew",
+     "k": "",
+     "sp": true,
+     "at": 24.919
+    },
+    {
+     "t": "28%,",
+     "k": "",
+     "sp": false,
+     "at": 24.919
+    }
+   ],
+   "out": 26.878,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 26.878,
+   "text": "but costs grew far *slower,*",
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 26.878
+    },
+    {
+     "t": "costs",
+     "k": "",
+     "sp": true,
+     "at": 26.878
+    },
+    {
+     "t": "grew",
+     "k": "",
+     "sp": true,
+     "at": 26.878
+    },
+    {
+     "t": "far",
+     "k": "",
+     "sp": true,
+     "at": 27.853
+    },
+    {
+     "t": "slower,",
+     "k": "a",
+     "sp": false,
+     "at": 27.853
+    }
+   ],
+   "out": 28.99,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 28.99,
+   "text": "so profit rose 27%,",
+   "words": [
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 28.99
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 28.99
+    },
+    {
+     "t": "rose",
+     "k": "",
+     "sp": true,
+     "at": 29.641
+    },
+    {
+     "t": "27%,",
+     "k": "",
+     "sp": false,
+     "at": 29.641
+    }
+   ],
+   "out": 31.55,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 31.55,
+   "text": "*twice* as fast as revenue.",
+   "words": [
+    {
+     "t": "twice",
+     "k": "a",
+     "sp": true,
+     "at": 31.55
+    },
+    {
+     "t": "as",
+     "k": "",
+     "sp": true,
+     "at": 31.55
+    },
+    {
+     "t": "fast",
+     "k": "",
+     "sp": true,
+     "at": 31.55
+    },
+    {
+     "t": "as",
+     "k": "",
+     "sp": true,
+     "at": 32.459
+    },
+    {
+     "t": "revenue.",
+     "k": "",
+     "sp": false,
+     "at": 32.459
+    }
+   ],
+   "out": 33.876,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 33.876,
+   "text": "So the number to watch",
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 33.876
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 33.876
+    },
+    {
+     "t": "number",
+     "k": "",
+     "sp": true,
+     "at": 33.876
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 34.785
+    },
+    {
+     "t": "watch",
+     "k": "",
+     "sp": false,
+     "at": 34.785
+    }
+   ],
+   "out": 35.369,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 35.369,
+   "text": "isn't the 140%,",
+   "words": [
+    {
+     "t": "isn't",
+     "k": "",
+     "sp": true,
+     "at": 35.369
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 35.369
+    },
+    {
+     "t": "140%,",
+     "k": "",
+     "sp": false,
+     "at": 35.369
+    }
+   ],
+   "out": 37.548,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 37.548,
+   "text": "it's that fee-paying *money.*",
+   "words": [
+    {
+     "t": "it's",
+     "k": "",
+     "sp": true,
+     "at": 37.548
+    },
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 37.548
+    },
+    {
+     "t": "fee-paying",
+     "k": "",
+     "sp": true,
+     "at": 38.133
+    },
+    {
+     "t": "money.",
+     "k": "a",
+     "sp": false,
+     "at": 38.133
+    }
+   ],
+   "out": 39.781,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 39.781,
+   "text": "Save this for the next",
+   "words": [
+    {
+     "t": "Save",
+     "k": "",
+     "sp": true,
+     "at": 39.781
+    },
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 39.781
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 39.781
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 40.106
+    },
+    {
+     "t": "next",
+     "k": "",
+     "sp": false,
+     "at": 40.106
+    }
+   ],
+   "out": 40.106,
+   "style": "ledger-ink"
+  },
+  {
+   "in": 40.106,
+   "text": "big dividend headline.",
+   "words": [
+    {
+     "t": "big",
+     "k": "",
+     "sp": true,
+     "at": 40.106
+    },
+    {
+     "t": "dividend",
+     "k": "",
+     "sp": true,
+     "at": 40.106
+    },
+    {
+     "t": "headline.",
+     "k": "",
+     "sp": false,
+     "at": 40.106
+    }
+   ],
+   "out": 40.181,
+   "style": "ledger-ink"
+  }
+ ]
+}

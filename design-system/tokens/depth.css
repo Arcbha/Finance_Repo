@@ -1,0 +1,31 @@
+/* Light-mode editorial register — used by the explainer-reel surface
+   (paper canvas, ink display type, duotone photography, printed-grain
+   texture). This is a SECOND register alongside the dark app/chat UI in
+   colors.css — see readme.md "Two visual registers". Values copied
+   verbatim from production (depth-tokens.css in the source reel). */
+:root{
+--paper-hi:#FBFAF8;
+--paper-mid:#F7F6F3;
+--paper-lo:#EFEDE8;
+--paper-base:radial-gradient(125% 95% at 50% 40%, var(--paper-hi) 0%, var(--paper-mid) 52%, var(--paper-lo) 100%);
+--grain-opacity:0.04; /* @kind other */
+--grain-frequency:1.5; /* @kind other */
+--ink:#111318;
+--ink-cap:#0A0C10;
+--ink-base-stop:#252932;
+--ink-fill:linear-gradient(180deg, var(--ink-cap) 0%, var(--ink-base-stop) 100%);
+--accent-pos:#0A7A4F;
+--accent-neg:#C0392B;
+--muted:#8A8F98;
+--shadow-ramp:0 1px 2px rgba(17,19,24,0.05), 0 4px 12px rgba(17,19,24,0.07), 0 16px 40px rgba(17,19,24,0.09);
+--shadow-type:0 2px 3px rgba(17,19,24,0.12);
+--bloom-pos:drop-shadow(0 0 14px rgba(10,122,79,0.30)); /* @kind shadow */
+--bloom-neg:drop-shadow(0 0 14px rgba(192,57,43,0.30)); /* @kind shadow */
+--bloom-ink:drop-shadow(0 0 14px rgba(17,19,24,0.22)); /* @kind shadow */
+--blur-travel-max:6px;
+--travel-threshold:200px;
+--aberration-max:3px;
+--aberration-dur:0.2s; /* @kind other */
+--plane-bg-blur:2px;
+--plane-bg-opacity:0.6
+}

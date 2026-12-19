@@ -1,0 +1,433 @@
+{
+ "id": "flow-2026-12-11",
+ "about": "",
+ "theme": "lora",
+ "grammar": "split",
+ "orientation": "v",
+ "fps": 30,
+ "seconds": 6.25,
+ "scale": 4.6,
+ "palette": {
+  "bg": "#fbf7f1",
+  "ink": "#1a1716",
+  "marker": "#f7d353",
+  "green": {
+   "bar": "#23926d",
+   "band": "#bbddd2",
+   "dash": "#5f9c88",
+   "text": "#23926d"
+  },
+  "red": {
+   "bar": "#d04537",
+   "band": "#efc2bf",
+   "dash": "#c27b78",
+   "text": "#d04537"
+  },
+  "blue": {
+   "bar": "#3e75d4",
+   "band": "#c3d3f0",
+   "dash": "#6f8dc7"
+  },
+  "blue2": {
+   "bar": "#b0c5eb",
+   "band": "#d1def4",
+   "dash": "#8fa6d2"
+  },
+  "yellow": {
+   "bar": "#f1c83f",
+   "band": "#fae9bc",
+   "dash": "#d2b255"
+  },
+  "dark": {
+   "bar": "#454545",
+   "band": "#c9c9c9",
+   "dash": "#8a8a8a"
+  },
+  "lgrey": {
+   "bar": "#c3bfb7",
+   "band": "#e2ddda",
+   "dash": "#aaa59f"
+  }
+ },
+ "styles": {
+  "subtitle": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 13.5,
+   "i": 0
+  },
+  "takeaway": {
+   "f": "FV Inter",
+   "w": 800,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 10.1,
+   "i": 0
+  },
+  "top": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 30,
+   "lh": 1.1
+  },
+  "topNote": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 13.1,
+   "lh": 1.3
+  },
+  "bot": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 25.3,
+   "lh": 1.1
+  },
+  "botName": {
+   "f": "FV Inter",
+   "w": 600,
+   "s": 13.5,
+   "lh": 1.25
+  },
+  "botNote": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 11.2,
+   "lh": 1.25
+  },
+  "brandA": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 9
+  },
+  "brandL": {
+   "f": "FV Lora",
+   "w": 700
+  }
+ },
+ "title": {
+  "text": "Out of every ₹1 the Centre spends,\n**__24 paise__** is borrowed",
+  "x": 44,
+  "y": 212,
+  "o": {
+   "s": 40,
+   "lh": 0.92
+  },
+  "hlFrom": 58,
+  "hlTo": 100
+ },
+ "subtitle": {
+  "text": "Union Budget 2026-27 · where each ₹1 comes from and goes · paise",
+  "x": 44,
+  "y": 338
+ },
+ "columns": [
+  {
+   "id": "T",
+   "pos": 464,
+   "thick": 8,
+   "align": "start",
+   "start": 172,
+   "gap": 20,
+   "labelSide": "above",
+   "labelGapX": 8
+  },
+  {
+   "id": "M",
+   "pos": 617,
+   "thick": 8,
+   "align": "start",
+   "start": 172
+  },
+  {
+   "id": "B",
+   "pos": 935,
+   "thick": 8,
+   "align": "justify",
+   "start": 44,
+   "end": 676,
+   "labelSide": "below",
+   "labelGapX": 9
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tax",
+   "col": "T",
+   "value": 76,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "76p",
+      "s": "top",
+      "c": "green",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "taxes & other receipts",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "borrow",
+   "col": "T",
+   "value": 24,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "+24p",
+      "s": "top",
+      "c": "red",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "borrowed",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100,
+   "hub": true,
+   "segmented": "in",
+   "labelSide": "left",
+   "labelGap": 8,
+   "label": [
+    [
+     {
+      "t": "₹1",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "spent",
+      "s": "topNote"
+     }
+    ]
+   ],
+   "labelUnit": 0.01
+  },
+  {
+   "id": "interest",
+   "col": "B",
+   "value": 20,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "20p",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Interest",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "on the debt",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "states",
+   "col": "B",
+   "value": 37,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "37p",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "States & schemes",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "tax share, schemes",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cschemes",
+   "col": "B",
+   "value": 17,
+   "color": "blue2",
+   "label": [
+    [
+     {
+      "t": "17p",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Central",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "sector schemes",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "defence",
+   "col": "B",
+   "value": 11,
+   "color": "dark",
+   "label": [
+    [
+     {
+      "t": "11p",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Defence",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "armed forces",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "other",
+   "col": "B",
+   "value": 15,
+   "color": "lgrey",
+   "label": [
+    [
+     {
+      "t": "15p",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Other",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "subsidies, pensions",
+      "s": "botNote"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "tax",
+   "to": "hub",
+   "value": 76
+  },
+  {
+   "from": "borrow",
+   "to": "hub",
+   "value": 24
+  },
+  {
+   "from": "hub",
+   "to": "interest",
+   "value": 20
+  },
+  {
+   "from": "hub",
+   "to": "states",
+   "value": 37
+  },
+  {
+   "from": "hub",
+   "to": "cschemes",
+   "value": 17
+  },
+  {
+   "from": "hub",
+   "to": "defence",
+   "value": 11
+  },
+  {
+   "from": "hub",
+   "to": "other",
+   "value": 15
+  }
+ ],
+ "particles": {
+  "speed": 45,
+  "len": 11,
+  "thick": 2.4,
+  "density": 1.4
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Interest takes 20p, almost the 24p borrowed",
+  "source": "Source: Budget at a Glance 2026-27, Union Budget speech · Budget Estimates · paise per ₹1",
+  "x": 44,
+  "y": 1027,
+  "sourceDy": 33
+ },
+ "brand": {
+  "x": 548,
+  "y": 1034,
+  "r": 16,
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ],
+  "letter": "R"
+ },
+ "look": "B",
+ "topic": {
+  "subject": "Union Budget 2026-27 — the Centre's rupee",
+  "side": "macro"
+ },
+ "sources": [
+  {
+   "name": "Budget at a Glance 2026-27",
+   "url": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag1.pdf",
+   "figures": "rupee comes from / goes to (p.2-3)"
+  },
+  {
+   "name": "Union Budget 2026-27 speech",
+   "url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf",
+   "figures": "fiscal deficit, borrowing"
+  }
+ ]
+}

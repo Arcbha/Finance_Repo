@@ -1,0 +1,51 @@
+{
+  "currency": "INR",
+  "series": {
+    "RELIANCE": {
+      "display": "Reliance Industries",
+      "points": [
+        {"date": "2026-10-14", "close": 1174.60},
+        {"date": "2026-10-15", "close": 1215.00},
+        {"date": "2026-10-16", "close": 1211.20},
+        {"date": "2026-10-19", "close": 1202.00}
+      ]
+    },
+    "^NSEI": {
+      "display": "Nifty 50",
+      "points": [
+        {"date": "2026-10-14", "close": 22622.70},
+        {"date": "2026-10-15", "close": 22997.35},
+        {"date": "2026-10-16", "close": 23146.15},
+        {"date": "2026-10-19", "close": 22888.95}
+      ]
+    }
+  },
+  "checks": [
+    {"symbol": "RELIANCE", "date": "2026-10-14", "nse": 1174.60, "yahoo": 1174.60},
+    {"symbol": "RELIANCE", "date": "2026-10-15", "nse": 1215.00, "yahoo": 1215.00},
+    {"symbol": "RELIANCE", "date": "2026-10-16", "nse": 1211.20, "yahoo": 1211.20},
+    {"symbol": "RELIANCE", "date": "2026-10-19", "nse": 1202.00, "yahoo": 1202.00},
+    {"symbol": "^NSEI", "date": "2026-10-14", "nse": 22622.70, "yahoo": 22622.70},
+    {"symbol": "^NSEI", "date": "2026-10-15", "nse": 22997.35, "yahoo": 22997.35},
+    {"symbol": "^NSEI", "date": "2026-10-16", "nse": 23146.15, "yahoo": 23146.15},
+    {"symbol": "^NSEI", "date": "2026-10-19", "nse": 22888.95, "yahoo": 22888.95}
+  ],
+  "figures": {
+    "JIO_ISSUE": {"value": 30213, "unit": "Cr", "currency": "INR", "basis": "fresh issue, 27 crore shares at the ₹1,119 cap",
+      "sources": ["https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html", "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/", "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/", "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"]},
+    "HYUNDAI_IPO": {"value": 27870, "unit": "Cr", "currency": "INR", "basis": "Hyundai Motor India IPO, Oct 2024, previous record",
+      "sources": ["https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html", "https://bajajbroking.in/blog/hyundai-motor-ipo-set-to-open-on-october-15-2024"]},
+    "JIO_MCAP": {"value": 10.3, "unit": "lakh Cr", "currency": "INR", "basis": "post-issue market cap at the ₹1,119 cap (₹10,30,490.55 Cr)",
+      "sources": ["https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/", "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"]},
+    "JIO_FRESH_STAKE": {"value": 2.9, "unit": "%", "basis": "computed: issue ₹30,213 Cr ÷ post-issue market cap ₹10,30,490.55 Cr = 2.93%; cross-check: public holding 33.57% → 35.52% post-issue",
+      "sources": ["https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/", "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"]},
+    "LOT": {"value": 12, "unit": "shares", "basis": "minimum bid, multiples of 12",
+      "sources": ["https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html", "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/", "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/"]},
+    "MIN_BID": {"value": 13428, "unit": "", "currency": "INR", "basis": "one lot, 12 × ₹1,119",
+      "sources": ["https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/", "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size", "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"]},
+    "PRICE_BAND_TOP": {"value": 1119, "unit": "per share", "currency": "INR", "basis": "band ₹1,065–₹1,119",
+      "sources": ["https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html", "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/"]},
+    "RIL_QUOTA": {"value": 2500, "unit": "Cr", "currency": "INR", "basis": "reserved for eligible Reliance Industries shareholders",
+      "sources": ["https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size", "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/", "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"]}
+  }
+}

@@ -1,0 +1,949 @@
+{
+ "slug": "eternal-q2",
+ "duration": 29.51,
+ "voiceEnd": 27.76,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "paper",
+  "label": "newsprint, black ink, marigold marker",
+  "dark": false,
+  "canvas": [
+   "#f6f2e8",
+   "#eee7d8",
+   "#e2d9c6"
+  ],
+  "ink": "#151413",
+  "inkRGB": "21,20,19",
+  "sub": "#6f685c",
+  "shadowRGB": "40,30,20",
+  "accent": "#f5b301",
+  "accentRGB": "245,179,1",
+  "accentHi": "#ffd65c",
+  "onAccent": "#151413",
+  "surf0": "#fcfaf4",
+  "surf1": "#f5f0e5",
+  "track": "#e3dccd",
+  "chip": "#efe8da",
+  "line": "#e6dfd1",
+  "gain": "#237a4b",
+  "gainRGB": "35,122,75",
+  "gainHi": "#7cc79c",
+  "loss": "#c9231a",
+  "lossRGB": "201,35,26",
+  "lossHi": "#f07a6c",
+  "field": [
+   "#e29a00",
+   "#f5b301",
+   "#ffd866"
+  ],
+  "fieldGlow": "#fff6d6",
+  "fieldDeep": "#a86d00",
+  "onField": "#151413",
+  "onFieldRGB": "21,20,19",
+  "cells": "90,60,0",
+  "cellsBg": [
+   "#f5b301",
+   "#c98a00",
+   "#5a3b00"
+  ],
+  "capGlow": "246,242,232",
+  "capField": [
+   "#151413",
+   "#151413",
+   "#9e170d",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffd65c",
+   "#ff9a8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#151413",
+  "capLight": [
+   "#151413",
+   "#151413",
+   "#c9231a",
+   "#237a4b"
+  ],
+  "capMarker": true,
+  "fieldCapMode": "blue"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "whip",
+   "at": 17.66,
+   "amt": 0.3,
+   "dur": 0.0
+  },
+  {
+   "kind": "punch",
+   "at": 23.978,
+   "amt": 0.12,
+   "dur": 0.7
+  },
+  {
+   "kind": "step",
+   "at": 0.35,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 1.676,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 3.694,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 6.617,
+   "amt": 0.05,
+   "lvl": 0.05,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 8.35,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 11.205,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 12.646,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 20.439,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 22.822,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 25.685,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    6.088
+   ],
+   "out": 8.3,
+   "images": [
+    "assets/photo-blinkit-handover.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    11.155
+   ],
+   "out": 12.546,
+   "images": [
+    "assets/photo-zomato-app.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    14.239,
+    15.242,
+    16.287
+   ],
+   "out": 17.56,
+   "images": [
+    "assets/photo-blinkit-handover.jpg",
+    "assets/photo-blinkit-bag.jpg",
+    "assets/photo-zomato-rider.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    24.511
+   ],
+   "out": 25.635,
+   "images": [
+    "assets/photo-zomato-fleet.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "cameo",
+   "at": [
+    6.876
+   ],
+   "out": 8.3,
+   "images": [
+    "assets/photo-dhindsa-cutout.png"
+   ],
+   "tone": "duo",
+   "name": "Albinder Dhindsa",
+   "role": "Group CEO, Eternal · built Blinkit",
+   "side": "right"
+  }
+ ],
+ "localShots": [
+  "ArrivingCard",
+  "OrderBill",
+  "WrongWayRider"
+ ],
+ "localFiles": [
+  "ArrivingCard",
+  "OrderBill",
+  "WrongWayRider",
+  "kot",
+  "pin-drop",
+  "route-map"
+ ],
+ "background": "route-map",
+ "novelty": [
+  {
+   "id": "route-map",
+   "kind": "background",
+   "what": "newsprint street map; a dotted delivery route from a dark-store pin to a home pin draws itself across the whole reel with a rider dot — the reel is the order in transit"
+  },
+  {
+   "id": "pin-drop",
+   "kind": "texture",
+   "what": "colour field becomes a city map; dark-store pins drop with 10-minute radius rings, doubling as the store count lands"
+  },
+  {
+   "id": "caption-kot",
+   "kind": "caption",
+   "what": "kitchen-order-ticket strip: thermal paper feeds from a printer slot, words print in on their time, marker swipe on the accent word"
+  },
+  {
+   "id": "order-bill",
+   "kind": "shot",
+   "what": "hook as a delivery bill: line items print, the TOTAL figure is too big for the paper and overflows both edges, marker loop circles it"
+  },
+  {
+   "id": "wrong-way-rider",
+   "kind": "shot",
+   "what": "price verdict as a road from above: benchmark = traffic streaming down, stock = one rider riding up against it; lane arrows light on the verdict"
+  },
+  {
+   "id": "arriving-card",
+   "kind": "shot",
+   "what": "results as an order in transit: tracker card with mini map, ETA on the date word, stepper whose last step pulses on 'deliver'; the hook's bill rides along as a torn stub"
+  }
+ ],
+ "shots": [
+  {
+   "type": "OrderBill",
+   "in": null,
+   "props": {
+    "header": "Q2 FY27 · EST.",
+    "valueLabel": "ADJ. PROFIT · YoY",
+    "items": [
+     {
+      "label": "Revenue",
+      "value": {
+       "value": 23729.3,
+       "unit": "Cr",
+       "currency": "INR",
+       "note": "Kotak estimate, Q2 FY27 revenue (+17.4% QoQ)",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+        "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html"
+       ]
+      }
+     },
+     {
+      "label": "EBITDA",
+      "value": {
+       "value": 854.2,
+       "unit": "Cr",
+       "currency": "INR",
+       "note": "Kotak estimate, Q2 FY27 EBITDA (+257.4% YoY)",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+        "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html",
+        "https://www.whalesbook.com/news/English/brokerage-reports/Eternal-Q2-FY27-Outlook-Brokerages-Eye-Margin-Gains/6ad5db1679a16deaeaf69b4a"
+       ]
+      }
+     },
+     {
+      "label": "Adj. profit",
+      "value": {
+       "value": 293.2,
+       "unit": "Cr",
+       "currency": "INR",
+       "note": "Kotak estimate, Q2 FY27 adjusted PAT",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+        "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html"
+       ]
+      }
+     }
+    ],
+    "value": {
+     "value": 351.1,
+     "unit": "%",
+     "basis": "YoY",
+     "note": "Kotak Institutional Equities estimate, Q2 FY27 adjusted PAT",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+      "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html"
+     ]
+    },
+    "by": "Kotak Institutional Equities · estimate"
+   },
+   "at": {
+    "in": 0.0,
+    "value": 0.543,
+    "valueEnd": 1.263,
+    "mark": 1.676,
+    "label": 2.844,
+    "by": 3.302
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1310,
+     82
+    ],
+    "tags": [
+     "Eternal",
+     "Results · Wed 21 Oct"
+    ],
+    "source": "Mint · 20 Oct 2026",
+    "imageW": 1408,
+    "imageH": 552
+   },
+   "at": {
+    "in": 4.018,
+    "tags": [
+     4.543,
+     5.26
+    ],
+    "highlight": 5.067
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "in": "focusPull",
+   "props": {
+    "texture": "pin-drop",
+    "steps": [
+     {
+      "value": {
+       "value": 22.7,
+       "unit": "%",
+       "basis": "QoQ",
+       "note": "Motilal Oswal estimate, Blinkit net order value growth Q2 FY27 vs Q1",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+        "https://www.business-standard.com/markets/news/eternal-on-radar-as-quick-commerce-regains-momentum-motilal-oswal-126092900088_1.html"
+       ]
+      },
+      "label": "Blinkit order value, Q2 vs Q1",
+      "sub": "Motilal Oswal estimate"
+     },
+     {
+      "value": {
+       "value": 250,
+       "unit": "stores",
+       "note": "HDFC Securities estimate, Blinkit dark stores added in Q2 FY27",
+       "sources": [
+        "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html",
+        "https://www.whalesbook.com/news/English/brokerage-reports/Eternal-Q2-FY27-Outlook-Brokerages-Eye-Margin-Gains/6ad5db1679a16deaeaf69b4a"
+       ]
+      },
+      "label": "New Blinkit dark stores in Q2",
+      "sub": "HDFC Securities estimate"
+     }
+    ]
+   },
+   "at": {
+    "in": 8.25,
+    "values": [
+     9.326,
+     12.905
+    ],
+    "valuesEnd": [
+     10.046,
+     14.033
+    ]
+   }
+  },
+  {
+   "type": "WrongWayRider",
+   "in": null,
+   "props": {
+    "series": [
+     {
+      "symbol": "Nifty 50",
+      "first": 26129.6,
+      "last": 22888.95,
+      "firstDate": "2025-12-31",
+      "lastDate": "2026-10-19",
+      "pct": -12.4022,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Eternal",
+      "first": 278.05,
+      "last": 320.2,
+      "firstDate": "2025-12-31",
+      "lastDate": "2026-10-19",
+      "pct": 15.1591,
+      "currency": "INR"
+     }
+    ],
+    "labels": [
+     "Nifty 50",
+     "Eternal"
+    ],
+    "window": "2026 so far"
+   },
+   "at": {
+    "in": 17.66,
+    "card1": 18.689,
+    "bar1": 19.406,
+    "bar1End": 20.127,
+    "card2": 20.439,
+    "bar2": 21.289,
+    "bar2End": 22.009,
+    "verdict": 23.978
+   }
+  },
+  {
+   "type": "ArrivingCard",
+   "in": null,
+   "props": {
+    "title": "Eternal · Q2 FY27 results",
+    "eta": "Wed · 21 Oct",
+    "steps": [
+     "Estimated",
+     "Packed",
+     "Out for delivery",
+     "Results"
+    ],
+    "value": {
+     "value": 351.1,
+     "unit": "%",
+     "basis": "YoY",
+     "note": "Kotak Institutional Equities estimate, Q2 FY27 adjusted PAT",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+      "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html"
+     ]
+    },
+    "valueLabel": "The bill · Kotak est."
+   },
+   "at": {
+    "in": 25.685,
+    "due": 25.878,
+    "deliver": 27.299
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 27.81
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Up 351%.",
+   "out": 1.676,
+   "words": [
+    {
+     "t": "Up",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "351%.",
+     "k": "",
+     "sp": false,
+     "at": 0.543
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 1.676,
+   "text": "That's the jump in profit Kotak",
+   "out": 3.694,
+   "words": [
+    {
+     "t": "That's",
+     "k": "",
+     "sp": true,
+     "at": 1.676
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 2.067
+    },
+    {
+     "t": "jump",
+     "k": "",
+     "sp": true,
+     "at": 2.326
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 2.652
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 2.844
+    },
+    {
+     "t": "Kotak",
+     "k": "",
+     "sp": false,
+     "at": 3.302
+    }
+   ],
+   "style": "kot"
+  },
+  {
+   "in": 3.694,
+   "text": "*expects* from Eternal on Wednesday.",
+   "out": 6.617,
+   "words": [
+    {
+     "t": "expects",
+     "k": "a",
+     "sp": true,
+     "at": 3.694
+    },
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 4.218
+    },
+    {
+     "t": "Eternal",
+     "k": "",
+     "sp": true,
+     "at": 4.543
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 5.067
+    },
+    {
+     "t": "Wednesday.",
+     "k": "",
+     "sp": false,
+     "at": 5.26
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 6.617,
+   "text": "The *engine* is Blinkit.",
+   "out": 8.35,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 6.617
+    },
+    {
+     "t": "engine",
+     "k": "a",
+     "sp": true,
+     "at": 6.876
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 7.333
+    },
+    {
+     "t": "Blinkit.",
+     "k": "",
+     "sp": false,
+     "at": 7.526
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 8.35,
+   "text": "Order value up 22.7% in one quarter,",
+   "out": 11.205,
+   "words": [
+    {
+     "t": "Order",
+     "k": "",
+     "sp": true,
+     "at": 8.35
+    },
+    {
+     "t": "value",
+     "k": "",
+     "sp": true,
+     "at": 8.742
+    },
+    {
+     "t": "up",
+     "k": "",
+     "sp": true,
+     "at": 9.133
+    },
+    {
+     "t": "22.7%",
+     "k": "",
+     "sp": true,
+     "at": 9.326
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 10.109
+    },
+    {
+     "t": "one",
+     "k": "",
+     "sp": true,
+     "at": 10.302
+    },
+    {
+     "t": "quarter,",
+     "k": "",
+     "sp": false,
+     "at": 10.561
+    }
+   ],
+   "style": "kot"
+  },
+  {
+   "in": 11.205,
+   "text": "says Motilal Oswal.",
+   "out": 12.646,
+   "words": [
+    {
+     "t": "says",
+     "k": "",
+     "sp": true,
+     "at": 11.205
+    },
+    {
+     "t": "Motilal",
+     "k": "",
+     "sp": true,
+     "at": 11.53
+    },
+    {
+     "t": "Oswal.",
+     "k": "",
+     "sp": false,
+     "at": 12.054
+    }
+   ],
+   "style": "chips"
+  },
+  {
+   "in": 12.646,
+   "text": "250 new dark stores, says HDFC Securities.",
+   "out": 17.66,
+   "words": [
+    {
+     "t": "250",
+     "k": "",
+     "sp": true,
+     "at": 12.646
+    },
+    {
+     "t": "new",
+     "k": "",
+     "sp": true,
+     "at": 14.08
+    },
+    {
+     "t": "dark",
+     "k": "",
+     "sp": true,
+     "at": 14.339
+    },
+    {
+     "t": "stores,",
+     "k": "",
+     "sp": true,
+     "at": 14.664
+    },
+    {
+     "t": "says",
+     "k": "",
+     "sp": true,
+     "at": 15.242
+    },
+    {
+     "t": "HDFC",
+     "k": "",
+     "sp": true,
+     "at": 15.747
+    },
+    {
+     "t": "Securities.",
+     "k": "",
+     "sp": false,
+     "at": 16.287
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 17.66,
+   "text": "This year, the Nifty *_fell* 12.4%.",
+   "out": 20.439,
+   "words": [
+    {
+     "t": "This",
+     "k": "",
+     "sp": true,
+     "at": 17.66
+    },
+    {
+     "t": "year,",
+     "k": "",
+     "sp": true,
+     "at": 17.985
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 18.431
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 18.689
+    },
+    {
+     "t": "fell",
+     "k": "_",
+     "sp": true,
+     "at": 19.081
+    },
+    {
+     "t": "12.4%.",
+     "k": "",
+     "sp": false,
+     "at": 19.406
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 20.439,
+   "text": "Eternal *^rose* 15.2%.",
+   "out": 22.822,
+   "words": [
+    {
+     "t": "Eternal",
+     "k": "",
+     "sp": true,
+     "at": 20.439
+    },
+    {
+     "t": "rose",
+     "k": "^",
+     "sp": true,
+     "at": 20.964
+    },
+    {
+     "t": "15.2%.",
+     "k": "",
+     "sp": false,
+     "at": 21.289
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 22.822,
+   "text": "A stock that ran *against* the traffic.",
+   "out": 25.685,
+   "words": [
+    {
+     "t": "A",
+     "k": "",
+     "sp": true,
+     "at": 22.822
+    },
+    {
+     "t": "stock",
+     "k": "",
+     "sp": true,
+     "at": 23.002
+    },
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 23.394
+    },
+    {
+     "t": "ran",
+     "k": "",
+     "sp": true,
+     "at": 23.719
+    },
+    {
+     "t": "against",
+     "k": "a",
+     "sp": true,
+     "at": 23.978
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 24.502
+    },
+    {
+     "t": "traffic.",
+     "k": "",
+     "sp": false,
+     "at": 24.761
+    }
+   ],
+   "style": "kot"
+  },
+  {
+   "in": 25.685,
+   "text": "On Wednesday, it has to *deliver*.",
+   "out": 28.21,
+   "words": [
+    {
+     "t": "On",
+     "k": "",
+     "sp": true,
+     "at": 25.685
+    },
+    {
+     "t": "Wednesday,",
+     "k": "",
+     "sp": true,
+     "at": 25.878
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 26.655
+    },
+    {
+     "t": "has",
+     "k": "",
+     "sp": true,
+     "at": 26.847
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 27.106
+    },
+    {
+     "t": "deliver.",
+     "k": "a",
+     "sp": false,
+     "at": 27.299
+    }
+   ],
+   "style": "serif"
+  }
+ ]
+}

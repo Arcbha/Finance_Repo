@@ -1,0 +1,109 @@
+{
+ "id": "premarket-2026-12-08",
+ "started": "2026-12-08T03:27:47Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-08T03:27:47Z",
+   "note": "/premarket 2026-12-08"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-08T03:27:47Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-08T03:27:57Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-08T03:30:47Z"
+  },
+  {
+   "stage": "spacing-plan",
+   "at": "2026-12-08T03:31:39Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-08T03:31:49Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-08T03:37:02Z"
+  },
+  {
+   "stage": "cover-stills",
+   "at": "2026-12-08T03:38:39Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-08T03:39:20Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-08T03:39:20Z",
+   "note": "COVER OPTIONS premarket-2026-12-08: two covers in RM Inbox"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-08T05:29:53Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-08T05:34:25Z"
+  },
+  {
+   "stage": "audit-revision",
+   "at": "2026-12-08T05:37:00Z"
+  },
+  {
+   "stage": "audit-revision",
+   "at": "2026-12-08T05:38:24Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-08T05:40:05Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T05:42:53Z"
+  }
+ ],
+ "command": "/premarket 2026-12-08",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-08T05:42:53Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "8/8",
+ "heartbeat": "2026-12-08T03:37:49Z",
+ "cost": {
+  "session_pct": 12.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 12.0,
+    "weekly_pct": 1.0,
+    "minutes": 4.9
+   }
+  },
+  "tokens": {
+   "input": 48,
+   "output": 27649,
+   "cache_read": 2645466,
+   "cache_write": 143265,
+   "total": 2816428
+  },
+  "minutes": 4.9,
+  "failovers": 0,
+  "finished": "2026-12-08T03:36:45+00:00",
+  "kind": "premarket"
+ },
+ "_ref": "local"
+}

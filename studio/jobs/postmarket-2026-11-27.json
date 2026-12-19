@@ -1,0 +1,52 @@
+{
+ "id": "postmarket-2026-11-27",
+ "started": "2026-11-27T10:47:09Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-27T10:47:09Z",
+   "note": "/postmarket 2026-11-27"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-11-27T10:48:14Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T11:06:48Z"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-11-27T11:10:18Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-27T11:10:31Z"
+  },
+  {
+   "stage": "desk-editor",
+   "at": "2026-11-27T11:19:03Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T11:29:16Z"
+  },
+  {
+   "stage": "rate",
+   "at": "2026-11-27T16:24:33Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T16:26:16Z"
+  }
+ ],
+ "command": "/postmarket 2026-11-27",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-27T16:26:16Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "learner",
+ "progress": ""
+}

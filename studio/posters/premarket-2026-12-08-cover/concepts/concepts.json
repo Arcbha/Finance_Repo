@@ -1,0 +1,53 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Oil falls below $90 as tech slides",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-08-cover/assets/seedream/option-a.png",
+   "idea": "Brent below $90: the totem's red arrow points down past the headline's $90; the tank fills under a lower board",
+   "coverTest": {
+    "world": {
+     "place": "a painted fuel forecourt mid-morning",
+     "number": "Brent below $90: the totem's red arrow points down past the headline's $90; the tank fills under a lower board",
+     "props": [
+      "nozzle = the cheaper fill-up / India's import bill",
+      "closed laptop on the roof = US tech sliding, set aside",
+      "wet reflection = tanker risk can ripple it back"
+     ],
+     "headline": "Oil falls below $90 as tech slides"
+    }
+   },
+   "beats": "Same side-on camera with the subject acting out cheaper fuel",
+   "artworkReference": "studio/editor-assets/premarket-2026-12-08/cover-bm-20261128-191440-shots-12-premarket-2026-12-08.jpg",
+   "src": "studio/posters/premarket-2026-12-08-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Oil falls below $90 as tech slides",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-08-cover/assets/seedream/option-c.png",
+   "idea": "the oil film stops just below the red notch the headline names $90",
+   "coverTest": {
+    "world": {
+     "place": "an engine check under a work light",
+     "number": "the oil film stops just below the red notch the headline names $90",
+     "props": [
+      "dipstick = reading India's fuel bill",
+      "the drop at the tip = supply still dripping in (Gulf exports recover)",
+      "the glove = a mechanic's careful check before the open"
+     ],
+     "headline": "Oil falls below $90 as tech slides"
+    }
+   },
+   "beats": "Macro photograph makes the dipstick the chart",
+   "src": "studio/posters/premarket-2026-12-08-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor’s painted forecourt already communicates fuel. The action and the price board make today’s threshold visible."
+}

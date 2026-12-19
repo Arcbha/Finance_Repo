@@ -1,0 +1,4 @@
+# optional media analysis tools (engine/rhythm.py): beats + word timing of reference reels. npm run studio:media-setup
+librosa>=0.10
+faster-whisper>=1.0
+# whisperx  (optional, tighter word timing via forced alignment; pulls PyTorch ≈ 2 GB — install by hand if wanted)

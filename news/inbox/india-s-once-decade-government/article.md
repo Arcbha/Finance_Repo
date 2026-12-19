@@ -1,0 +1,14 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-16 06:42 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://economictimes.indiatimes.com/news/economy/finance/indias-once-in-a-decade-government-pay-revision-could-force-a-rethink-of-its-fiscal-deficit-plans/articleshow/136778424.cms
+Published: 2026-12-16T11:18:38+05:30 · updated 2026-12-16T11:18:38+05:30
+Headline: India's once-in-a-decade government pay revision could force a rethink of its fiscal deficit plans
+Standfirst: Morgan Stanley expects India to pause fiscal consolidation in FY28 and retain the deficit target at 4.3% of GDP as the Eighth Pay Commission adds pressure to government spending. The brokerage estimates the salary and pension revision could cost 0.3%-0.5% of GDP, though stronger tax revenues, lower subsidies and spending adjustments may help absorb the impact without widening the deficit.
+
+India may pause efforts to narrow its fiscal deficit next financial year as a once-in-a-decade revision of government salaries and pensions adds to spending pressures, according to Morgan Stanley. The government is likely to retain its fiscal deficit target at 4.3% of gross domestic product in the year beginning April, with the pay revision potentially adding expenditure equivalent to 0.3%-0.5% of GDP, economists Upasana Chachra and Bani Gambhir wrote in a note dated Dec. 15. India has generally set up Pay Commissions about once each decade since Independence to review and provide recommendations on the salary structure of central government employees and pensioners.
+
+The Eighth Pay Commission, constituted in November last year, is expected to submit its recommendations by May 2027, covering about 4.85 million central government employees and 6.87 million pensioners. Morgan Stanley expects the government’s wage and pension bill to rise by 10%-20% over its baseline, with revised payments potentially taking effect retroactively from January 2026. The additional expenditure comes as Prime Minister Narendra Modi’s government seeks to bring central government debt down to about 50% of GDP by March 2031.
+
+Morgan Stanley expects strong tax collections, potentially lower subsidy costs and rationalization of other spending to help accommodate the higher wage bill. Higher salaries and back pay could support urban consumption, particularly purchases of vehicles and consumer durables. The impact on overall economic growth and inflation is likely to be limited, however, as the government is expected to refrain from widening the fiscal deficit, the economists said.
+
+The assessment comes as the Reserve Bank of India steps up its fight against inflation, raising interest rates by 50 basis points to 6% earlier this month. Rising household inflation expectations and accelerating private-sector wage growth could pose additional risks to core inflation alongside the government pay hike, Morgan Stanley said.

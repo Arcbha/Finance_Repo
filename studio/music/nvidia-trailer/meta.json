@@ -1,0 +1,53 @@
+{
+ "id": "nvidia-trailer",
+ "title": "Comeback \u2014 trailer cue (RM original)",
+ "creator": "Rupee Mechanics (composed in code, studio/reels/nvidia-huang-comeback/tools/trailer_cue.py)",
+ "genre": [
+  "trailer",
+  "hybrid orchestral"
+ ],
+ "license": "cc0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "credit": "",
+ "duration": 15.0,
+ "params": {
+  "bpm": 128.0,
+  "key": "E minor",
+  "drop": 6.3,
+  "progression": "i\u2013VI\u2013III\u2013VII"
+ },
+ "sections": {
+  "sting": [
+   0,
+   1.5
+  ],
+  "past (clock, piano, downer)": [
+   1.59,
+   4.42
+  ],
+  "hush + heartbeat + riser": [
+   4.42,
+   6.05
+  ],
+  "silence": [
+   6.05,
+   6.3
+  ],
+  "drop + drive": [
+   6.3,
+   12.86
+  ],
+  "dip": [
+   12.86,
+   13.33
+  ],
+  "black": [
+   13.33,
+   13.8
+  ],
+  "last hit": [
+   13.8,
+   15.0
+  ]
+ }
+}

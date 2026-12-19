@@ -1,0 +1,54 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "India’s US tariff",
+   "px": 44,
+   "l": 349.56890869140625,
+   "r": 656.9503173828125,
+   "t": 626.4847412109375,
+   "b": 673.6964721679688,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Decided this week.",
+   "px": 44,
+   "l": 353.778564453125,
+   "r": 741.7805786132812,
+   "t": 1027.618408203125,
+   "b": 1075.6744384765625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "photo.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

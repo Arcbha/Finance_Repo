@@ -1,0 +1,836 @@
+{
+  "source": "estimate",
+  "scriptHash": "053735799216",
+  "voiceOffset": 0.35,
+  "voiceEnd": 47.882,
+  "duration": 50.082,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 6.945
+    },
+    {
+      "id": "context",
+      "start": 6.945,
+      "end": 18.843
+    },
+    {
+      "id": "proof",
+      "start": 18.843,
+      "end": 29.068
+    },
+    {
+      "id": "price",
+      "start": 29.068,
+      "end": 33.084
+    },
+    {
+      "id": "turn",
+      "start": 33.084,
+      "end": 40.13
+    },
+    {
+      "id": "sowhat",
+      "start": 40.13,
+      "end": 46.434
+    },
+    {
+      "id": "end",
+      "start": 46.434,
+      "end": 50.082
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Your SIP follows the US Fed's *rate votes*,",
+      "start": 0.35,
+      "end": 3.512
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "and the Fed is *changing* their calendar.",
+      "start": 3.923,
+      "end": 6.394
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "From next autumn,",
+      "start": 7.065,
+      "end": 8.224
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "one of eight meetings *won't vote* on rates.",
+      "start": 8.293,
+      "end": 10.915
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "It sounds like *paperwork*,",
+      "start": 11.512,
+      "end": 13.171
+    },
+    {
+      "index": 5,
+      "beat": "context",
+      "text": "but Fed Chair Kevin Warsh calls it \"more",
+      "start": 13.564,
+      "end": 16.127
+    },
+    {
+      "index": 6,
+      "beat": "context",
+      "text": "than some *administrative detail*.\"",
+      "start": 16.166,
+      "end": 18.208
+    },
+    {
+      "index": 7,
+      "beat": "proof",
+      "text": "He's *right*,",
+      "start": 18.963,
+      "end": 19.672
+    },
+    {
+      "index": 8,
+      "beat": "proof",
+      "text": "because foreign funds have pulled",
+      "start": 20.134,
+      "end": 22.302
+    },
+    {
+      "index": 9,
+      "beat": "proof",
+      "text": "*_over ₹3 lakh crore*",
+      "start": 23.357,
+      "end": 25.193
+    },
+    {
+      "index": 10,
+      "beat": "proof",
+      "text": "out of Indian stocks this year as US rates rose.",
+      "start": 25.248,
+      "end": 28.549
+    },
+    {
+      "index": 11,
+      "beat": "price",
+      "text": "The Nifty is down",
+      "start": 29.188,
+      "end": 30.317
+    },
+    {
+      "index": 12,
+      "beat": "price",
+      "text": "*_12%* since January.",
+      "start": 30.557,
+      "end": 32.391
+    },
+    {
+      "index": 13,
+      "beat": "turn",
+      "text": "But the vote to watch comes *sooner*:",
+      "start": 33.204,
+      "end": 35.532
+    },
+    {
+      "index": 14,
+      "beat": "turn",
+      "text": "in October,",
+      "start": 35.901,
+      "end": 36.661
+    },
+    {
+      "index": 15,
+      "beat": "turn",
+      "text": "*two* Fed officials already wanted a hike.",
+      "start": 36.938,
+      "end": 39.561
+    },
+    {
+      "index": 16,
+      "beat": "sowhat",
+      "text": "So Warsh's calendar changes in *2027*,",
+      "start": 40.25,
+      "end": 42.6
+    },
+    {
+      "index": 17,
+      "beat": "sowhat",
+      "text": "but yours should say",
+      "start": 43.053,
+      "end": 44.389
+    },
+    {
+      "index": 18,
+      "beat": "sowhat",
+      "text": "*9 December*.",
+      "start": 44.62,
+      "end": 45.983
+    },
+    {
+      "index": 19,
+      "beat": "end",
+      "text": "Follow for *that* vote.",
+      "start": 46.554,
+      "end": 47.882
+    }
+  ],
+  "words": [
+    {
+      "text": "Your",
+      "start": 0.35,
+      "end": 0.636,
+      "clause": 0
+    },
+    {
+      "text": "S",
+      "start": 0.675,
+      "end": 0.834,
+      "clause": 0
+    },
+    {
+      "text": "I",
+      "start": 0.855,
+      "end": 1.014,
+      "clause": 0
+    },
+    {
+      "text": "P",
+      "start": 1.035,
+      "end": 1.194,
+      "clause": 0
+    },
+    {
+      "text": "follows",
+      "start": 1.215,
+      "end": 1.677,
+      "clause": 0
+    },
+    {
+      "text": "the",
+      "start": 1.739,
+      "end": 1.967,
+      "clause": 0
+    },
+    {
+      "text": "U.S.",
+      "start": 1.998,
+      "end": 2.168,
+      "clause": 0
+    },
+    {
+      "text": "Fed's",
+      "start": 2.411,
+      "end": 2.697,
+      "clause": 0
+    },
+    {
+      "text": "rate",
+      "start": 2.736,
+      "end": 3.022,
+      "clause": 0
+    },
+    {
+      "text": "votes,",
+      "start": 3.062,
+      "end": 3.512,
+      "clause": 0
+    },
+    {
+      "text": "and",
+      "start": 3.923,
+      "end": 4.151,
+      "clause": 1
+    },
+    {
+      "text": "the",
+      "start": 4.182,
+      "end": 4.41,
+      "clause": 1
+    },
+    {
+      "text": "Fed",
+      "start": 4.441,
+      "end": 4.669,
+      "clause": 1
+    },
+    {
+      "text": "is",
+      "start": 4.7,
+      "end": 4.869,
+      "clause": 1
+    },
+    {
+      "text": "changing",
+      "start": 4.893,
+      "end": 5.412,
+      "clause": 1
+    },
+    {
+      "text": "their",
+      "start": 5.483,
+      "end": 5.828,
+      "clause": 1
+    },
+    {
+      "text": "calendar.",
+      "start": 5.875,
+      "end": 6.394,
+      "clause": 1
+    },
+    {
+      "text": "From",
+      "start": 7.065,
+      "end": 7.351,
+      "clause": 2
+    },
+    {
+      "text": "next",
+      "start": 7.39,
+      "end": 7.677,
+      "clause": 2
+    },
+    {
+      "text": "autumn,",
+      "start": 7.716,
+      "end": 8.224,
+      "clause": 2
+    },
+    {
+      "text": "one",
+      "start": 8.293,
+      "end": 8.521,
+      "clause": 3
+    },
+    {
+      "text": "of",
+      "start": 8.552,
+      "end": 8.722,
+      "clause": 3
+    },
+    {
+      "text": "eight",
+      "start": 8.745,
+      "end": 9.09,
+      "clause": 3
+    },
+    {
+      "text": "meetings",
+      "start": 9.137,
+      "end": 9.656,
+      "clause": 3
+    },
+    {
+      "text": "won't",
+      "start": 9.727,
+      "end": 10.013,
+      "clause": 3
+    },
+    {
+      "text": "vote",
+      "start": 10.052,
+      "end": 10.339,
+      "clause": 3
+    },
+    {
+      "text": "on",
+      "start": 10.378,
+      "end": 10.547,
+      "clause": 3
+    },
+    {
+      "text": "rates.",
+      "start": 10.57,
+      "end": 10.915,
+      "clause": 3
+    },
+    {
+      "text": "It",
+      "start": 11.512,
+      "end": 11.681,
+      "clause": 4
+    },
+    {
+      "text": "sounds",
+      "start": 11.704,
+      "end": 12.107,
+      "clause": 4
+    },
+    {
+      "text": "like",
+      "start": 12.162,
+      "end": 12.449,
+      "clause": 4
+    },
+    {
+      "text": "paperwork,",
+      "start": 12.488,
+      "end": 13.171,
+      "clause": 4
+    },
+    {
+      "text": "but",
+      "start": 13.564,
+      "end": 13.792,
+      "clause": 5
+    },
+    {
+      "text": "Fed",
+      "start": 13.823,
+      "end": 14.051,
+      "clause": 5
+    },
+    {
+      "text": "Chair",
+      "start": 14.082,
+      "end": 14.427,
+      "clause": 5
+    },
+    {
+      "text": "Kevin",
+      "start": 14.474,
+      "end": 14.818,
+      "clause": 5
+    },
+    {
+      "text": "Warsh",
+      "start": 14.865,
+      "end": 15.21,
+      "clause": 5
+    },
+    {
+      "text": "calls",
+      "start": 15.257,
+      "end": 15.602,
+      "clause": 5
+    },
+    {
+      "text": "it",
+      "start": 15.649,
+      "end": 15.818,
+      "clause": 5
+    },
+    {
+      "text": "\"more",
+      "start": 15.841,
+      "end": 16.127,
+      "clause": 5
+    },
+    {
+      "text": "than",
+      "start": 16.166,
+      "end": 16.453,
+      "clause": 6
+    },
+    {
+      "text": "some",
+      "start": 16.492,
+      "end": 16.778,
+      "clause": 6
+    },
+    {
+      "text": "administrative",
+      "start": 16.817,
+      "end": 17.687,
+      "clause": 6
+    },
+    {
+      "text": "detail.\"",
+      "start": 17.805,
+      "end": 18.208,
+      "clause": 6
+    },
+    {
+      "text": "He's",
+      "start": 18.963,
+      "end": 19.191,
+      "clause": 7
+    },
+    {
+      "text": "right,",
+      "start": 19.222,
+      "end": 19.672,
+      "clause": 7
+    },
+    {
+      "text": "because",
+      "start": 20.134,
+      "end": 20.595,
+      "clause": 8
+    },
+    {
+      "text": "foreign",
+      "start": 20.658,
+      "end": 21.119,
+      "clause": 8
+    },
+    {
+      "text": "funds",
+      "start": 21.182,
+      "end": 21.527,
+      "clause": 8
+    },
+    {
+      "text": "have",
+      "start": 21.574,
+      "end": 21.86,
+      "clause": 8
+    },
+    {
+      "text": "pulled",
+      "start": 21.899,
+      "end": 22.302,
+      "clause": 8
+    },
+    {
+      "text": "over",
+      "start": 23.357,
+      "end": 23.643,
+      "clause": 9
+    },
+    {
+      "text": "three",
+      "start": 23.682,
+      "end": 24.027,
+      "clause": 9
+    },
+    {
+      "text": "lakh",
+      "start": 24.074,
+      "end": 24.36,
+      "clause": 9
+    },
+    {
+      "text": "crore",
+      "start": 24.399,
+      "end": 24.743,
+      "clause": 9
+    },
+    {
+      "text": "rupees",
+      "start": 24.79,
+      "end": 25.193,
+      "clause": 9
+    },
+    {
+      "text": "out",
+      "start": 25.248,
+      "end": 25.476,
+      "clause": 10
+    },
+    {
+      "text": "of",
+      "start": 25.507,
+      "end": 25.677,
+      "clause": 10
+    },
+    {
+      "text": "Indian",
+      "start": 25.7,
+      "end": 26.103,
+      "clause": 10
+    },
+    {
+      "text": "stocks",
+      "start": 26.158,
+      "end": 26.561,
+      "clause": 10
+    },
+    {
+      "text": "this",
+      "start": 26.616,
+      "end": 26.902,
+      "clause": 10
+    },
+    {
+      "text": "year",
+      "start": 26.941,
+      "end": 27.227,
+      "clause": 10
+    },
+    {
+      "text": "as",
+      "start": 27.266,
+      "end": 27.436,
+      "clause": 10
+    },
+    {
+      "text": "U.S.",
+      "start": 27.459,
+      "end": 27.628,
+      "clause": 10
+    },
+    {
+      "text": "rates",
+      "start": 27.871,
+      "end": 28.216,
+      "clause": 10
+    },
+    {
+      "text": "rose.",
+      "start": 28.263,
+      "end": 28.549,
+      "clause": 10
+    },
+    {
+      "text": "The",
+      "start": 29.188,
+      "end": 29.416,
+      "clause": 11
+    },
+    {
+      "text": "Nifty",
+      "start": 29.447,
+      "end": 29.792,
+      "clause": 11
+    },
+    {
+      "text": "is",
+      "start": 29.839,
+      "end": 30.008,
+      "clause": 11
+    },
+    {
+      "text": "down",
+      "start": 30.031,
+      "end": 30.317,
+      "clause": 11
+    },
+    {
+      "text": "twelve",
+      "start": 30.557,
+      "end": 30.959,
+      "clause": 12
+    },
+    {
+      "text": "percent",
+      "start": 31.014,
+      "end": 31.476,
+      "clause": 12
+    },
+    {
+      "text": "since",
+      "start": 31.539,
+      "end": 31.883,
+      "clause": 12
+    },
+    {
+      "text": "January.",
+      "start": 31.93,
+      "end": 32.391,
+      "clause": 12
+    },
+    {
+      "text": "But",
+      "start": 33.204,
+      "end": 33.432,
+      "clause": 13
+    },
+    {
+      "text": "the",
+      "start": 33.463,
+      "end": 33.691,
+      "clause": 13
+    },
+    {
+      "text": "vote",
+      "start": 33.722,
+      "end": 34.008,
+      "clause": 13
+    },
+    {
+      "text": "to",
+      "start": 34.047,
+      "end": 34.217,
+      "clause": 13
+    },
+    {
+      "text": "watch",
+      "start": 34.24,
+      "end": 34.585,
+      "clause": 13
+    },
+    {
+      "text": "comes",
+      "start": 34.632,
+      "end": 34.976,
+      "clause": 13
+    },
+    {
+      "text": "sooner:",
+      "start": 35.023,
+      "end": 35.532,
+      "clause": 13
+    },
+    {
+      "text": "in",
+      "start": 35.901,
+      "end": 36.071,
+      "clause": 14
+    },
+    {
+      "text": "October,",
+      "start": 36.094,
+      "end": 36.661,
+      "clause": 14
+    },
+    {
+      "text": "two",
+      "start": 36.938,
+      "end": 37.166,
+      "clause": 15
+    },
+    {
+      "text": "Fed",
+      "start": 37.197,
+      "end": 37.425,
+      "clause": 15
+    },
+    {
+      "text": "officials",
+      "start": 37.456,
+      "end": 38.034,
+      "clause": 15
+    },
+    {
+      "text": "already",
+      "start": 38.113,
+      "end": 38.574,
+      "clause": 15
+    },
+    {
+      "text": "wanted",
+      "start": 38.637,
+      "end": 39.04,
+      "clause": 15
+    },
+    {
+      "text": "a",
+      "start": 39.095,
+      "end": 39.253,
+      "clause": 15
+    },
+    {
+      "text": "hike.",
+      "start": 39.275,
+      "end": 39.561,
+      "clause": 15
+    },
+    {
+      "text": "So",
+      "start": 40.25,
+      "end": 40.419,
+      "clause": 16
+    },
+    {
+      "text": "Warsh's",
+      "start": 40.443,
+      "end": 40.846,
+      "clause": 16
+    },
+    {
+      "text": "calendar",
+      "start": 40.9,
+      "end": 41.42,
+      "clause": 16
+    },
+    {
+      "text": "changes",
+      "start": 41.491,
+      "end": 41.952,
+      "clause": 16
+    },
+    {
+      "text": "in",
+      "start": 42.015,
+      "end": 42.185,
+      "clause": 16
+    },
+    {
+      "text": "2027,",
+      "start": 42.208,
+      "end": 42.6,
+      "clause": 16
+    },
+    {
+      "text": "but",
+      "start": 43.053,
+      "end": 43.281,
+      "clause": 17
+    },
+    {
+      "text": "yours",
+      "start": 43.312,
+      "end": 43.657,
+      "clause": 17
+    },
+    {
+      "text": "should",
+      "start": 43.704,
+      "end": 44.106,
+      "clause": 17
+    },
+    {
+      "text": "say",
+      "start": 44.161,
+      "end": 44.389,
+      "clause": 17
+    },
+    {
+      "text": "the",
+      "start": 44.62,
+      "end": 44.848,
+      "clause": 18
+    },
+    {
+      "text": "ninth",
+      "start": 44.879,
+      "end": 45.224,
+      "clause": 18
+    },
+    {
+      "text": "of",
+      "start": 45.271,
+      "end": 45.44,
+      "clause": 18
+    },
+    {
+      "text": "December.",
+      "start": 45.463,
+      "end": 45.983,
+      "clause": 18
+    },
+    {
+      "text": "Follow",
+      "start": 46.554,
+      "end": 46.957,
+      "clause": 19
+    },
+    {
+      "text": "for",
+      "start": 47.012,
+      "end": 47.24,
+      "clause": 19
+    },
+    {
+      "text": "that",
+      "start": 47.271,
+      "end": 47.557,
+      "clause": 19
+    },
+    {
+      "text": "vote.",
+      "start": 47.596,
+      "end": 47.882,
+      "clause": 19
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "postmarket-2026-12-17",
+  "started": "2026-12-17T09:57:18Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-17T09:57:18Z",
+      "note": "/postmarket 2026-12-17"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-17T10:00:03Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-17T10:04:53Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-17T10:09:27Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T10:10:51Z",
+      "note": "COVER OPTIONS postmarket-2026-12-17: Seedream cannot run in this build-worker session: engine/seedream.py exits with 'No role server is configured for this run.' (RM_STUDIO_ROLE_SOCKET unset) and SEEDANCE_API_KEYS is unset here. Needs a run that has the role server (build-now). Done so far: bookmark upscaled ×4 to studio/editor-assets/postmarket-2026-12-17/cover-bm-x4.png (976×756, no text or signature marks visible). Option c not attempted."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-17T10:11:07Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-17T10:15:11Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T10:15:11Z",
+      "note": "COVER OPTIONS postmarket-2026-12-17: two covers in RM Inbox"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-17T11:29:14Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-17T11:40:31Z"
+    },
+    {
+      "stage": "slides-build",
+      "at": "2026-12-17T11:50:58Z"
+    },
+    {
+      "stage": "replan-copy",
+      "at": "2026-12-17T12:00:01Z"
+    },
+    {
+      "stage": "fix-layout",
+      "at": "2026-12-17T12:15:44Z"
+    },
+    {
+      "stage": "cover-loop",
+      "at": "2026-12-17T12:30:04Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-17T12:42:36Z",
+      "note": "Cover a + loop done, 8 slides. Left: slide 2 has no marketMoves rows (no 2-source index closes; NSE 403); 'ended flat' rests on Yahoo only (desk not PASS, cold reader 3/5); cover headline editorial flag; Date label / Follow accent are OCR-only misses (visible on render); Seedream/art ok"
+    }
+  ],
+  "command": "/postmarket 2026-12-17",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-17T12:42:36Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "cost": {
+    "session_pct": 108.0,
+    "weekly_pct": 5.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 108.0,
+        "weekly_pct": 5.0,
+        "minutes": 125.0
+      }
+    },
+    "tokens": {
+      "input": 129522,
+      "output": 269799,
+      "cache_read": 24335039,
+      "cache_write": 1349512,
+      "total": 26083872
+    },
+    "minutes": 125.0,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-17T12:42:41+00:00",
+    "kind": "revise",
+    "total_pct": 138.0,
+    "runs": 2
+  }
+}

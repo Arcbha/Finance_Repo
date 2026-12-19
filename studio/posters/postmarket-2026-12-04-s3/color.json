@@ -1,0 +1,54 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty Bank +1.33% while 31 of 50 Nifty stocks fell: a narrow, confident lift, not a euphoric surge; one warm lamp, not a fireworks spectrum",
+  "news": "RBI repo hike 5.50% to 6.00% that banks rallied on: policy story with a twist; sober ground, one bright signal",
+  "brand": "no single brand; the RBI and bank colours stay out, the editor's keycap spectrum is the only picture colour",
+  "sector": "banks: vault-green ledger depth and a lit lift-lamp / indicator yellow; KSH transformer wire shown in its own photographed copper",
+  "moment": "4 Dec close, policy day; no clock, dawn or dusk world",
+  "hook_word": "RALLIED: an indicator lamp switching on, up, warm, precise"
+ },
+ "seeds": {
+  "from": "editor-art",
+  "art": "studio/editor-assets/postmarket-2026-12-04/cover-bm-20261130-173110-shots-02-postmarket-2026-12-04.jpg",
+  "used": ["p0008", "p0469"],
+  "how": "Picture tokens measured from the keycap are kept as the photo's own sheen. p0008 gave the deep-ground-plus-yellow-spike relationship: navy 023047 moved into a chromatic spruce 072E2A, FFB703 lifted to lamp yellow FFD23F. p0469 gave only the pink-counter idea, reshaped to coral-rose FF7A88 (dark) and C2304A (light). The light world (glacier mint E9F3EC, cool paper F1F5F6) and jade ink 0E7A66 are my own."
+ },
+ "theme": "spruce-vault-lamp",
+ "accent": "#FFD23F",
+ "accent_hi": "#FFE27A",
+ "counter": "#FF7A88",
+ "gain": "#FFD23F",
+ "loss": "#FF7A88",
+ "ground": ["#072E2A", "#0A3530"],
+ "base": "#072E2A",
+ "type": "#F3F7EE",
+ "type_soft": "#9FC9BC",
+ "scrim": "rgba(7,46,42,0.78)",
+ "hairline": "rgba(243,247,238,0.18)",
+ "grade_vf": "eq=contrast=1.06:saturation=1.05:gamma=0.99,colorbalance=rs=-0.03:gs=0.01:bs=0.01:rh=0.03:gh=0.01:bh=-0.03,vignette=PI/6,noise=alls=4:allf=t",
+ "explainer": {
+  "ground": ["#E9F3EC", "#F1F5F6"],
+  "type": "#072E2A",
+  "type_soft": "#3E5F59",
+  "accent_role": "the lamp yellow becomes a highlighter band FFD23F behind the hero figure (spruce ink on it, 10.2:1); text accents and chart lines in jade 0E7A66 (4.6:1)",
+  "counter_role": "deep coral C2304A for decliners and weakest sectors (4.9:1)",
+  "hairline": "rgba(7,46,42,0.16)"
+ },
+ "slides": {
+  "2": {"palette": {"ground": "#E9F3EC", "accent": "#0E7A66"}, "ink": "#072E2A", "loss": "#C2304A", "highlight": "#FFD23F", "note": "index columns: Nifty Bank in jade, decliners/breadth in deep coral, the +1.33% on a yellow highlighter band"},
+  "3": {"palette": {"ground": "#072E2A", "accent": "#FFD23F"}, "ink": "#F3F7EE", "picture": "keycap sheen kept", "follow": "#FFD23F", "note": "coverEcho: the key from the side, its iridescent trail into the lending line in lamp yellow; follow footer in FFD23F (10.2:1)"},
+  "4": {"palette": {"ground": "#F1F5F6", "accent": "#0E7A66"}, "ink": "#072E2A", "loss": "#C2304A", "note": "sector spread: two strongest in jade, two weakest in deep coral"},
+  "5": {"palette": {"ground": "#0A3530", "accent": "#FFD23F"}, "ink": "#F3F7EE", "loss": "#FF7A88", "picture": "the wire photo keeps its own copper; scrim rgba(7,46,42,0.78) under the caption", "note": "wild: KSH transformer-wire photo full bleed"},
+  "6": {"palette": {"ground": "#E9F3EC", "accent": "#0E7A66"}, "ink": "#072E2A", "loss": "#C2304A", "highlight": "#FFD23F", "note": "timeline rail: catalysts dated in jade, daily moves up jade / down deep coral"},
+  "7": {"palette": {"ground": "#072E2A", "accent": "#FFD23F"}, "ink": "#F3F7EE", "loss": "#FF7A88", "note": "LED board: cues lit in lamp yellow, risks in coral-rose, unlit cells in hairline"},
+  "8": {"palette": {"ground": "#FFD23F", "accent": "#072E2A"}, "ink": "#072E2A", "note": "follow slide: the lamp fills the frame, spruce ink (10.2:1)"}
+ },
+ "why": "Bank-vault spruce depth with one lift-lamp yellow switching on: the hike as a sober ground, the rally as one warm light, carried from the keycap legend to the follow slide that is all lamp. Turn: spruce dark (1, 3, 5, 7) to glacier-mint and cool paper light (2, 4, 6), thread the lamp yellow (legend, highlighter, LED, follow ground).",
+ "approved": ["#FFD23F", "#FFE27A", "#FF7A88", "#072E2A", "#0A3530", "#F3F7EE", "#9FC9BC", "rgba(7,46,42,0.78)", "rgba(243,247,238,0.18)", "#923C07", "#33430A", "#075EA0", "#B93309", "#6B62AC", "#4162AE", "#0E5C50", "#E9F3EC", "#F1F5F6", "#3E5F59", "#0E7A66", "#C2304A", "rgba(7,46,42,0.16)"],
+ "chrome_colors": {
+  "dark_slides_1_3_5_7": {"wm": "#F3F7EE", "brand": "#FFD23F", "swipe": "#F3F7EE"},
+  "light_slides_2_4_6": {"wm": "#072E2A", "brand": "#0E7A66", "swipe": "#072E2A"},
+  "lamp_slide_8": {"wm": "#072E2A", "brand": "#072E2A", "swipe": "#072E2A"}
+ }
+}

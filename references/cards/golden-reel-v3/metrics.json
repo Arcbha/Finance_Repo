@@ -1,0 +1,293 @@
+{
+ "engine": "ingest v1",
+ "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap \u22641.5s) \u2014 one reel; /consolidate refits on exemplars",
+ "duration_s": 28.9,
+ "analysed_s": 28.9,
+ "fps": 30.0,
+ "width": 1080,
+ "height": 1920,
+ "aspect": "9:16",
+ "truncated": false,
+ "pan_frames_pct": 11.5,
+ "direction_reversals_per_s": 0.66,
+ "mean_motion": 2.32,
+ "still_frames_pct": 25.8,
+ "hard_cuts": 0,
+ "cut_times_s": [],
+ "avg_shot_s": 28.9,
+ "content_events": 60,
+ "events_per_s": 2.08,
+ "max_gap_between_events_s": 1.4,
+ "median_gap_s": 0.37,
+ "event_times_s": [
+  0.07,
+  0.33,
+  1.13,
+  1.5,
+  1.73,
+  2.6,
+  2.87,
+  3.33,
+  3.67,
+  4.37,
+  4.63,
+  5.23,
+  5.87,
+  6.07,
+  6.53,
+  6.9,
+  7.17,
+  7.93,
+  8.43,
+  8.93,
+  9.3,
+  9.67,
+  11.03,
+  11.27,
+  11.7,
+  11.97,
+  12.63,
+  13.0,
+  13.23,
+  13.77,
+  14.13,
+  14.5,
+  14.93,
+  15.2,
+  16.03,
+  16.3,
+  16.53,
+  17.13,
+  17.53,
+  18.3,
+  18.97,
+  19.7,
+  20.57,
+  21.97,
+  22.17,
+  22.47,
+  23.07,
+  23.37,
+  24.3,
+  24.6,
+  24.9,
+  25.47,
+  25.7,
+  26.0,
+  26.43,
+  26.8,
+  27.47,
+  27.97,
+  28.37,
+  28.67
+ ],
+ "push_in_pct_per_s": 0.17,
+ "per_second": [
+  {
+   "t": 0,
+   "motion": 0.95,
+   "pan": 0.03,
+   "zoom_pct_s": 1.1,
+   "events": 2
+  },
+  {
+   "t": 1,
+   "motion": 0.93,
+   "pan": 0.03,
+   "zoom_pct_s": 2.9,
+   "events": 3
+  },
+  {
+   "t": 2,
+   "motion": 0.26,
+   "pan": 0.0,
+   "zoom_pct_s": 0.5,
+   "events": 2
+  },
+  {
+   "t": 3,
+   "motion": 5.35,
+   "pan": 0.03,
+   "zoom_pct_s": 1.1,
+   "events": 2
+  },
+  {
+   "t": 4,
+   "motion": 1.48,
+   "pan": 0.47,
+   "zoom_pct_s": 16.7,
+   "events": 2
+  },
+  {
+   "t": 5,
+   "motion": 0.37,
+   "pan": 0.0,
+   "zoom_pct_s": 1.6,
+   "events": 2
+  },
+  {
+   "t": 6,
+   "motion": 0.82,
+   "pan": 0.1,
+   "zoom_pct_s": -1.3,
+   "events": 3
+  },
+  {
+   "t": 7,
+   "motion": 2.14,
+   "pan": 0.1,
+   "zoom_pct_s": -3.6,
+   "events": 2
+  },
+  {
+   "t": 8,
+   "motion": 1.18,
+   "pan": 0.2,
+   "zoom_pct_s": -1.8,
+   "events": 2
+  },
+  {
+   "t": 9,
+   "motion": 11.08,
+   "pan": 0.03,
+   "zoom_pct_s": 0.2,
+   "events": 2
+  },
+  {
+   "t": 10,
+   "motion": 0.78,
+   "pan": 0.0,
+   "zoom_pct_s": 0.3,
+   "events": 0
+  },
+  {
+   "t": 11,
+   "motion": 4.31,
+   "pan": 0.0,
+   "zoom_pct_s": 0.4,
+   "events": 4
+  },
+  {
+   "t": 12,
+   "motion": 4.27,
+   "pan": 0.1,
+   "zoom_pct_s": -8.1,
+   "events": 1
+  },
+  {
+   "t": 13,
+   "motion": 8.05,
+   "pan": 0.17,
+   "zoom_pct_s": -15.5,
+   "events": 3
+  },
+  {
+   "t": 14,
+   "motion": 6.78,
+   "pan": 0.13,
+   "zoom_pct_s": 4.7,
+   "events": 3
+  },
+  {
+   "t": 15,
+   "motion": 1.26,
+   "pan": 0.13,
+   "zoom_pct_s": -9.3,
+   "events": 1
+  },
+  {
+   "t": 16,
+   "motion": 0.54,
+   "pan": 0.0,
+   "zoom_pct_s": 1.2,
+   "events": 3
+  },
+  {
+   "t": 17,
+   "motion": 0.53,
+   "pan": 0.07,
+   "zoom_pct_s": -1.7,
+   "events": 2
+  },
+  {
+   "t": 18,
+   "motion": 1.38,
+   "pan": 0.33,
+   "zoom_pct_s": 4.8,
+   "events": 2
+  },
+  {
+   "t": 19,
+   "motion": 1.15,
+   "pan": 0.3,
+   "zoom_pct_s": -4.8,
+   "events": 1
+  },
+  {
+   "t": 20,
+   "motion": 0.07,
+   "pan": 0.0,
+   "zoom_pct_s": 0.0,
+   "events": 1
+  },
+  {
+   "t": 21,
+   "motion": 0.39,
+   "pan": 0.0,
+   "zoom_pct_s": 1.9,
+   "events": 1
+  },
+  {
+   "t": 22,
+   "motion": 2.1,
+   "pan": 0.77,
+   "zoom_pct_s": 10.4,
+   "events": 2
+  },
+  {
+   "t": 23,
+   "motion": 0.89,
+   "pan": 0.0,
+   "zoom_pct_s": 3.2,
+   "events": 2
+  },
+  {
+   "t": 24,
+   "motion": 0.97,
+   "pan": 0.03,
+   "zoom_pct_s": -0.3,
+   "events": 3
+  },
+  {
+   "t": 25,
+   "motion": 0.88,
+   "pan": 0.2,
+   "zoom_pct_s": -2.7,
+   "events": 2
+  },
+  {
+   "t": 26,
+   "motion": 0.5,
+   "pan": 0.0,
+   "zoom_pct_s": 0.8,
+   "events": 3
+  },
+  {
+   "t": 27,
+   "motion": 6.97,
+   "pan": 0.1,
+   "zoom_pct_s": 1.7,
+   "events": 2
+  },
+  {
+   "t": 28,
+   "motion": 0.57,
+   "pan": 0.0,
+   "zoom_pct_s": 5.0,
+   "events": 2
+  }
+ ],
+ "sha256": "e8b55b5f924c5c089a3f94538ee9f25648a3597134b5162be9c82a207e314928",
+ "measured": "2026-10-19T08:10:09+00:00",
+ "clip_start_s": 11.0
+}

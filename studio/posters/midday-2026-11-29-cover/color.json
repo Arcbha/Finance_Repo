@@ -1,0 +1,301 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "flat-to-mixed week (TCS +8.3 %, Tata Steel -7.9 %, no move tied to the news): no gain/loss colour leads; the drama is a price that does not exist yet",
+  "news": "governance / regulation / possible listing: board vote tomorrow, High Court behind it, RBI's listing rule; sober and tense, with a hidden-value reveal (Rs 449 Cr cost vs Rs 30,705 Cr book)",
+  "brand": "Tata blue deliberately countered and kept only inside logo plates: the story is the holding company's books, not the brand",
+  "sector": "a century-old holding company: account books, the red cloth-bound bahi-khata ledger, ruled pages, a highlighter on the line the books barely show",
+  "moment": "Sunday midday, market shut, the night before a board meeting: read the books before Monday",
+  "hook_word": "PRICE (for the first time): a highlighter stroke across a sealed red ledger, the number made visible"
+ },
+ "seeds": {
+  "used": [],
+  "how": "none: Coolors timed out on all 5 tag pages and colormind returned 403 (fetch empty; tags maroon, vintage, dark, earth); built from COLOR.md alone"
+ },
+ "theme": "bahi-khata-highlighter",
+ "idea": "Bahi-khata highlighter: the Tata tree read like the red cloth-bound Indian account book. Dark slides are the ledger's cover (maroon-black to cloth red) with one lemon highlighter stroke on the number the books barely show; light slides open the book to blush ruled paper, ink type, the same yellow as a highlighter band behind the key figure. A cold ice-slate counter is the other side: the court, the trusts, RBI's rule, what can still undo it.",
+ "accent": "#F2E14C",
+ "accent_on_light": "#6E5C00",
+ "highlight": "#F2E14C",
+ "counter": "#9CC8D6",
+ "counter_on_light": "#235E70",
+ "gain": "#8EE3B4",
+ "loss": "#FF8FA3",
+ "gain_on_light": "#1D6A47",
+ "loss_on_light": "#B0172F",
+ "ground": [
+  "#16050A",
+  "#3D0A18"
+ ],
+ "base": "#16050A",
+ "tint": "#5A1424",
+ "type": "#F6EEE4",
+ "type_soft": "#CDB6B0",
+ "type_dark": "#2A0B11",
+ "type_soft_dark": "#5E3A3F",
+ "plate": "rgba(22,5,10,0.62)",
+ "hairline": "rgba(246,238,228,0.18)",
+ "ledger_rule": "rgba(61,10,24,0.14)",
+ "glow_ramp": [
+  "#6E5C00",
+  "#C9B530",
+  "#F2E14C",
+  "#FBF3A8",
+  "#FFFBE0"
+ ],
+ "explainer": {
+  "ground": [
+   "#F2D6D0",
+   "#F7E1DC"
+  ],
+  "type": "#2A0B11",
+  "accent_role": "lemon is the thread: a highlighter glow/stroke on the dark ledger-cover slides, a highlighter BAND behind ink type on the blush paper slides (deep #6E5C00 only for small marks/rules, never body text)",
+  "counter_role": "ice-slate #9CC8D6 on dark / deep slate #235E70 on paper: the court, the trusts, the January hearing, RBI's rule; lines, brackets and 'subject to' marks, labels stay in type colour"
+ },
+ "cover": {
+  "ground": [
+   "#16050A",
+   "#3D0A18",
+   "#5A1424"
+  ],
+  "glow": [
+   "#6E5C00",
+   "#C9B530",
+   "#F2E14C",
+   "#FBF3A8",
+   "#FFFBE0"
+  ],
+  "glow_note": "one highlighter stroke (core #FFFBE0, body #F2E14C, rim #C9B530) across the one hero word/number, 3-6 % of the frame; cloth-red #5A1424 only as a soft pool at one edge; nothing else saturated",
+  "title": "#F6EEE4",
+  "kicker": "#F2E14C",
+  "date_label": "#CDB6B0",
+  "counter": "#9CC8D6",
+  "plate": "rgba(22,5,10,0.62)"
+ },
+ "grade_vf": "eq=contrast=1.07:saturation=1.07:gamma=0.99,colorbalance=rs=0.03:bs=0.01:rh=-0.01:bh=0.01,vignette=PI/6,noise=alls=5:allf=t",
+ "slides": {
+  "1": {
+   "ground": [
+    "#16050A",
+    "#3D0A18"
+   ],
+   "ink": "#F6EEE4",
+   "soft": "#CDB6B0",
+   "accent": "#F2E14C",
+   "counter": "#9CC8D6",
+   "gain": "#8EE3B4",
+   "loss": "#FF8FA3",
+   "palette": {
+    "ground": "#16050A",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "light"
+  },
+  "2": {
+   "ground": [
+    "#F2D6D0",
+    "#F7E1DC"
+   ],
+   "ink": "#2A0B11",
+   "soft": "#5E3A3F",
+   "accent": "#6E5C00",
+   "highlight": "#F2E14C",
+   "highlight_note": "highlighter band behind ink type (the one key figure per slide), never text in yellow",
+   "counter": "#235E70",
+   "gain": "#1D6A47",
+   "loss": "#B0172F",
+   "rule": "rgba(61,10,24,0.14)",
+   "palette": {
+    "ground": "#F2D6D0",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "dark",
+   "depth": {
+    "glow": "#5A1424",
+    "glow_max": 0.18,
+    "vignette_color": "#3D0A18",
+    "vignette_max": 0.2,
+    "note": "cloth-red pool at the page edge (the ledger's binding), away from the text column"
+   }
+  },
+  "3": {
+   "ground": [
+    "#3D0A18",
+    "#16050A"
+   ],
+   "ink": "#F6EEE4",
+   "soft": "#CDB6B0",
+   "accent": "#F2E14C",
+   "counter": "#9CC8D6",
+   "gain": "#8EE3B4",
+   "loss": "#FF8FA3",
+   "palette": {
+    "ground": "#3D0A18",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "light",
+   "follow": "#9CC8D6"
+  },
+  "4": {
+   "ground": [
+    "#F7E1DC",
+    "#F2D6D0"
+   ],
+   "ink": "#2A0B11",
+   "soft": "#5E3A3F",
+   "accent": "#6E5C00",
+   "highlight": "#F2E14C",
+   "highlight_note": "highlighter band behind ink type (the one key figure per slide), never text in yellow",
+   "counter": "#235E70",
+   "gain": "#1D6A47",
+   "loss": "#B0172F",
+   "rule": "rgba(61,10,24,0.14)",
+   "palette": {
+    "ground": "#F7E1DC",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "dark",
+   "depth": {
+    "glow": "#5A1424",
+    "glow_max": 0.18,
+    "vignette_color": "#3D0A18",
+    "vignette_max": 0.2,
+    "note": "cloth-red pool at the page edge (the ledger's binding), away from the text column"
+   }
+  },
+  "5": {
+   "ground": [
+    "#5A1424",
+    "#3D0A18"
+   ],
+   "ink": "#F6EEE4",
+   "soft": "#E3CFC9",
+   "accent": "#F2E14C",
+   "counter": "#9CC8D6",
+   "gain": "#8EE3B4",
+   "loss": "#FF8FA3",
+   "palette": {
+    "ground": "#5A1424",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "light",
+   "note_role": "WILD by ground: the ledger cloth itself, saturated bahi-khata red mid (not the accent), ivory ink 11.7:1; yellow only on the one figure"
+  },
+  "6": {
+   "ground": [
+    "#16050A",
+    "#2A0812"
+   ],
+   "ink": "#F6EEE4",
+   "soft": "#CDB6B0",
+   "accent": "#F2E14C",
+   "counter": "#9CC8D6",
+   "gain": "#8EE3B4",
+   "loss": "#FF8FA3",
+   "palette": {
+    "ground": "#16050A",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "light"
+  },
+  "7": {
+   "ground": [
+    "#F2D6D0",
+    "#F7E1DC"
+   ],
+   "ink": "#2A0B11",
+   "soft": "#5E3A3F",
+   "accent": "#6E5C00",
+   "highlight": "#F2E14C",
+   "highlight_note": "highlighter band behind ink type (the one key figure per slide), never text in yellow",
+   "counter": "#235E70",
+   "gain": "#1D6A47",
+   "loss": "#B0172F",
+   "rule": "rgba(61,10,24,0.14)",
+   "palette": {
+    "ground": "#F2D6D0",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "dark",
+   "depth": {
+    "glow": "#5A1424",
+    "glow_max": 0.18,
+    "vignette_color": "#3D0A18",
+    "vignette_max": 0.2,
+    "note": "cloth-red pool at the page edge (the ledger's binding), away from the text column"
+   }
+  },
+  "8": {
+   "ground": [
+    "#2A0812",
+    "#3D0A18"
+   ],
+   "ink": "#F6EEE4",
+   "soft": "#CDB6B0",
+   "accent": "#F2E14C",
+   "counter": "#9CC8D6",
+   "gain": "#8EE3B4",
+   "loss": "#FF8FA3",
+   "palette": {
+    "ground": "#2A0812",
+    "accent": "#F2E14C"
+   },
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#CDB6B0",
+    "brand": "#F6EEE4",
+    "swipe": "#F2E14C"
+   }
+  }
+ },
+ "contrasts": {
+  "type_on_base": 16.8,
+  "accent_on_base": 14.4,
+  "counter_on_base": 10.7,
+  "type_on_cloth_5A1424": 11.7,
+  "accent_on_cloth": 10.0,
+  "ink_on_paper": 13.3,
+  "ink_on_highlight": 13.6,
+  "accent_ink_on_paper": 4.8,
+  "counter_ink_on_paper": 5.3,
+  "gain_on_paper": 4.8,
+  "loss_on_paper": 5.1,
+  "gain_dark": 12.7,
+  "loss_dark": 9.0
+ },
+ "approved": [
+  "#16050A",
+  "#1D6A47",
+  "#235E70",
+  "#2A0812",
+  "#2A0B11",
+  "#3D0A18",
+  "#5A1424",
+  "#5E3A3F",
+  "#6E5C00",
+  "#8EE3B4",
+  "#9CC8D6",
+  "#B0172F",
+  "#C9B530",
+  "#CDB6B0",
+  "#E3CFC9",
+  "#E8C7C0",
+  "#F2D6D0",
+  "#F2E14C",
+  "#F6EEE4",
+  "#F7E1DC",
+  "#FBF3A8",
+  "#FF8FA3",
+  "#FFFBE0",
+  "rgba(22,5,10,0.62)",
+  "rgba(246,238,228,0.18)",
+  "rgba(246,238,228,0.10)",
+  "rgba(61,10,24,0.14)",
+  "rgba(242,225,76,0.85)",
+  "rgba(242,225,76,0.30)",
+  "rgba(156,200,214,0.45)",
+  "rgba(247,225,220,0.82)"
+ ],
+ "why": "Tata Sons is a private book about to get a public price; the Indian red ledger + highlighter makes that literal and stays neutral on gain/loss. Novelty: lemon #F2E14C is dE >= 21 from every accent of the last 14 posts (nearest citron #D4F03C 21.2, champagne #E0C068 27.7); blush-rose paper and cloth-red mid are new ground families (recent: oat/cream/mint papers, aubergine/forest/navy/graphite darks); counter ice-slate sits dE 13 from postmarket's #A8BEDF counter but has a different job.",
+ "previous": "evening-2026-11-29 lagoon/indigo, cobalt/forest, ember/slate; evening-2026-11-28 ultraviolet/aubergine on oat; premarket-2026-11-27 citron/graphite; postmarket-2026-11-27 cyan/navy; evening-2026-11-27 coral storybook"
+}

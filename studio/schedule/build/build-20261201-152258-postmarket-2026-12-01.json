@@ -1,0 +1,47 @@
+{
+  "slug": "postmarket-2026-12-01",
+  "kind": "postmarket",
+  "note": "",
+  "item": "2026-12-01-postmarket",
+  "prefer": "main",
+  "added": "2026-12-01T15:22:58+05:30",
+  "status": "done",
+  "by": "scheduler",
+  "kicked_at": "2026-12-01T15:23:03+05:30",
+  "started": "2026-12-01T18:10:59+05:30",
+  "attempts": 2,
+  "account": "main",
+  "retry_at": "2026-12-01T17:42:00+05:30",
+  "finished": "2026-12-01T18:12:24+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.2
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 1126,
+      "cache_read": 173076,
+      "cache_write": 41930,
+      "total": 216140
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-01T12:42:19+00:00",
+    "kind": "postmarket",
+    "total_pct": 76.0,
+    "runs": 4
+  },
+  "verdict": "PASS",
+  "preview": "studio/carousels/postmarket-2026-12-01/contact.jpg",
+  "summary": " editor override\", but I didn't find where that override is recorded. - The desk-editor flagged slides 2, 4 and 7 as flat chart cards, not the cover's hatched-and-outlined style. It called this a taste call for you, not a blocker. I didn't call `jobs.py done` again, since the job already shows done."
+}

@@ -1,0 +1,331 @@
+{
+ "slug": "polymarket-india",
+ "theme": "ember",
+ "background": "floodlit-haze",
+ "camera": "v2",
+ "signature": "FloodlitBowl",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": [
+   "sodium"
+  ]
+ },
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:dark",
+   "amt": 0.07
+  },
+  {
+   "kind": "punch",
+   "at": "word:never",
+   "amt": 0.06
+  },
+  {
+   "kind": "whip",
+   "at": "word:good-0.3",
+   "amt": 0.25
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    "word:people-0.3"
+   ],
+   "out": "word:VPN+0.41",
+   "images": [
+    "assets/photo-fans.jpg"
+   ],
+   "tone": "color",
+   "name": "IPL crowd",
+   "role": "Phones up, Mumbai"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Ashwini-0.42"
+   ],
+   "out": "word:victims",
+   "images": [
+    "assets/photo-ashwini-vaishnaw.jpg"
+   ],
+   "tone": "color",
+   "name": "Ashwini Vaishnaw",
+   "role": "IT Minister, India"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Karnataka's-0.56"
+   ],
+   "out": "word:push",
+   "images": [
+    "assets/photo-kharge.jpg"
+   ],
+   "tone": "color",
+   "name": "Priyank Kharge",
+   "role": "IT Minister, Karnataka"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:exactly+0.21"
+   ],
+   "out": "word:exactly+1.823",
+   "images": [
+    "assets/photo-wankhede.jpg"
+   ],
+   "tone": "color",
+   "name": "Wankhede Stadium",
+   "role": "Mumbai"
+  }
+ ],
+ "novelty": [
+  {
+   "id": "floodlit-bowl",
+   "kind": "shot",
+   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight banks die one by one on the spoken words while the stands stay a constellation of phone screens; the return pulls back out of the near stand through raised phones to the dark bowl"
+  },
+  {
+   "id": "caption-sodium",
+   "kind": "caption",
+   "what": "signature subtitle: each phrase strikes at amber and warms to white-hot like a stadium lamp; the key phrase twice the size with an amber halo; no rule, no serif"
+  },
+  {
+   "id": "floodlit-haze",
+   "kind": "background",
+   "what": "violet night ground: two floodlight beams raking slowly through haze with motes in the light, a magenta rim of distant stands breathing at the foot"
+  },
+  {
+   "id": "pocket-market",
+   "kind": "shot",
+   "what": "hook as a phone held up in the stands: Polymarket's cricket market under a red BANNED IN INDIA tape from frame 0, a thumb taps Yes and the slip turns green — the ban and the bet in one frame"
+  },
+  {
+   "id": "roller-shutters",
+   "kind": "shot",
+   "what": "comparison as two gates in the stadium wall: India's hazard tape across one gate whose own shutter stays up, the rival's own shutter rolling down with its stencil"
+  },
+  {
+   "id": "service-tunnel",
+   "kind": "shot",
+   "what": "the money route under the stand: a dark service tunnel whose running lights wake rib by rib, the VPN stencil flickers on, a rupee note goes in and a blue USDC coin rolls out of the far end"
+  },
+  {
+   "id": "stands-poll",
+   "kind": "shot",
+   "what": "CTA as the ground's giant LED screen: the question scans on, YES/NO drop in, and each answer lights its half of the stands as a wave of phone lights"
+  },
+  {
+   "id": "lone-stand",
+   "kind": "shot",
+   "what": "match cut onto the same phone held up by one hand, its green bet slip the only light; on 'own' a hard pull-back opens row after row of empty seats down to a dark ground"
+  },
+  {
+   "id": "big-screen",
+   "kind": "shot",
+   "what": "the turn told on the ground's giant LED screen between the B-roll cutaways: a bright green GOOD NEWS? card floods the haze and crowd green, a green quote, then the warning turns the whole ground ember"
+  },
+  {
+   "id": "walk-in",
+   "kind": "shot",
+   "what": "comparison gates with life: silhouettes with lit phones keep walking through the taped-but-open gate while the rival's shutter drops"
+  }
+ ],
+ "shots": [
+  {
+   "type": "PocketMarket",
+   "props": {
+    "tag": "CRICKET",
+    "question": "Will India win the final?",
+    "pay": "Bet placed ✓",
+    "block": "Banned in India"
+   },
+   "anchors": {
+    "in": "t:0",
+    "strip": "t:0.15",
+    "logo": "word:Polymarket",
+    "thumb": "word:if",
+    "market": "word:cricket",
+    "pay": "word:cricket+0.3"
+   }
+  },
+  {
+   "type": "LoneStand",
+   "props": {
+    "slip": "Bet placed ✓",
+    "line1": "Your money:",
+    "line2": "on its own"
+   },
+   "anchors": {
+    "in": "word:your-0.15",
+    "money": "word:own-0.91",
+    "own": "word:on"
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "props": {
+    "phase": "lit",
+    "screen": "polymarket.com",
+    "screenSub": "Blocked · May 2026"
+   },
+   "anchors": {
+    "in": "word:website-0.1",
+    "board": "word:website",
+    "cut": "word:dark",
+    "cuts": [
+     "word:website",
+     "word:went",
+     "word:dark",
+     "word:dark+0.15"
+    ]
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1159,
+     82
+    ],
+    "tags": [
+     "@Polymarket on X",
+     "Withheld in India"
+    ],
+    "source": "Mint · 23 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:week-0.35",
+    "highlight": "word:week",
+    "tags": "words:X,disappeared"
+   }
+  },
+  {
+   "type": "RollerShutters",
+   "props": {
+    "left": {
+     "logo": "assets/logo-polymarket.png",
+     "tape": "Blocked by India",
+     "tag": "Still open to India"
+    },
+    "right": {
+     "logo": "assets/logo-kalshi.png",
+     "stencil": "India · restricted"
+    }
+   },
+   "anchors": {
+    "in": "word:never-1.1",
+    "leftOn": "word:never-0.72",
+    "leftTag": "word:never",
+    "flow": "word:unlike-0.7",
+    "rightOn": "word:rival",
+    "rightShut": "word:Kalshi"
+   }
+  },
+  {
+   "type": "ServiceTunnel",
+   "props": {
+    "tunnel": "VPN",
+    "coin": "USDC",
+    "burn": "₹ → USDC",
+    "burn2": "a crypto dollar"
+   },
+   "anchors": {
+    "in": "word:people-0.3",
+    "ribs": "word:using",
+    "vpn": "word:VPN+0.41",
+    "note": "word:turning",
+    "drop": "word:turning+0.92",
+    "coin": "word:U",
+    "burn": "word:U+0.54",
+    "burn2": "word:coin",
+    "peg": "word:dollar"
+   }
+  },
+  {
+   "type": "BigScreen",
+   "props": {
+    "cards": [
+     {
+      "text": "GOOD NEWS?",
+      "tone": "good"
+     },
+     {
+      "text": "“Players are victims, won't be penalised”",
+      "sub": "Ashwini Vaishnaw · IT Minister",
+      "tone": "quote"
+     },
+     {
+      "text": "Warned: a ban pushes players offshore",
+      "sub": "Priyank Kharge · Karnataka",
+      "tone": "warn"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:good-0.3",
+    "cards": [
+     "word:good",
+     "word:victims",
+     "word:push"
+    ]
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "props": {
+    "phase": "dark",
+    "screen": "polymarket.com",
+    "lines": [
+     "Your money: offshore",
+     "Won't punish you",
+     "Won't protect you"
+    ]
+   },
+   "anchors": {
+    "in": "word:exactly+1.823",
+    "board": "word:exactly+1.823",
+    "cut": "word:punish-0.91",
+    "lines": [
+     "word:exactly+1.823",
+     "word:punish",
+     "word:protect"
+    ],
+    "cuts": [
+     "word:protect-0.78"
+    ]
+   }
+  },
+  {
+   "type": "StandsPoll",
+   "props": {
+    "tag": "Your call",
+    "question": "Still keep money on Polymarket?",
+    "yes": "Yes",
+    "no": "No"
+   },
+   "anchors": {
+    "in": "end:either+0.05",
+    "hit": "word:keep",
+    "ask": "word:Comment",
+    "yes": "word:yes",
+    "no": "word:no-0.25",
+    "logo": "word:keep+0.91"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ]
+}

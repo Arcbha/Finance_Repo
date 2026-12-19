@@ -1,0 +1,62 @@
+{
+ "slug": "fed-fomc-2027-schedule",
+ "assets": [
+  {
+   "file": "headline.png",
+   "kind": "headline",
+   "width": 1080,
+   "height": 750,
+   "source_url": "user screenshot: news/inbox/fed-fomc-2027-schedule/01.jpg",
+   "licence": "screenshot supplied by the editor",
+   "sha256": "e8870d29ee38248a7cf628688d503efd1a1ca2c2079c5833b5ef571efa89be8d",
+   "fetched": "2026-10-29T14:14:43+00:00",
+   "note": "cropped to y 400-1150 of the screenshot (headline + byline)"
+  },
+  {
+   "file": "photo-warsh-presser.jpg",
+   "kind": "photo",
+   "id": "warsh-presser",
+   "width": 5000,
+   "height": 3333,
+   "phash": "a5a3b3b22b33322d",
+   "source_url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/10/2026-10-28T184639Z_1108790862_RC2ICOAAERPP_RTRMADP_3_USA-FED.jpg",
+   "page_url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/10/2026-10-28T184639Z_1108790862_RC2ICOAAERPP_RTRMADP_3_USA-FED.jpg",
+   "origin": "direct: https://d3i6fh83elv35t.cloudfront.net/static/2026/10/2026-10-28T184639Z_1108790862_RC2ICOAAERPP_RTRMADP_3_USA-FED.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "83702354a0a0370304f3b35327420b06d0b4b0ef397052ecf064346b20ef5949",
+   "fetched": "2026-10-29T14:14:44+00:00"
+  },
+  {
+   "file": "photo-warsh-close.jpg",
+   "kind": "photo",
+   "id": "warsh-close",
+   "width": 4717,
+   "height": 3145,
+   "phash": "3230311393971777",
+   "source_url": "https://fortune.com/img-assets/wp-content/uploads/2026/06/GettyImages-2282087955.jpg",
+   "page_url": "https://fortune.com/img-assets/wp-content/uploads/2026/06/GettyImages-2282087955.jpg",
+   "origin": "direct: https://fortune.com/img-assets/wp-content/uploads/2026/06/GettyImages-2282087955.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "c6408bb5ef1e4bdc14d94e79248251b20ea56772b89d5af0d48ac2ea52687e2e",
+   "fetched": "2026-10-29T14:14:44+00:00"
+  },
+  {
+   "file": "photo-fed-facade.jpg",
+   "kind": "photo",
+   "id": "fed-facade",
+   "width": 6000,
+   "height": 4000,
+   "phash": "86c6fcbcc4c4e6f2",
+   "source_url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/09/2026-09-24T100032Z_1301780329_RC2TTGADXOV0_RTRMADP_3_USA-FED-INFLATION.jpg",
+   "page_url": "https://d3i6fh83elv35t.cloudfront.net/static/2026/09/2026-09-24T100032Z_1301780329_RC2TTGADXOV0_RTRMADP_3_USA-FED-INFLATION.jpg",
+   "origin": "direct: https://d3i6fh83elv35t.cloudfront.net/static/2026/09/2026-09-24T100032Z_1301780329_RC2TTGADXOV0_RTRMADP_3_USA-FED-INFLATION.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "ea290a89e4909ef7b063dc1a6e91fa2a09dfeed12a5c5b76bdbfe5564c7f5063",
+   "fetched": "2026-10-29T14:14:45+00:00"
+  }
+ ],
+ "failed": []
+}

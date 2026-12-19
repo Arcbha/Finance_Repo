@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "run": "run-50476562863",
+  "posts": 2,
+  "planned": 0,
+  "unsupported_figures": 1,
+  "missing_elements": 15,
+  "avg_calls": 3.0,
+  "max_calls": 3,
+  "session_pct": 5.0,
+  "session_pct_per_post": 2.5,
+  "tokens": {
+   "input": 12,
+   "cache_read": 3894,
+   "cache_write": 57374,
+   "output": 26272
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "verdict": "FAIL"
+ },
+ "posts": [
+  {
+   "slug": "postmarket-2026-12-18",
+   "verdict": "FAIL",
+   "calls": 3,
+   "unsupported_figures": 0,
+   "missing_elements": 3,
+   "problems": [
+    "Edition copy: slide 3: a dek sentence of 18 words (≤ 16: a child reads it in one breath)",
+    "Edition copy: slide 3: name the affected group (who) in the headline, dek or copy",
+    "Follow on slide 3: slide 3's follow carrier \"a small plain text footer tag on the lilac plate\" echoes postmarket-2026-12-18 (\"a small plain text footer tag on the lilac plate\") — make one of this post's own world"
+   ],
+   "error": null,
+   "usage": {
+    "calls": 3,
+    "failed": 0,
+    "fallbacks": 0,
+    "input": 6,
+    "cache_read": 1947,
+    "cache_write": 27494,
+    "output": 15347,
+    "session_pct": 3.0,
+    "session_pct_known": true,
+    "seconds": 113
+   }
+  },
+  {
+   "slug": "midday-2026-12-19",
+   "verdict": "FAIL",
+   "calls": 3,
+   "unsupported_figures": 1,
+   "missing_elements": 12,
+   "problems": [
+    "Edition copy: slide 1: a dek sentence of 25 words (≤ 16: a child reads it in one breath)",
+    "Edition copy: slide 2: name the affected group (who) in the headline, dek or copy",
+    "Edition copy: slide 2: use plain, ₹ or % values without grouping",
+    "Edition copy: slide 3: name the affected group (who) in the headline, dek or copy",
+    "Edition copy: slide 4: name the affected group (who) in the headline, dek or copy",
+    "Edition copy: slide 5: name the affected group (who) in the headline, dek or copy",
+    "Edition copy: slide 5: numbers outside fact ['4.19%']",
+    "Edition copy: slide 6: name the affected group (who) in the headline, dek or copy",
+    "Edition copy: slide 7: a dek sentence of 17 words (≤ 16: a child reads it in one breath)",
+    "Edition copy: slide 7: name the affected group (who) in the headline, dek or copy",
+    "Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3",
+    "Follow on slide 3: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)",
+    "Script rulebook: rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4)"
+   ],
+   "error": null,
+   "usage": {
+    "calls": 3,
+    "failed": 0,
+    "fallbacks": 0,
+    "input": 6,
+    "cache_read": 1947,
+    "cache_write": 29880,
+    "output": 10925,
+    "session_pct": 2.0,
+    "session_pct_known": true,
+    "seconds": 83
+   }
+  }
+ ]
+}

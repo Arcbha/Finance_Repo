@@ -1,0 +1,69 @@
+{
+  "id": "midday-2026-12-14",
+  "started": "2026-12-14T07:07:21Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-14T07:07:21Z",
+      "note": "/deepdive midday 2026-12-14"
+    },
+    {
+      "stage": "story",
+      "at": "2026-12-14T07:07:25Z"
+    },
+    {
+      "stage": "facts-plan",
+      "at": "2026-12-14T07:10:17Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-14T07:13:40Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-14T07:15:33Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-14T07:15:33Z",
+      "note": "Seedream 5.5 returns HTTP 403 (model activation / project access); cover strategy, palette, notes, storyboard and x4 bookmark upscale are ready. Restore Seedream access, then re-run stage cover-options (brief: cover-strategy.md a/c, poster.py render+concepts, carousel.py --options)."
+    }
+  ],
+  "command": "/deepdive midday 2026-12-14",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-options",
+  "next": "cover a/c stills once Seedream works",
+  "updated": "2026-12-14T07:15:33Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "blocked": "Seedream 5.5 returns HTTP 403 (model activation / project access); cover strategy, palette, notes, storyboard and x4 bookmark upscale are ready. Restore Seedream access, then re-run stage cover-options (brief: cover-strategy.md a/c, poster.py render+concepts, carousel.py --options).",
+  "cost": {
+    "session_pct": 21.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 21.0,
+        "weekly_pct": 2.0,
+        "minutes": 12.1
+      }
+    },
+    "tokens": {
+      "input": 70,
+      "output": 28645,
+      "cache_read": 2824544,
+      "cache_write": 176007,
+      "total": 3029266
+    },
+    "minutes": 12.1,
+    "failovers": 0,
+    "finished": "2026-12-14T07:15:38+00:00",
+    "kind": "midday"
+  }
+}

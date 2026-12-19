@@ -1,0 +1,153 @@
+# Claude usage left per account (editor 2026-11-27: "I want to know usage left only … and when it refreshes back").
+# engine/claude_usage.py asks Anthropic for each token secret's 5-hour and weekly usage (% left + reset time) and
+# engine/usage_push.sh puts studio/usage.json on the `usage` branch → RM Inbox → Pre & Post → "Claude usage left".
+# Account B = secret CLAUDE_TOKEN_B or ANTHROPIC_API_KEY_2 (editor 2026-11-27).
+# Runs every 3 hours, at 02:00 IST, when this check itself changes on main, and on RM Inbox's Refresh
+# button: the page sends a repository_dispatch "usage-refresh" (needs only Contents write on the app's token — no Actions
+# permission, no commit).
+name: usage
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [usage-refresh]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/usage.yml', 'engine/claude_usage.py', 'engine/provider_usage.py', 'engine/usage_push.sh']
+  schedule:
+    - cron: '23 */3 * * *'
+    - cron: '30 20 * * *'  # 02:00 IST the following day
+concurrency:
+  group: usage
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  usage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine\nstudio/schedule" }
+      - name: Read usage
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+        run: python3 engine/claude_usage.py
+      - name: Push to the usage branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh
+  byteplus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - name: Install BytePlus billing client
+        run: python3 -m pip install --quiet byteplussdk-billing==3.0.71
+      - name: Read available credit
+        env:
+          BYTEPLUS_ACCESS_KEY_ID: ${{ secrets.BYTEPLUS_ACCESS_KEY_ID }}
+          BYTEPLUS_SECRET_ACCESS_KEY: ${{ secrets.BYTEPLUS_SECRET_ACCESS_KEY }}
+        run: python3 engine/provider_usage.py byteplus "$RUNNER_TEMP/byteplus-usage.json"
+      - name: Publish BytePlus reading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/byteplus-usage.json" usage-byteplus
+  deepseek:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - name: Read DeepSeek balance
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python3 engine/provider_usage.py deepseek "$RUNNER_TEMP/deepseek-usage.json"
+      - name: Publish DeepSeek balance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/deepseek-usage.json" usage-deepseek
+  codex:
+    if: vars.RM_CODEX_PERSISTENT_RUNNER == 'true'
+    runs-on: [self-hosted, rm-codex]
+    timeout-minutes: 5
+    concurrency:
+      group: rm-codex-account
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - name: Read Codex plan usage
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+        run: |
+          umask 077
+          export CODEX_HOME="$HOME/.rm-inbox-codex"
+          mkdir -p "$CODEX_HOME"
+          if [ ! -s "$CODEX_HOME/auth.json" ]; then
+            test -n "$CODEX_AUTH_JSON"
+            printf '%s' "$CODEX_AUTH_JSON" > "$CODEX_HOME/auth.json"
+          fi
+          if [ ! -f "$CODEX_HOME/config.toml" ]; then
+            printf '%s\n' 'cli_auth_credentials_store = "file"' > "$CODEX_HOME/config.toml"
+          fi
+          unset CODEX_AUTH_JSON
+          python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json"
+          python3 -c 'import json, sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$RUNNER_TEMP/codex-usage.json"
+      - name: Publish Codex plan usage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/codex-usage.json" usage-codex
+  codex-hosted:
+    if: vars.RM_CODEX_PERSISTENT_RUNNER != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # the same login as every build: one reader at a time, so a refresh here never races a build's (2026-12-18)
+    concurrency:
+      group: rm-codex-account
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install Codex
+        run: npm install --global @openai/codex >/dev/null
+      - name: Read Codex plan usage
+        id: codex-snapshot
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          CAN_SAVE: ${{ secrets.RM_SECRETS_TOKEN != '' }}
+        run: |
+          umask 077
+          export CODEX_HOME
+          CODEX_HOME=$(mktemp -d "$RUNNER_TEMP/rm-codex-usage.XXXXXX")
+          source engine/codex_auth.sh
+          if [ "$CAN_SAVE" = true ]; then
+            # full login: Codex may refresh it, and the next step saves the refreshed one back (engine/codex_auth.sh)
+            trap 'codex_auth_keep "$CODEX_HOME"; rm -rf -- "$CODEX_HOME"' EXIT
+            codex_auth_write "$CODEX_HOME"
+            printf '%s\n' 'cli_auth_credentials_store = "file"' > "$CODEX_HOME/config.toml"
+            python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json"
+          else
+            trap 'rm -rf -- "$CODEX_HOME"' EXIT
+            python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json" --access-only
+          fi
+          # publish the bars, or the "login expired" notice so RM Inbox stops showing a frozen reading
+          if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(not (d.get("windows") or d.get("reason") == "login"))' "$RUNNER_TEMP/codex-usage.json"; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save the refreshed Codex login
+        if: always()
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
+      - name: Publish Codex plan usage
+        if: steps.codex-snapshot.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/codex-usage.json" usage-codex

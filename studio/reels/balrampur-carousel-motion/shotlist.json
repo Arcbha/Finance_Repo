@@ -1,0 +1,207 @@
+{
+ "slug": "balrampur-carousel-motion",
+ "companionOf": "carousel:balrampur-chini-pla-plant",
+ "theme": "ember",
+ "camera": "v2",
+ "libs": [
+  "three"
+ ],
+ "duration": 30.0,
+ "captions": {
+  "style": "plain"
+ },
+ "note": "Companion motion reel for studio/carousels/balrampur-chini-pla-plant (storyboard FINAL v5). Silent. Slides: 1 CrystalPellet 0–5.0 · 2 SyrupLine 5.0–9.5 · 3 TenderStamp 9.5–14.5 · 4 CrtPhosphor 14.5–22.0 (the WILD slide: both PLA steps + the worth) · [5 = the meme still] · 6 HeapAnswer 22.0–30.0 (close + CTA, end card). Composed inside the central 4:5 band (world y 285–1635; text inside 435–1465, x 72–1008), cut by carousel.py at y 0.5. Type: Clash Display (headline + numbers) + Satoshi (body).",
+ "novelty": [
+  {
+   "id": "crystal-to-pellet-morph",
+   "kind": "shot",
+   "what": "one sugar crystal's facets round off and clear into a glass PLA pellet (three.js morph between two shapes on one mesh), then a pull-back reveals a heap half crystal, half pellet"
+  },
+  {
+   "id": "syrup-pour-chart",
+   "kind": "shot",
+   "what": "a thin caramel syrup stream pours from above and its touch-point draws the year's price line on sugar-white paper; it lifts when the line reaches today"
+  },
+  {
+   "id": "crt-phosphor-dotmatrix",
+   "kind": "shot",
+   "what": "a real photo as an amber CRT dot-matrix; pink phosphor line-bundles (bacteria) turn the sugar dots pink (lactic acid): the carousel's wild slide"
+  },
+  {
+   "id": "tender-rubber-stamp",
+   "kind": "shot",
+   "what": "our own typeset tender sheet, the sugar rows struck by a red rubber stamp"
+  },
+  {
+   "id": "crt-chain-readout",
+   "kind": "shot",
+   "what": "on the CRT, pink acid dots fly into linked bead chains, snap into pellets and become a dot-matrix sales readout"
+  },
+  {
+   "id": "heap-split-light",
+   "kind": "shot",
+   "what": "the slide-1 heap returns: the sugar half warms amber (the mill earns), the pellet half stays cold (the plant hasn't sold)"
+  }
+ ],
+ "shots": [
+  {
+   "type": "CrystalPellet",
+   "props": {
+    "company": "Balrampur Chini",
+    "kicker": "A sugar mill · NSE: BALRAMCHIN",
+    "figure": "figures:pla_capex_cr",
+    "stake": "plastic",
+    "sub": "Made from its own sugar.",
+    "logo": "assets/logo-balrampur.png"
+   },
+   "anchors": {
+    "in": "t:0",
+    "bet": "t:0.6",
+    "figure": "t:1.4",
+    "morph": "t:2.2",
+    "stake": "t:2.9",
+    "pull": "t:3.3",
+    "sub": "t:4.0"
+   }
+  },
+  {
+   "type": "SyrupLine",
+   "props": {
+    "stock": "prices:BALRAMCHIN",
+    "bench": "prices:NIFTY50",
+    "kicker": "The market noticed",
+    "benchLabel": "Nifty 50 fell in the same year:",
+    "last": "But the plant hasn't sold one kilo of plastic yet."
+   },
+   "anchors": {
+    "in": "t:5.0",
+    "pct": "t:7.1",
+    "bench": "t:7.5",
+    "cold": "t:8.1",
+    "last": "t:8.4"
+   }
+  },
+  {
+   "type": "TenderStamp",
+   "props": {
+    "kicker": "The twist",
+    "head": [
+     "Sugar is banned",
+     "from ethanol",
+     "this year."
+    ],
+    "accent": "ethanol",
+    "sheetTitle": "Ethanol supply year 2026–27",
+    "sheetSub": "Ethanol: the fuel blended into your petrol",
+    "rows": [
+     {
+      "name": "Maize",
+      "ok": true
+     },
+     {
+      "name": "Broken rice",
+      "ok": true
+     },
+     {
+      "name": "C-heavy molasses",
+      "ok": true
+     },
+     {
+      "name": "Cane juice",
+      "ok": false
+     },
+     {
+      "name": "Sugar syrup",
+      "ok": false
+     },
+     {
+      "name": "B-heavy molasses",
+      "ok": false
+     }
+    ],
+    "stamp": "Not allowed",
+    "band": "Nov 2026 – Oct 2027",
+    "note": "No ethanol from sugar till Oct 2027.",
+    "last": "Sounds bad for a sugar mill? Not if it makes plastic."
+   },
+   "anchors": {
+    "in": "t:9.5",
+    "sheet": "t:9.95",
+    "stamp": "t:10.9",
+    "band": "t:11.5",
+    "note": "t:12.0",
+    "last": "t:12.6"
+   }
+  },
+  {
+   "type": "CrtPhosphor",
+   "props": {
+    "kicker": "How sugar becomes plastic",
+    "photo": "assets/photo-sugarpour.jpg",
+    "crop": [
+     850,
+     230,
+     1203,
+     722
+    ],
+    "subs": [
+     "Bacteria eat the sugar and make lactic acid.",
+     "The same acid that makes your dahi sour.",
+     "Link the acid into long chains. That's plastic.",
+     "Up to a third more sales, the company says."
+    ],
+    "sugarTag": "Sugar ▾",
+    "acidTag": "Lactic acid ▾",
+    "head1": [
+     "Step 1: ferment",
+     "the sugar."
+    ],
+    "head2": [
+     "Step 2: link it",
+     "into plastic."
+    ],
+    "fy26": "figures:fy26_revenue_cr",
+    "revenue": "figures:pla_revenue_full_cr",
+    "estTag": "company's estimate"
+   },
+   "anchors": {
+    "in": "t:14.5",
+    "dots": "t:13.4",
+    "bugs": "t:15.0",
+    "sub1": "t:14.6",
+    "acid": "t:16.3",
+    "sub2": "t:16.4",
+    "step2": "t:17.6",
+    "chain": "t:17.8",
+    "pellets": "t:18.8",
+    "worth": "t:19.45",
+    "roll": "t:20.6"
+   }
+  },
+  {
+   "type": "HeapAnswer",
+   "props": {
+    "kicker": "What the 39% buys",
+    "millTag": "The mill",
+    "millFig": "figures:q2_pat_cr",
+    "millLabel": "profit last quarter (Jul–Sep)",
+    "plasticTag": "The plastic",
+    "plasticFig": "figures:pla_spent_cr",
+    "plasticLabel": "spent so far · first sales Jan–Mar 2027",
+    "capex": "figures:pla_capex_cr",
+    "closing": "The mill pays today. The plastic starts selling in 2027.",
+    "cta": "Send this to the friend who owns sugar stocks."
+   },
+   "anchors": {
+    "in": "t:22.0",
+    "warm": "t:22.5",
+    "mill": "t:22.9",
+    "plastic": "t:24.1",
+    "bar": "t:24.5",
+    "date": "t:25.1",
+    "close": "t:25.9",
+    "cta": "t:26.9"
+   }
+  }
+ ]
+}

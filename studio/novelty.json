@@ -1,0 +1,623 @@
+{
+ "_doc": "Every visual device the studio has shown, and the reel that introduced it. P13: each reel adds ≥1 new device (shotlist.novelty) backed by its own code in studio/reels/<slug>/shots/; the audit's Novelty check enforces it and records the device here. The library is the shared vocabulary; this ledger is how 20 reels stay one studio without repeating.",
+ "devices": [
+  {
+   "id": "blue-field-sweep",
+   "kind": "background",
+   "reel": "golden",
+   "what": "full-bleed colour field that sweeps in/out at the bookends"
+  },
+  {
+   "id": "chip-cell-grid",
+   "kind": "texture",
+   "reel": "golden",
+   "what": "rounded-square cell grid inside the colour field (InsideObject/FieldFigure 'chip' texture) — the 'small squares'"
+  },
+  {
+   "id": "card-morph",
+   "kind": "transition",
+   "reel": "golden",
+   "what": "StatCard ← OpeningFigure morph; focus-pull handovers"
+  },
+  {
+   "id": "search-to-chart",
+   "kind": "shot",
+   "reel": "golden",
+   "what": "search pill types the comparison and morphs into a bar chart"
+  },
+  {
+   "id": "dock-leaderboard",
+   "kind": "shot",
+   "reel": "cxmt-memory-shock",
+   "what": "pill dock of peers, newcomer squeezes in"
+  },
+  {
+   "id": "caption-serif",
+   "kind": "caption",
+   "reel": "jio-ipo-subtitle",
+   "what": "small lead-in + italic serif key word"
+  },
+  {
+   "id": "caption-karaoke",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "accent box fills behind each spoken word"
+  },
+  {
+   "id": "caption-wipe",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "dark bar + white slash reveal"
+  },
+  {
+   "id": "caption-run",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "accumulating small words shoved off-frame"
+  },
+  {
+   "id": "caption-chips",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "each word on a scattered chip"
+  },
+  {
+   "id": "ghost-word",
+   "kind": "texture",
+   "reel": "jio-ipo-subtitle",
+   "what": "huge translucent word / accent band behind scenes"
+  },
+  {
+   "id": "phrase-reframe",
+   "kind": "camera",
+   "reel": "cxmt-broll",
+   "what": "held zoom step on every caption cue"
+  },
+  {
+   "id": "inset-frame",
+   "kind": "camera",
+   "reel": "cxmt-broll",
+   "what": "stage shrinks into a framed window"
+  },
+  {
+   "id": "broll-full",
+   "kind": "broll",
+   "reel": "cxmt-broll",
+   "what": "full-frame photo beat with slow push"
+  },
+  {
+   "id": "broll-cameo",
+   "kind": "broll",
+   "reel": "cxmt-broll",
+   "what": "cutout slides in with name tag"
+  },
+  {
+   "id": "headline-faces",
+   "kind": "shot",
+   "reel": "cxmt-broll",
+   "what": "faces rise out of the headline that names them"
+  },
+  {
+   "id": "lot-tiles",
+   "kind": "shot",
+   "reel": "jio-ipo-netflix",
+   "what": "LotWall/RecordTowers/Sliver/LotTicket/MoveSplit/BidWeek — one tile = one lot"
+  },
+  {
+   "id": "orbit-deck",
+   "kind": "background",
+   "reel": "spacex-earnings",
+   "what": "deep-space A-roll canvas: parallax starfield, an Earth limb that sinks and curves as the reel gains altitude, altitude ladder on the margin"
+  },
+  {
+   "id": "starlink-shells",
+   "kind": "texture",
+   "reel": "spacex-earnings",
+   "what": "colour-field texture: globe ringed by orbital planes with Starlink satellite trains; planes fill in as the figure lands"
+  },
+  {
+   "id": "caption-telemetry",
+   "kind": "caption",
+   "reel": "spacex-earnings",
+   "what": "webcast lower third: LIVE pip + mission clock T+mm:ss, accent rule grows with the words, each word locks in from a scrambled readout"
+  },
+  {
+   "id": "caption-events",
+   "kind": "caption",
+   "reel": "spacex-earnings",
+   "what": "flight-event rail: each word sits on a timeline dot with its T+ stamp, the dot lights and the rail fills as it is spoken"
+  },
+  {
+   "id": "star-streak-handover",
+   "kind": "transition",
+   "reel": "spacex-earnings",
+   "what": "every shot handover pans the starfield and streaks the stars sideways (warp pan behind the focus pull)"
+  },
+  {
+   "id": "next-day-clock",
+   "kind": "shot",
+   "reel": "spacex-earnings",
+   "what": "webcast mission clock as subject: T+ clock races through results night while the reaction counts; event line flips to T+1 DAY, ladder drops a notch"
+  },
+  {
+   "id": "go-no-go-poll",
+   "kind": "shot",
+   "reel": "spacex-earnings",
+   "what": "mission-control GO/NO-GO console: stock vs index rows with status lamps, NO-GO red / GO green, losing row struck out"
+  },
+  {
+   "id": "starlink-train",
+   "kind": "shot",
+   "reel": "spacex-earnings",
+   "what": "revenue growth as a satellite train that stretches 66% past last year's ghost run on the spoken growth"
+  },
+  {
+   "id": "route-map",
+   "kind": "background",
+   "reel": "eternal-q2",
+   "what": "newsprint street map; a dotted delivery route from a dark-store pin to a home pin draws itself across the whole reel with a rider dot — the reel is the order in transit"
+  },
+  {
+   "id": "pin-drop",
+   "kind": "texture",
+   "reel": "eternal-q2",
+   "what": "colour field becomes a city map; dark-store pins drop with 10-minute radius rings, doubling as the store count lands"
+  },
+  {
+   "id": "caption-kot",
+   "kind": "caption",
+   "reel": "eternal-q2",
+   "what": "kitchen-order-ticket strip: thermal paper feeds from a printer slot, words print in on their time, marker swipe on the accent word"
+  },
+  {
+   "id": "order-bill",
+   "kind": "shot",
+   "reel": "eternal-q2",
+   "what": "hook as a delivery bill: line items print, the TOTAL figure is too big for the paper and overflows both edges, marker loop circles it"
+  },
+  {
+   "id": "wrong-way-rider",
+   "kind": "shot",
+   "reel": "eternal-q2",
+   "what": "price verdict as a road from above: benchmark = traffic streaming down, stock = one rider riding up against it; lane arrows light on the verdict"
+  },
+  {
+   "id": "arriving-card",
+   "kind": "shot",
+   "reel": "eternal-q2",
+   "what": "results as an order in transit: tracker card with mini map, ETA on the date word, stepper whose last step pulses on 'deliver'; the hook's bill rides along as a torn stub"
+  },
+  {
+   "id": "soil-section",
+   "kind": "background",
+   "reel": "bajaj-ireda-jfs-q2",
+   "what": "the reel sits in a geological cross-section: wavy strata drift up as if the camera sinks, specks and pebbles ride the bands, lime root hairs creep down from the top edge with the reel's progress"
+  },
+  {
+   "id": "caption-sprout",
+   "kind": "caption",
+   "reel": "bajaj-ireda-jfs-q2",
+   "what": "a lime soil hairline under the cue; each word grows up out of it on its spoken time, the emphasised word unfurls a leaf"
+  },
+  {
+   "id": "taproot",
+   "kind": "shot",
+   "reel": "bajaj-ireda-jfs-q2",
+   "what": "hook as a cross-section of one company: lending book = a lime taproot that drills to last year's dashed depth, then races 2.5x past it as +154% counts; profit = a stem that shrinks and a fruit that turns red as -51% counts"
+  },
+  {
+   "id": "orchard",
+   "kind": "shot",
+   "reel": "bajaj-ireda-jfs-q2",
+   "what": "signature: three lenders as three plants on one ground line, each drawn against last year's dashed outline; trees take turns on the voice, the last one's root plunges out of the frame as the camera pulls back"
+  },
+  {
+   "id": "door-frame",
+   "kind": "shot",
+   "reel": "bajaj-ireda-jfs-q2",
+   "what": "price verdict as pencil height-marks on a door frame: the benchmark's mark climbs while it counts, the three stocks get their marks, a dashed line from the tallest shades the gap under it"
+  },
+  {
+   "id": "verdict-day",
+   "kind": "shot",
+   "reel": "bajaj-ireda-jfs-q2",
+   "what": "open loop as a three-day planner: Monday ticked, Tuesday struck through for the holiday, Wednesday lights in the accent field and the pending names drop into it with pulsing dots"
+  },
+  {
+   "id": "speed-dial",
+   "kind": "shot",
+   "reel": "vodafone-idea-q2",
+   "what": "hook as a speed-test gauge: needle runs a test sweep, lands on each spoken close, a peak-hold tick stays at the high and the arc given back turns loss-red"
+  },
+  {
+   "id": "signal-bars",
+   "kind": "shot",
+   "reel": "vodafone-idea-q2",
+   "what": "price levels as a phone signal icon: today + two broker targets fill on their words, the September high is the dashed fourth bar that never fills; a level line shades every gap"
+  },
+  {
+   "id": "cell-coverage",
+   "kind": "background",
+   "reel": "vodafone-idea-q2",
+   "what": "network-planning map: faint drifting hex cells, three tower sites send coverage rings that warm each cell they cross"
+  },
+  {
+   "id": "towerwaves",
+   "kind": "texture",
+   "reel": "vodafone-idea-q2",
+   "what": "colour field as a radio field: a lattice mast at the foot sends signal arcs that tighten as the figure lands"
+  },
+  {
+   "id": "speed-result",
+   "kind": "shot",
+   "reel": "vodafone-idea-q2",
+   "what": "price verdict as a speed-test result screen: one row per test (arrow badge, label, date span, counting readout, meter); the earlier run settles back as the six-month pair lands"
+  },
+  {
+   "id": "roller-kiln",
+   "kind": "shot",
+   "reel": "varmora-granito-q2",
+   "what": "signature: a Morbi roller kiln in cross-section — gas main + pressure dial in the margin, blue-cored burners above and below turning rollers, tiles glowing through the fire zone; early: the burners gutter out and the line coasts to a stop; return (payoff): the kiln fires again left→right while a tiler's laser level is set at the IPO price above it, the stock's close on a tile below and the gap shading in"
+  },
+  {
+   "id": "caption-kiln",
+   "kind": "caption",
+   "reel": "varmora-granito-q2",
+   "what": "kiln-cooling subtitle: sense groups roll in from the left along a conveyor of turning roller dots, arrive burnt-orange hot and cool to ink in ~0.8 s; a heat line under the words is hot at the newest word, cooled behind; the feeling word keeps some heat"
+  },
+  {
+   "id": "glaze-floor",
+   "kind": "background",
+   "reel": "varmora-granito-q2",
+   "what": "large-format vitrified-tile floor from above: hairline grout, faint marble veins, slow diagonal drift, a broad specular sheen raking across the glaze every 9 s"
+  },
+  {
+   "id": "tile-hook",
+   "kind": "shot",
+   "reel": "varmora-granito-q2",
+   "what": "hook figure fired onto a tile: a glazed slab rolls in on rollers still glowing from the kiln, the figure climbs from the first second and lands on its word, a gloss sweep crosses as it cools"
+  },
+  {
+   "id": "sample-board",
+   "kind": "shot",
+   "reel": "varmora-granito-q2",
+   "what": "price verdict + sector as a showroom sample board: stock and benchmark tiles flip from the one-day move to the since-listing move, peers drop into dashed slots; glaze tinted by the move"
+  },
+  {
+   "id": "pallet-stack",
+   "kind": "shot",
+   "reel": "varmora-granito-q2",
+   "what": "quarter profit as fired tiles dropping onto a pallet; the stack finishes as the figure lands and stands past last year's dashed stack, a gloss pass runs up it"
+  },
+  {
+   "id": "hormuz-strait",
+   "kind": "shot",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "signature: a drawn sea chart of the Strait of Hormuz on the colour field; an AIS convoy sails the dashed lane, a loss-red barrier closes the neck and the convoy bunches into a queue under a red heat; on its return the barrier parts, the queue streams out and the heat cools to blue"
+  },
+  {
+   "id": "caption-ais",
+   "kind": "caption",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "ship-tracking subtitle: words sit on a dotted track, a chevron vessel marker glides under them and each word surfaces as it passes; solid wake behind, accent wake under the feeling word, AIS ping ring on the marker"
+  },
+  {
+   "id": "sea-chart",
+   "kind": "background",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "nautical-chart canvas: drifting lat/long graticule with + marks and breathing bathymetric isobaths round three deeps"
+  },
+  {
+   "id": "scissors-slope",
+   "kind": "shot",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "price verdict as a two-point slope chart rebased to 100 at one hinge pin; the two blades swing apart on their counts and the gap between them shades"
+  },
+  {
+   "id": "alarm-hall",
+   "kind": "shot",
+   "reel": "ai-credit-spreads",
+   "what": "signature set piece: full-frame AI-datacentre cold aisle in one-point perspective (racks, haze, LED streaks on a polished floor, one red beacon); on the twist the tubes cut, the beacon spins and every LED flips green→red in a cascade rushing at the camera while it dollies down the aisle; returns as the split aisle (left wall red, right wall green, hanging signs) with a line of light running down the floor to the viewer's feet"
+  },
+  {
+   "id": "caption-floorlight",
+   "kind": "caption",
+   "reel": "ai-credit-spreads",
+   "what": "title-design subtitle: large type standing on the hall floor, lit from above by the scene's light (green calm, red alarm, each side of the split lights its own cue), mirrored reflection fading into the floor, groups track in from a wide stretch with one specular sheen crossing the letters"
+  },
+  {
+   "id": "hall-bokeh",
+   "kind": "background",
+   "reel": "ai-credit-spreads",
+   "what": "the reel's ground is the datacentre aisle out of focus: LED bokeh and haze whose light follows the story (green → alarm red → split), so every card hangs inside the world"
+  },
+  {
+   "id": "rack-screen",
+   "kind": "shot",
+   "reel": "ai-credit-spreads",
+   "what": "hook as a macro on a server rack's built-in status display: the move counts on the glass, the sector path lights an LED matrix column by column, blinking servers above and below, screen spill on the rack posts, aisle bokeh behind"
+  },
+  {
+   "id": "blade-rack",
+   "kind": "shot",
+   "reel": "ai-credit-spreads",
+   "what": "comparison as a rack in the alarm: a ceiling-hung dot-matrix board throws red light down while each player's server blade slides out on its name with a green LED meter filling to its move; benchmark the dim last blade"
+  },
+  {
+   "id": "dolly-through",
+   "kind": "camera",
+   "reel": "ai-credit-spreads",
+   "what": "camera travel through 3D space inside the set (perspective re-projected each frame: forward surge on the twist, backward reveal on the payoff) instead of a 2D zoom"
+  },
+  {
+   "id": "floodlit-bowl",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight banks die one by one on the spoken words while the stands stay a constellation of phone screens; the return pulls back out of the near stand through raised phones to the dark bowl"
+  },
+  {
+   "id": "caption-sodium",
+   "kind": "caption",
+   "reel": "polymarket-india",
+   "what": "signature subtitle: each phrase strikes at amber and warms to white-hot like a stadium lamp; the key phrase twice the size with an amber halo; no rule, no serif"
+  },
+  {
+   "id": "floodlit-haze",
+   "kind": "background",
+   "reel": "polymarket-india",
+   "what": "violet night ground: two floodlight beams raking slowly through haze with motes in the light, a magenta rim of distant stands breathing at the foot"
+  },
+  {
+   "id": "pocket-market",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "hook as a phone held up in the stands: Polymarket's cricket market under a red BANNED IN INDIA tape from frame 0, a thumb taps Yes and the slip turns green — the ban and the bet in one frame"
+  },
+  {
+   "id": "roller-shutters",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "comparison as two gates in the stadium wall: India's hazard tape across one gate whose own shutter stays up, the rival's own shutter rolling down with its stencil"
+  },
+  {
+   "id": "service-tunnel",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "the money route under the stand: a dark service tunnel whose running lights wake rib by rib, the VPN stencil flickers on, a rupee note goes in and a blue USDC coin rolls out of the far end"
+  },
+  {
+   "id": "stands-poll",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "CTA as the ground's giant LED screen: the question scans on, YES/NO drop in, and each answer lights its half of the stands as a wave of phone lights"
+  },
+  {
+   "id": "lone-stand",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "match cut onto the same phone held up by one hand, its green bet slip the only light; on 'own' a hard pull-back opens row after row of empty seats down to a dark ground"
+  },
+  {
+   "id": "big-screen",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "the turn told on the ground's giant LED screen between the B-roll cutaways: a bright green GOOD NEWS? card floods the haze and crowd green, a green quote, then the warning turns the whole ground ember"
+  },
+  {
+   "id": "walk-in",
+   "kind": "shot",
+   "reel": "polymarket-india",
+   "what": "comparison gates with life: silhouettes with lit phones keep walking through the taped-but-open gate while the rival's shutter drops"
+  },
+  {
+   "id": "fomc-hall",
+   "kind": "shot",
+   "reel": "fed-fomc-2027-schedule",
+   "what": "signature set piece: the Fed's 2027 calendar as a marble hall at night — eight backlit meeting panels in one-point perspective (Jan near, Dec far), floor reflections, a carved 2027 on the end wall; the camera dollies through the year toward autumn, and backs away down the aisle on the return"
+  },
+  {
+   "id": "caption-leaf",
+   "kind": "caption",
+   "reel": "fed-fomc-2027-schedule",
+   "what": "signature subtitle: every phrase is a tear-off calendar leaf that swings down on brass binding rings, prints its sense groups on the paper on their spoken time (feeling word in italic serif), and is torn away by the next"
+  },
+  {
+   "id": "fed-night",
+   "kind": "background",
+   "reel": "fed-fomc-2027-schedule",
+   "what": "Washington after hours: deep federal-blue marble ground with parallax fluted pilasters, drifting veins, motes in one cold light from above, a low brass bounce"
+  },
+  {
+   "id": "desk-calendar",
+   "kind": "shot",
+   "reel": "fed-fomc-2027-schedule",
+   "what": "the viewer's own tear-off desk calendar under a lamp (city bokeh, walnut desk, pen): opens on YOUR SIP with a brass FED VOTES tab, pays off when the page turns over to 9 December, circled in red"
+  },
+  {
+   "id": "outflow-river",
+   "kind": "shot",
+   "reel": "fed-fomc-2027-schedule",
+   "what": "foreign money as a river of sparks pouring out of a warm pool (Indian stocks) toward a cold lamp (US rates); the stream thickens as the outflow counts, the lamp shows the Fed's rate step"
+  },
+  {
+   "id": "vote-table",
+   "kind": "shot",
+   "reel": "fed-fomc-2027-schedule",
+   "what": "the October vote from above: the boardroom table in the dark, twelve seat lamps wake round the wood, two turn ember — HOLD 10 · HIKE 2 — and the dissenters' names print beside their seats"
+  },
+  {
+   "id": "nifty-wire",
+   "kind": "shot",
+   "reel": "fed-fomc-2027-schedule",
+   "what": "the index's year as a lit wire strung across the dark, a brass plumb line dropping at the Fed's hike as the wire passes it"
+  },
+  {
+   "id": "atm-night",
+   "kind": "shot",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "signature set piece: a street cash machine at night wearing Google's G, its slot SWALLOWING ₹ notes instead of paying out ('WHO PAYS?' on its own screen); it returns as the final frame, pulled back to show the notes are 6% slivers torn from your ₹100s riding its tray ('SHAREHOLDERS. YOU'RE ONE.')"
+  },
+  {
+   "id": "monsoon-kerb",
+   "kind": "background",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "a city kerb at night in the rain: drifting street-light bokeh at three depths, slanted rain streaks, wet-road reflections that shimmer, puddle rings, grain"
+  },
+  {
+   "id": "caption-emboss",
+   "kind": "caption",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "bank-card subtitle: each sense group presses up out of the dark like the raised characters on a debit card (flat to bevelled), then one specular glint runs across it; emphasis in lime foil"
+  },
+  {
+   "id": "atm-years",
+   "kind": "shot",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "free cash flow as the machine's direction: golden afternoon payouts pile up while its screen rolls the years, light falls to night, the slot stutters, reverses and eats the pile; the quarter's figure outgrows the glass"
+  },
+  {
+   "id": "atm-shutter",
+   "kind": "shot",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "buybacks end as a steel shutter slamming over the cash slot with ZERO stamped on the screen; then share certificates print out of the slot while cash flies back in"
+  },
+  {
+   "id": "screen-macro",
+   "kind": "shot",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "the analyst's words on the cash machine's own screen in macro: LCD pixel grid, scanlines, the street's lights reflected in the glass, a blinking block cursor"
+  },
+  {
+   "id": "rupee-sliver",
+   "kind": "shot",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "your ₹100 under one cold light; a sliver exactly 6% of its width lights in Google's four colours and tears off with a ragged edge — the share is the picture, no scale note"
+  },
+  {
+   "id": "build-out-montage",
+   "kind": "shot",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "kinetic beat: the word AI pinned at heading size while nine drawn pieces of the AI build-out (TPU chip, server rack, fibre bundle, cooling fan, HBM memory, power pylon, transformer, cooling tower, data-centre hall) snap in beneath it on a 0.4 s metronome, each on its own colour field, parts staggering in with one overshoot, ending on a still read"
+  },
+  {
+   "id": "caption-glass",
+   "kind": "caption",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "hand-off subtitle: a cue lands on the cash machine's own glass in screen light at the subtitle size, word by word, tracking the glass live; the next cue drops into the band in emboss — the shot's statement and the subtitle are one line, never an echo"
+  },
+  {
+   "id": "debit-card-close",
+   "kind": "shot",
+   "reel": "alphabet-q3-cash-burn",
+   "what": "the loop's last move: your debit card glides into Google's cash machine, its glass asks the question, ENTER and CANCEL light on 'yes' and 'no'"
+  },
+  {
+   "id": "chapter-spine-world",
+   "kind": "shot",
+   "reel": "us-stocks-3-risks",
+   "what": "the whole reel lives on one A-roll canvas: a vertical progress spine whose chapter stations scroll up −0.70 H as the ₹ coin (the host) drops and rides the next ring; one diagram accumulates beside it and folds into a recap list the coin runs, ticking each row"
+  },
+  {
+   "id": "caption-keyword-box",
+   "kind": "caption",
+   "reel": "us-stocks-3-risks",
+   "what": "the subtitle is the headline: fixed at the top, 2–3-word groups blur in as spoken, older plain words step to grey, the feeling word sits in a pale box with a 1 px hairline and four corner handles (serif italic for concept words, Inter for numbers/brands)"
+  },
+  {
+   "id": "spine-grid",
+   "kind": "background",
+   "reel": "us-stocks-3-risks",
+   "what": "graphite stage with one warm key light and a fine grid that scrolls with the spine at every chapter hand-off — the camera following the host"
+  },
+  {
+   "id": "readout-slot",
+   "kind": "shot",
+   "reel": "us-stocks-3-risks",
+   "what": "one hero figure slot under the chapter chip: each new result counts in and the old one leaves on ease-in, its value staying behind as a dim label on the object it measured"
+  },
+  {
+   "id": "crystal-to-pellet-morph",
+   "kind": "shot",
+   "reel": "balrampur-carousel-motion",
+   "what": "one sugar crystal's facets round off and clear into a glass PLA pellet (three.js morph between two shapes on one mesh), then a pull-back reveals a heap half crystal, half pellet"
+  },
+  {
+   "id": "syrup-pour-chart",
+   "kind": "shot",
+   "reel": "balrampur-carousel-motion",
+   "what": "a thin caramel syrup stream pours from above and its touch-point draws the year's price line on sugar-white paper; it lifts when the line reaches today"
+  },
+  {
+   "id": "crt-phosphor-dotmatrix",
+   "kind": "shot",
+   "reel": "balrampur-carousel-motion",
+   "what": "a real photo as an amber CRT dot-matrix; pink phosphor line-bundles (bacteria) turn the sugar dots pink (lactic acid): the carousel's wild slide"
+  },
+  {
+   "id": "tender-rubber-stamp",
+   "kind": "shot",
+   "reel": "balrampur-carousel-motion",
+   "what": "our own typeset tender sheet, the sugar rows struck by a red rubber stamp"
+  },
+  {
+   "id": "crt-chain-readout",
+   "kind": "shot",
+   "reel": "balrampur-carousel-motion",
+   "what": "on the CRT, pink acid dots fly into linked bead chains, snap into pellets and become a dot-matrix sales readout"
+  },
+  {
+   "id": "heap-split-light",
+   "kind": "shot",
+   "reel": "balrampur-carousel-motion",
+   "what": "the slide-1 heap returns: the sugar half warms amber (the mill earns), the pellet half stays cold (the plant hasn't sold)"
+  },
+  {
+   "id": "meme-slide-native",
+   "kind": "carousel",
+   "reel": "balrampur-carousel-motion",
+   "what": "a pop-culture meme rebuilt in its native layout and capitals with the story's words (ek taraf se chini daalo, doosri taraf se plastic niklega)"
+  },
+  {
+   "id": "video-slide-end-hold",
+   "kind": "carousel",
+   "reel": "balrampur-carousel-motion",
+   "what": "each video slide freezes on its fully built last frame for 3–4 s before Instagram loops it"
+  },
+  {
+   "id": "trailer-voice-cut-edit",
+   "kind": "reel",
+   "reel": "nvidia-comeback-trailer",
+   "what": "a 49 s edit cut on the spoken words (16th-snapped), the drop on the turning line; words as a separate reading-speed track"
+  },
+  {
+   "id": "footage-snaps-into-letters",
+   "kind": "reel",
+   "reel": "nvidia-comeback-trailer",
+   "what": "full-frame footage that snaps into the letters of a giant number on the spoken word"
+  },
+  {
+   "id": "zoom-into-sparkline-bloom",
+   "kind": "reel",
+   "reel": "nvidia-comeback-trailer",
+   "what": "the camera zooms into a chart line's glowing head; the dot blooms into a glow from which the subject and title emerge"
+  },
+  {
+   "id": "bleeding-portfolio-wound",
+   "kind": "reel",
+   "reel": "nvidia-comeback-trailer",
+   "what": "an app card in a B&W section whose falling line keeps one colour (the only colour in the frame)"
+  },
+  {
+   "id": "follow-screen-synthwave-floor",
+   "kind": "reel",
+   "reel": "nvidia-comeback-trailer",
+   "what": "brand follow screen: wordmark, tapped Follow → Following ✓, gliding next-story cards, a scrolling neon perspective floor under a sodium horizon"
+  },
+  {
+   "id": "metaphor-broll-scale-contrast",
+   "kind": "reel",
+   "reel": "nvidia-comeback-trailer",
+   "what": "per-sentence metaphorical larger-than-life B-roll (deep field on 'ONE man', Earth at night under 'bled')"
+  }
+ ]
+}

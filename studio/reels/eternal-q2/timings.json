@@ -1,0 +1,511 @@
+{
+  "source": "estimate",
+  "scriptHash": "2de8000ba2fd",
+  "voiceOffset": 0.35,
+  "voiceEnd": 27.76,
+  "duration": 30.46,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 6.497
+    },
+    {
+      "id": "context",
+      "start": 6.497,
+      "end": 17.54
+    },
+    {
+      "id": "price",
+      "start": 17.54,
+      "end": 22.702
+    },
+    {
+      "id": "sowhat",
+      "start": 22.702,
+      "end": 28.26
+    },
+    {
+      "id": "end",
+      "start": 28.26,
+      "end": 30.46
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Up 351%.",
+      "start": 0.35,
+      "end": 1.263
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "That's the jump in profit Kotak",
+      "start": 1.676,
+      "end": 3.647
+    },
+    {
+      "index": 2,
+      "beat": "hook",
+      "text": "*expects* from Eternal on Wednesday.",
+      "start": 3.694,
+      "end": 5.838
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "The *engine* is Blinkit.",
+      "start": 6.617,
+      "end": 7.987
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "Order value up 22.7% in one quarter,",
+      "start": 8.35,
+      "end": 11.128
+    },
+    {
+      "index": 5,
+      "beat": "context",
+      "text": "says Motilal Oswal.",
+      "start": 11.205,
+      "end": 12.399
+    },
+    {
+      "index": 6,
+      "beat": "context",
+      "text": "250 new dark stores, says HDFC Securities.",
+      "start": 12.646,
+      "end": 16.923
+    },
+    {
+      "index": 7,
+      "beat": "price",
+      "text": "This year, the Nifty *_fell* 12.4%.",
+      "start": 17.66,
+      "end": 20.127
+    },
+    {
+      "index": 8,
+      "beat": "price",
+      "text": "Eternal *^rose* 15.2%.",
+      "start": 20.439,
+      "end": 22.009
+    },
+    {
+      "index": 9,
+      "beat": "sowhat",
+      "text": "A stock that ran *against* the traffic.",
+      "start": 22.822,
+      "end": 25.222
+    },
+    {
+      "index": 10,
+      "beat": "sowhat",
+      "text": "On Wednesday, it has to *deliver*.",
+      "start": 25.685,
+      "end": 27.76
+    }
+  ],
+  "words": [
+    {
+      "text": "Up",
+      "start": 0.35,
+      "end": 0.52,
+      "clause": 0
+    },
+    {
+      "text": "351",
+      "start": 0.543,
+      "end": 0.77,
+      "clause": 0
+    },
+    {
+      "text": "percent.",
+      "start": 0.802,
+      "end": 1.263,
+      "clause": 0
+    },
+    {
+      "text": "That's",
+      "start": 1.676,
+      "end": 2.02,
+      "clause": 1
+    },
+    {
+      "text": "the",
+      "start": 2.067,
+      "end": 2.295,
+      "clause": 1
+    },
+    {
+      "text": "jump",
+      "start": 2.326,
+      "end": 2.612,
+      "clause": 1
+    },
+    {
+      "text": "in",
+      "start": 2.652,
+      "end": 2.821,
+      "clause": 1
+    },
+    {
+      "text": "profit",
+      "start": 2.844,
+      "end": 3.247,
+      "clause": 1
+    },
+    {
+      "text": "Kotak",
+      "start": 3.302,
+      "end": 3.647,
+      "clause": 1
+    },
+    {
+      "text": "expects",
+      "start": 3.694,
+      "end": 4.155,
+      "clause": 2
+    },
+    {
+      "text": "from",
+      "start": 4.218,
+      "end": 4.504,
+      "clause": 2
+    },
+    {
+      "text": "Eternal",
+      "start": 4.543,
+      "end": 5.004,
+      "clause": 2
+    },
+    {
+      "text": "on",
+      "start": 5.067,
+      "end": 5.237,
+      "clause": 2
+    },
+    {
+      "text": "Wednesday.",
+      "start": 5.26,
+      "end": 5.838,
+      "clause": 2
+    },
+    {
+      "text": "The",
+      "start": 6.617,
+      "end": 6.845,
+      "clause": 3
+    },
+    {
+      "text": "engine",
+      "start": 6.876,
+      "end": 7.279,
+      "clause": 3
+    },
+    {
+      "text": "is",
+      "start": 7.333,
+      "end": 7.503,
+      "clause": 3
+    },
+    {
+      "text": "Blinkit.",
+      "start": 7.526,
+      "end": 7.987,
+      "clause": 3
+    },
+    {
+      "text": "Order",
+      "start": 8.35,
+      "end": 8.695,
+      "clause": 4
+    },
+    {
+      "text": "value",
+      "start": 8.742,
+      "end": 9.086,
+      "clause": 4
+    },
+    {
+      "text": "up",
+      "start": 9.133,
+      "end": 9.303,
+      "clause": 4
+    },
+    {
+      "text": "22.7",
+      "start": 9.326,
+      "end": 9.554,
+      "clause": 4
+    },
+    {
+      "text": "percent",
+      "start": 9.585,
+      "end": 10.046,
+      "clause": 4
+    },
+    {
+      "text": "in",
+      "start": 10.109,
+      "end": 10.279,
+      "clause": 4
+    },
+    {
+      "text": "one",
+      "start": 10.302,
+      "end": 10.53,
+      "clause": 4
+    },
+    {
+      "text": "quarter,",
+      "start": 10.561,
+      "end": 11.128,
+      "clause": 4
+    },
+    {
+      "text": "says",
+      "start": 11.205,
+      "end": 11.491,
+      "clause": 5
+    },
+    {
+      "text": "Motilal",
+      "start": 11.53,
+      "end": 11.991,
+      "clause": 5
+    },
+    {
+      "text": "Oswal.",
+      "start": 12.054,
+      "end": 12.399,
+      "clause": 5
+    },
+    {
+      "text": "two",
+      "start": 12.646,
+      "end": 12.874,
+      "clause": 6
+    },
+    {
+      "text": "hundred",
+      "start": 12.905,
+      "end": 13.366,
+      "clause": 6
+    },
+    {
+      "text": "and",
+      "start": 13.429,
+      "end": 13.657,
+      "clause": 6
+    },
+    {
+      "text": "fifty",
+      "start": 13.688,
+      "end": 14.033,
+      "clause": 6
+    },
+    {
+      "text": "new",
+      "start": 14.08,
+      "end": 14.307,
+      "clause": 6
+    },
+    {
+      "text": "dark",
+      "start": 14.339,
+      "end": 14.625,
+      "clause": 6
+    },
+    {
+      "text": "stores,",
+      "start": 14.664,
+      "end": 15.172,
+      "clause": 6
+    },
+    {
+      "text": "says",
+      "start": 15.242,
+      "end": 15.528,
+      "clause": 6
+    },
+    {
+      "text": "H",
+      "start": 15.567,
+      "end": 15.725,
+      "clause": 6
+    },
+    {
+      "text": "D",
+      "start": 15.747,
+      "end": 15.905,
+      "clause": 6
+    },
+    {
+      "text": "F",
+      "start": 15.927,
+      "end": 16.085,
+      "clause": 6
+    },
+    {
+      "text": "C",
+      "start": 16.107,
+      "end": 16.265,
+      "clause": 6
+    },
+    {
+      "text": "Securities.",
+      "start": 16.287,
+      "end": 16.923,
+      "clause": 6
+    },
+    {
+      "text": "This",
+      "start": 17.66,
+      "end": 17.946,
+      "clause": 7
+    },
+    {
+      "text": "year,",
+      "start": 17.985,
+      "end": 18.377,
+      "clause": 7
+    },
+    {
+      "text": "the",
+      "start": 18.431,
+      "end": 18.658,
+      "clause": 7
+    },
+    {
+      "text": "Nifty",
+      "start": 18.689,
+      "end": 19.034,
+      "clause": 7
+    },
+    {
+      "text": "fell",
+      "start": 19.081,
+      "end": 19.367,
+      "clause": 7
+    },
+    {
+      "text": "12.4",
+      "start": 19.406,
+      "end": 19.634,
+      "clause": 7
+    },
+    {
+      "text": "percent.",
+      "start": 19.665,
+      "end": 20.127,
+      "clause": 7
+    },
+    {
+      "text": "Eternal",
+      "start": 20.439,
+      "end": 20.901,
+      "clause": 8
+    },
+    {
+      "text": "rose",
+      "start": 20.964,
+      "end": 21.25,
+      "clause": 8
+    },
+    {
+      "text": "15.2",
+      "start": 21.289,
+      "end": 21.517,
+      "clause": 8
+    },
+    {
+      "text": "percent.",
+      "start": 21.548,
+      "end": 22.009,
+      "clause": 8
+    },
+    {
+      "text": "A",
+      "start": 22.822,
+      "end": 22.98,
+      "clause": 9
+    },
+    {
+      "text": "stock",
+      "start": 23.002,
+      "end": 23.347,
+      "clause": 9
+    },
+    {
+      "text": "that",
+      "start": 23.394,
+      "end": 23.68,
+      "clause": 9
+    },
+    {
+      "text": "ran",
+      "start": 23.719,
+      "end": 23.947,
+      "clause": 9
+    },
+    {
+      "text": "against",
+      "start": 23.978,
+      "end": 24.439,
+      "clause": 9
+    },
+    {
+      "text": "the",
+      "start": 24.502,
+      "end": 24.73,
+      "clause": 9
+    },
+    {
+      "text": "traffic.",
+      "start": 24.761,
+      "end": 25.222,
+      "clause": 9
+    },
+    {
+      "text": "On",
+      "start": 25.685,
+      "end": 25.855,
+      "clause": 10
+    },
+    {
+      "text": "Wednesday,",
+      "start": 25.878,
+      "end": 26.561,
+      "clause": 10
+    },
+    {
+      "text": "it",
+      "start": 26.655,
+      "end": 26.824,
+      "clause": 10
+    },
+    {
+      "text": "has",
+      "start": 26.847,
+      "end": 27.075,
+      "clause": 10
+    },
+    {
+      "text": "to",
+      "start": 27.106,
+      "end": 27.276,
+      "clause": 10
+    },
+    {
+      "text": "deliver.",
+      "start": 27.299,
+      "end": 27.76,
+      "clause": 10
+    }
+  ]
+}

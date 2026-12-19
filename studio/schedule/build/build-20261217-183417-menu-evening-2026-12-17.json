@@ -1,0 +1,45 @@
+{
+  "slug": "menu-evening-2026-12-17",
+  "kind": "menu",
+  "note": "",
+  "item": "2026-12-17-evening-menu",
+  "prefer": "main",
+  "added": "2026-12-17T18:34:17+05:30",
+  "status": "done",
+  "by": "scheduler",
+  "kicked_at": "2026-12-17T18:34:23+05:30",
+  "started": "2026-12-17T18:37:32+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "verdict": "4 candidates",
+  "preview": "",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; Claude Haiku did the work.",
+  "finished": "2026-12-17T18:45:08+05:30",
+  "cost": {
+    "session_pct": 7.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 7.0,
+        "weekly_pct": 0.0,
+        "minutes": 10.4
+      }
+    },
+    "tokens": {
+      "input": 130298,
+      "output": 51065,
+      "cache_read": 3338301,
+      "cache_write": 267460,
+      "total": 3787124
+    },
+    "minutes": 10.4,
+    "failovers": 0,
+    "finished": "2026-12-17T13:15:02+00:00",
+    "kind": "menu"
+  }
+}

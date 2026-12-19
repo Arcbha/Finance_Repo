@@ -1,0 +1,319 @@
+{
+ "source": "silent",
+ "note": "No voice: the clock of the on-screen words (carousel motion slides). Anchors use t: times.",
+ "voiceOffset": 0,
+ "voiceEnd": 30.0,
+ "duration": 30.0,
+ "beats": [
+  {
+   "id": "slide1",
+   "start": 0,
+   "end": 5.0
+  },
+  {
+   "id": "slide2",
+   "start": 5.0,
+   "end": 9.5
+  },
+  {
+   "id": "slide3",
+   "start": 9.5,
+   "end": 14.5
+  },
+  {
+   "id": "slide4",
+   "start": 14.5,
+   "end": 22.0
+  },
+  {
+   "id": "slide6",
+   "start": 22.0,
+   "end": 30.0
+  }
+ ],
+ "clauses": [],
+ "words": [
+  {
+   "text": "Balrampur",
+   "start": 0.0,
+   "end": 0.5,
+   "clause": 0
+  },
+  {
+   "text": "Chini",
+   "start": 0.0,
+   "end": 0.5,
+   "clause": 0
+  },
+  {
+   "text": "is",
+   "start": 0.6,
+   "end": 0.7,
+   "clause": 0
+  },
+  {
+   "text": "betting",
+   "start": 0.7,
+   "end": 1.1,
+   "clause": 0
+  },
+  {
+   "text": "₹3,080",
+   "start": 1.4,
+   "end": 1.7,
+   "clause": 0
+  },
+  {
+   "text": "crore",
+   "start": 1.7,
+   "end": 2.0,
+   "clause": 0
+  },
+  {
+   "text": "on",
+   "start": 2.5,
+   "end": 2.7,
+   "clause": 0
+  },
+  {
+   "text": "plastic",
+   "start": 2.9,
+   "end": 3.4,
+   "clause": 0
+  },
+  {
+   "text": "Made",
+   "start": 4.0,
+   "end": 4.2,
+   "clause": 0
+  },
+  {
+   "text": "from",
+   "start": 4.2,
+   "end": 4.4,
+   "clause": 0
+  },
+  {
+   "text": "its",
+   "start": 4.4,
+   "end": 4.5,
+   "clause": 0
+  },
+  {
+   "text": "own",
+   "start": 4.5,
+   "end": 4.7,
+   "clause": 0
+  },
+  {
+   "text": "sugar",
+   "start": 4.7,
+   "end": 5.0,
+   "clause": 0
+  },
+  {
+   "text": "The",
+   "start": 5.0,
+   "end": 5.1,
+   "clause": 0
+  },
+  {
+   "text": "stock",
+   "start": 5.1,
+   "end": 5.3,
+   "clause": 0
+  },
+  {
+   "text": "is",
+   "start": 5.3,
+   "end": 5.4,
+   "clause": 0
+  },
+  {
+   "text": "up",
+   "start": 7.1,
+   "end": 7.3,
+   "clause": 0
+  },
+  {
+   "text": "in",
+   "start": 7.3,
+   "end": 7.4,
+   "clause": 0
+  },
+  {
+   "text": "a",
+   "start": 7.4,
+   "end": 7.45,
+   "clause": 0
+  },
+  {
+   "text": "year",
+   "start": 7.45,
+   "end": 7.8,
+   "clause": 0
+  },
+  {
+   "text": "But",
+   "start": 8.4,
+   "end": 8.5,
+   "clause": 0
+  },
+  {
+   "text": "the",
+   "start": 8.5,
+   "end": 8.6,
+   "clause": 0
+  },
+  {
+   "text": "plant",
+   "start": 8.6,
+   "end": 8.75,
+   "clause": 0
+  },
+  {
+   "text": "hasn't",
+   "start": 8.75,
+   "end": 8.9,
+   "clause": 0
+  },
+  {
+   "text": "sold",
+   "start": 8.9,
+   "end": 9.0,
+   "clause": 0
+  },
+  {
+   "text": "one",
+   "start": 9.0,
+   "end": 9.1,
+   "clause": 0
+  },
+  {
+   "text": "kilo",
+   "start": 9.1,
+   "end": 9.2,
+   "clause": 0
+  },
+  {
+   "text": "of",
+   "start": 9.2,
+   "end": 9.25,
+   "clause": 0
+  },
+  {
+   "text": "plastic",
+   "start": 9.25,
+   "end": 9.4,
+   "clause": 0
+  },
+  {
+   "text": "yet",
+   "start": 9.4,
+   "end": 9.5,
+   "clause": 0
+  },
+  {
+   "text": "Sugar",
+   "start": 9.6,
+   "end": 9.8,
+   "clause": 0
+  },
+  {
+   "text": "banned",
+   "start": 9.8,
+   "end": 10.0,
+   "clause": 0
+  },
+  {
+   "text": "ethanol",
+   "start": 10.0,
+   "end": 10.3,
+   "clause": 0
+  },
+  {
+   "text": "Not",
+   "start": 13.2,
+   "end": 13.3,
+   "clause": 0
+  },
+  {
+   "text": "plastic",
+   "start": 13.6,
+   "end": 13.9,
+   "clause": 0
+  },
+  {
+   "text": "Step",
+   "start": 14.9,
+   "end": 15.0,
+   "clause": 0
+  },
+  {
+   "text": "ferment",
+   "start": 15.1,
+   "end": 15.4,
+   "clause": 0
+  },
+  {
+   "text": "dahi",
+   "start": 17.6,
+   "end": 17.8,
+   "clause": 0
+  },
+  {
+   "text": "link",
+   "start": 18.2,
+   "end": 18.4,
+   "clause": 0
+  },
+  {
+   "text": "plastic",
+   "start": 18.6,
+   "end": 18.9,
+   "clause": 0
+  },
+  {
+   "text": "third",
+   "start": 20.4,
+   "end": 20.6,
+   "clause": 0
+  },
+  {
+   "text": "mill",
+   "start": 26.0,
+   "end": 26.2,
+   "clause": 0
+  },
+  {
+   "text": "today",
+   "start": 26.3,
+   "end": 26.6,
+   "clause": 0
+  },
+  {
+   "text": "Send",
+   "start": 27.0,
+   "end": 27.2,
+   "clause": 0
+  },
+  {
+   "text": "2027",
+   "start": 27.2,
+   "end": 27.6,
+   "clause": 0
+  },
+  {
+   "text": "stocks",
+   "start": 28.0,
+   "end": 28.4,
+   "clause": 0
+  },
+  {
+   "text": "end",
+   "start": 29.8,
+   "end": 29.95,
+   "clause": 0
+  }
+ ]
+}

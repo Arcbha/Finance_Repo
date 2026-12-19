@@ -1,0 +1,157 @@
+{
+ "engine": "ingest v1",
+ "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap \u22641.5s) \u2014 one reel; /consolidate refits on exemplars",
+ "duration_s": 11.25,
+ "analysed_s": 11.25,
+ "fps": 24.0,
+ "width": 720,
+ "height": 1280,
+ "aspect": "9:16",
+ "truncated": false,
+ "pan_frames_pct": 34.6,
+ "direction_reversals_per_s": 0.36,
+ "mean_motion": 15.57,
+ "still_frames_pct": 22.7,
+ "hard_cuts": 9,
+ "cut_times_s": [
+  5.75,
+  5.83,
+  5.92,
+  7.08,
+  7.83,
+  10.08,
+  10.25,
+  10.38,
+  10.58
+ ],
+ "avg_shot_s": 1.12,
+ "content_events": 33,
+ "events_per_s": 2.93,
+ "max_gap_between_events_s": 0.67,
+ "median_gap_s": 0.33,
+ "event_times_s": [
+  0.08,
+  0.46,
+  0.83,
+  1.38,
+  1.62,
+  2.12,
+  2.38,
+  2.71,
+  2.96,
+  3.21,
+  3.54,
+  3.88,
+  4.12,
+  4.38,
+  4.79,
+  5.04,
+  5.38,
+  5.79,
+  6.46,
+  6.79,
+  7.04,
+  7.46,
+  7.79,
+  8.04,
+  8.29,
+  8.62,
+  8.88,
+  9.29,
+  9.54,
+  9.96,
+  10.21,
+  10.71,
+  11.04
+ ],
+ "push_in_pct_per_s": -0.05,
+ "per_second": [
+  {
+   "t": 0,
+   "motion": 11.11,
+   "pan": 0.54,
+   "zoom_pct_s": -0.0,
+   "events": 3
+  },
+  {
+   "t": 1,
+   "motion": 14.07,
+   "pan": 0.38,
+   "zoom_pct_s": -0.2,
+   "events": 2
+  },
+  {
+   "t": 2,
+   "motion": 19.97,
+   "pan": 0.46,
+   "zoom_pct_s": -0.0,
+   "events": 4
+  },
+  {
+   "t": 3,
+   "motion": 15.7,
+   "pan": 0.42,
+   "zoom_pct_s": -0.1,
+   "events": 3
+  },
+  {
+   "t": 4,
+   "motion": 11.4,
+   "pan": 0.12,
+   "zoom_pct_s": -0.0,
+   "events": 3
+  },
+  {
+   "t": 5,
+   "motion": 25.96,
+   "pan": 0.33,
+   "zoom_pct_s": -0.2,
+   "events": 3
+  },
+  {
+   "t": 6,
+   "motion": 15.68,
+   "pan": 0.54,
+   "zoom_pct_s": -0.0,
+   "events": 2
+  },
+  {
+   "t": 7,
+   "motion": 20.73,
+   "pan": 0.12,
+   "zoom_pct_s": 0.0,
+   "events": 3
+  },
+  {
+   "t": 8,
+   "motion": 12.08,
+   "pan": 0.0,
+   "zoom_pct_s": 0.0,
+   "events": 4
+  },
+  {
+   "t": 9,
+   "motion": 17.13,
+   "pan": 0.38,
+   "zoom_pct_s": 0.0,
+   "events": 3
+  },
+  {
+   "t": 10,
+   "motion": 9.78,
+   "pan": 0.46,
+   "zoom_pct_s": -0.1,
+   "events": 2
+  },
+  {
+   "t": 11,
+   "motion": 4.11,
+   "pan": 0.6,
+   "zoom_pct_s": -0.0,
+   "events": 1
+  }
+ ],
+ "sha256": "cf425e3bde8fa38f44899e0548aac95dd6d505ee3fc87c7c51450e0e1a34a59d",
+ "measured": "2026-11-10T09:21:48+00:00",
+ "clip_start_s": 5.0
+}

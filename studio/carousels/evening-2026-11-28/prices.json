@@ -1,0 +1,25 @@
+{
+  "currency": "INR",
+  "series": {
+    "SHRIRAMFIN": {"display": "Shriram Finance", "points": [{"date": "2026-11-12", "close": 1003.80}, {"date": "2026-11-27", "close": 923.50}]},
+    "NESTLEIND": {"display": "Nestlé India", "points": [{"date": "2026-10-14", "close": 1383.20}, {"date": "2026-10-15", "close": 1275.80}, {"date": "2026-11-12", "close": 1260.90}, {"date": "2026-11-27", "close": 1317.00}]},
+    "NIFTY50": {"display": "Nifty 50", "points": [{"date": "2026-11-12", "close": 25299.35}, {"date": "2026-11-27", "close": 25607.20}]},
+    "NIFTYBANK": {"display": "Nifty Bank", "points": [{"date": "2026-11-12", "close": 61518.50}, {"date": "2026-11-27", "close": 63040.90}]},
+    "NIFTYFMCG": {"display": "Nifty FMCG", "points": [{"date": "2026-11-12", "close": 46838.50}, {"date": "2026-11-27", "close": 49212.45}]}
+  },
+  "checks": [
+    {"symbol": "SHRIRAMFIN", "date": "2026-11-12", "nse": 1003.80, "yahoo": 1003.80},
+    {"symbol": "SHRIRAMFIN", "date": "2026-11-27", "nse": 923.50, "yahoo": 923.50},
+    {"symbol": "NESTLEIND", "date": "2026-10-14", "nse": 1383.20, "yahoo": 1383.20},
+    {"symbol": "NESTLEIND", "date": "2026-10-15", "nse": 1275.80, "yahoo": 1275.80},
+    {"symbol": "NESTLEIND", "date": "2026-11-12", "nse": 1260.90, "yahoo": 1260.90},
+    {"symbol": "NESTLEIND", "date": "2026-11-27", "nse": 1317.00, "yahoo": 1317.00},
+    {"symbol": "NIFTY50", "date": "2026-11-12", "nse": 25299.35, "yahoo": 25299.35},
+    {"symbol": "NIFTY50", "date": "2026-11-27", "nse": 25607.20, "yahoo": 25607.20},
+    {"symbol": "NIFTYBANK", "date": "2026-11-12", "nse": 61518.50, "yahoo": 61518.50},
+    {"symbol": "NIFTYBANK", "date": "2026-11-27", "nse": 63040.90, "yahoo": 63040.90},
+    {"symbol": "NIFTYFMCG", "date": "2026-11-12", "nse": 46838.50, "yahoo": 46838.50},
+    {"symbol": "NIFTYFMCG", "date": "2026-11-27", "nse": 49212.45, "yahoo": 49212.45}
+  ],
+  "figures": {}
+}

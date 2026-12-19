@@ -1,0 +1,61 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "text": "AMD",
+   "purpose": "company"
+  },
+  {
+   "text": "EPYC",
+   "purpose": "context"
+  },
+  {
+   "text": "YOUR",
+   "purpose": "tension"
+  },
+  {
+   "text": "NASDAQ 100",
+   "purpose": "context"
+  },
+  {
+   "text": "FUND",
+   "purpose": "context"
+  },
+  {
+   "text": "JUMPED",
+   "purpose": "tension"
+  },
+  {
+   "text": "+13.3%",
+   "purpose": "figure"
+  },
+  {
+   "text": "MONDAY CLOSE",
+   "purpose": "context"
+  },
+  {
+   "text": "GOOGLE",
+   "purpose": "payoff"
+  },
+  {
+   "text": "TPU",
+   "purpose": "context"
+  },
+  {
+   "text": "OWN",
+   "purpose": "tension"
+  },
+  {
+   "text": "AI CHIP",
+   "purpose": "context"
+  },
+  {
+   "text": "HOST CPU",
+   "purpose": "payoff"
+  }
+ ],
+ "window_s": 5.0
+}

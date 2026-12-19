@@ -1,0 +1,35 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "liquidity swings from a ~₹11 trn surplus to a deficit: a drained reservoir, parched not red",
+  "news": "RBI CRR U-turn, NBFC funding costs: sober policy/macro",
+  "brand": "no single company; no logo sets a colour",
+  "sector": "banking plumbing: cheque-ink, vault paper, dry reservoir bed",
+  "moment": "Fri 27 Nov evening deep dive: daylight after two dark posts",
+  "hook_word": "RAN DRY: bone, cracked clay, one last line of electric ink"
+ },
+ "theme": "dry-reservoir",
+ "accent": "#3D2BFF",
+ "counter": "#7A4F00",
+ "ground": ["#F6F1E8", "#EFE7DA", "#E2D6C3"],
+ "base": "#EFE7DA",
+ "type": "#17142B",
+ "type_soft": "#5A5468",
+ "cover": {
+  "ground_note": "sun-bleached bone paper, lightest at top; editor art read for its light ground + one warm sculptural figure only, its coral moved to dry clay-ochre",
+  "earth": ["#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14"],
+  "water_line": ["#3D2BFF", "#8C7BFF"],
+  "title": "#17142B",
+  "kicker": "#3D2BFF",
+  "date_label": "#5A5468",
+  "accent_share": "ultramarine owns the water line + one hero number, 3-6%; ochre owns the cracks and 'deficit'; nothing else saturated"
+ },
+ "grade_vf": "eq=contrast=1.04:saturation=0.95:gamma=1.0,colorbalance=rs=-0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.03,vignette=PI/7,noise=alls=4:allf=t",
+ "approved": [
+  "#F6F1E8", "#EFE7DA", "#E2D6C3", "#D9CDB8", "#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14",
+  "#17142B", "#5A5468", "#3D2BFF", "#2A1CC9", "#8C7BFF", "#7A4F00", "#E0B45A", "#F3EEE4",
+  "rgba(23,20,43,0.16)", "rgba(23,20,43,0.55)", "rgba(61,43,255,0.25)"
+ ],
+ "why": "Dry-reservoir cover in step with the carousel: bone paper over a cracked clay bed, one cheque-ink ultramarine water line as the only neon, dark ochre for the deficit. Title 17142B on bone ~15:1, ultramarine ~5.7:1, ochre ~5.3:1.",
+ "carousel": "evening-2026-11-27"
+}

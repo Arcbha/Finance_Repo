@@ -1,0 +1,44 @@
+{
+  "slug": "evening-2026-12-17",
+  "kind": "revise",
+  "note": "Cover option a",
+  "added": "2026-12-17T21:38:04+05:30",
+  "status": "failed",
+  "by": "auto-pick",
+  "why": "no editor pick within 60 min — the studio's pick",
+  "started": "2026-12-17T21:41:04+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "Use a verified Seedream source from studio/carousels/evening-2026-12-17/assets/seedream.",
+  "finished": "2026-12-17T22:55:30+05:30",
+  "cost": {
+    "session_pct": 108.0,
+    "weekly_pct": 5.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 108.0,
+        "weekly_pct": 5.0,
+        "minutes": 123.9
+      }
+    },
+    "tokens": {
+      "input": 564,
+      "output": 225019,
+      "cache_read": 24570208,
+      "cache_write": 1235126,
+      "total": 26030917
+    },
+    "minutes": 123.9,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-17T17:25:24+00:00",
+    "kind": "revise",
+    "total_pct": 150.0,
+    "runs": 2
+  }
+}

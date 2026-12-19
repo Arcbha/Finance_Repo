@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<script src="/studio/posters/midday-2026-11-29-v2-cover/people.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#07140E}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#07140E}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#claim{position:absolute;left:72px;top:1006px;width:936px;font-family:'Sentient',Georgia,serif;font-weight:700;color:#F3EBDA;letter-spacing:-0.02em}
+#claim span{display:block;white-space:nowrap;line-height:0.96}
+.plate{position:absolute;top:928px;height:38px;padding:7px 14px 0;border-radius:3px;background:#0E2118;border-top:1.5px solid rgba(232,214,168,0.25);
+  font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:20px;color:#BDB59B;white-space:nowrap;letter-spacing:0.01em}
+</style></head>
+<body><div class="stage">
+<img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
+<defs>
+  <linearGradient id="stoneLift" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8D6A8" stop-opacity="0.05"/><stop offset="0.55" stop-color="#E8D6A8" stop-opacity="0.16"/><stop offset="1" stop-color="#E8D6A8" stop-opacity="0.34"/>
+  </linearGradient>
+  <linearGradient id="bay" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#07140E" stop-opacity="0.55"/><stop offset="0.22" stop-color="#07140E" stop-opacity="0.05"/>
+    <stop offset="0.55" stop-color="#E8D6A8" stop-opacity="0.10"/><stop offset="0.85" stop-color="#07140E" stop-opacity="0.15"/><stop offset="1" stop-color="#07140E" stop-opacity="0.6"/>
+  </linearGradient>
+  <linearGradient id="sideL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#07140E" stop-opacity="0.55"/><stop offset="1" stop-color="#07140E" stop-opacity="0.2"/></linearGradient>
+  <linearGradient id="sideR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#07140E" stop-opacity="0.3"/><stop offset="1" stop-color="#07140E" stop-opacity="0.7"/></linearGradient>
+  <linearGradient id="skyfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07140E" stop-opacity="0.85"/><stop offset="1" stop-color="#07140E" stop-opacity="0"/></linearGradient>
+  <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07140E" stop-opacity="0.15"/><stop offset="1" stop-color="#07140E" stop-opacity="0.55"/></linearGradient>
+  <linearGradient id="tagG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0E3BF"/><stop offset="0.7" stop-color="#F0E3BF"/><stop offset="1" stop-color="#E8D6A8"/></linearGradient>
+  <radialGradient id="pinkGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF66C4" stop-opacity="0.26"/><stop offset="0.5" stop-color="#C93A92" stop-opacity="0.08"/><stop offset="1" stop-color="#7A1356" stop-opacity="0"/></radialGradient>
+  <radialGradient id="winGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F0E3BF" stop-opacity="0.35"/><stop offset="1" stop-color="#F0E3BF" stop-opacity="0"/></radialGradient>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 0.10 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="figShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="10"/><feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="tagShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dx="10" dy="14"/><feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="blur18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+
+<!-- ===== Bombay House at night, drawn in code: the curved corner bay, banded stone, cornice, penthouse, mast ===== -->
+<g id="house">
+  <rect x="-10" y="236" width="1100" height="720" fill="#0F2A1E"/>
+  <g id="bands" stroke="#E8D6A8" stroke-width="1.2" opacity="0.18"></g>
+  <rect x="-10" y="236" width="380" height="720" fill="url(#sideL)"/>
+  <rect x="710" y="236" width="380" height="720" fill="url(#sideR)"/>
+  <rect x="360" y="236" width="360" height="720" fill="url(#bay)"/>
+  <line x1="360" y1="236" x2="360" y2="956" stroke="#07140E" stroke-width="3" opacity="0.7"/>
+  <line x1="720" y1="236" x2="720" y2="956" stroke="#07140E" stroke-width="3" opacity="0.7"/>
+  <g id="windows"></g>
+  <rect x="-10" y="236" width="1100" height="720" fill="url(#stoneLift)"/>
+  <!-- cornice, dentils, parapet -->
+  <rect x="-10" y="226" width="1100" height="16" fill="#1C4A34"/>
+  <rect x="-10" y="226" width="1100" height="3" fill="#E8D6A8" opacity="0.28"/>
+  <g id="dentils" fill="#07140E" opacity="0.6"></g>
+  <path d="M-10,242 L1090,242 L1090,248 L-10,248 Z" fill="#07140E" opacity="0.5"/>
+  <rect x="380" y="168" width="320" height="58" fill="#0F2A1E"/>
+  <rect x="380" y="168" width="320" height="58" fill="url(#bay)"/>
+  <rect x="372" y="164" width="336" height="8" fill="#1C4A34"/>
+  <text x="540" y="210" text-anchor="middle" font-family="'Sentient',Georgia,serif" font-weight="500" font-size="23" letter-spacing="9" fill="#E8D6A8" fill-opacity="0.55" data-t="object">BOMBAY HOUSE</text>
+  <!-- the mast -->
+  <rect x="537" y="64" width="6" height="102" fill="#BDB59B" opacity="0.8"/>
+  <circle cx="540" cy="62" r="6" fill="#BDB59B" opacity="0.85"/>
+  <rect x="-10" y="0" width="1100" height="170" fill="url(#skyfade)" opacity="0.4"/>
+</g>
+
+<!-- pink glow behind the tag -->
+<ellipse cx="540" cy="450" rx="300" ry="260" fill="url(#pinkGlow)"/>
+
+<!-- ===== the three board members (caricatures drawn in code) ===== -->
+<g id="people" filter="url(#figShadow)">
+  <g id="pNoel" transform="translate(212 742)"></g>
+  <g id="pChandra" transform="translate(866 742)"></g>
+  <g id="pVenu" transform="translate(540 772) scale(0.94)"></g>
+</g>
+
+<!-- ===== the boardroom table: baize edge + apron ===== -->
+<rect x="-10" y="940" width="1100" height="44" fill="#1C4A34"/>
+<rect x="-10" y="940" width="1100" height="2.5" fill="#E8D6A8" opacity="0.22"/>
+<rect x="-10" y="984" width="1100" height="10" fill="#07140E"/>
+<rect x="-10" y="994" width="1100" height="2" fill="#E8D6A8" opacity="0.18"/>
+<rect x="-10" y="996" width="1100" height="360" fill="#0F2A1E"/>
+<rect x="-10" y="996" width="1100" height="360" fill="url(#apron)"/>
+
+<!-- ===== the price tag, tied to Bombay House's mast ===== -->
+<g id="tagSwing">
+  <path id="string" d="M540,94 C536,160 532,230 532,300" fill="none" stroke="#E8D6A8" stroke-width="2.6" opacity="0.9"/>
+  <path d="M532,86 C520,80 522,98 540,96 C556,94 560,80 546,84" fill="none" stroke="#E8D6A8" stroke-width="2.4" opacity="0.9"/>
+  <g id="tag" transform="translate(532 300) rotate(-5)" filter="url(#tagShadow)">
+    <path d="M-60,0 L60,0 L126,58 L126,308 C126,316 120,322 112,322 L-112,322 C-120,322 -126,316 -126,308 L-126,58 Z" fill="url(#tagG)"/>
+    <path d="M-60,0 L60,0 L126,58 L126,308 C126,316 120,322 112,322 L-112,322 C-120,322 -126,316 -126,308 L-126,58 Z" fill="#000" filter="url(#paper)"/>
+    <circle cx="0" cy="34" r="15" fill="#BDB59B"/><circle cx="0" cy="34" r="9" fill="#07140E"/>
+    <path d="M0,0 L0,25" stroke="#E8D6A8" stroke-width="2.6"/>
+    <line x1="-100" y1="128" x2="100" y2="128" stroke="#0E2118" stroke-width="1.4" opacity="0.35"/>
+    <text x="0" y="110" text-anchor="middle" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="30" fill="#0E2118" data-t="object">Tata Sons</text>
+    <text id="price" x="0" y="268" text-anchor="middle" font-family="'Sentient',Georgia,serif" font-weight="700" font-size="150" fill="#C93A92" data-t="object" data-hero>₹ ?</text>
+    <line x1="-100" y1="292" x2="100" y2="292" stroke="#0E2118" stroke-width="1.4" opacity="0.35" stroke-dasharray="6 6"/>
+  </g>
+</g>
+</svg>
+<img class="layer" src="build/grain.png" alt="">
+
+<div class="plate" id="nN" data-t="object">Noel Tata</div>
+<div class="plate" id="nV" data-t="object">Venu Srinivasan</div>
+<div class="plate" id="nC" data-t="object">N. Chandrasekaran</div>
+<div id="claim" data-t="headline" data-cite="F1, F10, F13: board meets 30 Nov with listing on the agenda; RBI says Tata Sons must list"><span id="l1">Tata Sons may</span><span id="l2">get a price tag</span></div>
+</div>
+<script>
+const P = window.RM_PEOPLE, C = P.C;
+document.getElementById('pNoel').innerHTML = P.bust({w: 150, skin: C.hi, skinS: C.lt, square: C.verd}) + `<g transform="rotate(6)">${P.noel({gaze: [0.85, -0.9]})}</g>`;
+document.getElementById('pChandra').innerHTML = P.bust({w: 158, skin: C.lt, skinS: C.mid, tie: C.pink, tieKnot: C.pinkD}) + `<g transform="rotate(-6)">${P.chandra({gaze: [-0.85, -0.9]})}</g>`;
+document.getElementById('pVenu').innerHTML = P.bust({w: 150, skin: C.mid, skinS: C.sh, tie: C.stone, tieStripe: C.greyS, folded: true}) + `<g transform="rotate(0)">${P.venu({gaze: [0.1, -1]})}</g>`;
+
+// stone bands + windows + dentils (deterministic)
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const bands = document.getElementById('bands');
+  for (let y = 262; y < 956; y += 24) { el('line', {x1: -10, y1: y, x2: 360, y2: y}, bands); el('line', {x1: 720, y1: y, x2: 1090, y2: y}, bands); }
+  for (let y = 380; y < 956; y += 140) el('line', {x1: 360, y1: y, x2: 720, y2: y, 'stroke-width': 3, opacity: 0.9}, bands);
+  const win = document.getElementById('windows');
+  const lit = new Set(['f0-1', 'f1-3', 'b1-0', 'b1-2', 'f2-0', 'b0-1', 'f1-2', 'b2-2']);
+  const pane = (x, y, w, h, key, aw) => {
+    const on = lit.has(key);
+    if (on) el('rect', {x: x - w * 0.8, y: y - h * 0.5, width: w * 2.6, height: h * 2, fill: 'url(#winGlow)'}, win);
+    el('rect', {x: x - 6, y: y - 6, width: w + 12, height: h + 14, fill: '#1C4A34', opacity: 0.8}, win);
+    el('rect', {x, y, width: w, height: h, fill: on ? '#F0E3BF' : '#07140E', 'fill-opacity': on ? 0.78 : 1}, win);
+    const g = el('g', {stroke: on ? '#BDB59B' : '#1C4A34', 'stroke-width': 2.2}, win);
+    for (let i = 1; i < 3; i++) el('line', {x1: x + w * i / 3, y1: y, x2: x + w * i / 3, y2: y + h}, g);
+    for (let j = 1; j < 4; j++) el('line', {x1: x, y1: y + h * j / 4, x2: x + w, y2: y + h * j / 4}, g);
+    el('rect', {x: x - 8, y: y + h + 4, width: w + 16, height: 6, fill: '#E8D6A8', opacity: 0.25}, win);
+    if (aw) el('path', {d: `M${x - 8},${y - 10} L${x + w + 8},${y - 10} L${x + w + 16},${y - 34} L${x - 16},${y - 34} Z`, fill: '#1C4A34', stroke: '#E8D6A8', 'stroke-opacity': 0.25, 'stroke-width': 1.5}, win);
+  };
+  const floors = [278, 418, 558, 698];
+  floors.forEach((y, fi) => {
+    [48, 196, 818, 966].forEach((x, ci) => pane(x - 6, y, 70, 104, `f${fi}-${ci}`, false));
+    [[404, 48], [500, 80], [628, 48]].forEach(([x, w], bi) => pane(x, y + 6, w, 98, `b${fi}-${bi}`, true));
+  });
+  const den = document.getElementById('dentils');
+  for (let x = -6; x < 1090; x += 18) el('rect', {x, y: 242, width: 9, height: 7}, den);
+})();
+
+// the price tag swings from the mast and returns (t = 0 is the still); the windows breathe
+const KNOT = [540, 94];
+window.coverLoop = (t) => {
+  const w = 2 * Math.PI * t;
+  const a = 3.2 * Math.sin(w) * (1 - 0.25 * Math.sin(w) ** 2);
+  document.getElementById('tagSwing').setAttribute('transform', `rotate(${a.toFixed(3)} ${KNOT[0]} ${KNOT[1]})`);
+  document.getElementById('pinkGlowWrap')?.setAttribute('opacity', (1 - 0.15 * Math.sin(w) ** 2).toFixed(3));
+};
+
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.fitWidth('#l1', 936); PK.fitWidth('#l2', 936);
+  const px = Math.min(parseFloat(getComputedStyle(document.getElementById('l1')).fontSize), parseFloat(getComputedStyle(document.getElementById('l2')).fontSize), 126);
+  for (const id of ['l1', 'l2']) document.getElementById(id).style.fontSize = px + 'px';
+  window.__claimPx = px;
+  // nameplates centred under each sitter
+  const place = (id, cx) => { const e = document.getElementById(id); e.style.left = (cx - e.offsetWidth / 2) + 'px'; };
+  place('nN', 212); place('nV', 540); place('nC', 866);
+  window.coverLoop(0);
+};
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+# Cover-pick timer (2026-12-18, E-109). A post that stops for the editor's cover pick (jobs.py block "COVER OPTIONS …") is finished
+# with the studio's pick after 60 min (jobs.py cover_pick_fallback). That check rode on build-now's :11/:41 cron, but GitHub ran 2 of
+# its 48 crons on 2026-12-18, so premarket-2026-12-18's pick came 87 min after the block. build-now now starts this timer when a
+# run ends on a cover block: it sleeps until the pick falls due, queues it, starts build-now, and repeats while picks wait.
+# The repo is public, so the sleeping runner costs no Actions minutes. An editor pick meanwhile makes pickdue queue nothing.
+name: cover-timer
+on:
+  workflow_dispatch:
+concurrency:
+  group: cover-timer
+  cancel-in-progress: true       # a newer timer re-reads every waiting post, so it replaces the older one
+permissions:
+  contents: write
+  actions: write
+jobs:
+  wait:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /engine/
+            /studio/schedule/
+            /studio/jobs/
+            /studio/carousels/*/carousel.json
+            /studio/posters/*/concepts/concepts.json
+          sparse-checkout-cone-mode: false
+          lfs: false
+          persist-credentials: false
+      - name: Wait for each cover pick to fall due, then queue it
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          for round in 1 2 3 4 5 6; do
+            git fetch -q --depth=1 "$url" main && git reset -q --hard FETCH_HEAD
+            w=$(python3 engine/jobs.py pickwait)
+            [ "$w" = "NONE" ] && { echo "no post waits for a cover pick"; exit 0; }
+            if [ "$w" -gt 0 ]; then
+              echo "next cover pick falls due in $((w/60)) min"; sleep "$w"
+              git fetch -q --depth=1 "$url" main && git reset -q --hard FETCH_HEAD
+            fi
+            n=$(bash engine/pickdue_push.sh | sed -n 's/^QUEUED //p')
+            [ "${n:-0}" -gt 0 ] && bash engine/dispatch.sh build-now.yml "cover auto-pick"
+            sleep 30
+          done

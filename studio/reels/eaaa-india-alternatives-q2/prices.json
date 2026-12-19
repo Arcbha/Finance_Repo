@@ -1,0 +1,207 @@
+{
+ "currency": "INR",
+ "note": "NSE: nsearchives.nseindia.com/products/content/sec_bhavdata_full_<DDMMYYYY>.csv (EDELALTS EQ CLOSE_PRICE / OPEN_PRICE) and content/indices/ind_close_all_<DDMMYYYY>.csv (Nifty 50 closing); Yahoo Finance chart API EDELALTS.NS and ^NSEI (range 1mo, interval 1d). Pulled 2026-11-11 13:40 UTC (19:10 IST, after the close). Window = every session since listing (Mon 2 Nov 2026) to the last close, Wed 11 Nov 2026. No session on Tue 10 Nov 2026 (the NSE bhavcopy URL for 10-11-2026 serves the 9 Nov file; Yahoo has no 10 Nov bar). The Sun 8 Nov Muhurat session is not a window endpoint (NSE's 9 Nov PREV_CLOSE 1,667.30 vs the 6 Nov close 1,682.20 shows it). The IPO issue price is not a close, so it lives in figures (issue_price) and the %-vs-issue is computed there. Price return only. Every close below agrees exactly (0.00 %) on NSE and Yahoo.",
+ "series": {
+  "EDELALTS": {
+   "display": "EAAA India Alternatives",
+   "exchange": "NSE",
+   "issuePrice": 1665,
+   "listingDate": "2026-11-02",
+   "points": [
+    {"date": "2026-11-02", "close": 1727.8},
+    {"date": "2026-11-03", "close": 1722.3},
+    {"date": "2026-11-04", "close": 1689.9},
+    {"date": "2026-11-05", "close": 1700.1},
+    {"date": "2026-11-06", "close": 1682.2},
+    {"date": "2026-11-09", "close": 1695.5},
+    {"date": "2026-11-11", "close": 1746.0}
+   ],
+   "intraday": {
+    "2026-11-02": {"open": 1675.5, "high": 1762.5, "low": 1601.0, "note": "listing day, NSE bhavcopy; Yahoo open 1675.5"},
+    "2026-11-11": {"open": 1699.9, "high": 1834.0, "low": 1695.0, "note": "results day (board outcome filed 13:31 IST, during market hours); high not used in the script"}
+   },
+   "corporateActions": [
+    {"date": "2026-11-17", "type": "second interim dividend ₹7/share FY2026-27 (record date, after the window)"}
+   ],
+   "lastTrade": "2026-11-11",
+   "traded": true
+  },
+  "NIFTY50": {
+   "display": "Nifty 50",
+   "benchmark": true,
+   "exchange": "NSE (index)",
+   "points": [
+    {"date": "2026-11-02", "close": 23440.8},
+    {"date": "2026-11-03", "close": 23810.85},
+    {"date": "2026-11-04", "close": 23960.6},
+    {"date": "2026-11-05", "close": 24536.6},
+    {"date": "2026-11-06", "close": 25030.35},
+    {"date": "2026-11-09", "close": 25044.65},
+    {"date": "2026-11-11", "close": 25255.05}
+   ],
+   "lastTrade": "2026-11-11",
+   "traded": true
+  }
+ },
+ "checks": [
+  {"symbol": "EDELALTS", "date": "2026-11-02", "nse": 1727.8, "yahoo": 1727.8},
+  {"symbol": "EDELALTS", "date": "2026-11-03", "nse": 1722.3, "yahoo": 1722.3},
+  {"symbol": "EDELALTS", "date": "2026-11-04", "nse": 1689.9, "yahoo": 1689.9},
+  {"symbol": "EDELALTS", "date": "2026-11-05", "nse": 1700.1, "yahoo": 1700.1},
+  {"symbol": "EDELALTS", "date": "2026-11-06", "nse": 1682.2, "yahoo": 1682.2},
+  {"symbol": "EDELALTS", "date": "2026-11-09", "nse": 1695.5, "yahoo": 1695.5},
+  {"symbol": "EDELALTS", "date": "2026-11-11", "nse": 1746.0, "yahoo": 1746.0},
+  {"symbol": "NIFTY50", "date": "2026-11-02", "nse": 23440.8, "yahoo": 23440.8},
+  {"symbol": "NIFTY50", "date": "2026-11-03", "nse": 23810.85, "yahoo": 23810.85},
+  {"symbol": "NIFTY50", "date": "2026-11-04", "nse": 23960.6, "yahoo": 23960.6},
+  {"symbol": "NIFTY50", "date": "2026-11-05", "nse": 24536.6, "yahoo": 24536.6},
+  {"symbol": "NIFTY50", "date": "2026-11-06", "nse": 25030.35, "yahoo": 25030.35},
+  {"symbol": "NIFTY50", "date": "2026-11-09", "nse": 25044.65, "yahoo": 25044.65},
+  {"symbol": "NIFTY50", "date": "2026-11-11", "nse": 25255.05, "yahoo": 25255.05}
+ ],
+ "figures": {
+  "issue_price": {
+   "value": 1665,
+   "unit": "₹ per share",
+   "display": "IPO ₹1,665",
+   "basis": "IPO issue price (100% offer for sale of 72,07,207 shares, ₹1,200 Cr); listed 2 Nov 2026",
+   "sources": [
+    "Company filing to NSE/BSE 2026-11-11 (consolidated results, note 2): 'offer for sale of 72,07,207 equity shares of face value Rs. 5 each at an issue price of Rs. 1665 per share … listed … on November 2, 2026' — bseindia.com/xml-data/corpfiling/AttachLive/5096e640-47cd-41f5-a6f7-dfc34a12608b.pdf",
+    "chittorgarh.com/ipo/eaaa-india-alternatives-ipo/2061 (issue price ₹1,665, band ₹1,585–1,665, listing Mon 2 Nov 2026)",
+    "5paisa.com/blog/eaaa-india-alternatives-ipo-listing (issue price ₹1,665)"
+   ]
+  },
+  "listing_open_nse": {
+   "value": 1675.5,
+   "unit": "₹",
+   "date": "2026-11-02",
+   "display": "₹1,675.50",
+   "basis": "NSE listing (opening) price, +0.63 % over issue; BSE listed at ₹1,673. Listing-day close ₹1,727.80 = +3.77 % (the '4% premium' in the source is the close, not the listing price). Not spoken.",
+   "sources": [
+    "NSE sec_bhavdata_full_02112026.csv EDELALTS OPEN_PRICE 1675.50",
+    "Yahoo Finance chart API EDELALTS.NS 2026-11-02 open 1675.5; chittorgarh.com / 5paisa.com listing price ₹1,675.50"
+   ]
+  },
+  "vs_issue_pct": {
+   "value": 4.86,
+   "unit": "%",
+   "display": "+4.9% vs IPO",
+   "basis": "computed: close 11 Nov 2026 ₹1,746.00 vs issue ₹1,665 = +4.86 %; said as 'about 5%'",
+   "sources": [
+    "computed from prices:EDELALTS 2026-11-11 (NSE 1746.00 = Yahoo 1746.00)",
+    "computed from figures:issue_price (filing + chittorgarh)"
+   ]
+  },
+  "dividend_per_share": {
+   "value": 7,
+   "unit": "₹ per share",
+   "display": "₹7 / SHARE",
+   "basis": "second interim dividend FY2026-27, declared 11 Nov 2026",
+   "sources": [
+    "Company filing 2026-11-11 'Declaration of Interim Dividend and Intimation of Record Date' — bseindia.com/xml-data/corpfiling/AttachLive/1d00774b-a369-41bf-8d2d-8b4573e5434b.pdf",
+    "hdfcsky.com/news/edelweiss-alternatives-shares-gain-4-2percent-as-profit-rises-27-percent (2026-11-11: 'second interim dividend of ₹7 per equity share')",
+    "multibagg.ai 2026-11-11 'Edelweiss Alternatives adds roads, office and chip exposure' (₹7 per equity share, face value ₹5)"
+   ]
+  },
+  "dividend_pct_face": {
+   "value": 140,
+   "unit": "% of face value",
+   "display": "140%",
+   "basis": "₹7 / ₹5 face value = 140 %",
+   "sources": [
+    "Company press release 2026-11-11 in the results filing: 'interim dividend of ₹7 per equity share (140%) of face value ₹5 each'",
+    "hdfcsky.com 2026-11-11 (140% of the ₹5 face value)"
+   ]
+  },
+  "face_value": {
+   "value": 5,
+   "unit": "₹",
+   "display": "₹5 FACE VALUE",
+   "sources": [
+    "Company filing 2026-11-11 (equity share of face value ₹5 each)",
+    "chittorgarh.com IPO page (face value ₹5 per share)"
+   ]
+  },
+  "dividend_yield_on_price_pct": {
+   "value": 0.4,
+   "unit": "%",
+   "display": "₹7 = 0.4%",
+   "basis": "computed: ₹7 / ₹1,746.00 (11 Nov close) = 0.40 % of the share price; screen only",
+   "sources": [
+    "computed from figures:dividend_per_share (filing + hdfcsky)",
+    "computed from prices:EDELALTS 2026-11-11 (NSE = Yahoo)"
+   ]
+  },
+  "record_date": {
+   "value": 20261117,
+   "unit": "yyyymmdd",
+   "display": "RECORD DATE 17 NOV",
+   "basis": "record date for the ₹7 interim dividend (Tue 17 Nov 2026); screen-only fact tag, never a countdown or a reason to act",
+   "sources": [
+    "Company filing 2026-11-11 (Regulation 42): 'fixed the Record Date as Tuesday, November 17, 2026'",
+    "screener.in/company/EDELALTS/consolidated (announcements: second interim dividend ₹7, record date 17 Nov 2026)"
+   ]
+  },
+  "fpaum_cr": {
+   "value": 49164,
+   "unit": "₹ crore",
+   "display": "₹49,164 Cr",
+   "basis": "fee-paying AUM at 30 Sep 2026 (₹38,552 Cr a year earlier)",
+   "sources": [
+    "Company press release 2026-11-11 in the results filing ('grew to ₹49,164 Cr as at September 30, 2026 from ₹38,552 Cr a year earlier, representing a growth of 28% YoY')",
+    "hdfcsky.com 2026-11-11 (₹49,164 crore vs ₹38,552 crore, 28%)",
+    "multibagg.ai 2026-11-11 (₹49,164 crore, up 28% from ₹38,552 crore)"
+   ]
+  },
+  "fpaum_growth_pct": {
+   "value": 28,
+   "unit": "% YoY",
+   "display": "+28% YoY",
+   "basis": "company-reported; computed 49,164 / 38,552 = +27.5 %, which rounds to 28",
+   "sources": [
+    "Company press release 2026-11-11 (28% YoY)",
+    "hdfcsky.com 2026-11-11 (28% growth); multibagg.ai 2026-11-11 (up 28%)"
+   ]
+  },
+  "q2_pat_growth_pct": {
+   "value": 26.9,
+   "unit": "% YoY",
+   "display": "PROFIT +26.9%",
+   "basis": "consolidated net profit Q2 FY27 ₹88.10 Cr vs Q2 FY26 ₹69.43 Cr = +26.89 %; said as '27%'",
+   "sources": [
+    "Company filing 2026-11-11 consolidated results (net profit 88.10 vs 69.43); press release 'Q2FY27 PAT at ₹88 Cr, up 27%'",
+    "sahi.com 2026-11-11 ('₹88.1 crore compared to ₹69.43 crore', 26.89%); hdfcsky.com 2026-11-11 (Q2 PAT ₹88 crore, up 27%)"
+   ]
+  },
+  "q2_revenue_growth_pct": {
+   "value": 12.9,
+   "unit": "% YoY",
+   "display": "REVENUE +12.9%",
+   "basis": "consolidated revenue from operations ₹251.49 Cr vs ₹222.82 Cr = +12.87 % (total income incl. other income ₹279.88 Cr vs ₹245.51 Cr = +14.0 %); 'twice as fast as revenue' holds on both (26.9 / 12.9 = 2.09; 26.9 / 14.0 = 1.92)",
+   "sources": [
+    "Company filing 2026-11-11 consolidated results (revenue from operations 251.49 vs 222.82; total revenue 279.88 vs 245.51)",
+    "the editor's source article, 2026-11-11 (revenue from operations +12.9% to ₹251.49 Cr from ₹222.82 Cr; total revenue +14% to ₹279.88 Cr) — never named or shown (T36); total income +14% also hdfcsky.com 2026-11-11"
+   ]
+  },
+  "ebitda_margin_pct": {
+   "value": 49.7,
+   "unit": "%",
+   "display": "MARGIN 45.8% → 49.7%",
+   "basis": "EBITDA = profit before tax + finance costs + depreciation: Q2 FY27 112.27 + 9.20 + 3.56 = ₹125.03 Cr; Q2 FY26 84.96 + 13.89 + 3.27 = ₹102.12 Cr. Margin on revenue from operations: 125.03 / 251.49 = 49.72 %; 102.12 / 222.82 = 45.83 %. Includes other income in EBITDA (the source's own method). Screen only.",
+   "sources": [
+    "computed from the company filing 2026-11-11 consolidated P&L lines",
+    "the editor's source article, 2026-11-11 (EBITDA ₹125.03 Cr from ₹102.12 Cr, +22.4 %; margin 49.7 % vs 45.8 %) — never named or shown (T36)"
+   ]
+  },
+  "q2_total_expenses_growth_pct": {
+   "value": 4.4,
+   "unit": "% YoY",
+   "display": "COSTS +4.4%",
+   "basis": "consolidated total expenses ₹167.61 Cr vs ₹160.55 Cr = +4.40 % (ex finance costs 158.41 vs 146.66 = +8.0 %); backs 'costs grew far slower'. Screen optional.",
+   "sources": [
+    "computed from the company filing 2026-11-11 consolidated P&L (total expenses 167.61 vs 160.55)",
+    "the editor's source article (EBITDA +22.4 % vs revenue +12.9 % — margin widening by 3.9 pp implies costs grew slower than revenue)"
+   ]
+  }
+ }
+}

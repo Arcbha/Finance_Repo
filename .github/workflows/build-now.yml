@@ -1,0 +1,281 @@
+# RM Inbox → Add → News → "Send & build now" (editor 2026-11-26): the story (link and/or screenshots), an optional note and an
+# optional cover-art reference, then the whole post builds itself here: Claude Code headless runs the house /carousel, /poster
+# or /reel (visual) pipeline with its agents (engine/prompts/build-now.md) and the result is pushed to main → RM Inbox → Studio.
+# Auth (editor 2026-11-26, two Claude accounts): secrets CLAUDE_TOKEN_A, CLAUDE_TOKEN_B (`claude setup-token` on each account) and
+# the original CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY. engine/claude_run.sh tries them in turn: an account at its usage limit
+# is recorded (studio/schedule/accounts.json) and the same task continues on the next one. A failed run (crash, timeout, overload,
+# exit 0 without the post) goes once to the next account too (editor 2026-11-30), in the run or as a "retry" request.
+# Session cost: /tmp/claude_cost.json → the request, job, Studio card and studio/usage-runs.jsonl (build_now.py finish). All of them limited → the request is
+# "limited" with retry_at, the partial work is saved, and the half-hourly schedule below continues it by itself after the reset.
+# Queue: requests run oldest first, one at a time; after each run the workflow dispatches itself again while any wait.
+# Live bar: engine/live_push.sh pushes studio/live.json to the `live` branch every ~40 s (stage, agent, account).
+# Kinds: carousel · poster · reel (visual) · premarket · postmarket · revise · rate · resume · continue (engine/build_now.py). Claude gets no
+# git credentials.
+name: build-now
+on:
+  push:
+    branches: [main]
+    paths: ['studio/schedule/build/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '30 20 * * *'         # 02:00 IST: check the queue at the overnight reset
+    - cron: '11,41 * * * *'         # picks up requests paused at a usage limit once their retry time has passed
+concurrency:
+  group: build-now
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  # editor 2026-12-08 (GitHub minutes ran out): a run with nothing to do (the :11/:41 cron, a push that queued nothing) still cost ~3 min,
+  # ~2½ of them checking out a 3 GB repo. This gate reads only the queue (blobless sparse checkout, ~10 s, billed 1 min) with the same
+  # function `prepare` uses; the build starts only when something waits. A manual / dispatched run always goes on to `prepare`.
+  # (The 30-minutely "Usage left" refresh no longer rides on empty runs — usage.yml refreshes it every 3 h, and every build refreshes it.)
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.q.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          # cover_pick_fallback reads the post's carousel.json + concepts.json for the studio's pick (text only, no media)
+          sparse-checkout: |
+            /engine/
+            /studio/schedule/
+            /studio/jobs/
+            /studio/carousels/*/carousel.json
+            /studio/posters/*/concepts/concepts.json
+          sparse-checkout-cone-mode: false
+          lfs: false
+          persist-credentials: false
+      - name: Cover picks and stalled jobs that fell due (every :11/:41)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 2026-12-17: evening-2026-12-17's 60-min cover auto-pick waited for the hourly schedule.yml and came 100 min after the
+          # block. This gate already runs twice an hour, so it queues a due pick / stall retry here (seconds; main's jobs only).
+          bash engine/pickdue_push.sh || true
+      - name: Is anything waiting?
+        id: q
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(python3 engine/build_now.py more)" = "yes" ]; then
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=no" >> "$GITHUB_OUTPUT"; echo "nothing waiting — build skipped"
+          fi
+  build:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
+    concurrency:
+      group: rm-codex-account
+      queue: max
+    runs-on: ubuntu-24.04          # pinned: ubuntu-latest moved to 26.04, where Playwright 1.56 cannot install chromium deps (E-049)
+    timeout-minutes: 150
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      TZ: Asia/Kolkata
+      RM_JOBS_NO_PUSH: '1' 
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Pick the request
+        id: req
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python engine/build_now.py prepare
+          # land the "running" mark on main now (audit 2026-11-27): until the end of a 2-hour build main still said
+          # "pending", so the RM kick nudged the same request, its final push conflicted on that file and the build was lost
+          f=$(ls -t studio/schedule/build/*.json 2>/dev/null | head -1)
+          if [ -n "$f" ] && ! git diff --quiet -- studio/schedule/build; then
+            git config user.name  "rm-studio[bot]"; git config user.email "rm-studio-bot@users.noreply.github.com"
+            git add studio/schedule/build && git commit -q -m "build-now: running $(basename "$f" .json)"
+            url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+            for i in 1 2 3; do git push -q "$url" HEAD:main && break; git pull -q --rebase -X theirs "$url" main; sleep $((i*3)); done || true
+          fi
+      - name: Live bar — starting
+        if: steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/live_push.sh "${{ steps.req.outputs.id }}"
+      - name: Wait for the story link to be read (the news Action runs on the same commit)
+        if: steps.req.outputs.slug != '' && (steps.req.outputs.kind == 'carousel' || steps.req.outputs.kind == 'poster' || steps.req.outputs.kind == 'reel') && steps.req.outputs.item == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.req.outputs.slug }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          cp "studio/schedule/build/${{ steps.req.outputs.id }}.json" /tmp/req.json
+          for i in $(seq 1 16); do
+            git fetch -q --depth=1 "$url" main && git reset -q --hard FETCH_HEAD
+            cp /tmp/req.json "studio/schedule/build/${{ steps.req.outputs.id }}.json"    # keep our "running" mark
+            m="news/inbox/$SLUG/meta.json"
+            if [ -f "$m" ] && python -c "import json,re,sys;j=json.load(open('$m'));sys.exit(0 if (not re.search(r'https?://',j.get('url') or '')) or j.get('read') or j.get('read_error') else 1)"; then echo "story ready"; break; fi
+            echo "waiting for the link to be read… ($i)"; sleep 15
+          done
+      - name: Bring in the chat run's branch (kind continue — jobs.py autoqueue, editor 2026-11-28)
+        if: steps.req.outputs.kind == 'continue'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BR: ${{ steps.req.outputs.branch }}
+        run: |
+          # the job's work lives on its claude/ branch: merge it into main here, then Claude carries the job on and
+          # "Save to main" lands both. History deep enough for a merge base: the last 30 days of both, then more if needed.
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          cp "studio/schedule/build/${{ steps.req.outputs.id }}.json" /tmp/req.json
+          git config user.name  "rm-studio[bot]"; git config user.email "rm-studio-bot@users.noreply.github.com"
+          git fetch -q --shallow-since="$(date -d '30 days ago' +%F)" "$url" "+refs/heads/main:refs/remotes/o/main" "+refs/heads/$BR:refs/remotes/o/job"
+          git merge-base refs/remotes/o/main refs/remotes/o/job >/dev/null || git fetch -q --deepen=2000 "$url" "+refs/heads/main:refs/remotes/o/main" "+refs/heads/$BR:refs/remotes/o/job"
+          git checkout -q -B main refs/remotes/o/main
+          if ! git merge --no-edit -q -m "Merge $BR (chat run continued by build-now)" refs/remotes/o/job; then
+            git merge --abort
+            echo "Could not continue: $BR conflicts with main — open the chat and /resume it, or merge it by hand." > /tmp/claude.txt
+            exit 1
+          fi
+          cp /tmp/req.json "studio/schedule/build/${{ steps.req.outputs.id }}.json"    # keep our "running" mark
+          echo "✓ merged $BR into main"
+      - name: Tools (studio engine, browser, ffmpeg, Claude Code)
+        if: steps.req.outputs.slug != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr >/dev/null
+          pip install -q -r requirements-studio.txt beautifulsoup4
+          python -m playwright install --with-deps chromium >/dev/null
+          python3 engine/upscale.py setup || true   # AI upscaler model (~62 MB); falls back to Lanczos if it can't download
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+          git config user.name  "rm-studio[bot]"
+          git config user.email "rm-studio-bot@users.noreply.github.com"
+      - name: Reference videos (study runs)
+        if: steps.req.outputs.kind == 'study'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git lfs install --local >/dev/null
+          git remote add auth "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" 2>/dev/null || true
+          git lfs pull auth -I "references/inbox/*.mp4,references/inbox/*/*.mp4,references/cards/*/clip.mp4" || echo "::warning::lfs pull failed — the studier works from sheets"
+          git remote remove auth
+          pip install -q -r requirements.txt 2>/dev/null || true
+      - name: Studio build (DeepSeek Flash coordinates · Claude words + Opus creative · Sol if Flash stops)
+        id: codex
+        if: steps.req.outputs.slug != ''
+        continue-on-error: true
+        timeout-minutes: 130
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SEEDANCE_API_KEYS: ${{ secrets.SEEDANCE_API_KEYS }}
+          GH_TOKEN: ${{ github.token }}
+          RM_RUN_START: ${{ github.run_started_at }}
+          REQ: ${{ steps.req.outputs.id }}
+          ITEM: ${{ steps.req.outputs.item }}
+          SLUG: ${{ steps.req.outputs.slug }}
+          KIND: ${{ steps.req.outputs.kind }}
+          NOTE: ${{ steps.req.outputs.note }}
+        run: bash engine/studio_run.sh
+      - name: Fallback — Claude Sonnet when Sol is rate-limited (most weekly usage left first)
+        id: fallback
+        if: always() && steps.req.outputs.slug != '' && steps.codex.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 130
+        env:
+          CODEX_AUTH_JSON: ''
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SEEDANCE_API_KEYS: ${{ secrets.SEEDANCE_API_KEYS }}
+          GH_TOKEN: ${{ github.token }}
+          RM_RUN_START: ${{ github.run_started_at }}
+          REQ: ${{ steps.req.outputs.id }}
+          ITEM: ${{ steps.req.outputs.item }}
+          SLUG: ${{ steps.req.outputs.slug }}
+          KIND: ${{ steps.req.outputs.kind }}
+          NOTE: ${{ steps.req.outputs.note }}
+        run: bash engine/claude_studio_run.sh
+      - name: Save the refreshed Codex login
+        if: always()
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
+      - name: Check and record
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          SEEDREAM_MONTHLY_BUDGET_USD: ${{ vars.SEEDREAM_MONTHLY_BUDGET_USD }}
+          SEEDREAM_MONTHLY_TOKEN_BUDGET: ${{ vars.SEEDREAM_MONTHLY_TOKEN_BUDGET }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
+        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.fallback.outputs.used == 'true' && steps.fallback.outcome || steps.codex.outcome }}" || true
+      - name: Save to main
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "rm-studio[bot]"
+          git config user.email "rm-studio-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "build-now: ${{ steps.req.outputs.kind }} ${{ steps.req.outputs.slug }}"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:main && exit 0
+            # -X theirs = this build's version wins a file both sides touched (its request file, accounts.json): a rebase
+            # conflict here used to drop the whole 2-hour build (audit 2026-11-27)
+            git pull -q --rebase -X theirs "$url" main || { git rebase --abort 2>/dev/null; git pull -q --no-rebase -X ours "$url" main; }
+            sleep $((i*3))
+          done
+          exit 1
+      - name: Live bar — finished
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/live_push.sh "${{ steps.req.outputs.id }}"
+      - name: Check studio outcome
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          REQUEST_ID: ${{ steps.req.outputs.id }}
+        run: |
+          state=$(jq -r .status "studio/schedule/build/$REQUEST_ID.json")
+          case "$state" in
+            done|limited) ;;
+            *) echo "::error::Studio request ended as $state. See the checkpoint in RM Inbox."; exit 1 ;;
+          esac
+      - name: Next request
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
+          if [ "$(python engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "next request"; fi
+          # a post now waiting on the editor's cover pick: start its 60-min timer (GitHub's :11/:41 cron fires ~1 in 20, E-109)
+          if [ "$(python engine/jobs.py pickwait)" != "NONE" ]; then bash engine/dispatch.sh cover-timer.yml "cover pick timer"; fi
+      - name: Refresh DeepSeek balance
+        if: always() && steps.req.outputs.slug != ''
+        continue-on-error: true
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 engine/provider_usage.py deepseek "$RUNNER_TEMP/deepseek-usage.json"
+          bash engine/usage_push.sh "$RUNNER_TEMP/deepseek-usage.json" usage-deepseek
+      - name: Usage left (RM Inbox)
+        if: always()
+        continue-on-error: true
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine/claude_usage.py && bash engine/usage_push.sh

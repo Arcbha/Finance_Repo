@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- option c · wild · "The tangle" — a real street pole in Hyderabad (Openverse / Flickr 3921003774), upscaled ×4, printed as a
+     two-drum riso on marble-cream stock (tools/wires_ink.py): cobalt drum = the wire tangle, rust drum = the same tangle
+     misregistered. The rust figure ₹9,500 crore is printed FIRST, so the wires overprint it: the debt is caught in the grid.
+     layout: stacked-claim-over-tangle · motif: wire-tangle · fonts: Cabinet Grotesk 800 (claim), Tanker (figure) -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EBD6}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F4EBD6;font-family:'Cabinet Grotesk',Arial,sans-serif}
+.ink{position:absolute;left:0;top:0;width:1080px;height:1350px;display:block;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0px,transparent 600px,#000 780px);mask-image:linear-gradient(180deg,transparent 0px,transparent 600px,#000 780px)}
+.fig{position:absolute;left:62px;font-family:'Tanker',Impact,sans-serif;font-weight:400;font-size:300px;line-height:1;letter-spacing:-0.01em;
+  color:#E2553A;mix-blend-mode:multiply;white-space:nowrap}
+.figsub{position:absolute;left:70px;font-family:'Cabinet Grotesk',Arial,sans-serif;font-weight:800;font-size:52px;line-height:1;
+  color:#E2553A;letter-spacing:-0.01em;white-space:nowrap}
+.head{position:absolute;left:66px;font-family:'Cabinet Grotesk',Arial,sans-serif;font-weight:800;font-size:124px;line-height:1;
+  letter-spacing:-0.035em;color:#0B3F6E;white-space:nowrap}
+</style></head>
+<body><div class="stage">
+  <div class="figsub" id="f0" data-t="copy">For lenders, up to</div>
+  <div class="fig" id="f1" data-t="figure" data-hero data-cite="Mahavitaran draft abridged prospectus (SEBI), Objects of the Issue; ETEnergyworld/PTI">₹9,500 crore</div>
+  <img class="ink" src="../assets/wires-ink-rust.png" alt="" data-t="object" data-asset="photo: Hyderabad electricity pole, Flickr 3921003774 (riso rust drum)">
+  <img class="ink" src="../assets/wires-ink.png" alt="" data-t="object" data-asset="photo: Hyderabad electricity pole, Flickr 3921003774 (riso cobalt drum)">
+  <div class="head" id="h1" data-t="headline">Mahavitaran’s</div>
+  <div class="head" id="h2" data-t="headline">IPO Takes Aim</div>
+  <div class="head" id="h3" data-t="headline">at Debt</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.capTop('#h1', 150, 'M'); PK.capTop('#h2', 284, 'I'); PK.capTop('#h3', 418, 'D');
+  PK.fitWidth('#f1', 950);
+  PK.capTop('#f0', 560, 'F'); PK.capTop('#f1', 662, '9');
+};
+</script>
+</body></html>

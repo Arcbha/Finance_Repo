@@ -1,0 +1,9 @@
+# Fresh brief · midday-2026-12-01 (GST collections, Nov 2026)
+Last 5 keep doing: a headline set top-left over a giant numeral over body on almost every body slide; one prop carried through the whole post as the thread (sun disc, peacock feather, price tag, mascot); cream/dark panels alternating; a closing slide with a key-dates list over a pill; drawn SVG illustration as the only medium.
+Resting (do not use, not even renamed): E040 key-dates list over the comment pill on the closing slide · E001 radial glow blob in a corner · E015 horizontal bar chart of peers (so no state-wise bar ranking) · E017 price tag / hang tag / label tag · E018 framed duotone portrait beside a quote (no FM-quote portrait) · E005 speed streaks / ribbon bands across the foot.
+Also avoid for this post: headline-over-giant-numeral as the default body layout (max once); a single prop repeated on every slide; receipt / invoice card (E032, tariff post).
+Three directions none of them took:
+1. Isometric machine, 3D clay look (VISUAL-MATRIX §4b isometric machines; taste sheet: the isometric room render and the clay cloud): GST as an object, a collection tank fed by pipes for CGST/SGST/IGST/cess, a refund valve draining off, net reading on the side. Built in stage3d, not flat SVG.
+2. Typography as the picture, riso/screen-print poster (§4b typography; taste sheet: the festival-poster stacks and the Sony/Panasonic print blocks): the month's ₹ lakh-crore figure cropped huge, bleeding off the frame, with overprinted halftone layers; recipe `riso`.
+3. Real photography collage (§4b real photos + paper craft; MEDIA.md `collage`): a busy Indian market street, trucks on a highway checkpost, a shop counter, torn-paper cut-outs with the numbers stamped in ink. One photo world for the body slides.
+Layout: rotate `layout` per slide; split screen (Oct | Nov, gross | net) with a hard edge, never a circle, is free to use.

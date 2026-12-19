@@ -1,0 +1,205 @@
+{
+ "currency": "INR",
+ "window": {
+  "from": "2025-12-31",
+  "to": "2026-10-19",
+  "basis": "calendar 2026 to date (last close before the article)"
+ },
+ "series": {
+  "ETERNAL": {
+   "display": "Eternal",
+   "symbol": "ETERNAL.NS",
+   "points": [
+    {
+     "date": "2025-12-31",
+     "close": 278.05
+    },
+    {
+     "date": "2026-01-30",
+     "close": 273.6
+    },
+    {
+     "date": "2026-02-27",
+     "close": 246.3
+    },
+    {
+     "date": "2026-03-30",
+     "close": 228.98
+    },
+    {
+     "date": "2026-04-30",
+     "close": 247.03
+    },
+    {
+     "date": "2026-05-29",
+     "close": 250.58
+    },
+    {
+     "date": "2026-06-30",
+     "close": 264.6
+    },
+    {
+     "date": "2026-07-31",
+     "close": 302.45
+    },
+    {
+     "date": "2026-08-31",
+     "close": 328.1
+    },
+    {
+     "date": "2026-09-30",
+     "close": 320.0
+    },
+    {
+     "date": "2026-10-19",
+     "close": 320.2
+    }
+   ]
+  },
+  "^NSEI": {
+   "display": "Nifty 50",
+   "symbol": "^NSEI",
+   "points": [
+    {
+     "date": "2025-12-31",
+     "close": 26129.6
+    },
+    {
+     "date": "2026-01-30",
+     "close": 25320.65
+    },
+    {
+     "date": "2026-02-27",
+     "close": 25178.65
+    },
+    {
+     "date": "2026-03-30",
+     "close": 22331.4
+    },
+    {
+     "date": "2026-04-30",
+     "close": 23997.55
+    },
+    {
+     "date": "2026-05-29",
+     "close": 23547.75
+    },
+    {
+     "date": "2026-06-30",
+     "close": 23865.75
+    },
+    {
+     "date": "2026-07-31",
+     "close": 24383.6
+    },
+    {
+     "date": "2026-08-31",
+     "close": 24080.4
+    },
+    {
+     "date": "2026-09-30",
+     "close": 22620.45
+    },
+    {
+     "date": "2026-10-19",
+     "close": 22888.95
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "ETERNAL",
+   "date": "2025-12-31",
+   "nse": 278.05,
+   "yahoo": 278.05,
+   "nseSource": "nsearchives.nseindia.com sec_bhavdata_full_31122025.csv"
+  },
+  {
+   "symbol": "ETERNAL",
+   "date": "2026-10-19",
+   "nse": 320.2,
+   "yahoo": 320.2,
+   "nseSource": "nsearchives.nseindia.com sec_bhavdata_full_19102026.csv"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2025-12-31",
+   "nse": 26129.6,
+   "yahoo": 26129.6,
+   "nseSource": "nsearchives.nseindia.com ind_close_all_31122025.csv"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-19",
+   "nse": 22888.95,
+   "yahoo": 22888.95,
+   "nseSource": "nsearchives.nseindia.com ind_close_all_19102026.csv"
+  }
+ ],
+ "corporateActions": [],
+ "lastTrade": "2026-10-19",
+ "traded": true,
+ "figures": {
+  "ADJ_PAT_GROWTH": {
+   "value": 351.1,
+   "unit": "%",
+   "basis": "YoY",
+   "note": "Kotak Institutional Equities estimate, Q2 FY27 adjusted PAT",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+    "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html"
+   ]
+  },
+  "ADJ_PAT": {
+   "value": 293.2,
+   "unit": "Cr",
+   "currency": "INR",
+   "note": "Kotak estimate, Q2 FY27 adjusted PAT",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+    "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html"
+   ]
+  },
+  "REVENUE": {
+   "value": 23729.3,
+   "unit": "Cr",
+   "currency": "INR",
+   "note": "Kotak estimate, Q2 FY27 revenue (+17.4% QoQ)",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+    "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html"
+   ]
+  },
+  "EBITDA": {
+   "value": 854.2,
+   "unit": "Cr",
+   "currency": "INR",
+   "note": "Kotak estimate, Q2 FY27 EBITDA (+257.4% YoY)",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+    "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html",
+    "https://www.whalesbook.com/news/English/brokerage-reports/Eternal-Q2-FY27-Outlook-Brokerages-Eye-Margin-Gains/6ad5db1679a16deaeaf69b4a"
+   ]
+  },
+  "BLINKIT_NOV_QOQ": {
+   "value": 22.7,
+   "unit": "%",
+   "basis": "QoQ",
+   "note": "Motilal Oswal estimate, Blinkit net order value growth Q2 FY27 vs Q1",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/eternal-share-what-to-expect-from-zomato-parent-s-q2-results-2026-as-blinkit-growth-stays-strong-11792497152335.html",
+    "https://www.business-standard.com/markets/news/eternal-on-radar-as-quick-commerce-regains-momentum-motilal-oswal-126092900088_1.html"
+   ]
+  },
+  "BLINKIT_STORES_ADD": {
+   "value": 250,
+   "unit": "stores",
+   "note": "HDFC Securities estimate, Blinkit dark stores added in Q2 FY27",
+   "sources": [
+    "https://www.business-standard.com/markets/news/eternal-q2-preview-brokerages-expect-market-share-gains-steady-margins-126101900471_1.html",
+    "https://www.whalesbook.com/news/English/brokerage-reports/Eternal-Q2-FY27-Outlook-Brokerages-Eye-Margin-Gains/6ad5db1679a16deaeaf69b4a"
+   ]
+  }
+ }
+}

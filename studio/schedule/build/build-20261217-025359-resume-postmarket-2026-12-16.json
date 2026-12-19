@@ -1,0 +1,15 @@
+{
+  "slug": "postmarket-2026-12-16",
+  "kind": "resume",
+  "from_updated": "2026-12-16T19:16:46Z",
+  "by": "stall-retry",
+  "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage fix-words with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator.",
+  "added": "2026-12-17T02:53:59+05:30",
+  "status": "failed",
+  "kicked_at": "2026-12-17T02:53:59+05:30",
+  "started": "2026-12-17T02:57:36+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator.",
+  "finished": "2026-12-17T02:59:10+05:30"
+}

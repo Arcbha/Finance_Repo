@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* tokens: color.json (colorist) — type #17141A · type2 #4A4550 · red ink #E2492D · accent #2D6A9F · violet #85599C */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#fff}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;color:#17141A}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.kick{position:absolute;left:72px;top:150px;font-size:28px;line-height:1.2;font-weight:600;color:#85599C}
+.head{position:absolute;left:72px;top:196px;width:936px;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:860;font-size:96px;line-height:0.98}
+.acc{color:#2D6A9F}
+.tag{font-size:28px;line-height:1.2;font-weight:600;color:#4A4550}
+.fig{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:860;line-height:0.86}
+.r1{position:absolute;top:444px;font-size:96px}
+.big{font-size:160px;color:#E2492D;margin-top:4px}
+.mid{font-size:96px;margin-top:4px}
+.row{position:absolute;left:112px;width:840px;font-size:44px;display:flex;align-items:baseline}
+.row .tag{width:250px;flex:none}
+.row .val{font-size:44px;line-height:1.18;font-weight:600;width:570px}
+.cta{position:absolute;left:72px;top:1030px;width:936px;font-size:44px;line-height:1.2;font-weight:700}
+</style></head>
+<body><div class="stage">
+  <img class="layer" src="build/ticket.png" alt="">
+  <div class="kick" data-t="copy">Save this</div>
+  <div class="head" data-t="headline">One signature decides<br>how <span class="acc">hot</span> it gets.</div>
+
+  <div class="r1" style="left:112px;font-size:160px" data-cite="R-F2: USTR India notice S11 + Wiley S2"><div class="tag" data-t="copy">No deal</div><div class="fig big" data-t="figure" data-hero>25%</div></div>
+  <div class="r1" style="left:420px;top:474px" data-cite="R-F3: S11 + S1, S4"><div class="tag" data-t="copy">With a deal</div><div class="fig mid" data-t="figure">17%</div></div>
+
+  <div class="row" style="top:670px" data-cite="R-F7: S1/S11 + S2/S3/S4"><div class="tag" data-t="copy">Comments due</div><div class="val" data-t="copy">By 5 Jan 2027.</div></div>
+  <div class="row" style="top:730px" data-cite="R-F7: S1/S11 + S2/S3/S4"><div class="tag" data-t="copy">US hearing</div><div class="val" data-t="copy">From 25 Jan 2027.</div></div>
+  <div class="row" style="top:790px" data-cite="A1 + R-X4 / S11 Annex A"><div class="tag" data-t="copy">On the list</div><div class="val" data-t="copy">Textiles, seafood, chemicals, solar and engineering.</div></div>
+  <div class="row" style="top:904px" data-cite="A2 + R-F8 (S11 Annex A)"><div class="tag" data-t="copy">Spared</div><div class="val" data-t="copy">IT services and medicines.</div></div>
+
+  <div class="cta" data-t="copy">Save this and check back after the 25&nbsp;January hearing.</div>
+</div>
+<script>window.posterReady = async () => { await PK.fonts(); };</script>
+</body></html>

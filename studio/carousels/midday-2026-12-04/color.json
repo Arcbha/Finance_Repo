@@ -1,0 +1,364 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no price move on any slide; the tension is a value that can swing with copper and the rupee, so a calm studio light with one precise cool spike, never alarm red or rally green",
+  "news": "deal / supply contract (₹1,850 crore estimate, three years): clean and bright, product-studio light",
+  "brand": "KSH's own site is copper on pale pink-white; echoed only in the picture pixels (the copper art and product photos), countered by the cool accent",
+  "sector": "magnet winding wire / transformers: copper is the material (the art's own pixels, never the ground); the accent is the cool blue of an electric arc, the thing the wire carries",
+  "moment": "midday deep dive, no clock or dawn world",
+  "hook_word": "REPRICE: a crisp arc-blue mark, a price being re-set, cool against warm metal"
+ },
+ "seeds": {
+  "from": "editor-art",
+  "art": "studio/editor-assets/midday-2026-12-04/cover-bm-20261126-205945-shots-any-2026-12-04.jpg",
+  "used": [
+   "p0470",
+   "p0041"
+  ],
+  "how": "Measured off the editor's art: white studio ground with a cool lilac cast (#F3F4F9) → grounds #E8EFF9/#DCE6F4/#D4E0F0; copper ribbon #925440→#D89880 and strips #D87757 stay picture pixels, deepened to a copper text ink #A84A26 (4.9:1) and #F08A60 on the deep plate. KSH's product-photo blush ground (#F9DFDD) → wild slide #F7E4DC. p0470 gave one relationship only: a deep marine beside a bright cool, reshaped into ink/plate #08283F and the arc-blue spike #005FC0 (its aqua/mint dropped). p0041 seeds option b: its peach lifted to a blush ground #F8EAE4, its teal pushed to verdigris, its coral deepened to a fresh-cut copper red #C2341A. ≤ 1 token near any seed colour."
+ },
+ "theme": "arc-blue-studio",
+ "accent": "#005FC0",
+ "accent_on_deep": "#62B6FF",
+ "counter": "#A84A26",
+ "counter_on_deep": "#F08A60",
+ "ground": [
+  "#E8EFF9",
+  "#DCE6F4"
+ ],
+ "ground_step": "#D4E0F0",
+ "type": "#08283F",
+ "type_soft": "#3F5670",
+ "plate": "#08283F",
+ "plate_type": "#EEF4FA",
+ "field": "#A9C1D9",
+ "field_accent": "#003F86",
+ "field_counter": "#8A2E12",
+ "blush": "#F7E4DC",
+ "hairline": "rgba(8,40,63,0.18)",
+ "scrim": "rgba(8,40,63,0.72)",
+ "gain": "#005FC0",
+ "loss": "#A84A26",
+ "grade_vf": "eq=contrast=1.05:saturation=1.06:gamma=1.0,colorbalance=rs=0.02:bs=0.0:rh=-0.01:bh=0.02,vignette=PI/8,noise=alls=3:allf=t",
+ "cover": {
+  "ground": "#E8EFF9",
+  "headline": "#08283F",
+  "headline_light": "#3F5670",
+  "date": "#3F5670",
+  "mark": "#005FC0",
+  "note": "claim heavy line in #08283F (13.1:1), lighter line #3F5670 (6.7:1); the art's copper is the only warm; one arc-blue mark ≤ 5 % (the REPRICE accent or a rule)"
+ },
+ "explainer": {
+  "ground": [
+   "#08283F",
+   "#A9C1D9"
+  ],
+  "type": "#EEF4FA",
+  "accent_role": "arc blue lifts to #62B6FF as ink/line on the deep slides; on the steel-powder field it deepens to #003F86",
+  "counter_role": "copper ink #A84A26 = the bill (copper cost); lifts to #F08A60 on deep, #8A2E12 on the field"
+ },
+ "slides": {
+  "2": {
+   "palette": {
+    "ground": "#DCE6F4",
+    "accent": "#005FC0"
+   },
+   "ink": "#08283F",
+   "plate": "#08283F",
+   "plate_ink": "#EEF4FA",
+   "plate_accent": "#62B6FF",
+   "counter": "#A84A26",
+   "chromeColors": {
+    "wm": "#08283F",
+    "brand": "#005FC0",
+    "swipe": "#3F5670"
+   },
+   "note": "screenshot top (neutral frame), ribbon band bottom: parties/scope sit on a #08283F plate (12.9:1) or the scrim"
+  },
+  "3": {
+   "palette": {
+    "ground": "#D4E0F0",
+    "accent": "#005FC0"
+   },
+   "ink": "#08283F",
+   "counter": "#8A2E12",
+   "follow": {
+    "accent": "#005FC0"
+   },
+   "chromeColors": {
+    "wm": "#08283F",
+    "brand": "#005FC0",
+    "swipe": "#3F5670"
+   },
+   "note": "one step darker than slide 1; 'per tonne' marker + follow footer in arc blue (4.6:1); long copper strip = the bill; copper text on this step ground is #8A2E12 (#A84A26 is 4.3:1 here, marks only)"
+  },
+  "4": {
+   "palette": {
+    "ground": "#08283F",
+    "accent": "#62B6FF"
+   },
+   "ink": "#EEF4FA",
+   "counter": "#F08A60",
+   "chromeColors": {
+    "wm": "#EEF4FA",
+    "brand": "#62B6FF",
+    "swipe": "#EEF4FA"
+   },
+   "note": "the turn: light → deep"
+  },
+  "5": {
+   "palette": {
+    "ground": "#F7E4DC",
+    "accent": "#005FC0"
+   },
+   "ink": "#08283F",
+   "counter": "#A84A26",
+   "chromeColors": {
+    "wm": "#08283F",
+    "brand": "#005FC0",
+    "swipe": "#3F5670"
+   },
+   "note": "wild: KSH's own blush product ground"
+  },
+  "6": {
+   "palette": {
+    "ground": "#E8EFF9",
+    "accent": "#005FC0"
+   },
+   "ink": "#08283F",
+   "counter": "#A84A26",
+   "chromeColors": {
+    "wm": "#08283F",
+    "brand": "#005FC0",
+    "swipe": "#3F5670"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#A9C1D9",
+    "accent": "#003F86"
+   },
+   "ink": "#08283F",
+   "counter": "#8A2E12",
+   "chromeColors": {
+    "wm": "#08283F",
+    "brand": "#003F86",
+    "swipe": "#08283F"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#08283F",
+    "accent": "#62B6FF"
+   },
+   "ink": "#EEF4FA",
+   "follow": {
+    "accent": "#62B6FF"
+   },
+   "chromeColors": {
+    "wm": "#EEF4FA",
+    "brand": "#62B6FF",
+    "swipe": "#EEF4FA"
+   }
+  }
+ },
+ "wild_c": {
+  "uses": "palette a grounds/ink + these riso inks",
+  "paper": "#E8EFF9",
+  "kraft": "#D7B48A",
+  "riso_copper": "#C8461F",
+  "riso_blue": "#005FC0",
+  "note": "kraft is a picture/object colour only (the peeled insulation strip, photo + texture) — never a slide ground (gate 'No earth / noir'); two riso inks: copper #C8461F (4.3:1 on paper, large marks/print only) and arc blue #005FC0; claim text printed in #08283F on kraft (8.3:1); arc blue on kraft is 2.9:1 → marks only, never text"
+ },
+ "options": {
+  "b": {
+   "name": "verdigris-three-years",
+   "theme": "verdigris-three-years",
+   "why": "The same copper seen three years on: the head, ribbon, strips and KSH conductor gradient-mapped on their luminance into verdigris (gloss and 3D form kept), set on a warm blush ground — warm ground + cool metal, the reverse temperature of option a. A fresh-cut copper red is the one spike, the bright metal under the patina.",
+   "metal_map": {
+    "shadow": "#0E3D3A",
+    "mid": "#3C8F80",
+    "highlight": "#D5F0E6"
+   },
+   "ground": [
+    "#F8EAE4",
+    "#F1DCD3"
+   ],
+   "ground_step": "#ECD3C8",
+   "accent": "#C2341A",
+   "accent_on_deep": "#FF8466",
+   "counter": "#24786A",
+   "counter_on_deep": "#7FD3BF",
+   "type": "#10302C",
+   "type_soft": "#4A6662",
+   "plate": "#0E3D3A",
+   "plate_type": "#F8EAE4",
+   "field": "#A8D5C7",
+   "field_accent": "#9A2410",
+   "hairline": "rgba(16,48,44,0.18)",
+   "scrim": "rgba(14,61,58,0.72)",
+   "grade_vf": "eq=contrast=1.05:saturation=1.05:gamma=1.0,colorbalance=rs=-0.02:gs=0.01:bs=0.01:rh=0.02:bh=-0.01,vignette=PI/8,noise=alls=3:allf=t",
+   "cover": {
+    "ground": "#F8EAE4",
+    "headline": "#10302C",
+    "headline_light": "#4A6662",
+    "date": "#4A6662",
+    "mark": "#C2341A"
+   },
+   "explainer": {
+    "ground": [
+     "#0E3D3A",
+     "#A8D5C7"
+    ],
+    "type": "#F8EAE4",
+    "accent": "#FF8466",
+    "counter": "#7FD3BF"
+   },
+   "seeds": {
+    "used": [
+     "p0041"
+    ],
+    "how": "p0041's peach → blush ground, teal → verdigris metal map + counter, coral → fresh-cut copper red #C2341A; its cream and cyan dropped"
+   },
+   "slides": {
+    "2": {
+     "palette": {
+      "ground": "#F1DCD3",
+      "accent": "#C2341A"
+     },
+     "ink": "#10302C",
+     "plate": "#0E3D3A",
+     "plate_ink": "#F8EAE4",
+     "plate_accent": "#FF8466",
+     "counter": "#24786A",
+     "chromeColors": {
+      "wm": "#10302C",
+      "brand": "#C2341A",
+      "swipe": "#4A6662"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#ECD3C8",
+      "accent": "#C2341A"
+     },
+     "ink": "#10302C",
+     "counter": "#24786A",
+     "follow": {
+      "accent": "#C2341A"
+     },
+     "chromeColors": {
+      "wm": "#10302C",
+      "brand": "#C2341A",
+      "swipe": "#4A6662"
+     },
+     "note": "follow footer #C2341A 3.9:1 → set it ≥ 32 px semibold or use #10302C with a red rule"
+    },
+    "4": {
+     "palette": {
+      "ground": "#0E3D3A",
+      "accent": "#FF8466"
+     },
+     "ink": "#F8EAE4",
+     "counter": "#7FD3BF",
+     "chromeColors": {
+      "wm": "#F8EAE4",
+      "brand": "#FF8466",
+      "swipe": "#F8EAE4"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#A8D5C7",
+      "accent": "#9A2410"
+     },
+     "ink": "#10302C",
+     "counter": "#0E3D3A",
+     "chromeColors": {
+      "wm": "#10302C",
+      "brand": "#9A2410",
+      "swipe": "#10302C"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#F8EAE4",
+      "accent": "#C2341A"
+     },
+     "ink": "#10302C",
+     "counter": "#24786A",
+     "chromeColors": {
+      "wm": "#10302C",
+      "brand": "#C2341A",
+      "swipe": "#4A6662"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#F1DCD3",
+      "accent": "#C2341A"
+     },
+     "ink": "#10302C",
+     "counter": "#24786A",
+     "chromeColors": {
+      "wm": "#10302C",
+      "brand": "#C2341A",
+      "swipe": "#4A6662"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#0E3D3A",
+      "accent": "#FF8466"
+     },
+     "ink": "#F8EAE4",
+     "follow": {
+      "accent": "#FF8466"
+     },
+     "chromeColors": {
+      "wm": "#F8EAE4",
+      "brand": "#FF8466",
+      "swipe": "#F8EAE4"
+     }
+    }
+   }
+  }
+ },
+ "why": "Option a keeps the editor's art exactly: pale cool studio ground measured off it, warm copper only in the picture, a deep marine ink (13.1:1) and ONE arc-blue spike for REPRICE / per tonne / follow (5.3:1). Explainer turns light → deep marine with the arc blue lifting to #62B6FF. Option b reverses the temperature (verdigris metal on warm blush, copper-red spike). Option c prints on kraft with copper + arc-blue riso inks. No earth, no noir, no violet; accent ΔE ≥ 16 from every accent of the last 5 posts.",
+ "approved": [
+  "#005FC0",
+  "#62B6FF",
+  "#A84A26",
+  "#F08A60",
+  "#E8EFF9",
+  "#DCE6F4",
+  "#D4E0F0",
+  "#08283F",
+  "#3F5670",
+  "#EEF4FA",
+  "#A9C1D9",
+  "#003F86",
+  "#8A2E12",
+  "#F7E4DC",
+  "rgba(8,40,63,0.18)",
+  "rgba(8,40,63,0.72)",
+  "#D7B48A",
+  "#C8461F",
+  "#0E3D3A",
+  "#3C8F80",
+  "#D5F0E6",
+  "#F8EAE4",
+  "#F1DCD3",
+  "#ECD3C8",
+  "#C2341A",
+  "#FF8466",
+  "#24786A",
+  "#7FD3BF",
+  "#10302C",
+  "#4A6662",
+  "#A8D5C7",
+  "#9A2410",
+  "rgba(16,48,44,0.18)",
+  "rgba(14,61,58,0.72)"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+  "renderedAt": "2026-10-12T18:30:35.255Z",
+  "scriptHash": "edb77cdfd555",
+  "duration": 33.515,
+  "voice": {
+    "file": "vo-full.mp3",
+    "singleTake": true,
+    "at": 0.35,
+    "loudnormI": -16
+  },
+  "duckDb": -7,
+  "bedDb": -31,
+  "prePeakDb": -4.1,
+  "appliedGainDb": 0,
+  "peakDb": -1,
+  "sfx": [
+    {
+      "id": "s01",
+      "family": "riser",
+      "file": "sfx-01-riser.mp3",
+      "at": 0.05,
+      "gain": -11
+    },
+    {
+      "id": "s02",
+      "family": "designed",
+      "file": "sfx-02-designed.mp3",
+      "at": 4.093,
+      "gain": -9
+    },
+    {
+      "id": "s03",
+      "family": "whoosh",
+      "file": "sfx-03-whoosh.mp3",
+      "at": 5.532,
+      "gain": -12
+    },
+    {
+      "id": "s04",
+      "family": "machine",
+      "file": "sfx-04-machine.mp3",
+      "at": 6.307,
+      "gain": -12
+    },
+    {
+      "id": "s05",
+      "family": "machine",
+      "file": "sfx-05-machine.mp3",
+      "at": 14.418,
+      "gain": -14
+    },
+    {
+      "id": "s06",
+      "family": "riser",
+      "file": "sfx-06-riser.mp3",
+      "at": 15.9,
+      "gain": -12
+    },
+    {
+      "id": "s07",
+      "family": "designed",
+      "file": "sfx-07-designed.mp3",
+      "at": 22.4,
+      "gain": -11
+    },
+    {
+      "id": "s08",
+      "family": "whoosh",
+      "file": "sfx-08-whoosh.mp3",
+      "at": 28.853,
+      "gain": -13
+    }
+  ]
+}

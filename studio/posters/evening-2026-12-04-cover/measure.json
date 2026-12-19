@@ -1,0 +1,88 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Mahavitaran’s",
+   "px": 128,
+   "l": 72,
+   "r": 884.40625,
+   "t": 145,
+   "b": 273,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "IPO Takes Aim",
+   "px": 128,
+   "l": 72,
+   "r": 905.40625,
+   "t": 273,
+   "b": 401,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "at Debt",
+   "px": 128,
+   "l": 72,
+   "r": 482.609375,
+   "t": 401,
+   "b": 529,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "figure",
+   "text": "Up to ₹9,500 crore",
+   "px": 46,
+   "l": 74,
+   "r": 463.875,
+   "t": 592,
+   "b": 643.515625,
+   "cite": "Mahavitaran draft abridged prospectus (SEBI), Objects of the Issue; ETEnergyworld/PTI",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "statue-clean-x4.png",
+   "nat": [
+    3348,
+    2144
+   ],
+   "shown": [
+    1540,
+    986
+   ],
+   "up": 0.92,
+   "ok": false
+  }
+ ]
+}

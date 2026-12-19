@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""engine/cover_build.py — the engine builds the cover options from the poster-artist's spec (editor 2026-12-18, Phase 4;
+switch economics.budget.phases "4_cover_build", off until its measured report).
+
+Why: on premarket-2026-12-18 the cover cost 614 DeepSeek worker turns (cover-options 316, cover-finish 57, fix-cover 241 that
+still failed) — about $0.36 of the post's $0.77 — rebuilding by hand a page that is a picture, a date label, a claim and a dek.
+The poster-artist (Opus) already decides every one of those in its one strategy call (cover-strategy.md: framing in px, type,
+the Seedream prompt). Here it writes them once as data; the engine buys the pictures, sets the type, keeps the words off busy
+art and renders the options. No DeepSeek call at all.
+
+  studio/posters/<slug>-cover/cover-spec.json   (written by the poster-artist with its strategy)
+  {"options": [{"id": "a", "kind": "same-art", "title": "…", "idea": "…", "beats": "…", "alt": "…",
+                "art": {"prompt": "…", "ref": ["studio/editor-assets/…"], "size": "1280x1600", "position": "50% 0%"},
+                         # or "src": an existing picture (the editor's art, upscaled) — no Seedream call
+                "label": {"text": "18 December · Open", "x": 60, "y": 150, "size": 28},
+                "claim": {"lines": ["Chips", "surged.", "Nifty", "may *rise*."], "x": 60, "y": 222, "w": 430, "size": 96,
+                          "ink": "type", "emph": "loss"},
+                "dek":   {"lines": ["Micron's outlook", "fell short."], "x": 60, "y": 960, "w": 400, "size": 44, "ink": "type"}},
+               {"id": "c", "kind": "wild", …}],
+   "chosen": "a", "why": "…"}
+  Inks are color.json token NAMES (type, type_soft, loss, accent_text …), never hexes: the colorist's gate holds.
+
+  python3 engine/cover_build.py check <slug>      the spec alone (zones, words, inks, label), no AI, no images
+  python3 engine/cover_build.py options <slug>    pictures (Seedream, only those missing) → concepts/<id>.html → poster.py concepts
+  python3 engine/cover_build.py finish <slug> [a|c]   the chosen option → poster.html → poster.py render
+"""
+import argparse
+import html
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+
+W, H, BAND, FOOT, SIDE = 1080, 1350, 124, 92, 48
+CLAIM_WORDS, CLAIM_MIN_PX, DEK_WORDS = 12, 80, 26
+KINDS = ("same-art", "wild")
+DATE_LABEL = re.compile(r"^\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) · (Open|Close)$")
+BUSY = 0.075          # luminance spread (std, 0–1) above which a text box needs a plate: text never over busy art
+EDGE, EDGES = 20, 0.004   # a pixel on a hard edge (0–255) and the share of them that means art runs under the words
+HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
+
+
+def folder(slug):
+    return ROOT / "studio/posters" / (slug if slug.endswith("-cover") else f"{slug}-cover")
+
+
+def post_slug(slug):
+    return slug.removesuffix("-cover")
+
+
+def load(slug):
+    d = folder(slug)
+    return d, json.loads((d / "cover-spec.json").read_text()), json.loads((d / "color.json").read_text())
+
+
+def ink(color, name):
+    """a color.json token by name → its hex (first of a list); None if the colorist never wrote it"""
+    v = color.get(name)
+    if isinstance(v, list):
+        v = v[0] if v else None
+    if isinstance(v, str) and HEX.fullmatch(v.strip()):
+        return v.strip().upper()
+    if name in ("black", "white"):
+        return "#000000" if name == "black" else "#FFFFFF"
+    return None
+
+
+def words(lines):
+    return len(re.findall(r"[\w₹$%.,'’+\-−]+", " ".join(lines).replace("*", "")))
+
+
+def box(b, kind):
+    """(x, y, w, h) of a text block: lines × size × line height"""
+    size = int(b.get("size") or (28 if kind == "label" else 44))
+    n = len(b.get("lines") or [b.get("text", "")])
+    lh = 1.0 if kind == "claim" else 1.2
+    longest = max((len(str(x).replace("*", "")) for x in (b.get("lines") or [b.get("text", "")])), default=0)
+    w = int(b.get("w") or min(W - 2 * SIDE, round(longest * size * 0.58)))      # no width given: the text's own
+    return int(b.get("x", 0)), int(b.get("y", 0)), w, int(n * size * lh)
+
+
+def overlap(a, b):
+    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+
+
+def problems(spec, color, kind_of_post=""):
+    out = []
+    opts = spec.get("options") or []
+    if sorted(o.get("kind") for o in opts) != sorted(KINDS):
+        out.append(f"options {[o.get('kind') for o in opts]}: want one each of {', '.join(KINDS)} (COVER-PLAYBOOK §11)")
+    for o in opts:
+        oid = o.get("id", "?")
+        art = o.get("art") or {}
+        if not (art.get("src") or art.get("prompt")):
+            out.append(f"{oid}: art needs a prompt (Seedream) or a src (the editor's picture)")
+        if art.get("prompt") and re.search(r"\b(text|letters|words|logo|headline|caption)\b(?! *(?:free|less))", art["prompt"], re.I) \
+                and not re.search(r"\bno (text|letters|words|logos?)\b", art["prompt"], re.I):
+            out.append(f"{oid}: the picture must carry no letters — say \"no text, no letters, no logos\" in the prompt")
+        claim, dek, label = o.get("claim") or {}, o.get("dek") or {}, o.get("label") or {}
+        if not claim.get("lines"):
+            out.append(f"{oid}: no claim lines")
+        elif words(claim["lines"]) > CLAIM_WORDS:
+            out.append(f"{oid}: claim {words(claim['lines'])} words (≤ {CLAIM_WORDS})")
+        if int(claim.get("size") or 0) < CLAIM_MIN_PX:
+            out.append(f"{oid}: claim {claim.get('size')} px (≥ {CLAIM_MIN_PX}: huge type, COVER-PLAYBOOK)")
+        if dek.get("lines") and words(dek["lines"]) > DEK_WORDS:
+            out.append(f"{oid}: dek {words(dek['lines'])} words (≤ {DEK_WORDS})")
+        if kind_of_post in ("premarket", "postmarket") and not DATE_LABEL.match(str(label.get("text", ""))):
+            out.append(f"{oid}: date label {label.get('text')!r} — want \"<D Month> · Open|Close\"")
+        boxes = []
+        for kind, b in (("label", label), ("claim", claim), ("dek", dek)):
+            if not (b.get("lines") or b.get("text")):
+                continue
+            x, y, w, h = box(b, kind)
+            if y < BAND + 8 or y + h > H - FOOT or x < SIDE or x + w > W - SIDE:
+                out.append(f"{oid}: {kind} box ({x},{y},{w}×{h}) leaves the safe frame (y {BAND + 8}–{H - FOOT}, x {SIDE}–{W - SIDE})")
+            for name in (b.get("ink") or "type", b.get("emph")):
+                if name and not ink(color, name):
+                    out.append(f"{oid}: {kind} ink {name!r} is not a color.json token")
+            for other_kind, ob in boxes:
+                if overlap((x, y, w, h), ob):
+                    out.append(f"{oid}: {kind} overlaps the {other_kind}")
+            boxes.append((kind, (x, y, w, h)))
+    if spec.get("chosen") not in [o.get("id") for o in opts]:
+        out.append("chosen must name one option (the studio's pick, with why)")
+    return out
+
+
+def lum(rgb):
+    r = [v / 255 for v in rgb]
+    r = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in r]
+    return 0.2126 * r[0] + 0.7152 * r[1] + 0.0722 * r[2]
+
+
+def contrast_l(la, lb):
+    a, b = max(la, lb), min(la, lb)
+    return (a + 0.05) / (b + 0.05)
+
+
+def placed(img_path, position="50% 50%"):
+    """the picture as the page shows it: object-fit cover at `position`, 1080×1350"""
+    from PIL import Image
+    im = Image.open(img_path).convert("RGB")
+    s = max(W / im.width, H / im.height)
+    im = im.resize((max(W, round(im.width * s)), max(H, round(im.height * s))))
+    px, py = (float(p.rstrip("%")) / 100 for p in (position.split() + ["50%"])[:2])
+    left, top = round((im.width - W) * px), round((im.height - H) * py)
+    return im.crop((left, top, left + W, top + H))
+
+
+def ground_under(page, b, kind):
+    """(dark, light, spread, edges) under a text box: 5th / 95th luminance percentile, the std, and the share of pixels on a
+    hard edge — a thin antenna or outline crossing the words is art under text even when the box is mostly flat paper"""
+    from PIL import ImageFilter
+    x, y, w, h = box(b, kind)
+    crop = page.crop((max(0, x - 8), max(0, y - 8), min(W, x + w + 8), min(H, y + h + 8)))
+    region = crop.resize((64, 64))
+    ls = sorted(lum(p) for p in (region.get_flattened_data() if hasattr(region, "get_flattened_data") else region.getdata()))
+    mean = sum(ls) / len(ls)
+    std = (sum((v - mean) ** 2 for v in ls) / len(ls)) ** 0.5
+    g = crop.convert("L").filter(ImageFilter.GaussianBlur(1.5)).filter(ImageFilter.FIND_EDGES)   # blur: grain is not art
+    g = g.crop((4, 4, g.width - 4, g.height - 4))                    # the filter's own border is not an edge
+    hist = g.histogram()
+    edges = sum(hist[EDGE:]) / max(1, sum(hist))
+    return ls[len(ls) // 20], ls[-len(ls) // 20 - 1], std, edges
+
+
+def settle(o, page, color):
+    """per text block: keep the planned ink if it reads on the art under it; else the approved ink that reads; busy or no ink
+    reads → a flat plate of the colorist's plate/base token behind it (text never over busy art, E-091)"""
+    notes = []
+    pool = [n for n in ("type", "type_soft", "accent_text", "loss", "gain", "counter_hi", "plate", "base", "black", "white")
+            if ink(color, n)]
+    for kind in ("label", "claim", "dek"):
+        b = o.get(kind) or {}
+        if not (b.get("lines") or b.get("text")):
+            continue
+        size = int(b.get("size") or 28)
+        need = 3.0 if size >= 48 else 4.5          # poster.py reads small type at 4.5:1
+        dark, light, spread, edges = ground_under(page, b, kind)
+        def reads(name):
+            li = lum(tuple(int(ink(color, name)[i:i + 2], 16) for i in (1, 3, 5)))
+            return min(contrast_l(li, dark), contrast_l(li, light))
+        want = b.get("ink") or "type"
+        if spread > BUSY or edges > EDGES:
+            b["plate"] = "plate" if ink(color, "plate") else "base"
+            notes.append(f"{o['id']} {kind}: art under the words (spread {spread:.2f}, edges {edges:.3f}) → {b['plate']} plate")
+        elif reads(want) < need:
+            best = max(pool, key=reads)
+            if reads(best) >= need:
+                notes.append(f"{o['id']} {kind}: {want} reads {reads(want):.1f}:1 on the art → {best} ({reads(best):.1f}:1)")
+                b["ink"] = best
+            else:
+                b["plate"] = "plate" if ink(color, "plate") else "base"
+                notes.append(f"{o['id']} {kind}: no approved ink reads on the art → {b['plate']} plate")
+        o[kind] = b
+    return notes
+
+
+def md(text, color, emph):
+    t = html.escape(text)
+    e = ink(color, emph) if emph else None
+    return re.sub(r"\*([^*]+)\*", (lambda m: f'<em style="color:{e}">{m.group(1)}</em>') if e else r"<b>\1</b>", t)
+
+
+def page(o, color, art_src, title):
+    ground = ink(color, "base") or ink(color, "ground") or "#FFFFFF"
+    parts = []
+    for kind, cls, weight, lh in (("label", "lab", 700, 1.2), ("claim", "hl", 800, 1.0), ("dek", "dk", 500, 1.2)):
+        b = o.get(kind) or {}
+        lines = b.get("lines") or ([b["text"]] if b.get("text") else [])
+        if not lines:
+            continue
+        x, y, w, h = box(b, kind)
+        size = int(b.get("size") or (28 if kind == "label" else 44))
+        col = ink(color, b.get("ink") or ("type_soft" if kind == "label" else "type"))
+        plate = ink(color, b["plate"]) if b.get("plate") else None
+        pad = 18 if plate else 0
+        style = (f"left:{x - pad}px;top:{y - pad}px;width:{w + 2 * pad}px;padding:{pad}px;color:{col};"
+                 + (f"background:{plate};" if plate else ""))
+        t = "headline" if kind == "claim" else "copy"
+        sub = " data-sub" if kind == "dek" else ""
+        inner = "".join(f'<div data-t="{t}"{sub} style="font-size:{size}px;line-height:{round(size * lh)}px;font-weight:{weight}">'
+                        f"{md(line, color, b.get('emph'))}</div>" for line in lines)
+        parts.append(f'<div class="{cls}" data-bleed style="{style}">{inner}</div>')
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{html.escape(title)} · The Rupee Magazine</title>
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; }}
+  main {{ position: relative; isolation: isolate; width: {W}px; height: {H}px; overflow: hidden; background: {ground};
+         font-family: Inter, Arial, sans-serif; }}
+  .art {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {(o.get('art') or {}).get('position', '50% 50%')}; }}
+  .lab, .hl, .dk {{ position: absolute; }}
+  .hl div {{ letter-spacing: -.03em; white-space: nowrap; }}
+  em {{ font-style: normal; }}
+</style>
+</head>
+<body>
+<main>
+  <img class="art" id="art" src="/{art_src}" alt="{html.escape(o.get('alt') or o.get('title') or '')}">
+  {chr(10).join('  ' + p for p in parts)}
+</main>
+</body>
+</html>
+"""
+
+
+def picture(slug, o):
+    """the option's picture: its given src, a picture already bought, or one Seedream call"""
+    art = o.get("art") or {}
+    if art.get("src") and (ROOT / art["src"]).exists():
+        return art["src"]
+    d = folder(slug)
+    have = d / "assets/seedream" / f"option-{o['id']}.png"
+    if have.exists():
+        return have.relative_to(ROOT).as_posix()
+    import cover_trial
+    if cover_trial.active(slug):
+        # The marker survives restarts. The provider may have billed a request even on timeout.
+        try:
+            with (d / "cover-trial-attempt.json").open("x") as marker:
+                json.dump({"option": o["id"]}, marker)
+        except FileExistsError:
+            raise SystemExit("Cover trial already attempted one purchase. Check the saved receipt before continuing.")
+    cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "cover", f"option-{o['id']}", "--prompt", art["prompt"],
+           "--size", art.get("size", "1280x1600")] + sum((["--ref", r] for r in art.get("ref") or [] if (ROOT / r).exists()), [])
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+    if r.returncode:
+        raise SystemExit(f"option {o['id']}: Seedream failed — {(r.stderr or r.stdout).strip()[-300:]}")
+    reply = json.loads(r.stdout.strip().splitlines()[-1])
+    # Separate the cover trial from slide costs. The provider ledger already counts the purchase.
+    usage = reply.get("usage") or {}
+    with (d / "cover-image-trial.jsonl").open("a") as log:
+        print(json.dumps({"option": o["id"], "path": reply["path"], "model": reply.get("model"),
+                          "reused": bool(reply.get("reused")), "estimated_usd": 0 if reply.get("reused")
+                          else usage.get("spend")}), file=log)
+    return reply["path"]
+
+
+def kind_of(slug):
+    m = re.match(r"(premarket|postmarket|midday|evening)", post_slug(Path(slug).name))
+    return m.group(1) if m else ""
+
+
+def provenance(slug, src):
+    if (ROOT / src).resolve().is_relative_to((folder(slug) / "assets/seedream").resolve()):
+        return {"seedreamAsset": src}
+    return {"artworkReference": src}
+
+
+def options(slug):
+    d, spec, color = load(slug)
+    spec = json.loads(json.dumps(spec))
+    bad = problems(spec, color, kind_of(slug))
+    if bad:
+        print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
+        return 3                                  # never buy a picture for a spec that fails (2026-12-18 review)
+    import cover_trial
+    if cover_trial.active(slug):
+        import seedream
+        for option in spec["options"]:
+            src = (option.get("art") or {}).get("src")
+            if src:
+                seedream.require_cover_art(ROOT, provenance(slug, src), d / "assets/seedream", slug)
+        missing = [o for o in spec["options"] if not ((o.get("art") or {}).get("src") and
+                   (ROOT / o["art"]["src"]).is_file()) and not (d / "assets/seedream" / f"option-{o['id']}.png").is_file()]
+        if len(missing) > 1:
+            print("Trial needs an approved existing image for one option before any purchase.")
+            return 3
+    cd = d / "concepts"
+    cd.mkdir(exist_ok=True)
+    concepts, notes = [], []
+    for o in spec["options"]:
+        src = picture(slug, o)
+        notes += settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
+        (cd / f"{o['id']}.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
+        concepts.append({"id": o["id"], "kind": o["kind"], "from": "art" if o["kind"] == "same-art" else "story",
+                         "title": o.get("title", ""), "idea": o.get("idea", ""), "beats": o.get("beats", ""),
+                         "html": f"{o['id']}.html", **provenance(slug, src), "builtBy": "cover_build"})
+        if o["id"] == spec["chosen"]:            # the studio's pick is the poster until the editor picks (finish)
+            (d / "poster.html").write_text((cd / f"{o['id']}.html").read_text())
+    (cd / "concepts.json").write_text(json.dumps({"concepts": concepts, "chosen": spec["chosen"], "why": spec.get("why", "")},
+                                                 indent=1, ensure_ascii=False) + "\n")
+    (d / "cover-settled.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")   # the spec stays the artist's
+    for n in notes:
+        print("·", n)
+    r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "concepts", d.name], cwd=ROOT)
+    if r.returncode:
+        print(f"COVER OPTIONS FAILED: poster.py concepts exit {r.returncode}")
+        return 1
+    return 0
+
+
+def finish(slug, pick=None):
+    d, spec, color = load(slug)
+    # A direct finish can buy artwork without going through options().
+    bad = problems(spec, color, kind_of(slug))
+    if bad:
+        print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
+        return 3
+    pick = pick or spec.get("chosen")
+    o = next((x for x in spec["options"] if x["id"] == pick), None)
+    if not o:
+        raise SystemExit(f"no option {pick!r} in cover-spec.json")
+    cj = d / "concepts/concepts.json"
+    src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
+    src = src or picture(slug, o)
+    notes = settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
+    (d / "poster.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
+    pj = d / "poster.json"
+    p = json.loads(pj.read_text()) if pj.exists() else {}
+    p.setdefault("coverTest", {})["base"] = src
+    p.pop("artworkReference", None)
+    p.pop("seedreamAsset", None)
+    p.update(provenance(slug, src))
+    p["chosenOption"] = pick
+    pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
+    for n in notes:
+        print("·", n)
+    r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "render", d.name], cwd=ROOT)
+    if r.returncode:
+        print(f"COVER RENDER FAILED: poster.py render exit {r.returncode} — see {d.relative_to(ROOT)}/audit.txt")
+    return r.returncode
+
+
+def main():
+    import post_budget
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["check", "options", "finish"])
+    ap.add_argument("slug")
+    ap.add_argument("pick", nargs="?")
+    ap.add_argument("--force", action="store_true", help="run although the 4_cover_build switch is off (benchmarks, tests)")
+    a = ap.parse_args()
+    if a.cmd == "check":
+        _, spec, color = load(a.slug)
+        bad = problems(spec, color, kind_of(a.slug))
+        print("\n".join("✗ " + b for b in bad) or "✓ cover-spec.json")
+        sys.exit(3 if bad else 0)
+    import cover_trial
+    if not (a.force or post_budget.phase_on("4_cover_build") or cover_trial.active(a.slug)):
+        sys.exit("Phase 4 is off (studio/model-routing.json economics.budget.phases \"4_cover_build\"); --force to run anyway")
+    sys.exit(options(a.slug) if a.cmd == "options" else finish(a.slug, a.pick))
+
+
+if __name__ == "__main__":
+    main()

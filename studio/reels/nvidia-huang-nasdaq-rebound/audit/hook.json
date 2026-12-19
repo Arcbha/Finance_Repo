@@ -1,0 +1,40 @@
+{
+ "pass": true,
+ "fails": [],
+ "company_on_screen_s": 0.5,
+ "declared": [
+  {
+   "text": "NVIDIA",
+   "purpose": "company"
+  },
+  {
+   "text": "NVDA",
+   "purpose": "company"
+  },
+  {
+   "text": "MONDAY",
+   "purpose": "context"
+  },
+  {
+   "text": "−8.8%",
+   "purpose": "figure"
+  },
+  {
+   "text": "DAY LOW",
+   "purpose": "context"
+  },
+  {
+   "text": "₹ → $",
+   "purpose": "context"
+  },
+  {
+   "text": "NASDAQ 100",
+   "purpose": "tension"
+  },
+  {
+   "text": "COMPOSITE",
+   "purpose": "tension"
+  }
+ ],
+ "window_s": 3.488
+}

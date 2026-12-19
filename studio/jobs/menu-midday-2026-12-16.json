@@ -1,0 +1,58 @@
+{
+  "id": "menu-midday-2026-12-16",
+  "started": "2026-12-16T06:41:44Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-16T06:41:44Z",
+      "note": "/deepdive-menu midday 2026-12-16"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-16T06:42:01Z"
+    },
+    {
+      "stage": "candidates",
+      "at": "2026-12-16T06:43:13Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-16T06:44:48Z"
+    }
+  ],
+  "command": "/deepdive-menu midday 2026-12-16",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-16T06:44:48Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 3.5
+      }
+    },
+    "tokens": {
+      "input": 22,
+      "output": 5330,
+      "cache_read": 731686,
+      "cache_write": 65163,
+      "total": 802201
+    },
+    "minutes": 3.5,
+    "failovers": 0,
+    "finished": "2026-12-16T06:44:52+00:00",
+    "kind": "menu"
+  }
+}

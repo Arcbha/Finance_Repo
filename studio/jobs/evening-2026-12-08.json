@@ -1,0 +1,95 @@
+{
+ "id": "evening-2026-12-08",
+ "started": "2026-12-08T14:08:04Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-08T14:08:04Z",
+   "note": "/deepdive evening 2026-12-08"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-08T14:08:22Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-08T14:11:08Z"
+  },
+  {
+   "stage": "strategy",
+   "at": "2026-12-08T14:17:15Z"
+  },
+  {
+   "stage": "art",
+   "at": "2026-12-08T14:18:15Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-08T14:19:34Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-08T14:19:34Z",
+   "note": "COVER OPTIONS evening-2026-12-08: two covers (a porcelain loaf + gilt slices · c steel-tube crane) in RM Inbox → Studio → Cover options; the editor picks (studio pick: a)"
+  },
+  {
+   "stage": "cover-selected",
+   "at": "2026-12-08T17:14:31Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-08T17:18:27Z"
+  },
+  {
+   "stage": "review-fixes",
+   "at": "2026-12-08T17:18:43Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-08T17:20:14Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-08T17:20:26Z",
+   "note": "No earth / noir conflicts with the saved charcoal palette. Colorist role server returned: Sol handles carousel revisions using the saved cover and palette. Desk and freshness passed the revised stills. Cover loop is pending the still audit."
+  }
+ ],
+ "command": "/deepdive evening 2026-12-08",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "desk",
+ "next": "Finish batched audit gates and motion when eligible",
+ "updated": "2026-12-08T17:20:26Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "desk-editor",
+ "progress": "final",
+ "cost": {
+  "session_pct": 49.0,
+  "weekly_pct": 2.0,
+  "account": "main",
+  "accounts": [
+   "main"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 49.0,
+    "weekly_pct": 2.0,
+    "minutes": 17.9
+   }
+  },
+  "tokens": {
+   "input": 100653,
+   "output": 76178,
+   "cache_read": 6848636,
+   "cache_write": 320675,
+   "total": 7346142
+  },
+  "minutes": 17.9,
+  "failovers": 0,
+  "finished": "2026-12-08T14:19:42+00:00",
+  "kind": "evening"
+ },
+ "_ref": "local",
+ "blocked": "No earth / noir conflicts with the saved charcoal palette. Colorist role server returned: Sol handles carousel revisions using the saved cover and palette. Desk and freshness passed the revised stills. Cover loop is pending the still audit."
+}

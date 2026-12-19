@@ -1,0 +1,49 @@
+{
+ "id": "distracted-boyfriend",
+ "name": "Distracted boyfriend",
+ "origin": "Stock photo by Antonio Guillem (2015): boyfriend turns to look at another woman",
+ "layout": "labels",
+ "captions": {
+  "him": "{WHO}",
+  "her": "{NEW THING}",
+  "girlfriend": "{OLD THING}"
+ },
+ "font": {
+  "family": "Anton",
+  "case": "upper",
+  "size": 84,
+  "fill": "#FFFFFF",
+  "stroke": "#000000",
+  "stroke_px": 10
+ },
+ "use_when": [
+  "comparison",
+  "rivalry",
+  "growth",
+  "launch",
+  "commodity"
+ ],
+ "mood": [
+  "temptation",
+  "switch"
+ ],
+ "find": "imgflip 'Distracted Boyfriend' template",
+ "credit": "",
+ "labels": [
+  {
+   "key": "her",
+   "x": 0.28,
+   "y": 0.62
+  },
+  {
+   "key": "him",
+   "x": 0.56,
+   "y": 0.38
+  },
+  {
+   "key": "girlfriend",
+   "x": 0.83,
+   "y": 0.48
+  }
+ ]
+}

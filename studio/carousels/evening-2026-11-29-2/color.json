@@ -1,0 +1,491 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no price move to chase: a number that isn't a price (GMP) against the real listing price; the drama is the gap between the rumour and the listing, so one hot mark against cool drained ground, never red vs green",
+  "news": "regulation/policy: SEBI plans a regulated pre-IPO exchange days after telling the market to stop publishing GMP; sober, procedural, an investigation closing in",
+  "brand": "no company brand owns this story (SEBI, unlisted platforms, a named IPO): no brand colour enters; any logo stays inside a neutral plate",
+  "sector": "primary market / grey market: the off-book kerb dealer's back room (smoke, graphite, a scribbled number), against the regulator's fluorescent-lit room (clean chalk-white); the case-file world: evidence tags, highlighter on photocopies",
+  "moment": "Sun 29 Nov evening deep dive in a heavy IPO season, when retail investors check the GMP before they apply",
+  "hook_word": "WHO (sets the price before it lists): an evidence-tag orange that marks the clue in a dark room, the one hot thing the eye must follow"
+ },
+ "theme": "evidence-tag",
+ "idea": "Evidence tag: the case file of the grey market. Dark slides are the off-book back room, cold graphite smoke with one evidence-tag orange on the clue (the unofficial number); light slides are the regulator's fluorescent-lit room and its photocopied file, chalk-white with ink and an orange highlighter. The orange tag is the thread: a glowing tag in the dark, a highlighter and pin in the light. Gain/pop is a clean aquamarine, the miss is a drained ice-steel (the premium that evaporated), never red vs green.",
+ "accent": "#FF6A1F",
+ "accent_text": "#FF8A4C",
+ "accent_ink": "#A83800",
+ "highlighter": "#FFB088",
+ "counter": "#A8BEDF",
+ "counter_on_light": "#2D4F8C",
+ "loss": "#A8BEDF",
+ "loss_on_light": "#2D4F8C",
+ "gain": "#3FE0C0",
+ "gain_on_light": "#006454",
+ "follow": "#9FF2E2",
+ "ground": [
+  "#10151B",
+  "#18202A"
+ ],
+ "base": "#10151B",
+ "type": "#EEF0EC",
+ "type_soft": "#A9B2BA",
+ "type_dark": "#12171D",
+ "type_soft_dark": "#3B444C",
+ "tint": "#222B36",
+ "plate": "rgba(16,21,27,0.64)",
+ "plate_light": "rgba(232,235,230,0.86)",
+ "hairline": "rgba(238,240,236,0.18)",
+ "hairline_dark": "rgba(18,23,29,0.14)",
+ "tag_ramp": [
+  "#5A1C02",
+  "#C24A0E",
+  "#FF6A1F",
+  "#FFB088",
+  "#FFE3D2"
+ ],
+ "explainer": {
+  "ground": [
+   "#E8EBE6",
+   "#DDE3DF"
+  ],
+  "type": "#12171D",
+  "accent_role": "evidence-tag orange is the thread: a glowing tag on the clue in the dark back room; on the lit file a highlighter swipe (#FFB088 behind ink), a pin/tag mark, and #A83800 for the one key figure >= 48 px",
+  "counter_role": "gain/pop aquamarine (#3FE0C0 dark, #006454 light) and miss ice-steel (#A8BEDF dark, #2D4F8C light), figures and lines; never both on one slide with the accent"
+ },
+ "grade_vf": "eq=contrast=1.07:saturation=1.07:gamma=0.98,colorbalance=rs=-0.02:gs=0.00:bs=0.03:rh=0.02:gh=0.00:bh=-0.01,vignette=PI/5,noise=alls=6:allf=t",
+ "slides": {
+  "1": {
+   "ground": [
+    "#10151B",
+    "#18202A"
+   ],
+   "ink": "#EEF0EC",
+   "soft": "#A9B2BA",
+   "accent": "#FF6A1F",
+   "accent_text": "#FF8A4C",
+   "gain": "#3FE0C0",
+   "loss": "#A8BEDF",
+   "shape": [
+    "#18202A",
+    "#2A3440",
+    "#FF6A1F"
+   ],
+   "palette": {
+    "ground": "#10151B",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "light",
+   "depth": {
+    "glow": "#C24A0E",
+    "glow_max": 0.34,
+    "glow_x": 420,
+    "glow_y": 900,
+    "glow_r": 600,
+    "vignette_color": "#05070A",
+    "vignette_max": 0.62,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.45,
+    "vignette_r": 0.85,
+    "vignette_inner": 0.32,
+    "layer": "one overlay above the art, below all type: radial glow (0 -> glow_max, 0.6 -> 0.4*glow_max, 1 -> 0) on the tagged clue, then a radial vignette (0 -> 0, inner -> 0.22*max, 1 -> max)"
+   },
+   "role": "cover: the off-book back room; one orange tag on the unofficial number, a cool white seam of the lit room at a door edge (neutral #F2F5F2, not a hue)",
+   "seam": "#F2F5F2"
+  },
+  "2": {
+   "ground": [
+    "#E8EBE6",
+    "#DDE3DF"
+   ],
+   "ink": "#12171D",
+   "soft": "#3B444C",
+   "accent": "#FF6A1F",
+   "accent_ink": "#A83800",
+   "highlighter": "#FFB088",
+   "gain": "#006454",
+   "loss": "#2D4F8C",
+   "shape": [
+    "#C9D1CC",
+    "#12171D",
+    "#FF6A1F"
+   ],
+   "label_plate": "rgba(232,235,230,0.86)",
+   "palette": {
+    "ground": "#E8EBE6",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "dark",
+   "ground_angle": 175,
+   "ground_stops": [
+    [
+     "#F4F5F1",
+     0
+    ],
+    [
+     "#E8EBE6",
+     0.4
+    ],
+    [
+     "#DDE3DF",
+     1
+    ]
+   ],
+   "depth": {
+    "glow": "#FFFFFF",
+    "glow_max": 0.5,
+    "glow_x": 540,
+    "glow_y": 200,
+    "glow_r": 760,
+    "vignette_color": "#9AA5A0",
+    "vignette_max": 0.22,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.5,
+    "note": "fluorescent room: a white pool from the top (the tube light), corners cool grey; text column sits on the lightest stops"
+   },
+   "role": "clue 1, the grey market's number on a photocopied file: orange highlighter swipe behind ink, never orange body text"
+  },
+  "3": {
+   "ground": [
+    "#18202A",
+    "#222B36"
+   ],
+   "ink": "#EEF0EC",
+   "soft": "#A9B2BA",
+   "accent": "#FF6A1F",
+   "accent_text": "#FF8A4C",
+   "gain": "#3FE0C0",
+   "loss": "#A8BEDF",
+   "shape": [
+    "#222B36",
+    "#2A3440",
+    "#FF6A1F"
+   ],
+   "palette": {
+    "ground": "#18202A",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "light",
+   "depth": {
+    "glow": "#C24A0E",
+    "glow_max": 0.28,
+    "glow_x": 640,
+    "glow_y": 880,
+    "glow_r": 600,
+    "vignette_color": "#05070A",
+    "vignette_max": 0.58,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.45,
+    "vignette_r": 0.85,
+    "vignette_inner": 0.32,
+    "layer": "one overlay above the art, below all type: radial glow (0 -> glow_max, 0.6 -> 0.4*glow_max, 1 -> 0) on the tagged clue, then a radial vignette (0 -> 0, inner -> 0.22*max, 1 -> max)"
+   },
+   "role": "signature art + follow nudge",
+   "follow": "#9FF2E2",
+   "follow_note": "pale aquamarine follow footer, the cool opposite of the orange tag; 12.7:1 on #18202A"
+  },
+  "4": {
+   "ground": [
+    "#DDE3DF",
+    "#E8EBE6"
+   ],
+   "ink": "#12171D",
+   "soft": "#3B444C",
+   "accent": "#FF6A1F",
+   "accent_ink": "#A83800",
+   "highlighter": "#FFB088",
+   "gain": "#006454",
+   "loss": "#2D4F8C",
+   "shape": [
+    "#C9D1CC",
+    "#12171D",
+    "#FF6A1F"
+   ],
+   "label_plate": "rgba(232,235,230,0.86)",
+   "palette": {
+    "ground": "#DDE3DF",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "dark",
+   "ground_angle": 175,
+   "ground_stops": [
+    [
+     "#F4F5F1",
+     0
+    ],
+    [
+     "#DDE3DF",
+     0.4
+    ],
+    [
+     "#E8EBE6",
+     1
+    ]
+   ],
+   "depth": {
+    "glow": "#FFFFFF",
+    "glow_max": 0.5,
+    "glow_x": 540,
+    "glow_y": 200,
+    "glow_r": 760,
+    "vignette_color": "#9AA5A0",
+    "vignette_max": 0.22,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.5,
+    "note": "fluorescent room: a white pool from the top (the tube light), corners cool grey; text column sits on the lightest stops"
+   },
+   "role": "clue 2, the named IPO whose GMP missed: the GMP figure in accent_ink, the listing in loss #2D4F8C"
+  },
+  "5": {
+   "ground": [
+    "#141B2B",
+    "#1C2438"
+   ],
+   "ink": "#EEF0EC",
+   "soft": "#B0BACB",
+   "accent": "#FF6A1F",
+   "accent_text": "#FF8A4C",
+   "gain": "#3FE0C0",
+   "loss": "#A8BEDF",
+   "shape": [
+    "#1C2438",
+    "#2A3440",
+    "#FF6A1F"
+   ],
+   "palette": {
+    "ground": "#141B2B",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "light",
+   "depth": {
+    "glow": "#C24A0E",
+    "glow_max": 0.3,
+    "glow_x": 300,
+    "glow_y": 1180,
+    "glow_r": 600,
+    "vignette_color": "#05070A",
+    "vignette_max": 0.6,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.45,
+    "vignette_r": 0.85,
+    "vignette_inner": 0.32,
+    "layer": "one overlay above the art, below all type: radial glow (0 -> glow_max, 0.6 -> 0.4*glow_max, 1 -> 0) on the tagged clue, then a radial vignette (0 -> 0, inner -> 0.22*max, 1 -> max)"
+   },
+   "role": "clue 3, the unlisted platforms: the one blue-slate night slide (the back channel), wild by form, not by a flood (V-02)"
+  },
+  "6": {
+   "ground": [
+    "#F4F5F1",
+    "#E8EBE6"
+   ],
+   "ink": "#12171D",
+   "soft": "#3B444C",
+   "accent": "#FF6A1F",
+   "accent_ink": "#A83800",
+   "highlighter": "#FFB088",
+   "gain": "#006454",
+   "loss": "#2D4F8C",
+   "shape": [
+    "#C9D1CC",
+    "#12171D",
+    "#FF6A1F"
+   ],
+   "label_plate": "rgba(232,235,230,0.86)",
+   "palette": {
+    "ground": "#F4F5F1",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "dark",
+   "ground_angle": 175,
+   "ground_stops": [
+    [
+     "#F4F5F1",
+     0
+    ],
+    [
+     "#F4F5F1",
+     0.4
+    ],
+    [
+     "#E8EBE6",
+     1
+    ]
+   ],
+   "depth": {
+    "glow": "#FFFFFF",
+    "glow_max": 0.5,
+    "glow_x": 540,
+    "glow_y": 200,
+    "glow_r": 760,
+    "vignette_color": "#9AA5A0",
+    "vignette_max": 0.22,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.5,
+    "note": "fluorescent room: a white pool from the top (the tube light), corners cool grey; text column sits on the lightest stops"
+   },
+   "role": "the reveal, the regulated room: the brightest, cleanest ground of the post; the orange tag pinned on SEBI's exchange, gain #006454 for what the lit room offers"
+  },
+  "7": {
+   "ground": [
+    "#10151B",
+    "#18202A"
+   ],
+   "ink": "#EEF0EC",
+   "soft": "#A9B2BA",
+   "accent": "#FF6A1F",
+   "accent_text": "#FF8A4C",
+   "gain": "#3FE0C0",
+   "loss": "#A8BEDF",
+   "shape": [
+    "#18202A",
+    "#2A3440",
+    "#FF6A1F"
+   ],
+   "palette": {
+    "ground": "#10151B",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "light",
+   "depth": {
+    "glow": "#C24A0E",
+    "glow_max": 0.32,
+    "glow_x": 860,
+    "glow_y": 1200,
+    "glow_r": 600,
+    "vignette_color": "#05070A",
+    "vignette_max": 0.55,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.45,
+    "vignette_r": 0.85,
+    "vignette_inner": 0.32,
+    "layer": "one overlay above the art, below all type: radial glow (0 -> glow_max, 0.6 -> 0.4*glow_max, 1 -> 0) on the tagged clue, then a radial vignette (0 -> 0, inner -> 0.22*max, 1 -> max)"
+   }
+  },
+  "8": {
+   "ground": [
+    "#E8EBE6",
+    "#DDE3DF"
+   ],
+   "ink": "#12171D",
+   "soft": "#3B444C",
+   "accent": "#FF6A1F",
+   "accent_ink": "#A83800",
+   "highlighter": "#FFB088",
+   "gain": "#006454",
+   "loss": "#2D4F8C",
+   "shape": [
+    "#C9D1CC",
+    "#12171D",
+    "#FF6A1F"
+   ],
+   "label_plate": "rgba(232,235,230,0.86)",
+   "palette": {
+    "ground": "#E8EBE6",
+    "accent": "#FF6A1F"
+   },
+   "chromeInk": "dark",
+   "ground_angle": 175,
+   "ground_stops": [
+    [
+     "#F4F5F1",
+     0
+    ],
+    [
+     "#E8EBE6",
+     0.4
+    ],
+    [
+     "#DDE3DF",
+     1
+    ]
+   ],
+   "depth": {
+    "glow": "#FFFFFF",
+    "glow_max": 0.5,
+    "glow_x": 540,
+    "glow_y": 200,
+    "glow_r": 760,
+    "vignette_color": "#9AA5A0",
+    "vignette_max": 0.22,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.5,
+    "note": "fluorescent room: a white pool from the top (the tube light), corners cool grey; text column sits on the lightest stops"
+   },
+   "role": "solo follow slide",
+   "chromeColors": {
+    "wm": "#3B444C",
+    "brand": "#12171D",
+    "swipe": "#A83800"
+   }
+  }
+ },
+ "contrasts": {
+  "type_on_dark": "16.0 / 14.3 / 15.0 (#10151B / #18202A / #141B2B)",
+  "soft_on_dark": "8.5 / 7.6",
+  "accent_on_dark": "6.4 / 5.7 (figures >= 48 px, tags, lines)",
+  "accent_text_on_dark": "7.9 / 7.0 (small orange labels)",
+  "gain_on_dark": "11.0 / 9.9",
+  "loss_on_dark": "9.7 / 9.1",
+  "follow_on_s3": 12.7,
+  "ink_on_light": "15.0 / 13.8",
+  "soft_on_light": "8.3 / 7.6",
+  "accent_ink_on_light": "5.4 / 5.0 / 5.9 (#E8EBE6 / #DDE3DF / #F4F5F1)",
+  "gain_on_light": "5.9 / 5.5 / 6.5",
+  "loss_on_light": "6.7 / 6.2",
+  "ink_on_highlighter": 10.1,
+  "ink_on_orange_tag": 6.3,
+  "rule": "#FF6A1F is never text on a light ground (2.6:1) and never a full-slide ground (V-02): on light slides it is a tag, a pin, a highlighter edge; small coloured labels go to ink/soft; at most ONE counter (gain or loss) with the accent per slide (<= 2 families)"
+ },
+ "approved": [
+  "#10151B",
+  "#18202A",
+  "#222B36",
+  "#2A3440",
+  "#141B2B",
+  "#1C2438",
+  "#05070A",
+  "#EEF0EC",
+  "#A9B2BA",
+  "#B0BACB",
+  "#F2F5F2",
+  "#5A1C02",
+  "#C24A0E",
+  "#FF6A1F",
+  "#FF8A4C",
+  "#FFB088",
+  "#FFE3D2",
+  "#A83800",
+  "#3FE0C0",
+  "#9FF2E2",
+  "#006454",
+  "#A8BEDF",
+  "#2D4F8C",
+  "#F4F5F1",
+  "#E8EBE6",
+  "#DDE3DF",
+  "#C9D1CC",
+  "#9AA5A0",
+  "#12171D",
+  "#3B444C",
+  "rgba(16,21,27,0.64)",
+  "rgba(232,235,230,0.86)",
+  "rgba(238,240,236,0.18)",
+  "rgba(238,240,236,0.08)",
+  "rgba(18,23,29,0.14)",
+  "rgba(18,23,29,0.06)",
+  "rgba(255,106,31,0.35)",
+  "rgba(255,106,31,0.12)",
+  "rgba(255,176,136,0.85)",
+  "rgba(168,190,223,0.35)",
+  "rgba(63,224,192,0.30)",
+  "rgba(242,245,242,0.55)"
+ ],
+ "why": "A policy-and-rumour story with no brand and no price move: its colour is the investigation. The grey market is literally grey, cold graphite smoke; the clue is tagged in forensic evidence orange; the regulator's answer is a fluorescent-lit chalk room. Novelty: every slide passes the carousel pair rule vs the last 5 posts + 5 reels (nearest: evening-2026-11-27 coral, accent dE 25; amber reels balrampur/eaaa dE 38-42; gold-rebound dE 58); grounds are cold graphite/slate and fluorescent chalk, not velvet, aubergine, navy, oxblood, bone or warm black.",
+ "previous": "evening-2026-11-29 peacock bench (sapphire on bottle-green velvet + brass); evening-2026-11-28 ultraviolet/aubergine + oat; evening-2026-11-27 storybook coral/dusk; postmarket-2026-11-27 cyan/copper navy; gold-rebound champagne on warm black"
+}

@@ -1,0 +1,391 @@
+{
+ "currency": "INR",
+ "series": {
+  "APLAPOLLO": {
+   "display": "APL Apollo Tubes",
+   "points": [
+    {
+     "date": "2026-11-20",
+     "close": 2121.6
+    },
+    {
+     "date": "2026-11-23",
+     "close": 1670.0
+    },
+    {
+     "date": "2026-11-25",
+     "close": 1476.0
+    },
+    {
+     "date": "2026-11-26",
+     "close": 1481.5
+    },
+    {
+     "date": "2026-11-27",
+     "close": 1509.5
+    },
+    {
+     "date": "2026-11-30",
+     "close": 1603.8
+    },
+    {
+     "date": "2026-12-01",
+     "close": 1587.4
+    },
+    {
+     "date": "2026-12-02",
+     "close": 1620.0
+    },
+    {
+     "date": "2026-12-03",
+     "close": 1575.0
+    },
+    {
+     "date": "2026-12-04",
+     "close": 1587.7
+    },
+    {
+     "date": "2026-12-07",
+     "close": 1560.0
+    },
+    {
+     "date": "2026-12-08",
+     "close": 1568.2
+    }
+   ]
+  },
+  "TATASTEEL": {
+   "display": "Tata Steel",
+   "points": [
+    {
+     "date": "2026-11-20",
+     "close": 178.0
+    },
+    {
+     "date": "2026-11-23",
+     "close": 163.0
+    },
+    {
+     "date": "2026-11-25",
+     "close": 159.3
+    },
+    {
+     "date": "2026-11-26",
+     "close": 163.54
+    },
+    {
+     "date": "2026-11-27",
+     "close": 163.94
+    },
+    {
+     "date": "2026-11-30",
+     "close": 165.75
+    },
+    {
+     "date": "2026-12-01",
+     "close": 163.02
+    },
+    {
+     "date": "2026-12-02",
+     "close": 161.4
+    },
+    {
+     "date": "2026-12-03",
+     "close": 161.0
+    },
+    {
+     "date": "2026-12-04",
+     "close": 161.9
+    },
+    {
+     "date": "2026-12-07",
+     "close": 162.5
+    },
+    {
+     "date": "2026-12-08",
+     "close": 165.6
+    }
+   ]
+  },
+  "NIFTY": {
+   "display": "Nifty 50",
+   "points": [
+    {
+     "date": "2026-11-20",
+     "close": 25800.6
+    },
+    {
+     "date": "2026-11-23",
+     "close": 25349.65
+    },
+    {
+     "date": "2026-11-25",
+     "close": 25819.25
+    },
+    {
+     "date": "2026-11-26",
+     "close": 25884.5
+    },
+    {
+     "date": "2026-11-27",
+     "close": 25607.2
+    },
+    {
+     "date": "2026-11-30",
+     "close": 26150.55
+    },
+    {
+     "date": "2026-12-01",
+     "close": 25893.25
+    },
+    {
+     "date": "2026-12-02",
+     "close": 25670.0
+    },
+    {
+     "date": "2026-12-03",
+     "close": 25648.5
+    },
+    {
+     "date": "2026-12-04",
+     "close": 25698.9
+    },
+    {
+     "date": "2026-12-07",
+     "close": 25921.2
+    },
+    {
+     "date": "2026-12-08",
+     "close": 25935.35
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-11-20",
+   "nse": 2121.6,
+   "yahoo": 2121.6
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-11-23",
+   "nse": 1670.0,
+   "yahoo": 1670.0
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-11-25",
+   "nse": 1476.0,
+   "yahoo": 1476.0
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-11-26",
+   "nse": 1481.5,
+   "yahoo": 1481.5
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-11-27",
+   "nse": 1509.5,
+   "yahoo": 1509.5
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-11-30",
+   "nse": 1603.8,
+   "yahoo": 1603.8
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-12-01",
+   "nse": 1587.4,
+   "yahoo": 1587.4
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-12-02",
+   "nse": 1620.0,
+   "yahoo": 1620.0
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-12-03",
+   "nse": 1575.0,
+   "yahoo": 1575.0
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-12-04",
+   "nse": 1587.7,
+   "yahoo": 1587.7
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-12-07",
+   "nse": 1560.0,
+   "yahoo": 1560.0
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "date": "2026-12-08",
+   "nse": 1568.2,
+   "yahoo": 1568.2
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-11-20",
+   "nse": 178.0,
+   "yahoo": 178.0
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-11-23",
+   "nse": 163.0,
+   "yahoo": 163.0
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-11-25",
+   "nse": 159.3,
+   "yahoo": 159.3
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-11-26",
+   "nse": 163.54,
+   "yahoo": 163.54
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-11-27",
+   "nse": 163.94,
+   "yahoo": 163.94
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-11-30",
+   "nse": 165.75,
+   "yahoo": 165.75
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-12-01",
+   "nse": 163.02,
+   "yahoo": 163.02
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-12-02",
+   "nse": 161.4,
+   "yahoo": 161.4
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-12-03",
+   "nse": 161.0,
+   "yahoo": 161.0
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-12-04",
+   "nse": 161.9,
+   "yahoo": 161.9
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-12-07",
+   "nse": 162.5,
+   "yahoo": 162.5
+  },
+  {
+   "symbol": "TATASTEEL",
+   "date": "2026-12-08",
+   "nse": 165.6,
+   "yahoo": 165.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-20",
+   "nse": 25800.6,
+   "yahoo": 25800.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-23",
+   "nse": 25349.65,
+   "yahoo": 25349.65
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-25",
+   "nse": 25819.25,
+   "yahoo": 25819.25
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-26",
+   "nse": 25884.5,
+   "yahoo": 25884.5
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-27",
+   "nse": 25607.2,
+   "yahoo": 25607.2
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-30",
+   "nse": 26150.55,
+   "yahoo": 26150.55
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-12-01",
+   "nse": 25893.25,
+   "yahoo": 25893.25
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-12-02",
+   "nse": 25670.0,
+   "yahoo": 25670.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-12-03",
+   "nse": 25648.5,
+   "yahoo": 25648.5
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-12-04",
+   "nse": 25698.9,
+   "yahoo": 25698.9
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-12-07",
+   "nse": 25921.2,
+   "yahoo": 25921.2
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-12-08",
+   "nse": 25935.35,
+   "yahoo": 25935.35
+  }
+ ],
+ "figures": {
+  "offer_price": 2301.4,
+  "apl_close_2026-12-08": 1568.2,
+  "offer_premium_vs_1208_close_pct": 46.75,
+  "apl_drop_20nov_to_8dec_pct": -26.08
+ },
+ "lastTrade": "2026-12-08",
+ "traded": true,
+ "corporateActions": "none in window (ex-dividend 8 Sep 2026 earlier); 24 Nov no NSE session"
+}

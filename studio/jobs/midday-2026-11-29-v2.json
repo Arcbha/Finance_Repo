@@ -1,0 +1,59 @@
+{
+ "id": "midday-2026-11-29-v2",
+ "started": "2026-11-29T13:17:16Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-29T13:17:16Z",
+   "note": "Tata Sons v2: people caricatures + Bombay House + real photos on slides, palette from the Coolors library (editor 2026-11-29)"
+  },
+  {
+   "stage": "assets",
+   "at": "2026-11-29T13:18:55Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-29T13:22:00Z"
+  },
+  {
+   "stage": "slides-html",
+   "at": "2026-11-29T13:26:22Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-29T13:32:47Z"
+  },
+  {
+   "stage": "audit-1",
+   "at": "2026-11-29T15:09:19Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-11-29T15:12:53Z"
+  },
+  {
+   "stage": "desk-fixes",
+   "at": "2026-11-29T15:17:00Z"
+  },
+  {
+   "stage": "desk-recheck",
+   "at": "2026-11-29T15:18:31Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T15:19:44Z",
+   "note": "v2: caricatures (Chandrasekaran, Noel Tata, Venu Srinivasan) + Bombay House cover/s3 by poster-artist; real photos on slides 4 and 7; palette from Coolors library p0359+p0342 (orchid fix vs balrampur); engine audit PASS + desk PASS"
+  }
+ ],
+ "command": "Tata Sons v2: people caricatures + Bombay House + real photos on slides, palette from the Coolors library (editor 2026-11-29)",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T15:19:45Z",
+ "branch": "ccr-8cc2dcda-h64q8f",
+ "where": "chat",
+ "agent": "desk-editor",
+ "progress": "8/8",
+ "heartbeat": "2026-11-29T15:10:08Z",
+ "session_url": "https://claude.ai/code/session_016sHFEHANPGAM2YTM9Vdxib"
+}

@@ -1,0 +1,545 @@
+{
+  "source": "estimate",
+  "scriptHash": "39c193ae2dd3",
+  "voiceOffset": 0.35,
+  "voiceEnd": 30.854,
+  "duration": 33.054,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.96
+    },
+    {
+      "id": "context",
+      "start": 3.96,
+      "end": 8.102
+    },
+    {
+      "id": "price",
+      "start": 8.102,
+      "end": 15.798
+    },
+    {
+      "id": "sowhat",
+      "start": 15.798,
+      "end": 24.606
+    },
+    {
+      "id": "end",
+      "start": 24.606,
+      "end": 33.054
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Own a Nifty fund?",
+      "start": 0.35,
+      "end": 1.467
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "*_Down* 5% since August.",
+      "start": 1.706,
+      "end": 3.675
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "The pressure: a *strait*.",
+      "start": 4.08,
+      "end": 5.632
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "The relief: a US *vote*.",
+      "start": 5.987,
+      "end": 7.483
+    },
+    {
+      "index": 4,
+      "beat": "price",
+      "text": "A US–Iran standoff has *choked* Hormuz.",
+      "start": 8.222,
+      "end": 10.57
+    },
+    {
+      "index": 5,
+      "beat": "price",
+      "text": "Brent: *^up* 23%,",
+      "start": 10.975,
+      "end": 13.036
+    },
+    {
+      "index": 6,
+      "beat": "price",
+      "text": "to $109.",
+      "start": 13.313,
+      "end": 15.255
+    },
+    {
+      "index": 7,
+      "beat": "sowhat",
+      "text": "JM Financial:",
+      "start": 15.918,
+      "end": 16.794
+    },
+    {
+      "index": 8,
+      "beat": "sowhat",
+      "text": "the 3 November vote could be *decisive*.",
+      "start": 16.887,
+      "end": 19.558
+    },
+    {
+      "index": 9,
+      "beat": "sowhat",
+      "text": "If Republicans lose Congress,",
+      "start": 20.028,
+      "end": 21.961
+    },
+    {
+      "index": 10,
+      "beat": "sowhat",
+      "text": "a deal could come *faster*.",
+      "start": 22.296,
+      "end": 23.921
+    },
+    {
+      "index": 11,
+      "beat": "end",
+      "text": "SMC Global:",
+      "start": 24.726,
+      "end": 25.775
+    },
+    {
+      "index": 12,
+      "beat": "end",
+      "text": "the pressure stays until crude *retreats*.",
+      "start": 25.844,
+      "end": 28.388
+    },
+    {
+      "index": 13,
+      "beat": "end",
+      "text": "The number to watch?",
+      "start": 28.909,
+      "end": 30.163
+    },
+    {
+      "index": 14,
+      "beat": "end",
+      "text": "*Brent*.",
+      "start": 30.51,
+      "end": 30.854
+    }
+  ],
+  "words": [
+    {
+      "text": "Own",
+      "start": 0.35,
+      "end": 0.578,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 0.609,
+      "end": 0.767,
+      "clause": 0
+    },
+    {
+      "text": "Nifty",
+      "start": 0.789,
+      "end": 1.134,
+      "clause": 0
+    },
+    {
+      "text": "fund?",
+      "start": 1.181,
+      "end": 1.467,
+      "clause": 0
+    },
+    {
+      "text": "Down",
+      "start": 1.706,
+      "end": 1.992,
+      "clause": 1
+    },
+    {
+      "text": "five",
+      "start": 2.031,
+      "end": 2.317,
+      "clause": 1
+    },
+    {
+      "text": "percent",
+      "start": 2.356,
+      "end": 2.818,
+      "clause": 1
+    },
+    {
+      "text": "since",
+      "start": 2.88,
+      "end": 3.225,
+      "clause": 1
+    },
+    {
+      "text": "August.",
+      "start": 3.272,
+      "end": 3.675,
+      "clause": 1
+    },
+    {
+      "text": "The",
+      "start": 4.08,
+      "end": 4.308,
+      "clause": 2
+    },
+    {
+      "text": "pressure:",
+      "start": 4.339,
+      "end": 4.964,
+      "clause": 2
+    },
+    {
+      "text": "a",
+      "start": 5.049,
+      "end": 5.208,
+      "clause": 2
+    },
+    {
+      "text": "strait.",
+      "start": 5.229,
+      "end": 5.632,
+      "clause": 2
+    },
+    {
+      "text": "The",
+      "start": 5.987,
+      "end": 6.215,
+      "clause": 3
+    },
+    {
+      "text": "relief:",
+      "start": 6.246,
+      "end": 6.755,
+      "clause": 3
+    },
+    {
+      "text": "a",
+      "start": 6.824,
+      "end": 6.982,
+      "clause": 3
+    },
+    {
+      "text": "US",
+      "start": 7.004,
+      "end": 7.174,
+      "clause": 3
+    },
+    {
+      "text": "vote.",
+      "start": 7.197,
+      "end": 7.483,
+      "clause": 3
+    },
+    {
+      "text": "A",
+      "start": 8.222,
+      "end": 8.38,
+      "clause": 4
+    },
+    {
+      "text": "US–Iran",
+      "start": 8.402,
+      "end": 8.805,
+      "clause": 4
+    },
+    {
+      "text": "standoff",
+      "start": 8.86,
+      "end": 9.379,
+      "clause": 4
+    },
+    {
+      "text": "has",
+      "start": 9.45,
+      "end": 9.678,
+      "clause": 4
+    },
+    {
+      "text": "choked",
+      "start": 9.709,
+      "end": 10.112,
+      "clause": 4
+    },
+    {
+      "text": "Hormuz.",
+      "start": 10.167,
+      "end": 10.57,
+      "clause": 4
+    },
+    {
+      "text": "Brent:",
+      "start": 10.975,
+      "end": 11.425,
+      "clause": 5
+    },
+    {
+      "text": "up",
+      "start": 11.487,
+      "end": 11.656,
+      "clause": 5
+    },
+    {
+      "text": "twenty-three",
+      "start": 11.679,
+      "end": 12.374,
+      "clause": 5
+    },
+    {
+      "text": "percent,",
+      "start": 12.469,
+      "end": 13.036,
+      "clause": 5
+    },
+    {
+      "text": "to",
+      "start": 13.313,
+      "end": 13.482,
+      "clause": 6
+    },
+    {
+      "text": "a",
+      "start": 13.505,
+      "end": 13.664,
+      "clause": 6
+    },
+    {
+      "text": "hundred",
+      "start": 13.685,
+      "end": 14.147,
+      "clause": 6
+    },
+    {
+      "text": "and",
+      "start": 14.21,
+      "end": 14.437,
+      "clause": 6
+    },
+    {
+      "text": "nine",
+      "start": 14.469,
+      "end": 14.755,
+      "clause": 6
+    },
+    {
+      "text": "dollars.",
+      "start": 14.794,
+      "end": 15.255,
+      "clause": 6
+    },
+    {
+      "text": "JM",
+      "start": 15.918,
+      "end": 16.088,
+      "clause": 7
+    },
+    {
+      "text": "Financial:",
+      "start": 16.111,
+      "end": 16.794,
+      "clause": 7
+    },
+    {
+      "text": "the",
+      "start": 16.887,
+      "end": 17.115,
+      "clause": 8
+    },
+    {
+      "text": "November",
+      "start": 17.146,
+      "end": 17.666,
+      "clause": 8
+    },
+    {
+      "text": "third",
+      "start": 17.737,
+      "end": 18.081,
+      "clause": 8
+    },
+    {
+      "text": "vote",
+      "start": 18.128,
+      "end": 18.415,
+      "clause": 8
+    },
+    {
+      "text": "could",
+      "start": 18.454,
+      "end": 18.798,
+      "clause": 8
+    },
+    {
+      "text": "be",
+      "start": 18.845,
+      "end": 19.015,
+      "clause": 8
+    },
+    {
+      "text": "decisive.",
+      "start": 19.038,
+      "end": 19.558,
+      "clause": 8
+    },
+    {
+      "text": "If",
+      "start": 20.028,
+      "end": 20.198,
+      "clause": 9
+    },
+    {
+      "text": "Republicans",
+      "start": 20.221,
+      "end": 20.916,
+      "clause": 9
+    },
+    {
+      "text": "lose",
+      "start": 21.01,
+      "end": 21.297,
+      "clause": 9
+    },
+    {
+      "text": "Congress,",
+      "start": 21.336,
+      "end": 21.961,
+      "clause": 9
+    },
+    {
+      "text": "a",
+      "start": 22.296,
+      "end": 22.455,
+      "clause": 10
+    },
+    {
+      "text": "deal",
+      "start": 22.476,
+      "end": 22.762,
+      "clause": 10
+    },
+    {
+      "text": "could",
+      "start": 22.801,
+      "end": 23.146,
+      "clause": 10
+    },
+    {
+      "text": "come",
+      "start": 23.193,
+      "end": 23.479,
+      "clause": 10
+    },
+    {
+      "text": "faster.",
+      "start": 23.518,
+      "end": 23.921,
+      "clause": 10
+    },
+    {
+      "text": "S",
+      "start": 24.726,
+      "end": 24.885,
+      "clause": 11
+    },
+    {
+      "text": "M",
+      "start": 24.906,
+      "end": 25.065,
+      "clause": 11
+    },
+    {
+      "text": "C",
+      "start": 25.086,
+      "end": 25.245,
+      "clause": 11
+    },
+    {
+      "text": "Global:",
+      "start": 25.266,
+      "end": 25.775,
+      "clause": 11
+    },
+    {
+      "text": "the",
+      "start": 25.844,
+      "end": 26.072,
+      "clause": 12
+    },
+    {
+      "text": "pressure",
+      "start": 26.103,
+      "end": 26.623,
+      "clause": 12
+    },
+    {
+      "text": "stays",
+      "start": 26.694,
+      "end": 27.038,
+      "clause": 12
+    },
+    {
+      "text": "until",
+      "start": 27.085,
+      "end": 27.43,
+      "clause": 12
+    },
+    {
+      "text": "crude",
+      "start": 27.477,
+      "end": 27.821,
+      "clause": 12
+    },
+    {
+      "text": "retreats.",
+      "start": 27.868,
+      "end": 28.388,
+      "clause": 12
+    },
+    {
+      "text": "The",
+      "start": 28.909,
+      "end": 29.137,
+      "clause": 13
+    },
+    {
+      "text": "number",
+      "start": 29.168,
+      "end": 29.571,
+      "clause": 13
+    },
+    {
+      "text": "to",
+      "start": 29.626,
+      "end": 29.795,
+      "clause": 13
+    },
+    {
+      "text": "watch?",
+      "start": 29.818,
+      "end": 30.163,
+      "clause": 13
+    },
+    {
+      "text": "Brent.",
+      "start": 30.51,
+      "end": 30.854,
+      "clause": 14
+    }
+  ]
+}

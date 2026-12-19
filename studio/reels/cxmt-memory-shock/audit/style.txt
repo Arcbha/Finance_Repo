@@ -1,0 +1,17 @@
+STYLE AUDIT · cxmt-memory-shock · targets: golden/metrics.json (golden v3)
+✓ Camera pan frames: 10.9%  (target ≤ 25% (golden 11%))
+✓ Direction reversals: 0.59/s  (target ≤ 1.0/s (golden 0.66))
+✓ Mean frame-to-frame motion: 2.32  (target 2.0–4.0 (golden 2.32))
+✓ Hard cuts: 0  (target 0)
+✓ Longest gap between content events: 1.25s (from 22.26s)  (target ≤ 1.5s)
+✓ Fonts: Inter only  (target Inter)
+✓ Weights: max 600  (target ≤ 650 (no Black/900; ✓-style glyphs exempt))
+✓ Minimum text size: 20px ('vs Nasdaq')  (target ≥ 20px on screen)
+✓ One display size per frame: 0 frame(s)  (target ≤ 1 size ≥ 140px)
+✓ Figures = prices.json, spoken = screen: 3 figures  (target all match)
+    OpeningFigure @1.62s: screen '−3.9%' · data 3.9 · spoken 3.9
+    SearchToChart @19.38s: screen '−3.9%' · data 3.9 · spoken 3.9
+    SearchToChart @21.00s: screen '−0.4%' · data 0.4 · spoken 0.4
+✓ Length: 28.9s (voice end + 1.71s; video 28.9s)  (target voice end + ≤ 1.8s)
+· Visual comparison: audit/style-sheet.jpg  (target critic judges: same material? same calm? one subject?)
+PASS — machine checks clean; the critic judges the sheet

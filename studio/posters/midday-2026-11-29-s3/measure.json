@@ -1,0 +1,100 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "Tata Sons",
+   "px": 36,
+   "l": 551.334228515625,
+   "r": 766.8833618164062,
+   "t": 530.218017578125,
+   "b": 621.6597290039062,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹",
+   "px": 30,
+   "l": 916.6332397460938,
+   "r": 943.5060424804688,
+   "t": 505.9070739746094,
+   "b": 555.4923706054688,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "30 Nov · board meeting",
+   "px": 19,
+   "l": 561.7183837890625,
+   "r": 812.782470703125,
+   "t": 581.9899291992188,
+   "b": 652.9766235351562,
+   "cite": "notes.md F1: input article + ETV Bharat (board meets 30 Nov 2026)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Market price",
+   "px": 25,
+   "l": 598.8443603515625,
+   "r": 778.5955200195312,
+   "t": 805.3917846679688,
+   "b": 872.3917846679688,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "subject to final orders",
+   "px": 19,
+   "l": 607.144775390625,
+   "r": 825.710205078125,
+   "t": 845.3460083007812,
+   "b": 910.602294921875,
+   "cite": "notes.md F2: Bombay High Court, 27 Nov 2026 (ETV Bharat verbatim + input article)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

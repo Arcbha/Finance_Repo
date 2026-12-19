@@ -1,0 +1,206 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty closed 25,963.35, +0.11%, after touching 26,041.85 and giving it back: a flat index. The colour must read 'still on top, split underneath', never a red day and never a green rally",
+  "news": "Post-market 9 December: before the Fed's 12:30 AM IST decision the market split by rate sensitivity: Nifty IT +1.41% and PSU Bank +1.36% led, Realty -1.24% and FMCG -0.83% lagged; NIIT Learning +20% on a buyback it has only agreed to consider; the FII 'sell' was one GQG block",
+  "brand": "no exchange, Fed, company or US-flag colours; the editor's bookmark 20261128-191440-shots-24 (white sculpted monument, two-colour extruded ribbons) lends a white-plaster hero and two ribbon colours, re-inked here as jade and raspberry",
+  "sector": "one calm ground (blush rose), and the split carried by exactly two colours: jade for the side that rose (IT, PSU banks), raspberry for the side that fell (realty, FMCG); white plaster and pine for everything that held still",
+  "moment": "post-market, but no dusk, no night, no sun, no midnight clock: the Fed is a date in copy, not the light",
+  "hook_word": "SPLIT: jade and raspberry are the only saturated colours on the cover, and they only ever travel in opposite directions"
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0016",
+   "p0456",
+   "p0541"
+  ],
+  "how": "p0016 gave the split pair: EF476F deepened and cooled to raspberry E2365F (text-safe B8234A, glow FF7A98 on dark), 06D6A0 lifted to jade_hi 3FD8A6 for dark grounds and pushed down to jade 0E8F6A / jade_text 0A7356 for light; its FFD166 butter, 118AB2 and 073B4C navy dropped (amber has led five recent posts; navy is V-04). p0456 gave the ground: FFD8DF pink paled to the blush board FBE7EB (second light F3D6DD), its A8DF8E green paled and cooled to the mint board DDF1E4. p0541 gave the quiet: 6D597A darkened to the mauve-grey 5A4A55 for secondary type (soft-dark C9B8C0 on pine). Pine 0B3A2C, ink 1B2A26 and plaster F7F4F1 are mine. At most 2 tokens sit within dE 6 of any one seed."
+ },
+ "theme": "blush-board-jade-raspberry-split",
+ "accent": "#E2365F",
+ "accent_text": "#B8234A",
+ "accent_hi": "#FF7A98",
+ "counter": "#0E8F6A",
+ "counter_hi": "#3FD8A6",
+ "gain": "#0A7356",
+ "loss": "#B8234A",
+ "ground": [
+  "#FBE7EB",
+  "#F3D6DD"
+ ],
+ "base": "#FBE7EB",
+ "type": "#1B2A26",
+ "type_soft": "#5A4A55",
+ "scrim": "rgba(251,231,235,0.86)",
+ "hairline": "rgba(27,42,38,0.16)",
+ "roles": {
+  "blush": {
+   "hex": "#FBE7EB",
+   "role": "main light ground: the cover ground (option a), data and dispatch slides; ink 12.6:1, soft 7.0:1, rasp_text 5.3:1, jade_text 4.9:1. Rose hue, off the earth band (not cream, not tan)"
+  },
+  "blush2": {
+   "hex": "#F3D6DD",
+   "role": "second light: panel step, card or band on the blush board; ink 11.0:1"
+  },
+  "mint": {
+   "hex": "#DDF1E4",
+   "role": "the cool light board (slides 4 and 6, never next to each other's look); ink 12.6:1, rasp_text 5.3:1; also type on pine (10.7:1)"
+  },
+  "pine": {
+   "hex": "#0B3A2C",
+   "role": "the one dark ground (the wild slide 5 only) and the deep water in option c; blush type 10.7:1, jade_hi 7.0:1. Green hue with chroma, not noir, not teal (premarket-2026-12-09 was teal 173F3A)"
+  },
+  "ink": {
+   "hex": "#1B2A26",
+   "role": "all type on blush and mint; the Swipe footer on option a; deepest line work"
+  },
+  "soft": {
+   "hex": "#5A4A55",
+   "role": "secondary type on light grounds (7.0:1 on blush): dates, sources, sub-lines"
+  },
+  "soft_dark": {
+   "hex": "#C9B8C0",
+   "role": "secondary type on pine (6.7:1)"
+  },
+  "plaster": {
+   "hex": "#F7F4F1",
+   "role": "the white plaster / marble of the hero sculpture and the still things in the art; type on pine or deep water is blush, not plaster"
+  },
+  "raspberry": {
+   "hex": "#E2365F",
+   "role": "the side that fell: falling ribbons, loss bars, big loss numerals >= 96 px on blush (3.6:1); never a full-slide ground (V-02)"
+  },
+  "rasp_text": {
+   "hex": "#B8234A",
+   "role": "loss figures and small falling text on blush and mint (5.3:1)"
+  },
+  "rasp_hi": {
+   "hex": "#FF7A98",
+   "role": "loss figures on pine / deep water (>= 32 px)"
+  },
+  "jade": {
+   "hex": "#0E8F6A",
+   "role": "the side that rose: rising ribbons, gain bars, big gain numerals >= 96 px on blush (3.4:1)"
+  },
+  "jade_text": {
+   "hex": "#0A7356",
+   "role": "gain figures and small rising text on blush and mint (4.9:1, >= 28 px semibold)"
+  },
+  "jade_hi": {
+   "hex": "#3FD8A6",
+   "role": "gain figures on pine / deep water (7.0:1)"
+  },
+  "follow": {
+   "hex": "#B8234A",
+   "role": "slide-3 follow footer on blush (5.3:1, >= 30 px semibold); on pine or deep water use jade_hi 3FD8A6"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B2A26",
+  "swipe_option_c": "#FBE7EB",
+  "wordmark": "#1B2A26",
+  "date": "#5A4A55",
+  "note": "Swipe sits straight on the picture, no plate (E-092): option a on blush uses ink 1B2A26 (12.6:1); option c's bottom-right is deep pine water, so blush FBE7EB (10.7:1)"
+ },
+ "dark": {
+  "ground": [
+   "#0B3A2C",
+   "#0B3A2C"
+  ],
+  "type": "#FBE7EB",
+  "type_soft": "#C9B8C0",
+  "accent": "#FF7A98",
+  "counter": "#3FD8A6",
+  "gain": "#3FD8A6",
+  "hairline": "rgba(251,231,235,0.18)",
+  "scrim": "rgba(11,58,44,0.82)"
+ },
+ "explainer": {
+  "ground": [
+   "#FBE7EB",
+   "#F3D6DD"
+  ],
+  "type": "#1B2A26",
+  "type_soft": "#5A4A55",
+  "accent_role": "B8234A for falls in small type, E2365F for big loss numerals and falling marks",
+  "counter_role": "0A7356 for rises in small type, 0E8F6A for big gain numerals and rising marks",
+  "hairline": "rgba(27,42,38,0.16)"
+ },
+ "seedream": "Glossy high-end 3D render, white plaster and polished marble F7F4F1 with soft studio light and gentle ambient occlusion, set on a pale blush-rose ground FBE7EB; thick extruded sculpted ribbons in exactly two colours, jade green 0E8F6A sweeping upward and raspberry E2365F plunging downward, satin sheen, crisp bevelled edges, fine film grain; no navy, no violet, no amber, no orange, no sunset, no flag, no lettering, no numbers.",
+ "seedream_c": "Split-level over-under documentary photograph, half above and half below a flat calm waterline: above, a still mirror surface and a pale blush-plastered harbour wall FBE7EB in soft overcast light; below, clear deep pine-green water 0B3A2C graded to jade 0E8F6A near the surface, two schools of silver fish swimming in opposite directions, faint raspberry E2365F glint on the scales of the sinking school, natural caustics, real lens, fine grain; no blue-violet, no amber, no sun, no sky glow, no lettering, no numbers.",
+ "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,colorbalance=rs=0.006:gs=0.004:bs=-0.004:rh=0.008:gh=-0.002:bh=0.002,noise=alls=3:allf=t",
+ "slides": {
+  "2": {
+   "palette": {
+    "ground": "#FBE7EB",
+    "accent": "#B8234A"
+   },
+   "note": "the close on the blush board; ink figures; Nifty/Sensex/Bank Nifty changes in jade_text 0A7356; VIX flat in soft 5A4A55"
+  },
+  "3": {
+   "palette": {
+    "ground": "#F3D6DD",
+    "accent": "#B8234A"
+   },
+   "note": "signature art (the cover's world in a new pose) on blush2; ink story text on a blush scrim over calm ground; follow footer rasp_text B8234A"
+  },
+  "4": {
+   "palette": {
+    "ground": "#DDF1E4",
+    "accent": "#0A7356"
+   },
+   "note": "mint board: IT and PSU Bank in jade_text, Realty and FMCG in rasp_text; jade and raspberry only as the split marks"
+  },
+  "5": {
+   "palette": {
+    "ground": "#0B3A2C",
+    "accent": "#3FD8A6"
+   },
+   "note": "the wild slide, the only dark: pine; blush type; NIIT Learning +20% in jade_hi 3FD8A6"
+  },
+  "6": {
+   "palette": {
+    "ground": "#FBE7EB",
+    "accent": "#0A7356"
+   },
+   "note": "blush dispatches, six moves: rises jade_text, Sky Gold fall rasp_text; a different layout from slide 2"
+  },
+  "7": {
+   "palette": {
+    "ground": "#DDF1E4",
+    "accent": "#B8234A"
+   },
+   "note": "mint: the FII number is one block (rasp_text), rupee and Brent in ink, the Fed line in soft"
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBE7EB",
+    "accent": "#B8234A"
+   },
+   "note": "solo follow on blush with picture art from the cover's world, NOT a solid colour card and no light/dark alternation before it (E218 resting: only slide 5 is dark)"
+  }
+ },
+ "rhythm": "1 cover picture · 2 blush · 3 blush2 picture · 4 mint · 5 pine (the only dark) · 6 blush · 7 mint · 8 blush picture follow: no dark/light alternation into a solid follow card (E218)",
+ "rejected": "amber/saffron/orange accents (five of the last seven posts); teal dark ground (premarket-2026-12-09); pale aqua (premarket-2026-12-08); oxblood (postmarket-2026-12-08); charcoal (evening-2026-12-08); navy/violet (V-04); red-vs-green trading-terminal pair (cliche: jade and raspberry are cooler and lifted off the terminal look)",
+ "approved": [
+  "#0A7356",
+  "#0B3A2C",
+  "#0E8F6A",
+  "#1B2A26",
+  "#3FD8A6",
+  "#5A4A55",
+  "#B8234A",
+  "#C9B8C0",
+  "#DDF1E4",
+  "#E2365F",
+  "#F3D6DD",
+  "#F7F4F1",
+  "#FBE7EB",
+  "#FF7A98",
+  "rgba(251,231,235,0.86)",
+  "rgba(11,58,44,0.82)",
+  "rgba(27,42,38,0.16)",
+  "rgba(251,231,235,0.18)"
+ ]
+}

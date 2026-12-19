@@ -1,0 +1,132 @@
+{
+ "slug": "carousel:midday-2026-12-09",
+ "date": "2026-12-09",
+ "story": [
+  "price-move",
+  "results",
+  "scale",
+  "growth",
+  "concept",
+  "rivalry"
+ ],
+ "sector": [
+  "markets",
+  "consumer"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "dataviz",
+   "score": 13.75,
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story growth/price-move/results",
+    "sector markets"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 3
+  },
+  {
+   "style": "bauhaus-shapes",
+   "score": 12.25,
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story concept/growth",
+    "sector markets"
+   ],
+   "idea": "shapes do the maths — compounding, doubling, inflation eating returns",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "spreadsheet",
+   "score": 12.25,
+   "name": "Spreadsheet Film",
+   "category": "Screens & Interfaces",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story concept/results",
+    "sector markets"
+   ],
+   "idea": "the sheet tells the story — unhide a column and the answer flips",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "data-physical",
+   "score": 11.25,
+   "name": "Data Physicalization",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story growth/results"
+   ],
+   "idea": "years of numbers stacked as real plates on a dial",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "caption-news",
+   "score": 10.75,
+   "name": "Caption News",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story price-move/results",
+    "sector markets"
+   ],
+   "idea": "figures carry the story muted: the headline number counts, the 'yet' number flips it",
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 2
+  }
+ ],
+ "wildcard": {
+  "style": "marker-paper",
+  "score": 10.75,
+  "name": "Marker on Paper",
+  "category": "Sketch & Board",
+  "sections": [
+   "S2"
+  ],
+  "prior": 3,
+  "why": [
+   "story concept/scale",
+   "sector markets"
+  ],
+  "idea": "a felt-tip works the maths on paper — valuation, P/E, EMI, yield",
+  "needs": [],
+  "tone": "light",
+  "story_hits": 2
+ },
+ "resting": {}
+}

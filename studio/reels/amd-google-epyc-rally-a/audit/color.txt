@@ -1,0 +1,10 @@
+FAIL · colour · amd-google-epyc-rally-a
+✓ Black point · L* p2 0.0 · want ≤ 5.5 (real blacks, not lifted grey)
+✗ Contrast · 57.6 (L* 0.0–57.6) · want ≥ 66.6
+✓ Accent families · none · want ≤ 2 strong families (one neon accent + the story's counter-colour)
+✗ Accent share · 0.0% of pixels (neon 0.0%) · want 1–31%
+✗ Mids not muddy · mid chroma 9.2 · want ≥ 10.3 (or a deliberate monochrome grade, said in COLOR.md)
+· Grade · temp b* -4.7 · tint a* -7.1 · shadows a,b [0.3, -3.8] · highlights a,b [-3.1, -1.8] · darkness 85%
+· Palette · #00030e 81% #667c81 6% #0f2329 6% #254c54 3% #452917 2% #aab3b3 1%
+✓ Palette novelty · accent #4CD9FF ground #05070A · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
+✓ Not a reference's palette · extends the references, doesn't copy them · want ΔE ≥ 8 from every reference colour

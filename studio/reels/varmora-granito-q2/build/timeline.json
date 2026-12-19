@@ -1,0 +1,1021 @@
+{
+ "slug": "varmora-granito-q2",
+ "duration": 32.872,
+ "voiceEnd": 31.072,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "ember",
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
+  "canvas": [
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
+  ],
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
+  "field": [
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
+  ],
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
+  "cellsBg": [
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
+  ],
+  "capGlow": "253,248,241",
+  "capField": [
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#c2531a",
+  "capLight": [
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "step",
+   "at": 2.38,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 4.413,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 7.522,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 11.073,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "punch",
+   "at": 12.731,
+   "amt": 0.06,
+   "dur": 0.9,
+   "rel": 16.695
+  },
+  {
+   "kind": "step",
+   "at": 16.695,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "whip",
+   "at": 19.122,
+   "amt": 0.25,
+   "dur": 0.0
+  },
+  {
+   "kind": "step",
+   "at": 19.122,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 21.721,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 24.149,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 25.511,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 29.121,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "pull",
+   "at": 29.421,
+   "amt": 0.14,
+   "dur": 1.3,
+   "from": 29.121
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    3.489,
+    6.172
+   ],
+   "out": 7.472,
+   "images": [
+    "assets/photo-interior.jpg",
+    "assets/photo-bathware.jpg"
+   ],
+   "tone": "color",
+   "name": "Varmora Granito",
+   "role": "Tiles & bathware · listed 29 Sep"
+  },
+  {
+   "kind": "full",
+   "at": [
+    9.89,
+    11.724
+   ],
+   "out": 12.581,
+   "images": [
+    "assets/photo-gas.jpg",
+    "assets/photo-plant.jpg"
+   ],
+   "tone": "color"
+  }
+ ],
+ "localShots": [
+  "PalletStack",
+  "RollerKiln",
+  "SampleBoard",
+  "TileHook"
+ ],
+ "localFiles": [
+  "PalletStack",
+  "RollerKiln",
+  "SampleBoard",
+  "TileHook",
+  "look"
+ ],
+ "background": "glaze-floor",
+ "novelty": [
+  {
+   "id": "roller-kiln",
+   "kind": "shot",
+   "what": "signature: a Morbi roller kiln in cross-section — gas main + pressure dial in the margin, blue-cored burners above and below turning rollers, tiles glowing through the fire zone; early: the burners gutter out and the line coasts to a stop; return (payoff): the kiln fires again left→right while a tiler's laser level is set at the IPO price above it, the stock's close on a tile below and the gap shading in"
+  },
+  {
+   "id": "caption-kiln",
+   "kind": "caption",
+   "what": "kiln-cooling subtitle: sense groups roll in from the left along a conveyor of turning roller dots, arrive burnt-orange hot and cool to ink in ~0.8 s; a heat line under the words is hot at the newest word, cooled behind; the feeling word keeps some heat"
+  },
+  {
+   "id": "glaze-floor",
+   "kind": "background",
+   "what": "large-format vitrified-tile floor from above: hairline grout, faint marble veins, slow diagonal drift, a broad specular sheen raking across the glaze every 9 s"
+  },
+  {
+   "id": "tile-hook",
+   "kind": "shot",
+   "what": "hook figure fired onto a tile: a glazed slab rolls in on rollers still glowing from the kiln, the figure climbs from the first second and lands on its word, a gloss sweep crosses as it cools"
+  },
+  {
+   "id": "sample-board",
+   "kind": "shot",
+   "what": "price verdict + sector as a showroom sample board: stock and benchmark tiles flip from the one-day move to the since-listing move, peers drop into dashed slots; glaze tinted by the move"
+  },
+  {
+   "id": "pallet-stack",
+   "kind": "shot",
+   "what": "quarter profit as fired tiles dropping onto a pallet; the stack finishes as the figure lands and stands past last year's dashed stack, a gloss pass runs up it"
+  }
+ ],
+ "signature": "RollerKiln",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "TileHook",
+   "in": null,
+   "props": {
+    "value": {
+     "value": 206,
+     "unit": "%",
+     "basis": "YoY",
+     "label": "Q2 FY27 PAT growth (₹440 mn vs ₹144 mn)",
+     "sources": [
+      "https://nsearchives.nseindia.com/corporate/VARMORA_19102026231606_Press_release__1_.pdf",
+      "https://www.livemint.com/market/stock-market-news/smallcap-stock-shows-resilience-against-stock-market-crash-experts-hint-at-strong-q2-results-2026-should-you-buy-11792668429342.html",
+      "https://univest.in/blogs/varmora-granito-q2-results-fy27-pat-44-crore"
+     ]
+    },
+    "label": "Varmora Granito · Q2 profit",
+    "sub": "year on year"
+   },
+   "at": {
+    "in": 0.0,
+    "value": 2.38,
+    "valueEnd": 3.101
+   }
+  },
+  {
+   "type": "RollerKiln",
+   "in": null,
+   "props": {
+    "state": "cold",
+    "label": "Morbi · roller kiln",
+    "status": [
+     "FIRING",
+     "GAS CUT"
+    ]
+   },
+   "at": {
+    "in": 7.522,
+    "cue": 8.407,
+    "turn": 9.057
+   }
+  },
+  {
+   "type": "PalletStack",
+   "in": null,
+   "props": {
+    "value": {
+     "value": 44,
+     "prev": 14.4,
+     "unit": "Cr",
+     "currency": "INR",
+     "basis": "YoY",
+     "label": "Q2 FY27 profit after tax",
+     "sources": [
+      "https://nsearchives.nseindia.com/corporate/VARMORA_19102026231606_Press_release__1_.pdf",
+      "https://www.livemint.com/market/stock-market-news/smallcap-stock-shows-resilience-against-stock-market-crash-experts-hint-at-strong-q2-results-2026-should-you-buy-11792668429342.html",
+      "https://univest.in/blogs/varmora-granito-q2-results-fy27-pat-44-crore"
+     ],
+     "change": 205.5556,
+     "pts": 29.6
+    },
+    "label": "Q2 profit",
+    "prevLabel": "a year ago"
+   },
+   "at": {
+    "in": 11.073,
+    "value": 13.401,
+    "valueEnd": 14.044,
+    "prev": 14.305
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1236,
+     82
+    ],
+    "tags": [
+     "Mint · 22 Oct",
+     "Thursday"
+    ],
+    "source": "Mint · 22 Oct 2026",
+    "imageW": 1408,
+    "imageH": 504
+   },
+   "at": {
+    "in": 16.695,
+    "tags": [
+     16.895,
+     17.406
+    ],
+    "highlight": 17.93
+   }
+  },
+  {
+   "type": "SampleBoard",
+   "in": null,
+   "props": {
+    "titles": [
+     "One session · 22 Oct",
+     "Since listing · 29 Sep"
+    ],
+    "pair": [
+     {
+      "label": "Varmora",
+      "day": {
+       "symbol": "Varmora Granito",
+       "first": 132.87,
+       "last": 135.12,
+       "firstDate": "2026-10-21",
+       "lastDate": "2026-10-22",
+       "pct": 1.6934,
+       "currency": "INR"
+      },
+      "since": {
+       "symbol": "Varmora Granito",
+       "first": 152.19,
+       "last": 135.12,
+       "firstDate": "2026-09-29",
+       "lastDate": "2026-10-22",
+       "pct": -11.2162,
+       "currency": "INR"
+      },
+      "sub": [
+       "Thursday",
+       "Since 29 Sep"
+      ]
+     },
+     {
+      "label": "Nifty 50",
+      "day": {
+       "symbol": "Nifty 50",
+       "first": 22811.35,
+       "last": 22687.65,
+       "firstDate": "2026-10-21",
+       "lastDate": "2026-10-22",
+       "pct": -0.5423,
+       "currency": "INR"
+      },
+      "since": {
+       "symbol": "Nifty 50",
+       "first": 22716.2,
+       "last": 22687.65,
+       "firstDate": "2026-09-29",
+       "lastDate": "2026-10-22",
+       "pct": -0.1257,
+       "currency": "INR"
+      },
+      "sub": [
+       "Thursday",
+       "Since 29 Sep"
+      ]
+     }
+    ],
+    "peers": [
+     {
+      "label": "Kajaria",
+      "value": {
+       "symbol": "Kajaria",
+       "first": 1190.5,
+       "last": 1159.6,
+       "firstDate": "2026-09-29",
+       "lastDate": "2026-10-22",
+       "pct": -2.5955,
+       "currency": "INR"
+      },
+      "sub": "Tiles · since 29 Sep"
+     },
+     {
+      "label": "Somany",
+      "value": {
+       "symbol": "Somany",
+       "first": 613.85,
+       "last": 551.75,
+       "firstDate": "2026-09-29",
+       "lastDate": "2026-10-22",
+       "pct": -10.1165,
+       "currency": "INR"
+      },
+      "sub": "Tiles · since 29 Sep"
+     }
+    ]
+   },
+   "at": {
+    "in": 19.122,
+    "nifty": 19.574,
+    "niftyEnd": 21.09,
+    "flip": 21.721,
+    "listingEnd": 23.736,
+    "row": 24.154,
+    "peers": [
+     25.511,
+     27.197
+    ],
+    "peersEnd": [
+     26.53,
+     28.315
+    ]
+   }
+  },
+  {
+   "type": "RollerKiln",
+   "in": null,
+   "props": {
+    "state": "relit",
+    "label": "Morbi · roller kiln",
+    "status": [
+     "FIRING",
+     "GAS CUT"
+    ],
+    "level": {
+     "value": 148,
+     "unit": "",
+     "currency": "INR",
+     "label": "IPO issue price per share",
+     "sources": [
+      "https://nsearchives.nseindia.com/corporate/VARMORA_19102026231606_Press_release__1_.pdf",
+      "https://www.5paisa.com/blog/varmora-granito-ipo-listing",
+      "https://groww.in/blog/varmora-granito-shares-list-at-4-7-percent-premium-on-nse"
+     ]
+    },
+    "price": {
+     "symbol": "Varmora Granito",
+     "first": 152.19,
+     "last": 135.12,
+     "firstDate": "2026-09-29",
+     "lastDate": "2026-10-22",
+     "pct": -11.2162,
+     "currency": "INR"
+    },
+    "levelLabel": "IPO price",
+    "priceLabel": "Varmora",
+    "priceSub": "Close · 22 Oct"
+   },
+   "at": {
+    "in": 29.121,
+    "cue": 30.31,
+    "turn": 29.181,
+    "clear": 30.638,
+    "value": 30.41,
+    "valueEnd": 30.638
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 31.172
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Varmora Granito's profit *jumped*",
+   "out": 2.38,
+   "words": [
+    {
+     "t": "Varmora",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "Granito's",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "jumped",
+     "k": "a",
+     "sp": false,
+     "at": 1.923
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 2.38,
+   "text": "206% last quarter.",
+   "out": 4.413,
+   "words": [
+    {
+     "t": "206%",
+     "k": "",
+     "sp": true,
+     "at": 2.38
+    },
+    {
+     "t": "last",
+     "k": "",
+     "sp": true,
+     "at": 2.38
+    },
+    {
+     "t": "quarter.",
+     "k": "",
+     "sp": false,
+     "at": 2.38
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 4.413,
+   "text": "The stock trades *below* its IPO price.",
+   "out": 7.522,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 4.413
+    },
+    {
+     "t": "stock",
+     "k": "",
+     "sp": true,
+     "at": 4.413
+    },
+    {
+     "t": "trades",
+     "k": "",
+     "sp": true,
+     "at": 4.413
+    },
+    {
+     "t": "below",
+     "k": "a",
+     "sp": true,
+     "at": 5.521
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 5.521
+    },
+    {
+     "t": "IPO",
+     "k": "",
+     "sp": true,
+     "at": 5.521
+    },
+    {
+     "t": "price.",
+     "k": "",
+     "sp": false,
+     "at": 5.521
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 7.522,
+   "text": "In March, a gas shock shut Morbi's tile plants.",
+   "out": 11.073,
+   "words": [
+    {
+     "t": "In",
+     "k": "",
+     "sp": true,
+     "at": 7.522
+    },
+    {
+     "t": "March,",
+     "k": "",
+     "sp": true,
+     "at": 7.522
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 8.227
+    },
+    {
+     "t": "gas",
+     "k": "",
+     "sp": true,
+     "at": 8.227
+    },
+    {
+     "t": "shock",
+     "k": "",
+     "sp": true,
+     "at": 8.227
+    },
+    {
+     "t": "shut",
+     "k": "",
+     "sp": true,
+     "at": 9.057
+    },
+    {
+     "t": "Morbi's",
+     "k": "",
+     "sp": true,
+     "at": 9.057
+    },
+    {
+     "t": "tile",
+     "k": "",
+     "sp": true,
+     "at": 9.057
+    },
+    {
+     "t": "plants.",
+     "k": "",
+     "sp": false,
+     "at": 9.057
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 11.073,
+   "text": "Then they *restarted*.",
+   "out": 12.631,
+   "words": [
+    {
+     "t": "Then",
+     "k": "",
+     "sp": true,
+     "at": 11.073
+    },
+    {
+     "t": "they",
+     "k": "",
+     "sp": true,
+     "at": 11.073
+    },
+    {
+     "t": "restarted.",
+     "k": "a",
+     "sp": false,
+     "at": 11.724
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 12.631,
+   "text": "Q2 profit: ₹44 Cr,",
+   "out": 14.305,
+   "words": [
+    {
+     "t": "Q2",
+     "k": "",
+     "sp": true,
+     "at": 12.631
+    },
+    {
+     "t": "profit:",
+     "k": "",
+     "sp": true,
+     "at": 12.631
+    },
+    {
+     "t": "₹44",
+     "k": "",
+     "sp": true,
+     "at": 13.401
+    },
+    {
+     "t": "Cr,",
+     "k": "",
+     "sp": false,
+     "at": 13.401
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 14.305,
+   "text": "from ₹14.4 Cr a year ago.",
+   "out": 16.695,
+   "words": [
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 14.305
+    },
+    {
+     "t": "₹14.4",
+     "k": "",
+     "sp": true,
+     "at": 14.305
+    },
+    {
+     "t": "Cr",
+     "k": "",
+     "sp": true,
+     "at": 14.305
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 15.281
+    },
+    {
+     "t": "year",
+     "k": "",
+     "sp": true,
+     "at": 15.281
+    },
+    {
+     "t": "ago.",
+     "k": "",
+     "sp": false,
+     "at": 15.281
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 16.695,
+   "text": "Thursday, Varmora rose 1.7%",
+   "out": 19.122,
+   "words": [
+    {
+     "t": "Thursday,",
+     "k": "",
+     "sp": true,
+     "at": 16.695
+    },
+    {
+     "t": "Varmora",
+     "k": "",
+     "sp": true,
+     "at": 17.406
+    },
+    {
+     "t": "rose",
+     "k": "",
+     "sp": true,
+     "at": 17.406
+    },
+    {
+     "t": "1.7%",
+     "k": "",
+     "sp": false,
+     "at": 17.406
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 19.122,
+   "text": "as the Nifty fell a *third* day.",
+   "out": 21.721,
+   "words": [
+    {
+     "t": "as",
+     "k": "",
+     "sp": true,
+     "at": 19.122
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 19.122
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 19.122
+    },
+    {
+     "t": "fell",
+     "k": "",
+     "sp": true,
+     "at": 19.965
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 19.965
+    },
+    {
+     "t": "third",
+     "k": "a",
+     "sp": true,
+     "at": 20.47
+    },
+    {
+     "t": "day.",
+     "k": "",
+     "sp": false,
+     "at": 20.47
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 21.721,
+   "text": "Since listing: down 11%.",
+   "out": 24.149,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 21.721
+    },
+    {
+     "t": "listing:",
+     "k": "",
+     "sp": true,
+     "at": 21.721
+    },
+    {
+     "t": "down",
+     "k": "",
+     "sp": true,
+     "at": 22.757
+    },
+    {
+     "t": "11%.",
+     "k": "",
+     "sp": false,
+     "at": 22.757
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 24.149,
+   "text": "Tile makers *too*:",
+   "out": 25.511,
+   "words": [
+    {
+     "t": "Tile",
+     "k": "",
+     "sp": true,
+     "at": 24.149
+    },
+    {
+     "t": "makers",
+     "k": "",
+     "sp": true,
+     "at": 24.149
+    },
+    {
+     "t": "too:",
+     "k": "a",
+     "sp": false,
+     "at": 24.932
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 25.511,
+   "text": "Kajaria down 2.6%, Somany 10%.",
+   "out": 29.122,
+   "words": [
+    {
+     "t": "Kajaria",
+     "k": "",
+     "sp": true,
+     "at": 25.511
+    },
+    {
+     "t": "down",
+     "k": "",
+     "sp": true,
+     "at": 25.511
+    },
+    {
+     "t": "2.6%,",
+     "k": "",
+     "sp": true,
+     "at": 25.511
+    },
+    {
+     "t": "Somany",
+     "k": "",
+     "sp": true,
+     "at": 27.197
+    },
+    {
+     "t": "10%.",
+     "k": "",
+     "sp": false,
+     "at": 27.197
+    }
+   ],
+   "style": "kiln"
+  },
+  {
+   "in": 29.122,
+   "text": "The line to *clear*: ₹148.",
+   "out": 31.572,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 29.122
+    },
+    {
+     "t": "line",
+     "k": "",
+     "sp": true,
+     "at": 29.122
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 29.122
+    },
+    {
+     "t": "clear:",
+     "k": "a",
+     "sp": true,
+     "at": 29.899
+    },
+    {
+     "t": "₹148.",
+     "k": "",
+     "sp": false,
+     "at": 29.899
+    }
+   ],
+   "style": "kiln"
+  }
+ ]
+}

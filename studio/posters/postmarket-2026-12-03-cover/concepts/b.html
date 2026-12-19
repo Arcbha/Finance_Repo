@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#084F41}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#084F41;font-family:'Satoshi',Arial,sans-serif}
+.plate{position:absolute;left:0;top:0;width:1080px;height:1350px;display:block}
+.kick{position:absolute;left:72px;top:814px;font:500 28px/1 'Satoshi',Arial,sans-serif;color:#EEF4F1;white-space:nowrap}
+.kick i{display:inline-block;width:34px;height:5px;background:#FF9E72;vertical-align:3px;margin-right:16px}
+.claim{position:absolute;left:72px;bottom:94px;width:940px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:#EEF4F1;line-height:0.94}
+.claim div{white-space:nowrap}
+.claim .dot{color:#FF9E72}
+</style></head>
+<body><div class="stage">
+  <img class="plate" src="../assets/cover-plate-b.png" alt="">
+  <div class="kick" data-t="copy"><i></i>3 December · Close</div>
+  <div class="claim" data-t="headline" data-hero>
+    <div id="l1">Banks sold off</div>
+    <div id="l2">before the RBI</div>
+    <div id="l3">spoke<span class="dot">.</span></div>
+  </div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  const s = Math.min(PK.fitWidth('#l1', 936), PK.fitWidth('#l2', 936));
+  document.querySelectorAll('.claim div').forEach(e => { e.style.fontSize = s + 'px'; });
+};
+</script>
+</body></html>

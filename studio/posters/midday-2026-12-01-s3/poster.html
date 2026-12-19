@@ -1,0 +1,145 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/engine/runtime/vendor/three/three.module.min.js"}}</script>
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#FFE3EE}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#FFE3EE}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px}
+</style></head>
+<body><div class="stage">
+  <!-- slide-3 art only: no text burnt in; the carousel sets the kicker, heading, sub, open line and follow footer over the open top -->
+  <div id="art"></div>
+</div>
+<script type="module">
+import { Stage3D } from '/engine/runtime/stage3d.js';
+const C = { mint:'#EEF4EF', mat:'#E4EEE7', pink:'#FF2E7E', pinkInk:'#C8104F', paleField:'#FFE3EE',
+            green:'#1F6E55', green2:'#1A5A46', deep:'#0D2A22', support:'#A8DDBF' };
+const s = await Stage3D.create({ el: document.getElementById('art'), width: 1080, height: 1350,
+  camera: { fov: 19, pos: [2.4, 3.4, 30.0], look: [0.45, 3.2, 0.0] }, light: 'studio', key: [4.5, 8.5, 6.0],
+  dof: { focus: 30.0, aperture: 0.0003, maxblur: 0.004 }, grain: 0.10, ground: 'shadow', shadow: 0.26, background: C.paleField, exposure: 1.0 });
+const { THREE, scene, renderer, camera } = s;
+renderer.localClippingEnabled = true;
+renderer.toneMapping = THREE.NoToneMapping; scene.environmentIntensity = 0.55;
+
+// ---- the cover's cutting mat, now a strip seen low from the front: its far edge is the slide's horizon -----------------
+const cv = document.createElement('canvas'); cv.width = cv.height = 2048; const g = cv.getContext('2d');
+g.fillStyle = C.mat; g.fillRect(0, 0, 2048, 2048);
+const N = 40, st = 2048 / N;
+for (let i = 0; i <= N; i++) {
+  g.strokeStyle = i % 5 ? 'rgba(31,110,85,0.55)' : C.green; g.lineWidth = i % 5 ? 1.6 : 3.4; g.globalAlpha = i % 5 ? 0.45 : 0.7;
+  g.beginPath(); g.moveTo(i * st, 0); g.lineTo(i * st, 2048); g.stroke(); g.beginPath(); g.moveTo(0, i * st); g.lineTo(2048, i * st); g.stroke();
+}
+g.globalAlpha = 1;
+const matTex = new THREE.CanvasTexture(cv); matTex.colorSpace = THREE.SRGBColorSpace; matTex.anisotropy = 8;
+const mat = new THREE.Mesh(new THREE.BoxGeometry(16, 0.04, 30), new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.9, metalness: 0 }));
+mat.position.set(0.8, -0.02, 11.6); mat.rotation.y = 0.04; mat.receiveShadow = true; scene.add(mat);
+
+// ---- paper helpers (the cover's construction) --------------------------------------------------------------------------
+const paper = (c, side = THREE.FrontSide, clip, inter = true) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.92, metalness: 0, flatShading: true,
+  side, clippingPlanes: clip || null, clipIntersection: !!clip && inter, clipShadows: true });
+const crease = (geo, c, clip, inter = true) => new THREE.LineSegments(new THREE.EdgesGeometry(geo, 8),
+  new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.55, clippingPlanes: clip || null, clipIntersection: !!clip && inter }));
+const shade = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+const low = (geo) => { const q = geo.toNonIndexed(); q.computeVertexNormals(); return q; };
+const bodyGeo = () => { const b = low(new THREE.IcosahedronGeometry(1, 1)); b.scale(1.32, 0.98, 1.0); return b; };
+const BY = 1.2;
+
+function paperPig(o) {
+  const pig = new THREE.Group(); pig.legs = [];
+  const body = bodyGeo();
+  const outer = new THREE.Mesh(body, paper(o.color, THREE.FrontSide, o.clip)); outer.position.y = BY; pig.add(outer);
+  if (o.clip) { const inn = new THREE.Mesh(body, paper(o.inner, THREE.BackSide, o.clip)); inn.position.y = BY; pig.add(inn); }
+  const ce = crease(body, o.edge, o.clip); ce.position.y = BY; pig.add(ce);
+  const sn = low(new THREE.CylinderGeometry(0.36, 0.42, 0.42, 6)); sn.rotateZ(Math.PI / 2);
+  const snout = new THREE.Mesh(sn, paper(o.color)); snout.position.set(1.42, BY - 0.06, 0); pig.add(snout);
+  const sce = crease(sn, o.edge); sce.position.copy(snout.position); pig.add(sce);
+  for (const z of [-0.13, 0.13]) {
+    const n = low(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 6)); n.rotateZ(Math.PI / 2);
+    const m = new THREE.Mesh(n, paper(o.edge)); m.position.set(1.64, BY - 0.05, z); pig.add(m);
+  }
+  for (const z of [-0.5, 0.5]) {
+    const e = low(new THREE.ConeGeometry(0.26, 0.46, 4)); const m = new THREE.Mesh(e, paper(o.color));
+    m.position.set(0.82, BY + 0.82, z); m.rotation.set(z > 0 ? 0.35 : -0.35, 0.6, -0.55); pig.add(m);
+    const ec = crease(e, o.edge); ec.position.copy(m.position); ec.rotation.copy(m.rotation); pig.add(ec);
+  }
+  for (const z of [-0.36, 0.36]) {
+    const e = low(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 6)); e.rotateZ(Math.PI / 2);
+    const m = new THREE.Mesh(e, paper(o.edge)); m.position.set(1.12, BY + 0.36, z); m.rotation.y = z > 0 ? -0.5 : 0.5; pig.add(m);
+  }
+  for (const [x, z] of [[0.75, 0.48], [0.75, -0.48], [-0.75, 0.48], [-0.75, -0.48]]) {
+    const leg = new THREE.Group(); leg.position.set(x, 0.5, z);           // pivot at the hip: the walking pose swings it
+    const l = low(new THREE.CylinderGeometry(0.2, 0.24, 0.5, 5)); const m = new THREE.Mesh(l, paper(o.color)); m.position.y = -0.25; leg.add(m);
+    const lc = crease(l, o.edge); lc.position.copy(m.position); leg.add(lc);
+    pig.add(leg); pig.legs.push(leg);
+  }
+  const t = low(new THREE.ConeGeometry(0.1, 0.34, 4)); t.rotateZ(Math.PI / 2 + 0.6);
+  const tm = new THREE.Mesh(t, paper(o.color)); tm.position.set(-1.27, BY + 0.12, 0); pig.add(tm);
+  if (o.slot) { const sl = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.04, 0.09), paper(o.edge)); sl.position.set(0.05, BY + 0.985, 0); pig.add(sl); }
+  return shade(pig);
+}
+
+// the window = nearly half the shell: the whole near side (z > 0.02), from the belly line to the back, hip to shoulder
+const WIN = { z: 0.02, y0: 0.40, y1: 1.98, x0: -1.06, x1: 0.92 };
+// cut planes (big pig): a point is cut when it lies inside the window box (negative side of ALL planes, clipIntersection)
+const cutPlanes = () => [new THREE.Plane(new THREE.Vector3(0, 0, -1), WIN.z), new THREE.Plane(new THREE.Vector3(0, -1, 0), WIN.y0),
+  new THREE.Plane(new THREE.Vector3(0, 1, 0), -WIN.y1), new THREE.Plane(new THREE.Vector3(-1, 0, 0), WIN.x0), new THREE.Plane(new THREE.Vector3(1, 0, 0), -WIN.x1)];
+// keep planes (the carried flank): the same box, kept only inside (positive side of every plane, clipIntersection off)
+const keepPlanes = () => cutPlanes().map(p => p.clone().negate());
+
+// ---- the big pig: the same hollow pink paper pig, now emptied — its flank gone, the inside bare ---------------------
+const BIG = new THREE.Group(); scene.add(BIG);
+const cut = cutPlanes();
+BIG.add(paperPig({ color: C.pink, inner: C.pinkInk, edge: C.pinkInk, clip: cut, slot: true }));
+BIG.scale.setScalar(1.3); BIG.position.set(-1.7, 0, -0.2); BIG.rotation.y = 0.42;
+BIG.updateMatrixWorld(true); cut.forEach(p => p.applyMatrix4(BIG.matrixWorld));
+// a few loose crease flaps at the cut edge: the cut is fresh paper
+const flap = (pts, pos, rot) => { const sh = new THREE.Shape(); pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: false }), paper(C.pink, THREE.DoubleSide)); m.position.set(...pos); m.rotation.set(...rot); return shade(m); };
+
+// ---- the small green pig: out of the shell, walking right, the cut flank on its back — handing it back -----------------
+const SM = new THREE.Group(); scene.add(SM);
+const sp = paperPig({ color: C.green, edge: C.deep });
+SM.add(sp);
+const [fl, fr, bl, br] = sp.legs; fl.rotation.z = 0.32; br.rotation.z = 0.26; fr.rotation.z = -0.22; bl.rotation.z = -0.3;   // mid-stride
+SM.scale.setScalar(0.8); SM.position.set(2.45, 0.02, 1.9); SM.rotation.set(0, -0.55, 0.02);
+
+// the flank: the very piece cut from the big pig (same body, same scale, only the window kept), carried like a load
+const CARRY = new THREE.Group(); scene.add(CARRY);
+const FLK = new THREE.Group(); CARRY.add(FLK);
+const keep = keepPlanes();
+const fb = bodyGeo();
+const fo = new THREE.Mesh(fb, paper(C.pink, THREE.FrontSide, keep, false)); fo.position.y = BY; FLK.add(fo);
+const fi = new THREE.Mesh(fb, paper(C.pinkInk, THREE.BackSide, keep, false)); fi.position.y = BY; FLK.add(fi);
+const fc = crease(fb, C.pinkInk, keep, false); fc.position.y = BY; FLK.add(fc);
+shade(FLK);
+FLK.position.set(0, -BY, -0.45);                   // centre the dome on the group's origin (its rim around y = 0 after the turn)
+CARRY.scale.setScalar(1.3);
+CARRY.rotation.set(-Math.PI / 2 + 0.12, -0.55, 0.30, 'YXZ');
+CARRY.position.set(2.12, 1.52, 1.95);             // resting on the small pig's back, tipped toward its tail
+CARRY.updateMatrixWorld(true); keep.forEach(p => p.applyMatrix4(FLK.matrixWorld));
+
+// a pink paper scrap left on the mat by the cut, and the craft knife laid down, cropped by the frame
+const scrap = (pts, pos, r, c) => { const sh = new THREE.Shape(); pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false }), paper(c)); m.rotation.set(-Math.PI / 2, 0, r); m.position.set(...pos); shade(m); scene.add(m); return m; };
+scrap([[0, 0], [0.7, 0.08], [0.45, 0.45]], [0.15, 0.02, 3.4], 0.5, C.pinkInk);
+scrap([[0, 0], [0.4, -0.04], [0.3, 0.32]], [-5.4, 0.02, 2.6], -0.4, C.pink);
+const knife = new THREE.Group();
+const h = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.9, 12), new THREE.MeshPhysicalMaterial({ color: C.support, metalness: 1, roughness: 0.32 }));
+h.rotation.z = Math.PI / 2; knife.add(h);
+const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.7, 12), new THREE.MeshStandardMaterial({ color: C.green2, roughness: 0.6 }));
+grip.rotation.z = Math.PI / 2; grip.position.x = -0.45; knife.add(grip);
+knife.position.set(-4.6, 0.08, 4.6); knife.rotation.y = -0.35; shade(knife); scene.add(knife);
+
+const base = { x: SM.position.x, cx: CARRY.position.x, cy: CARRY.position.y };
+window.coverLoop = async (t) => {
+  // the one gesture: a step forward with the flank, then back to the finished pose (t = 0 and 1)
+  const k = Math.sin(Math.PI * t);
+  SM.position.x = base.x + 0.18 * k; CARRY.position.x = base.cx + 0.18 * k; CARRY.position.y = base.cy + 0.04 * Math.abs(Math.sin(2 * Math.PI * t));
+  await s.render();
+};
+window.posterReady = async () => { await window.coverLoop(0); };
+</script>
+</body></html>

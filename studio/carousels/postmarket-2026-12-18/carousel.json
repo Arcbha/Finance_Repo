@@ -1,0 +1,445 @@
+{
+ "slug": "postmarket-2026-12-18",
+ "kind": "postmarket",
+ "edition": "post",
+ "date": "2026-12-18",
+ "title": "",
+ "story": "postmarket-2026-12-18",
+ "status": "plan — facts only (facts-plan stage): headline/dek copy to be drafted by engine.py --draft",
+ "caption": "Nifty rose 0.27% on Friday but still lost 0.75% on the week.\n\nPSU banks jumped 3.13%, Atomberg listed 40% above its IPO price, and foreign funds bought ₹4,126 crore.\n\nWatch the Sensex rejig on 21 December.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
+ "structure": {
+  "1": "signature",
+  "2": "data",
+  "3": "signature-follow",
+  "4": "data",
+  "5": "wild",
+  "6": "explainer-numbered",
+  "7": "proof-bullets",
+  "8": "end-follow"
+ },
+ "acronyms": [
+  "NSE",
+  "BSE",
+  "RBI",
+  "VIX",
+  "FII",
+  "DII",
+  "IPO",
+  "PSU",
+  "IT",
+  "US",
+  "YTD"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "postmarket-2026-12-18-cover",
+   "slot": "signature",
+   "layout": "stack-top-left",
+   "motif": "ladder",
+   "medium": "editor-art",
+   "component": "HOOK",
+   "who": "the market",
+   "cite": "n50cl",
+   "fact": "Nifty 50 closed at 25,728.55, up 0.27% on the day (NSE ind_close_all; Yahoo prev close 25,666.70) — the day's lift came from Nifty PSU Bank, up 3.13% to 9,575.10, while India VIX fell 5.44% to 13.39; the week ended 0.75% lower.",
+   "tension": "lost / rescued",
+   "picture": {
+    "subject": "option a: a comic-book squad of bank-clerk heroes in saffron capes leaping in to catch a toppling brick-red week strip; option c: a brass bank counter bell standing on the last of five wooden weekday blocks that step down",
+    "kind": "metaphor",
+    "why": "the week fell; one group of banks held Friday up"
+   },
+   "title": "Nifty lost the week; state-run banks rescued Friday",
+   "dek": "Nifty slipped 0.75% this week, then rose 0.27% Friday as state-run banks led the rebound.",
+   "chromeColors": {
+    "wm": "#000000",
+    "brand": "#000000",
+    "swipe": "#FFFFFF",
+    "wmBg": "#E2F2EE",
+    "swipeBg": "#465063"
+   },
+   "clip": {
+    "src": "studio/posters/postmarket-2026-12-18-cover/loop.mp4",
+    "from": 0,
+    "to": 4
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "layout": "split-horizontal",
+   "motif": "table",
+   "medium": "editor-art",
+   "component": "LOCK-IN",
+   "who": "Indian equity investors",
+   "cite": "n50cl",
+   "heading": "Indian stock investors: Nifty 50 and Nifty Bank rose Friday",
+   "dek": "For Indian stock investors, Friday's gains still left the week lower. The fear gauge also fell, showing calmer sentiment.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Nifty 50 index",
+     "value": "25,728.55",
+     "note": "+0.27% vs previous close"
+    },
+    {
+     "name": "Nifty Bank index",
+     "value": "63,909.60",
+     "note": "+0.52% vs previous close"
+    },
+    {
+     "name": "India VIX",
+     "value": "13.39",
+     "note": "−5.44% vs previous close"
+    }
+   ],
+   "figures": [
+    {
+     "value": "25,728.55",
+     "label": "Nifty 50 close",
+     "note": "+0.27% on the day",
+     "tone": "pos",
+     "cite": "n50cl"
+    },
+    {
+     "value": "63,909.60",
+     "label": "Nifty Bank close",
+     "note": "+0.52% on the day",
+     "tone": "pos",
+     "cite": "nbnk"
+    },
+    {
+     "value": "13.39",
+     "label": "India VIX close",
+     "note": "−5.44% on the day",
+     "tone": "pos",
+     "cite": "vix"
+    },
+    {
+     "value": "83,912.12",
+     "label": "Sensex close",
+     "note": "18 December (single outlet, BSE data)",
+     "tone": "pos",
+     "cite": "bsncl"
+    }
+   ],
+   "fact": "Nifty 50 closed 25,728.55, +0.27% (NSE ind_close_all; Yahoo prev 25,666.70); Nifty Bank 63,909.60, +0.52% (prev 63,250.90); Sensex 83,912.12 on 18 December (BSE data, single outlet via Mint); India VIX 13.39, −5.44% (NSE; HDFC Sky 13.42, −5.65%); Nifty Midcap 150 +0.60% and Nifty Smallcap 250 +0.66%. Nifty's week: −0.75%; Sensex's week −1.12%, two-week winning streak snapped.",
+   "picture": {
+    "subject": "a hand-painted wooden notice board of five weekday cards, the fifth pinned slightly higher, in a bank lobby",
+    "kind": "literal",
+    "why": "the lock-in of the session as a real place, no numbers in the art",
+    "medium": "comic splash illustration"
+   },
+   "marketMoves": {
+    "Nifty 50": {
+     "previousClose": 25660.25,
+     "value": 25728.55,
+     "cite": "n50cl"
+    },
+    "Bank Nifty": {
+     "previousClose": 63579.75,
+     "value": 63909.6,
+     "cite": "n50cl"
+    }
+   },
+   "src": "studio/carousels/postmarket-2026-12-18/build/slide-2.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#141B26",
+    "brand": "#AE3426",
+    "swipe": "#465063",
+    "wmBg": "#F9FAFC",
+    "swipeBg": "#F9FAFC"
+   },
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-18/assets/seedream/slide-2-notice-board.png"
+   ],
+   "art": "Comic-splash bank-lobby notice board: five blank weekday cards on painted wood, the fifth pinned higher, flat paper F9FAFC wall clear on the left.",
+   "palette": {
+    "ground": "#F9FAFC",
+    "accent": "#AE3426"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "signature-follow",
+   "layout": "stack-bottom",
+   "motif": "arrow",
+   "medium": "editor-art",
+   "component": "BODY 1",
+   "cite": "nit",
+   "block": "bullets",
+   "follow": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
+   "heading": "Nifty IT stocks rose for the first time in seven sessions",
+   "dek": "If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.",
+   "picture": {
+    "subject": "an empty IT-park office floor, rows of dark desks and a single lit monitor",
+    "kind": "place",
+    "why": "the tech sector's own workplace as the slide's real thing",
+    "medium": "comic splash illustration"
+   },
+   "factNote": "Public-sector banks drove the day: Nifty PSU Bank rose 3.13% to 9,575.10, the best sector on the board.",
+   "bullets": [
+    "**Nifty IT:** up 1.35% to 32,692.70, the first rise in seven sessions",
+    "**Index:** its bounce helped the Nifty 50 end Friday higher",
+    "**Who it affects:** people who hold IT stocks"
+   ],
+   "who": "IT stock holders",
+   "src": "studio/carousels/postmarket-2026-12-18/build/slide-3.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#141B26",
+    "brand": "#0F6E5C",
+    "swipe": "#465063",
+    "wmBg": "#EEE8F6",
+    "swipeBg": "#EEE8F6"
+   },
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-18/assets/seedream/slide-3-it-floor.png"
+   ],
+   "art": "Comic-splash IT-park floor at night: rows of dark desks and one green-lit monitor; the cover's caped saffron hero hops onto a desk in a new pose.",
+   "palette": {
+    "ground": "#EEE8F6",
+    "accent": "#0F6E5C"
+   },
+   "follow3": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
+   "textOn": "plate",
+   "coverEcho": {
+    "element": "caped saffron hero",
+    "cover": "the hero flicks the falling week upward on the comic sky",
+    "s3": "the same hero hops onto a dark IT desk beside one lit monitor",
+    "context": "the hero stands for the buyers who lifted IT stocks after a six-day slide"
+   },
+   "followCarrier": "a small plain text footer tag on the lilac plate",
+   "line": "Follow The Rupee Magazine"
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "layout": "magazine-columns",
+   "motif": "bars",
+   "medium": "editor-art",
+   "component": "BODY 2",
+   "who": "sector investors and traders",
+   "cite": "psubk",
+   "heading": "PSU bank and pharma stocks rose while realty and private bank stocks fell",
+   "dek": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%, the biggest moves among sector indices. Nifty Pharma gained 1.48% and Nifty Private Bank lost 0.46%.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Nifty PSU Bank",
+     "value": "9,575.10",
+     "note": "+3.13%, top gainer"
+    },
+    {
+     "name": "Nifty Pharma",
+     "value": "31,693.90",
+     "note": "+1.48%, second gainer"
+    },
+    {
+     "name": "Nifty Realty",
+     "value": "929.70",
+     "note": "-1.83% from the prior close, worst sector"
+    },
+    {
+     "name": "Nifty Private Bank",
+     "value": "31,602.50",
+     "note": "-0.46%, laggard"
+    }
+   ],
+   "fact": "Sector leaders on 18 December: Nifty PSU Bank +3.13% to 9,575.10 and Nifty Pharma +1.48% to 31,693.90 (NSE ind_close_all). Laggards: Nifty Realty −1.83% to 929.70 and Nifty Private Bank −0.46% to 31,602.50. Nifty IT gained 1.35% to 32,692.70. Second source CNBC-TV18 (18 December).",
+   "picture": {
+    "subject": "a pharmacy counter shelf of taped medicine cartons beside a model house on a builder's brochure",
+    "kind": "literal",
+    "why": "pharma up, realty down, as the two shopfronts people know",
+    "medium": "comic splash illustration"
+   },
+   "src": "studio/carousels/postmarket-2026-12-18/build/slide-4.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#141B26",
+    "brand": "#0F6E5C",
+    "swipe": "#465063",
+    "wmBg": "#E2F2EE",
+    "swipeBg": "#E2F2EE"
+   },
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-18/assets/seedream/slide-4-pharmacy-shelf.png"
+   ],
+   "art": "Comic-splash pharmacy shelf of green-and-white cartons beside a small brick-roofed model house on a brochure; flat mint wall clear on the left.",
+   "palette": {
+    "ground": "#E2F2EE",
+    "accent": "#0F6E5C"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "wild",
+   "layout": "numeral-bleed",
+   "motif": "product",
+   "medium": "editor-art",
+   "component": "BODY 3",
+   "who": "Atomberg Technologies and its new shareholders",
+   "cite": "atom",
+   "heading": "Atomberg closed its first day 40% above its IPO band",
+   "dek": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.",
+   "block": "numbered",
+   "items": [
+    "Atomberg's close of ₹178.07 against its ₹127 IPO band",
+    "the premium at which it listed",
+    "the closing price on its first day"
+   ],
+   "fact": "Atomberg Technologies listed and closed its debut day on 18 December at 178.07 (NSE sec_bhavdata_full_18122026.csv), 40.21% above its 127 IPO band; Business Standard and YourStory report the stock listed at a 31% premium and closed 40% higher than the issue price. The debut day was its first session on the exchanges.",
+   "picture": {
+    "subject": "a ceiling fan still spinning in a plain bedroom, a boxed new fan leaning against the wall",
+    "kind": "product",
+    "why": "the debut company's own product as the story's real object",
+    "medium": "comic splash illustration"
+   },
+   "src": "studio/carousels/postmarket-2026-12-18/build/slide-5.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#141B26",
+    "brand": "#0F6E5C",
+    "swipe": "#465063",
+    "wmBg": "#EEE8F6",
+    "swipeBg": "#EEE8F6"
+   },
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-18/assets/seedream/slide-5-fan-box.png"
+   ],
+   "art": "Comic-splash spinning ceiling fan with motion arcs above a blank green boxed new fan leaning on the wall, flat lilac wall on the left.",
+   "palette": {
+    "ground": "#EEE8F6",
+    "accent": "#0F6E5C"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "layout": "split-vertical",
+   "motif": "document",
+   "medium": "editor-art",
+   "component": "BODY 4",
+   "who": "investors in the day's news stocks",
+   "cite": "kotak",
+   "heading": "Kotak's RBI nod and Urban Company's record led the stocks in the news",
+   "dek": "If you own these names: Krsnaa rose 15.39% and Waaree Energies fell 8.28%.",
+   "block": "numbered",
+   "items": [
+    "IndusInd Bank, after the RBI let Kotak Mahindra Bank buy up to 9.99%",
+    "Urban Company, a record close of ₹206.25 with no news trigger",
+    "Krsnaa Diagnostics, the best of these, closing at ₹584.85",
+    "Waaree Energies, a 52-week low at ₹2,119.00 after a scheme update"
+   ],
+   "fact": "Moves in the news on 18 December (NSE sec_bhavdata_full_18122026.csv; second outlet): Kotak Mahindra Bank got the RBI's 18 December letter to buy up to 9.99% of IndusInd Bank, IndusInd closed 1,015.45, +3.02% (Mint, ET); Urban Company closed at a record 206.25, +7.79%, the most in the Nifty 500, on 31.2 million shares, 4.52x its weekly average, +54% this year, with no trigger (Mint, NSE); Krsnaa Diagnostics closed 584.85, +15.39%, the day's best among these names (Moneycontrol 'rise up to 16%'); Waaree Energies closed 2,119.00, -8.28%, a 52-week low after a PM Surya Ghar update (Mint 'crashes 8.36%'); Shriram Finance +2.00% in and Trent -0.78% out of the Sensex from 21 December (NSE, Mint). Crude Brent $88.19, -1.64% from 89.66 on 17 December (Yahoo BZ=F), and the rupee 92.3050, low 92.4875 (ET; Reuters 92.295).",
+   "picture": {
+    "subject": "a shareholder register page open on a teak desk with a broker's stamp pad and a signed letter",
+    "kind": "document",
+    "why": "regulatory nod and index entry as paperwork you can pick up",
+    "medium": "comic splash illustration"
+   },
+   "src": "studio/carousels/postmarket-2026-12-18/build/slide-6.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#141B26",
+    "brand": "#0F6E5C",
+    "swipe": "#465063",
+    "wmBg": "#F9FAFC",
+    "swipeBg": "#F9FAFC"
+   },
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-18/assets/seedream/slide-6-register-desk.png"
+   ],
+   "art": "Comic-splash teak desk with an open register page ruled in blank lines, a green stamp pad and a saffron envelope, flat paper wall on the left.",
+   "palette": {
+    "ground": "#F9FAFC",
+    "accent": "#0F6E5C"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "layout": "timeline-rail",
+   "motif": "calendar",
+   "medium": "editor-art",
+   "component": "BODY 5",
+   "who": "the week ahead",
+   "cite": "fii",
+   "heading": "Foreign funds bought ₹4,126 crore as the week closed",
+   "dek": "If you trade the open on Monday: domestic funds sold ₹151 crore on provisional data.",
+   "block": "bullets",
+   "bullets": [
+    "**Flows:** foreign funds bought ₹4,126 crore, domestic funds sold ₹151 crore, provisional",
+    "**Rupee:** closed at 92.3050 per dollar",
+    "**World:** Wall Street edged higher, while Micron fell 11% on its outlook",
+    "**Next week:** Sensex rejig on 21 December, Vedanta Aluminium buyback board on 22 December"
+   ],
+   "fact": "Flows on 18 December (Financial Express, CNBC-TV18): FII bought 4,126 crore provisional, DII sold 151 crore. Crude Brent $88.19, -1.64% from 89.66 on 17 December (Yahoo BZ=F); rupee 92.3050, low 92.4875 (ET; Reuters 92.295). Wall Street edged higher, Micron fell -11% on its outlook and dragged AI names, Asia mixed (ET, Mint). Next week: Sensex rejig from 21 December, IPOs of Sagar Defence, Krishna Buildspace and Supreet Chemicals with APPL Containers Day 2 at 3.73x, Vedanta Aluminium buyback board meeting 22 December (NSE, Mint).",
+   "picture": {
+    "subject": "a paper desk diary open on Monday's date beside a closed laptop and a cup of tea",
+    "kind": "literal",
+    "why": "the week ahead as one named page on a calendar",
+    "medium": "comic splash illustration"
+   },
+   "src": "studio/carousels/postmarket-2026-12-18/build/slide-7.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#141B26",
+    "brand": "#0F6E5C",
+    "swipe": "#465063",
+    "wmBg": "#EEE8F6",
+    "swipeBg": "#EEE8F6"
+   },
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-18/assets/seedream/slide-7-desk-diary.png"
+   ],
+   "art": "Comic-splash desk diary open on a blank page, closed laptop and a saffron cup of tea with green steam, flat lilac wall on the left.",
+   "palette": {
+    "ground": "#EEE8F6",
+    "accent": "#0F6E5C"
+   }
+  },
+  {
+   "type": "end",
+   "slot": "end-follow",
+   "layout": "centered-poster",
+   "motif": "type",
+   "medium": "archive",
+   "component": "CTA",
+   "who": "The Rupee Magazine readers",
+   "cite": "n50cl",
+   "fact": "Closing card of the 18 December post-market edition; no figures on this slide.",
+   "follow": "Follow The Rupee Magazine for the week Nifty lost and PSU banks won.",
+   "picture": {
+    "subject": "a stack of folded newspapers and a rubber stamp on a bank counter, daylight",
+    "kind": "document",
+    "why": "an archive print of the trading world to close the edition",
+    "medium": "comic splash illustration"
+   },
+   "heading": "Nifty lost the week; PSU banks won Friday",
+   "dek": "One page on Friday's close, before Monday's open.",
+   "line": "Follow The Rupee Magazine for next week's market cards.",
+   "cta": "We read every close for you.",
+   "src": "studio/carousels/postmarket-2026-12-18/build/slide-8.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#141B26",
+    "brand": "#AE3426",
+    "swipe": "#465063",
+    "wmBg": "#F9FAFC",
+    "swipeBg": "#F9FAFC"
+   },
+   "seedreamAssets": [
+    "studio/carousels/postmarket-2026-12-18/assets/seedream/slide-8-newspapers-stamp.png"
+   ],
+   "art": "Comic-splash stack of folded newspapers with grey column blocks and a wooden rubber stamp on a bank counter in daylight, flat paper wall on the left.",
+   "palette": {
+    "ground": "#F9FAFC",
+    "accent": "#AE3426"
+   }
+  }
+ ],
+ "leaderFace": {
+  "none": "Market wrap: the story is Friday's close across Nifty, Sensex and Bank Nifty, not any one company's leaders; no leader is the subject."
+ }
+}

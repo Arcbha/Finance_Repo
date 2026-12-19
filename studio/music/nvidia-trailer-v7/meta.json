@@ -1,0 +1,56 @@
+{
+ "id": "nvidia-trailer-v7",
+ "title": "Comeback \u2014 30 s trailer cue (RM original)",
+ "creator": "Rupee Mechanics (composed in code, studio/reels/nvidia-comeback-trailer/tools/trailer_cue7.py)",
+ "genre": [
+  "trailer",
+  "hybrid orchestral"
+ ],
+ "license": "cc0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "credit": "",
+ "duration": 30.0,
+ "params": {
+  "bpm": 128.0,
+  "key": "E minor \u2192 G major",
+  "drop": 16.406
+ },
+ "sections": {
+  "cosmic open": [
+   0,
+   7.969
+  ],
+  "the past": [
+   9.375,
+   14.766
+  ],
+  "card + riser": [
+   14.766,
+   16.222
+  ],
+  "silence": [
+   16.222,
+   16.406
+  ],
+  "drop + drive (E minor)": [
+   16.406,
+   22.031
+  ],
+  "dip": [
+   22.031,
+   22.969
+  ],
+  "31 % + build": [
+   22.969,
+   24.844
+  ],
+  "colourful end (G major)": [
+   24.844,
+   27.891
+  ],
+  "last hit": [
+   27.891,
+   30
+  ]
+ }
+}

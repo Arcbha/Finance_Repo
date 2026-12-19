@@ -1,0 +1,122 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "16 December · Close",
+   "px": 28,
+   "l": 74,
+   "r": 1006,
+   "t": 124,
+   "b": 158,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 0,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The EU pact ghosted India. The Sensex fell 861.",
+   "px": 100,
+   "l": 74,
+   "r": 1006,
+   "t": 186,
+   "b": 370,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Archivo"
+   ],
+   "lh": 0.92,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The India–EU investment pact ended without a deal.",
+   "px": 44,
+   "l": 74,
+   "r": 1006,
+   "t": 402,
+   "b": 502.3125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.14,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "base-editor-art-x4.png",
+   "nat": [
+    1944,
+    1264
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 2.14,
+   "ok": true
+  },
+  {
+   "src": "option-a-x2.10938.png",
+   "nat": [
+    2700,
+    3375
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.8,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 74,
+   "r": 473.8125,
+   "t": 177,
+   "b": 286,
+   "family": "Archivo",
+   "bridge": 5.25
+  },
+  {
+   "l": 473.8125,
+   "r": 741.921875,
+   "t": 177,
+   "b": 286,
+   "family": "Archivo",
+   "bridge": 5.25
+  },
+  {
+   "l": 741.921875,
+   "r": 941.734375,
+   "t": 177,
+   "b": 286,
+   "family": "Archivo",
+   "bridge": 5.25
+  },
+  {
+   "l": 74,
+   "r": 723.90625,
+   "t": 269,
+   "b": 378,
+   "family": "Archivo",
+   "bridge": 5.25
+  }
+ ],
+ "readerIssues": []
+}

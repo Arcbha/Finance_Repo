@@ -1,0 +1,15 @@
+{
+ "id": "engine-follow-on-slide-3",
+ "kind": "engine",
+ "gate": "Follow on slide 3",
+ "why": "'Follow on slide 3' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-18, evening-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)",
+ "posts": [
+  "midday-2026-12-18",
+  "evening-2026-12-18",
+  "midday-2026-12-19"
+ ],
+ "status": "pending",
+ "created": "2026-12-16T04:44:11Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-19T09:15:02Z"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "engine-date-label",
+ "kind": "engine",
+ "gate": "Date label",
+ "why": "'Date label' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-17, postmarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: cover (slide 1): no \"18 December · Close\" on the render",
+ "posts": [
+  "postmarket-2026-12-17",
+  "postmarket-2026-12-18"
+ ],
+ "status": "pending",
+ "created": "2026-12-18T03:42:34Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-19T09:15:02Z"
+}

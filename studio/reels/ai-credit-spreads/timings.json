@@ -1,0 +1,591 @@
+{
+  "source": "estimate",
+  "scriptHash": "df32a23510c6",
+  "voiceOffset": 0.35,
+  "voiceEnd": 32.112,
+  "duration": 34.312,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 4.417
+    },
+    {
+      "id": "context",
+      "start": 4.417,
+      "end": 13.962
+    },
+    {
+      "id": "price",
+      "start": 13.962,
+      "end": 21.816
+    },
+    {
+      "id": "sowhat",
+      "start": 21.816,
+      "end": 31.439
+    },
+    {
+      "id": "end",
+      "start": 31.439,
+      "end": 34.312
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Your IT stocks: *^up* 15.8% this month.",
+      "start": 0.35,
+      "end": 4.14
+    },
+    {
+      "index": 1,
+      "beat": "context",
+      "text": "But the bond market just *ran* for cover.",
+      "start": 4.537,
+      "end": 7.025
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "Its biggest risk-off in over a year,",
+      "start": 7.322,
+      "end": 9.719
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "says Bloomberg.",
+      "start": 9.773,
+      "end": 10.676
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "The fear: *debt*-fuelled AI spending.",
+      "start": 11.205,
+      "end": 13.411
+    },
+    {
+      "index": 5,
+      "beat": "price",
+      "text": "Thursday, the Nasdaq *_fell* 2.6%.",
+      "start": 14.082,
+      "end": 17.205
+    },
+    {
+      "index": 6,
+      "beat": "price",
+      "text": "TCS, Infosys,",
+      "start": 17.568,
+      "end": 18.795
+    },
+    {
+      "index": 7,
+      "beat": "price",
+      "text": "HCLTech still hold October's *^gains*.",
+      "start": 18.872,
+      "end": 21.389
+    },
+    {
+      "index": 8,
+      "beat": "sowhat",
+      "text": "Ken Griffin warns of a *bubble*.",
+      "start": 21.936,
+      "end": 23.886
+    },
+    {
+      "index": 9,
+      "beat": "sowhat",
+      "text": "Jon Gray: demand is almost *parabolic*.",
+      "start": 24.191,
+      "end": 26.582
+    },
+    {
+      "index": 10,
+      "beat": "sowhat",
+      "text": "The bond market has picked a *side*.",
+      "start": 27.161,
+      "end": 29.386
+    },
+    {
+      "index": 11,
+      "beat": "sowhat",
+      "text": "Your IT stocks haven't.",
+      "start": 29.725,
+      "end": 31.104
+    },
+    {
+      "index": 12,
+      "beat": "end",
+      "text": "Have *you*?",
+      "start": 31.559,
+      "end": 32.112
+    }
+  ],
+  "words": [
+    {
+      "text": "Your",
+      "start": 0.35,
+      "end": 0.636,
+      "clause": 0
+    },
+    {
+      "text": "IT",
+      "start": 0.675,
+      "end": 0.845,
+      "clause": 0
+    },
+    {
+      "text": "stocks:",
+      "start": 0.868,
+      "end": 1.376,
+      "clause": 0
+    },
+    {
+      "text": "up",
+      "start": 1.446,
+      "end": 1.615,
+      "clause": 0
+    },
+    {
+      "text": "fifteen",
+      "start": 1.638,
+      "end": 2.1,
+      "clause": 0
+    },
+    {
+      "text": "point",
+      "start": 2.163,
+      "end": 2.507,
+      "clause": 0
+    },
+    {
+      "text": "eight",
+      "start": 2.554,
+      "end": 2.899,
+      "clause": 0
+    },
+    {
+      "text": "percent",
+      "start": 2.946,
+      "end": 3.407,
+      "clause": 0
+    },
+    {
+      "text": "this",
+      "start": 3.47,
+      "end": 3.756,
+      "clause": 0
+    },
+    {
+      "text": "month.",
+      "start": 3.795,
+      "end": 4.14,
+      "clause": 0
+    },
+    {
+      "text": "But",
+      "start": 4.537,
+      "end": 4.765,
+      "clause": 1
+    },
+    {
+      "text": "the",
+      "start": 4.796,
+      "end": 5.024,
+      "clause": 1
+    },
+    {
+      "text": "bond",
+      "start": 5.055,
+      "end": 5.341,
+      "clause": 1
+    },
+    {
+      "text": "market",
+      "start": 5.38,
+      "end": 5.783,
+      "clause": 1
+    },
+    {
+      "text": "just",
+      "start": 5.838,
+      "end": 6.124,
+      "clause": 1
+    },
+    {
+      "text": "ran",
+      "start": 6.163,
+      "end": 6.391,
+      "clause": 1
+    },
+    {
+      "text": "for",
+      "start": 6.422,
+      "end": 6.65,
+      "clause": 1
+    },
+    {
+      "text": "cover.",
+      "start": 6.681,
+      "end": 7.025,
+      "clause": 1
+    },
+    {
+      "text": "Its",
+      "start": 7.322,
+      "end": 7.55,
+      "clause": 2
+    },
+    {
+      "text": "biggest",
+      "start": 7.581,
+      "end": 8.043,
+      "clause": 2
+    },
+    {
+      "text": "risk-off",
+      "start": 8.106,
+      "end": 8.567,
+      "clause": 2
+    },
+    {
+      "text": "in",
+      "start": 8.63,
+      "end": 8.799,
+      "clause": 2
+    },
+    {
+      "text": "over",
+      "start": 8.822,
+      "end": 9.109,
+      "clause": 2
+    },
+    {
+      "text": "a",
+      "start": 9.148,
+      "end": 9.306,
+      "clause": 2
+    },
+    {
+      "text": "year,",
+      "start": 9.328,
+      "end": 9.719,
+      "clause": 2
+    },
+    {
+      "text": "says",
+      "start": 9.773,
+      "end": 10.059,
+      "clause": 3
+    },
+    {
+      "text": "Bloomberg.",
+      "start": 10.098,
+      "end": 10.676,
+      "clause": 3
+    },
+    {
+      "text": "The",
+      "start": 11.205,
+      "end": 11.433,
+      "clause": 4
+    },
+    {
+      "text": "fear:",
+      "start": 11.464,
+      "end": 11.856,
+      "clause": 4
+    },
+    {
+      "text": "debt-fuelled",
+      "start": 11.909,
+      "end": 12.604,
+      "clause": 4
+    },
+    {
+      "text": "AI",
+      "start": 12.699,
+      "end": 12.868,
+      "clause": 4
+    },
+    {
+      "text": "spending.",
+      "start": 12.891,
+      "end": 13.411,
+      "clause": 4
+    },
+    {
+      "text": "Thursday,",
+      "start": 14.082,
+      "end": 14.707,
+      "clause": 5
+    },
+    {
+      "text": "the",
+      "start": 14.792,
+      "end": 15.02,
+      "clause": 5
+    },
+    {
+      "text": "Nasdaq",
+      "start": 15.051,
+      "end": 15.454,
+      "clause": 5
+    },
+    {
+      "text": "fell",
+      "start": 15.509,
+      "end": 15.795,
+      "clause": 5
+    },
+    {
+      "text": "two",
+      "start": 15.834,
+      "end": 16.062,
+      "clause": 5
+    },
+    {
+      "text": "point",
+      "start": 16.093,
+      "end": 16.438,
+      "clause": 5
+    },
+    {
+      "text": "six",
+      "start": 16.485,
+      "end": 16.713,
+      "clause": 5
+    },
+    {
+      "text": "percent.",
+      "start": 16.744,
+      "end": 17.205,
+      "clause": 5
+    },
+    {
+      "text": "T",
+      "start": 17.568,
+      "end": 17.726,
+      "clause": 6
+    },
+    {
+      "text": "C",
+      "start": 17.748,
+      "end": 17.906,
+      "clause": 6
+    },
+    {
+      "text": "S,",
+      "start": 17.928,
+      "end": 18.192,
+      "clause": 6
+    },
+    {
+      "text": "Infosys,",
+      "start": 18.228,
+      "end": 18.795,
+      "clause": 6
+    },
+    {
+      "text": "H",
+      "start": 18.872,
+      "end": 19.03,
+      "clause": 7
+    },
+    {
+      "text": "C",
+      "start": 19.052,
+      "end": 19.21,
+      "clause": 7
+    },
+    {
+      "text": "L",
+      "start": 19.232,
+      "end": 19.39,
+      "clause": 7
+    },
+    {
+      "text": "Tech",
+      "start": 19.412,
+      "end": 19.698,
+      "clause": 7
+    },
+    {
+      "text": "still",
+      "start": 19.737,
+      "end": 20.082,
+      "clause": 7
+    },
+    {
+      "text": "hold",
+      "start": 20.129,
+      "end": 20.415,
+      "clause": 7
+    },
+    {
+      "text": "October's",
+      "start": 20.454,
+      "end": 20.974,
+      "clause": 7
+    },
+    {
+      "text": "gains.",
+      "start": 21.045,
+      "end": 21.389,
+      "clause": 7
+    },
+    {
+      "text": "Ken",
+      "start": 21.936,
+      "end": 22.164,
+      "clause": 8
+    },
+    {
+      "text": "Griffin",
+      "start": 22.195,
+      "end": 22.656,
+      "clause": 8
+    },
+    {
+      "text": "warns",
+      "start": 22.719,
+      "end": 23.064,
+      "clause": 8
+    },
+    {
+      "text": "of",
+      "start": 23.111,
+      "end": 23.28,
+      "clause": 8
+    },
+    {
+      "text": "a",
+      "start": 23.304,
+      "end": 23.462,
+      "clause": 8
+    },
+    {
+      "text": "bubble.",
+      "start": 23.484,
+      "end": 23.886,
+      "clause": 8
+    },
+    {
+      "text": "Jon",
+      "start": 24.191,
+      "end": 24.419,
+      "clause": 9
+    },
+    {
+      "text": "Gray:",
+      "start": 24.45,
+      "end": 24.842,
+      "clause": 9
+    },
+    {
+      "text": "demand",
+      "start": 24.896,
+      "end": 25.299,
+      "clause": 9
+    },
+    {
+      "text": "is",
+      "start": 25.354,
+      "end": 25.523,
+      "clause": 9
+    },
+    {
+      "text": "almost",
+      "start": 25.546,
+      "end": 25.949,
+      "clause": 9
+    },
+    {
+      "text": "parabolic.",
+      "start": 26.004,
+      "end": 26.582,
+      "clause": 9
+    },
+    {
+      "text": "The",
+      "start": 27.161,
+      "end": 27.389,
+      "clause": 10
+    },
+    {
+      "text": "bond",
+      "start": 27.42,
+      "end": 27.706,
+      "clause": 10
+    },
+    {
+      "text": "market",
+      "start": 27.745,
+      "end": 28.148,
+      "clause": 10
+    },
+    {
+      "text": "has",
+      "start": 28.203,
+      "end": 28.431,
+      "clause": 10
+    },
+    {
+      "text": "picked",
+      "start": 28.462,
+      "end": 28.865,
+      "clause": 10
+    },
+    {
+      "text": "a",
+      "start": 28.92,
+      "end": 29.078,
+      "clause": 10
+    },
+    {
+      "text": "side.",
+      "start": 29.1,
+      "end": 29.386,
+      "clause": 10
+    },
+    {
+      "text": "Your",
+      "start": 29.725,
+      "end": 30.011,
+      "clause": 11
+    },
+    {
+      "text": "IT",
+      "start": 30.05,
+      "end": 30.22,
+      "clause": 11
+    },
+    {
+      "text": "stocks",
+      "start": 30.243,
+      "end": 30.646,
+      "clause": 11
+    },
+    {
+      "text": "haven't.",
+      "start": 30.701,
+      "end": 31.104,
+      "clause": 11
+    },
+    {
+      "text": "Have",
+      "start": 31.559,
+      "end": 31.845,
+      "clause": 12
+    },
+    {
+      "text": "you?",
+      "start": 31.884,
+      "end": 32.112,
+      "clause": 12
+    }
+  ]
+}

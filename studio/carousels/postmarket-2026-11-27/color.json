@@ -1,0 +1,137 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "down ~1%, Sensex -989, Nifty 25,607: a broad, orderly slide after a record month, not a crash; drained and cool, not shouty red",
+  "news": "macro close: weak rupee, firm crude, Fed-hike fear; sober, end-of-day temperature",
+  "brand": "no single company; any logo stays in its plate, never sets a token",
+  "sector": "broad index, crude, currency: night ink, the warm ember of oil on the horizon, one cold falling-star line",
+  "moment": "Fri 27 Nov, after the 15:30 close: dusk turning to night over Dalal Street, the session going out",
+  "hook_word": "SLIPPED / CLOSE: a star falling across a darkening sky, a cold streak, plus the ember of what burned"
+ },
+ "theme": "nightfall-ink",
+ "accent": "#5CE1FF",
+ "counter": "#E8845A",
+ "gain": "#8EE6B4",
+ "loss": "#E8845A",
+ "ground": ["#081428", "#0F1F3D"],
+ "base": "#081428",
+ "type": "#EEF1F8",
+ "type_soft": "#A3AECB",
+ "tint": "#1E2C55",
+ "plate": "#12203F",
+ "hairline": "rgba(238,241,248,0.18)",
+ "explainer": {
+  "ground": ["#E6E8EE", "#DADFE8"],
+  "type": "#0E1530",
+  "accent_role": "deep cyan #006580 as ink/line (index line, key numbers); on dark slides the bright #5CE1FF glow",
+  "counter_role": "ember terracotta marks what fell and what rose against India (crude, dollar): #E8845A on night, #A8461F on moon-ash"
+ },
+ "cover": {
+  "sky": ["#060E1E", "#0F1F3D", "#22346A", "#3F5A9A", "#8A9CC8", "#E8845A", "#F3B48E"],
+  "sky_note": "storybook nightfall, top to horizon: night ink, deep navy, dusk cobalt, slate blue, haze, then a thin ember band of crude/city glow at the horizon (under 12% of the frame); speckled stars in #EEF1F8 at 25-55% alpha, upper half only",
+  "streak": ["#5CE1FF", "#B8F2FF", "#EEF1F8"],
+  "streak_note": "one falling-star streak in cyan: the day's line going down; the only neon on the cover, 3-6% of the frame",
+  "land": ["#0B1630", "#14244A", "#2A2F4F"],
+  "land_note": "silhouetted skyline / dunes in near-night blues, rim-lit faintly by the ember band",
+  "title": "#EEF1F8",
+  "kicker": "#5CE1FF",
+  "date_label": "#A3AECB",
+  "accent_share": "cyan owns the falling streak and one hero number; ember owns the horizon band and the -989; nothing else saturated"
+ },
+ "grade_vf": "eq=contrast=1.05:saturation=1.03:gamma=0.98,colorbalance=rs=-0.02:bs=0.04:rh=0.03:bh=-0.01,vignette=PI/6,noise=alls=5:allf=t",
+ "slides": {
+  "2": {
+   "ground": ["#22346A", "#1E2C55"],
+   "ink": "#EEF1F8",
+   "soft": "#B9C3DD",
+   "accent": "#5CE1FF",
+   "gain": "#8EE6B4",
+   "loss": "#F3B48E",
+   "shape": ["#3F5A9A", "#0F1F3D", "#5CE1FF"],
+   "palette": {"ground": "#22346A", "accent": "#5CE1FF"}
+  },
+  "3": {
+   "ground": ["#E6E8EE", "#DADFE8"],
+   "ink": "#0E1530",
+   "soft": "#414B66",
+   "accent": "#8F3A18",
+   "gain": "#1D6B45",
+   "loss": "#8F3A18",
+   "shape": ["#8A9CC8", "#22346A", "#E8845A"],
+   "palette": {"ground": "#E6E8EE", "accent": "#8F3A18"},
+   "follow": "#006580"
+  },
+  "4": {
+   "ground": ["#0F1F3D", "#22346A"],
+   "ink": "#EEF1F8",
+   "soft": "#B9C3DD",
+   "accent": "#5CE1FF",
+   "gain": "#8EE6B4",
+   "loss": "#E8845A",
+   "shape": ["#3F5A9A", "#081428", "#5CE1FF"],
+   "palette": {"ground": "#0F1F3D", "accent": "#5CE1FF"}
+  },
+  "5": {
+   "ground": ["#C9D2E6", "#BCC7DF"],
+   "ink": "#081428",
+   "soft": "#22346A",
+   "accent": "#8F3A18",
+   "gain": "#1D6B45",
+   "loss": "#5A1F0A",
+   "shape": ["#22346A", "#A8461F", "#5CE1FF"],
+   "palette": {"ground": "#C9D2E6", "accent": "#8F3A18"}
+  },
+  "6": {
+   "ground": ["#060E1E", "#12203F"],
+   "ink": "#EEF1F8",
+   "soft": "#A3AECB",
+   "accent": "#5CE1FF",
+   "gain": "#8EE6B4",
+   "loss": "#E8845A",
+   "shape": ["#1E2C55", "#E8845A", "#5CE1FF"],
+   "palette": {"ground": "#060E1E", "accent": "#5CE1FF"}
+  },
+  "7": {
+   "ground": ["#F1F2F6", "#E6E8EE"],
+   "ink": "#0E1530",
+   "soft": "#414B66",
+   "accent": "#5A1F0A",
+   "gain": "#1D6B45",
+   "loss": "#5A1F0A",
+   "shape": ["#8A9CC8", "#0E1530", "#006580"],
+   "palette": {"ground": "#F1F2F6", "accent": "#5A1F0A"}
+  },
+  "8": {
+   "ground": ["#E8845A", "#F3B48E"],
+   "ink": "#081428",
+   "soft": "#1E2C55",
+   "accent": "#081428",
+   "gain": "#1D6B45",
+   "loss": "#5A1F0A",
+   "shape": ["#081428", "#22346A", "#EEF1F8"],
+   "palette": {"ground": "#E8845A", "accent": "#081428"}
+  },
+  "9": {
+   "ground": ["#22346A", "#22346A"],
+   "ink": "#EEF1F8",
+   "soft": "#B9C3DD",
+   "accent": "#5CE1FF",
+   "gain": "#8EE6B4",
+   "loss": "#E8845A",
+   "shape": ["#3F5A9A", "#0F1F3D", "#5CE1FF"],
+   "palette": {"ground": "#22346A", "accent": "#5CE1FF"},
+   "chromeColors": {"wm": "#B9C3DD", "brand": "#EEF1F8", "swipe": "#5CE1FF"},
+   "chromeInk": "light"
+  }
+ },
+ "approved": [
+  "#060E1E", "#081428", "#0B1630", "#0E1530", "#0F1F3D", "#12203F", "#14244A", "#1E2C55", "#22346A", "#2A2F4F",
+  "#3F5A9A", "#414B66", "#8A9CC8", "#A3AECB", "#B9C3DD", "#BCC7DF", "#C9D2E6", "#DADFE8", "#E6E8EE", "#F1F2F6", "#EEF1F8",
+  "#5CE1FF", "#B8F2FF", "#006580", "#00566D",
+  "#E8845A", "#F3B48E", "#A8461F", "#8F3A18", "#5A1F0A",
+  "#8EE6B4", "#1D6B45",
+  "rgba(238,241,248,0.18)", "rgba(238,241,248,0.55)", "rgba(238,241,248,0.25)", "rgba(8,20,40,0.6)"
+ ],
+ "why": "Nightfall ink: the session goes out like a storybook dusk. Deep navy night ground, one cold cyan falling-star line as the thread (glow on night, deep-cyan ink on moon-ash slides), and a terracotta ember that marks what fell and what burned (crude, the dollar) instead of shouty red: a 1% slide reads drained and sober. Moves off today's premarket citron/rose/graphite-teal and off the amber, gold, emerald and red-paper posts before it. Contrast: EEF1F8 on 081428 ~17:1, cyan ~12:1, ember ~6.7:1; 006580 on E6E8EE ~5.3:1, A8461F on E6E8EE ~4.8:1, 081428 on E8845A ~6.7:1.",
+ "previous": "premarket-2026-11-27 (first-light citron, rose counter, graphite-teal) - no shared accent, counter or ground"
+}

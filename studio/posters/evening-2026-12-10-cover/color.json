@@ -1,0 +1,87 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no price: Tata Sons is unlisted; the story is a deadline (11 Dec 2026 to file a listing plan) and a route, not a number",
+  "news": "the RBI refused Tata Sons' request to give up its core-investment-company registration and gave it till 11 December to file a plan to list within six months of shareholder approval",
+  "brand": "Tata's corporate blue is never carried (no third-party identity on our chrome); the RBI is named in words only, no seal colour",
+  "sector": "a holding company, a house of trusts; the cover world is a grainy gouache storybook sky (option a) or a station concourse split-flap board (option c)",
+  "moment": "evening deep dive; no clock world, no sun, no moon, no dusk-as-idea (the lilac is the storybook sky's colour, not the hour)",
+  "hook_word": "ONE DAY: plum #8A1F6B as type, 7.0:1 on the lilac ground",
+  "editor_request": null
+ },
+ "seeds": {
+  "from": "editor-art + library",
+  "art": "bookmarks/20261126-173349-shots/01.jpg",
+  "used": ["p0461", "p0459", "p0016"],
+  "how": "Relationship from the bookmark: grainy gouache myth spreads, pink and sky-blue clouds, one dark figure group (the magpies) against a pale sky, a warm saffron light. p0461 (ink navy · purple · orchid · pale) gives the frame and the spike: navy #15173D warmed to aubergine ink #231A33; purple #982598 deepened and reddened to plum #8A1F6B (the tension word, the RBI's ribbon); orchid dropped; pale #F1E9E9 cooled to paper #FAF7FD. p0459 (pink · butter · sky · blue) gives the picture: pink #FE9EC7 softened to cloud rose #EFA3C3, sky #89D4FF greyed to #8CC6EE, picture only; butter and blue dropped. p0016 (coral · sunflower · jade · cerulean · deep teal) gives the counter: sunflower #FFD166 burnt to lantern saffron #E39A2D (light, the market's glow, type only on ink). Grounds are new lilac mist (hue 306, not in any seed). Only one token (paper) sits within ΔE 6 of one seed."
+ },
+ "theme": "lilac-storybook-sky-plum-ribbon-saffron-lantern",
+ "accent": "#8A1F6B",
+ "accent_type": "#8A1F6B",
+ "counter": "#E39A2D",
+ "rose": "#EFA3C3",
+ "sky": "#8CC6EE",
+ "gain": "#8A1F6B",
+ "loss": "#8A1F6B",
+ "ground": ["#EEE8F6", "#E3DAF0"],
+ "ground_mid": "#E3DAF0",
+ "ground_step": "#E3DAF0",
+ "type": "#231A33",
+ "type_soft": "#5D5470",
+ "paper": "#FAF7FD",
+ "ink": "#231A33",
+ "plate": "#FAF7FD",
+ "plate_type": "#231A33",
+ "hairline": "rgba(35,26,51,0.16)",
+ "scrim": "rgba(238,232,246,0.88)",
+ "grade_vf": "eq=contrast=1.03:saturation=1.02:gamma=1.0,colorbalance=rs=0.004:gs=-0.004:bs=0.006,noise=alls=4:allf=t",
+ "brightness_band": "every page ground is light lilac mist, outside the retired earth band (hue 306, Lab: ground L*92.8 C7.6, step L*88.3 C12.0, paper L*97.6 C3.3). No dark page, no navy velvet ground (V-04), no alternating dark/light (E218 rests). Plum, saffron, rose and sky live in the picture and the type, never as a full page ground; the follow slide stays on lilac paper.",
+ "roles": {
+  "plum #8A1F6B": "the tension and the regulator's demand: 'one day', the ribbon on the RBI's scroll, the one refused/sealed thing per slide; type ≥ 6.2:1 on both grounds",
+  "saffron #E39A2D": "the market's light: lanterns of the town below / station lamps; the 'route' line on slide 6; never type on the lilac (low contrast), type only on ink plates (7.0:1)",
+  "rose #EFA3C3": "storybook clouds, robe folds; picture only",
+  "sky #8CC6EE": "storybook sky and water; picture only",
+  "ink #231A33": "headlines, body, the magpies' black",
+  "soft #5D5470": "kickers, sub lines, swipe (5.2:1 on step)"
+ },
+ "fonts_note": "option a: display Fraunces is midday's; use a storybook-title serif with ink-trap warmth (e.g. Recoleta/Young Serif class from library.css, check the registry) at 600, body Inter 500/600 · option c: display a condensed grotesk in the split-flap's own lettering class (e.g. Oswald/Bebas class), body Inter 500. Not colours; recorded for Sol.",
+ "cover": {
+  "ground": "#EEE8F6",
+  "ground_mid": "#E3DAF0",
+  "headline": "#231A33",
+  "tension": "#8A1F6B",
+  "sub": "#5D5470",
+  "ornament": ["#EFA3C3", "#8CC6EE", "#E39A2D", "#FAF7FD"],
+  "note": "option a: grainy gouache sky in lilac/rose/sky, magpies ink-black with white bellies, the courier's scroll ribbon plum, the town's lanterns saffron; headline ink 13.8:1 on the still lilac cloud band, 'one day' plum 7.0:1. Option c: split-flap board black (neutral) with paper-white flaps, the Tata Sons row's flaps carry one plum stripe, station lamps saffron, the hall's haze lilac; headline on a lilac-paper band below the board."
+ },
+ "explainer": {
+  "ground": ["#EEE8F6", "#E3DAF0"],
+  "type": "#231A33",
+  "accent_role": "plum = what the regulator asks and what is blocked (the refusal, the sealed seventh entity, the deadline)",
+  "counter_role": "saffron = the market and the route out (the lanterns, the new-shares + sale road); on ink plates only as type"
+ },
+ "slides": {
+  "1": {"palette": {"ground": "#EEE8F6", "accent": "#8A1F6B"}, "ink": "#231A33", "counter": "#E39A2D", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "cover, see cover{}"},
+  "2": {"palette": {"ground": "#FAF7FD", "accent": "#8A1F6B"}, "ink": "#231A33", "counter": "#E39A2D", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "definition plate: what a core investment company is; the registration slip, its one key phrase underlined in plum"},
+  "3": {"palette": {"ground": "#E3DAF0", "accent": "#8A1F6B"}, "ink": "#231A33", "counter": "#E39A2D", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "signature-follow: the cover's character in a new pose (option a: the courier turned back at the gate, the surrender request returned with a plum ribbon); follow footer in plum, 6.2:1 on step"},
+  "4": {"palette": {"ground": "#EEE8F6", "accent": "#8A1F6B"}, "ink": "#231A33", "counter": "#E39A2D", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "two sides on one board: the stay-private side in rose/lilac shade, the want-out side lit saffron; words only, no figures"},
+  "5": {"palette": {"ground": "#FAF7FD", "accent": "#8A1F6B"}, "ink": "#231A33", "counter": "#E39A2D", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "wild: seven holders, one sealed in plum; the other six neutral paper/ink"},
+  "6": {"palette": {"ground": "#E3DAF0", "accent": "#E39A2D"}, "ink": "#231A33", "counter": "#8A1F6B", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "route: saffron road of light (new shares + a sale by holders) in the picture; '6 months' type in plum; saffron type only on an ink plate"},
+  "7": {"palette": {"ground": "#EEE8F6", "accent": "#8A1F6B"}, "ink": "#231A33", "counter": "#E39A2D", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "closing statement in ink on lilac grain; 'which way' in plum"},
+  "8": {"palette": {"ground": "#FAF7FD", "accent": "#8A1F6B"}, "ink": "#231A33", "counter": "#E39A2D", "chromeColors": {"wm": "#231A33", "brand": "#8A1F6B", "swipe": "#5D5470"}, "note": "solo follow on lilac paper, never a solid colour card (E218 rests)"}
+ },
+ "contrast": {
+  "ink/ground": 13.8, "ink/step": 12.3, "ink/paper": 15.6,
+  "soft/ground": 5.9, "soft/step": 5.2, "soft/paper": 6.7,
+  "plum/ground": 7.0, "plum/step": 6.2, "plum/paper": 8.0,
+  "saffron/ink": 7.0, "plum/rose": 4.3
+ },
+ "rejected": [
+  "blush ground + red + teal (midday-2026-12-10's palette, same day)",
+  "sage/green grounds (postmarket-2026-12-10, postmarket-2026-12-04)",
+  "teal ground + orange (premarket-2026-12-09)",
+  "navy + yellow (carousel-20261205; V-04 navy velvet)",
+  "Tata blue (third-party identity)"
+ ],
+ "approved": []
+}

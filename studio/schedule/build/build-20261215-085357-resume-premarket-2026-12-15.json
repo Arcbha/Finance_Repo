@@ -1,0 +1,48 @@
+{
+  "slug": "premarket-2026-12-15",
+  "kind": "resume",
+  "from_updated": "2026-12-15T01:40:39Z",
+  "by": "stall-retry",
+  "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage picks-partial with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Flash hit its 650k-token cap in the picks stage (38 calls); news/inbox/premarket-2026-12-15 holds only the first link's article, no picks list or second sources. Needs a Sol coordinator to pick 4–5 stories from news/morning/2026-12-15/candidates.md.",
+  "added": "2026-12-15T08:53:57+05:30",
+  "status": "failed",
+  "kicked_at": "2026-12-15T08:53:57+05:30",
+  "started": "2026-12-15T08:56:27+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-15T09:07:09+05:30",
+  "cost": {
+    "session_pct": 26.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 26.0,
+        "weekly_pct": 2.0,
+        "minutes": 13.8
+      }
+    },
+    "tokens": {
+      "input": 94,
+      "output": 37944,
+      "cache_read": 4347920,
+      "cache_write": 213481,
+      "total": 4599439
+    },
+    "minutes": 13.8,
+    "failovers": 0,
+    "finished": "2026-12-15T03:37:01+00:00",
+    "kind": "resume",
+    "total_pct": 28.0,
+    "runs": 2
+  },
+  "error": "Picks verified, palette + cover-strategy done, Seedream works. Flash hit its token cap in cover-options (45 calls); cover stills a/c not yet rendered. Needs a fresh coordinator to finish stage cover-options (brief: cover-strategy.md, poster.py render+concepts, carousel.py --options)."
+}

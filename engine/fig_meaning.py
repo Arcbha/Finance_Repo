@@ -1,0 +1,186 @@
+"""engine/fig_meaning.py — what a figure SAYS, not only its digits (2026-12-18 review: the fact pack accepted "+5%" when both
+sources printed "−5%"; a slide turned "Micron fell 5%" into "rose 5%" because another company rose elsewhere in the pack).
+
+A figure is read in its clause: (number, unit, currency, direction, entities). Direction is the figure's sign, else the
+direction word of its own clause (rose/fell/weaker …); entities are the clause's proper names (Micron, Nasdaq, Rupee).
+compare(new, refs) says what a new text changes about figures the references state: sign/direction, unit, currency, and —
+when the same number belongs to several names — whose figure it is. Used by fact_pack.check (a source backs a fact only if it
+says the same thing), slide_build (only the slide's cited facts) and repair.meaning_problem.
+"""
+import re
+
+FIG = re.compile(r"([+\-−–]?)\s?([₹$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|x\b|pts|points|"
+                 r"tn\b|trillion)?", re.I)
+UP = re.compile(r"\b(rose|rise|rises|rising|up|gain|gains|gained|gaining|higher|jump|jumped|jumps|surge|surged|surges|climb|climbed|"
+                r"climbs|rally|rallied|rallies|advance|advanced|soar|soared|added|stronger|strengthened|beat|increase|increased)\b", re.I)
+DOWN = re.compile(r"\b(fell|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|declines|slump|slumped|slid|slide|"
+                  r"lose|lost|loses|losing|sank|sink|plunge|plunged|tumble|tumbled|shed|weaker|weakened|cut|decrease|decreased|"
+                  r"crash|crashed|dipped|dip)\b", re.I)
+NEG = re.compile(r"\b(not|no|never|without)\b|n't", re.I)
+CLAUSE = re.compile(r"(?<=[.!?;])\s+|\n|,\s|\s[—–]\s|\s(?:and|but|while|whereas|after|before|as|vs\.?|versus|despite|though|although|even as)\s", re.I)
+NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "That", "These", "Those", "Shares", "Stocks", "Stock",
+            "Share", "Index", "Its", "Their", "Your", "You", "We", "Our", "What", "Why", "How", "When", "If", "So", "Then", "Up",
+            "Down", "After", "Before", "Over", "Under", "From", "To", "Of", "By", "With", "Today", "Yesterday", "Tomorrow",
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Jan", "Feb", "Mar", "Apr", "May",
+            "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "January", "February", "March", "April", "June", "July",
+            "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4"}
+NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
+UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trillion": "tn"}
+
+
+SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n")
+
+
+def clauses(text):
+    return [c for c in CLAUSE.split(str(text or "")) if c and c.strip()]
+
+
+def named_clauses(text):
+    """(clause, names): a clause without a name carries the sentence's last one ("GIFT Nifty was at 25,781, up 0.29%")"""
+    out = []
+    for sent in SENTENCE.split(str(text or "")):
+        last = set()
+        for c in clauses(sent):
+            n = canon(names(c), c) or last
+            last = n
+            out.append((c, n))
+    return out
+
+
+def names(clause):
+    return {w.strip(".'’") for w in NAME.findall(clause) if w.strip(".'’") not in NOT_NAME}
+
+
+# one name, many spellings (2026-12-18 discovery bench: 0 of 9 facts verified — the fact said "FIIs", the source "foreign
+# portfolio investors"; "Nifty" vs "Nifty50"). Lower-case keys; a phrase is looked up in the clause, a word in its names.
+ALIASES = {
+    "fii": ("fii", "fiis", "fpi", "fpis", "foreign institutional investors", "foreign portfolio investors", "foreign investors",
+            "overseas investors"),
+    "dii": ("dii", "diis", "domestic institutional investors", "domestic institutions", "domestic investors"),
+    "nifty": ("nifty", "nifty50", "nifty 50", "nse nifty"),
+    "sensex": ("sensex", "bse sensex", "s&p bse sensex"),
+    "rbi": ("rbi", "reserve bank", "reserve bank of india"),
+    "us": ("us", "u.s", "u.s.", "united states", "america"),
+    "nasdaq": ("nasdaq", "nasdaq composite"),
+    "dow": ("dow", "dow jones", "djia"),
+    "s&p 500": ("s&p", "s&p 500", "s&p500"),
+    "rupee": ("rupee", "inr", "₹"),
+    "dollar": ("dollar", "usd", "greenback"),
+    "brent": ("brent", "brent crude"),
+    "gift nifty": ("gift", "gift nifty", "sgx nifty"),
+}
+_ALIAS = {v: k for k, vs in ALIASES.items() for v in vs}
+
+
+def canon(names_, clause=""):
+    """the canonical names of a clause: aliases folded, plurals and possessives dropped, phrases read from the clause"""
+    out = set()
+    for n in names_:
+        w = n.lower().strip(".'’")
+        w = re.sub(r"['’]s$", "", w)
+        out.add(_ALIAS.get(w) or _ALIAS.get(w[:-1] if w.endswith("s") and len(w) > 3 else w) or
+                (w[:-1] if w.endswith("s") and len(w) > 3 else w))
+    low = f" {clause.lower()} "
+    for phrase, key in _ALIAS.items():
+        if " " in phrase and f" {phrase} " in low:
+            out.add(key)
+    return out
+
+
+CHANGE = ("%", "bps", "pts")
+
+
+def direction(sign, clause, unit=""):
+    """a sign is a direction; a direction WORD belongs to a change (%, bps, points), never to an amount or a level
+    ("fell 9% despite a ₹965 crore buyback": the buyback did not fall)"""
+    if sign in ("+",):
+        return "+"
+    if sign in ("-", "−", "–"):
+        return "-"
+    if unit not in CHANGE:
+        return None
+    if NEG.search(clause):
+        return None                       # "did not fall 5%": no direction claimed
+    up, down = bool(UP.search(clause)), bool(DOWN.search(clause))
+    return "+" if up and not down else "-" if down and not up else None
+
+
+def read(text, skip=None):
+    """[{num, unit, cur, dir, names, clause}] for every figure of the text (skip: a regex of non-figures, e.g. dates)"""
+    out = []
+    for c, who in named_clauses(text):
+        cc = skip.sub(" ", c) if skip else c
+        for sign, cur, num, unit in FIG.findall(cc):
+            n = num.replace(",", "").rstrip(".")
+            u = (unit or "").lower()
+            if len(n.replace(".", "")) < 2 and not u:      # lone digits ("3 banks", "2 days") are not figures to check
+                continue
+            out.append({"num": n, "unit": UNIT.get(u, u), "cur": cur, "dir": direction(sign, cc, UNIT.get(u, u)), "names": who, "clause": c.strip()})
+    return out
+
+
+def same_number(a, b):
+    """b equals a, or b is a rounded to b's last printed digit ("4.1%" for 4.14%, "24,420" for 24,420.18): a text may round
+    its source, never print digits the source does not have"""
+    from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+    try:
+        source, printed = Decimal(a), Decimal(b)
+        return source.is_finite() and printed.is_finite() and source.quantize(printed, rounding=ROUND_HALF_UP) == printed
+    except InvalidOperation:
+        return False
+
+
+def match(f, refs, strict=False):
+    """the reference figures that state f's number — narrowed to f's own name when the number belongs to several names
+    (strict: a named figure must be the same name's in the reference)"""
+    cands = [r for r in refs if same_number(r["num"], f["num"])]
+    named = [r for r in cands if f["names"] & r["names"]]
+    if strict and f["names"]:
+        # the owner may be named a clause away in the source ("Foreign investors were net sellers, offloading ₹3,000 crore")
+        return named
+    return named or cands
+
+
+def conflict(f, cands, strict=False):
+    """'' when some candidate says what f says; else the reason (strict: unit and currency must be printed alike)"""
+    if not cands:
+        return ""
+    units = [r for r in cands if r["unit"] == f["unit"] or not strict and (not f["unit"] or not r["unit"])]
+    if not units:
+        return f"{f['num']}{f['unit']} changes its unit (sources: {cands[0]['num']}{cands[0]['unit']})"
+    curs = [r for r in units if r["cur"] == f["cur"] or not strict and (not f["cur"] or not r["cur"])]
+    if not curs:
+        return f"{f['cur']}{f['num']} changes its currency"
+    if f["dir"]:
+        stated = [r for r in curs if r["dir"]]
+        if strict and not stated:
+            return "no direction confirmed in the source"
+        if stated and not any(r["dir"] == f["dir"] for r in stated):
+            word = "up" if f["dir"] == "+" else "down"
+            return f"“{f['clause'][:60]}” says {f['num']}{f['unit']} went {word}; the source says the opposite"
+    return ""
+
+
+def compare(new_text, ref_texts, skip=None):
+    """problems a new text makes with figures the references state (numbers the references never print are not judged here)"""
+    refs = [r for t in ref_texts for r in read(t, skip)]
+    out = []
+    for f in read(new_text, skip):
+        why = conflict(f, match(f, refs))
+        if why and why not in out:
+            out.append(why)
+    return out
+
+
+def backs(fact_text, source_text, skip=None):
+    """a source backs a fact when it prints every figure of the fact saying the same thing (sign, unit, currency, direction),
+    and names whoever the fact's figure belongs to"""
+    figs = read(fact_text, skip)
+    if not figs:
+        return False
+    refs = read(source_text, skip)
+    for f in figs:
+        cands = match(f, refs, strict=True)
+        if not cands or conflict(f, cands, strict=True):
+            return False
+    return True

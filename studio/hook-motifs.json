@@ -1,0 +1,236 @@
+{
+ "_doc": "Signature motifs of hook references: things a reel may NOT reuse (AGENTS.md → References; T44). hook_check matches these words in shotlist opener.moves. Add one entry per hook reference when it is studied.",
+ "ig-DfEBI1SFOQS": [
+  "leading dot",
+  "dot leader",
+  "particle",
+  "comet",
+  "pulse",
+  "spark",
+  "splat",
+  "drips",
+  "halftone",
+  "dot-matrix",
+  "dot matrix",
+  "monitor in a dark room"
+ ],
+ "ig-DfTc6X5qyPJ": [
+  "POV caption",
+  "swatch row",
+  "palette pills",
+  "pastel gradient flip",
+  "dark to pastel cut"
+ ],
+ "_families": {
+  "_doc": "Move families: different words, same idea. hook_check maps each declared opener move to these families; a hook may not reuse a family any registered hook (studio/hook-registry.json) or hook reference already used in that slot.",
+  "travelling-light": [
+   "dot",
+   "particle",
+   "comet",
+   "pulse",
+   "spark",
+   "orb",
+   "bead",
+   "signal",
+   "light point",
+   "firefly",
+   "tracer",
+   "cursor"
+  ],
+  "splat-spray": [
+   "splat",
+   "splash",
+   "spray",
+   "drip",
+   "ink burst",
+   "paint"
+  ],
+  "zoom-slam": [
+   "slam",
+   "zoom through",
+   "punch in",
+   "crash zoom"
+  ],
+  "flash-cut": [
+   "white flash",
+   "flash frame",
+   "flash to black",
+   "flash"
+  ],
+  "wire-board": [
+   "circuit",
+   "pcb",
+   "trace",
+   "wire",
+   "board"
+  ],
+  "dot-ground": [
+   "halftone",
+   "dot-matrix",
+   "dot matrix",
+   "dot grid",
+   "dotted"
+  ],
+  "letter-build": [
+   "letter by letter",
+   "letter-by-letter",
+   "typewriter",
+   "per letter",
+   "printed",
+   "exposure"
+  ],
+  "squash-exit": [
+   "squash",
+   "collapse to a line",
+   "line exit"
+  ],
+  "flip-board": [
+   "split-flap",
+   "flap",
+   "flip board"
+  ],
+  "tile-wall": [
+   "tile",
+   "heatmap wall",
+   "grid of tiles"
+  ],
+  "stamp": [
+   "stamp",
+   "stamped"
+  ],
+  "whip": [
+   "whip"
+  ],
+  "glass": [
+   "glass",
+   "frosted",
+   "refract"
+  ],
+  "shatter": [
+   "shatter",
+   "fracture",
+   "crack"
+  ],
+  "light-sweep": [
+   "light sweep",
+   "raking light",
+   "lens flare",
+   "light leak"
+  ],
+  "launch": [
+   "launch",
+   "stretch",
+   "rocket",
+   "streaks up"
+  ],
+  "prop-carrier": [
+   "prop carrier",
+   "word on object",
+   "carrier object",
+   "sticker prop"
+  ],
+  "extruded-type": [
+   "extrude",
+   "extruded",
+   "3d type",
+   "stacked type",
+   "hard shadow"
+  ],
+  "sparkle-sticker": [
+   "sparkle",
+   "star burst",
+   "sticker",
+   "twinkle"
+  ],
+  "bbox-annotation": [
+   "bbox",
+   "bounding box",
+   "annotation",
+   "callout label",
+   "tracking box"
+  ],
+  "letter-dropout": [
+   "letter dropout",
+   "letters vanish",
+   "missing letters",
+   "gap letters"
+  ],
+  "collage-burst": [
+   "collage",
+   "tile pile",
+   "image burst",
+   "pile of tiles",
+   "pip stack"
+  ],
+  "grade-presets": [
+   "datamosh",
+   "dither",
+   "crt",
+   "duotone preset",
+   "filter preset",
+   "treatment label"
+  ],
+  "stutter-cut": [
+   "stutter",
+   "2-frame cut",
+   "rhythm cut",
+   "rapid cuts"
+  ],
+  "perspective-type": [
+   "perspective",
+   "3d tilt",
+   "warped type",
+   "skewed type",
+   "rotatey"
+  ],
+  "blur-smear": [
+   "smear",
+   "motion blur",
+   "ghost trail",
+   "blur-in"
+  ],
+  "glyph-mask-transition": [
+   "glyph mask",
+   "letter fills",
+   "letter transition",
+   "glyph scale"
+  ],
+  "conveyor-plates": [
+   "conveyor",
+   "plate row",
+   "belt",
+   "lateral slide"
+  ],
+  "hairline-grid": [
+   "hairline",
+   "crosshair",
+   "crosshair ticks",
+   "registration marks"
+  ],
+  "dark-light-swap": [
+   "dark to light",
+   "light to dark",
+   "canvas swap",
+   "colour swap"
+  ],
+  "macro-snap": [
+   "macro",
+   "extreme close",
+   "snap out"
+  ],
+  "cutout-pileup": [
+   "pile-up",
+   "cutout stack",
+   "sticker pile",
+   "tile cluster",
+   "image pop"
+  ],
+  "blurred-list-reveal": [
+   "blurred list",
+   "unblur row",
+   "numbered board",
+   "row highlight"
+  ]
+ },
+ "_principle": "The library expands the horizon; it never limits creativity. Families are directions to invent within and beyond; reference motifs are off-limits as copies."
+}

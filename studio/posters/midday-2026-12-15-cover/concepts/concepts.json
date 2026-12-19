@@ -1,0 +1,28 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The amber lamp",
+   "idea": "The middle light makes a neutral rating visible.",
+   "html": "a.html",
+   "src": "studio/posters/midday-2026-12-15-cover/concepts/a.jpg",
+   "slides_src": [],
+   "seedreamAsset": "studio/posters/midday-2026-12-15-cover/assets/seedream/option-a.png"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Turned down, still burning",
+   "idea": "GAIL’s gas flame brings the business into the story.",
+   "beats": "The burner turns the company’s product into the rating metaphor.",
+   "html": "c.html",
+   "src": "studio/posters/midday-2026-12-15-cover/concepts/c.jpg",
+   "slides_src": [],
+   "seedreamAsset": "studio/posters/midday-2026-12-15-cover/assets/seedream/option-c2.png"
+  }
+ ],
+ "chosen": "c",
+ "why": "Editor selected the blue gas flame.",
+ "editor_pick": "c"
+}

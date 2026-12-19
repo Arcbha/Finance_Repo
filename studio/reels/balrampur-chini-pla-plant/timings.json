@@ -1,0 +1,792 @@
+{
+  "source": "estimate",
+  "scriptHash": "38443f388e3a",
+  "voiceOffset": 0.35,
+  "voiceEnd": 42.487,
+  "duration": 44.687,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.166
+    },
+    {
+      "id": "price",
+      "start": 5.166,
+      "end": 11.048
+    },
+    {
+      "id": "proof",
+      "start": 11.048,
+      "end": 24.845
+    },
+    {
+      "id": "turn",
+      "start": 24.845,
+      "end": 32.873
+    },
+    {
+      "id": "sowhat",
+      "start": 32.873,
+      "end": 38.718
+    },
+    {
+      "id": "end",
+      "start": 38.718,
+      "end": 44.687
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Balrampur Chini, a sugar mill,",
+      "start": 0.35,
+      "end": 2.482
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "is betting ₹3,080 Cr on *plastic*.",
+      "start": 2.535,
+      "end": 4.623
+    },
+    {
+      "index": 2,
+      "beat": "price",
+      "text": "Its stock is *up* 52% in a year.",
+      "start": 5.286,
+      "end": 8.095
+    },
+    {
+      "index": 3,
+      "beat": "price",
+      "text": "But that plant isn't *running* yet.",
+      "start": 8.484,
+      "end": 10.537
+    },
+    {
+      "index": 4,
+      "beat": "proof",
+      "text": "It's a plastic called PLA,",
+      "start": 11.168,
+      "end": 13.213
+    },
+    {
+      "index": 5,
+      "beat": "proof",
+      "text": "made from *sugar* the company already makes.",
+      "start": 13.499,
+      "end": 16.193
+    },
+    {
+      "index": 6,
+      "beat": "proof",
+      "text": "At full capacity,",
+      "start": 16.84,
+      "end": 17.983
+    },
+    {
+      "index": 7,
+      "beat": "proof",
+      "text": "the company expects about ₹2,000 Cr a year,",
+      "start": 18.268,
+      "end": 21.256
+    },
+    {
+      "index": 8,
+      "beat": "proof",
+      "text": "a *third* more than last year's ₹6,300 Cr.",
+      "start": 21.609,
+      "end": 24.218
+    },
+    {
+      "index": 9,
+      "beat": "turn",
+      "text": "But the plant only starts selling in *early* 2027,",
+      "start": 24.965,
+      "end": 28.158
+    },
+    {
+      "index": 10,
+      "beat": "turn",
+      "text": "and the bill has already gone up once,",
+      "start": 28.511,
+      "end": 31.047
+    },
+    {
+      "index": 11,
+      "beat": "turn",
+      "text": "from ₹2,850 Cr.",
+      "start": 31.301,
+      "end": 32.296
+    },
+    {
+      "index": 12,
+      "beat": "sowhat",
+      "text": "So today,",
+      "start": 32.993,
+      "end": 33.636
+    },
+    {
+      "index": 13,
+      "beat": "sowhat",
+      "text": "this stock is a *sugar* mill,",
+      "start": 33.947,
+      "end": 35.82
+    },
+    {
+      "index": 14,
+      "beat": "sowhat",
+      "text": "and the plastic is still a *bet*.",
+      "start": 36.173,
+      "end": 38.207
+    },
+    {
+      "index": 15,
+      "beat": "end",
+      "text": "Is that bet already in the share price?",
+      "start": 38.838,
+      "end": 41.327
+    },
+    {
+      "index": 16,
+      "beat": "end",
+      "text": "Tell me below.",
+      "start": 41.624,
+      "end": 42.487
+    }
+  ],
+  "words": [
+    {
+      "text": "Balrampur",
+      "start": 0.35,
+      "end": 0.928,
+      "clause": 0
+    },
+    {
+      "text": "Chini,",
+      "start": 1.007,
+      "end": 1.457,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 1.518,
+      "end": 1.677,
+      "clause": 0
+    },
+    {
+      "text": "sugar",
+      "start": 1.698,
+      "end": 2.043,
+      "clause": 0
+    },
+    {
+      "text": "mill,",
+      "start": 2.09,
+      "end": 2.482,
+      "clause": 0
+    },
+    {
+      "text": "is",
+      "start": 2.535,
+      "end": 2.705,
+      "clause": 1
+    },
+    {
+      "text": "betting",
+      "start": 2.728,
+      "end": 3.189,
+      "clause": 1
+    },
+    {
+      "text": "3,080",
+      "start": 3.252,
+      "end": 3.538,
+      "clause": 1
+    },
+    {
+      "text": "crore",
+      "start": 3.577,
+      "end": 3.922,
+      "clause": 1
+    },
+    {
+      "text": "on",
+      "start": 3.969,
+      "end": 4.138,
+      "clause": 1
+    },
+    {
+      "text": "plastic.",
+      "start": 4.161,
+      "end": 4.623,
+      "clause": 1
+    },
+    {
+      "text": "Its",
+      "start": 5.286,
+      "end": 5.514,
+      "clause": 2
+    },
+    {
+      "text": "stock",
+      "start": 5.545,
+      "end": 5.889,
+      "clause": 2
+    },
+    {
+      "text": "is",
+      "start": 5.936,
+      "end": 6.106,
+      "clause": 2
+    },
+    {
+      "text": "up",
+      "start": 6.129,
+      "end": 6.298,
+      "clause": 2
+    },
+    {
+      "text": "fifty-two",
+      "start": 6.321,
+      "end": 6.841,
+      "clause": 2
+    },
+    {
+      "text": "percent",
+      "start": 6.912,
+      "end": 7.373,
+      "clause": 2
+    },
+    {
+      "text": "in",
+      "start": 7.436,
+      "end": 7.606,
+      "clause": 2
+    },
+    {
+      "text": "a",
+      "start": 7.629,
+      "end": 7.787,
+      "clause": 2
+    },
+    {
+      "text": "year.",
+      "start": 7.809,
+      "end": 8.095,
+      "clause": 2
+    },
+    {
+      "text": "But",
+      "start": 8.484,
+      "end": 8.712,
+      "clause": 3
+    },
+    {
+      "text": "that",
+      "start": 8.743,
+      "end": 9.029,
+      "clause": 3
+    },
+    {
+      "text": "plant",
+      "start": 9.068,
+      "end": 9.413,
+      "clause": 3
+    },
+    {
+      "text": "isn't",
+      "start": 9.46,
+      "end": 9.746,
+      "clause": 3
+    },
+    {
+      "text": "running",
+      "start": 9.785,
+      "end": 10.246,
+      "clause": 3
+    },
+    {
+      "text": "yet.",
+      "start": 10.309,
+      "end": 10.537,
+      "clause": 3
+    },
+    {
+      "text": "It's",
+      "start": 11.168,
+      "end": 11.396,
+      "clause": 4
+    },
+    {
+      "text": "a",
+      "start": 11.427,
+      "end": 11.585,
+      "clause": 4
+    },
+    {
+      "text": "plastic",
+      "start": 11.607,
+      "end": 12.068,
+      "clause": 4
+    },
+    {
+      "text": "called",
+      "start": 12.131,
+      "end": 12.534,
+      "clause": 4
+    },
+    {
+      "text": "P",
+      "start": 12.589,
+      "end": 12.748,
+      "clause": 4
+    },
+    {
+      "text": "L",
+      "start": 12.769,
+      "end": 12.928,
+      "clause": 4
+    },
+    {
+      "text": "A,",
+      "start": 12.949,
+      "end": 13.213,
+      "clause": 4
+    },
+    {
+      "text": "made",
+      "start": 13.499,
+      "end": 13.785,
+      "clause": 5
+    },
+    {
+      "text": "from",
+      "start": 13.824,
+      "end": 14.111,
+      "clause": 5
+    },
+    {
+      "text": "sugar",
+      "start": 14.15,
+      "end": 14.494,
+      "clause": 5
+    },
+    {
+      "text": "the",
+      "start": 14.541,
+      "end": 14.769,
+      "clause": 5
+    },
+    {
+      "text": "company",
+      "start": 14.8,
+      "end": 15.261,
+      "clause": 5
+    },
+    {
+      "text": "already",
+      "start": 15.324,
+      "end": 15.786,
+      "clause": 5
+    },
+    {
+      "text": "makes.",
+      "start": 15.849,
+      "end": 16.193,
+      "clause": 5
+    },
+    {
+      "text": "At",
+      "start": 16.84,
+      "end": 17.01,
+      "clause": 6
+    },
+    {
+      "text": "full",
+      "start": 17.033,
+      "end": 17.319,
+      "clause": 6
+    },
+    {
+      "text": "capacity,",
+      "start": 17.358,
+      "end": 17.983,
+      "clause": 6
+    },
+    {
+      "text": "the",
+      "start": 18.268,
+      "end": 18.496,
+      "clause": 7
+    },
+    {
+      "text": "company",
+      "start": 18.527,
+      "end": 18.989,
+      "clause": 7
+    },
+    {
+      "text": "expects",
+      "start": 19.052,
+      "end": 19.513,
+      "clause": 7
+    },
+    {
+      "text": "about",
+      "start": 19.576,
+      "end": 19.92,
+      "clause": 7
+    },
+    {
+      "text": "2,000",
+      "start": 19.967,
+      "end": 20.254,
+      "clause": 7
+    },
+    {
+      "text": "crore",
+      "start": 20.293,
+      "end": 20.637,
+      "clause": 7
+    },
+    {
+      "text": "a",
+      "start": 20.684,
+      "end": 20.843,
+      "clause": 7
+    },
+    {
+      "text": "year,",
+      "start": 20.864,
+      "end": 21.256,
+      "clause": 7
+    },
+    {
+      "text": "a",
+      "start": 21.609,
+      "end": 21.768,
+      "clause": 8
+    },
+    {
+      "text": "third",
+      "start": 21.789,
+      "end": 22.134,
+      "clause": 8
+    },
+    {
+      "text": "more",
+      "start": 22.181,
+      "end": 22.467,
+      "clause": 8
+    },
+    {
+      "text": "than",
+      "start": 22.506,
+      "end": 22.792,
+      "clause": 8
+    },
+    {
+      "text": "last",
+      "start": 22.831,
+      "end": 23.118,
+      "clause": 8
+    },
+    {
+      "text": "year's",
+      "start": 23.157,
+      "end": 23.501,
+      "clause": 8
+    },
+    {
+      "text": "6,300",
+      "start": 23.548,
+      "end": 23.835,
+      "clause": 8
+    },
+    {
+      "text": "crore.",
+      "start": 23.874,
+      "end": 24.218,
+      "clause": 8
+    },
+    {
+      "text": "But",
+      "start": 24.965,
+      "end": 25.193,
+      "clause": 9
+    },
+    {
+      "text": "the",
+      "start": 25.224,
+      "end": 25.452,
+      "clause": 9
+    },
+    {
+      "text": "plant",
+      "start": 25.483,
+      "end": 25.828,
+      "clause": 9
+    },
+    {
+      "text": "only",
+      "start": 25.875,
+      "end": 26.161,
+      "clause": 9
+    },
+    {
+      "text": "starts",
+      "start": 26.2,
+      "end": 26.603,
+      "clause": 9
+    },
+    {
+      "text": "selling",
+      "start": 26.658,
+      "end": 27.119,
+      "clause": 9
+    },
+    {
+      "text": "in",
+      "start": 27.182,
+      "end": 27.351,
+      "clause": 9
+    },
+    {
+      "text": "early",
+      "start": 27.375,
+      "end": 27.719,
+      "clause": 9
+    },
+    {
+      "text": "2027,",
+      "start": 27.766,
+      "end": 28.158,
+      "clause": 9
+    },
+    {
+      "text": "and",
+      "start": 28.511,
+      "end": 28.739,
+      "clause": 10
+    },
+    {
+      "text": "the",
+      "start": 28.77,
+      "end": 28.998,
+      "clause": 10
+    },
+    {
+      "text": "bill",
+      "start": 29.029,
+      "end": 29.315,
+      "clause": 10
+    },
+    {
+      "text": "has",
+      "start": 29.354,
+      "end": 29.582,
+      "clause": 10
+    },
+    {
+      "text": "already",
+      "start": 29.613,
+      "end": 30.075,
+      "clause": 10
+    },
+    {
+      "text": "gone",
+      "start": 30.138,
+      "end": 30.424,
+      "clause": 10
+    },
+    {
+      "text": "up",
+      "start": 30.463,
+      "end": 30.632,
+      "clause": 10
+    },
+    {
+      "text": "once,",
+      "start": 30.655,
+      "end": 31.047,
+      "clause": 10
+    },
+    {
+      "text": "from",
+      "start": 31.301,
+      "end": 31.587,
+      "clause": 11
+    },
+    {
+      "text": "2,850",
+      "start": 31.626,
+      "end": 31.912,
+      "clause": 11
+    },
+    {
+      "text": "crore.",
+      "start": 31.951,
+      "end": 32.296,
+      "clause": 11
+    },
+    {
+      "text": "So",
+      "start": 32.993,
+      "end": 33.162,
+      "clause": 12
+    },
+    {
+      "text": "today,",
+      "start": 33.185,
+      "end": 33.636,
+      "clause": 12
+    },
+    {
+      "text": "this",
+      "start": 33.947,
+      "end": 34.233,
+      "clause": 13
+    },
+    {
+      "text": "stock",
+      "start": 34.272,
+      "end": 34.617,
+      "clause": 13
+    },
+    {
+      "text": "is",
+      "start": 34.664,
+      "end": 34.833,
+      "clause": 13
+    },
+    {
+      "text": "a",
+      "start": 34.856,
+      "end": 35.015,
+      "clause": 13
+    },
+    {
+      "text": "sugar",
+      "start": 35.036,
+      "end": 35.381,
+      "clause": 13
+    },
+    {
+      "text": "mill,",
+      "start": 35.428,
+      "end": 35.82,
+      "clause": 13
+    },
+    {
+      "text": "and",
+      "start": 36.173,
+      "end": 36.401,
+      "clause": 14
+    },
+    {
+      "text": "the",
+      "start": 36.432,
+      "end": 36.66,
+      "clause": 14
+    },
+    {
+      "text": "plastic",
+      "start": 36.691,
+      "end": 37.152,
+      "clause": 14
+    },
+    {
+      "text": "is",
+      "start": 37.215,
+      "end": 37.385,
+      "clause": 14
+    },
+    {
+      "text": "still",
+      "start": 37.408,
+      "end": 37.753,
+      "clause": 14
+    },
+    {
+      "text": "a",
+      "start": 37.799,
+      "end": 37.958,
+      "clause": 14
+    },
+    {
+      "text": "bet.",
+      "start": 37.979,
+      "end": 38.207,
+      "clause": 14
+    },
+    {
+      "text": "Is",
+      "start": 38.838,
+      "end": 39.008,
+      "clause": 15
+    },
+    {
+      "text": "that",
+      "start": 39.031,
+      "end": 39.317,
+      "clause": 15
+    },
+    {
+      "text": "bet",
+      "start": 39.356,
+      "end": 39.584,
+      "clause": 15
+    },
+    {
+      "text": "already",
+      "start": 39.615,
+      "end": 40.077,
+      "clause": 15
+    },
+    {
+      "text": "in",
+      "start": 40.139,
+      "end": 40.309,
+      "clause": 15
+    },
+    {
+      "text": "the",
+      "start": 40.332,
+      "end": 40.56,
+      "clause": 15
+    },
+    {
+      "text": "share",
+      "start": 40.591,
+      "end": 40.936,
+      "clause": 15
+    },
+    {
+      "text": "price?",
+      "start": 40.983,
+      "end": 41.327,
+      "clause": 15
+    },
+    {
+      "text": "Tell",
+      "start": 41.624,
+      "end": 41.91,
+      "clause": 16
+    },
+    {
+      "text": "me",
+      "start": 41.949,
+      "end": 42.119,
+      "clause": 16
+    },
+    {
+      "text": "below.",
+      "start": 42.142,
+      "end": 42.487,
+      "clause": 16
+    }
+  ]
+}

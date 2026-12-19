@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-03",
+ "edition": "midday",
+ "status": "menu",
+ "made": "2026-12-04T11:40:00+05:30",
+ "decide_by": "2026-12-03T12:30:00+05:30",
+ "excluded": [
+  {"subject": "Day's market wrap (Sensex -263, Nifty 25,648)", "why": "post-market-2026-12-03 story"},
+  {"subject": "RBI rate hike 25 or 50 bps (preview)", "why": "midday 2026-12-02 subject; c1 is the post-decision explainer, the one exception"},
+  {"subject": "Gold-loan lenders, Indian IT services, MTAR, GST, Jio, Tata Sons, India-US deal", "why": "deep-dive subjects of the last 7 days"}
+ ],
+ "top": "c1",
+ "candidates": [
+  {"id": "c1", "lens": "macro", "subject": "RBI's second straight hike: repo at 6%",
+   "title": "RBI hiked twice in two months. Who pays?",
+   "why_today": "The RBI raised repo 50 bps to 6% this morning, the second hike after October's first in nearly four years.",
+   "angle": "Not the headline: the three rates it moved (repo 6%, SDF 5.75%, MSF 6.25%), how fast a floating-rate EMI reprices, and why banks rallied on a hike.",
+   "not_a_repeat": "Day's big story: the post-market wrap covers only the pre-decision session; big enough to explain in full (EMI maths, bank margins, bonds). The one exception candidate.",
+   "figures": ["Repo +50 bps to 6% (from 5.5% in Oct)", "SDF 5.75%, MSF/Bank Rate 6.25%", "Bank Nifty jumped ~600 points on the decision"],
+   "sources": [
+    {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/rbi-mpc-meeting-rbi-raises-repo-rate-by-50-bps-to-6-second-straight-hike-announced-by-governor-sanjay-malhotra-11796355957851.html"},
+    {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/how-rbi-mpc-50-bps-rate-hike-impacted-bank-nifty-600-points-jump-axis-bank-kotak-mahindra-bank-among-top-gainers-11796361743129.html"},
+    {"outlet": "RBI (primary, to verify at build)", "url": "https://www.rbi.org.in/"}
+   ]},
+  {"id": "c2", "lens": "stock", "subject": "Integris Medtech IPO",
+   "title": "Integris Medtech's profit has a one-off catch",
+   "why_today": "The ₹1,112.6 crore IPO opened today (4–8 Dec) at ₹450–473 a share.",
+   "angle": "Revenue grew ~29% a year for two years, but a one-off exceptional gain inflated FY26 profit; recurring earnings grew far slower, and the price sits at a discount to peers for weaker return ratios.",
+   "not_a_repeat": "Not in the pre/post-market picks; no IPO deep dive in the last 7 days.",
+   "figures": ["₹1,112.6 crore issue: ₹600 crore fresh + OFS, valuation ~₹5,724 crore", "Revenue ₹1,553 cr (FY24) to ₹2,579 cr (FY26)", "FY26 return on net worth 7.5% vs Poly Medicure 10.6%"],
+   "sources": [
+    {"outlet": "Mint", "url": "https://www.livemint.com/news/integris-medtech-ipo-does-its-growth-make-the-risks-worthwhile-11796288072478.html"},
+    {"outlet": "ET", "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/integris-medtech-ipo-should-investors-bet-on-its-growth-prospects/articleshow/136436836.cms"}
+   ]},
+  {"id": "c3", "lens": "sector", "subject": "Indian power demand",
+   "title": "India's power bill is rising faster than its growth",
+   "why_today": "November data landed: power consumption +11% year on year and exchange prices up a third.",
+   "angle": "Demand growth is showing up as price: what a 33% jump in day-ahead clearing prices means for generators, the exchange and who pays.",
+   "not_a_repeat": "Appeared only as a stocks-to-watch line (IEX volumes); this explains the demand-price mechanism behind it.",
+   "figures": ["Consumption 136.5 BU, +11% YoY", "IEX volumes 13,606 MU, +19.3%", "DAM price ₹4.09/unit vs ₹3.07, +33%"],
+   "sources": [
+    {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-tata-steel-dr-reddys-tvs-motor-paras-defence-iex-and-10-others-in-focus-on-4-december-11796352735281.html"},
+    {"outlet": "IEX release (primary, to verify at build)", "url": "https://www.iexindia.com/"}
+   ]},
+  {"id": "c4", "lens": "macro", "subject": "Indian earnings upgrades, FY27",
+   "title": "Earnings upgrades happen only one year in ten",
+   "why_today": "Jefferies says FY27 MSCI India estimates are being nudged up ~1%, only the third such year in two decades.",
+   "angle": "The average year sees ~10% earnings downgrades; why this year differs (capex, GDP 7.25–7.75%) and why FPI flows matter with domestic fund cash at 4%.",
+   "not_a_repeat": "Not in roundups; a market-structure read, not a news item.",
+   "figures": ["Upgrade ~1% vs average ~10% downgrade", "FY27 real GDP 7.25–7.75%, nominal 12–12.5%", "Domestic equity funds' cash at 4%"],
+   "sources": [
+    {"outlet": "Mint", "url": "https://www.livemint.com/market/mark-to-market/indian-firms-see-fy27-earnings-upgrades-only-the-third-in-two-decades-11796290065629.html"},
+    {"outlet": "Mint", "url": "https://www.livemint.com/economy/data-recap-india-q2-gdp-growth-delimitation-debate-aviation-blues-11796276133250.html"}
+   ]},
+  {"id": "c5", "lens": "stock", "subject": "Paras Defence and Airbus drones",
+   "title": "Paras Defence just became Airbus's drone partner",
+   "why_today": "Paras was named Airbus's commercial and industrial partner in India for five unmanned platforms.",
+   "angle": "What 'prime contractor for MoD and MHA tenders' really means for a small-cap and what it must still win.",
+   "not_a_repeat": "One line in stocks-to-watch only; not a roundup pick.",
+   "figures": ["Five Airbus UAS platforms", "Prime contractor role for MoD/MHA tenders"],
+   "sources": [
+    {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-tata-steel-dr-reddys-tvs-motor-paras-defence-iex-and-10-others-in-focus-on-4-december-11796352735281.html"},
+    {"outlet": "Exchange filing (primary, to verify at build)", "url": "https://www.bseindia.com/"}
+   ]}
+ ]
+}

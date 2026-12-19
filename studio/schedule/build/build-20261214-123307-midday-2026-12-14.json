@@ -1,0 +1,45 @@
+{
+  "slug": "midday-2026-12-14",
+  "kind": "midday",
+  "note": "",
+  "item": "2026-12-14-midday",
+  "prefer": "B",
+  "added": "2026-12-14T12:33:07+05:30",
+  "status": "failed",
+  "by": "scheduler",
+  "kicked_at": "2026-12-14T12:33:12+05:30",
+  "started": "2026-12-14T12:35:45+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "error": "15:44.054635Z ERROR codex_login::auth::manager: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again. 2026-12-14T07:15:44.271800Z ERROR codex_login::auth::manager: Failed to refresh token: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.",
+  "finished": "2026-12-14T12:45:51+05:30",
+  "cost": {
+    "session_pct": 21.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 21.0,
+        "weekly_pct": 2.0,
+        "minutes": 12.1
+      }
+    },
+    "tokens": {
+      "input": 70,
+      "output": 28645,
+      "cache_read": 2824544,
+      "cache_write": 176007,
+      "total": 3029266
+    },
+    "minutes": 12.1,
+    "failovers": 0,
+    "finished": "2026-12-14T07:15:38+00:00",
+    "kind": "midday"
+  }
+}

@@ -1,0 +1,25 @@
+# Post-market picks · 7 December 2026
+
+**Cover line** · Software stocks lift the market  
+**Cover date** · 7 December · Close
+
+Software shares drove the Indian market higher. The cover describes the direction without a live or indicative price. India’s software sector drew buyers as Japan’s Nikkei 225 fell 0.54%. Individual Indian sectors diverged: healthcare and metals found support, while property shares lagged. [The Economic Times live blog](https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-enterprises-iocl-share-price-07-december-2026/liveblog/136512124.cms), [Mint software coverage](https://www.livemint.com/market/stock-market-news/nifty-it-index-jumps-3-today-ltm-tech-mahindra-tcs-among-top-gainers-which-it-stock-to-buy-experts-views/amp-11796616425855.html), [Nikkei official data](https://indexes.nikkei.co.jp/en/nkave/).
+
+
+After the closing auction, the Nifty 50 finished at 25,921.20 (+0.87%) and Nifty Bank reached 64,265.60 (+0.23%). The Nifty IT index finished 4.62% higher and Nifty Realty 2.04% lower. [NSE market status](https://www.nseindia.in/api/marketStatus), [NSE sector data](https://www.nseindia.in/api/allIndices), [Yahoo Finance Nifty 50](https://finance.yahoo.com/quote/%5ENSEI/history/?guccounter=1), [Yahoo Finance Nifty Bank](https://finance.yahoo.com/quote/%5ENSEBANK/history/?guccounter=1), [Yahoo Finance Nifty IT](https://finance.yahoo.com/quote/%5ECNXIT/history/?guccounter=1), [Yahoo Finance Nifty Realty](https://finance.yahoo.com/quote/%5ECNXREALTY/history/?guccounter=1).
+
+## Stock story
+
+Raymond Limited’s parts business now lists more than 1,650 replacements and related product variants for cars on the road. Its subsidiary J K Maini Precision Technology added an Italian parts manufacturer as a partner. [Raymond exchange filing](https://www.bseindia.com/xml-data/corpfiling/AttachLive/7ccfb772-04b6-4104-987e-9a65fe190de1.pdf), [The Economic Times](https://m.economictimes.com/markets/stocks/news/raymond-shares-jump-7-as-auto-parts-arm-targets-rs-300-crore-in-revenue-multibagger-stock-up-220-in-2026/articleshow/136520222.cms).
+
+## Company moves
+
+- Adani Ports and Special Economic Zone completed its ₹682.01 crore purchase of Karanja Terminal. [Company release](https://www.adaniports.com/newsroom/media-releases/apsez-acquires-5mmt-karanja-terminal-for--682-cr-plans-2000-cr-investment-to-strengthen-presence), [Business Today](https://www.businesstoday.in/amp/markets/stocks/story/adani-ports-completes-rs-682-crore-karanja-terminal-acquisition-jefferies-raises-target-price-571536-2026-12-07).
+- H.G. Infra Engineering was named lowest bidder for new power lines and substations around Kukshi and Alirajpur, Madhya Pradesh. Its quoted annual transmission charge was ₹154.69 crore. [NSE filing](https://nsearchives.nseindia.in/corporate/HGINFRA_05122026122342_FinalIntimation.pdf), [Mint](https://www.livemint.com/market/stock-market-news/hg-infra-shares-jump-12-after-emerging-as-l-1-bidder-for-m-p-project-stock-up-9-in-one-week-what-lies-ahead-11796616972117.html).
+- Indian Oil Corporation approved projects estimated to cost ₹16,649 crore, including green ammonia and refinery expansions. [NSE filing](https://nsearchives.nseindia.in/corporate/IOC_05122026171027_2026_12_05_Reg_30_Outcome_of_Board_S.pdf), [The Economic Times](https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-adani-enterprises-adani-ports-iocl-spicejet-and-brainbees-solutions/articleshow/136505477.cms).
+- Brainbees Solutions’ subsidiary Swara Baby Products reduced its initial public offering to ₹631.7 crore. [SEBI prospectus](https://www.sebi.gov.in/filings/public-issues/dec-2026/swara-baby-products-limited-prospectus_91083.html), [The Economic Times](https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-adani-enterprises-adani-ports-iocl-spicejet-and-brainbees-solutions/articleshow/136505477.cms).
+- SpiceJet announced a ₹704.61 crore standalone net loss for the March quarter. Its scheduled flights are suspended through 10 December. [Mint](https://www.livemint.com/focus/spicejet-posts-rs-705-cr-net-loss-in-march-quarter-11796533745860.html), [Moneycontrol](https://www.moneycontrol.com/news/business/markets/spicejet-shares-hit-lower-circuit-for-2nd-day-as-q4-loss-widens-to-rs-705-crore-flights-suspended-until-dec-10-14097614.html).
+
+## Watch Tuesday
+
+The US Federal Reserve’s rate meeting starts and the Milestone Gears IPO opens. The post’s closing line is “The next test is whether buying spreads beyond software.” [Federal Reserve calendar](https://www.federalreserve.gov/newsevents/2026-December.htm), [Kiplinger](https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar), [Milestone Gears prospectus](https://milestonegroup.co.in/wp-content/uploads/2026/12/Aradhna-RHP-Filing-Version-Signed.pdf), [The Economic Times](https://economictimes.indiatimes.com/markets/ipos/fpos/milestone-gears-announces-ipo-opening-on-december-8-check-all-details/articleshow/136372692.cms).

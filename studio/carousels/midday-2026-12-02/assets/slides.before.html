@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<style>
+/* midday-2026-12-02 slides 2-8: one artist's series from the editor's 3D room (crops, cut-outs, its own materials) + house type on the 28/44/96/hero ladder.
+   Colours: color.json (colorist): butter grounds, berry accent, teal counter, plum explainer set. Written from scratch for this post. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#FFF4BE}
+section{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;display:none}
+.lt{background:linear-gradient(170deg,#FFF4BE 0%,#FFF4BE 45%,#FBE592 100%)}
+.lt2{background:linear-gradient(170deg,#FBE592 0%,#FBE592 45%,#F2D774 100%)}
+.dk{background:linear-gradient(170deg,#2B0F2E 0%,#2B0F2E 45%,#3A1640 100%)}
+.grain{position:absolute;left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+.dk .grain{mix-blend-mode:screen;opacity:.16}
+.col{position:absolute;left:72px;top:140px;width:936px}
+.col>*{display:block}
+.u{font-family:'Unbounded',Arial,sans-serif}
+.k{font:700 28px/1.2 'Satoshi',Arial,sans-serif;color:#5A3A58}
+.dk .k{color:#C9B6D6}
+.h{font:700 96px/1.06 'Unbounded',Arial,sans-serif;color:#2A1030;letter-spacing:-.01em;margin-top:28px}
+.dk .h{color:#F4F0FF}
+.b{font:600 44px/1.2 'Satoshi',Arial,sans-serif;color:#2A1030}
+.dk .b{color:#F4F0FF}
+.tag{font:700 28px/1.2 'Satoshi',Arial,sans-serif;color:#2A1030}
+.dk .tag{color:#F4F0FF}
+.hero{font-family:'Unbounded',Arial,sans-serif;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.abs{position:absolute}
+.room{position:absolute;display:block;filter:drop-shadow(0 34px 30px rgba(42,16,48,0.18))}
+.crop{position:absolute;overflow:hidden}
+.crop img,.bar img,.fill img{position:absolute;display:block;max-width:none}
+.bar{position:relative;height:34px;overflow:hidden;margin-top:8px;border-radius:6px}
+.track{position:relative;height:70px;border-radius:35px;background:rgba(244,240,255,0.10);overflow:hidden}
+.fill{position:absolute;left:0;top:0;height:70px;border-radius:35px;overflow:hidden}
+.dot{position:absolute;left:0;width:20px;height:20px;border-radius:50%;background:#4FD3C8}
+</style></head>
+<body>
+
+<section id="s2" class="lt">
+  <img class="room" src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="left:640px;top:880px;width:820px" alt="">
+  <div class="col">
+    <div class="k">Say your home loan is <span class="u">₹50 lakh</span>, 20 years, at 8%</div>
+    <div class="h" data-t="heading">The second 25 bps costs</div>
+    <div class="hero" style="font-size:250px;line-height:.9;color:#C8156A;margin-top:32px" data-t="figure" data-hero data-cite="own EMI maths: ₹50 lakh, 240 months; 8.25% ₹42,603 vs 8.50% ₹43,391 (notes.md); cross-check any bank EMI calculator">₹788</div>
+    <div class="b" style="font-weight:800;margin-top:28px">more a month.</div>
+    <div class="b" style="margin-top:24px;width:560px" data-cite="own EMI maths (notes.md)">At 8% per year <span class="u" style="font-size:44px;font-weight:600">₹41,822</span></div>
+    <div class="b" style="margin-top:16px;width:560px" data-cite="own EMI maths (notes.md)">+25 bps <span class="u" style="font-size:44px;font-weight:600">₹42,603</span></div>
+    <div class="b" style="margin-top:16px;width:560px" data-cite="own EMI maths (notes.md)">+50 bps <span class="u" style="font-size:44px;font-weight:600;color:#C8156A">₹43,391</span></div>
+    <div class="tag" style="margin-top:32px;width:520px" data-cite="25 bps = 0.25 percentage point; EMI = equated monthly instalment (glossary)">25 bps is 0.25 point. An EMI is your monthly payment.</div>
+  </div>
+  <img class="grain" src="/studio/posters/midday-2026-12-02-cover/assets/grain.png" alt="" data-lowres-ok>
+</section>
+
+<section id="s3" class="lt2">
+  <div class="col">
+    <div class="k">This week</div>
+    <div class="h" data-t="heading">The RBI decides on Friday.</div>
+    <div class="b" style="margin-top:32px" data-t="copy" data-cite="RBI MPC review began 2 Dec, decision Fri 4 Dec (two ET reports); repo 5.50% since 7 Oct 2026 (SCC Online, Moneylife)">The repo rate is what the RBI charges banks: 5.50% per year.</div>
+  </div>
+  <img class="room" src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="left:350px;top:760px;width:380px;transform:scaleX(-1) rotate(-11deg);transform-origin:50% 80%" alt="">
+  <div class="abs u" style="left:72px;top:770px;font-weight:800;font-size:96px;line-height:1;color:#C8156A" data-t="figure" data-cite="ET MPC article (PTI/ANI) + ET experts poll">50</div>
+  <div class="abs tag" style="left:72px;top:880px;width:250px" data-cite="ET MPC article (PTI/ANI)">bps: ICRA and SBI Research</div>
+  <div class="abs u" style="right:72px;top:770px;font-weight:800;font-size:96px;line-height:1;color:#0B6B66;text-align:right" data-t="figure" data-cite="ET MPC article (PTI/ANI) + ET experts poll">25</div>
+  <div class="abs tag" style="right:72px;top:880px;width:250px;text-align:right" data-cite="ET MPC article (PTI/ANI)">bps: Deloitte and Kotak Mutual Fund</div>
+  <div class="abs" style="left:72px;top:1112px;width:936px;border-top:3px solid rgba(42,16,48,0.18)"></div>
+  <div class="abs tag" id="fol3" style="left:72px;top:1130px;font-weight:800;color:#0B6B66;white-space:nowrap" data-t="chrome">Follow The Rupee Magazine: Friday's decimal, turned into your monthly bill.</div>
+  <img class="grain" src="/studio/posters/midday-2026-12-02-cover/assets/grain.png" alt="" data-lowres-ok>
+</section>
+
+<section id="s4" class="lt">
+  <div class="col">
+    <div class="k">From Friday's call to your EMI</div>
+    <div class="h" data-t="heading">Hike to EMI in <span style="color:#0B6B66">3 months.</span></div>
+    <div class="b" style="margin-top:32px" data-cite="RBI external-benchmark lending circular 4 Sep 2019 + bank reset-date pages (notes.md row 10)">Loans tied to the repo rate reset at least every 3 months.</div>
+  </div>
+  <div class="crop" style="left:60px;top:690px;width:960px;height:320px;border-radius:34px;box-shadow:0 30px 40px rgba(42,16,48,0.20);background:linear-gradient(170deg,#FBE592,#F2D774)">
+    <img src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="width:1500px;left:-560px;top:-930px" alt="">
+  </div>
+  <div class="abs b" style="left:72px;top:1040px;width:936px;font-weight:800;color:#0B6B66" data-cite="notes.md row 11 (repo-linked share differs by bank)">Banks get the same hike at different speeds.</div>
+  <img class="grain" src="/studio/posters/midday-2026-12-02-cover/assets/grain.png" alt="" data-lowres-ok>
+</section>
+
+<section id="s5" class="dk">
+  <div class="col">
+    <div class="k">Same hike, different bank</div>
+    <div class="tag" style="margin-top:32px" data-cite="ICICI Bank Q4 FY25 disclosure, Mar 2025 + investor presentation (notes.md row 11)">ICICI Bank Limited, March 2025</div>
+    <div class="hero" style="font-size:150px;line-height:.9;color:#FF6FAE;margin-top:28px" data-t="figure" data-hero data-cite="ICICI Bank Q4 FY25 disclosure, Mar 2025: 53% of loans repo or other external benchmark (notes.md row 11)">53%</div>
+    <div class="track" style="margin-top:16px"><div class="fill" style="width:496px"><img src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="width:1527px;left:-690px;top:-880px" alt=""></div></div>
+    <div class="tag" style="margin-top:24px" data-cite="SBI chairman, Feb 2025 (Business Standard) + SBI disclosure (notes.md row 11)">State Bank of India, February 2025</div>
+    <div class="u" style="font-weight:800;font-size:96px;line-height:1;color:#4FD3C8;margin-top:28px" data-t="figure" data-cite="SBI chairman, Feb 2025: 28% of loans repo-linked (notes.md row 11)">28%</div>
+    <div class="track" style="margin-top:16px"><div class="fill" style="width:262px"><img src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="width:1527px;left:-1010px;top:-440px" alt=""></div></div>
+    <div class="b" style="margin-top:24px" data-cite="notes.md rows 10-11: the two counts are dated 2025 and defined by each bank">Each bank counts repo-linked loans its own way. More of them means a hike reaches its income sooner.</div>
+    <div class="h" style="margin-top:40px" data-t="heading">The loan mix sets the <span style="color:#FF6FAE">speed.</span></div>
+  </div>
+  <img class="grain" src="/studio/posters/midday-2026-12-02-cover/assets/grain.png" alt="" data-lowres-ok>
+</section>
+
+<section id="s6" class="lt">
+  <div class="col">
+    <div class="k">30 November to 1 December closes</div>
+    <div class="hero" style="font-size:170px;line-height:.9;color:#C8156A;margin-top:28px" data-t="figure" data-hero data-cite="NSE bhavcopy + Yahoo Finance: SBIN 1,164.50 to 1,135.70, -2.47% (notes.md row 15)">−2.47%</div>
+    <div class="tag" style="margin-top:16px">State Bank of India, 30 Nov to 1 Dec.</div>
+  </div>
+  <div class="abs" style="left:72px;top:479px;width:280px"><div class="bar" style="width:280px;height:211px;margin-top:0;border-radius:14px"><img src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="width:1527px;left:-200px;top:-620px" alt=""></div></div>
+  <div class="abs tag" style="left:72px;top:710px;width:280px" data-cite="NSE + Yahoo ICICIBANK -2.32% (row 15)">ICICI Bank Limited's share fell 2.32%.</div>
+  <div class="abs" style="left:400px;top:465px;width:280px"><div class="bar" style="width:280px;height:225px;margin-top:0;border-radius:14px"><img src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="width:1527px;left:-260px;top:-600px" alt=""></div></div>
+  <div class="abs tag" style="left:400px;top:710px;width:280px" data-cite="NSE + Yahoo SBIN -2.47% (notes.md row 15)">State Bank of India's share fell 2.47%.</div>
+  <div class="abs" style="left:728px;top:418px;width:280px"><div class="bar" style="width:280px;height:272px;margin-top:0;border-radius:14px"><img src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="width:1527px;left:-60px;top:-560px" alt=""></div></div>
+  <div class="abs tag" style="left:728px;top:710px;width:280px" data-cite="NSE + Yahoo LICHSGFIN +2.99% (row 15)">LIC Housing Finance Limited's share rose 2.99%.</div>
+
+  <div class="abs h" style="left:72px;top:912px;width:936px;margin-top:0" data-t="heading">Lenders' shares going into <span style="color:#C8156A">Friday.</span></div>
+  <img class="grain" src="/studio/posters/midday-2026-12-02-cover/assets/grain.png" alt="" data-lowres-ok>
+</section>
+
+
+<section id="s7" class="dk">
+  <div class="crop" style="left:700px;top:140px;width:308px;height:600px;border-radius:30px;box-shadow:0 30px 40px rgba(0,0,0,0.35)">
+    <img src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="width:1527px;left:-1040px;top:-340px" alt="">
+  </div>
+  <div class="col">
+    <div class="k">What to watch next</div>
+    <div style="position:relative;margin-top:36px;height:540px;width:700px">
+      <div class="abs" style="left:8px;top:10px;width:4px;height:480px;background:rgba(79,211,200,0.45)"></div>
+      <div class="dot" style="top:6px"></div>
+      <div class="abs tag" style="left:40px;top:0;color:#4FD3C8" data-cite="ET MPC article 2 Dec 2026: decision Friday 4 Dec">Fri 4 Dec</div>
+      <div class="abs b" style="left:40px;top:62px;width:640px">The number and the stance.</div>
+      <div class="dot" style="top:176px"></div>
+      <div class="abs tag" style="left:40px;top:170px;color:#4FD3C8" data-cite="RBI external-benchmark lending circular 2019: reset at least every 3 months (notes.md row 10)">Within 3 months</div>
+      <div class="abs b" style="left:40px;top:232px;width:640px">Your loan's first reset.</div>
+      <div class="dot" style="top:346px"></div>
+      <div class="abs tag" style="left:40px;top:340px;color:#4FD3C8" data-cite="ET MPC article (PTI): Abhishek Bisen, Kotak Mutual Fund, terminal repo around 6.25%">Later, the repo rate</div>
+      <div class="abs b" style="left:40px;top:402px;width:540px">Kotak Mutual Fund sees 6.25% per year.</div>
+    </div>
+    
+    <div class="h" style="margin-top:20px" data-t="heading">Friday sets the next <span style="color:#4FD3C8">three months.</span></div>
+    <div class="b" style="margin-top:36px;font-weight:800;color:#FF6FAE" data-cite="notes.md structure: closing line">Friday's number is one decimal. The EMI is yours, the margin is the bank's.</div>
+  </div>
+  <img class="grain" src="/studio/posters/midday-2026-12-02-cover/assets/grain.png" alt="" data-lowres-ok>
+</section>
+
+<section id="s8" class="lt">
+  <div class="col">
+    <div class="h" style="margin-top:60px" data-t="heading">Your EMI, before the bank <span style="color:#C8156A">tells you.</span></div>
+    <div class="b" style="margin-top:32px">Follow <span style="color:#C8156A;font-weight:800">The Rupee Magazine</span> for what each RBI decision costs your home loan.</div>
+  </div>
+  <img class="room" src="/studio/posters/midday-2026-12-02-cover/assets/room-cut.png" style="left:340px;top:820px;width:400px;transform:rotate(4deg)" alt="">
+  <img class="grain" src="/studio/posters/midday-2026-12-02-cover/assets/grain.png" alt="" data-lowres-ok>
+</section>
+
+<script src="/engine/runtime/poster-kit.js"></script>
+<script>
+window.show = (n) => {
+  document.querySelectorAll('section').forEach(s => { s.style.display = (s.id === 's' + n) ? 'block' : 'none'; });
+  if (n === 3 && window.PK) PK.fitWidth('#fol3', 936);
+};
+window.ready = (async () => { await PK.fonts(); await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => i.addEventListener('load', r, { once: true })))); show(2); })();
+</script>
+</body></html>

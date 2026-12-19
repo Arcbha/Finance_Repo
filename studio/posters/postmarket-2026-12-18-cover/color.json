@@ -1,0 +1,77 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A small Friday lift inside a losing week: a light comic-book sky (the day held up) with one hot saffron for the rescuers (state-run banks +3.13%) and brick for the week's fall (−0.75%), deep green for every rise.",
+  "news": "Post-market 18 Dec: Nifty 50 25,728.55, +0.27% on the day, −0.75% on the week; Nifty PSU Bank +3.13% the best sector; Atomberg closed 40% above its IPO band; foreign funds bought ₹4,126 crore (provisional).",
+  "brand": "Editor bookmark 20261128-191440-shots-36 (comic splash, a squad leaping in, saturated inks on a blue-white sky) lends the language. Its deep space-blues and purples are refused (cobalt was evening-2026-12-16's field, V-04 navy risk); its sky is kept light and its warm oranges become the rescuers' saffron.",
+  "sector": "saffron = the rescuers (state-run banks) as object paint only; green = rises (PSU Bank, Pharma, IT, Atomberg, foreign buying); brick = falls (the week, Realty, Private Bank, Waaree); ink for all body type.",
+  "moment": "post-market without dusk: bright flat daylight comic sky, no sunset, no evening light.",
+  "hook_word": "claim in ink on sky (13.3:1); 'rescued' may sit in green on sky as display ≥ 120 px (4.7:1); 'lost' in brick on sky as display ≥ 120 px (4.9:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0003", "p0025"],
+  "how": "p0003: sky BDE0FE deepened and greyed to CFE4FA (cover a field and comic sky); lilac CDB4DB washed to EEE8F6 (a light ground); its pinks refused. p0025: F4A261 pushed to a cleaner saffron F2A33A (object paint); 2A9D8F darkened to gain green 0F6E5C; E76F51 darkened to brick AE3426 for falls and lifted to E0563F as object paint; its 264653 dark teal refused (premarket-2026-12-09's ground). Paper, mint wash, ink and soft are mine. No seed has more than one token within ΔE 6."
+ },
+ "theme": "comic-sky-saffron-rescue",
+ "accent": "#F2A33A",
+ "accent_text": "#AE3426",
+ "accent_hi": "#E0563F",
+ "counter": "#0F6E5C",
+ "counter_text": "#0F6E5C",
+ "counter_hi": "#0F6E5C",
+ "gain": "#0F6E5C",
+ "loss": "#AE3426",
+ "ground": ["#F9FAFC", "#EEE8F6", "#E2F2EE"],
+ "base": "#F9FAFC",
+ "type": "#141B26",
+ "type_soft": "#465063",
+ "scrim": "rgba(249,250,252,0.92)",
+ "hairline": "rgba(20,27,38,0.16)",
+ "roles": {
+  "sky": {"hex": "#CFE4FA", "role": "cover a FIELD (the comic sky) and series-a sky paint; ink 13.3:1, soft 6.2:1, green/brick display only ≥ 120 px. Not a slide 2–8 ground (keeps the cover special)."},
+  "saffron": {"hex": "#F2A33A", "role": "OBJECT paint only: the rescuers' capes and costumes, the bell in option c, one chip behind the date label (ink 8.3:1). Never small coloured text on it, never a full ground."},
+  "brick": {"hex": "#AE3426", "role": "every fall as text (−0.75% week, Realty −1.83%, Private Bank −0.46%, Waaree −8.28%) on light grounds (≥ 4.9:1)."},
+  "brick_hi": {"hex": "#E0563F", "role": "OBJECT paint only: the falling week in the art (a cracked red week-strip, a sagging line); never text, never a ground."},
+  "green": {"hex": "#0F6E5C", "role": "rises only, text any size on light grounds (≥ 4.7:1): PSU Bank +3.13%, Pharma, IT, Atomberg, foreign buying; the follow line on slide 3."},
+  "ink": {"hex": "#141B26", "role": "all type, wordmark, Swipe, date label"},
+  "soft": {"hex": "#465063", "role": "dek, sources, sub-lines (≥ 6.2:1 on every ground)"},
+  "paper": {"hex": "#F9FAFC", "role": "main light ground (slides 2, 6, 8): ink 16.6:1, green 5.9:1, brick 6.1:1"},
+  "lilac": {"hex": "#EEE8F6", "role": "light ground (slides 3, 5, 7): ink 14.4:1, green 5.1:1, brick 5.3:1"},
+  "mint": {"hex": "#E2F2EE", "role": "light ground (slide 4, the sector board): ink 15.0:1, green 5.3:1, brick 5.5:1"}
+ },
+ "chromeColors": {
+  "swipe": "#141B26",
+  "wordmark": "#141B26",
+  "date": "#141B26",
+  "note": "Ink chrome on every slide, no box behind Swipe (E-092). Cover a: keep the top 124 px and bottom 92 px as flat light sky (no figure, no speed lines there). Cover c: the top 124 px over the plain pale backdrop paper so ink clears 3:1 at the 10th percentile (header-contrast lesson)."
+ },
+ "explainer": {
+  "ground": ["#F9FAFC", "#E2F2EE"],
+  "type": "#141B26",
+  "type_soft": "#465063",
+  "accent_role": "AE3426 for falls",
+  "counter_role": "0F6E5C for rises",
+  "hairline": "rgba(20,27,38,0.16)"
+ },
+ "seedream": "American comic-book splash panel, hand-inked bold black contours of varying weight, flat cel colour with one shadow tone, halftone dots in the shadows, dynamic diagonal speed lines, slight print misregistration and fine paper grain; sky CFE4FA light, heroes' costumes saffron F2A33A with green 0F6E5C trim, falls in brick E0563F; no deep-space blue, no purple, no lettering, no numbers, no logos, no flags, no speech balloons.",
+ "seedream_c": "real studio still-life photograph, plain seamless pale backdrop F9FAFC, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; one saffron F2A33A object, worn brass, one brick-red E0563F element; no lettering, no numbers, no logos, no people, no hands.",
+ "grade_vf": "eq=contrast=1.04:saturation=1.06:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "#CFE4FA", "accent": "#F2A33A"}, "note": "cover a: comic sky, saffron rescuers, ink type. cover c: pale-backdrop still life, ink type, 3.13% in green"},
+  "2": {"palette": {"ground": "#F9FAFC", "accent": "#AE3426"}},
+  "3": {"palette": {"ground": "#EEE8F6", "accent": "#0F6E5C"}},
+  "4": {"palette": {"ground": "#E2F2EE", "accent": "#0F6E5C"}},
+  "5": {"palette": {"ground": "#EEE8F6", "accent": "#0F6E5C"}},
+  "6": {"palette": {"ground": "#F9FAFC", "accent": "#0F6E5C"}},
+  "7": {"palette": {"ground": "#EEE8F6", "accent": "#0F6E5C"}},
+  "8": {"palette": {"ground": "#F9FAFC", "accent": "#AE3426"}}
+ },
+ "rhythm": "1 sky · 2 paper · 3 lilac · 4 mint · 5 lilac · 6 paper · 7 lilac · 8 paper; never one ground twice in a row; sky on the cover only; no dark slide, no dark/light alternation ending on a solid follow card (E218).",
+ "rejected": "cobalt / deep-space blue and purple from the bookmark (evening-2026-12-16, V-04), dark teal 264653 (premarket-2026-12-09), turmeric + chilli (postmarket-2026-12-17), cream/tan/espresso earth grounds (gate No earth / noir), sunset oranges as a sky (the clock is not the idea), saffron as a ground or small text.",
+ "approved": [
+  "#141B26", "#465063", "#CFE4FA", "#F2A33A", "#AE3426", "#E0563F", "#0F6E5C",
+  "#F9FAFC", "#EEE8F6", "#E2F2EE",
+  "rgba(249,250,252,0.92)", "rgba(20,27,38,0.16)"
+ ]
+}

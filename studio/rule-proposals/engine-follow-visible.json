@@ -1,0 +1,14 @@
+{
+ "id": "engine-follow-visible",
+ "kind": "engine",
+ "gate": "Follow visible",
+ "why": "'Follow visible' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: \"Follow The Rupee Magazine\" not visible on the render",
+ "posts": [
+  "evening-2026-12-18",
+  "midday-2026-12-19"
+ ],
+ "status": "pending",
+ "created": "2026-12-19T08:47:26Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-19T08:48:23Z"
+}

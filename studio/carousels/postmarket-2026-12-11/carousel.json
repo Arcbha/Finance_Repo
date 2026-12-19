@@ -1,0 +1,331 @@
+{
+  "slug": "postmarket-2026-12-11",
+  "kind": "postmarket",
+  "title": "Banks said no to the Fed.",
+  "date": "2026-12-11",
+  "story": "postmarket-2026-12-11",
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "postmarket-2026-12-11-cover",
+      "slot": "signature",
+      "title": "Banks said no to the Fed."
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "layout": "split-horizontal",
+      "kind": "lock-in",
+      "heading": "Banks did the lifting.",
+      "copy": [
+        "Nifty closed 25,941.95, up 222.50 points.",
+        "That is a rise of 0.87% from yesterday's close.",
+        "Nifty Bank closed 64,599.55.",
+        "That is a rise of 1.14% from yesterday's close.",
+        "Banks carried the index higher."
+      ],
+      "figures": [
+        {
+          "value": "25,941.95",
+          "label": "Nifty 50 close",
+          "note": "+222.50 points, +0.87%",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        },
+        {
+          "value": "64,599.55",
+          "label": "Nifty Bank close",
+          "note": "+1.14% on the day",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Two gilded theatre balconies face each other, Nifty box raised 0.87, Nifty Bank box 1.14, brass rails on cream.",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-2.png"
+      ],
+      "artFact": "Box heights drawn to scale: 0.87 and 1.14.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "palette": {
+        "ground": "#FBF0D9",
+        "accent": "#8A5A00"
+      },
+      "look": "gold on cream, no side-column numeral",
+      "motif": "balcony",
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-2.png",
+      "frame": 0,
+      "chromeInk": "dark"
+    },
+    {
+      "type": "clip",
+      "slot": "signature-follow",
+      "layout": "centered-poster",
+      "kind": "why",
+      "heading": "Two forces, opposite signs.",
+      "copy": [
+        "Brent crude lost 6.5% of its value from yesterday's close to $84.30.",
+        "That was a four-month low.",
+        "The Fed raised rates again.",
+        "It signalled more increases may come.",
+        "Cheap oil lowers India's import bill. Dearer money raises borrowing costs.",
+        "Follow The Rupee Magazine"
+      ],
+      "figures": [
+        {
+          "value": "$84.30",
+          "label": "Brent crude close",
+          "note": "-6.5%, four-month low",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Backstage: the cover's bank-facade character, doors open a crack onto gold light; an oil drum on a hoist rises away.",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-3.png"
+      ],
+      "artFact": "Oil drum on the hoist labelled -6.5%; doors drawn ajar, no arrow.",
+      "coverEcho": {
+        "element": "the bank facade",
+        "cover": "the bank facade stands shut on the cover as the banks say no to the Fed",
+        "s3": "the same facade seen backstage, with the oil price falling beside the rate hike",
+        "context": "cheap oil helps India while costlier money does not, so the facade is the bank side of that tension"
+      },
+      "follow": {
+        "text": "Follow The Rupee Magazine",
+        "note": "the stage stays open on the numbers"
+      },
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "palette": {
+        "ground": "#4A0D14",
+        "accent": "#FFC24A"
+      },
+      "look": "gold type on oxblood, oil drum rising away",
+      "motif": "vault-door",
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-3.png",
+      "frame": 0,
+      "textOn": "scrim",
+      "followCarrier": "a hairline gold rule printed on the oxblood ground, the follow line set directly beneath it"
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "layout": "split-vertical",
+      "kind": "sectors",
+      "heading": "Autos up, tech down.",
+      "copy": [
+        "Autos rose. Eicher Motors hit a new high.",
+        "Eicher Motors' share price closed up 0.9% from yesterday.",
+        "Tech fell on an Asian AI selloff.",
+        "Sellers moved out of chip and AI names overnight."
+      ],
+      "figures": [
+        {
+          "value": "+0.9%",
+          "label": "EICHERMOT close",
+          "note": "new high",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Stage floor plan: a motorcycle in a gold pool of light, server racks in a teal pool opposite.",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-4.png"
+      ],
+      "artFact": "Gold pool holds the motorcycle; teal pool holds the server racks.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "palette": {
+        "ground": "#F4E2BC",
+        "accent": "#8A5A00"
+      },
+      "look": "gold and teal pools on cream2",
+      "motif": "stage-floor",
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-4.png",
+      "frame": 0,
+      "chromeInk": "dark"
+    },
+    {
+      "type": "clip",
+      "slot": "wild",
+      "layout": "centered-poster",
+      "kind": "stock",
+      "palette": {
+        "ground": "#4A0D14",
+        "accent": "#FFC24A"
+      },
+      "heading": "Swiggy ran 12.55% in one session.",
+      "copy": [
+        "Swiggy delivers food and groceries to your door.",
+        "Its stock closed at ₹217.00, up 12.55% from yesterday's ₹192.80.",
+        "Nifty Bank rose 1.14% on the same day.",
+        "So a delivery app outran every bank."
+      ],
+      "rehook": "Two forces, opposite signs: Brent -6.5% to $84.30 against a Fed that hiked again.",
+      "figures": [
+        {
+          "value": "₹217.00",
+          "label": "Swiggy close",
+          "note": "+12.55% in one session",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        },
+        {
+          "value": "₹192.80",
+          "label": "Swiggy, previous close",
+          "note": "before the jump",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Sriharsha Majety's photo in a gilded oval frame on the oxblood curtain wall; the cover's rider shown three times, rising across three boards.",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-5.png"
+      ],
+      "artFact": "Photo pixels with riso grain, never redrawn; three rider steps for three sessions.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "look": "gilded oval portrait on oxblood, rider rising in three steps",
+      "motif": "stage-door portrait",
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-5.png",
+      "wild": true,
+      "frame": 0
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "layout": "split-vertical",
+      "kind": "explainer",
+      "palette": {
+        "ground": "#FBF0D9",
+        "accent": "#8A5A00"
+      },
+      "heading": "Four reasons money moved.",
+      "copy": [
+        "Swiggy's share closed at ₹217.00, up 12.55% from yesterday's ₹192.80.",
+        "Eicher Motors closed at a new high.",
+        "AU Small Finance Bank will raise ₹6,000 crore in a QIP.",
+        "A QIP is a fast share sale to big funds.",
+        "OYO's ₹3,350 crore IPO is open for bids."
+      ],
+      "figures": [
+        {
+          "value": "₹217.00",
+          "label": "Swiggy close",
+          "note": "+12.55%",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        },
+        {
+          "value": "₹6,000 crore",
+          "label": "AU Small Finance Bank QIP",
+          "note": "share sale to big funds",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        },
+        {
+          "value": "₹1,284.70",
+          "label": "Reliance Industries close",
+          "note": "+0.46%, about 9% below November high",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        },
+        {
+          "value": "₹3,350 crore",
+          "label": "OYO IPO size",
+          "note": "open for bids",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        },
+        {
+          "value": "₹1,507 crore",
+          "label": "OYO anchor round",
+          "note": "bought before the public",
+          "tone": "pos",
+          "cite": "studio/carousels/postmarket-2026-12-11/notes.md"
+        }
+      ],
+      "art": "Five theatre-seat backs in the front row, brass nameplates left blank, one plain prop on each: helmet, passbook, hard hat, sealed envelope, hotel key tag.",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-6.png"
+      ],
+      "artFact": "Five seats, one prop each, no logos.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "look": "ink line on cream, seat backs as ruled columns",
+      "motif": "seat row",
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-6.png",
+      "frame": 0,
+      "chromeInk": "dark"
+    },
+    {
+      "type": "clip",
+      "slot": "proof",
+      "layout": "split-horizontal",
+      "kind": "proof",
+      "palette": {
+        "ground": "#F4E2BC",
+        "accent": "#8A5A00"
+      },
+      "heading": "The world moved too.",
+      "copy": [
+        "The Fed raised rates again and signalled more.",
+        "Asian technology stocks sold off on AI funding fears.",
+        "Gold and silver slid as the dollar firmed.",
+        "Saturday 12 December has no trading session.",
+        "The weekend watch: OYO's book and Navi's papers."
+      ],
+      "figures": [],
+      "art": "A single ghost light, a bare bulb on a stand, alone on the empty stage; the boards dark and the curtain closed.",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-7.png"
+      ],
+      "artFact": "One bare bulb on a stand, no figures on the boards.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "look": "single ghost light on dark boards, gold bulb",
+      "motif": "ghost light",
+      "src": "studio/carousels/postmarket-2026-12-11/build/slide-7.png",
+      "frame": 0,
+      "chromeInk": "dark"
+    },
+    {
+      "type": "end",
+      "slot": "follow",
+      "layout": "empty-right",
+      "kind": "follow",
+      "palette": {
+        "ground": "#FBF0D9",
+        "accent": "#8A5A00"
+      },
+      "line": "Follow The Rupee Magazine — banks, the Fed and a delivery app.",
+      "cta": "Does Swiggy's run hold on Monday?",
+      "copy": [
+        "Follow The Rupee Magazine — banks, the Fed and a delivery app.",
+        "Does Swiggy's run hold on Monday?"
+      ],
+      "figures": [],
+      "follow": "own",
+      "art": "The theatre's empty ticket-booth window in gilded trim at right, a warm light inside; a wide clear cream field at left for the follow head and sub.",
+      "source": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-11/assets/seedream/slide-8.png"
+      ],
+      "artFact": "Empty booth, blank signboard, warm light.",
+      "cite": "studio/carousels/postmarket-2026-12-11/notes.md",
+      "look": "ticket booth at right on clear cream",
+      "motif": "ticket booth"
+    }
+  ],
+  "leaderFace": {
+    "person": "Sriharsha Majety",
+    "slide": 5,
+    "photo": "assets/sriharsha-majety-upscaled.jpg",
+    "source": "studio/carousels/postmarket-2026-12-11/notes.md"
+  },
+  "acronyms": [
+    "OYO",
+    "AU"
+  ]
+}

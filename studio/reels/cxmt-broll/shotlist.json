@@ -1,0 +1,304 @@
+{
+ "slug": "cxmt-broll",
+ "duration": 28.9,
+ "voiceCut": [
+  [
+   0,
+   9.25
+  ],
+  [
+   9.45,
+   16.35
+  ],
+  [
+   16.6,
+   24.9
+  ],
+  [
+   27.98,
+   30.95
+  ]
+ ],
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "props": {
+    "subject": "Micron",
+    "value": "prices:MU",
+    "unit": "%",
+    "tailWords": [
+     "in a",
+     "single",
+     "session"
+    ],
+    "oversize": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:lost",
+    "valueEnd": "end:3.9-0.123",
+    "tail": "words:in,single,session"
+   }
+  },
+  {
+   "type": "HeroObject",
+   "in": "focusPull",
+   "props": {
+    "object": "chip",
+    "caption": "Target launch · end of",
+    "digits": "2026"
+   },
+   "anchors": {
+    "in": "word:server-0.004",
+    "hero": "word:lands-0.002",
+    "digits": "words:twenty,twenty,six"
+   }
+  },
+  {
+   "type": "InsideObject",
+   "in": "dive",
+   "props": {
+    "texture": "chip",
+    "bigLabel": "G5",
+    "sub": "5th-generation line",
+    "pill": "Mass production",
+    "date": "Sep 2026",
+    "densityLabel": "Smaller cell",
+    "densitySub": "More memory on every chip"
+   },
+   "anchors": {
+    "in": "word:Its-0.107",
+    "label": "word:fifth",
+    "sub": "word:generation",
+    "pill": "word:line+0.118",
+    "fill": "word:entered+0.005",
+    "date": "word:September+0.005",
+    "density": "word:smaller-0.002",
+    "densitySub": "word:followed-0.006"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     186,
+     62,
+     603,
+     50
+    ],
+    "tags": [
+     "Shanghai",
+     "10 Oct"
+    ],
+    "source": "Mint · 12 Oct 2026",
+    "faces": [
+     {
+      "image": "assets/photo-huang-cutout.png",
+      "name": "Jensen Huang",
+      "role": "NVIDIA"
+     },
+     {
+      "image": "assets/photo-kwak-cutout.png",
+      "name": "Kwak Noh-jung",
+      "role": "SK hynix"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:shown-0.07",
+    "tags": "words:Shanghai,tenth",
+    "highlight": "word:on-0.018",
+    "faces": [
+     "word:tenth",
+     "word:October+0.1"
+    ]
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "12 Oct · one session",
+    "query": "MU vs Nasdaq",
+    "series": [
+     "prices:MU",
+     "prices:^IXIC"
+    ],
+    "labels": [
+     "Micron",
+     "Nasdaq"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "anchors": {
+    "in": "word:on#2-0.455",
+    "query": "word:on+0.045",
+    "send": "word:Micron",
+    "bar1": "word:minus",
+    "bar1End": "end:3.9",
+    "toggle": "word:Nasdaq",
+    "bar2": "word:0.4",
+    "bar2End": "word:0.4+0.48",
+    "verdict": [
+     "word:stock",
+     "word:market"
+    ],
+    "strike": "word:move#2"
+   }
+  },
+  {
+   "type": "Dock",
+   "in": "focusPull",
+   "props": {
+    "players": [
+     {
+      "name": "SAMSUNG",
+      "size": 22
+     },
+     {
+      "name": "SK hynix",
+      "size": 26
+     },
+     {
+      "name": "Micron",
+      "size": 30
+     }
+    ],
+    "newcomer": {
+     "name": "CXMT",
+     "size": 36
+    },
+    "tag": "4th supplier",
+    "metric": "Memory makers’ margins"
+   },
+   "anchors": {
+    "in": "word:fourth-0.554",
+    "newcomer": "word:fourth",
+    "squeeze": "word:squeezes",
+    "metric": "word:memory",
+    "drain": "word:margins"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:margins+0.008"
+   }
+  }
+ ],
+ "basedOn": "cxmt-memory-shock",
+ "theme": "noir",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": [
+   "wipe",
+   "run",
+   "karaoke",
+   "serif"
+  ],
+  "cues": {
+   "0": "run",
+   "1": "run",
+   "2": "wipe",
+   "3": "run",
+   "4": "karaoke",
+   "5": "chips",
+   "6": "wipe",
+   "7": "run",
+   "8": "karaoke",
+   "9": "run",
+   "10": "serif",
+   "12": "serif",
+   "11": "karaoke"
+  },
+  "ghosts": [
+   {
+    "word": "stock",
+    "band": false
+   }
+  ],
+  "levels": [
+   0,
+   0.04,
+   0.015,
+   0.03
+  ]
+ },
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:lost",
+   "amt": 0.12
+  },
+  {
+   "kind": "inset",
+   "at": "word:mass",
+   "amt": 0.24,
+   "dur": 1.4
+  },
+  {
+   "kind": "whip",
+   "at": "word:on#2-0.45",
+   "amt": 0.6
+  },
+  {
+   "kind": "pull",
+   "at": "word:off",
+   "amt": 0.15,
+   "dur": 1.1
+  },
+  {
+   "kind": "push",
+   "at": "word:fourth",
+   "amt": 0.08,
+   "dur": 2.0
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    "word:session-0.1",
+    "word:said-0.35",
+    "word:server"
+   ],
+   "out": "word:lands",
+   "images": [
+    "assets/photo-mufab-v.jpg",
+    "assets/photo-cxbooth.jpg",
+    "assets/photo-racks.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": "end:September",
+   "out": "word:shown-0.12",
+   "images": [
+    "assets/photo-cxlpddr-v.jpg"
+   ],
+   "tone": "color",
+   "name": "CXMT",
+   "role": "ChangXin Memory · China"
+  },
+  {
+   "kind": "cameo",
+   "at": "word:twelfth-0.2",
+   "out": "word:closed+0.25",
+   "images": [
+    "assets/photo-mehrotra-cutout.png"
+   ],
+   "tone": "color",
+   "name": "Sanjay Mehrotra",
+   "role": "CEO · Micron",
+   "side": "right"
+  }
+ ]
+}

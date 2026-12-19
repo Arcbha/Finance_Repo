@@ -1,0 +1,145 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Kalyan Jewellers borrows gold and repays in gold.",
+   "px": 96,
+   "l": 72,
+   "r": 797.28125,
+   "t": 128,
+   "b": 421.71875,
+   "cite": "notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Familjen Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Gold owed: same grams",
+   "px": 28,
+   "l": 134.59375,
+   "r": 482.703125,
+   "t": 916.5,
+   "b": 965.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Repay: fewer rupees",
+   "px": 28,
+   "l": 572.890625,
+   "r": 872.328125,
+   "t": 916.5,
+   "b": 965.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Bank",
+   "px": 28,
+   "l": 483.1875,
+   "r": 548.328125,
+   "t": 663.296875,
+   "b": 691.296875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "in May",
+   "px": 28,
+   "l": 539.390625,
+   "r": 624.890625,
+   "t": 713.890625,
+   "b": 741.890625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Cheaper debt is one part. What about sales?",
+   "px": 44,
+   "l": 72,
+   "r": 593.5,
+   "t": 1060,
+   "b": 1163.8125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Follow Rupee Mechanics",
+   "px": 28,
+   "l": 72,
+   "r": 399.703125,
+   "t": 1208,
+   "b": 1246,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

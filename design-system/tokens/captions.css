@@ -1,0 +1,30 @@
+/* Burned-in caption system for 1080x1920 reels.
+   Captions are baked into the render — never a platform auto-caption track.
+   Geometry and weight are FIXED across every reel; only the accent/highlight
+   colour changes, inherited from the reel being published. */
+:root{
+/* Captions are Inter, always — Satoshi carries display and data labels. */
+--caption-font:var(--font-body);
+--caption-weight:800;
+--caption-size:58px;
+--caption-leading:1.12;
+--caption-tracking:-0.02em;
+--caption-max-width:820px;
+--caption-baseline:470px;
+--caption-fill:var(--white);
+--caption-shadow:0 4px 18px rgba(0,0,0,.55);
+--caption-plate:rgba(0,0,0,.42);
+/* Light / high-value footage needs a far more opaque plate: white must clear
+   4.5:1 and the accent 3:1 against the resolved plate colour. */
+--caption-plate-light:rgba(0,0,0,.78);
+--caption-plate-pad-x:22px;
+--caption-plate-pad-y:12px;
+--caption-plate-radius:var(--radius-sm);
+/* Per-reel: reassign on the reel root to the reel's own accent. */
+--caption-accent:var(--blue-500)
+}
+.caption-layer{position:absolute;left:var(--safe-left);right:var(--safe-right);bottom:var(--caption-baseline);display:flex;justify-content:center;pointer-events:none}
+.caption{max-width:var(--caption-max-width);margin:0;text-align:center;font-family:var(--caption-font);font-weight:var(--caption-weight);font-size:var(--caption-size);line-height:var(--caption-leading);letter-spacing:var(--caption-tracking);color:var(--caption-fill);text-wrap:balance;text-shadow:var(--caption-shadow)}
+.caption--plate{background:var(--caption-plate);padding:var(--caption-plate-pad-y) var(--caption-plate-pad-x);border-radius:var(--caption-plate-radius);text-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.caption--plate-light{background:var(--caption-plate-light)}
+.caption em,.caption .caption-key{font-style:normal;color:var(--caption-accent)}

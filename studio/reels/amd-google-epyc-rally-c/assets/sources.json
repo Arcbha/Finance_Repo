@@ -1,0 +1,80 @@
+{
+ "slug": "amd-google-epyc-rally-c",
+ "assets": [
+  {
+   "file": "logo-amd.svg",
+   "kind": "logo",
+   "name": "AMD",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg",
+   "wikipedia": "AMD",
+   "licence": "see file page",
+   "author": "",
+   "sha256": "00e845a95a362db8478969e4969b73f5cd105690011986c78ce78ca4c76c992d",
+   "fetched": "2026-11-10T09:50:04+00:00"
+  },
+  {
+   "file": "logo-amd.png",
+   "kind": "logo-raster",
+   "name": "AMD",
+   "format": "png",
+   "derived_from": "logo-amd.svg",
+   "width": 1600,
+   "sha256": "786b0c4cc0a77ef51f251e65c276dd07ca59d8c5f5515f6180309078156edd6f",
+   "fetched": "2026-11-10T09:50:04+00:00"
+  },
+  {
+   "file": "logo-google.svg",
+   "kind": "logo",
+   "name": "Google",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Google_2026_logo.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Google_2026_logo.svg",
+   "wikipedia": "Google",
+   "licence": "PD-textlogo, Trademarked",
+   "author": "Google LLC Daniel Severinsen",
+   "sha256": "6e5e1ad8a463b6fe79264401a13d58dc6887db100030413d0b9917ac19fedc5c",
+   "fetched": "2026-11-10T09:50:06+00:00"
+  },
+  {
+   "file": "logo-google.png",
+   "kind": "logo-raster",
+   "name": "Google",
+   "format": "png",
+   "derived_from": "logo-google.svg",
+   "width": 1600,
+   "sha256": "8fdd349e24b6002142470f04bf3824992e8b28e45418b527369d62e209942f82",
+   "fetched": "2026-11-10T09:50:06+00:00"
+  },
+  {
+   "file": "photo-lisa-su.jpg",
+   "kind": "photo",
+   "id": "lisa-su",
+   "width": 2000,
+   "height": 1333,
+   "phash": "b58f48484c0c0c1e",
+   "source_url": "https://www.amd.com/content/dam/amd/en/images/photography/corporate/lisa-su/gallery/2321130-lisa-su-holding-chip.jpg",
+   "page_url": "https://www.amd.com/content/dam/amd/en/images/photography/corporate/lisa-su/gallery/2321130-lisa-su-holding-chip.jpg",
+   "origin": "direct: https://www.amd.com/content/dam/amd/en/images/photography/corporate/lisa-su/gallery/2321130-lisa-su-holding-chip.jpg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "sha256": "1b878a9f174aa6343dc8d49dfc58ccbe6171ad1abe06f6fec6e9ade68f7a183b",
+   "fetched": "2026-11-10T09:50:40+00:00"
+  },
+  {
+   "file": "photo-sundar-pichai.jpg",
+   "kind": "photo",
+   "name": "Sundar Pichai",
+   "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sundar%20Pichai%20-%202023%20(cropped).jpg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Sundar_Pichai_-_2023_(cropped).jpg",
+   "via": "Wikidata Q3503829 P18 (engine/assets.py --person, first run 2026-11-10)",
+   "width": 1920,
+   "height": 2881,
+   "sha256": "72f430f136780a706cf6eb7c9943a0e2878243f8060a915e2fa2697a67a94323"
+  }
+ ],
+ "failed": []
+}

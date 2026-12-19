@@ -1,0 +1,124 @@
+{
+ "engine": "ingest v1",
+ "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap \u22641.5s) \u2014 one reel; /consolidate refits on exemplars",
+ "duration_s": 8.63,
+ "analysed_s": 8.63,
+ "fps": 30.0,
+ "width": 1920,
+ "height": 1080,
+ "aspect": "16:9",
+ "truncated": false,
+ "pan_frames_pct": 0.8,
+ "direction_reversals_per_s": 0.0,
+ "mean_motion": 3.86,
+ "still_frames_pct": 1.2,
+ "hard_cuts": 8,
+ "cut_times_s": [
+  1.43,
+  1.5,
+  1.6,
+  1.67,
+  1.73,
+  4.47,
+  5.63,
+  8.47
+ ],
+ "avg_shot_s": 0.96,
+ "content_events": 22,
+ "events_per_s": 2.55,
+ "max_gap_between_events_s": 1.53,
+ "median_gap_s": 0.3,
+ "event_times_s": [
+  0.1,
+  1.63,
+  1.9,
+  2.13,
+  2.7,
+  3.0,
+  3.4,
+  3.8,
+  4.1,
+  5.1,
+  5.37,
+  5.67,
+  6.1,
+  6.3,
+  6.6,
+  7.03,
+  7.23,
+  7.43,
+  7.73,
+  7.93,
+  8.17,
+  8.5
+ ],
+ "push_in_pct_per_s": -0.15,
+ "per_second": [
+  {
+   "t": 0,
+   "motion": 3.99,
+   "pan": 0.0,
+   "zoom_pct_s": -0.3,
+   "events": 1
+  },
+  {
+   "t": 1,
+   "motion": 5.15,
+   "pan": 0.0,
+   "zoom_pct_s": 0.3,
+   "events": 2
+  },
+  {
+   "t": 2,
+   "motion": 8.24,
+   "pan": 0.07,
+   "zoom_pct_s": -0.9,
+   "events": 2
+  },
+  {
+   "t": 3,
+   "motion": 4.98,
+   "pan": 0.0,
+   "zoom_pct_s": -0.5,
+   "events": 3
+  },
+  {
+   "t": 4,
+   "motion": 2.35,
+   "pan": 0.0,
+   "zoom_pct_s": -0.2,
+   "events": 1
+  },
+  {
+   "t": 5,
+   "motion": 1.92,
+   "pan": 0.0,
+   "zoom_pct_s": 0.4,
+   "events": 3
+  },
+  {
+   "t": 6,
+   "motion": 3.31,
+   "pan": 0.0,
+   "zoom_pct_s": -0.3,
+   "events": 3
+  },
+  {
+   "t": 7,
+   "motion": 1.45,
+   "pan": 0.0,
+   "zoom_pct_s": -0.2,
+   "events": 5
+  },
+  {
+   "t": 8,
+   "motion": 3.02,
+   "pan": 0.0,
+   "zoom_pct_s": 0.4,
+   "events": 2
+  }
+ ],
+ "sha256": "59efde5e245a28dacf4013680fbf5ba854693ae08ede311ec42e743d86c42b13",
+ "measured": "2026-10-19T16:00:22+00:00",
+ "clip_start_s": 3.0
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "eaaa-india-alternatives-q2",
+ "assets": [
+  {
+   "file": "logo-eaaa.png",
+   "kind": "logo-raster",
+   "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1d00774b-a369-41bf-8d2d-8b4573e5434b.pdf",
+   "licence": "company mark from its own exchange filing (letterhead), used small as identification",
+   "width": 702,
+   "height": 158,
+   "sha1": "022bd928d3044c10c1a8b3950f0923688070749e",
+   "how": "pdfimages -j page 1 (755x212 JPEG letterhead) -> white keyed to alpha, trimmed; eaaa.in returns Akamai 403 to scripts; below the 800 px logo floor, shown small only"
+  }
+ ],
+ "failed": [
+  "upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 10s) — run again in a few minutes",
+  "api.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 39s) — run again in a few minutes"
+ ]
+}

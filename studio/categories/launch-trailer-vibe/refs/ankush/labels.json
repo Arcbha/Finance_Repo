@@ -1,0 +1,664 @@
+{
+ "video": "ankush",
+ "source": "https://x.com/Ankush_Visuals/status/2125071367183995185",
+ "duration": 55.509,
+ "scenes": [
+  {
+   "start": 0.0,
+   "end": 0.3,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "money, \"$93\" punch",
+   "i": 1,
+   "dur": 0.3
+  },
+  {
+   "start": 0.3,
+   "end": 1.233,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "money grid",
+   "i": 2,
+   "dur": 0.933
+  },
+  {
+   "start": 1.233,
+   "end": 1.633,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "team at the Nasdaq listing",
+   "i": 3,
+   "dur": 0.4
+  },
+  {
+   "start": 1.633,
+   "end": 2.3,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "listing, \"dollars\"",
+   "i": 4,
+   "dur": 0.667
+  },
+  {
+   "start": 2.3,
+   "end": 3.133,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec at the Nasdaq podium",
+   "i": 5,
+   "dur": 0.833
+  },
+  {
+   "start": 3.133,
+   "end": 4.4,
+   "class": "data",
+   "text": "none",
+   "note": "ranking table",
+   "i": 6,
+   "dur": 1.267
+  },
+  {
+   "start": 4.4,
+   "end": 4.667,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec interview",
+   "i": 7,
+   "dur": 0.267
+  },
+  {
+   "start": 4.667,
+   "end": 4.967,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec interview",
+   "i": 8,
+   "dur": 0.3
+  },
+  {
+   "start": 4.967,
+   "end": 5.3,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec interview",
+   "i": 9,
+   "dur": 0.333
+  },
+  {
+   "start": 5.3,
+   "end": 5.567,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "lab",
+   "i": 10,
+   "dur": 0.267
+  },
+  {
+   "start": 5.567,
+   "end": 6.167,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "machine",
+   "i": 11,
+   "dur": 0.6
+  },
+  {
+   "start": 6.167,
+   "end": 6.833,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "scientist, goggles",
+   "i": 12,
+   "dur": 0.666
+  },
+  {
+   "start": 6.833,
+   "end": 7.8,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "Anthropic sign",
+   "i": 13,
+   "dur": 0.967
+  },
+  {
+   "start": 7.8,
+   "end": 8.333,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "office walk",
+   "i": 14,
+   "dur": 0.533
+  },
+  {
+   "start": 8.333,
+   "end": 9.333,
+   "class": "logo",
+   "text": "hero",
+   "note": "Claude mark",
+   "i": 15,
+   "dur": 1.0
+  },
+  {
+   "start": 9.333,
+   "end": 9.8,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "execs walking",
+   "i": 16,
+   "dur": 0.467
+  },
+  {
+   "start": 9.8,
+   "end": 10.5,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "Pentagon aerial",
+   "i": 17,
+   "dur": 0.7
+  },
+  {
+   "start": 10.5,
+   "end": 11.333,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "Nasdaq tower",
+   "i": 18,
+   "dur": 0.833
+  },
+  {
+   "start": 11.333,
+   "end": 13.967,
+   "class": "document",
+   "text": "none",
+   "note": "article crop, highlighter",
+   "i": 19,
+   "dur": 2.634
+  },
+  {
+   "start": 13.967,
+   "end": 14.5,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "rocket / earth",
+   "i": 20,
+   "dur": 0.533
+  },
+  {
+   "start": 14.5,
+   "end": 14.8,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "SpaceX engines, big word",
+   "i": 21,
+   "dur": 0.3
+  },
+  {
+   "start": 14.8,
+   "end": 15.133,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "SpaceX in orbit, big word",
+   "i": 22,
+   "dur": 0.333
+  },
+  {
+   "start": 15.133,
+   "end": 16.133,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "Musk on stage",
+   "i": 23,
+   "dur": 1.0
+  },
+  {
+   "start": 16.133,
+   "end": 16.833,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "furnace",
+   "i": 24,
+   "dur": 0.7
+  },
+  {
+   "start": 16.833,
+   "end": 17.3,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "rocket launch",
+   "i": 25,
+   "dur": 0.467
+  },
+  {
+   "start": 17.3,
+   "end": 18.933,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "old painting",
+   "i": 26,
+   "dur": 1.633
+  },
+  {
+   "start": 18.933,
+   "end": 19.9,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "crowd from above",
+   "i": 27,
+   "dur": 0.967
+  },
+  {
+   "start": 19.9,
+   "end": 20.3,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec",
+   "i": 28,
+   "dur": 0.4
+  },
+  {
+   "start": 20.3,
+   "end": 22.067,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "money bag, \"$61 billion\" punch",
+   "i": 29,
+   "dur": 1.767
+  },
+  {
+   "start": 22.067,
+   "end": 23.167,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "dark interior",
+   "i": 30,
+   "dur": 1.1
+  },
+  {
+   "start": 23.167,
+   "end": 23.567,
+   "class": "data",
+   "text": "overlay",
+   "note": "ticker board",
+   "i": 31,
+   "dur": 0.4
+  },
+  {
+   "start": 23.567,
+   "end": 23.833,
+   "class": "data",
+   "text": "overlay",
+   "note": "ticker board",
+   "i": 32,
+   "dur": 0.266
+  },
+  {
+   "start": 23.833,
+   "end": 24.167,
+   "class": "data",
+   "text": "overlay",
+   "note": "price chart",
+   "i": 33,
+   "dur": 0.334
+  },
+  {
+   "start": 24.167,
+   "end": 24.8,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "TV analyst",
+   "i": 34,
+   "dur": 0.633
+  },
+  {
+   "start": 24.8,
+   "end": 25.633,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "NYSE floor",
+   "i": 35,
+   "dur": 0.833
+  },
+  {
+   "start": 25.633,
+   "end": 26.0,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "NYSE floor",
+   "i": 36,
+   "dur": 0.367
+  },
+  {
+   "start": 26.0,
+   "end": 26.567,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "NYSE floor",
+   "i": 37,
+   "dur": 0.567
+  },
+  {
+   "start": 26.567,
+   "end": 27.667,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "listing, \"IPO?\"",
+   "i": 38,
+   "dur": 1.1
+  },
+  {
+   "start": 27.667,
+   "end": 28.133,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec at Davos",
+   "i": 39,
+   "dur": 0.466
+  },
+  {
+   "start": 28.133,
+   "end": 28.667,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec",
+   "i": 40,
+   "dur": 0.534
+  },
+  {
+   "start": 28.667,
+   "end": 29.9,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec",
+   "i": 41,
+   "dur": 1.233
+  },
+  {
+   "start": 29.9,
+   "end": 30.333,
+   "class": "data",
+   "text": "overlay",
+   "note": "screen, \"1.5 trillion\"",
+   "i": 42,
+   "dur": 0.433
+  },
+  {
+   "start": 30.333,
+   "end": 31.0,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "bankers",
+   "i": 43,
+   "dur": 0.667
+  },
+  {
+   "start": 31.0,
+   "end": 31.8,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "trader",
+   "i": 44,
+   "dur": 0.8
+  },
+  {
+   "start": 31.8,
+   "end": 32.633,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "trader",
+   "i": 45,
+   "dur": 0.833
+  },
+  {
+   "start": 32.633,
+   "end": 34.0,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "trader",
+   "i": 46,
+   "dur": 1.367
+  },
+  {
+   "start": 34.0,
+   "end": 34.667,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "trader with headset",
+   "i": 47,
+   "dur": 0.667
+  },
+  {
+   "start": 34.667,
+   "end": 35.133,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "office",
+   "i": 48,
+   "dur": 0.466
+  },
+  {
+   "start": 35.133,
+   "end": 35.5,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "code macro",
+   "i": 49,
+   "dur": 0.367
+  },
+  {
+   "start": 35.5,
+   "end": 35.967,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "Golden Gate",
+   "i": 50,
+   "dur": 0.467
+  },
+  {
+   "start": 35.967,
+   "end": 36.4,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "San Francisco street",
+   "i": 51,
+   "dur": 0.433
+  },
+  {
+   "start": 36.4,
+   "end": 36.833,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "park",
+   "i": 52,
+   "dur": 0.433
+  },
+  {
+   "start": 36.833,
+   "end": 37.233,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "hand, machine",
+   "i": 53,
+   "dur": 0.4
+  },
+  {
+   "start": 37.233,
+   "end": 37.5,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "archival control room",
+   "i": 54,
+   "dur": 0.267
+  },
+  {
+   "start": 37.5,
+   "end": 37.967,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "'Claude's Constitution' book",
+   "i": 55,
+   "dur": 0.467
+  },
+  {
+   "start": 37.967,
+   "end": 38.5,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "office building",
+   "i": 56,
+   "dur": 0.533
+  },
+  {
+   "start": 38.5,
+   "end": 38.967,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "lab",
+   "i": 57,
+   "dur": 0.467
+  },
+  {
+   "start": 38.967,
+   "end": 39.5,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "machine",
+   "i": 58,
+   "dur": 0.533
+  },
+  {
+   "start": 39.5,
+   "end": 39.9,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "workers",
+   "i": 59,
+   "dur": 0.4
+  },
+  {
+   "start": 39.9,
+   "end": 40.967,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "workers",
+   "i": 60,
+   "dur": 1.067
+  },
+  {
+   "start": 40.967,
+   "end": 41.667,
+   "class": "document",
+   "text": "none",
+   "note": "article with photo",
+   "i": 61,
+   "dur": 0.7
+  },
+  {
+   "start": 41.667,
+   "end": 42.967,
+   "class": "document",
+   "text": "none",
+   "note": "article, highlighter",
+   "i": 62,
+   "dur": 1.3
+  },
+  {
+   "start": 42.967,
+   "end": 43.833,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "execs walking",
+   "i": 63,
+   "dur": 0.866
+  },
+  {
+   "start": 43.833,
+   "end": 44.833,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "man writing",
+   "i": 64,
+   "dur": 1.0
+  },
+  {
+   "start": 44.833,
+   "end": 45.5,
+   "class": "document",
+   "text": "none",
+   "note": "headline crop",
+   "i": 65,
+   "dur": 0.667
+  },
+  {
+   "start": 45.5,
+   "end": 47.133,
+   "class": "document",
+   "text": "none",
+   "note": "headline, highlighter",
+   "i": 66,
+   "dur": 1.633
+  },
+  {
+   "start": 47.133,
+   "end": 47.833,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "exec laughing",
+   "i": 67,
+   "dur": 0.7
+  },
+  {
+   "start": 47.833,
+   "end": 48.567,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "eye macro",
+   "i": 68,
+   "dur": 0.734
+  },
+  {
+   "start": 48.567,
+   "end": 49.167,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "earth from orbit",
+   "i": 69,
+   "dur": 0.6
+  },
+  {
+   "start": 49.167,
+   "end": 49.667,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "instrument readout",
+   "i": 70,
+   "dur": 0.5
+  },
+  {
+   "start": 49.667,
+   "end": 50.8,
+   "class": "data",
+   "text": "overlay",
+   "note": "grid chart with dots",
+   "i": 71,
+   "dur": 1.133
+  },
+  {
+   "start": 50.8,
+   "end": 52.0,
+   "class": "data",
+   "text": "overlay",
+   "note": "dot-tree graphic",
+   "i": 72,
+   "dur": 1.2
+  },
+  {
+   "start": 52.0,
+   "end": 55.509,
+   "class": "kinetic",
+   "text": "hero",
+   "note": "typed line on white",
+   "i": 73,
+   "dur": 3.509
+  }
+ ]
+}

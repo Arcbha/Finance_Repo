@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-15-evening",
+  "recurring": "evening",
+  "date": "2026-12-15",
+  "slug": "evening-2026-12-15",
+  "status": "failed",
+  "started": "2026-12-15T19:33:08+05:30",
+  "finished": "2026-12-15T20:18:25+05:30",
+  "error": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
+}

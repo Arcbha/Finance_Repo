@@ -1,0 +1,291 @@
+{
+ "slug": "spacex-earnings",
+ "theme": "noir",
+ "background": "orbit-deck",
+ "novelty": [
+  {
+   "id": "orbit-deck",
+   "kind": "background",
+   "what": "deep-space A-roll canvas: parallax starfield, an Earth limb that sinks and curves as the reel gains altitude, altitude ladder on the margin"
+  },
+  {
+   "id": "starlink-shells",
+   "kind": "texture",
+   "what": "colour-field texture: globe ringed by orbital planes with Starlink satellite trains; planes fill in as the figure lands"
+  },
+  {
+   "id": "caption-telemetry",
+   "kind": "caption",
+   "what": "webcast lower third: LIVE pip + mission clock T+mm:ss, accent rule grows with the words, each word locks in from a scrambled readout"
+  },
+  {
+   "id": "caption-events",
+   "kind": "caption",
+   "what": "flight-event rail: each word sits on a timeline dot with its T+ stamp, the dot lights and the rail fills as it is spoken"
+  },
+  {
+   "id": "star-streak-handover",
+   "kind": "transition",
+   "what": "every shot handover pans the starfield and streaks the stars sideways (warp pan behind the focus pull)"
+  },
+  {
+   "id": "next-day-clock",
+   "kind": "shot",
+   "what": "webcast mission clock as subject: T+ clock races through results night while the reaction counts; event line flips to T+1 DAY, ladder drops a notch"
+  },
+  {
+   "id": "go-no-go-poll",
+   "kind": "shot",
+   "what": "mission-control GO/NO-GO console: stock vs index rows with status lamps, NO-GO red / GO green, losing row struck out"
+  },
+  {
+   "id": "starlink-train",
+   "kind": "shot",
+   "what": "revenue growth as a satellite train that stretches 66% past last year's ghost run on the spoken growth"
+  }
+ ],
+ "captions": {
+  "style": "play",
+  "rotation": [
+   "telemetry"
+  ],
+  "cues": {
+   "0": "serif",
+   "4": "events",
+   "5": "events"
+  },
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.04,
+   0.02,
+   0.05
+  ]
+ },
+ "moves": [
+  {
+   "kind": "whip",
+   "at": "word:Tonight-0.1",
+   "amt": 0.3
+  },
+  {
+   "kind": "punch",
+   "at": "word:next",
+   "amt": 0.12
+  },
+  {
+   "kind": "inset",
+   "at": "word:Starlink",
+   "amt": 0.13,
+   "dur": 1.3
+  },
+  {
+   "kind": "pull",
+   "at": "word:18.4",
+   "amt": 0.15
+  },
+  {
+   "kind": "push",
+   "at": "word:Can",
+   "amt": 0.06,
+   "dur": 2.0
+  },
+  {
+   "kind": "punch",
+   "at": "word:six",
+   "amt": 0.06,
+   "dur": 0.6
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:Last",
+   "out": "word:point-0.1",
+   "images": [
+    "assets/photo-launch.jpg"
+   ],
+   "tone": "color",
+   "name": "4 Aug · Q2 results night"
+  },
+  {
+   "kind": "full",
+   "at": "word:Since",
+   "out": "word:eight",
+   "images": [
+    "assets/photo-nasdaq.jpg"
+   ],
+   "tone": "color",
+   "name": "SPCX · Nasdaq"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Starlink-0.35",
+    "word:carries"
+   ],
+   "out": "word:4.3-0.1",
+   "images": [
+    "assets/photo-dish-launch.jpg",
+    "assets/photo-sats.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Can",
+    "word:for"
+   ],
+   "out": "end:centre",
+   "images": [
+    "assets/photo-dish.jpg",
+    "assets/photo-datacentre.jpg"
+   ],
+   "tone": "color"
+  }
+ ],
+ "shots": [
+  {
+   "type": "Trajectory",
+   "props": {
+    "subject": "SpaceX · SPCX",
+    "path": "prices:SPCX",
+    "peak": "figures:PEAK_HIGH",
+    "drop": "figures:DRAWDOWN",
+    "last": "figures:LAST_CLOSE",
+    "pad": "figures:IPO_PRICE",
+    "trough": "prices:SPCX_Q2"
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:thirty-four",
+    "valueEnd": "end:percent",
+    "apogee": "word:June"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     225,
+     127,
+     1061,
+     82
+    ],
+    "tags": [
+     "Q3 results · 20 Oct",
+     "2:00 AM IST"
+    ],
+    "source": "Mint · 20 Oct 2026",
+    "faces": [
+     {
+      "image": "assets/photo-musk-cutout.png",
+      "name": "Elon Musk",
+      "role": "CEO, SpaceX"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Tonight-0.15",
+    "highlight": "word:reports",
+    "tags": "words:two,India",
+    "faces": [
+     "word:reports+0.2"
+    ]
+   }
+  },
+  {
+   "type": "NextDayClock",
+   "in": "focusPull",
+   "props": {
+    "title": "SPCX · mission clock",
+    "from": "Q2 RESULTS · 4 AUG",
+    "to": "T+1 DAY · 5 AUG CLOSE",
+    "value": "prices:SPCX_Q2"
+   },
+   "anchors": {
+    "in": "word:fell",
+    "value": "word:thirteen",
+    "valueEnd": "end:percent",
+    "clock": "word:next"
+   }
+  },
+  {
+   "type": "GoNoGo",
+   "in": "focusPull",
+   "props": {
+    "title": "GO / NO-GO POLL",
+    "sub": "Since day one · 12 Jun → 19 Oct",
+    "series": [
+     "prices:SPCX",
+     "prices:^IXIC"
+    ],
+    "labels": [
+     "SpaceX",
+     "Nasdaq"
+    ],
+    "codes": [
+     "SPCX · NASDAQ",
+     "^IXIC · INDEX"
+    ]
+   },
+   "anchors": {
+    "in": "word:Since-0.2",
+    "row1": "word:eight",
+    "row1End": "end:one#2",
+    "row2": "word:two#1",
+    "row2End": "end:one#3",
+    "strike": "end:one#3+0.15"
+   }
+  },
+  {
+   "type": "StarlinkTrain",
+   "in": "focusPull",
+   "props": {
+    "title": "Starlink · Q2 2026",
+    "sub": "Connectivity revenue",
+    "value": "figures:STARLINK_REV",
+    "growth": "figures:STARLINK_GROWTH",
+    "ghost": "Q2 2025 RUN"
+   },
+   "anchors": {
+    "in": "word:4.3-0.25",
+    "value": "word:4.3",
+    "valueEnd": "end:dollars",
+    "grow": "word:sixty-six",
+    "growEnd": "end:percent"
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "props": {
+    "steps": [
+     {
+      "value": "figures:CAPEX",
+      "label": "Q2 spending · mostly AI"
+     }
+    ],
+    "texture": "starlink-shells"
+   },
+   "anchors": {
+    "in": "word:But-0.1",
+    "values": [
+     "word:18.4"
+    ],
+    "valuesEnd": [
+     "end:dollars#1"
+    ]
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:centre+0.05"
+   }
+  }
+ ]
+}

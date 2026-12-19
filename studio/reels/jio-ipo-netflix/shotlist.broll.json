@@ -1,0 +1,259 @@
+{
+ "slug": "jio-ipo-netflix",
+ "theme": "ember",
+ "captions": {
+  "style": "plain"
+ },
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:record",
+   "amt": 0.08,
+   "x": 478,
+   "y": 800
+  },
+  {
+   "kind": "whip",
+   "at": "word:Yet",
+   "amt": 0.5
+  },
+  {
+   "kind": "whip",
+   "at": "word:One",
+   "amt": 0.6
+  },
+  {
+   "kind": "punch",
+   "at": "word:quota",
+   "amt": 0.1,
+   "dur": 0.7
+  },
+  {
+   "kind": "push",
+   "at": "word:Retail",
+   "amt": 0.06,
+   "dur": 2.6
+  },
+  {
+   "kind": "push",
+   "at": "word:India's",
+   "amt": 0.05,
+   "dur": 2.3
+  },
+  {
+   "kind": "push",
+   "at": "word:13,428",
+   "amt": 0.05,
+   "dur": 3.0
+  },
+  {
+   "kind": "push",
+   "at": "word:Since",
+   "amt": 0.05,
+   "dur": 3.6
+  }
+ ],
+ "broll": [
+  {
+   "kind": "stack",
+   "at": [
+    "word:Jio",
+    "word:Platforms+0.3",
+    "word:public"
+   ],
+   "out": "word:India's",
+   "images": [
+    "assets/photo-jwc-tower.jpg",
+    "assets/photo-jwc-gate.jpg",
+    "assets/photo-jwc-square.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "cameo",
+   "at": "word:R-I-L",
+   "out": "word:2,500",
+   "images": [
+    "assets/photo-ambani-cutout.png"
+   ],
+   "name": "Mukesh Ambani",
+   "role": "Chairman · Reliance Industries",
+   "side": "right",
+   "tone": "color"
+  }
+ ],
+ "shots": [
+  {
+   "type": "LotWall",
+   "props": {
+    "subject": "Jio Platforms IPO",
+    "value": "figures:JIO_ISSUE",
+    "logo": "assets/logo-jio.png",
+    "tag": "Going public"
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:30,213",
+    "valueEnd": "end:rupees",
+    "subject": "word:Jio",
+    "public": "word:public"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     912,
+     398,
+     372,
+     50
+    ],
+    "tags": [
+     "Fresh issue",
+     "No. 1 ever"
+    ],
+    "source": "Mint · 19 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:India's",
+    "tags": "words:IPO,EVER",
+    "highlight": "word:biggest"
+   }
+  },
+  {
+   "type": "RecordTowers",
+   "props": {
+    "old": "figures:HYUNDAI_IPO",
+    "new": "figures:JIO_ISSUE",
+    "oldName": "Hyundai India · 2024",
+    "newName": "Jio Platforms",
+    "oldTag": "Old record",
+    "newTag": "New record"
+   },
+   "anchors": {
+    "in": "word:It",
+    "rise": "word:breaks",
+    "old": "word:Hyundai's",
+    "record": "word:2024",
+    "break": "word:record"
+   },
+   "in": "focusPull"
+  },
+  {
+   "type": "Sliver",
+   "props": {
+    "label": "Actually on sale",
+    "value": "figures:JIO_FRESH_STAKE",
+    "subLead": "of all of Jio, valued at",
+    "whole": "figures:JIO_MCAP"
+   },
+   "anchors": {
+    "in": "word:Yet",
+    "reveal": "word:sells",
+    "value": "word:just",
+    "valueEnd": "end:2.9",
+    "sub": "word:Jio"
+   }
+  },
+  {
+   "type": "LotTicket",
+   "props": {
+    "title": "One lot",
+    "issuer": "Jio Platforms IPO",
+    "shares": "figures:LOT",
+    "price": "figures:MIN_BID",
+    "each": "figures:PRICE_BAND_TOP",
+    "pay": "Your ticket in",
+    "stampLabel": "RIL holders' quota",
+    "quota": "figures:RIL_QUOTA"
+   },
+   "anchors": {
+    "in": "word:One",
+    "shares": "word:12",
+    "sharesEnd": "end:shares",
+    "price": "word:13,428",
+    "priceEnd": "end:rupees",
+    "ril": "word:R-I-L",
+    "quota": "word:2,500",
+    "quotaEnd": "end:crore",
+    "stamp": "word:quota"
+   }
+  },
+  {
+   "type": "MoveSplit",
+   "props": {
+    "title": "Since the price band",
+    "dates": "14 → 19 Oct",
+    "series": [
+     "prices:RELIANCE",
+     "prices:^NSEI"
+    ],
+    "labels": [
+     "Reliance",
+     "Nifty 50"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "anchors": {
+    "in": "word:Since",
+    "dates": "word:band",
+    "bar1": "word:R-I-L",
+    "bar1End": "end:2.3",
+    "bar2": "word:Nifty",
+    "bar2End": "end:1.2",
+    "verdict": "end:1.2+0.2"
+   }
+  },
+  {
+   "type": "BidWeek",
+   "props": {
+    "month": "October 2026",
+    "days": [
+     {
+      "d": "19",
+      "wd": "Mon"
+     },
+     {
+      "d": "20",
+      "wd": "Tue"
+     },
+     {
+      "d": "21",
+      "wd": "Wed"
+     },
+     {
+      "d": "22",
+      "wd": "Thu"
+     },
+     {
+      "d": "23",
+      "wd": "Fri"
+     }
+    ],
+    "anchorTag": "Anchors bid · today",
+    "retailTag": "Retail window",
+    "lotLabel": "Your lot",
+    "lot": "figures:MIN_BID"
+   },
+   "anchors": {
+    "in": "word:Anchors",
+    "bid": "word:bid",
+    "retail": "word:Retail",
+    "lotIn": "word:gets",
+    "days": "words:twenty-first,to,twenty-third"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:twenty-third"
+   }
+  }
+ ]
+}

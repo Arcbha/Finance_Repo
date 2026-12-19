@@ -1,0 +1,26 @@
+✓ Size: 2160×2700
+✓ Type style: Archivo + Inter · no squeezed type
+✓ Cover typography: grid-safe headline with stable strokes at 360 px
+✓ Picture resolution: 2 picture(s), none blown up past ×1.25
+✓ Fonts: all loaded
+✓ Cover readability: copy and local glyph contrast checked
+✓ Text roles: 3 measured
+✓ Text in frame: all inside
+✓ Figures cited: every figure has a source
+✓ Credit: no photo
+✓ Size 4:5: 1080×1350
+✓ One focal point: 1 data-hero · The EU pact ghosted Indi
+✓ Depth (not flat): flat 43% · cinema 3.67
+✓ Grid crop: all text ≥ 54 px from the sides
+✓ Carousel chrome zones: top bar + footer left to the carousel
+✓ Cover budget: 12 words · 2 groups · editor sub-heading 9 words at 44 px
+✓ Cover test: 5/5 · The EU pact ghosted India. The Sensex fell 861.
+✓ Cover story: metaphor · shows: The pact as a chalk-white ghost holding an unsigned signing folder above two red steps that descend to the bottom-right, a crow perched on its head.
+✓ Cover route: abstract · last: midday-2026-12-16-cover abstract, premarket-2026-12-17-cover direct
+✓ Editor art kept: reimagine · flat screenprint gouache illustration · fresh: signing folder, two-step fall, the crow as omen
+✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
+✓ No box behind Swipe: the footer sits on the picture
+◦ Data becomes a world: missing: no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference
+✓ Taste references: 1 (studio/editor-assets/postmarket-2026-12-16/cover-bm-20261128-191440-shots-02-any-postmarket-2026-12-16.jpg)
+◦ New move: ghosts: the pact that went quiet becomes a chalk-white ghost hovering above two dark-red steps, the second a little lower  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
+✓ Rotation: vs premarket-2026-12-17-cover: different

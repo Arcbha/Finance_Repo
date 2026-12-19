@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* option a · cover · the editor's blue torch creature (bookmark 20261128-191440-shots-04, 'Bad day and looking for a reason'), its own pixels upscaled x4 (Real-ESRGAN), framed 4:5 with its crown sinking into the dark; our words above it. Same art, own palette (keep). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000000}
+.s{position:absolute;inset:0;overflow:hidden;background:#000000}
+.t{position:absolute}
+
+.art{position:absolute;left:-50px;top:330px;width:1180px;height:909px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 14%,#000 36%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 14%,#000 36%,#000 88%,transparent 100%)}
+.date{left:74px;top:132px;font:700 30px/1 'Satoshi',Arial,sans-serif;color:#9FBCC8;white-space:nowrap}
+.h1{left:70px;top:176px;font:800 128px/1 'Cabinet Grotesk',Arial,sans-serif;color:#EEF5F8;white-space:nowrap;letter-spacing:-.02em}
+.h2{left:72px;top:318px;font:800 104px/1 'Cabinet Grotesk',Arial,sans-serif;color:#FF9A1F;white-space:nowrap;letter-spacing:-.02em}
+</style></head>
+<body><section class="s">
+  <img class="art" id="art" src="../assets/art-x4.png" alt="">
+  <div class="t date" data-t="copy">2 December · Close</div>
+  <div class="t h1" id="hero" data-t="headline" data-hero data-cite="Sensex −1.01% at 83,630.69: Kotak Neo close report + Mint (fall past 1%, 2nd day)">The Sensex fell 1%.</div>
+  <div class="t h2" data-t="headline">Who pushed it?</div>
+</section>
+<script>window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#hero', 936); };</script>
+</body></html>

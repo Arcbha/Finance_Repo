@@ -1,0 +1,115 @@
+{
+ "title": "Kalyan Jewellers borrows gold and repays in gold.",
+ "story": "evening-2026-11-29",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "evening-2026-11-29",
+ "slide": 3,
+ "slot": "signature-follow",
+ "look": "borrowed-gold-scale",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DTuwsd6DuuV",
+  "studio/posters/evening-2026-11-29-v2-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "name": "The jeweller settles his gold loan on the bank's balance: same gold biscuits, a shorter pile of notes",
+   "chosen": true,
+   "lead": "velvet-drape",
+   "ground": "the same velvet one step lighter (the bank's side of the counter), a brass two-pan balance on the counter",
+   "display": "Familjen Grotesk 700 (heading) + Satoshi (open line, follow footer, scale tags)",
+   "focal": "a level brass balance: the cover's gold biscuits on one pan, a short pile of rupee bundles on the other with a dashed ghost of the taller May pile above it, the jeweller setting the last bundle down",
+   "newMove": "level-balance-same-gold-fewer-notes",
+   "why": "a gold metal loan in one picture: what is owed is weighed in gold (the same biscuits), and the level beam shows fewer notes now settle it; the ghost repeats the cover's 'where it began' device"
+  },
+  {
+   "id": "B",
+   "name": "The jeweller hands a bank teller a gold bar through a grille and gets his IOU back torn smaller",
+   "chosen": false,
+   "lead": "velvet-drape",
+   "ground": "teller window",
+   "display": "Familjen Grotesk",
+   "focal": "a torn IOU slip",
+   "newMove": "iou-torn-smaller",
+   "why": "a second figure (the teller) splits the focus and the torn-receipt move has been used"
+  },
+  {
+   "id": "C",
+   "name": "A ledger page: debt written in grams, the rupee column shrinking line by line",
+   "chosen": false,
+   "lead": "velvet-drape",
+   "ground": "ledger on velvet",
+   "display": "Familjen Grotesk",
+   "focal": "a ledger column",
+   "newMove": "grams-ledger",
+   "why": "clear but no character: fails the slide-3 echo (COVER-PLAYBOOK §9)"
+  }
+ ],
+ "chosen": "A",
+ "moves": [
+  "level-balance-same-gold-fewer-notes",
+  "cover-character-in-three-quarter-turn",
+  "loupe-pushed-up-on-the-brow",
+  "ghost-outline-of-the-starting-height",
+  "velvet-drape-fold-ground",
+  "text-on-the-counter-front"
+ ],
+ "newMove": "level-balance-same-gold-fewer-notes",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-s3/color.json",
+ "fonts": {
+  "display": "Familjen Grotesk 700 (heading)",
+  "body": "Satoshi 500/700 (open line, follow footer, scale tags)"
+ },
+ "layers": [
+  {
+   "recipe": "velvet-drape",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "seed": 2911303,
+   "spot": [
+    620,
+    800,
+    620
+   ],
+   "dark_top": 520,
+   "pad": 0,
+   "grain_alpha": 40,
+   "pal": {
+    "deep": "#12291F",
+    "mid": "#183526",
+    "lift": "#3F4A3A",
+    "black": "#0A1A14",
+    "sheen": "#A9BBB0",
+    "ground": "#12291F",
+    "shade": "#050505"
+   },
+   "fold_gain": 0.45,
+   "diag": 0.08,
+   "vignette": 0.8
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Kalyan Jewellers borrows part of its gold from banks as gold metal loans, owed in gold: when gold is cheaper, the same grams cost fewer rupees to repay",
+   "cite": "notes.md F9: Mint (mechanism) + Kalyan Q2 coverage (gross debt is all gold metal loans: multibagg.ai, compoundingai.in)"
+  }
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "art": "the cover's jeweller at a bank's brass balance, setting a short pile of rupee notes against the same gold biscuits; a dashed ghost of the taller May pile above",
+ "textOn": "open-space",
+ "coverEcho": {
+  "element": "the loupe-eyed jeweller (Kalyan Jewellers, drawn in code) and his gold biscuits",
+  "cover": "front-on behind his velvet counter, both palms up at the same height, holding the shrunken gold biscuits and the tower of note bundles",
+  "s3": "turned three-quarter at a bank's brass balance, loupe pushed up on his brow, reaching across to set the last of a short pile of notes on one pan while the same gold biscuits sit on the other",
+  "context": "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper"
+ }
+}

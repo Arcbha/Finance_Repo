@@ -1,0 +1,232 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#FCF6EA}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#FCF6EA}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#h{position:absolute;left:72px;top:140px;width:940px;font-family:'General Sans',Arial,sans-serif;font-weight:700;font-size:96px;line-height:1.04;letter-spacing:-0.02em;color:#0C3530}
+#h .ln{display:block;white-space:nowrap}
+#h .gain{color:#006B5A}
+#b{position:absolute;left:72px;width:920px;font-family:'Satoshi',Arial,sans-serif;font-weight:500;font-size:44px;line-height:1.24;color:#0C3530}
+#open{position:absolute;left:72px;width:920px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:44px;line-height:1.2;color:#006B5A}
+#slip{position:absolute;font-family:'Satoshi',Arial,sans-serif;transform-origin:0 0;white-space:nowrap}
+#slip .hd{display:block;font-weight:700;font-size:24px;color:#0C3530}
+#slip .row{display:block;margin-top:12px;font-weight:700;line-height:1.05}
+#slip .d{display:inline-block;width:118px;font-weight:500;font-size:24px;color:#3E5F5A}
+#slip .old{font-size:32px;color:#66685A;text-decoration:line-through;text-decoration-thickness:3px}
+#slip .new{font-size:38px;color:#006B5A}
+#slip .ft{display:block;margin-top:12px;font-weight:500;font-size:19px;color:#3E5F5A}
+#follow{position:absolute;left:72px;top:1222px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;color:#B33A26}
+#follow .s{font-weight:500}
+</style></head>
+<body><div class="stage">
+<img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="windowlight">
+  <!-- morning window light (depth): soft daylight panes across the ground + the window's shade at the edges; neutral white + the colorist's shadow token -->
+  <defs><linearGradient id="wlShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/><stop offset=".55" stop-color="rgba(12,53,48,0.14)" stop-opacity=".0"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/></linearGradient>
+  <radialGradient id="wlCorner" cx=".05" cy=".02" r=".5"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/></radialGradient></defs>
+  <polygon points="-260,0 40,0 760,1350 460,1350" fill="#FFFFFF" opacity=".55"/>
+  <polygon points="220,0 330,0 1050,1350 940,1350" fill="#FFFFFF" opacity=".4"/>
+  <polygon points="560,0 820,0 1540,1350 1280,1350" fill="#FFFFFF" opacity=".5"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlShade)"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlCorner)"/>
+</svg>
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
+<defs>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="10" dy="14" stdDeviation="11" flood-color="#0C3530" flood-opacity="0.14"/>
+  </filter>
+  <radialGradient id="vaneK" cx="0.5" cy="0.55" r="0.6">
+    <stop offset="0" stop-color="#1FC7B0"/><stop offset="0.55" stop-color="#13917F"/><stop offset="1" stop-color="#0E5E52"/>
+  </radialGradient>
+  <linearGradient id="table" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#D8FBF5"/><stop offset="1" stop-color="#7EE0CF"/>
+  </linearGradient>
+  <radialGradient id="haloGlow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#7EE0CF" stop-opacity="0.55"/><stop offset="0.6" stop-color="#7EE0CF" stop-opacity="0.18"/><stop offset="1" stop-color="#7EE0CF" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g id="slipCard" filter="url(#soft)"></g>
+<g id="shadowed" filter="url(#soft)"><g id="fKalyan"></g></g>
+<g id="nib"></g>
+<g id="glints"></g>
+</svg>
+<img class="layer" src="build/grain.png" alt="">
+
+<div id="h" data-t="headline" data-cite="notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)"><span class="ln">Kalyan Jewellers</span><span class="ln">borrows gold and</span><span class="ln gain">repays in gold.</span></div>
+<div id="b" data-t="copy" data-cite="notes.md F9">Banks lend it gold, paid back in grams. When gold is cheaper, those grams cost fewer rupees.</div>
+<div id="open" data-t="copy">Cheaper debt is one part. What about sales?</div>
+<div id="slip" data-t="object" data-cite="notes.md F14 (27 May MCX ₹1,57,859 / 10 g: Business Today + Goodreturns) and F15 (27 Nov MCX ₹1,25,350 / 10 g: Mint; ₹1,26,000: The Open Press)"><span class="hd">Gold loan: repay 10 grams</span><span class="row"><span class="d">27 May</span><span class="old">₹1.58 lakh</span></span><span class="row"><span class="d">27 Nov</span><span class="new">₹1.25 lakh</span></span><span class="ft">same grams · gold's price on MCX, for example</span></div>
+<div id="follow" data-t="copy">Follow Rupee Mechanics <span class="s">· results, decoded in a minute</span></div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (p) p.appendChild(e); return e; };
+const f1 = v => v.toFixed(1);
+const rad = d => d * Math.PI / 180;
+let seed = 2911533;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+// the knot: all three quills leave one point (the same ₹1 lakh)
+const K = {x: 440, y: 1024};
+const L0 = 500;                      // ₹1 lakh = 520 px of feather
+const SCALE = {ghost: 1.0, gold: 0.794, kalyan: 1.859};   // F18: ₹79,410 / ₹1,85,880 per ₹1 lakh
+
+function curve(o) {
+  const d = [Math.sin(rad(o.theta)), -Math.cos(rad(o.theta))];
+  const P = s => [K.x + s * o.L * d[0], K.y + s * o.L * d[1] + o.droop * o.L * s * s];
+  const T = s => { const t = [o.L * d[0], o.L * d[1] + 2 * o.droop * o.L * s]; const m = Math.hypot(t[0], t[1]); return [t[0] / m, t[1] / m]; };
+  return {P, T};
+}
+
+function feather(g, o) {
+  const {P, T} = curve(o);
+  const R = o.R, sEye = 0.84;
+  const [ex, ey] = P(sEye), [tx, ty] = T(sEye);
+  const ang = Math.atan2(ty, tx) * 180 / Math.PI + 90;      // eye axis
+  // lower wisps: loose barbs along the quill
+  if (o.kind !== 'ghost') {
+    for (let s = 0.14; s < 0.62; s += 0.011) {
+      for (const side of [-1, 1]) {
+        if (o.wispSide && side !== o.wispSide && s < 0.58) continue;
+        const [x, y] = P(s), [ux, uy] = T(s);
+        const a = rad(side * (32 + 14 * rnd()));
+        const bx = ux * Math.cos(a) - uy * Math.sin(a), by = ux * Math.sin(a) + uy * Math.cos(a);
+        const len = o.L * (0.06 + 0.13 * s) * (0.55 + 0.45 * rnd()) * (o.wispK || 1);
+        const cx = x + bx * len * 0.55 + ux * len * 0.18, cy = y + by * len * 0.55 + uy * len * 0.18 + o.droop * 30;
+        const qx = x + bx * len + ux * len * 0.25, qy = y + by * len + uy * len * 0.25 + o.droop * 60;
+        el('path', {d: `M${f1(x)},${f1(y)} Q${f1(cx)},${f1(cy)} ${f1(qx)},${f1(qy)}`, fill: 'none', stroke: o.wisp[(rnd() * o.wisp.length) | 0],
+          'stroke-width': (0.8 + 0.6 * rnd()).toFixed(2), opacity: (0.45 + 0.35 * rnd()).toFixed(2), 'stroke-linecap': 'round'}, g);
+      }
+    }
+  }
+  // vane: the ovate feather head around the eye
+  const vg = el('g', {transform: `translate(${f1(ex)} ${f1(ey)}) rotate(${f1(ang)})`}, g);
+  const vw = R * 1.55, vt = R * 2.15, vb = R * 2.3;        // half-width, toward tip, toward quill
+  const vane = `M0,${f1(vb)} C${f1(vw * 0.9)},${f1(vb * 0.75)} ${f1(vw * 1.08)},${f1(-vt * 0.2)} ${f1(vw * 0.62)},${f1(-vt * 0.78)} C${f1(vw * 0.3)},${f1(-vt * 1.04)} ${f1(-vw * 0.3)},${f1(-vt * 1.04)} ${f1(-vw * 0.62)},${f1(-vt * 0.78)} C${f1(-vw * 1.08)},${f1(-vt * 0.2)} ${f1(-vw * 0.9)},${f1(vb * 0.75)} 0,${f1(vb)} Z`;
+  if (o.kind === 'ghost') {
+    el('path', {d: vane, fill: 'none', stroke: '#0C3530', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', opacity: 0.55}, vg);
+    el('ellipse', {cx: 0, cy: 0, rx: f1(R * 0.8), ry: f1(R), fill: 'none', stroke: '#0C3530', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', opacity: 0.55}, vg);
+  } else {
+    el('path', {d: vane, fill: o.vaneFill, opacity: o.vaneOp}, vg);
+    // barbs: fine strokes fanning from the axis to the vane edge
+    for (let i = 0; i < 64; i++) {
+      const v = -vt * 0.95 + (vb + vt * 0.95) * i / 63;      // along axis
+      for (const side of [-1, 1]) {
+        const k = v < 0 ? Math.sqrt(Math.max(0, 1 - (v / (vt * 1.0)) ** 2)) : Math.sqrt(Math.max(0, 1 - (v / vb) ** 2));
+        const w = vw * k * (1.02 + 0.14 * rnd());
+        if (w < 3) continue;
+        const ex2 = side * w, ey2 = v - w * 0.55;
+        el('path', {d: `M0,${f1(v + w * 0.12)} Q${f1(side * w * 0.5)},${f1(v - w * 0.1)} ${f1(ex2)},${f1(ey2)}`, fill: 'none',
+          stroke: o.barb[(rnd() * o.barb.length) | 0], 'stroke-width': (0.9 + 0.5 * rnd()).toFixed(2), opacity: (0.5 + 0.4 * rnd()).toFixed(2), 'stroke-linecap': 'round'}, vg);
+      }
+    }
+  }
+  // quill
+  const pts = []; for (let s = 0; s <= 1.0001; s += 0.02) pts.push(P(s));
+  const qd = 'M' + pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' L');
+  if (o.kind === 'ghost') el('path', {d: qd, fill: 'none', stroke: '#0C3530', 'stroke-width': 2.2, 'stroke-dasharray': '2 8', 'stroke-linecap': 'round', opacity: 0.55}, g);
+  else {
+    el('path', {d: qd, fill: 'none', stroke: o.quill[0], 'stroke-width': o.qw, 'stroke-linecap': 'round'}, g);
+    el('path', {d: qd, fill: 'none', stroke: o.quill[1], 'stroke-width': o.qw * 0.35, 'stroke-linecap': 'round', opacity: 0.8}, g);
+  }
+  // the eye
+  const eg = el('g', {transform: `translate(${f1(ex)} ${f1(ey)}) rotate(${f1(ang)})`}, g);
+  if (o.kind === 'diamond') diamondEye(eg, R);
+  if (o.kind === 'coin') coinEye(eg, R);
+  return {ex, ey, ang, P, T};
+}
+
+// Kalyan Jewellers' eye: the peacock eye cut as a brilliant (top view)
+function diamondEye(g, R) {
+  el('ellipse', {cx: 0, cy: 0, rx: f1(R * 1.9), ry: f1(R * 2.1), fill: 'url(#haloGlow)'}, g);
+  el('ellipse', {cx: 0, cy: R * 0.1, rx: f1(R * 1.08), ry: f1(R * 1.32), fill: '#7EE0CF'}, g);
+  el('ellipse', {cx: 0, cy: R * 0.05, rx: f1(R * 0.9), ry: f1(R * 1.06), fill: '#F2A81D'}, g);
+  el('ellipse', {cx: 0, cy: 0, rx: f1(R * 0.78), ry: f1(R * 0.86), fill: '#0E5E52'}, g);
+  const r = R * 0.72;
+  const P = (a, rr) => [rr * Math.cos(rad(a)), rr * Math.sin(rad(a))];
+  const ramp = ['#0E5E52', '#13917F', '#1FC7B0', '#7EE0CF', '#D8FBF5', '#FFFFFF'];
+  const shade = (a, bump) => { const l = 0.5 + 0.5 * Math.cos(rad(a - 225)); return ramp[Math.max(0, Math.min(5, Math.round(l * 4.2 + bump)))]; };
+  const poly = (ps, fill) => el('path', {d: 'M' + ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' L') + ' Z', fill, stroke: '#FFFFFF', 'stroke-width': 0.9, 'stroke-opacity': 0.75, 'stroke-linejoin': 'round'}, g);
+  for (let k = 0; k < 8; k++) {
+    const a = 22.5 + 45 * k;
+    // upper girdle facets
+    poly([P(a - 22.5, r * 0.8), P(a - 22.5, r), P(a - 11.25, r * 1.0)], shade(a - 30, 0.4));
+    poly([P(a - 22.5, r * 0.8), P(a - 11.25, r), P(a, r)], shade(a - 12, -0.6));
+    // kite (bezel) facet
+    poly([P(a, r * 0.56), P(a - 22.5, r * 0.8), P(a, r), P(a + 22.5, r * 0.8)], shade(a, k % 2 ? 0.7 : -0.2));
+    // star facet
+    poly([P(a, r * 0.56), P(a + 45, r * 0.56), P(a + 22.5, r * 0.8)], shade(a + 22.5, 0.9));
+  }
+  const tab = []; for (let k = 0; k < 8; k++) tab.push(P(22.5 + 45 * k, r * 0.56));
+  el('path', {d: 'M' + tab.map(p => f1(p[0]) + ',' + f1(p[1])).join(' L') + ' Z', fill: 'url(#table)', stroke: '#FFFFFF', 'stroke-width': 1.2}, g);
+  // table reflection: two thin dark arrows of the pavilion seen through the table
+  el('circle', {cx: 0, cy: 0, r: f1(r), fill: 'none', stroke: '#F2A81D', 'stroke-width': 3}, g);
+}
+
+// gold's eye: a matte coin gone pewter
+function coinEye(g, R) {
+  el('ellipse', {cx: 0, cy: R * 0.1, rx: f1(R * 1.08), ry: f1(R * 1.3), fill: '#C9CBBE'}, g);
+  el('ellipse', {cx: 0, cy: R * 0.05, rx: f1(R * 0.92), ry: f1(R * 1.06), fill: '#66685A', opacity: 0.55}, g);
+  el('circle', {cx: 0, cy: 0, r: f1(R * 0.8), fill: '#C9CBBE', stroke: '#66685A', 'stroke-width': 2.4}, g);
+  el('circle', {cx: 0, cy: 0, r: f1(R * 0.62), fill: 'none', stroke: '#66685A', 'stroke-width': 1.2, 'stroke-dasharray': '1.5 3', opacity: 0.8}, g);
+}
+
+function star(g, x, y, s, fill, rot) {
+  const d = `M0,${-s} L${s * 0.1},${-s * 0.1} L${s},0 L${s * 0.1},${s * 0.1} L0,${s} L${-s * 0.1},${s * 0.1} L${-s},0 L${-s * 0.1},${-s * 0.1} Z`;
+  el('path', {d, fill, transform: `translate(${f1(x)} ${f1(y)}) rotate(${rot || 0})`}, g);
+}
+
+
+// the slip: a bank's gold-loan chit, tilted on the champagne ground
+const SLIP = {x: 72, y: 905, w: 470, h: 212, rot: -3};
+(() => {
+  const g = document.getElementById('slipCard');
+  const sg = el('g', {transform: `translate(${SLIP.x} ${SLIP.y}) rotate(${SLIP.rot})`}, g);
+  el('rect', {x: 0, y: 0, width: SLIP.w, height: SLIP.h, rx: 8, fill: '#FFFFFF', stroke: '#0C3530', 'stroke-opacity': 0.16, 'stroke-width': 1.5}, sg);
+  el('rect', {x: 0, y: 0, width: 10, height: SLIP.h, rx: 4, fill: '#F2A81D'}, sg);
+  el('line', {x1: 30, y1: 64, x2: SLIP.w - 24, y2: 64, stroke: '#0C3530', 'stroke-opacity': 0.16, 'stroke-width': 1.5}, sg);
+})();
+
+// the cover's diamond-eyed feather, now a quill pen: nib on the slip's new figure, eye up to the right
+const kal = feather(document.getElementById('fKalyan'), {kind: 'diamond', theta: 72, L: 560, droop: -0.02, R: 54,
+  vaneFill: 'url(#vaneK)', vaneOp: 0.9, barb: ['#7EE0CF', '#1FC7B0', '#13917F', '#0E5E52'], wisp: ['#1FC7B0', '#13917F', '#0E5E52'],
+  quill: ['#0E5E52', '#7EE0CF'], qw: 6, wispSide: -1, wispK: 0.9});
+
+// the nib: a cut quill tip touching the paper, a fresh ink stroke under the new figure
+(() => {
+  const g = document.getElementById('nib');
+  const [ux, uy] = kal.T(0);
+  const px = -uy, py = ux;
+  const tip = [K.x - ux * 26, K.y - uy * 26];
+  el('path', {d: `M${f1(K.x + px * 8)},${f1(K.y + py * 8)} L${f1(tip[0])},${f1(tip[1])} L${f1(K.x - px * 8)},${f1(K.y - py * 8)} Z`, fill: '#0E5E52'}, g);
+  el('line', {x1: f1(K.x), y1: f1(K.y), x2: f1(tip[0] + ux * 8), y2: f1(tip[1] + uy * 8), stroke: '#7EE0CF', 'stroke-width': 1.2}, g);
+  // the wet ink line it is drawing under the new figure
+  el('path', {d: `M228,1056 C300,1051 368,1047 ${f1(tip[0] - 2)},${f1(tip[1] + 6)}`, fill: 'none', stroke: '#006B5A', 'stroke-width': 3.2, 'stroke-linecap': 'round'}, g);
+  el('circle', {cx: f1(tip[0] - 1), cy: f1(tip[1] + 5), r: 4.2, fill: '#006B5A'}, g);
+})();
+
+(() => {
+  const g = document.getElementById('glints');
+  star(g, kal.ex - 18, kal.ey - 14, 30, '#FFFFFF', 0);
+  star(g, kal.ex - 18, kal.ey - 14, 12, '#FFFFFF', 45);
+  star(g, kal.ex + 92, kal.ey - 70, 11, '#FFF4B8', 10);
+  star(g, kal.ex - 96, kal.ey + 40, 8, '#FFE3C9', 0);
+  star(g, kal.ex + 70, kal.ey + 96, 7, '#D8FBF5', 20);
+})();
+
+window.posterReady = async () => {
+  await PK.fonts();
+  const h = document.getElementById('h').getBoundingClientRect();
+  const b = document.getElementById('b'); b.style.top = (h.bottom + 34) + 'px';
+  const br = b.getBoundingClientRect();
+  document.getElementById('open').style.top = (br.bottom + 26) + 'px';
+  const s = document.getElementById('slip');
+  s.style.left = (SLIP.x + 34) + 'px'; s.style.top = (SLIP.y + 22) + 'px'; s.style.transform = `rotate(${SLIP.rot}deg)`;
+};
+</script>
+</div>
+</body></html>

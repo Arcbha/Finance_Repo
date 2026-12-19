@@ -1,0 +1,43 @@
+{
+  "slug": "evening-2026-12-18",
+  "kind": "evening",
+  "note": "",
+  "item": "2026-12-18-evening",
+  "prefer": "B",
+  "added": "2026-12-18T19:32:58+05:30",
+  "status": "failed",
+  "by": "scheduler",
+  "kicked_at": "2026-12-19T08:54:11+05:30",
+  "started": "2026-12-19T08:59:56+05:30",
+  "attempts": 2,
+  "provider": "studio",
+  "retry_at": "2026-12-19T07:37:20+05:30",
+  "finished": "2026-12-19T09:18:56+05:30",
+  "error": " failed. - **Next step:** raise the post budget or have a Sol coordinator take over. Then run the colorist, make the cover options, and build slides 2 to 8. DeepSeek balance low: $0.49 left (top up below $5.00 so no build runs out mid-way) Stages so far: 1 · 555 Flash calls · $0.32 (yardstick $0.20 a post) · long: facts-plan 555 calls evening-2026-12-18: DeepSeek $0.325 of $0.20 · tier over-target",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 1.0,
+        "minutes": 17.1
+      }
+    },
+    "tokens": {
+      "input": 16,
+      "output": 2909,
+      "cache_read": 454572,
+      "cache_write": 70330,
+      "total": 527827
+    },
+    "minutes": 17.1,
+    "failovers": 0,
+    "finished": "2026-12-19T03:48:49+00:00",
+    "kind": "evening"
+  }
+}

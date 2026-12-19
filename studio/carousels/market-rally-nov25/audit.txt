@@ -1,0 +1,35 @@
+PASS
+carousel market-rally-nov25 · 9 slides · theme paper · 2026-11-25 11:38 UTC
+✓ Slide count · 9 · want 3–10
+✓ Opens on a cover · cover · want cover
+✓ Closes on the end card · end · want end
+✓ Cover headline · 7 words · want ≤ 9
+✓ Words per slide · words/limit per slide 1:10/38 2:0/60 3:0/60 4:0/60 5:0/60 6:0/60 7:23/38 8:0/60 9:0/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ One hero per slide · ok · want ≤ 1 hero figure
+✓ Text fits its box · no overflow · want no clipped text
+✓ Safe area · all inside 72 px margins · want text inside 72 px sides
+✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
+✓ Every figure cited · all cite notes · want cite on every value
+✓ One number, one place · no hero repeated · want a hero figure appears once
+✓ Source never shown · clean (ETMarkets.com, Veer Sharma, etmarkets, etmarkets.com absent) · want never named or shown (T36)
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
+✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
+✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
+✓ Look rotation · riso-cutout → riso-session-bars → bauhaus-weight-waffle → riso-splitflap-departures → riso-coin-stacks → riso-oil-line → meme → printed-ledger-slip → riso-follow-stamp · want every slide declares `look`; neighbours never share one
+✓ Wild slide · riso-splitflap-departures (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
+✓ Palette rotation · 8 palettes, new vs 21 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Font rotation · Zodiak is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✓ Depth (not flat) · cinema/flat  · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+✓ Shareable · every video slide has audio · 11 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Poster cover · market-rally-nov25-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
+✓ Cover test · 5/5 · riso poster-biennale cut-out (replicate: visual language) · focal: a giant green riso bull's head, horn flicking a red AI chip off the frame · tension: scared · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover budget · 12 words · 2 groups · hero 39 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Follow slide · solo follow slide · line `foresight-risk` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
+✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
+✓ Slot mix · signature · data · explainer · wild · data · data · meme · data · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
+✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
+✓ End card clean · brand only · want no third-party marks
+✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px

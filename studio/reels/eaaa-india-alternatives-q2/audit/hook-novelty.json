@@ -1,0 +1,231 @@
+{
+ "pass": true,
+ "fails": [],
+ "rows": [
+  {
+   "vs": "reel nvidia-huang-nasdaq-rebound",
+   "total": 0.375,
+   "colour": 0.132,
+   "layout": 0.458,
+   "motion": 0.882
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__lithohook-rejected",
+   "total": 0.376,
+   "colour": 0.125,
+   "layout": 0.502,
+   "motion": 0.793
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__vitrine-v3",
+   "total": 0.408,
+   "colour": 0.141,
+   "layout": 0.516,
+   "motion": 0.92
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__crucible-rejected",
+   "total": 0.587,
+   "colour": 0.567,
+   "layout": 0.508,
+   "motion": 0.855
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__foldout-rejected",
+   "total": 0.514,
+   "colour": 0.476,
+   "layout": 0.428,
+   "motion": 0.857
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__fundbelt-rejected",
+   "total": 0.344,
+   "colour": 0.136,
+   "layout": 0.373,
+   "motion": 0.886
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__lidlift-rejected",
+   "total": 0.372,
+   "colour": 0.211,
+   "layout": 0.377,
+   "motion": 0.843
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__pinghook-rejected",
+   "total": 0.276,
+   "colour": 0.065,
+   "layout": 0.335,
+   "motion": 0.753
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__gridcover-rejected",
+   "total": 0.404,
+   "colour": 0.147,
+   "layout": 0.559,
+   "motion": 0.761
+  },
+  {
+   "vs": "reel amd-google-epyc-rally-c",
+   "total": 0.351,
+   "colour": 0.136,
+   "layout": 0.521,
+   "motion": 0.54
+  },
+  {
+   "vs": "ref ig-DEuXgyHgsCO",
+   "total": 0.265,
+   "colour": 0.089,
+   "layout": 0.289,
+   "motion": 0.729
+  },
+  {
+   "vs": "ref ig-DUkha9OjG4K",
+   "total": 0.526,
+   "colour": 0.482,
+   "layout": 0.47,
+   "motion": 0.803
+  },
+  {
+   "vs": "ref ig-DYSR3Q_oWuy",
+   "total": 0.336,
+   "colour": 0.168,
+   "layout": 0.407,
+   "motion": 0.653
+  },
+  {
+   "vs": "ref ig-DZCwPojB6lI",
+   "total": 0.356,
+   "colour": 0.195,
+   "layout": 0.507,
+   "motion": 0.439
+  },
+  {
+   "vs": "ref ig-Dcs-MiOpO2V",
+   "total": 0.318,
+   "colour": 0.102,
+   "layout": 0.452,
+   "motion": 0.61
+  },
+  {
+   "vs": "ref ig-DdJnG7eJNAo",
+   "total": 0.373,
+   "colour": 0.179,
+   "layout": 0.459,
+   "motion": 0.727
+  },
+  {
+   "vs": "ref ig-DdO_RRLsvZg",
+   "total": 0.34,
+   "colour": 0.157,
+   "layout": 0.466,
+   "motion": 0.551
+  },
+  {
+   "vs": "ref ig-DdwCXaQIHNU",
+   "total": 0.404,
+   "colour": 0.173,
+   "layout": 0.491,
+   "motion": 0.866
+  },
+  {
+   "vs": "ref ig-De3FtvaIx4u",
+   "total": 0.469,
+   "colour": 0.355,
+   "layout": 0.49,
+   "motion": 0.756
+  },
+  {
+   "vs": "ref ig-DeUeBaQiYEl",
+   "total": 0.409,
+   "colour": 0.325,
+   "layout": 0.425,
+   "motion": 0.617
+  },
+  {
+   "vs": "ref ig-DfEBI1SFOQS",
+   "total": 0.514,
+   "colour": 0.375,
+   "layout": 0.534,
+   "motion": 0.876
+  },
+  {
+   "vs": "ref ig-DfKFK7RJdjl",
+   "total": 0.325,
+   "colour": 0.07,
+   "layout": 0.411,
+   "motion": 0.858
+  },
+  {
+   "vs": "ref ig-DfSrDF-Riau",
+   "total": 0.413,
+   "colour": 0.335,
+   "layout": 0.441,
+   "motion": 0.57
+  },
+  {
+   "vs": "ref ig-DfTc6X5qyPJ",
+   "total": 0.377,
+   "colour": 0.203,
+   "layout": 0.455,
+   "motion": 0.689
+  },
+  {
+   "vs": "ref ig-DfUO-0zuUTd",
+   "total": 0.404,
+   "colour": 0.269,
+   "layout": 0.502,
+   "motion": 0.545
+  },
+  {
+   "vs": "ref ig-DfbUZW6Cw1U",
+   "total": 0.34,
+   "colour": 0.224,
+   "layout": 0.406,
+   "motion": 0.514
+  },
+  {
+   "vs": "ref ig-Dfc59rPsETD",
+   "total": 0.411,
+   "colour": 0.239,
+   "layout": 0.442,
+   "motion": 0.845
+  },
+  {
+   "vs": "ref x-2110086295242625024",
+   "total": 0.324,
+   "colour": 0.099,
+   "layout": 0.377,
+   "motion": 0.856
+  },
+  {
+   "vs": "ref x-2111659324254900224",
+   "total": 0.316,
+   "colour": 0.12,
+   "layout": 0.39,
+   "motion": 0.706
+  },
+  {
+   "vs": "ref x-2111713640881778688",
+   "total": 0.344,
+   "colour": 0.181,
+   "layout": 0.372,
+   "motion": 0.763
+  },
+  {
+   "vs": "ref x-2112030785037594624",
+   "total": 0.529,
+   "colour": 0.536,
+   "layout": 0.453,
+   "motion": 0.709
+  },
+  {
+   "vs": "ref x-sol-launch-1m",
+   "total": 0.357,
+   "colour": 0.172,
+   "layout": 0.462,
+   "motion": 0.631
+  }
+ ],
+ "leader_share": 0.015
+}

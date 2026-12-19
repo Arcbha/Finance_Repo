@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* concept c slide 3: the tower returns, seen from below and tipped (new pose), still teal: Friday's ink not yet poured.
+   Colours: color.json (colorist). Type: Unbounded + Satoshi. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#FBE592}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#FBE592}
+.t{position:absolute}
+.u{font-family:'Unbounded',Arial,sans-serif}
+.b{font:600 38px/1.22 'Satoshi',Arial,sans-serif;color:#2A1030}
+.tag{font:700 28px/1.2 'Satoshi',Arial,sans-serif}
+</style></head>
+<body><div class="stage">
+  <img src="../assets/tower-top.png" style="position:absolute;left:540px;top:390px;width:600px;height:750px;transform:rotate(7deg);transform-origin:50% 100%" alt="">
+  <div class="t" style="left:72px;top:140px;font:700 32px/1.2 'Satoshi',Arial,sans-serif;color:#5A3A58">This week</div>
+  <div class="t u" style="left:72px;top:198px;width:936px;font-weight:700;font-size:72px;line-height:1.06;color:#2A1030">The RBI decides on Friday.</div>
+  <div class="t b" style="left:72px;top:380px;width:500px" data-t="copy" data-cite="RBI MPC review began 2 Dec, decision 4 Dec (two ET reports); repo 5.50% since 7 Oct 2026 (SCC Online, Moneylife)">Its rate panel met on Wednesday, 2 December, and gives its call on Friday, 4 December. The repo rate has been 5.50% since 7 October.</div>
+  <div class="t u" style="left:72px;top:800px;font-weight:800;font-size:60px;line-height:1;color:#C8156A" data-t="figure" data-cite="ET MPC article (PTI/ANI) + ET experts poll">50 bps</div>
+  <div class="t tag" style="left:72px;top:872px;width:420px;color:#2A1030">ICRA and SBI Research</div>
+  <div class="t u" style="left:72px;top:950px;font-weight:800;font-size:60px;line-height:1;color:#0B6B66" data-t="figure" data-cite="ET MPC article (PTI/ANI) + ET experts poll">25 bps</div>
+  <div class="t tag" style="left:72px;top:1022px;width:420px;color:#2A1030">Deloitte and Kotak Mutual Fund</div>
+  <div class="t" style="left:72px;top:1196px;width:936px;border-top:3px dashed rgba(42,16,48,0.18)"></div>
+  <div class="t tag" id="fol3" style="left:72px;top:1214px;font-size:30px;font-weight:800;color:#C8156A;white-space:nowrap" data-t="chrome">Follow The Rupee Magazine: Friday's decimal, turned into your monthly bill.</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => i.addEventListener('load', r, { once: true }))));
+  PK.fitWidth('#fol3', 936);
+};
+</script>
+</body></html>

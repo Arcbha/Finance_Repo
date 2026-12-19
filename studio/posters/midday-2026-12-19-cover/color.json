@@ -1,0 +1,172 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Brush ink on mill-finish metal. The editor's bookmark 20261128-191440-shots-34 (a two-tone brush portrait: one flat colour for the face, black brush for hair and shadow, flat grey ground) recast for this story: the grey ground becomes cold aluminium, the one flat face colour becomes a signal red that carries the 33% fall, and one steel-blue counter belongs to the index funds' side. Light metal grounds only; black brush ink is the only dark mass.",
+  "news": "Midday deep dive 19 Dec: Vedanta Aluminium Metal joins a FTSE Russell global index; Nuvama estimates about $320 million of index-fund buying; the stock is down about 33% in 2026; the board meets 22 December on a buyback.",
+  "brand": "No Vedanta identity colours used as brand cues. Red is the loss (the 33% fall), steel blue is the index funds' side, the grounds are the metal itself.",
+  "sector": "metals: aluminium greys as the ground, brush ink for the people and objects, red for the fall, steel blue for the passive buying.",
+  "moment": "midday, no sky-time: no sun, no dawn or dusk; flat even studio light on brushed metal.",
+  "hook_word": "'must' (or the 33%) in red_text #A3140E on aluminium (5.2:1); red #D9291F only as painted face/object colour and display type >= 48 px; steel_text #1D5078 for index-fund figures (5.6:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0002",
+   "p0467"
+  ],
+  "how": "p0002: C1121F pushed brighter and a touch orange to brush red D9291F, darkened to red_text A3140E for type; its 669BBC deepened to steel 2E6A93 and steel_text 1D5078; its 780000/FDF0D5/003049 dropped (no cream, no navy ground). p0467: EEEEEE given a cold blue cast as mill EEF0F1, its 6594B1 paled to steelmist CFDCE6; its DDAED3 pink and 213C51 dropped. Aluminium CDD3D8, ink 111214 and soft 3D4246 are my own. No seed has more than one token within dE 6."
+ },
+ "theme": "brush-ink-on-aluminium",
+ "accent": "#D9291F",
+ "accent_text": "#A3140E",
+ "accent_hi": "#D9291F",
+ "counter": "#2E6A93",
+ "counter_text": "#1D5078",
+ "counter_hi": "#2E6A93",
+ "gain": "#1D5078",
+ "loss": "#A3140E",
+ "ground": [
+  "#CDD3D8",
+  "#EEF0F1",
+  "#CFDCE6"
+ ],
+ "base": "#CDD3D8",
+ "type": "#111214",
+ "type_soft": "#3D4246",
+ "scrim": "rgba(238,240,241,0.94)",
+ "hairline": "rgba(17,18,20,0.18)",
+ "roles": {
+  "aluminium": {
+   "hex": "#CDD3D8",
+   "role": "main ground: the cover (a), slides 2, 5, 8. The bookmark's flat grey made cold metal. ink 12.4:1, soft 6.7:1, red_text 5.2:1, steel_text 5.6:1"
+  },
+  "mill": {
+   "hex": "#EEF0F1",
+   "role": "light ground and every text plate (slides 3, 6). ink 16.4:1, soft 8.9:1, red_text 6.9:1, steel_text 7.4:1"
+  },
+  "steelmist": {
+   "hex": "#CFDCE6",
+   "role": "pale steel ground for the index-fund slides (4, 7). ink 13.4:1, soft 7.3:1, red_text 5.6:1, steel_text 6.1:1"
+  },
+  "ink": {
+   "hex": "#111214",
+   "role": "all type, wordmark, Swipe, figures, and the black brush of every picture (hair, suit, shadows, ingot edges)"
+  },
+  "soft": {
+   "hex": "#3D4246",
+   "role": "kicker, dek on plates, sources (>= 7.3:1 on every ground)"
+  },
+  "red": {
+   "hex": "#D9291F",
+   "role": "OBJECT paint only: the flat face colour of the brush portrait, the 33% bar, the cut on the ingot; display type >= 48 px only (3.2:1 on aluminium)"
+  },
+  "red_text": {
+   "hex": "#A3140E",
+   "role": "the fall as words and figures: -33%, -16%, -6%, 'must'; any size"
+  },
+  "steel": {
+   "hex": "#2E6A93",
+   "role": "the index funds' side: the $320 million block, the weight bar, chips with white text (white on steel 5.8:1)"
+  },
+  "steel_text": {
+   "hex": "#1D5078",
+   "role": "index-fund names and figures as text; any size"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#111214",
+  "wordmark": "#111214",
+  "date": "#3D4246",
+  "note": "Ink chrome straight on the metal ground, no plate, no box behind Swipe (E-092). Covers keep the top 124 px plain aluminium and the bottom-right calm."
+ },
+ "explainer": {
+  "ground": [
+   "#CDD3D8",
+   "#EEF0F1",
+   "#CFDCE6"
+  ],
+  "type": "#111214",
+  "type_soft": "#3D4246",
+  "accent_role": "red D9291F as the painted face, the fall bar and ingot cuts; red_text A3140E for the fall as text",
+  "counter_role": "steel 2E6A93 for the index funds' block and weight bars; steel_text 1D5078 for index-fund figures",
+  "hairline": "rgba(17,18,20,0.18)"
+ },
+ "seedream": "Two-tone digital brush painting in the language of the editor's bookmark 20261128-191440-shots-34: thick confident black ink brushstrokes for hair, eyebrows, suit and shadow shapes, the face and skin filled with ONE flat signal red D9291F with a darker red shadow plane and a few tiny white specular flicks, dry-brush edges, visible stroke texture, no gradients, on a flat cold aluminium-grey ground CDD3D8. Objects (aluminium ingots) painted in the same hand: flat mid-greys with black brush edges and white flicks. Ink 111214. Steel blue 2E6A93 only on one object when the slide is about index funds. No lettering, no numbers, no logos, no sun, no sky.",
+ "seedream_c": "Real photograph, 50 mm lens, flat even light: a vintage split-flap station departure board, matte black housing, rows of blank light-grey flaps (no letters, no numbers), one row mid-flip with motion-blurred flaps, cold aluminium frame, fine film grain. Grade cool and neutral; the only colour is a red D9291F status lamp beside the flipping row and, optionally, a steel-blue 2E6A93 lamp on another row. No lettering, no logos, no people.",
+ "grade_vf": "eq=contrast=1.05:saturation=0.98:gamma=1.0,noise=alls=4:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#CDD3D8",
+    "accent": "#A3140E"
+   },
+   "note": "cover a: Anil Agarwal as a two-tone brush portrait, red face, black brush, aluminium ground, a brushed aluminium ingot held to his chest; cover c: split-flap index board photo, one row flipping, red lamp. Claim in ink, 'must' in red_text"
+  },
+  "2": {
+   "palette": {
+    "ground": "#CDD3D8",
+    "accent": "#A3140E"
+   },
+   "note": "data: three bars of the same stock's fall (2026, 3 months, 1 week) in red, labelled in red_text; ingot stack art in brush style beside"
+  },
+  "3": {
+   "palette": {
+    "ground": "#EEF0F1",
+    "accent": "#A3140E",
+    "counter": "#2E6A93"
+   },
+   "note": "signature-follow: the cover's character in a new pose (a: Agarwal at a factory gate with one ingot on a pallet; c: the board seen from a platform); follow footer in steel_text"
+  },
+  "4": {
+   "palette": {
+    "ground": "#CFDCE6",
+    "accent": "#2E6A93"
+   },
+   "note": "explainer: the index as a list; the $320 million estimate in steel_text; a row added"
+  },
+  "5": {
+   "palette": {
+    "ground": "#CDD3D8",
+    "accent": "#2E6A93"
+   },
+   "note": "wild: balance scale with two identical ingots; weight bar in steel, red only on the price arrow"
+  },
+  "6": {
+   "palette": {
+    "ground": "#EEF0F1",
+    "accent": "#A3140E"
+   },
+   "note": "proof: 52-week range 537 to 334 as an ingot ladder; red for the gap below the high"
+  },
+  "7": {
+   "palette": {
+    "ground": "#CFDCE6",
+    "accent": "#A3140E",
+    "counter": "#2E6A93"
+   },
+   "note": "board meets 22 December: the date in red_text; if cover c is chosen, Anil Agarwal's real photo sits here as the leader face"
+  },
+  "8": {
+   "palette": {
+    "ground": "#CDD3D8",
+    "accent": "#A3140E"
+   },
+   "note": "solo follow slide on aluminium, ink type, one red word"
+  }
+ },
+ "rhythm": "1 aluminium · 2 aluminium · 3 mill · 4 steelmist · 5 aluminium · 6 mill · 7 steelmist · 8 aluminium. All light metal; black brush ink is the only dark mass; red is the fall, steel blue is the index funds.",
+ "rejected": "the bookmark's warm flat grey (kept the idea, made it cold metal); cream/butter/tan grounds (earth); navy grounds (V-04, and p0002's 003049 dropped); indigo + violet and mulberry on dark (shelf wrong); gold/copper for aluminium (wrong metal); stipple vermilion + cobalt of midday-2026-12-18 (yesterday's pairing).",
+ "approved": [
+  "#111214",
+  "#3D4246",
+  "#D9291F",
+  "#A3140E",
+  "#2E6A93",
+  "#1D5078",
+  "#CDD3D8",
+  "#EEF0F1",
+  "#CFDCE6",
+  "rgba(238,240,241,0.94)",
+  "rgba(17,18,20,0.18)"
+ ]
+}

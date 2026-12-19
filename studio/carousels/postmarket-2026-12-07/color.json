@@ -1,0 +1,68 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty 50 +0.87%, software +4.62%, realty -2.04%: a lift carried by one sector, so the gain colour is a single bright jade spike on a calm ground, and property's fall is one coral counter-mark, never a red/green verdict wash",
+  "news": "software services lifting the index while property sinks: screen light versus brick and stone",
+  "brand": "no company colour carried; the editor's art sets the language (backlit near-black silhouette on pale ice paper, one small two-tone spot)",
+  "sector": "software: screen glow (jade/aqua); property: terracotta and coral",
+  "moment": "post-market, no clock world, no dusk light",
+  "hook_word": "LIFT: jade, the one bright colour on the page"
+ },
+ "seeds": {
+  "from": "editor-art",
+  "art": "studio/editor-assets/postmarket-2026-12-07/cover-bm-20261128-191440-shots-37-postmarket-2026-12-07.jpg",
+  "used": ["p0016", "p0536"],
+  "how": "Measured off the editor's art: ice paper #EBEFF8 (58 %), silhouette near-black #272D35 (34 %), a small pink/blue logo spot. The ice paper is turned toward mint (#EAF2EC) so the post leaves the blue family the midday post used today; the silhouette black becomes deep teal ink #0B2A30 (13.3:1 on paper). p0016 gave the relationship jade-against-coral on deep teal: its jade #06D6A0 reshaped to screen jade #2EE6B0 (glow on ink only) and text jade #00785A (4.8:1 on paper, display and labels >= 28 px semibold); its pink-red #EF476F deepened to coral #C42F52 (4.75:1) and lifted to #FF7A93 on ink (6.1:1); its deep teal #073B4C darkened to the ink. p0536 gave only the pale aqua #9FFFCB, reshaped to #9FF2CF for soft fields and figures on ink; its cyan and greens dropped. Not more than 1 token within dE 6 of any seed colour."
+ },
+ "theme": "mint-paper-screen-jade",
+ "fonts_note": "display Funnel Display 800 (fallback Host Grotesk 700), body Inter 500/600 - not a colour, recorded for Sol",
+ "accent": "#00785A",
+ "accent_on_deep": "#2EE6B0",
+ "counter": "#C42F52",
+ "counter_on_deep": "#FF7A93",
+ "glow": "#2EE6B0",
+ "aqua": "#9FF2CF",
+ "ground": ["#EAF2EC", "#DCE8E0"],
+ "ground_step": "#DCE8E0",
+ "type": "#0B2A30",
+ "type_soft": "#4D6468",
+ "plate": "#0B2A30",
+ "plate_type": "#EAF2EC",
+ "field": "#00785A",
+ "field_type": "#F4F8F5",
+ "hairline": "rgba(11,42,48,0.18)",
+ "scrim": "rgba(11,42,48,0.72)",
+ "gain": "#00785A",
+ "loss": "#C42F52",
+ "grade_vf": "eq=contrast=1.05:saturation=1.04:gamma=1.0,colorbalance=gs=0.01:bs=0.005:rh=0.005,vignette=PI/10,noise=alls=3:allf=t",
+ "cover": {
+  "ground": "#EAF2EC",
+  "headline": "#0B2A30",
+  "tension": "#00785A",
+  "date": "#4D6468",
+  "mark": "#2EE6B0",
+  "note": "both options: ink claim on mint paper 13.3:1; the tension word 'lift' may take jade #00785A (4.8:1, display size only, >= 120 px) or stay ink with a jade underline. Jade glow #2EE6B0 lives in the picture only (the laptop screen / the lit slices). Coral #C42F52 lives in the picture only on the cover (property sinking, option c) - never in the claim."
+ },
+ "explainer": {
+  "ground": ["#0B2A30", "#EAF2EC"],
+  "type": "#EAF2EC",
+  "accent_role": "jade = the gain, software, the lift: #00785A on paper, #2EE6B0 on ink",
+  "counter_role": "coral = the fall, property: #C42F52 on paper, #FF7A93 on ink"
+ },
+ "slides": {
+  "1": {"palette": {"ground": "#EAF2EC", "accent": "#00785A"}, "ink": "#0B2A30", "counter": "#C42F52", "chromeColors": {"wm": "#0B2A30", "brand": "#00785A", "swipe": "#4D6468"}, "note": "cover, both options"},
+  "2": {"palette": {"ground": "#EAF2EC", "accent": "#00785A"}, "ink": "#0B2A30", "counter": "#C42F52", "chromeColors": {"wm": "#0B2A30", "brand": "#00785A", "swipe": "#4D6468"}, "note": "compact index readout; rises in jade text, falls in coral, values in ink"},
+  "3": {"palette": {"ground": "#0B2A30", "accent": "#2EE6B0"}, "ink": "#EAF2EC", "counter": "#FF7A93", "follow": {"accent": "#9FF2CF"}, "chromeColors": {"wm": "#EAF2EC", "brand": "#2EE6B0", "swipe": "#9FF2CF"}, "note": "signature slide in the dark: the cover hero returns lit by the screen; follow footer in pale aqua (11.6:1), subtle 28 px"},
+  "4": {"palette": {"ground": "#DCE8E0", "accent": "#00785A"}, "ink": "#0B2A30", "counter": "#C42F52", "chromeColors": {"wm": "#0B2A30", "brand": "#00785A", "swipe": "#4D6468"}, "note": "sector bars: software jade at one end, realty coral at the other, the rest in type_soft"},
+  "5": {"palette": {"ground": "#EAF2EC", "accent": "#C42F52"}, "ink": "#0B2A30", "counter": "#00785A", "chromeColors": {"wm": "#0B2A30", "brand": "#C42F52", "swipe": "#4D6468"}, "note": "wild repair-shop photo; coral marks the part count, labels >= 28 px semibold"},
+  "6": {"palette": {"ground": "#0B2A30", "accent": "#9FF2CF"}, "ink": "#EAF2EC", "counter": "#FF7A93", "chromeColors": {"wm": "#EAF2EC", "brand": "#9FF2CF", "swipe": "#9FF2CF"}, "note": "company roundup on ink; figures in aqua, the SpiceJet loss in coral-on-ink"},
+  "7": {"palette": {"ground": "#DCE8E0", "accent": "#00785A"}, "ink": "#0B2A30", "counter": "#C42F52", "chromeColors": {"wm": "#0B2A30", "brand": "#00785A", "swipe": "#4D6468"}, "note": "calendar + cross-market tape; dates in jade, any fall in coral"},
+  "8": {"palette": {"ground": "#00785A", "accent": "#F4F8F5"}, "ink": "#F4F8F5", "counter": "#0B2A30", "follow": {"accent": "#F4F8F5"}, "chromeColors": {"wm": "#F4F8F5", "brand": "#F4F8F5", "swipe": "#F4F8F5"}, "note": "solo follow over a picture payoff on the jade field (5.1:1 display size, ink #0B2A30 plate for small lines 13:1); never a flat solid card"}
+ },
+ "wild_c": {
+  "uses": "the same tokens; seamless mint paper #EAF2EC behind a studio still life; aluminium, sandstone and terracotta are photo pixels only",
+  "note": "no extra hexes: the stone, the laptop and the brick house keep their natural material colours; the laptop screen glows jade #2EE6B0; claim in ink on the paper, >= 7:1"
+ },
+ "why": "The editor's silhouette poster lives on pale paper with near-black ink and one small coloured spot. We keep that economy and move it off blue: mint paper, deep teal ink, and the jade of a lit screen as the only bright colour, so the lift reads as software light. Coral is the counter for property. Ground order paper, paper, ink, paper-step, paper, ink, paper-step, jade field: no strict light/dark alternation (rests E218), no yellow follow card, no navy (V-04). One palette for both options.",
+ "approved": ["#EAF2EC", "#DCE8E0", "#0B2A30", "#4D6468", "#00785A", "#2EE6B0", "#9FF2CF", "#C42F52", "#FF7A93", "#F4F8F5", "rgba(11,42,48,0.18)", "rgba(11,42,48,0.72)"]
+}

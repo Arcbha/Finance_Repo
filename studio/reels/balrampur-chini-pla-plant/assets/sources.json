@@ -1,0 +1,50 @@
+{
+ "slug": "balrampur-chini-pla-plant",
+ "assets": [
+  {
+   "file": "photo-cane.jpg",
+   "kind": "photo",
+   "id": "cane",
+   "width": 2400,
+   "height": 1537,
+   "phash": "040c680f87338bac",
+   "source_url": "https://images.unsplash.com/photo-1775619427924-16ff07cf2f2e?w=2400&q=85&fm=jpg",
+   "page_url": "https://images.unsplash.com/photo-1775619427924-16ff07cf2f2e?w=2400&q=85&fm=jpg",
+   "origin": "direct: https://images.unsplash.com/photo-1775619427924-16ff07cf2f2e?w=2400&q=85&fm=jpg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "sha256": "d815be9caa526033bbb4d4a798965392328dfb87d0eefff95e5ef04555875125",
+   "fetched": "2026-11-10T18:52:37+00:00"
+  },
+  {
+   "file": "photo-sugarpour.jpg",
+   "kind": "photo",
+   "id": "sugarpour",
+   "width": 2400,
+   "height": 1350,
+   "phash": "095b263667c7d93a",
+   "source_url": "https://images.unsplash.com/photo-1758738880333-287af488b5c8?w=2400&q=85&fm=jpg",
+   "page_url": "https://images.unsplash.com/photo-1758738880333-287af488b5c8?w=2400&q=85&fm=jpg",
+   "origin": "direct: https://images.unsplash.com/photo-1758738880333-287af488b5c8?w=2400&q=85&fm=jpg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "sha256": "dc8c467323584a6dc392a021f24159dfff44ccf0b50eef1e68263a65d3aed846",
+   "fetched": "2026-11-10T18:52:37+00:00"
+  },
+  {
+   "file": "logo-balrampur.png",
+   "kind": "logo",
+   "id": "balrampur",
+   "width": 816,
+   "height": 189,
+   "source_url": "http://chini.com/wp-content/uploads/2026/11/BCML_ResultPresentation_04112026.pdf",
+   "page_url": "https://chini.com/",
+   "origin": "company result presentation 4 Nov 2026 (slide-header logo image + its soft mask, extracted with pdfimages)",
+   "licence": "company mark \u2014 editorial use",
+   "author": "Balrampur Chini Mills Ltd",
+   "sha256": "8bb0e846e2287cf83aecb9a224dda6f37d1414d61f0db810528d8cf9ed860046",
+   "fetched": "2026-11-10T18:52:55.901167+00:00"
+  }
+ ],
+ "failed": []
+}

@@ -1,0 +1,24 @@
+✓ Size: 2160×2700
+✓ Type style: Inter + Zodiak · no squeezed type
+✓ Cover typography: grid-safe headline with stable strokes at 360 px
+✓ Picture resolution: 1 picture(s), none blown up past ×1.25
+✓ Fonts: all loaded
+✓ Text roles: 4 measured
+✓ Text in frame: all inside
+✓ Figures cited: every figure has a source
+✓ Credit: no photo
+✓ Size 4:5: 1080×1350
+✓ One focal point: 1 data-hero · Tata Steel offers ₹2,301
+✓ Depth (not flat): flat 54% · cinema 2.73
+✓ Grid crop: all text ≥ 54 px from the sides
+✓ Carousel chrome zones: top bar + footer left to the carousel
+◦ Cover budget: 14 words · 2 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
+✓ Cover test: 5/5 · Tata Steel offers ₹2,301 for only a slice
+✓ Cover story: metaphor · shows: A white porcelain loaf whose gold-leaf front slices float above it
+✓ Cover route: abstract · last: midday-2026-12-08-cover direct, postmarket-2026-12-08-cover direct
+✓ Editor art kept: reimagine · photo · fresh: the stag becomes a loaf; the heart becomes the gilded slices the offer lifts
+✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
+◦ Data becomes a world: missing: no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference
+✓ Taste references: 1 (studio/artwork/bm-20261130-173110-shots-32-evening-2026-12-08/art.jpg)
+◦ New move: none declared  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
+✓ Rotation: vs postmarket-2026-12-08-cover: different

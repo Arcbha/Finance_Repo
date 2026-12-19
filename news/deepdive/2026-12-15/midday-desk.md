@@ -1,0 +1,12 @@
+# Midday deep-dive desk check · Tue 15 Dec 2026 (made 11:47 IST, decide_by 12:30)
+
+- Menu written: `news/deepdive/2026-12-15/midday.json`, status menu, top `c1`, 5 candidates — stock 2 (c1 GAIL, c5 PI), sector 2 (c2 textiles, c4 travel-tech), macro 1 (c3 US deal fine print).
+- Inputs: post-candidates feed (573 items read, 34 fresh, 0 feed errors) + 9 already-fetched inbox article.md files. 1 extra fetch: NSE 14 Dec bhavcopy (GAIL 200.88, PIIND 1312.90 low, IXIGO 155.60, YATRA 98.61, TRIDENT 26.71).
+- Top = c1 GAIL: only single-stock move big enough for a live midday (−7%, JPMorgan to neutral, Rs 210 target) with a clear mechanic (softer crude hits gas trading, petchem, LPG earnings). No GAIL or gas-utility deep dive in 7 days.
+- Excluded: today's premarket picks (US deal signing, rupee/bond rally, IIP-inflation 6.17%, gold, Fed) and last-7-day deep dive subjects, notably bonds/YCC (12-11 evening), rupee at 92.42 (12-11 evening) and rupee's bruising year (12-14 midday) — the rupee/bond rally is therefore OFF today even though it is live.
+- c2 textiles is the new angle on the day's big story (a 17% tariff is a price list; $500bn by 2030 is a promise), and it is distinct from the three India–Canada CEPA deep dives of 10/12/13 Dec.
+- Known weak spots, flagged in sources_note: (a) the 17% tariff rate is one outlet's "expected" number — second outlet or the number is out; (b) c5 PI Industries is paywalled (51 words fetched) — figures one-source, c5 should not be scheduled as-is; (c) c4's second source is an ET topic page — find a full report on the deal structure.
+- c3 fine print: protected list (dairy, poultry, cereals, millets, maize, some oilseeds) and access list (auto parts, aircraft parts, generic drugs, basmati, spices, tea, coffee, marine) are on record; the $500bn purchase promise is conditional for Delhi, "firm" for Washington per ET.
+- If the planner wants a deep dive on the day's single biggest story, c3 is the macro answer to premarket slide 1; c1 stays the live-stock default.
+- No buy/sell framing in any angle; all five pass the "explain it to a 12-year-old" test (tariff = tax at the border; open offer = new owner must offer the same price to everyone; CSM = make someone else's chemical for a fee).
+- Planner edit: c5 PI Industries dropped (paywalled, one-source figures); figures flattened to strings; local article paths replaced by their URLs. c2's 17% tariff is one outlet's expected number: build must verify a second source.

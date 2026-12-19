@@ -1,0 +1,55 @@
+{
+ "slug": "us-stocks-sol-open",
+ "assets": [
+  {
+   "file": "photo-note.jpg",
+   "kind": "photo",
+   "id": "note",
+   "width": 4608,
+   "height": 3456,
+   "phash": "f7d3c2e1f1d2c9cc",
+   "source_url": "https://images.unsplash.com/photo-1699951425150-7eea40e646b0",
+   "page_url": "https://images.unsplash.com/photo-1699951425150-7eea40e646b0",
+   "origin": "direct: https://images.unsplash.com/photo-1699951425150-7eea40e646b0",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "cutout": "photo-note-cutout.png",
+   "mask": "photo-note-mask.png",
+   "launch": "photo-note-launch.png",
+   "trim": [
+    251,
+    19,
+    1958,
+    1298
+   ],
+   "launch_pad": 238,
+   "sha256": "d05cdb8e150b5ecaa21128ed798b6d760196a7b4d6987e9341f2567c7a681b1f",
+   "fetched": "2026-11-03T13:33:57+00:00"
+  },
+  {
+   "file": "photo-note-cutout.png",
+   "kind": "photo-cutout",
+   "id": "note",
+   "derived_from": "photo-note.jpg",
+   "sha256": "2e24b1040b988bc39fd8edf00ef3361c36cda76dd7a0312a01c65761c3fe0eca",
+   "fetched": "2026-11-03T13:33:57+00:00"
+  },
+  {
+   "file": "photo-note-mask.png",
+   "kind": "photo-mask",
+   "id": "note",
+   "derived_from": "photo-note.jpg",
+   "sha256": "ad37a90d77afe8b34e65769a63d1f82b73e7035243320f19f3845cad6dfc5f6e",
+   "fetched": "2026-11-03T13:33:57+00:00"
+  },
+  {
+   "file": "photo-note-launch.png",
+   "kind": "photo-launch",
+   "id": "note",
+   "derived_from": "photo-note.jpg",
+   "sha256": "229262942e3aeb4c0b5cd247a71a5aaa322e884475c19066eb2c4c7b00373b65",
+   "fetched": "2026-11-03T13:33:57+00:00"
+  }
+ ],
+ "failed": []
+}

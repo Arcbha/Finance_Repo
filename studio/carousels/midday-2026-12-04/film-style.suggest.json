@@ -1,0 +1,137 @@
+{
+ "slug": "carousel:midday-2026-12-04",
+ "date": "2026-12-04",
+ "story": [
+  "results",
+  "commodity",
+  "deal",
+  "policy",
+  "price-move",
+  "macro"
+ ],
+ "sector": [
+  "metals",
+  "markets",
+  "tech",
+  "consumer"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "news-package",
+   "score": 16.75,
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro/policy/price-move/results",
+    "sector markets"
+   ],
+   "idea": "full on-air package: rundown, strap, price board — results day, budget, RBI",
+   "needs": [
+    "generated images",
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 4
+  },
+  {
+   "style": "dataviz",
+   "score": 13.75,
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro/price-move/results",
+    "sector markets"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 3
+  },
+  {
+   "style": "map-explainer",
+   "score": 13.25,
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity/macro",
+    "sector metals"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "satellite-briefing",
+   "score": 13.25,
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity/macro",
+    "sector metals"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "flow-field",
+   "score": 12.25,
+   "name": "Flow-field Wind Lines",
+   "category": "Light & Lines",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story commodity/macro/price-move",
+    "sector markets"
+   ],
+   "idea": "thousands of wind lines — FII/DII money flows, capital rushing in or out",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 3
+  }
+ ],
+ "wildcard": {
+  "style": "comic-history",
+  "score": 10.25,
+  "name": "Comic History Cartoon",
+  "category": "Cartoons",
+  "sections": [
+   "S3"
+  ],
+  "prior": 3,
+  "why": [
+   "story deal",
+   "sector consumer"
+  ],
+  "idea": "turf torn off the map and re-pasted — market share wars, Jio vs Airtel",
+  "needs": [],
+  "tone": "mid",
+  "story_hits": 1
+ },
+ "resting": {
+  "ipad-sketch": "reserved — picked by carousel:gold-rebound (in progress, not yet recorded)"
+ }
+}

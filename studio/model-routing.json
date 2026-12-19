@@ -1,0 +1,30 @@
+{
+  "primary": {"mode": "planner", "provider": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com/anthropic",
+              "workers": {"provider": "deepseek", "model": "haiku", "account_policy": "weekly-left",
+                          "note": "editor 2026-12-17: \"Whatever Deepseek was doing get it done via Haiku, lets see how it does. whatever other models were doing let them continue to do.\" Every Flash job (build stages via engine/flash_agent.py → the role server's worker, Market Now's Top 5, the copy-draft fallback, the reel builder) runs on Claude Haiku on the Claude plan accounts. Set provider back to \"deepseek\" to return to Flash.", "back_to_flash": "editor 2026-12-17 (evening): \"Nifty ended flat consumed almost 40% of the session … previously what deepseek used to consume .20 usd maybe was better fix this once and for all\" — the Haiku day: postmarket-2026-12-17 26M Claude tokens (108% of a session), premarket 31M, against ~$0.2–1 of Flash per post. Workers are DeepSeek Flash again; Flash balance below min_balance_usd → the Sol coordinator (Codex plan), never Haiku workers. Haiku workers also could not reach Seedream (no role-server socket: midday-2026-12-17 blocked)."},
+              "planner_order": ["sol", "claude-sonnet"], "planner_order_note": "editor 2026-12-17 evening (\"Also do options 2 and 3: Sol first as planner\"): Sol (Codex plan) plans first so the planner stops costing Claude 13-24 % of a session a post; Sonnet only when Sol is at its limit. Option 3: DeepSeek below min_balance_usd and Sol limited → the build parks until Sol resets (or a top-up), never the Claude coordinator.",
+              "economics": {
+                "target_post_usd": 0.20,
+                "low_balance_usd": 5.0, "min_balance_usd": 0.0, "handover_calls": 50,
+                "stage_safeguards": {"mode": "observe", "limits": {"selection": 20, "facts": 60, "planning": 15, "slides": 40, "cover": 40, "repairs": 20},
+                                     "emergency_calls": 150, "idle_calls": 25,
+                                     "note": "Phase 7 P0 (editor + GPT + Claude, 2026-12-19). mode observe: a stage past its kind's limit is flagged in its stage row and the run note, never stopped; set mode enforce once a week of rows shows the limits fit. Always enforced: the emergency stop at emergency_calls (evening-2026-12-18: one facts-plan stage ran 555 calls, $0.317), a stage with no new file and no new call for idle_calls calls, and a stage that mixes research and planning (engine/flash_agent.py stage_kind). Each stop writes the stage row and its report and returns to the planner; never an automatic full rerun."},
+                "budget": {"enforce": false, "ceiling_usd": 0.20, "essential_from_usd": 0.12, "next_call_margin": 1.25,
+                           "phases": {"0_budget": "on 2026-12-18", "1_repair_engine": "on 2026-12-18", "2_slide_build": "off (built 2026-12-18; validation fixed after review; on after its copy benchmark and three live posts of Phases 0–1)", "3_fact_pack": "off (built 2026-12-18; financial verification fixed after review; on after its measured report)", "6_image_trial": "off (verified cover echoes and Flash on slide 2)", "4_cover_build": "off (built 2026-12-18; on after its measured report)"},
+                           "note": "Production tracks $0.12 and $0.20 without refusing requests. Restore enforce=true for hard limits. Benchmarks keep separate limits. Repair stages retain their call limits."},
+                "balance_note": "editor 2026-12-18: \"Remove 1 USD rule\" — min_balance_usd 0: a build runs on Flash whatever the balance; only an EMPTY balance (≤ $0.01) starts it on the Sol coordinator (E-106, 2026-12-17, was $1); below low_balance_usd the run note says to top up. handover_calls: a stage moves to a fresh context every N calls (flash_agent RM_FLASH_HANDOVER), the work never stops. Not a budget: Flash spend inside a run is never capped.",
+                "note": "editor 2026-12-15: no gates or budgets on Flash — economics by design (engine/edition_budget.py): reasoning only on a stage's first call and after a failure, old reasoning not replayed, repeated reads answered with a pointer, edits answer with the changed lines, one rare trim. The target is a yardstick for `edition_budget.py report`, never a stop."
+              },
+              "price_per_m": {"input": 0.20, "cache_read": 0.02, "output": 0.30},
+              "note": "editor 2026-12-09: Sonnet (Sol when Sonnet is limited, and vice versa) plans and briefs; DeepSeek Flash workers (engine/flash_agent.py, a fresh small context per stage) do the work. Flash down → the Sol coordinator; words roles stay on Claude only in that fallback."},
+  "words": {"provider": "claude", "model": "sonnet", "roles": ["storyteller", "pop-wit", "voice-coach", "cold-reader"]},
+  "editorial_coordinator": {"enabled": false, "editions": [], "max_calls": 3, "order": ["sol", "claude-sonnet"], "claude_model": "sonnet",
+    "note": "Phase 7 P1B (editor + GPT + Claude, 2026-12-19): one bare structured call plans picks, narrative, slide allocation, headlines, deks, who, cites, pictures and follow lines (engine/editorial_coordinator.py). Off until the 8-edition replay and one live post-market trial; then on per edition (editions: pre, post, explained, stock or a slug prefix). Opus and the independent final review are unchanged."},
+  "coordinator": "gpt-6.2-sol",
+  "coordinator_fallback": {"provider": "claude", "model": "haiku", "account_policy": "weekly-left"},
+  "roles": {
+    "sonnet": {"provider": "codex", "model": "gpt-6.2-sol", "effort": "medium"},
+    "opus": {"provider": "claude", "model": "opus", "rate_limit_fallback": "gpt-6.2-astra"},
+    "haiku": {"provider": "claude", "model": "haiku"}
+  }
+}

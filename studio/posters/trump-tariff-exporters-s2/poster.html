@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* tokens: color.json (colorist) — type #17141A · type2 #4A4550 · red ink #E2492D · accent #2D6A9F · violet #85599C */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#fff}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;color:#17141A}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.kick{position:absolute;left:72px;top:150px;font-size:28px;line-height:1.2;font-weight:600;color:#85599C}
+.head{position:absolute;left:72px;top:196px;width:936px;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:860;font-size:96px;line-height:0.98}
+.acc{color:#2D6A9F}
+.tag{font-size:28px;line-height:1.2;font-weight:600;color:#4A4550}
+.fig{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:860;line-height:0.86}
+.deal{position:absolute;left:72px;top:604px;font-size:96px}
+.deal .fig{font-size:96px;margin-top:6px}
+.nodeal{position:absolute;right:72px;top:416px;text-align:right;font-size:300px}
+.nodeal .fig{font-size:300px;color:#E2492D;margin-top:-4px}
+.lead{position:absolute;width:2px;background:#17141A}
+.lead.hot{background:#E2492D;width:3px}
+.riv{position:absolute;font-size:44px;white-space:nowrap;display:flex;align-items:baseline;gap:12px}
+.riv .fig{font-size:44px;font-weight:800;line-height:1}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#17141A}
+.track{position:absolute;left:72px;top:972px;width:936px;height:2px;background:#17141A}
+.minor{position:absolute;top:972px;width:2px;height:10px;background:#17141A}
+.last{position:absolute;left:72px;top:1078px;font-size:44px;line-height:1.2;font-weight:700}
+</style></head>
+<body><div class="stage">
+  <img class="layer" src="build/heat.png" alt="">
+  <div class="kick" data-t="copy" data-cite="R-F2 USTR India notice (S11) + Wiley (S2)">Proposed US tariff · 25 Nov</div>
+  <div class="head" data-t="headline">A deal turns the threat<br>into an <span class="acc">edge.</span></div>
+
+  <div class="nodeal" data-cite="R-F2: USTR India notice S11 + Wiley S2"><div class="tag" data-t="copy">No deal</div><div class="fig" data-t="figure" data-hero>25%</div></div>
+  <div class="deal" data-cite="R-F3: USTR S11 + S1, S4"><div class="tag" data-t="copy">With a deal</div><div class="fig" data-t="figure">17%</div></div>
+
+  <div class="riv" style="left:212px;top:764px" data-cite="R-F5: S1 + S4"><span class="tag" data-t="copy">Bangladesh, Cambodia, Thailand</span><span class="fig" data-t="figure">18%</span></div>
+  <div class="riv" style="left:428px;top:830px" data-cite="R-F5: S1 + S4"><span class="tag" data-t="copy">China, Vietnam</span><span class="fig" data-t="figure">20%</span></div>
+
+  <!-- leaders: rate → its mark on the heat scale (x = 72 + (v − 16.5)/9.5 × 936) -->
+  <div class="lead" style="left:120px;top:722px;height:176px"></div>
+  <div class="lead" style="left:219px;top:806px;height:92px"></div>
+  <div class="lead" style="left:416px;top:846px;height:52px"></div>
+  <div class="lead hot" style="left:908px;top:712px;height:186px"></div>
+  <div class="dot" style="left:115px;top:892px"></div>
+  <div class="dot" style="left:214px;top:892px"></div>
+  <div class="dot" style="left:411px;top:892px"></div>
+  <div class="track"></div>
+  <div id="minor"></div>
+
+  <div class="last" data-t="copy">So who stands closest to the heat?</div>
+</div>
+<script>
+(function(){const m=document.getElementById('minor');for(let v=17;v<=26;v++){const d=document.createElement('div');d.className='minor';
+ d.style.left=(72+(v-16.5)/9.5*936-1)+'px';if(v%5===0)d.style.height='18px';m.appendChild(d);}})();
+window.posterReady = async () => { await PK.fonts(); };
+</script>
+</body></html>

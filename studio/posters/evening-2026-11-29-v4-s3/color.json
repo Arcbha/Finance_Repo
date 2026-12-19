@@ -1,0 +1,108 @@
+{
+ "chosen_by": "colorist",
+ "version": "v4",
+ "theme": "mor-pankh-morning",
+ "signals": {
+  "move": "split move: gold ~-30% from its January peak (quiet, cooling) vs Kalyan +86% in six months (lively): two text colours, a cool pewter that fades and a living peacock green that grows, never red vs green",
+  "news": "deep dive on a results-strong jeweller with a clever funding trick (gold metal loan): confident, clean, daylight; a showroom window in the morning, not a vault at night",
+  "brand": "Kalyan's maroon-and-gold countered: maroon only inside a logo plate; the brand's gold kept as the marigold feather eye, the one warm jewel",
+  "sector": "jewellery: diamonds (white fire, small prismatic glints on a clean ground), the peacock (India's oldest jewellery motif: teal/emerald feathers with a gold eye), gold as metal",
+  "moment": "Sun 29 Nov evening deep dive, wedding season; the editor asked for a refreshing tone after the v3 violet-blue (V-04)",
+  "hook_word": "DOUBLED (Kalyan) against SHRANK (gold): the green grows, the gold fades to pewter"
+ },
+ "seeds": {
+  "used": [
+   "p0823",
+   "p0206",
+   "p0205"
+  ],
+  "how": "p0823's mint-to-deep-teal ramp lightened into a pearl sea-glass ground and deepened into the ink; p0206's tropical orange pulled to a marigold for the feather eye/gold; p0205's coral darkened to a brick-coral for the follow footer; the pewter loss and the diamond prism glints are new"
+ },
+ "accent": "#1FC7B0",
+ "accent_role": "peacock-feather turquoise glow: feather barbs, the rising line, diamond-edge sheen; ≤ 8% of a light frame, object only, never a ground (V-02)",
+ "accent_text": "#006B5A",
+ "accent_text_role": "the GAIN as type: 'nearly doubled', +86%, Kalyan's line; 6.1:1 on the pearl ground",
+ "counter": "#66685A",
+ "counter_role": "the LOSS as type and shape: gold shrinking drawn as cooled pewter, matte, no glow; 5.4:1 on the pearl ground",
+ "gold": "#F2A81D",
+ "gold_role": "the metal and the peacock feather's eye: fills, coins, eye-spots only (1.9:1, never type)",
+ "gold_text": "#875800",
+ "gold_text_role": "the word 'gold' if it must be tinted: 5.8:1",
+ "diamond": [
+  "#FFFFFF",
+  "#D8FBF5",
+  "#FFE3C9",
+  "#FFF4B8"
+ ],
+ "diamond_role": "white fire + three prism glints (mint, peach, lemon) as tiny sparkles ≤ 1% of the frame; never a lavender or blue glint (V-04)",
+ "feather": [
+  "#0E5E52",
+  "#13917F",
+  "#1FC7B0",
+  "#7EE0CF"
+ ],
+ "feather_eye": {
+  "halo": "#7EE0CF",
+  "ring": "#F2A81D",
+  "inner": "#13917F",
+  "core": "#0E5E52",
+  "light": "#FFFFFF"
+ },
+ "type": "#0C3530",
+ "type_role": "deep peacock-teal ink for title and body (11.7:1), never #000",
+ "type_soft": "#3E5F5A",
+ "follow": "#B33A26",
+ "follow_role": "brick-coral: slide 3's 'Follow Rupee Mechanics' footer, the warm opposite of the peacock teal (5.6:1 cover ground, 5.1:1 champagne)",
+ "plate": "rgba(255,255,255,0.72)",
+ "hairline": "rgba(12,53,48,0.16)",
+ "shadow": "rgba(12,53,48,0.14)",
+ "grade_vf": "eq=contrast=1.03:saturation=1.06:gamma=1.01,colorbalance=rs=-0.02:gs=0.01:bs=0.02:rh=0.02:gh=0.01:bh=-0.01,vignette=PI/9,noise=alls=3:allf=t",
+ "grade_note": "airy daylight: gentle contrast, teal-cool shadows, warm-gold highlights, a whisper of vignette and grain 3; no dark corners, no blue cast",
+ "explainer": {
+  "ground": [
+   "#F4FAF7",
+   "#E8F1E4"
+  ],
+  "type": "#0C3530",
+  "accent_role": "the cover's ground (pair)",
+  "counter_role": "pewter"
+ },
+ "approved": [
+  "#F4FAF7",
+  "#E8F1E4",
+  "#FCF6EA",
+  "#F7ECD6",
+  "#1FC7B0",
+  "#006B5A",
+  "#66685A",
+  "#F2A81D",
+  "#875800",
+  "#D8FBF5",
+  "#FFE3C9",
+  "#FFF4B8",
+  "#0E5E52",
+  "#13917F",
+  "#7EE0CF",
+  "#0C3530",
+  "#3E5F5A",
+  "#B33A26",
+  "#C9CBBE",
+  "rgba(255,255,255,0.72)",
+  "rgba(12,53,48,0.16)",
+  "rgba(12,53,48,0.14)",
+  "rgba(31,199,176,0.18)",
+  "rgba(31,199,176,0.35)",
+  "rgba(242,168,29,0.25)",
+  "rgba(102,104,90,0.25)",
+  "rgba(179,58,38,0.12)"
+ ],
+ "pewter_fill": "#C9CBBE",
+ "ground": [
+  "#FCF6EA",
+  "#F7ECD6"
+ ],
+ "base": "#FCF6EA",
+ "why": "Slide 3 (the gold metal loan): the cover's family moved to a champagne-daylight ground, the borrowed gold as marigold bars, the rupees not borrowed in pewter, the peacock back in teal; follow footer brick-coral. Ink 12.4:1, gain 6.0:1, loss 5.3:1, follow 5.5:1.",
+ "carousel": "studio/carousels/evening-2026-11-29 (v4 test: slide 3 only)",
+ "pair": "studio/posters/evening-2026-11-29-v4-cover/color.json (same family, pearl sea-glass ground)"
+}

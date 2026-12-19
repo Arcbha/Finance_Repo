@@ -1,0 +1,136 @@
+/* ── Reel canvas: structured backgrounds ──────────────────────────────────
+   RULE: a reel background is never a flat fill and never a soft blurry
+   gradient blob. It is always a subtle GEOMETRIC STRUCTURE — a grid, a dot
+   lattice, an isometric mesh, concentric rings, column rules or a fine hatch
+   — sitting almost at the edge of visibility on top of a professional canvas
+   colour. The structure reads as "measured / engineered", which is the
+   channel's register. It must never compete with the data or the type.
+
+   Two independent choices per reel:
+     1. CANVAS  — the colour theme  (white / paper / grey / black / ink / navy)
+     2. PATTERN — the geometry      (grid / grid-fine / dot / iso / rings /
+                                     column / hatch)
+
+   Patterns are drawn in `currentColor`, so the element painting a pattern must
+   set `color:var(--canvas-line)`. (A `var()` written INSIDE a custom property
+   resolves against the element that DECLARES it, so a pattern token holding
+   `var(--canvas-line)` would freeze to the :root default and ignore every
+   theme scope. `currentColor` inside a gradient resolves per element at use
+   time, which is what makes one pattern token work on all six canvases.) Vary the
+   pair across a run of reels; do not ship five consecutive reels on the same
+   canvas.  See guidelines/canvas-backgrounds.md for the pairing rules. */
+
+:root{
+/* Geometry — background-image values. Each has a matching *-cell size. */
+--pattern-grid:linear-gradient(to right,currentColor 0 1px,transparent 1px 100%),linear-gradient(to bottom,currentColor 0 1px,transparent 1px 100%); /* @kind other */
+--pattern-grid-cell:72px;
+--pattern-grid-fine:linear-gradient(to right,currentColor 0 1px,transparent 1px 100%),linear-gradient(to bottom,currentColor 0 1px,transparent 1px 100%); /* @kind other */
+--pattern-grid-fine-cell:24px;
+--pattern-dot:radial-gradient(currentColor 1.5px,transparent 1.6px); /* @kind other */
+--pattern-dot-cell:34px;
+--pattern-iso:repeating-linear-gradient(60deg,currentColor 0 1px,transparent 1px 58px),repeating-linear-gradient(-60deg,currentColor 0 1px,transparent 1px 58px),repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 50px); /* @kind other */
+--pattern-iso-cell:auto; /* @kind other */
+--pattern-rings:repeating-radial-gradient(circle at 50% 38%,transparent 0 119px,currentColor 119px 120px); /* @kind other */
+--pattern-rings-cell:auto; /* @kind other */
+--pattern-column:linear-gradient(to right,currentColor 0 1px,transparent 1px 100%); /* @kind other */
+--pattern-column-cell:120px;
+--pattern-hatch:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 15px); /* @kind other */
+--pattern-hatch-cell:auto; /* @kind other */
+
+/* Structure opacity ceiling. The pattern layer never exceeds this. */
+--canvas-structure-opacity:1; /* @kind other */
+/* Radial darkening that pulls the eye to centre-frame. */
+--canvas-vignette:radial-gradient(115% 80% at 50% 42%,transparent 40%,rgba(0,0,0,.28) 100%); /* @kind color */
+
+/* Default canvas = ink (the channel's most-used). Theme scopes below
+   override these; ReelCanvas sets data-canvas on its root. */
+--canvas-base:#111113; /* @kind color */
+--canvas-line:rgba(255,255,255,.055);
+--canvas-line-strong:rgba(255,255,255,.14);
+--canvas-text:#ffffff;
+--canvas-text-muted:#8b8b93;
+--canvas-accent:#2f5cff;
+--canvas-pos:#1fcb6b;
+--canvas-neg:#ff3b3b;
+--canvas-grain:0.05 /* @kind other */
+}
+
+/* ── Canvas themes ──────────────────────────────────────────────────────── */
+
+[data-canvas="white"]{
+--canvas-base:linear-gradient(180deg,#ffffff 0%,#fafaf9 100%); /* @kind color */
+--canvas-line:rgba(17,19,24,.062);
+--canvas-line-strong:rgba(17,19,24,.16);
+--canvas-text:#111318;
+--canvas-text-muted:#6f747d;
+--canvas-accent:#1e46e0;
+--canvas-pos:#0a7a4f;
+--canvas-neg:#c0392b;
+--canvas-grain:0.03; /* @kind other */
+--canvas-vignette:radial-gradient(115% 80% at 50% 42%,transparent 45%,rgba(17,19,24,.07) 100%) /* @kind color */
+}
+
+[data-canvas="paper"]{
+--canvas-base:radial-gradient(125% 95% at 50% 40%,#FBFAF8 0%,#F7F6F3 52%,#EFEDE8 100%); /* @kind color */
+--canvas-line:rgba(17,19,24,.055);
+--canvas-line-strong:rgba(17,19,24,.14);
+--canvas-text:#111318;
+--canvas-text-muted:#8A8F98;
+--canvas-accent:#111318;
+--canvas-pos:#0a7a4f;
+--canvas-neg:#c0392b;
+--canvas-grain:0.04; /* @kind other */
+--canvas-vignette:radial-gradient(115% 80% at 50% 42%,transparent 45%,rgba(17,19,24,.08) 100%) /* @kind color */
+}
+
+[data-canvas="grey"]{
+--canvas-base:linear-gradient(180deg,#EDEDEB 0%,#E2E2DF 100%); /* @kind color */
+--canvas-line:rgba(17,19,24,.075);
+--canvas-line-strong:rgba(17,19,24,.18);
+--canvas-text:#14161b;
+--canvas-text-muted:#63676e;
+--canvas-accent:#142f9e;
+--canvas-pos:#0a7a4f;
+--canvas-neg:#c0392b;
+--canvas-grain:0.045; /* @kind other */
+--canvas-vignette:radial-gradient(115% 80% at 50% 42%,transparent 42%,rgba(17,19,24,.10) 100%) /* @kind color */
+}
+
+[data-canvas="black"]{
+--canvas-base:linear-gradient(180deg,#000000 0%,#08080a 100%); /* @kind color */
+--canvas-line:rgba(255,255,255,.065);
+--canvas-line-strong:rgba(255,255,255,.16);
+--canvas-text:#ffffff;
+--canvas-text-muted:#7a7a80;
+--canvas-accent:#2f5cff;
+--canvas-pos:#1fcb6b;
+--canvas-neg:#ff3b3b;
+--canvas-grain:0.055; /* @kind other */
+--canvas-vignette:radial-gradient(115% 80% at 50% 42%,transparent 38%,rgba(0,0,0,.55) 100%) /* @kind color */
+}
+
+[data-canvas="ink"]{
+--canvas-base:linear-gradient(180deg,#151518 0%,#0d0d0f 100%); /* @kind color */
+--canvas-line:rgba(255,255,255,.055);
+--canvas-line-strong:rgba(255,255,255,.14);
+--canvas-text:#ffffff;
+--canvas-text-muted:#8b8b93;
+--canvas-accent:#2f5cff;
+--canvas-pos:#1fcb6b;
+--canvas-neg:#ff3b3b;
+--canvas-grain:0.05; /* @kind other */
+--canvas-vignette:radial-gradient(115% 80% at 50% 42%,transparent 40%,rgba(0,0,0,.42) 100%) /* @kind color */
+}
+
+[data-canvas="navy"]{
+--canvas-base:linear-gradient(180deg,#0C1637 0%,#070E22 100%); /* @kind color */
+--canvas-line:rgba(146,173,255,.085);
+--canvas-line-strong:rgba(146,173,255,.20);
+--canvas-text:#ffffff;
+--canvas-text-muted:#8d97b8;
+--canvas-accent:#7d9dff;
+--canvas-pos:#1fcb6b;
+--canvas-neg:#ff5a5a;
+--canvas-grain:0.05; /* @kind other */
+--canvas-vignette:radial-gradient(115% 80% at 50% 42%,transparent 40%,rgba(3,7,20,.5) 100%) /* @kind color */
+}

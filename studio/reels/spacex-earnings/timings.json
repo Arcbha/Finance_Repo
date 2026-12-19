@@ -1,0 +1,533 @@
+{
+  "source": "estimate",
+  "scriptHash": "bf9258a223cf",
+  "voiceOffset": 0.35,
+  "voiceEnd": 29.831,
+  "duration": 32.031,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 7.527
+    },
+    {
+      "id": "context",
+      "start": 7.527,
+      "end": 12.124
+    },
+    {
+      "id": "price",
+      "start": 12.124,
+      "end": 18.192
+    },
+    {
+      "id": "sowhat",
+      "start": 18.192,
+      "end": 27.363
+    },
+    {
+      "id": "end",
+      "start": 27.363,
+      "end": 32.031
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "SpaceX is down 34% from its June *peak*.",
+      "start": 0.35,
+      "end": 3.769
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "Tonight it reports, at 2 AM *India* time.",
+      "start": 4.108,
+      "end": 6.958
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "Last time, it fell 13.6% the *next* day.",
+      "start": 7.647,
+      "end": 11.513
+    },
+    {
+      "index": 3,
+      "beat": "price",
+      "text": "Since day one: SpaceX *_down* 8.1%,",
+      "start": 12.244,
+      "end": 15.665
+    },
+    {
+      "index": 4,
+      "beat": "price",
+      "text": "the Nasdaq up 2.1%.",
+      "start": 15.743,
+      "end": 17.531
+    },
+    {
+      "index": 5,
+      "beat": "sowhat",
+      "text": "*Starlink* carries it.",
+      "start": 18.312,
+      "end": 19.596
+    },
+    {
+      "index": 6,
+      "beat": "sowhat",
+      "text": "$4.3 billion in revenue, up 66%.",
+      "start": 19.919,
+      "end": 23.241
+    },
+    {
+      "index": 7,
+      "beat": "sowhat",
+      "text": "But spending hit $18.4 billion, mostly on *AI*.",
+      "start": 23.754,
+      "end": 27.11
+    },
+    {
+      "index": 8,
+      "beat": "end",
+      "text": "Can the dish pay for the *data centre*?",
+      "start": 27.483,
+      "end": 29.831
+    }
+  ],
+  "words": [
+    {
+      "text": "SpaceX",
+      "start": 0.35,
+      "end": 0.753,
+      "clause": 0
+    },
+    {
+      "text": "is",
+      "start": 0.808,
+      "end": 0.977,
+      "clause": 0
+    },
+    {
+      "text": "down",
+      "start": 1.001,
+      "end": 1.287,
+      "clause": 0
+    },
+    {
+      "text": "thirty-four",
+      "start": 1.326,
+      "end": 1.962,
+      "clause": 0
+    },
+    {
+      "text": "percent",
+      "start": 2.049,
+      "end": 2.51,
+      "clause": 0
+    },
+    {
+      "text": "from",
+      "start": 2.573,
+      "end": 2.859,
+      "clause": 0
+    },
+    {
+      "text": "its",
+      "start": 2.898,
+      "end": 3.126,
+      "clause": 0
+    },
+    {
+      "text": "June",
+      "start": 3.157,
+      "end": 3.443,
+      "clause": 0
+    },
+    {
+      "text": "peak.",
+      "start": 3.483,
+      "end": 3.769,
+      "clause": 0
+    },
+    {
+      "text": "Tonight",
+      "start": 4.108,
+      "end": 4.569,
+      "clause": 1
+    },
+    {
+      "text": "it",
+      "start": 4.632,
+      "end": 4.801,
+      "clause": 1
+    },
+    {
+      "text": "reports,",
+      "start": 4.825,
+      "end": 5.391,
+      "clause": 1
+    },
+    {
+      "text": "at",
+      "start": 5.469,
+      "end": 5.638,
+      "clause": 1
+    },
+    {
+      "text": "two",
+      "start": 5.661,
+      "end": 5.889,
+      "clause": 1
+    },
+    {
+      "text": "A",
+      "start": 5.92,
+      "end": 6.079,
+      "clause": 1
+    },
+    {
+      "text": "M",
+      "start": 6.1,
+      "end": 6.259,
+      "clause": 1
+    },
+    {
+      "text": "India",
+      "start": 6.28,
+      "end": 6.625,
+      "clause": 1
+    },
+    {
+      "text": "time.",
+      "start": 6.672,
+      "end": 6.958,
+      "clause": 1
+    },
+    {
+      "text": "Last",
+      "start": 7.647,
+      "end": 7.933,
+      "clause": 2
+    },
+    {
+      "text": "time,",
+      "start": 7.972,
+      "end": 8.364,
+      "clause": 2
+    },
+    {
+      "text": "it",
+      "start": 8.418,
+      "end": 8.587,
+      "clause": 2
+    },
+    {
+      "text": "fell",
+      "start": 8.61,
+      "end": 8.897,
+      "clause": 2
+    },
+    {
+      "text": "thirteen",
+      "start": 8.936,
+      "end": 9.455,
+      "clause": 2
+    },
+    {
+      "text": "point",
+      "start": 9.526,
+      "end": 9.871,
+      "clause": 2
+    },
+    {
+      "text": "six",
+      "start": 9.918,
+      "end": 10.145,
+      "clause": 2
+    },
+    {
+      "text": "percent",
+      "start": 10.177,
+      "end": 10.638,
+      "clause": 2
+    },
+    {
+      "text": "the",
+      "start": 10.701,
+      "end": 10.929,
+      "clause": 2
+    },
+    {
+      "text": "next",
+      "start": 10.96,
+      "end": 11.246,
+      "clause": 2
+    },
+    {
+      "text": "day.",
+      "start": 11.285,
+      "end": 11.513,
+      "clause": 2
+    },
+    {
+      "text": "Since",
+      "start": 12.244,
+      "end": 12.588,
+      "clause": 3
+    },
+    {
+      "text": "day",
+      "start": 12.635,
+      "end": 12.863,
+      "clause": 3
+    },
+    {
+      "text": "one:",
+      "start": 12.894,
+      "end": 13.228,
+      "clause": 3
+    },
+    {
+      "text": "SpaceX",
+      "start": 13.273,
+      "end": 13.676,
+      "clause": 3
+    },
+    {
+      "text": "down",
+      "start": 13.731,
+      "end": 14.017,
+      "clause": 3
+    },
+    {
+      "text": "eight",
+      "start": 14.056,
+      "end": 14.401,
+      "clause": 3
+    },
+    {
+      "text": "point",
+      "start": 14.448,
+      "end": 14.793,
+      "clause": 3
+    },
+    {
+      "text": "one",
+      "start": 14.84,
+      "end": 15.067,
+      "clause": 3
+    },
+    {
+      "text": "percent,",
+      "start": 15.099,
+      "end": 15.665,
+      "clause": 3
+    },
+    {
+      "text": "the",
+      "start": 15.743,
+      "end": 15.971,
+      "clause": 4
+    },
+    {
+      "text": "Nasdaq",
+      "start": 16.002,
+      "end": 16.405,
+      "clause": 4
+    },
+    {
+      "text": "up",
+      "start": 16.46,
+      "end": 16.629,
+      "clause": 4
+    },
+    {
+      "text": "two",
+      "start": 16.652,
+      "end": 16.88,
+      "clause": 4
+    },
+    {
+      "text": "point",
+      "start": 16.911,
+      "end": 17.256,
+      "clause": 4
+    },
+    {
+      "text": "one.",
+      "start": 17.303,
+      "end": 17.531,
+      "clause": 4
+    },
+    {
+      "text": "Starlink",
+      "start": 18.312,
+      "end": 18.831,
+      "clause": 5
+    },
+    {
+      "text": "carries",
+      "start": 18.902,
+      "end": 19.363,
+      "clause": 5
+    },
+    {
+      "text": "it.",
+      "start": 19.426,
+      "end": 19.596,
+      "clause": 5
+    },
+    {
+      "text": "4.3",
+      "start": 19.919,
+      "end": 20.088,
+      "clause": 6
+    },
+    {
+      "text": "billion",
+      "start": 20.112,
+      "end": 20.573,
+      "clause": 6
+    },
+    {
+      "text": "dollars",
+      "start": 20.636,
+      "end": 21.097,
+      "clause": 6
+    },
+    {
+      "text": "in",
+      "start": 21.16,
+      "end": 21.329,
+      "clause": 6
+    },
+    {
+      "text": "revenue,",
+      "start": 21.353,
+      "end": 21.919,
+      "clause": 6
+    },
+    {
+      "text": "up",
+      "start": 21.997,
+      "end": 22.166,
+      "clause": 6
+    },
+    {
+      "text": "sixty-six",
+      "start": 22.189,
+      "end": 22.709,
+      "clause": 6
+    },
+    {
+      "text": "percent.",
+      "start": 22.78,
+      "end": 23.241,
+      "clause": 6
+    },
+    {
+      "text": "But",
+      "start": 23.754,
+      "end": 23.982,
+      "clause": 7
+    },
+    {
+      "text": "spending",
+      "start": 24.013,
+      "end": 24.533,
+      "clause": 7
+    },
+    {
+      "text": "hit",
+      "start": 24.604,
+      "end": 24.831,
+      "clause": 7
+    },
+    {
+      "text": "18.4",
+      "start": 24.862,
+      "end": 25.09,
+      "clause": 7
+    },
+    {
+      "text": "billion",
+      "start": 25.121,
+      "end": 25.583,
+      "clause": 7
+    },
+    {
+      "text": "dollars,",
+      "start": 25.646,
+      "end": 26.212,
+      "clause": 7
+    },
+    {
+      "text": "mostly",
+      "start": 26.29,
+      "end": 26.693,
+      "clause": 7
+    },
+    {
+      "text": "on",
+      "start": 26.748,
+      "end": 26.917,
+      "clause": 7
+    },
+    {
+      "text": "AI.",
+      "start": 26.94,
+      "end": 27.11,
+      "clause": 7
+    },
+    {
+      "text": "Can",
+      "start": 27.483,
+      "end": 27.711,
+      "clause": 8
+    },
+    {
+      "text": "the",
+      "start": 27.742,
+      "end": 27.97,
+      "clause": 8
+    },
+    {
+      "text": "dish",
+      "start": 28.001,
+      "end": 28.287,
+      "clause": 8
+    },
+    {
+      "text": "pay",
+      "start": 28.326,
+      "end": 28.554,
+      "clause": 8
+    },
+    {
+      "text": "for",
+      "start": 28.585,
+      "end": 28.813,
+      "clause": 8
+    },
+    {
+      "text": "the",
+      "start": 28.844,
+      "end": 29.072,
+      "clause": 8
+    },
+    {
+      "text": "data",
+      "start": 29.103,
+      "end": 29.389,
+      "clause": 8
+    },
+    {
+      "text": "centre?",
+      "start": 29.428,
+      "end": 29.831,
+      "clause": 8
+    }
+  ]
+}

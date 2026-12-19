@@ -1,0 +1,2930 @@
+{
+ "nvidia-real-doomsday": {
+  "date": "2026-11-24",
+  "title": "Nvidia: Real Doomsday",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": null,
+  "story": "",
+  "recipe": "silhouette-spotlight",
+  "recipes": [
+   "silhouette-spotlight",
+   "halftone-field"
+  ],
+  "moves": [
+   "silhouette-spotlight",
+   "halftone-field",
+   "type-behind-subject",
+   "crown-overlaps-headline",
+   "glass-stat-cards",
+   "nav-as-masthead"
+  ],
+  "newMove": "silhouette-spotlight",
+  "palette": {
+   "ground": "#F9B310",
+   "accent": "#D64A0C",
+   "ink": "#060503",
+   "type": "#FFF9E8"
+  },
+  "fonts": {
+   "display": "Archivo 860 / width 125",
+   "body": "Archivo 450–600"
+  },
+  "references": [
+   "reference.webp"
+  ],
+  "file": "studio/posters/nvidia-real-doomsday/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "apl-apollo-tata-steel-cover": {
+  "date": "2026-11-25",
+  "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
+  "mode": "replicate",
+  "for": "carousel-cover",
+  "carousel": "apl-apollo-tata-steel",
+  "story": "apl-apollo-tata-steel",
+  "recipe": "red-ground",
+  "recipes": [
+   "red-ground",
+   "red-key-hand",
+   "light-trail"
+  ],
+  "moves": [
+   "red-keyed-hand",
+   "light-trail-arrow",
+   "path-reversal",
+   "faint-rising-bars",
+   "sentence-case-one-bold",
+   "tone-on-tone-gradient-ground"
+  ],
+  "newMove": "light-trail-arrow (reversing: up to the fingertip, then down)",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "General Sans 500 / 700",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/posters/apl-apollo-tata-steel-cover/reference.png",
+   "reference.png"
+  ],
+  "file": "studio/posters/apl-apollo-tata-steel-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "market-rally-nov25-cover": {
+  "date": "2026-11-25",
+  "title": "AI money got scared. Sensex jumped 1,502.",
+  "mode": "replicate",
+  "for": "carousel-cover",
+  "carousel": "market-rally-nov25",
+  "story": "market-rally-nov25",
+  "recipe": "riso-cutout",
+  "recipes": [
+   "riso-cutout"
+  ],
+  "moves": [
+   "riso-cutout-creature",
+   "speckle-grain-density",
+   "black-dot-eye",
+   "scattered-corner-type",
+   "type-overprints-ink",
+   "one-spark-counter-object",
+   "creature-bleeds-two-edges"
+  ],
+  "newMove": "riso-cutout-creature (single-ink geometric cut-out animal, speckle grain by a density field, black-dot eye)",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Switzer 400",
+   "body": "Switzer 400"
+  },
+  "references": [
+   "studio/posters/market-rally-nov25-cover/reference.png",
+   "reference.png"
+  ],
+  "file": "studio/posters/market-rally-nov25-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "market-top5-nov26-cover": {
+  "date": "2026-11-26",
+  "title": "26,000 stopped the Nifty again, 25 points short.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "market-top5-nov26",
+  "story": "market-top5-nov26",
+  "recipe": "dusk-isle",
+  "recipes": [
+   "dusk-isle"
+  ],
+  "moves": [
+   "flat-vector-dusk-world",
+   "glass-ceiling-stop",
+   "flag-tip-under-the-line",
+   "gap-bracket",
+   "lit-it-tower",
+   "drifting-sale-tags",
+   "banded-dusk-sky",
+   "light-sentence-title-in-sky"
+  ],
+  "newMove": "glass-ceiling-stop",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Switzer 300",
+   "body": "Switzer 400"
+  },
+  "references": [
+   "studio/editor-assets/market-top5-nov26/cover-inspiration.png",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/market-top5-nov26-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-cover": {
+  "date": "2026-11-26",
+  "title": "25% or 17%?",
+  "mode": "replicate",
+  "for": "carousel-cover",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "screenprint-figure",
+  "recipes": [
+   "screenprint-figure",
+   "paper-flat"
+  ],
+  "moves": [
+   "posterised-ink-planes-from-photo",
+   "painted-body-extension",
+   "figure-in-front-of-headline",
+   "vertical-devanagari-column",
+   "story-roundel-stars",
+   "credit-stack-rules"
+  ],
+  "newMove": "posterised-ink-planes-from-photo",
+  "palette": "colour tokens come from color.json (the colorist, replicate mode): paper #F3E2C8/#EFDCC0, figure_ramp, headline #812522, column/roundel #F3554A, small type #BA342F",
+  "fonts": {
+   "display": "Archivo Black extra-condensed",
+   "body": "Satoshi",
+   "devanagari": "Mukta"
+  },
+  "references": [
+   "reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s2": {
+  "date": "2026-11-26",
+  "title": "A deal moves India from second-worst to lowest on this board.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "rate-board-hot-ink-band",
+   "registration-marks"
+  ],
+  "newMove": "rate-board-hot-ink-band",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi",
+   "figures": "Archivo extra-condensed (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s2/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s3": {
+  "date": "2026-11-26",
+  "title": "The US wrote India's discount into the proposal.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "loupe-magnifies-fine-print",
+   "rubber-stamp-hero"
+  ],
+  "newMove": "loupe-magnifies-fine-print",
+  "palette": {
+   "ground": "#F3554A",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Anton",
+   "body": "Satoshi",
+   "figures": "Anton (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s4": {
+  "date": "2026-11-26",
+  "title": "The tariff skips medicines and lands on towels, chemicals, cables.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "printed-goods-icons",
+   "shielded-dashed-aside"
+  ],
+  "newMove": "printed-goods-icons",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi",
+   "figures": "Archivo extra-condensed (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s4/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s5": {
+  "date": "2026-11-26",
+  "title": "Six of the seven exposed stocks closed higher on 26 November.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "ledger-dotted-leaders",
+   "red-margin-double-rule"
+  ],
+  "newMove": "ledger-dotted-leaders",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi",
+   "figures": "Archivo extra-condensed (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s5/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s7": {
+  "date": "2026-11-26",
+  "title": "Eight points of tax hang on one signature.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "torn-receipt-slip",
+   "red-signature-scrawl"
+  ],
+  "newMove": "torn-receipt-slip",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi",
+   "figures": "Archivo extra-condensed (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s7/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s8": {
+  "date": "2026-11-26",
+  "title": "Missed today's market? A few slides, and you're caught up.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "rm-ring-mark",
+   "series-close-star-roundel"
+  ],
+  "newMove": "rm-ring-mark",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi",
+   "figures": "Archivo extra-condensed (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s8/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s6": {
+  "date": "2026-11-26",
+  "title": "The tariff decision is still ahead.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "proposal-document",
+   "review-seal"
+  ],
+  "newMove": "proposal-under-review",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json"
+  },
+  "fonts": {
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s6/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-cover": {
+  "date": "2026-11-26",
+  "title": "Trump pulls the strings",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "paper-grain",
+  "recipes": [
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
+  ],
+  "moves": [
+   "code-drawn-puppeteer-hands",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "strings-tied-to-states",
+   "hanging-price-tags",
+   "tall-condensed-title-stack",
+   "crown-overlaps-headline",
+   "upright-devanagari-column",
+   "control-cross-emblem",
+   "bilingual-label-stack",
+   "paper-knockout-behind-figure"
+  ],
+  "newMove": "code-drawn-puppeteer-hands",
+  "palette": {
+   "ground": "#F1E6CC",
+   "ink": "#E2492D",
+   "shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
+   "accent": "#2D6A9F",
+   "type": "#4A160E"
+  },
+  "fonts": {
+   "display": "League Gothic (wdth 85)",
+   "body": "Satoshi 700",
+   "devanagari": "Mukta 800/600"
+  },
+  "references": [
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-cover/poster.png",
+  "rating": 4,
+  "published": true,
+  "notes": null
+ },
+ "trump-tariff-exporters-s2": {
+  "date": "2026-11-26",
+  "title": "A deal turns the threat into an edge",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "heat-scale-world",
+  "recipes": [
+   "heat-scale-world"
+  ],
+  "moves": [
+   "halftone-heat-scale",
+   "rates-as-positions",
+   "leader-to-mark",
+   "shimmer-off-the-hot-end"
+  ],
+  "newMove": "halftone-heat-scale",
+  "palette": {
+   "ground": "#FBFAF7",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s2/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s4": {
+  "date": "2026-11-26",
+  "title": "The heat spreads to shrimp and solar",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "manifest-desk",
+  "recipes": [
+   "manifest-desk"
+  ],
+  "moves": [
+   "halftone-sector-stamps",
+   "sheet-on-lit-desk",
+   "violet-hairline-cross",
+   "spared-line-under-the-sheet"
+  ],
+  "newMove": "halftone-sector-stamps",
+  "palette": {
+   "ground": "#FFFFFF",
+   "desk": "#FBFAF7",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 500/600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s4/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s5": {
+  "date": "2026-11-26",
+  "title": "One sees a bluff, one sees bruises",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "bruised-split",
+  "recipes": [
+   "bruised-split"
+  ],
+  "moves": [
+   "bruised-half-split",
+   "giant-red-quote-mark",
+   "paraphrase-without-quotes",
+   "pos-green-moves-in-a-sentence"
+  ],
+  "newMove": "bruised-half-split",
+  "palette": {
+   "ground": "#FBFAF7",
+   "slab": "#F1E6CC",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F",
+   "pos": "#1F7A5C"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 500/600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s5/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s6": {
+  "date": "2026-11-26",
+  "title": "One signature decides how hot it gets",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "punched-ticket",
+  "recipes": [
+   "punched-ticket"
+  ],
+  "moves": [
+   "punched-ticket-notches",
+   "perforation-tear-line",
+   "halftone-heat-seal",
+   "label-value-rows"
+  ],
+  "newMove": "punched-ticket-notches",
+  "palette": {
+   "ground": "#FFFFFF",
+   "ticket": "#F1E6CC",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s6/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s7": {
+  "date": "2026-11-27",
+  "title": "Spot the risk before the price does",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "paper-grain",
+  "recipes": [
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
+  ],
+  "moves": [
+   "hands-reprise-from-cover",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "arms-enter-from-top-edge",
+   "open-left-text-column",
+   "accent-word-blue",
+   "follow-arrow-to-top-left",
+   "strings-fall-slack-sign-off"
+  ],
+  "newMove": "strings-fall-slack-sign-off",
+  "palette": {
+   "ground": "#FBFAF7",
+   "primary": "#E2492D",
+   "primary_shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
+   "accent": "#2D6A9F",
+   "type": "#17141A"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860/900",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s7/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s3": {
+  "date": "2026-11-27",
+  "title": "Towels and shirts feel it first",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "paper-grain",
+  "recipes": [
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
+  ],
+  "moves": [
+   "export-goods-dangle-as-marionettes",
+   "hands-reprise-from-cover",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "arms-enter-from-top-edge",
+   "open-left-text-column",
+   "accent-word-blue",
+   "follow-arrow-to-top-left"
+  ],
+  "newMove": "export-goods-dangle-as-marionettes",
+  "palette": {
+   "ground": "#FBFAF7",
+   "primary": "#E2492D",
+   "primary_shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
+   "accent": "#2D6A9F",
+   "type": "#17141A"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860/900",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-11-27-cover": {
+  "date": "2026-11-27",
+  "title": "Nifty's best month in 6 years hits $95 oil",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-11-27",
+  "story": "premarket-2026-11-27",
+  "recipe": "speed-trails",
+  "recipes": [
+   "speed-trails"
+  ],
+  "moves": [
+   "strobe-candle-run",
+   "long-exposure-speed-streaks",
+   "rose-pressure-sliver",
+   "hot-core-candle",
+   "light-bloom-title-on-graphite"
+  ],
+  "newMove": "strobe-candle-run",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-11-27/cover-bm-20261126-180916-shots-premarket.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-11-27-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "gold-rebound-s3": {
+  "date": "2026-11-27",
+  "title": "The bounce came from a pause",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "gold-rebound",
+  "story": "gold-rebound",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "sand-frozen-mid-fall",
+   "canvas-drawn-gilded-object",
+   "chain-reprise-from-cover",
+   "slack-chain-over-plinth-edge",
+   "walnut-lamp-room",
+   "open-left-text-column",
+   "accent-rehook-line",
+   "jewellers-swing-tag-follow",
+   "hallmark-charm-chain-pointer"
+  ],
+  "newMove": "sand-frozen-mid-fall",
+  "palette": {
+   "ground": "#4A2A1A",
+   "deep": "#0A0807",
+   "accent": "#E0C068",
+   "type": "#F3EAD8",
+   "type_secondary": "#B9AE9A",
+   "rim": "#FFD9A0"
+  },
+  "fonts": {
+   "display": "Big Shoulders Display 800",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/gold-rebound-cover/poster.html",
+   "studio/posters/trump-tariff-exporters-s3/poster.jpg"
+  ],
+  "file": "studio/posters/gold-rebound-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "gold-rebound-cover": {
+  "date": "2026-11-27",
+  "title": "Gold's holiday bounce comes with a Fed bill",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "gold-rebound",
+  "story": "gold-rebound",
+  "recipe": "editor-gold",
+  "recipes": [
+   "editor-gold"
+  ],
+  "moves": [
+   "photo-chain-cloned-into-longer-drops",
+   "mirrored-ground-extension",
+   "contact-shadow-under-added-gold",
+   "warm-haze-behind-figure",
+   "gilded-gradient-type",
+   "claim-split-around-focal",
+   "right-aligned-claim-blocks",
+   "tension-word-in-counter-colour",
+   "soft-elliptical-text-shade"
+  ],
+  "newMove": "photo-chain-cloned-into-longer-drops",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Big Shoulders Display 800 (editor 2026-11-27: Boska rejected)",
+   "body": "Inter 600 (kicker)"
+  },
+  "references": [
+   "studio/editor-assets/gold-rebound/cover-inspiration.webp"
+  ],
+  "file": "studio/posters/gold-rebound-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-11-27-cover": {
+  "date": "2026-11-27",
+  "title": "Sensex sheds 989 as rupee, oil and Fed bite",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-11-27",
+  "story": "postmarket-2026-11-27",
+  "recipe": "garage-close",
+  "recipes": [
+   "garage-close"
+  ],
+  "moves": [
+   "shutter-half-down-close",
+   "lights-going-out-ceiling",
+   "one-point-garage-perspective",
+   "rival-face-off-flat-figures",
+   "cracked-rupee-coin-prop",
+   "crude-barrel-throne",
+   "neon-index-line-on-shutter"
+  ],
+  "newMove": "shutter-half-down-close",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Cabinet Grotesk 800",
+   "body": "Inter 700 (kicker)"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-11-27/cover-20261127-20261127-122411-shots.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-11-27-cover/poster.png",
+  "rating": 4,
+  "published": true,
+  "notes": "published"
+ },
+ "evening-2026-11-27-cover": {
+  "date": "2026-11-28",
+  "title": "Banks' ₹11 lakh crore cash cushion is gone.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-27",
+  "story": "evening-2026-11-27",
+  "recipe": "storybook-reservoir",
+  "recipes": [
+   "storybook-reservoir"
+  ],
+  "moves": [
+   "storybook-stipple-layer-painter",
+   "stranded-boat-under-ghost-waterline",
+   "perspective-voronoi-crackle-bed",
+   "terrace-rings-as-old-levels",
+   "milky-speckle-band",
+   "banded-low-sun",
+   "tiny-figures-for-scale",
+   "single-lantern-glow",
+   "object-name-on-hull"
+  ],
+  "newMove": "storybook-stipple-layer-painter",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Clash Display 600",
+   "body": "Inter 700 (object print)"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-11-27/style-ref-storybook.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-27-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-28-cover": {
+  "date": "2026-11-28",
+  "title": "Inflation just broke the RBI’s 6% ceiling",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-28",
+  "story": "evening-2026-11-28",
+  "recipe": "isotherm-bloom",
+  "recipes": [
+   "isotherm-bloom"
+  ],
+  "moves": [
+   "posterised-isotherm-bloom",
+   "thermometer-pierces-ruled-ceiling",
+   "startled-creature-suit-in-code",
+   "arched-bubble-figure-as-name",
+   "isotherm-contour-ground",
+   "scale-tick-becomes-ceiling-line",
+   "cartoon-emanata-lines",
+   "flying-mercury-droplets"
+  ],
+  "newMove": "posterised-isotherm-bloom",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Unbounded 800/900",
+   "body": "Inter 700 (scale print)"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-11-28/cover-bm-20261128-191440-shots-15-evening-2026-11-28.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-28-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-28-s3": {
+  "date": "2026-11-28",
+  "title": "Slide 3 art: the dino-suit investor shelters under the RBI's notice",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-28",
+  "story": "evening-2026-11-28",
+  "recipe": "isotherm-bloom",
+  "recipes": [
+   "isotherm-bloom"
+  ],
+  "moves": [
+   "cover-character-returns-as-actor",
+   "notice-held-as-heat-shield",
+   "isotherm-contour-ground",
+   "cracked-ceiling-line-drip",
+   "cartoon-emanata-lines",
+   "open-upper-left-text-field"
+  ],
+  "newMove": "cover-character-returns-as-actor",
+  "palette": "colour tokens come from color.json (the colorist; same palette as the cover and the carousel)",
+  "fonts": {
+   "display": "Unbounded 800 (notice header)",
+   "body": "Inter 700 (notice print)"
+  },
+  "references": [
+   "studio/posters/evening-2026-11-28-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-28-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-s3": {
+  "date": "2026-11-28",
+  "title": "Slide 3 art: the cover's brass peacock perches at the counter while the jeweller sets its sapphire and buyers walk back in",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "dry-brush-night",
+  "recipes": [
+   "dry-brush-night"
+  ],
+  "moves": [
+   "cover-character-returns-as-actor",
+   "giant-shrinks-to-a-shop-guest",
+   "perched-hanging-tail",
+   "stone-set-into-necklace-bust",
+   "silhouettes-through-a-lit-cusped-door",
+   "beaded-threshold-rail-carries-the-follow",
+   "open-upper-left-text-field",
+   "dry-brush-night-ground"
+  ],
+  "newMove": "giant-shrinks-to-a-shop-guest",
+  "palette": "colour tokens come from color.json (the colorist; slide-3 file)",
+  "fonts": {
+   "display": "none on the art",
+   "body": "slide text in slides.html: Familjen Grotesk (head) + Satoshi (body)"
+  },
+  "references": [
+   "studio/posters/evening-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-cover": {
+  "date": "2026-11-29",
+  "title": "Gold fell 30%. Kalyan Jewellers rose 86%.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "dry-brush-night",
+  "recipes": [
+   "dry-brush-night"
+  ],
+  "moves": [
+   "bowing-giant-hands-down-the-stone",
+   "dry-brush-night-ground",
+   "empty-stone-settings-in-the-tail",
+   "granulation-beads-on-brass",
+   "sapphire-bounce-on-the-metal",
+   "rising-brush-trail-to-the-stone",
+   "tiny-figures-for-scale",
+   "two-ink-figures-gold-vs-gem"
+  ],
+  "newMove": "bowing-giant-hands-down-the-stone",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "DM Serif Display 400",
+   "body": "Inter (none on the cover)"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-11-29/cover-bm-20261128-191440-shots-40-evening-2026-11-29.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-cover/poster.png",
+  "rating": 5,
+  "published": true,
+  "notes": "editor 2026-11-29: \"the peacock was good … abstract from the news but unique creativity\" — the abstract exemplar (COVER-PLAYBOOK §8b)"
+ },
+ "evening-2026-11-29-2-cover": {
+  "date": "2026-11-29",
+  "title": "Who sets an IPO’s price before it lists?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29-2",
+  "story": "evening-2026-11-29-2",
+  "recipe": "backroom-smoke",
+  "recipes": [
+   "backroom-smoke"
+  ],
+  "moves": [
+   "gaffer-tape-over-the-figure",
+   "half-lettered-door-under-construction",
+   "light-seam-wedge-across-the-floor",
+   "tag-on-a-nail-string",
+   "back-room-smoke-drift",
+   "perspective-floorboards",
+   "claim-in-two-weights",
+   "dust-in-the-beam"
+  ],
+  "newMove": "gaffer-tape-over-the-figure",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Zodiak 800 / 800 italic (editorial serif: the investigation's headline face; coordinator rotation 2026-11-29)",
+   "body": "Zodiak 800 (object print on the tag and the door)"
+  },
+  "references": [
+   "ig-DfbUZW6Cw1U",
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-s3/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-2-s3": {
+  "date": "2026-11-29",
+  "title": "Slide 3: the cover's taped price tag, now filed as an exhibit clipped to SEBI's 23 Nov advisory",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29-2",
+  "story": "evening-2026-11-29-2",
+  "recipe": "backroom-smoke",
+  "recipes": [
+   "backroom-smoke"
+  ],
+  "moves": [
+   "cover-tag-filed-as-exhibit",
+   "cover-character-returns-as-actor",
+   "typeset-advisory-page",
+   "highlighter-on-sebi-words",
+   "binder-clip-holds-the-exhibit",
+   "cover-tape-kept-on-the-exhibit",
+   "open-upper-left-text-field",
+   "case-file-custody-line-carries-the-follow"
+  ],
+  "newMove": "cover-tag-filed-as-exhibit",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Zodiak 800 (heading, the advisory page)",
+   "body": "Satoshi 500/700 (body, open line, follow footer)"
+  },
+  "references": [
+   "studio/posters/evening-2026-11-29-2-cover/poster.jpg",
+   "ig-DfbUZW6Cw1U"
+  ],
+  "file": "studio/posters/evening-2026-11-29-2-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-v2-cover": {
+  "date": "2026-11-29",
+  "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "velvet-drape",
+  "recipes": [
+   "velvet-drape"
+  ],
+  "moves": [
+   "twin-palms-same-sum-two-fates",
+   "ghost-outline-of-the-starting-height",
+   "velvet-drape-fold-ground",
+   "loupe-eyed-jeweller-drawn-in-code",
+   "matte-tarnish-stipple-on-gold",
+   "sapphire-set-in-the-note-strap",
+   "counter-plaque-figures",
+   "weighing-gesture-loop"
+  ],
+  "newMove": "twin-palms-same-sum-two-fates",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-cover/color.json",
+  "fonts": {
+   "display": "Familjen Grotesk 700 (claim)",
+   "body": "Satoshi 500/700 (ticker tag, ghost marks, counter plaques)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-2-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v2-cover/poster.png",
+  "rating": 5,
+  "published": null,
+  "notes": "editor 2026-11-29: \"such direct creativity as well of salesman in the image\" — the direct exemplar (COVER-PLAYBOOK §8b)"
+ },
+ "evening-2026-11-29-v2-s3": {
+  "date": "2026-11-29",
+  "title": "Kalyan Jewellers borrows gold and repays in gold.",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "velvet-drape",
+  "recipes": [
+   "velvet-drape"
+  ],
+  "moves": [
+   "level-balance-same-gold-fewer-notes",
+   "cover-character-in-three-quarter-turn",
+   "loupe-pushed-up-on-the-brow",
+   "ghost-outline-of-the-starting-height",
+   "velvet-drape-fold-ground",
+   "text-on-the-counter-front"
+  ],
+  "newMove": "level-balance-same-gold-fewer-notes",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-s3/color.json",
+  "fonts": {
+   "display": "Familjen Grotesk 700 (heading)",
+   "body": "Satoshi 500/700 (open line, follow footer, scale tags)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v2-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v2-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-v3-cover": {
+  "date": "2026-11-29",
+  "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "velvet-drape",
+  "recipes": [
+   "velvet-drape"
+  ],
+  "moves": [
+   "lopsided-peacock-train-to-scale",
+   "dashed-ghost-arc-across-the-train",
+   "one-lit-eye-the-rest-muted",
+   "drooping-half-train",
+   "peacock-looks-up-at-its-lit-eye",
+   "code-drawn-living-peacock",
+   "velvet-drape-fold-ground",
+   "counter-plaque-figures",
+   "train-rattle-shimmer-loop"
+  ],
+  "newMove": "lopsided-peacock-train-to-scale",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v3-cover/color.json",
+  "fonts": {
+   "display": "Familjen Grotesk 700 (claim)",
+   "body": "Satoshi 500/700 (ticker tag, ghost mark, counter plaques)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v3-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-v3-s3": {
+  "date": "2026-11-29",
+  "title": "Kalyan Jewellers borrows gold and repays in gold.",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "velvet-drape",
+  "recipes": [
+   "velvet-drape"
+  ],
+  "moves": [
+   "peacock-audits-the-gold-pan",
+   "closed-train-plume-out-of-frame",
+   "level-balance-same-gold-fewer-notes",
+   "cover-character-returns-as-actor",
+   "loupe-pushed-up-on-the-brow",
+   "ghost-outline-of-the-starting-height",
+   "velvet-drape-fold-ground",
+   "text-on-the-counter-front"
+  ],
+  "newMove": "peacock-audits-the-gold-pan",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v3-s3/color.json",
+  "fonts": {
+   "display": "Familjen Grotesk 700 (heading)",
+   "body": "Satoshi 500/700 (open line, follow footer, scale tags)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v3-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v3-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-11-29-cover": {
+  "date": "2026-11-29",
+  "title": "Tata Sons may get a price tag",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-11-29",
+  "story": "midday-2026-11-29",
+  "recipe": "ledger-desk",
+  "recipes": [
+   "ledger-desk"
+  ],
+  "moves": [
+   "highlighter-stroke-on-a-blank-price",
+   "sealed-ledger-cord-and-wax",
+   "code-drawn-bahi-khata",
+   "cloth-weave-turbulence-texture",
+   "pasted-paper-label-on-object",
+   "pen-lift-hesitation-loop",
+   "claim-above-object-serif-stack"
+  ],
+  "newMove": "highlighter-stroke-on-a-blank-price",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/midday-2026-11-29-cover/color.json",
+  "fonts": {
+   "display": "Sentient 700 + 500 italic (claim, label print)",
+   "body": "Satoshi 700 (label 'Market price'); Tiro Devanagari Hindi (label 'बही खाता')"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-11-29-s3": {
+  "date": "2026-11-29",
+  "title": "The Tata Sons ledger, open on the board's day",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "midday-2026-11-29",
+  "story": "midday-2026-11-29",
+  "recipe": "ledger-desk",
+  "recipes": [
+   "ledger-desk"
+  ],
+  "moves": [
+   "pen-hovers-over-an-empty-amount-box",
+   "cover-object-opened-on-slide-3",
+   "untied-cord-on-the-desk",
+   "court-bracket-in-the-ledger-margin",
+   "scribbled-entries-no-words",
+   "code-drawn-bahi-khata"
+  ],
+  "newMove": "pen-hovers-over-an-empty-amount-box",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/midday-2026-11-29-s3/color.json",
+  "fonts": {
+   "display": "Sentient 600 italic / 700 (page head, ₹ column)",
+   "body": "Satoshi 500/700 (page print)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/midday-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-11-29-v2-cover": {
+  "date": "2026-11-29",
+  "title": "Tata Sons may get a price tag",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-11-29-v2",
+  "story": "midday-2026-11-29-v2",
+  "recipe": "baize_night",
+  "recipes": [
+   "baize_night"
+  ],
+  "moves": [
+   "three-gazes-converge-on-the-focal",
+   "code-drawn-board-caricature-trio",
+   "code-drawn-bombay-house-facade",
+   "price-tag-tied-to-the-hq-mast",
+   "desk-nameplates-label-the-people",
+   "lit-and-dark-windows-at-night",
+   "claim-on-the-table-apron",
+   "baize-fibre-ground"
+  ],
+  "newMove": "three-gazes-converge-on-the-focal",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Sentient 700 (claim, '₹ ?', BOMBAY HOUSE)",
+   "body": "Satoshi 700 (tag 'Tata Sons', nameplates)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v2-cover/poster.jpg",
+   "studio/posters/midday-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-v2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-11-29-v2-s3": {
+  "date": "2026-11-29",
+  "title": "The board meets: Tata Sons' board at the baize, 30 Nov",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "midday-2026-11-29-v2",
+  "story": "midday-2026-11-29-v2",
+  "recipe": "baize_night",
+  "recipes": [
+   "baize_night"
+  ],
+  "moves": [
+   "over-the-shoulder-back-of-head-caricature",
+   "perspective-baize-table-diagonal",
+   "cover-tag-lies-on-the-table",
+   "court-stamp-at-the-table-edge",
+   "code-drawn-board-caricature-trio",
+   "cover-character-returns-as-actor"
+  ],
+  "newMove": "over-the-shoulder-back-of-head-caricature",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Sentient 700 ('₹ ?' on the tag)",
+   "body": "Satoshi 700 (stamp, name labels)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/midday-2026-11-29-v2-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-v2-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-v4-cover": {
+  "date": "2026-11-29",
+  "title": "A gold jeweller’s shares beat gold itself.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "window-daylight",
+  "recipes": [
+   "window-daylight"
+  ],
+  "moves": [
+   "feather-eye-cut-as-a-brilliant",
+   "three-quills-one-knot-to-scale",
+   "dotted-ghost-quill-at-one-lakh",
+   "pewter-coin-eye-on-drooping-quill",
+   "marigold-thread-knot-tag",
+   "prism-glints-four-tints",
+   "plain-sentence-claim-with-spelled-out-sub",
+   "window-light-bands-on-pearl"
+  ],
+  "newMove": "feather-eye-cut-as-a-brilliant",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v4-cover/color.json",
+  "fonts": {
+   "display": "General Sans 700 (claim, ₹ on the coin)",
+   "body": "General Sans 500/600/700 (sub-heading, dates, ticker tag, labels, knot tag)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v4-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-v4-s3": {
+  "date": "2026-11-29",
+  "title": "Kalyan Jewellers borrows gold, not rupees.",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29",
+  "story": "",
+  "recipe": "window-daylight",
+  "recipes": [
+   "window-daylight"
+  ],
+  "moves": [
+   "feather-turned-quill-writes-the-loan-slip",
+   "struck-old-price-fresh-inked-new",
+   "cover-diamond-eye-returns-on-the-quill",
+   "window-light-bands-on-pearl",
+   "didone-heading-on-champagne"
+  ],
+  "newMove": "feather-turned-quill-writes-the-loan-slip",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v4-s3/color.json",
+  "fonts": {
+   "display": "General Sans 700 (heading; editor 2026-11-29: Bodoni Moda broke spacing inside words)",
+   "body": "Satoshi 500/700 (body, open line, slip, follow footer)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v4-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v4-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-11-30-cover": {
+  "date": "2026-11-30",
+  "title": "Indian shares may open higher before RBI's rate decision",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-11-30",
+  "story": "premarket-2026-11-30",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "jump-arc-over-the-gap",
+   "dawn-chasm-world",
+   "sun-half-sunk-in-the-gap",
+   "teal-mist-as-the-cold-counter",
+   "trader-silhouette-mid-stride"
+  ],
+  "newMove": "jump-arc-over-the-gap",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Big Shoulders Display 800",
+   "body": "Inter"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/premarket-2026-11-30-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-11-30-s3": {
+  "date": "2026-11-30",
+  "title": "The week's US data, as stepping stones",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "premarket-2026-11-30",
+  "story": "premarket-2026-11-30",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "release-dates-as-stepping-stones",
+   "trader-returns-hand-to-brow",
+   "far-shore-in-daylight",
+   "hop-path-dots-from-cover",
+   "open-top-for-text"
+  ],
+  "newMove": "release-dates-as-stepping-stones",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Inter 700 (labels only; the carousel sets the slide text)",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/posters/premarket-2026-11-30-cover/poster.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-11-30-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-11-30-cover": {
+  "date": "2026-11-30",
+  "title": "India's US tariff: 25% or 17%? Decided this week.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-11-30",
+  "story": "midday-2026-11-30",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "headline-screenprinted-on-a-tote",
+   "headless-back-three-quarter-crop",
+   "dip-dye-gradient-cloth",
+   "plain-weave-overlay-map",
+   "exports-peek-from-the-bag",
+   "flat-customs-label-on-the-bag",
+   "sheen-breath-cover-loop"
+  ],
+  "newMove": "headline-screenprinted-on-a-tote",
+  "palette": "colour tokens come from color.json (the colorist): harbour-shrimp-one-point",
+  "fonts": {
+   "display": "Instrument Sans 600/700, width 80–88% (the print on the bag)",
+   "body": "Satoshi 500/700 (the customs label)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-11-30/cover-bm-20261128-191440-shots-49-midday-2026-11-30.jpg",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/midday-2026-11-30-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "india-us-tariff-25-or-17-cover": {
+  "date": "2026-11-30",
+  "title": "India's US tariff: 25% or 17%? Decided this week.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "india-us-tariff-25-or-17",
+  "story": "india-us-tariff-25-or-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "headline-screenprinted-on-a-tote",
+   "headless-back-three-quarter-crop",
+   "dip-dye-gradient-cloth",
+   "plain-weave-overlay-map",
+   "exports-peek-from-the-bag",
+   "flat-customs-label-on-the-bag",
+   "sheen-breath-cover-loop"
+  ],
+  "newMove": "headline-screenprinted-on-a-tote",
+  "palette": "colour tokens come from color.json (the colorist): harbour-shrimp-one-point",
+  "fonts": {
+   "display": "Instrument Sans 600/700, width 80–88% (the print on the bag)",
+   "body": "Satoshi 500/700 (the customs label)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-11-30/cover-bm-20261128-191440-shots-49-midday-2026-11-30.jpg",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/india-us-tariff-25-or-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-01-cover": {
+  "date": "2026-12-01",
+  "title": "India's sales tax jumped 27%. Only 8% was real.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-01",
+  "story": "midday-2026-12-01",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "hollow-paper-shell-with-solid-core-inside",
+   "clipping-plane-cut-window",
+   "low-poly-papercraft-in-3d",
+   "cutting-mat-grid-as-ruler",
+   "cut-flank-lying-on-the-mat",
+   "labels-pinned-to-3d-points",
+   "core-hop-cover-loop"
+  ],
+  "newMove": "hollow-paper-shell-with-solid-core-inside",
+  "palette": "colour tokens come from color.json (the colorist): riso-overprint-pink-green",
+  "fonts": {
+   "display": "Bricolage Grotesque 800, width 88% (claim, label figures)",
+   "body": "Satoshi 700 (labels)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-01/cover-bm-20261128-191440-shots-25-midday-2026-12-01.jpg",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/midday-2026-12-01-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-01-cover": {
+  "date": "2026-12-01",
+  "title": "Nifty brakes hard after its best month since 2020",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-01",
+  "story": "postmarket-2026-12-01",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "keep-print-with-our-label-type",
+   "old-labels-removed",
+   "dust-feathered-into-paper",
+   "camera-leans-into-the-crash"
+  ],
+  "newMove": "keep-print-with-our-label-type",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Antonio 700/600 (claim, tail)",
+   "body": "Satoshi 700 (date label)"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-01/cover-bm-20261130-173110-shots-23-postmarket-2026-12-01.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-01-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-02-cover": {
+  "date": "2026-12-02",
+  "title": "Today's pre-market news: all you need to know.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-02",
+  "story": "premarket-2026-12-02",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "photo-as-one-panel-of-an-led-news-board",
+   "dot-matrix-topic-labels",
+   "wall-pushes-in-loop"
+  ],
+  "newMove": "photo-as-one-panel-of-an-led-news-board",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Big Shoulders Display 800 caps",
+   "body": "Satoshi 700 (date label, caption)"
+  },
+  "references": [
+   "studio/carousels/premarket-2026-12-02/taste-sheet.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-02-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-02-2-cover": {
+  "date": "2026-12-02",
+  "title": "Warren Buffett quietly turned $1,000 into $55 million.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-02-2",
+  "story": "midday-2026-12-02-2",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art-reimagine",
+   "sitter-keyed-by-saturation",
+   "strokes-refilled-along-the-grain",
+   "photo-sandwiched-in-the-editors-paint",
+   "paper-relaid-as-celadon",
+   "headline-stack-top-left",
+   "data-made-from-the-paint"
+  ],
+  "newMove": "photo-sandwiched-in-the-editors-paint",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Satoshi"
+  },
+  "references": [
+   "bookmarks/20261128-191440-shots-35/01.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-02-2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-02-cover": {
+  "date": "2026-12-02",
+  "title": "Friday's RBI call: 25 or 50, who pays?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-02",
+  "story": "midday-2026-12-02",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "keep-3d-room-on-a-deposit-slip",
+   "cut-from-studio-ground",
+   "headline-in-two-weights-of-ink"
+  ],
+  "newMove": "keep-3d-room-on-a-deposit-slip",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Unbounded 800 (claim)",
+   "body": "Satoshi 700 (kicker, tag)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-02/cover-bm-20261130-173110-shots-36-midday-2026-12-02.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-02-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-03-cover": {
+  "date": "2026-12-03",
+  "title": "Banks sold off before the RBI spoke",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-03",
+  "story": "postmarket-2026-12-03",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "selloff-cut-through-a-bank-fascia",
+   "deep-ink-claim-panel",
+   "halftone-dot-band-as-ground"
+  ],
+  "newMove": "selloff-cut-through-a-bank-fascia",
+  "palette": {
+   "name": "vermilion-hatch-lime (color.json)",
+   "ground": [
+    "#8C1E11",
+    "#F1F0E9"
+   ],
+   "accent": "#CDE821"
+  },
+  "fonts": {
+   "display": "DM Serif Display",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-03-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-02-cover": {
+  "date": "2026-12-04",
+  "title": "The Sensex fell 1%. Who pushed it?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-02",
+  "story": "postmarket-2026-12-02",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art-keep",
+   "crown-sinks-into-black",
+   "numerals-cut-from-the-characters-fur",
+   "character-rotated-to-peek-from-edge",
+   "torch-beam-sweeps-the-reasons"
+  ],
+  "newMove": "numerals-cut-from-the-characters-fur",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Cabinet Grotesk 800 (claim)",
+   "body": "Satoshi 700 (date label)"
+  },
+  "references": [
+   "bookmarks/20261128-191440-shots-04/01.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-02-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-04-cover": {
+  "date": "2026-12-04",
+  "title": "Copper can reprice KSH International’s ₹1,850 crore deal.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-04",
+  "story": "midday-2026-12-04",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "keep-mode-editor-art",
+   "claim-in-two-weights-art-type",
+   "arc-blue-underline-on-tension-word",
+   "ribbon-band-under-deep-plate",
+   "head-turned-echo-wire-tucks-behind",
+   "same-length-bracket",
+   "riso-two-ink-photo-pass",
+   "claim-printed-on-kraft-tape",
+   "editor-art-split-into-blade-and-head-layers"
+  ],
+  "newMove": "editor-art-split-into-blade-and-head-layers",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Cabinet Grotesk 900/800/500 (a, b) · Antonio 700 (c)",
+   "body": "Satoshi 500–700 · Inter for ₹"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-04/cover-bm-20261126-205945-shots-any-2026-12-04.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-04-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-04-cover": {
+  "date": "2026-12-04",
+  "title": "Banks rallied after the RBI raised rates",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-04",
+  "story": "postmarket-2026-12-04",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art reimagine",
+   "legend-swap-on-photographed-key",
+   "void-to-chromatic-ground tint",
+   "object bleeding off the lower right",
+   "two-weight headline (300 + 600 on the tension word)"
+  ],
+  "newMove": "legend-swap-on-photographed-key",
+  "palette": "colour tokens come from color.json (the colorist, spruce-vault-lamp)",
+  "fonts": {
+   "display": "Geist",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-04/cover-bm-20261130-173110-shots-02-postmarket-2026-12-04.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-04-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-04-s2": {
+  "date": "2026-12-04",
+  "title": "The index rose. Most stocks fell.",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "postmarket-2026-12-04",
+  "story": "postmarket-2026-12-04",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "index-moves-as-key-lift",
+   "breadth-as-50-keys",
+   "photo-cutout-on-light-sweep",
+   "contact-shadow-gap"
+  ],
+  "newMove": "index-moves-as-key-lift",
+  "palette": "color.json (the colorist's carousel file, slides plan)",
+  "fonts": {
+   "display": "Geist",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-04/cover-bm-20261130-173110-shots-02-postmarket-2026-12-04.jpg",
+   "studio/posters/postmarket-2026-12-04-cover/poster.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-04-s2/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-04-s3": {
+  "date": "2026-12-04",
+  "title": "The RBI lifted the rate banks pay.",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "postmarket-2026-12-04",
+  "story": "postmarket-2026-12-04",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "strobe-exposure-of-a-photographed-object",
+   "mirrored-object-new-angle",
+   "annotations-attached-to-ghosts",
+   "keyboard-legend-follow-line"
+  ],
+  "newMove": "strobe-exposure-of-a-photographed-object",
+  "palette": "color.json (the colorist's carousel file, slides plan)",
+  "fonts": {
+   "display": "Geist",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-04/cover-bm-20261130-173110-shots-02-postmarket-2026-12-04.jpg",
+   "studio/posters/postmarket-2026-12-04-cover/poster.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-04-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-04-cover": {
+  "date": "2026-12-04",
+  "title": "Mahavitaran’s IPO Takes Aim at Debt",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-04",
+  "story": "evening-2026-12-04",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art keep",
+   "sky extended in the picture's own colour",
+   "lit-lamp-in-a-kept-archive-print",
+   "light serif claim block in the picture's own type mood",
+   "figure in the accent under the claim"
+  ],
+  "newMove": "lit-lamp-in-a-kept-archive-print",
+  "palette": "colour tokens come from color.json (colorist, cerulean-marble-lamp)",
+  "fonts": {
+   "display": "Sentient",
+   "body": "Sentient"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-04/cover-bm-20261130-173110-shots-41-evening-2026-12-04.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-04-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "carousel-20261205-cover": {
+  "date": "2026-12-05",
+  "title": "Jio Platforms’ $480 million software bet",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "carousel-20261205",
+  "story": "carousel-20261205",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art-reimagine",
+   "upscale-x4-x2",
+   "caricature-painted-into-editor-art",
+   "relabelled-props",
+   "poster-paper-header",
+   "double-rule"
+  ],
+  "newMove": "caricature-painted-into-editor-art",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg"
+  ],
+  "file": "studio/posters/carousel-20261205-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "ambani-jio-accenture-20261205-cover": {
+  "date": "2026-12-06",
+  "title": "Jio Platforms bets its AI can sell abroad",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "painted wagon departure"
+  ],
+  "newMove": "painted wagon departure",
+  "palette": {
+   "ground": "#F6E9C8",
+   "accent": "#EE6B57"
+  },
+  "fonts": {
+   "head": "Fraunces",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/ambani-jio-accenture-20261205/cover-inspiration.jpg"
+  ],
+  "file": "studio/posters/ambani-jio-accenture-20261205-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-07-cover": {
+  "date": "2026-12-07",
+  "title": "The closing bell splits.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-07",
+  "story": "premarket-2026-12-07",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "one-figure-split-by-the-frame-post"
+  ],
+  "newMove": "one-figure-split-by-the-frame-post",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-07/cover-bm-20261128-191440-shots-01-premarket-2026-12-07.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-07-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-07-cover": {
+  "date": "2026-12-07",
+  "title": "Lowest bid. The wires wait.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "unstrung transmission span as negative space"
+  ],
+  "newMove": "unstrung transmission span as negative space",
+  "palette": null,
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-07/framing-reference.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-07-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-07-cover": {
+  "date": "2026-12-07",
+  "title": "Software stocks lift the market.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "rising-slice-wave"
+  ],
+  "newMove": "rising-slice-wave",
+  "palette": null,
+  "fonts": {
+   "display": "Funnel Display",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-07/cover-bm-20261128-191440-shots-37-postmarket-2026-12-07.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-07-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-07-cover": {
+  "date": "2026-12-07",
+  "title": "India built faster than it shopped",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-07",
+  "story": "evening-2026-12-07",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "Two engraved spot plates encode investment objects and household objects."
+  ],
+  "newMove": null,
+  "palette": "Approved shared cover palette",
+  "fonts": {
+   "display": "Antonio",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-07/cover-bm-20261128-191440-shots-30-any-2026-12-07.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-07-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-08-cover": {
+  "date": "2026-12-08",
+  "title": "Oil falls below $90 as tech slides",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-08",
+  "story": "premarket-2026-12-08",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "The painted price-board reflection moves independently of the forecourt"
+  ],
+  "newMove": "Fuel board drops while the forecourt reflection ripples on a separate clock",
+  "palette": null,
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-08/cover-bm-20261128-191440-shots-12-premarket-2026-12-08.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-08-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-08-cover": {
+  "date": "2026-12-08",
+  "title": "Bulk Scotch clears customs. Its duty bill stays open.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-08",
+  "story": "midday-2026-12-08",
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": "",
+  "palette": "cask-amber-open-teal",
+  "fonts": {
+   "display": "Zodiak",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-08/cover-bm-20261128-191440-shots-23-midday-2026-12-08.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-08-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-08-cover": {
+  "date": "2026-12-08",
+  "title": "Nifty slips back below 26,000",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-08",
+  "story": "postmarket-2026-12-08",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "tide-line-gauge"
+  ],
+  "newMove": null,
+  "palette": null,
+  "fonts": {
+   "display": "Big Shoulders Display",
+   "body": "Inter"
+  },
+  "references": [
+   "bookmarks/20261128-191440-shots-10/01.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-08-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-08-cover": {
+  "date": "2026-12-08",
+  "title": "Tata Steel offers ₹2,301 for only a slice",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-08",
+  "story": "evening-2026-12-08",
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": "",
+  "palette": "porcelain-charcoal-gilt-slice",
+  "fonts": {
+   "display": "Zodiak",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/artwork/bm-20261130-173110-shots-32-evening-2026-12-08/art.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-08-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-09-cover": {
+  "date": "2026-12-09",
+  "title": "Indian funds absorbed the sell-off",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-09",
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "reimagine editor art",
+   "pose carries the data",
+   "type on still sky, motion confined to bodies",
+   "pingpong absorb loop"
+  ],
+  "newMove": "the number acted as an absorb: the hero holds still under a full charge (the flat close) instead of a clash or a rise",
+  "palette": null,
+  "fonts": {
+   "display": "Tanker",
+   "body": "Inter",
+   "display_c": "League Gothic"
+  },
+  "references": [
+   "studio/artwork/bm-20261128-191440-shots-50-premarket-2026-12-09/art.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-09-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-09-cover": {
+  "date": "2026-12-09",
+  "title": "Swiggy Limited hit a record low, then rallied 10%",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-09",
+  "story": "midday-2026-12-09",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor photo reimagined",
+   "object profile as chart",
+   "screen-printed data line on the hero object",
+   "centered-top claim on the empty wall",
+   "rocking pingpong loop",
+   "a piece of furniture's profile used as the price chart — the seat's curve is the year's fall and the bounce"
+  ],
+  "newMove": "a piece of furniture's profile used as the price chart — the seat's curve is the year's fall and the bounce",
+  "palette": "butter-wall-cobalt-seat-raspberry-low",
+  "fonts": {
+   "display": "Unbounded",
+   "body": "Inter",
+   "display_c": "Cabinet Grotesk"
+  },
+  "references": [
+   "studio/artwork/bm-20261128-191440-shots-46-midday-2026-12-09/art.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-09-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-09-cover": {
+  "date": "2026-12-09",
+  "title": "Nifty stood still. Underneath, the money split.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-09",
+  "story": "postmarket-2026-12-09",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "splitting-ribbons-around-a-level-beam"
+  ],
+  "newMove": "splitting-ribbons-around-a-level-beam",
+  "palette": null,
+  "fonts": {
+   "display": "Anton",
+   "body": "Inter"
+  },
+  "references": [
+   "bookmarks/20261128-191440-shots-24/01.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-09-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-09-cover": {
+  "date": "2026-12-09",
+  "title": "₹8,872 crore for ports, but states must win it",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-09",
+  "story": "evening-2026-12-09",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "claim-block-resting-on-the-horizon"
+  ],
+  "newMove": "claim-block-resting-on-the-horizon",
+  "palette": null,
+  "fonts": {
+   "display": "Anton",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-09/cover-bm-20261207-172447-shots-18-any-2026-12-09.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-09-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-10-cover": {
+  "date": "2026-12-10",
+  "title": "The Fed hiked. Asia bought anyway.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": "",
+  "palette": "porcelain-oxblood-jade",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/premarket-2026-12-10-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-10-cover": {
+  "date": "2026-12-10",
+  "title": "HFCL 163% up and splitting in two",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": null,
+  "recipe": "ground-wash",
+  "recipes": [
+   "ground-wash"
+  ],
+  "moves": [
+   "the parent doll's ornament counts the ratio: ten petals on the opened belly, one on the child"
+  ],
+  "newMove": "the parent doll's ornament counts the ratio: ten petals on the opened belly, one on the child",
+  "palette": "shell-ground-lacquer-red-teal-parent",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-10/cover-bm-20261128-191440-shots-48-any-2026-12-10-x4-clean.png"
+  ],
+  "file": "studio/posters/midday-2026-12-10-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-10-cover": {
+  "date": "2026-12-10",
+  "title": "The Fed raised. India's close paid for it.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": "The Fed held rates but its tone stiffened; India's close paid for it — Nifty 50 shut at 25,719.45, down 0.94%, as the Fed's signal cost the most leveraged end of the index.",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   {
+    "move": "the market as a folk orchard where the fall is selective — two bare branches on one tree, the rest of the crown still full",
+    "why": "the index number alone cannot say who paid; the empty branches do, in one glance, without a chart"
+   },
+   {
+    "move": "the mythic animal as the reader's stand-in: the beast's head cropped by the bottom edge, eyes level with the falling fruit",
+    "why": "the editor's wolf put a watcher in the frame; the bear makes the viewer look up at the same branches the headline names"
+   },
+   {
+    "move": "the loss set as a lone tabular figure on the sky, the level carried in the title attribute and the notes",
+    "why": "12-word cover budget: one token for the move keeps the claim's words intact and lets the number act"
+   }
+  ],
+  "newMove": "selective fall as bare branches on one folk tree — the orchard shows which side of the index paid while the crown stays full (no chart, no arrows)",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-07-postmarket-2026-12-10.jpg",
+   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-44-postmarket-2026-12-10.jpg",
+   "studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-02-postmarket-2026-12-10.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-10-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-10-cover": {
+  "date": "2026-12-10",
+  "title": "Tata Sons has one day to answer the RBI",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": null,
+  "story": null,
+  "recipe": "ground-wash",
+  "recipes": [
+   "ground-wash"
+  ],
+  "moves": [
+   "Storybook sky: private walled garden on a cloud, lantern town far below, a magpie bridge two-thirds across; a courier with a plum-ribboned scroll at its start."
+  ],
+  "newMove": "Storybook sky: private walled garden on a cloud, lantern town far below, a magpie bridge two-thirds across; a courier with a plum-ribboned scroll at its start.",
+  "palette": "lilac-storybook-sky-plum-ribbon-saffron-lantern",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-10/cover-bm-20261126-173349-shots-evening-2026-12-10.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-10-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-11-cover": {
+  "date": "2026-12-11",
+  "title": "Gold got cheaper. Jewellers' shelves lost value.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-11",
+  "story": "",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "reimagine editor photo",
+   "stock as a packed tin",
+   "type on still knit",
+   "pingpong tilt loop"
+  ],
+  "newMove": "the jeweller's inventory shown as a sardine tin packed with gold",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Inter",
+   "display_c": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-11/cover-bm-20261128-191440-shots-18-midday-2026-12-11.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-12-cover": {
+  "date": "2026-12-12",
+  "title": "The seller set a ₹148 floor. Big funds piled in.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-12",
+  "story": "SAIL offer for sale: floor price, discount to market, who showed up",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "two approved stills, one packaging",
+   "headline lives in the top band over the scrim, never over the focal object",
+   "one figure on screen at most; the other numbers stay in the notes"
+  ],
+  "newMove": "print-poster packaging of a finished Seedream still, type treated as an editorial masthead block, not a caption",
+  "palette": {
+   "file": "color.json",
+   "chosen_by": "colorist",
+   "accent": "#B23F0C",
+   "counter": "#00708F",
+   "gain": "#00708F",
+   "loss": "#B23F0C",
+   "ground": [
+    "#FBE3DA",
+    "#F5CFC2"
+   ],
+   "type": "#13284A",
+   "type_soft": "#4B5873",
+   "scrim": "rgba(251,227,218,0.88)",
+   "hairline": "rgba(19,40,74,0.16)",
+   "rule": "only these tokens; art A carries its own warm paper and molten orange inside the still"
+  },
+  "fonts": {
+   "display": "Inter Tight, tight tracking, 900 weight",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/midday-2026-12-12-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-11-cover": {
+  "date": "2026-12-12",
+  "title": "Banks said no to the Fed",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-11",
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "market session staged as a curtain call, each prop one story"
+  ],
+  "newMove": null,
+  "palette": null,
+  "fonts": null,
+  "references": [],
+  "file": "studio/posters/postmarket-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-11-cover": {
+  "date": "2026-12-13",
+  "title": "India paid 7.21% for ten years. Who blinks next?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-11",
+  "story": "evening-2026-12-11",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "the state's eyes reflected in the blade"
+  ],
+  "newMove": "the state's eyes reflected in the blade",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-11/cover-bm-20261128-191440-shots-28-evening-2026-12-11.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-11-cover": {
+  "date": "2026-12-13",
+  "title": "Wall Street cracked. India opens into it.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-11",
+  "story": "premarket-2026-12-11",
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": "The headline rides the empty top of the picture as one tight condensed block, so the art's single still area carries the words and the figure keeps its face.",
+  "palette": null,
+  "fonts": {
+   "display": "Anton",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/premarket-2026-12-11-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-15-cover": {
+  "date": "2026-12-15",
+  "title": "GAIL fell nearly 7% in hours.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-15",
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": null,
+  "palette": null,
+  "fonts": null,
+  "references": [],
+  "file": "studio/posters/midday-2026-12-15-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "Trade deal signed. The chip is cooling.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-16",
+  "story": "premarket-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "cools, slips"
+  ],
+  "newMove": "cools, slips: a thermal camera turns a cooling chip into a heat-coded read of the trade the market is letting go",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-16/cover-bm-20261128-191440-shots-32-premarket-2026-12-16-x4.png"
+  ],
+  "file": "studio/posters/premarket-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "India's $550 toll on one trade",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-16",
+  "story": "evening-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "stops, pays"
+  ],
+  "newMove": "stops, pays: a striped toll boom drops across a poster's own road, and the receipt that answers it is a heap",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-16-cover/color.json",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/carousels/evening-2026-12-16/palette-seeds.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-16-cover": {
+  "date": "2026-12-16",
+  "title": "Rico Auto lost money. Its stock rose.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-16",
+  "story": "midday-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "the fast option costs money: air-freighted part over the slow sea"
+  ],
+  "newMove": "the fast option costs money: one painted part streaking through haze over a slow container ship — the expensive choice is the one that flies",
+  "palette": "colour tokens come from color.json (the colorist): studio/carousels/midday-2026-12-16/color.json",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-16/cover-bm-20261128-191440-shots-13-midday-2026-12-16-x4.png"
+  ],
+  "file": "studio/posters/midday-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-16-cover": {
+  "date": "2026-12-17",
+  "title": "The EU pact ghosted India. The Sensex fell 861.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-16",
+  "story": "postmarket-2026-12-16",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "ghosts"
+  ],
+  "newMove": "ghosts: the pact that went quiet becomes a chalk-white ghost hovering above two dark-red steps, the second a little lower",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-16/cover-bm-20261128-191440-shots-02-any-postmarket-2026-12-16.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-16-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-17-cover": {
+  "date": "2026-12-17",
+  "title": "US chip stocks bounced back. India's open looks lower.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-17",
+  "story": "premarket-2026-12-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "two-head signal: chip-relief green lens abroad, red lamp at home"
+  ],
+  "newMove": "two-head signal: a chip moulded in relief into the green US lens, India's head lit red, on a sea-blue studio seamless",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Familjen Grotesk",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-12-17/cover-bm-20261130-173110-shots-21-premarket-2026-12-17.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-12-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-17-cover": {
+  "date": "2026-12-17",
+  "title": "When gold falls, Muthoot and IIFL feel it",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-17",
+  "story": "midday-2026-12-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "gold-leaf river whose level falls under two moored boats (a)"
+  ],
+  "newMove": "the gold river: the collateral itself is the painted water, its level dropped",
+  "palette": "colour tokens come from color.json (colorist, chosen_by colorist)",
+  "fonts": {
+   "display": "Archivo",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/midday-2026-12-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-17-cover": {
+  "date": "2026-12-17",
+  "title": "postmarket-2026-12-17-cover",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-17",
+  "story": null,
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "a measuring instrument worn on the face: the day's two numbers acted as a level and a thermometer on one head"
+  ],
+  "newMove": "a measuring instrument worn on the face: the day's two numbers acted as a level and a thermometer on one head",
+  "palette": null,
+  "fonts": null,
+  "references": [],
+  "file": "studio/posters/postmarket-2026-12-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-12-17-cover": {
+  "date": "2026-12-17",
+  "title": "India's 3 trade deals in 6 days: one signed",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-17",
+  "story": "evening-2026-12-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "manes ripple on the two clean stamps",
+   "cranes sway, boxes swing out of phase"
+  ],
+  "newMove": "three national emblems on stamps, one cancelled by a terracotta postmark: a stamp series that carries the count",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-12-17-cover/color.json",
+  "fonts": {
+   "display": "Bricolage Grotesque (a) / Archivo (c)",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/carousels/evening-2026-12-17/palette-seeds.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "premarket-2026-12-18-cover": {
+  "date": "2026-12-18",
+  "title": "Chips surged. Nifty may rise.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-18",
+  "story": "US chip stocks surged for a second day overnight (Nasdaq +3.86%, S&P 500 +2.88%, Nvidia +11%; GIFT Nifty +0.29% vs previous close) but Micron fell about 8% after the close on a weak outlook — India's open points up, with a warning from the memory side.",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "chip plate stack mid-surge: top plate fanned off the stack, wax core lit from inside"
+  ],
+  "newMove": null,
+  "palette": {
+   "ground": [
+    "#EDEDE9",
+    "#E0E1DC"
+   ],
+   "base": "#EDEDE9",
+   "type": "#17191E",
+   "type_soft": "#55595F",
+   "accent": "#EE5520",
+   "accent_text": "#A8231A",
+   "accent_hi": "#F9B52C",
+   "gain": "#186A40",
+   "loss": "#A8231A"
+  },
+  "fonts": [
+   "Bricolage Grotesque",
+   "Inter"
+  ],
+  "references": [
+   "bm-20261207-172447-shots-24-premarket-2026-12-18"
+  ],
+  "file": "studio/posters/premarket-2026-12-18-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-18-cover": {
+  "date": "2026-12-18",
+  "title": "Kotak can buy 9.99% of IndusInd. It has one year.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-18",
+  "story": "RBI's letter to Kotak Mahindra Bank lets it hold up to 9.99% of IndusInd Bank for one year; below 5% it has to ask RBI again. No price, no share count, no buyer, no date.",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "stamp sheet with hourglasses, the top row tears off as the 9.99% stake against a red postmark (a)"
+  ],
+  "newMove": null,
+  "palette": {
+   "ground": [
+    "#F2F1EC",
+    "#DCE6FA",
+    "#FBE3D2"
+   ],
+   "base": "#F2F1EC",
+   "type": "#121317",
+   "type_soft": "#44474F",
+   "accent": "#E2491B",
+   "accent_text": "#B83A0E",
+   "accent_hi": "#E2491B",
+   "counter": "#1F4BD1",
+   "counter_hi": "#1F4BD1",
+   "gain": "#1A3FB0",
+   "loss": "#B83A0E",
+   "hairline": "rgba(18,19,23,0.16)"
+  },
+  "fonts": [
+   "Archivo",
+   "Inter"
+  ],
+  "references": [
+   "studio/editor-assets/midday-2026-12-18/cover-bm-20261207-172447-shots-29"
+  ],
+  "file": "studio/posters/midday-2026-12-18-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "postmarket-2026-12-18-cover": {
+  "date": "2026-12-19",
+  "title": "Nifty lost the week; state-run banks rescued Friday",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-18",
+  "story": "postmarket-2026-12-18",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "comic-splash-rescue",
+   "weekday-blocks-still-life"
+  ],
+  "newMove": "weekday-blocks-still-life",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter"
+  },
+  "references": [
+   "bm-20261128-191440-shots-36-postmarket-2026-12-18"
+  ],
+  "file": "studio/posters/postmarket-2026-12-18-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-12-19-cover": {
+  "date": "2026-12-19",
+  "title": "Vedanta Aluminium fell 33%. Index funds must still buy.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-19",
+  "story": "midday-2026-12-19",
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": null,
+  "palette": null,
+  "fonts": null,
+  "references": [
+   "studio/editor-assets/midday-2026-12-19/cover-bm-20261128-191440-shots-34.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-19-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ }
+}

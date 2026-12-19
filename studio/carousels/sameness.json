@@ -1,0 +1,9344 @@
+{
+ "version": 2,
+ "elements": {
+  "E001": {
+   "name": "radial glow blob in a corner",
+   "aliases": [
+    "concentric dotted rings centered at a glowing lamp",
+    "small glow around the raised lamp",
+    "tarpaulin-covered boat with glowing lamp",
+    "dusk lamp glow warm light on water",
+    "dark ground with a soft glowing mass filling the right of the frame",
+    "ticker screen with one glowing green line rising, airbrushed trading room",
+    "painted trading desk with glowing green line on a monitor"
+   ],
+   "concepts": [
+    "corner",
+    "glow"
+   ]
+  },
+  "E002": {
+   "name": "time-of-day light world (dawn, dusk, night sky)",
+   "aliases": [],
+   "concepts": [
+    "light",
+    "sky",
+    "time",
+    "world"
+   ]
+  },
+  "E003": {
+   "name": "dial or gauge",
+   "aliases": [
+    "small striped bar meters beside sector names",
+    "test tube vial gauge with percent",
+    "glass test tube gauge with percent labels",
+    "water-level gauge with red marker on a wall",
+    "water-level gauge marks on a stone wall with a red marker line",
+    "seated figure beside a wall clock in an arched window",
+    "seated wrestler beside arched window with clock dial",
+    "clock dial on arch",
+    "ornate clock tower header art",
+    "ornate clock tower illustration"
+   ],
+   "concepts": [
+    "dial"
+   ]
+  },
+  "E004": {
+   "name": "round target with crosshair",
+   "aliases": [],
+   "concepts": [
+    "crosshair",
+    "disc",
+    "target"
+   ]
+  },
+  "E005": {
+   "name": "speed streaks across the frame",
+   "aliases": [
+    "striped band along the foot",
+    "ribbon bands across the foot",
+    "ribbed vertical stripe curtain texture in blue",
+    "vertical pinstripe curtain texture along the foot",
+    "painted paint-stroke collage band along the foot",
+    "five narrow documentary photo strips in a single horizontal band",
+    "distant walking silhouette with striped floor trails and lifting objects",
+    "silhouette of a man with a laptop cut out and faded into vertical streak lines",
+    "rectangular medal plaque hanging below a folded ribbon",
+    "line chart with a threshold band",
+    "intraday line chart with a threshold line",
+    "diagonal bands of grain and spice heaped like a market",
+    "glossy orange ribbon swoosh across the slide",
+    "line chart of a stock decline with dashed threshold lines and an orange tail",
+    "row of three cardboard boxes with coloured stripes in the hand-holes",
+    "headline over a full-width photo band",
+    "photo strip of three kraft boxes with coloured bands along the foot",
+    "row of three kraft boxes with coloured stripes in the hand-holes",
+    "green and red silk ribbon draped across the frame",
+    "marble stair with ribbon on dark slide",
+    "follow card as ribbon and column art",
+    "kelp band running across the foot of the explainer slides",
+    "red diagonal band",
+    "green 3d ribbon sweeping across a capitol dome building",
+    "capitol dome 3d render with ribbon",
+    "green and burgundy ribbon sweep across the frame",
+    "capitol dome with ribbon swoosh across the cover",
+    "capitol dome on a ribbon swoosh cover",
+    "green and maroon ribbon sweeping across the frame",
+    "solid magenta highlight band behind the headline words",
+    "art band across the top of a slide with text below",
+    "art band along the foot of a slide with text above",
+    "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+    "photo band across the top of a slide with text below",
+    "art band across the top fading into text",
+    "art band along the foot fading into text",
+    "headline plus body text block with a photo band dissolving at the foot, on slide 6",
+    "headline over body text",
+    "dark-indigo photo band at the top of slides 2-7",
+    "dark-indigo band at top of slides with picture dissolving at its foot",
+    "dark full-bleed photographic band across the bottom third of the slide (slide 6)",
+    "slide 6 looks like midday-2026-12-11 slide 7: a pale text panel over a full-width photographic band that sits at the foot and fades into the slide, same edge structure",
+    "parts pallet sliding into cargo plane nose with speed streaks",
+    "text card over picture band",
+    "blue fuel pump nozzles photo band",
+    "headline plus text block on top with a photo band at the foot of body slides",
+    "picture strip along the foot of a slide",
+    "picture band across the top of a slide",
+    "headline over dek over body block",
+    "headline plus body text block on top with a photo band dissolving at the foot",
+    "picture band across the top",
+    "solid colour band header over a picture strip",
+    "headline over body text with no art (slide 4)",
+    "headline over body text with no art on slide 4",
+    "picture band along the foot of the slide under text",
+    "picture band across the top under the wordmark",
+    "banded picture strip on top with text below",
+    "photo strip fading into the foot of the slide",
+    "headline on top, photo strip fading into the foot",
+    "picture band at the top with headline and rows at the foot",
+    "picture band at the top then headline over body over rate rows (slides 3, 6)",
+    "serif headline stacked at the foot under the photo strip",
+    "picture band above headline and rate rows",
+    "picture band above headline, body and rows (shared with evening-2026-12-11 slide 3)",
+    "headline over data rows over body",
+    "photo in top half with text panel below",
+    "red vertical speed streaks down the frame"
+   ],
+   "concepts": [
+    "frame",
+    "spe",
+    "streak"
+   ]
+  },
+  "E006": {
+   "name": "coin river",
+   "aliases": [
+    "coin grid",
+    "paired harnessed horses with brass collar medallions",
+    "torn slip, rubber stamp, ledger and coins lined along one counter",
+    "hands over a ledger book with coins",
+    "open ledger book with hands and coins",
+    "gold bangle and coin stack close-up photos",
+    "gold coins photo strip",
+    "open ledger book photo at the foot",
+    "river of coins through a courtyard",
+    "curled results sheet beside a coin stack",
+    "airbrushed trading room with ticker screen, curled results sheet and coin stack",
+    "rupee coin on a slot box",
+    "rupee coin on a box",
+    "gold bar on open ledger book",
+    "open ledger book at the foot",
+    "balance scale with gold coins and cash",
+    "gold bar on a ledger book",
+    "gold bar on a ledger at the foot (slide 5)",
+    "gold bar on a ledger at the foot",
+    "gold bar on ledger"
+   ],
+   "concepts": [
+    "coin",
+    "river"
+   ]
+  },
+  "E007": {
+   "name": "sun disc on a horizon",
+   "aliases": [
+    "red sun disc behind figures",
+    "wrestlers grappling with red sun disc behind on cover",
+    "sunburst rays",
+    "sun disc on a horizon with clouds",
+    "sun disc with rays above a card",
+    "sunburst rays behind headline",
+    "red circular postmark ring over a stamp",
+    "red circular postmark ring over a stamp on slides 2, 3 and 6",
+    "red circular postmark over a stamp"
+   ],
+   "concepts": [
+    "disc",
+    "horizon",
+    "sun"
+   ]
+  },
+  "E008": {
+   "name": "skyline of bars along the foot",
+   "aliases": [
+    "skyline of rising bars along the foot",
+    "bar skyline along the foot",
+    "faint city skyline at the end of a road",
+    "stone city gate behind an object handoff",
+    "skyline of rising vertical bars behind a figure",
+    "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
+    "painted harbour quay scene full-bleed",
+    "painted gouache harbour scene as full-bleed background",
+    "harbour crane on a quay"
+   ],
+   "concepts": [
+    "bars",
+    "foot",
+    "skyline"
+   ]
+  },
+  "E009": {
+   "name": "calendar icon",
+   "aliases": [],
+   "concepts": [
+    "calendar",
+    "icon"
+   ]
+  },
+  "E010": {
+   "name": "candlestick chart",
+   "aliases": [],
+   "concepts": [
+    "candlestick",
+    "chart"
+   ]
+  },
+  "E011": {
+   "name": "bull and bear mascots",
+   "aliases": [],
+   "concepts": [
+    "bear",
+    "bull",
+    "figure"
+   ]
+  },
+  "E012": {
+   "name": "cartoon mascot character",
+   "aliases": [],
+   "concepts": [
+    "cartoon",
+    "figure"
+   ]
+  },
+  "E013": {
+   "name": "thermometer",
+   "aliases": [],
+   "concepts": [
+    "thermometer"
+   ]
+  },
+  "E014": {
+   "name": "dot grid",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "grid"
+   ]
+  },
+  "E015": {
+   "name": "horizontal bar chart of peers",
+   "aliases": [
+    "horizontal bar chart of peers, country tariff bars over a photo (slide 5)",
+    "horizontal bar chart of sector falls"
+   ],
+   "concepts": [
+    "bars",
+    "chart",
+    "horizontal",
+    "peer"
+   ]
+  },
+  "E016": {
+   "name": "case-file paper documents with exhibit tags",
+   "aliases": [],
+   "concepts": [
+    "case-file",
+    "document",
+    "tags"
+   ]
+  },
+  "E017": {
+   "name": "price tag",
+   "aliases": [
+    "price tag hanging on a string",
+    "hang tag on a string",
+    "shipping label tag",
+    "front-door jamb and hanging price tag on a sidewalk poster",
+    "cardboard box with a pink hang tag on a string",
+    "price tag hanging on a string from a kraft box",
+    "kraft box on orange chair with a salmon hang tag on a string"
+   ],
+   "concepts": [
+    "price",
+    "tag"
+   ]
+  },
+  "E018": {
+   "name": "framed duotone portrait beside a quote",
+   "aliases": [
+    "small portrait beside a news quote",
+    "framed portrait of jeweller ceo beside text",
+    "framed portrait photo beside text",
+    "portrait picture beside a text column",
+    "chain and padlock portrait beside text column",
+    "portrait of a bald man in glasses beside a quote"
+   ],
+   "concepts": [
+    "frame",
+    "photo",
+    "portrait",
+    "quote"
+   ]
+  },
+  "E019": {
+   "name": "chain links",
+   "aliases": [],
+   "concepts": [
+    "chain",
+    "link"
+   ]
+  },
+  "E020": {
+   "name": "boardroom figures drawn in code",
+   "aliases": [],
+   "concepts": [
+    "boardroom",
+    "figure"
+   ]
+  },
+  "E021": {
+   "name": "duotone building photo",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "photo"
+   ]
+  },
+  "E022": {
+   "name": "share certificate",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "share"
+   ]
+  },
+  "E023": {
+   "name": "peacock feather motif",
+   "aliases": [],
+   "concepts": [
+    "feather",
+    "motif",
+    "peacock"
+   ]
+  },
+  "E024": {
+   "name": "round blocks",
+   "aliases": [
+    "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)"
+   ],
+   "concepts": [
+    "block",
+    "disc"
+   ]
+  },
+  "E025": {
+   "name": "dashed trajectory arc",
+   "aliases": [
+    "orange glossy wave curve across the middle"
+   ],
+   "concepts": [
+    "arc",
+    "dashed"
+   ]
+  },
+  "E026": {
+   "name": "figure drawn in code",
+   "aliases": [],
+   "concepts": [
+    "figure"
+   ]
+  },
+  "E030": {
+   "name": "giant numeral in a side column beside the headline (slide 2)",
+   "aliases": [
+    "giant numeral in a side column beside the headline",
+    "giant numeral 1 beside headline (slide 2)",
+    "headline over giant numeral over body",
+    "giant numeral beside headline",
+    "giant numeral over body",
+    "giant numeral over small body on slide 2",
+    "red halftone band across the upper half with headline over a giant index numeral (slide 2)",
+    "headline over a giant lime numeral plus a rotated lime sticker tag reading ₹390 (slide 5)",
+    "headline over a giant index numeral (slide 2)",
+    "rotated lime ₹390 sticker",
+    "rotated lime sticker carrying the share price",
+    "giant lime percentage numeral over a two-column body",
+    "giant numeral over body text",
+    "huge numeral over body text",
+    "giant numeral beside body",
+    "two big index numerals stacked under a headline",
+    "giant percentage numeral over body",
+    "giant rupee numeral over body",
+    "giant rupee numeral behind the headline",
+    "giant rupee numeral 169 as huge display type",
+    "giant numeral at the foot over small body text",
+    "giant numeral at the foot of the slide",
+    "giant numeral over headline over body",
+    "big numeral over body text on panel",
+    "giant percentage numeral at the right edge beside the first stat",
+    "giant numeral over headline over body (slide 5)",
+    "giant rupee numeral bleeding off the frame edge",
+    "giant rupee numeral bleeding off the edge",
+    "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
+    "giant numeral over headline (cover)",
+    "giant numerals in numbered rows"
+   ],
+   "concepts": [
+    "bars",
+    "giant",
+    "headline",
+    "numeral",
+    "side"
+   ]
+  },
+  "E031": {
+   "name": "split panel: light text panel beside a dark colour column (slide 2)",
+   "aliases": [
+    "split panel with a dark colour column",
+    "split panel with a dark colour column (slide 2)",
+    "diagonal split of light and dark panels",
+    "split panel light and dark"
+   ],
+   "concepts": [
+    "bars",
+    "colour",
+    "dark",
+    "light",
+    "panel",
+    "split",
+    "text"
+   ]
+  },
+  "E032": {
+   "name": "price comparison table card with rupee figures (slide 4)",
+   "aliases": [
+    "price comparison table card",
+    "price comparison table card (slide 4)",
+    "receipt-style price card with three rupee rows (slide 4)"
+   ],
+   "concepts": [
+    "card",
+    "comparison",
+    "figure",
+    "price",
+    "rupee",
+    "table"
+   ]
+  },
+  "E035": {
+   "name": "2x2 grid of stock cards with up arrows and percent (slide 6)",
+   "aliases": [
+    "2x2 grid of stock cards",
+    "2x2 grid of stock cards (slide 6)",
+    "2x2 grid of company stat cards with up arrows (slide 6)",
+    "2x2 grid of four sector cards, dark red and lime, each with a white bar inside (slide 4)",
+    "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)",
+    "two-by-two grid of four sector tiles in dark red and lime",
+    "2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside",
+    "two by two grid of stat cards",
+    "2x2 grid of stat cards",
+    "two by two stat card grid",
+    "2x2 grid of sector stat cards",
+    "cards-grid panel of company cards in a 2x2 grid",
+    "2x2 grid of company cards with up arrows"
+   ],
+   "concepts": [
+    "arrow",
+    "card",
+    "grid",
+    "percent",
+    "stock",
+    "up",
+    "x"
+   ]
+  },
+  "E037": {
+   "name": "vertical timeline with dots (slide 7)",
+   "aliases": [
+    "vertical timeline with dots",
+    "three-date timeline with dots on a line (slide 7)",
+    "line chart with endpoint dot",
+    "line chart with end dot",
+    "key-dates timeline list with dots",
+    "timeline with dots on a vertical rule",
+    "vertical timeline with dots and dated rows",
+    "vertical timeline list with dots",
+    "vertical dot timeline",
+    "vertical timeline list",
+    "numbered list card with circle badges",
+    "two rounded stat cards side by side",
+    "white rounded text card over a cream ground"
+   ],
+   "concepts": [
+    "disc",
+    "timeline",
+    "vertical"
+   ]
+  },
+  "E039": {
+   "name": "headline over a three-row list block on a light ground",
+   "aliases": [
+    "headline over a three-row list block on a light ground (slide 4)",
+    "headline over two horizontal bars on a light ground",
+    "numbered three-row list under the headline",
+    "headline over two horizontal bars on a light ground (slide 2)",
+    "picture strip above headline over three-row rate list (slide 3)",
+    "numbered three-row list under the headline (slide 4)",
+    "numbered three-row list"
+   ],
+   "concepts": [
+    "block",
+    "ground",
+    "headline",
+    "light",
+    "list",
+    "three-row"
+   ]
+  },
+  "E040": {
+   "name": "key-dates list above the comment pill on the closing slide",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "clos",
+    "comment",
+    "key-dat",
+    "list",
+    "pill"
+   ]
+  },
+  "E041": {
+   "name": "top-left headline stack over body over one content block on a dark ground",
+   "aliases": [
+    "top-left headline stack over body over one content block on a dark ground (slide 7)",
+    "headline over body over small note on a dark ground",
+    "centred headline over small body on dark slide",
+    "headline at the foot under a content block",
+    "headline at the foot under a content block on a dark ground",
+    "headline set at the foot under a content block on a dark slate ground (slide 7)",
+    "full-bleed room render ground behind headline and body",
+    "headline top-left over body copy",
+    "type-only slides on a pale lavender paper ground, headline upper-left with body beneath",
+    "every slide on the same pale lavender paper ground",
+    "top-left headline stack over body beneath",
+    "plain pale paper slide with headline over body",
+    "headline over body text stack",
+    "cover still poster headline stacked top-left (no loop)"
+   ],
+   "concepts": [
+    "block",
+    "body",
+    "content",
+    "dark",
+    "ground",
+    "headline",
+    "stack",
+    "top-left"
+   ]
+  },
+  "E052": {
+   "name": "two-option comparison above the yes/no comment pill on the closing slide (slide 7)",
+   "aliases": [
+    "two-option comparison above the yes/no comment pill (slide 7)"
+   ],
+   "concepts": [
+    "above",
+    "clos",
+    "comment",
+    "comparison",
+    "no",
+    "pill",
+    "two-option",
+    "yes"
+   ]
+  },
+  "E053": {
+   "name": "real photo of a faceless person carrying the tote, cropped at chin and thigh (cover)",
+   "aliases": [],
+   "concepts": [
+    "carry",
+    "chin",
+    "cover",
+    "cropp",
+    "faceles",
+    "figure",
+    "photo",
+    "real",
+    "thigh",
+    "tote"
+   ]
+  },
+  "E054": {
+   "name": "headline printed on the tote as merch, two stacked numerals (cover)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "merch",
+    "numeral",
+    "print",
+    "stack",
+    "tote"
+   ]
+  },
+  "E055": {
+   "name": "one photo cropped differently on every slide (photo-crop world)",
+   "aliases": [
+    "one photo cropped differently on every slide"
+   ],
+   "concepts": [
+    "cropp",
+    "differently",
+    "photo",
+    "photo-crop",
+    "world"
+   ]
+  },
+  "E056": {
+   "name": "out-of-focus blurred dyed-cloth photo as full-bleed background (slides 2, 7)",
+   "aliases": [
+    "out-of-focus dyed-cloth photo as full-bleed background (slides 2, 7)"
+   ],
+   "concepts": [
+    "background",
+    "blurr",
+    "dyed-cloth",
+    "full-ble",
+    "out-of-focu",
+    "photo"
+   ]
+  },
+  "E057": {
+   "name": "hand and tote corner photo crop on a pale ground, text above (slide 3)",
+   "aliases": [
+    "image above a large figure followed by text"
+   ],
+   "concepts": [
+    "above",
+    "corner",
+    "crop",
+    "ground",
+    "hand",
+    "pale",
+    "photo",
+    "text",
+    "tote"
+   ]
+  },
+  "E058": {
+   "name": "photo crop window card at the top of the slide (slide 4)",
+   "aliases": [
+    "framed photo card of the tote above a centred closing line (slide 8)",
+    "photo crop window card at the top (slide 4)",
+    "framed tote photo card above the closing line (slide 8)",
+    "crop of the diorama as rounded photo card",
+    "rounded photo card of 3d machinery",
+    "photo crop window card at the top (slides 3, 6)"
+   ],
+   "concepts": [
+    "card",
+    "crop",
+    "frame",
+    "photo"
+   ]
+  },
+  "E059": {
+   "name": "row of three big percentages under the headline (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "percentag",
+    "row"
+   ]
+  },
+  "E060": {
+   "name": "stock list rows with percent changes beside a vertical photo strip (slide 6)",
+   "aliases": [
+    "stock list rows with green and red percent",
+    "rows with small red and green delta bars",
+    "rows with small red/green delta bars"
+   ],
+   "concepts": [
+    "chang",
+    "list",
+    "percent",
+    "photo",
+    "rows",
+    "stock",
+    "strip",
+    "vertical"
+   ]
+  },
+  "E061": {
+   "name": "film grain over photographic grounds",
+   "aliases": [],
+   "concepts": [
+    "film",
+    "grain",
+    "ground",
+    "photographic"
+   ]
+  },
+  "E062": {
+   "name": "diagonal staircase of rate numerals sized by value, labels beside, one chip-highlighted (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "chip-highlight",
+    "diagonal",
+    "label",
+    "numeral",
+    "rate",
+    "siz",
+    "staircase",
+    "value"
+   ]
+  },
+  "E070": {
+   "name": "stepped bar staircase along the foot",
+   "aliases": [
+    "stepped staircase of bars descending along the cover"
+   ],
+   "concepts": [
+    "bars",
+    "foot",
+    "staircase",
+    "stepp"
+   ]
+  },
+  "E071": {
+   "name": "dashed ghost box with question mark",
+   "aliases": [
+    "dashed outline box with question mark",
+    "dashed box with a question mark",
+    "dashed box with question mark"
+   ],
+   "concepts": [
+    "box",
+    "dashed",
+    "ghost",
+    "mark",
+    "question"
+   ]
+  },
+  "E072": {
+   "name": "tile heat-grid of sector cells",
+   "aliases": [
+    "tile heatmap grid of sector cells",
+    "heat-map tile grid of sectors"
+   ],
+   "concepts": [
+    "cell",
+    "heat-grid",
+    "sector",
+    "tile"
+   ]
+  },
+  "E085": {
+   "name": "two-bar comparison chart",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "comparison",
+    "two-bar"
+   ]
+  },
+  "E087": {
+   "name": "striped band along the foot",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "streak",
+    "strip"
+   ]
+  },
+  "E088": {
+   "name": "big red numeral over short body",
+   "aliases": [
+    "big red numeral beside body text"
+   ],
+   "concepts": [
+    "body",
+    "numeral",
+    "red",
+    "short"
+   ]
+  },
+  "E090": {
+   "name": "ribbed vertical stripe curtain texture in blue",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "curtain",
+    "ribb",
+    "streak",
+    "texture",
+    "vertical"
+   ]
+  },
+  "E091": {
+   "name": "cut-out motorbike rider collage",
+   "aliases": [],
+   "concepts": [
+    "collage",
+    "cut-out",
+    "motorbike",
+    "rider"
+   ]
+  },
+  "E092": {
+   "name": "white card with big percentage",
+   "aliases": [
+    "white card in the lower half under the headline and the big percentage on a full-bleed textured ground (slide 5)"
+   ],
+   "concepts": [
+    "card",
+    "percentage",
+    "white"
+   ]
+  },
+  "E093": {
+   "name": "vertical pinstripe curtain texture along the foot",
+   "aliases": [],
+   "concepts": [
+    "curtain",
+    "foot",
+    "pinstripe",
+    "texture",
+    "vertical"
+   ]
+  },
+  "E095": {
+   "name": "board of topics list with one portrait panel",
+   "aliases": [],
+   "concepts": [
+    "board",
+    "list",
+    "panel",
+    "portrait",
+    "topic"
+   ]
+  },
+  "E096": {
+   "name": "halftone dot portrait of a man",
+   "aliases": [
+    "halftone portrait of a man on the cover",
+    "black and white halftone portrait cut-out on the cover",
+    "cutout portrait photo of an elderly man over a painted brush-stroke collage",
+    "halftone triangle shape behind the figure on the cover",
+    "menacing close-up face of a man with a blade across the eyes",
+    "illustrated painterly portrait character",
+    "chained man portrait",
+    "stern man's face cropped tight at the eyes, same painted character on every slide",
+    "silver rupee symbol blade across the face on cover",
+    "cover clip loop of the face",
+    "masked visor portrait of a woman in black",
+    "visor portrait of a woman in black photo",
+    "duotone portrait of a man in sunglasses",
+    "duotone portrait photo of a man in sunglasses",
+    "duotone portrait of person",
+    "duotone portrait of a person",
+    "framed portrait photo beside a giant numeral",
+    "framed portrait photo beside giant percent numeral",
+    "illustrated face figure with hands at head on cover",
+    "duotone portrait photo beside a giant percent numeral",
+    "giant numeral bleed with percent items beside the photo (slide 5)",
+    "chairman character in a red face at a factory gate pallet"
+   ],
+   "concepts": [
+    "disc",
+    "figure",
+    "halftone",
+    "portrait"
+   ]
+  },
+  "E099": {
+   "name": "dot-matrix wordmark on follow slide",
+   "aliases": [
+    "giant dot-matrix wordmark on the follow slide",
+    "dot-matrix wordmark on the follow slide"
+   ],
+   "concepts": [
+    "dot-matrix",
+    "follow",
+    "wordmark"
+   ]
+  },
+  "E100": {
+   "name": "led dot-matrix display world",
+   "aliases": [],
+   "concepts": [
+    "display",
+    "dot-matrix",
+    "led",
+    "world"
+   ]
+  },
+  "E101": {
+   "name": "dot-matrix giant numerals",
+   "aliases": [],
+   "concepts": [
+    "dot-matrix",
+    "giant",
+    "numeral"
+   ]
+  },
+  "E102": {
+   "name": "two-by-two grid of stat numbers",
+   "aliases": [
+    "two-by-two stat grid"
+   ],
+   "concepts": [
+    "grid",
+    "number",
+    "stat",
+    "two-by-two"
+   ]
+  },
+  "E103": {
+   "name": "full-width halftone eye strip",
+   "aliases": [],
+   "concepts": [
+    "eye",
+    "full-width",
+    "halftone",
+    "strip"
+   ]
+  },
+  "E104": {
+   "name": "two side-by-side date tiles",
+   "aliases": [],
+   "concepts": [
+    "date",
+    "grid",
+    "side-by-side"
+   ]
+  },
+  "E105": {
+   "name": "list of lines in a flip-board column",
+   "aliases": [
+    "flip-board list column",
+    "two-column text list with thin rule lines and small bar segments at the foot (slide 2)",
+    "three column text list with rule dividers"
+   ],
+   "concepts": [
+    "bars",
+    "flip-board",
+    "lin",
+    "list"
+   ]
+  },
+  "E106": {
+   "name": "halftone portrait of a man on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "figure",
+    "halftone",
+    "portrait"
+   ]
+  },
+  "E107": {
+   "name": "halftone dot portrait of a man",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "figure",
+    "halftone",
+    "portrait"
+   ]
+  },
+  "E109": {
+   "name": "cut-out standing figure over painted foliage",
+   "aliases": [
+    "full-length cut-out figure standing on the paint"
+   ],
+   "concepts": [
+    "cut-out",
+    "figure",
+    "foliage",
+    "paint",
+    "stand"
+   ]
+  },
+  "E110": {
+   "name": "letter-excerpt quote card on paper",
+   "aliases": [
+    "shareholder letter quote card with underlined words"
+   ],
+   "concepts": [
+    "card",
+    "document",
+    "letter-excerpt",
+    "quote"
+   ]
+  },
+  "E113": {
+   "name": "black and white halftone portrait cut-out on the cover",
+   "aliases": [],
+   "concepts": [
+    "black",
+    "cover",
+    "cut-out",
+    "halftone",
+    "portrait",
+    "white"
+   ]
+  },
+  "E114": {
+   "name": "grid of painted swatch tiles as a 60-year record",
+   "aliases": [],
+   "concepts": [
+    "grid",
+    "paint",
+    "record",
+    "swatch",
+    "year"
+   ]
+  },
+  "E115": {
+   "name": "thin timeline slider with two values",
+   "aliases": [],
+   "concepts": [
+    "slider",
+    "timeline",
+    "valu"
+   ]
+  },
+  "E116": {
+   "name": "big serif dollar numeral beside a painted strip",
+   "aliases": [],
+   "concepts": [
+    "dollar",
+    "numeral",
+    "paint",
+    "serif",
+    "strip"
+   ]
+  },
+  "E117": {
+   "name": "painted paint-stroke collage band along the foot",
+   "aliases": [],
+   "concepts": [
+    "collage",
+    "foot",
+    "paint",
+    "paint-stroke",
+    "streak"
+   ]
+  },
+  "E118": {
+   "name": "cutout colour portrait photo of an elderly man over a painted collage",
+   "aliases": [],
+   "concepts": [
+    "collage",
+    "colour",
+    "cutout",
+    "elderly",
+    "figure",
+    "paint",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E119": {
+   "name": "isometric cutaway room 3d render",
+   "aliases": [
+    "isometric 3d cutaway room render on cover and several slides",
+    "isometric 3d room cutaway render on cream ground",
+    "isometric 3d room diorama",
+    "isometric 3d cutaway room object on the cover",
+    "isometric 3d room render on cover",
+    "isometric 3d room cutaway",
+    "isometric cutaway room render",
+    "isometric cutaway room 3d render on cover"
+   ],
+   "concepts": [
+    "cutaway",
+    "d",
+    "isometric",
+    "render",
+    "room"
+   ]
+  },
+  "E120": {
+   "name": "room cropped into the corner of a slide",
+   "aliases": [
+    "room cropped into a slide corner",
+    "3d room object cropped in a corner of slide 2",
+    "3d render object cropped at slide corner",
+    "room corner render cropped at the foot",
+    "room cropped into a corner",
+    "3d rendered photo-real object picture"
+   ],
+   "concepts": [
+    "corner",
+    "cropp",
+    "room"
+   ]
+  },
+  "E121": {
+   "name": "horizontal progress bars with a percent numeral",
+   "aliases": [
+    "two horizontal progress bars with big percent",
+    "paired labelled progress bars with giant percent numerals on a dark ground",
+    "paired horizontal progress bars",
+    "two horizontal progress bars",
+    "two horizontal progress bars with percentages",
+    "horizontal progress bars with percent numerals"
+   ],
+   "concepts": [
+    "bars",
+    "horizontal",
+    "numeral",
+    "percent",
+    "progres"
+   ]
+  },
+  "E122": {
+   "name": "headline top-left over art at the foot",
+   "aliases": [
+    "headline top-left over paragraph over art bleeding bottom-right",
+    "headline over body over art at the foot"
+   ],
+   "concepts": [
+    "art",
+    "foot",
+    "headline",
+    "top-left"
+   ]
+  },
+  "E133": {
+   "name": "huge rupee numeral over small body",
+   "aliases": [
+    "huge numeral over small body lines"
+   ],
+   "concepts": [
+    "body",
+    "huge",
+    "numeral",
+    "rupee"
+   ]
+  },
+  "E139": {
+   "name": "halftone dot texture ground over the whole frame",
+   "aliases": [
+    "ring lens over a window"
+   ],
+   "concepts": [
+    "disc",
+    "frame",
+    "ground",
+    "halftone",
+    "texture",
+    "whole"
+   ]
+  },
+  "E141": {
+   "name": "giant index numeral with a lime percentage chip under it (slide 2)",
+   "aliases": [
+    "lime chip on the index numeral",
+    "giant index numeral with a lime percentage chip under it"
+   ],
+   "concepts": [
+    "chip",
+    "giant",
+    "index",
+    "it",
+    "lime",
+    "numeral",
+    "percentage"
+   ]
+  },
+  "E142": {
+   "name": "two stacked giant percentage numerals over a red dot ground (slide 3)",
+   "aliases": [
+    "two stacked giant percentages on hatch red",
+    "two stacked giant percentage numerals over a red dot ground",
+    "stacked grey coil rings"
+   ],
+   "concepts": [
+    "disc",
+    "giant",
+    "ground",
+    "numeral",
+    "percentage",
+    "red",
+    "stack"
+   ]
+  },
+  "E143": {
+   "name": "white text panel card floating over the red ground with a lime follow line under it (slide 3)",
+   "aliases": [
+    "white text panel floating over the red ground with a lime follow line under it",
+    "follow card overlapping the text card"
+   ],
+   "concepts": [
+    "card",
+    "float",
+    "follow",
+    "ground",
+    "it",
+    "lime",
+    "line",
+    "panel",
+    "red",
+    "text",
+    "white"
+   ]
+  },
+  "E149": {
+   "name": "red halftone band across the upper half of the slide",
+   "aliases": [
+    "red halftone band carrying the day's line over a giant index numeral",
+    "red halftone band across the upper half carrying the day's line over a giant index numeral"
+   ],
+   "concepts": [
+    "halftone",
+    "red",
+    "streak"
+   ]
+  },
+  "E151": {
+   "name": "ruled two-column table of closes with magnitude bars",
+   "aliases": [
+    "ruled two-column table of index rows with thin magnitude bars at the foot",
+    "small stat table of index rows",
+    "headline over ruled table of index rows"
+   ],
+   "concepts": [
+    "bars",
+    "clos",
+    "magnitude",
+    "rul",
+    "table",
+    "two-column"
+   ]
+  },
+  "E153": {
+   "name": "body set in white ink in two columns on the hot halftone",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "halftone",
+    "hot",
+    "ink",
+    "set",
+    "white"
+   ]
+  },
+  "E154": {
+   "name": "one split sheet, lime winners beside red fallers",
+   "aliases": [
+    "one split sheet, lime winners beside red fallers, four company rows"
+   ],
+   "concepts": [
+    "faller",
+    "lime",
+    "red",
+    "sheet",
+    "split",
+    "winner"
+   ]
+  },
+  "E155": {
+   "name": "steel print plate with a ruled ledger of flows and lime arrows",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "flow",
+    "ledger",
+    "lime",
+    "plate",
+    "print",
+    "rul",
+    "steel"
+   ]
+  },
+  "E156": {
+   "name": "rupee stamp in lime outline",
+   "aliases": [],
+   "concepts": [
+    "lime",
+    "outline",
+    "rupee",
+    "stamp"
+   ]
+  },
+  "E157": {
+   "name": "closing line set at the top of the plate",
+   "aliases": [],
+   "concepts": [
+    "clos",
+    "line",
+    "plate",
+    "set"
+   ]
+  },
+  "E158": {
+   "name": "follow card on a signpost with a small printed disc at its head",
+   "aliases": [
+    "white follow card on a black post with a small printed disc at its head"
+   ],
+   "concepts": [
+    "card",
+    "disc",
+    "follow",
+    "head",
+    "print",
+    "signpost"
+   ]
+  },
+  "E159": {
+   "name": "red halftone band carrying the day's line over a giant index numeral",
+   "aliases": [],
+   "concepts": [
+    "carry",
+    "day",
+    "giant",
+    "halftone",
+    "index",
+    "line",
+    "numeral",
+    "red",
+    "s",
+    "streak"
+   ]
+  },
+  "E162": {
+   "name": "night starfield ground of white dots on navy",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "ground",
+    "navy",
+    "starfield",
+    "time",
+    "white"
+   ]
+  },
+  "E163": {
+   "name": "pale pink dotted ground",
+   "aliases": [
+    "one pale pink ground on every slide",
+    "single pale pink ground on every slide"
+   ],
+   "concepts": [
+    "dashed",
+    "ground",
+    "pale",
+    "pink"
+   ]
+  },
+  "E164": {
+   "name": "bold serif headline across the top of a light ground above content cards",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bold",
+    "card",
+    "content",
+    "ground",
+    "headline",
+    "light",
+    "serif"
+   ]
+  },
+  "E165": {
+   "name": "red halftone band across the upper half carrying the day's line over a giant index numeral",
+   "aliases": [],
+   "concepts": [
+    "carry",
+    "day",
+    "giant",
+    "halftone",
+    "index",
+    "line",
+    "numeral",
+    "red",
+    "s",
+    "streak"
+   ]
+  },
+  "E167": {
+   "name": "duotone building photo",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "photo"
+   ]
+  },
+  "E168": {
+   "name": "large cropped bank-branch sign over a storefront",
+   "aliases": [],
+   "concepts": [
+    "bank-branch",
+    "cropp",
+    "sign",
+    "storefront"
+   ]
+  },
+  "E169": {
+   "name": "outlined diagonal zigzag arrow over a storefront",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "diagonal",
+    "outlin",
+    "storefront",
+    "zigzag"
+   ]
+  },
+  "E170": {
+   "name": "rough-cut full-width photographic strip",
+   "aliases": [],
+   "concepts": [
+    "full-width",
+    "photographic",
+    "rough-cut",
+    "strip"
+   ]
+  },
+  "E171": {
+   "name": "serif headline stacked at the foot under the photo strip",
+   "aliases": [
+    "headline and rows of figures over picture foot, same stack as midday-2026-12-11 slide 05",
+    "headline and rows of figures over picture foot",
+    "headline over big figures rows (slide 6)",
+    "headline over two figure rows with percent growth (slide 6)",
+    "figure rows with growth"
+   ],
+   "concepts": [
+    "foot",
+    "headline",
+    "photo",
+    "serif",
+    "stack",
+    "strip"
+   ]
+  },
+  "E172": {
+   "name": "upper-half halftone dot band behind the index figure",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "figure",
+    "halftone",
+    "index",
+    "streak",
+    "upper-half"
+   ]
+  },
+  "E173": {
+   "name": "tilted crop of the bank sign in the upper right",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "crop",
+    "sign",
+    "tilt"
+   ]
+  },
+  "E174": {
+   "name": "four short horizontal bars within tiles",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "four",
+    "grid",
+    "horizontal",
+    "short",
+    "within"
+   ]
+  },
+  "E175": {
+   "name": "angled share-price sticker beside the return figure",
+   "aliases": [],
+   "concepts": [
+    "angl",
+    "figure",
+    "return",
+    "share-price",
+    "sticker"
+   ]
+  },
+  "E197": {
+   "name": "two numbers side by side over a render",
+   "aliases": [],
+   "concepts": [
+    "number",
+    "render",
+    "side"
+   ]
+  },
+  "E198": {
+   "name": "framed render card with caption",
+   "aliases": [],
+   "concepts": [
+    "caption",
+    "card",
+    "frame",
+    "render"
+   ]
+  },
+  "E199": {
+   "name": "big negative percent headline over three thumbnail tiles",
+   "aliases": [],
+   "concepts": [
+    "grid",
+    "headline",
+    "negative",
+    "percent",
+    "thumbnail"
+   ]
+  },
+  "E200": {
+   "name": "tall house render at the right edge",
+   "aliases": [],
+   "concepts": [
+    "edge",
+    "house",
+    "render",
+    "tall"
+   ]
+  },
+  "E201": {
+   "name": "small house render on the closing slide",
+   "aliases": [
+    "small house render on closing slide"
+   ],
+   "concepts": [
+    "clos",
+    "house",
+    "render"
+   ]
+  },
+  "E203": {
+   "name": "full-bleed room render behind headline and body",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "full-ble",
+    "headline",
+    "render",
+    "room"
+   ]
+  },
+  "E204": {
+   "name": "furry blue creature character with a torch on the cover",
+   "aliases": [
+    "furry blue creature with a torch on the cover"
+   ],
+   "concepts": [
+    "blue",
+    "cover",
+    "creature",
+    "figure",
+    "furry",
+    "torch"
+   ]
+  },
+  "E205": {
+   "name": "creature peeking eyes cropped at the foot of slides",
+   "aliases": [
+    "creature eyes peeking cropped at the foot",
+    "eyes strip cropped at the foot"
+   ],
+   "concepts": [
+    "creature",
+    "cropp",
+    "eyes",
+    "foot",
+    "peek"
+   ]
+  },
+  "E206": {
+   "name": "torch spotlight beam",
+   "aliases": [],
+   "concepts": [
+    "beam",
+    "spotlight",
+    "torch"
+   ]
+  },
+  "E207": {
+   "name": "ranked list of big negative numerals",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "negative",
+    "numeral",
+    "rank"
+   ]
+  },
+  "E208": {
+   "name": "white deal card over a photo",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "deal",
+    "photo",
+    "white"
+   ]
+  },
+  "E209": {
+   "name": "solid orange closing slide with follow box",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "clos",
+    "follow",
+    "orange",
+    "solid"
+   ]
+  },
+  "E210": {
+   "name": "angled keyboard key cap cut off at the bottom right with the number painted on its top",
+   "aliases": [],
+   "concepts": [
+    "angl",
+    "cap",
+    "cut",
+    "key",
+    "keyboard",
+    "number",
+    "off",
+    "paint"
+   ]
+  },
+  "E211": {
+   "name": "three floating keyboard key caps staggered under index labels",
+   "aliases": [],
+   "concepts": [
+    "caps",
+    "float",
+    "index",
+    "key",
+    "keyboard",
+    "label",
+    "stagger"
+   ]
+  },
+  "E212": {
+   "name": "two rows of tiny rotated squares showing market breadth",
+   "aliases": [],
+   "concepts": [
+    "breadth",
+    "market",
+    "rotat",
+    "rows",
+    "show",
+    "squar",
+    "tiny"
+   ]
+  },
+  "E213": {
+   "name": "keyboard key cap with transparent duplicates descending to the right",
+   "aliases": [],
+   "concepts": [
+    "cap",
+    "descend",
+    "duplicat",
+    "key",
+    "keyboard",
+    "transparent"
+   ]
+  },
+  "E214": {
+   "name": "vertical rule with short square markers beside deal rows",
+   "aliases": [],
+   "concepts": [
+    "deal",
+    "marker",
+    "rows",
+    "rule",
+    "short",
+    "square",
+    "vertical"
+   ]
+  },
+  "E215": {
+   "name": "two equal money columns with labels over numerals and thin rules on top",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "equal",
+    "label",
+    "money",
+    "numeral",
+    "rul"
+   ]
+  },
+  "E216": {
+   "name": "closing line below two money columns",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "below",
+    "clos",
+    "line",
+    "money"
+   ]
+  },
+  "E217": {
+   "name": "transformer shop floor photo across the upper half fading into a caption at the foot",
+   "aliases": [],
+   "concepts": [
+    "caption",
+    "fad",
+    "foot",
+    "photo",
+    "shop",
+    "transformer"
+   ]
+  },
+  "E218": {
+   "name": "dark and light alternating grounds before a solid follow card",
+   "aliases": [
+    "alternating light and dark slides before a solid follow card",
+    "dark and light alternating slides before a solid green follow card",
+    "dark and light slides alternating before a solid cream follow slide",
+    "solid pale green follow card"
+   ],
+   "concepts": [
+    "alternat",
+    "before",
+    "card",
+    "dark",
+    "follow",
+    "ground",
+    "light",
+    "solid"
+   ]
+  },
+  "E219": {
+   "name": "diagonal iridescent insets in the peer bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "diagonal",
+    "inset",
+    "iridescent",
+    "peer"
+   ]
+  },
+  "E220": {
+   "name": "oversized ghosted keyboard key cap cropped off the right edge of the deal list",
+   "aliases": [],
+   "concepts": [
+    "cap",
+    "cropp",
+    "deal",
+    "edge",
+    "ghost",
+    "key",
+    "keyboard",
+    "list",
+    "off",
+    "oversiz"
+   ]
+  },
+  "E221": {
+   "name": "classical robed statue raising a lamp from a carved column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "carv",
+    "classical",
+    "lamp",
+    "rais",
+    "rob",
+    "statue"
+   ]
+  },
+  "E222": {
+   "name": "cropped crowd along the foot",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "crowd",
+    "foot"
+   ]
+  },
+  "E223": {
+   "name": "carved column capital entering from bottom right",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "capital",
+    "carv",
+    "enter"
+   ]
+  },
+  "E224": {
+   "name": "side-by-side rupee amounts above small labels",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "amount",
+    "label",
+    "rupee",
+    "side-by-side"
+   ]
+  },
+  "E225": {
+   "name": "slim standing statue on right beside body copy",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "copy",
+    "slim",
+    "stand",
+    "statue"
+   ]
+  },
+  "E227": {
+   "name": "soft mask fading sculpture into the ground",
+   "aliases": [],
+   "concepts": [
+    "fad",
+    "ground",
+    "mask",
+    "sculpture"
+   ]
+  },
+  "E229": {
+   "name": "waffle grid of picture squares with one fraction highlighted",
+   "aliases": [],
+   "concepts": [
+    "fraction",
+    "grid",
+    "highlight",
+    "photo",
+    "squar",
+    "waffle"
+   ]
+  },
+  "E230": {
+   "name": "grid of repeated lamp photographs used as a proportion",
+   "aliases": [],
+   "concepts": [
+    "grid",
+    "lamp",
+    "photo",
+    "proportion",
+    "repeat",
+    "used"
+   ]
+  },
+  "E231": {
+   "name": "electrical pylon and overhead cable photo running through the middle",
+   "aliases": [],
+   "concepts": [
+    "cable",
+    "electrical",
+    "middle",
+    "overhead",
+    "photo",
+    "pylon",
+    "runn",
+    "through"
+   ]
+  },
+  "E233": {
+   "name": "two text columns of financial comparison at the base of a photo",
+   "aliases": [
+    "two comparison columns on a solid inset across the base of a photo"
+   ],
+   "concepts": [
+    "bars",
+    "comparison",
+    "financial",
+    "foot",
+    "photo",
+    "text"
+   ]
+  },
+  "E235": {
+   "name": "soft vignette around an isolated lamp",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "isolat",
+    "lamp",
+    "vignette"
+   ]
+  },
+  "E236": {
+   "name": "concentric dotted rings revolving around the lamp",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "concentric",
+    "dashed",
+    "disc",
+    "lamp",
+    "revolv"
+   ]
+  },
+  "E237": {
+   "name": "ruled follow panel with an edge highlight",
+   "aliases": [],
+   "concepts": [
+    "edge",
+    "follow",
+    "highlight",
+    "panel",
+    "rul"
+   ]
+  },
+  "E238": {
+   "name": "light rectangle with two cash-flow steps",
+   "aliases": [],
+   "concepts": [
+    "cash-flow",
+    "light",
+    "rectangle",
+    "step"
+   ]
+  },
+  "E239": {
+   "name": "broad sash and hand close-up fading into the lower half",
+   "aliases": [],
+   "concepts": [
+    "broad",
+    "close-up",
+    "fad",
+    "hand",
+    "sash"
+   ]
+  },
+  "E240": {
+   "name": "soft diagonal wash rising from a lower corner",
+   "aliases": [],
+   "concepts": [
+    "corner",
+    "diagonal",
+    "ris",
+    "wash"
+   ]
+  },
+  "E241": {
+   "name": "ruled document excerpt over a partial column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "document",
+    "excerpt",
+    "partial",
+    "rul"
+   ]
+  },
+  "E242": {
+   "name": "painted stage showman holding two software jars between tightrope performers",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "hold",
+    "jars",
+    "paint",
+    "performer",
+    "showman",
+    "software",
+    "stage",
+    "tightrope"
+   ]
+  },
+  "E243": {
+   "name": "double printed rule between a headline and the lower-stage painting",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "double",
+    "headline",
+    "lower-stage",
+    "paint",
+    "print",
+    "rule"
+   ]
+  },
+  "E244": {
+   "name": "giant single figure over a faded close crop of the showman’s jacket and above explanatory copy",
+   "aliases": [
+    "faded close crop of the showman’s jacket behind a giant numeral"
+   ],
+   "concepts": [
+    "above",
+    "close",
+    "copy",
+    "crop",
+    "explanatory",
+    "fad",
+    "figure",
+    "giant",
+    "jacket",
+    "s",
+    "showman",
+    "single"
+   ]
+  },
+  "E245": {
+   "name": "slanted crop window of a painted figure and jar beside a narrow body column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "crop",
+    "figure",
+    "frame",
+    "jar",
+    "narrow",
+    "paint",
+    "slant"
+   ]
+  },
+  "E247": {
+   "name": "faded stage decoration printed underneath the lower body copy",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "copy",
+    "decoration",
+    "fad",
+    "print",
+    "stage",
+    "underneath"
+   ]
+  },
+  "E249": {
+   "name": "close-up painted face and brimmed hat behind a headline plate",
+   "aliases": [
+    "portrait photo beside headline",
+    "framed portrait beside a headline",
+    "figure portrait with spirit level on head, headline over foot",
+    "large engraved purple-ink moose portrait in cream frame",
+    "centred poster headline over a portrait over a swipe pill"
+   ],
+   "concepts": [
+    "brimm",
+    "close-up",
+    "hat",
+    "headline",
+    "paint",
+    "plate",
+    "portrait"
+   ]
+  },
+  "E250": {
+   "name": "small follow line between two printed rules",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "follow",
+    "line",
+    "print",
+    "rul"
+   ]
+  },
+  "E251": {
+   "name": "close-up painted face and brimmed hat behind a headline plate",
+   "aliases": [],
+   "concepts": [
+    "brimm",
+    "close-up",
+    "hat",
+    "headline",
+    "paint",
+    "plate",
+    "portrait"
+   ]
+  },
+  "E252": {
+   "name": "painted tightrope juggler cropped behind a headline plate",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "headline",
+    "juggler",
+    "paint",
+    "plate",
+    "tightrope"
+   ]
+  },
+  "E253": {
+   "name": "horizontal date rail on a strip of carved proscenium ornament",
+   "aliases": [],
+   "concepts": [
+    "carv",
+    "date",
+    "horizontal",
+    "ornament",
+    "proscenium",
+    "rail",
+    "strip"
+   ]
+  },
+  "E254": {
+   "name": "top hat raised in salute over a painted showman",
+   "aliases": [],
+   "concepts": [
+    "hat",
+    "paint",
+    "rais",
+    "salute",
+    "showman"
+   ]
+  },
+  "E255": {
+   "name": "horse-drawn glass circus wagon receding along a dusty road",
+   "aliases": [],
+   "concepts": [
+    "circu",
+    "dusty",
+    "glas",
+    "horse-drawn",
+    "reced",
+    "road",
+    "wagon"
+   ]
+  },
+  "E256": {
+   "name": "circus tent and sculpted clouds behind a departing caravan",
+   "aliases": [],
+   "concepts": [
+    "caravan",
+    "circu",
+    "cloud",
+    "depart",
+    "sculpt",
+    "tent"
+   ]
+  },
+  "E257": {
+   "name": "giant funding figure across the top above an illustration",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "figure",
+    "fund",
+    "giant",
+    "illustration"
+   ]
+  },
+  "E258": {
+   "name": "showman and two apprentices tuning an automaton at a workbench",
+   "aliases": [],
+   "concepts": [
+    "apprentic",
+    "automaton",
+    "showman",
+    "tun",
+    "workbench"
+   ]
+  },
+  "E259": {
+   "name": "curtain opening over a workshop",
+   "aliases": [],
+   "concepts": [
+    "curtain",
+    "open",
+    "workshop"
+   ]
+  },
+  "E261": {
+   "name": "tiny brass automaton on a steel gantry with telegram wires",
+   "aliases": [
+    "tiny brass automaton on a steel gantry with telecom wires"
+   ],
+   "concepts": [
+    "automaton",
+    "bras",
+    "gantry",
+    "steel",
+    "telegram",
+    "tiny",
+    "wir"
+   ]
+  },
+  "E262": {
+   "name": "network masts connected by sagging lit cables",
+   "aliases": [],
+   "concepts": [
+    "cabl",
+    "connect",
+    "lit",
+    "mast",
+    "network",
+    "sagg"
+   ]
+  },
+  "E263": {
+   "name": "door swung open by a gloved hand",
+   "aliases": [],
+   "concepts": [
+    "door",
+    "glov",
+    "hand",
+    "open",
+    "swung"
+   ]
+  },
+  "E264": {
+   "name": "spill of stage light across floorboards through a doorway",
+   "aliases": [],
+   "concepts": [
+    "doorway",
+    "floorboard",
+    "light",
+    "spill",
+    "stage",
+    "through"
+   ]
+  },
+  "E265": {
+   "name": "letterpress bill pinned to rough boards",
+   "aliases": [],
+   "concepts": [
+    "bill",
+    "board",
+    "letterpres",
+    "pinn",
+    "rough"
+   ]
+  },
+  "E267": {
+   "name": "hands passing a brass automaton through a wagon window",
+   "aliases": [],
+   "concepts": [
+    "automaton",
+    "bras",
+    "frame",
+    "hand",
+    "pass",
+    "through",
+    "wagon"
+   ]
+  },
+  "E269": {
+   "name": "faint city skyline at the end of a road",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "faint",
+    "road",
+    "skyline"
+   ]
+  },
+  "E270": {
+   "name": "paired harnessed horses with brass collar medallions",
+   "aliases": [],
+   "concepts": [
+    "bras",
+    "coin",
+    "collar",
+    "harness",
+    "hors",
+    "pair"
+   ]
+  },
+  "E271": {
+   "name": "stone city gate behind an object handoff",
+   "aliases": [],
+   "concepts": [
+    "gate",
+    "handoff",
+    "object",
+    "skyline",
+    "stone"
+   ]
+  },
+  "E274": {
+   "name": "white margin for copy beside a painted workshop",
+   "aliases": [],
+   "concepts": [
+    "copy",
+    "for",
+    "margin",
+    "paint",
+    "white",
+    "workshop"
+   ]
+  },
+  "E275": {
+   "name": "scene shading behind type",
+   "aliases": [],
+   "concepts": [
+    "scene",
+    "shad",
+    "type"
+   ]
+  },
+  "E277": {
+   "name": "blank ticket with a perforated edge laid on rough paper",
+   "aliases": [],
+   "concepts": [
+    "blank",
+    "document",
+    "edge",
+    "laid",
+    "perforat",
+    "rough"
+   ]
+  },
+  "E278": {
+   "name": "paired galvanized advertising frames with a single bell printed across their shared mullion",
+   "aliases": [],
+   "concepts": [
+    "advertis",
+    "bell",
+    "fram",
+    "galvaniz",
+    "mullion",
+    "pair",
+    "print",
+    "shar",
+    "single"
+   ]
+  },
+  "E279": {
+   "name": "garden hedge and turf as the outdoor poster world",
+   "aliases": [],
+   "concepts": [
+    "garden",
+    "hedge",
+    "outdoor",
+    "poster",
+    "turf",
+    "world"
+   ]
+  },
+  "E280": {
+   "name": "heavy black ink outlines of bells and household objects on matte paper",
+   "aliases": [],
+   "concepts": [
+    "bell",
+    "black",
+    "document",
+    "heavy",
+    "household",
+    "ink",
+    "matte",
+    "object",
+    "outlin"
+   ]
+  },
+  "E281": {
+   "name": "two columns of market snapshots on an inset poster sheet",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "inset",
+    "market",
+    "poster",
+    "sheet",
+    "snapshot"
+   ]
+  },
+  "E282": {
+   "name": "ticket slip beside a cash register with a curling receipt",
+   "aliases": [],
+   "concepts": [
+    "cash",
+    "curl",
+    "document",
+    "register",
+    "slip"
+   ]
+  },
+  "E283": {
+   "name": "plain rectangular text panel across the middle or upper part of a photograph",
+   "aliases": [
+    "tall picture panel on the right beside text",
+    "tall picture panel beside text"
+   ],
+   "concepts": [
+    "middle",
+    "panel",
+    "part",
+    "photo",
+    "plain",
+    "rectangular",
+    "text"
+   ]
+  },
+  "E284": {
+   "name": "horizontal bell-ended tracks inside an outdoor frame",
+   "aliases": [],
+   "concepts": [
+    "bell-end",
+    "frame",
+    "horizontal",
+    "inside",
+    "outdoor",
+    "track"
+   ]
+  },
+  "E285": {
+   "name": "staggered clothing posters receding along a dockside walkway at ground level",
+   "aliases": [],
+   "concepts": [
+    "cloth",
+    "dockside",
+    "ground",
+    "level",
+    "poster",
+    "reced",
+    "stagger",
+    "walkway"
+   ]
+  },
+  "E286": {
+   "name": "translucent rectangular scrim over a dockside photograph",
+   "aliases": [],
+   "concepts": [
+    "dockside",
+    "photo",
+    "rectangular",
+    "scrim",
+    "translucent"
+   ]
+  },
+  "E287": {
+   "name": "four paired industry posters arranged as a two-by-two display",
+   "aliases": [
+    "four paired industry posters arranged as a tall two-by-two display on the left of copy"
+   ],
+   "concepts": [
+    "arrang",
+    "display",
+    "four",
+    "industry",
+    "pair",
+    "poster",
+    "two-by-two"
+   ]
+  },
+  "E288": {
+   "name": "outlined pumpjack and tank drawings inside separate poster windows",
+   "aliases": [
+    "outlined crane, refinery, tank and pumpjack in separate poster windows"
+   ],
+   "concepts": [
+    "drawing",
+    "frame",
+    "inside",
+    "outlin",
+    "poster",
+    "pumpjack",
+    "separate",
+    "tank"
+   ]
+  },
+  "E289": {
+   "name": "staggered a-frame signboards beside a garden path",
+   "aliases": [],
+   "concepts": [
+    "a-frame",
+    "garden",
+    "path",
+    "signboard",
+    "stagger"
+   ]
+  },
+  "E290": {
+   "name": "plain left inset listing three times beside outdoor signboards",
+   "aliases": [],
+   "concepts": [
+    "inset",
+    "list",
+    "outdoor",
+    "plain",
+    "signboard",
+    "tim"
+   ]
+  },
+  "E291": {
+   "name": "single corner bell on a close crop of poster paper",
+   "aliases": [],
+   "concepts": [
+    "bell",
+    "close",
+    "corner",
+    "crop",
+    "document",
+    "poster",
+    "single"
+   ]
+  },
+  "E292": {
+   "name": "centered narrow photograph below a full-width text block",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "block",
+    "center",
+    "full-width",
+    "narrow",
+    "photo",
+    "text"
+   ]
+  },
+  "E293": {
+   "name": "vertically displaced halves of one printed bell inside the two frame interiors",
+   "aliases": [],
+   "concepts": [
+    "bell",
+    "displac",
+    "frame",
+    "halv",
+    "inside",
+    "interior",
+    "print",
+    "vertically"
+   ]
+  },
+  "E294": {
+   "name": "bolt-fastened brushed metal rating plate in extreme close-up",
+   "aliases": [],
+   "concepts": [
+    "bolt-fasten",
+    "brush",
+    "close-up",
+    "extreme",
+    "metal",
+    "plate",
+    "rat"
+   ]
+  },
+  "E295": {
+   "name": "giant yearly fee across a light inset above its prose",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "fee",
+    "giant",
+    "inset",
+    "light",
+    "prose",
+    "yearly"
+   ]
+  },
+  "E296": {
+   "name": "rectangular headline plates placed against edge-to-edge infrastructure photography",
+   "aliases": [],
+   "concepts": [
+    "against",
+    "edge-to-edge",
+    "headline",
+    "infrastructure",
+    "photography",
+    "plac",
+    "plat",
+    "rectangular"
+   ]
+  },
+  "E298": {
+   "name": "two vertically stacked rectangular photo fragments separated by a narrow gutter",
+   "aliases": [
+    "stacked horizontal photo fragments separated by narrow gutters"
+   ],
+   "concepts": [
+    "fragment",
+    "gutter",
+    "narrow",
+    "photo",
+    "rectangular",
+    "separat",
+    "stack",
+    "vertically"
+   ]
+  },
+  "E299": {
+   "name": "full-width follow block above a pylon landscape",
+   "aliases": [
+    "full-width follow block above the connected cables"
+   ],
+   "concepts": [
+    "above",
+    "block",
+    "follow",
+    "full-width",
+    "landscape",
+    "pylon"
+   ]
+  },
+  "E300": {
+   "name": "unstrung gap between two steel lattice towers over furrowed farmland",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "farmland",
+    "furrow",
+    "gap",
+    "grid",
+    "skyline",
+    "steel",
+    "unstrung"
+   ]
+  },
+  "E301": {
+   "name": "aerial power corridor showing lattice tower footings",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "corridor",
+    "footing",
+    "grid",
+    "power",
+    "show",
+    "skyline"
+   ]
+  },
+  "E302": {
+   "name": "steel trusses and wooden cable reels spread out in a site yard",
+   "aliases": [],
+   "concepts": [
+    "cable",
+    "out",
+    "reel",
+    "site",
+    "spread",
+    "steel",
+    "truss",
+    "wooden",
+    "yard"
+   ]
+  },
+  "E303": {
+   "name": "hard hat and open worksheet on a site table",
+   "aliases": [],
+   "concepts": [
+    "hat",
+    "open",
+    "site",
+    "table",
+    "worksheet"
+   ]
+  },
+  "E304": {
+   "name": "close crop of ceramic insulators and clipped-on cables at a crossarm",
+   "aliases": [],
+   "concepts": [
+    "cabl",
+    "ceramic",
+    "clipped-on",
+    "close",
+    "crop",
+    "crossarm",
+    "insulator"
+   ]
+  },
+  "E305": {
+   "name": "lineworker halfway up a steel mast beside a hanging rope",
+   "aliases": [],
+   "concepts": [
+    "halfway",
+    "hang",
+    "lineworker",
+    "mast",
+    "rope",
+    "steel",
+    "up"
+   ]
+  },
+  "E308": {
+   "name": "laptop screen rim light on a face",
+   "aliases": [],
+   "concepts": [
+    "laptop",
+    "light",
+    "portrait",
+    "rim",
+    "screen"
+   ]
+  },
+  "E315": {
+   "name": "cropped toothed gear on the right edge beside a date list",
+   "aliases": [
+    "giant gear cropped at the right edge"
+   ],
+   "concepts": [
+    "cropp",
+    "date",
+    "edge",
+    "gear",
+    "list",
+    "tooth"
+   ]
+  },
+  "E317": {
+   "name": "laptop screen rim light on a face",
+   "aliases": [],
+   "concepts": [
+    "laptop",
+    "light",
+    "portrait",
+    "rim",
+    "screen"
+   ]
+  },
+  "E319": {
+   "name": "five narrow documentary photo strips in a single horizontal band",
+   "aliases": [],
+   "concepts": [
+    "documentary",
+    "five",
+    "horizontal",
+    "narrow",
+    "photo",
+    "single",
+    "streak",
+    "strip"
+   ]
+  },
+  "E320": {
+   "name": "distant walking silhouette with striped floor trails and lifting objects",
+   "aliases": [],
+   "concepts": [
+    "distant",
+    "foot",
+    "lift",
+    "object",
+    "silhouette",
+    "streak",
+    "strip",
+    "walk"
+   ]
+  },
+  "E321": {
+   "name": "pile of gears and auto parts across the top with a big numeral below",
+   "aliases": [],
+   "concepts": [
+    "auto",
+    "below",
+    "gear",
+    "numeral",
+    "part",
+    "pile"
+   ]
+  },
+  "E322": {
+   "name": "dark industrial photo strip above a list of filings",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "dark",
+    "filing",
+    "industrial",
+    "list",
+    "photo",
+    "strip"
+   ]
+  },
+  "E323": {
+   "name": "lone figure walking toward a horizon on a pier",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "horizon",
+    "lone",
+    "pier",
+    "toward",
+    "walk"
+   ]
+  },
+  "E324": {
+   "name": "dark follow box over body text",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "box",
+    "dark",
+    "follow",
+    "text"
+   ]
+  },
+  "E326": {
+   "name": "two big index numerals stacked under a headline with small labels",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "index",
+    "label",
+    "numeral",
+    "stack"
+   ]
+  },
+  "E327": {
+   "name": "tortoise holding a trophy with concrete floors stacked into its shell",
+   "aliases": [],
+   "concepts": [
+    "concrete",
+    "foot",
+    "hold",
+    "shell",
+    "stack",
+    "tortoise",
+    "trophy"
+   ]
+  },
+  "E328": {
+   "name": "lattice crane with a suspended girder on the tortoise shell",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "girder",
+    "grid",
+    "shell",
+    "suspend",
+    "tortoise"
+   ]
+  },
+  "E329": {
+   "name": "hare carrying two paper grocery bags beside the builder",
+   "aliases": [],
+   "concepts": [
+    "bags",
+    "builder",
+    "carry",
+    "document",
+    "grocery",
+    "hare"
+   ]
+  },
+  "E330": {
+   "name": "parallel crosshatching on paper across engraved scenes",
+   "aliases": [],
+   "concepts": [
+    "crosshatch",
+    "document",
+    "engrav",
+    "parallel",
+    "scen"
+   ]
+  },
+  "E331": {
+   "name": "racetrack lanes stacked vertically with the two animal racers",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "lan",
+    "racer",
+    "racetrack",
+    "stack",
+    "vertically"
+   ]
+  },
+  "E332": {
+   "name": "two thin comparison bars as lane lengths on the racetrack",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "comparison",
+    "lane",
+    "length",
+    "racetrack"
+   ]
+  },
+  "E333": {
+   "name": "paired small figures printed beside their values in two columns",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "figure",
+    "pair",
+    "print",
+    "valu"
+   ]
+  },
+  "E334": {
+   "name": "crane and girder shown at the edge of a partly built concrete floor",
+   "aliases": [],
+   "concepts": [
+    "built",
+    "concrete",
+    "crane",
+    "edge",
+    "foot",
+    "girder",
+    "partly",
+    "shown"
+   ]
+  },
+  "E335": {
+   "name": "landscape of repeating concrete floor bays and rebar",
+   "aliases": [],
+   "concepts": [
+    "bays",
+    "concrete",
+    "foot",
+    "landscape",
+    "rebar",
+    "repeat"
+   ]
+  },
+  "E336": {
+   "name": "dark reverse engraving of packets and soap boxes on a diagonal shop shelf",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "dark",
+    "diagonal",
+    "engrav",
+    "packet",
+    "reverse",
+    "shelf",
+    "shop",
+    "soap"
+   ]
+  },
+  "E337": {
+   "name": "toothed boring machine cutter head in a framed drawing",
+   "aliases": [],
+   "concepts": [
+    "bor",
+    "cutter",
+    "draw",
+    "frame",
+    "head",
+    "machine",
+    "tooth"
+   ]
+  },
+  "E338": {
+   "name": "stacked paper grocery bags and packages in a framed store shelf",
+   "aliases": [],
+   "concepts": [
+    "bags",
+    "document",
+    "frame",
+    "grocery",
+    "packag",
+    "shelf",
+    "stack",
+    "store"
+   ]
+  },
+  "E339": {
+   "name": "paired adjoining engraving frames with captions and returns below",
+   "aliases": [],
+   "concepts": [
+    "adjoin",
+    "below",
+    "caption",
+    "engrav",
+    "fram",
+    "pair",
+    "return"
+   ]
+  },
+  "E340": {
+   "name": "road with furrows converging behind two walking animal figures",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "converg",
+    "figure",
+    "furrow",
+    "road",
+    "walk"
+   ]
+  },
+  "E341": {
+   "name": "pale paper strips over an illustrated spending comparison",
+   "aliases": [],
+   "concepts": [
+    "comparison",
+    "document",
+    "illustrat",
+    "pale",
+    "spend",
+    "strip"
+   ]
+  },
+  "E342": {
+   "name": "inset border embossed around an oversized paper tag",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "document",
+    "emboss",
+    "frame",
+    "inset",
+    "oversiz",
+    "tag"
+   ]
+  },
+  "E343": {
+   "name": "rectangular medal plaque hanging below a folded ribbon",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "fold",
+    "hang",
+    "medal",
+    "plaque",
+    "rectangular",
+    "streak"
+   ]
+  },
+  "E344": {
+   "name": "side-on painted petrol forecourt and coupé",
+   "aliases": [],
+   "concepts": [
+    "coup",
+    "forecourt",
+    "paint",
+    "petrol",
+    "side-on"
+   ]
+  },
+  "E345": {
+   "name": "broad canopy roof cutting diagonally behind headline",
+   "aliases": [],
+   "concepts": [
+    "broad",
+    "canopy",
+    "cutt",
+    "diagonally",
+    "headline",
+    "roof"
+   ]
+  },
+  "E346": {
+   "name": "fuel price totem with downward arrow",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "downward",
+    "fuel",
+    "price",
+    "totem"
+   ]
+  },
+  "E348": {
+   "name": "amber rectangular pump windows in a two-by-three grid",
+   "aliases": [],
+   "concepts": [
+    "amber",
+    "frame",
+    "grid",
+    "pump",
+    "rectangular",
+    "two-by-three"
+   ]
+  },
+  "E350": {
+   "name": "seated woman reading on a car bonnet",
+   "aliases": [],
+   "concepts": [
+    "bonnet",
+    "car",
+    "figure",
+    "read",
+    "seat"
+   ]
+  },
+  "E352": {
+   "name": "tyre rack and hose coils beside pinned envelope",
+   "aliases": [],
+   "concepts": [
+    "coil",
+    "envelope",
+    "hose",
+    "pinn",
+    "rack",
+    "tyre"
+   ]
+  },
+  "E353": {
+   "name": "relief coastline with a single winding tanker route",
+   "aliases": [],
+   "concepts": [
+    "coastline",
+    "relief",
+    "route",
+    "single",
+    "tanker",
+    "wind"
+   ]
+  },
+  "E354": {
+   "name": "two small tankers in dark water",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "tanker",
+    "water"
+   ]
+  },
+  "E357": {
+   "name": "nozzle in its cradle beside an edge crop of the coupé",
+   "aliases": [],
+   "concepts": [
+    "coup",
+    "cradle",
+    "crop",
+    "edge",
+    "nozzle"
+   ]
+  },
+  "E358": {
+   "name": "top picture band above paired ipo notices",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "ipo",
+    "notic",
+    "pair",
+    "photo",
+    "streak"
+   ]
+  },
+  "E359": {
+   "name": "six equal market reading labels laid onto amber pump windows",
+   "aliases": [],
+   "concepts": [
+    "amber",
+    "equal",
+    "frame",
+    "label",
+    "laid",
+    "market",
+    "onto",
+    "pump",
+    "read",
+    "six"
+   ]
+  },
+  "E361": {
+   "name": "twin columns of company dispatches above five pinned blank paper slips",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bars",
+    "blank",
+    "company",
+    "dispatch",
+    "document",
+    "five",
+    "pinn",
+    "slip",
+    "twin"
+   ]
+  },
+  "E362": {
+   "name": "narrow vertical crop of canopy lights through the right side of the events page",
+   "aliases": [],
+   "concepts": [
+    "canopy",
+    "crop",
+    "event",
+    "light",
+    "narrow",
+    "page",
+    "side",
+    "through",
+    "vertical"
+   ]
+  },
+  "E363": {
+   "name": "paper follow slip below the cropped car scene",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "car",
+    "cropp",
+    "document",
+    "follow",
+    "scene",
+    "slip"
+   ]
+  },
+  "E364": {
+   "name": "puddle reflection slides independently as the price totem drops",
+   "aliases": [],
+   "concepts": [
+    "drop",
+    "independently",
+    "price",
+    "puddle",
+    "reflection",
+    "totem"
+   ]
+  },
+  "E383": {
+   "name": "painterly illustrated clerk at a desk by a lantern",
+   "aliases": [
+    "painted clerk at a desk with a lantern",
+    "clerk at a desk handing a paper under lantern light"
+   ],
+   "concepts": [
+    "clerk",
+    "desk",
+    "illustrat",
+    "lantern",
+    "painterly"
+   ]
+  },
+  "E391": {
+   "name": "photo crop pair side by side",
+   "aliases": [
+    "two photo crops side by side",
+    "two photo crop cards side by side"
+   ],
+   "concepts": [
+    "crop",
+    "pair",
+    "photo",
+    "side"
+   ]
+  },
+  "E394": {
+   "name": "oak barrel with whisky pouring",
+   "aliases": [
+    "whisky pouring into a barrel"
+   ],
+   "concepts": [
+    "barrel",
+    "oak",
+    "pour",
+    "whisky"
+   ]
+  },
+  "E395": {
+   "name": "tied paper bundle",
+   "aliases": [
+    "tied bundle of papers on the follow slide"
+   ],
+   "concepts": [
+    "bundle",
+    "document",
+    "tied"
+   ]
+  },
+  "E398": {
+   "name": "whisky tumbler with old clerk reading a ledger beside a lantern",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "lantern",
+    "ledger",
+    "old",
+    "read",
+    "tumbler",
+    "whisky"
+   ]
+  },
+  "E399": {
+   "name": "two stacks of paper sheets with big rupee numerals",
+   "aliases": [
+    "big stacked rupee numeral card across the top of slide 2"
+   ],
+   "concepts": [
+    "document",
+    "numeral",
+    "rupee",
+    "sheet",
+    "stack"
+   ]
+  },
+  "E400": {
+   "name": "painterly sepia illustration world on every slide",
+   "aliases": [],
+   "concepts": [
+    "illustration",
+    "painterly",
+    "sepia",
+    "world"
+   ]
+  },
+  "E401": {
+   "name": "slip, rubber stamp and ledger standing on a counter",
+   "aliases": [],
+   "concepts": [
+    "counter",
+    "ledger",
+    "rubber",
+    "slip",
+    "stamp",
+    "stand"
+   ]
+  },
+  "E411": {
+   "name": "line chart with a threshold band",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "line",
+    "streak",
+    "threshold"
+   ]
+  },
+  "E416": {
+   "name": "line chart with a threshold band",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "line",
+    "streak",
+    "threshold"
+   ]
+  },
+  "E418": {
+   "name": "line chart with a threshold band",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "line",
+    "streak",
+    "threshold"
+   ]
+  },
+  "E433": {
+   "name": "looping video cover over a photograph",
+   "aliases": [
+    "looping cover video",
+    "box rocking side to side in a loop (video cover)",
+    "looping video cover rocking a photograph",
+    "looping cover video over a photograph"
+   ],
+   "concepts": [
+    "cover",
+    "loop",
+    "photo",
+    "video"
+   ]
+  },
+  "E434": {
+   "name": "intraday line chart with a threshold line",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "intraday",
+    "line",
+    "threshold"
+   ]
+  },
+  "E435": {
+   "name": "stock list rows with green and red percent",
+   "aliases": [],
+   "concepts": [
+    "green",
+    "list",
+    "percent",
+    "red",
+    "rows",
+    "stock"
+   ]
+  },
+  "E436": {
+   "name": "porcelain loaf on a low display plinth",
+   "aliases": [],
+   "concepts": [
+    "display",
+    "loaf",
+    "low",
+    "plinth",
+    "porcelain"
+   ]
+  },
+  "E437": {
+   "name": "gold-leaf bread slices floating above a loaf",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bread",
+    "float",
+    "gold-leaf",
+    "loaf",
+    "slic"
+   ]
+  },
+  "E438": {
+   "name": "pair of upright hollow square tubes of unequal height",
+   "aliases": [],
+   "concepts": [
+    "height",
+    "hollow",
+    "pair",
+    "square",
+    "tub",
+    "unequal",
+    "upright"
+   ]
+  },
+  "E439": {
+   "name": "diagonally oriented close-up of segmented porcelain bread",
+   "aliases": [],
+   "concepts": [
+    "bread",
+    "close-up",
+    "diagonally",
+    "orient",
+    "porcelain",
+    "segment"
+   ]
+  },
+  "E440": {
+   "name": "stacks of square pipe cross sections at unequal heights",
+   "aliases": [],
+   "concepts": [
+    "cros",
+    "height",
+    "pipe",
+    "section",
+    "square",
+    "stack",
+    "unequal"
+   ]
+  },
+  "E441": {
+   "name": "curled blank sheet above a low plinth",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "blank",
+    "curl",
+    "low",
+    "plinth",
+    "sheet"
+   ]
+  },
+  "E442": {
+   "name": "regular square-tile matrix divided into two groups",
+   "aliases": [],
+   "concepts": [
+    "divid",
+    "grid",
+    "group",
+    "regular",
+    "square-tile"
+   ]
+  },
+  "E444": {
+   "name": "isolated cut loaf at foot of follow slide",
+   "aliases": [],
+   "concepts": [
+    "cut",
+    "follow",
+    "foot",
+    "isolat",
+    "loaf"
+   ]
+  },
+  "E445": {
+   "name": "museum product photography with soft overhead highlights and plinth shadows",
+   "aliases": [],
+   "concepts": [
+    "highlight",
+    "museum",
+    "overhead",
+    "photography",
+    "plinth",
+    "product",
+    "shadow"
+   ]
+  },
+  "E446": {
+   "name": "full-frame object behind upper heading and lower labels with a soft edge scrim",
+   "aliases": [],
+   "concepts": [
+    "edge",
+    "full-frame",
+    "head",
+    "label",
+    "object",
+    "scrim"
+   ]
+  },
+  "E447": {
+   "name": "petite framed tile specimen with a gallery caption above and calculation below",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "below",
+    "calculation",
+    "caption",
+    "frame",
+    "gallery",
+    "petite",
+    "specimen",
+    "tile"
+   ]
+  },
+  "E448": {
+   "name": "large rectangular catalogue photograph of steel tube ends as the central exhibit",
+   "aliases": [],
+   "concepts": [
+    "catalogue",
+    "central",
+    "document",
+    "ends",
+    "photo",
+    "rectangular",
+    "steel",
+    "tube"
+   ]
+  },
+  "E451": {
+   "name": "four-panel comic grid of company cards",
+   "aliases": [
+    "four-panel comic grid of stories"
+   ],
+   "concepts": [
+    "card",
+    "comic",
+    "company",
+    "four-panel",
+    "grid"
+   ]
+  },
+  "E456": {
+   "name": "diagonal bands of grain and spice heaped like a market",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "grain",
+    "heap",
+    "market",
+    "spice",
+    "streak"
+   ]
+  },
+  "E457": {
+   "name": "wrestler figure standing beside cloth-wrapped wooden posts",
+   "aliases": [],
+   "concepts": [
+    "cloth-wrapp",
+    "figure",
+    "post",
+    "stand",
+    "wooden",
+    "wrestler"
+   ]
+  },
+  "E458": {
+   "name": "diagonal road of spices and grain across the slide",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "grain",
+    "road",
+    "spic"
+   ]
+  },
+  "E459": {
+   "name": "clothesline timeline with hanging cloths",
+   "aliases": [],
+   "concepts": [
+    "cloth",
+    "clothesline",
+    "hang",
+    "timeline"
+   ]
+  },
+  "E460": {
+   "name": "ornate carved arch frame on follow slide",
+   "aliases": [],
+   "concepts": [
+    "arch",
+    "carv",
+    "follow",
+    "frame",
+    "ornate"
+   ]
+  },
+  "E461": {
+   "name": "flat data list in side column beside headline",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "flat",
+    "headline",
+    "list",
+    "side"
+   ]
+  },
+  "E462": {
+   "name": "open ledger book with hands and coins",
+   "aliases": [],
+   "concepts": [
+    "book",
+    "coin",
+    "hand",
+    "ledger",
+    "open"
+   ]
+  },
+  "E463": {
+   "name": "dark teal and light mint alternating grounds ending on a dark follow slide",
+   "aliases": [],
+   "concepts": [
+    "alternat",
+    "dark",
+    "end",
+    "follow",
+    "ground",
+    "light",
+    "mint",
+    "teal"
+   ]
+  },
+  "E464": {
+   "name": "cardboard delivery box with a cut-out handle on a glossy orange chair",
+   "aliases": [
+    "real photo still life of a kraft delivery box on a glossy orange moulded chair",
+    "kraft cardboard delivery box with a handle cut-out resting on a glossy orange moulded chair"
+   ],
+   "concepts": [
+    "box",
+    "cardboard",
+    "chair",
+    "cut-out",
+    "delivery",
+    "glossy",
+    "handle",
+    "orange"
+   ]
+  },
+  "E467": {
+   "name": "split panel of cream column beside glossy orange column",
+   "aliases": [
+    "split panel light text column beside an orange glossy dome",
+    "split panel of cream text column beside glossy orange column"
+   ],
+   "concepts": [
+    "bars",
+    "cream",
+    "glossy",
+    "orange",
+    "panel",
+    "split"
+   ]
+  },
+  "E468": {
+   "name": "stack of receipt slips on an orange pad",
+   "aliases": [
+    "stack of white paper slips under an orders a day label on the orange dome",
+    "stack of paper receipts under an orders a day label on the orange pad"
+   ],
+   "concepts": [
+    "document",
+    "orange",
+    "pad",
+    "slip",
+    "stack"
+   ]
+  },
+  "E473": {
+   "name": "inset mini chart card in a corner",
+   "aliases": [
+    "inset mini line chart callout",
+    "inset mini line chart callout card"
+   ],
+   "concepts": [
+    "card",
+    "chart",
+    "corner",
+    "inset",
+    "mini"
+   ]
+  },
+  "E474": {
+   "name": "three-column watch list with rules above the columns",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bars",
+    "list",
+    "rul",
+    "three-column",
+    "watch"
+   ]
+  },
+  "E475": {
+   "name": "box shadow cast on the wall",
+   "aliases": [
+    "real photo of a kraft box tipping off a glossy orange chair with a shadow on the butter wall",
+    "kraft box tipping off a glossy orange chair with a soft shadow on the wall"
+   ],
+   "concepts": [
+    "box",
+    "cast",
+    "shadow",
+    "wall"
+   ]
+  },
+  "E482": {
+   "name": "blue down arrow and orange up arrow stuck on the box face",
+   "aliases": [
+    "blue down arrow and orange up arrow appliqued on the box front",
+    "blue down arrow and orange up arrow stitched on the box face forming a tick"
+   ],
+   "concepts": [
+    "arrow",
+    "blue",
+    "box",
+    "down",
+    "orange",
+    "portrait",
+    "stuck",
+    "up"
+   ]
+  },
+  "E484": {
+   "name": "glossy orange ribbon swoosh across the slide",
+   "aliases": [],
+   "concepts": [
+    "glossy",
+    "orange",
+    "streak"
+   ]
+  },
+  "E486": {
+   "name": "row of three cardboard boxes with coloured stripes in the hand-holes",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cardboard",
+    "colour",
+    "hand-hol",
+    "row",
+    "streak"
+   ]
+  },
+  "E487": {
+   "name": "headline over a full-width photo band",
+   "aliases": [],
+   "concepts": [
+    "full-width",
+    "headline",
+    "photo",
+    "streak"
+   ]
+  },
+  "E489": {
+   "name": "blue bar chart with rent staff delivery labels inside an open kraft box",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "blue",
+    "box",
+    "chart",
+    "delivery",
+    "inside",
+    "kraft",
+    "label",
+    "open",
+    "rent",
+    "staff"
+   ]
+  },
+  "E490": {
+   "name": "giant type only headline slide with a tiny kraft photo chip",
+   "aliases": [
+    "giant type-only headline slide with a tiny kraft photo chip"
+   ],
+   "concepts": [
+    "chip",
+    "giant",
+    "headline",
+    "kraft",
+    "only",
+    "photo",
+    "tiny",
+    "type"
+   ]
+  },
+  "E491": {
+   "name": "line chart of stock decline on a torn edge paper sheet",
+   "aliases": [
+    "line chart of stock decline on a torn-edge paper sheet"
+   ],
+   "concepts": [
+    "chart",
+    "decline",
+    "document",
+    "edge",
+    "line",
+    "sheet",
+    "stock",
+    "torn"
+   ]
+  },
+  "E492": {
+   "name": "marble scales on a white column",
+   "aliases": [
+    "marble scales of justice on a column"
+   ],
+   "concepts": [
+    "bars",
+    "marble",
+    "scal",
+    "white"
+   ]
+  },
+  "E494": {
+   "name": "white marble slab and block",
+   "aliases": [
+    "white marble block and pearls still-life"
+   ],
+   "concepts": [
+    "block",
+    "marble",
+    "slab",
+    "white"
+   ]
+  },
+  "E498": {
+   "name": "pastel pink studio still-life world",
+   "aliases": [
+    "pastel pink and mint sculpture world"
+   ],
+   "concepts": [
+    "pastel",
+    "pink",
+    "still-life",
+    "studio",
+    "world"
+   ]
+  },
+  "E503": {
+   "name": "list of lines with thin rules",
+   "aliases": [],
+   "concepts": [
+    "lin",
+    "list",
+    "rul"
+   ]
+  },
+  "E504": {
+   "name": "green and red silk ribbon draped across the frame",
+   "aliases": [],
+   "concepts": [
+    "drap",
+    "frame",
+    "green",
+    "red",
+    "silk",
+    "streak"
+   ]
+  },
+  "E505": {
+   "name": "marble stair with ribbon on dark slide",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "marble",
+    "stair",
+    "streak"
+   ]
+  },
+  "E506": {
+   "name": "follow card as ribbon and column art",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bars",
+    "card",
+    "follow",
+    "streak"
+   ]
+  },
+  "E507": {
+   "name": "coral boat hull and coral buoys dotted through the painted water (cover)",
+   "aliases": [],
+   "concepts": [
+    "boat",
+    "buoy",
+    "coral",
+    "cover",
+    "dashed",
+    "hull",
+    "paint",
+    "through",
+    "water"
+   ]
+  },
+  "E508": {
+   "name": "headline set across the painted water at the foot of the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "foot",
+    "headline",
+    "paint",
+    "set",
+    "water"
+   ]
+  },
+  "E510": {
+   "name": "tall coral slab at the right edge beside body text (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "coral",
+    "edge",
+    "slab",
+    "tall",
+    "text"
+   ]
+  },
+  "E511": {
+   "name": "narrow right-hand column of small labels beside a headline-and-body stack",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline-and-body",
+    "label",
+    "narrow",
+    "right-hand",
+    "stack"
+   ]
+  },
+  "E512": {
+   "name": "dark night harbour with distant lit windows and a lone boom (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "boom",
+    "dark",
+    "distant",
+    "frame",
+    "harbour",
+    "lit",
+    "lone",
+    "time"
+   ]
+  },
+  "E513": {
+   "name": "type-only follow card on seaglass with a soft diagonal wash (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "diagonal",
+    "follow",
+    "seaglas",
+    "type-only",
+    "wash"
+   ]
+  },
+  "E518": {
+   "name": "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "crane",
+    "full-ble",
+    "harbour",
+    "kelp",
+    "paint",
+    "panorama",
+    "quay",
+    "rigg",
+    "skyline",
+    "water"
+   ]
+  },
+  "E519": {
+   "name": "painted illustration world behind the cover headline, re-cropped as an inset on slide 3",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "illustration",
+    "inset",
+    "paint",
+    "re-cropp",
+    "world"
+   ]
+  },
+  "E520": {
+   "name": "kelp water band running across the foot of the explainer slides",
+   "aliases": [],
+   "concepts": [
+    "explainer",
+    "foot",
+    "kelp",
+    "runn",
+    "streak",
+    "water"
+   ]
+  },
+  "E521": {
+   "name": "port crane on a pier",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "pier",
+    "port"
+   ]
+  },
+  "E522": {
+   "name": "translucent cream text panels over a painted picture",
+   "aliases": [
+    "translucent cream text panels over painted art"
+   ],
+   "concepts": [
+    "cream",
+    "paint",
+    "panel",
+    "photo",
+    "text",
+    "translucent"
+   ]
+  },
+  "E523": {
+   "name": "row of four stat tiles",
+   "aliases": [],
+   "concepts": [
+    "four",
+    "grid",
+    "row",
+    "stat"
+   ]
+  },
+  "E524": {
+   "name": "aerial coastline map crop",
+   "aliases": [
+    "aerial map photo crop at slide foot",
+    "marble veined river aerial map",
+    "aerial marble river map"
+   ],
+   "concepts": [
+    "aerial",
+    "coastline",
+    "crop",
+    "map"
+   ]
+  },
+  "E525": {
+   "name": "diagonal red bar across a slide",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "diagonal",
+    "red"
+   ]
+  },
+  "E526": {
+   "name": "buoy on calm water",
+   "aliases": [],
+   "concepts": [
+    "buoy",
+    "calm",
+    "water"
+   ]
+  },
+  "E527": {
+   "name": "single dark slide among light painted slides",
+   "aliases": [],
+   "concepts": [
+    "among",
+    "dark",
+    "light",
+    "paint",
+    "single"
+   ]
+  },
+  "E528": {
+   "name": "painted harbour quay scene full-bleed",
+   "aliases": [],
+   "concepts": [
+    "full-ble",
+    "harbour",
+    "paint",
+    "quay",
+    "scene"
+   ]
+  },
+  "E529": {
+   "name": "solid pale green follow card",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "follow",
+    "green",
+    "pale",
+    "solid"
+   ]
+  },
+  "E530": {
+   "name": "red buoy in water",
+   "aliases": [],
+   "concepts": [
+    "buoy",
+    "red",
+    "water"
+   ]
+  },
+  "E531": {
+   "name": "stone jetty and timber piles",
+   "aliases": [],
+   "concepts": [
+    "jetty",
+    "pil",
+    "stone",
+    "timber"
+   ]
+  },
+  "E532": {
+   "name": "aerial coastline painting with rail line",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "coastline",
+    "line",
+    "paint",
+    "rail"
+   ]
+  },
+  "E533": {
+   "name": "dark slide with cut-out map fragments",
+   "aliases": [],
+   "concepts": [
+    "cut-out",
+    "dark",
+    "fragment",
+    "map"
+   ]
+  },
+  "E534": {
+   "name": "circular porthole frame on closing slide",
+   "aliases": [],
+   "concepts": [
+    "clos",
+    "disc",
+    "frame",
+    "porthole"
+   ]
+  },
+  "E535": {
+   "name": "painted gouache harbour scene as full-bleed background",
+   "aliases": [],
+   "concepts": [
+    "background",
+    "full-ble",
+    "gouache",
+    "harbour",
+    "paint",
+    "scene"
+   ]
+  },
+  "E536": {
+   "name": "harbour crane on a quay",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "harbour",
+    "quay"
+   ]
+  },
+  "E537": {
+   "name": "red diagonal band",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "red",
+    "streak"
+   ]
+  },
+  "E538": {
+   "name": "big numeral over body text on panel",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "numeral",
+    "panel",
+    "text"
+   ]
+  },
+  "E539": {
+   "name": "painted gouache harbour scene as full-bleed background",
+   "aliases": [],
+   "concepts": [
+    "background",
+    "full-ble",
+    "gouache",
+    "harbour",
+    "paint",
+    "scene"
+   ]
+  },
+  "E540": {
+   "name": "harbour crane on a quay",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "harbour",
+    "quay"
+   ]
+  },
+  "E541": {
+   "name": "red diagonal band",
+   "aliases": [],
+   "concepts": [
+    "diagonal",
+    "red",
+    "streak"
+   ]
+  },
+  "E542": {
+   "name": "big numeral over body text on panel",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "numeral",
+    "panel",
+    "text"
+   ]
+  },
+  "E543": {
+   "name": "solid pale green follow card",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "follow",
+    "green",
+    "pale",
+    "solid"
+   ]
+  },
+  "E544": {
+   "name": "solid follow slide with avatar badge",
+   "aliases": [],
+   "concepts": [
+    "avatar",
+    "badge",
+    "follow",
+    "solid"
+   ]
+  },
+  "E545": {
+   "name": "one flat pale ground on every slide",
+   "aliases": [],
+   "concepts": [
+    "flat",
+    "ground",
+    "pale"
+   ]
+  },
+  "E546": {
+   "name": "big text-only headline slide",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "text-only"
+   ]
+  },
+  "E547": {
+   "name": "green 3d ribbon sweeping across a capitol dome building",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "capitol",
+    "d",
+    "dome",
+    "green",
+    "streak",
+    "sweep"
+   ]
+  },
+  "E548": {
+   "name": "numbered list card with circle badges",
+   "aliases": [],
+   "concepts": [
+    "badg",
+    "card",
+    "disc",
+    "list",
+    "number"
+   ]
+  },
+  "E549": {
+   "name": "two rounded stat cards side by side",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "disc",
+    "side",
+    "stat"
+   ]
+  },
+  "E550": {
+   "name": "3d bar columns rising on a plinth",
+   "aliases": [
+    "bar columns rising from a marble plinth"
+   ],
+   "concepts": [
+    "bars",
+    "d",
+    "plinth",
+    "ris"
+   ]
+  },
+  "E551": {
+   "name": "marble plinth along the foot of the slide",
+   "aliases": [
+    "marble plinth with a prop on it (envelope, slabs, ingot, red block) along the foot",
+    "envelope on a marble plinth",
+    "marble plinth along the foot"
+   ],
+   "concepts": [
+    "foot",
+    "marble",
+    "plinth"
+   ]
+  },
+  "E552": {
+   "name": "marble column capital",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "capital",
+    "marble"
+   ]
+  },
+  "E553": {
+   "name": "burgundy envelope on a plinth",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "envelope",
+    "plinth"
+   ]
+  },
+  "E554": {
+   "name": "stacked marble slabs",
+   "aliases": [
+    "stacked marble slabs with metal ingot"
+   ],
+   "concepts": [
+    "marble",
+    "slab",
+    "stack"
+   ]
+  },
+  "E555": {
+   "name": "lacquer box on marble steps",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "lacquer",
+    "marble",
+    "step"
+   ]
+  },
+  "E556": {
+   "name": "pale blush studio backdrop with soft floor light",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "blush",
+    "foot",
+    "light",
+    "pale",
+    "studio"
+   ]
+  },
+  "E557": {
+   "name": "capitol dome 3d render with ribbon",
+   "aliases": [],
+   "concepts": [
+    "capitol",
+    "d",
+    "dome",
+    "render",
+    "streak"
+   ]
+  },
+  "E558": {
+   "name": "green and burgundy ribbon sweep across the frame",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "frame",
+    "green",
+    "streak",
+    "sweep"
+   ]
+  },
+  "E559": {
+   "name": "bar chart of green bars on a marble plinth",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chart",
+    "green",
+    "marble",
+    "plinth"
+   ]
+  },
+  "E560": {
+   "name": "green and orange marble river aerial texture",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "green",
+    "marble",
+    "orange",
+    "river",
+    "texture"
+   ]
+  },
+  "E561": {
+   "name": "fragment of classical column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "classical",
+    "fragment"
+   ]
+  },
+  "E562": {
+   "name": "headline over body text layout",
+   "aliases": [
+    "headline over body text on pale grey-white page"
+   ],
+   "concepts": [
+    "body",
+    "headline",
+    "layout",
+    "text"
+   ]
+  },
+  "E563": {
+   "name": "capitol dome with ribbon swoosh across the cover",
+   "aliases": [],
+   "concepts": [
+    "capitol",
+    "cover",
+    "dome",
+    "streak"
+   ]
+  },
+  "E564": {
+   "name": "fallen marble column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "fallen",
+    "marble"
+   ]
+  },
+  "E565": {
+   "name": "stepped podium block",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "podium",
+    "stepp"
+   ]
+  },
+  "E566": {
+   "name": "green and burgundy ribbon sweep across the frame",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "frame",
+    "green",
+    "streak",
+    "sweep"
+   ]
+  },
+  "E567": {
+   "name": "capitol dome 3d render with ribbon",
+   "aliases": [],
+   "concepts": [
+    "capitol",
+    "d",
+    "dome",
+    "render",
+    "streak"
+   ]
+  },
+  "E568": {
+   "name": "green and burgundy ribbon sweep across the frame",
+   "aliases": [],
+   "concepts": [
+    "burgundy",
+    "frame",
+    "green",
+    "streak",
+    "sweep"
+   ]
+  },
+  "E569": {
+   "name": "soft-wash painted ground filling the whole frame behind all the copy",
+   "aliases": [],
+   "concepts": [
+    "all",
+    "copy",
+    "fill",
+    "frame",
+    "ground",
+    "paint",
+    "soft-wash",
+    "whole"
+   ]
+  },
+  "E570": {
+   "name": "pale translucent rectangle over the picture behind the left text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "pale",
+    "photo",
+    "rectangle",
+    "text",
+    "translucent"
+   ]
+  },
+  "E571": {
+   "name": "two pale rectangles floating over the picture in the lower half",
+   "aliases": [],
+   "concepts": [
+    "float",
+    "pale",
+    "photo",
+    "rectangl"
+   ]
+  },
+  "E572": {
+   "name": "hairline rule over three stacked market data rows",
+   "aliases": [],
+   "concepts": [
+    "data",
+    "hairline",
+    "market",
+    "rows",
+    "rule",
+    "stack"
+   ]
+  },
+  "E573": {
+   "name": "kicker line above a two-line headline in the upper left",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "headline",
+    "kicker",
+    "line",
+    "two-line"
+   ]
+  },
+  "E574": {
+   "name": "two-line note block at the foot over the picture",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "foot",
+    "note",
+    "photo",
+    "two-line"
+   ]
+  },
+  "E575": {
+   "name": "enlarged rupee figure set inline inside the body sentence",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "enlarg",
+    "figure",
+    "inline",
+    "inside",
+    "rupee",
+    "sentence",
+    "set"
+   ]
+  },
+  "E576": {
+   "name": "full-bleed duotone photograph of a bound ledger page",
+   "aliases": [],
+   "concepts": [
+    "bound",
+    "full-ble",
+    "ledger",
+    "page",
+    "photo"
+   ]
+  },
+  "E577": {
+   "name": "short magenta rule under the headline on four body slides",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "four",
+    "headline",
+    "magenta",
+    "rule",
+    "short"
+   ]
+  },
+  "E578": {
+   "name": "empty hairline-framed panel filling the right column of slide two",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "empty",
+    "fill",
+    "hairline-fram",
+    "panel"
+   ]
+  },
+  "E579": {
+   "name": "hairline box enclosing the bottom half of the frame with type inside",
+   "aliases": [
+    "hairline box enclosing the top half of the frame",
+    "hairline box enclosing the bottom half of the frame"
+   ],
+   "concepts": [
+    "box",
+    "enclos",
+    "frame",
+    "hairline",
+    "inside",
+    "type"
+   ]
+  },
+  "E580": {
+   "name": "small magenta tick in the left text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "magenta",
+    "text",
+    "tick"
+   ]
+  },
+  "E581": {
+   "name": "centred follow card with a small magenta square marker",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "centr",
+    "follow",
+    "magenta",
+    "marker",
+    "square"
+   ]
+  },
+  "E582": {
+   "name": "solid magenta highlight band behind the headline words",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "highlight",
+    "magenta",
+    "solid",
+    "streak",
+    "word"
+   ]
+  },
+  "E583": {
+   "name": "solid magenta highlight band behind the headline words",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "highlight",
+    "magenta",
+    "solid",
+    "streak",
+    "word"
+   ]
+  },
+  "E584": {
+   "name": "every slide on the same pale lavender paper ground",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "ground",
+    "lavender",
+    "pale",
+    "same"
+   ]
+  },
+  "E585": {
+   "name": "flock of birds streaming across the page",
+   "aliases": [],
+   "concepts": [
+    "bird",
+    "flock",
+    "page",
+    "stream"
+   ]
+  },
+  "E586": {
+   "name": "cloud island with a walled town in the corner",
+   "aliases": [],
+   "concepts": [
+    "cloud",
+    "corner",
+    "island",
+    "town",
+    "wall"
+   ]
+  },
+  "E587": {
+   "name": "wall of hanging keys in a cabinet beside a text card",
+   "aliases": [],
+   "concepts": [
+    "cabinet",
+    "card",
+    "hang",
+    "keys",
+    "text",
+    "wall"
+   ]
+  },
+  "E588": {
+   "name": "woman in a saree seen from behind on a rooftop",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "rooftop",
+    "saree",
+    "seen"
+   ]
+  },
+  "E589": {
+   "name": "row of lockers or boxes along the foot",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "foot",
+    "locker",
+    "row"
+   ]
+  },
+  "E590": {
+   "name": "winding road through clouds",
+   "aliases": [],
+   "concepts": [
+    "cloud",
+    "road",
+    "through",
+    "wind"
+   ]
+  },
+  "E591": {
+   "name": "suspension bridge over a canyon",
+   "aliases": [],
+   "concepts": [
+    "bridge",
+    "canyon",
+    "suspension"
+   ]
+  },
+  "E592": {
+   "name": "text on a pale panel over illustration",
+   "aliases": [
+    "pale single-hue storybook gouache illustration world under pale text panels, same rhythm as the post before"
+   ],
+   "concepts": [
+    "illustration",
+    "pale",
+    "panel",
+    "text"
+   ]
+  },
+  "E593": {
+   "name": "illustration in the lower half under a headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "illustration"
+   ]
+  },
+  "E594": {
+   "name": "single-hue purple tinted world",
+   "aliases": [],
+   "concepts": [
+    "purple",
+    "single-hue",
+    "tint",
+    "world"
+   ]
+  },
+  "E595": {
+   "name": "plain solid follow slide",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "plain",
+    "solid"
+   ]
+  },
+  "E596": {
+   "name": "hands holding open tin of gold chains photo cover",
+   "aliases": [
+    "photo of hands holding an open tin of gold rings"
+   ],
+   "concepts": [
+    "chain",
+    "cover",
+    "gold",
+    "hand",
+    "hold",
+    "open",
+    "photo",
+    "tin"
+   ]
+  },
+  "E597": {
+   "name": "red price tag props",
+   "aliases": [
+    "deep indigo full-bleed cover tile with one oversized green chip box low-centre and a red price tag at its left edge",
+    "deep indigo cover tile with green chip box and red price tag"
+   ],
+   "concepts": [
+    "price",
+    "prop",
+    "red",
+    "tag"
+   ]
+  },
+  "E598": {
+   "name": "serif italic headline on cover",
+   "aliases": [
+    "gold serif headline over photo cover",
+    "big headline on photo cover",
+    "serif headline on cover",
+    "headline in white box over picture on cover"
+   ],
+   "concepts": [
+    "cover",
+    "headline",
+    "italic",
+    "serif"
+   ]
+  },
+  "E599": {
+   "name": "plain text-only closing slide",
+   "aliases": [],
+   "concepts": [
+    "clos",
+    "plain",
+    "text-only"
+   ]
+  },
+  "E601": {
+   "name": "gold bangle and coin stack close-up photos",
+   "aliases": [],
+   "concepts": [
+    "bangle",
+    "close-up",
+    "coin",
+    "gold",
+    "photo",
+    "stack"
+   ]
+  },
+  "E602": {
+   "name": "blue knit cloth texture",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cloth",
+    "knit",
+    "texture"
+   ]
+  },
+  "E603": {
+   "name": "follow slide with brand lockup and plain headline",
+   "aliases": [],
+   "concepts": [
+    "brand",
+    "follow",
+    "headline",
+    "lockup",
+    "plain"
+   ]
+  },
+  "E604": {
+   "name": "photo strip fading into the foot of the slide",
+   "aliases": [
+    "headline on top, photo strip fading into the foot"
+   ],
+   "concepts": [
+    "fad",
+    "foot",
+    "photo",
+    "strip"
+   ]
+  },
+  "E605": {
+   "name": "open ledger book photo at the foot",
+   "aliases": [],
+   "concepts": [
+    "book",
+    "foot",
+    "ledger",
+    "open",
+    "photo"
+   ]
+  },
+  "E606": {
+   "name": "toy forklift and steel coil miniature diorama photo on cover",
+   "aliases": [
+    "miniature toy forklift and steel coils diorama photographed on pink ground",
+    "toy forklift and steel coils miniature diorama photo"
+   ],
+   "concepts": [
+    "coil",
+    "cover",
+    "diorama",
+    "forklift",
+    "miniature",
+    "photo",
+    "steel",
+    "toy"
+   ]
+  },
+  "E607": {
+   "name": "crowd of small teal figures",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "figure",
+    "teal"
+   ]
+  },
+  "E608": {
+   "name": "follow pill banner over the picture on slide 3",
+   "aliases": [],
+   "concepts": [
+    "banner",
+    "follow",
+    "photo",
+    "pill"
+   ]
+  },
+  "E609": {
+   "name": "solo follow slide with avatar",
+   "aliases": [],
+   "concepts": [
+    "avatar",
+    "follow",
+    "solo"
+   ]
+  },
+  "E611": {
+   "name": "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dissolv",
+    "foot",
+    "headline",
+    "photo",
+    "plus",
+    "streak",
+    "text"
+   ]
+  },
+  "E612": {
+   "name": "paper-craft clay forklift and steel coil props photographed on a pink backdrop",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "clay",
+    "coil",
+    "forklift",
+    "paper-craft",
+    "photo",
+    "pink",
+    "prop",
+    "steel"
+   ]
+  },
+  "E613": {
+   "name": "toy shopping cart prop",
+   "aliases": [
+    "shopping cart toy prop"
+   ],
+   "concepts": [
+    "cart",
+    "prop",
+    "shopp",
+    "toy"
+   ]
+  },
+  "E614": {
+   "name": "orange loop prop",
+   "aliases": [],
+   "concepts": [
+    "loop",
+    "orange",
+    "prop"
+   ]
+  },
+  "E615": {
+   "name": "crowd of blue figures",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "crowd",
+    "figure"
+   ]
+  },
+  "E616": {
+   "name": "follow pill footer on slide 3",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "foot",
+    "pill"
+   ]
+  },
+  "E617": {
+   "name": "art as a right-hand column crop beside the headline",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bars",
+    "crop",
+    "headline",
+    "right-hand"
+   ]
+  },
+  "E618": {
+   "name": "full-bleed photo with a frosted text card over it",
+   "aliases": [
+    "frosted text card over a photo",
+    "picture banner above a rounded text card",
+    "translucent text card over photo foot",
+    "frosted text card over photo at the foot"
+   ],
+   "concepts": [
+    "card",
+    "frost",
+    "full-ble",
+    "it",
+    "photo",
+    "text"
+   ]
+  },
+  "E619": {
+   "name": "art band across the top fading into text",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "fad",
+    "streak",
+    "text"
+   ]
+  },
+  "E620": {
+   "name": "stacked grey coil rings",
+   "aliases": [],
+   "concepts": [
+    "coil",
+    "disc",
+    "grey",
+    "stack"
+   ]
+  },
+  "E621": {
+   "name": "e611",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
+  },
+  "E622": {
+   "name": "art column along one side beside text",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bars",
+    "side",
+    "text"
+   ]
+  },
+  "E623": {
+   "name": "crowd of small figurines in a row",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "figurin",
+    "row"
+   ]
+  },
+  "E624": {
+   "name": "orange handle arch prop",
+   "aliases": [],
+   "concepts": [
+    "arch",
+    "handle",
+    "orange",
+    "prop"
+   ]
+  },
+  "E625": {
+   "name": "solo follow slide with logo badge",
+   "aliases": [],
+   "concepts": [
+    "badge",
+    "follow",
+    "logo",
+    "solo"
+   ]
+  },
+  "E626": {
+   "name": "headline over body text",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "headline",
+    "text"
+   ]
+  },
+  "E627": {
+   "name": "magnifying glass over a tag diagram",
+   "aliases": [],
+   "concepts": [
+    "diagram",
+    "glas",
+    "magnify",
+    "tag"
+   ]
+  },
+  "E628": {
+   "name": "cream paper background",
+   "aliases": [],
+   "concepts": [
+    "background",
+    "cream",
+    "document"
+   ]
+  },
+  "E629": {
+   "name": "framed painted illustration card at the top of slides 2, 3, 6",
+   "aliases": [
+    "framed painted illustration card at the top of slides 3, 6",
+    "framed picture card at the top of slide 6 above the copy (a painted illustration window inset in the page)"
+   ],
+   "concepts": [
+    "card",
+    "frame",
+    "illustration",
+    "paint"
+   ]
+  },
+  "E630": {
+   "name": "magnifier over a coupon tag diagram beside headline",
+   "aliases": [],
+   "concepts": [
+    "coupon",
+    "diagram",
+    "headline",
+    "magnifier",
+    "tag"
+   ]
+  },
+  "E631": {
+   "name": "cream paper ground with warm yellow tint",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "document",
+    "ground",
+    "tint",
+    "warm",
+    "yellow"
+   ]
+  },
+  "E632": {
+   "name": "closing slide headline over follow badge",
+   "aliases": [
+    "plain headline and follow line on closing slide"
+   ],
+   "concepts": [
+    "badge",
+    "clos",
+    "follow",
+    "headline"
+   ]
+  },
+  "E633": {
+   "name": "stern man's face cropped tight at the eyes, same painted character on every slide",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "eyes",
+    "figure",
+    "paint",
+    "portrait",
+    "s",
+    "same",
+    "stern",
+    "tight"
+   ]
+  },
+  "E634": {
+   "name": "silver rupee symbol blade across the face on cover",
+   "aliases": [],
+   "concepts": [
+    "blade",
+    "cover",
+    "portrait",
+    "rupee",
+    "silver",
+    "symbol"
+   ]
+  },
+  "E635": {
+   "name": "cover clip loop of the face",
+   "aliases": [],
+   "concepts": [
+    "clip",
+    "cover",
+    "loop",
+    "portrait"
+   ]
+  },
+  "E636": {
+   "name": "chain and padlock portrait beside text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chain",
+    "padlock",
+    "portrait",
+    "text"
+   ]
+  },
+  "E637": {
+   "name": "stern man's face cropped tight at the eyes, same painted character on every slide",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "eyes",
+    "figure",
+    "paint",
+    "portrait",
+    "s",
+    "same",
+    "stern",
+    "tight"
+   ]
+  },
+  "E638": {
+   "name": "silver rupee symbol blade across the face on cover",
+   "aliases": [],
+   "concepts": [
+    "blade",
+    "cover",
+    "portrait",
+    "rupee",
+    "silver",
+    "symbol"
+   ]
+  },
+  "E639": {
+   "name": "cover clip loop of the face",
+   "aliases": [],
+   "concepts": [
+    "clip",
+    "cover",
+    "loop",
+    "portrait"
+   ]
+  },
+  "E640": {
+   "name": "chain and padlock portrait beside text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chain",
+    "padlock",
+    "portrait",
+    "text"
+   ]
+  },
+  "E641": {
+   "name": "white rounded text card over a cream ground",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "cream",
+    "disc",
+    "ground",
+    "text",
+    "white"
+   ]
+  },
+  "E642": {
+   "name": "black stone pillars on cracked ice",
+   "aliases": [],
+   "concepts": [
+    "black",
+    "crack",
+    "ice",
+    "pillar",
+    "stone"
+   ]
+  },
+  "E643": {
+   "name": "ice crystal with red crack lines",
+   "aliases": [
+    "ice crystal with red cracks"
+   ],
+   "concepts": [
+    "crack",
+    "crystal",
+    "ice",
+    "lin",
+    "red"
+   ]
+  },
+  "E644": {
+   "name": "envelope with red stamp",
+   "aliases": [],
+   "concepts": [
+    "envelope",
+    "red",
+    "stamp"
+   ]
+  },
+  "E645": {
+   "name": "ledger-style data table rows",
+   "aliases": [
+    "data rows table",
+    "data table rows"
+   ],
+   "concepts": [
+    "data",
+    "ledger-style",
+    "rows",
+    "table"
+   ]
+  },
+  "E646": {
+   "name": "gold bar held in hand",
+   "aliases": [
+    "gold bar in hand"
+   ],
+   "concepts": [
+    "bars",
+    "gold",
+    "hand",
+    "held"
+   ]
+  },
+  "E647": {
+   "name": "masked visor portrait of a woman in black",
+   "aliases": [],
+   "concepts": [
+    "black",
+    "figure",
+    "mask",
+    "portrait",
+    "visor"
+   ]
+  },
+  "E648": {
+   "name": "ledger data table",
+   "aliases": [],
+   "concepts": [
+    "data",
+    "ledger",
+    "table"
+   ]
+  },
+  "E649": {
+   "name": "flat orange-warm horizon strip across the lower art zone on slide 3",
+   "aliases": [
+    "flat orange-warm horizon strip across the lower art zone"
+   ],
+   "concepts": [
+    "art",
+    "flat",
+    "horizon",
+    "orange-warm",
+    "strip",
+    "zone"
+   ]
+  },
+  "E650": {
+   "name": "bright cyan-to-green art tile with a white document shape centred on slide 4",
+   "aliases": [
+    "bright cyan-to-green art tile with a white document shape centred",
+    "bright cyan-to-green art tile with white document shape"
+   ],
+   "concepts": [
+    "art",
+    "bright",
+    "centr",
+    "cyan-to-green",
+    "document",
+    "tile",
+    "white"
+   ]
+  },
+  "E651": {
+   "name": "light periwinkle field with two tall red door panels and a vertical stack of marks on slide 5",
+   "aliases": [
+    "light periwinkle field with two tall red door panels and a vertical stack of marks",
+    "light periwinkle field with two tall red door panels"
+   ],
+   "concepts": [
+    "door",
+    "field",
+    "light",
+    "mark",
+    "panel",
+    "periwinkle",
+    "red",
+    "stack",
+    "tall",
+    "vertical"
+   ]
+  },
+  "E652": {
+   "name": "cyan field with one huge orange diagonal wedge crossing from bottom-left to right on slide 6",
+   "aliases": [
+    "cyan field with one huge orange diagonal wedge crossing from bottom-left to right",
+    "cyan field with orange diagonal wedge"
+   ],
+   "concepts": [
+    "bottom-left",
+    "cross",
+    "cyan",
+    "diagonal",
+    "field",
+    "huge",
+    "orange",
+    "wedge"
+   ]
+  },
+  "E653": {
+   "name": "cyan field with a grid of small dark square chip cells filling the lower right on slide 7",
+   "aliases": [
+    "cyan field with a grid of small dark square chip cells filling the lower right",
+    "cyan field with grid of dark square chip cells"
+   ],
+   "concepts": [
+    "cell",
+    "chip",
+    "cyan",
+    "dark",
+    "field",
+    "fill",
+    "grid",
+    "square"
+   ]
+  },
+  "E654": {
+   "name": "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dissolv",
+    "foot",
+    "headline",
+    "photo",
+    "plus",
+    "streak",
+    "text"
+   ]
+  },
+  "E655": {
+   "name": "headline plus body text block on top with a photo band dissolving at the foot, on every body slide",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dissolv",
+    "foot",
+    "headline",
+    "photo",
+    "plus",
+    "streak",
+    "text"
+   ]
+  },
+  "E656": {
+   "name": "split-vertical two-panel picture above the headline",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "headline",
+    "photo",
+    "split-vertical",
+    "two-panel"
+   ]
+  },
+  "E657": {
+   "name": "magazine columns of body text",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "magazine",
+    "text"
+   ]
+  },
+  "E664": {
+   "name": "slogan/quote line stacked above a short body at the left (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "body",
+    "line",
+    "quote",
+    "short",
+    "slogan",
+    "stack"
+   ]
+  },
+  "E666": {
+   "name": "slogan line stacked above a short body at the left (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "body",
+    "line",
+    "short",
+    "slogan",
+    "stack"
+   ]
+  },
+  "E667": {
+   "name": "ticker screen with one glowing green line rising, airbrushed trading room",
+   "aliases": [],
+   "concepts": [
+    "airbrush",
+    "glow",
+    "green",
+    "line",
+    "ris",
+    "room",
+    "screen",
+    "ticker",
+    "trad"
+   ]
+  },
+  "E668": {
+   "name": "curled results sheet beside a coin stack",
+   "aliases": [],
+   "concepts": [
+    "coin",
+    "curl",
+    "result",
+    "sheet",
+    "stack"
+   ]
+  },
+  "E669": {
+   "name": "split-vertical two-panel picture above the headline",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "headline",
+    "photo",
+    "split-vertical",
+    "two-panel"
+   ]
+  },
+  "E670": {
+   "name": "giant rupee numeral bleeding off the frame edge",
+   "aliases": [],
+   "concepts": [
+    "bleed",
+    "edge",
+    "frame",
+    "giant",
+    "numeral",
+    "off",
+    "rupee"
+   ]
+  },
+  "E671": {
+   "name": "cards-grid panel of company cards in a 2x2 grid",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "cards-grid",
+    "company",
+    "grid",
+    "panel",
+    "x"
+   ]
+  },
+  "E672": {
+   "name": "magazine columns of body text",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "magazine",
+    "text"
+   ]
+  },
+  "E675": {
+   "name": "full-bleed dark photographic block at the bottom of the slide under a pale text zone",
+   "aliases": [
+    "pale text zone on the upper two thirds of the slide"
+   ],
+   "concepts": [
+    "block",
+    "dark",
+    "full-ble",
+    "pale",
+    "photographic",
+    "text",
+    "zone"
+   ]
+  },
+  "E702": {
+   "name": "flat data list in side column beside headline",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "flat",
+    "headline",
+    "list",
+    "side"
+   ]
+  },
+  "E714": {
+   "name": "garment-like soft-wash painted ground behind copy",
+   "aliases": [],
+   "concepts": [
+    "copy",
+    "garment-like",
+    "ground",
+    "paint",
+    "soft-wash"
+   ]
+  },
+  "E715": {
+   "name": "flat data list in side column beside headline",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "flat",
+    "headline",
+    "list",
+    "side"
+   ]
+  },
+  "E716": {
+   "name": "freight engine housing on warehouse floor",
+   "aliases": [
+    "freight engine housing and wooden crate in the footer strip",
+    "freight engine housing and wooden crate inside the footer strip"
+   ],
+   "concepts": [
+    "engine",
+    "foot",
+    "freight",
+    "hous",
+    "warehouse"
+   ]
+  },
+  "E717": {
+   "name": "wall calendar with a date circled",
+   "aliases": [
+    "wall calendar with one date circled over magazine columns"
+   ],
+   "concepts": [
+    "calendar",
+    "circl",
+    "date",
+    "wall"
+   ]
+  },
+  "E718": {
+   "name": "centred slogan poster",
+   "aliases": [
+    "centred slogan poster over bare ground"
+   ],
+   "concepts": [
+    "centr",
+    "poster",
+    "slogan"
+   ]
+  },
+  "E719": {
+   "name": "burnt-in headline band at the bottom over a painted prop scene (i.e. headline on top, dark painted footer carrying a freight engine housing",
+   "aliases": [],
+   "concepts": [
+    "burnt-in",
+    "carry",
+    "dark",
+    "e",
+    "engine",
+    "foot",
+    "freight",
+    "headline",
+    "hous",
+    "i",
+    "paint",
+    "prop",
+    "scene",
+    "streak"
+   ]
+  },
+  "E720": {
+   "name": "s6)",
+   "aliases": [],
+   "concepts": [
+    "s"
+   ]
+  },
+  "E721": {
+   "name": "a dark full-bleed painted footer band occupying the bottom quarter, heavier and more saturated than the telemetry on midday-2026-12-11 04",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "foot",
+    "full-ble",
+    "heavier",
+    "midday-",
+    "more",
+    "occupy",
+    "paint",
+    "quarter",
+    "saturat",
+    "streak",
+    "telemetry",
+    "than"
+   ]
+  },
+  "E722": {
+   "name": "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
+   "aliases": [],
+   "concepts": [
+    "balance",
+    "bleed",
+    "circl",
+    "edge",
+    "frame",
+    "giant",
+    "number",
+    "numeral",
+    "off",
+    "red",
+    "rupee",
+    "sheet"
+   ]
+  },
+  "E723": {
+   "name": "airbrushed trading room with ticker screen, brass-ringed results printout ringlet and coin stack",
+   "aliases": [
+    "airbrushed trading room with ticker screen, results printout ringlet and coin stack"
+   ],
+   "concepts": [
+    "airbrush",
+    "brass-ring",
+    "coin",
+    "printout",
+    "result",
+    "ringlet",
+    "room",
+    "screen",
+    "stack",
+    "ticker",
+    "trad"
+   ]
+  },
+  "E724": {
+   "name": "open wooden crate beside a freight engine on a warehouse floor",
+   "aliases": [],
+   "concepts": [
+    "crate",
+    "engine",
+    "foot",
+    "freight",
+    "open",
+    "warehouse",
+    "wooden"
+   ]
+  },
+  "E725": {
+   "name": "pallet of parts sliding into the open nose of a cargo freighter",
+   "aliases": [],
+   "concepts": [
+    "cargo",
+    "freighter",
+    "nose",
+    "open",
+    "pallet",
+    "part",
+    "slid"
+   ]
+  },
+  "E726": {
+   "name": "top-down wall calendar with one date circled",
+   "aliases": [],
+   "concepts": [
+    "calendar",
+    "circl",
+    "date",
+    "top-down",
+    "wall"
+   ]
+  },
+  "E727": {
+   "name": "centred slogan poster over a bare ground",
+   "aliases": [],
+   "concepts": [
+    "bare",
+    "centr",
+    "ground",
+    "poster",
+    "slogan"
+   ]
+  },
+  "E728": {
+   "name": "s6 corner-stack: copy top, prop scene at the foot",
+   "aliases": [
+    "s6 corner-stack: copy top, one prop scene at the foot"
+   ],
+   "concepts": [
+    "copy",
+    "corner-stack",
+    "foot",
+    "prop",
+    "s",
+    "scene"
+   ]
+  },
+  "E729": {
+   "name": "toll barrier gate with striped boom arm",
+   "aliases": [
+    "striped toll barrier gate illustration",
+    "striped toll barrier gate",
+    "striped toll barrier gate with ticket on cover"
+   ],
+   "concepts": [
+    "arm",
+    "barrier",
+    "boom",
+    "gate",
+    "strip",
+    "toll"
+   ]
+  },
+  "E730": {
+   "name": "ticket prop",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "prop"
+   ]
+  },
+  "E731": {
+   "name": "ornate arch gateway",
+   "aliases": [
+    "ornate arched gateway with crowd silhouettes",
+    "ornate arch gateway illustration band",
+    "ornate arch gateway framing top of slide"
+   ],
+   "concepts": [
+    "arch",
+    "gateway",
+    "ornate"
+   ]
+  },
+  "E732": {
+   "name": "crowd silhouette along the foot",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "foot",
+    "silhouette"
+   ]
+  },
+  "E733": {
+   "name": "headline over card over art",
+   "aliases": [
+    "headline card over art band"
+   ],
+   "concepts": [
+    "art",
+    "card",
+    "headline"
+   ]
+  },
+  "E734": {
+   "name": "numbered rows list",
+   "aliases": [
+    "numbered rows list with big numerals (slide 2-3)",
+    "numbered rows list with big numerals on slides 2-3"
+   ],
+   "concepts": [
+    "list",
+    "number",
+    "rows"
+   ]
+  },
+  "E735": {
+   "name": "bullet list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E736": {
+   "name": "solid text-only slide",
+   "aliases": [],
+   "concepts": [
+    "solid",
+    "text-only"
+   ]
+  },
+  "E737": {
+   "name": "flat illustrated vector scene",
+   "aliases": [],
+   "concepts": [
+    "flat",
+    "illustrat",
+    "scene",
+    "vector"
+   ]
+  },
+  "E738": {
+   "name": "bullet list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E739": {
+   "name": "pale gradient text-only end slides",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "gradient",
+    "pale",
+    "text-only"
+   ]
+  },
+  "E740": {
+   "name": "ticket stub prop",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "prop",
+    "stub"
+   ]
+  },
+  "E741": {
+   "name": "bullet list with hairlines",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "hairlin",
+    "list"
+   ]
+  },
+  "E742": {
+   "name": "plain text end slide",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "plain",
+    "text"
+   ]
+  },
+  "E743": {
+   "name": "flat pastel tint backgrounds",
+   "aliases": [
+    "flat pastel tinted page"
+   ],
+   "concepts": [
+    "background",
+    "flat",
+    "pastel",
+    "tint"
+   ]
+  },
+  "E744": {
+   "name": "silhouette crowd queue at a booth",
+   "aliases": [],
+   "concepts": [
+    "booth",
+    "crowd",
+    "queue",
+    "silhouette"
+   ]
+  },
+  "E745": {
+   "name": "three numbered rows of big figures",
+   "aliases": [
+    "numbered rows 01 02 03 with big figures"
+   ],
+   "concepts": [
+    "figure",
+    "number",
+    "rows"
+   ]
+  },
+  "E746": {
+   "name": "comparison table of country rows",
+   "aliases": [],
+   "concepts": [
+    "comparison",
+    "country",
+    "rows",
+    "table"
+   ]
+  },
+  "E747": {
+   "name": "bullet list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E748": {
+   "name": "text card over picture band",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "photo",
+    "streak",
+    "text"
+   ]
+  },
+  "E749": {
+   "name": "ornate clock tower illustration",
+   "aliases": [],
+   "concepts": [
+    "dial",
+    "illustration",
+    "ornate",
+    "skyline"
+   ]
+  },
+  "E750": {
+   "name": "duotone portrait of a person",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E751": {
+   "name": "3d traffic light on a pole",
+   "aliases": [],
+   "concepts": [
+    "d",
+    "light",
+    "pole",
+    "traffic"
+   ]
+  },
+  "E752": {
+   "name": "green signal light with chip inside",
+   "aliases": [],
+   "concepts": [
+    "chip",
+    "green",
+    "inside",
+    "light",
+    "signal"
+   ]
+  },
+  "E753": {
+   "name": "red and green signal lamps cropped along the foot",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "foot",
+    "green",
+    "lamp",
+    "red",
+    "signal"
+   ]
+  },
+  "E754": {
+   "name": "row table with small red green bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "green",
+    "red",
+    "row",
+    "table"
+   ]
+  },
+  "E755": {
+   "name": "tanker ship on orange sky photo",
+   "aliases": [
+    "tanker ship on a hazy sky picture"
+   ],
+   "concepts": [
+    "orange",
+    "photo",
+    "ship",
+    "sky",
+    "tanker"
+   ]
+  },
+  "E756": {
+   "name": "bullet list with rules",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list",
+    "rul"
+   ]
+  },
+  "E757": {
+   "name": "blue gradient flat cover",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cover",
+    "flat",
+    "gradient"
+   ]
+  },
+  "E758": {
+   "name": "blue fuel pump nozzles photo band",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "fuel",
+    "nozzl",
+    "photo",
+    "pump",
+    "streak"
+   ]
+  },
+  "E759": {
+   "name": "portrait photo beside headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E760": {
+   "name": "blue fuel pump nozzles photo band",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "fuel",
+    "nozzl",
+    "photo",
+    "pump",
+    "streak"
+   ]
+  },
+  "E761": {
+   "name": "portrait photo beside headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E762": {
+   "name": "traffic signal lamp on a pole (cover object)",
+   "aliases": [
+    "traffic signal lamp on a pole"
+   ],
+   "concepts": [
+    "cover",
+    "lamp",
+    "object",
+    "pole",
+    "signal",
+    "traffic"
+   ]
+  },
+  "E763": {
+   "name": "bullet list with hairline dividers",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "divider",
+    "hairline",
+    "list"
+   ]
+  },
+  "E764": {
+   "name": "solid flat colour ground slide",
+   "aliases": [
+    "solid flat colour ground"
+   ],
+   "concepts": [
+    "colour",
+    "flat",
+    "ground",
+    "solid"
+   ]
+  },
+  "E765": {
+   "name": "picture strip along the foot of a slide",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "photo",
+    "strip"
+   ]
+  },
+  "E766": {
+   "name": "picture band across the top of a slide",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak"
+   ]
+  },
+  "E767": {
+   "name": "tall picture panel on the right beside text",
+   "aliases": [],
+   "concepts": [
+    "panel",
+    "photo",
+    "tall",
+    "text"
+   ]
+  },
+  "E768": {
+   "name": "headline over dek over body block",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dek",
+    "headline"
+   ]
+  },
+  "E769": {
+   "name": "rows with small red/green delta bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "delta",
+    "green",
+    "red",
+    "rows"
+   ]
+  },
+  "E770": {
+   "name": "picture band across the top",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak"
+   ]
+  },
+  "E771": {
+   "name": "tall picture panel beside text",
+   "aliases": [],
+   "concepts": [
+    "panel",
+    "photo",
+    "tall",
+    "text"
+   ]
+  },
+  "E772": {
+   "name": "headline over dek over body block",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "dek",
+    "headline"
+   ]
+  },
+  "E773": {
+   "name": "illustrated character figure on the cover with a prop on the head",
+   "aliases": [
+    "illustrated character with a prop on the head"
+   ],
+   "concepts": [
+    "cover",
+    "figure",
+    "head",
+    "illustrat",
+    "prop"
+   ]
+  },
+  "E774": {
+   "name": "spirit level tube prop",
+   "aliases": [
+    "spirit level tube"
+   ],
+   "concepts": [
+    "level",
+    "prop",
+    "spirit",
+    "tube"
+   ]
+  },
+  "E775": {
+   "name": "character carrying a basket on the head, echo of the cover character",
+   "aliases": [
+    "figure carrying a produce basket"
+   ],
+   "concepts": [
+    "basket",
+    "carry",
+    "cover",
+    "echo",
+    "figure",
+    "head"
+   ]
+  },
+  "E776": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E777": {
+   "name": "rows of labelled figures",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "labell",
+    "rows"
+   ]
+  },
+  "E778": {
+   "name": "numbered list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number"
+   ]
+  },
+  "E779": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E780": {
+   "name": "receipt strip",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "strip"
+   ]
+  },
+  "E781": {
+   "name": "headline over dek over rows layout",
+   "aliases": [
+    "headline over dek over data over picture layout",
+    "headline over dek over bar rows"
+   ],
+   "concepts": [
+    "dek",
+    "headline",
+    "layout",
+    "rows"
+   ]
+  },
+  "E782": {
+   "name": "solid colour band header over a picture strip",
+   "aliases": [],
+   "concepts": [
+    "colour",
+    "header",
+    "photo",
+    "solid",
+    "streak",
+    "strip"
+   ]
+  },
+  "E783": {
+   "name": "framed portrait photo beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "giant",
+    "numeral",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E784": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E785": {
+   "name": "framed portrait photo beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "giant",
+    "numeral",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E786": {
+   "name": "numbered list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number"
+   ]
+  },
+  "E787": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E788": {
+   "name": "receipt strip",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "strip"
+   ]
+  },
+  "E789": {
+   "name": "solid colour band header over a picture strip",
+   "aliases": [],
+   "concepts": [
+    "colour",
+    "header",
+    "photo",
+    "solid",
+    "streak",
+    "strip"
+   ]
+  },
+  "E790": {
+   "name": "basket-on-head character",
+   "aliases": [],
+   "concepts": [
+    "basket-on-head",
+    "figure"
+   ]
+  },
+  "E791": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E792": {
+   "name": "framed portrait photo beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "giant",
+    "numeral",
+    "photo",
+    "portrait"
+   ]
+  },
+  "E793": {
+   "name": "numbered list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number"
+   ]
+  },
+  "E794": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E795": {
+   "name": "receipt strip",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "strip"
+   ]
+  },
+  "E796": {
+   "name": "solid colour band over a picture strip",
+   "aliases": [],
+   "concepts": [
+    "colour",
+    "photo",
+    "solid",
+    "streak",
+    "strip"
+   ]
+  },
+  "E797": {
+   "name": "headline-dek-rows layout",
+   "aliases": [],
+   "concepts": [
+    "headline-dek-row",
+    "layout"
+   ]
+  },
+  "E798": {
+   "name": "illustrated vegetable basket on head",
+   "aliases": [],
+   "concepts": [
+    "basket",
+    "head",
+    "illustrat",
+    "vegetable"
+   ]
+  },
+  "E799": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E800": {
+   "name": "bullet list over a window illustration",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "frame",
+    "illustration",
+    "list"
+   ]
+  },
+  "E801": {
+   "name": "flat illustrated duotone red-on-ochre world",
+   "aliases": [],
+   "concepts": [
+    "flat",
+    "illustrat",
+    "photo",
+    "red-on-ochre",
+    "world"
+   ]
+  },
+  "E802": {
+   "name": "thermometer prop",
+   "aliases": [],
+   "concepts": [
+    "prop",
+    "thermometer"
+   ]
+  },
+  "E803": {
+   "name": "vegetable bag illustration",
+   "aliases": [],
+   "concepts": [
+    "bag",
+    "illustration",
+    "vegetable"
+   ]
+  },
+  "E804": {
+   "name": "bullets list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "list"
+   ]
+  },
+  "E805": {
+   "name": "plain type follow slide",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "plain",
+    "type"
+   ]
+  },
+  "E806": {
+   "name": "painted face figure with hands at head on cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "figure",
+    "hand",
+    "head",
+    "paint",
+    "portrait"
+   ]
+  },
+  "E807": {
+   "name": "ring lens over a window",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "frame",
+    "lens"
+   ]
+  },
+  "E808": {
+   "name": "rupee coin on a slot box",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "coin",
+    "rupee",
+    "slot"
+   ]
+  },
+  "E809": {
+   "name": "postage-stamp frames with perforated edges holding engraved animals",
+   "aliases": [
+    "perforated postage-stamp frame holding an engraved animal print (moose, eagle, unicorn) on slides 1-7",
+    "perforated postage-stamp frames holding engraved animal prints on the cover and slides 2-3",
+    "perforated postage-stamp frames holding engraved pictures"
+   ],
+   "concepts": [
+    "animal",
+    "edg",
+    "engrav",
+    "fram",
+    "hold",
+    "perforat",
+    "postage-stamp"
+   ]
+  },
+  "E810": {
+   "name": "four-card grid of boxed facts",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "fact",
+    "four-card",
+    "grid"
+   ]
+  },
+  "E811": {
+   "name": "letter with wax seal and pen on a stamped sheet",
+   "aliases": [
+    "paper letter with pen and red wax seal (slide 6)",
+    "paper letter with pen and red wax seal on slide 6",
+    "wax seal beside fountain pen"
+   ],
+   "concepts": [
+    "letter",
+    "pen",
+    "seal",
+    "sheet",
+    "stamp",
+    "wax"
+   ]
+  },
+  "E812": {
+   "name": "large engraved purple-ink moose portrait in cream frame",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "engrav",
+    "frame",
+    "moose",
+    "portrait",
+    "purple-ink"
+   ]
+  },
+  "E813": {
+   "name": "giant numeral over headline on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "giant",
+    "headline",
+    "numeral"
+   ]
+  },
+  "E814": {
+   "name": "large engraved purple-ink moose portrait in cream frame",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "engrav",
+    "frame",
+    "moose",
+    "portrait",
+    "purple-ink"
+   ]
+  },
+  "E815": {
+   "name": "giant numeral over headline on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "giant",
+    "headline",
+    "numeral"
+   ]
+  },
+  "E816": {
+   "name": "painted hero animal or figure filling the lower frame",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "figure",
+    "fill",
+    "frame",
+    "hero",
+    "paint"
+   ]
+  },
+  "E817": {
+   "name": "purple engraved object prints (car, wine bottle, gears, shoe, fish, gem) inside stamp frames",
+   "aliases": [
+    "purple engraved object prints inside stamp frames on slides 2-7"
+   ],
+   "concepts": [
+    "bottle",
+    "car",
+    "engrav",
+    "fish",
+    "fram",
+    "gear",
+    "gem",
+    "inside",
+    "object",
+    "print",
+    "purple",
+    "shoe",
+    "stamp",
+    "wine"
+   ]
+  },
+  "E818": {
+   "name": "card grid of small stamp tiles (slide 5)",
+   "aliases": [
+    "card grid of small stamp tiles on slide 5"
+   ],
+   "concepts": [
+    "card",
+    "grid",
+    "stamp"
+   ]
+  },
+  "E819": {
+   "name": "solo end card with text only",
+   "aliases": [
+    "solo end card with text only on slide 8"
+   ],
+   "concepts": [
+    "card",
+    "end",
+    "only",
+    "solo",
+    "text"
+   ]
+  },
+  "E820": {
+   "name": "red circular postmark ring over a stamp",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "postmark",
+    "red",
+    "stamp"
+   ]
+  },
+  "E821": {
+   "name": "headline over body text with no art (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "body",
+    "headline",
+    "no",
+    "text"
+   ]
+  },
+  "E822": {
+   "name": "card grid of small stamp tiles (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "grid",
+    "stamp"
+   ]
+  },
+  "E823": {
+   "name": "solo end card with text only",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "end",
+    "only",
+    "solo",
+    "text"
+   ]
+  },
+  "E824": {
+   "name": "red circular postmark ring over a stamp on slides 2, 3 and 6",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "postmark",
+    "red",
+    "stamp"
+   ]
+  },
+  "E825": {
+   "name": "headline over body text with no art on slide 4",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "body",
+    "headline",
+    "no",
+    "text"
+   ]
+  },
+  "E826": {
+   "name": "purple engraved animal and object prints (moose, eagle, horse, bull)",
+   "aliases": [],
+   "concepts": [
+    "animal",
+    "bull",
+    "eagle",
+    "engrav",
+    "horse",
+    "moose",
+    "object",
+    "print",
+    "purple"
+   ]
+  },
+  "E827": {
+   "name": "envelope with purple wash on a pale ground",
+   "aliases": [],
+   "concepts": [
+    "envelope",
+    "ground",
+    "pale",
+    "purple",
+    "wash"
+   ]
+  },
+  "E828": {
+   "name": "red circular postmark ring over a stamp",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "postmark",
+    "red",
+    "stamp"
+   ]
+  },
+  "E829": {
+   "name": "folding-screen painting with blue boats and gold-leaf waves",
+   "aliases": [
+    "gold-leaf folding-screen painting with waves along the foot",
+    "blue boat on gold waves"
+   ],
+   "concepts": [
+    "blue",
+    "boat",
+    "folding-screen",
+    "gold-leaf",
+    "paint",
+    "wav"
+   ]
+  },
+  "E830": {
+   "name": "gold bars stacked in a boat",
+   "aliases": [
+    "stacked gold bars block"
+   ],
+   "concepts": [
+    "bars",
+    "boat",
+    "gold",
+    "stack"
+   ]
+  },
+  "E831": {
+   "name": "balance scale holding gold",
+   "aliases": [
+    "balance scale with gold heap and banknote pile",
+    "balance scale with gold and notes picture at the foot (slide 4)",
+    "balance scale picture"
+   ],
+   "concepts": [
+    "balance",
+    "gold",
+    "hold",
+    "scale"
+   ]
+  },
+  "E832": {
+   "name": "gold bar resting on a ledger grid",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "gold",
+    "grid",
+    "ledger",
+    "rest"
+   ]
+  },
+  "E833": {
+   "name": "horizontal bar rows data",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "data",
+    "horizontal",
+    "rows"
+   ]
+  },
+  "E834": {
+   "name": "numbered steps list",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "number",
+    "step"
+   ]
+  },
+  "E835": {
+   "name": "rows of label and figure",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "label",
+    "rows"
+   ]
+  },
+  "E836": {
+   "name": "bold cover headline over art",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "bold",
+    "cover",
+    "headline"
+   ]
+  },
+  "E837": {
+   "name": "picture band along the foot of the slide under text",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "photo",
+    "streak",
+    "text"
+   ]
+  },
+  "E838": {
+   "name": "picture band across the top under the wordmark",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak",
+    "wordmark"
+   ]
+  },
+  "E839": {
+   "name": "picture band along the foot of the slide under text",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "photo",
+    "streak",
+    "text"
+   ]
+  },
+  "E840": {
+   "name": "picture band across the top under the wordmark",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "streak",
+    "wordmark"
+   ]
+  },
+  "E841": {
+   "name": "wooden boats on gold waves",
+   "aliases": [],
+   "concepts": [
+    "boat",
+    "gold",
+    "wav",
+    "wooden"
+   ]
+  },
+  "E842": {
+   "name": "stacked gold-wrapped bundles on screen painting",
+   "aliases": [],
+   "concepts": [
+    "bundl",
+    "gold-wrapp",
+    "paint",
+    "screen",
+    "stack"
+   ]
+  },
+  "E843": {
+   "name": "cargo boat fleet at a quay",
+   "aliases": [],
+   "concepts": [
+    "boat",
+    "cargo",
+    "fleet",
+    "quay"
+   ]
+  },
+  "E844": {
+   "name": "split-layout text over picture-foot",
+   "aliases": [],
+   "concepts": [
+    "picture-foot",
+    "split-layout",
+    "text"
+   ]
+  },
+  "E845": {
+   "name": "table rows with right-aligned figures",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "right-align",
+    "rows",
+    "table"
+   ]
+  },
+  "E846": {
+   "name": "plain end slide with type only",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "only",
+    "plain",
+    "type"
+   ]
+  },
+  "E847": {
+   "name": "red seal stamp",
+   "aliases": [],
+   "concepts": [
+    "red",
+    "seal",
+    "stamp"
+   ]
+  },
+  "E848": {
+   "name": "gold bar resting on an open ledger book",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "book",
+    "gold",
+    "ledger",
+    "open",
+    "rest"
+   ]
+  },
+  "E849": {
+   "name": "banded picture strip on top with text below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "photo",
+    "streak",
+    "strip",
+    "text"
+   ]
+  },
+  "E850": {
+   "name": "gold bar resting on an open ledger book",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "book",
+    "gold",
+    "ledger",
+    "open",
+    "rest"
+   ]
+  },
+  "E851": {
+   "name": "banded picture strip on top with text below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "photo",
+    "streak",
+    "strip",
+    "text"
+   ]
+  },
+  "E852": {
+   "name": "e604",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
+  },
+  "E853": {
+   "name": "e171",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
+  },
+  "E854": {
+   "name": "e837",
+   "aliases": [],
+   "concepts": [
+    "e"
+   ]
+  },
+  "E855": {
+   "name": "gold bar resting on an open ledger book",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "book",
+    "gold",
+    "ledger",
+    "open",
+    "rest"
+   ]
+  },
+  "E856": {
+   "name": "banded picture strip on top with text below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "photo",
+    "streak",
+    "strip",
+    "text"
+   ]
+  },
+  "E857": {
+   "name": "one gold-leaf screen painting cropped differently on every slide",
+   "aliases": [
+    "one painted gold-leaf screen cropped differently on every slide (photo-crop world)",
+    "gold-leaf screen painting cropped on every slide"
+   ],
+   "concepts": [
+    "cropp",
+    "differently",
+    "gold-leaf",
+    "paint",
+    "screen"
+   ]
+  },
+  "E858": {
+   "name": "figure rows with year-on-year deltas",
+   "aliases": [],
+   "concepts": [
+    "delta",
+    "figure",
+    "rows",
+    "year-on-year"
+   ]
+  },
+  "E859": {
+   "name": "small framed note under headline on pale slide (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "headline",
+    "note",
+    "pale"
+   ]
+  },
+  "E860": {
+   "name": "gold bar on a ledger at the foot (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "gold",
+    "ledger"
+   ]
+  },
+  "E861": {
+   "name": "gold bar on a ledger at the foot",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "gold",
+    "ledger"
+   ]
+  },
+  "E862": {
+   "name": "gold bar on a ledger at the foot",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "gold",
+    "ledger"
+   ]
+  },
+  "E863": {
+   "name": "headline over bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline"
+   ]
+  },
+  "E864": {
+   "name": "grain",
+   "aliases": [],
+   "concepts": [
+    "grain"
+   ]
+  },
+  "E865": {
+   "name": "headline over bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline"
+   ]
+  },
+  "E866": {
+   "name": "grain",
+   "aliases": [],
+   "concepts": [
+    "grain"
+   ]
+  },
+  "E867": {
+   "name": "headline over bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline"
+   ]
+  },
+  "E868": {
+   "name": "grain",
+   "aliases": [],
+   "concepts": [
+    "grain"
+   ]
+  },
+  "E869": {
+   "name": "lava lamp product photo",
+   "aliases": [],
+   "concepts": [
+    "lamp",
+    "lava",
+    "photo",
+    "product"
+   ]
+  },
+  "E870": {
+   "name": "retro tv set product photo",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "product",
+    "retro",
+    "set",
+    "tv"
+   ]
+  },
+  "E871": {
+   "name": "blue cooler boxes product photo",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "box",
+    "cooler",
+    "photo",
+    "product"
+   ]
+  },
+  "E872": {
+   "name": "blue binder on a shelf product photo",
+   "aliases": [],
+   "concepts": [
+    "binder",
+    "blue",
+    "photo",
+    "product",
+    "shelf"
+   ]
+  },
+  "E873": {
+   "name": "studio product shot on grey backdrop",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "grey",
+    "product",
+    "shot",
+    "studio"
+   ]
+  },
+  "E874": {
+   "name": "full-bleed blue slide with cropped lamp",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cropp",
+    "full-ble",
+    "lamp"
+   ]
+  },
+  "E875": {
+   "name": "headline over data rows over body",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "data",
+    "headline",
+    "rows"
+   ]
+  },
+  "E876": {
+   "name": "photo in top half with text panel below",
+   "aliases": [],
+   "concepts": [
+    "below",
+    "panel",
+    "photo",
+    "text"
+   ]
+  },
+  "E877": {
+   "name": "comic splash illustration photo scene on the slides",
+   "aliases": [],
+   "concepts": [
+    "comic",
+    "illustration",
+    "photo",
+    "scene",
+    "splash"
+   ]
+  },
+  "E878": {
+   "name": "one photo per slide as the slide's picture",
+   "aliases": [],
+   "concepts": [
+    "per",
+    "photo",
+    "s"
+   ]
+  },
+  "E879": {
+   "name": "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "board",
+    "card",
+    "hand-paint",
+    "lobby",
+    "notice",
+    "weekday",
+    "wooden"
+   ]
+  },
+  "E880": {
+   "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "desk",
+    "empty",
+    "foot",
+    "it-park",
+    "lit",
+    "monitor",
+    "office",
+    "rows"
+   ]
+  },
+  "E881": {
+   "name": "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "brochure",
+    "carton",
+    "counter",
+    "house",
+    "medicine",
+    "model",
+    "pharmacy",
+    "shelf",
+    "tap"
+   ]
+  },
+  "E882": {
+   "name": "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bedroom",
+    "box",
+    "ceil",
+    "fan",
+    "lean",
+    "plain",
+    "spinn",
+    "wall"
+   ]
+  },
+  "E883": {
+   "name": "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "letter",
+    "open",
+    "pad",
+    "page",
+    "register",
+    "shareholder",
+    "sign",
+    "stamp",
+    "teak"
+   ]
+  },
+  "E884": {
+   "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "cup",
+    "date",
+    "desk",
+    "diary",
+    "document",
+    "laptop",
+    "monday",
+    "open",
+    "tea"
+   ]
+  },
+  "E885": {
+   "name": "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "counter",
+    "fold",
+    "newspaper",
+    "rubber",
+    "stack",
+    "stamp"
+   ]
+  },
+  "E886": {
+   "name": "weekday board notice acting as a timeline rail",
+   "aliases": [],
+   "concepts": [
+    "act",
+    "board",
+    "notice",
+    "rail",
+    "timeline",
+    "weekday"
+   ]
+  },
+  "E887": {
+   "name": "split-horizontal photo beside text rows (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "rows",
+    "split-horizontal",
+    "text"
+   ]
+  },
+  "E888": {
+   "name": "centered closing poster over photo (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "center",
+    "clos",
+    "photo",
+    "poster"
+   ]
+  },
+  "E889": {
+   "name": "comic splash illustration photo scene on the slides",
+   "aliases": [],
+   "concepts": [
+    "comic",
+    "illustration",
+    "photo",
+    "scene",
+    "splash"
+   ]
+  },
+  "E890": {
+   "name": "one photo per slide as the slide's picture",
+   "aliases": [],
+   "concepts": [
+    "per",
+    "photo",
+    "s"
+   ]
+  },
+  "E891": {
+   "name": "cover still poster headline stacked top-left (no loop)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "loop",
+    "no",
+    "poster",
+    "stack",
+    "still",
+    "top-left"
+   ]
+  },
+  "E892": {
+   "name": "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "board",
+    "card",
+    "hand-paint",
+    "lobby",
+    "notice",
+    "weekday",
+    "wooden"
+   ]
+  },
+  "E893": {
+   "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "desk",
+    "empty",
+    "foot",
+    "it-park",
+    "lit",
+    "monitor",
+    "office",
+    "rows"
+   ]
+  },
+  "E894": {
+   "name": "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "brochure",
+    "carton",
+    "counter",
+    "house",
+    "medicine",
+    "model",
+    "pharmacy",
+    "shelf",
+    "tap"
+   ]
+  },
+  "E895": {
+   "name": "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bedroom",
+    "box",
+    "ceil",
+    "fan",
+    "lean",
+    "plain",
+    "spinn",
+    "wall"
+   ]
+  },
+  "E896": {
+   "name": "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "letter",
+    "open",
+    "pad",
+    "page",
+    "register",
+    "shareholder",
+    "sign",
+    "stamp",
+    "teak"
+   ]
+  },
+  "E897": {
+   "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "cup",
+    "date",
+    "desk",
+    "diary",
+    "document",
+    "laptop",
+    "monday",
+    "open",
+    "tea"
+   ]
+  },
+  "E898": {
+   "name": "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "counter",
+    "fold",
+    "newspaper",
+    "rubber",
+    "stack",
+    "stamp"
+   ]
+  },
+  "E899": {
+   "name": "giant numeral bleed with percent items beside the photo",
+   "aliases": [],
+   "concepts": [
+    "ble",
+    "giant",
+    "item",
+    "numeral",
+    "percent",
+    "photo"
+   ]
+  },
+  "E900": {
+   "name": "weekday board notice acting as a timeline rail",
+   "aliases": [],
+   "concepts": [
+    "act",
+    "board",
+    "notice",
+    "rail",
+    "timeline",
+    "weekday"
+   ]
+  },
+  "E901": {
+   "name": "split-horizontal photo beside text rows (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "rows",
+    "split-horizontal",
+    "text"
+   ]
+  },
+  "E902": {
+   "name": "centered closing poster over photo (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "center",
+    "clos",
+    "photo",
+    "poster"
+   ]
+  },
+  "E903": {
+   "name": "cover still poster headline stacked top-left (no loop)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "headline",
+    "loop",
+    "no",
+    "poster",
+    "stack",
+    "still",
+    "top-left"
+   ]
+  },
+  "E904": {
+   "name": "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "board",
+    "card",
+    "hand-paint",
+    "lobby",
+    "notice",
+    "weekday",
+    "wooden"
+   ]
+  },
+  "E905": {
+   "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "desk",
+    "empty",
+    "foot",
+    "it-park",
+    "lit",
+    "monitor",
+    "office",
+    "rows"
+   ]
+  },
+  "E906": {
+   "name": "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "brochure",
+    "carton",
+    "counter",
+    "house",
+    "medicine",
+    "model",
+    "pharmacy",
+    "shelf",
+    "tap"
+   ]
+  },
+  "E907": {
+   "name": "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bedroom",
+    "box",
+    "ceil",
+    "fan",
+    "lean",
+    "plain",
+    "spinn",
+    "wall"
+   ]
+  },
+  "E908": {
+   "name": "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "letter",
+    "open",
+    "pad",
+    "page",
+    "register",
+    "shareholder",
+    "sign",
+    "stamp",
+    "teak"
+   ]
+  },
+  "E909": {
+   "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "cup",
+    "date",
+    "desk",
+    "diary",
+    "document",
+    "laptop",
+    "monday",
+    "open",
+    "tea"
+   ]
+  },
+  "E910": {
+   "name": "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "counter",
+    "fold",
+    "newspaper",
+    "rubber",
+    "stack",
+    "stamp"
+   ]
+  },
+  "E911": {
+   "name": "giant numeral bleed with percent items beside the photo",
+   "aliases": [],
+   "concepts": [
+    "ble",
+    "giant",
+    "item",
+    "numeral",
+    "percent",
+    "photo"
+   ]
+  },
+  "E912": {
+   "name": "weekday board notice acting as a timeline rail",
+   "aliases": [],
+   "concepts": [
+    "act",
+    "board",
+    "notice",
+    "rail",
+    "timeline",
+    "weekday"
+   ]
+  },
+  "E913": {
+   "name": "split-horizontal photo beside text rows (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "rows",
+    "split-horizontal",
+    "text"
+   ]
+  },
+  "E914": {
+   "name": "centered closing poster over photo (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "center",
+    "clos",
+    "photo",
+    "poster"
+   ]
+  },
+  "E915": {
+   "name": "stock exchange index board on a wall with one row lighting up",
+   "aliases": [],
+   "concepts": [
+    "board",
+    "exchange",
+    "index",
+    "light",
+    "row",
+    "stock",
+    "up",
+    "wall"
+   ]
+  },
+  "E916": {
+   "name": "aluminium ingot on bare ground",
+   "aliases": [],
+   "concepts": [
+    "aluminium",
+    "bare",
+    "ground",
+    "ingot"
+   ]
+  },
+  "E917": {
+   "name": "aluminium ingot stack as falling bar columns beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "aluminium",
+    "bars",
+    "fall",
+    "giant",
+    "ingot",
+    "numeral",
+    "stack"
+   ]
+  },
+  "E918": {
+   "name": "ruling pen hand adding a red tick to a wall ledger of ruled lines",
+   "aliases": [],
+   "concepts": [
+    "add",
+    "hand",
+    "ledger",
+    "lin",
+    "pen",
+    "red",
+    "rul",
+    "tick",
+    "wall"
+   ]
+  },
+  "E919": {
+   "name": "level balance scale with two identical ingots and a steel-blue weight",
+   "aliases": [],
+   "concepts": [
+    "balance",
+    "identical",
+    "ingot",
+    "level",
+    "scale",
+    "steel-blue",
+    "weight"
+   ]
+  },
+  "E920": {
+   "name": "framed card of an ingot ladder with a red marker near the bottom",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "frame",
+    "ingot",
+    "ladder",
+    "marker",
+    "red"
+   ]
+  },
+  "E921": {
+   "name": "board room table with an empty chair and a desk calendar stand",
+   "aliases": [],
+   "concepts": [
+    "board",
+    "calendar",
+    "chair",
+    "desk",
+    "empty",
+    "room",
+    "stand",
+    "table"
+   ]
+  },
+  "E922": {
+   "name": "chairman character in a red face at a factory gate pallet",
+   "aliases": [],
+   "concepts": [
+    "chairman",
+    "factory",
+    "figure",
+    "gate",
+    "pallet",
+    "portrait",
+    "red"
+   ]
+  },
+  "E923": {
+   "name": "framed duotone photo of a bald man in glasses beside a quote",
+   "aliases": [],
+   "concepts": [
+    "bald",
+    "figure",
+    "frame",
+    "glass",
+    "photo",
+    "quote"
+   ]
+  },
+  "E924": {
+   "name": "centred poster headline over a portrait over a swipe pill",
+   "aliases": [],
+   "concepts": [
+    "centr",
+    "headline",
+    "pill",
+    "portrait",
+    "poster",
+    "swipe"
+   ]
+  },
+  "E925": {
+   "name": "chairman character in a red face at a factory gate pallet",
+   "aliases": [],
+   "concepts": [
+    "chairman",
+    "factory",
+    "figure",
+    "gate",
+    "pallet",
+    "portrait",
+    "red"
+   ]
+  },
+  "E926": {
+   "name": "framed duotone photo of a bald man in glasses beside a quote",
+   "aliases": [],
+   "concepts": [
+    "bald",
+    "figure",
+    "frame",
+    "glass",
+    "photo",
+    "quote"
+   ]
+  },
+  "E927": {
+   "name": "centred poster headline over a portrait over a swipe pill",
+   "aliases": [],
+   "concepts": [
+    "centr",
+    "headline",
+    "pill",
+    "portrait",
+    "poster",
+    "swipe"
+   ]
+  }
+ },
+ "posts": {
+  "premarket-2026-11-27": {
+   "phrases": [
+    "radial glow blob in a corner",
+    "time-of-day light world (dawn, dusk, night sky)",
+    "dial or gauge",
+    "round target with crosshair",
+    "speed streaks across the frame",
+    "coin river"
+   ],
+   "elements": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006"
+   ]
+  },
+  "postmarket-2026-11-27": {
+   "phrases": [
+    "radial glow blob in a corner",
+    "time-of-day light world (dawn, dusk, night sky)",
+    "sun disc on a horizon",
+    "skyline of bars along the foot",
+    "calendar icon",
+    "candlestick chart",
+    "bull and bear mascots"
+   ],
+   "elements": [
+    "E001",
+    "E002",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E011"
+   ]
+  },
+  "evening-2026-11-27": {
+   "phrases": [
+    "radial glow blob in a corner",
+    "time-of-day light world (dawn, dusk, night sky)"
+   ],
+   "elements": [
+    "E001",
+    "E002"
+   ]
+  },
+  "evening-2026-11-28": {
+   "phrases": [
+    "radial glow blob in a corner",
+    "cartoon mascot character",
+    "thermometer",
+    "dot grid",
+    "horizontal bar chart of peers",
+    "key-dates list above the comment pill on the closing slide"
+   ],
+   "elements": [
+    "E001",
+    "E012",
+    "E013",
+    "E014",
+    "E015",
+    "E040"
+   ]
+  },
+  "evening-2026-11-29-2": {
+   "phrases": [
+    "case-file paper documents with exhibit tags",
+    "price tag",
+    "framed duotone portrait beside a quote",
+    "chain links"
+   ],
+   "elements": [
+    "E016",
+    "E017",
+    "E018",
+    "E019"
+   ]
+  },
+  "midday-2026-11-29-v2": {
+   "phrases": [
+    "boardroom figures drawn in code",
+    "coin grid",
+    "duotone building photo",
+    "share certificate",
+    "price tag",
+    "key-dates list above the comment pill on the closing slide"
+   ],
+   "elements": [
+    "E020",
+    "E006",
+    "E021",
+    "E022",
+    "E017",
+    "E040"
+   ]
+  },
+  "evening-2026-11-29": {
+   "phrases": [
+    "peacock feather motif",
+    "striped band along the foot",
+    "framed duotone portrait beside a quote",
+    "horizontal bar chart of peers",
+    "round blocks",
+    "top-left headline stack over body over one content block on a dark ground"
+   ],
+   "elements": [
+    "E023",
+    "E005",
+    "E018",
+    "E015",
+    "E024",
+    "E041"
+   ]
+  },
+  "premarket-2026-11-30": {
+   "phrases": [
+    "radial glow blob in a corner",
+    "time-of-day light world (dawn, dusk, night sky)",
+    "sun disc on a horizon",
+    "skyline of bars along the foot",
+    "ribbon bands across the foot",
+    "dashed trajectory arc",
+    "figure drawn in code",
+    "headline over a three-row list block on a light ground",
+    "key-dates list above the comment pill on the closing slide"
+   ],
+   "elements": [
+    "E001",
+    "E002",
+    "E007",
+    "E008",
+    "E005",
+    "E025",
+    "E026",
+    "E039",
+    "E040"
+   ]
+  },
+  "india-us-tariff-25-or-17": {
+   "elements": [
+    "E053",
+    "E054",
+    "E055",
+    "E056",
+    "E057",
+    "E058",
+    "E032",
+    "E059",
+    "E062",
+    "E060",
+    "E052",
+    "E061"
+   ],
+   "phrases": [
+    "real photo of a faceless person carrying the tote, cropped at chin and thigh (cover)",
+    "headline printed on the tote as merch, two stacked numerals (cover)",
+    "one photo cropped differently on every slide (photo-crop world)",
+    "out-of-focus dyed-cloth photo as full-bleed background (slides 2, 7)",
+    "hand and tote corner photo crop on a pale ground, text above (slide 3)",
+    "photo crop window card at the top (slide 4)",
+    "framed tote photo card above the closing line (slide 8)",
+    "price comparison table card with rupee figures (slide 4)",
+    "row of three big percentages under the headline (slide 2)",
+    "diagonal staircase of rate numerals sized by value, labels beside, one chip-highlighted (slide 5)",
+    "stock list rows with percent changes beside a vertical photo strip (slide 6)",
+    "two-option comparison above the yes/no comment pill (slide 7)",
+    "film grain over photographic grounds"
+   ]
+  },
+  "postmarket-2026-12-01": {
+   "elements": [
+    "E070",
+    "E091",
+    "E093",
+    "E072",
+    "E092",
+    "E085",
+    "E071",
+    "E088"
+   ],
+   "phrases": [
+    "stepped staircase of bars descending along the cover",
+    "cut-out motorbike rider collage",
+    "vertical pinstripe curtain texture along the foot",
+    "heat-map tile grid of sectors",
+    "white card with big percentage",
+    "two-bar comparison chart",
+    "dashed box with a question mark",
+    "big red numeral beside body text"
+   ]
+  },
+  "premarket-2026-12-02": {
+   "elements": [
+    "E107",
+    "E100",
+    "E101",
+    "E030",
+    "E102",
+    "E103",
+    "E104",
+    "E099",
+    "E105"
+   ],
+   "phrases": [
+    "halftone dot portrait of a man",
+    "led dot-matrix display world",
+    "dot-matrix giant numerals",
+    "giant numeral beside headline",
+    "two-by-two stat grid",
+    "full-width halftone eye strip",
+    "two side-by-side date tiles",
+    "dot-matrix wordmark on the follow slide",
+    "flip-board list column"
+   ]
+  },
+  "midday-2026-12-02-2": {
+   "elements": [
+    "E117",
+    "E118",
+    "E109",
+    "E110",
+    "E114",
+    "E115",
+    "E116",
+    "E041"
+   ],
+   "phrases": [
+    "painted paint-stroke collage band along the foot",
+    "cutout colour portrait photo of an elderly man over a painted collage",
+    "full-length cut-out figure standing on the paint",
+    "shareholder letter quote card with underlined words",
+    "grid of painted swatch tiles as a 60-year record",
+    "thin timeline slider with two values",
+    "big serif dollar numeral beside a painted strip",
+    "centred headline over small body on dark slide"
+   ]
+  },
+  "midday-2026-12-02": {
+   "elements": [
+    "E119",
+    "E030",
+    "E120",
+    "E203",
+    "E197",
+    "E198",
+    "E121",
+    "E199",
+    "E037",
+    "E200",
+    "E201"
+   ],
+   "phrases": [
+    "isometric cutaway room 3d render",
+    "giant numeral beside body",
+    "room cropped into a corner",
+    "full-bleed room render behind headline and body",
+    "two numbers side by side over a render",
+    "framed render card with caption",
+    "horizontal progress bars with percent numerals",
+    "big negative percent headline over three thumbnail tiles",
+    "vertical timeline with dots",
+    "tall house render at the right edge",
+    "small house render on closing slide"
+   ]
+  },
+  "postmarket-2026-12-03": {
+   "elements": [
+    "E167",
+    "E168",
+    "E169",
+    "E170",
+    "E171",
+    "E139",
+    "E172",
+    "E141",
+    "E151",
+    "E173",
+    "E142",
+    "E143",
+    "E072",
+    "E174",
+    "E163",
+    "E175",
+    "E153",
+    "E154",
+    "E164",
+    "E155",
+    "E156",
+    "E162",
+    "E002",
+    "E157",
+    "E158"
+   ],
+   "phrases": [
+    "duotone building photo",
+    "large cropped bank-branch sign over a storefront",
+    "outlined diagonal zigzag arrow over a storefront",
+    "rough-cut full-width photographic strip",
+    "serif headline stacked at the foot under the photo strip",
+    "halftone dot texture ground over the whole frame",
+    "upper-half halftone dot band behind the index figure",
+    "giant index numeral with a lime percentage chip under it",
+    "ruled two-column table of index rows with thin magnitude bars at the foot",
+    "tilted crop of the bank sign in the upper right",
+    "two stacked giant percentage numerals over a red dot ground",
+    "white text panel floating over the red ground with a lime follow line under it",
+    "tile heat-grid of sector cells",
+    "four short horizontal bars within tiles",
+    "pale pink dotted ground",
+    "angled share-price sticker beside the return figure",
+    "body set in white ink in two columns on the hot halftone",
+    "one split sheet, lime winners beside red fallers, four company rows",
+    "bold serif headline across the top of a light ground above content cards",
+    "steel print plate with a ruled ledger of flows and lime arrows",
+    "rupee stamp in lime outline",
+    "night starfield ground of white dots on navy",
+    "closing line set at the top of the plate",
+    "follow card on a signpost with a small printed disc at its head"
+   ]
+  },
+  "postmarket-2026-12-02": {
+   "elements": [
+    "E204",
+    "E205",
+    "E206",
+    "E207",
+    "E031",
+    "E208",
+    "E035",
+    "E209"
+   ],
+   "phrases": [
+    "furry blue creature with a torch on the cover",
+    "creature eyes peeking cropped at the foot",
+    "torch spotlight beam",
+    "ranked list of big negative numerals",
+    "split panel light and dark",
+    "white deal card over a photo",
+    "2x2 grid of stat cards",
+    "solid orange closing slide with follow box"
+   ]
+  },
+  "postmarket-2026-12-04": {
+   "elements": [
+    "E122",
+    "E210",
+    "E211",
+    "E212",
+    "E213",
+    "E015",
+    "E219",
+    "E217",
+    "E133",
+    "E039",
+    "E214",
+    "E220",
+    "E215",
+    "E216",
+    "E218"
+   ],
+   "phrases": [
+    "headline top-left over art at the foot",
+    "angled keyboard key cap cut off at the bottom right with the number painted on its top",
+    "three floating keyboard key caps staggered under index labels",
+    "two rows of tiny rotated squares showing market breadth",
+    "keyboard key cap with transparent duplicates descending to the right",
+    "horizontal bar chart of peers",
+    "diagonal iridescent insets in the peer bars",
+    "transformer shop floor photo across the upper half fading into a caption at the foot",
+    "huge rupee numeral over small body",
+    "headline over a three-row list block on a light ground",
+    "vertical rule with short square markers beside deal rows",
+    "oversized ghosted keyboard key cap cropped off the right edge of the deal list",
+    "two equal money columns with labels over numerals and thin rules on top",
+    "closing line below two money columns",
+    "dark and light alternating grounds before a solid follow card"
+   ]
+  },
+  "evening-2026-12-04": {
+   "elements": [
+    "E221",
+    "E001",
+    "E236",
+    "E222",
+    "E122",
+    "E223",
+    "E224",
+    "E225",
+    "E227",
+    "E237",
+    "E238",
+    "E239",
+    "E240",
+    "E229",
+    "E230",
+    "E231",
+    "E233",
+    "E241",
+    "E235",
+    "E041"
+   ],
+   "phrases": [
+    "classical robed statue raising a lamp from a carved column",
+    "small glow around the raised lamp",
+    "concentric dotted rings revolving around the lamp",
+    "cropped crowd along the foot",
+    "headline top-left over art at the foot",
+    "carved column capital entering from bottom right",
+    "side-by-side rupee amounts above small labels",
+    "slim standing statue on right beside body copy",
+    "soft mask fading sculpture into the ground",
+    "ruled follow panel with an edge highlight",
+    "light rectangle with two cash-flow steps",
+    "broad sash and hand close-up fading into the lower half",
+    "soft diagonal wash rising from a lower corner",
+    "waffle grid of picture squares with one fraction highlighted",
+    "grid of repeated lamp photographs used as a proportion",
+    "electrical pylon and overhead cable photo running through the middle",
+    "two comparison columns on a solid inset across the base of a photo",
+    "ruled document excerpt over a partial column",
+    "soft vignette around an isolated lamp",
+    "top-left headline stack over body over one content block on a dark ground"
+   ]
+  },
+  "carousel-20261205": {
+   "elements": [
+    "E242",
+    "E243",
+    "E030",
+    "E244",
+    "E245",
+    "E252",
+    "E250",
+    "E247",
+    "E253",
+    "E218"
+   ],
+   "phrases": [
+    "painted stage showman holding two software jars between tightrope performers",
+    "double printed rule between a headline and the lower-stage painting",
+    "giant numeral over body",
+    "faded close crop of the showman’s jacket behind a giant numeral",
+    "slanted crop window of a painted figure and jar beside a narrow body column",
+    "painted tightrope juggler cropped behind a headline plate",
+    "small follow line between two printed rules",
+    "faded stage decoration printed underneath the lower body copy",
+    "horizontal date rail on a strip of carved proscenium ornament",
+    "alternating light and dark slides before a solid follow card"
+   ]
+  },
+  "ambani-jio-accenture-20261205": {
+   "elements": [
+    "E254",
+    "E255",
+    "E256",
+    "E269",
+    "E257",
+    "E270",
+    "E258",
+    "E259",
+    "E274",
+    "E261",
+    "E262",
+    "E263",
+    "E264",
+    "E275",
+    "E265",
+    "E267",
+    "E271",
+    "E277"
+   ],
+   "phrases": [
+    "top hat raised in salute over a painted showman",
+    "horse-drawn glass circus wagon receding along a dusty road",
+    "circus tent and sculpted clouds behind a departing caravan",
+    "faint city skyline at the end of a road",
+    "giant funding figure across the top above an illustration",
+    "paired harnessed horses with brass collar medallions",
+    "showman and two apprentices tuning an automaton at a workbench",
+    "curtain opening over a workshop",
+    "white margin for copy beside a painted workshop",
+    "tiny brass automaton on a steel gantry with telecom wires",
+    "network masts connected by sagging lit cables",
+    "door swung open by a gloved hand",
+    "spill of stage light across floorboards through a doorway",
+    "scene shading behind type",
+    "letterpress bill pinned to rough boards",
+    "hands passing a brass automaton through a wagon window",
+    "stone city gate behind an object handoff",
+    "blank ticket with a perforated edge laid on rough paper"
+   ]
+  },
+  "premarket-2026-12-07": {
+   "elements": [
+    "E278",
+    "E279",
+    "E280",
+    "E281",
+    "E282",
+    "E017",
+    "E292",
+    "E283",
+    "E284",
+    "E285",
+    "E286",
+    "E287",
+    "E288",
+    "E289",
+    "E290",
+    "E291",
+    "E293"
+   ],
+   "phrases": [
+    "paired galvanized advertising frames with a single bell printed across their shared mullion",
+    "garden hedge and turf as the outdoor poster world",
+    "heavy black ink outlines of bells and household objects on matte paper",
+    "two columns of market snapshots on an inset poster sheet",
+    "ticket slip beside a cash register with a curling receipt",
+    "front-door jamb and hanging price tag on a sidewalk poster",
+    "centered narrow photograph below a full-width text block",
+    "plain rectangular text panel across the middle or upper part of a photograph",
+    "horizontal bell-ended tracks inside an outdoor frame",
+    "staggered clothing posters receding along a dockside walkway at ground level",
+    "translucent rectangular scrim over a dockside photograph",
+    "four paired industry posters arranged as a tall two-by-two display on the left of copy",
+    "outlined crane, refinery, tank and pumpjack in separate poster windows",
+    "staggered a-frame signboards beside a garden path",
+    "plain left inset listing three times beside outdoor signboards",
+    "single corner bell on a close crop of poster paper",
+    "vertically displaced halves of one printed bell inside the two frame interiors"
+   ]
+  },
+  "midday-2026-12-07": {
+   "elements": [
+    "E231",
+    "E300",
+    "E301",
+    "E294",
+    "E295",
+    "E296",
+    "E298",
+    "E302",
+    "E303",
+    "E304",
+    "E299",
+    "E305"
+   ],
+   "phrases": [
+    "electrical pylon and overhead cable photo running through the middle",
+    "unstrung gap between two steel lattice towers over furrowed farmland",
+    "bolt-fastened brushed metal rating plate in extreme close-up",
+    "giant yearly fee across a light inset above its prose",
+    "rectangular headline plates placed against edge-to-edge infrastructure photography",
+    "aerial power corridor showing lattice tower footings",
+    "stacked horizontal photo fragments separated by narrow gutters",
+    "steel trusses and wooden cable reels spread out in a site yard",
+    "hard hat and open worksheet on a site table",
+    "close crop of ceramic insulators and clipped-on cables at a crossarm",
+    "full-width follow block above the connected cables",
+    "lineworker halfway up a steel mast beside a hanging rope"
+   ]
+  },
+  "postmarket-2026-12-07": {
+   "elements": [
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E008",
+    "E269",
+    "E271",
+    "E300",
+    "E301",
+    "E003",
+    "E326",
+    "E321",
+    "E322",
+    "E315",
+    "E323",
+    "E324",
+    "E218"
+   ],
+   "phrases": [
+    "silhouette of a man with a laptop cut out and faded into vertical streak lines",
+    "skyline of rising vertical bars behind a figure",
+    "small striped bar meters beside sector names",
+    "two big index numerals stacked under a headline with small labels",
+    "pile of gears and auto parts across the top with a big numeral below",
+    "dark industrial photo strip above a list of filings",
+    "giant gear cropped at the right edge",
+    "lone figure walking toward a horizon on a pier",
+    "dark follow box over body text",
+    "dark and light alternating slides before a solid green follow card"
+   ]
+  },
+  "evening-2026-12-07": {
+   "elements": [
+    "E327",
+    "E328",
+    "E329",
+    "E330",
+    "E331",
+    "E332",
+    "E333",
+    "E334",
+    "E335",
+    "E336",
+    "E337",
+    "E338",
+    "E339",
+    "E340",
+    "E341",
+    "E343",
+    "E342"
+   ],
+   "phrases": [
+    "tortoise holding a trophy with concrete floors stacked into its shell",
+    "lattice crane with a suspended girder on the tortoise shell",
+    "hare carrying two paper grocery bags beside the builder",
+    "parallel crosshatching on paper across engraved scenes",
+    "racetrack lanes stacked vertically with the two animal racers",
+    "two thin comparison bars as lane lengths on the racetrack",
+    "paired small figures printed beside their values in two columns",
+    "crane and girder shown at the edge of a partly built concrete floor",
+    "landscape of repeating concrete floor bays and rebar",
+    "dark reverse engraving of packets and soap boxes on a diagonal shop shelf",
+    "toothed boring machine cutter head in a framed drawing",
+    "stacked paper grocery bags and packages in a framed store shelf",
+    "paired adjoining engraving frames with captions and returns below",
+    "road with furrows converging behind two walking animal figures",
+    "pale paper strips over an illustrated spending comparison",
+    "rectangular medal plaque hanging below a folded ribbon",
+    "inset border embossed around an oversized paper tag"
+   ]
+  },
+  "premarket-2026-12-08": {
+   "elements": [
+    "E344",
+    "E345",
+    "E346",
+    "E364",
+    "E348",
+    "E359",
+    "E350",
+    "E363",
+    "E352",
+    "E358",
+    "E353",
+    "E354",
+    "E361",
+    "E362",
+    "E357"
+   ],
+   "phrases": [
+    "side-on painted petrol forecourt and coupé",
+    "broad canopy roof cutting diagonally behind headline",
+    "fuel price totem with downward arrow",
+    "puddle reflection slides independently as the price totem drops",
+    "amber rectangular pump windows in a two-by-three grid",
+    "six equal market reading labels laid onto amber pump windows",
+    "seated woman reading on a car bonnet",
+    "paper follow slip below the cropped car scene",
+    "tyre rack and hose coils beside pinned envelope",
+    "top picture band above paired ipo notices",
+    "relief coastline with a single winding tanker route",
+    "two small tankers in dark water",
+    "twin columns of company dispatches above five pinned blank paper slips",
+    "narrow vertical crop of canopy lights through the right side of the events page",
+    "nozzle in its cradle beside an edge crop of the coupé"
+   ]
+  },
+  "midday-2026-12-08": {
+   "elements": [
+    "E398",
+    "E001",
+    "E003",
+    "E383",
+    "E401",
+    "E394",
+    "E399",
+    "E391",
+    "E395",
+    "E400"
+   ],
+   "phrases": [
+    "whisky tumbler with old clerk reading a ledger beside a lantern",
+    "small glow around the raised lamp",
+    "glass test tube gauge with percent labels",
+    "clerk at a desk handing a paper under lantern light",
+    "slip, rubber stamp and ledger standing on a counter",
+    "whisky pouring into a barrel",
+    "two stacks of paper sheets with big rupee numerals",
+    "two photo crop cards side by side",
+    "tied bundle of papers on the follow slide",
+    "painterly sepia illustration world on every slide"
+   ]
+  },
+  "postmarket-2026-12-08": {
+   "elements": [
+    "E434",
+    "E435"
+   ],
+   "phrases": [
+    "intraday line chart with a threshold line",
+    "stock list rows with green and red percent"
+   ]
+  },
+  "evening-2026-12-08": {
+   "elements": [
+    "E436",
+    "E437",
+    "E438",
+    "E439",
+    "E440",
+    "E441",
+    "E442",
+    "E447",
+    "E448",
+    "E444",
+    "E445",
+    "E446"
+   ],
+   "phrases": [
+    "porcelain loaf on a low display plinth",
+    "gold-leaf bread slices floating above a loaf",
+    "pair of upright hollow square tubes of unequal height",
+    "diagonally oriented close-up of segmented porcelain bread",
+    "stacks of square pipe cross sections at unequal heights",
+    "curled blank sheet above a low plinth",
+    "regular square-tile matrix divided into two groups",
+    "petite framed tile specimen with a gallery caption above and calculation below",
+    "large rectangular catalogue photograph of steel tube ends as the central exhibit",
+    "isolated cut loaf at foot of follow slide",
+    "museum product photography with soft overhead highlights and plinth shadows",
+    "full-frame object behind upper heading and lower labels with a soft edge scrim"
+   ]
+  },
+  "premarket-2026-12-09": {
+   "elements": [
+    "E462",
+    "E463",
+    "E461",
+    "E007",
+    "E457",
+    "E003",
+    "E458",
+    "E451",
+    "E459",
+    "E460",
+    "E433"
+   ],
+   "phrases": [
+    "open ledger book with hands and coins",
+    "dark teal and light mint alternating grounds ending on a dark follow slide",
+    "flat data list in side column beside headline",
+    "wrestlers grappling with red sun disc behind on cover",
+    "wrestler figure standing beside cloth-wrapped wooden posts",
+    "seated wrestler beside arched window with clock dial",
+    "diagonal road of spices and grain across the slide",
+    "four-panel comic grid of stories",
+    "clothesline timeline with hanging cloths",
+    "ornate carved arch frame on follow slide",
+    "looping cover video"
+   ]
+  },
+  "midday-2026-12-09": {
+   "elements": [
+    "E464",
+    "E482",
+    "E018",
+    "E095",
+    "E096",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E249",
+    "E251",
+    "E308",
+    "E317",
+    "E433",
+    "E030",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E475",
+    "E467",
+    "E489",
+    "E468",
+    "E490",
+    "E491",
+    "E473",
+    "E474",
+    "E017"
+   ],
+   "phrases": [
+    "kraft cardboard delivery box with a handle cut-out resting on a glossy orange moulded chair",
+    "blue down arrow and orange up arrow stitched on the box face forming a tick",
+    "looping video cover rocking a photograph",
+    "giant rupee numeral 169 as huge display type",
+    "glossy orange ribbon swoosh across the slide",
+    "kraft box tipping off a glossy orange chair with a soft shadow on the wall",
+    "split panel of cream text column beside glossy orange column",
+    "blue bar chart with rent staff delivery labels inside an open kraft box",
+    "stack of paper receipts under an orders a day label on the orange pad",
+    "giant type-only headline slide with a tiny kraft photo chip",
+    "line chart of stock decline on a torn-edge paper sheet",
+    "inset mini line chart callout card",
+    "three-column watch list with rules above the columns",
+    "row of three kraft boxes with coloured stripes in the hand-holes",
+    "kraft box on orange chair with a salmon hang tag on a string",
+    "headline over a full-width photo band"
+   ]
+  },
+  "postmarket-2026-12-09": {
+   "elements": [
+    "E492",
+    "E504",
+    "E494",
+    "E505",
+    "E498",
+    "E151",
+    "E035",
+    "E030",
+    "E503",
+    "E506"
+   ],
+   "phrases": [
+    "marble scales of justice on a column",
+    "green and red silk ribbon draped across the frame",
+    "white marble block and pearls still-life",
+    "marble stair with ribbon on dark slide",
+    "pastel pink and mint sculpture world",
+    "headline over ruled table of index rows",
+    "2x2 grid of sector stat cards",
+    "giant numeral at the foot of the slide",
+    "list of lines with thin rules",
+    "follow card as ribbon and column art"
+   ]
+  },
+  "evening-2026-12-09": {
+   "elements": [
+    "E539",
+    "E540",
+    "E530",
+    "E531",
+    "E522",
+    "E532",
+    "E533",
+    "E524",
+    "E541",
+    "E534",
+    "E542",
+    "E523",
+    "E543"
+   ],
+   "phrases": [
+    "painted gouache harbour scene as full-bleed background",
+    "harbour crane on a quay",
+    "red buoy in water",
+    "stone jetty and timber piles",
+    "translucent cream text panels over painted art",
+    "aerial coastline painting with rail line",
+    "dark slide with cut-out map fragments",
+    "red diagonal band",
+    "circular porthole frame on closing slide",
+    "big numeral over body text on panel",
+    "row of four stat tiles",
+    "solid pale green follow card"
+   ]
+  },
+  "premarket-2026-12-10": {
+   "elements": [
+    "E567",
+    "E568",
+    "E550",
+    "E564",
+    "E551",
+    "E524",
+    "E533",
+    "E554",
+    "E565",
+    "E163",
+    "E562"
+   ],
+   "phrases": [
+    "capitol dome 3d render with ribbon",
+    "green and burgundy ribbon sweep across the frame",
+    "bar columns rising from a marble plinth",
+    "fallen marble column",
+    "envelope on a marble plinth",
+    "aerial marble river map",
+    "stacked marble slabs with metal ingot",
+    "stepped podium block",
+    "single pale pink ground on every slide",
+    "headline over body text layout"
+   ]
+  },
+  "postmarket-2026-12-10": {
+   "elements": [
+    "E569",
+    "E573",
+    "E572",
+    "E030",
+    "E570",
+    "E571",
+    "E001",
+    "E574",
+    "E575"
+   ],
+   "phrases": [
+    "soft-wash painted ground filling the whole frame behind all the copy",
+    "kicker line above a two-line headline in the upper left",
+    "hairline rule over three stacked market data rows",
+    "giant percentage numeral at the right edge beside the first stat",
+    "pale translucent rectangle over the picture behind the left text column",
+    "two pale rectangles floating over the picture in the lower half",
+    "dark ground with a soft glowing mass filling the right of the frame",
+    "two-line note block at the foot over the picture",
+    "enlarged rupee figure set inline inside the body sentence"
+   ]
+  },
+  "evening-2026-12-10": {
+   "elements": [
+    "E592"
+   ],
+   "phrases": [
+    "pale single-hue storybook gouache illustration world under pale text panels, same rhythm as the post before"
+   ]
+  },
+  "midday-2026-12-11": {
+   "elements": [
+    "E604",
+    "E605"
+   ],
+   "phrases": [
+    "photo strip fading into the foot of the slide",
+    "open ledger book photo at the foot"
+   ]
+  },
+  "midday-2026-12-12": {
+   "elements": [
+    "E626"
+   ],
+   "phrases": [
+    "headline over body text"
+   ]
+  },
+  "evening-2026-12-11": {
+   "elements": [
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E629",
+    "E641",
+    "E630",
+    "E631",
+    "E632"
+   ],
+   "phrases": [
+    "stern man's face cropped tight at the eyes, same painted character on every slide",
+    "silver rupee symbol blade across the face on cover",
+    "cover clip loop of the face",
+    "chain and padlock portrait beside text column",
+    "framed painted illustration card at the top of slides 2, 3, 6",
+    "white rounded text card over a cream ground",
+    "magnifier over a coupon tag diagram beside headline",
+    "cream paper ground with warm yellow tint",
+    "closing slide headline over follow badge"
+   ]
+  },
+  "premarket-2026-12-11": {
+   "elements": [
+    "E096",
+    "E018",
+    "E095",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E249",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E642",
+    "E643",
+    "E618",
+    "E644",
+    "E648",
+    "E646",
+    "E598"
+   ],
+   "phrases": [
+    "visor portrait of a woman in black photo",
+    "black stone pillars on cracked ice",
+    "ice crystal with red cracks",
+    "frosted text card over photo at the foot",
+    "envelope with red stamp",
+    "ledger data table",
+    "gold bar in hand",
+    "serif headline on cover"
+   ]
+  },
+  "premarket-2026-12-16": {
+   "elements": [
+    "E597",
+    "E649",
+    "E650",
+    "E651",
+    "E652",
+    "E653"
+   ],
+   "phrases": [
+    "deep indigo full-bleed cover tile with one oversized green chip box low-centre and a red price tag at its left edge",
+    "flat orange-warm horizon strip across the lower art zone",
+    "bright cyan-to-green art tile with a white document shape centred",
+    "light periwinkle field with two tall red door panels and a vertical stack of marks",
+    "cyan field with one huge orange diagonal wedge crossing from bottom-left to right",
+    "cyan field with a grid of small dark square chip cells filling the lower right"
+   ]
+  },
+  "midday-2026-12-16": {
+   "elements": [
+    "E604",
+    "E728",
+    "E716",
+    "E723",
+    "E725",
+    "E030",
+    "E717",
+    "E718"
+   ],
+   "phrases": [
+    "headline on top, photo strip fading into the foot",
+    "s6 corner-stack: copy top, one prop scene at the foot",
+    "freight engine housing and wooden crate inside the footer strip",
+    "airbrushed trading room with ticker screen, curled results sheet and coin stack",
+    "pallet of parts sliding into the open nose of a cargo freighter",
+    "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
+    "wall calendar with one date circled over magazine columns",
+    "centred slogan poster over bare ground"
+   ]
+  },
+  "evening-2026-12-16": {
+   "elements": [
+    "E748",
+    "E749",
+    "E750"
+   ],
+   "phrases": [
+    "text card over picture band",
+    "ornate clock tower illustration",
+    "duotone portrait of a person"
+   ]
+  },
+  "premarket-2026-12-17": {
+   "elements": [
+    "E762",
+    "E769",
+    "E770",
+    "E771",
+    "E249",
+    "E018",
+    "E095",
+    "E096",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E763",
+    "E772",
+    "E755",
+    "E764"
+   ],
+   "phrases": [
+    "traffic signal lamp on a pole",
+    "rows with small red/green delta bars",
+    "picture band across the top",
+    "tall picture panel beside text",
+    "framed portrait beside a headline",
+    "bullet list with hairline dividers",
+    "headline over dek over body block",
+    "tanker ship on a hazy sky picture",
+    "solid flat colour ground"
+   ]
+  },
+  "postmarket-2026-12-17": {
+   "elements": [
+    "E806",
+    "E807",
+    "E808"
+   ],
+   "phrases": [
+    "painted face figure with hands at head on cover",
+    "ring lens over a window",
+    "rupee coin on a slot box"
+   ]
+  },
+  "evening-2026-12-17": {
+   "elements": [
+    "E809",
+    "E826",
+    "E828",
+    "E827",
+    "E811",
+    "E030"
+   ],
+   "phrases": [
+    "perforated postage-stamp frames holding engraved pictures",
+    "purple engraved animal and object prints (moose, eagle, horse, bull)",
+    "red circular postmark ring over a stamp",
+    "envelope with purple wash on a pale ground",
+    "wax seal beside fountain pen",
+    "giant numerals in numbered rows"
+   ]
+  },
+  "midday-2026-12-17": {
+   "elements": [
+    "E857",
+    "E867",
+    "E629",
+    "E037",
+    "E039",
+    "E831",
+    "E006",
+    "E171",
+    "E868",
+    "E632"
+   ],
+   "phrases": [
+    "gold-leaf screen painting cropped on every slide",
+    "headline over bars",
+    "framed painted illustration card at the top of slides 3, 6",
+    "white rounded text card over a cream ground",
+    "numbered three-row list",
+    "balance scale picture",
+    "gold bar on ledger",
+    "figure rows with growth",
+    "grain",
+    "closing slide headline over follow badge"
+   ]
+  },
+  "premarket-2026-12-18": {
+   "elements": [
+    "E869",
+    "E870",
+    "E871",
+    "E872",
+    "E873",
+    "E875",
+    "E876",
+    "E874"
+   ],
+   "phrases": [
+    "lava lamp product photo",
+    "retro tv set product photo",
+    "blue cooler boxes product photo",
+    "blue binder on a shelf product photo",
+    "studio product shot on grey backdrop",
+    "headline over data rows over body",
+    "photo in top half with text panel below",
+    "full-bleed blue slide with cropped lamp"
+   ]
+  },
+  "postmarket-2026-12-18": {
+   "elements": [
+    "E877",
+    "E878",
+    "E903",
+    "E904",
+    "E905",
+    "E906",
+    "E907",
+    "E908",
+    "E909",
+    "E910",
+    "E911",
+    "E912",
+    "E913",
+    "E914"
+   ],
+   "phrases": [
+    "comic splash illustration photo scene on the slides",
+    "one photo per slide as the slide's picture",
+    "cover still poster headline stacked top-left (no loop)",
+    "hand-painted wooden notice board of weekday cards in a bank lobby (slide 2)",
+    "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
+    "pharmacy counter shelf of taped medicine cartons beside a model house brochure (slide 4)",
+    "ceiling fan spinning in a plain bedroom with boxed fan leaning on the wall (slide 5)",
+    "shareholder register page open on teak desk with stamp pad and signed letter (slide 6)",
+    "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
+    "stack of folded newspapers and rubber stamp on a bank counter (slide 8)",
+    "giant numeral bleed with percent items beside the photo",
+    "weekday board notice acting as a timeline rail",
+    "split-horizontal photo beside text rows (slide 2)",
+    "centered closing poster over photo (slide 8)"
+   ]
+  },
+  "midday-2026-12-19": {
+   "elements": [
+    "E915",
+    "E916",
+    "E917",
+    "E925",
+    "E918",
+    "E919",
+    "E920",
+    "E921",
+    "E926",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E927",
+    "E629"
+   ],
+   "phrases": [
+    "stock exchange index board on a wall with one row lighting up",
+    "aluminium ingot on bare ground",
+    "aluminium ingot stack as falling bar columns beside a giant numeral",
+    "chairman character in a red face at a factory gate pallet",
+    "ruling pen hand adding a red tick to a wall ledger of ruled lines",
+    "level balance scale with two identical ingots and a steel-blue weight",
+    "framed card of an ingot ladder with a red marker near the bottom",
+    "board room table with an empty chair and a desk calendar stand",
+    "framed duotone photo of a bald man in glasses beside a quote",
+    "red vertical speed streaks down the frame",
+    "centred poster headline over a portrait over a swipe pill",
+    "framed picture card at the top of slide 6 above the copy (a painted illustration window inset in the page)"
+   ]
+  }
+ }
+}

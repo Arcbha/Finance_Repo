@@ -1,0 +1,57 @@
+{
+ "slug": "fed-fomc-2027-schedule",
+ "theme": "launch",
+ "camera": "v2",
+ "background": "fed-night",
+ "signature": "MeetingHall",
+ "novelty": [
+  {"id": "fomc-hall", "kind": "shot", "what": "signature set piece: the Fed's 2027 calendar as a marble hall at night — eight backlit meeting panels in one-point perspective (Jan near, Dec far), floor reflections, a carved 2027 on the end wall; the camera dollies through the year toward autumn, and backs away down the aisle on the return"},
+  {"id": "caption-leaf", "kind": "caption", "what": "signature subtitle: every phrase is a tear-off calendar leaf that swings down on brass binding rings, prints its sense groups on the paper on their spoken time (feeling word in italic serif), and is torn away by the next"},
+  {"id": "fed-night", "kind": "background", "what": "Washington after hours: deep federal-blue marble ground with parallax fluted pilasters, drifting veins, motes in one cold light from above, a low brass bounce"},
+  {"id": "desk-calendar", "kind": "shot", "what": "the viewer's own tear-off desk calendar under a lamp (city bokeh, walnut desk, pen): opens on YOUR SIP with a brass FED VOTES tab, pays off when the page turns over to 9 December, circled in red"},
+  {"id": "outflow-river", "kind": "shot", "what": "foreign money as a river of sparks pouring out of a warm pool (Indian stocks) toward a cold lamp (US rates); the stream thickens as the outflow counts, the lamp shows the Fed's rate step"},
+  {"id": "vote-table", "kind": "shot", "what": "the October vote from above: the boardroom table in the dark, twelve seat lamps wake round the wood, two turn ember — HOLD 10 · HIKE 2 — and the dissenters' names print beside their seats"},
+  {"id": "nifty-wire", "kind": "shot", "what": "the index's year as a lit wire strung across the dark, a brass plumb line dropping at the Fed's hike as the wire passes it"}
+ ],
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": ["caption-leaf"],
+  "cues": {"7": "serif", "12": "serif", "14": "karaoke"},
+  "ghosts": [{"word": "paperwork", "text": "PAPERWORK?"}]
+ },
+ "moves": [
+  {"kind": "punch", "at": "word:right", "amt": 0.07},
+  {"kind": "punch", "at": "word:since", "amt": 0.06},
+  {"kind": "pull", "at": "word:So", "amt": 0.10, "dur": 1.4},
+  {"kind": "punch", "at": "word:won't", "amt": 0.07}
+ ],
+ "broll": [
+  {"kind": "full", "at": "t:0", "out": "word:and", "images": ["assets/photo-warsh-presser.jpg"], "tone": "color", "name": "Kevin Warsh", "role": "Fed Chair · 28 Oct"},
+  {"kind": "full", "at": "word:Kevin", "out": "word:He's", "images": ["assets/photo-warsh-close.jpg"], "tone": "color", "focus": "92% 30%", "name": "Kevin Warsh", "role": "Fed Chair"},
+  {"kind": "full", "at": "word:But#2", "out": "word:October-0.19", "images": ["assets/photo-fed-facade.jpg"], "tone": "duo", "name": "Federal Reserve", "role": "Washington"}
+ ],
+ "shots": [
+  {"type": "DeskCalendar", "props": {"mode": "sip", "points": [26129.6, 25320.65, 25178.65, 22331.4, 23997.55, 23547.75, 23865.75, 24383.6, 24080.4, 23217.6, 22620.45, 22936.75]},
+   "anchors": {"in": "word:and", "votes": "word:Fed", "move": "word:changing", "your": "word:the", "sip": "word:calendar."}},
+  {"type": "MeetingHall", "props": {"mode": "first", "meetings": "figures:fed_meetings_per_year", "autumn": [5, 6, 7],
+    "dates": [{"m": "JAN", "d": "26–27"}, {"m": "MAR", "d": "16–17"}, {"m": "APR", "d": "27–28"}, {"m": "JUN", "d": "8–9"}, {"m": "JUL", "d": "27–28"}, {"m": "SEP", "d": "14–15"}, {"m": "OCT", "d": "26–27"}, {"m": "DEC", "d": "7–8"}]},
+   "anchors": {"in": "word:From", "autumn": "word:autumn", "eight": "word:eight", "wont": "word:won't", "vote": "word:vote", "rates": "word:rates"}},
+  {"type": "HeadlineProof", "props": {"image": "assets/headline.png", "highlight": [34, 298, 800, 88], "tags": [], "source": "Mint · 29 Oct 2026"},
+   "anchors": {"in": "word:It", "tags": "words:sounds,like", "highlight": "word:paperwork"}},
+  {"type": "OutflowRiver", "props": {"value": "figures:fpi_outflow_2026_lakh_crore", "rate": "3.75–4.00%", "rateFrom": "3.50–3.75%", "rateDate": "16 SEP"},
+   "anchors": {"in": "word:He's", "right": "word:right", "because": "word:because", "funds": "word:foreign", "pulled": "word:pulled", "count": "word:over", "countEnd": "end:rupees", "stocks": "word:Indian", "year": "word:year", "rates": "word:rates", "rose": "word:rose"}},
+  {"type": "NiftyWire", "props": {"value": "prices:NIFTY50", "hikeDate": "2026-09-16", "hikeLabel": "FED HIKE · 16 SEP",
+    "points": [{"date": "2025-12-31", "close": 26129.6}, {"date": "2026-01-30", "close": 25320.65}, {"date": "2026-02-27", "close": 25178.65}, {"date": "2026-03-30", "close": 22331.4}, {"date": "2026-04-30", "close": 23997.55}, {"date": "2026-05-29", "close": 23547.75}, {"date": "2026-06-30", "close": 23865.75}, {"date": "2026-07-31", "close": 24383.6}, {"date": "2026-08-31", "close": 24080.4}, {"date": "2026-09-16", "close": 23217.6}, {"date": "2026-09-30", "close": 22620.45}, {"date": "2026-10-29", "close": 22936.75}]},
+   "anchors": {"in": "word:The", "nifty": "word:Nifty", "draw": "word:down", "value": "word:twelve", "valueEnd": "end:percent", "jan": "word:January"}},
+  {"type": "VoteTable", "props": {"date": "28 OCT", "hold": "10", "hike": "2", "dissent": [{"name": "Lisa Cook", "role": "Fed Governor"}, {"name": "Beth Hammack", "role": "Cleveland Fed"}]},
+   "anchors": {"in": "word:October-0.19", "oct": "word:October", "two": "word:two", "names": "word:officials", "wanted": "word:wanted", "hike": "word:hike"}},
+  {"type": "MeetingHall", "props": {"mode": "return", "meetings": "figures:fed_meetings_per_year", "autumn": [5, 6, 7],
+    "dates": [{"m": "JAN", "d": "26–27"}, {"m": "MAR", "d": "16–17"}, {"m": "APR", "d": "27–28"}, {"m": "JUN", "d": "8–9"}, {"m": "JUL", "d": "27–28"}, {"m": "SEP", "d": "14–15"}, {"m": "OCT", "d": "26–27"}, {"m": "DEC", "d": "7–8"}]},
+   "anchors": {"in": "word:So", "warsh": "word:Warsh's", "changes": "word:changes", "year": "word:2027"}},
+  {"type": "DeskCalendar", "props": {"mode": "date", "day": "figures:next_vote_day", "month": "DECEMBER", "weekday": "WEDNESDAY", "note": "decision ≈ 12:30 am IST, 10 Dec",
+    "points": [26129.6, 25320.65, 25178.65, 22331.4, 23997.55, 23547.75, 23865.75, 24383.6, 24080.4, 23217.6, 22620.45, 22936.75]},
+   "anchors": {"in": "word:but", "yours": "word:yours", "say": "word:say", "day": "word:ninth", "month": "word:December", "monthEnd": "end:December"}},
+  {"type": "EndBrand", "in": "sweep", "anchors": {"in": "word:Follow"}}
+ ]
+}

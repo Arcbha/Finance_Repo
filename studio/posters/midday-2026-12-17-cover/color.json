@@ -1,0 +1,78 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Gold is the cushion under every gold loan. Colour as the old mineral pigments of a gold-leaf screen: gold leaf = the pledged gold (the cushion), vermilion = the fall and the lender's hit, malachite = the RBI cap line (the safe level), azurite = the lenders' side (water, books, boats). Light gofun-white and pale mineral-mist grounds keep the gold as the only warm mass.",
+  "news": "Midday deep dive 17 Dec: gold-loan lenders Muthoot Finance and IIFL Finance; gold loans ≈ 92% of Muthoot's and ≈ 53% of IIFL's book (30 Sep 2026); RBI caps gold loans at 85 / 80 / 75% of gold's value by loan size, held every day; a fall in gold shrinks the cushion. The quarter, not the day.",
+  "brand": "No lender brand colours (Muthoot red/yellow, IIFL blue/orange are not used as cues). Gold leaf is the commodity, not a brand. The bookmark 20261207-172447-shots-14 (Rinpa gold-leaf tiger stamp: gold leaf, vermilion flowers, malachite and azurite leaves on gofun) lends the pigments; its green mat ground is not taken.",
+  "sector": "gold-loan NBFCs: gold leaf for the collateral, vermilion for the fall / loss, malachite for the cap / safe line, azurite for the lender.",
+  "moment": "midday without sky-time: no sun disc, no dusk, no dawn; flat gold-leaf cloud bands are the only 'sky' (option a); hard studio light on seamless paper (option c).",
+  "hook_word": "FALLS in vermilion_text #A8301A on gofun (6.2:1); gold leaf #D4A72C only as object/art paint and bars, never as words (2.05:1); gold words use gold_text #7E5B0C (5.7:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0011", "p0524", "p0462"],
+  "how": "p0011: E09F3E pushed greener and brighter to gold leaf D4A72C (object only) and darkened to gold_text 7E5B0C; 9E2A2B lifted to vermilion C23B22 and kept dark as vermilion_text A8301A. p0524: 005F73/0A9396 turned to malachite 1F6B52 (the cap line); 94D2BD paled hard to the malachite-mist ground DCEBE2. p0462: 1B3168/547A95 merged to azurite 2B4C8C and paled to the azurite-mist ground E1E7F4. Gofun F6F5F0, ink and soft are mine. No seed palette has more than one token within ΔE 6 (checked)."
+ },
+ "theme": "gold-leaf-over-mineral-mist",
+ "accent": "#D4A72C",
+ "accent_text": "#7E5B0C",
+ "accent_hi": "#D4A72C",
+ "counter": "#1F6B52",
+ "counter_text": "#1F6B52",
+ "counter_hi": "#1F6B52",
+ "gain": "#1F6B52",
+ "loss": "#A8301A",
+ "ground": ["#F6F5F0", "#DCEBE2", "#E1E7F4"],
+ "base": "#F6F5F0",
+ "type": "#16181D",
+ "type_soft": "#43464F",
+ "scrim": "rgba(246,245,240,0.92)",
+ "hairline": "rgba(22,24,29,0.16)",
+ "roles": {
+  "gofun": {"hex": "#F6F5F0", "role": "main light ground — gofun shell-white of the screen (cover, slides 2, 5, 8) and every text plate/scrim. ink 16.3:1, soft 8.6:1, gold_text 5.7:1, vermilion_text 6.2:1, malachite 5.9:1, azurite 7.7:1"},
+  "malmist": {"hex": "#DCEBE2", "role": "pale malachite ground (slides 3, 6). ink 14.4:1, soft 7.6:1, gold_text 5.0:1, vermilion_text 5.5:1, malachite 5.2:1, azurite 6.8:1"},
+  "azmist": {"hex": "#E1E7F4", "role": "pale azurite ground (slides 4, 7). ink 14.3:1, soft 7.6:1, gold_text 5.0:1, vermilion_text 5.5:1, malachite 5.2:1, azurite 6.7:1"},
+  "ink": {"hex": "#16181D", "role": "all type, wordmark, Swipe, figures; ink on gold leaf 7.9:1 (a word may sit on a flat gold-leaf band)"},
+  "soft": {"hex": "#43464F", "role": "date label, sources, row sub-lines (>= 7.6:1 on every ground)"},
+  "gold": {"hex": "#D4A72C", "role": "OBJECT/ART paint only: gold leaf, the pledged gold, the cushion, bars for gold's share (92% / 53%); never words on light grounds, never a full-slide ground"},
+  "gold_text": {"hex": "#7E5B0C", "role": "words and figures about the gold itself: 'gold', 92%, 53%, ₹1,93,212 cr, ₹65,729 cr; any size (>= 5.0:1)"},
+  "vermilion": {"hex": "#C23B22", "role": "OBJECT paint and display >= 48 px: the fall, a crack, an auction seal, the over-the-cap bar (4.3–4.9:1, display only)"},
+  "vermilion_text": {"hex": "#A8301A", "role": "the tension word FALLS / 'pay', 83% (over the cap), 'auction'; any size (>= 5.5:1)"},
+  "malachite": {"hex": "#1F6B52", "role": "the RBI cap: 85 / 80 / 75%, the cap line on charts, 'top-up'; text any size (>= 5.2:1); white on it 6.4:1 (chip/band only)"},
+  "azurite": {"hex": "#2B4C8C", "role": "the lenders: Muthoot Finance / IIFL Finance names on rows, their books, water in option a; text any size (>= 6.7:1); white on it 8.4:1 (chip/band only)"}
+ },
+ "chromeColors": {
+  "swipe": "#16181D",
+  "wordmark": "#16181D",
+  "date": "#43464F",
+  "note": "Every slide: ink chrome on a light ground, no plate. Covers: the top 124 px sits on flat gofun (a: a plain gofun/gold-leaf cloud band, never painted detail; c: plain seamless paper) — no art body behind the wordmark (LESSONS: header contrast)."
+ },
+ "explainer": {
+  "ground": ["#F6F5F0", "#DCEBE2", "#E1E7F4"],
+  "type": "#16181D",
+  "type_soft": "#43464F",
+  "accent_role": "gold D4A72C as bars/object paint; gold_text 7E5B0C for gold figures as text",
+  "counter_role": "malachite 1F6B52 for the cap line and cap figures; azurite 2B4C8C for lender names; vermilion_text A8301A for over-the-cap / fall",
+  "hairline": "rgba(22,24,29,0.16)"
+ },
+ "seedream": "Rinpa-school Japanese folding-screen painting in the language of the editor's bookmark 20261207-172447-shots-14: real hammered gold-leaf squares with visible seams and soft wear, flat stylised mineral pigments (malachite green 1F6B52, azurite blue 2B4C8C, vermilion C23B22) laid in crisp shapes, fine dark ink contour lines, rhythmic stylised waves and flat gold cloud bands, washi paper fibre texture, gofun white F6F5F0 grounds. Gold leaf D4A72C is the only warm mass. No sun, no sunset, no lettering, no seals with characters, no numbers, no logos, no brand marks, no faces of real people.",
+ "seedream_c": "Real studio still-life photograph, 50 mm lens, one hard key light from the upper left with a soft fill, crisp contact shadows, fine grain, on seamless pale malachite DCEBE2 / gofun F6F5F0 paper. Objects only in gold leaf / gold foil D4A72C, dark cast iron (neutral, not brown), vermilion C23B22 accents and malachite 1F6B52; no lettering, no numbers, no logos, no bank branding, no people.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.02:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "#F6F5F0", "accent": "#A8301A"}, "note": "cover a: Rinpa gold-leaf screen, two boats on a sinking gold river; cover c: gold-foil cushion going flat under an iron safe. Ink claim on flat gofun; FALLS / pay in vermilion_text"},
+  "2": {"palette": {"ground": "#F6F5F0", "accent": "#7E5B0C"}, "note": "data: gold share of the book, 92% / 53% as gold bars (gold), figures in gold_text, lender names in azurite; art fills >= half"},
+  "3": {"palette": {"ground": "#DCEBE2", "accent": "#1F6B52"}, "note": "signature-follow on malachite mist: the RBI tiers 85/80/75 in malachite; coverEcho; text on a gofun plate over still ground; follow footer in azurite #2B4C8C, no arrow"},
+  "4": {"palette": {"ground": "#E1E7F4", "accent": "#A8301A"}, "note": "explainer: ₹75 on ₹100, gold -10%, 83% in vermilion_text over the 75% cap line in malachite"},
+  "5": {"palette": {"ground": "#F6F5F0", "accent": "#A8301A"}, "note": "wild: the lender's book takes the hit; top-up in malachite, auction in vermilion_text"},
+  "6": {"palette": {"ground": "#DCEBE2", "accent": "#7E5B0C"}, "note": "proof rows: gold-loan AUM in gold_text, +46% / +90% in malachite (growth), names azurite"},
+  "7": {"palette": {"ground": "#E1E7F4", "accent": "#2B4C8C"}, "note": "closing: lenders' books in azurite, the RBI date in malachite; no CTA line"},
+  "8": {"palette": {"ground": "#F6F5F0", "accent": "#D4A72C"}, "note": "solo follow on gofun with a picture from the cover's world (gold leaf), not a solid card; editor's logo on the end card"}
+ },
+ "rhythm": "1 gofun picture · 2 gofun · 3 malachite mist · 4 azurite mist · 5 gofun · 6 malachite mist · 7 azurite mist · 8 gofun. All grounds light; gold leaf is the only warm mass and lives in the art and the bars, never as a ground.",
+ "rejected": "the bookmark's emerald green mat ground (postmarket-2026-12-10 had green, and it would fight the malachite cap line); cream/butter/tan grounds (No earth / noir, L>=70 hue 50–100); black lacquer or charcoal grounds (noir); navy velvet (V-04); lilac haze + sea mist (midday-2026-12-16); Muthoot red-yellow and IIFL blue-orange as brand cues",
+ "approved": [
+  "#16181D", "#43464F", "#D4A72C", "#7E5B0C", "#C23B22", "#A8301A", "#1F6B52", "#2B4C8C",
+  "#F6F5F0", "#DCEBE2", "#E1E7F4", "#FFFFFF",
+  "rgba(246,245,240,0.92)", "rgba(22,24,29,0.16)"
+ ]
+}

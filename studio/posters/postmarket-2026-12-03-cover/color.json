@@ -1,0 +1,229 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty -0.08% (25,648.50): the index barely moved, but inside it PSU Bank -1.76% was sold and Pharma +0.94% was bought; a flat surface over a moving floor",
+  "news": "post-market wrap on the evening before the RBI's 10:00 IST decision (repo 5.50%, CPI 6.09%, 25 vs 50 bp split): a held breath, not a verdict",
+  "brand": "no brand colour among the movers (Happiest Minds, Cyient, Fortis are grey-logo companies) — none echoed; the only 'brand' in frame is the editor's print",
+  "sector": "banks (ink, paper, vault) sold before the RBI vs pharma (clinical glass) bid: the print's vermilion carries the selling, the paper the calm, the lime ink the money that went the other way",
+  "moment": "3 December close, the evening before the December MPC; no festival or clock world",
+  "hook_word": "SPLIT: a highlighter word — one acid ink that marks the number that moved while everything looked still"
+ },
+ "seeds": {
+  "from": "editor-art",
+  "art": "studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg",
+  "used": [
+   "p0002"
+  ],
+  "how": "Measured from the editor's screenprint: the bright halftone field #D23023, the hatched brush strokes #881E11/#8C1E11, the ink #000000, and the unprinted stock under the dots (near-neutral paper, cooled to #F1F0E9). Those become the post's three inks: bright red (the art itself), deep hatch red (our dark world, #8C1E11 — the measured hatch, never a flat red), black ink type. p0002 gave only a value relationship — a deep red beside a pale stock with ONE cool counter — reshaped: its cream #FDF0D5 cooled to neutral stock, its navy/steel counter #003049/#669BBC pulled to a single muted steel #37505B used once (the outside world on slide 7), its bright #C1121F not repeated (one token #C0201B nearby as a large-mark red). The accent is our own: a fluorescent chartreuse #CDE821 the picture does not have — the money that went the other way."
+ },
+ "theme": "vermilion-hatch-lime",
+ "accent": "#CDE821",
+ "counter": "#37505B",
+ "ground": [
+  "#F1F0E9",
+  "#8C1E11"
+ ],
+ "type": "#17100D",
+ "type_soft": "#6A6056",
+ "plate": "#E9E6DE",
+ "tint": "#DCD5C8",
+ "hairline": "rgba(23,16,13,0.16)",
+ "paper": "#F1F0E9",
+ "bleed": "#F7DFE3",
+ "deep": "#8C1E11",
+ "hot": "#A3180D",
+ "print": "#9E2214",
+ "bright": "#C0201B",
+ "artRed": "#D23023",
+ "ink_on_deep": "#F6EFE4",
+ "accent_ink": "#566B0A",
+ "grade_vf": "eq=contrast=1.05:saturation=1.06:gamma=1.0,colorbalance=rs=0.012:bs=-0.008:rh=-0.01:bh=0.014,vignette=PI/10,noise=alls=4:allf=t",
+ "cover": {
+  "headline": "#F6EFE4",
+  "headlineAlt": "#17100D",
+  "kicker": "#17100D",
+  "date": "#17100D",
+  "dash": "#CDE821",
+  "chromeColors": {
+   "wm": "#F6EFE4",
+   "brand": "#CDE821",
+   "swipe": "#F6EFE4"
+  }
+ },
+ "slides": {
+  "2": {
+   "palette": {
+    "ground": "#F1F0E9",
+    "accent": "#CDE821"
+   },
+   "ink": "#17100D",
+   "gain": "#566B0A",
+   "loss": "#9E2214",
+   "chromeColors": {
+    "wm": "#17100D",
+    "brand": "#9E2214",
+    "swipe": "#6A6056"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#8C1E11",
+    "accent": "#CDE821"
+   },
+   "ink": "#F6EFE4",
+   "gain": "#CDE821",
+   "loss": "#F6EFE4",
+   "follow": {
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#F6EFE4",
+    "brand": "#CDE821",
+    "swipe": "#F6EFE4"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F7DFE3",
+    "accent": "#CDE821"
+   },
+   "ink": "#17100D",
+   "gain": "#566B0A",
+   "loss": "#9E2214",
+   "chromeColors": {
+    "wm": "#17100D",
+    "brand": "#9E2214",
+    "swipe": "#6A6056"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#A3180D",
+    "accent": "#CDE821"
+   },
+   "ink": "#F6EFE4",
+   "gain": "#CDE821",
+   "loss": "#F6EFE4",
+   "chromeColors": {
+    "wm": "#F6EFE4",
+    "brand": "#CDE821",
+    "swipe": "#F6EFE4"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#F1F0E9",
+    "accent": "#CDE821"
+   },
+   "ink": "#17100D",
+   "gain": "#566B0A",
+   "loss": "#9E2214",
+   "chromeColors": {
+    "wm": "#17100D",
+    "brand": "#9E2214",
+    "swipe": "#6A6056"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#37505B",
+    "accent": "#CDE821"
+   },
+   "ink": "#F1F0E9",
+   "gain": "#CDE821",
+   "loss": "#F6EFE4",
+   "chromeColors": {
+    "wm": "#F1F0E9",
+    "brand": "#CDE821",
+    "swipe": "#F1F0E9"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#8C1E11",
+    "accent": "#CDE821"
+   },
+   "ink": "#F6EFE4",
+   "follow": {
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#F6EFE4",
+    "brand": "#CDE821",
+    "swipe": "#F6EFE4"
+   }
+  }
+ },
+ "options": {
+  "b": {
+   "name": "viridian-nectarine",
+   "theme": "viridian-stock-nectarine",
+   "why": "Same screenprint, a different world: the art's red field gradient-maps to a saturated viridian (field #0B6B57, bright halftone #0F8A6E), its hatched strokes to #084F41, its black ink to a deep green-black #07231C, and the unprinted stock to a pale eucalyptus #EEF4F1. One nectarine spot ink #FF9E72 replaces the lime; a small deep-blue #1D3E6E is the cool counter. No earth, no noir, nothing of the warm vermilion world or of the last five posts' pairs (mint/slate/white grounds with red or teal accents).",
+   "ground": [
+    "#EEF4F1",
+    "#084F41"
+   ],
+   "stock": "#EEF4F1",
+   "field": "#0B6B57",
+   "fieldBright": "#0F8A6E",
+   "hatch": "#084F41",
+   "accent": "#FF9E72",
+   "counter": "#1D3E6E",
+   "type": "#07231C",
+   "type_on_deep": "#EEF4F1",
+   "type_soft": "#4E6A62",
+   "covers": {
+    "field": "#0B6B57",
+    "hatch": "#084F41",
+    "ink": "#07231C",
+    "headline": "#EEF4F1",
+    "kicker": "#07231C",
+    "date": "#07231C",
+    "dash": "#FF9E72"
+   },
+   "slides": {
+    "2": {
+     "palette": {
+      "ground": "#EEF4F1",
+      "accent": "#FF9E72"
+     },
+     "ink": "#07231C",
+     "counter": "#1D3E6E"
+    },
+    "3": {
+     "palette": {
+      "ground": "#084F41",
+      "accent": "#FF9E72"
+     },
+     "ink": "#EEF4F1",
+     "follow": {
+      "accent": "#FF9E72"
+     }
+    }
+   }
+  }
+ },
+ "why": "One print, three inks: the stock is the calm flat index, the deep vermilion is the selling underneath it, the black is the type, and one fluorescent lime is the ink that marks the money that went the other way (pharma, the VIX, Happiest Minds). It is the editor's own screenprint language carried as a series — its red field and hatched red become the dark world, its unprinted paper becomes the light world, never a flat red. Differs from postmarket-2026-12-01 (white/slate paper + bright red + cobalt slope): ours is a warm-neutral stock over deep hatch red, no blue ground, and a lime highlighter instead of a red accent; differs from midday-2026-12-02 (celadon + coral) in every family.",
+ "approved": [
+  "#CDE821",
+  "#566B0A",
+  "#37505B",
+  "#F1F0E9",
+  "#F7DFE3",
+  "#8C1E11",
+  "#A3180D",
+  "#9E2214",
+  "#C0201B",
+  "#D23023",
+  "#17100D",
+  "#6A6056",
+  "#E9E6DE",
+  "#DCD5C8",
+  "#F6EFE4",
+  "rgba(23,16,13,0.16)",
+  "rgba(23,16,13,0.55)",
+  "rgba(246,239,228,0.14)",
+  "rgba(246,239,228,0.6)",
+  "rgba(140,30,17,0.12)"
+ ]
+}

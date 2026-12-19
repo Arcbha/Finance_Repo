@@ -1,0 +1,71 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "6.00%",
+   "px": 176,
+   "l": 492.54510498046875,
+   "r": 863.4454956054688,
+   "t": 673.52978515625,
+   "b": 927.59326171875,
+   "cite": "RBI resolution prid=64116; Mint 4 Dec 2026",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Geist"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "kicker",
+   "text": "4 DECEMBER · CLOSE",
+   "px": 30,
+   "l": 76,
+   "r": 412.40625,
+   "t": 138,
+   "b": 168,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Banks rallied after the RBI raised rates",
+   "px": 124,
+   "l": 72,
+   "r": 1012,
+   "t": 202,
+   "b": 574,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Geist"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "key-spruce.png",
+   "nat": [
+    2960,
+    3456
+   ],
+   "shown": [
+    977,
+    1140
+   ],
+   "up": 0.66,
+   "ok": false
+  }
+ ]
+}

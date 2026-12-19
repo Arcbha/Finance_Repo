@@ -1,0 +1,51 @@
+{
+  "id": "evening-2026-12-14",
+  "started": "2026-12-14T14:07:25Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-14T14:07:25Z",
+      "note": "/deepdive evening 2026-12-14"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-14T14:07:29Z",
+      "note": "Seedream 5.5 returns HTTP 403 (model activation / project access) — same as every run today. Evening deep dive c1 (Inflation stays above 6%, RBI cornered) is chosen; no story/cover built. Restore Seedream access, then rerun."
+    }
+  ],
+  "command": "/deepdive evening 2026-12-14",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "start",
+  "next": "story",
+  "updated": "2026-12-14T14:07:29Z",
+  "branch": "main",
+  "where": "github",
+  "blocked": "Seedream 5.5 returns HTTP 403 (model activation / project access) — same as every run today. Evening deep dive c1 (Inflation stays above 6%, RBI cornered) is chosen; no story/cover built. Restore Seedream access, then rerun.",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
+      }
+    },
+    "tokens": {
+      "input": 12,
+      "output": 1599,
+      "cache_read": 321908,
+      "cache_write": 48774,
+      "total": 372293
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-14T14:07:33+00:00",
+    "kind": "evening"
+  }
+}

@@ -1,0 +1,192 @@
+"""Phase 2 (engine/slide_build.py) and Phase 3 (engine/fact_pack.py) checks — no network, DeepSeek mocked."""
+import json
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+
+import fact_pack  # noqa: E402
+import slide_build  # noqa: E402
+
+SLUG = "zz-slide-build-test"
+FACTS = [{"id": "F01", "text": "Nasdaq +3.86% to 24,353.43 on 17 Dec", "status": "OK"},
+         {"id": "F02", "text": "Micron fell about 8% after the close on 17 Dec", "status": "OK"},
+         {"id": "F03", "text": "Nvidia +11% on 17 Dec", "status": "HOLD"}]
+
+
+def good(n, layout, fact):
+    return {"layout": layout, "kicker": "The set-up", "heading": fact, "dek": "For you, the tone of the open is set abroad.",
+            "block": "bullets", "bullets": ["The open follows the US."], "picture": {"subject": "a lamp", "kind": "literal",
+            "why": "the open"}, "art": "a glass lamp on grey seamless", "motif": "lamp"}
+
+
+class SlideBuild(unittest.TestCase):
+    def setUp(self):
+        self.d = ROOT / "studio/carousels" / SLUG
+        self.d.mkdir(parents=True, exist_ok=True)
+        (self.d / "facts.json").write_text(json.dumps({"facts": FACTS}))
+        self.spec = {"slug": SLUG, "kind": "premarket", "date": "2026-12-18", "slides": [
+            {"type": "cover", "clip": {"src": "x.mp4"}},
+            {"type": "clip", "slot": "data", "cite": "F01"},
+            {"type": "clip", "slot": "explainer", "cite": "F02"},
+            {"type": "end", "slot": "end"}]}
+        (self.d / "carousel.json").write_text(json.dumps(self.spec))
+        self.allowed = slide_build.layouts()
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_valid_and_invalid(self):
+        pack = slide_build.facts(SLUG)
+        s = {**self.spec["slides"][1], **good(2, "stack-bottom", "Nasdaq rose 3.86% to 24,353.43 on 17 Dec.")}
+        self.assertEqual(slide_build.problems(2, s, None, None, pack, self.allowed), [])
+        bad = {**s, "heading": "Nasdaq rose 4.1% on 17 Dec."}
+        self.assertTrue(any("not in this slide's fact rows" in p for p in slide_build.problems(2, bad, None, None, pack, self.allowed)))
+        flipped = {**s, "heading": "Nasdaq fell -3.86% on 17 Dec."}
+        self.assertTrue(slide_build.problems(2, flipped, None, None, pack, self.allowed))
+        same = slide_build.problems(2, s, {"layout": "stack-bottom"}, None, pack, self.allowed)
+        self.assertTrue(any("repeats the previous" in p for p in same))
+        held = {**s, "cite": "F03", "heading": "Nvidia rose 11% on 17 Dec."}
+        self.assertTrue(any("not verified" in p for p in slide_build.problems(2, held, None, None, pack, self.allowed)))
+
+    def test_plan_reasks_only_failing_slides(self):
+        asked = []
+
+        def fake(msg):
+            want = json.loads(msg.split("Slides to ")[1].split(":\n", 1)[1].split("\n\nVisual brief")[0])
+            asked.append([w["n"] for w in want])
+            if len(asked) == 1:
+                return {"2": good(2, "stack-bottom", "Nasdaq rose 3.86% to 24,353.43 on 17 Dec."),
+                        "3": good(3, "split-vertical", "Micron fell 12% after the close.")}, {"input_tokens": 10}
+            return {"3": good(3, "split-vertical", "Micron fell about 8% after the close on 17 Dec.")}, {"output_tokens": 5}
+
+        orig = slide_build.ask
+        slide_build.ask = fake
+        try:
+            code = slide_build.plan(SLUG)
+        finally:
+            slide_build.ask = orig
+        self.assertEqual(code, 0)
+        self.assertEqual(asked, [[2, 3], [3]])
+        spec = json.loads((self.d / "carousel.json").read_text())
+        self.assertEqual(spec["slides"][2]["heading"], "Micron fell about 8% after the close on 17 Dec.")
+        self.assertEqual(spec["slides"][0], self.spec["slides"][0])          # the cover is never touched
+        row = json.loads((self.d / "stages.jsonl").read_text().splitlines()[-1])
+        self.assertEqual((row["stage"], row["calls"], row["status"]), ("slide-build", 2, "ok"))
+
+    def test_unchanged_invalid_answer_stops_after_one_retry(self):
+        from unittest.mock import patch
+        reply = {"2": good(2, "stack-bottom", "Nasdaq rose 99%")}
+        with patch.object(slide_build, "ask", return_value=(reply, {})) as ask:
+            self.assertEqual(slide_build.plan(SLUG, nums=[2]), 3)
+        self.assertEqual(ask.call_count, 2)
+
+    def test_one_valid_citation_cannot_hide_missing_one(self):
+        slide = {**good(2, "stack-bottom", "Nasdaq rose 3.86%"), "cite": ["F01", "F99"]}
+        problems = slide_build.problems(2, slide, None, None, slide_build.facts(SLUG), self.allowed)
+        self.assertTrue(any("F99" in p for p in problems))
+
+    def test_cross_story_direction_is_refused(self):
+        """review 2026-12-18 #2: a falling company may not become rising because another fact in the pack rose"""
+        (self.d / "facts.json").write_text(json.dumps({"facts": FACTS + [
+            {"id": "F04", "text": "Micron fell 5% on 17 Dec", "status": "OK"},
+            {"id": "F05", "text": "Infosys rose 2% on 17 Dec", "status": "OK"}]}))
+        pack = slide_build.facts(SLUG)
+        s = {"type": "clip", "cite": "F04", **good(2, "stack-bottom", "Micron rose 5% on 17 Dec.")}
+        self.assertTrue(any("went up" in p for p in slide_build.problems(2, s, None, None, pack, self.allowed)))
+        s["heading"] = "Micron fell 5% on 17 Dec."
+        self.assertEqual(slide_build.problems(2, s, None, None, pack, self.allowed), [])
+
+    def test_no_pictures_while_words_fail(self):
+        """review 2026-12-18 #3: no Seedream spend after the slide checks are exhausted"""
+        calls = []
+        orig_plan, orig_run = slide_build.plan, subprocess.run
+        slide_build.plan = lambda slug: 3
+        subprocess.run = lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0)
+        try:
+            self.assertEqual(slide_build.run(SLUG), 3)
+        finally:
+            slide_build.plan, subprocess.run = orig_plan, orig_run
+        self.assertEqual(calls, [])
+        s = {**self.spec["slides"][1], **good(2, "stack-bottom", "Nasdaq rose 4.1% on 17 Dec.")}     # a wrong figure
+        spec = {**self.spec, "slides": [self.spec["slides"][0], s, self.spec["slides"][2], self.spec["slides"][3]]}
+        (self.d / "carousel.json").write_text(json.dumps(spec))
+        subprocess.run = lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, "{}", "")
+        try:
+            self.assertEqual(slide_build.art(SLUG, [2]), 0)
+        finally:
+            subprocess.run = orig_run
+        self.assertEqual(calls, [])
+
+    def test_compose_failure_stops_the_run(self):
+        """review 2026-12-18 #4: a composer failure is never ignored"""
+        calls = []
+        orig = (slide_build.plan, slide_build.art, subprocess.run)
+        slide_build.plan = lambda slug: 0
+        slide_build.art = lambda slug: 0
+        subprocess.run = lambda cmd, **k: calls.append(cmd[1]) or subprocess.CompletedProcess(cmd, 2)
+        try:
+            self.assertEqual(slide_build.run(SLUG), 1)
+        finally:
+            slide_build.plan, slide_build.art, subprocess.run = orig
+        self.assertEqual([Path(c).name for c in calls], ["compose.py"])         # repair never ran
+
+    def test_switch_off_refuses(self):
+        r = subprocess.run([sys.executable, str(ROOT / "engine/slide_build.py"), "plan", SLUG], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Phase 2 is off", r.stderr)
+
+
+class FactPack(unittest.TestCase):
+    def test_wire_copies_and_conflict(self):
+        wire = ("Micron fell 5% in extended trading after the company reported lower than expected sales "
+                "for the quarter and reduced its outlook for memory chip demand next year.")
+        texts = {"A": "# Market news\nMonday\n\n" + wire, "B": "# Another headline\nTuesday\n\n" + wire + " Read more.",
+                 "C": "Micron rose 5% in early trade."}
+        row = {"text": "Micron fell 5%", "sources": ["A", "B"]}
+        self.assertEqual(fact_pack.check([row], texts)[0]["status"], "HOLD")
+        texts["D"] = "Micron shares dropped 5% after hours."
+        self.assertEqual(fact_pack.check([row], texts)[0]["verified_in"], ["A", "D"])
+        row = {"text": "Micron issued guidance", "sources": ["A", "A", "B"]}
+        self.assertNotEqual(fact_pack.check([row], texts)[0]["status"], "OK")
+
+    def test_sign_flip_is_never_verified(self):
+        """review 2026-12-18 #1: both sources print −5%; "+5%" must not be verified"""
+        texts = {"S01": "Micron shares fell 5% in extended trading.", "S02": "Micron dropped −5% after a weak outlook; Nvidia rose 2%."}
+        rows = {r["id"]: r["status"] for r in fact_pack.check([
+            {"id": "F1", "text": "Micron +5% on 17 Dec"}, {"id": "F2", "text": "Micron fell 5% on 17 Dec"},
+            {"id": "F3", "text": "Nvidia fell 5%"}, {"id": "F4", "text": "Micron fell ₹5 cr"},
+            {"id": "F5", "text": "Micron fell 5 bps"}], texts)}
+        self.assertEqual(rows, {"F1": "DROPPED", "F2": "OK", "F3": "DROPPED", "F4": "DROPPED", "F5": "DROPPED"})
+
+    def test_index_names_keep_their_level(self):
+        self.assertIn(("25781", ""), fact_pack.norm_figs("GIFT Nifty 25,781 at 6:33 IST"))
+        self.assertNotIn(("500", ""), fact_pack.norm_figs("S&P 500 +2.88%"))
+
+    def test_no_evidence_for_direction_or_unchecked_prose(self):
+        rows = fact_pack.check([{"text": "Micron rose 5%"},
+                                {"text": "Micron announced a split", "sources": ["A", "B"]}],
+                               {"A": "Micron rose 5%", "B": "Micron did not rise 5%"})
+        self.assertEqual([r["status"] for r in rows], ["HOLD", "HOLD"])
+        self.assertEqual(rows[0]["verified_in"], ["A"])
+        self.assertEqual(rows[1]["reason"], "no_checkable_figure")
+
+    def test_dates_are_not_figures(self):
+        figs = sorted("".join(x) for x in fact_pack.norm_figs("Nasdaq +3.86% to 24,354 on Thu 17 Dec 2026 at 6:33 IST; S&P 500 up"))
+        self.assertEqual(figs, ["24354", "3.86%"])
+
+    def test_two_sources_ok_one_hold_none_dropped(self):
+        texts = {"S01": "Nasdaq rose 3.86% to 24,353.43 on Thursday.", "S02": "The Nasdaq gained 3.86% to 24,353.43.",
+                 "S03": "Nvidia jumped 8.5%."}
+        rows = {r["id"]: r["status"] for r in fact_pack.check([
+            {"id": "F01", "text": "Nasdaq +3.86% to 24,353.43 on 17 Dec"}, {"id": "F02", "text": "Nvidia +11% on 17 Dec"},
+            {"id": "F03", "text": "Nvidia +8.5%"}], texts)}
+        self.assertEqual(rows, {"F01": "OK", "F02": "DROPPED", "F03": "HOLD"})
+
+
+if __name__ == "__main__":
+    unittest.main()

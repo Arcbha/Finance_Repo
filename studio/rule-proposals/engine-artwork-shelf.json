@@ -1,0 +1,14 @@
+{
+ "id": "engine-artwork-shelf",
+ "kind": "engine",
+ "gate": "Artwork shelf",
+ "why": "'Artwork shelf' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: no artShelf {bookmark|none, why}: run `schedule.py art auto <date> --slot <edition>` and let the poster-artist choose by fit",
+ "posts": [
+  "midday-2026-12-18",
+  "midday-2026-12-19"
+ ],
+ "status": "pending",
+ "created": "2026-12-19T08:42:16Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-19T08:44:14Z"
+}

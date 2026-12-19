@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#E8EFF9}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#E8EFF9;font-family:'Satoshi','Inter',Arial,sans-serif}
+.d{font-family:'Cabinet Grotesk','Inter',Arial,sans-serif}
+.r{font-family:'Inter',Arial,sans-serif}
+.lay{position:absolute;left:0;top:0;width:100%;height:100%}
+.tag{font-family:'Satoshi','Inter',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase}
+
+.cu{position:absolute;left:-260px;top:840px;width:1500px;transform:rotate(14deg);transform-origin:50% 50%}
+.ins{position:absolute;left:470px;top:860px;width:900px;transform:rotate(-24deg)}
+.strip{position:absolute;left:-80px;top:250px;width:1240px;height:540px;transform:rotate(-7deg);transform-origin:50% 50%;
+  background:url(../assets/c-kraft.jpg) center/cover;box-shadow:0 18px 30px rgba(8,40,63,0.18)}
+.st{position:absolute;left:180px;top:52px;width:860px}
+.h1{font-family:'Antonio','Inter',sans-serif;font-weight:700;font-size:150px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:#08283F}
+.h2{margin-top:20px;font-weight:700;font-size:56px;line-height:1.05;color:#08283F}
+.reg{position:absolute;left:180px;top:22px;width:200px;height:10px;background:#005FC0}
+</style></head><body><div class="stage">
+  <img class="cu" src="../assets/c-conductor-riso.png">
+  <img class="ins" id="ins" src="../assets/c-insulated-riso.png">
+  <div class="strip" id="strip"><div class="reg"></div><div class="st">
+    <div class="h1" data-t="headline" data-hero>Copper can reprice</div>
+    <div class="h2 r" data-t="headline">KSH International’s <span style="white-space:nowrap" data-cite="order-value">₹1,850 crore</span> deal.</div>
+  </div></div>
+</div>
+<script>
+window.posterReady = async () => { await PK.fonts(); ; };
+// loop (after the pick): the printed kraft tape peels further off the bare copper and lays back; the strands drift at their own
+// speed; framing fixed, the printed claim moves only with its paper.
+window.coverLoop = (t) => {
+  const e = Math.sin(Math.PI * t) ** 2;
+  document.getElementById('strip').style.transform = `rotate(${-7 - 9 * e}deg) translate(${-40 * e}px, ${-70 * e}px)`;
+  document.getElementById('ins').style.transform = `rotate(${-24 + 6 * e}deg) translateX(${60 * e}px)`;
+};
+</script>
+</body></html>

@@ -1,0 +1,122 @@
+{
+ "slug": "carousel:apl-apollo-tata-steel",
+ "date": "2026-11-25",
+ "story": [
+  "price-move",
+  "deal"
+ ],
+ "sector": [
+  "semis",
+  "metals"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "briefing-board",
+   "score": 8.25,
+   "name": "Engineering Briefing Board",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story deal"
+   ],
+   "idea": "options tested on one briefing wall — bidders, deal structures, A vs B",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  },
+  {
+   "style": "comic-history",
+   "score": 8.25,
+   "name": "Comic History Cartoon",
+   "category": "Cartoons",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story deal"
+   ],
+   "idea": "turf torn off the map and re-pasted — market share wars, Jio vs Airtel",
+   "needs": [],
+   "tone": "mid",
+   "story_hits": 1
+  },
+  {
+   "style": "blueprint",
+   "score": 7.25,
+   "name": "Blueprint",
+   "category": "Line Diagrams",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "sector semis"
+   ],
+   "idea": "a machine draws, explodes and assembles — how the business actually makes money",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 0
+  },
+  {
+   "style": "map-explainer",
+   "score": 7.25,
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "sector metals"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark",
+   "story_hits": 0
+  },
+  {
+   "style": "satellite-briefing",
+   "score": 7.25,
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "sector metals"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 0
+  }
+ ],
+ "wildcard": {
+  "style": "caption-news",
+  "score": 6.75,
+  "name": "Caption News",
+  "category": "Edit & Documentary",
+  "sections": [
+   "S2"
+  ],
+  "prior": 3,
+  "why": [
+   "story price-move"
+  ],
+  "idea": "figures carry the story muted: the headline number counts, the 'yet' number flips it",
+  "needs": [
+   "archive footage"
+  ],
+  "tone": "dark",
+  "story_hits": 1
+ },
+ "resting": {}
+}

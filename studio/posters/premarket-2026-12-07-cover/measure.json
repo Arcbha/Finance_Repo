@@ -1,0 +1,139 @@
+{
+ "texts": [
+  {
+   "role": "kicker",
+   "text": "7 December · Open",
+   "px": 28,
+   "l": 99,
+   "r": 363,
+   "t": 238,
+   "b": 268.234375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The closing bell splits.",
+   "px": 124,
+   "l": 99,
+   "r": 448,
+   "t": 303,
+   "b": 528.65625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "India’s new closing rules",
+   "px": 28,
+   "l": 608,
+   "r": 926,
+   "t": 258,
+   "b": 288.234375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "3:30 pm Expiring index contracts stop",
+   "px": 42,
+   "l": 99,
+   "r": 479,
+   "t": 915,
+   "b": 1026.828125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "3:45 pm Most equity futures and options",
+   "px": 42,
+   "l": 608,
+   "r": 988,
+   "t": 915,
+   "b": 1026.828125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x1.6875.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 99,
+   "r": 274,
+   "t": 285,
+   "b": 433,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.49
+  },
+  {
+   "l": 99,
+   "r": 448,
+   "t": 397.828125,
+   "b": 545.828125,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.49
+  },
+  {
+   "l": 608,
+   "r": 780,
+   "t": 285,
+   "b": 433,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.49
+  },
+  {
+   "l": 608,
+   "r": 900,
+   "t": 397.828125,
+   "b": 545.828125,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.49
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "up, Sensex +1,400 pts (~+1.7%): a firm broad day, not a melt-up; saturated but not neon",
+  "news": "market wrap, five drivers; sober-explainer temperature with a celebratory spike",
+  "brand": "HDFC Bank navy/red kept out; only in logo plate if used",
+  "sector": "broad index, Dalal Street: printed paper, riso ink, newsprint ledger",
+  "moment": "day-end 25 Nov, Indian retail convention green = gain",
+  "hook_word": "UP: a fresh, inked, printed green, not a terminal-neon"
+ },
+ "theme": "paper-riso-green",
+ "base": "#FBFAF5",
+ "accent": "#00A86B",
+ "accent_ink": "#00774B",
+ "counter": "#FF5B3A",
+ "ground": ["#FBFAF5", "#F1EFE6"],
+ "type": "#10231A",
+ "type_soft": "#5A6B62",
+ "tint": "#D9EFE3",
+ "cover_pale": "#E4EEDF",
+ "grade_vf": "eq=contrast=1.04:saturation=1.06,colorbalance=rs=-0.01:gs=0.01:rh=0.01:bh=-0.01,noise=alls=4:allf=t",
+ "approved": ["#FBFAF5", "#F1EFE6", "#00A86B", "#00774B", "#FF5B3A", "#10231A", "#5A6B62", "#D9EFE3", "#E4EEDF"],
+ "why": "Gain day on warm paper: one riso-style emerald ink owns every up-signal (big numerals, bars, chips), a hot vermilion counter appears only on things that fell (oil, AI unwind), near-black green ink for type. Green for gain per Indian convention, deliberately not the cover reference's red on sage; the cover can print the creature in the same emerald on pale sage with a vermilion eye."
+}

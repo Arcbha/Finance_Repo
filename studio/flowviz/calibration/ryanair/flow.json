@@ -1,0 +1,53 @@
+{
+  "id": "calibration-ryanair",
+  "about": "Calibration replica of reference A (Ryanair, where €80.14 a passenger goes). Their figures, used only to prove the engine matches the reference; never published.",
+  "theme": "times",
+  "grammar": "breakdown",
+  "orientation": "h",
+  "fps": 30,
+  "seconds": 11.5,
+  "scale": 6.58,
+  "palette": {
+    "bg": "#f8f1ea", "ink": "#1d1b19", "hub": "#41413e", "marker": "#f6d35a",
+    "green":  { "bar": "#2a9871", "band": "#b7d8cc", "dash": "#5e9d8a" },
+    "red":    { "bar": "#d3473a", "band": "#efbfbb", "dash": "#ba6c70", "text": "#c8302b" },
+    "blue":   { "bar": "#3c72d1", "band": "#cad2ec", "dash": "#7a8ec2" },
+    "yellow": { "bar": "#efc23d", "band": "#f2dca5", "dash": "#cfb45c" }
+  },
+  "title": { "text": "A third of what Ryanair passengers\npay goes on jet fuel", "x": 44, "y": 204 },
+  "subtitle": { "text": "Where the average €80.14 paid per passenger went · Ryanair, April–September 2026", "x": 44, "y": 291 },
+  "columns": [
+    { "id": "L", "pos": 74, "thick": 9, "align": "center", "center": 653.5, "gap": 23, "labelSide": "right", "labelGapX": 10 },
+    { "id": "M", "pos": 274, "thick": 8, "align": "center", "center": 653.5 },
+    { "id": "R", "pos": 463, "thick": 8, "align": "center", "center": 633.5, "gap": 9, "labelMin": 38, "labelSide": "right", "labelGapX": 10 }
+  ],
+  "nodes": [
+    { "id": "fares", "col": "L", "value": 55.67, "color": "green", "label": [[{"t":"€55.67","s":"valueL"}],[{"t":"Fares","s":"nameL"}],[{"t":"ticket prices","s":"note"}]] },
+    { "id": "extras", "col": "L", "value": 24.47, "color": "green", "label": [[{"t":"€24.47","s":"valueL"}],[{"t":"Extras","s":"nameL"}],[{"t":"bags, seats, priority","s":"note"}]] },
+    { "id": "hub", "col": "M", "value": 80.14, "hub": true, "labelSide": "above", "labelGap": 7, "label": [[{"t":"€80.14","s":"hub"}],[{"t":"per passenger","s":"hubNote"}]] },
+    { "id": "fuel", "col": "R", "value": 27.05, "color": "red", "label": [[{"t":"€27.05","s":"valueXL","c":"red","cp":"text"}],[{"t":"Jet fuel","s":"nameXL"}],[{"t":"€24.96 a year earlier","s":"note"}]] },
+    { "id": "airports", "col": "R", "value": 8.32, "color": "blue", "label": [[{"t":"€8.32","s":"value"},{"t":"Airports &amp; handling","s":"name"}]] },
+    { "id": "staff", "col": "R", "value": 7.73, "color": "blue", "label": [[{"t":"€7.73","s":"value"},{"t":"Staff","s":"name"}]] },
+    { "id": "planes", "col": "R", "value": 6.49, "color": "blue", "label": [[{"t":"€6.49","s":"value"},{"t":"Planes (depreciation)","s":"name"}]] },
+    { "id": "atc", "col": "R", "value": 6.27, "color": "blue", "label": [[{"t":"€6.27","s":"value"},{"t":"Air traffic fees","s":"name"}]] },
+    { "id": "mkt", "col": "R", "value": 3.46, "color": "blue", "label": [[{"t":"€3.46","s":"value"},{"t":"Marketing &amp; other","s":"name"}]] },
+    { "id": "maint", "col": "R", "value": 1.77, "color": "blue", "label": [[{"t":"€1.77","s":"value"},{"t":"Maintenance","s":"name"}]] },
+    { "id": "profit", "col": "R", "value": 19.04, "color": "yellow", "gapBefore": 17, "label": [[{"t":"€19.04","s":"valueXL","o":{"s":25}}],[{"t":"Operating profit","s":"nameXL"}],[{"t":"€17.07 left after interest and tax","s":"note"}]] }
+  ],
+  "links": [
+    { "from": "fares", "to": "hub", "value": 55.67 },
+    { "from": "extras", "to": "hub", "value": 24.47 },
+    { "from": "hub", "to": "fuel", "value": 27.05 },
+    { "from": "hub", "to": "airports", "value": 8.32 },
+    { "from": "hub", "to": "staff", "value": 7.73 },
+    { "from": "hub", "to": "planes", "value": 6.49 },
+    { "from": "hub", "to": "atc", "value": 6.27 },
+    { "from": "hub", "to": "mkt", "value": 3.46 },
+    { "from": "hub", "to": "maint", "value": 1.77 },
+    { "from": "hub", "to": "profit", "value": 19.04 }
+  ],
+  "particles": { "speed": 32, "len": 11, "thick": 2.5, "density": 1.8 },
+  "paperOpacity": 0.85,
+  "footer": { "takeaway": "Fuel: €27.05 a passenger, up from €24.96 a year ago", "source": "Source: Ryanair H1 FY27 results, 2 Nov 2026 (SEC 6-K) · Apr–Sep 2026 · totals ÷ 125.8m passengers, rounded", "x": 44, "y": 1028 },
+  "brand": { "x": 548, "y": 1034, "r": 16, "letter": "R", "lines": ["The Rupee", "Magazine"] }
+}

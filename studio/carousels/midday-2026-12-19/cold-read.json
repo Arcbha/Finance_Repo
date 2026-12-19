@@ -1,0 +1,97 @@
+{
+  "export": "3e4d781c7703132500226ce427bd4829b62611efc599ba9af538bd4bb7b6fd18",
+  "reader": "sonnet",
+  "at": "2026-12-19T09:15:40+00:00",
+  "what": "Vedanta Aluminium Metal, split off from Vedanta on 15 June, has fallen about 33% since a 31 December 2025 reference price, while index funds are expected to buy it because it joins a FTSE Russell index.",
+  "why": "Index funds copy an index's weights, so when a stock joins the index they buy it regardless of price. Nuvama estimates $320 million of such buying.",
+  "soWhat": "If I hold an index fund that tracks this index, it will buy the stock whatever its price. The buying says nothing about whether the stock is a good buy. A separate buyback decision on 22 December is also worth watching.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "Vedanta fell 33%. Index funds must still buy.",
+      "why": "The cover says Vedanta fell, but slide 2 says it is Vedanta Aluminium that fell. Vedanta and Vedanta Aluminium are different companies, and the cover never says which one is meant."
+    },
+    {
+      "slide": 2,
+      "line": "The company listed on 15 June. The fall is measured from a 31 December 2025 reference price.",
+      "why": "The stock listed in June but the reference price is from December, before it existed. Nothing says what that reference price is or how it was set, so the -33% has no clear basis."
+    },
+    {
+      "slide": 3,
+      "line": "First close: ₹495.90. Friday: ₹349.15, the close on that day.",
+      "why": "The subtitle says ₹495.90 was the listing price and the bullet calls it the first close. It is unclear whether these are the same number. The 33% fall is not tied to either figure."
+    },
+    {
+      "slide": 3,
+      "line": "Different baseline: the fall is measured from a reference price set in December, not the listing close, so the drop looks bigger than day-one holders saw.",
+      "why": "It does not say what the December reference price was or how much the drop is from the listing close. The reader cannot work out the real loss."
+    },
+    {
+      "slide": 3,
+      "line": "Follow The Rupee Magazine for how index changes move real stocks.",
+      "why": "A follow call sits mid-story, before the index explanation has started."
+    },
+    {
+      "slide": 4,
+      "line": "Vedanta Aluminium joins a global index.",
+      "why": "The index is not named until slide 8, and it is not stated when the inclusion happens. The headline says Nuvama 'sees' the buying, but the $320 million figure appears only on the cover."
+    },
+    {
+      "slide": 5,
+      "line": "A 1% weight in a ₹100 index fund means ₹1 of Vedanta Aluminium per ₹100, however the stock trades.",
+      "why": "'However the stock trades' is unclear. It is also not explained why this means funds must buy, or how it links to the $320 million."
+    },
+    {
+      "slide": 5,
+      "line": "Vedanta's own buyback, with its board meeting on 22 December, is a separate event.",
+      "why": "A buyback appears with no setup. It is unclear whether it is Vedanta's or Vedanta Aluminium's, and slide 7 calls it Vedanta Aluminium's board."
+    },
+    {
+      "slide": 6,
+      "line": "Vedanta Aluminium shareholders see the stock 35% below its June high.",
+      "why": "A second fall figure (35%) sits beside the 33% with no link between them. The 52-week low of ₹334 is mentioned but not explained."
+    },
+    {
+      "slide": 7,
+      "line": "Vedanta Aluminium's board meets 22 December for a buyback decision.",
+      "why": "Nothing says what a buyback is, how much, or why it matters to this story."
+    },
+    {
+      "slide": 1,
+      "line": "Nuvama sees $320 million of buying.",
+      "why": "Nuvama is never introduced. The $320 million is not repeated or tied to a date or index on any later slide."
+    },
+    {
+      "slide": 4,
+      "line": "(picture of a red hand writing)",
+      "why": "The picture has no clear connection to the text."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        6
+      ],
+      "figure": "₹349.15 / Friday close",
+      "why": "The Friday close is given on slide 3, and slide 6 uses it again as a base with nothing new said."
+    },
+    {
+      "slides": [
+        2,
+        3
+      ],
+      "figure": "15 June listing and the December reference price",
+      "why": "Slide 3 restates the 15 June listing and the 31 December reference price from slide 2 without adding anything."
+    },
+    {
+      "slides": [
+        4,
+        8
+      ],
+      "figure": "index funds follow / buy",
+      "why": "The point that index funds copy the index and buy is stated on slides 4 and 5, then again on 8 with nothing new."
+    }
+  ],
+  "score": 2
+}

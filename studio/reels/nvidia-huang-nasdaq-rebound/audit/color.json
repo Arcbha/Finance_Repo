@@ -1,0 +1,66 @@
+{
+ "frames": 13,
+ "black_point": 0.4,
+ "white_point": 87.8,
+ "contrast": 87.5,
+ "mean_L": 16.5,
+ "darkness": 0.6,
+ "chroma": 10.5,
+ "mid_chroma": 30.4,
+ "accent_share": 0.036,
+ "neon_share": 0.013,
+ "accent_families": [
+  {
+   "hue": 37,
+   "name": "red",
+   "share_of_accents": 0.57
+  },
+  {
+   "hue": 158,
+   "name": "green",
+   "share_of_accents": 0.43
+  }
+ ],
+ "temperature_b": 10.2,
+ "tint_a": -13.3,
+ "shadow_tint": [
+  0.1,
+  -3.3
+ ],
+ "highlight_tint": [
+  -1.1,
+  -0.8
+ ],
+ "palette": [
+  {
+   "hex": "#0a0b13",
+   "share": 0.53,
+   "L": 3
+  },
+  {
+   "hex": "#222d32",
+   "share": 0.23,
+   "L": 18
+  },
+  {
+   "hex": "#2e5149",
+   "share": 0.12,
+   "L": 32
+  },
+  {
+   "hex": "#1c7b5b",
+   "share": 0.08,
+   "L": 46
+  },
+  {
+   "hex": "#e23830",
+   "share": 0.02,
+   "L": 51
+  },
+  {
+   "hex": "#e4ebed",
+   "share": 0.02,
+   "L": 93
+  }
+ ]
+}

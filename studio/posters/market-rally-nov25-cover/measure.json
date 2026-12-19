@@ -1,0 +1,53 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "AI money got scared.",
+   "px": 124,
+   "l": 72,
+   "r": 668.203125,
+   "t": 120.5,
+   "b": 363.53125,
+   "cite": "",
+   "bleed": false,
+   "hero": false
+  },
+  {
+   "role": "headline",
+   "text": "Sensex jumped 1,502.",
+   "px": 124,
+   "l": 72,
+   "r": 477.109375,
+   "t": 838.5,
+   "b": 1203.046875,
+   "cite": "Sensex +1,502.29 to 83,938.28, Wed 25 Nov 2026 close: Yahoo ^BSESN + Business Standard closing report",
+   "bleed": false,
+   "hero": true
+  },
+  {
+   "role": "figure",
+   "text": "25 Nov, +1.82%",
+   "px": 46,
+   "l": 855.546875,
+   "r": 1008,
+   "t": 900,
+   "b": 995.65625,
+   "cite": "Sensex +1.82%, Wed 25 Nov 2026 close: Yahoo ^BSESN + Business Standard closing report",
+   "bleed": false,
+   "hero": false
+  },
+  {
+   "role": "object",
+   "text": "AI",
+   "px": 40,
+   "l": 903.7236328125,
+   "r": 950.1201171875,
+   "t": 148.01646423339844,
+   "b": 195.98353576660156,
+   "cite": "",
+   "bleed": false,
+   "hero": false
+  }
+ ],
+ "failedFonts": []
+}

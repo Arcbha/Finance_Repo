@@ -1,0 +1,257 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "whipsaw: Nifty -1.07% Friday, snapping a 4-week ~15% run, then GIFT Nifty points to a ~0.8% gap-up; a modest bounce, not a blaze, so the accent is warm and clear but not hot red",
+  "news": "macro + corporate pre-market: RBI 50 bps hike bets (sober, tightening), RBI gold-loan scrutiny after gold fell ~30%, Tata Sons board/listing question; tense but orderly",
+  "brand": "Tata's corporate blue deliberately countered (kept only in logo plates); no single brand owns the palette",
+  "sector": "gold lenders and bullion (a matte gold support tone), banking ink and paper (warm stone paper for explainer slides), the conglomerate boardroom (espresso wood dark)",
+  "moment": "Monday 30 Nov, winter dawn on Dalal Street: smoky warm dark before 09:15, a saffron sun line arriving at the gap",
+  "hook_word": "GAP-UP: a saffron sun line breaking over a dark horizon after Friday's slip; RBI's cold rate pressure is the slate-teal counter"
+ },
+ "seeds": {
+  "used": [
+   "p0013",
+   "p0462"
+  ],
+  "how": "p0013 Fiery Palette gave one relationship: a tangerine spike against deep petrol; tangerine pushed to a cleaner saffron FF9A1F and petrol deepened to 123A40 for the follow slide, its plum/crimson dropped. p0462 Gold-Navy-Gray gave a warm stone light ground (E8E2DB warmed to EEE5D8) and its gold drained to a matte D9A441 for the gold-loan story; its navy dropped (Tata blue countered). Re-weighted 60 espresso / 30 stone / 10 saffron, ground taken to a true warm black point."
+ },
+ "theme": "saffron-gap-espresso",
+ "accent": "#FF9A1F",
+ "counter": "#7FB6C2",
+ "gain": "#FF9A1F",
+ "loss": "#7FB6C2",
+ "ground": [
+  "#120C0A",
+  "#1E1511"
+ ],
+ "base": "#120C0A",
+ "type": "#F4ECDF",
+ "type_soft": "#BBA996",
+ "tint": "#3A2A21",
+ "plate": "#2A1E18",
+ "hairline": "rgba(244,236,223,0.18)",
+ "grade_vf": "eq=contrast=1.07:saturation=1.05:gamma=0.98,colorbalance=rs=0.02:bs=-0.01:rh=0.03:bh=-0.03,vignette=PI/6,noise=alls=4:allf=t",
+ "cover": {
+  "sky": [
+   "#120C0A",
+   "#1E1511",
+   "#3A2A21",
+   "#6B4A33",
+   "#D9A441",
+   "#E9D6B8"
+  ],
+  "sky_note": "top-to-horizon winter dawn: espresso black, smoky umber, a matte gold haze, pale sand at the horizon; the gap is one saffron sun line",
+  "sun_line": [
+   "#FF9A1F",
+   "#D9A441",
+   "#F4ECDF"
+  ],
+  "title": "#F4ECDF",
+  "kicker": "#FF9A1F",
+  "accent_share": "saffron owns the horizon line / gap mark and one hero number, about 5% of the frame; one slate-teal sliver for Friday's slip/RBI",
+  "title_note": "title in F4ECDF over the espresso upper sky (over 15:1), never over the sand horizon"
+ },
+ "explainer": {
+  "ground": [
+   "#EEE5D8",
+   "#E4D8C7"
+  ],
+  "type": "#1E1511",
+  "accent_role": "saffron becomes ink: burnt saffron 8E4400 for gains and key words on stone paper",
+  "counter_role": "deep petrol 0F5458 for the falls and rate pressure on paper"
+ },
+ "slides": {
+  "2": {
+   "ground": [
+    "#120C0A",
+    "#1E1511"
+   ],
+   "ink": "#F4ECDF",
+   "soft": "#BBA996",
+   "accent": "#FF9A1F",
+   "gain": "#FF9A1F",
+   "loss": "#7FB6C2",
+   "shape": [
+    "#3A2A21",
+    "#6B4A33",
+    "#FF9A1F"
+   ],
+   "palette": {
+    "ground": "#120C0A",
+    "accent": "#FF9A1F"
+   }
+  },
+  "3": {
+   "ground": [
+    "#EEE5D8",
+    "#E4D8C7"
+   ],
+   "ink": "#1E1511",
+   "soft": "#5A4A3E",
+   "accent": "#8E4400",
+   "gain": "#8E4400",
+   "loss": "#0F5458",
+   "shape": [
+    "#C9B9A4",
+    "#D9A441",
+    "#FF9A1F"
+   ],
+   "palette": {
+    "ground": "#EEE5D8",
+    "accent": "#8E4400"
+   },
+   "follow": "#0F5458"
+  },
+  "4": {
+   "ground": [
+    "#1E1511",
+    "#2A1E18"
+   ],
+   "ink": "#F4ECDF",
+   "soft": "#BBA996",
+   "accent": "#FF9A1F",
+   "gain": "#FF9A1F",
+   "loss": "#7FB6C2",
+   "shape": [
+    "#3A2A21",
+    "#7FB6C2",
+    "#FF9A1F"
+   ],
+   "palette": {
+    "ground": "#1E1511",
+    "accent": "#FF9A1F"
+   }
+  },
+  "5": {
+   "ground": [
+    "#E4D8C7",
+    "#EEE5D8"
+   ],
+   "ink": "#1E1511",
+   "soft": "#5A4A3E",
+   "accent": "#8E4400",
+   "gain": "#8E4400",
+   "loss": "#0F5458",
+   "shape": [
+    "#C9B9A4",
+    "#0F5458",
+    "#D9A441"
+   ],
+   "palette": {
+    "ground": "#E4D8C7",
+    "accent": "#8E4400"
+   }
+  },
+  "6": {
+   "ground": [
+    "#120C0A",
+    "#2A1E18"
+   ],
+   "ink": "#F4ECDF",
+   "soft": "#BBA996",
+   "accent": "#FF9A1F",
+   "gain": "#FF9A1F",
+   "loss": "#7FB6C2",
+   "shape": [
+    "#6B4A33",
+    "#D9A441",
+    "#FF9A1F"
+   ],
+   "palette": {
+    "ground": "#120C0A",
+    "accent": "#FF9A1F"
+   }
+  },
+  "7": {
+   "ground": [
+    "#EEE5D8",
+    "#E9D6B8"
+   ],
+   "ink": "#1E1511",
+   "soft": "#5A4A3E",
+   "accent": "#8E4400",
+   "gain": "#8E4400",
+   "loss": "#0F5458",
+   "shape": [
+    "#C9B9A4",
+    "#D9A441",
+    "#FF9A1F"
+   ],
+   "palette": {
+    "ground": "#EEE5D8",
+    "accent": "#8E4400"
+   }
+  },
+  "8": {
+   "ground": [
+    "#FF9A1F",
+    "#E9D6B8"
+   ],
+   "ink": "#120C0A",
+   "soft": "#5A2E00",
+   "accent": "#120C0A",
+   "gain": "#5A2E00",
+   "loss": "#120C0A",
+   "shape": [
+    "#120C0A",
+    "#6B4A33",
+    "#F4ECDF"
+   ],
+   "palette": {
+    "ground": "#FF9A1F",
+    "accent": "#120C0A"
+   }
+  },
+  "9": {
+   "ground": [
+    "#123A40",
+    "#123A40"
+   ],
+   "ink": "#F4ECDF",
+   "soft": "#BFD3D2",
+   "accent": "#FF9A1F",
+   "gain": "#FF9A1F",
+   "loss": "#BFD3D2",
+   "shape": [
+    "#0F5458",
+    "#7FB6C2",
+    "#FF9A1F"
+   ],
+   "palette": {
+    "ground": "#123A40",
+    "accent": "#FF9A1F"
+   },
+   "chromeColors": {
+    "wm": "#BFD3D2",
+    "brand": "#F4ECDF",
+    "swipe": "#FF9A1F"
+   },
+   "chromeInk": "light"
+  }
+ },
+ "approved": [
+  "#120C0A",
+  "#1E1511",
+  "#2A1E18",
+  "#3A2A21",
+  "#6B4A33",
+  "#BBA996",
+  "#C9B9A4",
+  "#E9D6B8",
+  "#F4ECDF",
+  "#FF9A1F",
+  "#D9A441",
+  "#8E4400",
+  "#5A2E00",
+  "#7FB6C2",
+  "#BFD3D2",
+  "#123A40",
+  "#0F5458",
+  "#EEE5D8",
+  "#E4D8C7",
+  "#5A4A3E",
+  "rgba(244,236,223,0.18)",
+  "rgba(18,12,10,0.6)"
+ ],
+ "why": "Saffron gap over espresso: a warm, smoky Monday dawn with one saffron sun line for the gap-up after Friday's slip; slate-teal is the cold counter (RBI hike bets, the fall). Extends COLOR.md's dark-ground one-accent grammar into a new warm-brown ground family (last posts: graphite, navy, maroon, green-black, paper) and an orange accent family absent from the last 6. Type 16.5:1, saffron 9.1:1, counter 8.7:1 on espresso; burnt saffron 5.0:1 and petrol 6.2:1 on stone paper; saffron 5.8:1 on petrol."
+}

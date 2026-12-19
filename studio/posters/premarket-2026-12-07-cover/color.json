@@ -1,0 +1,75 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "GIFT Nifty near 25,900, neutral: no gain or loss colour leads the cover; the tension is a split in time, not a direction",
+  "news": "SEBI closing rules from 7 December: a 3:30-3:40 pm closing auction for eligible stocks, most equity futures and options to 3:45 pm, expiring index contracts stop at 3:30 pm",
+  "brand": "no company colours; NSE, BSE and SEBI marks stay out; the editor's paired billboard (20261128-191440-shots-01) lends its two-poster warm/cool pairing and garden-photo light",
+  "sector": "exchange plumbing: steel frames, printed notices, brass bell; graphite ink, oat paper, a vermilion cut mark",
+  "moment": "pre-market Monday; no dawn, no sun, no sky colour; even overcast daylight",
+  "hook_word": "SPLITS: two grounds side by side that are clearly different, joined by one ink and cut by one vermilion mark"
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0518", "p0524", "p0025"],
+  "how": "p0518 gave the graphite + flame + warm stone relationship: 252422 moved to a teal-graphite ink 1E2B2C, EB5E28 deepened to vermilion E0452A, CCC5B9 warmed to oat stone D6CDBB. p0524 gave the sea-glass idea: 94D2BD reshaped to 86CDBB (the still-open side) with a deep jade 176457 for text on light. p0025 gave the warm-yellow-against-teal pairing: E9C46A pushed to mustard F0BE4A (the side that stops first). Oat paper EFE6D2 and the soft greys are mine. At most 2 tokens sit within dE 8 of any seed."
+ },
+ "theme": "oat-graphite-split",
+ "accent": "#E0452A",
+ "accent_hi": "#FF7452",
+ "counter": "#86CDBB",
+ "gain": "#176457",
+ "loss": "#A9301A",
+ "ground": ["#EFE6D2", "#D6CDBB"],
+ "base": "#EFE6D2",
+ "type": "#1E2B2C",
+ "type_soft": "#545C57",
+ "scrim": "rgba(239,230,210,0.86)",
+ "hairline": "rgba(30,43,44,0.16)",
+ "split": {
+  "stops_first": {"hex": "#F0BE4A", "role": "mustard: the side that stops at 3:30 pm (expiring index contracts); ink 1E2B2C on it 8.47:1"},
+  "runs_on": {"hex": "#86CDBB", "role": "sea-glass: the side that runs to 3:45 pm (most equity futures and options); ink 1E2B2C on it 7.98:1"},
+  "cut": {"hex": "#E0452A", "role": "vermilion: the cut mark only (bell clapper, the 3:30 rule, a strike tick); never a text ground, never a full slide"}
+ },
+ "dark": {
+  "ground": ["#1E2B2C", "#2A3A3A"],
+  "type": "#EFE6D2",
+  "type_soft": "#A9BDB6",
+  "accent": "#FF7452",
+  "counter": "#86CDBB",
+  "hairline": "rgba(239,230,210,0.18)",
+  "scrim": "rgba(30,43,44,0.80)"
+ },
+ "explainer": {
+  "ground": ["#EFE6D2", "#D6CDBB"],
+  "type": "#1E2B2C",
+  "type_soft": "#545C57",
+  "accent_role": "vermilion-dark A9301A for the 3:30 cut-off and sellers (5.41:1 on oat, 4.26:1 on stone, large text only on stone)",
+  "counter_role": "deep jade 176457 for what keeps running and buyers (5.65:1 on oat, 4.44:1 on stone, large text only on stone)",
+  "hairline": "rgba(30,43,44,0.16)"
+ },
+ "grade_vf": "eq=contrast=1.04:saturation=0.96:gamma=1.0,colorbalance=rs=0.01:gs=0.0:bs=-0.01:rh=0.01:gh=0.0:bh=-0.01,noise=alls=3:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "picture", "accent": "#E0452A"}, "ink": "#1E2B2C", "split": ["#F0BE4A", "#86CDBB"], "note": "cover: a = two posters, mustard (left, stops) and sea-glass (right, runs on), ink type; c = oat stone floor, ink type, vermilion 3:30 rule, jade 3:45 rule"},
+  "2": {"palette": {"ground": "#EFE6D2", "accent": "#A9301A"}, "ink": "#1E2B2C", "gain": "#176457", "loss": "#A9301A", "note": "opening sheet, light oat: GIFT Nifty and Friday cash close as separate labelled cells, Wall Street falls in vermilion-dark, flows sold A9301A / bought 176457"},
+  "3": {"palette": {"ground": "picture", "accent": "#A9301A"}, "ink": "#1E2B2C", "plate": "#EFE6D2", "follow": "#A9301A", "note": "cover echo on its own world; text on an oat plate or the picture's clean oat/mustard area; follow footer A9301A on oat (5.41:1)"},
+  "4": {"palette": {"ground": "#D6CDBB", "accent": "#A9301A"}, "ink": "#1E2B2C", "runs": "#176457", "note": "timing notice on stone: 3:30 cut in vermilion-dark, auction band in mustard F0BE4A behind ink labels, 3:45 run in jade (large type only on stone)"},
+  "5": {"palette": {"ground": "#1E2B2C", "accent": "#FF7452"}, "ink": "#EFE6D2", "counter": "#86CDBB", "scrim": "rgba(30,43,44,0.80)", "note": "wild, dark graphite: the picture carries the form change; accent stays a mark (V-02)"},
+  "6": {"palette": {"ground": "#2A3A3A", "accent": "#86CDBB"}, "ink": "#EFE6D2", "type_soft": "#A9BDB6", "note": "four company proofs on lifted graphite; sea-glass for company names (6.50:1)"},
+  "7": {"palette": {"ground": "#EFE6D2", "accent": "#A9301A"}, "ink": "#1E2B2C", "runs": "#176457", "note": "three times on oat: 3:30 vermilion-dark, 5:00 ink, 9:30 jade"},
+  "8": {"palette": {"ground": "#F0BE4A", "accent": "#1E2B2C"}, "ink": "#1E2B2C", "note": "follow slide on mustard, graphite ink (8.47:1)"}
+ },
+ "rhythm": "1 picture · 2 light · 3 picture · 4 light stone · 5 dark · 6 dark · 7 light · 8 mustard: two lights, two darks, no light-dark alternation before the solid card (E218 resting)",
+ "why": "A split needs two grounds that are obviously different yet share one hand: warm mustard for what stops at 3:30, cool sea-glass for what runs to 3:45, one graphite ink across both and a single vermilion cut. Oat paper and stone keep the explainers calm and printed; graphite carries the wild and the company proofs. No navy, no violet, no dawn warmth, and none of the last five grounds (spruce, navy, butter, cream-and-black, fog-violet).",
+ "contrast": {
+  "1E2B2C on EFE6D2": 11.77, "1E2B2C on D6CDBB": 9.26, "1E2B2C on F0BE4A": 8.47, "1E2B2C on 86CDBB": 7.98,
+  "EFE6D2 on 1E2B2C": 11.77, "EFE6D2 on 2A3A3A": 9.59, "A9BDB6 on 1E2B2C": 7.40, "A9BDB6 on 2A3A3A": 6.03,
+  "86CDBB on 2A3A3A": 6.50, "FF7452 on 1E2B2C": 5.48, "A9301A on EFE6D2": 5.41, "176457 on EFE6D2": 5.65,
+  "A9301A on D6CDBB": 4.26, "176457 on D6CDBB": 4.44, "545C57 on EFE6D2": 5.07, "E0452A on 1E2B2C": 3.52
+ },
+ "approved": ["#1E2B2C", "#2A3A3A", "#EFE6D2", "#D6CDBB", "#E0452A", "#FF7452", "#A9301A", "#86CDBB", "#176457", "#F0BE4A", "#545C57", "#A9BDB6", "rgba(239,230,210,0.86)", "rgba(30,43,44,0.16)", "rgba(239,230,210,0.18)", "rgba(30,43,44,0.80)"],
+ "chrome_colors": {
+  "light_and_picture_slides_1_2_3_4_7": {"wm": "#1E2B2C", "brand": "#A9301A", "swipe": "#1E2B2C"},
+  "dark_slides_5_6": {"wm": "#EFE6D2", "brand": "#FF7452", "swipe": "#EFE6D2"},
+  "mustard_slide_8": {"wm": "#1E2B2C", "brand": "#1E2B2C", "swipe": "#1E2B2C"}
+ }
+}

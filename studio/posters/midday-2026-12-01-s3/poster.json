@@ -1,0 +1,73 @@
+{
+ "title": "Slide 3 art: the green pig hands the cut flank back",
+ "story": "midday-2026-12-01",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "midday-2026-12-01",
+ "slot": "signature-follow",
+ "created": "2026-12-01",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": [
+  "studio/posters/midday-2026-12-01-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "from": "story",
+   "chosen": true,
+   "name": "The green pig carries the cut flank away",
+   "recipe": "3D papercraft (stage3d), the cover's paper pig construction; low front camera, mat as a strip, open pink paper above",
+   "ground": "pale pink paper wall, the cover's mint cutting mat as a low strip",
+   "display": "none in the art (the carousel sets the type)",
+   "focal": "the small green pig mid-stride, the big pink flank piece on its back",
+   "newMove": "core-pig-carries-the-cut-flank-away",
+   "why": "nearly half of the extra money went straight back as refunds: the flank cut from the hollow pig is nearly half its shell, and it is walking out of the frame"
+  },
+  {
+   "id": "B",
+   "from": "story",
+   "chosen": false,
+   "name": "The green pig climbs out of the shell through the slot",
+   "focal": "a green snout poking out of the coin slot",
+   "newMove": "core-pig-climbs-out-of-the-slot",
+   "why": "cute, but tells 'escape', not 'money handed back'"
+  },
+  {
+   "id": "C",
+   "from": "story",
+   "chosen": false,
+   "name": "The flank posted through a letterbox in the mat",
+   "focal": "a paper slot in the mat swallowing the pink flank",
+   "newMove": "flank-posted-through-a-slot",
+   "why": "needs a second object to explain the slot; reads slower"
+  }
+ ],
+ "chosen": "A",
+ "moves": [
+  "core-pig-carries-the-cut-flank-away",
+  "cut-piece-rendered-from-the-same-shell",
+  "low-front-camera-mat-strip-horizon",
+  "open-pink-paper-sky-for-type"
+ ],
+ "newMove": "core-pig-carries-the-cut-flank-away",
+ "palette": {"ground": "#FFE3EE", "note": "tokens from color.json (the colorist), slide 3 entry"},
+ "fonts": {"display": "none (art only)", "body": "none (art only)"},
+ "medium": "3d",
+ "motif": "papercraft piggy bank: the cover's hollow pink pig, flank cut away; the green pig carries the flank off",
+ "artFact": "nearly half of the extra GST was handed straight back as refunds (refunds +₹20,669 cr of the +₹46,272 cr gross rise, 44.7%: Mint 1 Dec 2026; Forbes India)",
+ "coverEcho": {
+  "element": "the papercraft piggy banks: the big hollow pink paper pig and the small solid green pig",
+  "cover": "the small green pig stands inside the big pink pig, whose flank is cut open; the flank lies on the mat",
+  "s3": "the green pig has stepped out and walks away mid-stride carrying the cut pink flank (nearly half the shell) on its back; the big pig stands emptied behind it",
+  "context": "nearly half of the extra money was handed straight back to businesses as refunds"
+ },
+ "openSpace": {"box": [0, 0, 1080, 700], "note": "plain pale pink paper, no objects (pig tops start at y ≈ 715); the footer sits on the light mat strip, y 1160–1290, clear of objects"},
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {"text": "refunds took 44.7% of the +₹46,272 cr gross rise (₹38,865 cr vs ₹18,196 cr)", "cite": "Mint 1 Dec 2026; Forbes India; Indian Masterminds"}
+ ],
+ "credits": [],
+ "caption": ""
+}

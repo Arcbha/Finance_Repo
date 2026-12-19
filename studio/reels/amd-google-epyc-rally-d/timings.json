@@ -1,0 +1,871 @@
+{
+  "source": "estimate",
+  "scriptHash": "6786636ff21f",
+  "voiceOffset": 0.35,
+  "voiceEnd": 46.164,
+  "duration": 48.364,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.073
+    },
+    {
+      "id": "context",
+      "start": 5.073,
+      "end": 9.704
+    },
+    {
+      "id": "proof",
+      "start": 9.704,
+      "end": 23.673
+    },
+    {
+      "id": "price",
+      "start": 23.673,
+      "end": 32.388
+    },
+    {
+      "id": "sowhat",
+      "start": 32.388,
+      "end": 37.84
+    },
+    {
+      "id": "end",
+      "start": 37.84,
+      "end": 48.364
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "AMD is in *your* Nasdaq 100 fund.",
+      "start": 0.35,
+      "end": 2.064
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "It just *jumped*",
+      "start": 2.353,
+      "end": 3.273
+    },
+    {
+      "index": 2,
+      "beat": "hook",
+      "text": "13%.",
+      "start": 3.478,
+      "end": 4.53
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "Google makes its *own* AI chips,",
+      "start": 5.193,
+      "end": 7.203
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "but it still picked *AMD*.",
+      "start": 7.565,
+      "end": 9.093
+    },
+    {
+      "index": 5,
+      "beat": "proof",
+      "text": "That's because chips like Google's",
+      "start": 9.824,
+      "end": 11.918
+    },
+    {
+      "index": 6,
+      "beat": "proof",
+      "text": "need a *regular* processor,",
+      "start": 11.981,
+      "end": 13.694
+    },
+    {
+      "index": 7,
+      "beat": "proof",
+      "text": "a CPU,",
+      "start": 13.988,
+      "end": 14.501
+    },
+    {
+      "index": 8,
+      "beat": "proof",
+      "text": "to *feed* them data.",
+      "start": 14.846,
+      "end": 15.976
+    },
+    {
+      "index": 9,
+      "beat": "proof",
+      "text": "AMD says that's its job,",
+      "start": 16.615,
+      "end": 18.183
+    },
+    {
+      "index": 10,
+      "beat": "proof",
+      "text": "at more than *ten* cloud giants and AI labs,",
+      "start": 18.428,
+      "end": 21.223
+    },
+    {
+      "index": 11,
+      "beat": "proof",
+      "text": "whatever chips they use.",
+      "start": 21.527,
+      "end": 23.062
+    },
+    {
+      "index": 12,
+      "beat": "price",
+      "text": "But last Thursday,",
+      "start": 23.793,
+      "end": 25.002
+    },
+    {
+      "index": 13,
+      "beat": "price",
+      "text": "in a chip sell-off,",
+      "start": 25.288,
+      "end": 26.553
+    },
+    {
+      "index": 14,
+      "beat": "price",
+      "text": "AMD *crashed*",
+      "start": 26.93,
+      "end": 27.65
+    },
+    {
+      "index": 15,
+      "beat": "price",
+      "text": "17%.",
+      "start": 27.863,
+      "end": 28.981
+    },
+    {
+      "index": 16,
+      "beat": "price",
+      "text": "By Monday's close,",
+      "start": 29.444,
+      "end": 30.611
+    },
+    {
+      "index": 17,
+      "beat": "price",
+      "text": "it was *all* back.",
+      "start": 30.872,
+      "end": 31.869
+    },
+    {
+      "index": 18,
+      "beat": "sowhat",
+      "text": "But how much is the Google deal *worth*?",
+      "start": 32.508,
+      "end": 34.93
+    },
+    {
+      "index": 19,
+      "beat": "sowhat",
+      "text": "AMD hasn't put a number on it.",
+      "start": 35.327,
+      "end": 37.237
+    },
+    {
+      "index": 20,
+      "beat": "end",
+      "text": "Whoever's AI chip wins,",
+      "start": 37.96,
+      "end": 39.46
+    },
+    {
+      "index": 21,
+      "beat": "end",
+      "text": "AMD wants to be *inside* the machine.",
+      "start": 39.814,
+      "end": 42.028
+    },
+    {
+      "index": 22,
+      "beat": "end",
+      "text": "Did you know your fund owns AMD?",
+      "start": 42.69,
+      "end": 44.737
+    },
+    {
+      "index": 23,
+      "beat": "end",
+      "text": "Comment *yes* or no.",
+      "start": 45.018,
+      "end": 46.164
+    }
+  ],
+  "words": [
+    {
+      "text": "AMD",
+      "start": 0.35,
+      "end": 0.578,
+      "clause": 0
+    },
+    {
+      "text": "is",
+      "start": 0.609,
+      "end": 0.778,
+      "clause": 0
+    },
+    {
+      "text": "in",
+      "start": 0.802,
+      "end": 0.971,
+      "clause": 0
+    },
+    {
+      "text": "your",
+      "start": 0.994,
+      "end": 1.28,
+      "clause": 0
+    },
+    {
+      "text": "Nasdaq",
+      "start": 1.319,
+      "end": 1.722,
+      "clause": 0
+    },
+    {
+      "text": "fund.",
+      "start": 1.777,
+      "end": 2.064,
+      "clause": 0
+    },
+    {
+      "text": "It",
+      "start": 2.353,
+      "end": 2.522,
+      "clause": 1
+    },
+    {
+      "text": "just",
+      "start": 2.545,
+      "end": 2.831,
+      "clause": 1
+    },
+    {
+      "text": "jumped",
+      "start": 2.87,
+      "end": 3.273,
+      "clause": 1
+    },
+    {
+      "text": "thirteen",
+      "start": 3.478,
+      "end": 3.998,
+      "clause": 2
+    },
+    {
+      "text": "percent.",
+      "start": 4.069,
+      "end": 4.53,
+      "clause": 2
+    },
+    {
+      "text": "Google",
+      "start": 5.193,
+      "end": 5.596,
+      "clause": 3
+    },
+    {
+      "text": "makes",
+      "start": 5.651,
+      "end": 5.995,
+      "clause": 3
+    },
+    {
+      "text": "its",
+      "start": 6.042,
+      "end": 6.27,
+      "clause": 3
+    },
+    {
+      "text": "own",
+      "start": 6.301,
+      "end": 6.529,
+      "clause": 3
+    },
+    {
+      "text": "AI",
+      "start": 6.56,
+      "end": 6.73,
+      "clause": 3
+    },
+    {
+      "text": "chips,",
+      "start": 6.753,
+      "end": 7.203,
+      "clause": 3
+    },
+    {
+      "text": "but",
+      "start": 7.565,
+      "end": 7.792,
+      "clause": 4
+    },
+    {
+      "text": "it",
+      "start": 7.823,
+      "end": 7.993,
+      "clause": 4
+    },
+    {
+      "text": "still",
+      "start": 8.016,
+      "end": 8.361,
+      "clause": 4
+    },
+    {
+      "text": "picked",
+      "start": 8.408,
+      "end": 8.811,
+      "clause": 4
+    },
+    {
+      "text": "AMD.",
+      "start": 8.866,
+      "end": 9.093,
+      "clause": 4
+    },
+    {
+      "text": "That's",
+      "start": 9.824,
+      "end": 10.169,
+      "clause": 5
+    },
+    {
+      "text": "because",
+      "start": 10.216,
+      "end": 10.677,
+      "clause": 5
+    },
+    {
+      "text": "chips",
+      "start": 10.74,
+      "end": 11.085,
+      "clause": 5
+    },
+    {
+      "text": "like",
+      "start": 11.132,
+      "end": 11.418,
+      "clause": 5
+    },
+    {
+      "text": "Google's",
+      "start": 11.457,
+      "end": 11.918,
+      "clause": 5
+    },
+    {
+      "text": "need",
+      "start": 11.981,
+      "end": 12.267,
+      "clause": 6
+    },
+    {
+      "text": "a",
+      "start": 12.306,
+      "end": 12.465,
+      "clause": 6
+    },
+    {
+      "text": "regular",
+      "start": 12.486,
+      "end": 12.948,
+      "clause": 6
+    },
+    {
+      "text": "processor,",
+      "start": 13.011,
+      "end": 13.694,
+      "clause": 6
+    },
+    {
+      "text": "a",
+      "start": 13.988,
+      "end": 14.146,
+      "clause": 7
+    },
+    {
+      "text": "CPU,",
+      "start": 14.168,
+      "end": 14.501,
+      "clause": 7
+    },
+    {
+      "text": "to",
+      "start": 14.846,
+      "end": 15.016,
+      "clause": 8
+    },
+    {
+      "text": "feed",
+      "start": 15.039,
+      "end": 15.325,
+      "clause": 8
+    },
+    {
+      "text": "them",
+      "start": 15.364,
+      "end": 15.651,
+      "clause": 8
+    },
+    {
+      "text": "data.",
+      "start": 15.69,
+      "end": 15.976,
+      "clause": 8
+    },
+    {
+      "text": "AMD",
+      "start": 16.615,
+      "end": 16.843,
+      "clause": 9
+    },
+    {
+      "text": "says",
+      "start": 16.874,
+      "end": 17.16,
+      "clause": 9
+    },
+    {
+      "text": "that's",
+      "start": 17.199,
+      "end": 17.544,
+      "clause": 9
+    },
+    {
+      "text": "its",
+      "start": 17.591,
+      "end": 17.818,
+      "clause": 9
+    },
+    {
+      "text": "job,",
+      "start": 17.85,
+      "end": 18.183,
+      "clause": 9
+    },
+    {
+      "text": "at",
+      "start": 18.428,
+      "end": 18.598,
+      "clause": 10
+    },
+    {
+      "text": "more",
+      "start": 18.621,
+      "end": 18.907,
+      "clause": 10
+    },
+    {
+      "text": "than",
+      "start": 18.946,
+      "end": 19.233,
+      "clause": 10
+    },
+    {
+      "text": "ten",
+      "start": 19.272,
+      "end": 19.499,
+      "clause": 10
+    },
+    {
+      "text": "cloud",
+      "start": 19.531,
+      "end": 19.875,
+      "clause": 10
+    },
+    {
+      "text": "giants",
+      "start": 19.922,
+      "end": 20.325,
+      "clause": 10
+    },
+    {
+      "text": "and",
+      "start": 20.38,
+      "end": 20.608,
+      "clause": 10
+    },
+    {
+      "text": "AI",
+      "start": 20.639,
+      "end": 20.808,
+      "clause": 10
+    },
+    {
+      "text": "labs,",
+      "start": 20.832,
+      "end": 21.223,
+      "clause": 10
+    },
+    {
+      "text": "whatever",
+      "start": 21.527,
+      "end": 22.046,
+      "clause": 11
+    },
+    {
+      "text": "chips",
+      "start": 22.117,
+      "end": 22.462,
+      "clause": 11
+    },
+    {
+      "text": "they",
+      "start": 22.509,
+      "end": 22.795,
+      "clause": 11
+    },
+    {
+      "text": "use.",
+      "start": 22.834,
+      "end": 23.062,
+      "clause": 11
+    },
+    {
+      "text": "But",
+      "start": 23.793,
+      "end": 24.021,
+      "clause": 12
+    },
+    {
+      "text": "last",
+      "start": 24.052,
+      "end": 24.338,
+      "clause": 12
+    },
+    {
+      "text": "Thursday,",
+      "start": 24.377,
+      "end": 25.002,
+      "clause": 12
+    },
+    {
+      "text": "in",
+      "start": 25.288,
+      "end": 25.457,
+      "clause": 13
+    },
+    {
+      "text": "a",
+      "start": 25.48,
+      "end": 25.639,
+      "clause": 13
+    },
+    {
+      "text": "chip",
+      "start": 25.66,
+      "end": 25.947,
+      "clause": 13
+    },
+    {
+      "text": "sell-off,",
+      "start": 25.986,
+      "end": 26.553,
+      "clause": 13
+    },
+    {
+      "text": "AMD",
+      "start": 26.93,
+      "end": 27.158,
+      "clause": 14
+    },
+    {
+      "text": "crashed",
+      "start": 27.189,
+      "end": 27.65,
+      "clause": 14
+    },
+    {
+      "text": "seventeen",
+      "start": 27.863,
+      "end": 28.441,
+      "clause": 15
+    },
+    {
+      "text": "percent.",
+      "start": 28.52,
+      "end": 28.981,
+      "clause": 15
+    },
+    {
+      "text": "By",
+      "start": 29.444,
+      "end": 29.613,
+      "clause": 16
+    },
+    {
+      "text": "Monday's",
+      "start": 29.637,
+      "end": 30.098,
+      "clause": 16
+    },
+    {
+      "text": "close,",
+      "start": 30.161,
+      "end": 30.611,
+      "clause": 16
+    },
+    {
+      "text": "it",
+      "start": 30.872,
+      "end": 31.042,
+      "clause": 17
+    },
+    {
+      "text": "was",
+      "start": 31.065,
+      "end": 31.293,
+      "clause": 17
+    },
+    {
+      "text": "all",
+      "start": 31.324,
+      "end": 31.552,
+      "clause": 17
+    },
+    {
+      "text": "back.",
+      "start": 31.583,
+      "end": 31.869,
+      "clause": 17
+    },
+    {
+      "text": "But",
+      "start": 32.508,
+      "end": 32.736,
+      "clause": 18
+    },
+    {
+      "text": "how",
+      "start": 32.767,
+      "end": 32.995,
+      "clause": 18
+    },
+    {
+      "text": "much",
+      "start": 33.026,
+      "end": 33.312,
+      "clause": 18
+    },
+    {
+      "text": "is",
+      "start": 33.351,
+      "end": 33.521,
+      "clause": 18
+    },
+    {
+      "text": "the",
+      "start": 33.544,
+      "end": 33.772,
+      "clause": 18
+    },
+    {
+      "text": "Google",
+      "start": 33.803,
+      "end": 34.206,
+      "clause": 18
+    },
+    {
+      "text": "deal",
+      "start": 34.261,
+      "end": 34.547,
+      "clause": 18
+    },
+    {
+      "text": "worth?",
+      "start": 34.586,
+      "end": 34.93,
+      "clause": 18
+    },
+    {
+      "text": "AMD",
+      "start": 35.327,
+      "end": 35.555,
+      "clause": 19
+    },
+    {
+      "text": "hasn't",
+      "start": 35.586,
+      "end": 35.931,
+      "clause": 19
+    },
+    {
+      "text": "put",
+      "start": 35.978,
+      "end": 36.206,
+      "clause": 19
+    },
+    {
+      "text": "a",
+      "start": 36.237,
+      "end": 36.395,
+      "clause": 19
+    },
+    {
+      "text": "number",
+      "start": 36.417,
+      "end": 36.82,
+      "clause": 19
+    },
+    {
+      "text": "on",
+      "start": 36.875,
+      "end": 37.044,
+      "clause": 19
+    },
+    {
+      "text": "it.",
+      "start": 37.067,
+      "end": 37.237,
+      "clause": 19
+    },
+    {
+      "text": "Whoever's",
+      "start": 37.96,
+      "end": 38.48,
+      "clause": 20
+    },
+    {
+      "text": "AI",
+      "start": 38.551,
+      "end": 38.72,
+      "clause": 20
+    },
+    {
+      "text": "chip",
+      "start": 38.743,
+      "end": 39.029,
+      "clause": 20
+    },
+    {
+      "text": "wins,",
+      "start": 39.068,
+      "end": 39.46,
+      "clause": 20
+    },
+    {
+      "text": "AMD",
+      "start": 39.814,
+      "end": 40.042,
+      "clause": 21
+    },
+    {
+      "text": "wants",
+      "start": 40.073,
+      "end": 40.417,
+      "clause": 21
+    },
+    {
+      "text": "to",
+      "start": 40.464,
+      "end": 40.634,
+      "clause": 21
+    },
+    {
+      "text": "be",
+      "start": 40.657,
+      "end": 40.826,
+      "clause": 21
+    },
+    {
+      "text": "inside",
+      "start": 40.849,
+      "end": 41.252,
+      "clause": 21
+    },
+    {
+      "text": "the",
+      "start": 41.307,
+      "end": 41.535,
+      "clause": 21
+    },
+    {
+      "text": "machine.",
+      "start": 41.566,
+      "end": 42.028,
+      "clause": 21
+    },
+    {
+      "text": "Did",
+      "start": 42.69,
+      "end": 42.918,
+      "clause": 22
+    },
+    {
+      "text": "you",
+      "start": 42.949,
+      "end": 43.177,
+      "clause": 22
+    },
+    {
+      "text": "know",
+      "start": 43.208,
+      "end": 43.495,
+      "clause": 22
+    },
+    {
+      "text": "your",
+      "start": 43.534,
+      "end": 43.82,
+      "clause": 22
+    },
+    {
+      "text": "fund",
+      "start": 43.859,
+      "end": 44.145,
+      "clause": 22
+    },
+    {
+      "text": "owns",
+      "start": 44.184,
+      "end": 44.47,
+      "clause": 22
+    },
+    {
+      "text": "AMD?",
+      "start": 44.509,
+      "end": 44.737,
+      "clause": 22
+    },
+    {
+      "text": "Comment",
+      "start": 45.018,
+      "end": 45.48,
+      "clause": 23
+    },
+    {
+      "text": "yes",
+      "start": 45.542,
+      "end": 45.77,
+      "clause": 23
+    },
+    {
+      "text": "or",
+      "start": 45.801,
+      "end": 45.971,
+      "clause": 23
+    },
+    {
+      "text": "no.",
+      "start": 45.994,
+      "end": 46.164,
+      "clause": 23
+    }
+  ]
+}

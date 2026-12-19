@@ -1,0 +1,28 @@
+{
+ "id": "menu-evening-2026-11-29",
+ "started": "2026-11-28T18:59:26Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-28T18:59:26Z",
+   "note": "deepdive-menu evening 2026-11-29"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-11-28T19:00:51Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-28T19:00:55Z"
+  }
+ ],
+ "command": "deepdive-menu evening 2026-11-29",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-28T19:00:55Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "desk-editor",
+ "progress": ""
+}

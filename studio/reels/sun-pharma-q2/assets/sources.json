@@ -1,0 +1,59 @@
+{
+ "slug": "sun-pharma-q2",
+ "assets": [
+  {
+   "file": "logo-sun-pharma.png",
+   "kind": "logo-raster",
+   "source_url": "https://companiesmarketcap.com/img/company-logos/256/SUNPHARMA.NS.png",
+   "licence": "trademark — editorial use",
+   "note": "Wikimedia 429 + sunpharma.com 403 from this machine; 256 px mark, used ≤ 180 px"
+  },
+  {
+   "file": "logo-organon.png",
+   "kind": "logo-raster",
+   "source_url": "https://www.organon.com/wp-content/themes/organon/images/organon-logo.svg",
+   "licence": "trademark — editorial use",
+   "note": "company site header SVG, rasterised 1600 px"
+  },
+  {
+   "file": "logo-organon.svg",
+   "kind": "logo",
+   "format": "svg",
+   "source_url": "https://www.organon.com/wp-content/themes/organon/images/organon-logo.svg",
+   "licence": "trademark — editorial use"
+  },
+  {
+   "file": "photo-medstore.jpg",
+   "kind": "photo",
+   "source_url": "https://images.unsplash.com/photo-1625305402363-f2d51bc4a48d?w=1080&h=1920&fit=crop",
+   "page_url": "https://unsplash.com",
+   "licence": "Unsplash licence",
+   "what": "Indian medical store street front (Unsplash)"
+  },
+  {
+   "file": "photo-counter.jpg",
+   "kind": "photo",
+   "source_url": "https://images.unsplash.com/photo-1706031194466-c7c68938b3f1?w=1080&h=1920&fit=crop",
+   "page_url": "https://unsplash.com",
+   "licence": "Unsplash licence",
+   "what": "chemist counter, India (Unsplash)"
+  },
+  {
+   "file": "photo-pharmacist.jpg",
+   "kind": "photo",
+   "source_url": "https://images.unsplash.com/photo-1652376252883-1e3ebe136844?w=1080&h=1920&fit=crop",
+   "page_url": "https://unsplash.com",
+   "licence": "Unsplash licence",
+   "what": "pharmacist at the shelves (Unsplash)"
+  },
+  {
+   "file": "photo-strips.jpg",
+   "kind": "photo",
+   "source_url": "https://images.unsplash.com/photo-1577401132921-cb39bb0adcff?w=1080&h=1920&fit=crop",
+   "page_url": "https://unsplash.com",
+   "licence": "Unsplash licence",
+   "what": "blister strips (Unsplash)"
+  }
+ ],
+ "failed": []
+}

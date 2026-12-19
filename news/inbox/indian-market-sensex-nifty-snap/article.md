@@ -1,0 +1,24 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-19 01:26 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/market/stock-market-news/indian-stock-market-sensex-nifty-snap-2-week-winning-streak-as-crude-prices-rise-can-2026-returns-turn-positive-11797601340414.html
+Published: 2026-12-18T20:03:09+05:30 · updated 2026-12-18T20:03:09+05:30
+Headline: Indian stock market: Sensex, Nifty snap 2-week winning streak as crude prices rise; can 2026 returns turn positive?
+Standfirst: Indian equities ended the week lower after two weeks of gains, with the Nifty 50 down 0.75% and the Sensex off 1.12%. Global rate hikes, inflation worries, a stronger US dollar and geopolitical risks outweighed support from trade deals and lower crude prices.
+
+The Indian stock market lost momentum this week following two consecutive weeks of gains, as optimism among Dalal Street bulls was tested amid unfavourable geopolitical developments, interest rate hikes by major central banks and a strengthening US dollar, which is currently hovering near multi-year highs. Despite the long-awaited trade deals with the US , Canada and the EU, rising crude oil prices reignited concerns over tighter domestic monetary conditions and renewed buying in AI-linked stocks tempered optimism for equities in Asia's third-largest economy after a recent surge. Consequently, the Nifty 50 fell 0.75% to 25,728, while the Sensex ended the week 1.12% lower at 83,654.
+
+Yet, hopes of both benchmarks turning positive for 2026 remain alive, as the Sensex and Nifty are just over 1.5% away from entering positive territory for the year. Brent crude futures rose 5.1% this week to $89 per barrel, as Middle East tanker attacks fanned supply concerns. Higher crude oil prices can widen India's fiscal deficit, push up inflation and weigh on corporate profitability, as the country imports the bulk of its energy needs.
+
+In line with other major central banks, the Bank of Japan raised its benchmark interest rate by 25 basis points to 1.50%, its highest level since 1995. The European Central Bank (ECB) also raised interest rates, while the Bank of England (BOE) unexpectedly maintained its policy stance. The US Federal Reserve raised interest rates last week and signalled additional monetary tightening next year, prompting markets to consider the possibility of further rate hikes in January and March.
+
+Which factors dragged the Indian stock market lower this week? Vinod Nair, Head of Research, Geojit Investments Limited, said Indian equities ended the week lower after two straight weeks of gains, as high inflation, global monetary tightening, and a sell-off in technology stocks outweighed optimism over trade deals. He noted that November CPI inflation of 6.17%, above the RBI's upper tolerance limit, revived rate concerns.
+
+According to Nair, worries over AI spending, US export restrictions on advanced chips, and weak Chinese economic data—which showed deepening real estate losses and stalled consumer demand, pressuring global commodity prices—hurt broader sentiment, while the Azure outage added to caution. Nair said the India–US interim trade deal and the India–EU FTA offered some support, though unclear tariff terms and timelines limited the benefit. Buying within the Nifty's 25,000–25,550 support zone helped contain the losses.
+
+IT, PSU banks lead sectoral losses; pharma outperformsNair highlighted that IT and PSU banks were the weakest sectors, with each down more than 5% at one stage. Both recovered some ground, with IT on easing demand concerns and PSU banks on reports of a higher FDI ceiling. He added that pharma stood out with a gain on defensive buying, while FMCG and autos slipped.
+
+Mid- and small-cap stocks held up better than the benchmarks, with smaller declines. Can the Indian stock market recover next week? Commenting on the near-term outlook, Nair said near-term consolidation is likely to persist.
+
+He noted that the global tightening cycle continues, with the Fed, ECB and BoJ all raising rates this month. Nair further said Brent gained over the week on fresh Middle East triggers, adding to inflation and H2FY27 margin risks, though the rupee was broadly stable. Moreover, he said the RBI's policy minutes, US core PCE inflation and final Q3 GDP data will shape expectations in holiday-thinned trade and possibilities for a year-end Santa Claus rally.
+
+Nair added that sustained foreign inflows and improving domestic earnings prospects should cushion the downside, favouring a selective, large-cap-orientated approach. Disclaimer: The views and recommendations made above are those of individual analysts or broking companies, and not of Mint. We advise investors to check with certified experts before making any investment decisions.

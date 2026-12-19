@@ -1,0 +1,5 @@
+{
+ "A": { "name": "breakdown — where the money goes (sources → total → uses), serif ledger", "grammar": "breakdown", "template": "calibration/ryanair/flow.json", "reference": "5ba7001c (Ryanair, €80.14 a passenger)" },
+ "B": { "name": "split — one total split top-down into uses, Lora + Inter", "grammar": "split", "template": "calibration/usbudget/flow.json", "reference": "c866d970 (US, $1 of tax → $1.37 spent)", "brand": { "x": 548, "y": 1034, "r": 16 } },
+ "C": { "name": "rank — two years side by side, bands cross as ranks change, Lora", "grammar": "rank", "template": "calibration/oil/flow.json", "reference": "1528b8e2 (oil producers 2014 vs 2024)", "brand": { "x": 548, "y": 1034, "r": 16 } }
+}

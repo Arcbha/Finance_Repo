@@ -1,0 +1,53 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "What happens next",
+   "px": 28,
+   "l": 72,
+   "r": 326,
+   "t": 151,
+   "b": 184.59375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The tariff decision is still ahead.",
+   "px": 96,
+   "l": 72,
+   "r": 1002,
+   "t": 220,
+   "b": 423.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The US has invited public comments ahead of a January hearing.",
+   "px": 44,
+   "l": 72,
+   "r": 922,
+   "t": 1000,
+   "b": 1107.34375,
+   "cite": "notes.md F7",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": []
+}

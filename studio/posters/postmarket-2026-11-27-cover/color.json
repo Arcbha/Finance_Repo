@@ -1,0 +1,36 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "down ~1%, Sensex -989, Nifty 25,607: an orderly slide, drained and cool",
+  "news": "macro close: weak rupee, firm crude, Fed-hike fear; sober evening",
+  "brand": "no single company; no logo sets a colour",
+  "sector": "index, crude, currency: night ink, an ember of oil on the horizon, a cold falling star",
+  "moment": "Fri 27 Nov after the close: dusk becoming night",
+  "hook_word": "SLIPPED: a star falling across a darkening sky"
+ },
+ "theme": "nightfall-ink",
+ "accent": "#5CE1FF",
+ "counter": "#E8845A",
+ "ground": ["#081428", "#0F1F3D"],
+ "base": "#081428",
+ "type": "#EEF1F8",
+ "type_soft": "#A3AECB",
+ "cover": {
+  "sky": ["#060E1E", "#0F1F3D", "#22346A", "#3F5A9A", "#8A9CC8", "#E8845A", "#F3B48E"],
+  "sky_note": "storybook nightfall (editor reference read for its grainy illustrated night sky only, no hexes taken): night ink to dusk cobalt to haze, a thin ember horizon band under 12% of the frame; speckled stars EEF1F8 at 25-55% alpha, upper half only; riso-like grain",
+  "streak": ["#5CE1FF", "#B8F2FF", "#EEF1F8"],
+  "land": ["#0B1630", "#14244A", "#2A2F4F"],
+  "title": "#EEF1F8",
+  "kicker": "#5CE1FF",
+  "date_label": "#A3AECB",
+  "accent_share": "cyan streak + one hero number 3-6%; ember horizon + the -989; title only over the upper night, never the ember band"
+ },
+ "grade_vf": "eq=contrast=1.05:saturation=1.03:gamma=0.98,colorbalance=rs=-0.02:bs=0.04:rh=0.03:bh=-0.01,vignette=PI/6,noise=alls=5:allf=t",
+ "approved": [
+  "#060E1E", "#081428", "#0B1630", "#0F1F3D", "#12203F", "#14244A", "#1E2C55", "#22346A", "#2A2F4F", "#3F5A9A",
+  "#8A9CC8", "#A3AECB", "#EEF1F8", "#5CE1FF", "#B8F2FF", "#E8845A", "#F3B48E", "#A8461F",
+  "rgba(238,241,248,0.18)", "rgba(238,241,248,0.55)", "rgba(238,241,248,0.25)", "rgba(8,20,40,0.6)"
+ ],
+ "why": "Nightfall-ink cover in step with the carousel: grainy storybook dusk going to night, one cyan falling star (the day's line), a terracotta ember horizon for crude and the loss. Title EEF1F8 on night ~17:1, cyan ~12:1, ember ~6.7:1.",
+ "carousel": "postmarket-2026-11-27"
+}

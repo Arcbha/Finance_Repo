@@ -1,0 +1,336 @@
+{
+ "story": "evening-2026-11-29",
+ "title": "Gold fell. Kalyan Jewellers didn't.",
+ "theme": "noir",
+ "facts": "studio/carousels/evening-2026-11-29/notes.md",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3,
+   4
+  ],
+  "REHOOK 1": 5,
+  "BODY 2": 5,
+  "REHOOK 2": 6,
+  "BODY 3": 6,
+  "CLOSING": 7,
+  "CTA": 7
+ },
+ "fonts": {
+  "head": "Familjen Grotesk",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "ATM",
+  "CTA",
+  "FY27",
+  "KALYANKJIL",
+  "NSE",
+  "Q2",
+  "Q3"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "evening-2026-11-29-cover",
+   "look": "peacock-bench-cover",
+   "slot": "signature",
+   "component": "HOOK",
+   "kicker": "",
+   "title": "Gold fell 30%. Kalyan Jewellers rose 86%.",
+   "sub": "",
+   "source": "claude:poster-artist cover",
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#A9BBB0",
+    "brand": "#EEF2EC",
+    "swipe": "#5A7BFF"
+   },
+   "palette": {
+    "ground": "#0A1A14",
+    "accent": "#5A7BFF"
+   },
+   "coverTest": {
+    "claim": "Gold fell 30%. Kalyan Jewellers rose 86%.",
+    "tension": "fell",
+    "focal": "a giant brass peacock bowing its neck down to drop one glowing blue gem into a tiny person's raised hand",
+    "oneThing": "gold fell about 30% and the jeweller's stock rose 86% anyway",
+    "gap": "How does a gold seller gain while gold falls, and what could turn it?",
+    "typePx": 123,
+    "contrast": 11.6,
+    "score": 5,
+    "style": "storybook dry-brush night poster: tarnished brass creature, one sapphire light, catalogue serif",
+    "route": "code-rebuild",
+    "build": "code",
+    "face": "code",
+    "routeWhy": "the bookmark is a 498 px painting; its pixels can't ship (§7f), its vocabulary carries the story: a giant pale creature leaning from the top-right down to a tiny figure on a curved green hill, a star of light between them, dry-brush texture on a dark sky. Rebuilt in code at full size with the story's creature (a temple-jewellery peacock = gold) and object (a sapphire).",
+    "lineage": "note: bent — the editor saw the peacock as the positive news touching the portfolio; here the peacock is gold itself, and its bow IS the good news: gold bending down (fell 30%) hands the jeweller the jewel (rose 86%). Carried over: the giant creature from the top-right bending its long neck down to a tiny figure on a dark-green curved hill, the star-like light between them with a brushed trail, long storybook legs, the dry-brush night texture. Added: temple-jewellery brass with granulation beads and tarnish, a tail of empty stone settings, the sapphire as the one lit hue, the trail rising (not falling), the claim in a jeweller's serif.",
+    "story": {
+     "news": "Gold is down about 30% from its January record, yet Kalyan Jewellers' stock is up 86% in six months",
+     "shows": "a giant tarnished-brass temple-jewellery peacock bowing its neck from the top of the frame to the ground to drop one lit sapphire into a tiny jeweller's raised hand on a velvet hill",
+     "mode": "metaphor",
+     "why": "the peacock is gold (the metal Kalyan sells, in its own temple-jewellery form): its bow is the 30% fall; the sapphire it hands down is the jeweller's rise, the only lit thing in the frame; its empty tail settings say the metal lost its shine while the hand that makes things gained"
+    },
+    "inspiration": [
+     {
+      "ref": "studio/editor-assets/evening-2026-11-29/cover-bm-20261128-191440-shots-40-evening-2026-11-29.jpg",
+      "took": "giant creature bowing from the top-right to a tiny figure on a curved green hill, a star of light between them with a brushed trail, dry-brush night texture",
+      "ours": "route code-rebuild: all drawn in code at full size; the creature becomes a brass temple-jewellery peacock (gold), the star a cut sapphire (Kalyan's rise), the trail rises; no pixels of the bookmark"
+     }
+    ]
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#E6DBB8",
+    "accent": "#13308C"
+   },
+   "look": "split-bars-brass",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "source": "data:diverging bars, Kalyan +86% vs gold about -30%",
+   "copy": [
+    "The split",
+    "Kalyan Jewellers rose as gold fell.",
+    "+86%",
+    "Its share price, in six months.",
+    "Gold is down 30% of its value since January.",
+    "Kalyan Jewellers, six months",
+    "Gold, from January peak",
+    "-30%"
+   ],
+   "cite": "notes.md rows F2 (+86% six months), F1 (gold about -30% from January peak)",
+   "chromeColors": {
+    "wm": "#3F4A3A",
+    "brand": "#0C1A14",
+    "swipe": "#13308C"
+   },
+   "art": "a jeweller's engraved brass sunburst sheet over the green velvet display tray"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#12291F",
+    "accent": "#5A7BFF"
+   },
+   "look": "peacock-tray-follow",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "source": "claude:poster-artist slide-3 art",
+   "art": "the poster-artist's shop: the cover's peacock perched at the jeweller's counter, buyers walking in",
+   "textOn": "open-space",
+   "follow": "foresight-risk",
+   "followCarrier": "the shop floor's beaded brass threshold rail, the accent follow line set into the floor under it",
+   "coverEcho": {
+    "element": "the tarnished-brass temple-jewellery peacock (and its sapphire, and the tiny jeweller)",
+    "cover": "a giant, neck bowed from the top of the frame to the ground, dropping the lit sapphire into the jeweller's raised hand; tail settings all empty",
+    "s3": "small and calm, perched on the end of the jeweller's counter, tail hanging down with two settings lit again, head bent to watch the jeweller set that sapphire into a necklace on a velvet bust",
+    "context": "slide 3 says buyers came back as gold eased: the gold no longer looms, it sits at the counter like a regular while the stone becomes a sale and shoppers walk back in"
+   },
+   "copy": [
+    "What happened",
+    "Buyers came back as gold eased.",
+    "Titan saw shoppers return from 31 October. Kalyan Jewellers saw strong sales in the first 40 days of October–December.",
+    "Its July–September profit of ₹427 crore was 64% above last year's.",
+    "Follow Rupee Mechanics",
+    "for foresights on the stories that matter."
+   ],
+   "cite": "notes.md rows F5 (Q2 profit +64% to ₹427 crore), F11 (Titan from 31 Oct; Kalyan first 40 days of Q3)",
+   "chromeColors": {
+    "wm": "#A9BBB0",
+    "brand": "#EEF2EC",
+    "swipe": "#5A7BFF"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#DCCFA6",
+    "accent": "#13308C"
+   },
+   "look": "three-reasons-tray",
+   "slot": "explainer",
+   "component": "BODY 1b",
+   "source": "data:three numbered reasons on brass over the velvet tray",
+   "copy": [
+    "Why profit jumped",
+    "Three simple reasons.",
+    "Buyers came back.",
+    "Cheaper gold: the same budget buys more.",
+    "Its loans are in gold.",
+    "Borrowed in grams, so cheaper gold means fewer rupees owed.",
+    "A one-time land sale.",
+    "₹73 crore of the profit came from selling land, once."
+   ],
+   "cite": "notes.md rows F11 (buyers returned), F9 (gold metal loans), F6 (₹73 crore one-time gain from a land sale: NiftyTrader + Kotak Neo)",
+   "chromeColors": {
+    "wm": "#3F4A3A",
+    "brand": "#0C1A14",
+    "swipe": "#13308C"
+   },
+   "art": "engraved brass sunburst sheet, the velvet tray and one lit sapphire ring"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#0C1430",
+    "accent": "#8FA6FF"
+   },
+   "look": "coin-stack-lamp",
+   "slot": "wild",
+   "component": "REHOOK 1",
+   "wild": true,
+   "source": "data:coin stacks under a jeweller's lamp (index illustration)",
+   "copy": [
+    "The twist",
+    "Making charges are the risk.",
+    "A jeweller bills for gold plus work: the making charge. It can be up to 25% of gold's price, so cheaper gold shrinks it.",
+    "Peak",
+    "Now, −30%",
+    "Making charge",
+    "Gold"
+   ],
+   "cite": "notes.md rows F10 (making charge up to about 25% of gold value: Mint + ClearTax/BankBazaar), F1 (gold -30%); stacks are an index illustration (gold 20/14 coins, charge 25% of gold)",
+   "chromeColors": {
+    "wm": "#A9BBB0",
+    "brand": "#EEF2EC",
+    "swipe": "#5A7BFF"
+   },
+   "art": "coin stacks (gold + sapphire making-charge coins) under a jeweller's lamp on velvet drapes"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#E6DBB8",
+    "accent": "#13308C"
+   },
+   "look": "peer-bars-ring-tray",
+   "slot": "proof",
+   "component": "BODY 3",
+   "source": "data:diverging bars from the 2026 closes",
+   "copy": [
+    "The evidence",
+    "Same gold, different results.",
+    "2026 so far",
+    "Kalyan Jewellers",
+    "+36%",
+    "Titan",
+    "+15%",
+    "Senco Gold",
+    "-6%",
+    "Kalyan Jewellers is also up 32% of its price in the last month."
+   ],
+   "cite": "notes.md rows F3 (Kalyan +36%, Titan +15%, Senco -6% in 2026), F4 (Kalyan +32% one month)",
+   "chromeColors": {
+    "wm": "#3F4A3A",
+    "brand": "#0C1A14",
+    "swipe": "#13308C"
+   },
+   "art": "engraved brass sunburst sheet over a velvet tray of three rings, Kalyan Jewellers' lit"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#0A1A14",
+    "accent": "#5A7BFF"
+   },
+   "look": "watch-rail-lamp",
+   "slot": "explainer",
+   "component": "CLOSING",
+   "source": "data:watch-list rail",
+   "cta": "Save this. Cheaper gold or fatter making charges?",
+   "copy": [
+    "What to watch",
+    "Watch three things.",
+    "December-quarter results",
+    "Out in Jan–Feb: what cheaper gold did to margins.",
+    "Wedding-season sales",
+    "Are shoppers still buying through Nov–Dec?",
+    "ATM opens two more stores.",
+    "ATM is Akshaya Thanga Maligai, its low-price shops.",
+    "Save this. Cheaper gold or fatter making charges?"
+   ],
+   "cite": "notes.md rows F13 (Dec-quarter results Jan-Feb), F11 (demand), F12 (ATM two more stores in Dec and Mar quarters)",
+   "chromeColors": {
+    "wm": "#A9BBB0",
+    "brand": "#EEF2EC",
+    "swipe": "#5A7BFF"
+   },
+   "art": "green velvet drapes under a jeweller's hanging lamp"
+  },
+  {
+   "type": "end",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#E6DBB8",
+    "accent": "#13308C"
+   },
+   "look": "ring-box-close",
+   "slot": "follow",
+   "component": "CTA",
+   "follow": "price-no-surprise",
+   "line": "Up 20% or down 20%, we explain it.",
+   "cta": "Follow Rupee Mechanics so every big move makes sense.",
+   "source": "claude:open velvet ring box on the brass bench",
+   "copy": [
+    "Up 20% or down 20%, we explain it.",
+    "Follow Rupee Mechanics so every big move makes sense."
+   ],
+   "chromeColors": {
+    "wm": "#3F4A3A",
+    "brand": "#0C1A14",
+    "swipe": "#13308C"
+   },
+   "clip": {
+    "src": "studio/carousels/evening-2026-11-29/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   },
+   "art": "an open velvet ring box with a lit sapphire ring on the brass bench"
+  }
+ ],
+ "caption": "Gold fell about 30% from its January peak. Kalyan Jewellers (NSE: KALYANKJIL) did not: up 86% in six months.\n\nThree simple reasons: cheaper gold brought buyers back (the same budget buys more); its bank loans are in grams of gold, so cheaper gold means fewer rupees to repay; and ₹73 crore of its July–September profit (up 64% to ₹427 crore) came from a one-time land sale, not from selling jewellery.\n\nThe twist: a jeweller bills for gold plus work, the making charge, up to about 25% of gold's price. Cheaper gold shrinks that charge in rupees. The December-quarter results (Jan–Feb) show what it did to margins.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan +15%, Senco Gold -6%.\n\nWhich matters more: cheaper gold or fatter making charges? Tell us in the comments. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.",
+ "lens": "stock",
+ "postDate": "2026-11-29",
+ "practical": {
+  "companies": [
+   "Kalyan Jewellers",
+   "Titan",
+   "Senco Gold"
+  ],
+  "effectSlide": 4,
+  "moves": [
+   "Kalyan Jewellers +86% (6m)",
+   "Kalyan +36% (2026)",
+   "Titan +15% (2026)",
+   "Senco Gold -6% (2026)"
+  ]
+ }
+}

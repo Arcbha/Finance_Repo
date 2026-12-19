@@ -1,0 +1,64 @@
+{
+ "title": "India–US trade deal: signed, sealed … almost.",
+ "story": "premarket-2026-12-15",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "size": [1080, 1350],
+ "scale": 2,
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "lead": "airbrushed print kept, arch almost closed (reimagine)",
+   "ground": "neutral grey paper F3F2EE",
+   "display": "Inter",
+   "focal": "the glossy indigo sphere on the edge of the gap",
+   "newMove": "the deal as an arch whose two coral beams almost meet, a sphere resting on the open edge"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "lead": "macro still-life photograph (own, from: story)",
+   "ground": "cool out-of-focus paper",
+   "display": "Inter",
+   "focal": "the sharpened coral pencil tip and its graphite scrawl",
+   "newMove": "the deal's legal status shown as the writing tool (pencil now, pen later), not as a handshake"
+  }
+ ],
+ "newMove": "the deal's legal status shown as the writing tool (pencil now, pen later), not as a handshake",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/premarket-2026-12-15-cover",
+ "fonts": {"display": "Inter", "body": "Inter"},
+ "html": "concepts/a.html",
+ "facts": [
+  {"text": "India and the US signed an interim trade deal at the Miami G20, aiming for $500 bn of two-way trade by 2030", "cite": "notes.md (cover-strategy.md news line)"},
+  {"text": "The final signature waits on a US probe", "cite": "notes.md (cover-strategy.md news line)"}
+ ],
+ "credits": ["art a: studio/posters/premarket-2026-12-15-cover/art/a-clean.png (reimagined airbrushed print)", "art c: studio/posters/premarket-2026-12-15-cover/art/c-clean.png (own macro still-life)"],
+ "caption": "",
+ "slug": "premarket-2026-12-15-cover",
+ "carousel": "premarket-2026-12-15",
+ "created": "2026-12-15",
+ "dateLabel": "15 December · Open",
+ "status": "cover options a/c rendered",
+ "seedreamAsset": "studio/posters/premarket-2026-12-15-cover/art/a-clean.png",
+ "artworkReference": "studio/carousels/premarket-2026-12-15/palette-seeds.jpg",
+ "motion": {
+  "engine": "seedance",
+  "action": "the glossy indigo sphere rocks slowly back and forth on the tip of the left beam, leaning out over the gap and settling back, while one soft highlight slides across its surface",
+  "still": "the coral beams, the lilac tube, the stripe bars and the grey paper ground",
+  "loop": "pingpong"
+ },
+ "coverTest": {
+  "claim": "India–US trade deal: signed, sealed … ALMOST.",
+  "tension": "ALMOST",
+  "focal": "the glossy indigo sphere at the edge of the gap",
+  "oneThing": "the deal is built but its last joint is still open",
+  "gap": "what is signed, what waits, and how does India open into a red Wall Street?",
+  "news": "India–US interim trade deal at the Miami G20, $500 bn goal by 2030, formal signing after a US probe",
+  "shows": "an arch whose two halves almost meet, the deal resting on the edge",
+  "mode": "metaphor",
+  "why": "an interim deal is a structure missing its keystone"
+ }
+}

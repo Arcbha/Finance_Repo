@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* concept b: the editor's isometric room kept (keep mode, §7g), upscaled x8, cut off its ground; the home that pays. Colours: color.json (colorist, option b). Type: Unbounded (headline + every figure with the rupee sign) + Satoshi (body). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#DDF1FF}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(170deg,#DDF1FF 0%,#DDF1FF 45%,#C4E4F8 100%)}
+.grain{position:absolute;inset:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity:.55}
+.t{position:absolute}
+.u{font-family:'Unbounded',Arial,sans-serif}
+.k{font:700 34px/1.2 'Satoshi',Arial,sans-serif;color:#10263A;left:72px;white-space:nowrap}
+.h{font:700 74px/1.06 'Unbounded',Arial,sans-serif;color:#10263A;left:72px;letter-spacing:-.01em}
+.b{font:600 40px/1.22 'Satoshi',Arial,sans-serif;color:#10263A}
+.b .u{font-weight:600;font-size:.86em}
+.tag{font:700 28px/1.2 'Satoshi',Arial,sans-serif}
+img.room{position:absolute;display:block;filter:drop-shadow(0 34px 30px rgba(16,38,58,0.18))}
+</style></head>
+<body><div class="stage">
+  <div class="t k" style="top:128px" data-t="headline">Friday's RBI call:</div>
+  <div class="t u" id="l1" style="left:66px;top:178px;font-weight:800;font-size:170px;line-height:1;color:#10263A;white-space:nowrap;letter-spacing:-.02em" data-t="headline">25 or 50,</div>
+  <div class="t u" id="l2" style="left:66px;top:356px;font-weight:800;font-size:150px;line-height:1;color:#10263A;white-space:nowrap;letter-spacing:-.02em" data-t="headline">who <span style="color:#B8470A">pays?</span></div>
+  <img class="room" id="room" src="../assets/room-cut-b.png" style="left:148px;top:566px;width:792px" alt="" data-hero>
+  <div class="t u" style="left:742px;top:600px;font-weight:600;font-size:28px;line-height:1.25;color:#46647C;white-space:nowrap" data-t="object">Your<br>₹50 lakh<br>home</div>
+  <img class="grain" src="../assets/grain.png" alt="">
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => i.addEventListener('load', r, { once: true }))));
+  PK.fitWidth('#l1', 940); PK.fitWidth('#l2', 940);
+};
+</script>
+</body></html>

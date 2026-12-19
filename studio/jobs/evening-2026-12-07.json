@@ -1,0 +1,103 @@
+{
+ "id": "evening-2026-12-07",
+ "started": "2026-12-07T14:10:10Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T14:10:10Z",
+   "note": "/deepdive evening 2026-12-07"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-07T14:10:36Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-07T14:11:52Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-07T14:18:03Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T14:18:56Z",
+   "note": "COVER OPTIONS evening-2026-12-07: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-07T15:33:28Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T15:33:28Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T15:37:30Z"
+  },
+  {
+   "stage": "still-review",
+   "at": "2026-12-07T15:38:16Z"
+  },
+  {
+   "stage": "review-fixes",
+   "at": "2026-12-07T15:40:29Z"
+  },
+  {
+   "stage": "review-fixes",
+   "at": "2026-12-07T15:41:44Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T15:42:47Z",
+   "note": "Both still-review fix rounds used. Desk and freshness PASS. Final audit FAIL: Header contrast (cover swipe 2.6:1), No earth / noir (saved palette), and Cover moves (loop held at still audit)."
+  },
+  {
+   "stage": "rating",
+   "at": "2026-12-08T02:55:35Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T02:56:18Z",
+   "note": "Rating recorded as loved. Prior production review used both fix rounds. Desk PASS. Saved audit FAIL: Header contrast (pixels), Cover moves, No earth / noir."
+  }
+ ],
+ "command": "/deepdive evening 2026-12-07",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-08T02:56:18Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "learner",
+ "progress": "1/1",
+ "heartbeat": "2026-12-07T15:36:07Z",
+ "cost": {
+  "session_pct": 14.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 14.0,
+    "weekly_pct": 1.0,
+    "minutes": 5.0
+   }
+  },
+  "tokens": {
+   "input": 60,
+   "output": 26700,
+   "cache_read": 2480151,
+   "cache_write": 99098,
+   "total": 2606009
+  },
+  "minutes": 5.0,
+  "failovers": 0,
+  "finished": "2026-12-07T14:16:12+00:00",
+  "kind": "evening"
+ },
+ "_ref": "local"
+}

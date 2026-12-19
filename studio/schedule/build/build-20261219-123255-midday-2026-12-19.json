@@ -1,0 +1,45 @@
+{
+  "slug": "midday-2026-12-19",
+  "kind": "midday",
+  "note": "",
+  "item": "2026-12-19-midday",
+  "prefer": "B",
+  "added": "2026-12-19T12:32:55+05:30",
+  "status": "failed",
+  "by": "scheduler",
+  "kicked_at": "2026-12-19T12:33:00+05:30",
+  "started": "2026-12-19T12:36:30+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "error": "Record the Seedream artwork path before finishing.",
+  "finished": "2026-12-19T12:58:57+05:30",
+  "cost": {
+    "session_pct": 21.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 21.0,
+        "weekly_pct": 2.0,
+        "minutes": 24.5
+      }
+    },
+    "tokens": {
+      "input": 100,
+      "output": 29350,
+      "cache_read": 3865965,
+      "cache_write": 163988,
+      "total": 4059403
+    },
+    "minutes": 24.5,
+    "failovers": 0,
+    "finished": "2026-12-19T07:28:49+00:00",
+    "kind": "midday"
+  }
+}

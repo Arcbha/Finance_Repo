@@ -1,0 +1,71 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Bulk Scotch clears customs. Its duty bill stays open.",
+   "px": 124,
+   "l": 72,
+   "r": 1008,
+   "t": 141,
+   "b": 486.34375,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-upscaled.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 859,
+   "t": 121,
+   "b": 279,
+   "family": "Zodiak",
+   "bridge": 2.25
+  },
+  {
+   "l": 72,
+   "r": 962,
+   "t": 265.03125,
+   "b": 402.03125,
+   "family": "Zodiak",
+   "bridge": 2
+  },
+  {
+   "l": 72,
+   "r": 740,
+   "t": 401.703125,
+   "b": 493.703125,
+   "family": "Zodiak",
+   "bridge": 1.25
+  },
+  {
+   "l": 740,
+   "r": 959,
+   "t": 401.703125,
+   "b": 493.703125,
+   "family": "Zodiak",
+   "bridge": 2.91
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "currency": "INR",
+ "series": {
+  "HFCL": {
+   "display": "HFCL",
+   "points": [
+    {
+     "date": "2025-12-31",
+     "close": 67.79
+    },
+    {
+     "date": "2026-01-01",
+     "close": 68.92
+    },
+    {
+     "date": "2026-12-08",
+     "close": 172.71
+    },
+    {
+     "date": "2026-12-09",
+     "close": 181.34
+    }
+   ]
+  },
+  "NIFTY": {
+   "display": "Nifty 50",
+   "points": [
+    {
+     "date": "2025-12-31",
+     "close": 26129.6
+    },
+    {
+     "date": "2026-12-09",
+     "close": 25963.35
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "HFCL",
+   "date": "2025-12-31",
+   "nse": 67.79,
+   "yahoo": 67.79
+  },
+  {
+   "symbol": "HFCL",
+   "date": "2026-01-01",
+   "nse": 68.92,
+   "yahoo": 68.92
+  },
+  {
+   "symbol": "HFCL",
+   "date": "2026-12-08",
+   "nse": 172.71,
+   "yahoo": 172.71
+  },
+  {
+   "symbol": "HFCL",
+   "date": "2026-12-09",
+   "nse": 181.34,
+   "yahoo": 181.34
+  },
+  {
+   "symbol": "NIFTY",
+   "date": "2025-12-31",
+   "nse": 26129.6,
+   "yahoo": 26129.6
+  },
+  {
+   "symbol": "NIFTY",
+   "date": "2026-12-09",
+   "nse": 25963.35,
+   "yahoo": 25963.35
+  }
+ ],
+ "figures": {
+  "2026_gain_from_1jan": "+163.1% (68.92 -> 181.34; matches the outlets' 163%)",
+  "gain_from_2025_last_close": "+167.5% (67.79 -> 181.34)",
+  "nifty_same_window": "-0.6% (26129.60 -> 25963.35)",
+  "below_52w_high": "35.8% below the 21 Oct 2026 high of 282.25 (181.34/282.25)",
+  "swaps_per_lakh": "Rs 1,00,000 at the 1 Jan 2026 close of 68.92 = 1,450 shares -> 145 HCSL shares at 1:10"
+ }
+}

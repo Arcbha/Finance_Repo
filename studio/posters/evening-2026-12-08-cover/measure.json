@@ -1,0 +1,130 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Tata Steel offers ₹2,301 for only a slice",
+   "px": 120,
+   "l": 72,
+   "r": 1008,
+   "t": 112,
+   "b": 454,
+   "cite": "Mint 8 Dec and Tata Steel 1 Dec",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "kicker",
+   "text": "APL Apollo Tubes · NSE: APLAPOLLO",
+   "px": 28,
+   "l": 72,
+   "r": 578.25,
+   "t": 473,
+   "b": 507,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹2,301.40 · 26%",
+   "px": 30,
+   "l": 762.5,
+   "r": 1008,
+   "t": 700,
+   "b": 736,
+   "cite": "Mint 8 Dec and Tata Steel 1 Dec",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1,568.20 · market",
+   "px": 28,
+   "l": 72,
+   "r": 332.046875,
+   "t": 1215,
+   "b": 1249,
+   "cite": "NSE and Yahoo Finance, 8 Dec",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-resized.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 669,
+   "t": 92,
+   "b": 245,
+   "family": "Zodiak",
+   "bridge": 1.25
+  },
+  {
+   "l": 72,
+   "r": 823,
+   "t": 206,
+   "b": 359,
+   "family": "Zodiak",
+   "bridge": 1.25
+  },
+  {
+   "l": 72,
+   "r": 271,
+   "t": 320,
+   "b": 473,
+   "family": "Zodiak",
+   "bridge": 1.25
+  },
+  {
+   "l": 271,
+   "r": 542,
+   "t": 320,
+   "b": 473,
+   "family": "Zodiak",
+   "bridge": 1.25
+  },
+  {
+   "l": 542,
+   "r": 937,
+   "t": 320,
+   "b": 473,
+   "family": "Zodiak",
+   "bridge": 1.25
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "drake-prefer",
+ "name": "Drake: no / yes",
+ "origin": "Drake, 'Hotline Bling' (2015): reject vs prefer",
+ "layout": "labels",
+ "captions": {
+  "no": "{OLD WAY}",
+  "yes": "{NEW WAY}"
+ },
+ "font": {
+  "family": "Anton",
+  "case": "upper",
+  "size": 84,
+  "fill": "#FFFFFF",
+  "stroke": "#000000",
+  "stroke_px": 10
+ },
+ "use_when": [
+  "comparison",
+  "rivalry",
+  "how-it-works",
+  "growth"
+ ],
+ "mood": [
+  "preference"
+ ],
+ "find": "imgflip 'Drake Hotline Bling' template",
+ "credit": "",
+ "labels": [
+  {
+   "key": "no",
+   "x": 0.74,
+   "y": 0.25
+  },
+  {
+   "key": "yes",
+   "x": 0.74,
+   "y": 0.75
+  }
+ ]
+}

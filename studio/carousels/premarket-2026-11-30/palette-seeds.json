@@ -1,0 +1,541 @@
+{
+ "fetched": "2026-11-30T01:39Z",
+ "source": "studio/palettes/library.json (Coolors trending + Color Hunt, saved daily)",
+ "library": true,
+ "mix": {
+  "Coolors": 12,
+  "Color Hunt": 12
+ },
+ "rule": "draw on ≥ 1 library palette (ids p…); raw material, never the answer: reshape 1–3 with COLOR.md; ≥ 3 tokens within ΔE 6 of one seed fails",
+ "seeds": [
+  {
+   "id": "p0001",
+   "name": "Olive Garden Feast",
+   "hex": [
+    "#606C38",
+    "#283618",
+    "#FEFAE0",
+    "#DDA15E",
+    "#BC6C25"
+   ],
+   "likes": "97.3K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/606c38-283618-fefae0-dda15e-bc6c25",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0456",
+   "name": "Lime · Rose · Cream",
+   "hex": [
+    "#A8DF8E",
+    "#F0FFDF",
+    "#FFD8DF",
+    "#FFAAB8"
+   ],
+   "likes": "8255",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/a8df8ef0ffdfffd8dfffaab8",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0003",
+   "name": "Pastel Dreamland Adventure",
+   "hex": [
+    "#CDB4DB",
+    "#FFC8DD",
+    "#FFAFCC",
+    "#BDE0FE",
+    "#A2D2FF"
+   ],
+   "likes": "87.9K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0457",
+   "name": "Rose · Peach · Cream",
+   "hex": [
+    "#FF9A86",
+    "#FFB399",
+    "#FFD6A6",
+    "#FFF0BE"
+   ],
+   "likes": "5512",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/ff9a86ffb399ffd6a6fff0be",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0007",
+   "name": "Summer Ocean Breeze",
+   "hex": [
+    "#E63946",
+    "#F1FAEE",
+    "#A8DADC",
+    "#457B9D",
+    "#1D3557"
+   ],
+   "likes": "79K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/e63946-f1faee-a8dadc-457b9d-1d3557",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0458",
+   "name": "Plum · Maroon · Sand",
+   "hex": [
+    "#810B38",
+    "#F1E2D1",
+    "#DCC3AA",
+    "#541A1A"
+   ],
+   "likes": "5172",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/810b38f1e2d1dcc3aa541a1a",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0008",
+   "name": "Refreshing Summer Fun",
+   "hex": [
+    "#8ECAE6",
+    "#219EBC",
+    "#023047",
+    "#FFB703",
+    "#FB8500"
+   ],
+   "likes": "67.7K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/8ecae6-219ebc-023047-ffb703-fb8500",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0459",
+   "name": "Blue · Pink · Sky",
+   "hex": [
+    "#FE9EC7",
+    "#F9F6C4",
+    "#89D4FF",
+    "#44ACFF"
+   ],
+   "likes": "4164",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/fe9ec7f9f6c489d4ff44acff",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0016",
+   "name": "Watermelon Sorbet",
+   "hex": [
+    "#EF476F",
+    "#FFD166",
+    "#06D6A0",
+    "#118AB2",
+    "#073B4C"
+   ],
+   "likes": "36.2K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/ef476f-ffd166-06d6a0-118ab2-073b4c",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0460",
+   "name": "Brown · Navy · Cream",
+   "hex": [
+    "#0A2947",
+    "#F3E4C9",
+    "#D3D4C0",
+    "#8B5E3C"
+   ],
+   "likes": "3817",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/0a2947f3e4c9d3d4c08b5e3c",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0002",
+   "name": "Fiery Ocean",
+   "hex": [
+    "#780000",
+    "#C1121F",
+    "#FDF0D5",
+    "#003049",
+    "#669BBC"
+   ],
+   "likes": "34.8K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/780000-c1121f-fdf0d5-003049-669bbc",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0461",
+   "name": "Purple · Pink · Navy",
+   "hex": [
+    "#15173D",
+    "#982598",
+    "#E491C9",
+    "#F1E9E9"
+   ],
+   "likes": "3592",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/15173d982598e491c9f1e9e9",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0011",
+   "name": "Dark Sunset",
+   "hex": [
+    "#335C67",
+    "#FFF3B0",
+    "#E09F3E",
+    "#9E2A2B",
+    "#540B0E"
+   ],
+   "likes": "31.3K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/335c67-fff3b0-e09f3e-9e2a2b-540b0e",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0462",
+   "name": "Gold · Navy · Gray",
+   "hex": [
+    "#1A3263",
+    "#547792",
+    "#FAB95B",
+    "#E8E2DB"
+   ],
+   "likes": "3562",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/1a3263547792fab95be8e2db",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0041",
+   "name": "Summer Dream",
+   "hex": [
+    "#0081A7",
+    "#00AFB9",
+    "#FDFCDC",
+    "#FED9B7",
+    "#F07167"
+   ],
+   "likes": "28.7K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/0081a7-00afb9-fdfcdc-fed9b7-f07167",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0463",
+   "name": "Mint · Rose · Cream",
+   "hex": [
+    "#D8A2A2",
+    "#FFDCDC",
+    "#FFF9D6",
+    "#8EA66B"
+   ],
+   "likes": "3556",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/d8a2a2ffdcdcfff9d68ea66b",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0013",
+   "name": "Fiery Palette",
+   "hex": [
+    "#5F0F40",
+    "#9A031E",
+    "#FB8B24",
+    "#E36414",
+    "#0F4C5C"
+   ],
+   "likes": "27.6K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/5f0f40-9a031e-fb8b24-e36414-0f4c5c",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0464",
+   "name": "Red · Coral · Lime",
+   "hex": [
+    "#FA5C5C",
+    "#FD8A6B",
+    "#FEC288",
+    "#FBEF76"
+   ],
+   "likes": "3482",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/fa5c5cfd8a6bfec288fbef76",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0035",
+   "name": "Earthy Tones",
+   "hex": [
+    "#F0EAD2",
+    "#DDE5B6",
+    "#ADC178",
+    "#A98467",
+    "#6C584C"
+   ],
+   "likes": "23.3K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/f0ead2-dde5b6-adc178-a98467-6c584c",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0465",
+   "name": "Pink · Rose · Cream",
+   "hex": [
+    "#FE81D4",
+    "#FAACBF",
+    "#FBC3C1",
+    "#FFEABB"
+   ],
+   "likes": "3452",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/fe81d4faacbffbc3c1ffeabb",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0015",
+   "name": "Fresh Greens",
+   "hex": [
+    "#386641",
+    "#6A994E",
+    "#A7C957",
+    "#F2E8CF",
+    "#BC4749"
+   ],
+   "likes": "23K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/386641-6a994e-a7c957-f2e8cf-bc4749",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0466",
+   "name": "Pink · Lime · Peach",
+   "hex": [
+    "#F075AE",
+    "#F7DB91",
+    "#FFFDCE",
+    "#9BC264"
+   ],
+   "likes": "3440",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/f075aef7db91fffdce9bc264",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  },
+  {
+   "id": "p0038",
+   "name": "Autumn Harvest",
+   "hex": [
+    "#6F1D1B",
+    "#BB9457",
+    "#432818",
+    "#99582A",
+    "#FFE6A7"
+   ],
+   "likes": "22.8K",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://coolors.co/palette/6f1d1b-bb9457-432818-99582a-ffe6a7",
+   "source": {
+    "name": "Coolors",
+    "page": "Trending",
+    "url": "https://coolors.co/palettes/trending",
+    "via": "daily top 20"
+   }
+  },
+  {
+   "id": "p0467",
+   "name": "Rose · Gray · Navy",
+   "hex": [
+    "#213C51",
+    "#6594B1",
+    "#DDAED3",
+    "#EEEEEE"
+   ],
+   "likes": "3432",
+   "days_trending": 2,
+   "last_seen": "2026-11-30",
+   "url": "https://colorhunt.co/palette/213c516594b1ddaed3eeeeee",
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   }
+  }
+ ],
+ "shelf": {
+  "loved": [
+   {
+    "slug": "evening-2026-11-29-v4-cover",
+    "date": "2026-11-29",
+    "accent": "#1FC7B0",
+    "ground": [
+     "#F4FAF7",
+     "#E8F1E4"
+    ],
+    "note": "editor 2026-11-29: 'This visual direction works'"
+   }
+  ],
+  "wrong": [
+   {
+    "slug": "evening-2026-11-29-v3-cover",
+    "date": "2026-11-29",
+    "accent": "#24DED4",
+    "ground": [
+     "#080A2C",
+     "#111850",
+     "#1B2470"
+    ],
+    "note": "editor 2026-11-29: \"its violet blue was v bad\""
+   },
+   {
+    "slug": "evening-2026-11-29",
+    "date": "2026-11-29",
+    "accent": "#24DED4",
+    "ground": [
+     "#080A2C",
+     "#111850"
+    ],
+    "note": "editor 2026-11-29: \"its violet blue was v bad\" (v3 navy/violet velvet)"
+   }
+  ]
+ }
+}

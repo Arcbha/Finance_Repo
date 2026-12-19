@@ -1,0 +1,162 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Abroad up, India down: Nasdaq +1.48%, S&P 500 +1.17%, AMD +9.30%, Micron +7.87% on 16 Dec; Sensex -1.09% (third fall), Nifty 50 -0.90%, GIFT Nifty -0.18% vs previous close (indicative). Two colours with a job each: green = the US chip rebound, red = India's open; amber = oil and what to watch",
+  "news": "Pre-market 17 December: US chip stocks rebounded after a selloff; GIFT Nifty points to a lower Indian open after the Sensex fell 1.09%; Fed hike fears and Brent +3.62% after tanker attacks are the weights",
+  "brand": "no exchange, chipmaker or bank colours (no AMD red-black, no Micron blue); the editor's bookmark 20261130-173110-shots-21 (glossy 3D signal heads on electric blue) lends the anodised-blue housing, the lit red / amber / green lamps and the clean studio light; its electric royal blue is deepened and greened to sea blue so it never reads navy-violet (V-04)",
+  "sector": "chips / US = signal green (lamp_green in art, gain on figures); India's open, Sensex, Nifty = signal red (lamp_red in art, loss on figures); oil, Hormuz, the watch list = amber; everything else ink on cool sky paper",
+  "moment": "pre-market, no dawn, no sunrise: a clean even studio light, slightly cool, like a product shot; the colour is the signal lamps, never the sky",
+  "hook_word": "LOWER: the one lit red lamp and the chalk claim are the brightest things on the sea-blue cover; the green lamp is second"
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0008",
+   "p0019",
+   "p0478"
+  ],
+  "how": "p0008 gave the axis: 219EBC deepened to cerulean 1C6FA8 (the signal housings) and further to sea blue 0F5285 (cover a ground, chalk 7.6:1); 023047 lifted to ink 0D2433; FFB703 cooled to amber F4B223, FB8500 to amber_deep E58A12. p0019 gave the signal pair: DA2C38 to lamp red D7343C and loss B3242D; 226F54 to gain 1E7552; 87C38F lifted and saturated to lamp_green 3CC27C. p0478's F5EFE1 cooled to chalk F6F7F2 and AEC4D4 lightened to sky2 D5E4EC; sky E7EFF3 and soft 46606F are mine. Measured: 0 tokens within dE 6 of p0008, 2 of p0019 (red, gain), 1 of p0478."
+ },
+ "theme": "signal-lamps-sea-blue",
+ "accent": "#D7343C",
+ "accent_text": "#B3242D",
+ "accent_hi": "#F4B223",
+ "counter": "#3CC27C",
+ "counter_hi": "#3CC27C",
+ "gain": "#1E7552",
+ "loss": "#B3242D",
+ "ground": [
+  "#E7EFF3",
+  "#D5E4EC"
+ ],
+ "base": "#E7EFF3",
+ "type": "#0D2433",
+ "type_soft": "#46606F",
+ "plate": "#F6F7F2",
+ "tint": "#D5E4EC",
+ "scrim": "rgba(231,239,243,0.92)",
+ "hairline": "rgba(13,36,51,0.16)",
+ "roles": {
+  "sea_blue": {
+   "hex": "#0F5285",
+   "role": "cover a ground (the studio backdrop behind the signal) and slide 3 ground; chalk type 7.6:1, amber 4.4:1 (>= 24 px), lamp_green 3.6:1 (>= 40 px or art only). L* 34, a sea/cobalt blue, not navy-violet"
+  },
+  "cerulean": {
+   "hex": "#1C6FA8",
+   "role": "the anodised signal housings and visors in art; panels in art only; chalk 5.0:1 so no claim type on it"
+  },
+  "sky": {
+   "hex": "#E7EFF3",
+   "role": "main light ground (slides 2, 4, 6, 8); ink 13.7:1, soft 5.7:1, loss 5.6:1, gain 4.8:1, red 4.1:1 (>= 24 px only)"
+  },
+  "sky2": {
+   "hex": "#D5E4EC",
+   "role": "second light (slide 7, panels, table bands); ink 12.3:1, loss 5.0:1"
+  },
+  "chalk": {
+   "hex": "#F6F7F2",
+   "role": "cover c studio seamless; type on sea_blue; card faces and plates; ink 14.8:1"
+  },
+  "ink": {
+   "hex": "#0D2433",
+   "role": "all type on sky, sky2, chalk and amber; wordmark and Swipe on light grounds"
+  },
+  "soft": {
+   "hex": "#46606F",
+   "role": "secondary type on light grounds: date label on c, sources, baselines (5.7:1 on sky)"
+  },
+  "lamp_red": {
+   "hex": "#D7343C",
+   "role": "India's lamp in art; loss bars; loss numerals >= 96 px on sky"
+  },
+  "loss": {
+   "hex": "#B3242D",
+   "role": "loss figures and small loss text on light grounds (Sensex, Nifty, GIFT Nifty)"
+  },
+  "lamp_green": {
+   "hex": "#3CC27C",
+   "role": "the US chip lamp in art; gain bars; never body text on light grounds (2.0:1)"
+  },
+  "gain": {
+   "hex": "#1E7552",
+   "role": "gain figures and text on light grounds (Nasdaq, S&P 500, AMD, Micron); 4.8:1 on sky"
+  },
+  "amber": {
+   "hex": "#F4B223",
+   "role": "the amber lamp (oil, the watch list); slide 5 ground with ink type 8.5:1; the slide 3 follow footer on sea_blue (4.4:1, >= 24 px)"
+  },
+  "amber_deep": {
+   "hex": "#E58A12",
+   "role": "fire and flare inside the slide 5 tanker art only, never type"
+  }
+ },
+ "chrome": {
+  "sea_blue": {
+   "wordmark": "#F6F7F2",
+   "swipe": "#F6F7F2"
+  },
+  "amber": {
+   "wordmark": "#0D2433",
+   "swipe": "#0D2433"
+  },
+  "light": {
+   "wordmark": "#0D2433",
+   "swipe": "#0D2433"
+  },
+  "note": "header contrast lesson: chrome sits on the flat ground band, never over a lamp or housing; check the 10th-percentile pixel >= 3:1"
+ },
+ "slides": {
+  "1": {
+   "ground": "#0F5285",
+   "type": "#F6F7F2",
+   "note": "option a; option c uses chalk #F6F7F2 with ink #0D2433, soft for the date label"
+  },
+  "2": {
+   "ground": "#E7EFF3",
+   "type": "#0D2433",
+   "note": "market moves: loss rows #B3242D, gain rows #1E7552, bars lamp_red / lamp_green"
+  },
+  "3": {
+   "ground": "#0F5285",
+   "type": "#F6F7F2",
+   "note": "signature-follow: cover character back; follow footer amber #F4B223"
+  },
+  "4": {
+   "ground": "#E7EFF3",
+   "type": "#0D2433"
+  },
+  "5": {
+   "ground": "#F4B223",
+   "type": "#0D2433",
+   "note": "wild: the amber slide; fire in amber_deep inside the art only"
+  },
+  "6": {
+   "ground": "#E7EFF3",
+   "type": "#0D2433"
+  },
+  "7": {
+   "ground": "#D5E4EC",
+   "type": "#0D2433"
+  },
+  "8": {
+   "ground": "#E7EFF3",
+   "type": "#0D2433"
+  }
+ },
+ "journey": "sea-blue studio cover with one red lamp lit (India lower) and one green (US chips) -> cool sky paper for the reading slides, red only on what fell, green only on what rose -> sea blue again at slide 3 for the signal's return -> the one amber slide at the wild (oil, Hormuz) -> sky close.",
+ "grade": "clean product-shot light, slightly cool, soft contact shadows, glossy specular on the lamps and chrome pole; no glow halos beyond the lamp lens, no sunrise warmth, no film grain on 3D renders (2% on photos only)",
+ "avoid": [
+  "navy / violet velvet grounds (V-04)",
+  "full-bleed hot magenta (V-02)",
+  "cream / yellow paper grounds (evening-2026-12-11)",
+  "crimson world (postmarket-2026-12-16)",
+  "teal / mint grounds (2026-12-09, 2026-12-10)",
+  "earth or noir grounds",
+  "dawn / sunrise light"
+ ],
+ "approved": [
+  "#0D2433",
+  "#F6F7F2"
+ ],
+ "approved_note": "chrome hexes copied from the colorist's own chrome tokens above (sea_blue / amber / light). Recorded by the studio when the colorist role was unavailable on the 2026-12-17 revise run; the colorist should re-check on its next pass."
+}

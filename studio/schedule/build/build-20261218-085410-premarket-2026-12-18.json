@@ -1,0 +1,46 @@
+{
+  "slug": "premarket-2026-12-18",
+  "kind": "revise",
+  "note": "Cover option a",
+  "added": "2026-12-18T08:54:10+05:30",
+  "status": "done",
+  "by": "auto-pick",
+  "why": "no editor pick within 60 min — the studio's pick",
+  "kicked_at": "2026-12-18T08:54:10+05:30",
+  "started": "2026-12-18T08:59:02+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "verdict": "FAIL — 4 gate(s)",
+  "preview": "studio/carousels/premarket-2026-12-18/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-18T09:51:30+05:30",
+  "cost": {
+    "session_pct": 15.0,
+    "weekly_pct": 27.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 15.0,
+        "weekly_pct": 27.0,
+        "minutes": 52.0
+      }
+    },
+    "tokens": {
+      "input": 116,
+      "output": 31732,
+      "cache_read": 3984278,
+      "cache_write": 313262,
+      "total": 4329388
+    },
+    "minutes": 52.0,
+    "failovers": 0,
+    "finished": "2026-12-18T04:21:23+00:00",
+    "kind": "revise",
+    "total_pct": 41.0,
+    "runs": 2
+  }
+}

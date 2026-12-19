@@ -1,0 +1,39 @@
+/* Font pairing: Satoshi (display, numerals, labels) + Inter (body, captions).
+   Both families are self-hosted — see tokens/fonts.css for the @font-face
+   rules and licence notes. Satoshi is NOT on Google Fonts; it comes only from
+   Fontshare. Weights available: 300 / 400 / 500 / 700 / 900. There is no 600,
+   so --weight-semibold is an Inter-only weight; on Satoshi use 500 or 700
+   rather than 600 or the browser will synthesise it.
+   No mono family is used anywhere in this system; data labels are Satoshi with
+   wide tracking and tabular figures. */
+:root{
+--font-display:'Satoshi',-apple-system,BlinkMacSystemFont,sans-serif;
+--font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+/* Data furniture — tickers, dated labels, axis values, window names. Satoshi
+   at wide tracking + tabular figures; pair with font-variant-numeric:tabular-nums. */
+--font-label:'Satoshi',-apple-system,BlinkMacSystemFont,sans-serif;
+/* Deprecated alias, retained so older files keep resolving. Do not use. */
+--font-mono:var(--font-label);
+--weight-black:900;
+--weight-bold:700;
+/* Inter only — Satoshi has no 600. Use --weight-medium or --weight-bold on Satoshi. */
+--weight-semibold:600;
+--weight-medium:500;
+--weight-regular:400;
+--text-display-1:clamp(56px,9vw,128px);
+--text-display-2:clamp(40px,6vw,84px);
+--text-h1:48px;
+--text-h2:34px;
+--text-h3:24px;
+--text-body-lg:19px;
+--text-body:16px;
+--text-small:14px;
+--text-micro:12px;
+--leading-tight:0.98;
+--leading-snug:1.15;
+--leading-normal:1.45;
+--leading-relaxed:1.65;
+--tracking-tight:-0.03em;
+--tracking-normal:0em;
+--tracking-wide:0.06em
+}

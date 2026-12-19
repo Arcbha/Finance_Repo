@@ -1,0 +1,53 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty +12.3% in the month, best in six years: a long sustained run, not a one-day spike; speed and momentum, tempered by pressures",
+  "news": "pre-market brief: macro pressures (Brent >$95, rupee ~92.4, RBI hike expected Dec 4, gold sliding) against a record month; sober but awake",
+  "brand": "no single company; any logo stays in its plate",
+  "sector": "broad index, crude, currency, bullion: long-exposure light trails over graphite, ticker-board signal light",
+  "moment": "Fri 27 Nov, market open dawn: cold pre-open blue-grey, first signal light arriving",
+  "hook_word": "OPEN / RUN: a fast streak of light, not a sunrise glow"
+ },
+ "theme": "first-light-citron",
+ "accent": "#D4F03C",
+ "counter": "#FF4F9A",
+ "gain": "#D4F03C",
+ "loss": "#FF4F9A",
+ "ground": ["#0D1114", "#162026"],
+ "base": "#0D1114",
+ "type": "#F2F6EE",
+ "type_soft": "#A9B8B6",
+ "tint": "#1D2B33",
+ "plate": "#131B20",
+ "hairline": "rgba(242,246,238,0.18)",
+ "cover": {
+  "sky": ["#0A0E11", "#10202A", "#1D3B46", "#4F7F82", "#B8D3C4", "#EAF2DC"],
+  "sky_note": "top-to-horizon pre-open: graphite, ink teal-slate, steel teal, sea-glass, pale fog; streak trails in citron",
+  "streaks": ["#D4F03C", "#9BB82A", "#F2F6EE"],
+  "title": "#F2F6EE",
+  "kicker": "#D4F03C",
+  "accent_share": "citron owns the speed streaks and one hero number, about 5-8% of the frame; one rose pressure sliver as counter",
+  "title_note": "title in F2F6EE sits on the graphite-to-teal upper sky (contrast over 7), never over the pale fog horizon"
+ },
+ "grade_vf": "eq=contrast=1.06:saturation=1.05:gamma=0.98,colorbalance=rs=-0.02:bs=0.04:rh=0.02:bh=-0.02,noise=alls=3:allf=t",
+ "approved": [
+  "#0A0E11",
+  "#0D1114",
+  "#10202A",
+  "#131B20",
+  "#162026",
+  "#1D2B33",
+  "#1D3B46",
+  "#4F7F82",
+  "#9BB82A",
+  "#A9B8B6",
+  "#B8D3C4",
+  "#D4F03C",
+  "#EAF2DC",
+  "#F2F6EE",
+  "#FF4F9A",
+  "rgba(242,246,238,0.18)"
+ ],
+ "why": "First-light citron cover: same cold graphite ground and citron speed streaks as the carousel, one rose pressure sliver, graphite-teal-fog horizon sky. Type F2F6EE on graphite ~17:1, citron ~14:1, rose ~6:1.",
+ "carousel": "premarket-2026-11-27"
+}

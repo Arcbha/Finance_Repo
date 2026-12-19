@@ -1,0 +1,307 @@
+{
+ "slug": "us-stocks-3-risks",
+ "theme": "noir",
+ "camera": "v2",
+ "background": "spine-grid",
+ "signature": "nifty-leap",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rhythm": "even",
+  "rotation": [
+   "headline"
+  ]
+ },
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:dollars#2+0.5",
+   "amt": 0.03
+  },
+  {
+   "kind": "punch",
+   "at": "word:ninety+0.3",
+   "amt": 0.03
+  },
+  {
+   "kind": "punch",
+   "at": "word:well",
+   "amt": 0.03
+  },
+  {
+   "kind": "punch",
+   "at": "word:salary",
+   "amt": 0.03
+  },
+  {
+   "kind": "push",
+   "at": "end:stocks#3",
+   "amt": 0.02,
+   "dur": 2.0
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    "word:smaller-0.32"
+   ],
+   "out": "word:have+0.3",
+   "images": [
+    "assets/photo-nyse.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 45%",
+   "inEase": [
+    0.4,
+    0,
+    0.2,
+    1
+   ],
+   "inDur": 0.27,
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "outDur": 0.2
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:but#5-0.36"
+   ],
+   "out": "word:in#3-0.02",
+   "images": [
+    "assets/photo-rupees.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 50%",
+   "inEase": [
+    0.4,
+    0,
+    0.2,
+    1
+   ],
+   "inDur": 0.27,
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "outDur": 0.2
+  }
+ ],
+ "shots": [
+  {
+   "type": "RupeeSpine",
+   "props": {
+    "seg": "A",
+    "aroll": true,
+    "kinetic": true,
+    "texture": "nifty-leap",
+    "series": "prices:NIFTY50",
+    "shape": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "pay": "figures:example_invested_inr",
+    "usd": "figures:example_usd_gain_pct",
+    "inr": "figures:example_inr_gain_pct",
+    "months": "figures:foreign_share_long_term_months"
+   },
+   "anchors": {
+    "in": "t:0",
+    "seat": "word:falling+0.45"
+   }
+  },
+  {
+   "type": "UsMontage",
+   "props": {
+    "kinetic": true,
+    "word": "US",
+    "cards": [
+     {
+      "img": "assets/logo-meta-platforms.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-nvidia.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-tesla-inc.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-amazon-company.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-nasdaq-inc.png",
+      "ground": "white"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:so",
+    "snaps": [
+     "word:so+0.05",
+     "word:so+0.583",
+     "word:so+1.05",
+     "word:so+1.583",
+     "word:so+2.05"
+    ]
+   }
+  },
+  {
+   "type": "RupeeSpine",
+   "props": {
+    "seg": "B",
+    "aroll": true,
+    "kinetic": true,
+    "explain": true
+   },
+   "anchors": {
+    "in": "word:but",
+    "h2": "word:but+0.4",
+    "flip": "word:dollars",
+    "tiles": "word:10",
+    "logo": "word:say",
+    "rail": "word:two",
+    "park": "word:dollars#2",
+    "tray": "word:with",
+    "stack": "word:dollar",
+    "pay": "end:rupees",
+    "zoom1": "word:google#2",
+    "rise": "word:rises",
+    "zoom2": "word:eighty",
+    "usd": "end:dollars#3",
+    "h3": "word:but#2-0.15",
+    "bal": "word:rupee",
+    "strong": "word:stronger",
+    "ninety": "word:ninety",
+    "each": "word:each",
+    "pour": "word:brings",
+    "fewer": "word:fewer",
+    "well": "word:well",
+    "but3": "word:but#3",
+    "shrank": "word:shrank",
+    "inr": "end:shrank",
+    "rate": "word:ninety-five"
+   }
+  },
+  {
+   "type": "RupeeSpine",
+   "props": {
+    "seg": "C",
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:smaller-0.32",
+    "h4": "word:have+0.36",
+    "sell": "word:buyers+0.2",
+    "buyers": "word:buyers+0.45",
+    "hop": "word:so",
+    "tag": "word:get",
+    "steps": [
+     "word:stuck",
+     "word:selling",
+     "word:cheap"
+    ],
+    "h5": "word:sell-0.25",
+    "clock": "word:within",
+    "months": "end:years",
+    "ladder": "word:india",
+    "taxes": "word:taxes",
+    "slip": "word:like",
+    "salary": "word:salary",
+    "recap": "word:you#2-0.08",
+    "run0": "word:left+0.35",
+    "run1": "word:dollars+0.3",
+    "two": "word:two"
+   }
+  },
+  {
+   "type": "RupeeSpine",
+   "props": {
+    "seg": "D",
+    "aroll": true,
+    "kinetic": true,
+    "texture": "nifty-leap"
+   },
+   "anchors": {
+    "in": "word:rupees",
+    "home": "word:rupees+0.0",
+    "land": "word:rupees+0.4",
+    "share": "word:send",
+    "friend": "word:friend",
+    "glint": "word:us"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:stocks"
+   }
+  }
+ ],
+ "novelty": [
+  {
+   "id": "chapter-spine-world",
+   "kind": "shot",
+   "what": "the whole reel lives on one A-roll canvas: a vertical progress spine whose chapter stations scroll up −0.70 H as the ₹ coin (the host) drops and rides the next ring; one diagram accumulates beside it and folds into a recap list the coin runs, ticking each row"
+  },
+  {
+   "id": "caption-keyword-box",
+   "kind": "caption",
+   "what": "the subtitle is the headline: fixed at the top, 2–3-word groups blur in as spoken, older plain words step to grey, the feeling word sits in a pale box with a 1 px hairline and four corner handles (serif italic for concept words, Inter for numbers/brands)"
+  },
+  {
+   "id": "spine-grid",
+   "kind": "background",
+   "what": "graphite stage with one warm key light and a fine grid that scrolls with the spine at every chapter hand-off — the camera following the host"
+  },
+  {
+   "id": "readout-slot",
+   "kind": "shot",
+   "what": "one hero figure slot under the chapter chip: each new result counts in and the old one leaves on ease-in, its value staying behind as a dim label on the object it measured"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "ig-DfKFK7RJdjl",
+   "ref": [
+    10.4,
+    12.4
+   ],
+   "reel": [
+    33.85,
+    35.85
+   ],
+   "what": "chapter hand-off: bead drop 0.27 s → scroll −0.70 H 0.40 s → old chip exits ease-in, then the empty read"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    5.07,
+    9.0
+   ],
+   "reel": "UsMontage",
+   "what": "pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome)"
+  }
+ ]
+}

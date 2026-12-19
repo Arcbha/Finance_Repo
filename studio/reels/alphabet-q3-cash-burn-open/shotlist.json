@@ -1,0 +1,27 @@
+{
+ "slug": "alphabet-q3-cash-burn-open",
+ "theme": "ember",
+ "opener": {"style": "cinematic", "parent": "alphabet-q3-cash-burn", "why": "big-tech drama: Google's cash machine runs dry, the stock's worst day in years"},
+ "duration": 3.0,
+ "captions": {"style": "play", "rotation": ["posterMute"]},
+ "signature": "PosterOpen",
+ "novelty": [
+  {"id": "poster-open-cinematic", "kind": "shot", "what": "3 s poster opener, CINEMATIC: near-black warm ground with a light shaft, a cut-out fan of burning $100 bills tinted deep red, Anton 'CASH' top-left / 'BURN' bottom-right behind it turning yellow, film-credit metadata"}
+ ],
+ "motionRef": [
+  {"card": "ig-DeUeBaQiYEl", "ref": [12.5, 17.5], "reel": "PosterOpen", "what": "CINEMATIC poster build: subject out of the dark, corner words, white to yellow, credits last"}
+ ],
+ "shots": [
+  {"type": "PosterOpen",
+   "props": {"style": "cinematic",
+    "subject": {"src": "assets/photo-burn-cutout.png", "x": 440, "y": 390, "w": 720},
+    "head": ["CASH", "BURN"],
+    "metaA": "figures:fcf_q3_2026_usd_bn",
+    "metaB": "figures:googl_close_29oct_usd",
+    "meta": {"handle": "@rupeemechanics",
+     "year": "2026",
+     "date": "29 Oct · GOOGL %B% in a day",
+     "tags": ["Alphabet", "Nasdaq: GOOGL", "Q3 2026", "Free cash flow %A:usdB%"]}},
+   "anchors": {"in": "t:0", "head": "word:Nasdaq-0.15"}}
+ ]
+}

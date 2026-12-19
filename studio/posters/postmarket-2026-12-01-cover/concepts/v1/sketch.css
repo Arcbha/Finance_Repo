@@ -1,0 +1,7 @@
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#15123A;font-family:Antonio,sans-serif;color:#F4EEF8;position:relative}
+.h{position:absolute;left:72px;top:150px;font-weight:700;line-height:1;text-transform:uppercase}
+.d{position:absolute;left:72px;top:118px;font:600 28px Satoshi}
+.b{position:absolute;bottom:0;background:#B1249F;border-right:26px solid #F4EEF8}
+.g{position:absolute;bottom:0;border:4px dashed #F4EEF8}
+.s{position:absolute;font-size:56px}

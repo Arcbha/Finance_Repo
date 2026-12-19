@@ -1,0 +1,35 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The tin of gold",
+   "idea": "The editor's red tin photo reimagined: peeled open and packed tight with gold bangles and chains — a jeweller's stock, already paid for, sitting still.",
+   "beats": "Same photographed tin, hands and cobalt knit with hard warm light; new content (gold instead of fish), headline in a flared serif echoing the tin's litho lettering. Gold falls, the packed stock loses value.",
+   "route": "reimagine",
+   "reference": "studio/editor-assets/midday-2026-12-11/cover-bm-20261128-191440-shots-18-midday-2026-12-11-x4.png",
+   "display": "Fraunces",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-a2.png",
+   "src": "studio/posters/midday-2026-12-11-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "A warehouse with a till",
+   "idea": "A jeweller's shop that is really a vast warehouse: aisles of red velvet trays of gold, red price tags on every shelf, one tiny brass till at the front.",
+   "beats": "Literal side of the cover alternation: the stock dwarfs the sales. Cinematic photograph, cool light, heavy grotesk headline with the tension word in lacquer red.",
+   "route": "own",
+   "display": "Satoshi",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-11-cover/assets/seedream/option-c.png",
+   "src": "studio/posters/midday-2026-12-11-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "studio_pick": "a",
+ "why": "editor art (bookmark 18) is the 60/40 base; last 10 picks all a"
+}

@@ -1,0 +1,1341 @@
+{
+ "slug": "amd-google-epyc-rally-a",
+ "duration": 47.864,
+ "voiceEnd": 46.164,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "blue",
+  "endField": "canvas"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "step",
+   "at": 1.777,
+   "amt": 0.006,
+   "lvl": 0.006,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 5.003,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 6.56,
+   "amt": 0.006,
+   "lvl": 0.006,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 9.824,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 11.981,
+   "amt": 0.006,
+   "lvl": 0.006,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 13.988,
+   "amt": 0.012,
+   "lvl": 0.012,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 16.615,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 18.428,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 19.922,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 21.527,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 23.793,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 25.288,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 26.93,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 29.444,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 30.872,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 32.508,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 35.327,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 36.875,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 37.96,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 39.814,
+   "amt": 0.006,
+   "lvl": 0.006,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 41.307,
+   "amt": 0.012,
+   "lvl": 0.012,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 42.69,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 44.184,
+   "amt": 0.018,
+   "lvl": 0.018,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  }
+ ],
+ "broll": [],
+ "localShots": [
+  "HostSocket",
+  "LidLift"
+ ],
+ "localFiles": [
+  "HostSocket",
+  "LidLift",
+  "epycKit"
+ ],
+ "background": "graphite-sweep",
+ "novelty": [
+  {
+   "id": "lid-lift",
+   "kind": "shot",
+   "what": "object-film hook: a CSS-3D EPYC package (substrate, SMD caps, 13 dies, nickel lid with a copper underside) shaded per face from its rotated normal; on the stake word the lid lifts to the lens, the dies rise lit from inside, the lid turns over to show the figure etched in copper"
+  },
+  {
+   "id": "focus-engraving",
+   "kind": "shot",
+   "what": "type that exists only in the focal plane: engraved words on a tilted lid stay soft and dim until the rack focus reaches their depth, then catch die-light and settle into metal"
+  },
+  {
+   "id": "reassembly-orbit",
+   "kind": "transition",
+   "what": "the hero object seals itself and orbits into the out-of-focus foreground while the next object glides in from the depth of the same lit void; the hand-off is a focus change, not a cut"
+  },
+  {
+   "id": "host-socket",
+   "kind": "shot",
+   "what": "second frames: Google's TPU tray with an empty host socket; the foreground AMD package racks into focus and seats in it on the spoken name, and both chips breathe together"
+  },
+  {
+   "id": "graphite-sweep",
+   "kind": "background",
+   "what": "a product stage in a cold void: cyclorama falloff, an overhead softbox out of focus, a floor pool of the object's ice-cyan light that follows the object, slow haze"
+  },
+  {
+   "id": "caption-etch-line",
+   "kind": "caption",
+   "what": "subtitle line in small Space Grotesk that etches in by focus (blur 8 to 0), the emphasised word in die-light cyan"
+  }
+ ],
+ "signature": "LidLift",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "LidLift",
+   "in": null,
+   "props": {
+    "fig": {
+     "value": 13.26,
+     "display": "+13.3%",
+     "basis": "close 9 Nov 508.58 vs close 6 Nov 449.04 (computed: +13.259 %)",
+     "sources": [
+      "https://api.nasdaq.com/api/quote/AMD/info?assetclass=stocks (+13.26%, marketStatus Closed)",
+      "https://query1.finance.yahoo.com/v8/finance/chart/AMD (closes 449.04 → 508.58)"
+     ]
+    },
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 0.0,
+    "amd": 0.35,
+    "your": 0.994,
+    "nasdaq": 1.319,
+    "fund": 1.777,
+    "it": 2.353,
+    "jumped": 2.87,
+    "thirteen": 3.478,
+    "percent": 4.069
+   }
+  },
+  {
+   "type": "HostSocket",
+   "in": null,
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 5.003,
+    "google": 5.193,
+    "makes": 5.651,
+    "own": 6.301,
+    "ai": 6.56,
+    "chips": 6.753,
+    "but": 7.565,
+    "still": 8.016,
+    "picked": 8.408,
+    "amd": 8.866
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": null,
+   "props": {
+    "title": "AMD's claim · host CPU",
+    "value": {
+     "value": 10,
+     "display": "10+",
+     "basis": "AMD's claim: EPYC is the 'host CPU of choice for more than 10 leading hyperscalers and frontier AI labs' — spoken as 'AMD says'",
+     "sources": [
+      "https://newsroom.amd.com/news/amd-epyc-expands-leadership-foundation-ai/ (AMD release, 9 Nov 2026)",
+      "https://cryptobriefing.com/amd-shares-jump-google-cloud-tpu-deal/ (independent, 'more than ten hyperscalers and AI labs')",
+      "https://www.marketscreener.com/quote/stock/AMD-ADVANCED-MICRO-DEVICE-19475876/news/AMD-supplies-5th-generation-EPYC-processors-for-Google-s-TPU-8tx-54695962/ (attributes to AMD)"
+     ]
+    }
+   },
+   "at": {
+    "in": 9.824
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": null,
+   "props": {
+    "title": "AMD · Monday close",
+    "value": {
+     "value": 13.26,
+     "display": "+13.3%",
+     "basis": "close 9 Nov 508.58 vs close 6 Nov 449.04 (computed: +13.259 %)",
+     "sources": [
+      "https://api.nasdaq.com/api/quote/AMD/info?assetclass=stocks (+13.26%, marketStatus Closed)",
+      "https://query1.finance.yahoo.com/v8/finance/chart/AMD (closes 449.04 → 508.58)"
+     ]
+    }
+   },
+   "at": {
+    "in": 37.96
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 46.164
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "AMD is in *your* Nasdaq",
+   "words": [
+    {
+     "t": "AMD",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "your",
+     "k": "a",
+     "sp": true,
+     "at": 0.994
+    },
+    {
+     "t": "Nasdaq",
+     "k": "",
+     "sp": false,
+     "at": 0.994
+    }
+   ],
+   "out": 1.777,
+   "style": "etch-line"
+  },
+  {
+   "in": 1.777,
+   "text": "100 fund.",
+   "words": [
+    {
+     "t": "100",
+     "k": "",
+     "sp": true,
+     "at": 1.777
+    },
+    {
+     "t": "fund.",
+     "k": "",
+     "sp": false,
+     "at": 1.777
+    }
+   ],
+   "out": 2.353,
+   "style": "etch-line"
+  },
+  {
+   "in": 2.353,
+   "text": "It just *jumped* 13%.",
+   "words": [
+    {
+     "t": "It",
+     "k": "",
+     "sp": true,
+     "at": 2.353
+    },
+    {
+     "t": "just",
+     "k": "",
+     "sp": true,
+     "at": 2.353
+    },
+    {
+     "t": "jumped",
+     "k": "a",
+     "sp": false,
+     "at": 2.87
+    },
+    {
+     "t": "13%.",
+     "k": "",
+     "sp": false,
+     "at": 2.87
+    }
+   ],
+   "out": 5.193,
+   "style": "etch-line"
+  },
+  {
+   "in": 5.193,
+   "text": "Google makes its *own*",
+   "words": [
+    {
+     "t": "Google",
+     "k": "",
+     "sp": true,
+     "at": 5.193
+    },
+    {
+     "t": "makes",
+     "k": "",
+     "sp": true,
+     "at": 5.193
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 6.042
+    },
+    {
+     "t": "own",
+     "k": "a",
+     "sp": false,
+     "at": 6.042
+    }
+   ],
+   "out": 6.56,
+   "style": "etch-line"
+  },
+  {
+   "in": 6.56,
+   "text": "AI chips,",
+   "words": [
+    {
+     "t": "AI",
+     "k": "",
+     "sp": true,
+     "at": 6.56
+    },
+    {
+     "t": "chips,",
+     "k": "",
+     "sp": false,
+     "at": 6.56
+    }
+   ],
+   "out": 7.565,
+   "style": "etch-line"
+  },
+  {
+   "in": 7.565,
+   "text": "but it still picked *AMD.*",
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 7.565
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 7.565
+    },
+    {
+     "t": "still",
+     "k": "",
+     "sp": true,
+     "at": 7.565
+    },
+    {
+     "t": "picked",
+     "k": "",
+     "sp": true,
+     "at": 8.408
+    },
+    {
+     "t": "AMD.",
+     "k": "a",
+     "sp": false,
+     "at": 8.408
+    }
+   ],
+   "out": 9.824,
+   "style": "etch-line"
+  },
+  {
+   "in": 9.824,
+   "text": "That's because chips like Google's",
+   "words": [
+    {
+     "t": "That's",
+     "k": "",
+     "sp": true,
+     "at": 9.824
+    },
+    {
+     "t": "because",
+     "k": "",
+     "sp": true,
+     "at": 9.824
+    },
+    {
+     "t": "chips",
+     "k": "",
+     "sp": true,
+     "at": 9.824
+    },
+    {
+     "t": "like",
+     "k": "",
+     "sp": true,
+     "at": 11.132
+    },
+    {
+     "t": "Google's",
+     "k": "",
+     "sp": false,
+     "at": 11.132
+    }
+   ],
+   "out": 11.981,
+   "style": "etch-line"
+  },
+  {
+   "in": 11.981,
+   "text": "need a *regular* processor,",
+   "words": [
+    {
+     "t": "need",
+     "k": "",
+     "sp": true,
+     "at": 11.981
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 11.981
+    },
+    {
+     "t": "regular",
+     "k": "a",
+     "sp": true,
+     "at": 12.486
+    },
+    {
+     "t": "processor,",
+     "k": "",
+     "sp": false,
+     "at": 12.486
+    }
+   ],
+   "out": 13.988,
+   "style": "etch-line"
+  },
+  {
+   "in": 13.988,
+   "text": "a CPU,",
+   "words": [
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 13.988
+    },
+    {
+     "t": "CPU,",
+     "k": "",
+     "sp": false,
+     "at": 13.988
+    }
+   ],
+   "out": 14.846,
+   "style": "etch-line"
+  },
+  {
+   "in": 14.846,
+   "text": "to *feed* them data.",
+   "words": [
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 14.846
+    },
+    {
+     "t": "feed",
+     "k": "a",
+     "sp": true,
+     "at": 14.846
+    },
+    {
+     "t": "them",
+     "k": "",
+     "sp": true,
+     "at": 15.364
+    },
+    {
+     "t": "data.",
+     "k": "",
+     "sp": false,
+     "at": 15.364
+    }
+   ],
+   "out": 16.615,
+   "style": "etch-line"
+  },
+  {
+   "in": 16.615,
+   "text": "AMD says that's its job,",
+   "words": [
+    {
+     "t": "AMD",
+     "k": "",
+     "sp": true,
+     "at": 16.615
+    },
+    {
+     "t": "says",
+     "k": "",
+     "sp": true,
+     "at": 16.615
+    },
+    {
+     "t": "that's",
+     "k": "",
+     "sp": true,
+     "at": 16.615
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 17.591
+    },
+    {
+     "t": "job,",
+     "k": "",
+     "sp": false,
+     "at": 17.591
+    }
+   ],
+   "out": 18.428,
+   "style": "etch-line"
+  },
+  {
+   "in": 18.428,
+   "text": "at more than *ten* cloud",
+   "words": [
+    {
+     "t": "at",
+     "k": "",
+     "sp": true,
+     "at": 18.428
+    },
+    {
+     "t": "more",
+     "k": "",
+     "sp": true,
+     "at": 18.428
+    },
+    {
+     "t": "than",
+     "k": "",
+     "sp": true,
+     "at": 18.946
+    },
+    {
+     "t": "ten",
+     "k": "a",
+     "sp": true,
+     "at": 18.946
+    },
+    {
+     "t": "cloud",
+     "k": "",
+     "sp": false,
+     "at": 18.946
+    }
+   ],
+   "out": 19.922,
+   "style": "etch-line"
+  },
+  {
+   "in": 19.922,
+   "text": "giants and AI labs,",
+   "words": [
+    {
+     "t": "giants",
+     "k": "",
+     "sp": true,
+     "at": 19.922
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 19.922
+    },
+    {
+     "t": "AI",
+     "k": "",
+     "sp": true,
+     "at": 20.639
+    },
+    {
+     "t": "labs,",
+     "k": "",
+     "sp": false,
+     "at": 20.639
+    }
+   ],
+   "out": 21.527,
+   "style": "etch-line"
+  },
+  {
+   "in": 21.527,
+   "text": "whatever chips they use.",
+   "words": [
+    {
+     "t": "whatever",
+     "k": "",
+     "sp": true,
+     "at": 21.527
+    },
+    {
+     "t": "chips",
+     "k": "",
+     "sp": true,
+     "at": 21.527
+    },
+    {
+     "t": "they",
+     "k": "",
+     "sp": true,
+     "at": 22.509
+    },
+    {
+     "t": "use.",
+     "k": "",
+     "sp": false,
+     "at": 22.509
+    }
+   ],
+   "out": 23.793,
+   "style": "etch-line"
+  },
+  {
+   "in": 23.793,
+   "text": "But last Thursday,",
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 23.793
+    },
+    {
+     "t": "last",
+     "k": "",
+     "sp": true,
+     "at": 23.793
+    },
+    {
+     "t": "Thursday,",
+     "k": "",
+     "sp": false,
+     "at": 23.793
+    }
+   ],
+   "out": 25.288,
+   "style": "etch-line"
+  },
+  {
+   "in": 25.288,
+   "text": "in a chip sell-off,",
+   "words": [
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 25.288
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 25.288
+    },
+    {
+     "t": "chip",
+     "k": "",
+     "sp": true,
+     "at": 25.66
+    },
+    {
+     "t": "sell-off,",
+     "k": "",
+     "sp": false,
+     "at": 25.66
+    }
+   ],
+   "out": 26.93,
+   "style": "etch-line"
+  },
+  {
+   "in": 26.93,
+   "text": "AMD *crashed* 17%.",
+   "words": [
+    {
+     "t": "AMD",
+     "k": "",
+     "sp": true,
+     "at": 26.93
+    },
+    {
+     "t": "crashed",
+     "k": "a",
+     "sp": false,
+     "at": 26.93
+    },
+    {
+     "t": "17%.",
+     "k": "",
+     "sp": false,
+     "at": 26.93
+    }
+   ],
+   "out": 29.444,
+   "style": "etch-line"
+  },
+  {
+   "in": 29.444,
+   "text": "By Monday's close,",
+   "words": [
+    {
+     "t": "By",
+     "k": "",
+     "sp": true,
+     "at": 29.444
+    },
+    {
+     "t": "Monday's",
+     "k": "",
+     "sp": true,
+     "at": 29.444
+    },
+    {
+     "t": "close,",
+     "k": "",
+     "sp": false,
+     "at": 29.444
+    }
+   ],
+   "out": 30.872,
+   "style": "etch-line"
+  },
+  {
+   "in": 30.872,
+   "text": "it was *all* back.",
+   "words": [
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 30.872
+    },
+    {
+     "t": "was",
+     "k": "",
+     "sp": true,
+     "at": 30.872
+    },
+    {
+     "t": "all",
+     "k": "a",
+     "sp": true,
+     "at": 31.324
+    },
+    {
+     "t": "back.",
+     "k": "",
+     "sp": false,
+     "at": 31.324
+    }
+   ],
+   "out": 32.508,
+   "style": "etch-line"
+  },
+  {
+   "in": 32.508,
+   "text": "But how much",
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 32.508
+    },
+    {
+     "t": "how",
+     "k": "",
+     "sp": true,
+     "at": 32.508
+    },
+    {
+     "t": "much",
+     "k": "",
+     "sp": false,
+     "at": 32.508
+    }
+   ],
+   "out": 33.351,
+   "style": "etch-line"
+  },
+  {
+   "in": 33.351,
+   "text": "is the Google deal *worth?*",
+   "words": [
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 33.351
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 33.351
+    },
+    {
+     "t": "Google",
+     "k": "",
+     "sp": true,
+     "at": 33.351
+    },
+    {
+     "t": "deal",
+     "k": "",
+     "sp": true,
+     "at": 34.261
+    },
+    {
+     "t": "worth?",
+     "k": "a",
+     "sp": false,
+     "at": 34.261
+    }
+   ],
+   "out": 35.327,
+   "style": "etch-line"
+  },
+  {
+   "in": 35.327,
+   "text": "AMD hasn't put a number",
+   "words": [
+    {
+     "t": "AMD",
+     "k": "",
+     "sp": true,
+     "at": 35.327
+    },
+    {
+     "t": "hasn't",
+     "k": "",
+     "sp": true,
+     "at": 35.327
+    },
+    {
+     "t": "put",
+     "k": "",
+     "sp": true,
+     "at": 35.327
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 36.237
+    },
+    {
+     "t": "number",
+     "k": "",
+     "sp": false,
+     "at": 36.237
+    }
+   ],
+   "out": 36.875,
+   "style": "etch-line"
+  },
+  {
+   "in": 36.875,
+   "text": "on it.",
+   "words": [
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 36.875
+    },
+    {
+     "t": "it.",
+     "k": "",
+     "sp": false,
+     "at": 36.875
+    }
+   ],
+   "out": 37.96,
+   "style": "etch-line"
+  },
+  {
+   "in": 37.96,
+   "text": "Whoever's AI chip wins,",
+   "words": [
+    {
+     "t": "Whoever's",
+     "k": "",
+     "sp": true,
+     "at": 37.96
+    },
+    {
+     "t": "AI",
+     "k": "",
+     "sp": true,
+     "at": 37.96
+    },
+    {
+     "t": "chip",
+     "k": "",
+     "sp": true,
+     "at": 38.743
+    },
+    {
+     "t": "wins,",
+     "k": "",
+     "sp": false,
+     "at": 38.743
+    }
+   ],
+   "out": 39.814,
+   "style": "etch-line"
+  },
+  {
+   "in": 39.814,
+   "text": "AMD wants to be *inside*",
+   "words": [
+    {
+     "t": "AMD",
+     "k": "",
+     "sp": true,
+     "at": 39.814
+    },
+    {
+     "t": "wants",
+     "k": "",
+     "sp": true,
+     "at": 39.814
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 40.464
+    },
+    {
+     "t": "be",
+     "k": "",
+     "sp": true,
+     "at": 40.464
+    },
+    {
+     "t": "inside",
+     "k": "a",
+     "sp": false,
+     "at": 40.464
+    }
+   ],
+   "out": 41.307,
+   "style": "etch-line"
+  },
+  {
+   "in": 41.307,
+   "text": "the machine.",
+   "words": [
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 41.307
+    },
+    {
+     "t": "machine.",
+     "k": "",
+     "sp": false,
+     "at": 41.307
+    }
+   ],
+   "out": 42.69,
+   "style": "etch-line"
+  },
+  {
+   "in": 42.69,
+   "text": "Did you know your fund",
+   "words": [
+    {
+     "t": "Did",
+     "k": "",
+     "sp": true,
+     "at": 42.69
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 42.69
+    },
+    {
+     "t": "know",
+     "k": "",
+     "sp": true,
+     "at": 42.69
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 43.534
+    },
+    {
+     "t": "fund",
+     "k": "",
+     "sp": false,
+     "at": 43.534
+    }
+   ],
+   "out": 44.184,
+   "style": "etch-line"
+  },
+  {
+   "in": 44.184,
+   "text": "owns AMD?",
+   "words": [
+    {
+     "t": "owns",
+     "k": "",
+     "sp": true,
+     "at": 44.184
+    },
+    {
+     "t": "AMD?",
+     "k": "",
+     "sp": false,
+     "at": 44.184
+    }
+   ],
+   "out": 45.018,
+   "style": "etch-line"
+  },
+  {
+   "in": 45.018,
+   "text": "Comment *yes* or no.",
+   "words": [
+    {
+     "t": "Comment",
+     "k": "",
+     "sp": true,
+     "at": 45.018
+    },
+    {
+     "t": "yes",
+     "k": "a",
+     "sp": true,
+     "at": 45.018
+    },
+    {
+     "t": "or",
+     "k": "",
+     "sp": true,
+     "at": 45.801
+    },
+    {
+     "t": "no.",
+     "k": "",
+     "sp": false,
+     "at": 45.801
+    }
+   ],
+   "out": 46.564,
+   "style": "etch-line"
+  }
+ ]
+}

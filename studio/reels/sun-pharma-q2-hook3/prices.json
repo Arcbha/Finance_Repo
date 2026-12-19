@@ -1,0 +1,115 @@
+{
+  "currency": "INR",
+  "series": {
+    "SUNPHARMA": {
+      "display": "Sun Pharma",
+      "basis": "close vs close, results day (results out in market hours, Fri 30 Oct 2026); window = last pre-results close -> results-day close",
+      "splitDate": "2026-10-29",
+      "lastTrade": "2026-10-30",
+      "traded": true,
+      "corporateActions": [],
+      "points": [
+        {"date": "2026-10-29", "close": 1761.00},
+        {"date": "2026-10-30", "close": 1777.70}
+      ]
+    },
+    "NIFTY50": {
+      "display": "Nifty 50",
+      "basis": "benchmark, same window, close vs close (unspoken)",
+      "points": [
+        {"date": "2026-10-29", "close": 22936.75},
+        {"date": "2026-10-30", "close": 23053.10}
+      ]
+    },
+    "NIFTYPHARMA": {
+      "display": "Nifty Pharma",
+      "basis": "sector benchmark, same window, close vs close (unspoken; it rose more than Sun Pharma that day, so never claim Sun beat its sector)",
+      "points": [
+        {"date": "2026-10-29", "close": 26710.80},
+        {"date": "2026-10-30", "close": 27124.85}
+      ]
+    }
+  },
+  "checks": [
+    {"symbol": "SUNPHARMA", "date": "2026-10-29", "nse": 1761.00, "yahoo": 1761.00},
+    {"symbol": "SUNPHARMA", "date": "2026-10-30", "nse": 1777.70, "yahoo": 1777.70},
+    {"symbol": "NIFTY50", "date": "2026-10-29", "nse": 22936.75, "yahoo": 22936.75},
+    {"symbol": "NIFTY50", "date": "2026-10-30", "nse": 23053.10, "yahoo": 23053.10},
+    {"symbol": "NIFTYPHARMA", "date": "2026-10-29", "nse": 26710.80, "yahoo": 26710.80},
+    {"symbol": "NIFTYPHARMA", "date": "2026-10-30", "nse": 27124.85, "yahoo": 27124.85}
+  ],
+  "figures": {
+    "net_profit": {
+      "value": 1988.53, "prev": 3117.95, "change": -36.2, "display": "₹1,989 Cr",
+      "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+      "sources": [
+        "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+        "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+        "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+      ]
+    },
+    "revenue": {
+      "value": 16198.71, "prev": 14478.31, "change": 11.9, "display": "₹16,199 Cr",
+      "basis": "consolidated revenue from operations; ₹161,987.1 mn vs ₹144,783.1 mn; change computed +11.88%",
+      "sources": [
+        "Sun Pharma results filing, line I",
+        "Business Standard 30 Oct 2026 (₹16,198.7 Cr, +11.9%)",
+        "Upstox News 30 Oct 2026 (₹16,199 Cr from ₹14,478 Cr)"
+      ]
+    },
+    "india_sales": {
+      "value": 5552.28, "prev": 4734.79, "change": 17.3, "display": "₹5,552 Cr",
+      "basis": "India formulation sales, ₹55,522.8 mn vs ₹47,347.9 mn; computed +17.27%; 34.5% of sales",
+      "sources": [
+        "Sun Pharma Q2FY27 press release, 30 Oct 2026",
+        "Business Standard 30 Oct 2026 (₹5,552.3 Cr, +17.3%)"
+      ]
+    },
+    "one_time_total": {
+      "value": 1268.83, "display": "₹1,269 Cr",
+      "basis": "exceptional items, Q2 FY27, ₹12,688.3 mn pre-tax (tax credit ₹953.4 mn on the settlement)",
+      "sources": ["Sun Pharma results filing, line VI + note 4", "Business Standard 30 Oct 2026 (₹1,268.8 Cr)"]
+    },
+    "us_settlement": {
+      "value": 922.67, "display": "₹923 Cr",
+      "basis": "settlement (10 Sep 2026) with a plaintiff in In re Generic Pharmaceuticals Pricing Antitrust Litigation, E.D. Pennsylvania, ₹9,226.7 mn incl. legal cost",
+      "sources": ["Sun Pharma results filing, note 4(c)", "Business Standard 30 Oct 2026 (₹922.7 Cr)"]
+    },
+    "organon_costs": {
+      "value": 346.16, "display": "₹346 Cr",
+      "basis": "Organon acquisition diligence, legal, filing, commitment, syndication and transaction costs, Q2 FY27, ₹3,461.6 mn",
+      "sources": ["Sun Pharma results filing, note 4(a)", "Business Standard 30 Oct 2026 (₹346.2 Cr)"]
+    },
+    "adjusted_profit": {
+      "value": 3162.0, "prev": 3118.0, "change": 1.4, "display": "₹3,162 Cr",
+      "basis": "adjusted PAT (excl. exceptional items, after tax) ₹31,620 mn vs ₹31,180 mn, +1.4%; NOT net profit + 1,269 (tax effect) - never show it as a sum",
+      "sources": [
+        "Sun Pharma Q2FY27 earnings presentation (Adjusted PAT 31,620 vs 31,180, +1.4%) + press release",
+        "Business Standard 30 Oct 2026 (₹3,162 Cr, +1.4%)"
+      ]
+    },
+    "us_sales": {
+      "value": 455, "change": -8.2, "display": "$455M",
+      "basis": "US formulation sales, US$ mn, Q2 FY27, -8.2% YoY (generic lenalidomide erosion)",
+      "sources": ["Sun Pharma Q2FY27 press release", "Business Standard 30 Oct 2026", "Upstox News 30 Oct 2026"]
+    },
+    "results_day_move": {
+      "value": 0.95, "display": "+0.9%",
+      "basis": "computed from the SUNPHARMA checks: 1761.00 -> 1777.70 = +0.948% (NSE close; BSE close ₹1,778.25)",
+      "sources": ["NSE bhavcopy 29 + 30 Oct 2026", "Yahoo Finance SUNPHARMA.NS daily"]
+    },
+    "intraday_high": {
+      "value": 1855.0, "change": 5.3, "display": "₹1,855",
+      "basis": "30 Oct 2026 intraday high, +5.34% vs 1761.00 prev close (not used in the script; available)",
+      "sources": ["NSE bhavcopy 30 Oct 2026 HghPric", "Yahoo Finance SUNPHARMA.NS high"]
+    },
+    "deal_close": {
+      "value": 2027, "display": "EARLY 2027",
+      "basis": "Organon deal: indicative closure by Q4 FY27 (Jan-Mar 2027); more acquisition costs expected in later periods",
+      "sources": [
+        "Sun Pharma Q2FY27 earnings presentation slide 12 + results filing note 4(a)",
+        "Business Standard 30 Oct 2026 (closure in Q4 FY27; expenses will continue)"
+      ]
+    }
+  }
+}

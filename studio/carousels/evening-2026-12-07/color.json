@@ -1,0 +1,104 @@
+{
+  "chosen_by": "colorist",
+  "signals": {
+    "move": "fixed investment 10.4% against household spending 7.1% in the July–September quarter: both grew; the tension is a gap in pace, not up against down, so no gain/loss pair leads",
+    "news": "India's July–September quarter: investment outran household spending; equipment orders for Larsen & Toubro against sales volumes for Hindustan Unilever",
+    "brand": "no company colours (Larsen & Toubro blue, Hindustan Unilever blue stay out); the editor's engraved tortoise (20261128-191440-shots-30) lends a single-ink engraving on white paper, re-inked here",
+    "sector": "build vs buy: a hard-hat safety orange as the build spot ink, an oxblood-berry for the household basket, one olive-black engraving ink",
+    "moment": "evening deep dive; no dusk, no sky colour, even studio paper light",
+    "hook_word": "OUTRAN: the bigger, orange-spotted figure is investment, the smaller berry-spotted one is households"
+  },
+  "seeds": {
+    "from": "library",
+    "used": ["p0001", "p0525", "p0458"],
+    "how": "p0001 gave the olive-black + cream paper relationship: 283618 reshaped to a cooler engraving ink 1F2D21 and FEFAE0 warmed and dulled to chalk paper F4ECD6; its caramel DDA15E pushed toward kraft E3D4B0. p0525 gave the orange spot: F77F00 reddened and dulled to safety orange E06A1B (art and big marks), with a text-safe 9A3F0B. p0458 gave the oxblood: 810B38 lifted to berry 8C2141 for the household side. Sage A9B9A0, rose EFA7B6 and soft olive 4F5B45 are mine. At most 2 tokens sit within dE 6 of any one seed."
+  },
+  "theme": "engraver-olive-orange-spot",
+  "accent": "#E06A1B",
+  "accent_text": "#9A3F0B",
+  "accent_hi": "#FF8A3D",
+  "counter": "#8C2141",
+  "counter_hi": "#EFA7B6",
+  "gain": "#2F6A33",
+  "loss": "#A3262A",
+  "ground": ["#F4ECD6", "#E3D4B0"],
+  "base": "#F4ECD6",
+  "type": "#1F2D21",
+  "type_soft": "#4F5B45",
+  "scrim": "rgba(244,236,214,0.88)",
+  "hairline": "rgba(31,45,33,0.18)",
+  "roles": {
+    "ink": {"hex": "#1F2D21", "role": "the engraving ink and all type: every line of every picture, headline, body"},
+    "build": {"hex": "#E06A1B", "role": "second print plate, investment only: the crane, girders, the 10.4% lane; art and figures ≥ 96 px only (2.85:1 on paper), never small text, never a ground"},
+    "build_text": {"hex": "#9A3F0B", "role": "investment words and small figures on paper (5.77:1) / kraft (4.63:1, ≥ 32 px)"},
+    "spend": {"hex": "#8C2141", "role": "households only: the hare's bags, the 7.1% lane, Hindustan Unilever figures (7.40:1 on paper)"},
+    "follow": {"hex": "#8C2141", "role": "slide-3 follow footer on paper (7.40:1)"}
+  },
+  "dark": {
+    "ground": ["#1F2D21", "#2C3D2D"],
+    "type": "#F4ECD6",
+    "type_soft": "#A9B9A0",
+    "accent": "#FF8A3D",
+    "counter": "#EFA7B6",
+    "hairline": "rgba(244,236,214,0.18)",
+    "scrim": "rgba(31,45,33,0.82)"
+  },
+  "explainer": {
+    "ground": ["#F4ECD6", "#E3D4B0"],
+    "type": "#1F2D21",
+    "type_soft": "#4F5B45",
+    "accent_role": "9A3F0B for investment words, E06A1B for investment bars and big numerals",
+    "counter_role": "8C2141 for household words, bars and numerals",
+    "hairline": "rgba(31,45,33,0.18)"
+  },
+  "seedream": "Two-plate engraving print: every line in olive-black ink 1F2D21 on chalk paper F4ECD6; a second flat spot plate of safety orange E06A1B only on investment objects (crane, girders, hard hat, machine), a third small berry 8C2141 spot only on household objects (bags, soap, basket); no other hue, no gradients, no blue.",
+  "grade_vf": "eq=contrast=1.03:saturation=0.97:gamma=1.0,colorbalance=rs=0.01:gs=0.0:bs=-0.015:rh=0.01:gh=0.005:bh=-0.01,noise=alls=3:allf=t",
+  "slides": {
+    "1": {"palette": {"ground": "#F4ECD6", "accent": "#E06A1B"}, "ink": "#1F2D21", "counter": "#8C2141",
+          "note": "a = engraved tortoise-builder and hare-shopper on chalk paper, ink headline, orange + berry spot plates; c = overcast building-site photograph graded to the same cream/olive, the crane in safety orange, headline ink on a paper band"},
+    "2": {"palette": {"ground": "#F4ECD6", "accent": "#E06A1B"}, "ink": "#1F2D21", "counter": "#8C2141",
+          "note": "the race ledger: investment lane orange, household lane berry, last year's 7.2% in type_soft"},
+    "3": {"palette": {"ground": "#F4ECD6", "accent": "#E06A1B"}, "ink": "#1F2D21", "plate": "#F4ECD6", "follow": "#8C2141",
+          "note": "signature art, cover echo; copy on the paper's clean area or a paper plate; follow footer in berry"},
+    "4": {"palette": {"ground": "#E3D4B0", "accent": "#9A3F0B"}, "ink": "#1F2D21", "counter": "#8C2141",
+          "note": "households on kraft: berry spot, small type in ink; orange only as a large numeral if needed"},
+    "5": {"palette": {"ground": "#1F2D21", "accent": "#FF8A3D"}, "ink": "#F4ECD6", "type_soft": "#A9B9A0",
+          "note": "wild: the inverted plate, cream lines on olive-black, orange-hi spot; accent stays a mark (V-02)"},
+    "6": {"palette": {"ground": "#E3D4B0", "accent": "#8C2141"}, "ink": "#1F2D21",
+          "note": "Hindustan Unilever volumes on kraft, berry for its figures"},
+    "7": {"palette": {"ground": "#F4ECD6", "accent": "#9A3F0B"}, "ink": "#1F2D21", "counter": "#8C2141",
+          "note": "closing on paper: the road ahead, both spots small"},
+    "8": {"palette": {"ground": "#F4ECD6", "accent": "#E06A1B"}, "ink": "#1F2D21",
+          "note": "follow slide on paper: the engraved plaque/ribbon object, follow line in ink, one orange spot; not a solid colour card"}
+  },
+  "rhythm": "1 paper picture · 2 paper · 3 paper picture · 4 kraft · 5 olive-black (the only dark) · 6 kraft · 7 paper · 8 paper object: no light/dark alternation before a solid follow card (E218 resting)",
+  "why": "The editor's engraving is a single-ink print, so the post is a print too: one olive-black ink for every line and word, chalk paper, and two small spot plates that carry the story's only contrast — safety orange for what was built (investment 10.4%), oxblood-berry for what was bought (households 7.1%). Away from today's oat/vermilion (premarket), cobalt/red (midday) and mint/jade (postmarket), and none of the last five grounds (spruce, navy, butter, cream-and-black, fog-violet). No navy, no violet (V-04), no full-slide accent flood (V-02).",
+  "contrast": {
+    "1F2D21 on F4ECD6": 12.24,
+    "1F2D21 on E3D4B0": 9.83,
+    "4F5B45 on F4ECD6": 6.11,
+    "4F5B45 on E3D4B0": 4.91,
+    "9A3F0B on F4ECD6": 5.77,
+    "9A3F0B on E3D4B0": 4.63,
+    "8C2141 on F4ECD6": 7.4,
+    "8C2141 on E3D4B0": 5.94,
+    "2F6A33 on F4ECD6": 5.52,
+    "A3262A on F4ECD6": 6.21,
+    "E06A1B on F4ECD6": 2.85,
+    "F4ECD6 on 1F2D21": 12.24,
+    "F4ECD6 on 2C3D2D": 9.83,
+    "FF8A3D on 1F2D21": 6.15,
+    "EFA7B6 on 1F2D21": 7.47,
+    "A9B9A0 on 1F2D21": 6.96,
+    "A9B9A0 on 2C3D2D": 5.59
+  },
+  "approved": [
+    "#1F2D21", "#2C3D2D", "#F4ECD6", "#E3D4B0", "#4F5B45", "#E06A1B", "#9A3F0B", "#FF8A3D", "#8C2141", "#EFA7B6",
+    "#2F6A33", "#A3262A", "#A9B9A0",
+    "rgba(244,236,214,0.88)", "rgba(31,45,33,0.18)", "rgba(244,236,214,0.18)", "rgba(31,45,33,0.82)"
+  ],
+  "chrome_colors": {
+    "light_and_picture_slides_1_2_3_4_6_7_8": {"wm": "#1F2D21", "brand": "#8C2141", "swipe": "#1F2D21"},
+    "dark_slide_5": {"wm": "#F4ECD6", "brand": "#FF8A3D", "swipe": "#F4ECD6"}
+  }
+}

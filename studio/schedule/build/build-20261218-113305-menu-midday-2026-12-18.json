@@ -1,0 +1,46 @@
+{
+  "slug": "menu-midday-2026-12-18",
+  "kind": "menu",
+  "note": "",
+  "item": "2026-12-18-midday-menu",
+  "prefer": "main",
+  "added": "2026-12-18T11:33:05+05:30",
+  "status": "done",
+  "by": "scheduler",
+  "started": "2026-12-19T00:59:31+05:30",
+  "attempts": 2,
+  "provider": "studio",
+  "retry_at": "2026-12-19T00:21:59+05:30",
+  "finished": "2026-12-19T01:05:59+05:30",
+  "kicked_at": "2026-12-19T00:53:38+05:30",
+  "verdict": "5 candidates",
+  "preview": "",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 5.0
+      }
+    },
+    "tokens": {
+      "input": 12,
+      "output": 2700,
+      "cache_read": 322547,
+      "cache_write": 69716,
+      "total": 394975
+    },
+    "minutes": 5.0,
+    "failovers": 0,
+    "finished": "2026-12-18T19:35:51+00:00",
+    "kind": "menu"
+  }
+}

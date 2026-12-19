@@ -1,0 +1,179 @@
+{
+ "slug": "amd-google-epyc-rally-c",
+ "theme": "ember",
+ "background": "kraft-zine",
+ "camera": "v2",
+ "signature": "CutArgument",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "levels": [
+   0.0,
+   0.006,
+   0.012,
+   0.018
+  ],
+  "rotation": [
+   "scrap-strip"
+  ]
+ },
+ "shots": [
+  {
+   "type": "TearHook",
+   "props": {
+    "fig": "figures:amd_mon_close_pct",
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "amd": "word:AMD",
+    "your": "word:your",
+    "nasdaq": "word:Nasdaq",
+    "fund": "word:fund",
+    "it": "word:It",
+    "jumped": "word:jumped",
+    "thirteen": "word:thirteen",
+    "percent": "word:percent"
+   }
+  },
+  {
+   "type": "CutArgument",
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:Google-0.04",
+    "google": "word:Google",
+    "makes": "word:makes",
+    "own": "word:own",
+    "ai": "word:AI",
+    "chips": "word:chips",
+    "but": "word:but",
+    "still": "word:still",
+    "picked": "word:picked",
+    "amd": "word:AMD#1"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD's claim · host CPU",
+    "value": "figures:epyc_host_customers"
+   },
+   "anchors": {
+    "in": "word:That's"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD · Monday close",
+    "value": "figures:amd_mon_close_pct"
+   },
+   "anchors": {
+    "in": "word:Whoever's"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "opener": {
+  "design_language": "collage-zine",
+  "style": "bold",
+  "company": [
+   "AMD",
+   "AMD"
+  ],
+  "texts": [
+   {
+    "text": "AMD",
+    "purpose": "company"
+   },
+   {
+    "text": "in your",
+    "purpose": "tension"
+   },
+   {
+    "text": "NASDAQ-100",
+    "purpose": "context"
+   },
+   {
+    "text": "fund",
+    "purpose": "context"
+   },
+   {
+    "text": "jumped",
+    "purpose": "tension"
+   },
+   {
+    "text": "+13.3%",
+    "purpose": "figure"
+   },
+   {
+    "text": "IN A DAY",
+    "purpose": "context"
+   },
+   {
+    "text": "own AI chips",
+    "purpose": "context"
+   },
+   {
+    "text": "TPU",
+    "purpose": "context"
+   },
+   {
+    "text": "PICKED",
+    "purpose": "payoff"
+   }
+  ],
+  "moves": {
+   "leader": "scissor-cut paper pieces hand-pasted down in stop-motion on 2s: each piece is pressed onto the kraft with one overshoot and a wiggle, masking tape pulled on in three poses; nothing travels to a word",
+   "impact": "paper tear: the kraft sheet rips open from the left edge in four accelerating steps, and on the stake word its lower half is torn away, taking the fund labels with it and uncovering the vermilion word that was under the paper; the cut-out of Lisa Su hops",
+   "ground": "kraft zine stock with fibres and mottling under a soft window light, a riso-black under-sheet with uneven ink coverage and a teal underprint glow, paper pieces casting soft contact shadows",
+   "exit": "page peel: the whole paste-up curls off from the bottom-right corner, its kraft back folding over in poses on 2s, onto the next zine spread",
+   "type": "DM Serif Display lower-case stake word in riso vermilion with a teal misregistration offset; wide black Archivo (112-125 % width) labels on masking tape and red paper; Instrument Serif italic hand-cut slips; the figure in DM Serif on a torn paper tag",
+   "layout": "diagonal paste-up, never the centred stack: AMD scrap top left over Lisa Su's hair, her cut-out running off the right edge, the tear crossing under her, the stake word and the figure tag low left on the uncovered black"
+  }
+ },
+ "novelty": [
+  {
+   "id": "paper-tear-hook",
+   "kind": "shot",
+   "what": "collage-zine hook in stop-motion on 2s: the kraft sheet tears from the left edge in four accelerating steps, the lower half rips away with the fund labels on it and uncovers the stake word printed underneath; the CEO's riso cut-out hops"
+  },
+  {
+   "id": "page-peel",
+   "kind": "transition",
+   "what": "the whole hook page peels off from the bottom-right corner: a half-plane clip plus its reflected kraft back with a drop shadow, posed on 2s, onto an identical empty spread the next shot starts from"
+  },
+  {
+   "id": "riso-cutout",
+   "kind": "broll",
+   "what": "press photos turned into hand-cut riso prints: scissor polygon silhouette with a paper border, black ink screen at 45 deg plus a misregistered teal underprint"
+  },
+  {
+   "id": "kraft-zine",
+   "kind": "background",
+   "what": "kraft paper stock with fibres and mottling, a drifting window light and a warm vignette"
+  },
+  {
+   "id": "caption-scrap-strip",
+   "kind": "caption",
+   "what": "each subtitle word slapped on as its own torn paper scrap (wide black Archivo), the emphasised word in DM Serif on a vermilion scrap, re-posed by hand on 3s"
+  },
+  {
+   "id": "collage-argument",
+   "kind": "shot",
+   "what": "second frames as a paste-up argument: Google's side (cut-out, mark, a pile of teal paper chips) is cut down the gutter and shoved aside, AMD's black paper CPU slapped on, a ransom-note PICKED and a marker arrow join them"
+  }
+ ],
+ "motionRef": []
+}

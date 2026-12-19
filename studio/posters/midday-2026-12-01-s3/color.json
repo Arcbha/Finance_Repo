@@ -1,0 +1,39 @@
+{
+ "chosen_by": "colorist",
+ "copied_from": "studio/carousels/midday-2026-12-01/color.json (slide 3 plan: ground #FFE3EE, accent_ink #C8104F, counter #1F6E55, follow footer #1F6E55)",
+ "theme": "riso-overprint-pink-green",
+ "accent": "#FF2E7E",
+ "accent_ink": "#C8104F",
+ "counter": "#1F6E55",
+ "support": "#A8DDBF",
+ "gain": "#1F6E55",
+ "loss": "#C8104F",
+ "ground": [
+  "#FFE3EE",
+  "#E4EEE7"
+ ],
+ "base": "#FFE3EE",
+ "type": "#0F241D",
+ "type_soft": "#3E5A50",
+ "type_on_dark": "#F3F7F1",
+ "accent_on_green": "#FFC2DA",
+ "field": "#CDEBDA",
+ "deep": "#0D2A22",
+ "hairline": "rgba(15,36,29,0.18)",
+ "approved": [
+  "#FF2E7E", "#C8104F", "#1F6E55", "#A8DDBF", "#EEF4EF", "#FFE3EE", "#CDEBDA", "#0D2A22",
+  "#0F241D", "#3E5A50", "#F3F7F1", "#FFC2DA", "#1A5A46", "#E4EEE7",
+  "rgba(15,36,29,0.18)", "rgba(243,247,241,0.22)", "rgba(255,46,126,0.55)", "rgba(31,110,85,0.55)",
+  "rgba(13,42,34,0.35)", "rgba(255,46,126,0.30)"
+ ],
+ "slides": {
+  "3": {
+   "palette": { "ground": "#FFE3EE", "accent": "#C8104F" },
+   "ink": "#0F241D",
+   "counter": "#1F6E55",
+   "follow_footer": "#1F6E55",
+   "note": "signature art slide on pale pink paper; the follow footer in green (5.1:1), the contrasting accent, subtle"
+  }
+ },
+ "why": "The carousel's colorist palette, slide 3 entry: pale pink paper, the fluoro pink paper pig, the green pig, the cover's mint mat."
+}

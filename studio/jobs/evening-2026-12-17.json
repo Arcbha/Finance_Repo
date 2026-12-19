@@ -1,0 +1,136 @@
+{
+  "id": "evening-2026-12-17",
+  "started": "2026-12-17T14:08:04Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-17T14:08:04Z",
+      "note": "/deepdive evening 2026-12-17"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-17T14:11:22Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-17T14:15:00Z"
+    },
+    {
+      "stage": "copy",
+      "at": "2026-12-17T14:15:37Z"
+    },
+    {
+      "stage": "fresh-brief",
+      "at": "2026-12-17T14:16:23Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-17T14:20:21Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-17T14:28:28Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T14:28:28Z",
+      "note": "COVER OPTIONS evening-2026-12-17: two covers in RM Inbox (a · stamps, c · quay photo)"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-17T16:12:53Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-17T16:13:06Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-17T16:22:34Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-17T16:23:37Z",
+      "note": "SEND BACK: art-2-4 — Seedream unavailable: no role server in this run (RM_STUDIO_ROLE_SOCKET unset), so slides 2-4 art could not be generated. Re-run art-2-4 in a run with the role server."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-17T16:23:44Z"
+    },
+    {
+      "stage": "slide-art",
+      "at": "2026-12-17T16:26:22Z"
+    },
+    {
+      "stage": "slides-built",
+      "at": "2026-12-17T16:38:22Z"
+    },
+    {
+      "stage": "fix-words",
+      "at": "2026-12-17T16:40:52Z"
+    },
+    {
+      "stage": "fix-layout",
+      "at": "2026-12-17T16:48:14Z"
+    },
+    {
+      "stage": "fix-cover",
+      "at": "2026-12-17T16:55:42Z"
+    },
+    {
+      "stage": "rulebook",
+      "at": "2026-12-17T16:57:56Z"
+    },
+    {
+      "stage": "fix-round2",
+      "at": "2026-12-17T17:04:43Z"
+    },
+    {
+      "stage": "cover-loop",
+      "at": "2026-12-17T17:11:33Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-17T17:25:19Z",
+      "note": "cold read score 3<4 after 2 rounds: approvals message repeated across slides 3/4/7/8, 250,000-vehicle quota unexplained, slide 5 $ figures without a total"
+    }
+  ],
+  "command": "/deepdive evening 2026-12-17",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-17T17:25:19Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "cost": {
+    "session_pct": 108.0,
+    "weekly_pct": 5.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 108.0,
+        "weekly_pct": 5.0,
+        "minutes": 123.9
+      }
+    },
+    "tokens": {
+      "input": 564,
+      "output": 225019,
+      "cache_read": 24570208,
+      "cache_write": 1235126,
+      "total": 26030917
+    },
+    "minutes": 123.9,
+    "failovers": 0,
+    "window_reset": true,
+    "finished": "2026-12-17T17:25:24+00:00",
+    "kind": "revise",
+    "total_pct": 150.0,
+    "runs": 2
+  }
+}

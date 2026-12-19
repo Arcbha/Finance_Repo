@@ -1,0 +1,71 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Three stamps, one cancelled: the postmark (terracotta) is the only 'signed' mark in the post; the plum stamp ink carries the deals still waiting. Calm warm paper grounds; the drama is one ink mark, not a loud field.",
+  "news": "Evening deep dive 17 Dec: India closed trade talks with Canada (12 Dec), the US (14 Dec, first tranche) and the EU (16 Dec); only the EU legal documents are signed, and no duty cut is in force yet.",
+  "brand": "No flag colours and no flag layouts (no maple red, no stars-and-stripes, no EU blue-and-gold ring). The editor's bookmark 20261207-172447-shots-30 (cobalt brush-wash animal stamps) lends the medium; its cobalt is replaced by plum so the post does not echo yesterday's cobalt field (evening-2026-12-16).",
+  "sector": "plum = stamp ink, the pending deals, counter figures; terracotta = the postmark, 'signed', the one done thing; sage = any gain for exporters; orchid = wash/object only.",
+  "moment": "evening without dusk: no sunset, no port at dusk; daylight paper and overcast daylight only.",
+  "hook_word": "'one signed' in accent_text #A8401F (about 5.4:1 on paper) at display size; the rest of the claim in ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0461", "p0549", "p0538"],
+  "how": "p0461: 982598 deepened to plum 6E1F74 (stamp ink, 8.8:1 on paper); E491C9 lifted to orchid E8A0D0 (wash, object only); 15173D warmed to ink 17132B; F1E9E9 pushed to the lilac ground F3E8F0. p0549: E07A5F deepened to terracotta D9663F (postmark object) and A8401F (text); F4F1DE warmed to paper F5F1E4; 81B29A deepened to sage 2C6B52 (gain). p0538: EDF6F9 greened to the sage ground E7F0EA; its teal 006D77 refused (today's postmarket counter is teal). Soft and overcast are mine."
+ },
+ "theme": "postal-plum",
+ "accent": "#D9663F",
+ "accent_text": "#A8401F",
+ "accent_hi": "#D9663F",
+ "counter": "#6E1F74",
+ "counter_text": "#6E1F74",
+ "counter_hi": "#6E1F74",
+ "gain": "#2C6B52",
+ "loss": "#A8401F",
+ "ground": ["#F5F1E4", "#F3E8F0", "#E7F0EA"],
+ "base": "#F5F1E4",
+ "type": "#17132B",
+ "type_soft": "#4D4860",
+ "scrim": "rgba(245,241,228,0.92)",
+ "hairline": "rgba(23,19,43,0.16)",
+ "roles": {
+  "paper": {"hex": "#F5F1E4", "role": "main light ground (cover a, slides 2, 4, 6, 8). ink 16:1, soft 7.7:1, plum 8.8:1, accent_text 5.4:1"},
+  "lilac": {"hex": "#F3E8F0", "role": "light ground (slides 3, 7): the waiting side. ink 15:1, plum 8.3:1, accent_text 5.2:1"},
+  "sage_ground": {"hex": "#E7F0EA", "role": "light ground (slide 5): the exporters' side. ink 15.5:1, sage 5.4:1"},
+  "ink": {"hex": "#17132B", "role": "all type, wordmark, Swipe, figures"},
+  "soft": {"hex": "#4D4860", "role": "date label, sources, sub-lines"},
+  "plum": {"hex": "#6E1F74", "role": "stamp ink in the art (cover a and every a-series art); pending-deal labels, counter figures, bars, any size"},
+  "orchid": {"hex": "#E8A0D0", "role": "OBJECT/WASH only: the light washes in the stamp art; never text, never a ground"},
+  "terracotta": {"hex": "#D9663F", "role": "OBJECT only: the postmark, cancel lines, the landed container; display type of 120 px or more only; never body text"},
+  "accent_text": {"hex": "#A8401F", "role": "'signed', '16 Dec', the EU figures as text; any size"},
+  "sage": {"hex": "#2C6B52", "role": "exporter gains (slides 5, 6), any size"},
+  "overcast": {"hex": "#E9E6EC", "role": "cover c only: the overcast sky the photograph is graded toward; ink on it 14:1"}
+ },
+ "chromeColors": {
+  "swipe": "#17132B",
+  "wordmark": "#17132B",
+  "date": "#4D4860",
+  "note": "Every slide: ink chrome on light grounds, no plate, no box behind Swipe (E-092). Cover a: keep the top 124 px and bottom 92 px plain paper, no stamp there. Cover c: the top 124 px and bottom-right must be flat overcast sky / quay concrete, no crane jib behind the wordmark."
+ },
+ "explainer": {
+  "ground": ["#F5F1E4", "#E7F0EA"],
+  "type": "#17132B",
+  "type_soft": "#4D4860",
+  "accent_role": "A8401F for signed/EU text; D9663F only as bars/object paint",
+  "counter_role": "6E1F74 for pending deals, bars and text",
+  "hairline": "rgba(23,19,43,0.16)"
+ },
+ "seedream": "Hand-printed postage-stamp illustration: flowing brush-wash and dry-brush texture, animals drawn with closed eyes and manes that stream like ink flames, mottled paper grain inside the wash, crisp perforated stamp edges with small scallops, each stamp a flat rectangle lying on warm paper F5F1E4 with a faint dot grid and a soft contact shadow; inks only plum 6E1F74, orchid E8A0D0 and white, postmark ink terracotta D9663F; no lettering, no numbers, no logos, no flags, no human faces.",
+ "seedream_c": "Real documentary photograph, 35 mm lens from quay level, flat overcast daylight graded toward E9E6EC, fine grain, true steel and paint textures; shipping containers painted plum 6E1F74, orchid-pink E8A0D0 and terracotta D9663F, a grey ship's deck and quay; no lettering, no numbers, no logos, no flags, no people.",
+ "grade_vf": "eq=contrast=1.02:saturation=1.03:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "#F5F1E4", "accent": "#D9663F"}, "note": "cover a: three plum stamps on paper, EU stamp postmarked terracotta; ink claim, 'one signed' in A8401F. cover c: overcast port photo, ink claim on the calm sky, 'one signed' in A8401F"},
+  "2": {"palette": {"ground": "#F5F1E4", "accent": "#A8401F"}, "note": "before → after duties: 'before' in plum, 'after' in A8401F; bars plum vs terracotta"},
+  "3": {"palette": {"ground": "#F3E8F0", "accent": "#A8401F"}, "note": "three dates; EU line in A8401F, Canada/US in plum; follow footer in plum (subtle, no arrow)"},
+  "4": {"palette": {"ground": "#F5F1E4", "accent": "#6E1F74"}, "note": "Canada, not signed: plum labels; no maple red"},
+  "5": {"palette": {"ground": "#E7F0EA", "accent": "#2C6B52"}, "note": "US exempt categories: exporter figures in sage; the extra 17% tariff in A8401F"},
+  "6": {"palette": {"ground": "#F5F1E4", "accent": "#2C6B52"}, "note": "EU access for Indian sectors: sage figures"},
+  "7": {"palette": {"ground": "#F3E8F0", "accent": "#6E1F74"}, "note": "unsigned / what to watch: plum"},
+  "8": {"palette": {"ground": "#F5F1E4", "accent": "#A8401F"}, "note": "solo follow, editor's logo; ink type"}
+ }
+}

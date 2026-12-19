@@ -1,0 +1,115 @@
+{
+  "id": "midday-2026-12-04",
+  "started": "2026-12-04T07:09:53Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-04T07:09:53Z",
+      "note": "/deepdive midday 2026-12-04"
+    },
+    {
+      "stage": "story",
+      "at": "2026-12-04T07:09:58Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-04T07:10:11Z"
+    },
+    {
+      "stage": "pop-culture",
+      "at": "2026-12-04T07:12:30Z"
+    },
+    {
+      "stage": "freshness-brief",
+      "at": "2026-12-04T07:12:44Z"
+    },
+    {
+      "stage": "cover-concepts",
+      "at": "2026-12-04T07:13:51Z"
+    },
+    {
+      "stage": "palette",
+      "at": "2026-12-04T07:16:49Z"
+    },
+    {
+      "stage": "spacing-plan",
+      "at": "2026-12-04T07:21:54Z"
+    },
+    {
+      "stage": "cover-options-build",
+      "at": "2026-12-04T07:22:27Z"
+    },
+    {
+      "stage": "options-render",
+      "at": "2026-12-04T07:33:14Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-04T07:33:37Z",
+      "note": "COVER OPTIONS midday-2026-12-04: three options in RM Inbox"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-04T09:16:22Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-04T09:16:22Z"
+    },
+    {
+      "stage": "slide-build",
+      "at": "2026-12-04T09:18:27Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-04T09:18:47Z",
+      "note": "Cover option a still passed the poster audit. DeepSeek Flash could not build slides 4–8: Artifact is outside the builder role. Carousel audit and desk review pending."
+    }
+  ],
+  "command": "/deepdive midday 2026-12-04",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "slide-build",
+  "next": "Build slides 4–8, render stills for spacing and review",
+  "updated": "2026-12-04T09:18:47Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "builder",
+  "progress": "3/8",
+  "heartbeat": "2026-12-04T07:26:38Z",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "B",
+      "main"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      },
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 180,
+      "cache_read": 13400,
+      "cache_write": 42378,
+      "total": 55960
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-04T09:16:32+00:00",
+    "kind": "revise",
+    "total_pct": 35.0,
+    "runs": 2
+  },
+  "blocked": "Cover option a still passed the poster audit. DeepSeek Flash could not build slides 4–8: Artifact is outside the builder role. Carousel audit and desk review pending."
+}

@@ -1,0 +1,57 @@
+{
+ "name": "The Rupee Magazine",
+ "since": "2026-11-30",
+ "wordmark": [
+  "The Rupee",
+  "Magazine"
+ ],
+ "handle": "@rupee.magazine",
+ "tagline": "Capital markets, in under a minute.",
+ "follow": "Follow",
+ "following": "Following ✓",
+ "formerly": {
+  "name": "Rupee Mechanics",
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "until": "2026-11-30",
+  "note": "editor 2026-11-30: 'We are changing the name Rupee Mechanics to The Rupee Magazine. Don't rerender any old post but keep it in mind to do from next time.' These posts were made under the old name and keep it (their audits read the old name); every other post uses `name`.",
+  "posts": [
+   "apl-apollo-tata-steel",
+   "balrampur-chini-pla-plant",
+   "evening-2026-11-27",
+   "evening-2026-11-28",
+   "evening-2026-11-29",
+   "evening-2026-11-29-2",
+   "gold-rebound",
+   "india-us-tariff-25-or-17",
+   "market-rally-nov25",
+   "market-top5-nov26",
+   "midday-2026-11-29",
+   "midday-2026-11-29-v2",
+   "midday-2026-11-30",
+   "news-20261126-1717",
+   "pharma-us-pricing-edge",
+   "postmarket-2026-11-27",
+   "premarket-2026-11-27",
+   "premarket-2026-11-30",
+   "trump-tariff-exporters",
+   "us-stocks-3-risks"
+  ],
+  "handle": "@rupeemechanics"
+ },
+ "logo": {
+  "bg": "#9b222b",
+  "ink": "#ffffff",
+  "symbol": "₹",
+  "lines": [
+   "THE RUPEE",
+   "MAGAZINE"
+  ],
+  "font": "DM Serif Display",
+  "chosen_by": "editor",
+  "source": "the editor's logo (red disc, ₹, white rule, serif caps), shared in chat 2026-12-13; bg sampled from it",
+  "note": "editor 2026-12-13: the flow-chart reels' footer mark 'should mimic the logo'. The logo's own colours are the editor's palette, not a post colour: injected at render (engine/flowviz_capture.py), never written into a post's sources."
+ }
+}

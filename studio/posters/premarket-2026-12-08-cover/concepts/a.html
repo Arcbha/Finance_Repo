@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oil falls below $90 as tech slides | The Rupee Magazine</title>
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; }
+main { position: relative; width: 100%; height: 100%; overflow: hidden; background: #C9E3E8; color: #10303A; }
+.art { position: absolute; top: 322px; left: 0; width: 1080px; height: 1350px; object-fit: cover; mask-image: linear-gradient(transparent, black 105px); }
+.date { position: absolute; left: 72px; top: 150px; margin: 0; font: 600 28px/1.2 Inter, sans-serif; letter-spacing: .04em; color: #3E5F66; }
+.headline { position: absolute; left: 72px; top: 213px; margin: 0; width: 936px; font: 800 122px/.99 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+.line { display: block; white-space: nowrap; }
+.threshold { color: #E04A32; }
+</style>
+</head>
+<body>
+<main>
+  <img class="art" src="/studio/posters/premarket-2026-12-08-cover/assets/seedream/option-a.png" alt="">
+  <p class="date" data-t="chrome">8 December · Open</p>
+  <h1 class="headline" data-t="headline" data-hero><span class="line">Oil falls</span><span class="line">below <span data-cite="F1">$90</span></span><span class="line">as tech slides</span></h1>
+</main>
+<script>
+window.posterReady = async () => {
+  await document.fonts.ready;
+  const heading = document.querySelector(".headline");
+  const rows = [...heading.querySelectorAll(".line")];
+  const widest = Math.max(...rows.map(row => {
+    const range = document.createRange();
+    range.selectNodeContents(row);
+    return range.getBoundingClientRect().width;
+  }));
+  if (widest > heading.clientWidth) {
+    heading.style.fontSize = `${Math.floor(122 * heading.clientWidth / widest)}px`;
+  }
+};
+</script>
+</body>
+</html>

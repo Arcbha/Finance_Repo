@@ -1,0 +1,88 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "2 December · Open",
+   "px": 30,
+   "l": 72,
+   "r": 404.203125,
+   "t": 126,
+   "b": 156,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Warren Buffett, 1930–2026",
+   "px": 26,
+   "l": 90,
+   "r": 431,
+   "t": 652,
+   "b": 683.1875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "PRE-MARKET NEWS:",
+   "px": 96,
+   "l": 72,
+   "r": 709.375,
+   "t": 856,
+   "b": 952,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Big Shoulders Display"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "ALL YOU NEED TO KNOW.",
+   "px": 140,
+   "l": 70,
+   "r": 722,
+   "t": 1000,
+   "b": 1240.78125,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Big Shoulders Display"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "led-board.png",
+   "nat": [
+    1080,
+    792
+   ],
+   "shown": [
+    900,
+    660
+   ],
+   "up": 1.67,
+   "ok": true
+  }
+ ]
+}

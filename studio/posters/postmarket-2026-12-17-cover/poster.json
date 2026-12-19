@@ -1,0 +1,100 @@
+{
+ "slug": "postmarket-2026-12-17-cover",
+ "for": "carousel-cover",
+ "carousel": "postmarket-2026-12-17",
+ "mode": "learn",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "html": "poster.html",
+ "layers": [],
+ "newMove": "a measuring instrument worn on the face: the day's two numbers acted as a level and a thermometer on one head",
+ "moves": [
+  "a measuring instrument worn on the face: the day's two numbers acted as a level and a thermometer on one head"
+ ],
+ "dateLabel": "17 December · Close",
+ "dek": "Two down days, then a flat close; the price worries stayed.",
+ "status": "finished: concept a promoted to the cover (editor's final pick); Seedream plate reused",
+ "concepts": [
+  {
+   "id": "a",
+   "lead": "Seedream i2i reimagine of the editor's two-ink print (upscaled ref) + type on the flat turmeric band",
+   "ground": "a warm spice-yellow print field, calm and flat — the held market",
+   "display": "a heavy grotesk from library.css, rotated (not Archivo, not the 12-16 face)",
+   "focal": "the face with the spirit level across its brow",
+   "newMove": "a measuring instrument worn on the face: the day's two numbers acted as a level and a thermometer on one head",
+   "why": "a flat number with a hot cause under it — the investor's head holds both"
+  }
+ ],
+ "motion": {
+  "action": "the fingertips press and rub the temples in small slow circles and the bubble in the spirit level trembles a hair left and right of centre, returning to centre",
+  "still": "the face outline, the eyes, the thermometer, the turmeric field and the lower text band",
+  "loop": "pingpong",
+  "review": "pass: fingers press the temples in small circles and the level bubble trembles about centre; no hole, no torn strip, type still"
+ },
+ "coverTest": {
+  "claim": "Nifty ended flat as inflation kept investors on edge.",
+  "dek": "Two down days, then a flat close; the price worries stayed.",
+  "dateLabel": "17 December · Close",
+  "tension": "on edge",
+  "focal": "the face with the level across the brow",
+  "oneThing": "the market stood still but the worry did not",
+  "gap": "what kept them on edge → slide 2 close, slide 3 inflation",
+  "mode": "reimagine",
+  "route": "reimagine — the editor's head-in-hands print carries the mood; the level and thermometer carry the numbers",
+  "artMedium": "two-ink screen-print poster illustration",
+  "language": {
+   "medium": "two-ink screen-print poster illustration",
+   "kept": "frontal symmetric head and hands, wide round eyes to camera, fingers pressing temples, thick outlines, line hatching, flat field",
+   "fresh": "spirit level across the brow (bubble centred), thermometer on the cap past one tick; inks recoloured chilli on turmeric"
+  },
+  "base": "assets/seedream/option-a-up.png",
+  "typePx": 120,
+  "contrast": 10,
+  "score": 5,
+  "story": {
+   "news": "Nifty ended flat (−0.02% vs the 16 December close, provisional) after two down days while November inflation at 6.17%, above the RBI's 6% limit, kept investors on edge.",
+   "shows": "a worried figure pressing its temples while a level on its brow reads dead flat and a thermometer on its cap runs past the mark",
+   "mode": "metaphor",
+   "why": "both numbers of the day on one face: nothing moved, something is still hot"
+  },
+  "world": {
+   "place": "the investor's head (a) · an Indian kitchen (c)",
+   "number": "level bubble dead centre = −0.02%; thermometer past one tick = 6.17% over 6%",
+   "props": [
+    "spirit level",
+    "thermometer",
+    "c: pressure cooker, tomatoes, chilli"
+   ],
+   "headline": "Nifty ended flat as inflation kept investors on edge."
+  },
+  "artwork": {
+   "offered": 83,
+   "looked": "20261130-173110-shots-19, 20261130-173110-shots-24, 20261126-214040-shots",
+   "chose": "bm-20261130-173110-shots-19-postmarket-2026-12-17",
+   "why": "a figure pressing its temples = investors kept on edge; the editor's note 'Things not making sense to you' fits a flat close that did not feel calm (note taken)",
+   "taste": {
+    "from": [
+     "20261130-173110-shots-24"
+    ],
+    "took": "two-ink linocut boldness for slide 5's wild art"
+   }
+  },
+  "lineage": "bookmark 20261130-173110-shots-19 → same pose and print hand, recast with a level and a thermometer; note taken as given",
+  "style": "two-ink screen print",
+  "baseNote": "Seedream 5.5 i2i on the ×4 upscale of the reserved bookmark"
+ },
+ "facts": [
+  {
+   "text": "Nifty 50 roughly flat on 17 December (−0.02% vs 25,666.70)",
+   "cite": "F1 — provisional, NSE close still to be read"
+  },
+  {
+   "text": "November CPI 6.17%, above the RBI's 6% upper limit",
+   "cite": "F7 — MoSPI release + Swarajya"
+  }
+ ],
+ "created": "2026-12-17"
+}

@@ -1,0 +1,18 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "start_s": 13.06,
+ "end_s": 23.87,
+ "render": "eaaa-india-alternatives-q2-0-23.43s.mp4",
+ "s2_s3_structure": 0.264,
+ "setpiece": {
+  "shot": "FundVault",
+  "industry": "alternative asset management (closed-ended private credit, real estate and infrastructure funds)",
+  "device": "a closed-ended fund cut away as a riveted steel vault: investor downcomers hold committed money above their valves until each capital call, three drawdown pipes feed a loan file, an office tower and a toll plaza, the flows reverse as those assets pay back, and a yearly ratchet (hub Y1, Y2, Y3) yanks a spout gate so one coin per click drops from the investors' pool into a manager's strongbox stamped EAAA",
+  "data": "figures:fpaum_cr (₹49,164 Cr fee-paying AUM) rolls up on the vault's odometer as capital is called in and deployed, accelerates through the three yearly fee clicks and stops dead in gold on 'every'; figures:dividend_per_share (₹7) is the coin the camera dives into from S2 and drops into the vault",
+  "why_only_this_industry": "only an alternatives manager runs money this way: commitments are called down deal by deal into private assets it does not own, the money stays locked in a closed-ended fund for years, and it earns a management fee every year on the fee-paying part rather than on the price of anything it buys",
+  "entry": "scale + medium jump on 'But': the camera dives into S2's teetering ₹7 coin until its brass fills the frame (S2's layer scales 34× about the coin's face), then pulls back out of the same coin inside the indigo vault, where it falls through a slot of sage light into a pool of money (paper → steel, macro → cutaway)",
+  "exit": "closes on the readout: the odometer holds ₹49,164 Cr in gold, the flows reverse (the assets pay back) and the ratchet clicks Y4, a coin dropping into EAAA's strongbox; S4 ('That fee-paying money grew 28%') can take the readout (mod.readoutPose(t))"
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "premarket-2026-12-16",
+  "kind": "resume",
+  "from_updated": "2026-12-16T04:47:15Z",
+  "by": "editor",
+  "note": "Flash's HTTP 400 is fixed (E-103, PR #319: reasoning is no longer re-enabled mid tool loop), so Flash workers can run again. Continue from stage slide-build: build slides 2-8 (art already done, in seedreamAssets), grammar, carousel.py render + audit, freshness + desk, cover loop; finish the post with the chosen cover a and palette. Hand-over: Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop.",
+  "added": "2026-12-16T18:35:12+05:30",
+  "status": "done",
+  "started": "2026-12-16T18:52:05+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "verdict": "PASS",
+  "preview": "studio/carousels/premarket-2026-12-16/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-16T19:44:58+05:30",
+  "cost": {
+    "session_pct": 7.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 7.0,
+        "weekly_pct": 0.0,
+        "minutes": 51.4
+      }
+    },
+    "tokens": {
+      "input": 66,
+      "output": 11656,
+      "cache_read": 2590096,
+      "cache_write": 82379,
+      "total": 2684197
+    },
+    "minutes": 51.4,
+    "failovers": 0,
+    "finished": "2026-12-16T14:14:50+00:00",
+    "kind": "resume",
+    "total_pct": 34.0,
+    "runs": 4
+  }
+}

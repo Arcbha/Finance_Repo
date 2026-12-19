@@ -1,0 +1,45 @@
+{
+  "slug": "flow-2026-12-12",
+  "kind": "resume",
+  "from_updated": "2026-12-12T06:14:54Z",
+  "by": "stall-retry",
+  "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage start with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Two Flash attempts hit their tool-call limits; flowviz check still requires two independent sources for the figures.",
+  "added": "2026-12-13T12:59:15+05:30",
+  "status": "done",
+  "started": "2026-12-13T13:29:39+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "verdict": "rendered",
+  "preview": "",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner claude-sonnet directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-13T13:31:20+05:30",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.5
+      }
+    },
+    "tokens": {
+      "input": 16,
+      "output": 1572,
+      "cache_read": 379778,
+      "cache_write": 47102,
+      "total": 428468
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-13T08:01:13+00:00",
+    "kind": "resume",
+    "total_pct": 3.0,
+    "runs": 2
+  }
+}

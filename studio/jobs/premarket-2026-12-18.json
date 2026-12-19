@@ -1,0 +1,103 @@
+{
+  "id": "premarket-2026-12-18",
+  "started": "2026-12-18T01:36:29Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-18T01:36:29Z",
+      "note": "/premarket 2026-12-18"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-18T01:37:13Z"
+    },
+    {
+      "stage": "facts-plan",
+      "at": "2026-12-18T01:41:44Z"
+    },
+    {
+      "stage": "copy",
+      "at": "2026-12-18T01:42:26Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-18T01:47:27Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-18T01:57:43Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-18T01:57:49Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-18T01:57:49Z",
+      "note": "COVER OPTIONS premarket-2026-12-18: two covers in RM Inbox"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-18T03:30:52Z"
+    },
+    {
+      "stage": "cover-finish",
+      "at": "2026-12-18T03:32:51Z"
+    },
+    {
+      "stage": "slides",
+      "at": "2026-12-18T03:44:13Z"
+    },
+    {
+      "stage": "fix-a",
+      "at": "2026-12-18T03:59:51Z"
+    },
+    {
+      "stage": "fix-a",
+      "at": "2026-12-18T03:59:56Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-18T04:21:17Z",
+      "note": "Cover a + loop done. Open: cold read 3/4 (slides 1,4,5,6 context gaps), s2 reader-clarity gate, s1 header contrast, words-per-slide miscount s8; engine bug carousel.py:1135 KeyError 'accent' (freshness registry) stops final carousel.py after render; desk not re-signed after copy fixes"
+    }
+  ],
+  "command": "/premarket 2026-12-18",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-18T04:21:17Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
+    "session_pct": 15.0,
+    "weekly_pct": 27.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 15.0,
+        "weekly_pct": 27.0,
+        "minutes": 52.0
+      }
+    },
+    "tokens": {
+      "input": 116,
+      "output": 31732,
+      "cache_read": 3984278,
+      "cache_write": 313262,
+      "total": 4329388
+    },
+    "minutes": 52.0,
+    "failovers": 0,
+    "finished": "2026-12-18T04:21:23+00:00",
+    "kind": "revise",
+    "total_pct": 41.0,
+    "runs": 2
+  },
+  "_ref": "local"
+}

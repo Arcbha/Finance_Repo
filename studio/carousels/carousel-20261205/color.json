@@ -1,0 +1,146 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no price move: a US$480 million capital commitment, prospective products and markets",
+  "news": "a group showing off a home-made product to sell abroad: theatre, poster, showmanship, but sober facts",
+  "brand": "Jio Platforms / Reliance Industries and Accenture; no brand colour borrowed (house rule: no third-party marks on chrome)",
+  "sector": "enterprise software for telecom, retail and energy",
+  "moment": "editor artwork bm-20261130-173110-shots-15: painted ringmaster ad, navy coat, teal sky, marigold trim, cream jars",
+  "hook_word": "bet: the showman's gold buttons and the vermilion of a ticket stamp"
+ },
+ "seeds": {
+  "used": [
+   "p0462",
+   "p0007"
+  ],
+  "from_art": "studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg",
+  "how": "p0462 gave the navy + gold + warm-grey trio that the editor's painting already speaks; reshaped: navy deepened to the coat's shadow ink (14224A), its gold warmed to the painting's button marigold (F2B33D), its warm grey lifted to poster ivory (FFF8EA), its steel blue dropped. p0007 gave the red-on-navy counter; reshaped to a print vermilion (C2321F on light, F07A5E on dark) like a ticket stamp; its pale cyan and mid blue dropped. Steel teal 3F6E80 is my own, sampled from the painting's sky in shadow."
+ },
+ "theme": "paper",
+ "ground": [
+  "#FFF8EA",
+  "#14224A"
+ ],
+ "ground_cover": "#FFF8EA",
+ "ground_cover_low": "#FBF3E2",
+ "ground_dark": "#14224A",
+ "base": "#FFF8EA",
+ "type": "#14224A",
+ "type_soft": "#3F6E80",
+ "type_on_dark": "#FFF8EA",
+ "accent": "#C2321F",
+ "accent_on_dark": "#F07A5E",
+ "counter": "#F2B33D",
+ "gain": "#2A7A5E",
+ "loss": "#C2321F",
+ "tint": "#FBF3E2",
+ "hairline": "#14224A",
+ "plate": {
+  "light": "#FFF8EA",
+  "dark": "#14224A",
+  "on_dark_text": "#FFF8EA",
+  "on_light_text": "#14224A"
+ },
+ "rules": "Navy ink on ivory 14.6:1 (headlines, body). Vermilion C2321F on ivory 5.3:1: tags, one stamp word, one rule per slide, never a large field. Light vermilion F07A5E only on navy (5.6:1). Marigold F2B33D only on navy (8.3:1) or as art (buttons, a coin, a seal), never text on ivory. Steel teal 3F6E80 on ivory 5.3:1: secondary labels, captions, hairlines. Gain green only if a slide ever shows a rise (none planned).",
+ "mix": {
+  "rule": "60/30/10 of the non-ground area",
+  "60": "navy 14224A (type, rules, dark plates, the coat)",
+  "30": "steel teal 3F6E80 + the painting's own sky (captions, secondary fields)",
+  "10": "vermilion C2321F / F07A5E (one hit per slide) with marigold F2B33D as the warm glint"
+ },
+ "grade_vf": "eq=contrast=1.03:saturation=1.03,colorbalance=rs=0.01:bs=-0.01:rh=0.015:bh=-0.01,noise=alls=3:allf=t",
+ "options": {
+  "a": {
+   "ground": "#FFF8EA",
+   "ground_low": "#FBF3E2",
+   "headline": "#14224A",
+   "tag": "#C2321F",
+   "rules": "#14224A",
+   "art": "the painting, ungraded"
+  },
+  "c": {
+   "ground": "#FFF8EA",
+   "crate": "#14224A",
+   "headline": "#FFF8EA",
+   "tag": "#F2B33D",
+   "stamp": "#F07A5E",
+   "art": "the painting + plank photo inked navy"
+  }
+ },
+ "approved": [
+  "#14224A",
+  "#FFF8EA",
+  "#FBF3E2",
+  "#C2321F",
+  "#F07A5E",
+  "#F2B33D",
+  "#3F6E80",
+  "#2A7A5E",
+  "#111111"
+ ],
+ "chrome_colors": {
+  "wordmark": "#14224A",
+  "swipe": "#14224A",
+  "wordmark_on_dark": "#FFF8EA"
+ },
+ "why": "The editor's painting already holds a palette: navy coat, gold buttons, cream jars. The post wears that painting's ink so every slide looks like it came from the same theatre bill, with one vermilion ticket-stamp hit per slide to point at the fact.",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFF8EA",
+    "accent": "#C2321F"
+   },
+   "ink": "#14224A",
+   "note": "cover: ivory poster header over the painting (option a) / navy crate (option c)"
+  },
+  "2": {
+   "palette": {
+    "ground": "#14224A",
+    "accent": "#F2B33D"
+   },
+   "ink": "#FFF8EA",
+   "note": "lock-in, numeral bleed: two US$240 million figures in ivory on navy; marigold on the equal sign / 50:50; vermilion-light tag"
+  },
+  "3": {
+   "palette": {
+    "ground": "#FBF3E2",
+    "accent": "#C2321F"
+   },
+   "ink": "#14224A",
+   "note": "signature + follow: a new painted scene in the same hand; follow footer in vermilion C2321F"
+  },
+  "4": {
+   "palette": {
+    "ground": "#14224A",
+    "accent": "#F07A5E"
+   },
+   "ink": "#FFF8EA",
+   "note": "wild photo slide: real hardware graded toward navy shadows; light-vermilion annotations"
+  },
+  "5": {
+   "palette": {
+    "ground": "#FFF8EA",
+    "accent": "#C2321F"
+   },
+   "ink": "#14224A",
+   "note": "installation guide: navy line work on ivory, steel-teal captions, one vermilion step"
+  },
+  "6": {
+   "palette": {
+    "ground": "#14224A",
+    "accent": "#F2B33D"
+   },
+   "ink": "#FFF8EA",
+   "note": "timeline rail: ivory rail on navy, marigold 2027 marker, light-vermilion F07A5E first-customer flag"
+  },
+  "7": {
+   "palette": {
+    "ground": "#F2B33D",
+    "accent": "#14224A"
+   },
+   "ink": "#14224A",
+   "note": "solo follow: navy type on a marigold ground (8.3:1), the showman’s button gold as the closing note"
+  }
+ },
+ "explainer": "Grounds run ivory, navy, ivory-low, navy, ivory, navy, marigold so neighbours never share a look; vermilion is the single pointer hit per slide (C2321F on light, F07A5E on navy)."
+}

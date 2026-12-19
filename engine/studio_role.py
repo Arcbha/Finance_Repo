@@ -1,0 +1,443 @@
+"""Dispatch the Claude roles (Opus artist/colorist, Sonnet words, Haiku workers) and DeepSeek roles without passing provider
+secrets to the coordinator. `worker` runs one build stage on Claude Haiku (editor 2026-12-17: "Whatever Deepseek was doing get it
+done via Haiku"): engine/flash_agent.py sends it, claude_run.sh gives it account failover."""
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import socketserver
+import subprocess
+import sys
+import tempfile
+import urllib.error
+
+import seedance
+import seedream
+
+from studio_builder import run_builder
+from carousel_usage import deepseek_measurement, record_codex_turn, token_count
+from provider_usage import usage_snapshot
+from studio_models import CODEX_LIMIT, ROOT, allowed_models, codex_retry_at, role_definitions, role_matrix
+
+CLAUDE_SECRETS = ("OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B")
+CREDENTIALS = (*CLAUDE_SECRETS, "DEEPSEEK_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN",
+               "ANTHROPIC_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "CODEX_AUTH_JSON", "OPENAI_API_KEY", "SEEDANCE_API_KEYS")
+MAX_REQUEST = 72_000
+WORKER_BRIEF = 60_000        # a worker stage: system rules + role playbook + context pack + brief
+WORKER_BUDGET_S = 1650      # under the planner's 30-min Bash timeout, so a stage reports instead of being killed
+CAROUSEL_KINDS = {"carousel", "premarket", "postmarket", "midday", "evening"}
+CAROUSEL_COVER = """
+Lead the cover and downstream visual strategy. Write studio/carousels/<slug>/cover-strategy.md
+with two distinct cover briefs (a and c), reference image paths, and a brief per proposed slide.
+Describe each image's subject, framing, medium, light, texture, motifs and negative space for copy.
+Choose the shared palette as colorist and write the two existing color.json files.
+Return the strategy to Sol. Stop before generating or editing pixels, laying out the poster, rendering
+options or building any slide. Sol generates every new artwork with Seedream and renders the pages.
+"""
+
+
+class RoleFailure(Exception):
+    def __init__(self, message, retry_at=None, provider=None):
+        super().__init__(message)
+        self.retry_at = retry_at
+        self.provider = provider
+
+
+def opus_retry_at(credentials):
+    from accounts import _readings, load, until
+
+    now = datetime.now(timezone.utc)
+    readings = _readings()
+    account_state = load()["accounts"]
+    wired = {"main": credentials.get("OAUTH_SECRET") or credentials.get("KEY_SECRET"),
+             "A": credentials.get("CLAUDE_TOKEN_A"), "B": credentials.get("CLAUDE_TOKEN_B")}
+    candidates = []
+    for label, token in wired.items():
+        state = account_state.get(label, {})
+        if not token or state.get("bad_token_at"):
+            continue
+        resets = [until(state) or now]
+        for name in ("weekly", "session"):
+            window = readings.get(label, {}).get(name) or {}
+            if window.get("left") == 0 and window.get("resets_at"):
+                resets.append(datetime.fromisoformat(window["resets_at"]) + timedelta(minutes=2))
+        retry = max(resets)
+        if retry > now:
+            candidates.append(retry)
+    return min(candidates, default=now + timedelta(hours=1)).isoformat()
+
+
+def opus_dominant(used):
+    """True when Opus did the work. Claude Code adds small helper models (page summaries, titles) to modelUsage; they are not a
+    substitution (2026-12-04: postmarket-2026-12-04 ran 30 min / 32 % of a session on Opus and was thrown away for one helper model).
+    Opus must carry at least 90 % of the spend (cost, else tokens)."""
+    if not used:
+        return True
+    keys = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")
+    cost = all(isinstance(row.get("costUSD"), (int, float)) and row["costUSD"] > 0 for row in used.values())
+    weight = {name: row["costUSD"] if cost else sum(int(row.get(key) or 0) for key in keys) for name, row in used.items()}
+    total = sum(weight.values())
+    return total > 0 and sum(w for name, w in weight.items() if "opus" in name.lower()) >= 0.9 * total
+
+
+def family_dominant(used, family):
+    """opus_dominant for any Claude family (the words roles run on Sonnet, editor 2026-12-09)"""
+    if family == "opus":
+        return opus_dominant(used)
+    if not used:
+        return True
+    keys = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")
+    weight = {name: sum(int(row.get(key) or 0) for key in keys) for name, row in used.items()}
+    total = sum(weight.values())
+    return total > 0 and sum(w for name, w in weight.items() if family in name.lower()) >= 0.9 * total
+
+
+ROLE_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch",
+              "Bash(python3:*)", "Bash(python:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(curl:*)",
+              "Bash(mkdir:*)", "Bash(cp:*)", "Bash(mv:*)", "Bash(ffmpeg:*)"]
+# a build worker needs the shell the DeepSeek worker had (render, audit, jobs.py, rg, head, sed …); the role server keeps every
+# provider key out of its environment except the Claude token claude_run.sh hands to the CLI, exactly as for the Opus roles
+WORKER_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "Bash"]
+
+
+def run_opus(directory, slug, role, model, brief, env):
+    return run_claude(directory, role["name"], model, role_prompt(slug, role, brief), env)
+
+
+def run_claude(directory, name, model, text, env, tools=ROLE_TOOLS, budget=1800, detail=None, own_tmp=False):
+    """one Claude Code run on <model> with account failover (claude_run.sh); returns the final reply text. `detail`, when given,
+    receives the run's usage (tokens, turns, notional cost) for the stage row."""
+    credentials = {key: os.environ[key] for key in CLAUDE_SECRETS if key in os.environ}
+    with tempfile.TemporaryDirectory(dir=directory, prefix="claude-") as work:
+        work = Path(work)
+        prompt, log = work / "prompt.md", work / "result.txt"
+        prompt.write_text(text)
+        attempt_cost = work / "cost.json"
+        rt = work / "rt" if own_tmp else Path("/tmp")     # the Opus/Sonnet roles keep /tmp (build_now reads /tmp/claude_account)
+        rt.mkdir(exist_ok=True)
+        proc = subprocess.run([
+            "bash", "engine/claude_run.sh", str(prompt), str(log), *tools,
+        ], cwd=ROOT, env={
+            **env, **credentials, "CLAUDE_MODEL": model, "CLAUDE_RUN_NOWAIT": "1",
+            "CLAUDE_RUN_BUDGET_S": str(budget), "CLAUDE_RUN_MIN_RETRY_S": "240",
+            "CLAUDE_COST": str(attempt_cost), **({"CLAUDE_RUN_TMP": str(rt)} if own_tmp else {}),
+        }, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=budget + 150)
+        if attempt_cost.is_file():
+            from claude_cost import COST, close, rj
+            current = rj(attempt_cost)
+            if detail is not None:      # per-call session % by account (Phase 7 P1: the coordinator benchmark reads it)
+                detail["attempts"] = [dict(x) for x in current.get("attempts", [])]
+            for attempt in current["attempts"]:
+                attempt["role"] = name
+            previous = rj(COST)
+            if previous:
+                current["started"] = previous["started"]
+                current["attempts"] = previous["attempts"] + current["attempts"]
+            failovers = current["failovers"] + (previous or {}).get("failovers", 0)
+            COST.write_text(json.dumps(current) + "\n")
+            total = close()
+            COST.write_text(json.dumps({**total, "failovers": failovers}) + "\n")
+        if proc.returncode == 75:
+            raise RoleFailure(f"Both Claude accounts are unavailable for {model}.", opus_retry_at(credentials), "claude")
+        out = rt / "claude_out.json"
+        if proc.returncode or not log.is_file() or not out.is_file():
+            raise RoleFailure(f"Claude {model} {name} did not complete. Check the Claude account pool.")
+        reply = json.loads(out.read_text())
+        used = reply.get("modelUsage") or {}
+        family = next((f for f in ("haiku", "sonnet", "opus") if f in model.lower()), "opus")
+        if not family_dominant(used, family):
+            raise RoleFailure(f"Claude {name} reported a model other than {family.title()}.")
+        if not reply.get("result"):
+            raise RoleFailure(f"Claude {model} {name} returned no stage result.")
+        if detail is not None:
+            detail.update({"usage": reply.get("usage") or {}, "num_turns": reply.get("num_turns"),
+                           "cost_usd": reply.get("total_cost_usd"), "model_usage": used})
+        return reply["result"]
+
+
+def role_prompt(slug, role, brief):
+    palette = "" if CAROUSEL_COVER in brief else "Use the existing colorist palette and return new colour requests. "
+    return (
+        f"You are the {role['name']} for studio post {slug}. Run only the requested stage. "
+        f"Return the decisions, artifacts and any blockers. {palette}Do not run subagents, repeat paid steps or publish.\n\n"
+        f"{role['instructions']}\n\nStage brief:\n{brief}"
+    )
+
+
+def run_astra(directory, slug, role, model, brief, env):
+    # Separate CLI turn gives the fallback its own model and usage record.
+    with tempfile.TemporaryDirectory(dir=directory, prefix="astra-") as work:
+        result = Path(work) / "result.md"
+        proc = subprocess.run([
+            "codex", "-a", "never", "exec", "--model", model,
+            "--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=true",
+            "-c", 'web_search="live"', "-c", "agents.enabled=false", "--json",
+            "--output-last-message", str(result), "-",
+        ], input=role_prompt(slug, role,
+                            "Continue from any saved Opus work for this stage.\n" + brief), cwd=ROOT, env=env,
+           text=True, capture_output=True, timeout=1950)
+        record_codex_turn(directory, proc.stdout, model, role["name"])
+        if proc.returncode and CODEX_LIMIT.search(proc.stdout + proc.stderr):
+            raise RoleFailure("Claude Opus and Codex Astra reached their limits.",
+                              codex_retry_at(usage_snapshot("codex")), "codex")
+        if proc.returncode or not result.is_file() or not result.stat().st_size:
+            raise RoleFailure(f"Codex Astra {role['name']} did not complete.")
+        return result.read_text()
+
+
+def worker_route():
+    """studio/model-routing.json primary.workers: who does the build stages (editor 2026-12-17: Claude Haiku)"""
+    primary = json.loads((ROOT / "studio/model-routing.json").read_text()).get("primary") or {}
+    return primary.get("workers") or {"provider": "deepseek", "model": "deepseek-flash"}
+
+
+class RoleServer(socketserver.UnixStreamServer):
+    def __init__(self, path, slug, prior_models, request_kind=None, cover_only=False):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+            raise ValueError("Invalid studio slug.")
+        self.slug = slug
+        self.request_kind = request_kind
+        self.seedream_key = os.environ.get("SEEDANCE_API_KEYS", "").strip()
+        job = ROOT / "studio/jobs" / f"{slug}.json"
+        carousel_revision = request_kind in {"revise", "resume", "continue"} and (
+            (ROOT / "studio/carousels" / slug).is_dir()
+            or (job.is_file() and json.loads(job.read_text()).get("pipeline") == "carousel")
+        )
+        self.carousel_job = request_kind in CAROUSEL_KINDS or carousel_revision
+        self.carousel_edit = self.carousel_job and request_kind == "revise"
+        self.cover_only = self.carousel_edit and cover_only
+        self.cover_result = None
+        self.directory = path.parent
+        self.roles = role_definitions()
+        self.matrix = role_matrix(self.roles)
+        self.models = {name: prior_models[name] for name, config in self.matrix.items()
+                       if config["provider"] != "codex" and prior_models.get(name) in allowed_models(config)}
+        self.opus_retry = None
+        self.env = {k: v for k, v in os.environ.items() if k not in CREDENTIALS and k != "RM_STUDIO_ROLE_SOCKET"}
+        super().__init__(str(path), RoleHandler)
+
+    def run_artist(self, role, route, brief):
+        definition = self.roles[role]
+        if route.get("words"):
+            try:
+                return route["model"], run_opus(self.directory, self.slug, definition, route["model"], brief, self.env)
+            except RoleFailure as exc:
+                raise RoleFailure(f"{exc} Claude is unavailable for the words: write them yourself from the {role} role file "
+                                  "and note 'words: Flash (Claude limited)' in notes.md.", None, exc.provider) from exc
+        if self.opus_retry is None or self.opus_retry <= datetime.now(timezone.utc):
+            try:
+                return route["model"], run_opus(self.directory, self.slug, definition, route["model"], brief, self.env)
+            except RoleFailure as exc:
+                if exc.provider != "claude" or not exc.retry_at or not route.get("rate_limit_fallback"):
+                    raise
+                self.opus_retry = datetime.fromisoformat(exc.retry_at)
+                print(f"{role}: Claude Opus limited. Trying {route['rate_limit_fallback']}.", flush=True)
+        fallback = route["rate_limit_fallback"]
+        try:
+            return fallback, run_astra(self.directory, self.slug, definition, fallback, brief, self.env)
+        except RoleFailure as exc:
+            if exc.provider == "codex" and exc.retry_at:
+                resume_at = min(self.opus_retry, datetime.fromisoformat(exc.retry_at))
+                raise RoleFailure(str(exc), resume_at.isoformat(), "both") from exc
+            raise RoleFailure(f"{exc} The build can continue when Claude Opus resets.",
+                              self.opus_retry.isoformat(), "claude") from exc
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise RoleFailure("Codex Astra could not finish. The build can continue when Claude Opus resets.",
+                              self.opus_retry.isoformat(), "claude") from exc
+
+    def run_worker(self, brief):
+        try:
+            job = json.loads(brief)
+            stage, text = str(job["stage"])[:60], job["prompt"]
+            if not isinstance(text, str) or not text.strip() or len(text) > WORKER_BRIEF:
+                raise ValueError
+        except (ValueError, TypeError, KeyError):
+            return {"error": f"Pass a worker job: JSON with stage and a prompt of up to {WORKER_BRIEF:,} characters."}
+        model = worker_route().get("model", "haiku")
+        detail = {}
+        try:
+            result = run_claude(self.directory, f"worker:{stage}", model, text, self.env, tools=WORKER_TOOLS,
+                                budget=WORKER_BUDGET_S, detail=detail, own_tmp=True)
+        except RoleFailure as exc:
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            return {"error": f"Claude {model} worker {stage} could not finish ({type(exc).__name__})."}
+        return {"model": model, "result": result[-20_000:], **detail}
+
+    def run_deepseek(self, role, model, brief):
+        before = usage_snapshot("deepseek")
+        tokens = None
+
+        def observe(usage):
+            nonlocal tokens
+            if usage:
+                tokens = (tokens or 0) + token_count(usage, "prompt_tokens", "completion_tokens")
+
+        try:
+            return run_builder(ROOT, self.slug, self.roles[role], model, brief, self.env, observe=observe)
+        finally:
+            after = usage_snapshot("deepseek")
+            row = {**deepseek_measurement(before, after, tokens), "role": role}
+            with (self.directory / "deepseek-measurements.jsonl").open("a") as stream:
+                stream.write(json.dumps(row) + "\n")
+
+    def run_role(self, role, brief):
+        if role == "seedance-video":            # the cover loop's motion (editor 2026-12-08, E-090): engine/seedance.py
+            try:
+                return seedance.generate(ROOT, self.directory, self.seedream_key, self.slug, json.loads(brief))
+            except seedance.ImageError as exc:
+                return {"error": str(exc)}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                return {"error": "Seedance could not complete the video request. Check the plate and API availability."}
+        if role == "seedream-image":
+            try:
+                request = json.loads(brief)
+                target = request.get("target")
+                if self.cover_only and target != "cover":
+                    return {"error": "This request is scoped to slide 1. Use the cover target."}
+                kind = self.request_kind
+                if not self.carousel_job and (ROOT / "studio/posters" / self.slug / "poster.json").is_file():
+                    kind = "poster"
+                denial = self.directory / "seedream-denied"
+                if denial.exists():
+                    return {"error": denial.read_text()}
+                return seedream.generate(ROOT, self.directory, self.seedream_key, self.slug, request, post_kind=kind)
+            except seedream.AccessDenied as exc:
+                denial.write_text(str(exc))
+                return {"error": str(exc)}
+            except seedream.ImageError as exc:
+                return {"error": str(exc)}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                return {"error": "Seedream could not complete the image request. Check the references and API availability."}
+        if role == "worker":                  # one build stage on Claude Haiku (editor 2026-12-17), sent by engine/flash_agent.py
+            return self.run_worker(brief)
+        config = self.matrix.get(role)
+        if not config or config["provider"] == "codex":
+            return {"error": "Use the registered Codex agent for that role."}
+        if not isinstance(brief, str) or not brief.strip() or len(brief) > 15_000:
+            return {"error": "Pass a stage brief of up to 15,000 characters."}
+        if role == "cold-reader":       # the fresh reader (E-105): only the slide images, no house rules, no words-role brief
+            pass
+        elif config.get("words"):       # Claude writes the words (editor 2026-12-09); one call per batch of lines
+            brief += ("\n\nYou are the words role: write or rewrite only reader-facing words (headlines, slide lines, cover line, "
+                      "follow lines, closing, caption, picks' wording) and save them where the brief says. Read studio/VOICE.md "
+                      "and studio/SCRIPT-RULEBOOK.md. Do not render, audit, build layouts or touch images.")
+        elif self.carousel_job and config["provider"] == "claude":
+            if self.carousel_edit and not self.cover_only:
+                return {"error": "Sol handles carousel revisions using the saved cover and palette."}
+            if role != "poster-artist":
+                return {"error": "Use the palette from the carousel cover handoff."}
+            handoff = ROOT / "studio/carousels" / self.slug / "cover-strategy.md"
+            if self.cover_result:
+                return self.cover_result
+            if handoff.is_file() and not self.cover_only:
+                model = self.models.setdefault(role, config["model"])
+                return {"model": model, "result": f"Reuse {handoff.relative_to(ROOT)} and the saved cover."}
+            if self.cover_only:
+                brief += ("\nDirect the slide 1 edit using the approved palette. Return an image brief and reference paths. "
+                          "Read COVER-PLAYBOOK §7c. Sol calls Seedream and renders the cover. Keep other slides out of scope.")
+            else:
+                import cover_trial
+                brief = f"{brief}\n\n{CAROUSEL_COVER}" + cover_trial.brief(self.slug)
+        if role == "poster-artist":
+            brief += ("\nAs visual strategist, write or return the image brief and references, layout direction and palette. "
+                      "Sol alone calls Seedream and renders the production artwork. Do not draw, generate or edit image files.\n\n"
+                      + (Path(__file__).resolve().parent / "prompts/art-direction.md").read_text())
+        model = config["model"]
+        try:
+            if config["provider"] == "claude":
+                model, result = self.run_artist(role, config, brief)
+            else:
+                result = self.run_deepseek(role, model, brief)
+        except RoleFailure as exc:
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+        except urllib.error.HTTPError as exc:
+            return {"error": f"DeepSeek Flash {role} failed with HTTP {exc.code}."}
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            return {"error": f"{model} {role} could not finish ({type(exc).__name__})."}
+        self.models[role] = model
+        reply = {"model": model, "result": result[-20_000:]}
+        if self.carousel_job and role == "poster-artist":
+            self.cover_result = reply
+        return reply
+
+
+class RoleHandler(socketserver.StreamRequestHandler):
+    def handle(self):
+        self.request.settimeout(10)
+        try:
+            request = json.loads(self.rfile.readline(MAX_REQUEST))
+            role, brief = request["role"], request["brief"]
+            if not isinstance(role, str):
+                raise ValueError("Invalid role.")
+        except (ValueError, TypeError, KeyError, OSError):
+            return
+        if role == "ping":
+            self.wfile.write(b'{"ready": true}\n')
+            return
+        response = self.server.run_role(role, brief)
+        if (role in self.server.matrix and self.server.matrix[role]["provider"] != "codex"
+                and not (self.server.carousel_job and ((self.server.carousel_edit and not self.server.cover_only) or role == "colorist"))):
+            marker = self.server.directory / "studio-roles-result.json"
+            previous = json.loads(marker.read_text()) if marker.exists() else {"failures": {}}
+            failures = previous["failures"]
+            if response.get("error") and not self.server.matrix[role].get("words"):   # a words miss is written by Flash, not a failed build
+                failures[role] = {key: value for key, value in response.items() if key in ("error", "retry_at", "provider")}
+            else:
+                failures.pop(role, None)
+            failure = next((value for value in failures.values() if value.get("retry_at")),
+                           next(iter(failures.values()), {}))
+            pending = marker.with_suffix(".tmp")
+            pending.write_text(json.dumps({"models": self.server.models, "failures": failures, **failure}))
+            pending.replace(marker)
+        self.wfile.write(json.dumps(response, ensure_ascii=False).encode() + b"\n")
+
+
+def call_role_server(role, brief):
+    path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
+    if not path:
+        sys.exit("No role server is configured for this run.")
+    request = json.dumps({"role": role, "brief": brief}, ensure_ascii=False).encode()
+    if len(request) + 1 > MAX_REQUEST:
+        sys.exit("The stage brief is too large.")
+    with socket.socket(socket.AF_UNIX) as client:
+        client.settimeout(3600)
+        client.connect(path)
+        client.sendall(request + b"\n")
+        with client.makefile("rb") as stream:
+            response = json.loads(stream.readline())
+    return response
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    serve = commands.add_parser("serve")
+    serve.add_argument("path", type=Path)
+    serve.add_argument("slug")
+    serve.add_argument("request", type=Path)
+    commands.add_parser("ping")
+    run = commands.add_parser("run")
+    run.add_argument("role")
+    run.add_argument("--brief", required=True)
+    args = parser.parse_args()
+    if args.command == "run":
+        reply = call_role_server(args.role, args.brief)
+        if reply.get("error"):
+            sys.exit(reply["error"])
+        print(f"{args.role} used {reply['model']}")
+        print(reply["result"])
+    elif args.command == "ping":
+        if not call_role_server("ping", "").get("ready"):
+            sys.exit("Role server did not respond.")
+    else:
+        request = json.loads(args.request.read_text())
+        with RoleServer(args.path, args.slug, request.get("role_models_used", {}), request.get("kind"), request.get("cover_only", False)) as server:
+            server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

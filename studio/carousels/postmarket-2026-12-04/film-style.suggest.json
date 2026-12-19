@@ -1,0 +1,124 @@
+{
+ "slug": "carousel:postmarket-2026-12-04",
+ "date": "2026-12-04",
+ "story": [
+  "price-move",
+  "macro"
+ ],
+ "sector": [
+  "banking"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "bauhaus-shapes",
+   "score": 10.25,
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro",
+    "sector banking"
+   ],
+   "idea": "shapes do the maths — compounding, doubling, inflation eating returns",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  },
+  {
+   "style": "whiteboard",
+   "score": 10.25,
+   "name": "Whiteboard Explainer",
+   "category": "Sketch & Board",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro",
+    "sector banking"
+   ],
+   "idea": "marker draws the mechanism while the voice explains — repo rate, NIM, why a stock moved",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 1
+  },
+  {
+   "style": "dataviz",
+   "score": 9.75,
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro/price-move"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "news-package",
+   "score": 9.75,
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story macro/price-move"
+   ],
+   "idea": "full on-air package: rundown, strap, price board — results day, budget, RBI",
+   "needs": [
+    "generated images",
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "flow-field",
+   "score": 8.25,
+   "name": "Flow-field Wind Lines",
+   "category": "Light & Lines",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story macro/price-move"
+   ],
+   "idea": "thousands of wind lines — FII/DII money flows, capital rushing in or out",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  }
+ ],
+ "wildcard": {
+  "style": "satellite-briefing",
+  "score": 8.25,
+  "name": "Satellite Briefing",
+  "category": "Instruments & Evidence",
+  "sections": [
+   "S3"
+  ],
+  "prior": 3,
+  "why": [
+   "story macro"
+  ],
+  "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+  "needs": [],
+  "tone": "dark",
+  "story_hits": 1
+ },
+ "resting": {}
+}

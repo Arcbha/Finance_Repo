@@ -1,0 +1,42 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-02 01:34 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/news/us-news/warren-buffett-berkshire-hathaway-s-oracle-of-omaha-and-billionaire-philanthropist-dies-at-96-11796171920134.html
+Published: 2026-12-02T06:11:00+05:30 · updated 2026-12-02T06:27:23+05:30
+Headline: Warren Buffett, billionaire financier and former Berkshire Hathaway CEO, dies at 96
+Standfirst: A philanthropist to the end, Buffett had given away more than $60 billion worth of stock and left plans for his three adult children to distribute to charity all his remaining stock in his Berkshire Hathaway conglomerate that he built out of a struggling New England textile firm.
+
+Warren Buffett, the low-key billionaire behind Berkshire Hathaway who followed a no-nonsense investment strategy to become one of the world’s wealthiest people, died Tuesday, the company said on Tuesday. He was 96. Beyond investing, Buffett built a legacy in philanthropy, pledging to give away the vast majority of his wealth and donating billions of dollars in Berkshire Hathaway shares.
+
+Warren Buffett's son Howard Buffett said in a statement, as per Reuters, “Today, our family lost a father, grandfather, and great-grandfather whose guidance, humor, and steady presence shaped our lives in ways that extend far beyond his public accomplishments. Berkshire and the world lost a man who meant so much to so many.”Who was Warren Buffett? Buffett was born in Omaha in 1930 as the country entered the Great Depression.
+
+"Father Time always wins. He has, however, been ​generous with me," Buffett had said in a letter to shareholders in September. A philanthropist to the end, Buffett had given away more than $60 billion worth of stock and left plans for his three adult children to distribute to charity all his remaining stock in his Berkshire Hathaway conglomerate that he built out of a struggling New England textile firm.
+
+Buffett amassed his billions with a simple investment strategy: Do your homework. Find undervalued stock and businesses. Buy and hold them.
+
+Invest only in companies whose businesses you understand well. He bought furniture and carpet companies, a railroad, manufacturers and utilities, along with ice cream, candy and diamond retailers with enduring brands, and insurance businesses that helped fuel growth. He mostly avoided technology companies because he said he couldn’t predict their growth, although observing Apple’s devoted customers persuaded him to invest heavily in the iPhone maker’s stock.
+
+Buffett took heat for missing out on the 1990s tech stock boom, but his caution proved prudent when the bubble burst. The ‘Oracle of Omaha’Known as the "Oracle of Omaha," Buffett transformed Berkshire from a struggling New England textile company into a trillion-dollar conglomerate, building a fortune and a reputation on a value-oriented investment philosophy that influenced generations of investors and business leaders. During the Great Recession and stock market turmoil of 2008, Buffett again demonstrated why he was known as the “Oracle of Omaha.” As lending dried up, he lent billions to companies like Goldman Sachs, and completed one of his largest acquisitions in 2010 — the Burlington Northern Santa Fe railroad.
+
+Berkshire’s Class A shares became the world’s most expensive stock, and the first non-tech stock in the exclusive club of companies with a market value over $1 trillion. Buffett's success made many long-term shareholders wealthy. Buffett's decades-long association with Charlie Munger, his longtime friend and second-in-command, helped shape Berkshire's investment philosophy and became one of the most influential duo in corporate history.
+
+Munger died in November 2023 at the age of 99. Buffett shared his strategy and his wealthBuffett was an icon on Wall Street but lived in his Nebraska hometown, in the house he bought in 1958. For years, legions of admirers made the pilgrimage to Omaha for investing lessons at Berkshire’s legendary annual meeting — what Buffett called “Woodstock for capitalists.” Buffett and his longtime colleague, the late Charlie Munger, would spend hours answering questions before a brief company meeting.
+
+Buffett surprised the crowd in 2025 by announcing he’d step down as CEO. He remained chairman until September 2026, when his son Howard became board chair. Howard is tasked with protecting Berkshire's culture, but he won't be running the company.
+
+Buffett was known for his stance on income taxes, saying the rate he paid was too low compared with middle-income wage earners like his secretary. He also encouraged fellow billionaires to be generous with their wealth and gave away roughly $66 billion worth of stock between 2006 and 2026, mostly to his friend Bill Gates’ foundation. But he cut out the Gates Foundation from his giving in 2026 and directed his three adult children — Howard, Susie and Peter Buffett — to decide where to donate his remaining Berkshire shares by the end of 2034.
+
+He shifted all his giving to their foundations and the Susan Thompson Buffett Foundation, named for his late first wife. They had separated by the late 1970s but never divorced before her death in 2004. Buffett married longtime companion Astrid Menks on his 76th birthday in 2006.
+
+Buffett started with a small fund he ran out of his houseWarren Edward Buffett went to high school in Washington, D. C., while his father was a congressman, then attended the University of Nebraska-Lincoln. He was turned down for admission to Harvard’s graduate business school and went instead to Columbia University, studying under Benjamin Graham, who ran a New York investment firm.
+
+Buffett credited Graham with teaching him value investing, the approach he used throughout his career. Buffett returned to Omaha and, at age 25, gathered $105,000 from relatives and friends to start an investment partnership he ran from home. There were skeptics initially, but the late philanthropist, Richard Holland, an early investor, said Buffett's approach made more sense to him.“The stockbrokers around town were saying, ‘Oh, that young kid, we haven’t seen the full run on him,’” Holland said in 2006. “Here was a kid in tennis shoes from Omaha working out of his house.
+
+But you had to know Warren.”After several years of profitable investments, the partnership began buying the stock of Berkshire Hathaway for $7.60 a share in 1962. Salomon Brothers scandal put Buffett in the spotlightBuffett was thrust onto the national stage when the Wall Street investment firm Salomon Brothers Inc. admitted wrongdoing in bidding for U. S.
+
+Treasury bonds, and he became its interim chairman, pledging to clean it up. He had a simple ethical standard for employees there and at Berkshire, which was essentially: When contemplating some action, obey all rules, then consider whether you're willing to have your loved ones read about it on the front page of the local newspaper.“If they follow this test,” he said during a 1991 congressional hearing, “they need not fear my other message to them: Lose money for the firm and I will be understanding; lose a shred of reputation for the firm and I will be ruthless.”He helped Salomon reach a settlement before stepping down in 1992 and returning to his leased office in midtown Omaha. He began handing over most of Berkshire's day-to-day management in 2018, to then- Vice Chairmen Greg Abel and Ajit Jain, so he could focus on what he enjoyed most: investment decisions.
+
+Abel was promoted to CEO in January 2026.'T-bone' liked burgers and bridge with BillDespite his wealth, Buffett was known for his simple tastes. A fan of Cherry Coke and hamburgers, he joked that he’d found all his favourite foods by age 6 and stuck with them. For years he played bridge online most evenings under the name “t-bone,” often with Gates, the Microsoft co-founder.
+
+They grew apart after details emerged about Gates’ ties to convicted sex offender Jeffrey Epstein. Buffett called that relationship “distasteful” but suggested Gates’ actions weren’t much different from his own mistakes in hiring the wrong person or choosing friends. Buffett often said he enjoyed his job so much that he tap-danced to work each day.
+
+When he announced plans to step down, Buffett acknowledged that Father Time was catching up with him and said it was time for Abel to become CEO.

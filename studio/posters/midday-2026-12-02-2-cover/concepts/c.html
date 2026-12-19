@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* option c · wild (type is the picture, photo + riso pass): the number IS the man. A real 2015 photograph of Warren Buffett
+   (Commons, Real-ESRGAN x2), duotoned ink → sea-blue, shows only through the giant "55,000" and "times" — then, below the
+   letters, the same photograph comes out whole: his suit and tie rise out of the type. A coral plate printed a few pixels off
+   register behind the numerals, like a two-ink riso run. Colours: color.json (colorist). */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ground:#E3EFE6;--ink:#0A2540;--soft:#4A6577;--accent:#FF6B5C}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--ground)}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--ground)}
+.photo{position:absolute;left:-60px;top:330px;width:1200px;height:1021px;object-fit:cover;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 57%,#000 71%);mask-image:linear-gradient(180deg,transparent 0,transparent 57%,#000 71%)}
+.h{position:absolute;left:72px;font:600 88px/1 'Fraunces',Georgia,serif;color:var(--ink);white-space:nowrap;letter-spacing:-.012em}
+.h1{top:132px}.h2{top:226px}
+.num{position:absolute;left:66px;white-space:nowrap;font:900 300px/1 'Fraunces',Georgia,serif;letter-spacing:-.03em}
+.fill{color:transparent;background-image:url(../assets/c-2015.jpg);background-size:1200px 1021px;-webkit-background-clip:text;background-clip:text}
+.plate{color:var(--accent);opacity:.9}
+.tag{position:absolute;left:74px;top:1190px;font:700 28px/1 'Satoshi',Arial,sans-serif;color:var(--ink);white-space:nowrap;background:var(--ground);padding:8px 12px 8px 0}
+</style></head>
+<body><div class="stage">
+  <img class="photo" src="../assets/c-2015.jpg" alt="">
+  <div class="h h1" data-t="headline">Warren Buffett quietly</div>
+  <div class="h h2" data-t="headline">multiplied money</div>
+  <div class="num plate" id="p1" style="top:338px" aria-hidden="true" data-t="object">55,000</div>
+  <div class="num plate" id="p2" style="top:600px;font-style:italic" aria-hidden="true" data-t="object">times.</div>
+  <div class="num fill" id="n1" style="top:330px" data-t="headline" data-hero data-cite="F2: Berkshire per-share market value x55,024 incl. the original, 1964–2024: Berkshire 2024 letter + CNBC">55,000</div>
+  <div class="num fill" id="n2" style="top:592px;font-style:italic" data-t="headline">times.</div>
+  <div class="tag" data-t="copy" data-cite="F1/F2: Berkshire Hathaway 2024 letter + Yahoo Finance / CNBC">Berkshire Hathaway shares</div>
+</div>
+<script>
+// the photo through the letters stays continuous: every filled line takes the photo at the stage position of .photo
+function align() {
+  for (const id of ['n1', 'n2']) {
+    const el = document.getElementById(id);
+    el.style.backgroundPosition = `${-60 - el.offsetLeft}px ${330 - el.offsetTop}px`;
+  }
+}
+window.posterReady = async () => {
+  await PK.fonts();
+  const s = PK.fitWidth('#n1', 944);
+  for (const id of ['n2', 'p1', 'p2']) document.getElementById(id).style.fontSize = s + 'px';
+  for (const id of ['p1', 'p2']) { const p = document.getElementById(id); p.style.left = (66 + 9) + 'px'; }
+  align();
+};
+</script>
+</body></html>

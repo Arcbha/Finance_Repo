@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- postmarket-2026-12-04-s2 · slide 2 (lock-in · data) · "The closing board as a key row"
+     Same artist as the cover: the editor's photographed iridescent keycap (its own upscaled pixels, cut out of the void with a real
+     alpha — tools/key_cut.py), now shot on a glacier-mint sweep. Three keys stand in a row, each lifted by its index's move
+     (lift = 110 px per 1 %), the move printed on the cap in the key's own perspective. Under them the 50 Nifty stocks as 50 small
+     keys: 19 lit (rose), 31 pressed and unlit (fell). Data made from the material; nothing drawn.
+     layout: magazine-columns · motif: object · fonts: Geist (heading, figures) + Satoshi (tags, body) -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#E9F3EC}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;
+  background:radial-gradient(70% 50% at 60% 62%,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0) 70%),
+             radial-gradient(130% 95% at 55% 55%,rgba(0,0,0,0) 50%,rgba(0,0,0,0.10) 100%),
+             linear-gradient(180deg,#F1F5F6 0%,#E9F3EC 55%,#E9F3EC 100%)}
+.kicker{position:absolute;left:72px;top:150px;font-weight:700;font-size:28px;line-height:1.2;color:#0E7A66}
+.head{position:absolute;left:72px;top:216px;width:900px;font-family:'Geist',Arial,sans-serif;font-weight:300;font-size:96px;line-height:1.0;color:#072E2A}
+.head b{font-weight:600;color:#C2304A}
+.col{position:absolute;top:438px;width:290px}
+.col .nm{font-weight:700;font-size:28px;line-height:1.2;color:#3E5F59}
+.col .cl{margin-top:24px;font-family:'Geist',Arial,sans-serif;font-weight:500;font-size:44px;line-height:1.1;color:#072E2A}
+/* a key: wrapper in the cut-out's 1480×1728 pixel space; the face matrix is the cover's (same photo, same perspective) */
+.key{position:absolute;width:1480px;height:1728px;transform-origin:0 0}
+.key img{position:absolute;left:0;top:0;width:1480px;height:1728px;display:block}
+.face{position:absolute;left:0;top:0;width:594px;height:607px;transform-origin:0 0;transform:matrix(0.8485,-0.5286,0.7477,0.6638,295,634)}
+.legend{position:absolute;left:300px;top:262px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Geist',Arial,sans-serif;
+  font-weight:500;font-size:150px;line-height:1;color:#FFD23F}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,0.42),rgba(0,0,0,0.18) 55%,rgba(0,0,0,0));transform:rotate(-30deg)}
+.strip{position:absolute;left:72px;top:1036px;width:936px;height:84px}
+.mk{position:absolute;width:1480px;height:1728px;transform-origin:0 0}
+.mk img{width:1480px;height:1728px;display:block}
+.mk.down img{filter:grayscale(1) brightness(0.92) contrast(0.8);opacity:0.55}
+.brd{position:absolute;left:72px;top:1124px;width:936px;font-weight:600;font-size:44px;line-height:1.15;color:#072E2A}
+.brd .n{font-family:'Geist',Arial,sans-serif;font-weight:600}
+.brd .up{color:#0E7A66}.brd .dn{color:#C2304A}
+</style></head>
+<body><div class="stage" id="st">
+  <div class="kicker" data-t="copy">The closing board · 4 December</div>
+  <div class="head" data-t="headline">The index rose.<br>Most stocks <b>fell</b>.</div>
+  <div class="col" style="left:72px"><div class="nm" data-t="copy">Nifty 50</div><div class="cl" data-t="figure" data-cite="NSE allIndices 4 Dec 15:30; Yahoo ^NSEI">25,698.90</div></div>
+  <div class="col" style="left:384px"><div class="nm" data-t="copy">Sensex</div><div class="cl" data-t="figure" data-cite="Yahoo ^BSESN; India Today; ET Closing Bell">83,796.94</div></div>
+  <div class="col" style="left:696px"><div class="nm" data-t="copy">Nifty Bank</div><div class="cl" data-t="figure" data-cite="NSE allIndices 4 Dec 15:30; Yahoo ^NSEBANK">64,118.75</div></div>
+  <div id="keys"></div>
+  <div class="strip" id="strip"></div>
+  <div class="brd" data-t="copy"><span class="n up">19</span> of the 50 Nifty stocks rose. <span class="n dn">31</span> fell.</div>
+</div>
+<script>
+// three index keys: [left, move %, legend, cite]; lift = 110 px per 1 % (the half-point gap between them is real, to scale)
+const S = 0.28, BASE = 590, K = 95;
+const keys = [[40, 0.20, "+0.20%", "NSE + Yahoo ^NSEI"], [362, 0.52, "+0.52%", "Yahoo ^BSESN + India Today"], [682, 1.33, "+1.33%", "NSE + Yahoo ^NSEBANK"]];
+const host = document.getElementById('keys');
+keys.forEach(([x, mv, lg, cite], i) => {
+  const lift = mv * K;
+  const sh = document.createElement('div');           // contact shadow stays on the sweep; softer and smaller the higher the key
+  const w = 310 - lift * 0.45, h = 96 - lift * 0.2;
+  sh.className = 'shadow';
+  Object.assign(sh.style, {left: (x + S * 800 - w / 2) + 'px', top: (BASE + S * 1250 - h / 2) + 'px', width: w + 'px', height: h + 'px',
+    opacity: (1 - lift / 240).toFixed(2), zIndex: 2 * i});
+  host.appendChild(sh);
+  const k = document.createElement('div');
+  k.className = 'key';
+  Object.assign(k.style, {left: x + 'px', top: (BASE - lift) + 'px', transform: `scale(${S})`, zIndex: 2 * i + 1});
+  k.innerHTML = `<img src="assets/key-cut.png" alt=""><div class="face"><div class="legend" data-t="figure" ${i === 2 ? 'data-hero' : ''} data-cite="${cite}">${lg}</div></div>`;
+  host.appendChild(k);
+});
+// 50 small keys, 2 rows of 25: 19 lit and standing (rose), 31 unlit and pressed (fell) — NSE allIndices advances/declines, Upstox close
+const strip = document.getElementById('strip');
+for (let j = 0; j < 50; j++) {
+  const r = Math.floor(j / 25), c = j % 25, up = j < 19;
+  const m = document.createElement('div');
+  m.className = 'mk' + (up ? '' : ' down');
+  Object.assign(m.style, {left: (c * 37.4 - 4) + 'px', top: (r * 38 + (up ? -4 : 2)) + 'px', transform: 'scale(0.026)', zIndex: 10 + r * 30 + c});
+  m.innerHTML = '<img src="assets/key-cut.png" alt="">';
+  strip.appendChild(m);
+}
+window.posterReady = async () => { await PK.fonts(); };
+</script>
+</body></html>

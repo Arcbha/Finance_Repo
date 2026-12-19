@@ -1,0 +1,134 @@
+{
+ "slug": "carousel:trump-tariff-exporters",
+ "date": "2026-11-26",
+ "story": [
+  "trade-geo",
+  "deal",
+  "rivalry",
+  "results",
+  "comparison",
+  "price-move"
+ ],
+ "sector": [
+  "markets",
+  "tech",
+  "energy"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "comic-history",
+   "score": 14.25,
+   "name": "Comic History Cartoon",
+   "category": "Cartoons",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story deal/rivalry/trade-geo"
+   ],
+   "idea": "turf torn off the map and re-pasted — market share wars, Jio vs Airtel",
+   "needs": [],
+   "tone": "mid",
+   "story_hits": 3
+  },
+  {
+   "style": "caption-news",
+   "score": 12.25,
+   "name": "Caption News",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story comparison/price-move/results",
+    "sector markets"
+   ],
+   "idea": "figures carry the story muted: the headline number counts, the 'yet' number flips it",
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 3
+  },
+  {
+   "style": "dataviz",
+   "score": 12.25,
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story comparison/price-move/results",
+    "sector markets"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 3
+  },
+  {
+   "style": "telestrator",
+   "score": 12.25,
+   "name": "Sports Telestrator",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2"
+   ],
+   "prior": 3,
+   "why": [
+    "story comparison/price-move/rivalry",
+    "sector markets"
+   ],
+   "idea": "freeze the price chart, draw the move like a match replay",
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 3
+  },
+  {
+   "style": "data-physical",
+   "score": 11.75,
+   "name": "Data Physicalization",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story comparison/results",
+    "sector energy"
+   ],
+   "idea": "years of numbers stacked as real plates on a dial",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light",
+   "story_hits": 2
+  }
+ ],
+ "wildcard": {
+  "style": "spreadsheet",
+  "score": 10.75,
+  "name": "Spreadsheet Film",
+  "category": "Screens & Interfaces",
+  "sections": [
+   "S2"
+  ],
+  "prior": 3,
+  "why": [
+   "story comparison/results",
+   "sector markets"
+  ],
+  "idea": "the sheet tells the story — unhide a column and the answer flips",
+  "needs": [],
+  "tone": "light",
+  "story_hits": 2
+ },
+ "resting": {}
+}

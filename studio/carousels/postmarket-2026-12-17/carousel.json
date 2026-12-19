@@ -1,0 +1,350 @@
+{
+ "slug": "postmarket-2026-12-17",
+ "kind": "postmarket",
+ "edition": "post",
+ "date": "2026-12-17",
+ "title": "Nifty ended flat, but inflation kept the mood tense.",
+ "story": "postmarket-2026-12-17",
+ "status": "plan — closes PROVISIONAL (see notes.md F01–F03); not render-ready",
+ "caption": "Nifty ended flat after two down days, and inflation was still the thing investors could not shake off.\n\nPatanjali Foods fell about 9% in intraday trade, even with a ₹965 crore buyback on the table. Food prices rose 9.04% on a year earlier.\n\nWatch the rupee and the next inflation print.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
+ "structure": {
+  "1": "signature",
+  "2": "data",
+  "3": "signature-follow",
+  "4": "data",
+  "5": "wild",
+  "6": "explainer-numbered",
+  "7": "proof-bullets",
+  "8": "end-follow"
+ },
+ "leaderFace": {
+  "person": "Baba Ramdev",
+  "slide": 5,
+  "photo": "assets/leaders/ramdev-x4.png",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg"
+ },
+ "acronyms": [
+  "NSE",
+  "BSE",
+  "RBI",
+  "CPI",
+  "EU",
+  "US",
+  "IT",
+  "FII",
+  "DII"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "postmarket-2026-12-17-cover",
+   "slot": "signature",
+   "kicker": "17 December · Close",
+   "title": "Nifty ended flat as inflation kept investors on edge.",
+   "dek": "Two down days, then a flat close; the price worries stayed.",
+   "fact": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (provisional close, cite F01).",
+   "who": "the market",
+   "cite": "F01",
+   "picture": {
+    "subject": "a flat ink line drawn across an old paper ledger, a pencil lying beside it, no numbers",
+    "kind": "metaphor",
+    "why": "a flat close with a tension line under it: the verdict in one picture"
+   },
+   "medium": "editor-art",
+   "tension": "kept",
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#F4BC1C",
+    "swipeBg": "#F4BC1C"
+   },
+   "clip": {
+    "src": "studio/posters/postmarket-2026-12-17-cover/loop.mp4",
+    "from": 0,
+    "to": 4,
+    "y": 0
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "layout": "split-horizontal",
+   "kind": "close",
+   "status": "replan 17 Dec — index rows dropped (no two-source agreement); flat claim single-source (F01, see notes)",
+   "heading": "Nifty opened at 25,596 and ended roughly flat.",
+   "dek": "For investors, the index ended near where it began; the close is not confirmed.",
+   "block": "para",
+   "picture": {
+    "subject": "a closed trading desk seen from the end, monitors dark, a half-empty water glass",
+    "kind": "market",
+    "why": "a finished session as one still desk scene, no screen numbers in the art"
+   },
+   "fact": "Nifty 50 opened 25,596 (Yahoo 25,596.20; Mint 09:46 25,596) and ended roughly flat on 17 December (Yahoo daily 25,660.25 vs prior close 25,666.70, −0.04%; single source for the close, see notes.md).",
+   "who": "investors",
+   "cite": "F01",
+   "medium": "editor-art",
+   "textOn": "scrim",
+   "src": "studio/carousels/postmarket-2026-12-17/build/slide-2.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#F8FAFB",
+    "accent": "#A61E2A"
+   },
+   "copy": [
+    "Nifty's opening level was 25,596, the same on two market feeds."
+   ],
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#F8FAFB",
+    "swipeBg": "#F8FAFB"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "signature-follow",
+   "layout": "stack-top-left",
+   "kind": "driver",
+   "heading": "Prices rose for a 13th straight month, above the RBI's band.",
+   "dek": "For households, November prices were 6.17% above a year earlier, past the RBI's 6% upper limit.",
+   "picture": {
+    "subject": "a folded printed price list on a kitchen table beside an empty market basket",
+    "kind": "literal",
+    "why": "the monthly price rise as an everyday object people recognise"
+   },
+   "fact": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13th straight monthly rise (cite F07). RBI upper tolerance limit is 6 per cent.",
+   "who": "households",
+   "cite": "F07",
+   "medium": "editor-art",
+   "follow": "Follow The Rupee Magazine for the next inflation print and what it means for rates.",
+   "textOn": "scrim",
+   "block": "para",
+   "copy": [
+    "Rural, urban and food prices are split out on slide 6.",
+    "Follow The Rupee Magazine for the next inflation print and what it means for rates."
+   ],
+   "src": "studio/carousels/postmarket-2026-12-17/build/slide-3.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#FFF9F7",
+    "accent": "#A61E2A"
+   },
+   "art": "a folded printed price list on a kitchen table beside an empty market basket, drawn in two inks; the list's rising column sits at the right edge, clear of the copy",
+   "coverEcho": {
+    "element": "the pencil lying beside the flat ink line on the paper ledger",
+    "cover": "a pencil lies beside a flat ink line across an old paper ledger",
+    "s3": "the same pencil lifted off the ledger and resting on the price list, its tip on the rising column",
+    "context": "the monthly price rise is what the pencil is marking on the list"
+   },
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#FFF9F7",
+    "swipeBg": "#FFF9F7"
+   },
+   "followCarrier": "a rule-bordered ticket in the accent, the follow line printed inside it under the paragraph"
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "layout": "magazine-columns",
+   "status": "replan 17 Dec — F11 rupee only (ET + Yahoo tick); Nifty IT and HDFC Bank dropped",
+   "heading": "The rupee slid past 92 to the dollar in early trade.",
+   "dek": "For investors and importers, a weaker rupee makes imports costlier; this is early-trade data.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Early trade",
+     "value": "92.41",
+     "change": "28 paise weaker than Wednesday",
+     "cite": "F11"
+    },
+    {
+     "name": "Wednesday close",
+     "value": "92.13",
+     "change": "the earlier close",
+     "cite": "F11"
+    }
+   ],
+   "picture": {
+    "subject": "a rupee coin tilting off a counter beside a vegetable bowl with a thermometer",
+    "kind": "literal",
+    "why": "the rupee's slide as a coin, with the price pressure beside it"
+   },
+   "fact": "Rupee past 92 (92.41) in early trade, 28 paise weaker than the 92.13 Wednesday close (F11; ET; Yahoo last tick 92.31 not printed).",
+   "who": "investors",
+   "cite": "F11",
+   "medium": "editor-art",
+   "src": "studio/carousels/postmarket-2026-12-17/build/slide-4.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#E1F2EB",
+    "accent": "#A61E2A"
+   },
+   "seedreamAssets": [
+    "postmarket-2026-12-17-s7.png"
+   ],
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#E1F2EB",
+    "swipeBg": "#E1F2EB"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "wild",
+   "layout": "numeral-bleed",
+   "kind": "single-stock",
+   "heading": "Patanjali Foods fell about 9% despite a ₹965 crore buyback.",
+   "dek": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
+   "block": "numbered",
+   "items": [
+    "The shares fell about 9% to ₹300 on BSE in intraday trade, against ₹330 at the 16 December close.",
+    "The board cleared a buyback of up to ₹965 crore, at a maximum of ₹400 a share.",
+    "The buyback covers up to 2.41 crore shares, bought in the open market."
+   ],
+   "picture": {
+    "subject": "a wooden shop shelf of plain bottled goods with one bottle turned to face the wall",
+    "kind": "product",
+    "why": "one consumer brand's stock, the shelf as the company"
+   },
+   "leader": "Baba Ramdev",
+   "fact": "Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; buyback up to ₹965 crore, maximum ₹400 a share, up to 2.41 crore shares (F05, F06). Intraday, not a close.",
+   "who": "shareholders",
+   "cite": "F05",
+   "medium": "editor-art",
+   "src": "studio/carousels/postmarket-2026-12-17/build/slide-5.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#FFF9F7",
+    "accent": "#A61E2A"
+   },
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#FFF9F7",
+    "swipeBg": "#FFF9F7"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "layout": "split-vertical",
+   "kind": "explainer",
+   "status": "replan 17 Dec — Honasa dropped; the three CPI measures (F07)",
+   "heading": "Food prices rose 9.04%, the fastest of the three.",
+   "dek": "For households, each figure compares prices with a year earlier.",
+   "block": "numbered",
+   "items": [
+    "Food prices rose 9.04% on a year earlier.",
+    "Rural prices rose 6.74% on a year earlier.",
+    "Urban prices rose 5.46% on a year earlier."
+   ],
+   "picture": {
+    "subject": "a grocery receipt and an empty basket of vegetables on a kitchen counter",
+    "kind": "literal",
+    "why": "the food bill as a receipt"
+   },
+   "fact": "Food 9.04%, rural 6.74%, urban 5.46%, each vs a year earlier (F07; MoSPI via PIB, Swarajya).",
+   "who": "households",
+   "cite": "F07",
+   "medium": "editor-art",
+   "src": "studio/carousels/postmarket-2026-12-17/build/slide-6.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#F8FAFB",
+    "accent": "#11705C"
+   },
+   "seedreamAssets": [
+    "postmarket-2026-12-17-s6.png"
+   ],
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#F8FAFB",
+    "swipeBg": "#F8FAFB"
+   }
+  },
+  {
+   "type": "clip",
+   "slot": "proof",
+   "layout": "timeline-rail",
+   "kind": "proof",
+   "heading": "The rupee, inflation and Patanjali: what to watch.",
+   "dek": "For investors, each one shows up in prices or in the share price.",
+   "block": "bullets",
+   "bullets": [
+    "**Inflation:** whether the next monthly print stays high.",
+    "**Rupee:** whether it recovers Wednesday's level.",
+    "**Patanjali Foods:** how the shares trade while the buyback runs."
+   ],
+   "picture": {
+    "subject": "a calendar page with one date circled in pencil beside a cup of tea",
+    "kind": "literal",
+    "why": "the next print as a date on a calendar"
+   },
+   "fact": "Watch items only: RBI upper limit, 6% (F07); rupee vs Wednesday 92.13 (F11); Patanjali buyback running (F06).",
+   "who": "investors",
+   "cite": "F07",
+   "medium": "editor-art",
+   "src": "studio/carousels/postmarket-2026-12-17/build/slide-7.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#FFF9F7",
+    "accent": "#A61E2A"
+   },
+   "status": "replan 17 Dec — watch list; no figures already printed elsewhere",
+   "seedreamAssets": [
+    "postmarket-2026-12-17-s7b.png"
+   ],
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#FFF9F7",
+    "swipeBg": "#FFF9F7"
+   }
+  },
+  {
+   "type": "end",
+   "slot": "end-follow",
+   "layout": "centered-poster",
+   "kind": "follow",
+   "heading": "Follow for the rupee and the RBI's next move.",
+   "dek": "One page for investors on a flat close that still carried the inflation worry.",
+   "block": "bullets",
+   "line": "Follow The Rupee Magazine for the rupee's next move after this close.",
+   "cta": "We track the rupee and inflation each session.",
+   "follow": "Follow The Rupee Magazine for the rupee's next move after this close.",
+   "picture": {
+    "subject": "a folded newspaper and a phone face-down on a kitchen table",
+    "kind": "photo",
+    "why": "the closing card as an everyday reading moment"
+   },
+   "fact": "No figures on this slide.",
+   "who": "investors",
+   "cite": "",
+   "medium": "photo",
+   "src": "studio/carousels/postmarket-2026-12-17/build/slide-8.png",
+   "frame": 0,
+   "palette": {
+    "ground": "#F8FAFB",
+    "accent": "#A61E2A"
+   },
+   "chromeColors": {
+    "wm": "#17141A",
+    "brand": "#A61E2A",
+    "swipe": "#17141A",
+    "wmBg": "#F8FAFB",
+    "swipeBg": "#F8FAFB"
+   }
+  }
+ ]
+}

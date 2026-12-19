@@ -1,0 +1,48 @@
+{
+  "slug": "flow-2026-12-17",
+  "kind": "flowviz",
+  "note": "",
+  "item": "2026-12-17-flowviz",
+  "prefer": "main",
+  "added": "2026-12-17T11:33:08+05:30",
+  "status": "failed",
+  "by": "scheduler",
+  "kicked_at": "2026-12-17T11:33:14+05:30",
+  "started": "2026-12-17T12:08:00+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": " e, other expenses, EBITDA) from the NSE/BSE filing, or name another company. The next run then builds it with the `flow-2026-12-17` slug. - **Saved:** the retry findings are appended to `studio/flowviz/flow-2026-12-17/notes.md`. The job ledger has the topic stage checkpointed and the block reason recorded. - **Not done:** no flow.json, no render, no desk-editor pass, no `flowviz.py topics --add`.",
+  "finished": "2026-12-17T12:12:42+05:30",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.8
+      },
+      "B": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.3
+      }
+    },
+    "tokens": {
+      "input": 182180,
+      "output": 29716,
+      "cache_read": 1823869,
+      "cache_write": 155483,
+      "total": 2191248
+    },
+    "minutes": 3.1,
+    "failovers": 1,
+    "finished": "2026-12-17T06:42:37+00:00",
+    "kind": "flowviz"
+  }
+}

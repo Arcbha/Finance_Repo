@@ -1,0 +1,70 @@
+{
+ "pass": true,
+ "fails": [],
+ "rows": [
+  {
+   "vs": "reel nvidia-huang-nasdaq-rebound",
+   "total": 0.392,
+   "colour": 0.283,
+   "layout": 0.515,
+   "motion": null
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__lithohook-rejected",
+   "total": 0.423,
+   "colour": 0.274,
+   "layout": 0.592,
+   "motion": null
+  },
+  {
+   "vs": "ref ig-De3FtvaIx4u",
+   "total": 0.269,
+   "colour": 0.188,
+   "layout": 0.361,
+   "motion": null
+  },
+  {
+   "vs": "ref ig-DfEBI1SFOQS",
+   "total": 0.328,
+   "colour": 0.199,
+   "layout": 0.473,
+   "motion": null
+  },
+  {
+   "vs": "ref ig-DfKFK7RJdjl",
+   "total": 0.315,
+   "colour": 0.202,
+   "layout": 0.443,
+   "motion": null
+  },
+  {
+   "vs": "ref ig-DfSrDF-Riau",
+   "total": 0.377,
+   "colour": 0.188,
+   "layout": 0.59,
+   "motion": null
+  },
+  {
+   "vs": "ref ig-DfTc6X5qyPJ",
+   "total": 0.317,
+   "colour": 0.153,
+   "layout": 0.502,
+   "motion": null
+  },
+  {
+   "vs": "ref ig-DfbUZW6Cw1U",
+   "total": 0.264,
+   "colour": 0.102,
+   "layout": 0.446,
+   "motion": null
+  },
+  {
+   "vs": "ref x-sol-launch-1m",
+   "total": 0.26,
+   "colour": 0.146,
+   "layout": 0.388,
+   "motion": null
+  }
+ ],
+ "leader_share": 0.0
+}

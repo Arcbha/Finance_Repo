@@ -1,0 +1,72 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no traded price yet: Carlsberg India IPO, pure offer-for-sale of 8.64 crore shares (15%), about ₹3,700 crore, all to the promoter South Asian Breweries; total shares 57.61 crore before and after",
+  "news": "the money goes one way: the promoter is paid, the brewery keeps ₹0 and stays exactly the same size",
+  "brand": "no brand green carried (Carlsberg's own green stays off the post; logos never in the picture)",
+  "sector": "beer: lager amber, foam, glossy bottles, crown caps",
+  "moment": "midday deep dive; no clock world, no sun",
+  "hook_word": "NOTHING / NOT: cap crimson #A3122A as type (7.0:1 on the blush ground)",
+  "editor_request": null
+ },
+ "seeds": {
+  "from": "editor-art + library",
+  "art": "bookmarks/20261128-191440-shots-44/01.jpg",
+  "used": ["p0013", "p0461", "p0525"],
+  "how": "Relationship from the bookmark: a glossy doodled object on a peach-pink crayon burst with green, blue and red-pink strokes. p0013 (aubergine · crimson · orange · rust · deep teal) gives the spike and the counter: #9A031E lifted to cap crimson #A3122A (the money leaving, the tension word) and #0F4C5C shifted to bottle teal #0E5566 (the brewery that stays the same); the orange pair dropped. p0461 (midnight · magenta · pink · blush) gives the ink and the ground: #15173D warmed to plum ink #1C1530 (15.6:1) and #F1E9E9 pinked to blush #FBEFF1 / step #F3DDE3 (the bookmark's pink, read light). p0525 (navy · red · orange · amber · cream) gives the beer: #FCBF49 shifted to lager amber #E9A23B (picture only) and amber type #F4B54A only on plum. No seed has more than two tokens within ΔE 6 (p0013: 2, p0461: 2, p0525: 1)."
+ },
+ "theme": "blush-crayon-ground-cap-crimson-bottle-teal-lager-amber",
+ "accent": "#A3122A",
+ "accent_type": "#A3122A",
+ "counter": "#0E5566",
+ "beer": "#E9A23B",
+ "beer_type": "#F4B54A",
+ "gain": "#0E5566",
+ "loss": "#A3122A",
+ "ground": ["#FBEFF1", "#F3DDE3"],
+ "ground_step": "#F3DDE3",
+ "ground_mid": "#F3DDE3",
+ "type": "#1C1530",
+ "type_soft": "#5A4E66",
+ "paper": "#FFFAFB",
+ "ink": "#1C1530",
+ "plate": "#FFFAFB",
+ "plate_type": "#1C1530",
+ "hairline": "rgba(28,21,48,0.16)",
+ "scrim": "rgba(251,239,241,0.88)",
+ "grade_vf": "eq=contrast=1.04:saturation=1.06:gamma=1.0,colorbalance=rs=0.006:gs=-0.002:bs=0.0:rh=0.004:bh=-0.004,noise=alls=3:allf=t",
+ "brightness_band": "every page ground is light blush: #FBEFF1 (L*95, hue ~355) and #F3DDE3 (L*90); outside the earth band, never noir. No dark page anywhere, follow slide included.",
+ "roles": {
+  "cap crimson #A3122A": "the money that leaves: the tension word, the ₹3,700 crore to the promoter, the 15% slice, the margin slide 22.11% → 18.15%",
+  "bottle teal #0E5566": "the brewery that stays: 57.61 crore shares unchanged, 21.9% share, ₹534.51 crore profit, ₹6 of every ₹100",
+  "plum ink #1C1530": "all type, rules, doodle linework in the renderer's furniture",
+  "lager amber #E9A23B": "beer itself, in the picture only (liquid, foam shadow, glass); never type on a light ground (1.9:1)",
+  "amber type #F4B54A": "type only on a plum #1C1530 plate (9.6:1)",
+  "blush #FBEFF1 / #F3DDE3": "page grounds: the bookmark's pink crayon field, read light"
+ },
+ "fonts_note": "route a: display a fat rounded/soft grotesk or a bouncy chunky display echoing the crayon doodle energy (Sol picks from engine/runtime/fonts/library.css, not used in the last 10 covers), body Inter 500/600 · route c: display a tall condensed serif (studio-photography editorial), body Inter. Not colours, recorded for Sol.",
+ "cover": {
+  "a": {"ground": "picture (peach-pink crayon burst)", "headline": "#1C1530", "tension": "#A3122A", "sub": "#1C1530 on a #FFFAFB plate", "bottle": "#0E5566 glaze with multicolour doodles", "slice": "#A3122A doodle accents", "beer": "#E9A23B", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#1C1530"}, "note": "the editor's doodled glossy object recast as a ceramic beer bottle; a 15% vertical slice slides out on the speed strokes; type on the still upper burst"},
+  "c": {"ground": "#FBEFF1 seamless blush backdrop (photo)", "headline": "#1C1530", "tension": "#A3122A", "sub": "#5A4E66", "beer": "#E9A23B", "coins": "#E9A23B / brass", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "macro studio photo of a brim-full lager glass; gold coins rise like bubbles and drift out to the right; the beer level never drops"}
+ },
+ "explainer": {"ground": ["#FBEFF1", "#F3DDE3"], "type": "#1C1530", "accent_role": "crimson = the cheque that leaves for the promoter", "counter_role": "teal = the brewery that stays the same"},
+ "slides": {
+  "1": {"palette": {"ground": "#FBEFF1", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "cover, see cover{} for the per-option chrome"},
+  "2": {"palette": {"ground": "#FBEFF1", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "document: 57.61 crore before = 57.61 crore after, teal; no giant numeral beside the headline (E030 resting)"},
+  "3": {"palette": {"ground": "#F3DDE3", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "who is paid + follow; coverEcho; follow footer in #A3122A, no arrow"},
+  "4": {"palette": {"ground": "#FBEFF1", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "what you own: 21.9% in 16 states, ₹8,709 crore sold; teal"},
+  "5": {"palette": {"ground": "#F3DDE3", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "WILD: ₹6 of every ₹100 of beer is profit; 6 teal of 100, the rest neutral"},
+  "6": {"palette": {"ground": "#FBEFF1", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "the cooling: H1 profit teal, the margin slide 22.11% → 18.15% crimson"},
+  "7": {"palette": {"ground": "#F3DDE3", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "reveal + closing: ₹100 of price = 10.8× last year's profit; last line"},
+  "8": {"palette": {"ground": "#FBEFF1", "accent": "#A3122A"}, "ink": "#1C1530", "counter": "#0E5566", "chromeColors": {"wm": "#1C1530", "brand": "#A3122A", "swipe": "#5A4E66"}, "note": "solo follow on the light blush ground, never a dark card"}
+ },
+ "rejected": [
+  "Carlsberg brand green as accent (a third-party brand colour; the post is about the promoter's cheque, not the label)",
+  "cream / straw beer-hall ground (earth band, gate 'No earth / noir')",
+  "dark pub / brown-glass page grounds (noir/earth)",
+  "silver-mist blue ground (midday-2026-12-11 just used it) and sage (postmarket-2026-12-10)",
+  "amber as text on a light ground (1.9:1)"
+ ],
+ "approved": ["#1C1530", "#5A4E66", "#A3122A", "#0E5566", "#E9A23B", "#F4B54A", "#FBEFF1", "#F3DDE3", "#FFFAFB", "rgba(28,21,48,0.16)", "rgba(251,239,241,0.88)"],
+ "contrast": {"ink on ground": 15.61, "ink on step": 13.56, "crimson on ground": 6.99, "crimson on step": 6.07, "teal on ground": 7.46, "teal on step": 6.48, "type_soft on ground": 6.89, "type_soft on step": 5.99, "amber on ground": 1.93, "amber_type on ink": 9.63, "paper on crimson": 7.59, "paper on teal": 8.1}
+}

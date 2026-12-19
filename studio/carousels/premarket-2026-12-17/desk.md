@@ -1,0 +1,11 @@
+# Desk - premarket-2026-12-17
+
+## Final
+Verdict: FIXES (3). Not PASS: the fresh reader (cold-read.json) scored 3, below the 4 needed (E-105). Figures check out against notes.md (F01-F20); no outlet name on screen; no buy/sell language; slide 7 closes with no CTA line and slide 8 is the solo follow card; voice.py check passes.
+Cold read: FAIL (slides 3, 4, 5, 6, 8 lost it; see fixes).
+
+1. Slide 4 (cause by date): heading gives Nifty IT +19% vs Asia IT -28%, but the dek is about three trade pacts, which implies the pacts caused the IT lead. Notes F12 and F13 do not say that. Replace the dek with: "Indian IT shares are up 19% this quarter while Asia's IT index fell 28%, India's widest lead since 2000. Accenture reports on Thursday." Change kicker "India's trade" to "India IT". Drop the trade-pact line from the slide (or move it to its own slide with its own number).
+2. Slide 5 (cut off, duplicate): the third bullet ("Watch: whether the open reacts to crude before the bell.") runs off the bottom edge. Cut it (slide 7 already carries the Brent watch). Change bullet 1 to "Brent crude settled at $86.18 on 16 Dec, up 3.6% from $83.17." (remove "(+3.62%)"). Add "Hormuz, the Gulf's oil shipping lane" to the dek once.
+3. Slide 3 (kicker and link): kicker "US rates" does not match the chips heading. Change the kicker to "US chips". Change bullet 3 to "Higher rates can weigh on tech shares, so the rally has a risk." Reword the dek's "A report on chip cooperation awaits confirmation" to "A report says the US and China may cooperate on chips; it is not confirmed." Move "Follow The Rupee Magazine" 40 px left so it clears the picture panel edge.
+Also fix if a loop remains: slide 6 heading says Patanjali but the list is four stocks, so use "Four stocks in focus before the open"; slide 6 item 1 Jio second source is an Aug 2026 piece about the deal, not today's regulator clearance, so confirm the clearance on ET live blog or drop the item; slide 2 dek should say what GIFT Nifty is (Nifty futures traded at GIFT City) and its base is the previous close.
+Ceiling: the cover's two lamps (green chip lens vs red) is a clean one-glance idea; it does not beat the editor's 3D signal-head art, it follows it.

@@ -1,0 +1,49 @@
+{
+ "id": "nvidia-comeback",
+ "title": "Comeback (RM original)",
+ "creator": "Rupee Mechanics (composed in code, engine/synthwave.py)",
+ "genre": [
+  "synthwave",
+  "retrowave"
+ ],
+ "license": "cc0",
+ "license_version": "1.0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "source": "engine/synthwave.py",
+ "params": {
+  "bpm": 128.0,
+  "key": "E minor",
+  "bars": 24,
+  "seed": 23,
+  "progression": "i–VI–III–VII"
+ },
+ "credit": "",
+ "duration": 48.0,
+ "sections": {
+  "intro": [
+   0,
+   7.5
+  ],
+  "build": [
+   7.5,
+   15.0
+  ],
+  "full": [
+   15.0,
+   30.0
+  ],
+  "lift": [
+   30.0,
+   31.88
+  ],
+  "full2": [
+   31.88,
+   43.12
+  ],
+  "outro": [
+   43.12,
+   48.0
+  ]
+ },
+ "boostable": true
+}

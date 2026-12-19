@@ -1,0 +1,68 @@
+{
+ "keep_hat": {
+  "y_max": 0
+ },
+ "transfer": 0.65,
+ "contrast": 1.2,
+ "hi_from": 0.55,
+ "hi_amt": 0.6,
+ "lo_from": 0.36,
+ "lo_amt": 0.55,
+ "kuwahara": 2,
+ "soften": 0.6,
+ "line_amt": 0.4,
+ "feather": 1.5,
+ "contour": 0.5,
+ "poster_levels": 7,
+ "poster_amt": 0.3,
+ "ep_passes": 1,
+ "sigma_s": 12,
+ "canny_lo": 40,
+ "canny_hi": 100,
+ "base": "/tmp/car2.png",
+ "out": "/tmp/car3.png",
+ "photo": "studio/posters/carousel-20261205-cover/assets/ref/isha-b-x4.png",
+ "src_eyes": [
+  [
+   1164,
+   424
+  ],
+  [
+   1284,
+   424
+  ]
+ ],
+ "dst_eyes": [
+  [
+   1276,
+   266
+  ],
+  [
+   1304,
+   267
+  ]
+ ],
+ "face": {
+  "cx": 1290,
+  "cy": 277,
+  "rx": 24,
+  "ry": 32,
+  "top": 245,
+  "bottom": 310
+ },
+ "widen": 0.0,
+ "bulges": [],
+ "skin_box": [
+  760,
+  400,
+  1000,
+  600
+ ],
+ "debug": "/tmp/car3-crop.png",
+ "debug_box": [
+  1200,
+  190,
+  1380,
+  370
+ ]
+}

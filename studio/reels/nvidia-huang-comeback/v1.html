@@ -1,0 +1,302 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Nvidia comeback</title>
+<style>
+@font-face{font-family:Anton;src:url(../../../engine/runtime/fonts/Anton-Regular.ttf)}
+@font-face{font-family:InterV;src:url(../../../engine/runtime/fonts/Inter-Variable.woff2);font-weight:100 900}
+:root{--neon:#3dff8e;--neonRGB:61,255,142;--ink:#f2fff6;--sub:rgba(242,255,246,.62);--loss:#ff5468;--bg:#000}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+canvas,.abs{position:absolute;left:0;top:0}
+.hero{font-family:Anton,Impact,sans-serif;font-size:260px;line-height:1;color:var(--neon);white-space:nowrap}
+.head{font-family:Anton,Impact,sans-serif;font-size:88px;line-height:1;color:var(--ink);white-space:nowrap}
+.sub{font-family:InterV,Inter,sans-serif;font-weight:600;font-size:52px;line-height:1.15;color:var(--ink)}
+.tag{font-family:InterV,Inter,sans-serif;font-weight:500;font-size:28px;line-height:1.2;color:var(--sub);white-space:nowrap}
+.glow{text-shadow:0 0 18px rgba(var(--neonRGB),.55),0 0 60px rgba(var(--neonRGB),.35)}
+.pill{padding:10px 20px;border-radius:999px;border:2px solid rgba(var(--neonRGB),.8);color:var(--neon);background:rgba(var(--neonRGB),.08)}
+.w{display:inline-block;will-change:transform}
+</style></head>
+<body><div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="photoWrap" class="abs" style="width:1080px;height:1920px;overflow:hidden">
+    <img id="photo" data-asset="huang-photo" src="assets/huang-duo.jpg" style="position:absolute;left:0;top:200px;width:1080px;transform-origin:540px 560px">
+    <div style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 52%,rgba(0,0,0,.85) 66%,#000 74%)"></div>
+  </div>
+  <canvas id="chart" width="1080" height="1920"></canvas>
+  <div id="ui" class="abs" style="width:1080px;height:1920px"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+<script>
+'use strict';
+// ---------- data (two-sourced: Nasdaq.com historical + Yahoo Finance chart; see notes.md) ----------
+const DAILY=[["10-06",239.24],["10-07",237.47],["10-08",230.48],["10-09",229.28],["10-12",226.32],["10-13",228.52],["10-14",221.30],["10-15",217.23],["10-16",214.13],["10-19",217.09],["10-20",216.47],["10-21",221.97],["10-22",212.21],["10-23",210.96],["10-26",216.00],["10-27",217.94],["10-28",215.38],["10-29",213.66],["10-30",204.64],["11-02",202.06],["11-03",206.69],["11-04",200.13],["11-05",181.60],["11-06",186.64],["11-09",178.67],["11-10",168.89],["11-11",173.73],["11-12",166.19],["11-13",162.85],["11-16",156.14],["11-17",155.46],["11-18",150.96],["11-19",145.98],["11-20",125.53]];
+const INTRA=[159.79,158.05,161.42,164.38,164.95,168.55,166.48,164.95,166.51,167.37,170.58,169.99,168.49,168.51,168.65,168.61,168.21,168.44,167.32,168.13,167.4,165.46,166.63,166.72,165.77,164.15,164.5,164.67,165.15,166.65,166.26,166.4,166.1,165.6,166.08,166.56,166.09,166.22];
+const PEAK=239.24, FRI=125.53, NOW=166.22;
+const PCT_UP=Math.round((NOW/FRI-1)*100);            // 32
+const PCT_DOWN=Math.round((FRI/PEAK-1)*100);         // -48 → shown as computed
+const BELOW=Math.round((1-NOW/PEAK)*100);            // 31
+const MCAP_NOW=3998.672, SHARES=MCAP_NOW/166.255;    // $bn and bn shares, Nasdaq.com market cap at 12:37 PM ET
+const MCAP_FRI=SHARES*FRI, ADDED=SHARES*(NOW-FRI);   // ≈ 3020 / 979 $bn
+const USDINR=92.8;                                   // Yahoo 92.90, open.er-api 92.75
+const ADDED_LAKH_CR=ADDED*1e9*USDINR/1e12;           // lakh crore = 1e12 rupees
+
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eOut=k=>1-Math.pow(1-k,3);
+const eExp=k=>k>=1?1:1-Math.pow(2,-10*k);
+const eIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const eIn=k=>k*k*k;
+const eBack=k=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
+function bez(x1,y1,x2,y2){return k=>{let lo=0,hi=1,u=k;for(let i=0;i<24;i++){u=(lo+hi)/2;const x=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;if(x<k)lo=u;else hi=u}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u}}
+const eQuint=bez(.22,1,.36,1);
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+const $=id=>document.getElementById(id);
+const ui=$('ui');
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();const n=d.firstChild;ui.appendChild(n);return n}
+function css(n,o){for(const k in o)n.style[k]=o[k]}
+// soft-focus entry; vis 0..1
+function show(n,vis,{dx=0,dy=0,s0=1,blur=14}={}){css(n,{opacity:vis,filter:vis<1?`blur(${(1-vis)*blur}px)`:'none',transform:`translate(${(1-vis)*dx}px,${(1-vis)*dy}px) scale(${lerp(s0,1,vis)})`})}
+function words(n){const ws=n.textContent.split(' ');n.innerHTML=ws.map(w=>`<span class="w">${w}</span>`).join(' ');return [...n.querySelectorAll('.w')]}
+// per-word reveal: words drop in from above (never travel upward into place)
+function revealWords(ws,t,t0,step=.07,dur=.38){ws.forEach((w,i)=>{const k=eQuint(P(t,t0+i*step,t0+i*step+dur));css(w,{opacity:k,transform:`translateY(${(1-k)*-34}px)`,filter:k<1?`blur(${(1-k)*10}px)`:'none'})})}
+const money=v=>'$'+v.toFixed(2);
+
+// ---------- background: black, neon grid that drifts, grain ----------
+const bg=$('bg').getContext('2d');
+const grain=[];{for(let g=0;g<8;g++){const c=document.createElement('canvas');c.width=270;c.height=480;const x=c.getContext('2d');const im=x.createImageData(270,480);const r=rng(101+g*977);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);grain.push(c)}}
+function drawBg(t,gridA){
+  bg.globalCompositeOperation='source-over';bg.fillStyle='#000';bg.fillRect(0,0,1080,1920);
+  // radial neon haze
+  const h=bg.createRadialGradient(540,900,40,540,900,1100);h.addColorStop(0,'rgba(61,255,142,0.07)');h.addColorStop(1,'rgba(0,0,0,0)');bg.fillStyle=h;bg.fillRect(0,0,1080,1920);
+  // grid, two cell sizes (fine drifts faster than coarse)
+  const drift=t*14;bg.lineWidth=1;
+  for(const [cell,a,sp] of [[60,.05*gridA,1],[240,.11*gridA,.45]]){
+    bg.strokeStyle=`rgba(61,255,142,${a})`;bg.beginPath();
+    const ox=(drift*sp)%cell, oy=(drift*sp*.6)%cell;
+    for(let x=-cell+ox;x<1080+cell;x+=cell){bg.moveTo(x,0);bg.lineTo(x,1920)}
+    for(let y=-cell+oy;y<1920+cell;y+=cell){bg.moveTo(0,y);bg.lineTo(1080,y)}
+    bg.stroke();
+  }
+}
+const fx=$('fx').getContext('2d');
+function drawFx(t,frame){
+  fx.clearRect(0,0,1080,1920);
+  // vignette
+  const v=fx.createRadialGradient(540,960,500,540,960,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.72)');fx.fillStyle=v;fx.fillRect(0,0,1080,1920);
+  // scanlines (very faint)
+  fx.fillStyle='rgba(0,0,0,.10)';for(let y=(frame*2)%6;y<1920;y+=6)fx.fillRect(0,y,1080,2);
+  // grain
+  fx.globalAlpha=.07;fx.globalCompositeOperation='screen';fx.drawImage(grain[frame%8],0,0,1080,1920);fx.globalCompositeOperation='source-over';fx.globalAlpha=1;
+  // glitch slices
+  for(const [a,b,seed] of GLITCH){if(t>=a&&t<=b){const r=rng(seed+frame*31);const k=Math.sin(Math.PI*P(t,a,b));const n=Math.round(4+10*k);
+    for(let i=0;i<n;i++){const y=r()*1920,hh=4+r()*60*k,x=(r()-.5)*260*k;fx.fillStyle=r()<.5?`rgba(61,255,142,${.25+.5*r()*k})`:`rgba(255,255,255,${.12+.35*r()*k})`;fx.fillRect(Math.max(0,x),y,1080*(.3+r()*.7),hh)}}}
+  // flashes
+  for(const [a,b] of FLASH){if(t>=a&&t<=b){const k=1-P(t,a,b);fx.fillStyle=`rgba(210,255,228,${.85*k*k})`;fx.fillRect(0,0,1080,1920)}}
+}
+const GLITCH=[[0,.10,11],[.86,1.16,23],[3.50,3.78,37],[10.36,10.56,53]];
+const FLASH=[[5.98,6.22]];
+function jitter(t,frame){for(const [a,b,seed] of GLITCH){if(t>=a&&t<=b){const r=rng(seed*7+frame);const k=Math.sin(Math.PI*P(t,a,b));return [(r()-.5)*44*k,(r()-.5)*10*k,k]}}return [0,0,0]}
+
+// ---------- chart canvas ----------
+const ch=$('chart').getContext('2d');
+function glowLine(pts,color,width,glow){
+  if(pts.length<2)return;
+  ch.lineJoin='round';ch.lineCap='round';
+  for(const [w,a,b] of glow?[[width*7,.10,40],[width*3,.25,18],[width,1,0]]:[[width,1,0]]){
+    ch.save();ch.strokeStyle=color;ch.globalAlpha*=a;ch.lineWidth=w;ch.shadowColor=color;ch.shadowBlur=b;
+    ch.beginPath();ch.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))ch.lineTo(p[0],p[1]);ch.stroke();ch.restore();
+  }
+}
+function partial(pts,k){ // first k (0..1) of a polyline by index, interpolated head
+  const f=k*(pts.length-1),i=Math.floor(f),u=f-i;const out=pts.slice(0,i+1);
+  if(i<pts.length-1)out.push([lerp(pts[i][0],pts[i+1][0],u),lerp(pts[i][1],pts[i+1][1],u),lerp(pts[i][2],pts[i+1][2],u)]);return out}
+function dashH(y,x0,x1,color,a){ch.save();ch.strokeStyle=color;ch.globalAlpha=a;ch.setLineDash([10,12]);ch.lineWidth=2;ch.beginPath();ch.moveTo(x0,y);ch.lineTo(x1,y);ch.stroke();ch.restore()}
+function dot(x,y,r,color,a=1){ch.save();ch.globalAlpha=a;ch.fillStyle=color;ch.shadowColor=color;ch.shadowBlur=30;ch.beginPath();ch.arc(x,y,r,0,7);ch.fill();ch.shadowBlur=0;ch.fillStyle='#fff';ch.beginPath();ch.arc(x,y,r*.42,0,7);ch.fill();ch.restore()}
+
+// fall chart geometry (scene B)
+const FB={x0:110,x1:860,y0:500,y1:1150,lo:115,hi:250};
+const fy=p=>lerp(FB.y1,FB.y0,(p-FB.lo)/(FB.hi-FB.lo));
+const FALL=DAILY.map((d,i)=>[lerp(FB.x0,FB.x1,i/(DAILY.length-1)),fy(d[1]),d[1]]);
+const IDX_RESIGN=DAILY.findIndex(d=>d[0]==='11-12');
+// launch chart geometry (scene D): last 8 sessions daily + today's 5-minute bars
+const LB={x0:110,x1:860,y0:470,y1:1130,lo:118,hi:178};
+const ly=p=>lerp(LB.y1,LB.y0,(p-LB.lo)/(LB.hi-LB.lo));
+const LD=DAILY.slice(-8).map((d,i)=>[lerp(LB.x0,470,i/7),ly(d[1]),d[1]]);
+const LI=INTRA.map((p,i)=>[lerp(500,LB.x1,i/(INTRA.length-1)),ly(p),p]);
+
+// ---------- UI elements ----------
+const hookTag=el(`<div class="tag abs" style="left:70px;top:640px">NVDA · Monday, 23 Nov</div>`);
+const hookHero=el(`<div class="hero glow abs" style="left:70px;top:760px;width:817px;text-align:center">+${PCT_UP}%</div>`);
+const hookSub=el(`<div class="sub abs" style="left:70px;top:1090px;width:817px;text-align:center">First, the fall.</div>`);
+
+const fallTag=el(`<div class="tag abs" style="left:70px;top:290px">NVDA · daily close, US$</div>`);
+const fallCtr=el(`<div class="head abs" style="left:70px;top:336px">${money(PEAK)}</div>`);
+const peakTag=el(`<div class="tag abs" style="left:640px;top:${fy(PEAK)-44}px">Oct 6 peak</div>`);
+const resignPill=el(`<div class="tag pill abs" style="left:0;top:0;color:var(--ink);border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.6)">CEO steps down</div>`);
+const fallHero=el(`<div class="hero abs" style="left:70px;top:1190px;color:var(--loss);text-shadow:0 0 30px rgba(255,84,104,.35)">−${Math.abs(PCT_DOWN)}%</div>`);
+const fallHeroTag=el(`<div class="tag abs" style="left:520px;top:1330px">from the<br>Oct 6 peak</div>`);
+
+const box=el(`<div class="abs" data-asset="lock-bracket" style="left:0;top:0;width:10px;height:10px;pointer-events:none"></div>`);
+box.innerHTML=['tl','tr','bl','br'].map(c=>`<div class="c ${c}" style="position:absolute;width:64px;height:64px;border-color:var(--neon);border-style:solid;border-width:0;${c[0]=='t'?'top':'bottom'}:-4px;${c[1]=='l'?'left':'right'}:-4px;border-${c[0]=='t'?'top':'bottom'}-width:6px;border-${c[1]=='l'?'left':'right'}-width:6px;filter:drop-shadow(0 0 10px rgba(61,255,142,.8))"></div>`).join('')+`<div class="tag" style="position:absolute;left:0;top:-52px;color:var(--neon);background:rgba(0,0,0,.75);padding:4px 10px">Jensen Huang · CEO</div>`;
+const turnA=el(`<div class="sub abs" style="left:70px;top:1180px;width:817px">Monday morning,</div>`);
+const turnB=el(`<div class="sub abs" style="left:70px;top:1250px;width:817px;color:var(--neon)">the board brought him back.</div>`);
+const turnTag=el(`<div class="tag pill abs" style="left:70px;top:1350px">Unanimous vote</div>`);
+const wA=words(turnA), wB=words(turnB);
+
+const launchTag=el(`<div class="tag abs" style="left:70px;top:290px">NVDA · 23 Nov, 12:37 PM ET</div>`);
+const launchCtr=el(`<div class="head abs" style="left:70px;top:336px;color:var(--ink)">${money(FRI)}</div>`);
+const friTag=el(`<div class="tag abs" style="left:110px;top:${ly(FRI)+14}px">Friday close ${money(FRI)}</div>`);
+const launchHero=el(`<div class="hero glow abs" style="left:70px;top:1185px">+${PCT_UP}%</div>`);
+const launchHeroTag=el(`<div class="tag abs" style="left:560px;top:1300px;color:var(--ink)">by midday<br>Monday</div>`);
+
+const valTag=el(`<div class="tag abs" style="left:70px;top:270px">Nvidia's market value, added by midday</div>`);
+const valHero=el(`<div class="hero glow abs" style="left:70px;top:316px">$0 bn</div>`);
+const barF=el(`<div class="abs" data-asset="bar-friday" style="top:auto;left:170px;width:250px;bottom:${1920-1300}px;height:0;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.45);border-bottom:none"></div>`);
+const barN=el(`<div class="abs" data-asset="bar-now" style="top:auto;left:520px;width:250px;bottom:${1920-1300}px;height:0;background:linear-gradient(180deg,rgba(61,255,142,.55),rgba(61,255,142,.12));border:2px solid var(--neon);border-bottom:none;box-shadow:0 0 40px rgba(61,255,142,.35)"></div>`);
+const lblF=el(`<div class="tag abs" style="left:170px;top:1320px;width:250px;text-align:center">Friday<br><b style="color:var(--ink);font-weight:600">$${(MCAP_FRI/1000).toFixed(2)} trn</b></div>`);
+const lblN=el(`<div class="tag abs" style="left:520px;top:1320px;width:250px;text-align:center">Monday, midday<br><b style="color:var(--neon);font-weight:600">$${(MCAP_NOW/1000).toFixed(2)} trn</b></div>`);
+const levelLine=el(`<div class="abs" style="left:170px;width:600px;height:0;border-top:2px dashed rgba(255,255,255,.5)"></div>`);
+const inrTag=el(`<div class="tag abs" style="left:70px;top:1440px;width:817px;text-align:center;color:var(--ink)">≈ ₹${Math.round(ADDED_LAKH_CR)} lakh crore, in one morning</div>`);
+
+const logo=el(`<img class="abs" data-asset="logo-nvidia" src="assets/logo-nvidia-white.svg" style="left:70px;top:520px;width:420px">`);
+const endHero=el(`<div class="hero glow abs" style="left:70px;top:690px;line-height:.92">He's<br>back.</div>`);
+const endSub=el(`<div class="sub abs" style="left:70px;top:1230px;width:817px">Still ${BELOW}% below<br>its October peak.</div>`);
+const brand=el(`<div class="tag abs" style="left:70px;top:1430px;color:var(--ink)"><span style="display:inline-block;width:14px;height:14px;border-radius:7px;background:var(--neon);margin-right:12px;box-shadow:0 0 12px var(--neon)"></span>Rupee Mechanics</div>`);
+
+// ---------- sparks (deterministic emitter from the rocket head) ----------
+function sparks(t,headAt,t0,t1){
+  const r=rng(777);const N=120;
+  for(let i=0;i<N;i++){const tb=lerp(t0,t1,r()),life=.35+r()*.55,ang=Math.PI*(.15+r()*.7),sp=180+r()*520,sz=1.5+r()*3.5;
+    const age=t-tb;if(age<0||age>life)continue;const [hx,hy]=headAt(tb);
+    const x=hx+Math.cos(ang)*sp*age*(r()<.5?-1:1),y=hy+Math.sin(ang)*sp*age*.6+520*age*age;
+    ch.save();ch.globalAlpha=(1-age/life)*.9;ch.fillStyle=r()<.3?'#fff':'#3dff8e';ch.shadowColor='#3dff8e';ch.shadowBlur=12;ch.beginPath();ch.arc(x,y,sz,0,7);ch.fill();ch.restore()}
+}
+
+// ---------- the frame ----------
+const photo=$('photo'), photoWrap=$('photoWrap');
+const all=[...ui.children];
+window.R=function(t){
+  const frame=Math.round(t*30);
+  const [jx,jy,jk]=jitter(t,frame);
+  $('stage').style.transform=`translate(${jx}px,${jy}px)`;
+  for(const n of all)css(n,{opacity:0});
+  ch.clearRect(0,0,1080,1920);
+  css(photoWrap,{opacity:0});
+  let gridA=1;
+
+  // ===== A · HOOK 0–1.1: flash-forward =====
+  if(t<1.16){
+    const push=lerp(1,1.07,eOut(P(t,0,1.1)));
+    css(hookHero,{opacity:t<.04?.6:1,transform:`scale(${push})`,textShadow:jk>0?`${-14*jk}px 0 rgba(255,255,255,.8),${14*jk}px 0 rgba(61,255,142,.9),0 0 60px rgba(61,255,142,.5)`:''});
+    show(hookTag,eOut(P(t,0,.25)),{dx:-30});
+    css(hookSub,{opacity:1});revealWords(words1(hookSub),t,.42,.08,.3);
+    if(t>.86){const k=P(t,.86,1.16);css(hookHero,{opacity:1-k,filter:`blur(${k*18}px)`});css(hookTag,{opacity:1-k});css(hookSub,{opacity:1-k})}
+    // the rocket teaser: a neon streak rising behind the number
+    const k=eIO(P(t,0,.95));ch.save();ch.globalAlpha=.4*(1-P(t,.86,1.16));const hp=[[70,1580,0],...INTRA.map((p,i)=>[lerp(150,887,i/(INTRA.length-1)),lerp(1580,1250,(p-155)/16),p])];glowLine(partial(hp,k),'#3dff8e',4,true);ch.restore();
+  }
+
+  // ===== B · FALL 1.1–3.7 =====
+  if(t>=1.0&&t<3.8){
+    const vis=P(t,1.0,1.25)*(1-P(t,3.55,3.78));
+    ch.save();ch.globalAlpha=vis;
+    // camera: slow push toward the low
+    const cz=lerp(1,1.05,eIO(P(t,1.1,3.7)));ch.translate(860,1150);ch.scale(cz,cz);ch.translate(-860,-1150);
+    dashH(fy(PEAK),FB.x0,FB.x1,'#ffffff',.35);
+    const k=eIO(P(t,1.2,3.05));const pts=partial(FALL,k);
+    glowLine(pts,'rgba(242,255,246,0.85)',4,false);
+    const head=pts[pts.length-1];dot(head[0],head[1],9,k>=1?'#ff5468':'#ffffff');
+    // resignation marker
+    const xr=FALL[IDX_RESIGN][0];const rk=eBack(P(t,lerp(1.2,3.05,IDX_RESIGN/(FALL.length-1))-.05,lerp(1.2,3.05,IDX_RESIGN/(FALL.length-1))+.3));
+    if(rk>0){ch.save();ch.strokeStyle='rgba(255,255,255,.6)';ch.setLineDash([6,8]);ch.lineWidth=2;ch.beginPath();ch.moveTo(xr,FB.y0+40);ch.lineTo(xr,lerp(FB.y0+40,FB.y1,clamp(rk)));ch.stroke();ch.restore();
+      css(resignPill,{opacity:vis*clamp(rk),left:(xr-280)+'px',top:(FB.y1-40)+'px',transform:`scale(${lerp(.8,1,rk)})`,transformOrigin:'100% 50%'})}
+    ch.restore();
+    show(fallTag,vis*eOut(P(t,1.1,1.4)),{dx:-30});
+    css(fallCtr,{opacity:vis});fallCtr.textContent=money(FALL[Math.floor(k*(FALL.length-1)+1e-6)][2]); // real closes only, never interpolated
+    show(peakTag,vis*eOut(P(t,1.25,1.55)),{dx:30});
+    const hk=eBack(P(t,3.05,3.4));css(fallHero,{opacity:vis*clamp(P(t,3.05,3.15)),transform:`scale(${lerp(1.35,1,hk)})`,transformOrigin:'0 50%',filter:hk<1?`blur(${(1-clamp(hk))*12}px)`:'none'});
+    css(fallHeroTag,{left:(70+fallHero.offsetWidth+28)+'px'});show(fallHeroTag,vis*eOut(P(t,3.2,3.45)),{dx:-20});
+  }
+
+  // ===== C · TURN 3.6–6.0: the portrait, locked on =====
+  if(t>=3.55&&t<6.05){
+    const vis=eOut(P(t,3.58,3.95));
+    const s=lerp(1.04,1.16,eIO(P(t,3.6,6.0)))*lerp(1,1.04,eIn(P(t,5.5,6.0)));
+    css(photoWrap,{opacity:vis*(1-P(t,5.96,6.02))});css(photo,{transform:`scale(${s}) translateX(${lerp(-10,10,P(t,3.6,6))}px)`,filter:`blur(${(1-vis)*22}px) brightness(${lerp(1,1.25,P(t,5.6,6))})`});
+    // bracket locks onto the face (face ≈ x 230–860, y 380–1060 in the photo frame)
+    const lk=eBack(P(t,3.85,4.35));const bx=lerp(60,250,lk),by=lerp(300,410,lk),bw=lerp(960,580,lk),bh=lerp(1000,600,lk);
+    css(box,{opacity:clamp(P(t,3.85,3.95))*(1-P(t,5.9,6)),left:bx+'px',top:by+'px',width:bw+'px',height:bh+'px'});
+    revealWords(wA,t,4.15,.09,.36);css(turnA,{opacity:1-P(t,5.9,6)});
+    revealWords(wB,t,4.75,.08,.36);css(turnB,{opacity:1-P(t,5.9,6)});
+    const pk=eBack(P(t,5.25,5.55));css(turnTag,{opacity:clamp(P(t,5.25,5.32))*(1-P(t,5.9,6)),transform:`scale(${lerp(.6,1,pk)})`,transformOrigin:'0 50%'});
+    gridA=1-vis*.6;
+  }
+
+  // ===== D · LAUNCH 6.0–10.5 =====
+  if(t>=5.98&&t<10.62){
+    const out=eIn(P(t,10.36,10.6));
+    const vis=1-out;
+    ch.save();ch.globalAlpha=vis;
+    // camera: zoom punch on entry, then tilt up with the rocket; whip left on exit
+    const punch=lerp(1.12,1,eQuint(P(t,6.0,6.5)));const tilt=lerp(60,-10,eIO(P(t,6.05,8.4)));
+    ch.translate(-out*700,0);ch.translate(540,900);ch.scale(punch,punch);ch.translate(-540,-900+tilt);
+    dashH(ly(FRI),LB.x0,LB.x1,'#ffffff',.4);
+    glowLine(LD,'rgba(242,255,246,0.55)',4,false);
+    dot(LD[7][0],LD[7][1],7,'#ffffff',.9);
+    // the gap: a vertical streak from Friday's close to Monday's open
+    const g=eExp(P(t,6.12,6.7));const gx=LD[7][0]+16,gy0=LD[7][1],gy1=lerp(gy0,LI[0][1],g);
+    const gap=[[LD[7][0],gy0,FRI],[LI[0][0],gy1,lerp(FRI,LI[0][2],g)]];
+    if(g>0)glowLine(gap,'#3dff8e',5,true);
+    const ik=eIO(P(t,6.7,8.4));const ipts=g>=1?partial(LI,ik):[];
+    if(ipts.length>1)glowLine(ipts,'#3dff8e',5,true);
+    const head=ipts.length?ipts[ipts.length-1]:gap[1];
+    sparks(t,tb=>{if(tb<6.7){const gg=eExp(P(tb,6.12,6.7));return [lerp(LD[7][0],LI[0][0],gg),lerp(gy0,LI[0][1],gg)]}const p=partial(LI,eIO(P(tb,6.7,8.4)));const h=p[p.length-1];return [h[0],h[1]]},6.15,8.4);
+    if(g>0){const pulse=1+.25*Math.sin(t*9);dot(head[0],head[1],11*pulse,'#3dff8e')}
+    // breather: a soft light bloom on the head once landed
+    if(t>8.4){const b=ch.createRadialGradient(head[0],head[1],0,head[0],head[1],220);b.addColorStop(0,`rgba(61,255,142,${.25*(1-out)})`);b.addColorStop(1,'rgba(0,0,0,0)');ch.fillStyle=b;ch.fillRect(head[0]-240,head[1]-240,480,480)}
+    ch.restore();
+    const tx=-out*700;
+    show(launchTag,vis*eOut(P(t,6.1,6.4)),{dx:-30});css(launchTag,{transform:`translateX(${tx}px)`});
+    css(launchCtr,{opacity:vis,transform:`translateX(${tx}px)`});launchCtr.textContent=money(g<1?FRI:LI[Math.floor(ik*(LI.length-1)+1e-6)][2]); // real 5-min bars only
+    if(t>8.4)launchCtr.textContent=money(NOW);
+    css(launchCtr,{color:g>0?'var(--neon)':'var(--ink)'});
+    show(friTag,vis*eOut(P(t,6.0,6.3))*(1-P(t,8.2,8.6)*.4));css(friTag,{transform:`translateX(${tx}px)`});
+    const hk=eBack(P(t,8.45,8.85));css(launchHero,{opacity:vis*clamp(P(t,8.45,8.55)),transform:`translateX(${tx}px) scale(${lerp(1.5,1,hk)*lerp(1,1.04,P(t,8.85,10.4))})`,transformOrigin:'0 60%',filter:hk<1?`blur(${(1-clamp(hk))*16}px)`:'none'});
+    css(launchHeroTag,{left:(70+launchHero.offsetWidth+28)+'px'});show(launchHeroTag,vis*eOut(P(t,8.9,9.2)),{dx:-20});css(launchHeroTag,{transform:`translateX(${tx}px)`});
+  }
+
+  // ===== E · VALUE 10.4–12.95 =====
+  if(t>=10.4&&t<13.05){
+    const inK=eQuint(P(t,10.42,10.85)),out=eIn(P(t,12.8,13.0));const tx=(1-inK)*700;
+    const vis=(1-out);
+    const H=700/MCAP_NOW; // px per $bn
+    const fk=eQuint(P(t,10.55,11.15)),nk=eQuint(P(t,10.8,11.55));
+    const hF=MCAP_FRI*H*fk,hN=MCAP_NOW*H*nk;
+    css(barF,{opacity:vis*inK,height:hF*(1-out)+'px',transform:`translateX(${tx}px)`});
+    css(barN,{opacity:vis*inK,height:hN*(1-out)+'px',transform:`translateX(${tx}px)`});
+    show(lblF,vis*inK*eOut(P(t,10.7,11.0)));show(lblN,vis*eOut(P(t,11.0,11.3)));
+    const lv=eOut(P(t,11.5,11.9));css(levelLine,{opacity:vis*lv*.9,top:(1300-MCAP_FRI*H)+'px',width:lerp(250,600,lv)+'px'});
+    show(valTag,vis*eOut(P(t,10.5,10.8)),{dx:30});
+    const ck=eOut(P(t,11.5,12.2));css(valHero,{opacity:vis*clamp(P(t,11.45,11.55)),transform:`scale(${lerp(1.08,1,ck)})`,transformOrigin:'0 50%'});valHero.textContent='$'+Math.round(ADDED*ck)+' bn';
+    show(inrTag,vis*eOut(P(t,12.15,12.45)),{dy:-16});
+  }
+
+  // ===== F · END 12.9–15 =====
+  if(t>=12.85){
+    const ek=eOut(P(t,12.95,13.4));
+    show(logo,ek,{dx:-30,blur:16});
+    const hk=eBack(P(t,13.15,13.6));css(endHero,{opacity:clamp(P(t,13.15,13.25)),transform:`scale(${lerp(1.3,1,hk)*lerp(1,1.03,P(t,13.6,15))})`,transformOrigin:'0 50%',filter:hk<1?`blur(${(1-clamp(hk))*14}px)`:'none'});
+    show(endSub,eOut(P(t,13.7,14.0)),{dy:-18});
+    show(brand,eOut(P(t,13.95,14.2)));
+    // a neon underline draws under the title, then the peak level as a faint dashed line far above
+    const uk=eQuint(P(t,13.45,14.0));glowLine([[70,1185],[lerp(70,700,uk),1185]],'#3dff8e',4,true);
+  }
+
+  drawBg(t,gridA);
+  drawFx(t,frame);
+};
+// cached word split for the hook sub
+let _hw=null;function words1(n){return _hw||(_hw=words(n))}
+window.READY=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))).then(()=>{R(0);return true});
+</script></body></html>

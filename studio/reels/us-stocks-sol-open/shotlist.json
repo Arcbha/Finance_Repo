@@ -1,0 +1,27 @@
+{
+ "slug": "us-stocks-sol-open",
+ "theme": "paper",
+ "opener": {"style": "editorial", "parent": "us-stocks-sol", "why": "personal, long-term money: your US gain comes home in rupees"},
+ "duration": 3.0,
+ "captions": {"style": "play", "rotation": ["posterMute"]},
+ "signature": "PosterOpen",
+ "novelty": [
+  {"id": "poster-open-editorial", "kind": "shot", "what": "3 s poster opener, EDITORIAL: cream paper, serif italic 'comes home in' over a heavy Anton 'RUPEES' behind a cut-out folded 500-rupee note, green hills with a small lit house, a spinning stamp with the worked example"}
+ ],
+ "motionRef": [
+  {"card": "ig-DeUeBaQiYEl", "ref": [19.0, 23.0], "reel": "PosterOpen", "what": "EDITORIAL poster build: ground and land, subject, serif line writes on, display word slides behind, corner marks"}
+ ],
+ "shots": [
+  {"type": "PosterOpen",
+   "props": {"style": "editorial",
+    "subject": {"src": "assets/photo-note-cutout.png", "x": 480, "y": 880, "w": 860, "rot": -5},
+    "head": ["comes home in", "RUPEES"],
+    "metaA": "figures:example_usd_gain_pct",
+    "metaB": "figures:example_inr_gain_pct",
+    "meta": {"handle": "@rupeemechanics",
+     "date": "30 Oct 2026",
+     "tags": ["Your US-stock gain", "USD → INR"],
+     "ring": "IN $ %A:pctv% · IN ₹ %B:pctv% · "}},
+   "anchors": {"in": "t:0", "head": "word:falling-0.1"}}
+ ]
+}

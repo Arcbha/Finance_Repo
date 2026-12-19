@@ -1,0 +1,25 @@
+✓ Size: 1080×1350
+✓ Type style: Fraunces + Inter · no squeezed type
+✓ Cover typography: grid-safe headline with stable strokes at 360 px
+✓ Picture resolution: 1 picture(s), none blown up past ×1.25
+✓ Fonts: all loaded
+✓ Text roles: 3 measured
+✓ Text in frame: all inside
+✓ Figures cited: every figure has a source
+✓ Credit: no photo
+✓ Size 4:5: 1080×1350
+✓ One focal point: 1 data-hero · The Fed raised. India's 
+✓ Depth (not flat): flat 8% · cinema 2.93
+✓ Grid crop: all text ≥ 54 px from the sides
+✓ Carousel chrome zones: top bar + footer left to the carousel
+◦ Cover budget: 13 words · 2 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
+✓ Cover test: 5/5 · The Fed raised; Nifty shed 0.94%, so the Indian close paid for the Fed's tone today
+✓ Cover story: mix · shows: a folk orchard where one tree's fall is selective: two branches stripped, the rest full, a watcher's head at the frame's bottom edge
+✓ Cover route: direct · last: evening-2026-12-09-cover direct, midday-2026-12-10-cover abstract
+✓ Editor art kept: reimagine · folk gouache illustration on paper · fresh: the editor's wolf becomes the bear; the drop is selective — two branches strippe
+✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
+✓ No box behind Swipe: the footer sits on the picture
+✓ Data becomes a world: a celadon daylight orchard: hedge row, rail band, one slim folk tree with a small arched tower for a trunk · number: −0.94%
+◦ Taste references: unknown: studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-44-postmarket-2026-12-10.jpg, studio/editor-assets/postmarket-2026-12-10/cover-bm-20261128-191440-shots-02-postmarket-2026-12-10.jpg  → taste signal: fix it or say in notes.md why the poster is better without it · learn mode starts from ≥ 1 studied reference card (references/index.json, tag poster) or an image path
+◦ New move: selective fall as bare branches on one folk tree — the orchard shows which side of the index paid while the crown stays full (no chart, no arrows)  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
+✓ Rotation: vs midday-2026-12-10-cover: different

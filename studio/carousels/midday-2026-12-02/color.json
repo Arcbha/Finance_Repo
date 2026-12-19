@@ -1,0 +1,162 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Friday's 25 vs 50 bps is a two-way, mid-size call (Nifty -0.98% into the meeting, banks -2%, LIC HF +3%): tense but not a crash, so a hot berry-magenta, not alarm red",
+  "news": "policy / rate decision made personal (EMI maths): a light printed-slip ground, one hot accent for the rupee cost",
+  "brand": "no brand owns it; HDFC/SBI/ICICI blues stay in logo plates only",
+  "sector": "banks and housing lenders: butter-yellow deposit slip, ink and berry stamp, teal for the lender's margin",
+  "moment": "midday before MPC Friday; no clock or dawn world",
+  "hook_word": "PAYS: a berry-magenta stamp, the colour of a bill"
+ },
+ "seeds": {
+  "used": [
+   "p0466"
+  ],
+  "how": "p0466 gave the pink + butter pairing: butter lifted to a deposit-slip ground, pink deepened to a berry stamp (C8156A) under 5% of the frame, its lime dropped for a deep teal counter of my own. Not light-fog or jade like today's pre-market."
+ },
+ "theme": "deposit-slip-berry",
+ "accent": "#C8156A",
+ "counter": "#0B6B66",
+ "ground": [
+  "#FFF4BE",
+  "#FBE592"
+ ],
+ "type": "#2A1030",
+ "type_soft": "#5A3A58",
+ "plate": "#FFFBE6",
+ "tint": "#F2D774",
+ "hairline": "rgba(42,16,48,0.18)",
+ "gain": "#0B6B66",
+ "loss": "#C8156A",
+ "grade_vf": "eq=contrast=1.05:saturation=1.06:gamma=1.0,colorbalance=rs=0.02:bs=0.01:rh=0.02:bh=-0.02,vignette=PI/8,noise=alls=3:allf=t",
+ "explainer": {
+  "ground": [
+   "#2B0F2E",
+   "#3A1640"
+  ],
+  "type": "#F4F0FF",
+  "accent_role": "berry lifts to hot pink FF6FAE as ink/line on the plum slides",
+  "counter_role": "teal lifts to 4FD3C8 for the lender's margin"
+ },
+ "options": {
+  "b": {
+   "theme": "rate-card-ice",
+   "accent": "#B8470A",
+   "counter": "#0C4F7A",
+   "ground": [
+    "#DDF1FF",
+    "#C4E4F8"
+   ],
+   "type": "#10263A",
+   "type_soft": "#46647C",
+   "plate": "#F3FAFF",
+   "tint": "#9CCDEE",
+   "explainer": {
+    "ground": [
+     "#0F2A44",
+     "#173A5C"
+    ],
+    "type": "#EEF7FF",
+    "accent": "#FF8A47",
+    "counter": "#7FD6F2"
+   },
+   "seeds": {
+    "used": [
+     "p0459"
+    ],
+    "how": "p0459 gave the powder-sky blue, lifted to an ice ground; burnt-orange accent is my own"
+   }
+  }
+ },
+ "slides": {
+  "2": {
+   "palette": {
+    "ground": "#FFF4BE",
+    "accent": "#C8156A"
+   },
+   "ink": "#2A1030"
+  },
+  "3": {
+   "palette": {
+    "ground": "#FBE592",
+    "accent": "#C8156A"
+   },
+   "ink": "#2A1030"
+  },
+  "4": {
+   "palette": {
+    "ground": "#FFF4BE",
+    "accent": "#0B6B66"
+   },
+   "ink": "#2A1030"
+  },
+  "5": {
+   "palette": {
+    "ground": "#2B0F2E",
+    "accent": "#FF6FAE"
+   },
+   "ink": "#F4F0FF"
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFF4BE",
+    "accent": "#C8156A"
+   },
+   "ink": "#2A1030"
+  },
+  "7": {
+   "palette": {
+    "ground": "#2B0F2E",
+    "accent": "#4FD3C8"
+   },
+   "ink": "#F4F0FF"
+  },
+  "8": {
+   "palette": {
+    "ground": "#FFF4BE",
+    "accent": "#C8156A"
+   },
+   "ink": "#2A1030"
+  },
+  "9": {
+   "palette": {
+    "ground": "#FBE592",
+    "accent": "#C8156A"
+   },
+   "ink": "#2A1030"
+  }
+ },
+ "why": "Light butter ground breaks the dark run; one berry stamp = who pays; teal = the lender's margin; plum flip for the pipe slides. Type 13:1+, berry 5:1.",
+ "approved": [
+  "#C8156A",
+  "#0B6B66",
+  "#FFF4BE",
+  "#FBE592",
+  "#2A1030",
+  "#5A3A58",
+  "#FFFBE6",
+  "#F2D774",
+  "#2B0F2E",
+  "#3A1640",
+  "#FF6FAE",
+  "#4FD3C8",
+  "#F4F0FF",
+  "rgba(42,16,48,0.18)",
+  "#FFFFFF",
+  "#000000",
+  "#B8470A",
+  "#0C4F7A",
+  "#DDF1FF",
+  "#C4E4F8",
+  "#10263A",
+  "#46647C",
+  "#F3FAFF",
+  "#9CCDEE",
+  "#0F2A44",
+  "#173A5C",
+  "#FF8A47",
+  "#7FD6F2",
+  "#EEF7FF",
+  "rgba(16,38,58,0.18)"
+ ]
+}

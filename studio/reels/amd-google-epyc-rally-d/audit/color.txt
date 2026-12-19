@@ -1,0 +1,11 @@
+PASS · colour · amd-google-epyc-rally-d
+✓ Black point · L* p2 0.8 · want ≤ 5.5 (real blacks, not lifted grey)
+✓ Contrast · 94.5 (L* 0.8–95.3) · want ≥ 66.6
+✓ Accent families · lime 100% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
+✓ Accent share · 0.2% of pixels (neon 0.2%) · want 0–31%
+✓ Mids not muddy · mid chroma 6.0 · want ≥ 0.0 (or a deliberate monochrome grade, said in COLOR.md)
+· Grade · temp b* +5.1 · tint a* -1.5 · shadows a,b [-0.4, 2.2] · highlights a,b [-1.8, 7.1] · darkness 96%
+· Palette · #060402 76% #0a0e08 19% #eeede7 3% #797973 1% #373932 1% #cae346 0%
+✓ Palette novelty · accent #D2F23C ground #0D0D0C · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
+✓ Not a reference's palette · extends the references, doesn't copy them · want ΔE ≥ 8 from every reference colour
+· Monochrome declared in color.json — accent share ≥ 0.1 % and muddy-mids relaxed (one signal colour by design)

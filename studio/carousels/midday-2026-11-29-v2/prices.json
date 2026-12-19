@@ -1,0 +1,32 @@
+{
+  "currency": "INR",
+  "window": "week ended Fri 27 Nov 2026 (NSE closed Sun 29 Nov; 24 Nov no session in either source)",
+  "series": {
+    "TCS": {"display": "Tata Consultancy Services", "points": [{"date": "2026-11-20", "close": 2376.20}, {"date": "2026-11-23", "close": 2460.00}, {"date": "2026-11-25", "close": 2517.30}, {"date": "2026-11-26", "close": 2640.30}, {"date": "2026-11-27", "close": 2572.50}]},
+    "TATACHEM": {"display": "Tata Chemicals", "points": [{"date": "2026-11-20", "close": 639.30}, {"date": "2026-11-23", "close": 652.05}, {"date": "2026-11-25", "close": 663.10}, {"date": "2026-11-26", "close": 664.95}, {"date": "2026-11-27", "close": 662.05}]},
+    "TATASTEEL": {"display": "Tata Steel", "points": [{"date": "2026-11-20", "close": 178.00}, {"date": "2026-11-23", "close": 163.00}, {"date": "2026-11-25", "close": 159.30}, {"date": "2026-11-26", "close": 163.54}, {"date": "2026-11-27", "close": 163.94}]},
+    "TMPV": {"display": "Tata Motors Passenger Vehicles", "points": [{"date": "2026-11-20", "close": 266.35}, {"date": "2026-11-23", "close": 259.00}, {"date": "2026-11-25", "close": 262.10}, {"date": "2026-11-26", "close": 262.00}, {"date": "2026-11-27", "close": 258.00}]},
+    "TITAN": {"display": "Titan Company", "points": [{"date": "2026-11-20", "close": 4620.00}, {"date": "2026-11-23", "close": 4680.00}, {"date": "2026-11-25", "close": 4686.60}, {"date": "2026-11-26", "close": 4631.10}, {"date": "2026-11-27", "close": 4675.30}]},
+    "TATAINVEST": {"display": "Tata Investment Corporation", "points": [{"date": "2026-11-20", "close": 582.65}, {"date": "2026-11-23", "close": 586.95}, {"date": "2026-11-25", "close": 582.20}, {"date": "2026-11-26", "close": 581.25}, {"date": "2026-11-27", "close": 579.75}]},
+    "NIFTY50": {"display": "Nifty 50", "points": [{"date": "2026-11-20", "close": 25800.60}, {"date": "2026-11-23", "close": 25349.65}, {"date": "2026-11-25", "close": 25819.25}, {"date": "2026-11-26", "close": 25884.50}, {"date": "2026-11-27", "close": 25607.20}]}
+  },
+  "checks": [
+    {"symbol": "TCS", "date": "2026-11-20", "nse": 2376.20, "yahoo": 2376.20},
+    {"symbol": "TCS", "date": "2026-11-27", "nse": 2572.50, "yahoo": 2572.50},
+    {"symbol": "TATACHEM", "date": "2026-11-20", "nse": 639.30, "yahoo": 639.30},
+    {"symbol": "TATACHEM", "date": "2026-11-27", "nse": 662.05, "yahoo": 662.05},
+    {"symbol": "TATASTEEL", "date": "2026-11-20", "nse": 178.00, "yahoo": 178.00},
+    {"symbol": "TATASTEEL", "date": "2026-11-27", "nse": 163.94, "yahoo": 163.94},
+    {"symbol": "TMPV", "date": "2026-11-20", "nse": 266.35, "yahoo": 266.35},
+    {"symbol": "TMPV", "date": "2026-11-27", "nse": 258.00, "yahoo": 258.00},
+    {"symbol": "TITAN", "date": "2026-11-20", "nse": 4620.00, "yahoo": 4620.00},
+    {"symbol": "TITAN", "date": "2026-11-27", "nse": 4675.30, "yahoo": 4675.30},
+    {"symbol": "TATAINVEST", "date": "2026-11-20", "nse": 582.65, "yahoo": 582.65},
+    {"symbol": "TATAINVEST", "date": "2026-11-27", "nse": 579.75, "yahoo": 579.75},
+    {"symbol": "NIFTY50", "date": "2026-11-20", "nse": 25800.60, "yahoo": 25800.60},
+    {"symbol": "NIFTY50", "date": "2026-11-27", "nse": 25607.20, "yahoo": 25607.20}
+  ],
+  "corporateActions": "none in window (Yahoo events: none)",
+  "sources": {"nse": "nsearchives.nseindia.com BhavCopy_NSE_CM_0_0_0_20261120/20261127 + ind_close_all_20112026/27112026", "yahoo": "query1.finance.yahoo.com v8 chart (.NS, ^NSEI)"},
+  "figures": {}
+}

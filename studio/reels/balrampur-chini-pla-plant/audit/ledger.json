@@ -1,0 +1,105 @@
+{
+ "pass": true,
+ "used": {
+  "director": {
+   "hook_leader": [
+    "gravity pour sugar grains rain from abov"
+   ],
+   "hook_impact": [
+    "melt and draw the sugar heap liquefies p"
+   ],
+   "hook_ground": [
+    "molasses syrup darkness aubergine brown "
+   ],
+   "hook_exit": [
+    "nozzle line split a light line runs out "
+   ],
+   "theme": [
+    "noir"
+   ],
+   "background": [
+    "molasses-deep"
+   ],
+   "caption_style": [
+    "caption-glaze"
+   ],
+   "signature": [
+    "MeltHook"
+   ],
+   "novelty": [
+    "sugar-melt-hook",
+    "molasses-deep",
+    "caption-glaze",
+    "fabrication-printbed",
+    "nozzle-line-split",
+    "z-rail-spine",
+    "revenue-silo-cutaway",
+    "bed-tip-edge-on"
+   ],
+   "broll_kinds": [
+    "full"
+   ],
+   "local_shots": [
+    "MeltHook",
+    "PlantBeat",
+    "PlantSection",
+    "PrintBed"
+   ]
+  },
+  "colorist": {
+   "accent_family": [
+    "pink"
+   ],
+   "accent": [
+    "#ff3d8b"
+   ],
+   "ground_family": [
+    "dark-neutral"
+   ],
+   "grade": [
+    "shadows warm · highlights cool · grain · vignette"
+   ]
+  },
+  "transitioner": {
+   "handoff_curve": [],
+   "hook_exit": [
+    "nozzle line split a light line runs out "
+   ]
+  },
+  "pacer": {
+   "rhythm": []
+  },
+  "storyteller": {
+   "angle": [
+    "advice"
+   ],
+   "hook_open": [
+    "balrampur chini a"
+   ],
+   "cta": [
+    "is that bet already in the share price tell me below"
+   ],
+   "last_line": [
+    "so today this"
+   ]
+  },
+  "explainer-director": {
+   "language": [
+    "fabrication"
+   ],
+   "turn_device": [],
+   "carrier": [
+    "a machine making the thing: a print head"
+   ]
+  },
+  "setpiece-director": {
+   "industry_device": [
+    "an orthographic night cutaway"
+   ],
+   "set_piece": [
+    "PlantSection"
+   ]
+  }
+ },
+ "repeats": []
+}

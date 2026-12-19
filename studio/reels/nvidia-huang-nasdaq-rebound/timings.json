@@ -1,0 +1,875 @@
+{
+  "source": "estimate",
+  "scriptHash": "6e3fb110f7f6",
+  "voiceOffset": 0.35,
+  "voiceEnd": 48.309,
+  "duration": 50.509,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 8.153
+    },
+    {
+      "id": "context",
+      "start": 8.153,
+      "end": 11.943
+    },
+    {
+      "id": "proof",
+      "start": 11.943,
+      "end": 24.466
+    },
+    {
+      "id": "turn",
+      "start": 24.466,
+      "end": 34.805
+    },
+    {
+      "id": "sowhat",
+      "start": 34.805,
+      "end": 41.032
+    },
+    {
+      "id": "end",
+      "start": 41.032,
+      "end": 50.509
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "If you own Nvidia from India, Monday *hurt*.",
+      "start": 0.35,
+      "end": 3.099
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "The Nasdaq *^rose*,",
+      "start": 3.488,
+      "end": 4.597
+    },
+    {
+      "index": 2,
+      "beat": "hook",
+      "text": "but Nvidia fell",
+      "start": 4.9,
+      "end": 5.903
+    },
+    {
+      "index": 3,
+      "beat": "hook",
+      "text": "*_almost 9%* at one point.",
+      "start": 6.092,
+      "end": 7.526
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "Even its rivals, AMD and Broadcom, went *^up*.",
+      "start": 8.273,
+      "end": 11.44
+    },
+    {
+      "index": 5,
+      "beat": "proof",
+      "text": "According to reports,",
+      "start": 12.063,
+      "end": 13.479
+    },
+    {
+      "index": 6,
+      "beat": "proof",
+      "text": "US officials suspect a woman close to its boss,",
+      "start": 13.556,
+      "end": 16.737
+    },
+    {
+      "index": 7,
+      "beat": "proof",
+      "text": "*Jensen Huang*,",
+      "start": 16.79,
+      "end": 17.698
+    },
+    {
+      "index": 8,
+      "beat": "proof",
+      "text": "of passing information to China.",
+      "start": 18.06,
+      "end": 20.103
+    },
+    {
+      "index": 9,
+      "beat": "proof",
+      "text": "So on Sunday, the board opened an *investigation*.",
+      "start": 20.8,
+      "end": 23.876
+    },
+    {
+      "index": 10,
+      "beat": "turn",
+      "text": "China *denies* it,",
+      "start": 24.586,
+      "end": 25.711
+    },
+    {
+      "index": 11,
+      "beat": "turn",
+      "text": "and the board, in its words,",
+      "start": 26.048,
+      "end": 27.979
+    },
+    {
+      "index": 12,
+      "beat": "turn",
+      "text": "has no reason to believe",
+      "start": 28.041,
+      "end": 29.604
+    },
+    {
+      "index": 13,
+      "beat": "turn",
+      "text": "secrets were compromised.",
+      "start": 29.667,
+      "end": 31.211
+    },
+    {
+      "index": 14,
+      "beat": "turn",
+      "text": "But on Monday, investors sold *_anyway*.",
+      "start": 31.756,
+      "end": 34.17
+    },
+    {
+      "index": 15,
+      "beat": "sowhat",
+      "text": "If you hold a Nasdaq 100 fund,",
+      "start": 34.925,
+      "end": 36.991
+    },
+    {
+      "index": 16,
+      "beat": "sowhat",
+      "text": "Nvidia's in it *too*,",
+      "start": 37.044,
+      "end": 38.287
+    },
+    {
+      "index": 17,
+      "beat": "sowhat",
+      "text": "but the index still went *^up*.",
+      "start": 38.633,
+      "end": 40.428
+    },
+    {
+      "index": 18,
+      "beat": "end",
+      "text": "A fund can absorb one company's bad weekend.",
+      "start": 41.152,
+      "end": 43.943
+    },
+    {
+      "index": 19,
+      "beat": "end",
+      "text": "A single stock *can't*.",
+      "start": 44.356,
+      "end": 45.672
+    },
+    {
+      "index": 20,
+      "beat": "end",
+      "text": "Stock or fund?",
+      "start": 46.311,
+      "end": 47.181
+    },
+    {
+      "index": 21,
+      "beat": "end",
+      "text": "Comment below.",
+      "start": 47.44,
+      "end": 48.309
+    }
+  ],
+  "words": [
+    {
+      "text": "If",
+      "start": 0.35,
+      "end": 0.52,
+      "clause": 0
+    },
+    {
+      "text": "you",
+      "start": 0.543,
+      "end": 0.77,
+      "clause": 0
+    },
+    {
+      "text": "own",
+      "start": 0.802,
+      "end": 1.029,
+      "clause": 0
+    },
+    {
+      "text": "Nvidia",
+      "start": 1.061,
+      "end": 1.463,
+      "clause": 0
+    },
+    {
+      "text": "from",
+      "start": 1.518,
+      "end": 1.805,
+      "clause": 0
+    },
+    {
+      "text": "India,",
+      "start": 1.844,
+      "end": 2.294,
+      "clause": 0
+    },
+    {
+      "text": "Monday",
+      "start": 2.355,
+      "end": 2.758,
+      "clause": 0
+    },
+    {
+      "text": "hurt.",
+      "start": 2.813,
+      "end": 3.099,
+      "clause": 0
+    },
+    {
+      "text": "The",
+      "start": 3.488,
+      "end": 3.716,
+      "clause": 1
+    },
+    {
+      "text": "Nasdaq",
+      "start": 3.747,
+      "end": 4.15,
+      "clause": 1
+    },
+    {
+      "text": "rose,",
+      "start": 4.205,
+      "end": 4.597,
+      "clause": 1
+    },
+    {
+      "text": "but",
+      "start": 4.9,
+      "end": 5.128,
+      "clause": 2
+    },
+    {
+      "text": "Nvidia",
+      "start": 5.159,
+      "end": 5.562,
+      "clause": 2
+    },
+    {
+      "text": "fell",
+      "start": 5.617,
+      "end": 5.903,
+      "clause": 2
+    },
+    {
+      "text": "almost",
+      "start": 6.092,
+      "end": 6.495,
+      "clause": 3
+    },
+    {
+      "text": "9%",
+      "start": 6.55,
+      "end": 6.709,
+      "clause": 3
+    },
+    {
+      "text": "at",
+      "start": 6.73,
+      "end": 6.9,
+      "clause": 3
+    },
+    {
+      "text": "one",
+      "start": 6.923,
+      "end": 7.151,
+      "clause": 3
+    },
+    {
+      "text": "point.",
+      "start": 7.182,
+      "end": 7.526,
+      "clause": 3
+    },
+    {
+      "text": "Even",
+      "start": 8.273,
+      "end": 8.56,
+      "clause": 4
+    },
+    {
+      "text": "its",
+      "start": 8.599,
+      "end": 8.827,
+      "clause": 4
+    },
+    {
+      "text": "rivals,",
+      "start": 8.858,
+      "end": 9.366,
+      "clause": 4
+    },
+    {
+      "text": "A",
+      "start": 9.436,
+      "end": 9.594,
+      "clause": 4
+    },
+    {
+      "text": "M",
+      "start": 9.616,
+      "end": 9.774,
+      "clause": 4
+    },
+    {
+      "text": "D",
+      "start": 9.796,
+      "end": 9.954,
+      "clause": 4
+    },
+    {
+      "text": "and",
+      "start": 9.976,
+      "end": 10.203,
+      "clause": 4
+    },
+    {
+      "text": "Broadcom,",
+      "start": 10.234,
+      "end": 10.86,
+      "clause": 4
+    },
+    {
+      "text": "went",
+      "start": 10.945,
+      "end": 11.231,
+      "clause": 4
+    },
+    {
+      "text": "up.",
+      "start": 11.27,
+      "end": 11.44,
+      "clause": 4
+    },
+    {
+      "text": "According",
+      "start": 12.063,
+      "end": 12.641,
+      "clause": 5
+    },
+    {
+      "text": "to",
+      "start": 12.72,
+      "end": 12.889,
+      "clause": 5
+    },
+    {
+      "text": "reports,",
+      "start": 12.912,
+      "end": 13.479,
+      "clause": 5
+    },
+    {
+      "text": "US",
+      "start": 13.556,
+      "end": 13.726,
+      "clause": 6
+    },
+    {
+      "text": "officials",
+      "start": 13.749,
+      "end": 14.327,
+      "clause": 6
+    },
+    {
+      "text": "suspect",
+      "start": 14.406,
+      "end": 14.867,
+      "clause": 6
+    },
+    {
+      "text": "a",
+      "start": 14.93,
+      "end": 15.089,
+      "clause": 6
+    },
+    {
+      "text": "woman",
+      "start": 15.11,
+      "end": 15.455,
+      "clause": 6
+    },
+    {
+      "text": "close",
+      "start": 15.502,
+      "end": 15.846,
+      "clause": 6
+    },
+    {
+      "text": "to",
+      "start": 15.893,
+      "end": 16.063,
+      "clause": 6
+    },
+    {
+      "text": "its",
+      "start": 16.086,
+      "end": 16.314,
+      "clause": 6
+    },
+    {
+      "text": "boss,",
+      "start": 16.345,
+      "end": 16.737,
+      "clause": 6
+    },
+    {
+      "text": "Jensen",
+      "start": 16.79,
+      "end": 17.193,
+      "clause": 7
+    },
+    {
+      "text": "Huang,",
+      "start": 17.248,
+      "end": 17.698,
+      "clause": 7
+    },
+    {
+      "text": "of",
+      "start": 18.06,
+      "end": 18.229,
+      "clause": 8
+    },
+    {
+      "text": "passing",
+      "start": 18.252,
+      "end": 18.713,
+      "clause": 8
+    },
+    {
+      "text": "information",
+      "start": 18.776,
+      "end": 19.471,
+      "clause": 8
+    },
+    {
+      "text": "to",
+      "start": 19.566,
+      "end": 19.735,
+      "clause": 8
+    },
+    {
+      "text": "China.",
+      "start": 19.758,
+      "end": 20.103,
+      "clause": 8
+    },
+    {
+      "text": "So",
+      "start": 20.8,
+      "end": 20.969,
+      "clause": 9
+    },
+    {
+      "text": "on",
+      "start": 20.993,
+      "end": 21.162,
+      "clause": 9
+    },
+    {
+      "text": "Sunday,",
+      "start": 21.185,
+      "end": 21.694,
+      "clause": 9
+    },
+    {
+      "text": "the",
+      "start": 21.763,
+      "end": 21.991,
+      "clause": 9
+    },
+    {
+      "text": "board",
+      "start": 22.022,
+      "end": 22.367,
+      "clause": 9
+    },
+    {
+      "text": "opened",
+      "start": 22.414,
+      "end": 22.817,
+      "clause": 9
+    },
+    {
+      "text": "an",
+      "start": 22.871,
+      "end": 23.041,
+      "clause": 9
+    },
+    {
+      "text": "investigation.",
+      "start": 23.064,
+      "end": 23.876,
+      "clause": 9
+    },
+    {
+      "text": "China",
+      "start": 24.586,
+      "end": 24.931,
+      "clause": 10
+    },
+    {
+      "text": "denies",
+      "start": 24.978,
+      "end": 25.381,
+      "clause": 10
+    },
+    {
+      "text": "it,",
+      "start": 25.436,
+      "end": 25.711,
+      "clause": 10
+    },
+    {
+      "text": "and",
+      "start": 26.048,
+      "end": 26.276,
+      "clause": 11
+    },
+    {
+      "text": "the",
+      "start": 26.307,
+      "end": 26.535,
+      "clause": 11
+    },
+    {
+      "text": "board,",
+      "start": 26.566,
+      "end": 27.016,
+      "clause": 11
+    },
+    {
+      "text": "in",
+      "start": 27.078,
+      "end": 27.247,
+      "clause": 11
+    },
+    {
+      "text": "its",
+      "start": 27.27,
+      "end": 27.498,
+      "clause": 11
+    },
+    {
+      "text": "words,",
+      "start": 27.529,
+      "end": 27.979,
+      "clause": 11
+    },
+    {
+      "text": "has",
+      "start": 28.041,
+      "end": 28.269,
+      "clause": 12
+    },
+    {
+      "text": "no",
+      "start": 28.3,
+      "end": 28.469,
+      "clause": 12
+    },
+    {
+      "text": "reason",
+      "start": 28.492,
+      "end": 28.895,
+      "clause": 12
+    },
+    {
+      "text": "to",
+      "start": 28.95,
+      "end": 29.12,
+      "clause": 12
+    },
+    {
+      "text": "believe",
+      "start": 29.143,
+      "end": 29.604,
+      "clause": 12
+    },
+    {
+      "text": "secrets",
+      "start": 29.667,
+      "end": 30.128,
+      "clause": 13
+    },
+    {
+      "text": "were",
+      "start": 30.191,
+      "end": 30.477,
+      "clause": 13
+    },
+    {
+      "text": "compromised.",
+      "start": 30.517,
+      "end": 31.211,
+      "clause": 13
+    },
+    {
+      "text": "But",
+      "start": 31.756,
+      "end": 31.984,
+      "clause": 14
+    },
+    {
+      "text": "on",
+      "start": 32.015,
+      "end": 32.184,
+      "clause": 14
+    },
+    {
+      "text": "Monday,",
+      "start": 32.208,
+      "end": 32.716,
+      "clause": 14
+    },
+    {
+      "text": "investors",
+      "start": 32.785,
+      "end": 33.363,
+      "clause": 14
+    },
+    {
+      "text": "sold",
+      "start": 33.442,
+      "end": 33.728,
+      "clause": 14
+    },
+    {
+      "text": "anyway.",
+      "start": 33.767,
+      "end": 34.17,
+      "clause": 14
+    },
+    {
+      "text": "If",
+      "start": 34.925,
+      "end": 35.095,
+      "clause": 15
+    },
+    {
+      "text": "you",
+      "start": 35.118,
+      "end": 35.346,
+      "clause": 15
+    },
+    {
+      "text": "hold",
+      "start": 35.377,
+      "end": 35.663,
+      "clause": 15
+    },
+    {
+      "text": "a",
+      "start": 35.702,
+      "end": 35.861,
+      "clause": 15
+    },
+    {
+      "text": "Nasdaq",
+      "start": 35.882,
+      "end": 36.285,
+      "clause": 15
+    },
+    {
+      "text": "100",
+      "start": 36.34,
+      "end": 36.568,
+      "clause": 15
+    },
+    {
+      "text": "fund,",
+      "start": 36.599,
+      "end": 36.991,
+      "clause": 15
+    },
+    {
+      "text": "Nvidia's",
+      "start": 37.044,
+      "end": 37.506,
+      "clause": 16
+    },
+    {
+      "text": "in",
+      "start": 37.568,
+      "end": 37.738,
+      "clause": 16
+    },
+    {
+      "text": "it",
+      "start": 37.761,
+      "end": 37.931,
+      "clause": 16
+    },
+    {
+      "text": "too,",
+      "start": 37.954,
+      "end": 38.287,
+      "clause": 16
+    },
+    {
+      "text": "but",
+      "start": 38.633,
+      "end": 38.86,
+      "clause": 17
+    },
+    {
+      "text": "the",
+      "start": 38.892,
+      "end": 39.119,
+      "clause": 17
+    },
+    {
+      "text": "index",
+      "start": 39.151,
+      "end": 39.495,
+      "clause": 17
+    },
+    {
+      "text": "still",
+      "start": 39.542,
+      "end": 39.887,
+      "clause": 17
+    },
+    {
+      "text": "went",
+      "start": 39.934,
+      "end": 40.22,
+      "clause": 17
+    },
+    {
+      "text": "up.",
+      "start": 40.259,
+      "end": 40.428,
+      "clause": 17
+    },
+    {
+      "text": "A",
+      "start": 41.152,
+      "end": 41.31,
+      "clause": 18
+    },
+    {
+      "text": "fund",
+      "start": 41.332,
+      "end": 41.618,
+      "clause": 18
+    },
+    {
+      "text": "can",
+      "start": 41.657,
+      "end": 41.885,
+      "clause": 18
+    },
+    {
+      "text": "absorb",
+      "start": 41.916,
+      "end": 42.319,
+      "clause": 18
+    },
+    {
+      "text": "one",
+      "start": 42.374,
+      "end": 42.601,
+      "clause": 18
+    },
+    {
+      "text": "company's",
+      "start": 42.633,
+      "end": 43.152,
+      "clause": 18
+    },
+    {
+      "text": "bad",
+      "start": 43.223,
+      "end": 43.451,
+      "clause": 18
+    },
+    {
+      "text": "weekend.",
+      "start": 43.482,
+      "end": 43.943,
+      "clause": 18
+    },
+    {
+      "text": "A",
+      "start": 44.356,
+      "end": 44.515,
+      "clause": 19
+    },
+    {
+      "text": "single",
+      "start": 44.536,
+      "end": 44.939,
+      "clause": 19
+    },
+    {
+      "text": "stock",
+      "start": 44.994,
+      "end": 45.339,
+      "clause": 19
+    },
+    {
+      "text": "can't.",
+      "start": 45.386,
+      "end": 45.672,
+      "clause": 19
+    },
+    {
+      "text": "Stock",
+      "start": 46.311,
+      "end": 46.655,
+      "clause": 20
+    },
+    {
+      "text": "or",
+      "start": 46.702,
+      "end": 46.872,
+      "clause": 20
+    },
+    {
+      "text": "fund?",
+      "start": 46.895,
+      "end": 47.181,
+      "clause": 20
+    },
+    {
+      "text": "Comment",
+      "start": 47.44,
+      "end": 47.902,
+      "clause": 21
+    },
+    {
+      "text": "below.",
+      "start": 47.964,
+      "end": 48.309,
+      "clause": 21
+    }
+  ]
+}

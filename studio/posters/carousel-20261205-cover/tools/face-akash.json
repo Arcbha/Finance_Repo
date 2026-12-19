@@ -1,0 +1,96 @@
+{
+ "keep_hat": {
+  "y_max": 0
+ },
+ "transfer": 0.65,
+ "contrast": 1.2,
+ "hi_from": 0.55,
+ "hi_amt": 0.6,
+ "lo_from": 0.36,
+ "lo_amt": 0.55,
+ "kuwahara": 2,
+ "soften": 0.6,
+ "line_amt": 0.4,
+ "feather": 1.5,
+ "contour": 0.5,
+ "poster_levels": 7,
+ "poster_amt": 0.3,
+ "ep_passes": 1,
+ "sigma_s": 12,
+ "canny_lo": 40,
+ "canny_hi": 100,
+ "base": "/tmp/car1.png",
+ "out": "/tmp/car2.png",
+ "photo": "studio/posters/carousel-20261205-cover/assets/ref/akash-x4.png",
+ "src_eyes": [
+  [
+   528,
+   388
+  ],
+  [
+   728,
+   388
+  ]
+ ],
+ "dst_eyes": [
+  [
+   361,
+   302
+  ],
+  [
+   386,
+   295
+  ]
+ ],
+ "face": {
+  "cx": 376,
+  "cy": 314,
+  "rx": 25,
+  "ry": 33,
+  "top": 283,
+  "bottom": 348
+ },
+ "widen": 0.08,
+ "bulges": [],
+ "skin_box": [
+  760,
+  400,
+  1000,
+  600
+ ],
+ "exclude_poly": [
+  [
+   [
+    290,
+    262
+   ],
+   [
+    330,
+    240
+   ],
+   [
+    378,
+    280
+   ],
+   [
+    362,
+    300
+   ],
+   [
+    350,
+    318
+   ],
+   [
+    300,
+    305
+   ]
+  ]
+ ],
+ "debug": "/tmp/car2-crop.png",
+ "debug_box": [
+  280,
+  200,
+  480,
+  400
+ ]
+}

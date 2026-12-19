@@ -1,0 +1,80 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "GAIL fell nearly 7% in hours.",
+   "px": 120,
+   "l": 74,
+   "r": 816,
+   "t": 145,
+   "b": 394.59375,
+   "cite": "about 7%: NSE bhavcopy 14 Dec close 200.88 to intraday low 187.52 (Yahoo GAIL.NS 15 Dec) = -6.64%; Mint 15 Dec reports around 7%",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Big Shoulders Display"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "sub",
+   "text": "One global broker cut GAIL to “neutral”, as reported.",
+   "px": 44,
+   "l": 74,
+   "r": 980,
+   "t": 1082,
+   "b": 1192,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c2.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 74,
+   "r": 696,
+   "t": 135,
+   "b": 279,
+   "family": "\"Big Shoulders Display\"",
+   "bridge": 3.73
+  },
+  {
+   "l": 696,
+   "r": 816,
+   "t": 135,
+   "b": 279,
+   "family": "\"Big Shoulders Display\"",
+   "bridge": null
+  },
+  {
+   "l": 74,
+   "r": 437,
+   "t": 259.796875,
+   "b": 403.796875,
+   "family": "\"Big Shoulders Display\"",
+   "bridge": 3.73
+  }
+ ]
+}

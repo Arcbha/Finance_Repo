@@ -1,0 +1,53 @@
+{
+ "id": "evening-2026-11-27",
+ "started": "2026-11-27T14:06:21Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-27T14:06:21Z",
+   "note": "/deepdive evening 2026-11-27"
+  },
+  {
+   "stage": "story",
+   "at": "2026-11-27T14:06:27Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-11-27T14:07:50Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-27T14:09:29Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-27T14:12:34Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-27T14:20:33Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-11-27T15:03:08Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T15:06:00Z"
+  },
+  {
+   "stage": "rate",
+   "at": "2026-11-28T02:33:22Z"
+  }
+ ],
+ "command": "/deepdive evening 2026-11-27",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "rate",
+ "updated": "2026-11-28T02:33:22Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "learner",
+ "progress": "",
+ "heartbeat": "2026-11-27T14:37:01Z"
+}

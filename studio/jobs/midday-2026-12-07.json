@@ -1,0 +1,117 @@
+{
+ "id": "midday-2026-12-07",
+ "started": "2026-12-07T07:10:18Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T07:10:18Z",
+   "note": "/deepdive midday 2026-12-07"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-07T07:10:33Z"
+  },
+  {
+   "stage": "fresh-brief",
+   "at": "2026-12-07T07:11:05Z"
+  },
+  {
+   "stage": "slot-plan",
+   "at": "2026-12-07T07:12:26Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T07:12:34Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-07T07:13:00Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-07T07:17:36Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-07T07:19:24Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T07:19:59Z",
+   "note": "COVER OPTIONS midday-2026-12-07: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-07T07:28:22Z"
+  },
+  {
+   "stage": "cover-selected",
+   "at": "2026-12-07T07:29:09Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-07T07:29:57Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-07T07:58:21Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T07:59:52Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T08:00:34Z"
+  },
+  {
+   "stage": "review-stills",
+   "at": "2026-12-07T08:01:54Z"
+  },
+  {
+   "stage": "corrections",
+   "at": "2026-12-07T08:02:18Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T08:04:10Z",
+   "note": "Cover option C resumed from saved slides using the supplied revise workflow (no standalone revise.md on this checkout). Two correction rounds complete. Desk and freshness PASS. Remaining audit gates: Body ≤ 25 words (slide 3 has 26), Follow accent (OCR reports the amber line as body ink), Cover moves (loop held until the still gates pass)."
+  }
+ ],
+ "command": "/deepdive midday 2026-12-07",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-07T08:04:10Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "spacer",
+ "progress": "8/8",
+ "heartbeat": "2026-12-07T07:16:11Z",
+ "cost": {
+  "session_pct": 10.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 10.0,
+    "weekly_pct": 1.0,
+    "minutes": 4.5
+   }
+  },
+  "tokens": {
+   "input": 56,
+   "output": 25090,
+   "cache_read": 2185331,
+   "cache_write": 98068,
+   "total": 2308545
+  },
+  "minutes": 4.5,
+  "failovers": 0,
+  "finished": "2026-12-07T07:17:32+00:00",
+  "kind": "midday"
+ }
+}

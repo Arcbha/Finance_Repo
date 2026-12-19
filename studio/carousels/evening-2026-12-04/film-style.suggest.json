@@ -1,0 +1,107 @@
+{
+ "slug": "carousel:evening-2026-12-04",
+ "date": "2026-12-04",
+ "story": [
+  "ipo"
+ ],
+ "sector": [
+  "energy"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "data-physical",
+   "score": 7.25,
+   "name": "Data Physicalization",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "sector energy"
+   ],
+   "idea": "years of numbers stacked as real plates on a dial",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light",
+   "story_hits": 0
+  },
+  {
+   "style": "map-explainer",
+   "score": 7.25,
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "sector energy"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark",
+   "story_hits": 0
+  },
+  {
+   "style": "satellite-briefing",
+   "score": 7.25,
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "sector energy"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 0
+  },
+  {
+   "style": "countdown",
+   "score": 6.75,
+   "name": "Live Countdown Split-screen",
+   "category": "Edit & Documentary",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story ipo"
+   ],
+   "idea": "listing-day or market-open seconds, split cells converging on the open price",
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "dark-keynote",
+   "score": 6.75,
+   "name": "Dark Tech Keynote",
+   "category": "Screens & Interfaces",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story ipo"
+   ],
+   "idea": "launch-film polish on black — product launches, IPO pitch",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 1
+  }
+ ],
+ "wildcard": null,
+ "resting": {}
+}

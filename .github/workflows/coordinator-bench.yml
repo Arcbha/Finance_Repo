@@ -1,0 +1,80 @@
+name: Coordinator benchmark
+# Phase 7 P1D (editor + GPT + Claude, 2026-12-19): the editorial coordinator replays past editions from their own notes on
+# scratch copies (engine/editorial_coordinator.py bench). Nothing of the posts or the production ledgers changes; the report,
+# plans and recorded responses go to the coordinator-bench branch. Each Claude call's session % is read before and after.
+# Start it by merging studio/benchmarks/coordinator/requests/<name>.json {"slugs": [...], "order": "claude-sonnet"} into main,
+# or from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['studio/benchmarks/coordinator/requests/*.json']
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: Post slugs, space separated
+        required: true
+        type: string
+      order:
+        description: Planner order (claude-sonnet while the Codex login is expired)
+        required: true
+        default: claude-sonnet
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: coordinator-bench
+  queue: max
+jobs:
+  bench:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pillow
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+      - name: Replay the editions
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          IN_ORDER: ${{ inputs.order }}
+          IN_SLUGS: ${{ inputs.slugs }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set +e
+          if [ -n "$IN_SLUGS" ]; then SLUGS="$IN_SLUGS"; export RM_COORD_ORDER="$IN_ORDER"
+          else   # the request files this push added or changed
+            req=$(git diff --name-only "$BEFORE" HEAD -- 'studio/benchmarks/coordinator/requests/*.json' 2>/dev/null | tail -1)
+            [ -n "$req" ] || req=$(ls -t studio/benchmarks/coordinator/requests/*.json | head -1)
+            SLUGS=$(python3 -c 'import json,sys;print(" ".join(json.load(open(sys.argv[1]))["slugs"]))' "$req")
+            export RM_COORD_ORDER=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("order","claude-sonnet"))' "$req")
+          fi
+          echo "slugs: $SLUGS · order: $RM_COORD_ORDER"
+          python3 engine/editorial_coordinator.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Save the results to the coordinator-bench branch
+        if: always()
+        run: |
+          dir="studio/benchmarks/coordinator/run-${{ github.run_id }}"
+          [ -d "$dir" ] || { echo "no results"; exit 0; }
+          cp -r "$dir" "$RUNNER_TEMP/results"
+          git config user.name "rm-bench"; git config user.email "rm-bench@users.noreply.github.com"
+          git fetch --depth=1 origin coordinator-bench && git checkout -B coordinator-bench FETCH_HEAD || git checkout --orphan coordinator-bench
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p "$(dirname "$dir")" && rm -rf "$dir" && cp -r "$RUNNER_TEMP/results" "$dir"
+          git add "$dir" && git commit -qm "coordinator bench run-${{ github.run_id }}" && \
+            git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" coordinator-bench
+          cat "$RUNNER_TEMP/bench.txt" >> "$GITHUB_STEP_SUMMARY"

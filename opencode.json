@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/deepseek/deepseek-v4.1-flash",
+  "small_model": "openrouter/qwen/qwen3.8-flash",
+  "provider": {
+    "openrouter": {
+      "models": {
+        "qwen/qwen3.8-max-0902": {},
+        "deepseek/deepseek-v4.1-flash": {},
+        "qwen/qwen3.8-flash": {},
+        "z-ai/glm-5.3-flashx": {}
+      },
+      "options": {
+        "apiKey": "{env:OPENROUTER_API_KEY}"
+      }
+    }
+  },
+  "permission": {
+    "edit": "allow",
+    "webfetch": "allow",
+    "bash": {
+      "*": "ask",
+      "npm run *": "allow",
+      "node scripts/*": "allow",
+      "curl *": "allow",
+      "ls *": "allow",
+      "mkdir *": "allow",
+      "cp *": "allow",
+      "ffprobe *": "allow"
+    }
+  }
+}

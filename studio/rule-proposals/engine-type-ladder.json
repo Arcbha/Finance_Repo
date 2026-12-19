@@ -1,0 +1,15 @@
+{
+ "id": "engine-type-ladder",
+ "kind": "engine",
+ "gate": "Type ladder",
+ "why": "'Type ladder' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-18, postmarket-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: 116px 'Vedanta fell 33%. Index ', 34px 'Index-fund weight is not'",
+ "posts": [
+  "midday-2026-12-18",
+  "postmarket-2026-12-18",
+  "midday-2026-12-19"
+ ],
+ "status": "pending",
+ "created": "2026-12-13T07:40:09Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-19T09:15:02Z"
+}

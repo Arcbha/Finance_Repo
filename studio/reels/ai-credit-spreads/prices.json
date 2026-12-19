@@ -1,0 +1,589 @@
+{
+ "currency": "INR",
+ "window": {
+  "from": "2026-09-30",
+  "to": "2026-10-22",
+  "note": "October to date: last September close -> Thursday 22 Oct close (latest session before the 23 Oct story; NSE not yet open on 23 Oct)"
+ },
+ "series": {
+  "^CNXIT": {
+   "display": "Nifty IT",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-01",
+     "close": 28304.7
+    },
+    {
+     "date": "2026-10-05",
+     "close": 28301.65
+    },
+    {
+     "date": "2026-10-06",
+     "close": 28136.05
+    },
+    {
+     "date": "2026-10-07",
+     "close": 27757.8
+    },
+    {
+     "date": "2026-10-08",
+     "close": 27736.6
+    },
+    {
+     "date": "2026-10-09",
+     "close": 28574.9
+    },
+    {
+     "date": "2026-10-12",
+     "close": 28349.6
+    },
+    {
+     "date": "2026-10-13",
+     "close": 29830.1
+    },
+    {
+     "date": "2026-10-14",
+     "close": 30171.0
+    },
+    {
+     "date": "2026-10-15",
+     "close": 30719.8
+    },
+    {
+     "date": "2026-10-16",
+     "close": 31924.1
+    },
+    {
+     "date": "2026-10-19",
+     "close": 31516.3
+    },
+    {
+     "date": "2026-10-21",
+     "close": 32422.5
+    },
+    {
+     "date": "2026-10-22",
+     "close": 32081.25
+    }
+   ]
+  },
+  "^NSEI": {
+   "display": "Nifty 50",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 22620.45
+    },
+    {
+     "date": "2026-10-22",
+     "close": 22687.65
+    }
+   ]
+  },
+  "TCS": {
+   "display": "TCS",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 2050.6
+    },
+    {
+     "date": "2026-10-22",
+     "close": 2506.9
+    }
+   ]
+  },
+  "INFY": {
+   "display": "Infosys",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 994.1
+    },
+    {
+     "date": "2026-10-22",
+     "close": 1153.35
+    }
+   ]
+  },
+  "HCLTECH": {
+   "display": "HCLTech",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 1230.0
+    },
+    {
+     "date": "2026-10-22",
+     "close": 1421.7
+    }
+   ]
+  },
+  "^IXIC": {
+   "display": "Nasdaq",
+   "currency": "USD",
+   "points": [
+    {
+     "date": "2026-10-21",
+     "close": 26702.86
+    },
+    {
+     "date": "2026-10-22",
+     "close": 26008.86
+    }
+   ]
+  },
+  "^CNXIT@2026-10-01": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-01",
+     "close": 28304.7
+    }
+   ]
+  },
+  "^CNXIT@2026-10-05": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-05",
+     "close": 28301.65
+    }
+   ]
+  },
+  "^CNXIT@2026-10-06": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-06",
+     "close": 28136.05
+    }
+   ]
+  },
+  "^CNXIT@2026-10-07": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-07",
+     "close": 27757.8
+    }
+   ]
+  },
+  "^CNXIT@2026-10-08": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-08",
+     "close": 27736.6
+    }
+   ]
+  },
+  "^CNXIT@2026-10-09": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-09",
+     "close": 28574.9
+    }
+   ]
+  },
+  "^CNXIT@2026-10-12": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-12",
+     "close": 28349.6
+    }
+   ]
+  },
+  "^CNXIT@2026-10-13": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-13",
+     "close": 29830.1
+    }
+   ]
+  },
+  "^CNXIT@2026-10-14": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-14",
+     "close": 30171.0
+    }
+   ]
+  },
+  "^CNXIT@2026-10-15": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-15",
+     "close": 30719.8
+    }
+   ]
+  },
+  "^CNXIT@2026-10-16": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-16",
+     "close": 31924.1
+    }
+   ]
+  },
+  "^CNXIT@2026-10-19": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-19",
+     "close": 31516.3
+    }
+   ]
+  },
+  "^CNXIT@2026-10-21": {
+   "display": "Nifty IT",
+   "note": "path point for the RallyTape line (Sep 30 -> this session)",
+   "points": [
+    {
+     "date": "2026-09-30",
+     "close": 27704.8
+    },
+    {
+     "date": "2026-10-21",
+     "close": 32422.5
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "^CNXIT",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT",
+   "date": "2026-10-22",
+   "nse": 32081.25,
+   "yahoo": 32081.25,
+   "nse_src": "nsearchives ind_close_all_22102026.csv"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-09-30",
+   "nse": 22620.45,
+   "yahoo": 22620.45,
+   "nse_src": "ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-22",
+   "nse": 22687.65,
+   "yahoo": 22687.65,
+   "nse_src": "ind_close_all_22102026.csv"
+  },
+  {
+   "symbol": "TCS",
+   "date": "2026-09-30",
+   "nse": 2050.6,
+   "yahoo": 2050.6,
+   "nse_src": "BhavCopy_NSE_CM 20260930 ClsPric"
+  },
+  {
+   "symbol": "TCS",
+   "date": "2026-10-22",
+   "nse": 2506.9,
+   "yahoo": 2506.9,
+   "nse_src": "BhavCopy_NSE_CM 20261022 ClsPric",
+   "yahoo_src": "chart meta regularMarketPrice (daily bar close null on Yahoo; 15:15 hourly bar 2506.90)"
+  },
+  {
+   "symbol": "INFY",
+   "date": "2026-09-30",
+   "nse": 994.1,
+   "yahoo": 994.1
+  },
+  {
+   "symbol": "INFY",
+   "date": "2026-10-22",
+   "nse": 1153.35,
+   "yahoo": 1153.35
+  },
+  {
+   "symbol": "HCLTECH",
+   "date": "2026-09-30",
+   "nse": 1230.0,
+   "yahoo": 1230.0
+  },
+  {
+   "symbol": "HCLTECH",
+   "date": "2026-10-22",
+   "nse": 1421.7,
+   "yahoo": 1421.7
+  },
+  {
+   "symbol": "^IXIC",
+   "date": "2026-10-21",
+   "nse": 26702.86,
+   "yahoo": 26702.86,
+   "nse_src": "home exchange: api.nasdaq.com COMP historical / info previousclose"
+  },
+  {
+   "symbol": "^IXIC",
+   "date": "2026-10-22",
+   "nse": 26008.86,
+   "yahoo": 26008.86,
+   "nse_src": "home exchange: api.nasdaq.com COMP info lastSalePrice (Oct 22, 2026, -2.60%)"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-01",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-01",
+   "date": "2026-10-01",
+   "nse": 28304.7,
+   "yahoo": 28304.7,
+   "nse_src": "nsearchives ind_close_all_01102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-05",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-05",
+   "date": "2026-10-05",
+   "nse": 28301.65,
+   "yahoo": 28301.7,
+   "nse_src": "nsearchives ind_close_all_05102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-06",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-06",
+   "date": "2026-10-06",
+   "nse": 28136.05,
+   "yahoo": 28136.05,
+   "nse_src": "nsearchives ind_close_all_06102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-07",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-07",
+   "date": "2026-10-07",
+   "nse": 27757.8,
+   "yahoo": 27757.85,
+   "nse_src": "nsearchives ind_close_all_07102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-08",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-08",
+   "date": "2026-10-08",
+   "nse": 27736.6,
+   "yahoo": 27736.6,
+   "nse_src": "nsearchives ind_close_all_08102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-09",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-09",
+   "date": "2026-10-09",
+   "nse": 28574.9,
+   "yahoo": 28574.9,
+   "nse_src": "nsearchives ind_close_all_09102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-12",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-12",
+   "date": "2026-10-12",
+   "nse": 28349.6,
+   "yahoo": 28349.6,
+   "nse_src": "nsearchives ind_close_all_12102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-13",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-13",
+   "date": "2026-10-13",
+   "nse": 29830.1,
+   "yahoo": 29830.1,
+   "nse_src": "nsearchives ind_close_all_13102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-14",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-14",
+   "date": "2026-10-14",
+   "nse": 30171.0,
+   "yahoo": 30171.0,
+   "nse_src": "nsearchives ind_close_all_14102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-15",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-15",
+   "date": "2026-10-15",
+   "nse": 30719.8,
+   "yahoo": 30719.8,
+   "nse_src": "nsearchives ind_close_all_15102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-16",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-16",
+   "date": "2026-10-16",
+   "nse": 31924.1,
+   "yahoo": 31924.1,
+   "nse_src": "nsearchives ind_close_all_16102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-19",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-19",
+   "date": "2026-10-19",
+   "nse": 31516.3,
+   "yahoo": 31516.3,
+   "nse_src": "nsearchives ind_close_all_19102026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-21",
+   "date": "2026-09-30",
+   "nse": 27704.8,
+   "yahoo": 27704.8,
+   "nse_src": "nsearchives ind_close_all_30092026.csv"
+  },
+  {
+   "symbol": "^CNXIT@2026-10-21",
+   "date": "2026-10-21",
+   "nse": 32422.5,
+   "yahoo": 32422.5,
+   "nse_src": "nsearchives ind_close_all_21102026.csv"
+  }
+ ],
+ "figures": {}
+}

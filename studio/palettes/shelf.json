@@ -1,0 +1,210 @@
+{
+ "about": "the editor's colour verdicts from /rate (engine/palette_seeds.py shelf add): loved = a direction to grow, fine = neutral evidence, wrong = never that accent+ground again — on that artwork only (scope \"art\", the default, editor 2026-12-01) or everywhere (scope \"global\", when the editor faults the colour itself)",
+ "palettes": [
+  {
+   "slug": "evening-2026-11-29-v3-cover",
+   "kind": "poster",
+   "date": "2026-11-29",
+   "verdict": "wrong",
+   "note": "editor 2026-11-29: \"its violet blue was v bad\"",
+   "chosen_by": "colorist",
+   "accent": "#24DED4",
+   "counter": "#C2904E",
+   "ground": [
+    "#080A2C",
+    "#111850",
+    "#1B2470"
+   ],
+   "type": "#F5EDE6",
+   "idea": "Cover of the mor-pankh-dusk carousel: the feather eye holds the story, a matte copper-gold ring (gold fell) around a lit turquoise heart (Kalyan rose); type 16.6:1, turquoise 11.4:1 on the indigo, counter 6.8:1.",
+   "seeds_used": [],
+   "scope": "global"
+  },
+  {
+   "slug": "evening-2026-11-29-v4-cover",
+   "kind": "poster",
+   "date": "2026-11-29",
+   "verdict": "loved",
+   "note": "editor 2026-11-29: 'This visual direction works'",
+   "chosen_by": "colorist",
+   "accent": "#1FC7B0",
+   "counter": "#66685A",
+   "ground": [
+    "#F4FAF7",
+    "#E8F1E4"
+   ],
+   "type": "#0C3530",
+   "idea": "Cover: a morning showroom in pearl sea-glass light; the peacock's turquoise feathers and marigold eye carry Kalyan's growth, gold drawn as a cooled pewter that shrinks; diamonds as white fire with tiny prism glints. Ink 12.7:1, gain 6.1:1, ",
+   "seeds_used": [
+    "p0823",
+    "p0206",
+    "p0205"
+   ]
+  },
+  {
+   "slug": "india-us-tariff-25-or-17",
+   "kind": "carousel",
+   "date": "2026-12-01",
+   "verdict": "loved",
+   "note": "loved (one-tap, no colour comment)",
+   "chosen_by": "colorist",
+   "accent": "#FF7A6B",
+   "counter": "#A5CFEA",
+   "ground": [
+    "#BBCEDF",
+    "#1D343B"
+   ],
+   "type": "#0A2E33",
+   "idea": "Dip-dye lookbook: every colour is the cover photo's own, measured, so slides 2-8 feel like more frames of the same studio shoot. Powder backdrop BBCEDF (L* 82) is the light world; the tote's petrol dye 1D343B (L* 20, blue-green, not earth, ",
+   "seeds_used": [
+    "p0007",
+    "p0468"
+   ]
+  },
+  {
+   "slug": "evening-2026-11-29",
+   "kind": "carousel",
+   "date": "2026-12-01",
+   "verdict": "loved",
+   "note": "loved",
+   "chosen_by": "colorist",
+   "accent": "#1FC7B0",
+   "counter": "#C9CBBE",
+   "ground": [
+    "#F4FAF7",
+    "#E8F1E4"
+   ],
+   "type": "#F4FAF7",
+   "idea": "Mor-pankh at morning: a jeweller's window in daylight. Peacock-feather turquoise and a marigold eye carry Kalyan's rise; gold the metal that fell is drawn as cooled pewter; diamonds are white fire with tiny prism glints. The swipe walks through the light of one showroom: pearl sea-glass, jade glass, champagne, haldi paper, the deep peacock-ink vault, pale mint, a deep malachite portrait, pearl again.",
+   "seeds_used": [
+    "p0823",
+    "p0206",
+    "p0205",
+    "p0202"
+   ]
+  },
+  {
+   "slug": "postmarket-2026-12-01",
+   "kind": "carousel",
+   "date": "2026-12-01",
+   "verdict": "wrong",
+   "note": "wrong (one-tap, no why) — editor 2026-12-01: \"the palette I had said no via app earlier was for that artwork and not in general — it can be used in certain other way\"",
+   "chosen_by": "colorist",
+   "accent": "#B1249F",
+   "counter": "#1E8F86",
+   "ground": [
+    "#15123A",
+    "#1F1A52"
+   ],
+   "type": "#F4EEF8",
+   "idea": "Cool indigo-to-lilac fog, one mulberry accent: sober profit-booking mood, away from recent cyan, citron, saffron.",
+   "seeds_used": [
+    "p0461"
+   ],
+   "scope": "art",
+   "art": [
+    "20261130-173110-shots-23"
+   ]
+  },
+  {
+   "slug": "premarket-2026-12-02",
+   "kind": "carousel",
+   "date": "2026-12-02",
+   "verdict": "loved",
+   "note": "loved (one-tap, no colour comment)",
+   "chosen_by": "colorist",
+   "accent": "#5B3DF5",
+   "counter": "#0F9D78",
+   "ground": [
+    "#E7E5F1",
+    "#DAD7EA"
+   ],
+   "type": "#1A1638",
+   "idea": "Sober fog-lilac paper with one ultramarine-violet accent and jade for inflows; indigo slides alternate. New hue family (violet), light ground, no earth/noir, clear of the last five (saffron/espresso, red, cyan/navy, citron, blue/paper).",
+   "seeds_used": [
+    "p0467",
+    "p0003"
+   ]
+  },
+  {
+   "slug": "midday-2026-12-02",
+   "kind": "carousel",
+   "date": "2026-12-04",
+   "verdict": "loved",
+   "note": "loved (one-tap, no comment)",
+   "chosen_by": "colorist",
+   "accent": "#C8156A",
+   "counter": "#0B6B66",
+   "ground": [
+    "#FFF4BE",
+    "#FBE592"
+   ],
+   "type": "#2A1030",
+   "idea": "Light butter ground breaks the dark run; one berry stamp = who pays; teal = the lender's margin; plum flip for the pipe slides. Type 13:1+, berry 5:1.",
+   "seeds_used": [
+    "p0466"
+   ]
+  },
+  {
+   "slug": "postmarket-2026-12-04",
+   "kind": "carousel",
+   "date": "2026-12-04",
+   "verdict": "loved",
+   "note": "loved",
+   "chosen_by": "colorist",
+   "accent": "#FFD23F",
+   "counter": "#FF7A88",
+   "ground": [
+    "#072E2A",
+    "#0A3530"
+   ],
+   "type": "#F3F7EE",
+   "idea": "Bank-vault spruce depth with one lift-lamp yellow switching on: the hike as a sober ground, the rally as one warm light, carried from the keycap legend to the follow slide that is all lamp. Turn: spruce dark (1, 3, 5, 7) to glacier-mint and",
+   "seeds_used": [
+    "p0008",
+    "p0469"
+   ]
+  },
+  {
+   "slug": "ambani-jio-accenture-20261205",
+   "kind": "carousel",
+   "date": "2026-12-06",
+   "verdict": "loved",
+   "note": "loved",
+   "chosen_by": "colorist",
+   "accent": "#EE6B57",
+   "counter": "#3DB5AA",
+   "ground": [
+    "#F6E9C8",
+    "#0B0F0F"
+   ],
+   "type": "#121A19",
+   "idea": "A warm painted-circus palette pulled away from the navy of the previous post: sea-glass teal carries the world, brass is the product being sent out, coral is the single spark of the outside buyer. The same tokens work as paint (a) and as a ",
+   "seeds_used": [
+    "p0011",
+    "p0041"
+   ]
+  },
+  {
+   "slug": "evening-2026-12-07",
+   "kind": "carousel",
+   "date": "2026-12-08",
+   "verdict": "loved",
+   "note": "loved",
+   "chosen_by": "colorist",
+   "accent": "#E06A1B",
+   "counter": "#8C2141",
+   "ground": [
+    "#F4ECD6",
+    "#E3D4B0"
+   ],
+   "type": "#1F2D21",
+   "idea": "The editor's engraving is a single-ink print, so the post is a print too: one olive-black ink for every line and word, chalk paper, and two small spot plates that carry the story's only contrast — safety orange for what was built (investmen",
+   "seeds_used": [
+    "p0001",
+    "p0525",
+    "p0458"
+   ]
+  }
+ ]
+}

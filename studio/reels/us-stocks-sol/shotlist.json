@@ -1,0 +1,473 @@
+{
+ "slug": "us-stocks-sol",
+ "duration": 49.3,
+ "theme": "noir",
+ "background": "solFrame",
+ "captions": {
+  "style": "play",
+  "rotation": [
+   "solsub"
+  ]
+ },
+ "signature": "SolGallery",
+ "novelty": [
+  {
+   "id": "sol-frame",
+   "kind": "background",
+   "what": "editor-timeline frame: grey canvas, rounded 16:9 screen, section chips + playhead + ruler (x-sol-launch-1m language)"
+  },
+  {
+   "id": "solsub",
+   "kind": "caption",
+   "what": "small yellow subtitle inside the screen, whole line per cue, dark on white UI"
+  },
+  {
+   "id": "SolGallery",
+   "kind": "shot",
+   "what": "CSS-3D gallery room with the reel's objects on plinths, one dolly, icon recolours"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    5.07,
+    9.0
+   ],
+   "reel": "SolMontage",
+   "what": "pinned word over hard-swapped images, first-image settle"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    21.0,
+    25.5
+   ],
+   "reel": "SolStatement",
+   "what": "statement build + glide, clutter on a 0.333 s metronome"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    34.5,
+    37.5
+   ],
+   "reel": "SolBadge",
+   "what": "badge ticks every 0.40 s, swell-through"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    4.5,
+    5.13
+   ],
+   "reel": "SolStatement",
+   "what": "zoom-blur letter-burst exit"
+  }
+ ],
+ "shots": [
+  {
+   "type": "SolStatement",
+   "props": {
+    "chip": 0,
+    "words": [
+     "Nifty's",
+     "falling,"
+    ],
+    "closes": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "nifty": "figures:nifty_ytd_pct",
+    "clutter": [
+     {
+      "kind": "nifty",
+      "x": 70,
+      "y": 338,
+      "rot": -8,
+      "from": "b"
+     },
+     {
+      "kind": "pill",
+      "x": 640,
+      "y": 78,
+      "rot": 7,
+      "from": "tr"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "t:0",
+    "words": [
+     "t:0",
+     "word:falling"
+    ],
+    "clutter": "t:0.3",
+    "burst": "word:falling+0.42"
+   }
+  },
+  {
+   "type": "SolMontage",
+   "props": {
+    "images": [
+     {
+      "src": "photo-nyse",
+      "word": "US",
+      "pos": "50% 32%"
+     },
+     {
+      "src": "photo-nasdaq",
+      "word": "US",
+      "pos": "50% 50%"
+     },
+     {
+      "src": "photo-phone",
+      "word": "Stocks",
+      "pos": "50% 45%"
+     }
+    ],
+    "dock": [
+     "logo-nvidia",
+     "logo-meta-platforms",
+     "logo-tesla-inc",
+     "logo-google",
+     "logo-amazon-company",
+     "logo-microsoft"
+    ],
+    "diveTo": 3,
+    "zoom": 4.2
+   },
+   "anchors": {
+    "in": "word:so",
+    "cuts": [
+     "word:so",
+     "word:so+0.5",
+     "word:stocks"
+    ],
+    "dock": "word:stocks+0.466"
+   }
+  },
+  {
+   "type": "SolStatement",
+   "props": {
+    "words": [
+     "But",
+     "your",
+     "gain",
+     "is",
+     "in",
+     "dollars."
+    ],
+    "clutter": [
+     {
+      "kind": "photo:photo-fx",
+      "x": 56,
+      "y": 22,
+      "rot": 7,
+      "from": "tl"
+     },
+     {
+      "kind": "bill",
+      "x": 40,
+      "y": 338,
+      "rot": -11,
+      "from": "l"
+     },
+     {
+      "kind": "coin",
+      "x": 830,
+      "y": 56,
+      "rot": 0,
+      "from": "tr"
+     },
+     {
+      "kind": "tab",
+      "x": 680,
+      "y": 330,
+      "rot": 8,
+      "from": "r"
+     },
+     {
+      "kind": "tile:logo-nasdaq-inc",
+      "x": 420,
+      "y": 392,
+      "rot": -9,
+      "from": "b"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:But",
+    "words": "words:But,your,gain,is,in,dollars",
+    "clutter": "word:But+0.3"
+   }
+  },
+  {
+   "type": "SolOrder",
+   "props": {
+    "chip": 1,
+    "shares": "figures:example_shares",
+    "buy": "figures:example_buy_usd",
+    "fx": "figures:example_inr_per_usd_buy",
+    "paid": "figures:example_invested_inr"
+   },
+   "anchors": {
+    "in": "word:Say-0.06",
+    "buy": "word:buy",
+    "qty": "word:10",
+    "price": "word:forty",
+    "fx": "word:ninety-five",
+    "pay": "word:rupees",
+    "click": "end:rupees+0.1"
+   }
+  },
+  {
+   "type": "SolRing",
+   "props": {
+    "buy": "figures:example_buy_usd",
+    "sell": "figures:example_sell_usd",
+    "gain": "figures:example_usd_gain_pct"
+   },
+   "anchors": {
+    "in": "word:Google#2",
+    "land": "word:dollars"
+   }
+  },
+  {
+   "type": "SolBadge",
+   "props": {
+    "chip": 2,
+    "from": "figures:example_inr_per_usd_buy",
+    "to": "figures:example_inr_per_usd_sell"
+   },
+   "anchors": {
+    "in": "word:But",
+    "tick": "word:stronger"
+   }
+  },
+  {
+   "type": "SolRain",
+   "props": {
+    "words": [
+     "So",
+     "each",
+     "dollar",
+     "brings",
+     "home",
+     "fewer",
+     "rupees."
+    ],
+    "ratio": "figures:example_fewer_rupees_ratio",
+    "fxBuy": "figures:example_inr_per_usd_buy",
+    "fxSell": "figures:example_inr_per_usd_sell"
+   },
+   "anchors": {
+    "in": "word:So",
+    "words": "words:So,each,dollar,brings,home,fewer,rupees",
+    "outline": "word:dollar",
+    "full": "word:rupees"
+   }
+  },
+  {
+   "type": "SolResult",
+   "props": {
+    "shares": "figures:example_shares",
+    "usd": "figures:example_usd_gain_pct",
+    "inr": "figures:example_inr_gain_pct"
+   },
+   "anchors": {
+    "in": "word:Google",
+    "usd": "word:well",
+    "inr": "word:shrank"
+   }
+  },
+  {
+   "type": "SolBook",
+   "props": {
+    "chip": 3
+   },
+   "anchors": {
+    "in": "word:But#2",
+    "scroll": "word:smaller",
+    "few": "word:few",
+    "click": "word:stuck",
+    "steps": [
+     "word:selling",
+     "word:selling+0.26",
+     "word:cheap"
+    ]
+   }
+  },
+  {
+   "type": "SolClock",
+   "props": {
+    "words": [
+     "Sell",
+     "within",
+     "two",
+     "years,"
+    ],
+    "months": "figures:foreign_share_long_term_months"
+   },
+   "anchors": {
+    "in": "word:Sell",
+    "words": "words:Sell,within,two,years",
+    "fold": "word:years+0.15"
+   }
+  },
+  {
+   "type": "SolDoc",
+   "props": {
+    "months": "figures:foreign_share_long_term_months"
+   },
+   "anchors": {
+    "in": "word:India",
+    "gain": "word:gain",
+    "salary": "word:salary"
+   }
+  },
+  {
+   "type": "SolStatement",
+   "props": {
+    "chip": 4,
+    "words": [
+     "You",
+     "left",
+     "the",
+     "Nifty",
+     "for",
+     "dollars,"
+    ],
+    "closes": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "nifty": "figures:nifty_ytd_pct",
+    "shares": "figures:example_shares",
+    "clutter": [
+     {
+      "kind": "nifty",
+      "x": 44,
+      "y": 338,
+      "rot": -7,
+      "from": "b"
+     },
+     {
+      "kind": "order",
+      "x": 70,
+      "y": 34,
+      "rot": 6,
+      "from": "tl"
+     },
+     {
+      "kind": "bill",
+      "x": 700,
+      "y": 360,
+      "rot": 9,
+      "from": "r"
+     },
+     {
+      "kind": "icon",
+      "x": 790,
+      "y": 44,
+      "rot": -8,
+      "from": "tr"
+     },
+     {
+      "kind": "tile:logo-google",
+      "x": 450,
+      "y": 398,
+      "rot": 6,
+      "from": "b"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:You",
+    "words": "words:You,left,the,Nifty,for,dollars",
+    "clutter": "word:left"
+   }
+  },
+  {
+   "type": "SolMark",
+   "props": {
+    "words": [
+     "but",
+     "your",
+     "gain",
+     "comes",
+     "home",
+     "in",
+     "₹"
+    ],
+    "gain": "figures:example_inr_gain_pct"
+   },
+   "anchors": {
+    "in": "word:but",
+    "words": "words:but,your,gain,comes,home,in,rupees",
+    "fold": "word:rupees+0.2"
+   }
+  },
+  {
+   "type": "SolGallery",
+   "props": {
+    "chip": 5,
+    "exhibits": [
+     "nifty",
+     "tile:logo-google",
+     "coins",
+     "clock",
+     "icon",
+     "doc"
+    ],
+    "closes": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "nifty": "figures:nifty_ytd_pct"
+   },
+   "anchors": {
+    "in": "word:Send",
+    "recolour": "word:friend"
+   }
+  },
+  {
+   "type": "SolEnd",
+   "props": {
+    "left": "Send to a friend",
+    "right": "Rupee Mechanics",
+    "foot": "Illustrative example · not investment advice"
+   },
+   "anchors": {
+    "in": "word:US"
+   }
+  }
+ ]
+}

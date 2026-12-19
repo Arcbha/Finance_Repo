@@ -1,0 +1,150 @@
+{
+ "id": "premarket-2026-12-07",
+ "started": "2026-12-07T02:35:36Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-07T02:35:36Z",
+   "note": "/premarket 2026-12-07"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-07T02:35:36Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-07T02:35:48Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-07T02:37:46Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T02:38:40Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T02:39:35Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-07T02:39:40Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-07T02:39:52Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-07T02:46:34Z"
+  },
+  {
+   "stage": "cover-review",
+   "at": "2026-12-07T02:48:49Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T02:49:21Z",
+   "note": "COVER OPTIONS premarket-2026-12-07: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-07T03:19:53Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T03:19:53Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T03:20:27Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-07T03:20:27Z",
+   "note": "Seedream reported an estimated $0.036 for slide 2. Artwork for slides 3–8 requires further paid media requests, which this unattended run prohibits. Option A is recorded; carousel audit and final desk review are pending."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-07T06:00:43Z"
+  },
+  {
+   "stage": "slide-art",
+   "at": "2026-12-07T06:00:58Z"
+  },
+  {
+   "stage": "slide-build",
+   "at": "2026-12-07T06:03:03Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-07T06:04:06Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T06:05:13Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-07T06:05:37Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T06:06:42Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-07T06:07:54Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-07T06:08:56Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-07T06:08:58Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-07T06:10:57Z",
+   "note": "Two rounds spent. Five audit failures: words per slide, header contrast, type case, plain English, no earth/noir. Desk FIX: slide 2 time labels and provisional status. Freshness and spacing PASS. Cover loop meets motion thresholds with visible cropping during the lift. Cover A and slide 2 source reused."
+  }
+ ],
+ "command": "/premarket 2026-12-07",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-07T06:10:57Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "Eight final exports on disk, audit verification running",
+ "heartbeat": "2026-12-07T06:10:22Z",
+ "cost": {
+  "session_pct": 12.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 12.0,
+    "weekly_pct": 1.0,
+    "minutes": 6.5
+   }
+  },
+  "tokens": {
+   "input": 58,
+   "output": 34536,
+   "cache_read": 2789441,
+   "cache_write": 137148,
+   "total": 2961183
+  },
+  "minutes": 6.5,
+  "failovers": 0,
+  "finished": "2026-12-07T02:46:26+00:00",
+  "kind": "premarket"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "texts": [
+  {
+   "role": "kicker",
+   "text": "8 December · Open",
+   "px": 28,
+   "l": 72,
+   "r": 352.046875,
+   "t": 150,
+   "b": 183.59375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Oil falls below $90 as tech slides",
+   "px": 122,
+   "l": 72,
+   "r": 1008,
+   "t": 213,
+   "b": 575.296875,
+   "cite": "F1",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  },
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  },
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 445.046875,
+   "t": 200,
+   "b": 346,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.5
+  },
+  {
+   "l": 72,
+   "r": 410.375,
+   "t": 320.765625,
+   "b": 466.765625,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.5
+  },
+  {
+   "l": 410.375,
+   "r": 619.0625,
+   "t": 320.765625,
+   "b": 466.765625,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": null
+  },
+  {
+   "l": 72,
+   "r": 780.84375,
+   "t": 441.53125,
+   "b": 587.53125,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 5.5
+  }
+ ]
+}

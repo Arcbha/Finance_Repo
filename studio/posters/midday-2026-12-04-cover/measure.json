@@ -1,0 +1,80 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Copper can reprice",
+   "px": 136,
+   "l": 72,
+   "r": 1008,
+   "t": 150,
+   "b": 410.0625,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Cabinet Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "KSH International’s ₹1,850 crore deal.",
+   "px": 54,
+   "l": 72,
+   "r": 1008,
+   "t": 446.0625,
+   "b": 562.6875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Cabinet Grotesk"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "a-base.png",
+   "nat": [
+    2480,
+    2217
+   ],
+   "shown": [
+    1240,
+    1108
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "a-blades.png",
+   "nat": [
+    2480,
+    2217
+   ],
+   "shown": [
+    1240,
+    1108
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "a-head.png",
+   "nat": [
+    2480,
+    2217
+   ],
+   "shown": [
+    1240,
+    1108
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

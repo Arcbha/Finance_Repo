@@ -1,0 +1,28 @@
+{
+ "slug": "sun-pharma-q2-open",
+ "theme": "launch",
+ "opener": {"style": "bold", "parent": "sun-pharma-q2", "why": "a paradox in numbers: profit -36 % yet the shares rose"},
+ "duration": 3.0,
+ "captions": {"style": "play", "rotation": ["posterMute"]},
+ "signature": "PosterOpen",
+ "novelty": [
+  {"id": "poster-open-bold", "kind": "shot", "what": "3 s poster opener, BOLD: grey ground flips to red, Inter 900 'SHARES UP.' behind a cut-out pill jar, a giant black -36% slams over its base, tiny metadata ticks in"}
+ ],
+ "motionRef": [
+  {"card": "ig-DeUeBaQiYEl", "ref": [0.0, 3.5], "reel": "PosterOpen", "what": "BOLD poster build: ground grey to red, headline ink to white, giant figure slams late, metadata last"}
+ ],
+ "shots": [
+  {"type": "PosterOpen",
+   "props": {"style": "bold",
+    "subject": {"src": "assets/photo-bottle-cutout.png", "x": 490, "y": 455, "w": 520, "label": {"top": 0.40, "left": 0.12, "width": 0.76, "lines": [["Net profit", 46, 800], ["Q2 FY27 · consolidated", 20, 600, 0.08]]}},
+    "head": ["SHARES", "UP."],
+    "fig": "figures:net_profit",
+    "metaA": "prices:SUNPHARMA",
+    "meta": {"handle": "@rupeemechanics",
+     "figLabel": "vs Q2 FY26",
+     "date": "",
+     "block": ["Sun Pharma", "Q2 FY27", "30 Oct 2026"],
+     "tags": ["NSE: SUNPHARMA %A%"]}},
+   "anchors": {"in": "t:0", "head": "word:Sun"}}
+ ]
+}

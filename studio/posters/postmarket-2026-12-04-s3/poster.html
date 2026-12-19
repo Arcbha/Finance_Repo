@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- postmarket-2026-12-04-s3 · slide 3 (BODY 1 · signature-follow) · "The half-point rise, as a multiple exposure"
+     Same artist as the cover: the editor's photographed iridescent keycap (its own pixels, cut out — tools/key_cut.py) back in the
+     spruce vault, now caught mid-rise like a strobe photograph: a faint ghost printed 5.50% (where the rate stood), two fainter
+     in-between exposures, and the risen key printed +0.50 — the half-point step the RBI took. Text reads first over open spruce
+     on the left; the follow line is set like a keycap legend (Geist, lamp ink) at the foot. No arrow.
+     layout: annotated-object · motif: object · fonts: Geist (heading, legends, follow) + Satoshi (body) -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#072E2A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;
+  background:radial-gradient(55% 45% at 76% 58%,rgba(255,255,255,0.07) 0%,rgba(255,255,255,0.025) 50%,rgba(255,255,255,0) 75%),
+             radial-gradient(120% 90% at 72% 60%,rgba(0,0,0,0) 36%,rgba(0,0,0,0.55) 100%),
+             linear-gradient(180deg,#0A3530 0%,#072E2A 70%)}
+.head{position:absolute;left:72px;top:150px;width:900px;font-family:'Geist',Arial,sans-serif;font-weight:300;font-size:96px;line-height:1.0;color:#F3F7EE}
+.head b{font-weight:600;color:#FFD23F}
+.body{position:absolute;left:72px;top:496px;width:430px;font-weight:600;font-size:44px;line-height:1.15;color:#F3F7EE}
+.body p+p{margin-top:22px}
+.body .soft{color:#9FC9BC}
+.key{position:absolute;width:1480px;height:1728px;transform-origin:0 0}
+.key img{position:absolute;left:0;top:0;width:1480px;height:1728px;display:block}
+.face{position:absolute;left:0;top:0;width:594px;height:607px;transform-origin:0 0;transform:matrix(0.8485,-0.5286,0.7477,0.6638,295,634)}
+.legend{position:absolute;left:300px;top:262px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Geist',Arial,sans-serif;
+  font-weight:400;font-size:170px;line-height:1;color:#FFD23F}
+.legend.ghost{color:#FFE27A}
+.unit{position:absolute;left:300px;top:380px;transform:translate(-50%,-50%);white-space:nowrap;font-family:'Geist',Arial,sans-serif;
+  font-weight:500;font-size:46px;line-height:1;color:#FFD23F}
+.follow{position:absolute;left:72px;bottom:118px;width:900px;font-family:'Geist',Arial,sans-serif;font-weight:400;font-size:28px;line-height:1.25;color:#FFD23F}
+</style></head>
+<body><div class="stage">
+  <div class="head" data-t="headline">The RBI lifted<br>the rate<br>banks <b>pay</b>.</div>
+  <div class="body" data-t="copy" data-cite="RBI resolution prid=64116; Mint 4 Dec 2026 · NSE bhavcopy 4 Dec 2026 + Yahoo AXISBANK.NS, CUB.NS"><p>The repo rate is what the RBI charges banks for short loans.</p><p>Banks can earn more if loan rates rise before deposit rates.</p><p class="soft">Axis Bank rose. City Union Bank fell.</p></div>
+  <div id="keys"></div>
+  <div class="follow" data-t="copy">Follow The Rupee Magazine to track bank lending rates.</div>
+</div>
+<script>
+// strobe: [extra drop px, opacity, legend]; the full key last. Drop of the ghost = the half point (170 px here).
+const S = 0.36, L = 486, T = 352, STEP = 170;
+// the full key is laid down first; the earlier exposures add light over it (screen), as a real multiple exposure does — so the
+// ghost's 5.50% shows through the risen key's body instead of hiding behind it
+const shots = [[0, 1, '+0.50', '', 1], [STEP * 0.33, 0.16, '', '', 2], [STEP * 0.66, 0.2, '', '', 3], [STEP, 0.55, '5.50%', 'ghost', 4]];
+const host = document.getElementById('keys');
+shots.forEach(([dy, op, lg, cls, z], i) => {
+  const k = document.createElement('div');
+  k.className = 'key';
+  Object.assign(k.style, {left: L + 'px', top: (T + dy) + 'px', transform: `scale(${S})`, opacity: op, zIndex: z, mixBlendMode: i ? 'screen' : 'normal'});
+  const cite = 'data-cite="RBI resolution prid=64116; Mint rate decision 4 Dec 2026"';
+  k.innerHTML = '<img src="assets/key-cut.png" alt="">' + (lg ? `<div class="face"><div class="legend ${cls}" data-t="figure" ${i === 0 ? 'data-hero' : ''} ${cite}>${lg}</div>${i === 0 ? '<div class="unit" data-t="object">percentage points</div>' : ''}</div>` : '');
+  host.appendChild(k);
+});
+window.posterReady = async () => { await PK.fonts(); };
+</script>
+</body></html>

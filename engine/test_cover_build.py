@@ -1,0 +1,110 @@
+"""Phase 4 (engine/cover_build.py) — the cover spec, words kept off the art, no paid picture for a failing spec. No network."""
+import json
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+
+import cover_build  # noqa: E402
+
+COLOR = {"chosen_by": "colorist", "base": "#EDEDE9", "ground": ["#EDEDE9"], "type": "#17191E", "type_soft": "#55595F",
+         "loss": "#A8231A", "plate": "#F7F7F4"}
+
+
+def option(oid, kind):
+    return {"id": oid, "kind": kind, "title": "t", "idea": "i", "beats": "b", "art": {"prompt": "a lamp, no text, no letters"},
+            "label": {"text": "2 January · Open", "x": 60, "y": 150, "size": 28, "ink": "type_soft"},
+            "claim": {"lines": ["Chips surged.", "Nifty may *rise*."], "x": 60, "y": 222, "w": 700, "size": 96, "emph": "loss"},
+            "dek": {"lines": ["Micron's outlook fell short."], "x": 60, "y": 1100, "w": 800, "size": 44}}
+
+
+class CoverBuild(unittest.TestCase):
+    def setUp(self):
+        self.spec = {"options": [option("a", "same-art"), option("c", "wild")], "chosen": "a"}
+
+    def test_a_good_spec_passes(self):
+        self.assertEqual(cover_build.problems(self.spec, COLOR, "premarket"), [])
+
+    def test_spec_problems(self):
+        bad = json.loads(json.dumps(self.spec))
+        a = bad["options"][0]
+        a["claim"]["lines"] = ["Chips surged overnight and India's open points up while Micron warns everybody today."]
+        a["claim"]["ink"] = "#FF0000"                       # a hex, not a colorist token
+        a["dek"]["y"] = 1300                                # into the footer
+        a["label"]["text"] = "Today"
+        bad["options"][1]["kind"] = "push"
+        why = " | ".join(cover_build.problems(bad, COLOR, "premarket"))
+        for want in ("claim 13 words", "not a color.json token", "leaves the safe frame", "date label", "want one each of"):
+            self.assertIn(want, why)
+
+    def test_words_never_sit_on_art(self):
+        flat = Image.new("RGB", (1080, 1350), "#EDEDE9")
+        o = option("a", "same-art")
+        self.assertEqual(cover_build.settle(o, flat, COLOR), [])
+        crossed = flat.copy()
+        ImageDraw.Draw(crossed).line((100, 200, 400, 420), fill="#000000", width=4)      # an antenna through the claim
+        o = option("a", "same-art")
+        notes = cover_build.settle(o, crossed, COLOR)
+        self.assertEqual(o["claim"].get("plate"), "plate", notes)
+        dark = Image.new("RGB", (1080, 1350), "#16379C")                                     # a dark flat ground
+        o = option("a", "same-art")
+        cover_build.settle(o, dark, COLOR)
+        self.assertNotIn("plate", o["dek"])
+        self.assertIn(o["dek"]["ink"], ("plate", "base", "white"))                           # a light approved ink
+
+    def test_no_picture_bought_for_a_failing_spec(self):
+        d = ROOT / "studio/posters/zz-cover-build-test-cover"
+        d.mkdir(parents=True, exist_ok=True)
+        try:
+            bad = json.loads(json.dumps(self.spec))
+            bad["options"][0]["claim"]["size"] = 40
+            (d / "cover-spec.json").write_text(json.dumps(bad))
+            (d / "color.json").write_text(json.dumps(COLOR))
+            calls = []
+            orig = subprocess.run
+            subprocess.run = lambda *a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, "{}", "")
+            try:
+                self.assertEqual(cover_build.options("zz-cover-build-test"), 3)
+                self.assertEqual(cover_build.finish("zz-cover-build-test"), 3)
+            finally:
+                subprocess.run = orig
+            self.assertEqual(calls, [])
+            self.assertEqual(json.loads((d / "cover-spec.json").read_text()), bad)          # the artist's spec is never rewritten
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_single_option_records_only_one_purchase(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp, patch.object(cover_build, "ROOT", Path(temp)):
+            d = cover_build.folder("trial")
+            asset = d / "assets/seedream/option-a.png"
+            asset.parent.mkdir(parents=True)
+            (d / "cover-spec.json").write_text(json.dumps(self.spec))
+            (d / "color.json").write_text(json.dumps(COLOR))
+            def fake(cmd, **kwargs):
+                if cmd[1].endswith("seedream.py"):
+                    Image.new("RGB", (1080, 1350), "#EDEDE9").save(asset)
+                    receipt = {"path": str(asset.relative_to(temp)), "usage": {"spend": 0.035}}
+                    return subprocess.CompletedProcess(cmd, 0, json.dumps(receipt), "")
+                return subprocess.CompletedProcess(cmd, 0)
+            with patch.object(subprocess, "run", side_effect=fake):
+                self.assertEqual(cover_build.finish("trial"), 0)
+                self.assertEqual(cover_build.finish("trial"), 0)
+            receipt = json.loads((d / "cover-image-trial.jsonl").read_text())
+            self.assertEqual(receipt["estimated_usd"], 0.035)
+            self.assertTrue((d / "poster.html").is_file())
+
+    def test_switch_off_refuses(self):
+        r = subprocess.run([sys.executable, str(ROOT / "engine/cover_build.py"), "options", "zz-none"], capture_output=True, text=True)
+        self.assertIn("Phase 4 is off", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

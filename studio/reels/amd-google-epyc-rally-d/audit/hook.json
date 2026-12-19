@@ -1,0 +1,45 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "text": "AMD",
+   "purpose": "company"
+  },
+  {
+   "text": "NASDAQ: AMD",
+   "purpose": "company"
+  },
+  {
+   "text": "01",
+   "purpose": "context"
+  },
+  {
+   "text": "MON 09 NOV 2026",
+   "purpose": "context"
+  },
+  {
+   "text": "In your Nasdaq-100 fund.",
+   "purpose": "tension"
+  },
+  {
+   "text": "FRI → MON CLOSE",
+   "purpose": "context"
+  },
+  {
+   "text": "+13.3%",
+   "purpose": "figure"
+  },
+  {
+   "text": "02",
+   "purpose": "context"
+  },
+  {
+   "text": "GOOGLE",
+   "purpose": "payoff"
+  }
+ ],
+ "window_s": 5.0
+}

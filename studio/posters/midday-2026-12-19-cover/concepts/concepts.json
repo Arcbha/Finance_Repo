@@ -1,0 +1,31 @@
+{
+ "chosen": "a",
+ "chosen_by": "poster-artist",
+ "why": "Option a keeps the editor's bookmark hand (brush ink on cold aluminium ground) and puts the literal event on screen: the chairman holding the ingot while the claim says the shares fell 33% and index funds must still buy. Option c is colder and clearer about the mechanism but carries no face.",
+ "title": "Vedanta Aluminium fell 33%. Index funds must still buy.",
+ "dek": "Nuvama estimates about $320 million of index funds must buy Vedanta Aluminium Metal to match a FTSE Russell index, even after a 33% fall.",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "html": "a.html",
+   "title": "The red-faced chairman",
+   "idea": "Anil Agarwal, reimagined in the editor's brush hand, holds one aluminium ingot against flat cold aluminium ground.",
+   "beats": "the editor's brush hand on cold aluminium, the chairman's face and the ingot he holds; the claim sits on plain ground",
+   "art": "assets/seedream/option-a.png",
+   "src": "studio/posters/midday-2026-12-19-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "html": "c.html",
+   "title": "The index board takes a new name",
+   "idea": "A split-flap departure board with one row mid-flip and a red lamp lit beside it.",
+   "art": "assets/seedream/option-c.png",
+   "beats": "wholly new medium: a real split-flap departure board, one row mid-flip with a red lamp lit",
+   "src": "studio/posters/midday-2026-12-19-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ]
+}

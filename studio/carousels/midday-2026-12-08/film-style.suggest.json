@@ -1,0 +1,113 @@
+{
+ "slug": "carousel:midday-2026-12-08",
+ "date": "2026-12-08",
+ "story": [
+  "trade-geo"
+ ],
+ "sector": [],
+ "section": null,
+ "top": [
+  {
+   "style": "comic-history",
+   "score": 8.25,
+   "name": "Comic History Cartoon",
+   "category": "Cartoons",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story trade-geo"
+   ],
+   "idea": "turf torn off the map and re-pasted — market share wars, Jio vs Airtel",
+   "needs": [],
+   "tone": "mid",
+   "story_hits": 1
+  },
+  {
+   "style": "map-explainer",
+   "score": 8.25,
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story trade-geo"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "satellite-briefing",
+   "score": 8.25,
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story trade-geo"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 1
+  },
+  {
+   "style": "assembly-line-diagram",
+   "score": 5.25,
+   "name": "Assembly-Line Diagram",
+   "category": "Line Diagrams",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [],
+   "idea": "a process as a factory line, station by station — value chain, how a loan or fund works",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 0
+  },
+  {
+   "style": "bauhaus-shapes",
+   "score": 5.25,
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [],
+   "idea": "shapes do the maths — compounding, doubling, inflation eating returns",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 0
+  }
+ ],
+ "wildcard": {
+  "style": "silkscreen-poster",
+  "score": 5.25,
+  "name": "Silkscreen Travel Poster",
+  "category": "Print & Printmaking",
+  "sections": [
+   "S3"
+  ],
+  "prior": 1,
+  "why": [
+   "story trade-geo"
+  ],
+  "idea": "one screen print per destination — routes, exports",
+  "needs": [],
+  "tone": "dark",
+  "story_hits": 1
+ },
+ "resting": {}
+}

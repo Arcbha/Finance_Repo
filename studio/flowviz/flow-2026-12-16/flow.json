@@ -1,0 +1,317 @@
+{
+ "id": "flow-2026-12-16",
+ "about": "Eternal's food-delivery business booked ₹11,445 crore of net orders (NOV) in Jul–Sep 2026. For every ₹100 of that order value, ₹10.3 is contribution (revenue less direct costs) and ₹89.7 is what the restaurants, riders and other direct costs take; after its own fixed costs and ads, ₹5.5 of each ₹100 is Adjusted EBITDA.",
+ "theme": "lora",
+ "grammar": "split",
+ "orientation": "v",
+ "fps": 30,
+ "seconds": 6.25,
+ "scale": 2.59,
+ "palette": {
+  "bg": "#fbf7f1",
+  "ink": "#1a1716",
+  "marker": "#f7d353",
+  "green": {
+   "bar": "#23926d",
+   "band": "#bbddd2",
+   "dash": "#5f9c88",
+   "text": "#23926d"
+  },
+  "red": {
+   "bar": "#d04537",
+   "band": "#efc2bf",
+   "dash": "#c27b78",
+   "text": "#d04537"
+  },
+  "blue": {
+   "bar": "#3e75d4",
+   "band": "#c3d3f0",
+   "dash": "#6f8dc7"
+  },
+  "blue2": {
+   "bar": "#b0c5eb",
+   "band": "#d1def4",
+   "dash": "#8fa6d2"
+  },
+  "yellow": {
+   "bar": "#f1c83f",
+   "band": "#fae9bc",
+   "dash": "#d2b255"
+  },
+  "dark": {
+   "bar": "#454545",
+   "band": "#c9c9c9",
+   "dash": "#8a8a8a"
+  },
+  "lgrey": {
+   "bar": "#c3bfb7",
+   "band": "#e2ddda",
+   "dash": "#aaa59f"
+  }
+ },
+ "styles": {
+  "subtitle": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 13.5,
+   "i": 0
+  },
+  "takeaway": {
+   "f": "FV Inter",
+   "w": 800,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 10.1,
+   "i": 0
+  },
+  "top": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 30,
+   "lh": 1.1
+  },
+  "topNote": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 13.1,
+   "lh": 1.3
+  },
+  "bot": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 25.3,
+   "lh": 1.1
+  },
+  "botName": {
+   "f": "FV Inter",
+   "w": 600,
+   "s": 13.5,
+   "lh": 1.25
+  },
+  "botNote": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 11.2,
+   "lh": 1.25
+  },
+  "brandA": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 9
+  },
+  "brandL": {
+   "f": "FV Lora",
+   "w": 700
+  }
+ },
+ "title": {
+  "text": "Of every ₹100 you order\non Zomato, **__₹10__** is\ncontribution",
+  "x": 44,
+  "y": 208,
+  "o": {
+   "s": 40,
+   "lh": 0.92
+  },
+  "hlFrom": 44,
+  "hlTo": 82
+ },
+ "subtitle": {
+  "text": "₹100 of food-delivery order value (NOV), Jul–Sep 2026 · ₹11,445 cr of orders",
+  "x": 44,
+  "y": 344
+ },
+ "columns": [
+  {
+   "id": "T",
+   "pos": 464,
+   "thick": 8,
+   "align": "start",
+   "start": 172,
+   "gap": 20,
+   "labelSide": "above",
+   "labelGapX": 8
+  },
+  {
+   "id": "M",
+   "pos": 617,
+   "thick": 8,
+   "align": "start",
+   "start": 172
+  },
+  {
+   "id": "B",
+   "pos": 935,
+   "thick": 8,
+   "align": "justify",
+   "start": 44,
+   "end": 676,
+   "labelSide": "below",
+   "labelGapX": 9
+  }
+ ],
+ "nodes": [
+  {
+   "id": "nov",
+   "col": "T",
+   "value": 100,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "top",
+      "c": "green",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "order value, net of discounts",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100,
+   "hub": true,
+   "segmented": "in",
+   "labelSide": "left",
+   "labelGap": 8,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "of every order",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "contrib",
+   "col": "B",
+   "value": 10.3,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹10.3",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Contribution",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹1,180 cr contribution",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rest",
+   "col": "B",
+   "value": 89.7,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹89.7",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Restaurants & rider",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "and other order costs",
+      "s": "botNote"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "nov",
+   "to": "hub",
+   "value": 100
+  },
+  {
+   "from": "hub",
+   "to": "contrib",
+   "value": 10.3
+  },
+  {
+   "from": "hub",
+   "to": "rest",
+   "value": 89.7
+  }
+ ],
+ "particles": {
+  "speed": 45,
+  "len": 11,
+  "thick": 2.4,
+  "density": 1.4
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "₹10.3 of ₹100 · 10.3% of NOV vs 10.4% a year ago",
+  "source": "Source: Eternal Q2 FY27 shareholder letter, Annexure A (NSE, 21 Oct 2026)",
+  "x": 44,
+  "y": 1027,
+  "sourceDy": 33
+ },
+ "brand": {
+  "x": 548,
+  "y": 1034,
+  "r": 16,
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ],
+  "letter": "R"
+ },
+ "look": "B",
+ "topic": {
+  "subject": "Eternal (Zomato) food-delivery per-order economics, Q2 FY27",
+  "side": "company"
+ },
+ "sources": [
+  {
+   "name": "Eternal Ltd · Q2 FY27 shareholder letter + Annexure A · NSE filing, 21 Oct 2026",
+   "url": "https://nsearchives.nseindia.in/corporate/ZOMATO_21102026152512_SHLsigned.pdf",
+   "figures": "Food delivery NOV ₹11,445 crore (+21.5% YoY); food-delivery Adjusted EBITDA ₹627 crore = 5.5% of NOV; Q2 FY26 NOV ₹9,848 crore and EBITDA ₹503 crore (5.3%); Q1 FY27 NOV ₹9,423 crore."
+  },
+  {
+   "name": "Moneycontrol · Motilal Oswal note on Eternal Q2 FY27 results (21 Oct 2026)",
+   "url": "https://www.moneycontrol.com/news/business/stocks/buy-eternal-target-of-rs-420-motilal-oswal-14057511.html",
+   "figures": "Food delivery NOV ₹114.5 bn; food-delivery adjusted EBITDA as % of NOV 5.5% (down 10 bp QoQ); Blinkit NOV ₹209 bn."
+  },
+  {
+   "name": "Business Today · Eternal Q2 earnings: net profit rises 92% (21 Oct 2026)",
+   "url": "https://www.businesstoday.in/latest/corporate/story/eternal-q2-net-profit-rises-92-to-rs-125-crore-revenue-jumps-77-6-562828-2026-10-21",
+   "figures": "Food delivery NOV growth 21% to ₹11,445 crore; consolidated revenue ₹24,138 crore, net profit ₹125 crore."
+  }
+ ]
+}

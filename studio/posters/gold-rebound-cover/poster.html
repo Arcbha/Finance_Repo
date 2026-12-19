@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* colour tokens: color.json (colorist) — ground #0A0807 · type #F3EAD8 · type_secondary #B9AE9A · accent #E0C068 · gold ramp
+   #FFF1C2 / #F2D27A / #D4A12E (the gilded top lines) · tension word #8FA8FF (rim_cool, ≥ 7:1 on the ground) */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.kick{position:absolute;right:72px;top:132px;font-family:'Inter',sans-serif;font-weight:600;font-size:30px;line-height:1;color:#B9AE9A;white-space:nowrap;text-align:right}
+.kick b{color:#E0C068;font-weight:600}
+.blk{position:absolute;right:72px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;text-align:right}
+.h{display:block;line-height:1;white-space:nowrap;color:#F3EAD8}
+.gild{background:linear-gradient(180deg,#FFF1C2 0%,#F2D27A 55%,#D4A12E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:6px}
+.bill{color:#8FA8FF}
+</style></head>
+<body><div class="stage">
+  <img class="layer" src="build/art.png" alt="">
+  <div class="kick" id="k" data-t="copy" data-cite="G1: spot gold +1.6% on Fri 27 Nov — news/inbox/gold-rebound/article.md (para 1) + article-et.md (09:01:51 IST); studio/carousels/gold-rebound/notes.md">27 November · <b>Gold</b></div>
+  <div class="blk" id="top" data-t="headline" data-hero>
+    <span class="h gild" id="l1">Gold’s</span><span class="h gild" id="l2">holiday</span><span class="h gild" id="l3">bounce</span>
+  </div>
+  <div class="blk" id="bot" data-t="headline">
+    <span class="h" id="l4">comes with a</span><span class="h" id="l5">Fed <span class="bill">bill.</span></span>
+  </div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  // top block: three gilded lines in the dark beside the raised face; line step = the font size (line-height 1)
+  const px = 96;   // the house heading step (type ladder: tag 28 · body 44 · heading 96 · one hero); was fit-to-width 101
+  document.querySelector('#l2').style.fontSize = px + 'px';
+  for (const s of ['#l1', '#l3']) document.querySelector(s).style.fontSize = px + 'px';
+  const top = document.getElementById('top'); top.style.fontSize = px + 'px'; top.style.top = (132 + 30 + 30) + 'px';
+  // bottom block: the claim's biggest line ("Fed bill.") on the darkened ground, bottom-right; 32 px between its two lines
+  const big = Math.max(132, Math.round(px * 1.25));
+  const l5 = document.getElementById('l5'), l4 = document.getElementById('l4');
+  l5.style.fontSize = big + 'px'; l4.style.fontSize = '96px'; l4.style.marginBottom = '32px';
+  const bot = document.getElementById('bot'); bot.style.fontSize = big + 'px';
+  bot.style.top = (1256 - bot.offsetHeight) + 'px';
+  window.__t = {px, big};
+};
+</script>
+</body></html>

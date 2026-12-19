@@ -1,0 +1,42 @@
+{
+  "slug": "premarket-2026-12-16",
+  "kind": "resume",
+  "from_updated": "2026-12-16T03:37:16Z",
+  "by": "stall-retry",
+  "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage cover-finish with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Cover option a picked (studio pick). Flash relay returned HTTP 400 on 3 tries (with and without --slug), so no stage ran. Needs the Sol coordinator (Flash down): finish cover a per cover-strategy.md, then slides 2-8 art, build, audit, desk, loop. Brief ready at /tmp/brief-1.md (cover-finish).",
+  "added": "2026-12-16T10:04:35+05:30",
+  "status": "failed",
+  "started": "2026-12-16T10:06:55+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": "Cover a finished and passes poster audit; slide art 2-8 done (Seedream, recorded in seedreamAssets). Flash relay now HTTP 400 on slide-build (3 tries, full and short brief). Needs a Sol/Sonnet coordinator or Flash back: brief ready at /tmp/brief-3.md (build slides 2-8 fields, grammar, carousel.py render, audit_digest), then freshness+desk, cover loop.",
+  "finished": "2026-12-16T10:17:26+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 9.1
+      }
+    },
+    "tokens": {
+      "input": 24,
+      "output": 5700,
+      "cache_read": 867678,
+      "cache_write": 88276,
+      "total": 961678
+    },
+    "minutes": 9.1,
+    "failovers": 0,
+    "finished": "2026-12-16T04:47:20+00:00",
+    "kind": "resume",
+    "total_pct": 27.0,
+    "runs": 3
+  }
+}

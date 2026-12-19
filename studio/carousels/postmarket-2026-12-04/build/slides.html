@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(/engine/runtime/fonts/lib/geist/Geist%5Bwght%5D.ttf);font-weight:100 900}
+@font-face{font-family:Satoshi;src:url(/engine/runtime/fonts/lib/satoshi/Satoshi-Variable.woff2);font-weight:300 900}
+*{box-sizing:border-box}
+body{margin:0}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:Satoshi,sans-serif}
+section[hidden]{display:none}
+h1,h2,p{margin:0}
+h1{font-family:Geist,sans-serif;font-size:98px;font-weight:550;line-height:.99}
+.kicker{font-size:30px;font-weight:700;color:var(--accent)}
+.heading{margin-top:38px}
+.content{position:absolute;inset:177px 78px 140px}
+.gain{color:var(--accent)}
+.loss{color:var(--loss)}
+#s4 .spread{margin-top:43px}
+#s4 .comparison{font-size:30px;margin-top:33px}
+.bar-row{display:grid;grid-template-columns:335px 1fr;align-items:center;min-height:105px;border-bottom:1px solid var(--ink)}
+.bar-row span{font-size:34px;font-weight:700;line-height:1.04}
+.plot{position:relative;height:56px;border-left:2px solid var(--ink)}
+.plot i{position:absolute;inset:8px auto 8px 0;width:var(--width);background:linear-gradient(90deg,currentColor 35%,transparent),currentColor url(/studio/posters/postmarket-2026-12-04-cover/assets/key-spruce.png) 62% 48%/610px auto;border-radius:4px}
+.plot b{position:absolute;left:calc(var(--width) + 18px);top:3px;font-size:38px;white-space:nowrap}
+#s5 .factory{position:absolute;inset:0 0 500px;width:100%;height:850px;object-fit:cover;object-position:center 43%}
+#s5::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ground),transparent 13%,transparent 44%,var(--ground) 65%)}
+#s5 .feature{position:absolute;z-index:1;inset:auto 78px 148px}
+#s5 .feature h1{font-size:77px;margin-top:29px}
+#s5 .price{color:var(--accent);font-family:Geist,sans-serif;font-size:120px;font-weight:550;line-height:1;margin-top:38px}
+#s5 .move{font-size:32px;color:var(--accent);margin-top:34px}
+#s5 .description{font-size:40px;line-height:1.14;margin-top:30px;max-width:840px}
+#s6 h1{max-width:860px}
+#s6 .edge{position:absolute;inset:0 0 0 auto;width:332px;overflow:hidden;opacity:.3;mask-image:linear-gradient(90deg,transparent,#000)}
+#s6 .edge img{width:650px;height:1350px;object-fit:cover;object-position:65% center;filter:grayscale(.4)}
+#s6 article .change{position:absolute;right:0;top:0;color:var(--accent);font-size:34px;font-weight:700}
+#s6 article h2,#s6 article p{max-width:750px}
+#s6 .timeline{margin-top:62px;border-left:3px solid var(--accent);padding-left:33px}
+#s6 article{position:relative;margin-bottom:35px;padding:0 0 26px;border-bottom:1px solid var(--accent)}
+#s6 article::before{content:"";position:absolute;left:-37px;top:15px;width:11px;height:27px;background:var(--accent)}
+#s6 h2{font-size:38px;line-height:1.11}
+#s6 article p{font-size:34px;line-height:1.15;margin-top:20px}
+#s7 h1{max-width:930px}
+#s7 .flows{font-size:29px;color:var(--accent);margin-top:43px}
+#s7 .board{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:31px}
+#s7 .board div{border-top:2px solid var(--accent);padding-top:28px}
+#s7 .board p{font-size:30px}
+#s7 .board strong{display:block;color:var(--accent);font-family:Geist,sans-serif;font-size:62px;line-height:1.06;margin-top:32px}
+#s7 .close{font-size:46px;line-height:1.15;margin-top:60px;max-width:900px}
+#s4,#s6{background:radial-gradient(ellipse at 74% 68%,transparent 12%,rgb(0 0 0 / 7%) 100%),var(--ground)}
+#s7{background:radial-gradient(ellipse at 70% 38%,rgb(255 255 255 / 7%),transparent 66%),var(--ground)}
+#s8{background:radial-gradient(ellipse at 20% 44%,rgb(255 255 255 / 17%),transparent 64%),var(--ground)}
+#s8 .content{top:329px}
+#s8 h1{font-size:126px;max-width:890px}
+#s8 p{font-size:47px;line-height:1.16;margin-top:56px;max-width:800px}
+</style>
+</head>
+<body>
+<section id="s4" hidden>
+  <div class="content">
+    <p class="kicker">Sector close</p>
+    <h1 class="heading">Banks and tech<br>led the rally.</h1>
+    <p class="comparison">Each bar shows the move from Thursday’s close.</p>
+    <div class="spread" aria-label="Sector returns at the close">
+      <div class="bar-row gain"><span>Nifty IT</span><div class="plot" style="--width:69%"><i></i><b>+1.94%</b></div></div>
+      <div class="bar-row gain"><span>Nifty PSU Bank</span><div class="plot" style="--width:69%"><i></i><b>+1.94%</b></div></div>
+      <div class="bar-row loss"><span>Nifty Consumer Durables</span><div class="plot" style="--width:42.7%"><i></i><b>−1.20%</b></div></div>
+      <div class="bar-row loss"><span>Nifty Cement</span><div class="plot" style="--width:63.7%"><i></i><b>−1.79%</b></div></div>
+    </div>
+  </div>
+</section>
+<section id="s5" hidden>
+  <img class="factory" src="../assets/transformer-clean.png" alt="Transformer assembly at a Virginia Transformer factory">
+  <div class="feature">
+    <p class="kicker">Company in focus</p>
+    <h1>KSH International’s wire order</h1>
+    <p class="price">₹1,850 crore</p>
+    <p class="description">Estimated value of Virginia Transformer’s three-year order. Copper prices and exchange rates can change it.</p>
+    <p class="move">The stock gained 8.62% of its Thursday value.</p>
+  </div>
+</section>
+<section id="s6" hidden>
+  <div class="edge" aria-hidden="true"><img src="/studio/posters/postmarket-2026-12-04-cover/assets/key-spruce.png" alt=""></div>
+  <div class="content">
+    <p class="kicker">Company filings</p>
+    <h1 class="heading">Shares rose after<br>three filings.</h1>
+    <div class="timeline">
+      <article><h2>Paras Defence &amp; Space Technologies</h2><p>Partners with Airbus on drones.</p><span class="change">+7.10%</span></article>
+      <article><h2>INOX India</h2><p>Plans to expand space-equipment manufacturing.</p><span class="change">+3.11%</span></article>
+      <article><h2>Tata Steel</h2><p>Its joint venture is developing a coal exchange.</p><span class="change">+0.56%</span></article>
+    </div>
+  </div>
+</section>
+<section id="s7" hidden>
+  <div class="content">
+    <p class="kicker">The Monday setup</p>
+    <h1 class="heading">Monday changes<br>how stocks close.</h1>
+    <p class="flows">Friday’s provisional cash trades</p>
+    <div class="board">
+      <div><p>Foreign funds sold, net.</p><strong>₹456 crore</strong></div>
+      <div><p>Domestic funds bought, net.</p><strong>₹743 crore</strong></div>
+    </div>
+    <p class="close">The revised auction sets the closing price for eligible shares.</p>
+  </div>
+</section>
+<section id="s8" hidden>
+  <div class="content">
+    <h1>See what moved beneath the index</h1>
+    <p>Follow The Rupee Magazine for the stories inside each close.</p>
+  </div>
+</section>
+<script>
+function show(number) {
+  for (const section of document.querySelectorAll("section")) {
+    section.hidden = section.id !== `s${number}`;
+    if (!section.hidden) {
+      const slide = window.C.slides[String(number)];
+      section.style.setProperty("--ground", slide.palette.ground);
+      section.style.setProperty("--accent", slide.palette.accent);
+      section.style.setProperty("--ink", slide.ink);
+      if (slide.loss) section.style.setProperty("--loss", slide.loss);
+    }
+  }
+}
+</script>
+</body>
+</html>

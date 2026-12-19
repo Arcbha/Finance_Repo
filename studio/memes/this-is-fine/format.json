@@ -1,0 +1,27 @@
+{
+ "id": "this-is-fine",
+ "name": "This is fine",
+ "origin": "KC Green, 'On Fire' (Gunshow, 2013): dog in a burning room",
+ "layout": "caption-bar",
+ "captions": {
+  "bar": "{IN DENIAL}"
+ },
+ "font": {
+  "family": "Inter",
+  "case": "sentence",
+  "size": 44,
+  "fill": "#111111",
+  "weight": 600
+ },
+ "use_when": [
+  "macro",
+  "investigation",
+  "price-move"
+ ],
+ "mood": [
+  "denial",
+  "risk"
+ ],
+ "find": "KC Green 'This is fine' panel",
+ "credit": ""
+}

@@ -1,0 +1,21 @@
+STYLE AUDIT · jio-ipo-camera · targets: golden/metrics.json (golden v3)
+· Look: theme noir · captions play · 5 camera move(s) · 0 ghost word(s)
+✓ Camera pan frames: 10.1%  (target ≤ 25% (golden 11%))
+✓ Direction reversals: 0.68/s  (target ≤ 1.0/s (golden 0.66))
+✓ Mean frame-to-frame motion: 2.56  (target 2.0–4.0 (golden 2.32))
+✓ Hard cuts: 0  (target 0)
+✓ Longest gap between content events: 1.50s (from 15.05s)  (target ≤ 1.5s)
+✓ Fonts: Instrument Serif + Inter (captions)  (target Inter · captions may add Instrument Serif)
+✓ Weights: max 600  (target ≤ 650 (no Black/900; ✓-style glyphs exempt))
+✓ Minimum text size: 20px ('vs Nifty 50')  (target ≥ 20px on screen)
+✓ One display size per frame: 0 frame(s)  (target ≤ 1 size ≥ 140px)
+✓ Figures = prices.json, spoken = screen: 6 figures  (target all match)
+    OpeningFigure @1.54s: screen '₹30,213 Cr' · data 30213 · spoken 30213
+    FieldFigure @9.99s: screen '2.9%' · data 2.9 · spoken 2.9
+    FieldFigure @12.40s: screen '12 shares' · data 12 · spoken 12
+    FieldFigure @13.47s: screen '₹13,428' · data 13428 · spoken 13428
+    SearchToChart @19.69s: screen '+2.3%' · data 2.3 · spoken 2.3
+    SearchToChart @20.91s: screen '+1.2%' · data 1.2 · spoken 1.2
+✓ Length: 28.0s (voice end + 1.6s; video 28.0s)  (target voice end + ≤ 1.8s)
+· Visual comparison: audit/style-sheet.jpg  (target critic judges: same material? same calm? one subject?)
+PASS — machine checks clean; the critic judges the sheet

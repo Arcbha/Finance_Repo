@@ -1,0 +1,55 @@
+{
+ "slug": "sun-pharma-q2-open",
+ "assets": [
+  {
+   "file": "photo-bottle.jpg",
+   "kind": "photo",
+   "id": "bottle",
+   "width": 4267,
+   "height": 4267,
+   "phash": "7179599d9d9d9c78",
+   "source_url": "https://images.unsplash.com/photo-1763667926453-6a992d38ac43",
+   "page_url": "https://images.unsplash.com/photo-1763667926453-6a992d38ac43",
+   "origin": "direct: https://images.unsplash.com/photo-1763667926453-6a992d38ac43",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "cutout": "photo-bottle-cutout.png",
+   "mask": "photo-bottle-mask.png",
+   "launch": "photo-bottle-launch.png",
+   "trim": [
+    511,
+    216,
+    1485,
+    1844
+   ],
+   "launch_pad": 227,
+   "sha256": "f91efa286007fc1c39d4781576fcdc864109f919a7a26159b6246057057e5f5f",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  },
+  {
+   "file": "photo-bottle-cutout.png",
+   "kind": "photo-cutout",
+   "id": "bottle",
+   "derived_from": "photo-bottle.jpg",
+   "sha256": "083eae85ede9a08983d7a58a3da2a2955d590a401d93f1545f3542c8870ecafa",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  },
+  {
+   "file": "photo-bottle-mask.png",
+   "kind": "photo-mask",
+   "id": "bottle",
+   "derived_from": "photo-bottle.jpg",
+   "sha256": "5d733b963e5dbd5b9a53fc5e0f72ba00da4a96679989e64a1971e66b493ac1f1",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  },
+  {
+   "file": "photo-bottle-launch.png",
+   "kind": "photo-launch",
+   "id": "bottle",
+   "derived_from": "photo-bottle.jpg",
+   "sha256": "5672e963d8f8e9c61d086fc1914a05af91e465c5633d71e25dda7dc484861759",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  }
+ ],
+ "failed": []
+}

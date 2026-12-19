@@ -1,0 +1,61 @@
+{
+ "frames": 10,
+ "black_point": 0.8,
+ "white_point": 95.3,
+ "contrast": 94.5,
+ "mean_L": 5.1,
+ "darkness": 0.96,
+ "chroma": 2.5,
+ "mid_chroma": 6.0,
+ "accent_share": 0.002,
+ "neon_share": 0.002,
+ "accent_families": [
+  {
+   "hue": 112,
+   "name": "lime",
+   "share_of_accents": 1.0
+  }
+ ],
+ "temperature_b": 5.1,
+ "tint_a": -1.5,
+ "shadow_tint": [
+  -0.4,
+  2.2
+ ],
+ "highlight_tint": [
+  -1.8,
+  7.1
+ ],
+ "palette": [
+  {
+   "hex": "#060402",
+   "share": 0.76,
+   "L": 1
+  },
+  {
+   "hex": "#0a0e08",
+   "share": 0.19,
+   "L": 4
+  },
+  {
+   "hex": "#eeede7",
+   "share": 0.03,
+   "L": 94
+  },
+  {
+   "hex": "#797973",
+   "share": 0.01,
+   "L": 51
+  },
+  {
+   "hex": "#373932",
+   "share": 0.01,
+   "L": 24
+  },
+  {
+   "hex": "#cae346",
+   "share": 0.0,
+   "L": 86
+  }
+ ]
+}

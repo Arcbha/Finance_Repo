@@ -1,0 +1,47 @@
+{
+ "slug": "evening-2026-12-17-cover",
+ "carousel": "evening-2026-12-17",
+ "created": "2026-12-17",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Three stamps, one postmark",
+   "file": "concepts/a.html",
+   "html": "a.html",
+   "art": "assets/seedream/option-a.png",
+   "why": "Editor's stamp art reimagined (Seedream 5.5, same brush-wash stamp hand): three stamps for three deals, only the EU one postmarked, so 'one signed' reads at a glance. Hard edge at y 690; the claim sits on plain paper.",
+   "route": "reimagine",
+   "mode": "reimagine",
+   "storyMode": "metaphor",
+   "artwork": {
+    "chose": "bm-20261207-172447-shots-30-evening-2026-12-17",
+    "looked": "bm-20261207-172447-shots-30-evening-2026-12-17"
+   },
+   "beats": "three stamps in a staggered row (moose, eagle, bull); only the bull stamp carries the terracotta postmark; headline in Bricolage 800 with 'one signed' in #A8401F",
+   "src": "studio/posters/evening-2026-12-17-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Two still in the air",
+   "file": "concepts/c.html",
+   "html": "c.html",
+   "art": "assets/seedream/option-c.png",
+   "why": "Documentary photo of a container quay (overcast daylight, no dusk): one terracotta box landed on deck, two plum and orchid boxes still hang from the cranes. The claim sits in the sky, upper-left, where nothing is drawn.",
+   "route": "new",
+   "mode": "new",
+   "storyMode": "metaphor",
+   "artwork": {
+    "chose": "option-c.png",
+    "looked": "option-c.png"
+   },
+   "beats": "one container landed and lashed on deck; two hang on crane spreaders at different heights; the claim in condensed Archivo 800 in the empty sky",
+   "src": "studio/posters/evening-2026-12-17-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "status": "chosen-a"
+}

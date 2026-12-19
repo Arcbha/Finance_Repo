@@ -1,0 +1,142 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "₹1 lakh",
+   "px": 22,
+   "l": 268.4312438964844,
+   "r": 337.3999938964844,
+   "t": 907,
+   "b": 934,
+   "cite": "F2, F14–F18: the same ₹1 lakh on 27 May",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+   "px": 132,
+   "l": 72,
+   "r": 875.234375,
+   "t": 130,
+   "b": 530.78125,
+   "cite": "F2, F14–F18 (₹1 lakh maths, notes.md)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Familjen Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "NSE: KALYANKJIL",
+   "px": 28,
+   "l": 74,
+   "r": 321.5625,
+   "t": 560.78125,
+   "b": 598.78125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "27 May → 27 Nov 2026",
+   "px": 18,
+   "l": 0,
+   "r": 1080,
+   "t": 1127,
+   "b": 1151,
+   "cite": "F2, F14, F15",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh in gold about ₹80,000 · about −20%",
+   "px": 34,
+   "l": 72,
+   "r": 538,
+   "t": 1162,
+   "b": 1256,
+   "cite": "F14, F15, F16, F18: MCX gold 27 May → 27 Nov (Business Today, Goodreturns; Mint, The Open Press)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh in Kalyan Jewellers shares ₹1.86 lakh · +86%",
+   "px": 48,
+   "l": 560,
+   "r": 1008,
+   "t": 1162,
+   "b": 1256,
+   "cite": "F2, F18: Mint (+86%) and Yahoo KALYANKJIL.NS 354.8 → 659.5",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "sheen.png",
+   "nat": [
+    2400,
+    2700
+   ],
+   "shown": [
+    1200,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "menu-midday-2026-12-08",
+ "started": "2026-12-08T06:08:55Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-08T06:08:55Z",
+   "note": "/deepdive-menu midday 2026-12-08"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-08T06:08:59Z"
+  },
+  {
+   "stage": "candidates",
+   "at": "2026-12-08T06:09:06Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-08T06:11:09Z"
+  },
+  {
+   "stage": "write",
+   "at": "2026-12-08T06:12:59Z",
+   "note": "Menu validation PASS; desk-editor picks PASS, five candidates verified across paired news and primary sources."
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-08T06:12:59Z",
+   "note": "Desk-editor picks PASS; menu validation PASS; scheduled decision at 12:30 IST."
+  }
+ ],
+ "command": "/deepdive-menu midday 2026-12-08",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-08T06:12:59Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "5/5 candidates"
+}
