@@ -1,17 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "evening-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T14:53:37Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T15:38:26Z",
@@ -132,6 +121,17 @@
      "to": "poster.html"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-19-cover",
+   "kind": "poster",
+   "at": "2026-12-19T17:59:42Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -227,24 +227,6 @@
  ],
  "Editor art kept": [
   {
-   "post": "midday-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T08:00:39Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "assets/a-art.png",
-     "to": "assets/a-art-up.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "gold leaf + flat mineral pigments + ink contour + washi (Rinpa screen)",
-     "to": "Rinpa gold-leaf and mineral-pigment painting"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17-cover",
    "kind": "poster",
    "at": "2026-12-17T11:40:23Z",
@@ -305,20 +287,77 @@
      "to": "type block and mill floor"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-19-cover",
+   "kind": "poster",
+   "at": "2026-12-19T18:26:50Z",
+   "changed": 363,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "JNPA"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "TEU"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "DMIC"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "IITGNL"
+    },
+    {
+     "path": "caption",
+     "from": null,
+     "to": "A company that only ever ran ports just won its first hub far from any sea."
+    },
+    {
+     "path": "carousel",
+     "from": "evening-2026-12-19",
+     "to": null
+    },
+    {
+     "path": "concepts[0].asset",
+     "from": "assets/seedream/option-a.png",
+     "to": null
+    },
+    {
+     "path": "concepts[0].display",
+     "from": "Fraunces 800",
+     "to": null
+    },
+    {
+     "path": "concepts[0].focal",
+     "from": "the seaman with the yellow container at the rail cross",
+     "to": null
+    },
+    {
+     "path": "concepts[0].generated.artworkReference",
+     "from": "studio/editor-assets/evening-2026-12-19/cover-bm-20261128-191440-shots-16-evenin",
+     "to": null
+    },
+    {
+     "path": "concepts[0].generated.artworkReferenceSha256",
+     "from": "79eb402e2003e89a3a62889ac23b0d093149855017b733287ec874aa0117efbf",
+     "to": null
+    },
+    {
+     "path": "concepts[0].generated.model",
+     "from": "dola-seedream-5-5-261028",
+     "to": null
+    }
+   ]
   }
  ],
  "Script rulebook": [
-  {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T16:57:56Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
@@ -416,6 +455,74 @@
      "path": "slides[6].dek",
      "from": "A weaker rupee makes imports dearer; the chip rally sets the tone.",
      "to": "For importers and travellers, a weaker rupee makes imports dearer; the chip rall"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:26:46Z",
+   "changed": 15,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "JNPA"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "TEU"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "DMIC"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "IITGNL"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Essar Ports won the Dadri hub contract",
+     "to": "Essar Ports wins its first inland hub at Dadri"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Essar Group Chief Executive Prashant Ruia, pictured: the hub links the jnpa, Mun",
+     "to": "Pictured: Prashant Ruia, Essar Group chief executive. The hub links JNPA, Mundra"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "A teu is one 20-foot container, so 1.44 million teu a year is 1.44 million boxes",
+     "to": "A teu is one twenty-foot box. The hub handles 1.44 million teu a year, plus 7.8 "
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Essar Ports plans 5.5 million sq ft of warehouses and 0.5 million sq ft of cold ",
+     "to": "Essar Ports plans 5.5 million sq ft of warehouses. Cold storage is 0.5 million s"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "Follow The Rupee Magazine for the next inland logistics deal.",
+     "to": null
     }
    ]
   }
@@ -1317,122 +1424,6 @@
   {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T12:05:29Z",
-   "changed": 138,
-   "changes": [
-    {
-     "path": "caption",
-     "from": "Nifty ended flat after two down days, and inflation was still the thing investor",
-     "to": "Nifty ended flat after two down days, and inflation was still the thing investor"
-    },
-    {
-     "path": "leaderFace.photo",
-     "from": "",
-     "to": "studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png"
-    },
-    {
-     "path": "leaderFace.source",
-     "from": "",
-     "to": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg"
-    },
-    {
-     "path": "leaderFace.todo",
-     "from": "real photo of Baba Ramdev (Patanjali founder) from any web source, upscaled, mar",
-     "to": null
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].cite",
-     "from": "F1",
-     "to": "F01"
-    },
-    {
-     "path": "slides[0].fact",
-     "from": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr",
-     "to": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr"
-    },
-    {
-     "path": "slides[1].block",
-     "from": "rows",
-     "to": "para"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:39:05Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[3].dek",
-     "from": "For investors and importers, this is early-trade data, so the day's close may di",
-     "to": "For investors and importers, a weaker rupee makes imports costlier; this is earl"
-    },
-    {
-     "path": "slides[5].heading",
-     "from": "Food prices rose fastest in November.",
-     "to": "Food prices rose 9.04%, the fastest of the three."
-    },
-    {
-     "path": "slides[6].bullets[1]",
-     "from": "**Rupee:** whether it recovers Wednesday's level after early losses.",
-     "to": "**Rupee:** whether it recovers Wednesday's level."
-    },
-    {
-     "path": "slides[6].heading",
-     "from": "Three things to watch after today's close.",
-     "to": "The rupee, inflation and Patanjali: what to watch."
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "We track the rupee and the RBI's limit each session.",
-     "to": "We track the rupee and inflation each session."
-    },
-    {
-     "path": "slides[7].follow",
-     "from": "Follow The Rupee Magazine for tomorrow's market close.",
-     "to": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices."
-    },
-    {
-     "path": "slides[7].heading",
-     "from": "Follow for the next market close.",
-     "to": "Follow for the rupee and the RBI's next move."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine for tomorrow's market close.",
-     "to": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices."
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T12:42:07Z",
    "changed": 3,
    "changes": [
@@ -1553,47 +1544,145 @@
      "to": "#EEE8F6"
     }
    ]
-  }
- ],
- "No earth / noir": [
+  },
   {
-   "post": "premarket-2026-12-16",
+   "post": "evening-2026-12-19",
    "kind": "carousel",
-   "at": "2026-12-16T13:37:38Z",
-   "changed": 6,
+   "at": "2026-12-19T18:18:26Z",
+   "changed": 14,
    "changes": [
     {
-     "path": "slides[2].dek",
-     "from": "US investors sold technology after inflation data revived rate fears. The S&P 50",
-     "to": "US investors sold technology after inflation data revived rate fears at the Fed,"
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#9E2F22"
     },
     {
-     "path": "slides[3].palette.ground",
-     "from": "#FDE8DE",
-     "to": "#E4F3F7"
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#DDE7E9"
     },
     {
-     "path": "slides[5].palette.ground",
-     "from": "#FDE8DE",
-     "to": "#E4F3F7"
+     "path": "slides[1].textOn",
+     "from": "ground",
+     "to": null
     },
     {
-     "path": "slides[6].bullets[0]",
-     "from": "9:15 am: the open — Nifty last closed at 25,900.60, GIFT Nifty sat near 25,885 a",
-     "to": "The open: the Nifty last closed at 25,900.60; GIFT Nifty sat near 25,885 at 6:35"
+     "path": "slides[2].textOn",
+     "from": "plate",
+     "to": null
+    },
+    {
+     "path": "slides[3].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[4].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[5].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[6].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[7].chromeColors.swipeBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[7].chromeColors.wmBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "The hub will serve Delhi-ncr, western Uttar Pradesh, Haryana, Punjab and Rajasth",
+     "to": "Follow The Rupee Magazine for the next rail deal."
     },
     {
      "path": "slides[7].copy[1]",
-     "from": "Tomorrow's open, read before 9:15.",
-     "to": "One page each morning, built from the same overnight numbers you just read."
-    },
-    {
-     "path": "slides[7].palette.ground",
-     "from": "#FDE8DE",
-     "to": "#E4F3F7"
+     "from": null,
+     "to": "Essar Ports put a freight hub at Dadri; the next inland deal lands here."
     }
    ]
   },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:26:46Z",
+   "changed": 15,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "JNPA"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "TEU"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "DMIC"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "IITGNL"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Essar Ports won the Dadri hub contract",
+     "to": "Essar Ports wins its first inland hub at Dadri"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Essar Group Chief Executive Prashant Ruia, pictured: the hub links the jnpa, Mun",
+     "to": "Pictured: Prashant Ruia, Essar Group chief executive. The hub links JNPA, Mundra"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "A teu is one 20-foot container, so 1.44 million teu a year is 1.44 million boxes",
+     "to": "A teu is one twenty-foot box. The hub handles 1.44 million teu a year, plus 7.8 "
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Essar Ports plans 5.5 million sq ft of warehouses and 0.5 million sq ft of cold ",
+     "to": "Essar Ports plans 5.5 million sq ft of warehouses. Cold storage is 0.5 million s"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "Follow The Rupee Magazine for the next inland logistics deal.",
+     "to": null
+    }
+   ]
+  }
+ ],
+ "No earth / noir": [
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
@@ -1833,6 +1922,74 @@
      "path": "slides[6].palette.ground",
      "from": "#FBE3D2",
      "to": "#F2F1EC"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:18:26Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#9E2F22"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[1].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": "plate",
+     "to": null
+    },
+    {
+     "path": "slides[3].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[4].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[5].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[6].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[7].chromeColors.swipeBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[7].chromeColors.wmBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "The hub will serve Delhi-ncr, western Uttar Pradesh, Haryana, Punjab and Rajasth",
+     "to": "Follow The Rupee Magazine for the next rail deal."
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": null,
+     "to": "Essar Ports put a freight hub at Dadri; the next inland deal lands here."
     }
    ]
   }
@@ -2280,49 +2437,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T17:41:30Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[4].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[5].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[6].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[7].chromeInk",
-     "from": null,
-     "to": "dark"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T17:45:25Z",
    "changed": 2,
    "changes": [
@@ -2466,37 +2580,12 @@
      "to": "The 35% is the fall from the 52-week high of ₹537 to Friday's close."
     }
    ]
-  }
- ],
- "Header contrast (pixels)": [
-  {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T04:06:26Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#17191E"
-    }
-   ]
   },
   {
-   "post": "midday-2026-12-18",
+   "post": "evening-2026-12-19",
    "kind": "carousel",
-   "at": "2026-12-18T21:13:39Z",
-   "changed": 7,
+   "at": "2026-12-19T18:11:15Z",
+   "changed": 5,
    "changes": [
     {
      "path": "slides[0].chromeColors.brand",
@@ -2511,7 +2600,7 @@
     {
      "path": "slides[0].chromeColors.swipeBg",
      "from": null,
-     "to": "#FBE3D2"
+     "to": "#F3EEE2"
     },
     {
      "path": "slides[0].chromeColors.wm",
@@ -2521,20 +2610,12 @@
     {
      "path": "slides[0].chromeColors.wmBg",
      "from": null,
-     "to": "#F2F1EC"
-    },
-    {
-     "path": "slides[2].composition",
-     "from": null,
-     "to": "top"
-    },
-    {
-     "path": "slides[6].composition",
-     "from": null,
-     "to": "top"
+     "to": "#DDE7E9"
     }
    ]
-  },
+  }
+ ],
+ "Header contrast (pixels)": [
   {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
@@ -2594,6 +2675,107 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:11:15Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#F3EEE2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#DDE7E9"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:26:46Z",
+   "changed": 15,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "JNPA"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "TEU"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "DMIC"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "IITGNL"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Essar Ports won the Dadri hub contract",
+     "to": "Essar Ports wins its first inland hub at Dadri"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Essar Group Chief Executive Prashant Ruia, pictured: the hub links the jnpa, Mun",
+     "to": "Pictured: Prashant Ruia, Essar Group chief executive. The hub links JNPA, Mundra"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "A teu is one 20-foot container, so 1.44 million teu a year is 1.44 million boxes",
+     "to": "A teu is one twenty-foot box. The hub handles 1.44 million teu a year, plus 7.8 "
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Essar Ports plans 5.5 million sq ft of warehouses and 0.5 million sq ft of cold ",
+     "to": "Essar Ports plans 5.5 million sq ft of warehouses. Cold storage is 0.5 million s"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "Follow The Rupee Magazine for the next inland logistics deal.",
+     "to": null
     }
    ]
   }
@@ -3247,49 +3429,6 @@
  ],
  "Say what happened": [
   {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T06:23:20Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[1].copy[5]",
-     "from": null,
-     "to": "Indian investors face a lower open."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
-     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
-     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
-     "to": "Tankers reportedly hit near Hormuz; Brent rises."
-    },
-    {
-     "path": "slides[4].heading",
-     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
-     "to": "Tankers reportedly hit near Hormuz; Brent rises."
-    },
-    {
-     "path": "slides[5].heading",
-     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
-     "to": "Patanjali Foods approves a buyback."
-    },
-    {
-     "path": "slides[7].sub",
-     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
-     "to": "GIFT Nifty is an early read of the open. This page is information only."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T16:45:23Z",
@@ -3508,6 +3647,74 @@
      "path": "slides[7].line",
      "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
      "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:25:14Z",
+   "changed": 29,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "Essar Ports plans about ₹8,000 crore for it. The 769-acre goods hub sits in Grea",
+     "to": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "Essar Ports plans about ₹8,000 crore for it. The 769-acre goods hub sits in Grea",
+     "to": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Essar Ports wins its first inland hub at Dadri",
+     "to": "Essar Ports won the Dadri hub contract"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Before: ports on the coast only. Now: a goods hub inland, in Uttar Pradesh.",
+     "to": "Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav "
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Why would a port company want land far from the sea? Essar Ports says the hub jo",
+     "to": "Essar Group Chief Executive Prashant Ruia, pictured: the hub links the jnpa, Mun"
+    },
+    {
+     "path": "slides[1].items[0]",
+     "from": "Before: ports on the coast only",
+     "to": null
+    },
+    {
+     "path": "slides[1].items[1]",
+     "from": "Now: a goods hub inland, in Uttar Pradesh",
+     "to": null
+    },
+    {
+     "path": "slides[1].text",
+     "from": "Essar Ports has won a bid to build a goods hub at Dadri.",
+     "to": "Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav "
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": "Follow The Rupee Magazine",
+     "to": null
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "That cover figure is the company's own estimate for the build, not a final bill.",
+     "to": "The ₹8,000 crore is Essar Ports' own estimate for the build, not a final bill."
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": null,
+     "to": "plate"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "A freight corridor is a rail line built for goods trains, not passengers.",
+     "to": "Eastern and Western goods-only lines meet here, so goods from both regions reach"
     }
    ]
   }
@@ -4855,74 +5062,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:40:03Z",
-   "changed": 18,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "editor-pick:bm-20261207-172447-shots-14"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#7E5B0C"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#F6F5F0"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": null,
-     "to": "Follow The Rupee Magazine for the rule behind every gold loan."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a small azurite tag on the bottom edge"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#1F6B52"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#DCEBE2"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#A8301A"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": null,
-     "to": "#E1E7F4"
-    },
-    {
-     "path": "slides[4].palette.accent",
-     "from": null,
-     "to": "#A8301A"
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": null,
-     "to": "#F6F5F0"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T03:45:28Z",
@@ -5191,6 +5330,74 @@
      "path": "slides[2].copy[0]",
      "from": "Vedanta Aluminium Metal listed on 15 June 2026, the largest of four demerged Ved",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:18:26Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[0].palette.accent",
+     "from": null,
+     "to": "#9E2F22"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": null,
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[1].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": "plate",
+     "to": null
+    },
+    {
+     "path": "slides[3].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[4].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[5].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[6].textOn",
+     "from": "ground",
+     "to": null
+    },
+    {
+     "path": "slides[7].chromeColors.swipeBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[7].chromeColors.wmBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "The hub will serve Delhi-ncr, western Uttar Pradesh, Haryana, Punjab and Rajasth",
+     "to": "Follow The Rupee Magazine for the next rail deal."
+    },
+    {
+     "path": "slides[7].copy[1]",
+     "from": null,
+     "to": "Essar Ports put a freight hub at Dadri; the next inland deal lands here."
     }
    ]
   }
@@ -5593,74 +5800,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:12:20Z",
-   "changed": 24,
-   "changes": [
-    {
-     "path": "leaderFace.photo",
-     "from": "studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png",
-     "to": "assets/leaders/ramdev-x4.png"
-    },
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#F4BC1C"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#F4BC1C"
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": null,
-     "to": "#FAF1DE"
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": null,
-     "to": "#FAF1DE"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "type",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#FCEFC4"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#FCEFC4"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a rule-bordered ticket in the accent, the follow line printed inside it under th"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "two-ink screen-print poster illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[3].chromeColors.swipeBg",
-     "from": null,
-     "to": "#E4F1EC"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": null,
-     "to": "#E4F1EC"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T16:46:40Z",
@@ -5824,6 +5963,74 @@
      "path": "slides[2].line",
      "from": null,
      "to": "Follow The Rupee Magazine to see which sector turns next after a week like this."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:26:46Z",
+   "changed": 15,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": null,
+     "to": "JNPA"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "TEU"
+    },
+    {
+     "path": "acronyms[2]",
+     "from": null,
+     "to": "DMIC"
+    },
+    {
+     "path": "acronyms[3]",
+     "from": null,
+     "to": "IITGNL"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
+     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Essar Ports won the Dadri hub contract",
+     "to": "Essar Ports wins its first inland hub at Dadri"
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Essar Group Chief Executive Prashant Ruia, pictured: the hub links the jnpa, Mun",
+     "to": "Pictured: Prashant Ruia, Essar Group chief executive. The hub links JNPA, Mundra"
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "Follow The Rupee Magazine"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "A teu is one 20-foot container, so 1.44 million teu a year is 1.44 million boxes",
+     "to": "A teu is one twenty-foot box. The hub handles 1.44 million teu a year, plus 7.8 "
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Essar Ports plans 5.5 million sq ft of warehouses and 0.5 million sq ft of cold ",
+     "to": "Essar Ports plans 5.5 million sq ft of warehouses. Cold storage is 0.5 million s"
+    },
+    {
+     "path": "slides[7].copy[0]",
+     "from": "Follow The Rupee Magazine for the next inland logistics deal.",
+     "to": null
     }
    ]
   }
@@ -6140,74 +6347,6 @@
  ],
  "Follow visible": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:05:29Z",
-   "changed": 138,
-   "changes": [
-    {
-     "path": "caption",
-     "from": "Nifty ended flat after two down days, and inflation was still the thing investor",
-     "to": "Nifty ended flat after two down days, and inflation was still the thing investor"
-    },
-    {
-     "path": "leaderFace.photo",
-     "from": "",
-     "to": "studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png"
-    },
-    {
-     "path": "leaderFace.source",
-     "from": "",
-     "to": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg"
-    },
-    {
-     "path": "leaderFace.todo",
-     "from": "real photo of Baba Ramdev (Patanjali founder) from any web source, upscaled, mar",
-     "to": null
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].cite",
-     "from": "F1",
-     "to": "F01"
-    },
-    {
-     "path": "slides[0].fact",
-     "from": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr",
-     "to": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr"
-    },
-    {
-     "path": "slides[1].block",
-     "from": "rows",
-     "to": "para"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T03:45:28Z",
@@ -6416,6 +6555,17 @@
      "path": "slides[2].follow3",
      "from": null,
      "to": "Follow The Rupee Magazine for how index changes move real stocks."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:10:24Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -7384,6 +7534,17 @@
      "to": "#16379C"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:10:24Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Date label": [
@@ -7980,6 +8141,74 @@
      "path": "leaderFace.none",
      "from": null,
      "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:16:58Z",
+   "changed": 19,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#F6E7B8",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#F6E7B8",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": "#F6E7B8",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[4].chromeColors.swipeBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[4].chromeColors.wmBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[5].chromeColors.swipeBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[5].chromeColors.wmBg",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": "#F3EEE2",
+     "to": "#DDE7E9"
     }
    ]
   }
@@ -9164,17 +9393,6 @@
   {
    "post": "premarket-2026-12-18-cover",
    "kind": "poster",
-   "at": "2026-12-18T03:32:23Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-18-cover",
-   "kind": "poster",
    "at": "2026-12-18T04:05:26Z",
    "changed": 0,
    "changes": [
@@ -9278,6 +9496,17 @@
    "post": "midday-2026-12-18-cover",
    "kind": "poster",
    "at": "2026-12-18T21:08:37Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19-cover",
+   "kind": "poster",
+   "at": "2026-12-19T17:59:42Z",
    "changed": 0,
    "changes": [
     {

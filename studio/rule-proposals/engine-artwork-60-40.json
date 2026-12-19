@@ -1,0 +1,13 @@
+{
+ "id": "engine-artwork-60-40",
+ "kind": "engine",
+ "gate": "Artwork 60/40",
+ "why": "'Artwork 60/40' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, evening-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: no coverTest.artwork {offered, chose, why, taste} on the cover",
+ "posts": [
+  "evening-2026-12-18",
+  "evening-2026-12-19"
+ ],
+ "status": "pending",
+ "created": "2026-12-19T18:29:15Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session"
+}

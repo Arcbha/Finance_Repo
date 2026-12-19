@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-19",
+ "edition": "evening",
+ "status": "building",
+ "made": "2026-12-19T18:05:00+05:30",
+ "decide_by": "2026-12-19T19:30:00+05:30",
+ "top": "c1",
+ "by": "flash picks 2026-12-19",
+ "note": "Saturday build. Markets shut: latest trading date is Friday 18 Dec (Sensex/Nifty close); 19 Dec is a Saturday, so any 'as of' figure is Friday's close. No editor request in news/inbox/evening-2026-12-19/. Today's builds checked for overlap: morning post-market picks (BOJ hike/stocks, gold-loan flows, etc.), midday 2026-12-19 (c1..c5) and the 18 Dec midday/evening menus; this menu avoids all of them and the 17 Dec trade-pact menu (see not_a_repeat on c4).",
+ "excluded": [
+  {
+   "subject": "Patanjali Foods buyback on hold",
+   "why": "best of the rest: outranks all candidates on hard numbers (filing-level detail: max Rs 400, 40% first half), but it is already the lead post-market pick of the morning 2026-12-19 build (post-candidates.md line 80); kept as c2 in case the editor wants a full buyback explainer instead"
+  },
+  {
+   "subject": "INDIA-US farm tariff quotas (apples, soya oil, animal feed)",
+   "why": "c4 only if not_a_repeat passes; 12-17 evening and 12-15 evening already did trade pacts, same macro frame"
+  },
+  {
+   "subject": "Rakesh Gangwal / Adani airline venture talks",
+   "why": "Reuters-sourced speculative talks, no numbers to build a data brief on yet"
+  },
+  {
+   "subject": "POWERGRID Rs 440 crore data centre, Shalimar Paints/Infra.Market Rs 4,054 cr share swap, Bitcoin -50% in 2026",
+   "why": "backup ideas; POWERGRID too small, share swap too thin in readable copy, Bitcoin has been done"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "c1",
+   "lens": "sector",
+   "rank": 1,
+   "subject": "Essar Ports wins the Dadri multimodal logistics hub (Greater Noida): Rs 8,000 crore, 769 acres, India's largest cargo hub",
+   "title": "Essar Ports just won India's biggest cargo hub bid - what a 769-acre Dadri hub tells us about India's logistics",
+   "why_today": "Awarded and reported Saturday 19 December (BusinessLine 16:44 IST; ET/ET Infra same afternoon). Hard numbers day: Rs 8,000 cr investment, 769 acres, 45-year concession, 20,000 jobs; the bid journey itself is dated (bid value rose from Rs 5,881 cr in Jul/Sep flurry to Rs 8,345 cr highest bid on 9 Dec 2026, Adani Ports and JSW Infra beaten).",
+   "angle": "From port operator to a coast-to-hinterland network: what a greenfield rail-linked hub at Dadri (DMIC corridor, Delhi-NCR) says about who controls Indian cargo - and the stakes for an unlisted Essar Ports against listed Adani Ports and JSW Infra.",
+   "not_a_repeat": "Neither the 18 Dec evening/midday menus nor the 19 Dec morning post-market picks touched ports, logistics or Essar; the 17 and 15 Dec menus were trade pacts (macro frame, imports/exports agreement), this is a single capex award with a company and a site.",
+   "figures": [
+    "Rs 8,000 crore investment; 769 acres; multi-modal logistics hub at Dadri, Greater Noida (DMIC)",
+    "45-year concession",
+    "20,000 jobs (reported)",
+    "highest bid Rs 8,345 crore (9 Dec 2026); earlier bid round Rs 5,881 crore; rivals Adani Ports and JSW Infra (18 Sep 2026)",
+    "Essar Ports: unlisted; group CEO Prashant Ruia, Essar Ports CEO Ashish Vijay Rajgarhia (quoted in PTI copy)"
+   ],
+   "sources": [
+    {
+     "outlet": "The Hindu BusinessLine (full text fetchable, 201 words, 16:44 IST 19 Dec)",
+     "url": "https://www.thehindubusinessline.com/economy/logistics/essar-ports-wins-8000-cr-bid-for-769-acre-logistics-hub-in-greater-noida/article71834857.ece"
+    },
+    {
+     "outlet": "Indian Express (PTI copy: Greater Noida, warehousing and cold storage, quotes)",
+     "url": "https://news.google.com/rss/search?q=Essar%20Ports%20Dadri%20logistics%20hub%20bid"
+    },
+    {
+     "outlet": "DMIC Integrated Industrial Township Greater Noida - authority's own bid document/concession order (primary document; not yet fetched)",
+     "url": "https://www.dmiciitgnida.in/ (search 'Dadri MMLH bid')"
+    },
+    {
+     "outlet": "ET / ET Infra 19 Dec headlines for the Rs 8,000 cr award (came through Google News feed only; direct URL not yet resolved - needs RSS re-fetch before briefing)",
+     "url": "https://news.google.com/rss/search?q=Essar+Ports+Dadri"
+    }
+   ],
+   "risk": "Numbers come from press copy; the primary concession/authority release has not been read. Adani Ports and JSW Infra bid figures still need one more dated source."
+  },
+  {
+   "id": "c2",
+   "lens": "stock",
+   "rank": 2,
+   "subject": "Patanjali Foods puts its Rs 965 crore buyback on hold hours after the market rout - the buyback that got paused after three days",
+   "title": "Patanjali Foods buyback shock: Rs 965 crore repurchase put on hold - what happens to a buyback the board approved but won't start",
+   "why_today": "Saturday 19 Dec afternoon: Mint 16:44 'Patanjali Foods buyback shock... put on hold - What went wrong?' and BusinessLine 12:03 same day; company decision dated 18 Dec (exchange filing). Friday 18 Dec close Rs 311.40 (NSE, -0.51%), BSE Rs 311.25.",
+   "angle": "A buyback is a promise with a price. When the stock fell 40%+ in 2026, a Rs 400 cap became a bad deal for the company and the board backtracked on a decision taken two days earlier: what SEBI rules say about a buyback once approved, how the number maths works, and what it does to the stock's floor.",
+   "not_a_repeat": "Patanjali is the lead post-market pick in the 19 Dec morning build (post-candidates.md) - overlap flagged; the evening brief would go deeper (rule 15, utilisation limits, mechanics) rather than a headline recap.",
+   "figures": [
+    "Rs 965 crore buyback approved 16 Dec; max price Rs 400; 2.41 crore shares, 2.22% of equity",
+    "75% of offer size / Rs 723.75 crore utilisation, 40% / Rs 386 crore first half, 66 working days window under SEBI Regulation 15",
+    "18 Dec decision: no further action on the buyback for now (BSE filing)",
+    "NSE close Fri 18 Dec Rs 311.40 (-0.51%); BSE Rs 311.25; -44% YTD, -22% in the month; market cap Rs 33,884 crore; promoters excluded from buyback"
+   ],
+   "sources": [
+    {
+     "outlet": "Livemint (fetchable HTML; headline 'What went wrong? Stock down 42% in 2026 YTD')",
+     "url": "https://www.livemint.com/market/stock-market-news/patanjali-foods-buyback-shock-rs-965-crore-share-repurchase-put-on-hold-what-went-wrong-stock-down-42-in-2026-ytd-11797676832844.html"
+    },
+    {
+     "outlet": "The Hindu BusinessLine (12:03 IST, 19 Dec)",
+     "url": "https://www.thehindubusinessline.com/markets/patanjali-foods-to-revisit-terms-of-965-cr-worth-share-buyback-plan-due-to-fall-in-share-price/article71834263.ece"
+    },
+    {
+     "outlet": "BSE/NSE exchange filing 18 Dec 'no further action' (primary; needs careful fetch - bseindia.com does not render for engine/article.py)",
+     "url": "https://www.bseindia.com/"
+    }
+   ],
+   "risk": "The YTD-return figure differs by outlet (Mint 42% vs 44%) - use the verified filing/price numbers, two sources each."
+  },
+  {
+   "id": "c3",
+   "lens": "stock",
+   "rank": 3,
+   "subject": "Rakesh Gangwal in talks with the Adani Group to fund a new airline - an IndiGo co-founder eyes 10% of a duopoly",
+   "title": "An IndiGo co-founder is in talks with Adani for an airline: what a third full-service carrier would mean for the duopoly",
+   "why_today": "Saturday 19 Dec 19:14 IST Mint report (Reuters-sourced) that Gangwal is exploring minority equity in an Adani-controlled airline venture; talks referred to as early. Evening-relevant and not in any menu yet.",
+   "angle": "India's skies are 90% IndiGo + Air India. A capital-rich newcomer backed by Gangwal's brand would test whether a third player can scale in a market where slots, fleet and airports are the real moat.",
+   "not_a_repeat": "First mention of Gangwal/Adani talks in any deepdive menu; 15 Dec evening was Bima Sugam (insurance).",
+   "figures": [
+    "IndiGo and Air India together ~90% of domestic traffic (Mint/Reuters)",
+    "Gangwal: IndiGo co-founder, exited as part of settlement; stake sold down from 2023 (verify current IndiGo holding before briefing)"
+   ],
+   "sources": [
+    {
+     "outlet": "Livemint 19 Dec 19:14 (937 words, fetchable)",
+     "url": "https://www.livemint.com/companies/news/who-is-rakesh-gangwal-meet-the-indigo-co-founder-reportedly-in-talks-with-adani-group-over-airline-venture-11797684786667.html"
+    },
+    {
+     "outlet": "Reuters original (find via feed) - not yet fetched",
+     "url": "https://www.reuters.com/business/aerospace-defense/"
+    }
+   ],
+   "risk": "Exploratory talks, no numbers, no filing; only viable as a 'what would it take' explainer. Speculative - second-tier pick."
+  },
+  {
+   "id": "c4",
+   "lens": "macro",
+   "rank": 4,
+   "subject": "India offers tariff cuts on US farm imports (apples, soya oil, animal feed) - and the trade deal agenda behind it",
+   "title": "Apples, soya oil and animal feed: India's quiet tariff offer to the US",
+   "why_today": "Commerce Minister Piyush Goyal, 18 Dec; Mint morning piece 23:05 IST 19 Dec (9544 chars, before 14:00 own slot).",
+   "angle": "Only items India already imports: what tariff cuts cost the exchequer, who gains (US growers vs Indian processors) and what India wants back.",
+   "not_a_repeat": "Overlap risk: 17 Dec evening covered three trade pacts in six days (Canada/US/EU) and 15 Dec covered Fed; must pass a trade-deal check before use - if the 17 Dec menu touched US agriculture tariffs, drop.",
+   "figures": [
+    "to verify: tariff lines and import values, source: Mint 23:05 19 Dec report"
+   ],
+   "sources": [
+    {
+     "outlet": "Livemint 23:05 IST",
+     "url": "https://www.livemint.com/economy/apples-soya-oil-and-animal-feed-india-offers-tariff-cuts-on-us-farm-products-it-already-imports-11797693505828.html"
+    },
+    {
+     "outlet": "USDA/Commerce Ministry release (primary, not fetched)",
+     "url": "https://www.commerce.gov.in/"
+    }
+   ],
+   "risk": "Possible overlap with 17 Dec trade-pact menu; unverified figures."
+  },
+  {
+   "id": "c5",
+   "lens": "sector",
+   "rank": 5,
+   "subject": "POWERGRID enters data centres: Rs 440 crore for a 14 MW data centre",
+   "title": "POWERGRID's Rs 440 crore data-centre bet - why a transmission utility wants to sell computing",
+   "why_today": "Mint 22:47 IST 18 Dec report; small but a distinct lens (grid utility into data centres).",
+   "angle": "Utilities have land, power and fibre. Small capex, big question: can a regulated utility compete with hyperscalers and colocation players?",
+   "not_a_repeat": "No data-centre subject in any recent deep-dive menu.",
+   "figures": [
+    "Rs 440 crore, 14 MW (Mint report)"
+   ],
+   "sources": [
+    {
+     "outlet": "Livemint 22:47 IST",
+     "url": "https://www.livemint.com/companies/news/inside-powergrid-s-440-crore-data-centre-11797689341540.html"
+    }
+   ],
+   "risk": "Small-ticket; Mint's headline says Rs 440 crore and 14 MW, verify from the full piece. Backup only."
+  }
+ ]
+}

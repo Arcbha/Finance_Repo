@@ -1,0 +1,55 @@
+{
+ "slug": "evening-2026-12-19-cover",
+ "carousel": "evening-2026-12-19",
+ "created": "2026-12-19",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The seaman walks inland",
+   "file": "concepts/a.html",
+   "html": "a.html",
+   "art": "assets/seedream/option-a.png",
+   "artworkReference": "studio/editor-assets/evening-2026-12-19/cover-bm-20261128-191440-shots-16-evening-2026-12-19.jpg",
+   "idea": "The editor's laughing yellow-oilskin seaman, gulls riding on him, carries a yellow forty-foot container on his shoulder across an inland plain where two brick-red freight rails cross behind his boots: a port business, far from the sea, at its first inland hub.",
+   "why": "Editor art reimagined in its own flat-vector hand (Seedream 5.5 i2i); the man is the port business, the container and the rail cross are the hub. Claim on plain paper below a hard edge at y 780.",
+   "route": "reimagine",
+   "mode": "reimagine",
+   "storyMode": "mix",
+   "from": "editor-art",
+   "artwork": {
+    "chose": "bm-20261128-191440-shots-16-evening-2026-12-19",
+    "looked": "bm-20261128-191440-shots-16, bm-20261207-172447-shots-04, bm-20261207-172447-shots-07"
+   },
+   "beats": "fish → yellow container on the shoulder; sea → inland plain with two crossing freight rails; the gulls came along; Fraunces 800 claim with 'first inland' in #9E2F22",
+   "src": "studio/posters/evening-2026-12-19-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "A ship in the mustard field",
+   "file": "concepts/c.html",
+   "html": "c.html",
+   "art": "assets/seedream/option-c.png",
+   "idea": "Documentary-photo surreal: a weathered cargo ship stands dry in a flowering mustard field on the north Indian plain, freight rails crossing in front of its bow, a parked goods train; no water anywhere.",
+   "why": "The sea company literally beached inland, where the rails are its work now. Claim in the empty overcast sky upper-left.",
+   "route": "new",
+   "mode": "new",
+   "storyMode": "metaphor",
+   "from": "story",
+   "artwork": {
+    "chose": null,
+    "looked": "option-c.png"
+   },
+   "beats": "wild: a ship with no water in a mustard field, rails at its bow; photographic, not drawn; Tanker condensed claim",
+   "src": "studio/posters/evening-2026-12-19-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Studio pick (editor authorised the studio selection for this post): the cover is on the editor's art (§11), and the laughing seaman carrying a box over crossing rails reads 'port company goes inland' in under 3 seconds.",
+ "status": "chosen-a",
+ "pickedBy": "studio",
+ "pending": "Sol: generate option-a (and option-c) with Seedream per cover-strategy.md, write a.html / c.html, run poster.py concepts; slide 1 stays a still until final review; poster.py loop only after every review."
+}

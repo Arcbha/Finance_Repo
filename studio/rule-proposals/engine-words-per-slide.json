@@ -2,13 +2,13 @@
  "id": "engine-words-per-slide",
  "kind": "engine",
  "gate": "Words per slide",
- "why": "'Words per slide' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-16, premarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: 4:45>38 · words/limit per slide 1:0/38 2:0/50 3:20/38 4:45/38 5:0/38 6:24/38 7:0/38 8:0/38",
+ "why": "'Words per slide' kept failing after 3+ fix rounds on 2 posts (premarket-2026-12-18, evening-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: 2:text 16w, 4:text 15w · words/limit per slide 1:37/38 2:16/38 3:15/50 4:15/38 5:0/50 6:0/50 7:0/38 8:20/38",
  "posts": [
-  "postmarket-2026-12-16",
-  "premarket-2026-12-18"
+  "premarket-2026-12-18",
+  "evening-2026-12-19"
  ],
  "status": "pending",
  "created": "2026-12-17T06:13:51Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T03:46:01Z"
+ "updated": "2026-12-19T18:29:14Z"
 }

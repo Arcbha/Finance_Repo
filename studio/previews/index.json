@@ -604,6 +604,110 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-19",
+   "kind": "carousel",
+   "title": "Essar Ports wins its first inland hub at Dadri",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/01.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/02.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/03.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/04.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/05.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/06.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/07.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19/08.jpg",
+     "full": "studio/carousels/evening-2026-12-19/out/08.png"
+    }
+   ],
+   "caption": "A company that only ever ran ports just won its first hub far from any sea.",
+   "rendered": "2026-12-19T18:10:24Z",
+   "created": "2026-12-19T17:36:13Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-19-cover",
+    "chosen": "a",
+    "why": "Studio pick (editor authorised the studio selection for this post): the cover is on the editor's art (§11), and the laughing seaman carrying a box over crossing rails reads 'port company goes inland' in under 3 seconds.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The seaman walks inland",
+      "idea": "The editor's laughing yellow-oilskin seaman, gulls riding on him, carries a yellow forty-foot container on his shoulder across an inland plain where two brick-red freight rails cross behind his boots: a port business, far from the sea, at its first inland hub.",
+      "beats": "fish → yellow container on the shoulder; sea → inland plain with two crossing freight rails; the gulls came along; Fraunces 800 claim with 'first inland' in #9E2F22",
+      "src": "studio/posters/evening-2026-12-19-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "A ship in the mustard field",
+      "idea": "Documentary-photo surreal: a weathered cargo ship stands dry in a flowering mustard field on the north Indian plain, freight rails crossing in front of its bow, a parked goods train; no water anywhere.",
+      "beats": "wild: a ship with no water in a mustard field, rails at its bow; photographic, not drawn; Tanker condensed claim",
+      "src": "studio/posters/evening-2026-12-19-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 22.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 22.0,
+      "weekly_pct": 2.0,
+      "minutes": 8.7
+     }
+    },
+    "tokens": {
+     "input": 104,
+     "output": 57446,
+     "cache_read": 5253083,
+     "cache_write": 228175,
+     "total": 5538808
+    },
+    "minutes": 8.7,
+    "failovers": 0,
+    "finished": "2026-12-19T18:20:41+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "midday-2026-12-19",
    "kind": "carousel",
    "title": "Vedanta Aluminium Metal joins a FTSE Russell index, 33% down in 2026",

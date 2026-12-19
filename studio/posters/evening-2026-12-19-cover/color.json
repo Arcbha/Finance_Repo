@@ -1,0 +1,71 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Coast meets inland: slate blue is the sea and the port business, brick is the inland rail and the new hub, and the oilskin yellow belongs to one character only, the port man who walks inland. Calm cream paper grounds, flat inks with paper grain, like the editor's bookmark.",
+  "news": "Evening deep dive 19 Dec: Essar Ports won its first inland logistics hub, at Dadri in Greater Noida: about Rs 8,000 crore estimated, 769 acres, where the Eastern and Western freight corridors meet.",
+  "brand": "No Essar logo colours and no Essar mark anywhere; no flag colours. The editor's bookmark 20261128-191440-shots-16 (yellow-oilskin seaman with seagulls, cream paper, slate hills, cloud blue) lends the medium and its family of inks, reshaped below.",
+  "sector": "slate = sea, coast, the port side, 'before'; brick = rail, inland, the hub, 'now', the tension word; oilskin = the character's coat and the single hero container only; ink = all type.",
+  "moment": "evening without dusk: flat daylight, no sunset, no port at dusk, no dawn sun.",
+  "hook_word": "'first inland' in accent_text #9E2F22 (6.3:1 on paper) at display size; the rest of the claim in ink #1B2A44 (12.4:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0462", "p0011"],
+  "how": "p0462: 1A3263 cooled and darkened to ink 1B2A44 (type); 547792 deepened to slate 3E5A7E (sea, hills, coast labels, any size 6.1:1); FAB95B dirtied toward the bookmark's oilskin to E3B23C (object only); E8E2DB warmed to paper F3EEE2. p0011: 9E2A2B shifted orange-ward to brick B23A2A (rails, inland objects) and 9E2F22 (text); FFF3B0 softened to the oilskin-tint ground F6E7B8; its teal 335C67 and oxblood 540B0E refused. The cloud ground DDE7E9 and outline brown 3A1F14 are sampled from the bookmark and reshaped (sky AAC2CC lifted; outline 390E08 warmed)."
+ },
+ "theme": "oilskin-inland",
+ "accent": "#B23A2A",
+ "accent_text": "#9E2F22",
+ "accent_hi": "#B23A2A",
+ "counter": "#3E5A7E",
+ "counter_text": "#3E5A7E",
+ "counter_hi": "#3E5A7E",
+ "gain": "#3E5A7E",
+ "loss": "#9E2F22",
+ "ground": ["#F3EEE2", "#DDE7E9", "#F6E7B8"],
+ "base": "#F3EEE2",
+ "type": "#1B2A44",
+ "type_soft": "#4F5868",
+ "scrim": "rgba(243,238,226,0.94)",
+ "hairline": "rgba(27,42,68,0.16)",
+ "roles": {
+  "paper": {"hex": "#F3EEE2", "role": "main light ground (cover a text zone, slides 2, 5, 6, 8). ink 12.4:1, soft 6.2:1, slate 6.1:1, accent_text 6.3:1"},
+  "cloud": {"hex": "#DDE7E9", "role": "light ground (slides 4, 7) and the sky in every a-series art. ink 11.4:1, slate 5.6:1, accent_text 5.8:1"},
+  "oilskin_tint": {"hex": "#F6E7B8", "role": "light ground / text plate (slide 3 plate). ink 11.7:1, accent_text 5.9:1"},
+  "ink": {"hex": "#1B2A44", "role": "all type, wordmark, Swipe, figures; also the deep sea/night-free shadows in art"},
+  "soft": {"hex": "#4F5868", "role": "kicker, date label, sources, sub-lines, photo captions"},
+  "slate": {"hex": "#3E5A7E", "role": "sea, hills, coast and port side in art; 'Before' / coast labels and the Western corridor as text or line, any size"},
+  "brick": {"hex": "#B23A2A", "role": "OBJECT: rails, signals, the hub roofs, inland markers, bars; display type of 120 px or more only"},
+  "accent_text": {"hex": "#9E2F22", "role": "'first inland', 'Now', inland figures, the Eastern corridor label; any size"},
+  "oilskin": {"hex": "#E3B23C", "role": "OBJECT only: the seaman's oilskin coat and the single hero container; never text, never a ground"},
+  "outline": {"hex": "#3A1F14", "role": "OBJECT only: the illustration's line and the beard/face linework in the a-series art"},
+  "mustard_field": {"hex": "#E3B23C", "role": "cover c only: the flowering field around the stranded ship is the oilskin token as object paint"}
+ },
+ "chromeColors": {
+  "swipe": "#1B2A44",
+  "wordmark": "#1B2A44",
+  "date": "#4F5868",
+  "note": "Every slide: ink chrome on light grounds, no plate, no box behind Swipe (E-092). Cover a: the top 124 px is plain cloud sky with no gull or cloud outline behind the wordmark; the bottom-right 92 px is plain paper. Cover c: the top 124 px is flat overcast sky, the bottom-right is calm field with no ship or rail behind Swipe."
+ },
+ "explainer": {
+  "ground": ["#F3EEE2", "#DDE7E9"],
+  "type": "#1B2A44",
+  "type_soft": "#4F5868",
+  "accent_role": "9E2F22 for inland/now text; B23A2A only as rails, bars, object paint",
+  "counter_role": "3E5A7E for coast/before and the Western corridor, bars and text",
+  "hairline": "rgba(27,42,68,0.16)"
+ },
+ "seedream": "Flat mid-century vector illustration printed on cream paper F3EEE2 with visible paper grain and fine speckle, thick warm-brown outlines 3A1F14 of even weight, rounded simple shapes, flat fills with no gradients, soft cloud shapes outlined in brown on a pale cloud-blue sky DDE7E9, rolling slate-blue 3E5A7E hills, rails and signals in brick B23A2A, the seaman's coat in oilskin yellow E3B23C; friendly, airy, generous negative space; no lettering, no numbers, no logos, no flags.",
+ "seedream_c": "Real documentary photograph, 35 mm lens at eye height, flat overcast daylight (no sunset, no dawn), fine film grain, true steel, rust and paint textures; a weathered cargo ship with a slate-blue 3E5A7E hull and brick-red B23A2A boot-topping, a flowering mustard field in E3B23C, pale overcast sky toward DDE7E9; no lettering on the hull, no numbers, no logos, no flags, no people's faces.",
+ "grade_vf": "eq=contrast=1.02:saturation=1.02:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "#F3EEE2", "accent": "#9E2F22"}, "note": "cover a: oilskin seaman at the rail junction on cloud sky, claim in ink on the paper band below, 'first inland' in 9E2F22. cover c: mustard-field ship photo, claim in ink on the overcast sky, 'first inland' in 9E2F22"},
+  "2": {"palette": {"ground": "#F3EEE2", "accent": "#9E2F22"}, "note": "Before (slate 3E5A7E) → Now (9E2F22) bullets; painted Ruia portrait at the quay, coast slate, inland rail brick"},
+  "3": {"palette": {"ground": "#F6E7B8", "accent": "#9E2F22"}, "note": "signature-follow: the seaman returns; text on the oilskin-tint plate; follow placard type in ink 1B2A44 on the yellow container placard area (placard field cream F3EEE2)"},
+  "4": {"palette": {"ground": "#DDE7E9", "accent": "#9E2F22"}, "note": "two corridors meeting: Western in slate 3E5A7E, Eastern in brick B23A2A / 9E2F22 labels"},
+  "5": {"palette": {"ground": "#F3EEE2", "accent": "#3E5A7E"}, "note": "TEU wall: slate boxes, one oilskin box as the 1-TEU unit; figure in ink"},
+  "6": {"palette": {"ground": "#F3EEE2", "accent": "#3E5A7E"}, "note": "warehouse rows to scale: dry storage slate, cold room cloud DDE7E9 with slate outline; values in ink"},
+  "7": {"palette": {"ground": "#DDE7E9", "accent": "#9E2F22"}, "note": "jobs as a claim: survey pegs in brick on the empty site; 'Essar said' in soft"},
+  "8": {"palette": {"ground": "#F3EEE2", "accent": "#9E2F22"}, "note": "solo follow, editor's logo; ink type; a gull on a brick rail signal as the only art"}
+ }
+}

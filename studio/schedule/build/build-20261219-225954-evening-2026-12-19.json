@@ -3,10 +3,42 @@
   "kind": "evening",
   "note": "Weekend evening deep dive at the editor's request (19 Dec, Saturday): there is no evening menu for today, so run the /deepdive-menu steps yourself and build the studio's top pick without waiting for the editor. The editorial coordinator is on for this post (trial_slugs): after the facts stage, plan with engine/editorial_coordinator.py run. The editor asked for the studio's cover pick: no wait for a tap.",
   "added": "2026-12-19T22:59:54+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "editor",
   "cover_pick": "studio",
   "started": "2026-12-19T23:02:53+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus",
+    "cold-reader": "sonnet"
+  },
+  "error": "Record the Seedream artwork path before finishing.",
+  "finished": "2026-12-19T23:59:35+05:30",
+  "cost": {
+    "session_pct": 22.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 22.0,
+        "weekly_pct": 2.0,
+        "minutes": 8.7
+      }
+    },
+    "tokens": {
+      "input": 104,
+      "output": 57446,
+      "cache_read": 5253083,
+      "cache_write": 228175,
+      "total": 5538808
+    },
+    "minutes": 8.7,
+    "failovers": 0,
+    "finished": "2026-12-19T18:20:41+00:00",
+    "kind": "evening"
+  }
 }

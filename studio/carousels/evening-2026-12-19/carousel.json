@@ -1,0 +1,393 @@
+{
+ "slug": "evening-2026-12-19",
+ "kind": "carousel",
+ "edition": "explained",
+ "date": "2026-12-19",
+ "leaderFace": {
+  "person": "Prashant Ruia",
+  "role": "Chief Executive, Essar Group",
+  "slide": 2,
+  "photo": "assets/prashant-ruia.png",
+  "source": "https://www.essar.com/wp-content/uploads/2023/01/Prashant-Ruia.png",
+  "why": "Named and quoted as Essar Group Chief Executive in two 19 Dec reports (notes.md ruia_quote: ET + Mint); the official portrait is the likeness reference for a painted portrait in the cover artist's hand on slide 2 (COVER-PLAYBOOK §7h: an editor-art cover may place the real face in its world)."
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "evening-2026-12-19-cover",
+   "component": "HOOK",
+   "cite": "essar_first",
+   "who": "Essar Ports",
+   "dek": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investment is about ₹8,000 crore.",
+   "block": "para",
+   "copy": [
+    "A logistics hub is a site where cargo is stored and moved between trains and trucks."
+   ],
+   "picture": {
+    "subject": "The yellow-oilskin seaman from the editor's bookmark, walked inland to the Dadri rail junction with a freight container on his shoulder",
+    "kind": "editor-art",
+    "medium": "editor-art reimagine (Seedream 5.5 i2i)",
+    "why": "A port man far from the sea, at the junction the hub is built on: the story in one glance."
+   },
+   "title": "Essar Ports wins its first inland hub at Dadri",
+   "sub": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investment is about ₹8,000 crore.",
+   "fact": "`essar_first` | Essar Ports' first inland-logistics contract (ports-only operator so far) | `CNBC` 19 Dec: \"The contract is the first for Essar Ports in inland logistics.\" | `BL` 19 Dec: \"marking its entry into inland logistics infrastructure beyond its traditional port operations\" · values 19 · `award_8000` ₹8,000 crore (BL+ET+Mint+CNBC) · `land_769` 769 acres (BL+ET+Mint+CNBC) · values 8,000 8000 ₹8,000 769",
+   "chromeColors": {
+    "wm": "#000000",
+    "brand": "#000000",
+    "swipe": "#000000",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#F3EEE2"
+   },
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#9E2F22"
+   }
+  },
+  {
+   "type": "clip",
+   "text": "Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav ports.",
+   "component": "LOCK-IN",
+   "cite": "rajgarhia_quote",
+   "who": "Essar Ports",
+   "dek": "Pictured: Prashant Ruia, Essar Group chief executive. The hub links JNPA, Mundra, Kandla and Pipavav.",
+   "block": "para",
+   "picture": {
+    "subject": "Prashant Ruia, Essar Group chief executive, at a quay with a rail line running inland behind him",
+    "kind": "leader",
+    "medium": "editor-art series (Seedream 5.5, likeness ref assets/prashant-ruia.png)",
+    "why": "The group's public face beside the move from coast to inland that the slide explains.",
+    "caption": "Prashant Ruia, chief executive, Essar Group"
+   },
+   "heading": "Essar Ports steps beyond its port business",
+   "fact": "`rajgarhia_quote` | Essar Ports CEO Ashish Vijay Rajgarhia: \"entry into multi-modal logistics integrating coast to hinterland\" | `CNBC` 19 Dec: \"This marks Essar Port's entry into multi-modal logistics integrating coast to hinterland\" | `Mint` 19 Dec: \"This marks Essar Ports' entry into multi-modal logistics integrating coast to hinterland\"; `ET` 19 Dec: Rajgarhia \"entry into integrated multi-moda · values 19",
+   "layout": "split-vertical",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-19/assets/seedream/slide-2.png"
+   ],
+   "copy": [
+    "Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav ports."
+   ],
+   "frame": 0,
+   "src": "studio/carousels/evening-2026-12-19/build/slide-2.png",
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#9E2F22"
+   },
+   "chromeColors": {
+    "wm": "#1B2A44",
+    "brand": "#9E2F22",
+    "swipe": "#4F5868",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#DDE7E9"
+   },
+   "fontFix": null
+  },
+  {
+   "type": "clip",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "cite": "award_8000",
+   "who": "Essar Ports",
+   "dek": "The ₹8,000 crore is Essar Ports' own estimate for the build, not a final bill.",
+   "block": "para",
+   "copy": [
+    "Final bills can differ from an estimate once the building starts.",
+    "Follow The Rupee Magazine"
+   ],
+   "picture": {
+    "subject": "The seaman on the container roof chalking an unfinished tally on the door",
+    "kind": "metaphor",
+    "medium": "editor-art series (Seedream 5.0 Flash)",
+    "why": "An estimate is a running count, not a final bill."
+   },
+   "layout": "stack-bottom",
+   "heading": "Essar Ports' price tag is still only an estimate",
+   "art": "The cover's seaman returns, now sitting on top of the hero container parked at the rail junction, chalking a long unfinished tally of marks on its door with a stub of chalk; a gull reads over his shoulder; the door's placard is blank for the follow line.",
+   "coverEcho": {
+    "element": "the yellow-oilskin seaman and his hero container",
+    "cover": "standing at the junction, container on his shoulder, gulls on his cap",
+    "s3": "sitting on the parked container's roof, chalking an unfinished tally on its door",
+    "context": "slide 3 says the ₹8,000 crore is Essar's own estimate: the tally is still being counted"
+   },
+   "followCarrier": "a rail placard bolted to the landside door of the freight container — the follow call is stamped on the placard, not a footer line",
+   "fact": "`award_8000` | ₹8,000 crore estimated project investment | `BL` 19 Dec: \"Essar Ports has won the bid to develop a ₹8,000 crore integrated multi-modal logistics hub at Dadri in Greater Noida\" | `ET` 19 Dec: \"Essar Ports has won the bid to develop an Rs 8,000-crore logistics hub in Dadri\"; `Mint` 19 Dec: \"estimated investment of ₹8,000 crore\"; `CNBC` 19 Dec: \"order estimated to cost ₹8,000 crore\" · values 19 8,000 8000 ₹8,000",
+   "follow3": "Follow The Rupee Magazine",
+   "line": "Essar Ports' price tag is still only an estimate",
+   "cta": "Follow The Rupee Magazine to see how the rails, storage and capacity at Dadri fit together.",
+   "artFact": "estimate, not a bill: an unfinished chalk tally",
+   "follow": "own",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-19/assets/seedream/slide-3.png"
+   ],
+   "text": "Final bills can differ from an estimate once the building starts.",
+   "frame": 0,
+   "src": "studio/carousels/evening-2026-12-19/build/slide-3.png",
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#9E2F22"
+   },
+   "chromeColors": {
+    "wm": "#1B2A44",
+    "brand": "#9E2F22",
+    "swipe": "#4F5868",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#DDE7E9"
+   },
+   "textOn": "plate",
+   "fontFix": null
+  },
+  {
+   "type": "clip",
+   "text": "Eastern and Western goods-only lines meet here, so goods from both regions reach the hub.",
+   "component": "REHOOK 1",
+   "cite": "rail_dfc",
+   "who": "Essar Ports",
+   "dek": "Eastern and Western goods-only lines meet here, so goods from both regions reach the hub.",
+   "block": "para",
+   "copy": [
+    "Eastern and Western goods-only lines meet here, so goods from both regions reach the hub."
+   ],
+   "picture": {
+    "subject": "Two long goods trains on two straight corridors meeting at one junction on a flat plain, seen from a low hill",
+    "kind": "place",
+    "medium": "editor-art series (Seedream 5.0 Flash)",
+    "why": "Makes 'two freight lines meet here' visible."
+   },
+   "heading": "Essar Ports' hub sits where two freight rail lines meet",
+   "fact": "`rail_dfc` | Sits where Eastern and Western Dedicated Freight Corridors converge | `BL` 19 Dec: \"located at the convergence of the Eastern and Western Dedicated Freight Corridors\" | `CNBC` 19 Dec: \"The Dadri site sits where India's Eastern and Western Dedicated Freight Corridors meet\"; `ET9` 9 Dec: \"connectivity to both the Western and Eastern Dedicated Freight Corridors (DFCs)\" · values 19 9",
+   "artFact": "Eastern and Western freight corridors converge at Dadri",
+   "layout": "full-bleed-caption",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-19/assets/seedream/slide-4.png"
+   ],
+   "frame": 0,
+   "src": "studio/carousels/evening-2026-12-19/build/slide-4.png",
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#9E2F22"
+   },
+   "chromeColors": {
+    "wm": "#1B2A44",
+    "brand": "#9E2F22",
+    "swipe": "#4F5868",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#DDE7E9"
+   },
+   "line": "It carries goods trains.",
+   "fontFix": null
+  },
+  {
+   "type": "clip",
+   "text": "",
+   "component": "BODY 2",
+   "cite": "cap_144",
+   "who": "Essar Ports",
+   "dek": "A teu is one twenty-foot box. The hub handles 1.44 million teu a year, plus 7.8 million tonnes of bulk cargo.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "A long wall of stacked twenty-foot containers with a gantry crane; one oilskin-yellow box lifted out as the single unit",
+    "kind": "literal",
+    "medium": "editor-art series (Seedream 5.0 Flash)",
+    "why": "Shows what one TEU is against the stack."
+   },
+   "heading": "Essar Ports' hub is built for 1.44 million teu a year",
+   "fact": "`cap_144` | 1.44 million TEU/yr container capacity | `BL` 19 Dec: \"annual container handling capacity of 1.44 million TEUs\" | `CNBC` 19 Dec: \"plus 7.8 million tonnes of bulk and other cargo\"; `ET9` 9 Dec: \"capacity to handle 1.44 million twenty-foot equivalent units (TEUs) of containers and 7.8 million tonnes of bulk and other cargo\" · values 1.44 144 19 7.8 9",
+   "artFact": "1 TEU = one twenty-foot box; the hub is built for 1.44 million a year",
+   "layout": "statement",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-19/assets/seedream/slide-5.png"
+   ],
+   "frame": 0,
+   "src": "studio/carousels/evening-2026-12-19/build/slide-5.png",
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#3E5A7E"
+   },
+   "chromeColors": {
+    "wm": "#1B2A44",
+    "brand": "#3E5A7E",
+    "swipe": "#4F5868",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#DDE7E9"
+   },
+   "fontFix": null
+  },
+  {
+   "type": "clip",
+   "text": "",
+   "component": "BODY 2",
+   "cite": "warehouse_sqft",
+   "who": "Essar Ports",
+   "dek": "Essar Ports plans 5.5 million sq ft of warehouses. Cold storage is 0.5 million sq ft, one-eleventh as big.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Warehousing",
+     "value": "5.5 million sq ft",
+     "note": "space to store goods",
+     "change": "eleven times the cold storage"
+    },
+    {
+     "name": "Cold storage",
+     "value": "0.5 million sq ft",
+     "note": "for goods that need chilling",
+     "change": ""
+    }
+   ],
+   "picture": {
+    "subject": "Cutaway of one long warehouse shed: eleven bays of dry storage and one frosted cold-storage bay at the end",
+    "kind": "place",
+    "medium": "editor-art series (Seedream 5.0 Flash)",
+    "why": "Warehousing 5.5 vs cold storage 0.5 million sq ft, to scale (11 : 1)."
+   },
+   "heading": "Essar Ports adds warehouses and cold storage to the hub",
+   "fact": "`warehouse_sqft` | 5.5 million sq ft warehousing + 0.5 million sq ft cold storage + commercial zone | `BL` 19 Dec: \"5.5 million sq ft of warehousing space and 0.5 million sq ft of cold storage facilities\" | `CNBC` 19 Dec: \"5.5 million sq ft of warehousing, 0.5 million sq ft of cold storage and a commercial zone\"; `Mint` 19 Dec: \"5.5 million sq. ft. of warehousing space, 0.5 million sq. ft. of cold · values 0.5 19 5.5",
+   "artFact": "5.5 vs 0.5 million sq ft drawn as 11 dry bays to 1 cold bay",
+   "layout": "stack-top-left",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-19/assets/seedream/slide-6.png"
+   ],
+   "frame": 0,
+   "src": "studio/carousels/evening-2026-12-19/build/slide-6.png",
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#3E5A7E"
+   },
+   "chromeColors": {
+    "wm": "#1B2A44",
+    "brand": "#3E5A7E",
+    "swipe": "#4F5868",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#DDE7E9"
+   },
+   "fontFix": null
+  },
+  {
+   "type": "clip",
+   "text": "",
+   "component": "CLOSING",
+   "cite": "jobs_20000",
+   "who": "job seekers near Greater Noida",
+   "dek": "Essar's own estimate is around 20,000 jobs; the report does not split construction from permanent roles.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "The empty Dadri site: flat cleared ground, a row of brick-red survey pegs and string lines, one hard hat on a peg, a freight line on the horizon",
+    "kind": "place",
+    "medium": "editor-art series (Seedream 5.0 Flash)",
+    "why": "The jobs are still a plan: the ground is marked, not built."
+   },
+   "heading": "Essar says job seekers near Greater Noida may see around 20,000 jobs",
+   "fact": "`jobs_20000` | ~20,000 jobs (company claim — must read \"Essar said\") | `BL` 19 Dec: \"Essar said the project is expected to generate employment opportunities for around 20,000 people\" | `CNBC` 19 Dec: \"The project would generate 20,000 jobs, the company said\" · values 19 20,000 20000",
+   "artFact": "jobs claim: a marked-out empty site, nothing built yet",
+   "layout": "stack-bottom",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-19/assets/seedream/slide-7.png"
+   ],
+   "frame": 0,
+   "src": "studio/carousels/evening-2026-12-19/build/slide-7.png",
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#9E2F22"
+   },
+   "chromeColors": {
+    "wm": "#1B2A44",
+    "brand": "#9E2F22",
+    "swipe": "#4F5868",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#DDE7E9"
+   },
+   "fontFix": null
+  },
+  {
+   "type": "end",
+   "line": "Follow The Rupee Magazine for the next inland logistics deal.",
+   "component": "CTA",
+   "cite": "catchment",
+   "who": "readers following logistics deals",
+   "dek": "Essar Ports won the Dadri hub. Follow The Rupee Magazine for the next inland logistics deal.",
+   "copy": [],
+   "picture": {
+    "subject": "One gull from the cover perched on a brick-red rail signal, far from any water",
+    "kind": "literal",
+    "medium": "editor-art series (Seedream 5.0 Flash)",
+    "why": "Quiet sign-off in the post's world; the editor's logo carries the end card."
+   },
+   "heading": "The Dadri hub, explained",
+   "fact": "`catchment` | Serves Delhi-NCR, western UP, Haryana, Punjab, Rajasthan | `BL` 19 Dec: \"industrial and agricultural supply chains across Delhi-NCR, Uttar Pradesh, Haryana, Punjab and Rajasthan\" | `CNBC` 19 Dec: \"delhi National Capital Region (NCR), western Uttar Pradesh, Haryana, Punjab and Rajasthan\"; `ET` 19 Dec same list · values 19",
+   "cta": "Follow The Rupee Magazine for the next inland logistics deal.",
+   "layout": "centered-poster",
+   "medium": "editor-art",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-19/assets/seedream/slide-8.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-19/build/slide-8.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1B2A44",
+    "brand": "#9E2F22",
+    "swipe": "#4F5868",
+    "wmBg": "#DDE7E9",
+    "swipeBg": "#DDE7E9"
+   },
+   "follow": "own",
+   "palette": {
+    "ground": "#DDE7E9",
+    "accent": "#9E2F22"
+   },
+   "fontFix": null
+  }
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3
+  ],
+  "REHOOK 1": 4,
+  "BODY 2": [
+   5,
+   6
+  ],
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "caption": "A company that only ever ran ports just won its first hub far from any sea.",
+ "picks": [
+  {
+   "key": "award_8000",
+   "why": "Sets the size of the deal, but only as Essar's own estimate."
+  },
+  {
+   "key": "essar_first",
+   "why": "A ports-only operator moves inland, which changes what kind of company it is."
+  },
+  {
+   "key": "rail_dfc",
+   "why": "The rail link is what makes the site useful for moving cargo."
+  },
+  {
+   "key": "cap_144",
+   "why": "Shows how much cargo the hub is built to handle each year."
+  },
+  {
+   "key": "jobs_20000",
+   "why": "A local jobs claim, worth reading only as the company's own expectation."
+  }
+ ],
+ "plannedBy": "editorial-coordinator",
+ "acronyms": [
+  "JNPA",
+  "TEU",
+  "DMIC",
+  "IITGNL"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+  "export": "7a455c36d0de62c2fd87ff63fddb7ff49d24855d265b18bf6ee24588da15b3bc",
+  "reader": "sonnet",
+  "at": "2026-12-19T18:20:42+00:00",
+  "what": "Essar Ports won the right to build an inland goods hub at Dadri in Greater Noida, Uttar Pradesh, at an estimated cost of about ₹8,000 crore.",
+  "why": "The slides say the hub joins the coast to inland India. It sits where the Eastern and Western freight rail lines meet, and it will hold warehouses and cold storage.",
+  "soWhat": "The slides never say. They only warn that the cost and jobs figures are company estimates, and they give no share price, revenue or earnings effect for an investor.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "Essar Ports wins its first inland hub at Dadri",
+      "why": "I could not tell what it won: a bid, a contract, a licence or a tender. Nobody is named as the one awarding it, and the slides never say."
+    },
+    {
+      "slide": 2,
+      "line": "Essar Ports steps beyond its port business",
+      "why": "The picture is a man in a suit with no caption. I could not tell who he is or why he is here."
+    },
+    {
+      "slide": 2,
+      "line": "Essar Ports says the hub joins the coast to inland India.",
+      "why": "The question 'why would a port company want land far from the sea' gets only the company's slogan as an answer. The slide does not explain how an inland hub helps a port business."
+    },
+    {
+      "slide": 3,
+      "line": "That cover figure is the company's own estimate for the build, not a final bill.",
+      "why": "'That cover figure' points back to the ₹8,000 crore on the cover, but the number is not repeated here. I had to guess which figure it meant."
+    },
+    {
+      "slide": 3,
+      "line": "Follow The Rupee Magazine",
+      "why": "A follow call sits in the middle of the body text, and the same call is repeated below it in red. It is confusing and looks like an error."
+    },
+    {
+      "slide": 4,
+      "line": "Here is what stands out: Eastern and Western goods-only lines both reach Dadri.",
+      "why": "It never says why two freight lines meeting matters for the business, or what it earns or saves. It also does not say the lines are the Eastern and Western Dedicated Freight Corridors."
+    },
+    {
+      "slide": 5,
+      "line": "Essar Ports' hub is built for 1.44 million teu a year",
+      "why": "I get no comparison, such as Essar's current ports or a big Indian port, so I cannot tell if 1.44 million is large. The slide also says 'built' where the hub is only planned."
+    },
+    {
+      "slide": 5,
+      "line": "Yearly container capacity is the most boxes the hub can handle once built.",
+      "why": "It restates the headline and adds nothing new."
+    },
+    {
+      "slide": 6,
+      "line": "Commercial zone — included",
+      "why": "It gives no size and does not say what a commercial zone is, so it is vague next to the other rows."
+    },
+    {
+      "slide": 6,
+      "line": "5.5 million sq ft",
+      "why": "There is no comparison for scale. 5.5 and 0.5 million sq ft appear with no sense of how big that is."
+    },
+    {
+      "slide": 7,
+      "line": "Essar says job seekers near Greater Noida may see around 20,000 jobs",
+      "why": "It does not say whether these are construction jobs or permanent jobs, or over what period."
+    },
+    {
+      "slide": 8,
+      "line": "Essar Ports put a freight hub at Dadri; the next inland deal lands here.",
+      "why": "'Put a freight hub' reads as if it is already built, which contradicts the slides' plan-and-estimate framing. 'The next inland deal lands here' is a promise with nothing behind it."
+    },
+    {
+      "slide": 8,
+      "line": "Follow The Rupee Magazine for the next rail deal.",
+      "why": "The slides never mentioned a rail deal as such, so the hook is unclear."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        1,
+        3
+      ],
+      "figure": "₹8,000 crore estimate",
+      "why": "Slide 3 says only that the cover figure is an estimate and adds nothing else."
+    },
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine",
+      "why": "The follow call appears twice on slide 3 and again on slide 8, with no new information."
+    }
+  ],
+  "score": 2
+}

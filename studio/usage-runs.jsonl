@@ -201,3 +201,4 @@
 {"at": "2026-12-19T06:45:26+00:00", "kind": "menu", "slug": "menu-midday-2026-12-19", "account": "main", "accounts": ["main"], "session_pct": 5.0, "weekly_pct": 0.0, "tokens": 1055144, "minutes": 1.6, "status": "done"}
 {"at": "2026-12-19T07:28:49+00:00", "kind": "midday", "slug": "midday-2026-12-19", "account": "main", "accounts": ["main"], "session_pct": 21.0, "weekly_pct": 2.0, "tokens": 4059403, "minutes": 24.5, "status": "failed"}
 {"at": "2026-12-19T09:15:50+00:00", "kind": "revise", "slug": "midday-2026-12-19", "account": "main", "accounts": ["main"], "session_pct": 16.0, "weekly_pct": 2.0, "tokens": 4294247, "minutes": 43.5, "status": "done"}
+{"at": "2026-12-19T18:20:41+00:00", "kind": "evening", "slug": "evening-2026-12-19", "account": "main", "accounts": ["main"], "session_pct": 22.0, "weekly_pct": 2.0, "tokens": 5538808, "minutes": 8.7, "status": "failed"}

@@ -1,0 +1,108 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "19 December 2026 · explained",
+   "px": 26,
+   "l": 72,
+   "r": 494.6875,
+   "t": 124,
+   "b": 155,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 0,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Essar Ports wins its first inland hub at Dadri",
+   "px": 124,
+   "l": 72,
+   "r": 1008,
+   "t": 660,
+   "b": 1009.640625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "lh": 0.94,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Essar Ports won the Letter of Award for a 769-acre goods hub at Dadri, Greater Noida, that it estimates will cost about ₹8,000 crore.",
+   "px": 34,
+   "l": 72,
+   "r": 952,
+   "t": 1088,
+   "b": 1218.546875,
+   "cite": "award_8000: BusinessLine + ET + Mint + CNBC, 19 Dec; land_769: BusinessLine + ET + Mint + CNBC, 19 Dec",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.28,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1.69,
+   "ok": true
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 900.328125,
+   "t": 641,
+   "b": 794,
+   "family": "Fraunces",
+   "bridge": 2.49
+  },
+  {
+   "l": 72,
+   "r": 206.09375,
+   "t": 757.546875,
+   "b": 910.546875,
+   "family": "Fraunces",
+   "bridge": 2.49
+  },
+  {
+   "l": 206.09375,
+   "r": 745.34375,
+   "t": 757.546875,
+   "b": 910.546875,
+   "family": "Fraunces",
+   "bridge": 2.49
+  },
+  {
+   "l": 72,
+   "r": 694.25,
+   "t": 874.09375,
+   "b": 1027.09375,
+   "family": "Fraunces",
+   "bridge": 2.49
+  }
+ ]
+}
