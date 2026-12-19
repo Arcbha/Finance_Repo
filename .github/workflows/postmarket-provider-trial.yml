@@ -38,6 +38,7 @@ jobs:
             studio/model-usage/
             engine/postmarket_provider_trial.py
             engine/usage_push.sh
+            engine/codex_auth.sh
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -61,9 +62,10 @@ jobs:
           home="$RUNNER_TEMP/rm-codex"
           if [ "$PERSISTENT" = true ]; then home="$HOME/.rm-inbox-codex"; fi
           mkdir -p "$home" "$RUNNER_TEMP/carousel"
-          if [ ! -s "$home/auth.json" ]; then
+          if [ ! -s "$home/auth.json" ] || [ "$PERSISTENT" != true ]; then
             test -n "$CODEX_AUTH_JSON"
-            printf '%s' "$CODEX_AUTH_JSON" > "$home/auth.json"
+            source engine/codex_auth.sh
+            codex_auth_write "$home"        # records the login so a refreshed one is saved back (E-111)
           fi
           if [ ! -f "$home/config.toml" ]; then
             printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
@@ -139,6 +141,14 @@ jobs:
           if [ -n "$CODEX_HOME" ]; then
             python engine/provider_usage.py codex "$RUNNER_TEMP/carousel/codex-after.json"
           fi
+      - name: Save the refreshed Codex login
+        if: always() && inputs.persistent != true
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: |
+          if [ -n "${CODEX_HOME:-}" ]; then source engine/codex_auth.sh; codex_auth_keep "$CODEX_HOME"; fi
+          bash engine/codex_auth.sh save
       - name: Publish read-only usage snapshots
         if: always()
         env:
