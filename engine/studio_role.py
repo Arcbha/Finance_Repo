@@ -257,6 +257,42 @@ class RoleServer(socketserver.UnixStreamServer):
             raise RoleFailure("Codex Astra could not finish. The build can continue when Claude Opus resets.",
                               self.opus_retry.isoformat(), "claude") from exc
 
+    def run_coordinator_call(self, brief):
+        """engine/editorial_coordinator.py's call from inside a build: the planner has no keys, the server does. Sol runs on the
+        planner's own live login (CODEX_HOME, so one login, never two copies racing to rotate it), bare: an empty folder,
+        read-only, no web, no tools; Claude Sonnet runs bare through claude_run.sh with account failover."""
+        try:
+            job = json.loads(brief)
+            provider, text = job["provider"], job["prompt"]
+            if provider not in ("sol", "claude-sonnet") or not isinstance(text, str) or not text.strip():
+                raise ValueError
+        except (ValueError, TypeError, KeyError):
+            return {"error": "Pass a coordinator call: JSON with provider (sol or claude-sonnet) and the prompt."}
+        if provider == "claude-sonnet":
+            try:
+                return {"model": "sonnet", "result": run_claude(self.directory, "editorial-coordinator", "sonnet", text,
+                                                                {**self.env, "CLAUDE_RUN_BARE": "1"}, tools=[], budget=900)}
+            except RoleFailure as exc:
+                return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+        model = json.loads((ROOT / "studio/model-routing.json").read_text())["coordinator"]
+        with tempfile.TemporaryDirectory(dir=self.directory, prefix="coord-") as work:
+            bare, result = Path(work) / "bare", Path(work) / "reply.txt"
+            bare.mkdir()
+            try:
+                proc = subprocess.run([
+                    "codex", "-a", "never", "exec", "--model", model, "-c", 'model_reasoning_effort="low"',
+                    "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(bare), "-c", 'web_search="disabled"',
+                    "-c", "agents.enabled=false", "--json", "--output-last-message", str(result), "-",
+                ], input=text, cwd=ROOT, env=self.env, text=True, capture_output=True, timeout=1500)
+            except (OSError, subprocess.SubprocessError) as exc:
+                return {"error": f"Sol coordinator call could not run ({type(exc).__name__})."}
+            record_codex_turn(self.directory, proc.stdout, model, "editorial-coordinator")
+            if proc.returncode and CODEX_LIMIT.search(proc.stdout + proc.stderr):
+                return {"error": "Sol reached its limit.", "retry_at": codex_retry_at(usage_snapshot("codex")), "provider": "codex"}
+            if proc.returncode or not result.is_file() or not result.stat().st_size:
+                return {"error": f"Sol coordinator call failed (exit {proc.returncode})."}
+            return {"model": model, "result": result.read_text()}
+
     def run_worker(self, brief):
         try:
             job = json.loads(brief)
@@ -323,6 +359,8 @@ class RoleServer(socketserver.UnixStreamServer):
                 return {"error": "Seedream could not complete the image request. Check the references and API availability."}
         if role == "worker":                  # one build stage on Claude Haiku (editor 2026-12-17), sent by engine/flash_agent.py
             return self.run_worker(brief)
+        if role == "coordinator-call":        # one bare editorial-coordinator call (B4: the planner holds no keys)
+            return self.run_coordinator_call(brief)
         config = self.matrix.get(role)
         if not config or config["provider"] == "codex":
             return {"error": "Use the registered Codex agent for that role."}

@@ -86,11 +86,14 @@ def config():
     c = r.get("editorial_coordinator") or {}
     order = (r.get("primary") or {}).get("planner_order") or ["sol", "claude-sonnet"]
     return {"enabled": bool(c.get("enabled")), "editions": c.get("editions") or [], "max_calls": int(c.get("max_calls") or 3),
+            "trial_slugs": c.get("trial_slugs") or [],
             "order": os.environ["RM_COORD_ORDER"].split(",") if os.environ.get("RM_COORD_ORDER") else (c.get("order") or order), "claude_model": c.get("claude_model") or "sonnet"}
 
 
 def enabled(slug, spec=None):
     c = config()
+    if slug in c["trial_slugs"]:          # B4: one named live post with the switch otherwise off (GPT review 2026-12-19)
+        return True
     if not c["enabled"]:
         return False
     import edition
@@ -105,7 +108,8 @@ def planner(slug):
     return (f"\n\nEDITORIAL COORDINATOR (on for this edition): once notes.md holds the facts, run `python3 engine/"
             f"editorial_coordinator.py run {slug}` instead of the picks, storyteller and plan stages. It writes the picks, the "
             "structure map, every slide's heading, dek, block, who, cite and picture plan, and both follow lines in 1-3 calls, "
-            "then preflight. Do not rewrite its lines unless preflight or the desk-editor names one; then fix only that line.\n")
+            "then preflight. Do not rewrite its lines unless preflight or the desk-editor names one; then fix only that line. "
+            "If it prints FAIL, fix only the lines it lists; if it could not run at all, plan as before.\n")
 
 
 def notes_text(d):
@@ -212,7 +216,7 @@ def fact_index(notes):
             continue
         for sentence in re.split(r"(?<=[.;])\s+", line):
             if re.search(r"(?i)\bdrop(?:ped)?\b", sentence):
-                dropped |= set(re.findall(r"\b(" + CODE + r")\b", sentence))
+                dropped |= codes_in(sentence)
         if skip or NOT_VERIFIED.search(line):
             continue
         for k in re.findall(r"`([A-Za-z][\w-]{1,30})`", line):
@@ -224,6 +228,34 @@ def fact_index(notes):
         if m:
             idx[m[1]] = (idx[m[1]] + " " + line) if m[1] in idx else line
     return {k: v for k, v in idx.items() if k not in dropped}
+
+
+SUPERSEDED = re.compile(r"(?i)\bprovisional\b|no longer match|supersed\w*|were intraday|do not ship as clos\w*")
+
+
+def codes_in(sentence):
+    """the codes a sentence names, ranges spelled out ("F01–F04" → F01 F02 F03 F04)"""
+    out = set(re.findall(r"\b(" + CODE + r")\b", sentence))
+    for a, b in re.findall(r"\b([A-Z]{1,3}\d{1,3})\s*[–-]\s*([A-Z]{1,3}\d{1,3})\b", sentence):
+        pa, pb = re.match(r"([A-Z]+)(\d+)", a), re.match(r"([A-Z]+)(\d+)", b)
+        if pa[1] == pb[1] and int(pb[2]) - int(pa[2]) < 30:
+            out |= {f"{pa[1]}{i:0{len(pa[2])}d}" for i in range(int(pa[2]), int(pb[2]) + 1)}
+    return out
+
+
+def provisional(notes):
+    """facts the notes call provisional or superseded ("the 25,662.55 … values above were intraday pulls and no longer match"):
+    still citable for what happened, never for a printed figure (B3, 2026-12-19: a superseded close passed the number check)"""
+    out = set()
+    for line in numbered(notes).splitlines():          # a whole note line: "F01–F04 …: now read …; the values above … no longer match"
+        if SUPERSEDED.search(line):
+            out |= codes_in(line)
+    return out
+
+
+INDEX_NAME = re.compile(r"\b(Nifty(?: Midcap| Smallcap| Next)?|Midcap|Smallcap|Sensex|S&P|FTSE|Nikkei|BSE|MSCI \w+)\s+\d{2,3}\b")
+SPELLED = re.compile(r"(?i)\b(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|"
+                     r"sixty|seventy|eighty|ninety)[\s-]+(?:hundred|thousand|lakh|crore|million|billion|trillion)\b")
 
 
 def keys_of(notes):
@@ -385,6 +417,12 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for f in ("heading", "dek"):
             if not str(s.get(f) or "").strip():
                 out.append(f"slide {k}: {f} is missing")
+        if SPELLED.search(printed(s)):
+            out.append(f"slide {k}: write figures as digits (\"{SPELLED.search(printed(s))[0]}\"), so they can be checked")
+        figs = nums(INDEX_NAME.sub(r"\1", printed(s)))           # "Nifty 50" names an index, it is no figure
+        if cite in provisional(notes) and figs:
+            out.append(f"slide {k}: fact `{cite}` is provisional or superseded in the notes — say what happened, print none of "
+                       f"its figures ({', '.join(sorted(figs))})")
         extra = nums(printed(s)) - nums(fact_text(notes, cite))
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
@@ -516,7 +554,14 @@ def call(text, provider, cfg, log_rows):
         (t / "prompt.md").write_text(text)
         out = t / "reply.txt"
         t0 = time.time()
-        if provider == "sol":
+        if via_role_server(provider):           # inside a build the planner holds no keys: the role server makes the call
+            import studio_role
+            got = studio_role.call_role_server("coordinator-call", json.dumps({"provider": provider, "prompt": text},
+                                                                               ensure_ascii=False))
+            rc = 75 if got.get("retry_at") else (1 if got.get("error") else 0)
+            out.write_text(got.get("result") or "")
+            rows = []                           # the build's own Codex / Claude measurement counts these calls (once)
+        elif provider == "sol":
             env = {**os.environ, "CODEX_RUN_BARE": "1",
                    "RM_CODEX_USAGE_LOG": os.environ.get("RM_CODEX_USAGE_LOG") or str(t / "usage.jsonl")}
             rc = subprocess.run(["bash", "engine/codex_run.sh", str(t / "prompt.md"), str(out), "low"], cwd=ROOT, env=env,
@@ -534,12 +579,22 @@ def call(text, provider, cfg, log_rows):
                 rc = 75 if exc.retry_at else 1
             rows = [det] if det else []          # a failed call keeps the session readings it made (never read as zero)
         log_rows.append({"provider": provider, "role": "editorial-coordinator", "rc": rc, "seconds": round(time.time() - t0),
+                         **({"via": "role-server"} if via_role_server(provider) else {}),
                          "chars_in": len(text), "usage": rows})
         if rc == 75:
             raise RuntimeError("limit")
         if rc != 0 or not out.is_file():
             raise RuntimeError(f"{provider} failed (exit {rc})")
         return out.read_text()
+
+
+def via_role_server(provider):
+    """a build (RM_STUDIO_ROLE_SOCKET set) whose shell holds no key for this provider goes through the role server"""
+    if not os.environ.get("RM_STUDIO_ROLE_SOCKET"):
+        return False
+    if provider == "sol":
+        return not os.environ.get("CODEX_AUTH_JSON")
+    return not any(os.environ.get(k) for k in ("OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B"))
 
 
 LEFT = []   # the last run's problems that belong to the builders (slide-3 art fields): reported, never sent back to the planner
@@ -566,8 +621,9 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             try:
                 reply = call(text, providers[0], cfg, log_rows)
             except RuntimeError as exc:
-                if str(exc) == "limit" and len(providers) > 1:
-                    log_rows[-1]["fallback_to"] = providers[1]
+                if len(providers) > 1:          # a limit or a failure (no login under the Claude planner) → the next provider
+                    if log_rows:
+                        log_rows[-1].update({"fallback_to": providers[1], "fallback_why": str(exc)})
                     providers.pop(0)
                     continue
                 raise
@@ -795,7 +851,7 @@ def ledger(*dirs):
             prov = s.get("providers") or {"claude": {"session_pct": s.get("session_pct"), "calls": sum(p["calls"] for p in rep["posts"]),
                                                      "state": "measured" if all(p["usage"].get("session_pct_known", True)
                                                                                 for p in rep["posts"]) else "partial"}}
-            runs[s["run"]] = {"run": s["run"], "label": rep.get("label", ""), "posts": [p["slug"] for p in rep["posts"]],
+            runs[s["run"]] = {"run": s["run"], "label": rep.get("label") or runs.get(s["run"], {}).get("label", ""), "posts": [p["slug"] for p in rep["posts"]],
                               "verdicts": [p["verdict"] for p in rep["posts"]], "verdict": s["verdict"], "providers": prov,
                               "calls": sum(p["calls"] for p in rep["posts"]), "failed": s.get("failed_calls", 0),
                               "fallbacks": s.get("fallbacks", 0), "retries": s.get("retries", 0)}
