@@ -230,7 +230,8 @@ def fact_index(notes):
     return {k: v for k, v in idx.items() if k not in dropped}
 
 
-SUPERSEDED = re.compile(r"(?i)\bprovisional\b|no longer match|supersed\w*|were intraday|do not ship as clos\w*")
+SUPERSEDED = re.compile(r"(?i)(?<!FII/DII )(?<!DII )\bprovisional\b(?! data| figures? (?:from|by|of) NSE| FII| flows)|no longer match|"
+                        r"supersed\w*|were intraday|do not ship as clos\w*")      # NSE's "FII/DII provisional" data is a figure
 
 
 def codes_in(sentence):
@@ -254,6 +255,61 @@ def provisional(notes):
 
 
 INDEX_NAME = re.compile(r"\b(Nifty(?: Midcap| Smallcap| Next)?|Midcap|Smallcap|Sensex|S&P|FTSE|Nikkei|BSE|MSCI \w+)\s+\d{2,3}\b")
+DISPUTED = re.compile(r"(?i)\bdisagree\w*|\bconflict\w*|discrepan\w*|\bdisputed\b")
+
+
+def fact_status(notes):
+    """GPT review 2026-12-19 (B3): every fact carries a status — confirmed, provisional, superseded or disputed. Only a confirmed
+    fact lends a figure to the page; the others may say what happened, never print its numbers."""
+    status = {k: "confirmed" for k in fact_index(notes)}
+    for line in numbered(notes).splitlines():
+        codes = codes_in(line) | set(re.findall(r"`([A-Za-z][\w-]{1,30})`", line))
+        if SUPERSEDED.search(line):
+            tag = "superseded" if re.search(r"(?i)no longer match|supersed|were intraday", line) else "provisional"
+        elif DISPUTED.search(line):
+            tag = "disputed"
+        else:
+            continue
+        for k in codes & set(status):
+            if status[k] == "confirmed" or tag == "superseded":
+                status[k] = tag
+    return status
+
+
+CLOSE_CLAIM = re.compile(r"(?i)\b(?:closed|closes|ended|settled|finished)\b(?:\s+\w+){0,4}?\s+(?:at|on|near)?\s*[₹$]?\d|closing (?:price|level|figure) (?:of|at|was)")
+INTRADAY = re.compile(r"(?i)\bintraday\b|early trade|in trade\b|touched|\d{1,2}:\d{2} IST|\blive\b|latest|at the open")
+PENDING = re.compile(r"(?i)\bnot (?:yet )?(?:signed|in force|taken effect|effective|approved|applied)|\bunsigned\b|\bawait\w*|"
+                     r"\bpending\b|until both|no (?:\w+ ){0,4}has taken effect|still (?:waits?|needs?|lacks?)")
+IN_EFFECT = re.compile(r"(?i)\b(?:are|is) (?:now )?exempt(?:ed)?\b|\btook effect\b|\bhas taken effect\b|\bis (?:now )?in force\b|"
+                       r"\bnow (?:pay|pays|cost|costs) less\b|\bare now cheaper\b|\b(?:has|have) cut\b|\bskip the\b|\bavoid the\b")
+NEGATED = re.compile(r"(?i)\b(?:no|none|not|never|nothing|yet)\b")
+HEDGE = re.compile(r"(?i)\b(?:once|will|could|may|might|would|after|when|if|until|plan(?:ned|s)?|proposed|expected|set to|due to)\b")
+
+
+def sentences_of(slide):
+    return [x for _, t in segments(slide) for x in re.split(r"(?<=[.!?;])\s+", t) if x.strip()]
+
+
+def contradictions(plan, notes):
+    """statements that fight across a post (GPT review 2026-12-19): one slide says a pact is pending while another says its
+    benefit is in force; a slide calls an intraday figure the close. The sentence is named, the fix is the planner's."""
+    out = []
+    slides = [s for s in plan.get("slides") or [] if isinstance(s, dict)]
+    pending = [s["n"] for s in slides if any(PENDING.search(x) for x in sentences_of(s))]
+    for s in slides:
+        for x in sentences_of(s):
+            if pending and IN_EFFECT.search(x) and not HEDGE.search(x) and not PENDING.search(x) and not NEGATED.search(x):
+                out.append(f"slide {s['n']}: \"{x[:90]}\" says it is in effect while slide {pending[0]} says it is pending — "
+                           "write what applies now and what waits (once / will)")
+        cite = s.get("cite")
+        fact = fact_text(notes, cite) if isinstance(cite, str) and cite else ""
+        if fact and INTRADAY.search(fact) and not re.search(r"(?i)\bclos(?:e|ed|ing)\b", fact):
+            for x in sentences_of(s):
+                if CLOSE_CLAIM.search(x) and not INTRADAY.search(x):
+                    out.append(f"slide {s['n']}: \"{x[:90]}\" calls it a close, fact `{cite}` is intraday — say intraday or drop it")
+    return out
+
+
 SPELLED = re.compile(r"(?i)\b(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|"
                      r"sixty|seventy|eighty|ninety)[\s-]+(?:hundred|thousand|lakh|crore|million|billion|trillion)\b")
 
@@ -398,6 +454,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
     if not isinstance(slides, list) or [s.get("n") for s in slides if isinstance(s, dict)] != list(range(1, n + 1)):
         return [f"slides: must be exactly n = 1..{n}, in order"]
     keys = keys_of(notes)
+    status = fact_status(notes)
     for s in slides:
         k = s["n"]
         if s.get("component") not in COMPONENTS:
@@ -420,9 +477,10 @@ def validate(plan, n, notes, slug="", skeleton=None):
         if SPELLED.search(printed(s)):
             out.append(f"slide {k}: write figures as digits (\"{SPELLED.search(printed(s))[0]}\"), so they can be checked")
         figs = nums(INDEX_NAME.sub(r"\1", printed(s)))           # "Nifty 50" names an index, it is no figure
-        if cite in provisional(notes) and figs:
-            out.append(f"slide {k}: fact `{cite}` is provisional or superseded in the notes — say what happened, print none of "
-                       f"its figures ({', '.join(sorted(figs))})")
+        st = status.get(cite, "confirmed")
+        if st != "confirmed" and figs:
+            out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
+                       f"({', '.join(sorted(figs))})")
         extra = nums(printed(s)) - nums(fact_text(notes, cite))
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
@@ -466,6 +524,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
     lt = (st.get("LOCK-IN") or {}).get("type") if isinstance(st.get("LOCK-IN"), dict) else None
     if lt not in LOCKIN:
         out.append(f"structure: LOCK-IN type must be one of {', '.join(LOCKIN)}")
+    out += contradictions(plan, notes)
     f = plan.get("follow") or {}
     if not (f.get("slide3") and f.get("last")):
         out.append("follow: both lines (slide3, last) are required")
@@ -669,6 +728,14 @@ def record(slug, rows, calls, problems, context="production"):
         f.write(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "calls": calls,
                             "failed": sum(1 for r in rows if r.get("rc")), "fallbacks": sum(1 for r in rows if r.get("fallback_to")),
                             "open_problems": len(problems or [])}, ensure_ascii=False) + "\n")
+
+
+def bypassed(slug, what):
+    """B4 proof (GPT review 2026-12-19): a words call the coordinator plan made unnecessary, logged where the trial check reads"""
+    p = ROOT / "studio/model-usage/coordinator.jsonl"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a") as f:
+        f.write(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "bypassed": what}) + "\n")
 
 
 def compare(slug, plan):

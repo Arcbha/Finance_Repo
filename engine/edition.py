@@ -165,6 +165,9 @@ def draft(slug, spec, notes):
             (s.get("title") if i == 1 else s.get("heading")) and s.get("dek")
             for i, s in enumerate(spec["slides"], 1) if s.get("fact") and s.get("type") != "end"):
         # Phase 7 P1: the coordinator already wrote every headline and dek — no second words call (GPT review 2026-12-19)
+        if not slug.endswith("-bench"):
+            import editorial_coordinator
+            editorial_coordinator.bypassed(slug, "edition-draft")
         return {}
     brief = {}
     for i, s in enumerate(spec["slides"], 1):

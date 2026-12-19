@@ -216,10 +216,11 @@ class StorytellerBypass(unittest.TestCase):
         server.slug, server.carousel_job, server.carousel_edit = "postmarket-2099-01-06", True, False
         server.matrix = {"storyteller": {"provider": "claude", "model": "sonnet", "words": True}}
         server.models = {}
-        with patch.object(studio_role, "coordinator_planned", lambda s: True), \
+        with patch.object(studio_role, "coordinator_planned", lambda s: True), patch.object(ec, "bypassed") as log, \
                 patch.object(studio_role.RoleServer, "run_artist", side_effect=AssertionError("a words call")):
             reply = server.run_role("storyteller", "write the lines")
         self.assertEqual(reply["model"], "editorial-coordinator")
+        log.assert_called_once_with("postmarket-2099-01-06", "storyteller")        # the trial check can prove the bypass
         with patch.object(studio_role, "coordinator_planned", lambda s: False), \
                 patch.object(studio_role.RoleServer, "run_artist", return_value=("sonnet", "lines")):
             self.assertEqual(server.run_role("storyteller", "write the lines")["result"], "lines")
@@ -280,9 +281,9 @@ class Gaps(unittest.TestCase):
         p = plan()
         p["slides"][1].update({"cite": "F01", "heading": "Nifty 50 ended at 25,662.55", "who": "Indian stock investors",
                                "dek": "Indian stock investors saw a flat day."})
-        self.assertTrue(any("provisional" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))
+        self.assertTrue(any("superseded" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))
         p["slides"][1].update({"heading": "Nifty 50 close still unconfirmed"})
-        self.assertFalse(any("provisional" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))   # "Nifty 50" is a name
+        self.assertFalse(any("superseded" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))   # "Nifty 50" is a name
         p["slides"][1].update({"heading": "Duty falls from a hundred and ten rupees"})
         self.assertTrue(any("digits" in x for x in ec.validate(p, 4, notes + NOTES, "", sk)))
 
@@ -333,6 +334,33 @@ class InsideABuild(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class StatusAndContradictions(unittest.TestCase):
+    """GPT review 2026-12-19: a fact's status decides whether its figure prints; statements may not fight across slides"""
+    def test_status(self):
+        notes = """- F01 Nifty 50: 25,662.55. Sources: Yahoo, TE.
+- F02 Rupee 92.41. Sources: ET, Yahoo. TradingEconomics DISAGREES by 0.2%.
+- F03 Brent $88. Sources: ET, Yahoo.
+| fii | FII/DII provisional 18 Dec: FII net buy ₹4,126 cr | NSE | FE |
+- F01 index rows: the values above were intraday pulls and no longer match.
+"""
+        st = ec.fact_status(notes)
+        self.assertEqual((st["F01"], st["F02"], st["F03"], st["fii"]), ("superseded", "disputed", "confirmed", "confirmed"))
+
+    def test_pending_versus_in_effect(self):
+        mk = lambda *heads: {"slides": [{"n": i, "heading": h} for i, h in enumerate(heads, 1)]}
+        self.assertTrue(ec.contradictions(mk("No tariff cut has taken effect yet", "Exporters are exempt from the US tariff"), ""))
+        self.assertEqual(ec.contradictions(mk("No tariff cut has taken effect yet", "Exporters will be exempt once it applies"), ""), [])
+        self.assertEqual(ec.contradictions(mk("None of the cuts is in force yet", "Talks still await signatures"), ""), [])
+        self.assertEqual(ec.contradictions(mk("Exporters are exempt from the US tariff"), ""), [])     # nothing pending: no fight
+
+    def test_intraday_is_not_a_close(self):
+        notes = "- F05 Patanjali about −9% intraday to ₹300. Sources: PTI, Mint.\n"
+        p = {"slides": [{"n": 2, "cite": "F05", "heading": "Patanjali closed at ₹300"}]}
+        self.assertTrue(ec.contradictions(p, notes))
+        p["slides"][0]["heading"] = "Patanjali touched ₹300 intraday"
+        self.assertEqual(ec.contradictions(p, notes), [])
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -356,5 +384,7 @@ class NoDuplicateCopy(unittest.TestCase):
         spec = {"plannedBy": "editorial-coordinator", "slides": [
             {"type": "cover", "title": "Nifty 50 closed at 25,728.55", "dek": "A calm Friday."},
             {"type": "clip", "fact": "x", "heading": "Nifty 50 rose 0.27%", "dek": "For you."}, {"type": "end"}]}
-        with patch.object(edition, "request_copy", side_effect=AssertionError("a second words call")):
+        with patch.object(edition, "request_copy", side_effect=AssertionError("a second words call")), \
+                patch.object(ec, "bypassed") as log:
             self.assertEqual(edition.draft("postmarket-2099-01-04", spec, NOTES), {})
+        log.assert_called_once_with("postmarket-2099-01-04", "edition-draft")

@@ -368,6 +368,8 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"error": "Pass a stage brief of up to 15,000 characters."}
         if role == "storyteller" and self.carousel_job and not self.carousel_edit and coordinator_planned(self.slug):
             # Phase 7 (GPT review 2026-12-19): a coordinator plan already holds every line — no second words call
+            import editorial_coordinator
+            editorial_coordinator.bypassed(self.slug, "storyteller")
             return {"model": "editorial-coordinator", "result": (
                 "No storyteller call: the editorial coordinator already wrote every headline, dek, follow line and the structure "
                 "(carousel.json plannedBy editorial-coordinator). Fix only a line preflight or the desk-editor names, yourself.")}
