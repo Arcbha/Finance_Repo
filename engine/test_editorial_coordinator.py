@@ -134,6 +134,96 @@ class Coordinator(unittest.TestCase):
         c.assert_not_called()
 
 
+class OpposingSigns(unittest.TestCase):
+    """GPT review 2026-12-19, D: every relaxed rule has its opposing test (financial meaning, owner, unit, precision)"""
+    def problems(self, fact, slide):
+        num = ec.nums(ec.printed(slide)) - ec.nums(fact)            # the number check (units: 33 basis points is not 33%)
+        return ([f"numbers {sorted(num)}"] if num else []) + ec.figure_problems(3, slide, fact, "a")
+
+    def test_the_table(self):
+        down = "`a` Index down approximately 33% vs last year"
+        self.assertEqual(self.problems(down, {"heading": "Index down ~33% vs last year"}), [])
+        self.assertEqual(self.problems(down, {"rows": [{"name": "Index", "value": "-33%", "note": "vs last year"}]}), [])
+        self.assertTrue(any("sign" in p for p in self.problems(down, {"heading": "Index +33%, about"})))
+        self.assertTrue(any("sign" in p for p in self.problems("`a` Shares rose 33% vs previous close", {"heading": "Shares −33% today"})))
+        both = "`a` Revenue fell 33%, profit rose 10%"
+        self.assertTrue(any("owner" in p for p in self.problems(both, {"rows": [{"name": "Profit", "value": "-33%", "note": ""}]})))
+        self.assertTrue(any("owner" in p for p in self.problems(both, {"heading": "Revenue down 10%"})))
+        self.assertEqual(self.problems(both, {"heading": "Revenue fell 33%, profit rose 10%"}), [])
+        self.assertTrue(self.problems("`a` Yield fell 33 basis points", {"heading": "Yield -33% today"}))
+        self.assertTrue(any("approximation" in p for p in self.problems(down, {"heading": "Index fell 33% this year"})))
+
+    def test_dates_and_second_figures_have_no_owner(self):
+        self.assertEqual(ec.figure_problems(3, {"heading": "Nifty rose 0.27% to 25,966"},
+                                            "`a` Nifty +0.27% vs previous close at 25,966", "a"), [])
+        self.assertEqual(ec.figure_problems(3, {"heading": "Listed at ₹495.90"},
+                                            "`a` listed 15 Jun 2026; first close ₹495.90", "a"), [])
+
+
+class Consumption(unittest.TestCase):
+    """GPT review 2026-12-19, B: an unread call is never zero; Claude and Codex stay apart"""
+    CLAUDE = {"provider": "claude-sonnet", "rc": 0, "usage": [{"usage": {"output_tokens": 9}, "attempts": [{"session_pct": 1.0}]}]}
+    UNREAD = {"provider": "claude-sonnet", "rc": 1, "usage": []}
+    SOL = {"provider": "sol", "rc": 0, "usage": [{"measurements": [
+        {"model": "gpt-6.2-sol", "tokens": 100, "attempt": {"input": 20, "cache_read": 70, "output": 10}},
+        {"model": "codex-account", "session_pct": 1.5, "reading": "measured"}]}]}
+
+    def test_states(self):
+        u = ec.usage_of([self.CLAUDE])
+        self.assertEqual(u["providers"]["claude"]["state"], "measured")
+        u = ec.usage_of([self.CLAUDE, self.UNREAD])
+        self.assertEqual((u["providers"]["claude"]["state"], u["providers"]["claude"]["session_pct"]), ("partial", 1.0))
+        u = ec.usage_of([self.UNREAD])
+        self.assertEqual((u["providers"]["claude"]["state"], u["providers"]["claude"]["session_pct"]), ("unavailable", None))
+        u = ec.usage_of([self.CLAUDE, self.SOL])
+        self.assertEqual(u["providers"]["codex"]["session_pct"], 1.5)
+        self.assertEqual(u["providers"]["claude"]["session_pct"], 1.0)        # never one summed figure
+        self.assertEqual((u["cache_read"], u["output"]), (70, 19))
+
+    def test_a_pass_needs_every_call_read(self):
+        slug = "postmarket-2099-01-05"
+        d = ROOT / "studio/carousels" / slug
+        d.mkdir(parents=True, exist_ok=True)
+        good = plan()
+
+        def fake(text, provider, cfg, log_rows):
+            log_rows.append(dict(self.UNREAD, rc=0))
+            return json.dumps(good)
+        try:
+            (d / "notes.md").write_text(NOTES)
+            (d / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, {"type": "clip"}, {"type": "clip"}, {"type": "end"}]}))
+            with tempfile.TemporaryDirectory() as t, patch.object(ec, "BENCH", Path(t)), patch.object(ec, "call", fake), \
+                    patch.object(ec, "validate", lambda *a, **k: []), patch.object(ec, "merge"), \
+                    patch("preflight.fix", lambda s: []), patch("preflight.check", lambda s: {}):
+                summary = ec.bench([slug], "r2")
+            self.assertEqual(summary["coordinator_verdict"], "PASS")
+            self.assertEqual(summary["providers"]["claude"]["state"], "unavailable")
+            self.assertEqual(summary["verdict"], "FAIL")                        # unread consumption is not a PASS
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_ledger_reconciles_batch_a(self):
+        _, total = ec.ledger(ROOT / "studio/benchmarks/coordinator/history")
+        self.assertEqual(total["claude"]["session_pct"], 11)                  # 5 + 4 + 2, not the 9 first reported
+        self.assertNotIn("codex", total)
+
+
+class StorytellerBypass(unittest.TestCase):
+    def test_no_storyteller_call_after_a_coordinator_plan(self):
+        import studio_role
+        server = studio_role.RoleServer.__new__(studio_role.RoleServer)
+        server.slug, server.carousel_job, server.carousel_edit = "postmarket-2099-01-06", True, False
+        server.matrix = {"storyteller": {"provider": "claude", "model": "sonnet", "words": True}}
+        server.models = {}
+        with patch.object(studio_role, "coordinator_planned", lambda s: True), \
+                patch.object(studio_role.RoleServer, "run_artist", side_effect=AssertionError("a words call")):
+            reply = server.run_role("storyteller", "write the lines")
+        self.assertEqual(reply["model"], "editorial-coordinator")
+        with patch.object(studio_role, "coordinator_planned", lambda s: False), \
+                patch.object(studio_role.RoleServer, "run_artist", return_value=("sonnet", "lines")):
+            self.assertEqual(server.run_role("storyteller", "write the lines")["result"], "lines")
+
+
 if __name__ == "__main__":
     unittest.main()
 
