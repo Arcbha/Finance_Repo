@@ -1,0 +1,309 @@
+{
+ "slug": "evening-2026-12-11",
+ "verdict": "PASS",
+ "calls": 1,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 1,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 5583,
+  "cache_read": 9216,
+  "cache_write": 0,
+  "output": 3072,
+  "seconds": 65,
+  "providers": {
+   "codex": {
+    "calls": 1,
+    "read": 1,
+    "session_pct": 0.0,
+    "readings": [
+     "measured"
+    ],
+    "below_step": 1,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "R4",
+    "why": "Shows whether the government borrowed at the rate markets expected."
+   },
+   {
+    "key": "R2",
+    "why": "Sets a fresh reference rate for long-term borrowing."
+   },
+   {
+    "key": "R1",
+    "why": "Confirms the government raised its intended amount."
+   },
+   {
+    "key": "R10",
+    "why": "Shows how much government borrowing the market must accommodate."
+   },
+   {
+    "key": "R9",
+    "why": "Monday's inflation reading could change expectations for bond yields."
+   }
+  ],
+  "structure": {
+   "HOOK": "India sells new bond below expected yield",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "Bond buyers get a fixed yearly interest rate of 7.21% on the new bond."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "A successful bond auction means the government found lenders willing to fund its borrowing."
+   },
+   "REHOOK 1": "How much does India plan to borrow?",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Government borrowing competes with company borrowing for money, while inflation can change the returns lenders demand."
+   },
+   "CLOSING": "The auction is done, but bond buyers still face changing market yields.",
+   "CTA": "Follow The Rupee Magazine for the next chapter in India's borrowing story"
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "R4",
+    "who": "Bond buyers",
+    "heading": "India sells new bond below expected yield",
+    "dek": "Bond buyers expected an annualised return of about 7.22%. The auction cleared just below.",
+    "block": "para",
+    "copy": [
+     "Yield is the annualised return a bond offers at a given price."
+    ],
+    "picture": {
+     "subject": "Indian government bond certificate",
+     "kind": "document",
+     "why": "Introduces the borrowing instrument at the centre of the story."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "R2",
+    "who": "Bond buyers",
+    "heading": "India fixes the new bond's interest rate",
+    "dek": "Bond buyers get a fixed yearly interest rate of 7.21% on the new bond.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Government",
+      "value": "Borrower",
+      "note": "Promises yearly interest on the original bond value."
+     },
+     {
+      "name": "Bond owner",
+      "value": "Lender",
+      "note": "Receives interest for lending money."
+     }
+    ],
+    "picture": {
+     "subject": "Government bond interest payment receipt",
+     "kind": "document",
+     "why": "Makes the promise of regular interest payments tangible."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "R1",
+    "who": "Bond buyers",
+    "heading": "India raises the full amount at auction",
+    "dek": "Bond buyers lend money to the government when their bids are accepted.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Worked example",
+      "value": "₹34,000 crore",
+      "note": "Amount India wanted to borrow at the auction."
+     },
+     {
+      "name": "Amount raised",
+      "value": "The full sum",
+      "note": "Accepted bids covered the entire borrowing requirement."
+     }
+    ],
+    "picture": {
+     "subject": "Bundles of Indian rupee notes",
+     "kind": "object",
+     "why": "Represents the money raised through the actual auction."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "R10",
+    "who": "Bond buyers",
+    "heading": "How much does India plan to borrow?",
+    "dek": "India's borrowing target for FY27 is ₹15.99 lakh crore. Bond buyers face more government auctions.",
+    "block": "para",
+    "copy": [
+     "The government needs willing lenders throughout the financial year."
+    ],
+    "picture": {
+     "subject": "Indian government borrowing calendar",
+     "kind": "document",
+     "why": "Shows that government borrowing takes place through repeated auctions."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "R10",
+    "who": "Bond buyers",
+    "heading": "Government and companies compete for lenders",
+    "dek": "Bond buyers can lend to the government or companies. Both borrowers need money from the same market.",
+    "block": "bullets",
+    "items": [
+     "Higher government bond yields can push companies to offer better returns.",
+     "Long-term loans can become costlier as borrowing rates rise."
+    ],
+    "picture": {
+     "subject": "Corporate loan agreement beside a government bond certificate",
+     "kind": "document",
+     "why": "Connects government borrowing with the cost of funding businesses."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "R9",
+    "who": "Bond buyers",
+    "heading": "Economists expect higher inflation in November",
+    "dek": "Economists polled expect November retail inflation of 6.3%. Bond buyers may demand higher returns.",
+    "block": "bullets",
+    "items": [
+     "Rising prices reduce what fixed interest payments can buy.",
+     "A softer inflation reading could ease pressure on bond yields."
+    ],
+    "picture": {
+     "subject": "Indian grocery basket with a shopping bill",
+     "kind": "object",
+     "why": "Explains inflation through familiar everyday expenses."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "R2",
+    "who": "bond buyers",
+    "heading": "Bond prices can move after the auction",
+    "dek": "The auction is done, but bond buyers still face changing market yields.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Bond price falls",
+      "value": "Yield rises",
+      "note": "The same promised interest costs less to acquire."
+     },
+     {
+      "name": "Bond price rises",
+      "value": "Yield falls",
+      "note": "The same promised interest costs more to acquire."
+     }
+    ],
+    "picture": {
+     "subject": "Government bond certificate with a price tag",
+     "kind": "object",
+     "why": "Connects changing bond prices with changing returns."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "R9",
+    "who": "Bond buyers",
+    "heading": "Follow The Rupee Magazine",
+    "dek": "Follow The Rupee Magazine for the next chapter in India's borrowing story.",
+    "copy": [
+     "Bond buyers can see what the next inflation reading means for borrowing rates."
+    ],
+    "picture": {
+     "subject": "December calendar beside an Indian government bond certificate",
+     "kind": "object",
+     "why": "Connects the bond auction with the upcoming inflation reading."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to understand how government borrowing reaches your money.",
+   "last": "Follow The Rupee Magazine for the next chapter in India's borrowing story."
+  },
+  "caption": "India found lenders for its new government bond, and the next inflation reading could change what borrowing costs."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "India paid 7.21% for ten years. Who blinks next?",
+   "coordinator": "India sells new bond below expected yield",
+   "published_dek": "",
+   "coordinator_dek": "Bond buyers expected an annualised return of about 7.22%. The auction cleared just below."
+  },
+  {
+   "n": 2,
+   "published": "India's new 10-year bond stopped at 7.21%",
+   "coordinator": "India fixes the new bond's interest rate",
+   "published_dek": "",
+   "coordinator_dek": "Bond buyers get a fixed yearly interest rate of 7.21% on the new bond."
+  },
+  {
+   "n": 3,
+   "published": "The sale cleared. The squeeze did not.",
+   "coordinator": "India raises the full amount at auction",
+   "published_dek": "",
+   "coordinator_dek": "Bond buyers lend money to the government when their bids are accepted."
+  },
+  {
+   "n": 4,
+   "published": "Coupon versus yield",
+   "coordinator": "How much does India plan to borrow?",
+   "published_dek": "",
+   "coordinator_dek": "India's borrowing target for FY27 is ₹15.99 lakh crore. Bond buyers face more government auctions."
+  },
+  {
+   "n": 5,
+   "published": "Three weights on the yield",
+   "coordinator": "Government and companies compete for lenders",
+   "published_dek": "",
+   "coordinator_dek": "Bond buyers can lend to the government or companies. Both borrowers need money from the same market."
+  },
+  {
+   "n": 6,
+   "published": "The same lenders reach your loan",
+   "coordinator": "Economists expect higher inflation in November",
+   "published_dek": "",
+   "coordinator_dek": "Economists polled expect November retail inflation of 6.3%. Bond buyers may demand higher returns."
+  },
+  {
+   "n": 7,
+   "published": "",
+   "coordinator": "Bond prices can move after the auction",
+   "published_dek": "",
+   "coordinator_dek": "The auction is done, but bond buyers still face changing market yields."
+  },
+  {
+   "n": 8,
+   "published": "",
+   "coordinator": "Follow The Rupee Magazine",
+   "published_dek": "",
+   "coordinator_dek": "Follow The Rupee Magazine for the next chapter in India's borrowing story."
+  }
+ ]
+}

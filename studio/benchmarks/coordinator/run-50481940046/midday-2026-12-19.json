@@ -1,0 +1,290 @@
+{
+ "slug": "midday-2026-12-19",
+ "verdict": "PASS",
+ "calls": 2,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 2,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 13398,
+  "cache_read": 18432,
+  "cache_write": 0,
+  "output": 4053,
+  "seconds": 87,
+  "providers": {
+   "codex": {
+    "calls": 2,
+    "read": 2,
+    "session_pct": 1.0,
+    "readings": [
+     "measured",
+     "measured"
+    ],
+    "below_step": 1,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [
+  "Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3",
+  "Follow on slide 3: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)"
+ ],
+ "plan": {
+  "picks": [
+   {
+    "key": "fall_33",
+    "why": "Shows how much value shareholders have lost despite fresh interest from index funds."
+   },
+   {
+    "key": "passive_320",
+    "why": "Quantifies the estimated buying linked to index inclusion."
+   },
+   {
+    "key": "ftse_inclusion",
+    "why": "Explains why index funds could buy shares even during a price decline."
+   },
+   {
+    "key": "buyback_dec22",
+    "why": "Identifies the next scheduled company decision that could affect shareholders."
+   }
+  ],
+  "structure": {
+   "HOOK": "Vedanta Aluminium Metal falls despite FTSE inclusion",
+   "LOCK-IN": {
+    "type": "proof",
+    "text": "Vedanta Aluminium Metal shareholders have seen their shares lose value since listing."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "Joining an international index can create fresh demand during a share price decline."
+   },
+   "REHOOK 1": "Index funds buy shares to keep up with their index.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Index buying follows changes in stock weights, while other investors can continue selling."
+   },
+   "CLOSING": "Shareholders still have a buyback decision to watch.",
+   "CTA": "Follow The Rupee Magazine to understand what moves aluminium shares"
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "fall_33",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Vedanta Aluminium Metal falls despite FTSE inclusion",
+    "dek": "Vedanta Aluminium Metal shareholders are down about 33% in 2026 against the year's reference price.",
+    "block": "para",
+    "copy": [
+     "Joining a global stock index could bring fresh demand."
+    ],
+    "picture": {
+     "subject": "Anil Agarwal, chairman of Vedanta",
+     "kind": "person",
+     "why": "Connects the market development to the company shareholders recognise."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "fall_33",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Vedanta Aluminium Metal shares fall across market sessions",
+    "dek": "Vedanta Aluminium Metal shareholders have seen their shares lose value since listing. Worked example: your share was worth ₹349.80 at Friday's BSE close.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Friday's fall",
+      "value": "-4.19%",
+      "note": "BSE, vs previous close"
+     },
+     {
+      "name": "Annual fall",
+      "value": "-33%",
+      "note": "Approximate change vs the year's reference price"
+     }
+    ],
+    "picture": {
+     "subject": "BSE trading terminal",
+     "kind": "object",
+     "why": "Shows where the recorded share price movements occurred."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "passive_320",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "How much buying could FTSE inclusion bring?",
+    "dek": "Vedanta Aluminium Metal shareholders could see estimated buying of about $320 million from index funds.",
+    "block": "para",
+    "copy": [
+     "The actual amount of buying may differ from the estimate."
+    ],
+    "picture": {
+     "subject": "Aluminium ingots stacked inside a production facility",
+     "kind": "product",
+     "why": "Shows the commodity behind the shares receiving international attention."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "ftse_inclusion",
+    "who": "Index fund investors",
+    "heading": "Index funds buy shares to keep up with their index.",
+    "dek": "Index fund investors own a basket of shares designed to track a market index.",
+    "block": "para",
+    "copy": [
+     "FTSE Russell maintains lists of stocks that funds can use to build those baskets."
+    ],
+    "picture": {
+     "subject": "FTSE Russell global stock index constituents document",
+     "kind": "document",
+     "why": "Makes the list of companies that index funds track tangible."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "ftse_inclusion",
+    "who": "index fund investors",
+    "heading": "Index funds adjust holdings when FTSE adds shares",
+    "dek": "For index fund investors, a change in the index can change the shares they own.",
+    "block": "numbered",
+    "items": [
+     "FTSE Russell adds a company to its index.",
+     "Fund managers check the company's share of the index.",
+     "Funds adjust holdings to match the new mix."
+    ],
+    "picture": {
+     "subject": "Fund manager reviewing stock holdings on a trading terminal",
+     "kind": "person",
+     "why": "Shows how fund managers carry out changes to their portfolios."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "ftse_inclusion",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "FTSE inclusion leaves share price recovery uncertain",
+    "dek": "Vedanta Aluminium Metal shareholders could still see prices fall even as index funds buy.",
+    "block": "bullets",
+    "items": [
+     "Other investors can sell shares at the same time.",
+     "The price depends on demand and supply across the market."
+    ],
+    "picture": {
+     "subject": "Stock exchange order book showing buy and sell orders",
+     "kind": "object",
+     "why": "Illustrates how buying and selling happen simultaneously."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "buyback_dec22",
+    "who": "Shareholders",
+    "heading": "Vedanta Aluminium Metal board meets on 22 Dec",
+    "dek": "Shareholders still have a buyback decision to watch. A buyback is when a company purchases its own shares.",
+    "block": "bullets",
+    "items": [
+     "The board will consider a buyback proposal.",
+     "The proposed purchase price and buyback size remain undisclosed."
+    ],
+    "picture": {
+     "subject": "Vedanta Aluminium Metal board meeting filing",
+     "kind": "document",
+     "why": "Connects the upcoming decision to the company's formal announcement."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "ftse_inclusion",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Follow The Rupee Magazine to understand what moves aluminium shares",
+    "dek": "If you are among Vedanta Aluminium Metal shareholders, understanding index buying helps you read market moves.",
+    "picture": {
+     "subject": "Aluminium coils at a metal processing plant",
+     "kind": "product",
+     "why": "Returns the reader to the business behind the market story."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to see how index changes bring money into Indian stocks.",
+   "last": "Follow The Rupee Magazine to understand what moves aluminium shares"
+  },
+  "caption": "Vedanta Aluminium Metal has lost value since listing, yet joining a global index could bring fresh buyers."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "Vedanta Aluminium fell 33%. Index funds must still buy.",
+   "coordinator": "Vedanta Aluminium Metal falls despite FTSE inclusion",
+   "published_dek": "Index-fund weight is not a view on price. Nuvama sees $320 million of buying.",
+   "coordinator_dek": "Vedanta Aluminium Metal shareholders are down about 33% in 2026 against the year's reference price."
+  },
+  {
+   "n": 2,
+   "published": "Vedanta Aluminium shareholders: shares fell in 2026.",
+   "coordinator": "Vedanta Aluminium Metal shares fall across market sessions",
+   "published_dek": "The company listed on 15 June. The fall is measured from a 31 December 2025 reference price.",
+   "coordinator_dek": "Vedanta Aluminium Metal shareholders have seen their shares lose value since listing. Worked example: your share was worth ₹349.80 at Friday's BSE close."
+  },
+  {
+   "n": 3,
+   "published": "Vedanta Aluminium Metal lists after demerger.",
+   "coordinator": "How much buying could FTSE inclusion bring?",
+   "published_dek": "Vedanta Aluminium Metal listed at ₹495.90 on its first day. Its Friday close was ₹349.15.",
+   "coordinator_dek": "Vedanta Aluminium Metal shareholders could see estimated buying of about $320 million from index funds."
+  },
+  {
+   "n": 4,
+   "published": "Nuvama sees index funds buying Vedanta Aluminium.",
+   "coordinator": "Index funds buy shares to keep up with their index.",
+   "published_dek": "Vedanta Aluminium joins a global index. Funds that copy it will buy.",
+   "coordinator_dek": "Index fund investors own a basket of shares designed to track a market index."
+  },
+  {
+   "n": 5,
+   "published": "Index funds in Vedanta Aluminium buy to a weight, not a view.",
+   "coordinator": "Index funds adjust holdings when FTSE adds shares",
+   "published_dek": "Weight comes from market value, not opinion. Index fund investors hold a fixed weight.",
+   "coordinator_dek": "For index fund investors, a change in the index can change the shares they own."
+  },
+  {
+   "n": 6,
+   "published": "Vedanta Aluminium shareholders see the stock 35% below its June high.",
+   "coordinator": "FTSE inclusion leaves share price recovery uncertain",
+   "published_dek": "Shareholders have watched Vedanta Aluminium fall from its 52-week high. That high price was ₹537, set in June.",
+   "coordinator_dek": "Vedanta Aluminium Metal shareholders could still see prices fall even as index funds buy."
+  },
+  {
+   "n": 7,
+   "published": "Vedanta Aluminium's board meets 22 December for a buyback decision.",
+   "coordinator": "Vedanta Aluminium Metal board meets on 22 Dec",
+   "published_dek": "Vedanta Aluminium shareholders wait for the board decision on 22 December.",
+   "coordinator_dek": "Shareholders still have a buyback decision to watch. A buyback is when a company purchases its own shares."
+  },
+  {
+   "n": 8,
+   "published": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow.",
+   "coordinator": "Follow The Rupee Magazine to understand what moves aluminium shares",
+   "published_dek": "Vedanta Aluminium joins a FTSE Russell index, and the stock is down 33% in 2026.",
+   "coordinator_dek": "If you are among Vedanta Aluminium Metal shareholders, understanding index buying helps you read market moves."
+  }
+ ]
+}

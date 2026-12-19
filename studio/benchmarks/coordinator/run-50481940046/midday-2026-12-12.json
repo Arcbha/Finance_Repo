@@ -1,0 +1,306 @@
+{
+ "slug": "midday-2026-12-12",
+ "verdict": "PASS",
+ "calls": 1,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 1,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 5367,
+  "cache_read": 9216,
+  "cache_write": 0,
+  "output": 2613,
+  "seconds": 56,
+  "providers": {
+   "codex": {
+    "calls": 1,
+    "read": 1,
+    "session_pct": 0.0,
+    "readings": [
+     "measured"
+    ],
+    "below_step": 1,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "R7",
+    "why": "Shows how the government priced SAIL shares to attract buyers."
+   },
+   {
+    "key": "R8",
+    "why": "Shows how market movements can shrink the discount before retail bidding."
+   },
+   {
+    "key": "R6",
+    "why": "Explains why institutions get an earlier bidding window."
+   },
+   {
+    "key": "R5",
+    "why": "Shows how small investors get reserved access to shares."
+   },
+   {
+    "key": "R9",
+    "why": "Reveals the scale of demand from non-retail investors."
+   }
+  ],
+  "structure": {
+   "HOOK": "SAIL share sale draws heavy institutional demand",
+   "LOCK-IN": {
+    "type": "magic-box",
+    "text": "SAIL buyers could place bids from a price below the market."
+   },
+   "BODY 1": {
+    "slides": [
+     4
+    ],
+    "insight": "The attractiveness of a fixed minimum bid changes as the market price moves."
+   },
+   "REHOOK 1": "What could SAIL buyers bid?",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "The bidding schedule and reserved shares give institutions and retail investors different routes into the same sale."
+   },
+   "CLOSING": "Institutional demand tells you about the appetite of larger investors.",
+   "CTA": "Follow The Rupee Magazine for more on how government share sales work."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "R9",
+    "who": "institutional investors",
+    "heading": "SAIL share sale draws heavy institutional demand",
+    "dek": "The government's sale of SAIL shares attracted strong demand from institutional investors.",
+    "block": "para",
+    "copy": [
+     "The way the shares were priced helps explain the rush."
+    ],
+    "picture": {
+     "subject": "SAIL steel manufacturing plant",
+     "kind": "place",
+     "why": "Connects the share sale to the actual steel business."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "R7",
+    "who": "SAIL buyers",
+    "heading": "Government sets a discounted minimum bid",
+    "dek": "SAIL buyers could place bids from a price below the market.",
+    "block": "bullets",
+    "items": [
+     "A discount helps attract buyers for a large sale.",
+     "The minimum bid is called the floor price.",
+     "Bidders can also offer a higher price."
+    ],
+    "picture": {
+     "subject": "SAIL offer-for-sale price announcement",
+     "kind": "document",
+     "why": "Makes the seller's pricing mechanism tangible."
+    }
+   },
+   {
+    "n": 3,
+    "component": "REHOOK 1",
+    "cite": "R7",
+    "who": "SAIL buyers",
+    "heading": "What could SAIL buyers bid?",
+    "dek": "SAIL buyers could bid from ₹148 per share.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Worked example – market price",
+      "value": "₹162.25",
+      "note": "Previous close before the sale opened"
+     },
+     {
+      "name": "Calculated discount",
+      "value": "8.8%",
+      "note": "Below the previous close before the sale"
+     }
+    ],
+    "picture": {
+     "subject": "Calculator beside a SAIL share-sale document",
+     "kind": "object",
+     "why": "Illustrates the calculation behind the discount."
+    }
+   },
+   {
+    "n": 4,
+    "component": "BODY 1",
+    "cite": "R8",
+    "who": "retail investors",
+    "heading": "SAIL's discount shrinks before retail bidding",
+    "dek": "For retail investors, Thursday's closing price of ₹158.74 changed the calculation before Friday's bidding.",
+    "block": "para",
+    "copy": [
+     "The calculated floor discount narrowed to 6.8% vs the previous close on Thursday."
+    ],
+    "picture": {
+     "subject": "SAIL share price on a trading terminal",
+     "kind": "object",
+     "why": "Shows the market price that determines the changing discount."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "R6",
+    "who": "retail investors",
+    "heading": "Institutions bid before retail investors",
+    "dek": "Thursday was for non-retail bidders such as funds. Retail investors had their own window on Friday.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Thursday",
+      "value": "Non-retail bidding",
+      "note": "Larger investors enter"
+     },
+     {
+      "name": "Friday",
+      "value": "Retail bidding",
+      "note": "Small investors get access"
+     }
+    ],
+    "picture": {
+     "subject": "Trading desk at an investment fund",
+     "kind": "place",
+     "why": "Represents the investors who participate in the earlier window."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "R5",
+    "who": "retail investors",
+    "heading": "Retail investors get reserved SAIL shares",
+    "dek": "The offer reserved part of its shares specifically for retail investors.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Retail quota",
+      "value": "10%",
+      "note": "Share of the total offer"
+     },
+     {
+      "name": "Reserved shares",
+      "value": "2.89 crore",
+      "note": "Available to retail investors"
+     }
+    ],
+    "picture": {
+     "subject": "Share application on a mobile phone",
+     "kind": "object",
+     "why": "Represents how an individual investor accesses the share sale."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "R9",
+    "who": "larger investors",
+    "heading": "SAIL's non-retail bids exceed available shares",
+    "dek": "Non-retail bidders sought 6.74 times the shares available to them.",
+    "block": "para",
+    "copy": [
+     "Institutional demand tells you about the appetite of larger investors."
+    ],
+    "picture": {
+     "subject": "Institutional share purchase orders",
+     "kind": "document",
+     "why": "Represents the volume of demand behind the sale."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "R6",
+    "who": "retail investors",
+    "heading": "SAIL gave retail investors a separate window",
+    "dek": "Follow The Rupee Magazine for more on how government share sales work.",
+    "picture": {
+     "subject": "SAIL share-sale announcement",
+     "kind": "document",
+     "why": "Connects the follow invitation to future share-sale explainers."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to understand how share-sale discounts are calculated.",
+   "last": "Follow The Rupee Magazine for more on how government share sales work."
+  },
+  "caption": "SAIL shares came with a discount, and the size of that discount changed before small investors could bid."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "SAIL's ₹148 floor: big funds piled in.",
+   "coordinator": "SAIL share sale draws heavy institutional demand",
+   "published_dek": "",
+   "coordinator_dek": "The government's sale of SAIL shares attracted strong demand from institutional investors."
+  },
+  {
+   "n": 2,
+   "published": "The floor sat\n8.8% below\nthe market.",
+   "coordinator": "Government sets a discounted minimum bid",
+   "published_dek": "",
+   "coordinator_dek": "SAIL buyers could place bids from a price below the market."
+  },
+  {
+   "n": 3,
+   "published": "The book filled\nbefore you\nwoke up.",
+   "coordinator": "What could SAIL buyers bid?",
+   "published_dek": "",
+   "coordinator_dek": "SAIL buyers could bid from ₹148 per share."
+  },
+  {
+   "n": 4,
+   "published": "Why sell\nbelow the\nmarket?",
+   "coordinator": "SAIL's discount shrinks before retail bidding",
+   "published_dek": "",
+   "coordinator_dek": "For retail investors, Thursday's closing price of ₹158.74 changed the calculation before Friday's bidding."
+  },
+  {
+   "n": 5,
+   "published": "Big funds bid\n6.74 times\nthe first slice.",
+   "coordinator": "Institutions bid before retail investors",
+   "published_dek": "",
+   "coordinator_dek": "Thursday was for non-retail bidders such as funds. Retail investors had their own window on Friday."
+  },
+  {
+   "n": 6,
+   "published": "The price slid\ntoward the\nfloor.",
+   "coordinator": "Retail investors get reserved SAIL shares",
+   "published_dek": "",
+   "coordinator_dek": "The offer reserved part of its shares specifically for retail investors."
+  },
+  {
+   "n": 7,
+   "published": "Where SAIL\ntrades next",
+   "coordinator": "SAIL's non-retail bids exceed available shares",
+   "published_dek": "",
+   "coordinator_dek": "Non-retail bidders sought 6.74 times the shares available to them."
+  },
+  {
+   "n": 8,
+   "published": "",
+   "coordinator": "SAIL gave retail investors a separate window",
+   "published_dek": "",
+   "coordinator_dek": "Follow The Rupee Magazine for more on how government share sales work."
+  }
+ ]
+}

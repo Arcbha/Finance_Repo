@@ -1,0 +1,295 @@
+{
+ "slug": "midday-2026-12-16",
+ "verdict": "PASS",
+ "calls": 1,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 1,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 7459,
+  "cache_read": 9216,
+  "cache_write": 0,
+  "output": 3222,
+  "seconds": 68,
+  "providers": {
+   "codex": {
+    "calls": 1,
+    "read": 1,
+    "session_pct": 1.0,
+    "readings": [
+     "measured"
+    ],
+    "below_step": 0,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "ret1d",
+    "why": "The latest share price move makes the recovery story relevant today."
+   },
+   {
+    "key": "patQ2FY27",
+    "why": "The quarterly loss puts the stock rally into perspective."
+   },
+   {
+    "key": "costHit",
+    "why": "Extra freight costs explain a large part of the pressure on profits."
+   },
+   {
+    "key": "backToSea",
+    "why": "Returning to sea freight could bring delivery costs down."
+   },
+   {
+    "key": "costRecovery",
+    "why": "Customer contributions could reduce the costs Rico Auto ultimately bears."
+   }
+  ],
+  "structure": {
+   "HOOK": "Rico Auto shares climb despite a quarterly loss",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "The share price rose even after a loss-making quarter."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "Keeping delivery commitments to vehicle makers came at a steep cost to profitability."
+   },
+   "REHOOK 1": "So when can Rico Auto stop paying for flights?",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Reducing future transport costs and recovering money already spent are two separate parts of the recovery."
+   },
+   "CLOSING": "For Rico Auto investors, the open question is how much customers will actually cover.",
+   "CTA": "Follow The Rupee Magazine for Rico Auto's next freight cost update."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "ret1d",
+    "who": "Rico Auto shareholders",
+    "heading": "Rico Auto shares climb despite a quarterly loss",
+    "dek": "On 16 Dec, Rico Auto shareholders saw a 4.8% gain vs previous close.",
+    "picture": {
+     "subject": "Rico Auto vehicle engine components",
+     "kind": "product",
+     "why": "Introduces the company through the parts its business sells."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "patQ2FY27",
+    "who": "Rico Auto shareholders",
+    "heading": "Rico Auto posts a ₹26.3 crore loss",
+    "dek": "Rico Auto shareholders saw the company lose money in Q2 FY27.",
+    "block": "para",
+    "copy": [
+     "The share price rose even after a loss-making quarter."
+    ],
+    "picture": {
+     "subject": "Rico Auto quarterly financial results",
+     "kind": "document",
+     "why": "Connects the share price movement with the company's actual financial performance."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "costHit",
+    "who": "Rico Auto investors",
+    "heading": "Flying parts squeezed Rico Auto's profits",
+    "dek": "For Rico Auto investors, an expensive delivery method helps explain the quarterly loss.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Extra operating costs",
+      "value": "₹46 crore",
+      "note": "During the quarter"
+     },
+     {
+      "name": "Temporary air freight",
+      "value": "About ₹30 crore",
+      "note": "Included in extra operating costs"
+     }
+    ],
+    "picture": {
+     "subject": "Automotive component crates being loaded onto a cargo aircraft",
+     "kind": "object",
+     "why": "Shows where a substantial part of the extra spending went."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "transit",
+    "who": "Rico Auto customers",
+    "heading": "Sea deliveries took longer for Rico Auto",
+    "dek": "Longer shipping times made timely deliveries to Rico Auto customers harder.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Earlier sea journey",
+      "value": "5 weeks",
+      "note": "Normal shipping time"
+     },
+     {
+      "name": "Delayed sea journey",
+      "value": "10 weeks",
+      "note": "Extended shipping time"
+     }
+    ],
+    "copy": [
+     "So when can Rico Auto stop paying for flights?"
+    ],
+    "picture": {
+     "subject": "A container ship carrying industrial cargo",
+     "kind": "object",
+     "why": "Makes the shipping delay behind the expensive flights tangible."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "backToSea",
+    "who": "Rico Auto investors",
+    "heading": "Rico Auto plans a return to sea freight",
+    "dek": "Rico Auto investors were told temporary air freight was expected to end from mid-Q3.",
+    "block": "para",
+    "copy": [
+     "Shipping by sea again could ease the company's extra delivery costs."
+    ],
+    "picture": {
+     "subject": "Automotive parts packed inside a shipping container",
+     "kind": "object",
+     "why": "Illustrates the expected return to the normal delivery method."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "costRecovery",
+    "who": "Rico Auto customers",
+    "heading": "Rico Auto asks customers to share freight costs",
+    "dek": "Rico Auto customers are being asked to cover part of the extra delivery bill.",
+    "block": "bullets",
+    "items": [
+     "A customer has already agreed to contribute.",
+     "The total amount customers will cover remains uncertain."
+    ],
+    "picture": {
+     "subject": "An air freight invoice for automotive components",
+     "kind": "document",
+     "why": "Represents the existing expense Rico Auto hopes to recover."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "recovByMidDec",
+    "who": "Rico Auto investors",
+    "heading": "Rico Auto expected wider customer talks by mid-December",
+    "dek": "For Rico Auto investors, the open question is how much customers will actually cover.",
+    "block": "para",
+    "copy": [
+     "The outcome of these talks could affect the company's recovery in profits."
+    ],
+    "picture": {
+     "subject": "A proposed freight cost-sharing agreement",
+     "kind": "document",
+     "why": "Captures the pending commercial outcome that matters to shareholders."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "costRecovery",
+    "who": "Rico Auto investors",
+    "heading": "Rico Auto seeks help with freight costs",
+    "dek": "Rico Auto investors have customer contributions to track. Follow The Rupee Magazine for Rico Auto's next freight cost update.",
+    "picture": {
+     "subject": "Finished automotive components ready for dispatch",
+     "kind": "product",
+     "why": "Brings the story back to the company's everyday business."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to see how delivery costs shape company profits.",
+   "last": "Follow The Rupee Magazine for Rico Auto's next freight cost update."
+  },
+  "caption": "Rico Auto shares are rising after a quarterly loss, and the story involves cargo planes."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "Rico Auto Industries Ltd lost money. Its stock rose.",
+   "coordinator": "Rico Auto shares climb despite a quarterly loss",
+   "published_dek": "Rico Auto Industries Ltd posted a ₹26.3 crore Q2 loss. Its stock closed at ₹103.24, up 4.75%, on 16 December.",
+   "coordinator_dek": "On 16 Dec, Rico Auto shareholders saw a 4.8% gain vs previous close."
+  },
+  {
+   "n": 2,
+   "published": "A loss on the books, a gain on the screen.",
+   "coordinator": "Rico Auto posts a ₹26.3 crore loss",
+   "published_dek": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up from ₹98.56 the day before.",
+   "coordinator_dek": "Rico Auto shareholders saw the company lose money in Q2 FY27."
+  },
+  {
+   "n": 3,
+   "published": "Freight burned the profit.",
+   "coordinator": "Flying parts squeezed Rico Auto's profits",
+   "published_dek": "Ocean transit stretched; Rico Auto Industries Ltd flew parts.",
+   "coordinator_dek": "For Rico Auto investors, an expensive delivery method helps explain the quarterly loss."
+  },
+  {
+   "n": 4,
+   "published": "Freight ate the profit.",
+   "coordinator": "Sea deliveries took longer for Rico Auto",
+   "published_dek": "Rico Auto Industries Ltd paid this in operating cost. EBITDA — profit before interest, tax and depreciation — fell to ₹5.9 crore.",
+   "coordinator_dek": "Longer shipping times made timely deliveries to Rico Auto customers harder."
+  },
+  {
+   "n": 5,
+   "published": "₹225 crore more revenue, a quarter that still lost money.",
+   "coordinator": "Rico Auto plans a return to sea freight",
+   "published_dek": "Rico Auto Industries Ltd turned ₹852.4 crore of revenue into a loss. Operating cost rose faster than sales.",
+   "coordinator_dek": "Rico Auto investors were told temporary air freight was expected to end from mid-Q3."
+  },
+  {
+   "n": 6,
+   "published": "The cost was temporary. The talks are the test.",
+   "coordinator": "Rico Auto asks customers to share freight costs",
+   "published_dek": "Air freight ends mid-Q3, Rico Auto Industries Ltd says.",
+   "coordinator_dek": "Rico Auto customers are being asked to cover part of the extra delivery bill."
+  },
+  {
+   "n": 7,
+   "published": "What would make this a one-quarter story.",
+   "coordinator": "Rico Auto expected wider customer talks by mid-December",
+   "published_dek": "Rico Auto Industries Ltd guides FY27 revenue above ₹3,200 crore.",
+   "coordinator_dek": "For Rico Auto investors, the open question is how much customers will actually cover."
+  },
+  {
+   "n": 8,
+   "published": "",
+   "coordinator": "Rico Auto seeks help with freight costs",
+   "published_dek": "",
+   "coordinator_dek": "Rico Auto investors have customer contributions to track. Follow The Rupee Magazine for Rico Auto's next freight cost update."
+  }
+ ]
+}

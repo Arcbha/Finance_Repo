@@ -1,0 +1,302 @@
+{
+ "slug": "postmarket-2026-12-17",
+ "verdict": "PASS",
+ "calls": 2,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 2,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 18192,
+  "cache_read": 18432,
+  "cache_write": 0,
+  "output": 3675,
+  "seconds": 80,
+  "providers": {
+   "codex": {
+    "calls": 2,
+    "read": 2,
+    "session_pct": 1.0,
+    "readings": [
+     "measured",
+     "measured"
+    ],
+    "below_step": 1,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [
+  "Follow on slide 3: slide 3's follow carrier \"a rule-bordered ticket in the accent, the follow l\" echoes postmarket-2026-12-17 (\"a rule-bordered ticket in the accent, the follow l\") — make one of this post's own world"
+ ],
+ "plan": {
+  "picks": [
+   {
+    "key": "F05",
+    "why": "Patanjali's intraday fall shows selling pressure despite a buyback announcement."
+   },
+   {
+    "key": "F06",
+    "why": "The buyback terms explain how much purchasing support the company can provide."
+   },
+   {
+    "key": "F07",
+    "why": "Inflation above RBI's tolerance complicates the outlook for borrowing costs."
+   },
+   {
+    "key": "F11",
+    "why": "Early rupee weakness makes dollar payments more expensive for Indian businesses."
+   }
+  ],
+  "structure": {
+   "HOOK": "Patanjali Foods falls despite buyback plan",
+   "LOCK-IN": {
+    "type": "double-down",
+    "text": "The rupee weakened against the dollar in early trade too."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "Inflation above RBI's tolerance adds uncertainty around future borrowing costs for businesses."
+   },
+   "REHOOK 1": "For shareholders, a buyback creates a potential buyer for their shares.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "The buyback's maximum purchase price and actual market demand can differ substantially."
+   },
+   "CLOSING": "Patanjali shareholders still await a confirmed closing price.",
+   "CTA": "Follow The Rupee Magazine to understand how company decisions affect the shares you track."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "F05",
+    "who": "Patanjali shareholders",
+    "heading": "Patanjali Foods falls despite buyback plan",
+    "dek": "Patanjali shareholders faced heavy selling during today's session.",
+    "picture": {
+     "subject": "Baba Ramdev",
+     "kind": "person",
+     "why": "A recognisable face associated with the company at the centre of today's story."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "F11",
+    "who": "Indian importers",
+    "heading": "Indian importers face a weaker rupee",
+    "dek": "The rupee weakened against the dollar in early trade too. Buying dollars became more expensive.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Previous close",
+      "value": "92.13",
+      "note": "Rupees per US dollar on Wednesday"
+     },
+     {
+      "name": "Early trade",
+      "value": "92.41",
+      "note": "Rupees per US dollar on Thursday"
+     }
+    ],
+    "picture": {
+     "subject": "Indian rupee and US dollar banknotes",
+     "kind": "object",
+     "why": "Shows the currencies behind the change in import costs."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "F07",
+    "who": "borrowers",
+    "heading": "November inflation exceeds RBI's upper tolerance",
+    "dek": "For borrowers, persistent inflation adds uncertainty about when loans could become cheaper.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "November inflation",
+      "value": "6.17%",
+      "note": "Consumer price rise vs a year earlier"
+     },
+     {
+      "name": "RBI upper tolerance",
+      "value": "6%",
+      "note": "Upper limit for annual inflation"
+     }
+    ],
+    "picture": {
+     "subject": "A basket of everyday groceries",
+     "kind": "object",
+     "why": "Connects inflation figures to prices you encounter in everyday life."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "F06",
+    "who": "shareholders",
+    "heading": "Patanjali Foods plans open-market buyback",
+    "dek": "For shareholders, a buyback creates a potential buyer for their shares.",
+    "block": "para",
+    "copy": [
+     "Patanjali Foods plans to purchase its own shares through the stock market."
+    ],
+    "picture": {
+     "subject": "Patanjali Foods buyback announcement",
+     "kind": "document",
+     "why": "Makes the company's planned share purchases tangible."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "F05",
+    "who": "Patanjali shareholders",
+    "heading": "Patanjali Foods falls about 9% intraday",
+    "dek": "Patanjali shareholders saw a sharp fall vs previous close during BSE trade.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Previous close",
+      "value": "₹330",
+      "note": "Wednesday's closing price"
+     },
+     {
+      "name": "Intraday low",
+      "value": "₹300",
+      "note": "Thursday's trading low"
+     }
+    ],
+    "picture": {
+     "subject": "Patanjali Foods edible oil bottles",
+     "kind": "product",
+     "why": "Identifies the listed food business whose shares fell."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "F06",
+    "who": "Patanjali shareholders",
+    "heading": "Patanjali Foods sets buyback ceiling at ₹400",
+    "dek": "Patanjali shareholders may receive different prices depending on where the company's market purchases happen.",
+    "block": "numbered",
+    "items": [
+     "Up to ₹965 crore allocated for the buyback.",
+     "Up to 2.41 crore shares may be purchased.",
+     "The company intends to purchase shares through the open market."
+    ],
+    "picture": {
+     "subject": "Patanjali Foods share buyback document",
+     "kind": "document",
+     "why": "Highlights the written limits governing the company's planned purchases."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "F05",
+    "who": "Patanjali shareholders",
+    "heading": "Patanjali Foods closing price remains unconfirmed",
+    "dek": "Patanjali shareholders still await a confirmed closing price.",
+    "block": "bullets",
+    "items": [
+     "Confirmed closing price against the previous close.",
+     "Whether the day's selling continues next session."
+    ],
+    "picture": {
+     "subject": "Stock exchange closing bell",
+     "kind": "object",
+     "why": "Represents the final trading price still missing from today's verified figures."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "F06",
+    "who": "you",
+    "heading": "Patanjali's buyback brings company decisions into focus",
+    "dek": "Follow The Rupee Magazine to understand how company decisions affect the shares you track.",
+    "picture": {
+     "subject": "Patanjali Foods products on a shop shelf",
+     "kind": "product",
+     "why": "Connects a familiar everyday business with its stock market decisions."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to make sense of rising prices and the shares you track.",
+   "last": "Follow The Rupee Magazine to understand how company decisions affect the shares you track."
+  },
+  "caption": "Patanjali Foods announced a buyback, yet its shares fell during trade. Here's what happened alongside weaker early rupee trade and inflation above RBI's tolerance."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "Nifty ended flat as inflation kept investors on edge.",
+   "coordinator": "Patanjali Foods falls despite buyback plan",
+   "published_dek": "Two down days, then a flat close; the price worries stayed.",
+   "coordinator_dek": "Patanjali shareholders faced heavy selling during today's session."
+  },
+  {
+   "n": 2,
+   "published": "Nifty opened at 25,596 and ended roughly flat.",
+   "coordinator": "Indian importers face a weaker rupee",
+   "published_dek": "For investors, the index ended near where it began; the close is not confirmed.",
+   "coordinator_dek": "The rupee weakened against the dollar in early trade too. Buying dollars became more expensive."
+  },
+  {
+   "n": 3,
+   "published": "Prices rose for a 13th straight month, above the RBI's band.",
+   "coordinator": "November inflation exceeds RBI's upper tolerance",
+   "published_dek": "For households, November prices were 6.17% above a year earlier, past the RBI's 6% upper limit.",
+   "coordinator_dek": "For borrowers, persistent inflation adds uncertainty about when loans could become cheaper."
+  },
+  {
+   "n": 4,
+   "published": "The rupee slid past 92 to the dollar in early trade.",
+   "coordinator": "Patanjali Foods plans open-market buyback",
+   "published_dek": "For investors and importers, a weaker rupee makes imports costlier; this is early-trade data.",
+   "coordinator_dek": "For shareholders, a buyback creates a potential buyer for their shares."
+  },
+  {
+   "n": 5,
+   "published": "Patanjali Foods fell about 9% despite a ₹965 crore buyback.",
+   "coordinator": "Patanjali Foods falls about 9% intraday",
+   "published_dek": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
+   "coordinator_dek": "Patanjali shareholders saw a sharp fall vs previous close during BSE trade."
+  },
+  {
+   "n": 6,
+   "published": "Food prices rose 9.04%, the fastest of the three.",
+   "coordinator": "Patanjali Foods sets buyback ceiling at ₹400",
+   "published_dek": "For households, each figure compares prices with a year earlier.",
+   "coordinator_dek": "Patanjali shareholders may receive different prices depending on where the company's market purchases happen."
+  },
+  {
+   "n": 7,
+   "published": "The rupee, inflation and Patanjali: what to watch.",
+   "coordinator": "Patanjali Foods closing price remains unconfirmed",
+   "published_dek": "For investors, each one shows up in prices or in the share price.",
+   "coordinator_dek": "Patanjali shareholders still await a confirmed closing price."
+  },
+  {
+   "n": 8,
+   "published": "Follow for the rupee and the RBI's next move.",
+   "coordinator": "Patanjali's buyback brings company decisions into focus",
+   "published_dek": "One page for investors on a flat close that still carried the inflation worry.",
+   "coordinator_dek": "Follow The Rupee Magazine to understand how company decisions affect the shares you track."
+  }
+ ]
+}

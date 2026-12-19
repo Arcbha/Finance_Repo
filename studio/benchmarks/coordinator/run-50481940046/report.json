@@ -1,0 +1,252 @@
+{
+ "summary": {
+  "run": "run-50481940046",
+  "prompt_version": "d08f28359e88",
+  "order": [
+   "sol"
+  ],
+  "posts": 6,
+  "planned": 6,
+  "unsupported_figures": 0,
+  "missing_elements": 0,
+  "avg_calls": 1.5,
+  "max_calls": 2,
+  "providers": {
+   "codex": {
+    "calls": 9,
+    "read": 9,
+    "session_pct": 4.0,
+    "state": "measured",
+    "posts": 6,
+    "below_step": 5,
+    "per_post": 0.67
+   }
+  },
+  "tokens": {
+   "input": 66886,
+   "cache_read": 82944,
+   "cache_write": 0,
+   "output": 20219
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "left_for_builders": 5,
+  "coordinator_verdict": "PASS",
+  "consumption": "measured",
+  "production_verdict": "not run (plan-only benchmark; the controlled end-to-end trial gives it)",
+  "verdict": "PASS"
+ },
+ "label": "B2 · Sol · remaining editions + midday re-check",
+ "posts": [
+  {
+   "slug": "midday-2026-12-12",
+   "verdict": "PASS",
+   "calls": 1,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 1,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 5367,
+    "cache_read": 9216,
+    "cache_write": 0,
+    "output": 2613,
+    "seconds": 56,
+    "providers": {
+     "codex": {
+      "calls": 1,
+      "read": 1,
+      "session_pct": 0.0,
+      "readings": [
+       "measured"
+      ],
+      "below_step": 1,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": []
+  },
+  {
+   "slug": "midday-2026-12-16",
+   "verdict": "PASS",
+   "calls": 1,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 1,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 7459,
+    "cache_read": 9216,
+    "cache_write": 0,
+    "output": 3222,
+    "seconds": 68,
+    "providers": {
+     "codex": {
+      "calls": 1,
+      "read": 1,
+      "session_pct": 1.0,
+      "readings": [
+       "measured"
+      ],
+      "below_step": 0,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": []
+  },
+  {
+   "slug": "postmarket-2026-12-17",
+   "verdict": "PASS",
+   "calls": 2,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 2,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 18192,
+    "cache_read": 18432,
+    "cache_write": 0,
+    "output": 3675,
+    "seconds": 80,
+    "providers": {
+     "codex": {
+      "calls": 2,
+      "read": 2,
+      "session_pct": 1.0,
+      "readings": [
+       "measured",
+       "measured"
+      ],
+      "below_step": 1,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": [
+    "Follow on slide 3: slide 3's follow carrier \"a rule-bordered ticket in the accent, the follow l\" echoes postmarket-2026-12-17 (\"a rule-bordered ticket in the accent, the follow l\") — make one of this post's own world"
+   ]
+  },
+  {
+   "slug": "evening-2026-12-17",
+   "verdict": "PASS",
+   "calls": 2,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 2,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 16887,
+    "cache_read": 18432,
+    "cache_write": 0,
+    "output": 3584,
+    "seconds": 78,
+    "providers": {
+     "codex": {
+      "calls": 2,
+      "read": 2,
+      "session_pct": 1.0,
+      "readings": [
+       "measured",
+       "measured"
+      ],
+      "below_step": 1,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": [
+    "Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3",
+    "Follow on slide 3: slide 3's follow carrier \"a plum-outlined postal label under the text, the f\" echoes evening-2026-12-17 (\"a plum-outlined postal label under the text, the f\") — make one of this post's own world"
+   ]
+  },
+  {
+   "slug": "evening-2026-12-11",
+   "verdict": "PASS",
+   "calls": 1,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 1,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 5583,
+    "cache_read": 9216,
+    "cache_write": 0,
+    "output": 3072,
+    "seconds": 65,
+    "providers": {
+     "codex": {
+      "calls": 1,
+      "read": 1,
+      "session_pct": 0.0,
+      "readings": [
+       "measured"
+      ],
+      "below_step": 1,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": []
+  },
+  {
+   "slug": "midday-2026-12-19",
+   "verdict": "PASS",
+   "calls": 2,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 2,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 13398,
+    "cache_read": 18432,
+    "cache_write": 0,
+    "output": 4053,
+    "seconds": 87,
+    "providers": {
+     "codex": {
+      "calls": 2,
+      "read": 2,
+      "session_pct": 1.0,
+      "readings": [
+       "measured",
+       "measured"
+      ],
+      "below_step": 1,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": [
+    "Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3",
+    "Follow on slide 3: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)"
+   ]
+  }
+ ]
+}
