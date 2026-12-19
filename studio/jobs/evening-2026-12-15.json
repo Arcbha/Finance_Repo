@@ -28,13 +28,18 @@
       "stage": "blocked",
       "at": "2026-12-15T14:48:13Z",
       "note": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-15, more than 3 days old, left blocked at plan-partial (Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options)"
     }
   ],
   "command": "/deepdive evening 2026-12-15",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "plan-partial",
-  "updated": "2026-12-15T14:48:13Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -68,5 +73,6 @@
     "total_pct": 6.0,
     "runs": 2
   },
-  "blocked": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c."
+  "blocked": "Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options a/c.",
+  "dead_why": "stale: dated 2026-12-15, more than 3 days old, left blocked at plan-partial (Flash hit its 750k token cap again in the plan stage (40 calls, no carousel.json written). Facts are done (notes.md). Needs a Sol/Sonnet coordinator to write carousel.json directly, then cover options)"
 }

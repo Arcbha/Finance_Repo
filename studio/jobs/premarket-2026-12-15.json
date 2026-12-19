@@ -84,13 +84,18 @@
       "stage": "blocked",
       "at": "2026-12-15T15:22:32Z",
       "note": "Cover c picked and recorded. Flash hit its 750k token cap in facts-plan (44 calls) with no files written: notes.md and carousel.json slides 2-8 plan still missing. Needs a Sol/Sonnet coordinator to write them directly, then Seedream art s2-8, build, audit, desk, loop."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-15, more than 3 days old, left blocked at facts-plan-partial (Cover c picked and recorded. Flash hit its 750k token cap in facts-plan (44 calls) with no files written: notes.md and carousel.json slides 2-8 plan still missing. Needs a Sol/Sonnet coordinator to wr)"
     }
   ],
   "command": "/premarket 2026-12-15",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "facts-plan-partial",
-  "updated": "2026-12-15T15:22:32Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -124,5 +129,6 @@
     "total_pct": 35.0,
     "runs": 4
   },
-  "blocked": "Cover c picked and recorded. Flash hit its 750k token cap in facts-plan (44 calls) with no files written: notes.md and carousel.json slides 2-8 plan still missing. Needs a Sol/Sonnet coordinator to write them directly, then Seedream art s2-8, build, audit, desk, loop."
+  "blocked": "Cover c picked and recorded. Flash hit its 750k token cap in facts-plan (44 calls) with no files written: notes.md and carousel.json slides 2-8 plan still missing. Needs a Sol/Sonnet coordinator to write them directly, then Seedream art s2-8, build, audit, desk, loop.",
+  "dead_why": "stale: dated 2026-12-15, more than 3 days old, left blocked at facts-plan-partial (Cover c picked and recorded. Flash hit its 750k token cap in facts-plan (44 calls) with no files written: notes.md and carousel.json slides 2-8 plan still missing. Needs a Sol/Sonnet coordinator to wr)"
 }

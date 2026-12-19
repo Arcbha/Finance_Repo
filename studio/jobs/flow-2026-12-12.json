@@ -25,14 +25,19 @@
     {
       "stage": "topic",
       "at": "2026-12-13T08:01:08Z"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-12, more than 3 days old, left blocked at topic (Axis Bank Q2FY27 standalone P&L still incomplete (interest earned/expended, opex, tax missing) and web fetch/search was denied in this run. Needs the filing figures pasted, or a substitute subject. fl)"
     }
   ],
   "command": "/flowviz 2026-12-12",
   "pipeline": "reel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "topic",
   "next": "topic",
-  "updated": "2026-12-13T08:01:08Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "blocked": "Axis Bank Q2FY27 standalone P&L still incomplete (interest earned/expended, opex, tax missing) and web fetch/search was denied in this run. Needs the filing figures pasted, or a substitute subject. flow.json is still the Ryanair template.",
@@ -65,5 +70,6 @@
     "runs": 2
   },
   "agent": "planner",
-  "progress": ""
+  "progress": "",
+  "dead_why": "stale: dated 2026-12-12, more than 3 days old, left blocked at topic (Axis Bank Q2FY27 standalone P&L still incomplete (interest earned/expended, opex, tax missing) and web fetch/search was denied in this run. Needs the filing figures pasted, or a substitute subject. fl)"
 }

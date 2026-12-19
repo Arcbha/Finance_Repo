@@ -15,14 +15,19 @@
       "stage": "blocked",
       "at": "2026-12-14T06:17:22Z",
       "note": "Petrol flow (look B) built and passes check, but not rendered: Delhi RSP 94.72 / excise 19.90 / VAT 19.40% / dealer 3.84 are carried over, not re-verified (IOCL behind JS challenge, PPAC script-loaded, web tools denied here). Paste current Delhi petrol price build-up (two sources) or name a substitute subject."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-14, more than 3 days old, left blocked at topic-build (Petrol flow (look B) built and passes check, but not rendered: Delhi RSP 94.72 / excise 19.90 / VAT 19.40% / dealer 3.84 are carried over, not re-verified (IOCL behind JS challenge, PPAC script-loaded)"
     }
   ],
   "command": "/flowviz 2026-12-14",
   "pipeline": "reel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "topic-build",
   "next": "topic",
-  "updated": "2026-12-14T06:17:22Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -53,5 +58,6 @@
     "failovers": 0,
     "finished": "2026-12-14T06:17:26+00:00",
     "kind": "flowviz"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-14, more than 3 days old, left blocked at topic-build (Petrol flow (look B) built and passes check, but not rendered: Delhi RSP 94.72 / excise 19.90 / VAT 19.40% / dealer 3.84 are carried over, not re-verified (IOCL behind JS challenge, PPAC script-loaded)"
 }

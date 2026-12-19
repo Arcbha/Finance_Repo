@@ -72,9 +72,55 @@ def request(slug, kind="carousel", note="", item="", by="chat", prefer="", refer
     print(f"✓ {stem} — push to main and the build-now Action runs it")
 
 
+AUTOMATIC = ("auto-resume", "stall-retry", "auto-pick")   # requests the studio queued for itself, not the editor
+MAX_FAILED_RUNS = 2       # E-115: a post whose runs failed this often gets no more automatic retries
+
+
+def failed_runs(slug):
+    try:
+        import post_budget
+        return sum(1 for _, run in post_budget._runs() if run.get("slug") == slug and run.get("status") == "failed")
+    except Exception:          # the ledger is advisory: never let it stop a build
+        return 0
+
+
+def dead_reason(r, attempts_left=True):
+    """E-115 (editor 2026-12-19: "failed runs getting dead and not working"): why a request must not run again, or "".
+    An editor's request always runs; the studio's own retries stop once the post's job is dead (stale, jobs.py reap), the post
+    failed MAX_FAILED_RUNS times, or a died runner already had its attempts."""
+    if not attempts_left:
+        return "the runner died on every attempt"
+    if r.get("by") not in AUTOMATIC:
+        return ""
+    job = ROOT / "studio/jobs" / f"{r.get('slug')}.json"
+    try:
+        if job.is_file() and json.loads(job.read_text()).get("status") == "dead":
+            return "its job is dead (stale post)"
+    except ValueError:
+        pass
+    if r.get("by") == "auto-pick":        # choosing the cover the studio already made finishes the post: cheap, never buried for
+        return ""                         # earlier failures (midday-2026-12-19 shipped this way after its first run failed)
+    n = failed_runs(r.get("slug"))
+    if n >= MAX_FAILED_RUNS:
+        return f"the post already failed {n} runs"
+    try:                                  # the $0.20 stays advisory for the editor's own requests; the studio's retries stop at 2×
+        import post_budget
+        spent, ceiling = post_budget.past(r.get("slug")), float(post_budget.config()["ceiling"])
+    except Exception:
+        return ""
+    return f"the post already spent ${spent:.2f} of DeepSeek (2× the ${ceiling:.2f} advisory)" if spent >= 2 * ceiling else ""
+
+
+def bury(p, r, why):
+    r.update(status="dead", dead_why=why, ended=now())
+    wj(p, r)
+    print(f"DEAD {p.stem}: {why} — not retried (the editor can queue it again)", file=sys.stderr)
+
+
 def waiting():
     """requests to run, oldest first: pending, then limited ones whose retry time has passed, then "running" ones whose
-    runner died (started > 3 h ago — the job's own limit is 150 min, so nothing can still be working on them)"""
+    runner died (started > 3 h ago — the job's own limit is 150 min, so nothing can still be working on them).
+    A request that must not run again (dead_reason) is marked dead instead."""
     out = []
     t = datetime.now(IST)
     for p in sorted(Q.glob("*.json")):
@@ -83,6 +129,12 @@ def waiting():
         except ValueError:
             continue
         st = r.get("status", "pending")
+        if st in ("pending", "queued", "limited", "retry", "running"):
+            died = st == "running" and r.get("started") and (t - datetime.fromisoformat(r["started"])).total_seconds() > 3 * 3600
+            why = dead_reason(r, attempts_left=not died or r.get("attempts", 1) < 3)
+            if why and (st != "running" or died):
+                bury(p, r, why)
+                continue
         if st in ("pending", "queued"):   # "queued" was written by hand once (2026-12-07) and the run said "nothing pending"
             out.append((0, p))
         elif st == "running" and r.get("started") and (t - datetime.fromisoformat(r["started"])).total_seconds() > 3 * 3600 \

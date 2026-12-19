@@ -1,18 +1,24 @@
 {
- "id": "evening-2026-11-29-rate",
- "started": "2026-12-01T12:38:39Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-01T12:38:39Z",
-   "note": "rate"
-  }
- ],
- "command": "rate",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-01T12:38:39Z",
- "branch": "main",
- "where": "github"
+  "id": "evening-2026-11-29-rate",
+  "started": "2026-12-01T12:38:39Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-01T12:38:39Z",
+      "note": "rate"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-11-29, more than 3 days old, left open at start"
+    }
+  ],
+  "command": "rate",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "start",
+  "updated": "2026-12-19T17:47:08Z",
+  "branch": "main",
+  "where": "github",
+  "dead_why": "stale: dated 2026-11-29, more than 3 days old, left open at start"
 }

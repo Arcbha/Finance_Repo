@@ -40,14 +40,19 @@
       "stage": "blocked",
       "at": "2026-12-15T14:58:47Z",
       "note": "Flash hit its 750k token cap in facts-plan (49 calls). Saved: shortlist.md, notes.md (24 rows, verified closes), carousel.json plan (unvalidated). No palette, covers or art yet. Needs a Sol/Sonnet coordinator: validate plan, colorist, cover options a/c."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-15, more than 3 days old, left blocked at facts-plan-partial (Flash hit its 750k token cap in facts-plan (49 calls). Saved: shortlist.md, notes.md (24 rows, verified closes), carousel.json plan (unvalidated). No palette, covers or art yet. Needs a Sol/Sonnet coo)"
     }
   ],
   "command": "/postmarket 2026-12-15",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "facts-plan-partial",
   "next": "Fresh coordinator: check carousel.json plan (written, unverified), colorist, cover options a/c",
-  "updated": "2026-12-15T14:58:47Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -80,5 +85,6 @@
     "total_pct": 10.0,
     "runs": 2
   },
-  "blocked": "Flash hit its 750k token cap in facts-plan (49 calls). Saved: shortlist.md, notes.md (24 rows, verified closes), carousel.json plan (unvalidated). No palette, covers or art yet. Needs a Sol/Sonnet coordinator: validate plan, colorist, cover options a/c."
+  "blocked": "Flash hit its 750k token cap in facts-plan (49 calls). Saved: shortlist.md, notes.md (24 rows, verified closes), carousel.json plan (unvalidated). No palette, covers or art yet. Needs a Sol/Sonnet coordinator: validate plan, colorist, cover options a/c.",
+  "dead_why": "stale: dated 2026-12-15, more than 3 days old, left blocked at facts-plan-partial (Flash hit its 750k token cap in facts-plan (49 calls). Saved: shortlist.md, notes.md (24 rows, verified closes), carousel.json plan (unvalidated). No palette, covers or art yet. Needs a Sol/Sonnet coo)"
 }

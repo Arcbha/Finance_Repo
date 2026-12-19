@@ -79,13 +79,18 @@
       "stage": "blocked",
       "at": "2026-12-16T19:16:46Z",
       "note": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-16, more than 3 days old, left blocked at fix-words (Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3)"
     }
   ],
   "command": "/postmarket 2026-12-16",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "fix-words",
-  "updated": "2026-12-16T19:16:46Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -119,5 +124,6 @@
     "total_pct": 29.0,
     "runs": 3
   },
-  "blocked": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator."
+  "blocked": "Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3 page rebuild), then freshness, desk-editor, cover loop. Needs Flash credit restored or a Sol coordinator.",
+  "dead_why": "stale: dated 2026-12-16, more than 3 days old, left blocked at fix-words (Flash HTTP 402 Insufficient Balance after fix-words. Slides 2–8 built, words fixed; remaining visual gates (header contrast s2/5/6/7, spacing s1/s5, type ladder/case + text-on-ground on cover, slide 3)"
 }
