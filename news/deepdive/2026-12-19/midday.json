@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-19",
+ "edition": "midday",
+ "status": "menu",
+ "made": "2026-12-19T12:30:00+05:30",
+ "decide_by": "2026-12-19T12:30:00+05:30",
+ "note": "Saturday, market closed: figures are the last close; picks lean on the week's news and the week ahead.",
+ "excluded": [
+  {
+   "subject": "Gold-loan lenders",
+   "why": "midday deep dive 2026-12-17 (last 7 days)"
+  },
+  {
+   "subject": "RBI MPC minutes",
+   "why": "evening deep dive 2026-12-18"
+  },
+  {
+   "subject": "Kotak / IndusInd 9.99% stake",
+   "why": "midday deep dive 2026-12-18"
+  },
+  {
+   "subject": "India's three trade pacts",
+   "why": "evening deep dive 2026-12-17"
+  },
+  {
+   "subject": "Pre/post-market 2026-12-19",
+   "why": "none built: Saturday, market closed"
+  }
+ ],
+ "top": "c1",
+ "candidates": [
+  {
+   "id": "c1",
+   "lens": "macro",
+   "subject": "Eighth Pay Commission and the Centre's fiscal room",
+   "title": "The pay panel's bill: 0.5% of GDP, mostly arrears",
+   "why_today": "Morgan Stanley's note landed this morning and sizes the cost for 4.85 million employees and 6.87 million pensioners.",
+   "angle": "Nobody's headline separated the permanent wage rise (~0.2% of GDP a year) from the one-off 18-month arrears (~0.3%) — and why the 4.3% FY28 deficit target survives.",
+   "not_a_repeat": "No earlier post covered the pay commission; RBI minutes and trade pacts were other macro forces.",
+   "figures": [
+    "10% pay-bill rise = ~0.5% of GDP gross over FY28-29 (~0.2% annual + ~0.3% arrears)",
+    "20% rise = 0.8-1% of GDP",
+    "Deficit target kept at 4.3% of GDP in FY28; panel report due 2027"
+   ],
+   "sources": [
+    {
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/news/economy/policy/eighth-pay-commission-may-raise-government-salary-pension-bill-by-up-to-1-of-gdp-morgan-stanley/articleshow/136868833.cms"
+    },
+    {
+     "outlet": "Union Budget / Ministry of Finance fiscal-deficit page (to confirm at build)",
+     "url": "https://www.indiabudget.gov.in"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lens": "stock",
+   "subject": "Vedanta Aluminium Metal",
+   "title": "Vedanta Aluminium: index entry, down 33% anyway",
+   "why_today": "It joins FTSE Russell's global index after Friday's close, with ~$320 million of passive buying estimated.",
+   "angle": "Passive money buys because of an index rule, not a view — and why it hasn't stopped a one-third fall since the June 15 listing after the four-way demerger.",
+   "not_a_repeat": "Not in any post this week; Vedanta appeared in none of the last 7 days' deep dives.",
+   "figures": [
+    "Stock down ~33% in 2026, near its 52-week low",
+    "~$320 million estimated passive buying (second-largest of this month's Sensex/FTSE changes, after Shriram Finance)",
+    "Listed June 15, 2026 after Vedanta split into four companies"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-shares-down-33-in-2026-can-ftse-inclusion-trigger-320-million-buying-for-anil-agarwal-led-stock-11797655039190.html"
+    },
+    {
+     "outlet": "Vedanta Aluminium exchange filing / FTSE Russell notice (to confirm at build)",
+     "url": "https://www.bseindia.com"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lens": "macro",
+   "subject": "Bank of Japan hike, the yen and the dollar's run",
+   "title": "Japan hiked to 1.5%. The yen still sits at 161.",
+   "why_today": "BOJ raised to a 31-year high of 1.5% (7-2 vote) yet the yen is on a fourth weekly fall and the dollar index heads for an eighth straight weekly gain.",
+   "angle": "A hike that didn't help the currency: the rate gap with the US explains it — and what a strong dollar does to the rupee, FII flows and your import-heavy stocks.",
+   "not_a_repeat": "RBI minutes (Dec 18) covered India's rates; this is the global rate gap, no earlier post.",
+   "figures": [
+    "BOJ rate 1.5%, 31-year high; vote 7-2",
+    "Yen 161.7 per dollar, fourth weekly fall; 160 is the intervention trigger",
+    "Dollar index: eighth weekly gain, longest since July 2023"
+   ],
+   "sources": [
+    {
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/yen-lower-after-boj-delivers-expected-hike-dollar-on-best-run-since-2023/articleshow/136868516.cms"
+    },
+    {
+     "outlet": "Bank of Japan policy statement (to confirm at build)",
+     "url": "https://www.boj.or.jp/en/"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lens": "sector",
+   "subject": "EV battery swapping (Battery Smart IPO filing)",
+   "title": "Battery Smart wants ₹1,650 crore. Where does it go?",
+   "why_today": "It filed its DRHP with Sebi today: ₹1,500 crore fresh issue plus up to ₹150 crore sale by existing holders.",
+   "angle": "Of the fresh money, ₹772 crore repays debt and ₹500 crore buys batteries — a swap network is a battery-leasing business, not an app.",
+   "not_a_repeat": "No earlier post on EV infrastructure or this IPO.",
+   "figures": [
+    "Issue size up to ₹1,650 crore (₹1,500 crore fresh + ₹150 crore OFS)",
+    "₹772 crore to repay subsidiary debt; ₹500 crore for batteries",
+    "Adjusted EBITDA turned positive in FY26"
+   ],
+   "sources": [
+    {
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-ahead-tiger-global-backed-battery-smart-files-drhp-with-sebi-for-rs-1650-crore-offering/articleshow/136869979.cms"
+    },
+    {
+     "outlet": "Sebi DRHP filing (to confirm at build)",
+     "url": "https://www.sebi.gov.in"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "lens": "macro",
+   "subject": "Gold's second weekly fall under a hawkish Fed",
+   "title": "Gold slid again: the Fed is the reason, not fear",
+   "why_today": "Spot gold fell 1% to $3,657.16 an ounce, down over 2% this week, with an 85% chance of a January US hike priced.",
+   "angle": "Why gold falls when rates rise (it pays no yield) and what that means for Indian holders: the dollar's strength and the rupee price.",
+   "not_a_repeat": "Gold-loan lenders (Dec 17) was a sector read on lenders; this is the metal and the Fed. Overlaps c3's dollar theme, so offer one or the other.",
+   "figures": [
+    "Spot gold $3,657.16/oz, down 1% Friday, over 2% on the week",
+    "US futures settled 1.5% lower at $3,677.90",
+    "85% chance of a January Fed hike (CME FedWatch)"
+   ],
+   "sources": [
+    {
+     "outlet": "The Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-set-for-second-weekly-fall-as-hawkish-fed-keeps-investors-wary/articleshow/136868443.cms"
+    },
+    {
+     "outlet": "Mint (gold levels, MOSL)",
+     "url": "https://www.livemint.com/market/commodities/gold-silver-prices-buy-range-gold-near-rs-1-23-lk-10g-silver-at-rs-1-4-lk-kg-mosls-navneet-damani-sets-key-levels-11797659031127.html"
+    }
+   ]
+  }
+ ]
+}
