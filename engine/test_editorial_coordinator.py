@@ -29,7 +29,7 @@ def plan(n=4, cite="n50cl"):
     slides.append({"n": n, "component": "CTA"})
     return {"picks": [{"key": "n50cl", "why": "the close"}, {"key": "nbnk", "why": "banks"}, {"key": "n50cl2", "why": "x"}][:2]
             + [{"key": "nbnk", "why": "again"}],
-            "structure": {"HOOK": "Nifty 50 closed at 25,728.55", "LOCK-IN": {"type": "number", "text": "Nifty 50 rose 0.27%"},
+            "structure": {"HOOK": "Nifty 50 closed at 25,728.55", "LOCK-IN": {"type": "proof", "text": "Nifty 50 rose 0.27%"},
                           "BODY 1": {"slides": [2], "insight": "x"}, "REHOOK 1": "Point C", "BODY 2": {"slides": [3], "insight": "y"},
                           "CTA": "Follow for Monday's open"},
             "slides": slides, "follow": {"slide3": "Follow The Rupee Magazine for Monday's open", "last": "See Monday's open with us"},
@@ -74,7 +74,7 @@ class Coordinator(unittest.TestCase):
             self.assertEqual(spec["slides"][-1]["line"], "See Monday's open with us")
             notes = (d / "notes.md").read_text()
             self.assertNotIn("HOOK: old", notes)
-            self.assertIn("LOCK-IN (number): Nifty 50 rose 0.27%", notes)
+            self.assertIn("LOCK-IN (proof): Nifty 50 rose 0.27%", notes)
 
     def test_repair_round_then_stop_at_max_calls(self):
         slug = "postmarket-2099-01-02"
