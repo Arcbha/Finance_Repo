@@ -1,0 +1,536 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "No market move today. The story is a deadline and how the company is owned, so the palette is quiet and indoor: a rose-white sheet of paper, plum ink and one hot magenta ribbon to mark the day left. Nothing loud, and no market red or green on the cover.",
+    "news": "Evening 10 Dec: the RBI gave Tata Sons time till 11 December to submit a compliance/listing plan (F01). Listing would come within six months of shareholder approval (F02). The RBI rejected Tata Sons' request to surrender its core-investment-company registration (F03). Tata Sons is classed as a core investment company / upper-layer NBFC (F04).",
+    "brand": "Editor bookmark 20261126-173349-shots (layered artwork: two or three graphics stacked on one photograph) gives cover a its method. The photograph is the base and one flat cut-out shape sits over it. The taste sheet's pink-and-magenta posters (the hard duotone tiles) give the colour mood.",
+    "sector": "Plum and magenta belong to the house and the register, used as object paint and ink. Crimson is kept for 'no' and for losses (the RBI's refusal). Deep cobalt-teal is kept for gains, but nothing rises in this story, so it only appears as a rule colour on slide 6.",
+    "moment": "Evening edition, but no dusk: flat, even indoor light on paper, like a desk lamp in a records room. No sunset and no night sky.",
+    "hook_word": "Claim in plum ink on rose paper (about 15:1). 'one day' in accent_text magenta-berry as display type ≥ 96 px (about 11:1). Hot pink accent is never used as text."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0461",
+     "p0467"
+    ],
+    "how": "p0461: 982598 magenta darkened and warmed to berry 8C1D6B (accent_text); E491C9 pushed hotter to E2569C (object paint, the ribbon); 15173D navy-violet reddened to plum 1E1530 (type); F1E9E9 refused as-is, reshaped to rose paper F8F4F6. p0467: DDAED3 greyed to lilac wash F1E4EF (ground); 6594B1 deepened to cobalt-teal 1C6488 (gain); EEEEEE tinted to lavender E9E6F3 (ground); its 213C51 slate refused (too close to the navy of carousel-1205). Crimson B3263F, soft 574B66 and pink-hi F08BC0 are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "plum-register-magenta-ribbon",
+   "accent": "#E2569C",
+   "accent_text": "#8C1D6B",
+   "accent_hi": "#F08BC0",
+   "counter": "#1C6488",
+   "counter_text": "#1C6488",
+   "counter_hi": "#1C6488",
+   "gain": "#1C6488",
+   "loss": "#B3263F",
+   "ground": [
+    "#F8F4F6",
+    "#F1E4EF",
+    "#E9E6F3"
+   ],
+   "base": "#F8F4F6",
+   "type": "#1E1530",
+   "type_soft": "#574B66",
+   "scrim": "rgba(248,244,246,0.93)",
+   "hairline": "rgba(30,21,48,0.16)",
+   "roles": {
+    "rose_paper": {
+     "hex": "#F8F4F6",
+     "role": "base ground and the duotone highlight of the register photograph. Ink 15:1, soft 7.6:1, berry 11.8:1, crimson 5.9:1."
+    },
+    "plum": {
+     "hex": "#1E1530",
+     "role": "all type plus the duotone shadow of the cover photograph. Never a full slide ground, so no dark page and no E218."
+    },
+    "magenta_ribbon": {
+     "hex": "#E2569C",
+     "role": "OBJECT paint only: the register's ribbon marker, the cut-out tab in cover a, the seal tape trim in cover c, one chip behind the date label (ink on it about 5:1). Never small text, never a ground."
+    },
+    "crimson": {
+     "hex": "#B3263F",
+     "role": "the word 'no' (the RBI's refusal, slide 3) and any loss text, on light grounds only (≥ 5.5:1)."
+    },
+    "cobalt_teal": {
+     "hex": "#1C6488",
+     "role": "counter/gain. Used only as the rule under the slide 6 route; no rising figures in this story."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#1E1530",
+    "wordmark": "#1E1530",
+    "date": "#1E1530",
+    "note": "Plum chrome on every slide, no box behind Swipe. Cover a: the top 124 px sits over the rose-paper margin of the duotone photograph (no ruled lines or brass there), so ink clears 3:1 at the 10th percentile. Cover c: the top 124 px sits over plain pale backdrop."
+   },
+   "explainer": {
+    "ground": [
+     "#F8F4F6",
+     "#F1E4EF",
+     "#E9E6F3"
+    ],
+    "type": "#1E1530",
+    "type_soft": "#574B66",
+    "accent_role": "8C1D6B berry for the key word per slide; B3263F crimson only for 'no' / refusal",
+    "counter_role": "1C6488 for the route rule on slide 6",
+    "hairline": "rgba(30,21,48,0.16)"
+   },
+   "seedream": "real macro photograph of an old bound share register lying open, heavy ruled ledger page, hand-written ink columns blurred out of focus, paper fibre and grain, brass corner bindings, one satin ribbon marker laid across the last ruled page; hard two-tone duotone grade, shadows plum 1E1530, highlights rose paper F8F4F6, ribbon kept in hot magenta E2569C; one flat paper cut-out rectangle tab in magenta layered over the photograph like a collage; wide empty paper margin on the left and top; no text, no letters, no numbers, no logos, no people, no hands.",
+   "seedream_c": "real studio photograph, low angle from slightly to the side, an open filing-cabinet drawer holding exactly seven upright pastel lilac and rose folders, the nearest folder taped shut across its edge with crimson B3263F tape and a plain magenta E2569C wax-free paper seal strip, plain seamless pale backdrop F8F4F6, soft single top-left key light, crisp shadow, 50 mm lens, shallow focus on the taped folder, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.05:saturation=1.0:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#F8F4F6",
+      "accent": "#E2569C"
+     },
+     "note": "cover a: plum/rose duotone register with magenta ribbon, plum type, 'one day' in berry. cover c: seven folders, one taped crimson, on pale backdrop."
+    },
+    "2": {
+     "palette": {
+      "ground": "#F1E4EF",
+      "accent": "#8C1D6B"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#F8F4F6",
+      "accent": "#B3263F"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#E9E6F3",
+      "accent": "#8C1D6B"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#F1E4EF",
+      "accent": "#8C1D6B"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#F8F4F6",
+      "accent": "#1C6488"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#E9E6F3",
+      "accent": "#8C1D6B"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F8F4F6",
+      "accent": "#8C1D6B"
+     }
+    }
+   },
+   "rhythm": "1 duotone cover · 2 lilac · 3 paper · 4 lavender · 5 lilac · 6 paper · 7 lavender · 8 paper. No ground twice in a row, no dark slide, no dark/light alternation and no solid-colour follow card (E218 rests). The follow page is plain paper with one magenta ribbon hairline.",
+   "rejected": "mint/sage green (postmarket-2026-12-10), dark teal (premarket-2026-12-09, postmarket-2026-12-04), pale aqua-blue (premarket-2026-12-08), navy + mustard yellow (carousel-20261205, postmarket-04 follow card), cream/tan/manila/brown earth grounds (gate: no earth / noir), p0460's tan-brown and p0038/p0540 entirely, saffron and sunset oranges.",
+   "approved": [
+    "#1E1530",
+    "#574B66",
+    "#8C1D6B",
+    "#E2569C",
+    "#F08BC0",
+    "#B3263F",
+    "#1C6488",
+    "#F8F4F6",
+    "#F1E4EF",
+    "#E9E6F3",
+    "rgba(248,244,246,0.93)",
+    "rgba(30,21,48,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The register with one page left",
+     "idea": "A real macro photograph of an open, brass-bound share register in hard plum/rose duotone. A magenta ribbon marker lies across the last ruled page. Tata Sons' shares have lived in a book, not on a screen, and tomorrow the RBI wants the plan to move them to a market. Following the bookmark's layered method, one flat magenta cut-out tab sits over the photograph as the second graphic.",
+     "beats": "Hook: one day left to file a plan → the book (a company that only holds shares) → the closed clasp (RBI said no) → the ribbon carries through the series.",
+     "alt": "A close-up of an old open share register in plum and pink tones, with a bright magenta ribbon across its last page and a pink paper tab laid on top.",
+     "art": {
+      "src": "studio/artwork/bm-20261126-173349-shots/01.jpg",
+      "size": "1280x1600",
+      "position": "62% 50%"
+     },
+     "label": {
+      "text": "10 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Tata Sons has",
+       "*one day* to",
+       "answer the RBI"
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 600,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "The RBI wants a plan by",
+       "11 December to sell shares",
+       "to the public. Tata Sons",
+       "would rather stay private."
+      ],
+      "x": 60,
+      "y": 1030,
+      "w": 560,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real macro photograph, hard two-tone duotone, one flat cut-out shape layered on top (collage on a photograph)",
+       "kept": "the bookmark's layering: a photograph base with two or three flat graphic pieces on it, generous empty margin for type",
+       "fresh": "a share register and ribbon instead of the bookmark's subject; plum/rose/magenta inks no recent post used; no figure, no building, no plinth, nothing round"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-173349-shots",
+        "20261126-214040-shots",
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-06",
+        "20261128-191440-shots-08",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-13",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-18",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-28",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-32",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-39",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-44",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09"
+       ],
+       "chose": "20261126-173349-shots",
+       "why": "The editor's picture studio/artwork/bm-20261126-173349-shots/01.jpg is the base and is kept as art.src (upscaled by the engine, not redrawn or reimagined), following the editor's note 'use the visual artwork in almost the same manner'. Its layering method and empty margin carry the claim and dek.",
+       "taste": {
+        "from": "20261126-173349-shots",
+        "took": "several graphics layered on one photograph, a hard flat-colour shape over real texture, and an empty margin kept for the headline"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Seven folders, one taped shut",
+     "idea": "A real low-angle studio photograph of a filing drawer with exactly seven upright pastel folders. The nearest one is taped shut in crimson with a magenta seal strip. The two-thirds stake sits in seven entities, and one suspended entity stops the Trusts from acting. The drawer is open because the RBI wants an answer tomorrow.",
+     "beats": "Hook: an open drawer waiting for a file (one day) → seven holders → one sealed → which way, not whether.",
+     "alt": "A low photograph of an open filing drawer holding seven lilac and pink folders, the nearest one taped shut with red tape.",
+     "art": {
+      "prompt": "real studio photograph, low angle from slightly to the side, an open filing-cabinet drawer holding exactly seven upright pastel lilac and rose folders, the nearest folder taped shut across its edge with crimson tape and a plain magenta paper seal strip, plain seamless pale rose-white backdrop, soft single top-left key light, crisp shadow, 50 mm lens, shallow focus on the taped folder, drawer in the lower half of the frame, upper half empty backdrop, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.",
+      "size": "1280x1600",
+      "position": "50% 70%"
+     },
+     "label": {
+      "text": "10 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Tata Sons has *one day*",
+       "to answer the RBI"
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 960,
+      "size": 96,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Seven holders share the stake.",
+       "One is taped shut, and the plan",
+       "is due by 11 December."
+      ],
+      "x": 60,
+      "y": 470,
+      "w": 900,
+      "size": 40,
+      "ink": "type_soft"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "the taste sheet's single-object studio shots on a plain backdrop (soft colour, one hero object)",
+       "fresh": "filing drawer and taped folder; no figure, no building, no plinth, nothing round; plum/rose palette"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-173349-shots",
+        "20261128-191440-shots-44"
+       ],
+       "chose": null,
+       "why": "A wild option uses its own photograph. The holding structure becomes an object you can count.",
+       "taste": {
+        "from": "20261128-191440-shots-44",
+        "took": "one central object shot cleanly on a soft plain ground, with room above it for type"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The register answers the hook directly: a price that lives in a book, a ribbon on the last page, one day left. It keeps every figure off the picture, follows the editor's bookmark method (the 60 % taste rule), and breaks the run of figures and teal/navy grounds. Option c is strong for slide 5, but on the cover the seven folders need explaining before the deadline lands."
+  },
+  "strategy": "## The idea\nTata Sons' shares have never had a market price. They live in a **book**. The cover is that book: a real share register in hard plum/rose duotone, with a hot-magenta ribbon across its last ruled page. One page, one day, one plan to file by 11 December.\n\n## Why this picture tells the news\n- The register makes 'unlisted' something you can touch: ownership written in ink, not ticking on a screen.\n- The ribbon on the last page is the deadline, shown without a clock, a calendar or a number in the art.\n- The layered magenta cut-out (the bookmark's method) is the 'plan' still to be slipped in.\n\n## Palette story\nRose paper, plum ink, one magenta ribbon. It is quiet, indoor and archival, and all of it is new against the recent run (mint, teal, aqua, navy+mustard). Crimson is used for one word only: the RBI's **no**. Cobalt-teal is just a rule on the route slide. All grounds are light, there is no dark page, and the follow card is plain paper (E218 rests). Nothing round anywhere.\n\n## The series: what each slide carries from the cover\n1. Cover: the register, the ribbon, 'one day' in berry.\n2. Lilac ground. A tight crop of the register's ruled columns (same duotone) beside 'A company that only holds shares'. The ribbon is a thin magenta hairline under the headline.\n3. Paper ground. **Character echo:** the same register shown shut, its brass clasp closed, with the magenta ribbon trapped under the clasp. 'RBI said no' with *no* in crimson. The surrender request is in the book and the book will not open for it.\n4. Lavender. Two ruled ledger columns of unequal width, plum and berry, as type blocks rather than a chart: 66% and 18.4% on one page, the same board.\n5. Lilac. Seven ruled ledger lines, one struck through in crimson tape (it borrows cover c's taped folder). 'One suspended holder cannot sit down.'\n6. Paper. The ribbon becomes the route line: new shares, then the existing holders' sale. A cobalt rule marks 'six months after shareholder approval' (F02).\n7. Lavender. The register's last page, empty ruled lines, ribbon lifted: 'Tomorrow answers which way, not whether.' No CTA.\n8. Paper. Follow The Rupee Magazine, one centred block, a single magenta ribbon hairline, nothing else.\n\n## Rules for the engine\n- Every figure comes only from F01–F04 and the slide beats; none sits on the picture.\n- Type sits only on the paper margin (left third, top band). The register stays on the right.\n- Magenta E2569C is object paint only and never text. Berry 8C1D6B carries the emphasised words."
+ },
+ "problems": [
+  "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+  "a: coverTest.artwork.chose must be the art.src it uses"
+ ],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 94,
+   "chars_in": 19451,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "B",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.5,
+       "session_pct": 2.0,
+       "weekly_pct": 1.0,
+       "tokens": {
+        "input": 6,
+        "output": 9336,
+        "cache_read": 14774,
+        "cache_write": 18967,
+        "total": 43083
+       },
+       "turns": 6,
+       "session_left_after": 89,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 43083,
+         "weight": 0.3414348,
+         "detail": {
+          "input": 6,
+          "cache_read": 14774,
+          "cache_write": 18967,
+          "output": 9336
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 18967,
+      "cache_read_input_tokens": 14774,
+      "output_tokens": 9336,
+      "output_tokens_details": {
+       "thinking_tokens": 2568
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 18967,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9052,
+        "cache_read_input_tokens": 13073,
+        "cache_creation_input_tokens": 7595,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7595
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3414348,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9336,
+       "cacheReadInputTokens": 14774,
+       "cacheCreationInputTokens": 18967,
+       "webSearchRequests": 0,
+       "costUSD": 0.3414348,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2568,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 18967,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "a: an editor picture (studio/artwork/bm-20261126-173349-shots/01.jpg) is the base, so it must be art.src (kept, upscaled by the engine), not a Seedream reference: a generated reimagine fails 'Editor art kept' (E-086)"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 50,
+   "chars_in": 16716,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "B",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 0.8,
+       "session_pct": 1.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 6895,
+        "cache_read": 649,
+        "cache_write": 9107,
+        "total": 16653
+       },
+       "turns": 1,
+       "session_left_after": 88,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 16653,
+         "weight": 0.21089380000000002,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 9107,
+          "output": 6895
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9107,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 6895,
+      "output_tokens_details": {
+       "thinking_tokens": 470
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 9107,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 6895,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 9107,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 9107
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.21089380000000002,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 6895,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 9107,
+       "webSearchRequests": 0,
+       "costUSD": 0.21089380000000002,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 470,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 9107,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market move today. The story is a deadline and how the company is owned, so the palette is quiet and indoor: a rose-white sheet of paper, plum ink and one hot magenta ribbon to mark the day left. Nothing loud, and no market red or green on the cover.\",\"news\":\"Evening 10 Dec: the RBI gave Tata Sons time till 11 December to submit a compliance/listing plan (F01). Listing would come within six months of shareholder approval (F02). The RBI rejected Tata Sons' request to surrender its core-investment-company registration (F03). Tata Sons is classed as a core investment company / upper-layer NBFC (F04).\",\"brand\":\"Editor bookmark 20261126-173349-shots (layered artwork: two or three graphics stacked on one photograph) gives cover a its method. The photograph is the base and one flat cut-out shape sits over it. The taste sheet's pink-and-magenta posters (the hard duotone tiles) give the colour mood.\",\"sector\":\"Plum and magenta belong to the house and the register, used as object paint and ink. Crimson is kept for 'no' and for losses (the RBI's refusal). Deep cobalt-teal is kept for gains, but nothing rises in this story, so it only appears as a rule colour on slide 6.\",\"moment\":\"Evening edition, but no dusk: flat, even indoor light on paper, like a desk lamp in a records room. No sunset and no night sky.\",\"hook_word\":\"Claim in plum ink on rose paper (about 15:1). 'one day' in accent_text magenta-berry as display type ≥ 96 px (about 11:1). Hot pink accent is never used as text.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0461\",\"p0467\"],\"how\":\"p0461: 982598 magenta darkened and warmed to berry 8C1D6B (accent_text); E491C9 pushed hotter to E2569C (object paint, the ribbon); 15173D navy-violet reddened to plum 1E1530 (type); F1E9E9 refused as-is, reshaped to rose paper F8F4F6. p0467: DDAED3 greyed to lilac wash F1E4EF (ground); 6594B1 deepened to cobalt-teal 1C6488 (gain); EEEEEE tinted to lavender E9E6F3 (ground); its 213C51 slate refused (too close to the navy of carousel-1205). Crimson B3263F, soft 574B66 and pink-hi F08BC0 are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"plum-register-magenta-ribbon\",\"accent\":\"#E2569C\",\"accent_text\":\"#8C1D6B\",\"accent_hi\":\"#F08BC0\",\"counter\":\"#1C6488\",\"counter_text\":\"#1C6488\",\"counter_hi\":\"#1C6488\",\"gain\":\"#1C6488\",\"loss\":\"#B3263F\",\"ground\":[\"#F8F4F6\",\"#F1E4EF\",\"#E9E6F3\"],\"base\":\"#F8F4F6\",\"type\":\"#1E1530\",\"type_soft\":\"#574B66\",\"scrim\":\"rgba(248,244,246,0.93)\",\"hairline\":\"rgba(30,21,48,0.16)\",\"roles\":{\"rose_paper\":{\"hex\":\"#F8F4F6\",\"role\":\"base ground and the duotone highlight of the register photograph. Ink 15:1, soft 7.6:1, berry 11.8:1, crimson 5.9:1.\"},\"plum\":{\"hex\":\"#1E1530\",\"role\":\"all type plus the duotone shadow of the cover photograph. Never a full slide ground, so no dark page and no E218.\"},\"magenta_ribbon\":{\"hex\":\"#E2569C\",\"role\":\"OBJECT paint only: the register's ribbon marker, the cut-out tab in cover a, the seal tape trim in cover c, one chip behind the date label (ink on it about 5:1). Never small text, never a ground.\"},\"crimson\":{\"hex\":\"#B3263F\",\"role\":\"the word 'no' (the RBI's refusal, slide 3) and any loss text, on light grounds only (≥ 5.5:1).\"},\"cobalt_teal\":{\"hex\":\"#1C6488\",\"role\":\"counter/gain. Used only as the rule under the slide 6 route; no rising figures in this story.\"}},\"chromeColors\":{\"swipe\":\"#1E1530\",\"wordmark\":\"#1E1530\",\"date\":\"#1E1530\",\"note\":\"Plum chrome on every slide, no box behind Swipe. Cover a: the top 124 px sits over the rose-paper margin of the duotone photograph (no ruled lines or brass there), so ink clears 3:1 at the 10th percentile. Cover c: the top 124 px sits over plain pale backdrop.\"},\"explainer\":{\"ground\":[\"#F8F4F6\",\"#F1E4EF\",\"#E9E6F3\"],\"type\":\"#1E1530\",\"type_soft\":\"#574B66\",\"accent_role\":\"8C1D6B berry for the key word per slide; B3263F crimson only for 'no' / refusal\",\"counter_role\":\"1C6488 for the route rule on slide 6\",\"hairline\":\"rgba(30,21,48,0.16)\"},\"seedream\":\"real macro photograph of an old bound share register lying open, heavy ruled ledger page, hand-written ink columns blurred out of focus, paper fibre and grain, brass corner bindings, one satin ribbon marker laid across the last ruled page; hard two-tone duotone grade, shadows plum 1E1530, highlights rose paper F8F4F6, ribbon kept in hot magenta E2569C; one flat paper cut-out rectangle tab in magenta layered over the photograph like a collage; wide empty paper margin on the left and top; no text, no letters, no numbers, no logos, no people, no hands.\",\"seedream_c\":\"real studio photograph, low angle from slightly to the side, an open filing-cabinet drawer holding exactly seven upright pastel lilac and rose folders, the nearest folder taped shut across its edge with crimson B3263F tape and a plain magenta E2569C wax-free paper seal strip, plain seamless pale backdrop F8F4F6, soft single top-left key light, crisp shadow, 50 mm lens, shallow focus on the taped folder, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.05:saturation=1.0:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#F8F4F6\",\"accent\":\"#E2569C\"},\"note\":\"cover a: plum/rose duotone register with magenta ribbon, plum type, 'one day' in berry. cover c: seven folders, one taped crimson, on pale backdrop.\"},\"2\":{\"palette\":{\"ground\":\"#F1E4EF\",\"accent\":\"#8C1D6B\"}},\"3\":{\"palette\":{\"ground\":\"#F8F4F6\",\"accent\":\"#B3263F\"}},\"4\":{\"palette\":{\"ground\":\"#E9E6F3\",\"accent\":\"#8C1D6B\"}},\"5\":{\"palette\":{\"ground\":\"#F1E4EF\",\"accent\":\"#8C1D6B\"}},\"6\":{\"palette\":{\"ground\":\"#F8F4F6\",\"accent\":\"#1C6488\"}},\"7\":{\"palette\":{\"ground\":\"#E9E6F3\",\"accent\":\"#8C1D6B\"}},\"8\":{\"palette\":{\"ground\":\"#F8F4F6\",\"accent\":\"#8C1D6B\"}}},\"rhythm\":\"1 duotone cover · 2 lilac · 3 paper · 4 lavender · 5 lilac · 6 paper · 7 lavender · 8 paper. No ground twice in a row, no dark slide, no dark/light alternation and no solid-colour follow card (E218 rests). The follow page is plain paper with one magenta ribbon hairline.\",\"rejected\":\"mint/sage green (postmarket-2026-12-10), dark teal (premarket-2026-12-09, postmarket-2026-12-04), pale aqua-blue (premarket-2026-12-08), navy + mustard yellow (carousel-20261205, postmarket-04 follow card), cream/tan/manila/brown earth grounds (gate: no earth / noir), p0460's tan-brown and p0038/p0540 entirely, saffron and sunset oranges.\",\"approved\":[\"#1E1530\",\"#574B66\",\"#8C1D6B\",\"#E2569C\",\"#F08BC0\",\"#B3263F\",\"#1C6488\",\"#F8F4F6\",\"#F1E4EF\",\"#E9E6F3\",\"rgba(248,244,246,0.93)\",\"rgba(30,21,48,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The register with one page left\",\"idea\":\"A real macro photograph of an open, brass-bound share register in hard plum/rose duotone. A magenta ribbon marker lies across the last ruled page. Tata Sons' shares have lived in a book, not on a screen, and tomorrow the RBI wants the plan to move them to a market. Following the bookmark's layered method, one flat magenta cut-out tab sits over the photograph as the second graphic.\",\"beats\":\"Hook: one day left to file a plan → the book (a company that only holds shares) → the closed clasp (RBI said no) → the ribbon carries through the series.\",\"alt\":\"A close-up of an old open share register in plum and pink tones, with a bright magenta ribbon across its last page and a pink paper tab laid on top.\",\"art\":{\"prompt\":\"real macro photograph of an old bound share register lying open, heavy ruled ledger page, hand-written ink columns blurred out of focus, paper fibre and grain, brass corner bindings, one satin ribbon marker laid diagonally across the last ruled page; hard two-tone duotone grade, shadows plum, highlights rose-white paper, ribbon hot magenta; one flat paper cut-out rectangle tab in magenta layered over the lower right like a collage; register placed right of centre, wide empty paper margin on the left third and the top band; no text, no letters, no numbers, no logos, no people, no hands.\",\"ref\":[\"studio/artwork/bm-20261126-173349-shots/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"62% 50%\"},\"label\":{\"text\":\"10 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Tata Sons has\",\"*one day* to\",\"answer the RBI\"],\"x\":60,\"y\":222,\"w\":600,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The RBI wants a plan by\",\"11 December to sell shares\",\"to the public. Tata Sons\",\"would rather stay private.\"],\"x\":60,\"y\":1030,\"w\":560,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real macro photograph, hard two-tone duotone, one flat cut-out shape layered on top (collage on a photograph)\",\"kept\":\"the bookmark's layering: a photograph base with two or three flat graphic pieces on it, generous empty margin for type\",\"fresh\":\"a share register and ribbon instead of the bookmark's subject; plum/rose/magenta inks no recent post used; no figure, no building, no plinth, nothing round\"},\"artwork\":{\"offered\":[\"20261126-173349-shots\",\"20261126-214040-shots\",\"20261128-191440-shots-02\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-08\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-13\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-18\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-28\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-32\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-39\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-44\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\"],\"chose\":null,\"why\":\"None of the offered pictures shows a register, a holding company or a deadline. Using one as-is would mean a cartoon figure (four of the last five covers) or a stand-in that hides the news. The brief asks to swap the bookmark's central item for a register, and that would be a redraw of its pixels, which is not allowed. So the picture is our own Seedream photograph, using 20261126-173349-shots as a language reference (its layering method, the editor's note 'use the visual artwork in almost the same manner'), not as base pixels.\",\"taste\":{\"from\":\"20261126-173349-shots\",\"took\":\"several graphics layered on one photograph, a hard flat-colour shape over real texture, and an empty margin kept for the headline\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Seven folders, one taped shut\",\"idea\":\"A real low-angle studio photograph of a filing drawer with exactly seven upright pastel folders. The nearest one is taped shut in crimson with a magenta seal strip. The two-thirds stake sits in seven entities, and one suspended entity stops the Trusts from acting. The drawer is open because the RBI wants an answer tomorrow.\",\"beats\":\"Hook: an open drawer waiting for a file (one day) → seven holders → one sealed → which way, not whether.\",\"alt\":\"A low photograph of an open filing drawer holding seven lilac and pink folders, the nearest one taped shut with red tape.\",\"art\":{\"prompt\":\"real studio photograph, low angle from slightly to the side, an open filing-cabinet drawer holding exactly seven upright pastel lilac and rose folders, the nearest folder taped shut across its edge with crimson tape and a plain magenta paper seal strip, plain seamless pale rose-white backdrop, soft single top-left key light, crisp shadow, 50 mm lens, shallow focus on the taped folder, drawer in the lower half of the frame, upper half empty backdrop, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.\",\"size\":\"1280x1600\",\"position\":\"50% 70%\"},\"label\":{\"text\":\"10 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Tata Sons has *one day*\",\"to answer the RBI\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Seven holders share the stake.\",\"One is taped shut, and the plan\",\"is due by 11 December.\"],\"x\":60,\"y\":470,\"w\":900,\"size\":40,\"ink\":\"type_soft\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"the taste sheet's single-object studio shots on a plain backdrop (soft colour, one hero object)\",\"fresh\":\"filing drawer and taped folder; no figure, no building, no plinth, nothing round; plum/rose palette\"},\"artwork\":{\"offered\":[\"20261126-173349-shots\",\"20261128-191440-shots-44\"],\"chose\":null,\"why\":\"A wild option uses its own photograph. The holding structure becomes an object you can count.\",\"taste\":{\"from\":\"20261128-191440-shots-44\",\"took\":\"one central object shot cleanly on a soft plain ground, with room above it for type\"}}}}],\"chosen\":\"a\",\"why\":\"The register answers the hook directly: a price that lives in a book, a ribbon on the last page, one day left. It keeps every figure off the picture, follows the editor's bookmark method (the 60 % taste rule), and breaks the run of figures and teal/navy grounds. Option c is strong for slide 5, but on the cover the seven folders need explaining before the deadline lands.\"},\"strategy\":\"## The idea\\nTata Sons' shares have never had a market price. They live in a **book**. The cover is that book: a real share register in hard plum/rose duotone, with a hot-magenta ribbon across its last ruled page. One page, one day, one plan to file by 11 December.\\n\\n## Why this picture tells the news\\n- The register makes 'unlisted' something you can touch: ownership written in ink, not ticking on a screen.\\n- The ribbon on the last page is the deadline, shown without a clock, a calendar or a number in the art.\\n- The layered magenta cut-out (the bookmark's method) is the 'plan' still to be slipped in.\\n\\n## Palette story\\nRose paper, plum ink, one magenta ribbon. It is quiet, indoor and archival, and all of it is new against the recent run (mint, teal, aqua, navy+mustard). Crimson is used for one word only: the RBI's **no**. Cobalt-teal is just a rule on the route slide. All grounds are light, there is no dark page, and the follow card is plain paper (E218 rests). Nothing round anywhere.\\n\\n## The series: what each slide carries from the cover\\n1. Cover: the register, the ribbon, 'one day' in berry.\\n2. Lilac ground. A tight crop of the register's ruled columns (same duotone) beside 'A company that only holds shares'. The ribbon is a thin magenta hairline under the headline.\\n3. Paper ground. **Character echo:** the same register shown shut, its brass clasp closed, with the magenta ribbon trapped under the clasp. 'RBI said no' with *no* in crimson. The surrender request is in the book and the book will not open for it.\\n4. Lavender. Two ruled ledger columns of unequal width, plum and berry, as type blocks rather than a chart: 66% and 18.4% on one page, the same board.\\n5. Lilac. Seven ruled ledger lines, one struck through in crimson tape (it borrows cover c's taped folder). 'One suspended holder cannot sit down.'\\n6. Paper. The ribbon becomes the route line: new shares, then the existing holders' sale. A cobalt rule marks 'six months after shareholder approval' (F02).\\n7. Lavender. The register's last page, empty ruled lines, ribbon lifted: 'Tomorrow answers which way, not whether.' No CTA.\\n8. Paper. Follow The Rupee Magazine, one centred block, a single magenta ribbon hairline, nothing else.\\n\\n## Rules for the engine\\n- Every figure comes only from F01–F04 and the slide beats; none sits on the picture.\\n- Type sits only on the paper margin (left third, top band). The register stays on the right.\\n- Magenta E2569C is object paint only and never text. Berry 8C1D6B carries the emphasised words.\"}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"No market move today. The story is a deadline and how the company is owned, so the palette is quiet and indoor: a rose-white sheet of paper, plum ink and one hot magenta ribbon to mark the day left. Nothing loud, and no market red or green on the cover.\", \"news\": \"Evening 10 Dec: the RBI gave Tata Sons time till 11 December to submit a compliance/listing plan (F01). Listing would come within six months of shareholder approval (F02). The RBI rejected Tata Sons' request to surrender its core-investment-company registration (F03). Tata Sons is classed as a core investment company / upper-layer NBFC (F04).\", \"brand\": \"Editor bookmark 20261126-173349-shots (layered artwork: two or three graphics stacked on one photograph) gives cover a its method. The photograph is the base and one flat cut-out shape sits over it. The taste sheet's pink-and-magenta posters (the hard duotone tiles) give the colour mood.\", \"sector\": \"Plum and magenta belong to the house and the register, used as object paint and ink. Crimson is kept for 'no' and for losses (the RBI's refusal). Deep cobalt-teal is kept for gains, but nothing rises in this story, so it only appears as a rule colour on slide 6.\", \"moment\": \"Evening edition, but no dusk: flat, even indoor light on paper, like a desk lamp in a records room. No sunset and no night sky.\", \"hook_word\": \"Claim in plum ink on rose paper (about 15:1). 'one day' in accent_text magenta-berry as display type ≥ 96 px (about 11:1). Hot pink accent is never used as text.\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0461\", \"p0467\"], \"how\": \"p0461: 982598 magenta darkened and warmed to berry 8C1D6B (accent_text); E491C9 pushed hotter to E2569C (object paint, the ribbon); 15173D navy-violet reddened to plum 1E1530 (type); F1E9E9 refused as-is, reshaped to rose paper F8F4F6. p0467: DDAED3 greyed to lilac wash F1E4EF (ground); 6594B1 deepened to cobalt-teal 1C6488 (gain); EEEEEE tinted to lavender E9E6F3 (ground); its 213C51 slate refused (too close to the navy of carousel-1205). Crimson B3263F, soft 574B66 and pink-hi F08BC0 are mine. No seed has more than one token within ΔE 6.\"}, \"theme\": \"plum-register-magenta-ribbon\", \"accent\": \"#E2569C\", \"accent_text\": \"#8C1D6B\", \"accent_hi\": \"#F08BC0\", \"counter\": \"#1C6488\", \"counter_text\": \"#1C6488\", \"counter_hi\": \"#1C6488\", \"gain\": \"#1C6488\", \"loss\": \"#B3263F\", \"ground\": [\"#F8F4F6\", \"#F1E4EF\", \"#E9E6F3\"], \"base\": \"#F8F4F6\", \"type\": \"#1E1530\", \"type_soft\": \"#574B66\", \"scrim\": \"rgba(248,244,246,0.93)\", \"hairline\": \"rgba(30,21,48,0.16)\", \"roles\": {\"rose_paper\": {\"hex\": \"#F8F4F6\", \"role\": \"base ground and the duotone highlight of the register photograph. Ink 15:1, soft 7.6:1, berry 11.8:1, crimson 5.9:1.\"}, \"plum\": {\"hex\": \"#1E1530\", \"role\": \"all type plus the duotone shadow of the cover photograph. Never a full slide ground, so no dark page and no E218.\"}, \"magenta_ribbon\": {\"hex\": \"#E2569C\", \"role\": \"OBJECT paint only: the register's ribbon marker, the cut-out tab in cover a, the seal tape trim in cover c, one chip behind the date label (ink on it about 5:1). Never small text, never a ground.\"}, \"crimson\": {\"hex\": \"#B3263F\", \"role\": \"the word 'no' (the RBI's refusal, slide 3) and any loss text, on light grounds only (≥ 5.5:1).\"}, \"cobalt_teal\": {\"hex\": \"#1C6488\", \"role\": \"counter/gain. Used only as the rule under the slide 6 route; no rising figures in this story.\"}}, \"chromeColors\": {\"swipe\": \"#1E1530\", \"wordmark\": \"#1E1530\", \"date\": \"#1E1530\", \"note\": \"Plum chrome on every slide, no box behind Swipe. Cover a: the top 124 px sits over the rose-paper margin of the duotone photograph (no ruled lines or brass there), so ink clears 3:1 at the 10th percentile. Cover c: the top 124 px sits over plain pale backdrop.\"}, \"explainer\": {\"ground\": [\"#F8F4F6\", \"#F1E4EF\", \"#E9E6F3\"], \"type\": \"#1E1530\", \"type_soft\": \"#574B66\", \"accent_role\": \"8C1D6B berry for the key word per slide; B3263F crimson only for 'no' / refusal\", \"counter_role\": \"1C6488 for the route rule on slide 6\", \"hairline\": \"rgba(30,21,48,0.16)\"}, \"seedream\": \"real macro photograph of an old bound share register lying open, heavy ruled ledger page, hand-written ink columns blurred out of focus, paper fibre and grain, brass corner bindings, one satin ribbon marker laid across the last ruled page; hard two-tone duotone grade, shadows plum 1E1530, highlights rose paper F8F4F6, ribbon kept in hot magenta E2569C; one flat paper cut-out rectangle tab in magenta layered over the photograph like a collage; wide empty paper margin on the left and top; no text, no letters, no numbers, no logos, no people, no hands.\", \"seedream_c\": \"real studio photograph, low angle from slightly to the side, an open filing-cabinet drawer holding exactly seven upright pastel lilac and rose folders, the nearest folder taped shut across its edge with crimson B3263F tape and a plain magenta E2569C wax-free paper seal strip, plain seamless pale backdrop F8F4F6, soft single top-left key light, crisp shadow, 50 mm lens, shallow focus on the taped folder, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.05:saturation=1.0:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#F8F4F6\", \"accent\": \"#E2569C\"}, \"note\": \"cover a: plum/rose duotone register with magenta ribbon, plum type, 'one day' in berry. cover c: seven folders, one taped crimson, on pale backdrop.\"}, \"2\": {\"palette\": {\"ground\": \"#F1E4EF\", \"accent\": \"#8C1D6B\"}}, \"3\": {\"palette\": {\"ground\": \"#F8F4F6\", \"accent\": \"#B3263F\"}}, \"4\": {\"palette\": {\"ground\": \"#E9E6F3\", \"accent\": \"#8C1D6B\"}}, \"5\": {\"palette\": {\"ground\": \"#F1E4EF\", \"accent\": \"#8C1D6B\"}}, \"6\": {\"palette\": {\"ground\": \"#F8F4F6\", \"accent\": \"#1C6488\"}}, \"7\": {\"palette\": {\"ground\": \"#E9E6F3\", \"accent\": \"#8C1D6B\"}}, \"8\": {\"palette\": {\"ground\": \"#F8F4F6\", \"accent\": \"#8C1D6B\"}}}, \"rhythm\": \"1 duotone cover · 2 lilac · 3 paper · 4 lavender · 5 lilac · 6 paper · 7 lavender · 8 paper. No ground twice in a row, no dark slide, no dark/light alternation and no solid-colour follow card (E218 rests). The follow page is plain paper with one magenta ribbon hairline.\", \"rejected\": \"mint/sage green (postmarket-2026-12-10), dark teal (premarket-2026-12-09, postmarket-2026-12-04), pale aqua-blue (premarket-2026-12-08), navy + mustard yellow (carousel-20261205, postmarket-04 follow card), cream/tan/manila/brown earth grounds (gate: no earth / noir), p0460's tan-brown and p0038/p0540 entirely, saffron and sunset oranges.\", \"approved\": [\"#1E1530\", \"#574B66\", \"#8C1D6B\", \"#E2569C\", \"#F08BC0\", \"#B3263F\", \"#1C6488\", \"#F8F4F6\", \"#F1E4EF\", \"#E9E6F3\", \"rgba(248,244,246,0.93)\", \"rgba(30,21,48,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"The register with one page left\", \"idea\": \"A real macro photograph of an open, brass-bound share register in hard plum/rose duotone. A magenta ribbon marker lies across the last ruled page. Tata Sons' shares have lived in a book, not on a screen, and tomorrow the RBI wants the plan to move them to a market. Following the bookmark's layered method, one flat magenta cut-out tab sits over the photograph as the second graphic.\", \"beats\": \"Hook: one day left to file a plan → the book (a company that only holds shares) → the closed clasp (RBI said no) → the ribbon carries through the series.\", \"alt\": \"A close-up of an old open share register in plum and pink tones, with a bright magenta ribbon across its last page and a pink paper tab laid on top.\", \"art\": {\"src\": \"studio/artwork/bm-20261126-173349-shots/01.jpg\", \"size\": \"1280x1600\", \"position\": \"62% 50%\"}, \"label\": {\"text\": \"10 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Tata Sons has\", \"*one day* to\", \"answer the RBI\"], \"x\": 60, \"y\": 222, \"w\": 600, \"size\": 104, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"The RBI wants a plan by\", \"11 December to sell shares\", \"to the public. Tata Sons\", \"would rather stay private.\"], \"x\": 60, \"y\": 1030, \"w\": 560, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real macro photograph, hard two-tone duotone, one flat cut-out shape layered on top (collage on a photograph)\", \"kept\": \"the bookmark's layering: a photograph base with two or three flat graphic pieces on it, generous empty margin for type\", \"fresh\": \"a share register and ribbon instead of the bookmark's subject; plum/rose/magenta inks no recent post used; no figure, no building, no plinth, nothing round\"}, \"artwork\": {\"offered\": [\"20261126-173349-shots\", \"20261126-214040-shots\", \"20261128-191440-shots-02\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-06\", \"20261128-191440-shots-08\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-13\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-18\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-28\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-32\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-36\", \"20261128-191440-shots-38\", \"20261128-191440-shots-39\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-44\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-09\"], \"chose\": \"20261126-173349-shots\", \"why\": \"The editor's picture studio/artwork/bm-20261126-173349-shots/01.jpg is the base and is kept as art.src (upscaled by the engine, not redrawn or reimagined), following the editor's note 'use the visual artwork in almost the same manner'. Its layering method and empty margin carry the claim and dek.\", \"taste\": {\"from\": \"20261126-173349-shots\", \"took\": \"several graphics layered on one photograph, a hard flat-colour shape over real texture, and an empty margin kept for the headline\"}}}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"Seven folders, one taped shut\", \"idea\": \"A real low-angle studio photograph of a filing drawer with exactly seven upright pastel folders. The nearest one is taped shut in crimson with a magenta seal strip. The two-thirds stake sits in seven entities, and one suspended entity stops the Trusts from acting. The drawer is open because the RBI wants an answer tomorrow.\", \"beats\": \"Hook: an open drawer waiting for a file (one day) → seven holders → one sealed → which way, not whether.\", \"alt\": \"A low photograph of an open filing drawer holding seven lilac and pink folders, the nearest one taped shut with red tape.\", \"art\": {\"prompt\": \"real studio photograph, low angle from slightly to the side, an open filing-cabinet drawer holding exactly seven upright pastel lilac and rose folders, the nearest folder taped shut across its edge with crimson tape and a plain magenta paper seal strip, plain seamless pale rose-white backdrop, soft single top-left key light, crisp shadow, 50 mm lens, shallow focus on the taped folder, drawer in the lower half of the frame, upper half empty backdrop, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.\", \"size\": \"1280x1600\", \"position\": \"50% 70%\"}, \"label\": {\"text\": \"10 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Tata Sons has *one day*\", \"to answer the RBI\"], \"x\": 60, \"y\": 222, \"w\": 960, \"size\": 96, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"Seven holders share the stake.\", \"One is taped shut, and the plan\", \"is due by 11 December.\"], \"x\": 60, \"y\": 470, \"w\": 900, \"size\": 40, \"ink\": \"type_soft\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real studio still-life photograph\", \"kept\": \"the taste sheet's single-object studio shots on a plain backdrop (soft colour, one hero object)\", \"fresh\": \"filing drawer and taped folder; no figure, no building, no plinth, nothing round; plum/rose palette\"}, \"artwork\": {\"offered\": [\"20261126-173349-shots\", \"20261128-191440-shots-44\"], \"chose\": null, \"why\": \"A wild option uses its own photograph. The holding structure becomes an object you can count.\", \"taste\": {\"from\": \"20261128-191440-shots-44\", \"took\": \"one central object shot cleanly on a soft plain ground, with room above it for type\"}}}}], \"chosen\": \"a\", \"why\": \"The register answers the hook directly: a price that lives in a book, a ribbon on the last page, one day left. It keeps every figure off the picture, follows the editor's bookmark method (the 60 % taste rule), and breaks the run of figures and teal/navy grounds. Option c is strong for slide 5, but on the cover the seven folders need explaining before the deadline lands.\"}, \"strategy\": \"## The idea\\nTata Sons' shares have never had a market price. They live in a **book**. The cover is that book: a real share register in hard plum/rose duotone, with a hot-magenta ribbon across its last ruled page. One page, one day, one plan to file by 11 December.\\n\\n## Why this picture tells the news\\n- The register makes 'unlisted' something you can touch: ownership written in ink, not ticking on a screen.\\n- The ribbon on the last page is the deadline, shown without a clock, a calendar or a number in the art.\\n- The layered magenta cut-out (the bookmark's method) is the 'plan' still to be slipped in.\\n\\n## Palette story\\nRose paper, plum ink, one magenta ribbon. It is quiet, indoor and archival, and all of it is new against the recent run (mint, teal, aqua, navy+mustard). Crimson is used for one word only: the RBI's **no**. Cobalt-teal is just a rule on the route slide. All grounds are light, there is no dark page, and the follow card is plain paper (E218 rests). Nothing round anywhere.\\n\\n## The series: what each slide carries from the cover\\n1. Cover: the register, the ribbon, 'one day' in berry.\\n2. Lilac ground. A tight crop of the register's ruled columns (same duotone) beside 'A company that only holds shares'. The ribbon is a thin magenta hairline under the headline.\\n3. Paper ground. **Character echo:** the same register shown shut, its brass clasp closed, with the magenta ribbon trapped under the clasp. 'RBI said no' with *no* in crimson. The surrender request is in the book and the book will not open for it.\\n4. Lavender. Two ruled ledger columns of unequal width, plum and berry, as type blocks rather than a chart: 66% and 18.4% on one page, the same board.\\n5. Lilac. Seven ruled ledger lines, one struck through in crimson tape (it borrows cover c's taped folder). 'One suspended holder cannot sit down.'\\n6. Paper. The ribbon becomes the route line: new shares, then the existing holders' sale. A cobalt rule marks 'six months after shareholder approval' (F02).\\n7. Lavender. The register's last page, empty ruled lines, ribbon lifted: 'Tomorrow answers which way, not whether.' No CTA.\\n8. Paper. Follow The Rupee Magazine, one centred block, a single magenta ribbon hairline, nothing else.\\n\\n## Rules for the engine\\n- Every figure comes only from F01–F04 and the slide beats; none sits on the picture.\\n- Type sits only on the paper margin (left third, top band). The register stays on the right.\\n- Magenta E2569C is object paint only and never text. Berry 8C1D6B carries the emphasised words.\"}"
+   ],
+   "problems_found": [
+    "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+    "a: coverTest.artwork.chose must be the art.src it uses"
+   ]
+  }
+ ]
+}

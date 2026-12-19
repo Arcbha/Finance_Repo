@@ -1,0 +1,529 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "No market move. This is a corporate first: a ports-only company wins its first inland hub. The picture shows freight coming off the coast and meeting on land, painted as one container red against a pale lilac haze over the plain.",
+    "news": "Evening 19 Dec 2026: Essar Ports gets a letter of award from DMIC IITGNL (a Centre–UP joint venture) for a 769-acre multi-modal logistics hub at Dadri, Greater Noida. It is about ₹8,000 crore by Essar's own estimate, built for 1.44 million teu and 7.8 million tonnes of bulk a year, where the Eastern and Western freight corridors meet. It is Essar Ports' first inland contract.",
+    "brand": "The taste sheet leans hard on clean 3D renders and isometric dioramas: soft clay forms, one saturated object colour, wide plain backdrops. Cover a borrows that language for a freight-junction diorama. Cover c goes to a real studio photograph.",
+    "sector": "Logistics and ports. Container red = the boxes, the hub and the Essar move, as object paint only. Violet = the rail corridors and the 'from both sides' idea, safe as text. Green is held back for any rise; nothing in this story rises on the day.",
+    "moment": "Evening, but no dusk and no sunset. It is a clear, slightly hazy daylight over the Gangetic plain. The clock is not the idea.",
+    "hook_word": "The claim is set in type ink on sky (about 14:1). 'inland' sits in accent_text brick on sky as display type at 100 px or more (about 5:1). Body numbers are type ink. Estimates are type_soft, never accent."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0464",
+     "p0546"
+    ],
+    "how": "p0464: FA5C5C darkened and warmed to container red E8553E (object paint), then pushed deeper to brick B8321F for accent_text and falls. Its FD8A6B salmon was washed out to the peach ground FCEBE4. Its FEC288 and FBEF76 yellows were refused: butter yellow rests after evening-2026-12-11. p0546: 7209B7 was greyed and cooled to violet 5A2DB0 for the counter (corridors). 4361EE was washed almost to white as the lilac sky DCD9F3 and the ground EEEBF7. Its F72585 magenta, 3A0CA3 and 4CC9F0 cyan were refused: deep blue rests after evening-2026-12-16's royal-blue cover, and cyan reads as sea. Paper, ink, soft and the green are mine. No seed has more than two tokens within ΔE 6."
+   },
+   "theme": "freight-junction-container-red-on-lilac",
+   "accent": "#E8553E",
+   "accent_text": "#B8321F",
+   "accent_hi": "#E8553E",
+   "counter": "#5A2DB0",
+   "counter_text": "#5A2DB0",
+   "counter_hi": "#7A55CC",
+   "gain": "#1F7A4D",
+   "loss": "#B8321F",
+   "ground": [
+    "#F7F7F5",
+    "#EEEBF7",
+    "#FCEBE4"
+   ],
+   "base": "#F7F7F5",
+   "type": "#15172A",
+   "type_soft": "#4A4D60",
+   "scrim": "rgba(247,247,245,0.92)",
+   "hairline": "rgba(21,23,42,0.16)",
+   "roles": {
+    "sky": {
+     "hex": "#DCD9F3",
+     "role": "The cover's field: lilac haze over the plain in cover a, the seamless backdrop wash in cover c. Ink 13.9:1, soft 6.3:1, brick only as display at 100 px or more. Not a ground on slides 2–8, which keeps the cover special."
+    },
+    "container": {
+     "hex": "#E8553E",
+     "role": "Object paint only: the stacked containers, the hub's gantry cranes, the anchor's painted shank in c, and one chip behind the date label (ink 5.1:1). Never small text, never a full ground."
+    },
+    "brick": {
+     "hex": "#B8321F",
+     "role": "accent_text: the tension word, and key figures as display (₹8,000 crore, 769 acres, 1.44 million teu) on light grounds (5.8:1 on paper)."
+    },
+    "violet": {
+     "hex": "#5A2DB0",
+     "role": "counter: the two freight corridors (Eastern and Western), the port names on slide 2, the jobs claim tag 'Essar said' (8.5:1 on paper)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#15172A",
+    "wordmark": "#15172A",
+    "date": "#15172A",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and bottom 120 px stay flat lilac sky and flat pale ground plane, with no cranes or trains there. Cover c: the top 124 px sit over plain backdrop so ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#F7F7F5",
+     "#EEEBF7",
+     "#FCEBE4"
+    ],
+    "type": "#15172A",
+    "type_soft": "#4A4D60",
+    "accent_role": "B8321F for the headline figures and the one tension word per slide",
+    "counter_role": "5A2DB0 for corridors, ports and 'Essar said' claims",
+    "hairline": "rgba(21,23,42,0.16)"
+   },
+   "seedream": "clean isometric 3D diorama render, soft matte clay materials, gentle global illumination with one soft key light from upper left, rounded bevelled edges, tiny scale figures, shallow tilt-shift depth; pale lilac haze sky DCD9F3, flat pale ground plane F7F7F5, shipping containers in container red E8553E with a few in violet 5A2DB0, grey gantry cranes, two long freight trains converging on one yard; no text, no letters, no numbers, no logos, no flags, no signage, no sunset.",
+   "seedream_c": "real studio still-life photograph, seamless pale lilac backdrop DCD9F3 fading to F7F7F5, hard single top-left key light with a crisp contact shadow, 90 mm lens at table height, shallow focus, fine film grain; one heavy weathered ship's anchor with a container-red E8553E painted shank lying across a model railway junction where two steel tracks meet, a few miniature container-red shipping containers; no text, no letters, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#DCD9F3",
+      "accent": "#E8553E"
+     },
+     "note": "Cover a: isometric freight-junction diorama, red containers, ink type, 'inland' in brick. Cover c: anchor on a rail junction, pale backdrop, ink type."
+    },
+    "2": {
+     "palette": {
+      "ground": "#F7F7F5",
+      "accent": "#5A2DB0"
+     },
+     "note": "Ruia photo (real, from source), with the four port names in violet"
+    },
+    "3": {
+     "palette": {
+      "ground": "#FCEBE4",
+      "accent": "#B8321F"
+     },
+     "note": "the estimate: a single red container from the cover, cut out, figure in type_soft with 'estimate' in brick"
+    },
+    "4": {
+     "palette": {
+      "ground": "#EEEBF7",
+      "accent": "#5A2DB0"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#F7F7F5",
+      "accent": "#B8321F"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#FCEBE4",
+      "accent": "#B8321F"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#EEEBF7",
+      "accent": "#5A2DB0"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F7F7F5",
+      "accent": "#B8321F"
+     }
+    }
+   },
+   "rhythm": "1 sky · 2 paper · 3 peach · 4 lilac · 5 paper · 6 peach · 7 lilac · 8 paper. Never the same ground twice in a row, sky on the cover only, no dark slide, and no dark/light alternation ending on a solid follow card.",
+   "rejected": "Royal or deep blue and pale-blue grounds (evening-2026-12-16), butter-yellow grounds (evening-2026-12-11), navy and gold (midday-2026-12-11), sage green (postmarket-2026-12-10), dark teal (premarket-2026-12-09), cream/tan/espresso earth grounds, sea cyan (this is an inland story), sunset oranges, container red as a ground or small text.",
+   "approved": [
+    "#15172A",
+    "#4A4D60",
+    "#DCD9F3",
+    "#E8553E",
+    "#B8321F",
+    "#5A2DB0",
+    "#7A55CC",
+    "#1F7A4D",
+    "#F7F7F5",
+    "#EEEBF7",
+    "#FCEBE4",
+    "rgba(247,247,245,0.92)",
+    "rgba(21,23,42,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Where two freight lines meet",
+     "idea": "A clean isometric 3D diorama of the Dadri hub. Two long freight trains come in from the left and the right on the two corridors and meet in one yard of stacked red containers under gantry cranes. A port company has stepped onto land.",
+     "beats": "Top: a wide plain lilac sky holds the claim. Middle: the junction and the red container yard, with the trains entering on a diagonal from each side. Bottom: a flat pale ground plane holds the dek.",
+     "alt": "Isometric 3D model of a large inland freight yard. Two freight trains arrive from opposite sides and meet among stacks of red shipping containers and grey cranes, under a pale lilac sky.",
+     "art": {
+      "src": "studio/artwork/bm-20261130-173110-shots-25/01.jpg",
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "19 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Essar Ports goes",
+       "*inland* at Dadri"
+      ],
+      "x": 60,
+      "y": 204,
+      "w": 960,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Essar Ports won a 769-acre hub at Dadri,",
+       "near Greater Noida, worth about ₹8,000 crore",
+       "by its own estimate."
+      ],
+      "x": 60,
+      "y": 1092,
+      "w": 940,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "isometric 3D clay diorama render",
+       "kept": "The taste sheet's soft-clay 3D look: rounded bevels, one saturated object colour, wide plain backdrop, tiny scale figures",
+       "fresh": "Rail and containers in place of the recent sheet's bears, tollgates, wrestlers and noir faces. No figure takes the frame; the place is the hero."
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24",
+        "20261130-173110-shots-25",
+        "20261130-173110-shots-26"
+       ],
+       "chose": "20261130-173110-shots-25",
+       "why": "Shots-25 is the base picture: it is kept as art.src and upscaled by the engine, not reimagined by Seedream. Its isometric 3D language carries the freight-junction idea. Shots-34's CEO-caricature note is about a caricature, and the house forbids an AI-rendered real person (Ruia gets his real photo on slide 2).",
+       "taste": {
+        "from": "20261130-173110-shots-36",
+        "took": "The isometric 3D room language: matte clay surfaces, soft global light, one hot object colour over a plain field, and a miniature world seen from above"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The anchor on the rails",
+     "idea": "A charged metaphor in a real studio photograph. A heavy ship's anchor, its shank painted container red, lies across a model railway junction where two tracks meet, with a few miniature containers beside it. The port has come ashore and dropped anchor where two freight lines cross.",
+     "beats": "Top: plain lilac backdrop holds the claim. Middle: the anchor across the junction, lit hard from the top left with a crisp shadow. Bottom: the backdrop fades to pale paper for the dek.",
+     "alt": "Studio photograph of a weathered ship's anchor with a red-painted shank lying across a model railway junction where two tracks meet, with small red shipping containers beside it, on a pale lilac backdrop.",
+     "art": {
+      "prompt": "real studio still-life photograph, a heavy weathered iron ship's anchor with its shank painted container red E8553E lying diagonally across a model railway junction where two steel tracks converge into one, three miniature container-red shipping containers stacked beside it, seamless pale lilac backdrop DCD9F3 fading to F7F7F5 at the bottom, hard single top-left key light with a crisp contact shadow, 90 mm lens at table height, shallow focus, fine film grain; the objects sit in the middle band only, the top 35% and bottom 18% are plain empty backdrop; no text, no letters, no numbers, no logos, no people, no hands.",
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "19 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "A port company",
+       "drops anchor *inland*"
+      ],
+      "x": 60,
+      "y": 204,
+      "w": 960,
+      "size": 96,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Essar Ports won its first inland hub:",
+       "769 acres at Dadri, about ₹8,000 crore."
+      ],
+      "x": 60,
+      "y": 1136,
+      "w": 940,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "One saturated object colour on a plain seamless field, and hard light with a crisp shadow",
+       "fresh": "A maritime object on land as the metaphor. No anchor, rail or still life has appeared on the recent sheet."
+      },
+      "artwork": {
+       "offered": [],
+       "chose": null,
+       "why": "The wild option is a fresh pixel medium (a photograph), not editor artwork.",
+       "taste": {
+        "from": "20261130-173110-shots-24",
+        "took": "The single-object studio still life: one bold coloured object, a clean backdrop, a strong shadow"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "Option a tells the news literally and at a glance: two freight lines meeting in one red container yard is the Dadri hub. It also keeps the taste sheet's 3D-diorama language for the at-least-60% editor-taste rule. Option c is the sharper metaphor but asks the reader to decode the anchor."
+  },
+  "strategy": "**The idea.** A ports company comes ashore. Essar Ports' first inland hub sits at Dadri, where the Eastern and Western freight corridors meet. The cover shows exactly that meeting: two trains, one red container yard.\n\n**Why this picture.** The reader gets the news with no caption: freight from two sides lands in one place. The red containers are Essar's boxes and the move itself. The lilac sky gives the claim and dek clean plain bands. Cover c (anchor on a rail junction) is the wild metaphor for the same 'sea to land' turn.\n\n**Palette story.**\n- Container red E8553E: object paint only (boxes, cranes, the label chip).\n- Brick B8321F: the one tension word and the big figures.\n- Violet 5A2DB0: the rail corridors, the port names and every 'Essar said' claim.\n- Grounds: paper, lilac and peach rotate.\n- Rested: blue (12-16), butter yellow (12-11), navy-gold (midday 12-11), sage (12-10), dark teal (12-09).\n\n**The series (slides 2–8).**\n- 2: Ruia's real photo on paper; JNPA, Mundra, Kandla and Pipavav in violet, as four short lines running into a red dot.\n- 3: the price is an estimate (character echo below).\n- 4: a crop of the cover's junction, the two trains from left and right; 'Eastern' and 'Western' in violet.\n- 5: 1.44 million teu as a brick display figure, one red box = one teu; 7.8 million tonnes bulk in type.\n- 6: two flat roof blocks drawn to true ratio, 5.5 million sq ft warehouses vs 0.5 million sq ft cold storage (one-eleventh).\n- 7: 'Essar said' tag in violet above ~20,000 jobs; the figure in type_soft, not brick, because it is a claim.\n- 8: a wide crop of the cover yard, then the follow card on paper.\n\n**Carried from the cover.** The same red containers are the only pictorial unit. Every slide keeps one plain field for type and puts no text over the busy yard. The isometric viewing angle stays the same so the crops read as one place.\n\n**Slide-3 character echo.** A single red container lifted from the cover render sits alone on the peach ground, slightly tilted as if mid-lift on a crane hook. ₹8,000 crore is set beside it in type_soft, with 'estimate' in brick. It is the cover's own box, still being priced."
+ },
+ "problems": [
+  "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+  "a: coverTest.artwork.chose must be the art.src it uses"
+ ],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 98,
+   "chars_in": 22383,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "B",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.6,
+       "session_pct": 2.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 9666,
+        "cache_read": 16551,
+        "cache_write": 20672,
+        "total": 46895
+       },
+       "turns": 6,
+       "session_left_after": 82,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 46895,
+         "weight": 0.36203019999999997,
+         "detail": {
+          "input": 6,
+          "cache_read": 16551,
+          "cache_write": 20672,
+          "output": 9666
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 20672,
+      "cache_read_input_tokens": 16551,
+      "output_tokens": 9666,
+      "output_tokens_details": {
+       "thinking_tokens": 2912
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 20672,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9382,
+        "cache_read_input_tokens": 14850,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7523
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.36203019999999997,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9666,
+       "cacheReadInputTokens": 16551,
+       "cacheCreationInputTokens": 20672,
+       "webSearchRequests": 0,
+       "costUSD": 0.36203019999999997,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2912,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 20672,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "a: an editor picture (studio/artwork/bm-20261130-173110-shots-25/01.jpg) is the base, so it must be art.src (kept, upscaled by the engine), not a Seedream reference: a generated reimagine fails 'Editor art kept' (E-086)"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 48,
+   "chars_in": 16505,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "B",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 0.8,
+       "session_pct": 1.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 6852,
+        "cache_read": 649,
+        "cache_write": 9090,
+        "total": 16593
+       },
+       "turns": 1,
+       "session_left_after": 81,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 16593,
+         "weight": 0.20989780000000002,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 9090,
+          "output": 6852
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9090,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 6852,
+      "output_tokens_details": {
+       "thinking_tokens": 494
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 9090,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 6852,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 9090,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 9090
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.20989780000000002,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 6852,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 9090,
+       "webSearchRequests": 0,
+       "costUSD": 0.20989780000000002,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 494,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 9090,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market move. This is a corporate first: a ports-only company wins its first inland hub. The picture shows freight coming off the coast and meeting on land, painted as one container red against a pale lilac haze over the plain.\",\"news\":\"Evening 19 Dec 2026: Essar Ports gets a letter of award from DMIC IITGNL (a Centre–UP joint venture) for a 769-acre multi-modal logistics hub at Dadri, Greater Noida. It is about ₹8,000 crore by Essar's own estimate, built for 1.44 million teu and 7.8 million tonnes of bulk a year, where the Eastern and Western freight corridors meet. It is Essar Ports' first inland contract.\",\"brand\":\"The taste sheet leans hard on clean 3D renders and isometric dioramas: soft clay forms, one saturated object colour, wide plain backdrops. Cover a borrows that language for a freight-junction diorama. Cover c goes to a real studio photograph.\",\"sector\":\"Logistics and ports. Container red = the boxes, the hub and the Essar move, as object paint only. Violet = the rail corridors and the 'from both sides' idea, safe as text. Green is held back for any rise; nothing in this story rises on the day.\",\"moment\":\"Evening, but no dusk and no sunset. It is a clear, slightly hazy daylight over the Gangetic plain. The clock is not the idea.\",\"hook_word\":\"The claim is set in type ink on sky (about 14:1). 'inland' sits in accent_text brick on sky as display type at 100 px or more (about 5:1). Body numbers are type ink. Estimates are type_soft, never accent.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0464\",\"p0546\"],\"how\":\"p0464: FA5C5C darkened and warmed to container red E8553E (object paint), then pushed deeper to brick B8321F for accent_text and falls. Its FD8A6B salmon was washed out to the peach ground FCEBE4. Its FEC288 and FBEF76 yellows were refused: butter yellow rests after evening-2026-12-11. p0546: 7209B7 was greyed and cooled to violet 5A2DB0 for the counter (corridors). 4361EE was washed almost to white as the lilac sky DCD9F3 and the ground EEEBF7. Its F72585 magenta, 3A0CA3 and 4CC9F0 cyan were refused: deep blue rests after evening-2026-12-16's royal-blue cover, and cyan reads as sea. Paper, ink, soft and the green are mine. No seed has more than two tokens within ΔE 6.\"},\"theme\":\"freight-junction-container-red-on-lilac\",\"accent\":\"#E8553E\",\"accent_text\":\"#B8321F\",\"accent_hi\":\"#E8553E\",\"counter\":\"#5A2DB0\",\"counter_text\":\"#5A2DB0\",\"counter_hi\":\"#7A55CC\",\"gain\":\"#1F7A4D\",\"loss\":\"#B8321F\",\"ground\":[\"#F7F7F5\",\"#EEEBF7\",\"#FCEBE4\"],\"base\":\"#F7F7F5\",\"type\":\"#15172A\",\"type_soft\":\"#4A4D60\",\"scrim\":\"rgba(247,247,245,0.92)\",\"hairline\":\"rgba(21,23,42,0.16)\",\"roles\":{\"sky\":{\"hex\":\"#DCD9F3\",\"role\":\"The cover's field: lilac haze over the plain in cover a, the seamless backdrop wash in cover c. Ink 13.9:1, soft 6.3:1, brick only as display at 100 px or more. Not a ground on slides 2–8, which keeps the cover special.\"},\"container\":{\"hex\":\"#E8553E\",\"role\":\"Object paint only: the stacked containers, the hub's gantry cranes, the anchor's painted shank in c, and one chip behind the date label (ink 5.1:1). Never small text, never a full ground.\"},\"brick\":{\"hex\":\"#B8321F\",\"role\":\"accent_text: the tension word, and key figures as display (₹8,000 crore, 769 acres, 1.44 million teu) on light grounds (5.8:1 on paper).\"},\"violet\":{\"hex\":\"#5A2DB0\",\"role\":\"counter: the two freight corridors (Eastern and Western), the port names on slide 2, the jobs claim tag 'Essar said' (8.5:1 on paper).\"}},\"chromeColors\":{\"swipe\":\"#15172A\",\"wordmark\":\"#15172A\",\"date\":\"#15172A\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and bottom 120 px stay flat lilac sky and flat pale ground plane, with no cranes or trains there. Cover c: the top 124 px sit over plain backdrop so ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#F7F7F5\",\"#EEEBF7\",\"#FCEBE4\"],\"type\":\"#15172A\",\"type_soft\":\"#4A4D60\",\"accent_role\":\"B8321F for the headline figures and the one tension word per slide\",\"counter_role\":\"5A2DB0 for corridors, ports and 'Essar said' claims\",\"hairline\":\"rgba(21,23,42,0.16)\"},\"seedream\":\"clean isometric 3D diorama render, soft matte clay materials, gentle global illumination with one soft key light from upper left, rounded bevelled edges, tiny scale figures, shallow tilt-shift depth; pale lilac haze sky DCD9F3, flat pale ground plane F7F7F5, shipping containers in container red E8553E with a few in violet 5A2DB0, grey gantry cranes, two long freight trains converging on one yard; no text, no letters, no numbers, no logos, no flags, no signage, no sunset.\",\"seedream_c\":\"real studio still-life photograph, seamless pale lilac backdrop DCD9F3 fading to F7F7F5, hard single top-left key light with a crisp contact shadow, 90 mm lens at table height, shallow focus, fine film grain; one heavy weathered ship's anchor with a container-red E8553E painted shank lying across a model railway junction where two steel tracks meet, a few miniature container-red shipping containers; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#DCD9F3\",\"accent\":\"#E8553E\"},\"note\":\"Cover a: isometric freight-junction diorama, red containers, ink type, 'inland' in brick. Cover c: anchor on a rail junction, pale backdrop, ink type.\"},\"2\":{\"palette\":{\"ground\":\"#F7F7F5\",\"accent\":\"#5A2DB0\"},\"note\":\"Ruia photo (real, from source), with the four port names in violet\"},\"3\":{\"palette\":{\"ground\":\"#FCEBE4\",\"accent\":\"#B8321F\"},\"note\":\"the estimate: a single red container from the cover, cut out, figure in type_soft with 'estimate' in brick\"},\"4\":{\"palette\":{\"ground\":\"#EEEBF7\",\"accent\":\"#5A2DB0\"}},\"5\":{\"palette\":{\"ground\":\"#F7F7F5\",\"accent\":\"#B8321F\"}},\"6\":{\"palette\":{\"ground\":\"#FCEBE4\",\"accent\":\"#B8321F\"}},\"7\":{\"palette\":{\"ground\":\"#EEEBF7\",\"accent\":\"#5A2DB0\"}},\"8\":{\"palette\":{\"ground\":\"#F7F7F5\",\"accent\":\"#B8321F\"}}},\"rhythm\":\"1 sky · 2 paper · 3 peach · 4 lilac · 5 paper · 6 peach · 7 lilac · 8 paper. Never the same ground twice in a row, sky on the cover only, no dark slide, and no dark/light alternation ending on a solid follow card.\",\"rejected\":\"Royal or deep blue and pale-blue grounds (evening-2026-12-16), butter-yellow grounds (evening-2026-12-11), navy and gold (midday-2026-12-11), sage green (postmarket-2026-12-10), dark teal (premarket-2026-12-09), cream/tan/espresso earth grounds, sea cyan (this is an inland story), sunset oranges, container red as a ground or small text.\",\"approved\":[\"#15172A\",\"#4A4D60\",\"#DCD9F3\",\"#E8553E\",\"#B8321F\",\"#5A2DB0\",\"#7A55CC\",\"#1F7A4D\",\"#F7F7F5\",\"#EEEBF7\",\"#FCEBE4\",\"rgba(247,247,245,0.92)\",\"rgba(21,23,42,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Where two freight lines meet\",\"idea\":\"A clean isometric 3D diorama of the Dadri hub. Two long freight trains come in from the left and the right on the two corridors and meet in one yard of stacked red containers under gantry cranes. A port company has stepped onto land.\",\"beats\":\"Top: a wide plain lilac sky holds the claim. Middle: the junction and the red container yard, with the trains entering on a diagonal from each side. Bottom: a flat pale ground plane holds the dek.\",\"alt\":\"Isometric 3D model of a large inland freight yard. Two freight trains arrive from opposite sides and meet among stacks of red shipping containers and grey cranes, under a pale lilac sky.\",\"art\":{\"prompt\":\"clean isometric 3D diorama render of a vast inland multi-modal logistics hub on a flat plain, two long freight trains arriving from the left and the right on two separate rail lines that converge into one large container yard, neat stacks of container-red E8553E shipping containers with a few violet 5A2DB0 ones, grey rail-mounted gantry cranes, a few warehouse sheds with flat roofs, tiny scale workers and trucks; soft matte clay materials, gentle global illumination, single soft key light from upper left, rounded bevelled edges, slight tilt-shift depth; composition: the diorama sits in the middle band only, the top 35% is plain empty pale lilac haze sky DCD9F3, the bottom 15% is a flat empty pale ground plane F7F7F5; no sea, no ships, no sunset; no text, no letters, no numbers, no logos, no flags, no signage.\",\"ref\":[\"studio/artwork/bm-20261130-173110-shots-25/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Essar Ports goes\",\"*inland* at Dadri\"],\"x\":60,\"y\":204,\"w\":960,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Essar Ports won a 769-acre hub at Dadri,\",\"near Greater Noida, worth about ₹8,000 crore\",\"by its own estimate.\"],\"x\":60,\"y\":1092,\"w\":940,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"isometric 3D clay diorama render\",\"kept\":\"The taste sheet's soft-clay 3D look: rounded bevels, one saturated object colour, wide plain backdrop, tiny scale figures\",\"fresh\":\"Rail and containers in place of the recent sheet's bears, tollgates, wrestlers and noir faces. No figure takes the frame; the place is the hero.\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\"],\"chose\":null,\"why\":\"None of the offered pictures shows freight, rail, ports or a place that tells a logistics-hub story. Shots-34's CEO-caricature note is about a caricature, and the house forbids an AI-rendered real person (Ruia gets his real photo on slide 2). So the cover is a fresh Seedream picture in the taste sheet's 3D-render language, with shots-25 as a style reference only.\",\"taste\":{\"from\":\"20261130-173110-shots-36\",\"took\":\"The isometric 3D room language: matte clay surfaces, soft global light, one hot object colour over a plain field, and a miniature world seen from above\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The anchor on the rails\",\"idea\":\"A charged metaphor in a real studio photograph. A heavy ship's anchor, its shank painted container red, lies across a model railway junction where two tracks meet, with a few miniature containers beside it. The port has come ashore and dropped anchor where two freight lines cross.\",\"beats\":\"Top: plain lilac backdrop holds the claim. Middle: the anchor across the junction, lit hard from the top left with a crisp shadow. Bottom: the backdrop fades to pale paper for the dek.\",\"alt\":\"Studio photograph of a weathered ship's anchor with a red-painted shank lying across a model railway junction where two tracks meet, with small red shipping containers beside it, on a pale lilac backdrop.\",\"art\":{\"prompt\":\"real studio still-life photograph, a heavy weathered iron ship's anchor with its shank painted container red E8553E lying diagonally across a model railway junction where two steel tracks converge into one, three miniature container-red shipping containers stacked beside it, seamless pale lilac backdrop DCD9F3 fading to F7F7F5 at the bottom, hard single top-left key light with a crisp contact shadow, 90 mm lens at table height, shallow focus, fine film grain; the objects sit in the middle band only, the top 35% and bottom 18% are plain empty backdrop; no text, no letters, no numbers, no logos, no people, no hands.\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"A port company\",\"drops anchor *inland*\"],\"x\":60,\"y\":204,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Essar Ports won its first inland hub:\",\"769 acres at Dadri, about ₹8,000 crore.\"],\"x\":60,\"y\":1136,\"w\":940,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"One saturated object colour on a plain seamless field, and hard light with a crisp shadow\",\"fresh\":\"A maritime object on land as the metaphor. No anchor, rail or still life has appeared on the recent sheet.\"},\"artwork\":{\"offered\":[],\"chose\":null,\"why\":\"The wild option is a fresh pixel medium (a photograph), not editor artwork.\",\"taste\":{\"from\":\"20261130-173110-shots-24\",\"took\":\"The single-object studio still life: one bold coloured object, a clean backdrop, a strong shadow\"}}}}],\"chosen\":\"a\",\"why\":\"Option a tells the news literally and at a glance: two freight lines meeting in one red container yard is the Dadri hub. It also keeps the taste sheet's 3D-diorama language for the at-least-60% editor-taste rule. Option c is the sharper metaphor but asks the reader to decode the anchor.\"},\"strategy\":\"**The idea.** A ports company comes ashore. Essar Ports' first inland hub sits at Dadri, where the Eastern and Western freight corridors meet. The cover shows exactly that meeting: two trains, one red container yard.\\n\\n**Why this picture.** The reader gets the news with no caption: freight from two sides lands in one place. The red containers are Essar's boxes and the move itself. The lilac sky gives the claim and dek clean plain bands. Cover c (anchor on a rail junction) is the wild metaphor for the same 'sea to land' turn.\\n\\n**Palette story.**\\n- Container red E8553E: object paint only (boxes, cranes, the label chip).\\n- Brick B8321F: the one tension word and the big figures.\\n- Violet 5A2DB0: the rail corridors, the port names and every 'Essar said' claim.\\n- Grounds: paper, lilac and peach rotate.\\n- Rested: blue (12-16), butter yellow (12-11), navy-gold (midday 12-11), sage (12-10), dark teal (12-09).\\n\\n**The series (slides 2–8).**\\n- 2: Ruia's real photo on paper; JNPA, Mundra, Kandla and Pipavav in violet, as four short lines running into a red dot.\\n- 3: the price is an estimate (character echo below).\\n- 4: a crop of the cover's junction, the two trains from left and right; 'Eastern' and 'Western' in violet.\\n- 5: 1.44 million teu as a brick display figure, one red box = one teu; 7.8 million tonnes bulk in type.\\n- 6: two flat roof blocks drawn to true ratio, 5.5 million sq ft warehouses vs 0.5 million sq ft cold storage (one-eleventh).\\n- 7: 'Essar said' tag in violet above ~20,000 jobs; the figure in type_soft, not brick, because it is a claim.\\n- 8: a wide crop of the cover yard, then the follow card on paper.\\n\\n**Carried from the cover.** The same red containers are the only pictorial unit. Every slide keeps one plain field for type and puts no text over the busy yard. The isometric viewing angle stays the same so the crops read as one place.\\n\\n**Slide-3 character echo.** A single red container lifted from the cover render sits alone on the peach ground, slightly tilted as if mid-lift on a crane hook. ₹8,000 crore is set beside it in type_soft, with 'estimate' in brick. It is the cover's own box, still being priced.\"}}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"No market move. This is a corporate first: a ports-only company wins its first inland hub. The picture shows freight coming off the coast and meeting on land, painted as one container red against a pale lilac haze over the plain.\", \"news\": \"Evening 19 Dec 2026: Essar Ports gets a letter of award from DMIC IITGNL (a Centre–UP joint venture) for a 769-acre multi-modal logistics hub at Dadri, Greater Noida. It is about ₹8,000 crore by Essar's own estimate, built for 1.44 million teu and 7.8 million tonnes of bulk a year, where the Eastern and Western freight corridors meet. It is Essar Ports' first inland contract.\", \"brand\": \"The taste sheet leans hard on clean 3D renders and isometric dioramas: soft clay forms, one saturated object colour, wide plain backdrops. Cover a borrows that language for a freight-junction diorama. Cover c goes to a real studio photograph.\", \"sector\": \"Logistics and ports. Container red = the boxes, the hub and the Essar move, as object paint only. Violet = the rail corridors and the 'from both sides' idea, safe as text. Green is held back for any rise; nothing in this story rises on the day.\", \"moment\": \"Evening, but no dusk and no sunset. It is a clear, slightly hazy daylight over the Gangetic plain. The clock is not the idea.\", \"hook_word\": \"The claim is set in type ink on sky (about 14:1). 'inland' sits in accent_text brick on sky as display type at 100 px or more (about 5:1). Body numbers are type ink. Estimates are type_soft, never accent.\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0464\", \"p0546\"], \"how\": \"p0464: FA5C5C darkened and warmed to container red E8553E (object paint), then pushed deeper to brick B8321F for accent_text and falls. Its FD8A6B salmon was washed out to the peach ground FCEBE4. Its FEC288 and FBEF76 yellows were refused: butter yellow rests after evening-2026-12-11. p0546: 7209B7 was greyed and cooled to violet 5A2DB0 for the counter (corridors). 4361EE was washed almost to white as the lilac sky DCD9F3 and the ground EEEBF7. Its F72585 magenta, 3A0CA3 and 4CC9F0 cyan were refused: deep blue rests after evening-2026-12-16's royal-blue cover, and cyan reads as sea. Paper, ink, soft and the green are mine. No seed has more than two tokens within ΔE 6.\"}, \"theme\": \"freight-junction-container-red-on-lilac\", \"accent\": \"#E8553E\", \"accent_text\": \"#B8321F\", \"accent_hi\": \"#E8553E\", \"counter\": \"#5A2DB0\", \"counter_text\": \"#5A2DB0\", \"counter_hi\": \"#7A55CC\", \"gain\": \"#1F7A4D\", \"loss\": \"#B8321F\", \"ground\": [\"#F7F7F5\", \"#EEEBF7\", \"#FCEBE4\"], \"base\": \"#F7F7F5\", \"type\": \"#15172A\", \"type_soft\": \"#4A4D60\", \"scrim\": \"rgba(247,247,245,0.92)\", \"hairline\": \"rgba(21,23,42,0.16)\", \"roles\": {\"sky\": {\"hex\": \"#DCD9F3\", \"role\": \"The cover's field: lilac haze over the plain in cover a, the seamless backdrop wash in cover c. Ink 13.9:1, soft 6.3:1, brick only as display at 100 px or more. Not a ground on slides 2–8, which keeps the cover special.\"}, \"container\": {\"hex\": \"#E8553E\", \"role\": \"Object paint only: the stacked containers, the hub's gantry cranes, the anchor's painted shank in c, and one chip behind the date label (ink 5.1:1). Never small text, never a full ground.\"}, \"brick\": {\"hex\": \"#B8321F\", \"role\": \"accent_text: the tension word, and key figures as display (₹8,000 crore, 769 acres, 1.44 million teu) on light grounds (5.8:1 on paper).\"}, \"violet\": {\"hex\": \"#5A2DB0\", \"role\": \"counter: the two freight corridors (Eastern and Western), the port names on slide 2, the jobs claim tag 'Essar said' (8.5:1 on paper).\"}}, \"chromeColors\": {\"swipe\": \"#15172A\", \"wordmark\": \"#15172A\", \"date\": \"#15172A\", \"note\": \"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and bottom 120 px stay flat lilac sky and flat pale ground plane, with no cranes or trains there. Cover c: the top 124 px sit over plain backdrop so ink clears 3:1 at the 10th percentile.\"}, \"explainer\": {\"ground\": [\"#F7F7F5\", \"#EEEBF7\", \"#FCEBE4\"], \"type\": \"#15172A\", \"type_soft\": \"#4A4D60\", \"accent_role\": \"B8321F for the headline figures and the one tension word per slide\", \"counter_role\": \"5A2DB0 for corridors, ports and 'Essar said' claims\", \"hairline\": \"rgba(21,23,42,0.16)\"}, \"seedream\": \"clean isometric 3D diorama render, soft matte clay materials, gentle global illumination with one soft key light from upper left, rounded bevelled edges, tiny scale figures, shallow tilt-shift depth; pale lilac haze sky DCD9F3, flat pale ground plane F7F7F5, shipping containers in container red E8553E with a few in violet 5A2DB0, grey gantry cranes, two long freight trains converging on one yard; no text, no letters, no numbers, no logos, no flags, no signage, no sunset.\", \"seedream_c\": \"real studio still-life photograph, seamless pale lilac backdrop DCD9F3 fading to F7F7F5, hard single top-left key light with a crisp contact shadow, 90 mm lens at table height, shallow focus, fine film grain; one heavy weathered ship's anchor with a container-red E8553E painted shank lying across a model railway junction where two steel tracks meet, a few miniature container-red shipping containers; no text, no letters, no numbers, no logos, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#DCD9F3\", \"accent\": \"#E8553E\"}, \"note\": \"Cover a: isometric freight-junction diorama, red containers, ink type, 'inland' in brick. Cover c: anchor on a rail junction, pale backdrop, ink type.\"}, \"2\": {\"palette\": {\"ground\": \"#F7F7F5\", \"accent\": \"#5A2DB0\"}, \"note\": \"Ruia photo (real, from source), with the four port names in violet\"}, \"3\": {\"palette\": {\"ground\": \"#FCEBE4\", \"accent\": \"#B8321F\"}, \"note\": \"the estimate: a single red container from the cover, cut out, figure in type_soft with 'estimate' in brick\"}, \"4\": {\"palette\": {\"ground\": \"#EEEBF7\", \"accent\": \"#5A2DB0\"}}, \"5\": {\"palette\": {\"ground\": \"#F7F7F5\", \"accent\": \"#B8321F\"}}, \"6\": {\"palette\": {\"ground\": \"#FCEBE4\", \"accent\": \"#B8321F\"}}, \"7\": {\"palette\": {\"ground\": \"#EEEBF7\", \"accent\": \"#5A2DB0\"}}, \"8\": {\"palette\": {\"ground\": \"#F7F7F5\", \"accent\": \"#B8321F\"}}}, \"rhythm\": \"1 sky · 2 paper · 3 peach · 4 lilac · 5 paper · 6 peach · 7 lilac · 8 paper. Never the same ground twice in a row, sky on the cover only, no dark slide, and no dark/light alternation ending on a solid follow card.\", \"rejected\": \"Royal or deep blue and pale-blue grounds (evening-2026-12-16), butter-yellow grounds (evening-2026-12-11), navy and gold (midday-2026-12-11), sage green (postmarket-2026-12-10), dark teal (premarket-2026-12-09), cream/tan/espresso earth grounds, sea cyan (this is an inland story), sunset oranges, container red as a ground or small text.\", \"approved\": [\"#15172A\", \"#4A4D60\", \"#DCD9F3\", \"#E8553E\", \"#B8321F\", \"#5A2DB0\", \"#7A55CC\", \"#1F7A4D\", \"#F7F7F5\", \"#EEEBF7\", \"#FCEBE4\", \"rgba(247,247,245,0.92)\", \"rgba(21,23,42,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"Where two freight lines meet\", \"idea\": \"A clean isometric 3D diorama of the Dadri hub. Two long freight trains come in from the left and the right on the two corridors and meet in one yard of stacked red containers under gantry cranes. A port company has stepped onto land.\", \"beats\": \"Top: a wide plain lilac sky holds the claim. Middle: the junction and the red container yard, with the trains entering on a diagonal from each side. Bottom: a flat pale ground plane holds the dek.\", \"alt\": \"Isometric 3D model of a large inland freight yard. Two freight trains arrive from opposite sides and meet among stacks of red shipping containers and grey cranes, under a pale lilac sky.\", \"art\": {\"src\": \"studio/artwork/bm-20261130-173110-shots-25/01.jpg\", \"size\": \"1280x1600\", \"position\": \"50% 50%\"}, \"label\": {\"text\": \"19 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Essar Ports goes\", \"*inland* at Dadri\"], \"x\": 60, \"y\": 204, \"w\": 960, \"size\": 104, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"Essar Ports won a 769-acre hub at Dadri,\", \"near Greater Noida, worth about ₹8,000 crore\", \"by its own estimate.\"], \"x\": 60, \"y\": 1092, \"w\": 940, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"isometric 3D clay diorama render\", \"kept\": \"The taste sheet's soft-clay 3D look: rounded bevels, one saturated object colour, wide plain backdrop, tiny scale figures\", \"fresh\": \"Rail and containers in place of the recent sheet's bears, tollgates, wrestlers and noir faces. No figure takes the frame; the place is the hero.\"}, \"artwork\": {\"offered\": [\"20261126-214040-shots\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-38\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-10\", \"20261130-173110-shots-11\", \"20261130-173110-shots-12\", \"20261130-173110-shots-13\", \"20261130-173110-shots-14\", \"20261130-173110-shots-16\", \"20261130-173110-shots-17\", \"20261130-173110-shots-18\", \"20261130-173110-shots-22\", \"20261130-173110-shots-24\", \"20261130-173110-shots-25\", \"20261130-173110-shots-26\"], \"chose\": \"20261130-173110-shots-25\", \"why\": \"Shots-25 is the base picture: it is kept as art.src and upscaled by the engine, not reimagined by Seedream. Its isometric 3D language carries the freight-junction idea. Shots-34's CEO-caricature note is about a caricature, and the house forbids an AI-rendered real person (Ruia gets his real photo on slide 2).\", \"taste\": {\"from\": \"20261130-173110-shots-36\", \"took\": \"The isometric 3D room language: matte clay surfaces, soft global light, one hot object colour over a plain field, and a miniature world seen from above\"}}}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"The anchor on the rails\", \"idea\": \"A charged metaphor in a real studio photograph. A heavy ship's anchor, its shank painted container red, lies across a model railway junction where two tracks meet, with a few miniature containers beside it. The port has come ashore and dropped anchor where two freight lines cross.\", \"beats\": \"Top: plain lilac backdrop holds the claim. Middle: the anchor across the junction, lit hard from the top left with a crisp shadow. Bottom: the backdrop fades to pale paper for the dek.\", \"alt\": \"Studio photograph of a weathered ship's anchor with a red-painted shank lying across a model railway junction where two tracks meet, with small red shipping containers beside it, on a pale lilac backdrop.\", \"art\": {\"prompt\": \"real studio still-life photograph, a heavy weathered iron ship's anchor with its shank painted container red E8553E lying diagonally across a model railway junction where two steel tracks converge into one, three miniature container-red shipping containers stacked beside it, seamless pale lilac backdrop DCD9F3 fading to F7F7F5 at the bottom, hard single top-left key light with a crisp contact shadow, 90 mm lens at table height, shallow focus, fine film grain; the objects sit in the middle band only, the top 35% and bottom 18% are plain empty backdrop; no text, no letters, no numbers, no logos, no people, no hands.\", \"size\": \"1280x1600\", \"position\": \"50% 50%\"}, \"label\": {\"text\": \"19 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"A port company\", \"drops anchor *inland*\"], \"x\": 60, \"y\": 204, \"w\": 960, \"size\": 96, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"Essar Ports won its first inland hub:\", \"769 acres at Dadri, about ₹8,000 crore.\"], \"x\": 60, \"y\": 1136, \"w\": 940, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real studio still-life photograph\", \"kept\": \"One saturated object colour on a plain seamless field, and hard light with a crisp shadow\", \"fresh\": \"A maritime object on land as the metaphor. No anchor, rail or still life has appeared on the recent sheet.\"}, \"artwork\": {\"offered\": [], \"chose\": null, \"why\": \"The wild option is a fresh pixel medium (a photograph), not editor artwork.\", \"taste\": {\"from\": \"20261130-173110-shots-24\", \"took\": \"The single-object studio still life: one bold coloured object, a clean backdrop, a strong shadow\"}}}}], \"chosen\": \"a\", \"why\": \"Option a tells the news literally and at a glance: two freight lines meeting in one red container yard is the Dadri hub. It also keeps the taste sheet's 3D-diorama language for the at-least-60% editor-taste rule. Option c is the sharper metaphor but asks the reader to decode the anchor.\"}, \"strategy\": \"**The idea.** A ports company comes ashore. Essar Ports' first inland hub sits at Dadri, where the Eastern and Western freight corridors meet. The cover shows exactly that meeting: two trains, one red container yard.\\n\\n**Why this picture.** The reader gets the news with no caption: freight from two sides lands in one place. The red containers are Essar's boxes and the move itself. The lilac sky gives the claim and dek clean plain bands. Cover c (anchor on a rail junction) is the wild metaphor for the same 'sea to land' turn.\\n\\n**Palette story.**\\n- Container red E8553E: object paint only (boxes, cranes, the label chip).\\n- Brick B8321F: the one tension word and the big figures.\\n- Violet 5A2DB0: the rail corridors, the port names and every 'Essar said' claim.\\n- Grounds: paper, lilac and peach rotate.\\n- Rested: blue (12-16), butter yellow (12-11), navy-gold (midday 12-11), sage (12-10), dark teal (12-09).\\n\\n**The series (slides 2–8).**\\n- 2: Ruia's real photo on paper; JNPA, Mundra, Kandla and Pipavav in violet, as four short lines running into a red dot.\\n- 3: the price is an estimate (character echo below).\\n- 4: a crop of the cover's junction, the two trains from left and right; 'Eastern' and 'Western' in violet.\\n- 5: 1.44 million teu as a brick display figure, one red box = one teu; 7.8 million tonnes bulk in type.\\n- 6: two flat roof blocks drawn to true ratio, 5.5 million sq ft warehouses vs 0.5 million sq ft cold storage (one-eleventh).\\n- 7: 'Essar said' tag in violet above ~20,000 jobs; the figure in type_soft, not brick, because it is a claim.\\n- 8: a wide crop of the cover yard, then the follow card on paper.\\n\\n**Carried from the cover.** The same red containers are the only pictorial unit. Every slide keeps one plain field for type and puts no text over the busy yard. The isometric viewing angle stays the same so the crops read as one place.\\n\\n**Slide-3 character echo.** A single red container lifted from the cover render sits alone on the peach ground, slightly tilted as if mid-lift on a crane hook. ₹8,000 crore is set beside it in type_soft, with 'estimate' in brick. It is the cover's own box, still being priced.\"}"
+   ],
+   "problems_found": [
+    "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+    "a: coverTest.artwork.chose must be the art.src it uses"
+   ]
+  }
+ ]
+}

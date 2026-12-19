@@ -1,0 +1,525 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "Two opposite pulls on the open: a trade deal signed (good news for Indian exporters) and an AI/chip sell-off on Wall Street that is not over. The palette is a cool lilac-pink morning: a chilly lilac for the cooling chip, one hot magenta for the deal's winners, and coral-red for the overnight falls.",
+    "news": "Pre-market 16 Dec: Nifty 50 closed at 25,900.60 on 15 Dec, −0.12%. GIFT Nifty was about 25,885 at 6:35 am IST. Overnight the S&P 500 fell 1.3%, the Nasdaq 100 −0.9% and the Dow about −800 points. The India–US interim deal was signed in Miami: a 17% US tariff on eligible Indian goods against 20% on China and Vietnam. Coastal Corporation rose 11.21%, Apex Frozen Foods 10.21% and Oracle 9.4%.",
+    "brand": "Editor bookmark 20261128-191440-shots-42 (note: 'is your portfolio dancing to positive / negative news'): bright looping hand-drawn lines on a pale ground. It sets the lively, mixed-signal tone; the palette stays light and clean so the art's own colours lead.",
+    "sector": "magenta = the deal's winners (seafood and textile exporters), used as object paint and the tension word; coral-red = the falls (S&P −1.3%, Nasdaq 100 −0.9%, Dow); green = the rises (Coastal +11.21%, Apex +10.21%, Avanti +5.58%, Oracle +9.4%).",
+    "moment": "pre-market, before 9:15 am: cool, even early light, no sunrise orange and no night blue.",
+    "hook_word": "'cooling' in deep magenta on paper (8.2:1); ink claim on paper 15.8:1; coral-red falls on paper 5.3:1; green rises on paper about 5.0:1."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0461",
+     "p0464",
+     "p0456"
+    ],
+    "how": "p0461: navy 15173D shifted violet and lightened to the ink 221E44; magenta 982598 pushed redder and deeper to 8A1A62 for accent text and brighter to B8288A for object paint; its pink E491C9 and its F1E9E9 refused (only 2 of its colours kept). p0464: coral FA5C5C darkened to C0303A for falls and kept bright as FF6F6F for object paint; its yellows refused (evening-2026-12-11 cream-yellow is resting). p0456: green A8DF8E darkened to 1F7A4A for rises; its pinks refused. Paper FAF7FC, lilac EFE8F7, ice-lilac DCD6F3 and soft ink 4F4A6B are mine. Shell FDF0EC is built from the story: the pale shrimp-shell pink of the seafood exporters (Coastal, Apex, Avanti) who win from the deal; coral on it 5.0:1, magenta text 7.9:1. No seed has more than one token within ΔE 6."
+   },
+   "theme": "ice-lilac-magenta-deal",
+   "accent": "#B8288A",
+   "accent_text": "#8A1A62",
+   "accent_hi": "#FF6F6F",
+   "counter": "#1F7A4A",
+   "counter_text": "#1F7A4A",
+   "counter_hi": "#1F7A4A",
+   "gain": "#1F7A4A",
+   "loss": "#C0303A",
+   "ground": [
+    "#FAF7FC",
+    "#EFE8F7",
+    "#FDF0EC"
+   ],
+   "base": "#FAF7FC",
+   "type": "#221E44",
+   "type_soft": "#4F4A6B",
+   "scrim": "rgba(250,247,252,0.92)",
+   "hairline": "rgba(34,30,68,0.16)",
+   "roles": {
+    "ice": {
+     "hex": "#DCD6F3",
+     "role": "cover FIELD only (the cooling chill; option c's backdrop). Ink 11.9:1, soft 5.6:1. Not used as a slide 2–8 ground."
+    },
+    "magenta": {
+     "hex": "#B8288A",
+     "role": "OBJECT paint: the deal's winners, the label chip, one ribbon or seal in option c. Never small text on it, never a full ground."
+    },
+    "coral": {
+     "hex": "#C0303A",
+     "role": "every fall as text (S&P −1.3%, Nasdaq 100 −0.9%, Dow ≈ −800 pts, Nifty −0.12%) on light grounds (≥ 5.0:1)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#221E44",
+    "wordmark": "#221E44",
+    "date": "#221E44",
+    "note": "Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px clear of busy lines (crop or scrim at 0.92). Cover c: the top 124 px sits over plain ice-lilac backdrop."
+   },
+   "explainer": {
+    "ground": [
+     "#FAF7FC",
+     "#EFE8F7",
+     "#FDF0EC"
+    ],
+    "type": "#221E44",
+    "type_soft": "#4F4A6B",
+    "accent_role": "C0303A for falls",
+    "counter_role": "1F7A4A for rises",
+    "hairline": "rgba(34,30,68,0.16)"
+   },
+   "seedream": "hand-drawn editorial illustration, loose looping bright ink lines, flat colour, pale FAF7FC paper ground with generous empty space at top, magenta B8288A and coral FF6F6F strokes with ice-lilac DCD6F3 shadows; no text, no letters, no logos, no numbers, no flags.",
+   "seedream_c": "real studio still-life photograph, seamless ice-lilac DCD6F3 backdrop, a bare silicon computer chip resting on a melting clear ice cube with frost and droplets, beside it a signed paper document with a magenta B8288A wax seal and a fountain pen, hard soft-box key light from top left, crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no logos, no numbers, no people, no hands.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#DCD6F3",
+      "accent": "#B8288A"
+     },
+     "note": "cover a: editor's line art on pale paper, ink claim, 'cooling' in magenta. cover c: chip on ice with the signed paper, ink type on ice-lilac."
+    },
+    "2": {
+     "palette": {
+      "ground": "#FAF7FC",
+      "accent": "#C0303A"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#EFE8F7",
+      "accent": "#C0303A"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#FDF0EC",
+      "accent": "#8A1A62"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#EFE8F7",
+      "accent": "#1F7A4A"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#FAF7FC",
+      "accent": "#1F7A4A"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#FDF0EC",
+      "accent": "#8A1A62"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FAF7FC",
+      "accent": "#8A1A62"
+     }
+    }
+   },
+   "rhythm": "1 ice · 2 paper · 3 lilac · 4 shell · 5 lilac · 6 paper · 7 shell · 8 paper; never one ground twice in a row; ice on the cover only; no dark slide.",
+   "rejected": "cream-yellow grounds (evening-2026-12-11), mint (postmarket-2026-12-10), dark teal (premarket-2026-12-09), pale sky-blue with a red car (premarket-2026-12-08), cream/tan/espresso earth grounds, sunrise orange, navy as a ground, magenta as small text on a colour.",
+   "approved": [
+    "#221E44",
+    "#4F4A6B",
+    "#DCD6F3",
+    "#B8288A",
+    "#8A1A62",
+    "#FF6F6F",
+    "#C0303A",
+    "#1F7A4A",
+    "#FAF7FC",
+    "#EFE8F7",
+    "#FDF0EC",
+    "rgba(250,247,252,0.92)",
+    "rgba(34,30,68,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Dancing to two kinds of news",
+     "idea": "The editor's bookmark of dancing lines (note: 'is your portfolio dancing to positive / negative news') carries this morning's mixed signal: a deal to cheer and a chip sell-off to flinch at.",
+     "beats": "Label → claim 'Trade deal signed. The chip is cooling.' with 'cooling' in magenta → the art carries the double move → the dek explains it plainly.",
+     "alt": "A bright hand-drawn illustration of looping, dancing lines on pale paper, with the headline 'Trade deal signed. The chip is cooling.'",
+     "art": {
+      "src": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+      "position": "50% 60%"
+     },
+     "label": {
+      "text": "16 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Trade deal signed.",
+       "The chip is *cooling*."
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 940,
+      "size": 92,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "India's US tariff deal is on paper.",
+       "The tech sell-off is not over."
+      ],
+      "x": 60,
+      "y": 1120,
+      "w": 900,
+      "size": 42,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "keep",
+      "language": {
+       "medium": "editor's hand-drawn line illustration, upscaled",
+       "kept": "its looping lines, its flat bright colour and its pale paper",
+       "fresh": "type set in clean bands at top and bottom over plain paper (scrim 0.92 where lines reach), a lilac-magenta palette not used in recent posts"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-13",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-32",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17"
+       ],
+       "chose": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+       "why": "The editor tagged it for this exact situation: a portfolio pulled one way by good news and another by bad. Today has both. The other notes fit only one side (shots-02 is for bad news, shots-36 for a rescue).",
+       "taste": {
+        "from": "20261128-191440-shots-42",
+        "took": "the whole picture as the base: its energetic lines and pale ground"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "A chip on ice, a deal under seal",
+     "idea": "A literal studio still life: a bare computer chip melting into an ice cube (the AI trade cooling) next to a signed page with a magenta wax seal (the tariff deal on paper). Both halves of the headline are in one frame.",
+     "beats": "Label → claim → chip on ice at the centre, signed seal at the lower right → dek on plain backdrop at the bottom.",
+     "alt": "Studio photograph of a silicon chip on a melting ice cube beside a signed document with a magenta wax seal, on a pale lilac backdrop.",
+     "art": {
+      "prompt": "real studio still-life photograph, seamless ice-lilac backdrop, a bare silicon computer chip resting on a melting clear ice cube with frost and droplets in the centre of the frame, at lower right a signed paper document with a magenta wax seal and a fountain pen, hard soft-box key light from top left, crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain, generous plain empty backdrop in the top third and bottom sixth; no text, no letters, no logos, no numbers, no people, no hands, no flags",
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "16 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Trade deal signed.",
+       "The chip is *cooling*."
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 940,
+      "size": 92,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "India's US tariff deal is on paper.",
+       "The tech sell-off is not over."
+      ],
+      "x": 60,
+      "y": 1120,
+      "w": 900,
+      "size": 42,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "the taste sheet's single-object studio pictures: one hero object, a plain colour backdrop, a crisp shadow",
+       "fresh": "ice, frost and a wax seal, which no recent post has used; an ice-lilac backdrop"
+      },
+      "artwork": {
+       "offered": [
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-32",
+        "20261128-191440-shots-02"
+       ],
+       "chose": null,
+       "why": "The wild option shows the news literally in a medium the recent posts have not used (they were illustrated scenes and comic portraits).",
+       "taste": {
+        "from": "20261128-191440-shots-24",
+        "took": "the single sculpted object on a flat colour field with a soft studio shadow"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The editor's own bookmark, tagged for 'positive / negative news', fits a two-sided morning. It keeps the house above the 60% bookmark-cover share, and its light line art suits the new lilac palette. Option c is the backup if the art's lines crowd the type bands."
+  },
+  "strategy": "**The idea.** One morning, two pulls. The India–US deal is signed (17% for India against 20% for China and Vietnam), and the AI/chip trade cooled again overnight (S&P −1.3%, Nasdaq 100 −0.9%, Dow ≈ −800 points). The cover headline holds both sides; 'cooling' is the tension word.\n\n**Why this picture.** Cover a uses the editor's dancing-lines bookmark, which they tagged for a portfolio 'dancing to positive / negative news'. That is today. Cover c says it literally: a chip melting on ice beside a document under a magenta seal.\n\n**Palette story.** An ice-lilac chill for the cooling chip. Magenta, taken from p0461 and pushed deeper, marks the deal's winners and the word 'cooling'. Coral-red, darkened from p0464, carries the falls; green, darkened from p0456, carries the rises. Grounds are paper, lilac and a pale shrimp-shell pink taken from the seafood exporters who win from the deal, cool and light. They are new against the recent sheet: not the cream-yellow, mint, dark teal or sky-blue of the last five posts.\n\n**The series (slides 2–8).**\n- 2 Set-up (paper): Nifty 25,900.60 and −0.12% in coral; 'about 25,885' GIFT Nifty in ink. Small line motif from the cover in a corner.\n- 3 Overnight (lilac): S&P −1.3%, Nasdaq 100 −0.9% and Dow ≈ −800 points in coral. A crop of the cover's line figure, tinted ice-lilac (the chill reaching it).\n- 4 The deal (shell): 17% set big in magenta accent text; 'the paperwork is not' points to the unfinished EU pact.\n- 5 Two doors (lilac): a tariff ladder of 17% India, 20% China/Vietnam, 18% Bangladesh/Indonesia, 15% EU/Japan, 10% UK, with India's rung in magenta.\n- 6 Stocks (paper): Coastal +11.21%, Apex +10.21%, Avanti +5.58% and Oracle +9.4% in green.\n- 7 Watch list (shell): open 9:15 am IST, US retail sales, the Brussels signing.\n- 8 Follow card (paper): 'Tomorrow's open, read before 9:15.' with one magenta stroke from the cover.\n\n**Slide-3 character echo.** The cover's central dancing line-figure comes back on slide 3, cropped close and washed in ice-lilac: the same figure now in the cold. On cover c, the echo is the chip on ice in close-up.\n\n**Rules.** Ink type throughout. Magenta is object paint or display text only. No dark slide, and no ground twice in a row."
+ },
+ "problems": [
+  "Seed copied whole · p0461 (3 tokens) — reshape it: keep at most 2 of its colours, build the rest from the story"
+ ],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 78,
+   "chars_in": 19025,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.2,
+       "session_pct": 3.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 8109,
+        "cache_read": 15127,
+        "cache_write": 19251,
+        "total": 42493
+       },
+       "turns": 6,
+       "session_left_after": 22,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 42493,
+         "weight": 0.3192374,
+         "detail": {
+          "input": 6,
+          "cache_read": 15127,
+          "cache_write": 19251,
+          "output": 8109
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19251,
+      "cache_read_input_tokens": 15127,
+      "output_tokens": 8109,
+      "output_tokens_details": {
+       "thinking_tokens": 2031
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 19251,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 7822,
+        "cache_read_input_tokens": 13426,
+        "cache_creation_input_tokens": 7526,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7526
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3192374,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8109,
+       "cacheReadInputTokens": 15127,
+       "cacheCreationInputTokens": 19251,
+       "webSearchRequests": 0,
+       "costUSD": 0.3192374,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2031,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 19251,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "c: an editor picture (studio/artwork/bm-20261128-191440-shots-42/01.jpg) is the base, so it must be art.src (kept, upscaled by the engine), not a Seedream reference: a generated reimagine fails 'Editor art kept' (E-086)",
+    "Seed copied whole · p0461 (3 tokens) — reshape it: keep at most 2 of its colours, build the rest from the story"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 59,
+   "chars_in": 13943,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 0.9,
+       "session_pct": 2.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 7761,
+        "cache_read": 649,
+        "cache_write": 8459,
+        "total": 16871
+       },
+       "turns": 1,
+       "session_left_after": 20,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 16871,
+         "weight": 0.2230298,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 8459,
+          "output": 7761
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8459,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 7761,
+      "output_tokens_details": {
+       "thinking_tokens": 1707
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8459,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 7761,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 8459,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 8459
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.2230298,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 7761,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 8459,
+       "webSearchRequests": 0,
+       "costUSD": 0.2230298,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 1707,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 8459,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"Two opposite pulls on the open: a trade deal signed (good news for Indian exporters) and an AI/chip sell-off on Wall Street that is not over. The palette is a cool lilac-pink morning: a chilly lilac for the cooling chip, one hot magenta for the deal's winners, and coral-red for the overnight falls.\",\"news\":\"Pre-market 16 Dec: Nifty 50 closed at 25,900.60 on 15 Dec, −0.12%. GIFT Nifty was about 25,885 at 6:35 am IST. Overnight the S&P 500 fell 1.3%, the Nasdaq 100 −0.9% and the Dow about −800 points. The India–US interim deal was signed in Miami: a 17% US tariff on eligible Indian goods against 20% on China and Vietnam. Coastal Corporation rose 11.21%, Apex Frozen Foods 10.21% and Oracle 9.4%.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 (note: 'is your portfolio dancing to positive / negative news'): bright looping hand-drawn lines on a pale ground. It sets the lively, mixed-signal tone; the palette stays light and clean so the art's own colours lead.\",\"sector\":\"magenta = the deal's winners (seafood and textile exporters), used as object paint and the tension word; coral-red = the falls (S&P −1.3%, Nasdaq 100 −0.9%, Dow); green = the rises (Coastal +11.21%, Apex +10.21%, Avanti +5.58%, Oracle +9.4%).\",\"moment\":\"pre-market, before 9:15 am: cool, even early light, no sunrise orange and no night blue.\",\"hook_word\":\"'cooling' in deep magenta on paper (8.2:1); ink claim on paper 15.8:1; coral-red falls on paper 5.3:1; green rises on paper about 5.0:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0461\",\"p0464\",\"p0456\"],\"how\":\"p0461: navy 15173D shifted violet and lightened to the ink 221E44; magenta 982598 pushed redder and deeper to 8A1A62 for accent text and brighter to B8288A for object paint; pink E491C9 washed to the blush FBE9F1; its F1E9E9 refused (it reads as cream). p0464: coral FA5C5C darkened to C0303A for falls and kept bright as FF6F6F for object paint; its yellows refused (evening-2026-12-11 cream-yellow is resting). p0456: green A8DF8E darkened to 1F7A4A for rises; its pinks refused. Paper FAF7FC, lilac EFE8F7, ice-lilac DCD6F3 and soft ink 4F4A6B are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"ice-lilac-magenta-deal\",\"accent\":\"#B8288A\",\"accent_text\":\"#8A1A62\",\"accent_hi\":\"#FF6F6F\",\"counter\":\"#1F7A4A\",\"counter_text\":\"#1F7A4A\",\"counter_hi\":\"#1F7A4A\",\"gain\":\"#1F7A4A\",\"loss\":\"#C0303A\",\"ground\":[\"#FAF7FC\",\"#EFE8F7\",\"#FBE9F1\"],\"base\":\"#FAF7FC\",\"type\":\"#221E44\",\"type_soft\":\"#4F4A6B\",\"scrim\":\"rgba(250,247,252,0.92)\",\"hairline\":\"rgba(34,30,68,0.16)\",\"roles\":{\"ice\":{\"hex\":\"#DCD6F3\",\"role\":\"cover FIELD only (the cooling chill; option c's backdrop). Ink 11.9:1, soft 5.6:1. Not used as a slide 2–8 ground.\"},\"magenta\":{\"hex\":\"#B8288A\",\"role\":\"OBJECT paint: the deal's winners, the label chip, one ribbon or seal in option c. Never small text on it, never a full ground.\"},\"coral\":{\"hex\":\"#C0303A\",\"role\":\"every fall as text (S&P −1.3%, Nasdaq 100 −0.9%, Dow ≈ −800 pts, Nifty −0.12%) on light grounds (≥ 5.0:1).\"}},\"chromeColors\":{\"swipe\":\"#221E44\",\"wordmark\":\"#221E44\",\"date\":\"#221E44\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px clear of busy lines (crop or scrim at 0.92). Cover c: the top 124 px sits over plain ice-lilac backdrop.\"},\"explainer\":{\"ground\":[\"#FAF7FC\",\"#EFE8F7\",\"#FBE9F1\"],\"type\":\"#221E44\",\"type_soft\":\"#4F4A6B\",\"accent_role\":\"C0303A for falls\",\"counter_role\":\"1F7A4A for rises\",\"hairline\":\"rgba(34,30,68,0.16)\"},\"seedream\":\"hand-drawn editorial illustration, loose looping bright ink lines, flat colour, pale FAF7FC paper ground with generous empty space at top, magenta B8288A and coral FF6F6F strokes with ice-lilac DCD6F3 shadows; no text, no letters, no logos, no numbers, no flags.\",\"seedream_c\":\"real studio still-life photograph, seamless ice-lilac DCD6F3 backdrop, a bare silicon computer chip resting on a melting clear ice cube with frost and droplets, beside it a signed paper document with a magenta B8288A wax seal and a fountain pen, hard soft-box key light from top left, crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no logos, no numbers, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#DCD6F3\",\"accent\":\"#B8288A\"},\"note\":\"cover a: editor's line art on pale paper, ink claim, 'cooling' in magenta. cover c: chip on ice with the signed paper, ink type on ice-lilac.\"},\"2\":{\"palette\":{\"ground\":\"#FAF7FC\",\"accent\":\"#C0303A\"}},\"3\":{\"palette\":{\"ground\":\"#EFE8F7\",\"accent\":\"#C0303A\"}},\"4\":{\"palette\":{\"ground\":\"#FBE9F1\",\"accent\":\"#8A1A62\"}},\"5\":{\"palette\":{\"ground\":\"#EFE8F7\",\"accent\":\"#1F7A4A\"}},\"6\":{\"palette\":{\"ground\":\"#FAF7FC\",\"accent\":\"#1F7A4A\"}},\"7\":{\"palette\":{\"ground\":\"#FBE9F1\",\"accent\":\"#8A1A62\"}},\"8\":{\"palette\":{\"ground\":\"#FAF7FC\",\"accent\":\"#8A1A62\"}}},\"rhythm\":\"1 ice · 2 paper · 3 lilac · 4 blush · 5 lilac · 6 paper · 7 blush · 8 paper; never one ground twice in a row; ice on the cover only; no dark slide.\",\"rejected\":\"cream-yellow grounds (evening-2026-12-11), mint (postmarket-2026-12-10), dark teal (premarket-2026-12-09), pale sky-blue with a red car (premarket-2026-12-08), cream/tan/espresso earth grounds, sunrise orange, navy as a ground, magenta as small text on a colour.\",\"approved\":[\"#221E44\",\"#4F4A6B\",\"#DCD6F3\",\"#B8288A\",\"#8A1A62\",\"#FF6F6F\",\"#C0303A\",\"#1F7A4A\",\"#FAF7FC\",\"#EFE8F7\",\"#FBE9F1\",\"rgba(250,247,252,0.92)\",\"rgba(34,30,68,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Dancing to two kinds of news\",\"idea\":\"The editor's bookmark of dancing lines (note: 'is your portfolio dancing to positive / negative news') carries this morning's mixed signal: a deal to cheer and a chip sell-off to flinch at.\",\"beats\":\"Label → claim 'Trade deal signed. The chip is cooling.' with 'cooling' in magenta → the art carries the double move → the dek explains it plainly.\",\"alt\":\"A bright hand-drawn illustration of looping, dancing lines on pale paper, with the headline 'Trade deal signed. The chip is cooling.'\",\"art\":{\"src\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"position\":\"50% 60%\"},\"label\":{\"text\":\"16 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Trade deal signed.\",\"The chip is *cooling*.\"],\"x\":60,\"y\":200,\"w\":940,\"size\":92,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"India's US tariff deal is on paper.\",\"The tech sell-off is not over.\"],\"x\":60,\"y\":1120,\"w\":900,\"size\":42,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"keep\",\"language\":{\"medium\":\"editor's hand-drawn line illustration, upscaled\",\"kept\":\"its looping lines, its flat bright colour and its pale paper\",\"fresh\":\"type set in clean bands at top and bottom over plain paper (scrim 0.92 where lines reach), a lilac-magenta palette not used in recent posts\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-02\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-13\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-32\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\"],\"chose\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"why\":\"The editor tagged it for this exact situation: a portfolio pulled one way by good news and another by bad. Today has both. The other notes fit only one side (shots-02 is for bad news, shots-36 for a rescue).\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"the whole picture as the base: its energetic lines and pale ground\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"A chip on ice, a deal under seal\",\"idea\":\"A literal studio still life: a bare computer chip melting into an ice cube (the AI trade cooling) next to a signed page with a magenta wax seal (the tariff deal on paper). Both halves of the headline are in one frame.\",\"beats\":\"Label → claim → chip on ice at the centre, signed seal at the lower right → dek on plain backdrop at the bottom.\",\"alt\":\"Studio photograph of a silicon chip on a melting ice cube beside a signed document with a magenta wax seal, on a pale lilac backdrop.\",\"art\":{\"prompt\":\"real studio still-life photograph, seamless ice-lilac backdrop, a bare silicon computer chip resting on a melting clear ice cube with frost and droplets in the centre of the frame, at lower right a signed paper document with a magenta wax seal and a fountain pen, hard soft-box key light from top left, crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain, generous plain empty backdrop in the top third and bottom sixth; no text, no letters, no logos, no numbers, no people, no hands, no flags\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"16 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Trade deal signed.\",\"The chip is *cooling*.\"],\"x\":60,\"y\":200,\"w\":940,\"size\":92,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"India's US tariff deal is on paper.\",\"The tech sell-off is not over.\"],\"x\":60,\"y\":1120,\"w\":900,\"size\":42,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"the taste sheet's single-object studio pictures: one hero object, a plain colour backdrop, a crisp shadow\",\"fresh\":\"ice, frost and a wax seal, which no recent post has used; an ice-lilac backdrop\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261128-191440-shots-32\",\"20261128-191440-shots-02\"],\"chose\":null,\"why\":\"The wild option shows the news literally in a medium the recent posts have not used (they were illustrated scenes and comic portraits).\",\"taste\":{\"from\":\"20261128-191440-shots-24\",\"took\":\"the single sculpted object on a flat colour field with a soft studio shadow\"}}}}],\"chosen\":\"a\",\"why\":\"The editor's own bookmark, tagged for 'positive / negative news', fits a two-sided morning. It keeps the house above the 60% bookmark-cover share, and its light line art suits the new lilac palette. Option c is the backup if the art's lines crowd the type bands.\"},\"strategy\":\"**The idea.** One morning, two pulls. The India–US deal is signed (17% for India against 20% for China and Vietnam), and the AI/chip trade cooled again overnight (S&P −1.3%, Nasdaq 100 −0.9%, Dow ≈ −800 points). The cover headline holds both sides; 'cooling' is the tension word.\\n\\n**Why this picture.** Cover a uses the editor's dancing-lines bookmark, which they tagged for a portfolio 'dancing to positive / negative news'. That is today. Cover c says it literally: a chip melting on ice beside a document under a magenta seal.\\n\\n**Palette story.** An ice-lilac chill for the cooling chip. Magenta, taken from p0461 and pushed deeper, marks the deal's winners and the word 'cooling'. Coral-red, darkened from p0464, carries the falls; green, darkened from p0456, carries the rises. Grounds are paper, lilac and blush, cool and light. They are new against the recent sheet: not the cream-yellow, mint, dark teal or sky-blue of the last five posts.\\n\\n**The series (slides 2–8).**\\n- 2 Set-up (paper): Nifty 25,900.60 and −0.12% in coral; 'about 25,885' GIFT Nifty in ink. Small line motif from the cover in a corner.\\n- 3 Overnight (lilac): S&P −1.3%, Nasdaq 100 −0.9% and Dow ≈ −800 points in coral. A crop of the cover's line figure, tinted ice-lilac (the chill reaching it).\\n- 4 The deal (blush): 17% set big in magenta accent text; 'the paperwork is not' points to the unfinished EU pact.\\n- 5 Two doors (lilac): a tariff ladder of 17% India, 20% China/Vietnam, 18% Bangladesh/Indonesia, 15% EU/Japan, 10% UK, with India's rung in magenta.\\n- 6 Stocks (paper): Coastal +11.21%, Apex +10.21%, Avanti +5.58% and Oracle +9.4% in green.\\n- 7 Watch list (blush): open 9:15 am IST, US retail sales, the Brussels signing.\\n- 8 Follow card (paper): 'Tomorrow's open, read before 9:15.' with one magenta stroke from the cover.\\n\\n**Slide-3 character echo.** The cover's central dancing line-figure comes back on slide 3, cropped close and washed in ice-lilac: the same figure now in the cold. On cover c, the echo is the chip on ice in close-up.\\n\\n**Rules.** Ink type throughout. Magenta is object paint or display text only. No dark slide, and no ground twice in a row.\"}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"Two opposite pulls on the open: a trade deal signed (good news for Indian exporters) and an AI/chip sell-off on Wall Street that is not over. The palette is a cool lilac-pink morning: a chilly lilac for the cooling chip, one hot magenta for the deal's winners, and coral-red for the overnight falls.\", \"news\": \"Pre-market 16 Dec: Nifty 50 closed at 25,900.60 on 15 Dec, −0.12%. GIFT Nifty was about 25,885 at 6:35 am IST. Overnight the S&P 500 fell 1.3%, the Nasdaq 100 −0.9% and the Dow about −800 points. The India–US interim deal was signed in Miami: a 17% US tariff on eligible Indian goods against 20% on China and Vietnam. Coastal Corporation rose 11.21%, Apex Frozen Foods 10.21% and Oracle 9.4%.\", \"brand\": \"Editor bookmark 20261128-191440-shots-42 (note: 'is your portfolio dancing to positive / negative news'): bright looping hand-drawn lines on a pale ground. It sets the lively, mixed-signal tone; the palette stays light and clean so the art's own colours lead.\", \"sector\": \"magenta = the deal's winners (seafood and textile exporters), used as object paint and the tension word; coral-red = the falls (S&P −1.3%, Nasdaq 100 −0.9%, Dow); green = the rises (Coastal +11.21%, Apex +10.21%, Avanti +5.58%, Oracle +9.4%).\", \"moment\": \"pre-market, before 9:15 am: cool, even early light, no sunrise orange and no night blue.\", \"hook_word\": \"'cooling' in deep magenta on paper (8.2:1); ink claim on paper 15.8:1; coral-red falls on paper 5.3:1; green rises on paper about 5.0:1.\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0461\", \"p0464\", \"p0456\"], \"how\": \"p0461: navy 15173D shifted violet and lightened to the ink 221E44; magenta 982598 pushed redder and deeper to 8A1A62 for accent text and brighter to B8288A for object paint; its pink E491C9 and its F1E9E9 refused (only 2 of its colours kept). p0464: coral FA5C5C darkened to C0303A for falls and kept bright as FF6F6F for object paint; its yellows refused (evening-2026-12-11 cream-yellow is resting). p0456: green A8DF8E darkened to 1F7A4A for rises; its pinks refused. Paper FAF7FC, lilac EFE8F7, ice-lilac DCD6F3 and soft ink 4F4A6B are mine. Shell FDF0EC is built from the story: the pale shrimp-shell pink of the seafood exporters (Coastal, Apex, Avanti) who win from the deal; coral on it 5.0:1, magenta text 7.9:1. No seed has more than one token within ΔE 6.\"}, \"theme\": \"ice-lilac-magenta-deal\", \"accent\": \"#B8288A\", \"accent_text\": \"#8A1A62\", \"accent_hi\": \"#FF6F6F\", \"counter\": \"#1F7A4A\", \"counter_text\": \"#1F7A4A\", \"counter_hi\": \"#1F7A4A\", \"gain\": \"#1F7A4A\", \"loss\": \"#C0303A\", \"ground\": [\"#FAF7FC\", \"#EFE8F7\", \"#FDF0EC\"], \"base\": \"#FAF7FC\", \"type\": \"#221E44\", \"type_soft\": \"#4F4A6B\", \"scrim\": \"rgba(250,247,252,0.92)\", \"hairline\": \"rgba(34,30,68,0.16)\", \"roles\": {\"ice\": {\"hex\": \"#DCD6F3\", \"role\": \"cover FIELD only (the cooling chill; option c's backdrop). Ink 11.9:1, soft 5.6:1. Not used as a slide 2–8 ground.\"}, \"magenta\": {\"hex\": \"#B8288A\", \"role\": \"OBJECT paint: the deal's winners, the label chip, one ribbon or seal in option c. Never small text on it, never a full ground.\"}, \"coral\": {\"hex\": \"#C0303A\", \"role\": \"every fall as text (S&P −1.3%, Nasdaq 100 −0.9%, Dow ≈ −800 pts, Nifty −0.12%) on light grounds (≥ 5.0:1).\"}}, \"chromeColors\": {\"swipe\": \"#221E44\", \"wordmark\": \"#221E44\", \"date\": \"#221E44\", \"note\": \"Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px clear of busy lines (crop or scrim at 0.92). Cover c: the top 124 px sits over plain ice-lilac backdrop.\"}, \"explainer\": {\"ground\": [\"#FAF7FC\", \"#EFE8F7\", \"#FDF0EC\"], \"type\": \"#221E44\", \"type_soft\": \"#4F4A6B\", \"accent_role\": \"C0303A for falls\", \"counter_role\": \"1F7A4A for rises\", \"hairline\": \"rgba(34,30,68,0.16)\"}, \"seedream\": \"hand-drawn editorial illustration, loose looping bright ink lines, flat colour, pale FAF7FC paper ground with generous empty space at top, magenta B8288A and coral FF6F6F strokes with ice-lilac DCD6F3 shadows; no text, no letters, no logos, no numbers, no flags.\", \"seedream_c\": \"real studio still-life photograph, seamless ice-lilac DCD6F3 backdrop, a bare silicon computer chip resting on a melting clear ice cube with frost and droplets, beside it a signed paper document with a magenta B8288A wax seal and a fountain pen, hard soft-box key light from top left, crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no logos, no numbers, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#DCD6F3\", \"accent\": \"#B8288A\"}, \"note\": \"cover a: editor's line art on pale paper, ink claim, 'cooling' in magenta. cover c: chip on ice with the signed paper, ink type on ice-lilac.\"}, \"2\": {\"palette\": {\"ground\": \"#FAF7FC\", \"accent\": \"#C0303A\"}}, \"3\": {\"palette\": {\"ground\": \"#EFE8F7\", \"accent\": \"#C0303A\"}}, \"4\": {\"palette\": {\"ground\": \"#FDF0EC\", \"accent\": \"#8A1A62\"}}, \"5\": {\"palette\": {\"ground\": \"#EFE8F7\", \"accent\": \"#1F7A4A\"}}, \"6\": {\"palette\": {\"ground\": \"#FAF7FC\", \"accent\": \"#1F7A4A\"}}, \"7\": {\"palette\": {\"ground\": \"#FDF0EC\", \"accent\": \"#8A1A62\"}}, \"8\": {\"palette\": {\"ground\": \"#FAF7FC\", \"accent\": \"#8A1A62\"}}}, \"rhythm\": \"1 ice · 2 paper · 3 lilac · 4 shell · 5 lilac · 6 paper · 7 shell · 8 paper; never one ground twice in a row; ice on the cover only; no dark slide.\", \"rejected\": \"cream-yellow grounds (evening-2026-12-11), mint (postmarket-2026-12-10), dark teal (premarket-2026-12-09), pale sky-blue with a red car (premarket-2026-12-08), cream/tan/espresso earth grounds, sunrise orange, navy as a ground, magenta as small text on a colour.\", \"approved\": [\"#221E44\", \"#4F4A6B\", \"#DCD6F3\", \"#B8288A\", \"#8A1A62\", \"#FF6F6F\", \"#C0303A\", \"#1F7A4A\", \"#FAF7FC\", \"#EFE8F7\", \"#FDF0EC\", \"rgba(250,247,252,0.92)\", \"rgba(34,30,68,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"Dancing to two kinds of news\", \"idea\": \"The editor's bookmark of dancing lines (note: 'is your portfolio dancing to positive / negative news') carries this morning's mixed signal: a deal to cheer and a chip sell-off to flinch at.\", \"beats\": \"Label → claim 'Trade deal signed. The chip is cooling.' with 'cooling' in magenta → the art carries the double move → the dek explains it plainly.\", \"alt\": \"A bright hand-drawn illustration of looping, dancing lines on pale paper, with the headline 'Trade deal signed. The chip is cooling.'\", \"art\": {\"src\": \"studio/artwork/bm-20261128-191440-shots-42/01.jpg\", \"position\": \"50% 60%\"}, \"label\": {\"text\": \"16 December · Open\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Trade deal signed.\", \"The chip is *cooling*.\"], \"x\": 60, \"y\": 200, \"w\": 940, \"size\": 92, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"India's US tariff deal is on paper.\", \"The tech sell-off is not over.\"], \"x\": 60, \"y\": 1120, \"w\": 900, \"size\": 42, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"keep\", \"language\": {\"medium\": \"editor's hand-drawn line illustration, upscaled\", \"kept\": \"its looping lines, its flat bright colour and its pale paper\", \"fresh\": \"type set in clean bands at top and bottom over plain paper (scrim 0.92 where lines reach), a lilac-magenta palette not used in recent posts\"}, \"artwork\": {\"offered\": [\"20261126-214040-shots\", \"20261128-191440-shots-02\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-13\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-32\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-36\", \"20261128-191440-shots-38\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-09\", \"20261130-173110-shots-10\", \"20261130-173110-shots-11\", \"20261130-173110-shots-12\", \"20261130-173110-shots-13\", \"20261130-173110-shots-14\", \"20261130-173110-shots-16\", \"20261130-173110-shots-17\"], \"chose\": \"studio/artwork/bm-20261128-191440-shots-42/01.jpg\", \"why\": \"The editor tagged it for this exact situation: a portfolio pulled one way by good news and another by bad. Today has both. The other notes fit only one side (shots-02 is for bad news, shots-36 for a rescue).\", \"taste\": {\"from\": \"20261128-191440-shots-42\", \"took\": \"the whole picture as the base: its energetic lines and pale ground\"}}}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"A chip on ice, a deal under seal\", \"idea\": \"A literal studio still life: a bare computer chip melting into an ice cube (the AI trade cooling) next to a signed page with a magenta wax seal (the tariff deal on paper). Both halves of the headline are in one frame.\", \"beats\": \"Label → claim → chip on ice at the centre, signed seal at the lower right → dek on plain backdrop at the bottom.\", \"alt\": \"Studio photograph of a silicon chip on a melting ice cube beside a signed document with a magenta wax seal, on a pale lilac backdrop.\", \"art\": {\"prompt\": \"real studio still-life photograph, seamless ice-lilac backdrop, a bare silicon computer chip resting on a melting clear ice cube with frost and droplets in the centre of the frame, at lower right a signed paper document with a magenta wax seal and a fountain pen, hard soft-box key light from top left, crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain, generous plain empty backdrop in the top third and bottom sixth; no text, no letters, no logos, no numbers, no people, no hands, no flags\", \"size\": \"1280x1600\", \"position\": \"50% 50%\"}, \"label\": {\"text\": \"16 December · Open\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Trade deal signed.\", \"The chip is *cooling*.\"], \"x\": 60, \"y\": 200, \"w\": 940, \"size\": 92, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"India's US tariff deal is on paper.\", \"The tech sell-off is not over.\"], \"x\": 60, \"y\": 1120, \"w\": 900, \"size\": 42, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real studio still-life photograph\", \"kept\": \"the taste sheet's single-object studio pictures: one hero object, a plain colour backdrop, a crisp shadow\", \"fresh\": \"ice, frost and a wax seal, which no recent post has used; an ice-lilac backdrop\"}, \"artwork\": {\"offered\": [\"20261128-191440-shots-42\", \"20261128-191440-shots-32\", \"20261128-191440-shots-02\"], \"chose\": null, \"why\": \"The wild option shows the news literally in a medium the recent posts have not used (they were illustrated scenes and comic portraits).\", \"taste\": {\"from\": \"20261128-191440-shots-24\", \"took\": \"the single sculpted object on a flat colour field with a soft studio shadow\"}}}}], \"chosen\": \"a\", \"why\": \"The editor's own bookmark, tagged for 'positive / negative news', fits a two-sided morning. It keeps the house above the 60% bookmark-cover share, and its light line art suits the new lilac palette. Option c is the backup if the art's lines crowd the type bands.\"}, \"strategy\": \"**The idea.** One morning, two pulls. The India–US deal is signed (17% for India against 20% for China and Vietnam), and the AI/chip trade cooled again overnight (S&P −1.3%, Nasdaq 100 −0.9%, Dow ≈ −800 points). The cover headline holds both sides; 'cooling' is the tension word.\\n\\n**Why this picture.** Cover a uses the editor's dancing-lines bookmark, which they tagged for a portfolio 'dancing to positive / negative news'. That is today. Cover c says it literally: a chip melting on ice beside a document under a magenta seal.\\n\\n**Palette story.** An ice-lilac chill for the cooling chip. Magenta, taken from p0461 and pushed deeper, marks the deal's winners and the word 'cooling'. Coral-red, darkened from p0464, carries the falls; green, darkened from p0456, carries the rises. Grounds are paper, lilac and a pale shrimp-shell pink taken from the seafood exporters who win from the deal, cool and light. They are new against the recent sheet: not the cream-yellow, mint, dark teal or sky-blue of the last five posts.\\n\\n**The series (slides 2–8).**\\n- 2 Set-up (paper): Nifty 25,900.60 and −0.12% in coral; 'about 25,885' GIFT Nifty in ink. Small line motif from the cover in a corner.\\n- 3 Overnight (lilac): S&P −1.3%, Nasdaq 100 −0.9% and Dow ≈ −800 points in coral. A crop of the cover's line figure, tinted ice-lilac (the chill reaching it).\\n- 4 The deal (shell): 17% set big in magenta accent text; 'the paperwork is not' points to the unfinished EU pact.\\n- 5 Two doors (lilac): a tariff ladder of 17% India, 20% China/Vietnam, 18% Bangladesh/Indonesia, 15% EU/Japan, 10% UK, with India's rung in magenta.\\n- 6 Stocks (paper): Coastal +11.21%, Apex +10.21%, Avanti +5.58% and Oracle +9.4% in green.\\n- 7 Watch list (shell): open 9:15 am IST, US retail sales, the Brussels signing.\\n- 8 Follow card (paper): 'Tomorrow's open, read before 9:15.' with one magenta stroke from the cover.\\n\\n**Slide-3 character echo.** The cover's central dancing line-figure comes back on slide 3, cropped close and washed in ice-lilac: the same figure now in the cold. On cover c, the echo is the chip on ice in close-up.\\n\\n**Rules.** Ink type throughout. Magenta is object paint or display text only. No dark slide, and no ground twice in a row.\"}"
+   ],
+   "problems_found": [
+    "Seed copied whole · p0461 (3 tokens) — reshape it: keep at most 2 of its colours, build the rest from the story"
+   ]
+  }
+ ]
+}

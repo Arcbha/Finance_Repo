@@ -1,0 +1,394 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A flat close with the heat still on. The index sat level while prices kept climbing. The colours set a cool steam-lavender calm against one hot tomato flame for the prices.",
+    "news": "Post-market 17 Dec: Sensex 83,525.82, −0.01% (prev 83,537.32); November CPI 6.17%, food 9.04%, 13th straight rise, above RBI's 6% upper limit; rupee 92.41 early vs 92.13; Patanjali Foods about −9% to ₹300 despite a ₹965 crore buyback at up to ₹400.",
+    "brand": "Option a uses editor bookmark 20261128-191440-shots-47 ('Who scared them, market or your portfolio today'), the editor's own frame for an on-edge market, with its flat-ink poster language. Option c is a studio still life, a medium that hasn't appeared on the last five posts.",
+    "sector": "tomato red = prices/heat (CPI, food) as object paint, and brick for every fall as text (rupee, Patanjali, −0.01%). Plum = the steady index (counter, level, flat). Green only for the buyback's ₹400 offer price, which sat above where the stock traded.",
+    "moment": "post-market under even studio light: no sunset, no dusk, no night sky. The day ended flat, so the light stays flat.",
+    "hook_word": "claim in ink on the lavender backdrop (≈14:1); 'boiling' in brick B4232F on lavender ≥ 96 px (5.3:1); falls in brick on light grounds as text."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0541",
+     "p0016"
+    ],
+    "how": "p0541: plum 6D597A deepened to 5A3D78 (counter, the level index) and washed to lavender ECE7F4 (a light ground) and DCD6E8 (cover c backdrop); coral E56B6F pushed hotter to tomato E4574F (object paint: flame, cooker heat) and darkened to brick B4232F for falls; its slate 355070, rose B56576 and peach EAAC8B refused (peach drifts to the resting cream). p0016: green 06D6A0 darkened to 08694F (gain, 5.5:1 on lavender) and washed to aqua E2F4F1 (a light ground); its FFD166 yellow refused (evening-2026-12-11's butter ground), 073B4C refused (premarket-2026-12-09's dark teal), 118AB2 refused (evening-2026-12-16's cobalt). Paper F7F7F9, ink and soft are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "steam-lavender-flat-boil",
+   "accent": "#E4574F",
+   "accent_text": "#B4232F",
+   "accent_hi": "#F06A5A",
+   "counter": "#5A3D78",
+   "counter_text": "#5A3D78",
+   "counter_hi": "#7A5C9E",
+   "gain": "#08694F",
+   "loss": "#B4232F",
+   "ground": [
+    "#F7F7F9",
+    "#ECE7F4",
+    "#E2F4F1"
+   ],
+   "base": "#F7F7F9",
+   "type": "#17162A",
+   "type_soft": "#4A4860",
+   "scrim": "rgba(247,247,249,0.92)",
+   "hairline": "rgba(23,22,42,0.16)",
+   "roles": {
+    "steam": {
+     "hex": "#DCD6E8",
+     "role": "cover FIELD only (option c's seamless backdrop, option a's text panels). Ink 12.4:1, soft 5.9:1, brick display ≥ 96 px (4.6:1). Not a slide 2–8 ground, so the cover stays special."
+    },
+    "tomato": {
+     "hex": "#E4574F",
+     "role": "OBJECT paint only: the gas flame's warm glow and the cooker's whistle weight in option c, one chip behind the date label (ink 5.6:1). Never small text, never a ground."
+    },
+    "brick": {
+     "hex": "#B4232F",
+     "role": "every fall and every price rise as text: −0.01%, 6.17%, 9.04%, 92.41, −9%, ₹300 (≥ 5.3:1 on all three grounds)."
+    },
+    "plum": {
+     "hex": "#5A3D78",
+     "role": "the level index: the spirit-level bubble mark, the flat-line rule on slide 2, the section numbers (9:1 on lavender)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#17162A",
+    "wordmark": "#17162A",
+    "date": "#17162A",
+    "note": "Ink chrome on every slide, no box behind Swipe (E-092). Cover c: the top 124 px is plain lavender seamless backdrop, no steam reaching it. Cover a: the top 124 px of shots-47 sits under a 0.92 steam scrim if the art is busy there, so ink clears 4.5:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#F7F7F9",
+     "#ECE7F4",
+     "#E2F4F1"
+    ],
+    "type": "#17162A",
+    "type_soft": "#4A4860",
+    "accent_role": "B4232F for falls and price rises",
+    "counter_role": "5A3D78 for the flat index, 08694F only for the ₹400 buyback price",
+    "hairline": "rgba(23,22,42,0.16)"
+   },
+   "seedream": "bold flat-colour editorial poster illustration, thick confident ink outlines, two-tone cel shading, fine risograph grain and slight misregistration; backdrop lavender ECE7F4, heat and steam accents tomato E4574F, steady elements plum 5A3D78; no cream, no tan, no yellow sky, no dark teal; no text, no letters, no numbers, no logos, no flags.",
+   "seedream_c": "real studio still-life photograph, plain seamless lavender-grey backdrop DCD6E8, soft even top light with one crisp contact shadow, 85 mm lens at counter height, shallow focus, fine film grain; brushed-steel pressure cooker, blue-and-tomato E4574F gas flame, one plum-bodied spirit level; no text, no letters, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#DCD6E8",
+      "accent": "#E4574F"
+     },
+     "note": "cover c: cooker + level on lavender backdrop, ink claim, 'boiling' in brick. cover a: shots-47 with steam-scrim panels"
+    },
+    "2": {
+     "palette": {
+      "ground": "#F7F7F9",
+      "accent": "#5A3D78"
+     },
+     "note": "Sensex 83,525.82 −0.01% with a plum flat line; say the Nifty close is unconfirmed, no Nifty figures"
+    },
+    "3": {
+     "palette": {
+      "ground": "#ECE7F4",
+      "accent": "#B4232F"
+     },
+     "note": "CPI 6.17% vs the 6% line; the cooker returns, whistle up"
+    },
+    "4": {
+     "palette": {
+      "ground": "#E2F4F1",
+      "accent": "#B4232F"
+     },
+     "note": "rupee 92.41 vs 92.13, early trade"
+    },
+    "5": {
+     "palette": {
+      "ground": "#F7F7F9",
+      "accent": "#B4232F"
+     },
+     "note": "real photo of Baba Ramdev (assets/leaders/ramdev-x4.png); ₹400 buyback price in green, ₹300 in brick"
+    },
+    "6": {
+     "palette": {
+      "ground": "#ECE7F4",
+      "accent": "#B4232F"
+     },
+     "note": "food 9.04% vs CPI 6.17%; the CPI breakdown also lists rural 6.74% and urban 5.46%, but slide 6 calls food 'the fastest of the three'. Confirm which three figures the slide means"
+    },
+    "7": {
+     "palette": {
+      "ground": "#E2F4F1",
+      "accent": "#5A3D78"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F7F7F9",
+      "accent": "#B4232F"
+     }
+    }
+   },
+   "rhythm": "1 steam · 2 paper · 3 lavender · 4 aqua · 5 paper · 6 lavender · 7 aqua · 8 paper; never one ground twice in a row; steam on the cover only; no dark slide.",
+   "rejected": "butter yellow (evening-2026-12-11), pale pink and cobalt blue (evening-2026-12-16), navy and blue-white (midday-2026-12-11), sage green and apple red (postmarket-2026-12-10), dark teal and saffron (premarket-2026-12-09), cream/tan/espresso earth grounds (gate), sunset or dusk light, tomato as a ground or small text.",
+   "approved": [
+    "#17162A",
+    "#4A4860",
+    "#DCD6E8",
+    "#E4574F",
+    "#F06A5A",
+    "#B4232F",
+    "#5A3D78",
+    "#7A5C9E",
+    "#08694F",
+    "#F7F7F9",
+    "#ECE7F4",
+    "#E2F4F1",
+    "rgba(247,247,249,0.92)",
+    "rgba(23,22,42,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Who scared the market today",
+     "idea": "The editor's own 'who scared them' bookmark stands for an investor on edge. The headline names what scared them: prices, not the index.",
+     "beats": "label → claim (flat index, investors on edge) → picture (the scare) → dek (13th month of rises, rupee past 92, Patanjali down)",
+     "alt": "The editor's illustrated poster of a startled figure, with the headline about a flat Nifty and investors on edge.",
+     "art": {
+      "src": "studio/artwork/bm-20261128-191440-shots-47/01.jpg",
+      "position": "50% 40%"
+     },
+     "label": {
+      "text": "17 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Nifty went flat.",
+       "Prices kept investors",
+       "on *edge*."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 900,
+      "size": 88,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Prices rose for a 13th month.",
+       "The rupee slid past 92.",
+       "Patanjali fell about 9%."
+      ],
+      "x": 60,
+      "y": 1090,
+      "w": 760,
+      "size": 42,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "keep",
+      "language": {
+       "medium": "the bookmark's flat-ink poster illustration, upscaled",
+       "kept": "the figure, its line weight and its scare",
+       "fresh": "steam-lavender scrim panels behind claim and dek, brick on the one word 'edge'"
+      },
+      "artwork": {
+       "offered": [
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-19",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-34"
+       ],
+       "chose": "studio/artwork/bm-20261128-191440-shots-47/01.jpg",
+       "why": "Its note ('Who scared them, market or your portfolio today') matches a market on edge about prices. shots-19 ('things not making sense') fits less, and shots-34's CEO caricature would stand in for a real leader, who appears as a real photo on slide 5.",
+       "taste": {
+        "from": "20261128-191440-shots-47",
+        "took": "the frightened-figure gesture and flat ink language"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The level stays flat, the cooker boils",
+     "idea": "A spirit level rests on a whistling pressure cooker. The bubble sits dead centre (the flat close) while the pot underneath builds steam (prices, food up 9.04%).",
+     "beats": "label → claim (still vs boiling) → picture (level on a steaming cooker) → dek (13th month, rupee past 92)",
+     "alt": "Studio photo of a steel pressure cooker on a blue gas flame, steam escaping its whistle, with a plum spirit level lying perfectly level on its lid.",
+     "art": {
+      "prompt": "real studio still-life photograph of a brushed-steel Indian pressure cooker on a small gas burner with a blue flame tinged tomato-red, a jet of white steam rising from its whistle, a plum-coloured spirit level lying on the lid with its bubble exactly centred; subject in the lower 55% of the frame, upper 40% plain seamless lavender-grey backdrop DCD6E8 with no steam reaching the top; soft even top light, one crisp contact shadow, 85 mm lens at counter height, shallow focus, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.",
+      "size": "1280x1600",
+      "position": "50% 60%"
+     },
+     "label": {
+      "text": "17 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Nifty stood still.",
+       "Prices kept *boiling*."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 960,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "The market barely moved. Prices rose for a",
+       "13th month, and the rupee slipped past 92."
+      ],
+      "x": 60,
+      "y": 1140,
+      "w": 960,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "the house's one-object metaphor and its single hot accent",
+       "fresh": "a kitchen pressure cooker and spirit level on a lavender seamless backdrop; no still life, cooker or level on the recent sheet"
+      },
+      "artwork": {
+       "offered": [
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-19",
+        "20261128-191440-shots-42"
+       ],
+       "chose": null,
+       "why": "The wild option shows the news literally: the household pot is the inflation and the level is the flat index, which no bookmark shows.",
+       "taste": {
+        "from": "20261128-191440-shots-23",
+        "took": "a single everyday object lit as a hero on a plain field"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "c",
+   "why": "Option c tells the whole story in one picture: the level (flat index) sits on the boiling cooker (food prices up 9.04%, CPI 6.17%). Its claim contrasts 'still' with 'boiling', and the kitchen object is what households feel. Option a carries the editor's taste well but shows only fear, not prices."
+  },
+  "strategy": "## Idea\nA flat close with the heat still on. The index went nowhere (Sensex −0.01%) while prices rose for a 13th month. The picture holds both: **a spirit level resting perfectly flat on a whistling pressure cooker**.\n\n## Why this picture tells the news\n- The level's centred bubble = the flat close. Its plum colour is the steady index.\n- The cooker = household prices. The steam = November CPI 6.17%, food 9.04%, past the RBI's 6% limit.\n- Investors are 'on edge' because the steam is building under a calm surface.\n- Option a (editor bookmark shots-47, 'who scared them') is the taste-led alternative: the scare, with the headline naming prices.\n\n## Palette story\n- From p0541 and p0016, reshaped. Steam-lavender DCD6E8 for the cover field; lavender ECE7F4 and aqua E2F4F1 as slide grounds; paper F7F7F9.\n- Tomato E4574F is object paint only: flame, whistle, date chip.\n- Brick B4232F is the text colour for every fall and every price rise.\n- Plum 5A3D78 is the flat index; green 08694F only for the ₹400 buyback price.\n- Resting from the recent sheet: butter yellow, pale pink, cobalt, navy, sage, dark teal, saffron.\n\n## Series: what each slide carries from the cover\n- Every slide: a small plum spirit-level bubble as the section mark, set on a thin flat hairline.\n- Slide 2: Sensex 83,525.82, −0.01% on a plum flat line. Say the Nifty close is unconfirmed and use no Nifty figures.\n- Slide 3: the cooker returns (see the echo below).\n- Slide 4: rupee 92.41 vs 92.13 in brick, labelled early trade.\n- Slide 5: the real photo of Baba Ramdev (assets/leaders/ramdev-x4.png), never AI. ₹400 buyback price in green, ₹300 in brick, about −9%.\n- Slide 6: food 9.04% as the tallest bar against CPI 6.17%. Rural 6.74% and urban 5.46% are also verified, but the copy says 'the fastest of the three', so confirm which three it means.\n- Slide 7: three watch items, each with the bubble mark.\n- Slide 8: paper ground with a small level, dead flat. No dark follow card.\n\n## Slide-3 character echo\nThe same steel cooker returns on slide 3, cropped tight. Its whistle is up and the steam crosses a thin brick line marked 6% (the RBI's upper limit), with 6.17% in brick above it. The level is gone from the lid: once prices pass the line, the calm on top no longer holds."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 89,
+   "chars_in": 16893,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.4,
+       "session_pct": 3.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 9308,
+        "cache_read": 13894,
+        "cache_write": 18021,
+        "total": 41229
+       },
+       "turns": 6,
+       "session_left_after": 8,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 41229,
+         "weight": 0.3331308,
+         "detail": {
+          "input": 6,
+          "cache_read": 13894,
+          "cache_write": 18021,
+          "output": 9308
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 18021,
+      "cache_read_input_tokens": 13894,
+      "output_tokens": 9308,
+      "output_tokens_details": {
+       "thinking_tokens": 3394
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 18021,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9018,
+        "cache_read_input_tokens": 12193,
+        "cache_creation_input_tokens": 7529,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7529
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3331308,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9308,
+       "cacheReadInputTokens": 13894,
+       "cacheCreationInputTokens": 18021,
+       "webSearchRequests": 0,
+       "costUSD": 0.3331308,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 3394,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 18021,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A flat close with the heat still on. The index sat level while prices kept climbing. The colours set a cool steam-lavender calm against one hot tomato flame for the prices.\",\"news\":\"Post-market 17 Dec: Sensex 83,525.82, −0.01% (prev 83,537.32); November CPI 6.17%, food 9.04%, 13th straight rise, above RBI's 6% upper limit; rupee 92.41 early vs 92.13; Patanjali Foods about −9% to ₹300 despite a ₹965 crore buyback at up to ₹400.\",\"brand\":\"Option a uses editor bookmark 20261128-191440-shots-47 ('Who scared them, market or your portfolio today'), the editor's own frame for an on-edge market, with its flat-ink poster language. Option c is a studio still life, a medium that hasn't appeared on the last five posts.\",\"sector\":\"tomato red = prices/heat (CPI, food) as object paint, and brick for every fall as text (rupee, Patanjali, −0.01%). Plum = the steady index (counter, level, flat). Green only for the buyback's ₹400 offer price, which sat above where the stock traded.\",\"moment\":\"post-market under even studio light: no sunset, no dusk, no night sky. The day ended flat, so the light stays flat.\",\"hook_word\":\"claim in ink on the lavender backdrop (≈14:1); 'boiling' in brick B4232F on lavender ≥ 96 px (5.3:1); falls in brick on light grounds as text.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0541\",\"p0016\"],\"how\":\"p0541: plum 6D597A deepened to 5A3D78 (counter, the level index) and washed to lavender ECE7F4 (a light ground) and DCD6E8 (cover c backdrop); coral E56B6F pushed hotter to tomato E4574F (object paint: flame, cooker heat) and darkened to brick B4232F for falls; its slate 355070, rose B56576 and peach EAAC8B refused (peach drifts to the resting cream). p0016: green 06D6A0 darkened to 08694F (gain, 5.5:1 on lavender) and washed to aqua E2F4F1 (a light ground); its FFD166 yellow refused (evening-2026-12-11's butter ground), 073B4C refused (premarket-2026-12-09's dark teal), 118AB2 refused (evening-2026-12-16's cobalt). Paper F7F7F9, ink and soft are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"steam-lavender-flat-boil\",\"accent\":\"#E4574F\",\"accent_text\":\"#B4232F\",\"accent_hi\":\"#F06A5A\",\"counter\":\"#5A3D78\",\"counter_text\":\"#5A3D78\",\"counter_hi\":\"#7A5C9E\",\"gain\":\"#08694F\",\"loss\":\"#B4232F\",\"ground\":[\"#F7F7F9\",\"#ECE7F4\",\"#E2F4F1\"],\"base\":\"#F7F7F9\",\"type\":\"#17162A\",\"type_soft\":\"#4A4860\",\"scrim\":\"rgba(247,247,249,0.92)\",\"hairline\":\"rgba(23,22,42,0.16)\",\"roles\":{\"steam\":{\"hex\":\"#DCD6E8\",\"role\":\"cover FIELD only (option c's seamless backdrop, option a's text panels). Ink 12.4:1, soft 5.9:1, brick display ≥ 96 px (4.6:1). Not a slide 2–8 ground, so the cover stays special.\"},\"tomato\":{\"hex\":\"#E4574F\",\"role\":\"OBJECT paint only: the gas flame's warm glow and the cooker's whistle weight in option c, one chip behind the date label (ink 5.6:1). Never small text, never a ground.\"},\"brick\":{\"hex\":\"#B4232F\",\"role\":\"every fall and every price rise as text: −0.01%, 6.17%, 9.04%, 92.41, −9%, ₹300 (≥ 5.3:1 on all three grounds).\"},\"plum\":{\"hex\":\"#5A3D78\",\"role\":\"the level index: the spirit-level bubble mark, the flat-line rule on slide 2, the section numbers (9:1 on lavender).\"}},\"chromeColors\":{\"swipe\":\"#17162A\",\"wordmark\":\"#17162A\",\"date\":\"#17162A\",\"note\":\"Ink chrome on every slide, no box behind Swipe (E-092). Cover c: the top 124 px is plain lavender seamless backdrop, no steam reaching it. Cover a: the top 124 px of shots-47 sits under a 0.92 steam scrim if the art is busy there, so ink clears 4.5:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#F7F7F9\",\"#ECE7F4\",\"#E2F4F1\"],\"type\":\"#17162A\",\"type_soft\":\"#4A4860\",\"accent_role\":\"B4232F for falls and price rises\",\"counter_role\":\"5A3D78 for the flat index, 08694F only for the ₹400 buyback price\",\"hairline\":\"rgba(23,22,42,0.16)\"},\"seedream\":\"bold flat-colour editorial poster illustration, thick confident ink outlines, two-tone cel shading, fine risograph grain and slight misregistration; backdrop lavender ECE7F4, heat and steam accents tomato E4574F, steady elements plum 5A3D78; no cream, no tan, no yellow sky, no dark teal; no text, no letters, no numbers, no logos, no flags.\",\"seedream_c\":\"real studio still-life photograph, plain seamless lavender-grey backdrop DCD6E8, soft even top light with one crisp contact shadow, 85 mm lens at counter height, shallow focus, fine film grain; brushed-steel pressure cooker, blue-and-tomato E4574F gas flame, one plum-bodied spirit level; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#DCD6E8\",\"accent\":\"#E4574F\"},\"note\":\"cover c: cooker + level on lavender backdrop, ink claim, 'boiling' in brick. cover a: shots-47 with steam-scrim panels\"},\"2\":{\"palette\":{\"ground\":\"#F7F7F9\",\"accent\":\"#5A3D78\"},\"note\":\"Sensex 83,525.82 −0.01% with a plum flat line; say the Nifty close is unconfirmed, no Nifty figures\"},\"3\":{\"palette\":{\"ground\":\"#ECE7F4\",\"accent\":\"#B4232F\"},\"note\":\"CPI 6.17% vs the 6% line; the cooker returns, whistle up\"},\"4\":{\"palette\":{\"ground\":\"#E2F4F1\",\"accent\":\"#B4232F\"},\"note\":\"rupee 92.41 vs 92.13, early trade\"},\"5\":{\"palette\":{\"ground\":\"#F7F7F9\",\"accent\":\"#B4232F\"},\"note\":\"real photo of Baba Ramdev (assets/leaders/ramdev-x4.png); ₹400 buyback price in green, ₹300 in brick\"},\"6\":{\"palette\":{\"ground\":\"#ECE7F4\",\"accent\":\"#B4232F\"},\"note\":\"food 9.04% vs CPI 6.17%; the CPI breakdown also lists rural 6.74% and urban 5.46%, but slide 6 calls food 'the fastest of the three'. Confirm which three figures the slide means\"},\"7\":{\"palette\":{\"ground\":\"#E2F4F1\",\"accent\":\"#5A3D78\"}},\"8\":{\"palette\":{\"ground\":\"#F7F7F9\",\"accent\":\"#B4232F\"}}},\"rhythm\":\"1 steam · 2 paper · 3 lavender · 4 aqua · 5 paper · 6 lavender · 7 aqua · 8 paper; never one ground twice in a row; steam on the cover only; no dark slide.\",\"rejected\":\"butter yellow (evening-2026-12-11), pale pink and cobalt blue (evening-2026-12-16), navy and blue-white (midday-2026-12-11), sage green and apple red (postmarket-2026-12-10), dark teal and saffron (premarket-2026-12-09), cream/tan/espresso earth grounds (gate), sunset or dusk light, tomato as a ground or small text.\",\"approved\":[\"#17162A\",\"#4A4860\",\"#DCD6E8\",\"#E4574F\",\"#F06A5A\",\"#B4232F\",\"#5A3D78\",\"#7A5C9E\",\"#08694F\",\"#F7F7F9\",\"#ECE7F4\",\"#E2F4F1\",\"rgba(247,247,249,0.92)\",\"rgba(23,22,42,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Who scared the market today\",\"idea\":\"The editor's own 'who scared them' bookmark stands for an investor on edge. The headline names what scared them: prices, not the index.\",\"beats\":\"label → claim (flat index, investors on edge) → picture (the scare) → dek (13th month of rises, rupee past 92, Patanjali down)\",\"alt\":\"The editor's illustrated poster of a startled figure, with the headline about a flat Nifty and investors on edge.\",\"art\":{\"src\":\"studio/artwork/bm-20261128-191440-shots-47/01.jpg\",\"position\":\"50% 40%\"},\"label\":{\"text\":\"17 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty went flat.\",\"Prices kept investors\",\"on *edge*.\"],\"x\":60,\"y\":214,\"w\":900,\"size\":88,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Prices rose for a 13th month.\",\"The rupee slid past 92.\",\"Patanjali fell about 9%.\"],\"x\":60,\"y\":1090,\"w\":760,\"size\":42,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"keep\",\"language\":{\"medium\":\"the bookmark's flat-ink poster illustration, upscaled\",\"kept\":\"the figure, its line weight and its scare\",\"fresh\":\"steam-lavender scrim panels behind claim and dek, brick on the one word 'edge'\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-47\",\"20261130-173110-shots-19\",\"20261128-191440-shots-42\",\"20261128-191440-shots-34\"],\"chose\":\"studio/artwork/bm-20261128-191440-shots-47/01.jpg\",\"why\":\"Its note ('Who scared them, market or your portfolio today') matches a market on edge about prices. shots-19 ('things not making sense') fits less, and shots-34's CEO caricature would stand in for a real leader, who appears as a real photo on slide 5.\",\"taste\":{\"from\":\"20261128-191440-shots-47\",\"took\":\"the frightened-figure gesture and flat ink language\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The level stays flat, the cooker boils\",\"idea\":\"A spirit level rests on a whistling pressure cooker. The bubble sits dead centre (the flat close) while the pot underneath builds steam (prices, food up 9.04%).\",\"beats\":\"label → claim (still vs boiling) → picture (level on a steaming cooker) → dek (13th month, rupee past 92)\",\"alt\":\"Studio photo of a steel pressure cooker on a blue gas flame, steam escaping its whistle, with a plum spirit level lying perfectly level on its lid.\",\"art\":{\"prompt\":\"real studio still-life photograph of a brushed-steel Indian pressure cooker on a small gas burner with a blue flame tinged tomato-red, a jet of white steam rising from its whistle, a plum-coloured spirit level lying on the lid with its bubble exactly centred; subject in the lower 55% of the frame, upper 40% plain seamless lavender-grey backdrop DCD6E8 with no steam reaching the top; soft even top light, one crisp contact shadow, 85 mm lens at counter height, shallow focus, fine film grain; no text, no letters, no numbers, no logos, no people, no hands.\",\"size\":\"1280x1600\",\"position\":\"50% 60%\"},\"label\":{\"text\":\"17 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty stood still.\",\"Prices kept *boiling*.\"],\"x\":60,\"y\":214,\"w\":960,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The market barely moved. Prices rose for a\",\"13th month, and the rupee slipped past 92.\"],\"x\":60,\"y\":1140,\"w\":960,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"the house's one-object metaphor and its single hot accent\",\"fresh\":\"a kitchen pressure cooker and spirit level on a lavender seamless backdrop; no still life, cooker or level on the recent sheet\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-47\",\"20261130-173110-shots-19\",\"20261128-191440-shots-42\"],\"chose\":null,\"why\":\"The wild option shows the news literally: the household pot is the inflation and the level is the flat index, which no bookmark shows.\",\"taste\":{\"from\":\"20261128-191440-shots-23\",\"took\":\"a single everyday object lit as a hero on a plain field\"}}}}],\"chosen\":\"c\",\"why\":\"Option c tells the whole story in one picture: the level (flat index) sits on the boiling cooker (food prices up 9.04%, CPI 6.17%). Its claim contrasts 'still' with 'boiling', and the kitchen object is what households feel. Option a carries the editor's taste well but shows only fear, not prices.\"},\"strategy\":\"## Idea\\nA flat close with the heat still on. The index went nowhere (Sensex −0.01%) while prices rose for a 13th month. The picture holds both: **a spirit level resting perfectly flat on a whistling pressure cooker**.\\n\\n## Why this picture tells the news\\n- The level's centred bubble = the flat close. Its plum colour is the steady index.\\n- The cooker = household prices. The steam = November CPI 6.17%, food 9.04%, past the RBI's 6% limit.\\n- Investors are 'on edge' because the steam is building under a calm surface.\\n- Option a (editor bookmark shots-47, 'who scared them') is the taste-led alternative: the scare, with the headline naming prices.\\n\\n## Palette story\\n- From p0541 and p0016, reshaped. Steam-lavender DCD6E8 for the cover field; lavender ECE7F4 and aqua E2F4F1 as slide grounds; paper F7F7F9.\\n- Tomato E4574F is object paint only: flame, whistle, date chip.\\n- Brick B4232F is the text colour for every fall and every price rise.\\n- Plum 5A3D78 is the flat index; green 08694F only for the ₹400 buyback price.\\n- Resting from the recent sheet: butter yellow, pale pink, cobalt, navy, sage, dark teal, saffron.\\n\\n## Series: what each slide carries from the cover\\n- Every slide: a small plum spirit-level bubble as the section mark, set on a thin flat hairline.\\n- Slide 2: Sensex 83,525.82, −0.01% on a plum flat line. Say the Nifty close is unconfirmed and use no Nifty figures.\\n- Slide 3: the cooker returns (see the echo below).\\n- Slide 4: rupee 92.41 vs 92.13 in brick, labelled early trade.\\n- Slide 5: the real photo of Baba Ramdev (assets/leaders/ramdev-x4.png), never AI. ₹400 buyback price in green, ₹300 in brick, about −9%.\\n- Slide 6: food 9.04% as the tallest bar against CPI 6.17%. Rural 6.74% and urban 5.46% are also verified, but the copy says 'the fastest of the three', so confirm which three it means.\\n- Slide 7: three watch items, each with the bubble mark.\\n- Slide 8: paper ground with a small level, dead flat. No dark follow card.\\n\\n## Slide-3 character echo\\nThe same steel cooker returns on slide 3, cropped tight. Its whistle is up and the steam crosses a thin brick line marked 6% (the RBI's upper limit), with 6.17% in brick above it. The level is gone from the lid: once prices pass the line, the calm on top no longer holds.\"}}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

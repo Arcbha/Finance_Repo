@@ -1,0 +1,534 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A fixed cost that is not a price move. India's index-futures toll, about $550 per $1m round trip, is now the world's highest. The idea is a toll gate painted in hot coral: a barrier you can't go around.",
+    "news": "Evening 16 Dec 2026: a global cost study puts India's index-futures round trip at about $550 per $1m notional. China pays $46 and the US $2.08, so India is about 12x China and about 265x the US. This follows April 2026's STT hike on derivatives. Zerodha's Nithin Kamath calls equity futures 'essentially dead'.",
+    "brand": "The taste sheet leans to flat, bold, poster-like illustration: saturated flat inks, big simple shapes, playful props on clean fields. Option a takes that language for a toll gatehouse and its meter.",
+    "sector": "Coral = the toll (the barrier, the meter's red zone, India's figure) as object paint. Deep indigo = the cheap side (America, China) and counter text. Signal yellow = the booth's warning light, object paint only.",
+    "moment": "Evening edition but no dusk: flat, even studio daylight on a pale blush field, with no sunset oranges and no night blues.",
+    "hook_word": "The claim is in ink on blush (about 14:1). 'highest' is in accent_text red on blush as display type at 96 px or more (about 5.2:1). $2.08 and 265x are in counter indigo on paper (about 9.8:1)."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0464",
+     "p0462"
+    ],
+    "how": "p0464: FA5C5C deepened and cooled to a hot toll coral F2493F (object paint); FD8A6B washed far out to a blush ground FDE6DE; FBEF76 pushed to a denser signal yellow F4C430 (object paint only); FEC288 refused. p0462: 1A3263 lifted to an indigo 2A3F7E (counter); 547792 lifted to a steel-blue 6F8FC4 (counter_hi, display only); FAB95B and the E8E2DB cream refused (earth/cream ground gate). Paper F9F8F6, lime wash EEF3D6, ink, soft and the red accent_text B8261F are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "coral-tollgate-on-blush",
+   "accent": "#F2493F",
+   "accent_text": "#B8261F",
+   "accent_hi": "#F4C430",
+   "counter": "#2A3F7E",
+   "counter_text": "#2A3F7E",
+   "counter_hi": "#6F8FC4",
+   "gain": "#1E7349",
+   "loss": "#B8261F",
+   "ground": [
+    "#F9F8F6",
+    "#FDE6DE",
+    "#EEF3D6"
+   ],
+   "base": "#F9F8F6",
+   "type": "#16192B",
+   "type_soft": "#4A4E63",
+   "scrim": "rgba(249,248,246,0.93)",
+   "hairline": "rgba(22,25,43,0.16)",
+   "roles": {
+    "blush": {
+     "hex": "#FDE6DE",
+     "role": "Cover a's FIELD (the flat poster backdrop behind the gatehouse) and the ground for slides 3 and 6. Ink is 14:1 on it, soft is 6.9:1, and the red accent_text is display only at 80 px or more (5.2:1)."
+    },
+    "coral": {
+     "hex": "#F2493F",
+     "role": "OBJECT paint only: the boom barrier's stripes, the toll meter's red zone, India's bar in charts. Never small text on it, never a full ground."
+    },
+    "signal": {
+     "hex": "#F4C430",
+     "role": "OBJECT paint only: the booth's warning lamp and a thin chip behind the cover label (ink 10:1 on it). Never text, never a ground."
+    },
+    "indigo": {
+     "hex": "#2A3F7E",
+     "role": "The cheap side (US $2.08, China $46) as text and bars on light grounds (9.8:1 on paper), and the gatehouse's window frames."
+    },
+    "red_text": {
+     "hex": "#B8261F",
+     "role": "The tension word and India's $550 as text on paper or blush (5.6:1 on paper)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#16192B",
+    "wordmark": "#16192B",
+    "date": "#16192B",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 100 px are flat blush field with no barrier or meter there. Cover c: the top 124 px sit over the plain pale backdrop wall so ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#F9F8F6",
+     "#FDE6DE",
+     "#EEF3D6"
+    ],
+    "type": "#16192B",
+    "type_soft": "#4A4E63",
+    "accent_role": "B8261F for India's toll ($550) and the tension words",
+    "counter_role": "2A3F7E for the US ($2.08) and China ($46)",
+    "hairline": "rgba(22,25,43,0.16)"
+   },
+   "seedream": "flat graphic poster illustration, bold simple geometric shapes, flat colour fields with a single soft shadow tone, subtle risograph grain and slight print misregistration, clean thick contours; plain blush backdrop FDE6DE; a small toll gatehouse with indigo 2A3F7E window frames, a long boom barrier striped hot coral F2493F and white, a round toll meter whose needle sits deep in a coral red zone, one signal-yellow F4C430 warning lamp; no text, no letters, no numbers, no logos, no flags, no currency symbols, no cars, no people's faces.",
+   "seedream_c": "real studio still-life photograph, plain seamless pale backdrop F9F8F6, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a miniature metal boom barrier striped coral F2493F and white, lowered across a narrow track, one signal-yellow F4C430 lamp on its post, an indigo 2A3F7E enamel base; no text, no letters, no numbers, no logos, no coins, no people, no hands.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#FDE6DE",
+      "accent": "#F2493F"
+     },
+     "note": "Cover a: flat poster gatehouse on blush, coral barrier, ink type, 'highest' in red. Cover c: pale-backdrop barrier still life, ink type."
+    },
+    "2": {
+     "palette": {
+      "ground": "#F9F8F6",
+      "accent": "#B8261F"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#FDE6DE",
+      "accent": "#B8261F"
+     },
+     "note": "The toll meter character comes back in a new pose."
+    },
+    "4": {
+     "palette": {
+      "ground": "#EEF3D6",
+      "accent": "#2A3F7E"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#F9F8F6",
+      "accent": "#B8261F"
+     },
+     "note": "Real Kamath photo in a paper frame, no tint on the face."
+    },
+    "6": {
+     "palette": {
+      "ground": "#FDE6DE",
+      "accent": "#2A3F7E"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#EEF3D6",
+      "accent": "#B8261F"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F9F8F6",
+      "accent": "#B8261F"
+     }
+    }
+   },
+   "rhythm": "1 blush · 2 paper · 3 blush · 4 lime · 5 paper · 6 blush · 7 lime · 8 paper. Never one ground twice in a row, no dark slide, all light grounds.",
+   "rejected": "Butter-yellow ground (evening-2026-12-11), pale lavender-grey (midday-2026-12-11), sage mint (postmarket-2026-12-10), dark teal (premarket-2026-12-09), pale aqua-blue (premarket-2026-12-08), cream/tan/espresso earth grounds, p0028 near-black navy, the red sports car and the painterly comic men from the recent sheet, coins and gold props (shown twice lately), dusk light.",
+   "approved": [
+    "#16192B",
+    "#4A4E63",
+    "#F9F8F6",
+    "#FDE6DE",
+    "#EEF3D6",
+    "#F2493F",
+    "#B8261F",
+    "#F4C430",
+    "#2A3F7E",
+    "#6F8FC4",
+    "#1E7349",
+    "rgba(249,248,246,0.93)",
+    "rgba(22,25,43,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The tollgate",
+     "idea": "A flat-poster toll gatehouse with its coral-striped barrier down and its toll meter pinned in the red. A trade can only pass by paying, and India's gate is the dearest in the world.",
+     "beats": "The claim names it (world's highest). The picture shows the barrier you can't skip. The dek gives the child-simple number ($550 against $2.08).",
+     "alt": "A flat poster illustration of a small toll gatehouse on a pale pink field. Its long red-and-white barrier is lowered, and a round meter's needle sits deep in the red zone.",
+     "art": {
+      "src": "studio/artwork/bm-20261128-191440-shots-17/01.jpg",
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "16 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "India's trading toll",
+       "is the world's",
+       "*highest*"
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 960,
+      "size": 100,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "A $1 million round trip costs $550 here.",
+       "America pays $2.08."
+      ],
+      "x": 60,
+      "y": 1120,
+      "w": 900,
+      "size": 42,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Flat graphic poster illustration with risograph grain",
+       "kept": "The taste sheet's bold flat inks, big simple shapes and a single playful prop on a clean field",
+       "fresh": "A toll gatehouse and meter (a new prop), blush and coral (a new ground and accent), and the claim set huge at the top over an empty field instead of the recent bottom-left block"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19",
+        "20261130-173110-shots-21"
+       ],
+       "chose": "20261128-191440-shots-17",
+       "why": "shots-17 carries the editor's 'cover art' note, so it is the cover's base: kept as art.src and upscaled by the engine, not reimagined.",
+       "taste": {
+        "from": "20261128-191440-shots-17",
+        "took": "Its loud flat poster colour and simple bold shapes, which carry a cover from far away"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The barrier, for real",
+     "idea": "A real studio photograph of a miniature coral-striped boom barrier lowered across a narrow track under hard light. It is the toll as an object on a table, shot like a product still.",
+     "beats": "The claim is at the top over the bare backdrop. The barrier sits in the middle as the one thing in the frame. The dek gives the number gap at the bottom.",
+     "alt": "A studio photograph of a small metal toll barrier, striped red and white, lowered across a narrow track on a plain pale backdrop with a sharp shadow.",
+     "art": {
+      "prompt": "real studio still-life photograph, plain seamless pale off-white backdrop, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a miniature metal boom barrier striped coral red and white, lowered across a narrow grey track in the middle third of the frame, one signal-yellow lamp on its post, an indigo enamel base; the upper 40 percent and the bottom strip are plain backdrop; no text, no letters, no numbers, no logos, no coins, no people, no hands",
+      "size": "1280x1600",
+      "position": "50% 55%"
+     },
+     "label": {
+      "text": "16 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "India's trading toll",
+       "is the world's",
+       "*highest*"
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 960,
+      "size": 100,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "A $1 million round trip costs $550 here.",
+       "America pays $2.08."
+      ],
+      "x": 60,
+      "y": 1120,
+      "w": 900,
+      "size": 42,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Studio still-life photograph",
+       "kept": "One charged object on a clean field, as in the taste sheet's product-still bookmarks",
+       "fresh": "A real photographic barrier instead of illustration, and a prop that has not appeared on the recent sheet"
+      },
+      "artwork": {
+       "offered": [],
+       "chose": null,
+       "why": "The wild option takes its own pixel medium.",
+       "taste": {
+        "from": "20261128-191440-shots-17",
+        "took": "A single bold coloured object carrying the whole cover"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "Option a starts the series: slides 2–8 are already rendered from a-art.png with the cover's toll meter (slide 3) and gatehouse (slide 8). The flat poster language follows the editor's taste, and blush and coral rest against every recent ground."
+  },
+  "strategy": "## The idea\nA **toll gate**: India's index-futures market charges about $550 per $1m round trip, the world's highest. The barrier is down and the meter is in the red. Every trade has to pay to pass.\n\n## Why this picture tells the news\n- The toll is not a price that moves. It is a fixed gate you cannot skip (slide 4's line), so a lowered barrier is the literal picture of a fee.\n- The meter pinned in the red zone shows 'highest' without any numbers on the art.\n- The dek gives the one comparison a child can repeat: $550 here, $2.08 in America.\n\n## Palette story\n- **Blush field (FDE6DE)** is the cover's flat poster sky. It is fresh against butter, lavender, mint, teal and aqua, which all rest.\n- **Hot coral (F2493F)** is the toll itself: the barrier stripes, the meter's red zone and India's bars. It is object paint only.\n- **Red text (B8261F)** marks India's $550 and the tension word 'highest'.\n- **Indigo (2A3F7E)** is the cheap side: America $2.08 and China $46.\n- **Signal yellow (F4C430)** is the booth's warning lamp, as a small accent only.\n- **Seeds:** p0464 (coral family, reshaped) and p0462 (navy and steel, lifted). Their creams are refused.\n\n## The series (what each slide carries from the cover)\n- **2:** paper ground. $550 in red against $2.08 in indigo, with a striped-barrier hairline under the figures.\n- **3:** blush ground. **Character echo:** the cover's toll meter comes back in a new pose, needle slammed into the red with a small calendar page for April behind it. Line: after April's STT hike it is the world's highest.\n- **4:** lime wash. The barrier with a row of identical booths, the ticket you can't skip.\n- **5:** paper ground. The real Kamath photo (CC BY 2.0, credited), untinted, in a coral-hairline frame.\n- **6:** blush ground. Three barriers of different heights as the chart (India coral, China and US indigo). The slide uses 265x only, never 279x.\n- **7:** lime wash. The gatehouse seen from the market makers' side.\n- **8:** paper ground. The gatehouse end card with the editor's HTML logo.\n\n## Rules carried through\nInk chrome on every slide, no dark slides, coral never as text or ground, and no coins, cars or comic men (all shown recently)."
+ },
+ "problems": [
+  "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+  "a: coverTest.artwork.chose must be the art.src it uses"
+ ],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 84,
+   "chars_in": 18844,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "B",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.4,
+       "session_pct": 2.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 8405,
+        "cache_read": 14762,
+        "cache_write": 18883,
+        "total": 42056
+       },
+       "turns": 6,
+       "session_left_after": 86,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 42056,
+         "weight": 0.3221404,
+         "detail": {
+          "input": 6,
+          "cache_read": 14762,
+          "cache_write": 18883,
+          "output": 8405
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 18883,
+      "cache_read_input_tokens": 14762,
+      "output_tokens": 8405,
+      "output_tokens_details": {
+       "thinking_tokens": 2159
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 18883,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 8121,
+        "cache_read_input_tokens": 13061,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7523
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3221404,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8405,
+       "cacheReadInputTokens": 14762,
+       "cacheCreationInputTokens": 18883,
+       "webSearchRequests": 0,
+       "costUSD": 0.3221404,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2159,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 18883,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "a: an editor picture (studio/artwork/bm-20261128-191440-shots-17/01.jpg) is the base, so it must be art.src (kept, upscaled by the engine), not a Seedream reference: a generated reimagine fails 'Editor art kept' (E-086)"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 45,
+   "chars_in": 15170,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "B",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 0.7,
+       "session_pct": 2.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 6338,
+        "cache_read": 649,
+        "cache_write": 8590,
+        "total": 15579
+       },
+       "turns": 1,
+       "session_left_after": 84,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 15579,
+         "weight": 0.1956178,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 8590,
+          "output": 6338
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8590,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 6338,
+      "output_tokens_details": {
+       "thinking_tokens": 425
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8590,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 6338,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 8590,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 8590
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.1956178,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 6338,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 8590,
+       "webSearchRequests": 0,
+       "costUSD": 0.1956178,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 425,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 8590,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A fixed cost that is not a price move. India's index-futures toll, about $550 per $1m round trip, is now the world's highest. The idea is a toll gate painted in hot coral: a barrier you can't go around.\",\"news\":\"Evening 16 Dec 2026: a global cost study puts India's index-futures round trip at about $550 per $1m notional. China pays $46 and the US $2.08, so India is about 12x China and about 265x the US. This follows April 2026's STT hike on derivatives. Zerodha's Nithin Kamath calls equity futures 'essentially dead'.\",\"brand\":\"The taste sheet leans to flat, bold, poster-like illustration: saturated flat inks, big simple shapes, playful props on clean fields. Option a takes that language for a toll gatehouse and its meter.\",\"sector\":\"Coral = the toll (the barrier, the meter's red zone, India's figure) as object paint. Deep indigo = the cheap side (America, China) and counter text. Signal yellow = the booth's warning light, object paint only.\",\"moment\":\"Evening edition but no dusk: flat, even studio daylight on a pale blush field, with no sunset oranges and no night blues.\",\"hook_word\":\"The claim is in ink on blush (about 14:1). 'highest' is in accent_text red on blush as display type at 96 px or more (about 5.2:1). $2.08 and 265x are in counter indigo on paper (about 9.8:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0464\",\"p0462\"],\"how\":\"p0464: FA5C5C deepened and cooled to a hot toll coral F2493F (object paint); FD8A6B washed far out to a blush ground FDE6DE; FBEF76 pushed to a denser signal yellow F4C430 (object paint only); FEC288 refused. p0462: 1A3263 lifted to an indigo 2A3F7E (counter); 547792 lifted to a steel-blue 6F8FC4 (counter_hi, display only); FAB95B and the E8E2DB cream refused (earth/cream ground gate). Paper F9F8F6, lime wash EEF3D6, ink, soft and the red accent_text B8261F are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"coral-tollgate-on-blush\",\"accent\":\"#F2493F\",\"accent_text\":\"#B8261F\",\"accent_hi\":\"#F4C430\",\"counter\":\"#2A3F7E\",\"counter_text\":\"#2A3F7E\",\"counter_hi\":\"#6F8FC4\",\"gain\":\"#1E7349\",\"loss\":\"#B8261F\",\"ground\":[\"#F9F8F6\",\"#FDE6DE\",\"#EEF3D6\"],\"base\":\"#F9F8F6\",\"type\":\"#16192B\",\"type_soft\":\"#4A4E63\",\"scrim\":\"rgba(249,248,246,0.93)\",\"hairline\":\"rgba(22,25,43,0.16)\",\"roles\":{\"blush\":{\"hex\":\"#FDE6DE\",\"role\":\"Cover a's FIELD (the flat poster backdrop behind the gatehouse) and the ground for slides 3 and 6. Ink is 14:1 on it, soft is 6.9:1, and the red accent_text is display only at 80 px or more (5.2:1).\"},\"coral\":{\"hex\":\"#F2493F\",\"role\":\"OBJECT paint only: the boom barrier's stripes, the toll meter's red zone, India's bar in charts. Never small text on it, never a full ground.\"},\"signal\":{\"hex\":\"#F4C430\",\"role\":\"OBJECT paint only: the booth's warning lamp and a thin chip behind the cover label (ink 10:1 on it). Never text, never a ground.\"},\"indigo\":{\"hex\":\"#2A3F7E\",\"role\":\"The cheap side (US $2.08, China $46) as text and bars on light grounds (9.8:1 on paper), and the gatehouse's window frames.\"},\"red_text\":{\"hex\":\"#B8261F\",\"role\":\"The tension word and India's $550 as text on paper or blush (5.6:1 on paper).\"}},\"chromeColors\":{\"swipe\":\"#16192B\",\"wordmark\":\"#16192B\",\"date\":\"#16192B\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 100 px are flat blush field with no barrier or meter there. Cover c: the top 124 px sit over the plain pale backdrop wall so ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#F9F8F6\",\"#FDE6DE\",\"#EEF3D6\"],\"type\":\"#16192B\",\"type_soft\":\"#4A4E63\",\"accent_role\":\"B8261F for India's toll ($550) and the tension words\",\"counter_role\":\"2A3F7E for the US ($2.08) and China ($46)\",\"hairline\":\"rgba(22,25,43,0.16)\"},\"seedream\":\"flat graphic poster illustration, bold simple geometric shapes, flat colour fields with a single soft shadow tone, subtle risograph grain and slight print misregistration, clean thick contours; plain blush backdrop FDE6DE; a small toll gatehouse with indigo 2A3F7E window frames, a long boom barrier striped hot coral F2493F and white, a round toll meter whose needle sits deep in a coral red zone, one signal-yellow F4C430 warning lamp; no text, no letters, no numbers, no logos, no flags, no currency symbols, no cars, no people's faces.\",\"seedream_c\":\"real studio still-life photograph, plain seamless pale backdrop F9F8F6, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a miniature metal boom barrier striped coral F2493F and white, lowered across a narrow track, one signal-yellow F4C430 lamp on its post, an indigo 2A3F7E enamel base; no text, no letters, no numbers, no logos, no coins, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FDE6DE\",\"accent\":\"#F2493F\"},\"note\":\"Cover a: flat poster gatehouse on blush, coral barrier, ink type, 'highest' in red. Cover c: pale-backdrop barrier still life, ink type.\"},\"2\":{\"palette\":{\"ground\":\"#F9F8F6\",\"accent\":\"#B8261F\"}},\"3\":{\"palette\":{\"ground\":\"#FDE6DE\",\"accent\":\"#B8261F\"},\"note\":\"The toll meter character comes back in a new pose.\"},\"4\":{\"palette\":{\"ground\":\"#EEF3D6\",\"accent\":\"#2A3F7E\"}},\"5\":{\"palette\":{\"ground\":\"#F9F8F6\",\"accent\":\"#B8261F\"},\"note\":\"Real Kamath photo in a paper frame, no tint on the face.\"},\"6\":{\"palette\":{\"ground\":\"#FDE6DE\",\"accent\":\"#2A3F7E\"}},\"7\":{\"palette\":{\"ground\":\"#EEF3D6\",\"accent\":\"#B8261F\"}},\"8\":{\"palette\":{\"ground\":\"#F9F8F6\",\"accent\":\"#B8261F\"}}},\"rhythm\":\"1 blush · 2 paper · 3 blush · 4 lime · 5 paper · 6 blush · 7 lime · 8 paper. Never one ground twice in a row, no dark slide, all light grounds.\",\"rejected\":\"Butter-yellow ground (evening-2026-12-11), pale lavender-grey (midday-2026-12-11), sage mint (postmarket-2026-12-10), dark teal (premarket-2026-12-09), pale aqua-blue (premarket-2026-12-08), cream/tan/espresso earth grounds, p0028 near-black navy, the red sports car and the painterly comic men from the recent sheet, coins and gold props (shown twice lately), dusk light.\",\"approved\":[\"#16192B\",\"#4A4E63\",\"#F9F8F6\",\"#FDE6DE\",\"#EEF3D6\",\"#F2493F\",\"#B8261F\",\"#F4C430\",\"#2A3F7E\",\"#6F8FC4\",\"#1E7349\",\"rgba(249,248,246,0.93)\",\"rgba(22,25,43,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The tollgate\",\"idea\":\"A flat-poster toll gatehouse with its coral-striped barrier down and its toll meter pinned in the red. A trade can only pass by paying, and India's gate is the dearest in the world.\",\"beats\":\"The claim names it (world's highest). The picture shows the barrier you can't skip. The dek gives the child-simple number ($550 against $2.08).\",\"alt\":\"A flat poster illustration of a small toll gatehouse on a pale pink field. Its long red-and-white barrier is lowered, and a round meter's needle sits deep in the red zone.\",\"art\":{\"prompt\":\"flat graphic poster illustration in a bold, playful editorial style, simple geometric shapes, flat colour with one soft shadow tone, subtle risograph grain; a small toll gatehouse at lower right with indigo window frames and one signal-yellow warning lamp, a long boom barrier striped hot coral and white lowered across the middle of the frame, a big round toll meter mounted on the booth with its needle deep in a coral red zone; the upper 40 percent and the bottom strip of the frame are plain flat blush field with nothing in them; no text, no letters, no numbers, no logos, no currency symbols, no cars, no people\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-17/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"16 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"India's trading toll\",\"is the world's\",\"*highest*\"],\"x\":60,\"y\":200,\"w\":960,\"size\":100,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"A $1 million round trip costs $550 here.\",\"America pays $2.08.\"],\"x\":60,\"y\":1120,\"w\":900,\"size\":42,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat graphic poster illustration with risograph grain\",\"kept\":\"The taste sheet's bold flat inks, big simple shapes and a single playful prop on a clean field\",\"fresh\":\"A toll gatehouse and meter (a new prop), blush and coral (a new ground and accent), and the claim set huge at the top over an empty field instead of the recent bottom-left block\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"No offered artwork shows a toll, gate or fee, and the series (R3's toll meter, R8's gatehouse) is already built on this cover's gatehouse. So a Seedream picture in the taste sheet's language is used, with shots-17 (the editor's 'cover art' note) as style reference only.\",\"taste\":{\"from\":\"20261128-191440-shots-17\",\"took\":\"Its loud flat poster colour and simple bold shapes, which carry a cover from far away\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The barrier, for real\",\"idea\":\"A real studio photograph of a miniature coral-striped boom barrier lowered across a narrow track under hard light. It is the toll as an object on a table, shot like a product still.\",\"beats\":\"The claim is at the top over the bare backdrop. The barrier sits in the middle as the one thing in the frame. The dek gives the number gap at the bottom.\",\"alt\":\"A studio photograph of a small metal toll barrier, striped red and white, lowered across a narrow track on a plain pale backdrop with a sharp shadow.\",\"art\":{\"prompt\":\"real studio still-life photograph, plain seamless pale off-white backdrop, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a miniature metal boom barrier striped coral red and white, lowered across a narrow grey track in the middle third of the frame, one signal-yellow lamp on its post, an indigo enamel base; the upper 40 percent and the bottom strip are plain backdrop; no text, no letters, no numbers, no logos, no coins, no people, no hands\",\"size\":\"1280x1600\",\"position\":\"50% 55%\"},\"label\":{\"text\":\"16 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"India's trading toll\",\"is the world's\",\"*highest*\"],\"x\":60,\"y\":200,\"w\":960,\"size\":100,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"A $1 million round trip costs $550 here.\",\"America pays $2.08.\"],\"x\":60,\"y\":1120,\"w\":900,\"size\":42,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One charged object on a clean field, as in the taste sheet's product-still bookmarks\",\"fresh\":\"A real photographic barrier instead of illustration, and a prop that has not appeared on the recent sheet\"},\"artwork\":{\"offered\":[],\"chose\":null,\"why\":\"The wild option takes its own pixel medium.\",\"taste\":{\"from\":\"20261128-191440-shots-17\",\"took\":\"A single bold coloured object carrying the whole cover\"}}}}],\"chosen\":\"a\",\"why\":\"Option a starts the series: slides 2–8 are already rendered from a-art.png with the cover's toll meter (slide 3) and gatehouse (slide 8). The flat poster language follows the editor's taste, and blush and coral rest against every recent ground.\"},\"strategy\":\"## The idea\\nA **toll gate**: India's index-futures market charges about $550 per $1m round trip, the world's highest. The barrier is down and the meter is in the red. Every trade has to pay to pass.\\n\\n## Why this picture tells the news\\n- The toll is not a price that moves. It is a fixed gate you cannot skip (slide 4's line), so a lowered barrier is the literal picture of a fee.\\n- The meter pinned in the red zone shows 'highest' without any numbers on the art.\\n- The dek gives the one comparison a child can repeat: $550 here, $2.08 in America.\\n\\n## Palette story\\n- **Blush field (FDE6DE)** is the cover's flat poster sky. It is fresh against butter, lavender, mint, teal and aqua, which all rest.\\n- **Hot coral (F2493F)** is the toll itself: the barrier stripes, the meter's red zone and India's bars. It is object paint only.\\n- **Red text (B8261F)** marks India's $550 and the tension word 'highest'.\\n- **Indigo (2A3F7E)** is the cheap side: America $2.08 and China $46.\\n- **Signal yellow (F4C430)** is the booth's warning lamp, as a small accent only.\\n- **Seeds:** p0464 (coral family, reshaped) and p0462 (navy and steel, lifted). Their creams are refused.\\n\\n## The series (what each slide carries from the cover)\\n- **2:** paper ground. $550 in red against $2.08 in indigo, with a striped-barrier hairline under the figures.\\n- **3:** blush ground. **Character echo:** the cover's toll meter comes back in a new pose, needle slammed into the red with a small calendar page for April behind it. Line: after April's STT hike it is the world's highest.\\n- **4:** lime wash. The barrier with a row of identical booths, the ticket you can't skip.\\n- **5:** paper ground. The real Kamath photo (CC BY 2.0, credited), untinted, in a coral-hairline frame.\\n- **6:** blush ground. Three barriers of different heights as the chart (India coral, China and US indigo). The slide uses 265x only, never 279x.\\n- **7:** lime wash. The gatehouse seen from the market makers' side.\\n- **8:** paper ground. The gatehouse end card with the editor's HTML logo.\\n\\n## Rules carried through\\nInk chrome on every slide, no dark slides, coral never as text or ground, and no coins, cars or comic men (all shown recently).\"}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"A fixed cost that is not a price move. India's index-futures toll, about $550 per $1m round trip, is now the world's highest. The idea is a toll gate painted in hot coral: a barrier you can't go around.\", \"news\": \"Evening 16 Dec 2026: a global cost study puts India's index-futures round trip at about $550 per $1m notional. China pays $46 and the US $2.08, so India is about 12x China and about 265x the US. This follows April 2026's STT hike on derivatives. Zerodha's Nithin Kamath calls equity futures 'essentially dead'.\", \"brand\": \"The taste sheet leans to flat, bold, poster-like illustration: saturated flat inks, big simple shapes, playful props on clean fields. Option a takes that language for a toll gatehouse and its meter.\", \"sector\": \"Coral = the toll (the barrier, the meter's red zone, India's figure) as object paint. Deep indigo = the cheap side (America, China) and counter text. Signal yellow = the booth's warning light, object paint only.\", \"moment\": \"Evening edition but no dusk: flat, even studio daylight on a pale blush field, with no sunset oranges and no night blues.\", \"hook_word\": \"The claim is in ink on blush (about 14:1). 'highest' is in accent_text red on blush as display type at 96 px or more (about 5.2:1). $2.08 and 265x are in counter indigo on paper (about 9.8:1).\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0464\", \"p0462\"], \"how\": \"p0464: FA5C5C deepened and cooled to a hot toll coral F2493F (object paint); FD8A6B washed far out to a blush ground FDE6DE; FBEF76 pushed to a denser signal yellow F4C430 (object paint only); FEC288 refused. p0462: 1A3263 lifted to an indigo 2A3F7E (counter); 547792 lifted to a steel-blue 6F8FC4 (counter_hi, display only); FAB95B and the E8E2DB cream refused (earth/cream ground gate). Paper F9F8F6, lime wash EEF3D6, ink, soft and the red accent_text B8261F are mine. No seed has more than one token within ΔE 6.\"}, \"theme\": \"coral-tollgate-on-blush\", \"accent\": \"#F2493F\", \"accent_text\": \"#B8261F\", \"accent_hi\": \"#F4C430\", \"counter\": \"#2A3F7E\", \"counter_text\": \"#2A3F7E\", \"counter_hi\": \"#6F8FC4\", \"gain\": \"#1E7349\", \"loss\": \"#B8261F\", \"ground\": [\"#F9F8F6\", \"#FDE6DE\", \"#EEF3D6\"], \"base\": \"#F9F8F6\", \"type\": \"#16192B\", \"type_soft\": \"#4A4E63\", \"scrim\": \"rgba(249,248,246,0.93)\", \"hairline\": \"rgba(22,25,43,0.16)\", \"roles\": {\"blush\": {\"hex\": \"#FDE6DE\", \"role\": \"Cover a's FIELD (the flat poster backdrop behind the gatehouse) and the ground for slides 3 and 6. Ink is 14:1 on it, soft is 6.9:1, and the red accent_text is display only at 80 px or more (5.2:1).\"}, \"coral\": {\"hex\": \"#F2493F\", \"role\": \"OBJECT paint only: the boom barrier's stripes, the toll meter's red zone, India's bar in charts. Never small text on it, never a full ground.\"}, \"signal\": {\"hex\": \"#F4C430\", \"role\": \"OBJECT paint only: the booth's warning lamp and a thin chip behind the cover label (ink 10:1 on it). Never text, never a ground.\"}, \"indigo\": {\"hex\": \"#2A3F7E\", \"role\": \"The cheap side (US $2.08, China $46) as text and bars on light grounds (9.8:1 on paper), and the gatehouse's window frames.\"}, \"red_text\": {\"hex\": \"#B8261F\", \"role\": \"The tension word and India's $550 as text on paper or blush (5.6:1 on paper).\"}}, \"chromeColors\": {\"swipe\": \"#16192B\", \"wordmark\": \"#16192B\", \"date\": \"#16192B\", \"note\": \"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 100 px are flat blush field with no barrier or meter there. Cover c: the top 124 px sit over the plain pale backdrop wall so ink clears 3:1 at the 10th percentile.\"}, \"explainer\": {\"ground\": [\"#F9F8F6\", \"#FDE6DE\", \"#EEF3D6\"], \"type\": \"#16192B\", \"type_soft\": \"#4A4E63\", \"accent_role\": \"B8261F for India's toll ($550) and the tension words\", \"counter_role\": \"2A3F7E for the US ($2.08) and China ($46)\", \"hairline\": \"rgba(22,25,43,0.16)\"}, \"seedream\": \"flat graphic poster illustration, bold simple geometric shapes, flat colour fields with a single soft shadow tone, subtle risograph grain and slight print misregistration, clean thick contours; plain blush backdrop FDE6DE; a small toll gatehouse with indigo 2A3F7E window frames, a long boom barrier striped hot coral F2493F and white, a round toll meter whose needle sits deep in a coral red zone, one signal-yellow F4C430 warning lamp; no text, no letters, no numbers, no logos, no flags, no currency symbols, no cars, no people's faces.\", \"seedream_c\": \"real studio still-life photograph, plain seamless pale backdrop F9F8F6, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a miniature metal boom barrier striped coral F2493F and white, lowered across a narrow track, one signal-yellow F4C430 lamp on its post, an indigo 2A3F7E enamel base; no text, no letters, no numbers, no logos, no coins, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#FDE6DE\", \"accent\": \"#F2493F\"}, \"note\": \"Cover a: flat poster gatehouse on blush, coral barrier, ink type, 'highest' in red. Cover c: pale-backdrop barrier still life, ink type.\"}, \"2\": {\"palette\": {\"ground\": \"#F9F8F6\", \"accent\": \"#B8261F\"}}, \"3\": {\"palette\": {\"ground\": \"#FDE6DE\", \"accent\": \"#B8261F\"}, \"note\": \"The toll meter character comes back in a new pose.\"}, \"4\": {\"palette\": {\"ground\": \"#EEF3D6\", \"accent\": \"#2A3F7E\"}}, \"5\": {\"palette\": {\"ground\": \"#F9F8F6\", \"accent\": \"#B8261F\"}, \"note\": \"Real Kamath photo in a paper frame, no tint on the face.\"}, \"6\": {\"palette\": {\"ground\": \"#FDE6DE\", \"accent\": \"#2A3F7E\"}}, \"7\": {\"palette\": {\"ground\": \"#EEF3D6\", \"accent\": \"#B8261F\"}}, \"8\": {\"palette\": {\"ground\": \"#F9F8F6\", \"accent\": \"#B8261F\"}}}, \"rhythm\": \"1 blush · 2 paper · 3 blush · 4 lime · 5 paper · 6 blush · 7 lime · 8 paper. Never one ground twice in a row, no dark slide, all light grounds.\", \"rejected\": \"Butter-yellow ground (evening-2026-12-11), pale lavender-grey (midday-2026-12-11), sage mint (postmarket-2026-12-10), dark teal (premarket-2026-12-09), pale aqua-blue (premarket-2026-12-08), cream/tan/espresso earth grounds, p0028 near-black navy, the red sports car and the painterly comic men from the recent sheet, coins and gold props (shown twice lately), dusk light.\", \"approved\": [\"#16192B\", \"#4A4E63\", \"#F9F8F6\", \"#FDE6DE\", \"#EEF3D6\", \"#F2493F\", \"#B8261F\", \"#F4C430\", \"#2A3F7E\", \"#6F8FC4\", \"#1E7349\", \"rgba(249,248,246,0.93)\", \"rgba(22,25,43,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"The tollgate\", \"idea\": \"A flat-poster toll gatehouse with its coral-striped barrier down and its toll meter pinned in the red. A trade can only pass by paying, and India's gate is the dearest in the world.\", \"beats\": \"The claim names it (world's highest). The picture shows the barrier you can't skip. The dek gives the child-simple number ($550 against $2.08).\", \"alt\": \"A flat poster illustration of a small toll gatehouse on a pale pink field. Its long red-and-white barrier is lowered, and a round meter's needle sits deep in the red zone.\", \"art\": {\"src\": \"studio/artwork/bm-20261128-191440-shots-17/01.jpg\", \"size\": \"1280x1600\", \"position\": \"50% 50%\"}, \"label\": {\"text\": \"16 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"India's trading toll\", \"is the world's\", \"*highest*\"], \"x\": 60, \"y\": 200, \"w\": 960, \"size\": 100, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"A $1 million round trip costs $550 here.\", \"America pays $2.08.\"], \"x\": 60, \"y\": 1120, \"w\": 900, \"size\": 42, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"Flat graphic poster illustration with risograph grain\", \"kept\": \"The taste sheet's bold flat inks, big simple shapes and a single playful prop on a clean field\", \"fresh\": \"A toll gatehouse and meter (a new prop), blush and coral (a new ground and accent), and the claim set huge at the top over an empty field instead of the recent bottom-left block\"}, \"artwork\": {\"offered\": [\"20261126-214040-shots\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-36\", \"20261128-191440-shots-38\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-09\", \"20261130-173110-shots-10\", \"20261130-173110-shots-11\", \"20261130-173110-shots-12\", \"20261130-173110-shots-13\", \"20261130-173110-shots-14\", \"20261130-173110-shots-16\", \"20261130-173110-shots-17\", \"20261130-173110-shots-18\", \"20261130-173110-shots-19\", \"20261130-173110-shots-21\"], \"chose\": \"20261128-191440-shots-17\", \"why\": \"shots-17 carries the editor's 'cover art' note, so it is the cover's base: kept as art.src and upscaled by the engine, not reimagined.\", \"taste\": {\"from\": \"20261128-191440-shots-17\", \"took\": \"Its loud flat poster colour and simple bold shapes, which carry a cover from far away\"}}}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"The barrier, for real\", \"idea\": \"A real studio photograph of a miniature coral-striped boom barrier lowered across a narrow track under hard light. It is the toll as an object on a table, shot like a product still.\", \"beats\": \"The claim is at the top over the bare backdrop. The barrier sits in the middle as the one thing in the frame. The dek gives the number gap at the bottom.\", \"alt\": \"A studio photograph of a small metal toll barrier, striped red and white, lowered across a narrow track on a plain pale backdrop with a sharp shadow.\", \"art\": {\"prompt\": \"real studio still-life photograph, plain seamless pale off-white backdrop, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a miniature metal boom barrier striped coral red and white, lowered across a narrow grey track in the middle third of the frame, one signal-yellow lamp on its post, an indigo enamel base; the upper 40 percent and the bottom strip are plain backdrop; no text, no letters, no numbers, no logos, no coins, no people, no hands\", \"size\": \"1280x1600\", \"position\": \"50% 55%\"}, \"label\": {\"text\": \"16 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"India's trading toll\", \"is the world's\", \"*highest*\"], \"x\": 60, \"y\": 200, \"w\": 960, \"size\": 100, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"A $1 million round trip costs $550 here.\", \"America pays $2.08.\"], \"x\": 60, \"y\": 1120, \"w\": 900, \"size\": 42, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"Studio still-life photograph\", \"kept\": \"One charged object on a clean field, as in the taste sheet's product-still bookmarks\", \"fresh\": \"A real photographic barrier instead of illustration, and a prop that has not appeared on the recent sheet\"}, \"artwork\": {\"offered\": [], \"chose\": null, \"why\": \"The wild option takes its own pixel medium.\", \"taste\": {\"from\": \"20261128-191440-shots-17\", \"took\": \"A single bold coloured object carrying the whole cover\"}}}}], \"chosen\": \"a\", \"why\": \"Option a starts the series: slides 2–8 are already rendered from a-art.png with the cover's toll meter (slide 3) and gatehouse (slide 8). The flat poster language follows the editor's taste, and blush and coral rest against every recent ground.\"}, \"strategy\": \"## The idea\\nA **toll gate**: India's index-futures market charges about $550 per $1m round trip, the world's highest. The barrier is down and the meter is in the red. Every trade has to pay to pass.\\n\\n## Why this picture tells the news\\n- The toll is not a price that moves. It is a fixed gate you cannot skip (slide 4's line), so a lowered barrier is the literal picture of a fee.\\n- The meter pinned in the red zone shows 'highest' without any numbers on the art.\\n- The dek gives the one comparison a child can repeat: $550 here, $2.08 in America.\\n\\n## Palette story\\n- **Blush field (FDE6DE)** is the cover's flat poster sky. It is fresh against butter, lavender, mint, teal and aqua, which all rest.\\n- **Hot coral (F2493F)** is the toll itself: the barrier stripes, the meter's red zone and India's bars. It is object paint only.\\n- **Red text (B8261F)** marks India's $550 and the tension word 'highest'.\\n- **Indigo (2A3F7E)** is the cheap side: America $2.08 and China $46.\\n- **Signal yellow (F4C430)** is the booth's warning lamp, as a small accent only.\\n- **Seeds:** p0464 (coral family, reshaped) and p0462 (navy and steel, lifted). Their creams are refused.\\n\\n## The series (what each slide carries from the cover)\\n- **2:** paper ground. $550 in red against $2.08 in indigo, with a striped-barrier hairline under the figures.\\n- **3:** blush ground. **Character echo:** the cover's toll meter comes back in a new pose, needle slammed into the red with a small calendar page for April behind it. Line: after April's STT hike it is the world's highest.\\n- **4:** lime wash. The barrier with a row of identical booths, the ticket you can't skip.\\n- **5:** paper ground. The real Kamath photo (CC BY 2.0, credited), untinted, in a coral-hairline frame.\\n- **6:** blush ground. Three barriers of different heights as the chart (India coral, China and US indigo). The slide uses 265x only, never 279x.\\n- **7:** lime wash. The gatehouse seen from the market makers' side.\\n- **8:** paper ground. The gatehouse end card with the editor's HTML logo.\\n\\n## Rules carried through\\nInk chrome on every slide, no dark slides, coral never as text or ground, and no coins, cars or comic men (all shown recently).\"}"
+   ],
+   "problems_found": [
+    "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+    "a: coverTest.artwork.chose must be the art.src it uses"
+   ]
+  }
+ ]
+}

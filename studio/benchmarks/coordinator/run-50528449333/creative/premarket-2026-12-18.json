@@ -1,0 +1,421 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A pre-market lift with a warning attached: chips ran a second day (Nasdaq +3.86%, Nvidia +11%, chip index +7%) and GIFT Nifty points higher, but Micron's weak outlook after the close cooled the rally. The palette is clean daylight with one electric violet for the chip glow, green for the run and one hot red for the warning.",
+    "news": "Pre-market 18 Dec: GIFT Nifty 25,781 at 6:33 IST, +0.29% vs 25,706.5; Nasdaq +3.86% to 24,354; Nvidia +11%, Philadelphia semis +7%; Micron about 8% lower after the close on its outlook; India–EU FTA signed 16 Dec (97% of tariff lines, 99.5% of trade value); rupee about 92.2 a dollar.",
+    "brand": "Editor bookmark 20261128-191440-shots-42 ('is your portfolio dancing to positive / negative news') sets the cover's base: a drawn picture with lots of movement, cropped fresh. Option c moves into a cool studio photograph of a memory chip.",
+    "sector": "violet = the chips (silicon glow) as object paint only; green = rises (Nasdaq, Nvidia, semis, Accenture, GIFT Nifty); red = the warning (Micron, a weaker rupee).",
+    "moment": "pre-market early light: a cool, clean morning-paper white with no dusk and no sunrise oranges. The clock isn't the idea.",
+    "hook_word": "claim in ink on paper (about 17:1); 'surged' in accent_text violet on paper (about 8:1); the Micron warning in loss red on paper (about 5.9:1). Green and red stay at body size or larger on paper and aqua."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0562",
+     "p0470",
+     "p0040"
+    ],
+    "how": "p0562: 8338EC pushed bluer and brighter to 7B3FF2 (object paint, chip glow) and darkened to 5A22C8 for violet text; FF006E darkened and cooled to C2183F for falls; FFBE0B and FB5607 refused (saffron/orange rested after premarket-2026-12-09); 3A86FF refused (cobalt rested after evening-2026-12-16). p0470: 6FD1D7 washed to DFF4F1 (aqua ground); 5DF8D8 darkened hard to gain green 0B7A5E; 093C5D and 3B7597 refused (dark teal ground of premarket-2026-12-09). p0040: D9ED92 washed to F3F6DE (lime-paper ground); its blues and mid-greens refused. Paper, ink and soft are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "silicon-daylight-violet-warning",
+   "accent": "#7B3FF2",
+   "accent_text": "#5A22C8",
+   "accent_hi": "#9A6BFF",
+   "counter": "#0B7A5E",
+   "counter_text": "#0B7A5E",
+   "counter_hi": "#13A27D",
+   "gain": "#0B7A5E",
+   "loss": "#C2183F",
+   "ground": [
+    "#F8F9FB",
+    "#DFF4F1",
+    "#F3F6DE"
+   ],
+   "base": "#F8F9FB",
+   "type": "#10141F",
+   "type_soft": "#444B5C",
+   "scrim": "rgba(248,249,251,0.92)",
+   "hairline": "rgba(16,20,31,0.16)",
+   "roles": {
+    "violet": {
+     "hex": "#7B3FF2",
+     "role": "OBJECT paint only: the chip glow, the circuit traces, one chip behind the date label (white type on it 5.3:1). Never a full ground and never small text."
+    },
+    "violet_text": {
+     "hex": "#5A22C8",
+     "role": "the tension word 'surged' and short display emphasis on paper, aqua and lime (≥ 7:1 on paper)."
+    },
+    "warning": {
+     "hex": "#C2183F",
+     "role": "every fall or warning as text: Micron about 8% lower, a weaker rupee. Also the single red element in the covers (≥ 5.2:1 on light grounds)."
+    },
+    "aqua": {
+     "hex": "#DFF4F1",
+     "role": "slide ground (US tech and the open); also a cover-a scrim field behind the dek if the crop runs busy."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#10141F",
+    "wordmark": "#10141F",
+    "date": "#10141F",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: crop so the top 124 px and the dek zone fall on calm, flat areas of the bookmark; if they don't, lay the paper scrim. Cover c: plain pale backdrop at the top 124 px so ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#F8F9FB",
+     "#DFF4F1",
+     "#F3F6DE"
+    ],
+    "type": "#10141F",
+    "type_soft": "#444B5C",
+    "accent_role": "C2183F for falls and the warning",
+    "counter_role": "0B7A5E for rises",
+    "hairline": "rgba(16,20,31,0.16)"
+   },
+   "seedream": "bright flat editorial illustration with clean confident contours, a lively dancing rhythm and playful motion arcs, flat colour with one soft shadow tone, fine paper grain; paper F8F9FB, chip glow violet 7B3FF2, rises in green 0B7A5E, one warning element in red C2183F, aqua DFF4F1 fields; no lettering, no numbers, no logos, no flags, no speech balloons.",
+   "seedream_c": "real macro studio photograph, a single memory-chip module standing upright like a skyline on a plain seamless pale backdrop F8F9FB, soft violet 7B3FF2 rim light from behind, hard top-left key light with a crisp contact shadow, one tiny red C2183F warning LED glowing on one chip, 100 mm macro lens, shallow focus, fine film grain; no text, no letters, no logos, no brand marks, no people, no hands.",
+   "grade_vf": "eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#7B3FF2"
+     },
+     "note": "cover a: the bookmark's dancing figure cropped fresh, ink claim, 'surged' in violet, the dek's warning in red. cover c: a memory chip on a pale backdrop with a violet rim and one red LED"
+    },
+    "2": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#0B7A5E"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#DFF4F1",
+      "accent": "#0B7A5E"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#C2183F"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#F3F6DE",
+      "accent": "#0B7A5E"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#DFF4F1",
+      "accent": "#0B7A5E"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#C2183F"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F3F6DE",
+      "accent": "#C2183F"
+     }
+    }
+   },
+   "rhythm": "1 paper+art · 2 paper · 3 aqua · 4 paper · 5 lime · 6 aqua · 7 paper · 8 lime. No ground twice in a row, no dark slide, and no dark/light alternation that ends on a solid follow card.",
+   "rejected": "dark teal and saffron (premarket-2026-12-09), sage and apple green (postmarket-2026-12-10), navy wool with gold (midday-2026-12-11), noir villain grading and butter-yellow grounds (evening-2026-12-11), cobalt with pink and pale lavender-blue grounds (evening-2026-12-16), cream/tan/espresso earth grounds, sunrise oranges.",
+   "approved": [
+    "#10141F",
+    "#444B5C",
+    "#7B3FF2",
+    "#5A22C8",
+    "#9A6BFF",
+    "#0B7A5E",
+    "#13A27D",
+    "#C2183F",
+    "#F8F9FB",
+    "#DFF4F1",
+    "#F3F6DE",
+    "rgba(248,249,251,0.92)",
+    "rgba(16,20,31,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Dancing to the chip rally",
+     "idea": "The editor's 'is your portfolio dancing to positive / negative news' bookmark becomes the morning: the portfolio is dancing to the chip rally, and the dek names the warning that could stop the music.",
+     "beats": "Read the label (18 December · Open), then the huge claim 'Chips surged. Nifty may rise.' with 'surged' in violet, then the dancing figure, then the dek: Nvidia's run, Micron's warning.",
+     "alt": "A drawn figure dances mid-step, cropped tight. Above, large type says chips surged and Nifty may rise. Below, a short line warns that Micron's outlook fell short.",
+     "art": {
+      "src": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+      "position": "50% 60%"
+     },
+     "label": {
+      "text": "18 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Chips *surged*.",
+       "Nifty may rise."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 900,
+      "size": 108,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Nvidia rose 11%. But Micron's outlook",
+       "fell short after the US close.",
+       "Dance, but watch the warning."
+      ],
+      "x": 60,
+      "y": 1064,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "reimagine",
+      "language": {
+       "medium": "the bookmark's own drawn pixels, upscaled, never redrawn",
+       "kept": "the dancing figure, its line and its flat colour",
+       "fresh": "a new lower-centre crop that leaves calm bands at the top for the claim and at the bottom for the dek, plus a paper scrim where the art runs busy"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24",
+        "20261130-173110-shots-25"
+       ],
+       "chose": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+       "why": "The editor wrote this one for exactly this kind of day: a portfolio dancing to positive or negative news. Today has both, a chip rally and Micron's warning. shots-47 ('who scared them') would lean only on the fear, and shots-36 (Avengers) was the saffron-rescue idea.",
+       "taste": {
+        "from": "20261128-191440-shots-42",
+        "took": "its movement and flat drawn colour, plus the editor's own caption idea of dancing to the news"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "One red light on the chip",
+     "idea": "A real macro photograph of a memory-chip module standing like a lit skyline in violet. One tiny red warning LED glows on it: the rally and Micron's warning in one object.",
+     "beats": "Read the label, then the claim with 'surged' in violet, then the chip skyline lit from behind, then the single red light, then the dek.",
+     "alt": "A memory-chip module stands upright on a pale backdrop, rim-lit in violet, with one small red light glowing on it. Above, large type says chips surged and Nifty may rise.",
+     "art": {
+      "prompt": "real macro studio photograph, a single memory-chip module standing upright like a small city skyline on a plain seamless pale backdrop, soft violet rim light from behind, hard top-left key light, crisp contact shadow, one tiny red warning LED glowing on one chip, 100 mm macro lens, shallow focus, fine film grain, lower half of frame, calm empty backdrop above and below; no text, no letters, no logos, no brand marks, no people, no hands",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 55%"
+     },
+     "label": {
+      "text": "18 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Chips *surged*.",
+       "Nifty may rise."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 900,
+      "size": 108,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Nvidia rose 11%. Micron's outlook",
+       "fell short. One light is red."
+      ],
+      "x": 60,
+      "y": 1110,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real macro studio photograph",
+       "kept": "the house light paper and ink type",
+       "fresh": "a chip skyline with one red warning light. No chip photo, LED or macro still life appears on the recent sheet."
+      },
+      "artwork": {
+       "offered": [],
+       "chose": null,
+       "why": "The wild option goes to photography for the object at the centre of the news: the memory chip whose maker sent the warning.",
+       "taste": {
+        "from": "20261130-173110-shots-07",
+        "took": "a single glossy object, cleanly lit, on a calm ground"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The editor's bookmark carries the whole story in one picture: dancing to good news while the bad news waits. It keeps the cover in the taste-sheet line (≥ 60% bookmark base), and the dek's warning gives it tension that the chip photo states more coldly."
+  },
+  "strategy": "## Idea\nThe market is dancing to the chip rally: Nasdaq +3.86%, Nvidia +11%, the chip index +7%, and GIFT Nifty 25,781 points to a higher open. Micron's weak outlook after the close is the warning in the follow-up. **Dance, but watch the warning.**\n\n## Why this picture\nThe editor's shots-42 bookmark (portfolio dancing to positive / negative news) is the context as a charged metaphor. Cropped fresh, the dancing figure is the rally. The dek supplies the red light. Option c says the same thing as an object: a violet-lit memory chip with one red LED.\n\n## Palette story\n- Cool morning paper F8F9FB, aqua wash DFF4F1 and lime paper F3F6DE: daylight, with no earth, no noir and none of the recent grounds.\n- Violet 7B3FF2 is the silicon glow, as object paint only. Violet text 5A22C8 marks 'surged'.\n- Green 0B7A5E for every rise, red C2183F for Micron and the weaker rupee.\n- Seeds: p0562 (violet and magenta-red, reshaped), p0470 (aqua washed, mint darkened to green), p0040 (lime washed to paper).\n\n## The series (slides 2–8)\n- 2 GIFT Nifty 25,781, +0.29%: paper ground, green figure, a small violet chip by the date.\n- 3 Nvidia +11%, semis +7%: aqua ground. **Slide-3 character echo:** the cover's dancing figure returns small, mid-leap on a chip, in the same cropped line.\n- 4 Micron, about 8% lower after the close: paper ground, everything in red. The figure is caught mid-stumble, or the single red light from option c appears.\n- 5 Accenture beat, +7% pre-market: lime ground, green.\n- 6 India–EU FTA: aqua ground, 97% of tariff lines and 99.5% of trade value in ink, green for the duty-free share.\n- 7 Rupee about 92.2: paper ground, red for 'weaker', with the chip rally in violet as the tone-setter.\n- 8 Follow card: lime ground, ink type, with 'the warning' in red.\n\n## Rules carried\nInk chrome on every slide and no box behind Swipe. Violet is never a ground or small text. Grounds never repeat back to back, and there are no dark slides. Figures come only from F01, F02, F03, F06 and F08, with the rupee given as about 92.2."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 77,
+   "chars_in": 16553,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.2,
+       "session_pct": 3.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 8327,
+        "cache_read": 13800,
+        "cache_write": 17924,
+        "total": 40057
+       },
+       "turns": 6,
+       "session_left_after": 17,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 40057,
+         "weight": 0.312716,
+         "detail": {
+          "input": 6,
+          "cache_read": 13800,
+          "cache_write": 17924,
+          "output": 8327
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 17924,
+      "cache_read_input_tokens": 13800,
+      "output_tokens": 8327,
+      "output_tokens_details": {
+       "thinking_tokens": 2280
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 17924,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 8040,
+        "cache_read_input_tokens": 12099,
+        "cache_creation_input_tokens": 7526,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7526
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.312716,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8327,
+       "cacheReadInputTokens": 13800,
+       "cacheCreationInputTokens": 17924,
+       "webSearchRequests": 0,
+       "costUSD": 0.312716,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2280,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 17924,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A pre-market lift with a warning attached: chips ran a second day (Nasdaq +3.86%, Nvidia +11%, chip index +7%) and GIFT Nifty points higher, but Micron's weak outlook after the close cooled the rally. The palette is clean daylight with one electric violet for the chip glow, green for the run and one hot red for the warning.\",\"news\":\"Pre-market 18 Dec: GIFT Nifty 25,781 at 6:33 IST, +0.29% vs 25,706.5; Nasdaq +3.86% to 24,354; Nvidia +11%, Philadelphia semis +7%; Micron about 8% lower after the close on its outlook; India–EU FTA signed 16 Dec (97% of tariff lines, 99.5% of trade value); rupee about 92.2 a dollar.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 ('is your portfolio dancing to positive / negative news') sets the cover's base: a drawn picture with lots of movement, cropped fresh. Option c moves into a cool studio photograph of a memory chip.\",\"sector\":\"violet = the chips (silicon glow) as object paint only; green = rises (Nasdaq, Nvidia, semis, Accenture, GIFT Nifty); red = the warning (Micron, a weaker rupee).\",\"moment\":\"pre-market early light: a cool, clean morning-paper white with no dusk and no sunrise oranges. The clock isn't the idea.\",\"hook_word\":\"claim in ink on paper (about 17:1); 'surged' in accent_text violet on paper (about 8:1); the Micron warning in loss red on paper (about 5.9:1). Green and red stay at body size or larger on paper and aqua.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0562\",\"p0470\",\"p0040\"],\"how\":\"p0562: 8338EC pushed bluer and brighter to 7B3FF2 (object paint, chip glow) and darkened to 5A22C8 for violet text; FF006E darkened and cooled to C2183F for falls; FFBE0B and FB5607 refused (saffron/orange rested after premarket-2026-12-09); 3A86FF refused (cobalt rested after evening-2026-12-16). p0470: 6FD1D7 washed to DFF4F1 (aqua ground); 5DF8D8 darkened hard to gain green 0B7A5E; 093C5D and 3B7597 refused (dark teal ground of premarket-2026-12-09). p0040: D9ED92 washed to F3F6DE (lime-paper ground); its blues and mid-greens refused. Paper, ink and soft are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"silicon-daylight-violet-warning\",\"accent\":\"#7B3FF2\",\"accent_text\":\"#5A22C8\",\"accent_hi\":\"#9A6BFF\",\"counter\":\"#0B7A5E\",\"counter_text\":\"#0B7A5E\",\"counter_hi\":\"#13A27D\",\"gain\":\"#0B7A5E\",\"loss\":\"#C2183F\",\"ground\":[\"#F8F9FB\",\"#DFF4F1\",\"#F3F6DE\"],\"base\":\"#F8F9FB\",\"type\":\"#10141F\",\"type_soft\":\"#444B5C\",\"scrim\":\"rgba(248,249,251,0.92)\",\"hairline\":\"rgba(16,20,31,0.16)\",\"roles\":{\"violet\":{\"hex\":\"#7B3FF2\",\"role\":\"OBJECT paint only: the chip glow, the circuit traces, one chip behind the date label (white type on it 5.3:1). Never a full ground and never small text.\"},\"violet_text\":{\"hex\":\"#5A22C8\",\"role\":\"the tension word 'surged' and short display emphasis on paper, aqua and lime (≥ 7:1 on paper).\"},\"warning\":{\"hex\":\"#C2183F\",\"role\":\"every fall or warning as text: Micron about 8% lower, a weaker rupee. Also the single red element in the covers (≥ 5.2:1 on light grounds).\"},\"aqua\":{\"hex\":\"#DFF4F1\",\"role\":\"slide ground (US tech and the open); also a cover-a scrim field behind the dek if the crop runs busy.\"}},\"chromeColors\":{\"swipe\":\"#10141F\",\"wordmark\":\"#10141F\",\"date\":\"#10141F\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: crop so the top 124 px and the dek zone fall on calm, flat areas of the bookmark; if they don't, lay the paper scrim. Cover c: plain pale backdrop at the top 124 px so ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#F8F9FB\",\"#DFF4F1\",\"#F3F6DE\"],\"type\":\"#10141F\",\"type_soft\":\"#444B5C\",\"accent_role\":\"C2183F for falls and the warning\",\"counter_role\":\"0B7A5E for rises\",\"hairline\":\"rgba(16,20,31,0.16)\"},\"seedream\":\"bright flat editorial illustration with clean confident contours, a lively dancing rhythm and playful motion arcs, flat colour with one soft shadow tone, fine paper grain; paper F8F9FB, chip glow violet 7B3FF2, rises in green 0B7A5E, one warning element in red C2183F, aqua DFF4F1 fields; no lettering, no numbers, no logos, no flags, no speech balloons.\",\"seedream_c\":\"real macro studio photograph, a single memory-chip module standing upright like a skyline on a plain seamless pale backdrop F8F9FB, soft violet 7B3FF2 rim light from behind, hard top-left key light with a crisp contact shadow, one tiny red C2183F warning LED glowing on one chip, 100 mm macro lens, shallow focus, fine film grain; no text, no letters, no logos, no brand marks, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#F8F9FB\",\"accent\":\"#7B3FF2\"},\"note\":\"cover a: the bookmark's dancing figure cropped fresh, ink claim, 'surged' in violet, the dek's warning in red. cover c: a memory chip on a pale backdrop with a violet rim and one red LED\"},\"2\":{\"palette\":{\"ground\":\"#F8F9FB\",\"accent\":\"#0B7A5E\"}},\"3\":{\"palette\":{\"ground\":\"#DFF4F1\",\"accent\":\"#0B7A5E\"}},\"4\":{\"palette\":{\"ground\":\"#F8F9FB\",\"accent\":\"#C2183F\"}},\"5\":{\"palette\":{\"ground\":\"#F3F6DE\",\"accent\":\"#0B7A5E\"}},\"6\":{\"palette\":{\"ground\":\"#DFF4F1\",\"accent\":\"#0B7A5E\"}},\"7\":{\"palette\":{\"ground\":\"#F8F9FB\",\"accent\":\"#C2183F\"}},\"8\":{\"palette\":{\"ground\":\"#F3F6DE\",\"accent\":\"#C2183F\"}}},\"rhythm\":\"1 paper+art · 2 paper · 3 aqua · 4 paper · 5 lime · 6 aqua · 7 paper · 8 lime. No ground twice in a row, no dark slide, and no dark/light alternation that ends on a solid follow card.\",\"rejected\":\"dark teal and saffron (premarket-2026-12-09), sage and apple green (postmarket-2026-12-10), navy wool with gold (midday-2026-12-11), noir villain grading and butter-yellow grounds (evening-2026-12-11), cobalt with pink and pale lavender-blue grounds (evening-2026-12-16), cream/tan/espresso earth grounds, sunrise oranges.\",\"approved\":[\"#10141F\",\"#444B5C\",\"#7B3FF2\",\"#5A22C8\",\"#9A6BFF\",\"#0B7A5E\",\"#13A27D\",\"#C2183F\",\"#F8F9FB\",\"#DFF4F1\",\"#F3F6DE\",\"rgba(248,249,251,0.92)\",\"rgba(16,20,31,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Dancing to the chip rally\",\"idea\":\"The editor's 'is your portfolio dancing to positive / negative news' bookmark becomes the morning: the portfolio is dancing to the chip rally, and the dek names the warning that could stop the music.\",\"beats\":\"Read the label (18 December · Open), then the huge claim 'Chips surged. Nifty may rise.' with 'surged' in violet, then the dancing figure, then the dek: Nvidia's run, Micron's warning.\",\"alt\":\"A drawn figure dances mid-step, cropped tight. Above, large type says chips surged and Nifty may rise. Below, a short line warns that Micron's outlook fell short.\",\"art\":{\"src\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"position\":\"50% 60%\"},\"label\":{\"text\":\"18 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Chips *surged*.\",\"Nifty may rise.\"],\"x\":60,\"y\":214,\"w\":900,\"size\":108,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Nvidia rose 11%. But Micron's outlook\",\"fell short after the US close.\",\"Dance, but watch the warning.\"],\"x\":60,\"y\":1064,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"reimagine\",\"language\":{\"medium\":\"the bookmark's own drawn pixels, upscaled, never redrawn\",\"kept\":\"the dancing figure, its line and its flat colour\",\"fresh\":\"a new lower-centre crop that leaves calm bands at the top for the claim and at the bottom for the dek, plus a paper scrim where the art runs busy\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\"],\"chose\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"why\":\"The editor wrote this one for exactly this kind of day: a portfolio dancing to positive or negative news. Today has both, a chip rally and Micron's warning. shots-47 ('who scared them') would lean only on the fear, and shots-36 (Avengers) was the saffron-rescue idea.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"its movement and flat drawn colour, plus the editor's own caption idea of dancing to the news\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"One red light on the chip\",\"idea\":\"A real macro photograph of a memory-chip module standing like a lit skyline in violet. One tiny red warning LED glows on it: the rally and Micron's warning in one object.\",\"beats\":\"Read the label, then the claim with 'surged' in violet, then the chip skyline lit from behind, then the single red light, then the dek.\",\"alt\":\"A memory-chip module stands upright on a pale backdrop, rim-lit in violet, with one small red light glowing on it. Above, large type says chips surged and Nifty may rise.\",\"art\":{\"prompt\":\"real macro studio photograph, a single memory-chip module standing upright like a small city skyline on a plain seamless pale backdrop, soft violet rim light from behind, hard top-left key light, crisp contact shadow, one tiny red warning LED glowing on one chip, 100 mm macro lens, shallow focus, fine film grain, lower half of frame, calm empty backdrop above and below; no text, no letters, no logos, no brand marks, no people, no hands\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 55%\"},\"label\":{\"text\":\"18 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Chips *surged*.\",\"Nifty may rise.\"],\"x\":60,\"y\":214,\"w\":900,\"size\":108,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Nvidia rose 11%. Micron's outlook\",\"fell short. One light is red.\"],\"x\":60,\"y\":1110,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real macro studio photograph\",\"kept\":\"the house light paper and ink type\",\"fresh\":\"a chip skyline with one red warning light. No chip photo, LED or macro still life appears on the recent sheet.\"},\"artwork\":{\"offered\":[],\"chose\":null,\"why\":\"The wild option goes to photography for the object at the centre of the news: the memory chip whose maker sent the warning.\",\"taste\":{\"from\":\"20261130-173110-shots-07\",\"took\":\"a single glossy object, cleanly lit, on a calm ground\"}}}}],\"chosen\":\"a\",\"why\":\"The editor's bookmark carries the whole story in one picture: dancing to good news while the bad news waits. It keeps the cover in the taste-sheet line (≥ 60% bookmark base), and the dek's warning gives it tension that the chip photo states more coldly.\"},\"strategy\":\"## Idea\\nThe market is dancing to the chip rally: Nasdaq +3.86%, Nvidia +11%, the chip index +7%, and GIFT Nifty 25,781 points to a higher open. Micron's weak outlook after the close is the warning in the follow-up. **Dance, but watch the warning.**\\n\\n## Why this picture\\nThe editor's shots-42 bookmark (portfolio dancing to positive / negative news) is the context as a charged metaphor. Cropped fresh, the dancing figure is the rally. The dek supplies the red light. Option c says the same thing as an object: a violet-lit memory chip with one red LED.\\n\\n## Palette story\\n- Cool morning paper F8F9FB, aqua wash DFF4F1 and lime paper F3F6DE: daylight, with no earth, no noir and none of the recent grounds.\\n- Violet 7B3FF2 is the silicon glow, as object paint only. Violet text 5A22C8 marks 'surged'.\\n- Green 0B7A5E for every rise, red C2183F for Micron and the weaker rupee.\\n- Seeds: p0562 (violet and magenta-red, reshaped), p0470 (aqua washed, mint darkened to green), p0040 (lime washed to paper).\\n\\n## The series (slides 2–8)\\n- 2 GIFT Nifty 25,781, +0.29%: paper ground, green figure, a small violet chip by the date.\\n- 3 Nvidia +11%, semis +7%: aqua ground. **Slide-3 character echo:** the cover's dancing figure returns small, mid-leap on a chip, in the same cropped line.\\n- 4 Micron, about 8% lower after the close: paper ground, everything in red. The figure is caught mid-stumble, or the single red light from option c appears.\\n- 5 Accenture beat, +7% pre-market: lime ground, green.\\n- 6 India–EU FTA: aqua ground, 97% of tariff lines and 99.5% of trade value in ink, green for the duty-free share.\\n- 7 Rupee about 92.2: paper ground, red for 'weaker', with the chip rally in violet as the tone-setter.\\n- 8 Follow card: lime ground, ink type, with 'the warning' in red.\\n\\n## Rules carried\\nInk chrome on every slide and no box behind Swipe. Violet is never a ground or small text. Grounds never repeat back to back, and there are no dark slides. Figures come only from F01, F02, F03, F06 and F08, with the rupee given as about 92.2.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

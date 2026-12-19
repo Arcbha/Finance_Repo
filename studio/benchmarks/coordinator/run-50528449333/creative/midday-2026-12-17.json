@@ -1,0 +1,539 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "Midday warning story, not a crash: gold is the floor under two lenders' loan books, and the post shows that floor thinning. A cool lavender field (calm, regulatory, new to the feed) under one warm metal gold that is clearly the object at risk.",
+    "news": "Midday 17 Dec: RBI LTV caps of 85% / 80% / 75% by loan size (F8), held every day (F9), in force since 1 April 2026 (F10). Gold is ~92% of Muthoot's consolidated loan AUM (C3); IIFL gold-loan AUM is ₹65,729 cr, +90% YoY (I1); Muthoot gold-loan AUM is ₹1,93,212 cr, +46% YoY (C1).",
+    "brand": "The taste sheet's glossy 3D-object-on-flat-colour posters (a single lit object, soft studio shadow, one saturated colour on a pale field) give cover a its language. Its real-photo macros give cover c its language.",
+    "sector": "gold = the collateral, as object paint only (ingot, bangles); brick = every fall and every cap breach; slate indigo = the lenders and the rule's structure; plum = the RBI cap lines (85/80/75); green kept for rises only (+46%, +90% loan growth).",
+    "moment": "Midday: flat, even daylight, a cool studio field with no dusk, no sunset glow and no night.",
+    "hook_word": "Claim in ink on the lavender field (about 12:1). 'falls' is in brick, as display type ≥ 96 px (about 5.6:1 on the field). On cover c the claim sits on the paper band (ink 16:1, brick 6.2:1)."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0461",
+     "p0549",
+     "p0028"
+    ],
+    "how": "p0461: the pale F1E9E9 was turned cool to make the lavender field DDD6EC and the wash EEEBF5. Its 982598 was darkened and greyed to plum 7A2A78 for the cap lines. Its navy 15173D was refused as a ground. p0549: E07A5F was darkened to brick A8402C for falls and lifted to D9694C as object paint. 3D405B was pushed bluer to slate indigo 3B4A7A for the lenders. 81B29A was deepened to gain green 2E7558. F4F1DE cream was refused (earth ground). F2CC8F was washed to a pale peach F7EAE3 for one ground. p0028: FFC300 was darkened and warmed to metal gold E3A82B and lifted to F2C14E as a highlight, object paint only. Its near-black blues 000814 and 001D3D were refused (noir). Ink 1A1C2C, soft 4A4C63 and paper FAFAFC are my neutrals. No seed has more than two tokens within ΔE 6."
+   },
+   "theme": "lavender-field-gold-collateral",
+   "accent": "#E3A82B",
+   "accent_text": "#A8402C",
+   "accent_hi": "#D9694C",
+   "counter": "#3B4A7A",
+   "counter_text": "#3B4A7A",
+   "counter_hi": "#5A6BA0",
+   "gain": "#2E7558",
+   "loss": "#A8402C",
+   "ground": [
+    "#FAFAFC",
+    "#EEEBF5",
+    "#F7EAE3"
+   ],
+   "base": "#FAFAFC",
+   "type": "#1A1C2C",
+   "type_soft": "#4A4C63",
+   "scrim": "rgba(250,250,252,0.94)",
+   "hairline": "rgba(26,28,44,0.16)",
+   "roles": {
+    "field": {
+     "hex": "#DDD6EC",
+     "role": "Cover-a FIELD only (the lavender studio sweep behind the 3D ingot). Ink 12:1, soft 5.6:1, brick as display ≥ 96 px. Not a ground for slides 2–8."
+    },
+    "gold": {
+     "hex": "#E3A82B",
+     "role": "OBJECT paint only: the ingot, the bangles, one thin bar under a figure. Never a ground, never text."
+    },
+    "gold_hi": {
+     "hex": "#F2C14E",
+     "role": "The specular highlight on gold objects and the fill of the 'cushion' bar on slide 4 (with ink type on top, 10:1)."
+    },
+    "plum": {
+     "hex": "#7A2A78",
+     "role": "The RBI cap lines: 85% / 80% / 75% as text and as rule lines on slide 3 (about 8.6:1 on paper, 7.6:1 on the lavender wash)."
+    },
+    "slate": {
+     "hex": "#3B4A7A",
+     "role": "Lender names, labels and chart frames (about 8.5:1 on paper)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#1A1C2C",
+    "wordmark": "#1A1C2C",
+    "date": "#1A1C2C",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 92 px are flat lavender field, with no object and no shadow there. Cover c: the photo's top 124 px is a plain pale lavender-grey backdrop, so ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#FAFAFC",
+     "#EEEBF5",
+     "#F7EAE3"
+    ],
+    "type": "#1A1C2C",
+    "type_soft": "#4A4C63",
+    "accent_role": "A8402C for falls, breaches and shrinking cushions",
+    "counter_role": "3B4A7A for lenders and structure; 2E7558 only for loan-book growth",
+    "hairline": "rgba(26,28,44,0.16)"
+   },
+   "seedream": "glossy 3D render, a single heavy gold ingot E3A82B standing on a plain seamless lavender sweep DDD6EC; a thin cream paper loan slip rests on top of the ingot; the ingot is sliced away in thin horizontal layers at its base, slices sliding off to the right; soft studio light from top-left, one soft contact shadow, subtle subsurface sheen, clean minimal composition centred in the lower-middle of the frame, upper 40% of the frame empty lavender; no text, no letters, no numbers, no logos, no people, no hands.",
+   "seedream_c": "real macro photograph, a pile of plain gold bangles and a thin gold chain on the pan of an old brass balance scale on a pale lavender-grey counter, the other pan raised and empty, hard top-left key light, crisp shadow, 100 mm macro lens, shallow focus, fine film grain; plain pale backdrop at the top of the frame; no text, no letters, no numbers, no logos, no display, no people, no hands.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#DDD6EC",
+      "accent": "#E3A82B"
+     },
+     "note": "Cover a: the gold ingot on the lavender sweep, ink type, 'falls' in brick. Cover c: the bangles-on-a-scale photo over a paper band."
+    },
+    "2": {
+     "palette": {
+      "ground": "#FAFAFC",
+      "accent": "#E3A82B"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#EEEBF5",
+      "accent": "#7A2A78"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#F7EAE3",
+      "accent": "#A8402C"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#FAFAFC",
+      "accent": "#A8402C"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#EEEBF5",
+      "accent": "#2E7558"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#F7EAE3",
+      "accent": "#3B4A7A"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FAFAFC",
+      "accent": "#3B4A7A"
+     }
+    }
+   },
+   "rhythm": "1 lavender field · 2 paper · 3 lavender wash · 4 peach · 5 paper · 6 lavender wash · 7 peach · 8 paper. No ground twice in a row, the field on the cover only, no dark slide.",
+   "rejected": "The pale blue-grey and navy-gold of midday-2026-12-11 (the same gold story, so its look rests). The pink/blue of evening-2026-12-16. The butter yellow of evening-2026-12-11. The sage green of postmarket-2026-12-10. The dark teal of premarket-2026-12-09. Cream, tan and espresso earth grounds and p0028's noir blues. Gold as a ground or as small text.",
+   "approved": [
+    "#1A1C2C",
+    "#4A4C63",
+    "#DDD6EC",
+    "#E3A82B",
+    "#F2C14E",
+    "#A8402C",
+    "#D9694C",
+    "#3B4A7A",
+    "#5A6BA0",
+    "#2E7558",
+    "#7A2A78",
+    "#FAFAFC",
+    "#EEEBF5",
+    "#F7EAE3",
+    "rgba(250,250,252,0.94)",
+    "rgba(26,28,44,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The ingot under the loan",
+     "idea": "One gold ingot holds up a paper loan slip, and thin layers slide off its base. The backing shrinks while the loan stays the same size.",
+     "beats": "The headline names the two lenders and the fall. The picture shows what a fall does: less gold under the same loan. The dek says it in one breath.",
+     "alt": "A glossy 3D gold ingot on a lavender background with a paper loan slip on top, thin slices sliding off its base.",
+     "art": {
+      "src": "studio/artwork/bm-20261130-173110-shots-01/01.jpg",
+      "size": "1280x1600",
+      "position": "50% 62%"
+     },
+     "label": {
+      "text": "17 December · Midday",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "When gold *falls*,",
+       "Muthoot and IIFL",
+       "feel it."
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 960,
+      "size": 104,
+      "ink": "type",
+      "emph": "loss"
+     },
+     "dek": {
+      "lines": [
+       "Gold backs every gold loan. When gold's",
+       "price drops, that backing shrinks."
+      ],
+      "x": 60,
+      "y": 1120,
+      "w": 940,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "glossy 3D object render on a flat colour sweep",
+       "kept": "the taste sheet's single lit 3D object on one pale colour, soft studio shadow, lots of empty field for type",
+       "fresh": "no figure, no arch frame, no illustrated mascot, no card over the art; a cool lavender field nobody in the last five used"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24"
+       ],
+       "chose": null,
+       "why": "No offered piece shows gold-as-collateral, and the editor's notes (La La Land, Avengers, CEO caricature, dancing portfolio) point to other stories. So a fresh Seedream picture is made in the taste sheet's 3D-object language. The ref is used for the medium only, not redrawn.",
+       "taste": {
+        "from": "20261130-173110-shots-01",
+        "took": "one glossy lit 3D object alone on a flat pale colour, with a soft studio shadow and generous empty field"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Bangles on the balance",
+     "idea": "A real macro photo: gold bangles on one pan of a brass balance, the other pan raised and empty. Gold's weight is what the loan stands on.",
+     "beats": "The photo gives the literal context (gold loans are jewellery on a scale). The solid paper band carries the words, away from the busy metal.",
+     "alt": "Macro photo of gold bangles and a chain on a brass balance scale, over a paper band with the headline.",
+     "art": {
+      "prompt": "real macro photograph, a pile of plain gold bangles and a thin gold chain on one pan of an old brass balance scale on a pale lavender-grey counter, the other pan raised and empty, hard top-left key light, crisp shadow, 100 mm macro lens, shallow focus, fine film grain, plain pale backdrop in the top fifth of the frame; no text, no letters, no numbers, no logos, no display, no people, no hands",
+      "size": "1280x1600",
+      "position": "50% 40%"
+     },
+     "label": {
+      "text": "17 December · Midday",
+      "x": 60,
+      "y": 842,
+      "size": 26
+     },
+     "claim": {
+      "lines": [
+       "When gold *falls*,",
+       "Muthoot and IIFL",
+       "feel it."
+      ],
+      "x": 60,
+      "y": 886,
+      "w": 960,
+      "size": 84,
+      "ink": "type",
+      "emph": "loss"
+     },
+     "dek": {
+      "lines": [
+       "Gold backs every gold loan. A fall in",
+       "gold's price cuts that backing."
+      ],
+      "x": 60,
+      "y": 1168,
+      "w": 940,
+      "size": 34,
+      "ink": "type_soft"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real macro still-life photograph, full bleed top, solid paper band below",
+       "kept": "the taste sheet's real-photo macro: hard light, shallow focus, grain",
+       "fresh": "no cut-out, no shelf, no tin and no hands (unlike midday-2026-12-11); a balance instead, and type on a solid band, not over the art"
+      },
+      "artwork": {
+       "offered": [
+        "20261128-191440-shots-17",
+        "20261130-173110-shots-03"
+       ],
+       "chose": null,
+       "why": "The wild option is a newly photographed scene. No offered artwork shows a scale or collateral.",
+       "taste": {
+        "from": "20261128-191440-shots-23",
+        "took": "a single real object photographed close with warm hard light on a plain backdrop"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The ingot losing slices under an unchanged loan slip shows the mechanism (backing shrinks, loan doesn't) in one glance. It is a medium the last five posts never used. Cover c's gold photo sits closer to midday-2026-12-11's gold cut-outs, so a is fresher."
+  },
+  "strategy": "**Idea.** Gold is the floor under every gold loan. When gold falls, the floor thins, while the loan on top stays the same size.\n\n**Why this picture.** A 3D gold ingot with a paper loan slip on top, slices sliding off its base. Anyone can read it: less gold, same loan. It is a charged metaphor for LTV without needing a single number on the cover.\n\n**Palette story.** A cool lavender field is new to the feed. It keeps the post calm and regulatory, not alarmist. Gold E3A82B is object paint only: the collateral. Brick A8402C marks every fall and every cap breach. Plum 7A2A78 is the RBI's voice (the 85/80/75 tiers). Slate 3B4A7A names the lenders. Green 2E7558 is kept for loan-book growth only (+46%, +90%).\n\n**The series (what each slide carries from the cover).**\n- Slide 2 (paper): the ingot returns small, beside two stacked bars. Gold is 92% of Muthoot's loans (C3); IIFL is not shown as a share, only as named.\n- Slide 3 (lavender wash): three plum rule lines at 85 / 80 / 75 % stepping down as loan size grows (F8), with 'holds every day' (F9) in soft ink.\n- Slide 4 (peach): the cushion as a gold_hi bar under a ₹75 slip. A 10% fall shrinks the bar and the slip crosses the plum line, marked in brick.\n- Slide 5 (paper): the ingot with fewer layers. The lenders' cushion thins, in brick.\n- Slide 6 (lavender wash): growth in green: Muthoot gold-loan AUM ₹1,93,212 cr, +46% (C1); IIFL ₹65,729 cr, +90% (I1), to 30 Sep 2026. Never put C4 on this slide.\n- Slide 7 (peach): 'only as safe as gold's price'. The full ingot again, with a slate caption: cap in force since 1 April 2026 (F10).\n- Slide 8 (paper): follow card, ink and slate, with a small gold ingot mark.\n\n**Slide-3 character echo.** The cover's ingot shows up as a small 3D cut-out on slide 3, standing at the 85% line. Same render, same light, so the series reads as one object losing layers.\n\n**Rules kept.** No SVG figures. Text sits only on the flat field or paper. No targets or ratings (F11/F12 stay out). Gold is never a ground or text colour."
+ },
+ "problems": [
+  "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+  "a: coverTest.artwork.chose must be the art.src it uses"
+ ],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 89,
+   "chars_in": 19624,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.4,
+       "session_pct": 2.0,
+       "weekly_pct": 1.0,
+       "tokens": {
+        "input": 6,
+        "output": 9419,
+        "cache_read": 15188,
+        "cache_write": 19309,
+        "total": 43922
+       },
+       "turns": 6,
+       "session_left_after": 6,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 43922,
+         "weight": 0.34591360000000004,
+         "detail": {
+          "input": 6,
+          "cache_read": 15188,
+          "cache_write": 19309,
+          "output": 9419
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19309,
+      "cache_read_input_tokens": 15188,
+      "output_tokens": 9419,
+      "output_tokens_details": {
+       "thinking_tokens": 3054
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 19309,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9135,
+        "cache_read_input_tokens": 13487,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7523
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.34591360000000004,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9419,
+       "cacheReadInputTokens": 15188,
+       "cacheCreationInputTokens": 19309,
+       "webSearchRequests": 0,
+       "costUSD": 0.34591360000000004,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 3054,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 19309,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "a: an editor picture (studio/artwork/bm-20261130-173110-shots-01/01.jpg) is the base, so it must be art.src (kept, upscaled by the engine), not a Seedream reference: a generated reimagine fails 'Editor art kept' (E-086)"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 45,
+   "chars_in": 14777,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 0.7,
+       "session_pct": 2.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 6476,
+        "cache_read": 649,
+        "cache_write": 8705,
+        "total": 15832
+       },
+       "turns": 1,
+       "session_left_after": 4,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 15832,
+         "weight": 0.19929780000000002,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 8705,
+          "output": 6476
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8705,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 6476,
+      "output_tokens_details": {
+       "thinking_tokens": 374
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8705,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 6476,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 8705,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 8705
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.19929780000000002,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 6476,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 8705,
+       "webSearchRequests": 0,
+       "costUSD": 0.19929780000000002,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 374,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 8705,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"Midday warning story, not a crash: gold is the floor under two lenders' loan books, and the post shows that floor thinning. A cool lavender field (calm, regulatory, new to the feed) under one warm metal gold that is clearly the object at risk.\",\"news\":\"Midday 17 Dec: RBI LTV caps of 85% / 80% / 75% by loan size (F8), held every day (F9), in force since 1 April 2026 (F10). Gold is ~92% of Muthoot's consolidated loan AUM (C3); IIFL gold-loan AUM is ₹65,729 cr, +90% YoY (I1); Muthoot gold-loan AUM is ₹1,93,212 cr, +46% YoY (C1).\",\"brand\":\"The taste sheet's glossy 3D-object-on-flat-colour posters (a single lit object, soft studio shadow, one saturated colour on a pale field) give cover a its language. Its real-photo macros give cover c its language.\",\"sector\":\"gold = the collateral, as object paint only (ingot, bangles); brick = every fall and every cap breach; slate indigo = the lenders and the rule's structure; plum = the RBI cap lines (85/80/75); green kept for rises only (+46%, +90% loan growth).\",\"moment\":\"Midday: flat, even daylight, a cool studio field with no dusk, no sunset glow and no night.\",\"hook_word\":\"Claim in ink on the lavender field (about 12:1). 'falls' is in brick, as display type ≥ 96 px (about 5.6:1 on the field). On cover c the claim sits on the paper band (ink 16:1, brick 6.2:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0461\",\"p0549\",\"p0028\"],\"how\":\"p0461: the pale F1E9E9 was turned cool to make the lavender field DDD6EC and the wash EEEBF5. Its 982598 was darkened and greyed to plum 7A2A78 for the cap lines. Its navy 15173D was refused as a ground. p0549: E07A5F was darkened to brick A8402C for falls and lifted to D9694C as object paint. 3D405B was pushed bluer to slate indigo 3B4A7A for the lenders. 81B29A was deepened to gain green 2E7558. F4F1DE cream was refused (earth ground). F2CC8F was washed to a pale peach F7EAE3 for one ground. p0028: FFC300 was darkened and warmed to metal gold E3A82B and lifted to F2C14E as a highlight, object paint only. Its near-black blues 000814 and 001D3D were refused (noir). Ink 1A1C2C, soft 4A4C63 and paper FAFAFC are my neutrals. No seed has more than two tokens within ΔE 6.\"},\"theme\":\"lavender-field-gold-collateral\",\"accent\":\"#E3A82B\",\"accent_text\":\"#A8402C\",\"accent_hi\":\"#D9694C\",\"counter\":\"#3B4A7A\",\"counter_text\":\"#3B4A7A\",\"counter_hi\":\"#5A6BA0\",\"gain\":\"#2E7558\",\"loss\":\"#A8402C\",\"ground\":[\"#FAFAFC\",\"#EEEBF5\",\"#F7EAE3\"],\"base\":\"#FAFAFC\",\"type\":\"#1A1C2C\",\"type_soft\":\"#4A4C63\",\"scrim\":\"rgba(250,250,252,0.94)\",\"hairline\":\"rgba(26,28,44,0.16)\",\"roles\":{\"field\":{\"hex\":\"#DDD6EC\",\"role\":\"Cover-a FIELD only (the lavender studio sweep behind the 3D ingot). Ink 12:1, soft 5.6:1, brick as display ≥ 96 px. Not a ground for slides 2–8.\"},\"gold\":{\"hex\":\"#E3A82B\",\"role\":\"OBJECT paint only: the ingot, the bangles, one thin bar under a figure. Never a ground, never text.\"},\"gold_hi\":{\"hex\":\"#F2C14E\",\"role\":\"The specular highlight on gold objects and the fill of the 'cushion' bar on slide 4 (with ink type on top, 10:1).\"},\"plum\":{\"hex\":\"#7A2A78\",\"role\":\"The RBI cap lines: 85% / 80% / 75% as text and as rule lines on slide 3 (about 8.6:1 on paper, 7.6:1 on the lavender wash).\"},\"slate\":{\"hex\":\"#3B4A7A\",\"role\":\"Lender names, labels and chart frames (about 8.5:1 on paper).\"}},\"chromeColors\":{\"swipe\":\"#1A1C2C\",\"wordmark\":\"#1A1C2C\",\"date\":\"#1A1C2C\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 92 px are flat lavender field, with no object and no shadow there. Cover c: the photo's top 124 px is a plain pale lavender-grey backdrop, so ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#FAFAFC\",\"#EEEBF5\",\"#F7EAE3\"],\"type\":\"#1A1C2C\",\"type_soft\":\"#4A4C63\",\"accent_role\":\"A8402C for falls, breaches and shrinking cushions\",\"counter_role\":\"3B4A7A for lenders and structure; 2E7558 only for loan-book growth\",\"hairline\":\"rgba(26,28,44,0.16)\"},\"seedream\":\"glossy 3D render, a single heavy gold ingot E3A82B standing on a plain seamless lavender sweep DDD6EC; a thin cream paper loan slip rests on top of the ingot; the ingot is sliced away in thin horizontal layers at its base, slices sliding off to the right; soft studio light from top-left, one soft contact shadow, subtle subsurface sheen, clean minimal composition centred in the lower-middle of the frame, upper 40% of the frame empty lavender; no text, no letters, no numbers, no logos, no people, no hands.\",\"seedream_c\":\"real macro photograph, a pile of plain gold bangles and a thin gold chain on the pan of an old brass balance scale on a pale lavender-grey counter, the other pan raised and empty, hard top-left key light, crisp shadow, 100 mm macro lens, shallow focus, fine film grain; plain pale backdrop at the top of the frame; no text, no letters, no numbers, no logos, no display, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#DDD6EC\",\"accent\":\"#E3A82B\"},\"note\":\"Cover a: the gold ingot on the lavender sweep, ink type, 'falls' in brick. Cover c: the bangles-on-a-scale photo over a paper band.\"},\"2\":{\"palette\":{\"ground\":\"#FAFAFC\",\"accent\":\"#E3A82B\"}},\"3\":{\"palette\":{\"ground\":\"#EEEBF5\",\"accent\":\"#7A2A78\"}},\"4\":{\"palette\":{\"ground\":\"#F7EAE3\",\"accent\":\"#A8402C\"}},\"5\":{\"palette\":{\"ground\":\"#FAFAFC\",\"accent\":\"#A8402C\"}},\"6\":{\"palette\":{\"ground\":\"#EEEBF5\",\"accent\":\"#2E7558\"}},\"7\":{\"palette\":{\"ground\":\"#F7EAE3\",\"accent\":\"#3B4A7A\"}},\"8\":{\"palette\":{\"ground\":\"#FAFAFC\",\"accent\":\"#3B4A7A\"}}},\"rhythm\":\"1 lavender field · 2 paper · 3 lavender wash · 4 peach · 5 paper · 6 lavender wash · 7 peach · 8 paper. No ground twice in a row, the field on the cover only, no dark slide.\",\"rejected\":\"The pale blue-grey and navy-gold of midday-2026-12-11 (the same gold story, so its look rests). The pink/blue of evening-2026-12-16. The butter yellow of evening-2026-12-11. The sage green of postmarket-2026-12-10. The dark teal of premarket-2026-12-09. Cream, tan and espresso earth grounds and p0028's noir blues. Gold as a ground or as small text.\",\"approved\":[\"#1A1C2C\",\"#4A4C63\",\"#DDD6EC\",\"#E3A82B\",\"#F2C14E\",\"#A8402C\",\"#D9694C\",\"#3B4A7A\",\"#5A6BA0\",\"#2E7558\",\"#7A2A78\",\"#FAFAFC\",\"#EEEBF5\",\"#F7EAE3\",\"rgba(250,250,252,0.94)\",\"rgba(26,28,44,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The ingot under the loan\",\"idea\":\"One gold ingot holds up a paper loan slip, and thin layers slide off its base. The backing shrinks while the loan stays the same size.\",\"beats\":\"The headline names the two lenders and the fall. The picture shows what a fall does: less gold under the same loan. The dek says it in one breath.\",\"alt\":\"A glossy 3D gold ingot on a lavender background with a paper loan slip on top, thin slices sliding off its base.\",\"art\":{\"prompt\":\"glossy 3D render, a single heavy gold ingot (warm metal gold) standing on a plain seamless lavender studio sweep; a thin blank cream paper slip rests flat on top of the ingot; the base of the ingot is sliced into thin horizontal layers, three slices sliding away to the right; soft top-left studio light, one soft contact shadow, clean minimal composition, object in the lower-middle of the frame, upper 40% and bottom edge empty lavender; no text, no letters, no numbers, no logos, no people, no hands\",\"ref\":[\"studio/artwork/bm-20261130-173110-shots-01/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 62%\"},\"label\":{\"text\":\"17 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"When gold *falls*,\",\"Muthoot and IIFL\",\"feel it.\"],\"x\":60,\"y\":200,\"w\":960,\"size\":104,\"ink\":\"type\",\"emph\":\"loss\"},\"dek\":{\"lines\":[\"Gold backs every gold loan. When gold's\",\"price drops, that backing shrinks.\"],\"x\":60,\"y\":1120,\"w\":940,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"glossy 3D object render on a flat colour sweep\",\"kept\":\"the taste sheet's single lit 3D object on one pale colour, soft studio shadow, lots of empty field for type\",\"fresh\":\"no figure, no arch frame, no illustrated mascot, no card over the art; a cool lavender field nobody in the last five used\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\"],\"chose\":null,\"why\":\"No offered piece shows gold-as-collateral, and the editor's notes (La La Land, Avengers, CEO caricature, dancing portfolio) point to other stories. So a fresh Seedream picture is made in the taste sheet's 3D-object language. The ref is used for the medium only, not redrawn.\",\"taste\":{\"from\":\"20261130-173110-shots-01\",\"took\":\"one glossy lit 3D object alone on a flat pale colour, with a soft studio shadow and generous empty field\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Bangles on the balance\",\"idea\":\"A real macro photo: gold bangles on one pan of a brass balance, the other pan raised and empty. Gold's weight is what the loan stands on.\",\"beats\":\"The photo gives the literal context (gold loans are jewellery on a scale). The solid paper band carries the words, away from the busy metal.\",\"alt\":\"Macro photo of gold bangles and a chain on a brass balance scale, over a paper band with the headline.\",\"art\":{\"prompt\":\"real macro photograph, a pile of plain gold bangles and a thin gold chain on one pan of an old brass balance scale on a pale lavender-grey counter, the other pan raised and empty, hard top-left key light, crisp shadow, 100 mm macro lens, shallow focus, fine film grain, plain pale backdrop in the top fifth of the frame; no text, no letters, no numbers, no logos, no display, no people, no hands\",\"size\":\"1280x1600\",\"position\":\"50% 40%\"},\"label\":{\"text\":\"17 December · Midday\",\"x\":60,\"y\":842,\"size\":26},\"claim\":{\"lines\":[\"When gold *falls*,\",\"Muthoot and IIFL\",\"feel it.\"],\"x\":60,\"y\":886,\"w\":960,\"size\":84,\"ink\":\"type\",\"emph\":\"loss\"},\"dek\":{\"lines\":[\"Gold backs every gold loan. A fall in\",\"gold's price cuts that backing.\"],\"x\":60,\"y\":1168,\"w\":940,\"size\":34,\"ink\":\"type_soft\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real macro still-life photograph, full bleed top, solid paper band below\",\"kept\":\"the taste sheet's real-photo macro: hard light, shallow focus, grain\",\"fresh\":\"no cut-out, no shelf, no tin and no hands (unlike midday-2026-12-11); a balance instead, and type on a solid band, not over the art\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-17\",\"20261130-173110-shots-03\"],\"chose\":null,\"why\":\"The wild option is a newly photographed scene. No offered artwork shows a scale or collateral.\",\"taste\":{\"from\":\"20261128-191440-shots-23\",\"took\":\"a single real object photographed close with warm hard light on a plain backdrop\"}}}}],\"chosen\":\"a\",\"why\":\"The ingot losing slices under an unchanged loan slip shows the mechanism (backing shrinks, loan doesn't) in one glance. It is a medium the last five posts never used. Cover c's gold photo sits closer to midday-2026-12-11's gold cut-outs, so a is fresher.\"},\"strategy\":\"**Idea.** Gold is the floor under every gold loan. When gold falls, the floor thins, while the loan on top stays the same size.\\n\\n**Why this picture.** A 3D gold ingot with a paper loan slip on top, slices sliding off its base. Anyone can read it: less gold, same loan. It is a charged metaphor for LTV without needing a single number on the cover.\\n\\n**Palette story.** A cool lavender field is new to the feed. It keeps the post calm and regulatory, not alarmist. Gold E3A82B is object paint only: the collateral. Brick A8402C marks every fall and every cap breach. Plum 7A2A78 is the RBI's voice (the 85/80/75 tiers). Slate 3B4A7A names the lenders. Green 2E7558 is kept for loan-book growth only (+46%, +90%).\\n\\n**The series (what each slide carries from the cover).**\\n- Slide 2 (paper): the ingot returns small, beside two stacked bars. Gold is 92% of Muthoot's loans (C3); IIFL is not shown as a share, only as named.\\n- Slide 3 (lavender wash): three plum rule lines at 85 / 80 / 75 % stepping down as loan size grows (F8), with 'holds every day' (F9) in soft ink.\\n- Slide 4 (peach): the cushion as a gold_hi bar under a ₹75 slip. A 10% fall shrinks the bar and the slip crosses the plum line, marked in brick.\\n- Slide 5 (paper): the ingot with fewer layers. The lenders' cushion thins, in brick.\\n- Slide 6 (lavender wash): growth in green: Muthoot gold-loan AUM ₹1,93,212 cr, +46% (C1); IIFL ₹65,729 cr, +90% (I1), to 30 Sep 2026. Never put C4 on this slide.\\n- Slide 7 (peach): 'only as safe as gold's price'. The full ingot again, with a slate caption: cap in force since 1 April 2026 (F10).\\n- Slide 8 (paper): follow card, ink and slate, with a small gold ingot mark.\\n\\n**Slide-3 character echo.** The cover's ingot shows up as a small 3D cut-out on slide 3, standing at the 85% line. Same render, same light, so the series reads as one object losing layers.\\n\\n**Rules kept.** No SVG figures. Text sits only on the flat field or paper. No targets or ratings (F11/F12 stay out). Gold is never a ground or text colour.\"}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"Midday warning story, not a crash: gold is the floor under two lenders' loan books, and the post shows that floor thinning. A cool lavender field (calm, regulatory, new to the feed) under one warm metal gold that is clearly the object at risk.\", \"news\": \"Midday 17 Dec: RBI LTV caps of 85% / 80% / 75% by loan size (F8), held every day (F9), in force since 1 April 2026 (F10). Gold is ~92% of Muthoot's consolidated loan AUM (C3); IIFL gold-loan AUM is ₹65,729 cr, +90% YoY (I1); Muthoot gold-loan AUM is ₹1,93,212 cr, +46% YoY (C1).\", \"brand\": \"The taste sheet's glossy 3D-object-on-flat-colour posters (a single lit object, soft studio shadow, one saturated colour on a pale field) give cover a its language. Its real-photo macros give cover c its language.\", \"sector\": \"gold = the collateral, as object paint only (ingot, bangles); brick = every fall and every cap breach; slate indigo = the lenders and the rule's structure; plum = the RBI cap lines (85/80/75); green kept for rises only (+46%, +90% loan growth).\", \"moment\": \"Midday: flat, even daylight, a cool studio field with no dusk, no sunset glow and no night.\", \"hook_word\": \"Claim in ink on the lavender field (about 12:1). 'falls' is in brick, as display type ≥ 96 px (about 5.6:1 on the field). On cover c the claim sits on the paper band (ink 16:1, brick 6.2:1).\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0461\", \"p0549\", \"p0028\"], \"how\": \"p0461: the pale F1E9E9 was turned cool to make the lavender field DDD6EC and the wash EEEBF5. Its 982598 was darkened and greyed to plum 7A2A78 for the cap lines. Its navy 15173D was refused as a ground. p0549: E07A5F was darkened to brick A8402C for falls and lifted to D9694C as object paint. 3D405B was pushed bluer to slate indigo 3B4A7A for the lenders. 81B29A was deepened to gain green 2E7558. F4F1DE cream was refused (earth ground). F2CC8F was washed to a pale peach F7EAE3 for one ground. p0028: FFC300 was darkened and warmed to metal gold E3A82B and lifted to F2C14E as a highlight, object paint only. Its near-black blues 000814 and 001D3D were refused (noir). Ink 1A1C2C, soft 4A4C63 and paper FAFAFC are my neutrals. No seed has more than two tokens within ΔE 6.\"}, \"theme\": \"lavender-field-gold-collateral\", \"accent\": \"#E3A82B\", \"accent_text\": \"#A8402C\", \"accent_hi\": \"#D9694C\", \"counter\": \"#3B4A7A\", \"counter_text\": \"#3B4A7A\", \"counter_hi\": \"#5A6BA0\", \"gain\": \"#2E7558\", \"loss\": \"#A8402C\", \"ground\": [\"#FAFAFC\", \"#EEEBF5\", \"#F7EAE3\"], \"base\": \"#FAFAFC\", \"type\": \"#1A1C2C\", \"type_soft\": \"#4A4C63\", \"scrim\": \"rgba(250,250,252,0.94)\", \"hairline\": \"rgba(26,28,44,0.16)\", \"roles\": {\"field\": {\"hex\": \"#DDD6EC\", \"role\": \"Cover-a FIELD only (the lavender studio sweep behind the 3D ingot). Ink 12:1, soft 5.6:1, brick as display ≥ 96 px. Not a ground for slides 2–8.\"}, \"gold\": {\"hex\": \"#E3A82B\", \"role\": \"OBJECT paint only: the ingot, the bangles, one thin bar under a figure. Never a ground, never text.\"}, \"gold_hi\": {\"hex\": \"#F2C14E\", \"role\": \"The specular highlight on gold objects and the fill of the 'cushion' bar on slide 4 (with ink type on top, 10:1).\"}, \"plum\": {\"hex\": \"#7A2A78\", \"role\": \"The RBI cap lines: 85% / 80% / 75% as text and as rule lines on slide 3 (about 8.6:1 on paper, 7.6:1 on the lavender wash).\"}, \"slate\": {\"hex\": \"#3B4A7A\", \"role\": \"Lender names, labels and chart frames (about 8.5:1 on paper).\"}}, \"chromeColors\": {\"swipe\": \"#1A1C2C\", \"wordmark\": \"#1A1C2C\", \"date\": \"#1A1C2C\", \"note\": \"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 92 px are flat lavender field, with no object and no shadow there. Cover c: the photo's top 124 px is a plain pale lavender-grey backdrop, so ink clears 3:1 at the 10th percentile.\"}, \"explainer\": {\"ground\": [\"#FAFAFC\", \"#EEEBF5\", \"#F7EAE3\"], \"type\": \"#1A1C2C\", \"type_soft\": \"#4A4C63\", \"accent_role\": \"A8402C for falls, breaches and shrinking cushions\", \"counter_role\": \"3B4A7A for lenders and structure; 2E7558 only for loan-book growth\", \"hairline\": \"rgba(26,28,44,0.16)\"}, \"seedream\": \"glossy 3D render, a single heavy gold ingot E3A82B standing on a plain seamless lavender sweep DDD6EC; a thin cream paper loan slip rests on top of the ingot; the ingot is sliced away in thin horizontal layers at its base, slices sliding off to the right; soft studio light from top-left, one soft contact shadow, subtle subsurface sheen, clean minimal composition centred in the lower-middle of the frame, upper 40% of the frame empty lavender; no text, no letters, no numbers, no logos, no people, no hands.\", \"seedream_c\": \"real macro photograph, a pile of plain gold bangles and a thin gold chain on the pan of an old brass balance scale on a pale lavender-grey counter, the other pan raised and empty, hard top-left key light, crisp shadow, 100 mm macro lens, shallow focus, fine film grain; plain pale backdrop at the top of the frame; no text, no letters, no numbers, no logos, no display, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#DDD6EC\", \"accent\": \"#E3A82B\"}, \"note\": \"Cover a: the gold ingot on the lavender sweep, ink type, 'falls' in brick. Cover c: the bangles-on-a-scale photo over a paper band.\"}, \"2\": {\"palette\": {\"ground\": \"#FAFAFC\", \"accent\": \"#E3A82B\"}}, \"3\": {\"palette\": {\"ground\": \"#EEEBF5\", \"accent\": \"#7A2A78\"}}, \"4\": {\"palette\": {\"ground\": \"#F7EAE3\", \"accent\": \"#A8402C\"}}, \"5\": {\"palette\": {\"ground\": \"#FAFAFC\", \"accent\": \"#A8402C\"}}, \"6\": {\"palette\": {\"ground\": \"#EEEBF5\", \"accent\": \"#2E7558\"}}, \"7\": {\"palette\": {\"ground\": \"#F7EAE3\", \"accent\": \"#3B4A7A\"}}, \"8\": {\"palette\": {\"ground\": \"#FAFAFC\", \"accent\": \"#3B4A7A\"}}}, \"rhythm\": \"1 lavender field · 2 paper · 3 lavender wash · 4 peach · 5 paper · 6 lavender wash · 7 peach · 8 paper. No ground twice in a row, the field on the cover only, no dark slide.\", \"rejected\": \"The pale blue-grey and navy-gold of midday-2026-12-11 (the same gold story, so its look rests). The pink/blue of evening-2026-12-16. The butter yellow of evening-2026-12-11. The sage green of postmarket-2026-12-10. The dark teal of premarket-2026-12-09. Cream, tan and espresso earth grounds and p0028's noir blues. Gold as a ground or as small text.\", \"approved\": [\"#1A1C2C\", \"#4A4C63\", \"#DDD6EC\", \"#E3A82B\", \"#F2C14E\", \"#A8402C\", \"#D9694C\", \"#3B4A7A\", \"#5A6BA0\", \"#2E7558\", \"#7A2A78\", \"#FAFAFC\", \"#EEEBF5\", \"#F7EAE3\", \"rgba(250,250,252,0.94)\", \"rgba(26,28,44,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"The ingot under the loan\", \"idea\": \"One gold ingot holds up a paper loan slip, and thin layers slide off its base. The backing shrinks while the loan stays the same size.\", \"beats\": \"The headline names the two lenders and the fall. The picture shows what a fall does: less gold under the same loan. The dek says it in one breath.\", \"alt\": \"A glossy 3D gold ingot on a lavender background with a paper loan slip on top, thin slices sliding off its base.\", \"art\": {\"src\": \"studio/artwork/bm-20261130-173110-shots-01/01.jpg\", \"size\": \"1280x1600\", \"position\": \"50% 62%\"}, \"label\": {\"text\": \"17 December · Midday\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"When gold *falls*,\", \"Muthoot and IIFL\", \"feel it.\"], \"x\": 60, \"y\": 200, \"w\": 960, \"size\": 104, \"ink\": \"type\", \"emph\": \"loss\"}, \"dek\": {\"lines\": [\"Gold backs every gold loan. When gold's\", \"price drops, that backing shrinks.\"], \"x\": 60, \"y\": 1120, \"w\": 940, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"glossy 3D object render on a flat colour sweep\", \"kept\": \"the taste sheet's single lit 3D object on one pale colour, soft studio shadow, lots of empty field for type\", \"fresh\": \"no figure, no arch frame, no illustrated mascot, no card over the art; a cool lavender field nobody in the last five used\"}, \"artwork\": {\"offered\": [\"20261126-214040-shots\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-36\", \"20261128-191440-shots-38\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-10\", \"20261130-173110-shots-11\", \"20261130-173110-shots-12\", \"20261130-173110-shots-13\", \"20261130-173110-shots-14\", \"20261130-173110-shots-16\", \"20261130-173110-shots-17\", \"20261130-173110-shots-18\", \"20261130-173110-shots-19\", \"20261130-173110-shots-22\", \"20261130-173110-shots-24\"], \"chose\": null, \"why\": \"No offered piece shows gold-as-collateral, and the editor's notes (La La Land, Avengers, CEO caricature, dancing portfolio) point to other stories. So a fresh Seedream picture is made in the taste sheet's 3D-object language. The ref is used for the medium only, not redrawn.\", \"taste\": {\"from\": \"20261130-173110-shots-01\", \"took\": \"one glossy lit 3D object alone on a flat pale colour, with a soft studio shadow and generous empty field\"}}}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"Bangles on the balance\", \"idea\": \"A real macro photo: gold bangles on one pan of a brass balance, the other pan raised and empty. Gold's weight is what the loan stands on.\", \"beats\": \"The photo gives the literal context (gold loans are jewellery on a scale). The solid paper band carries the words, away from the busy metal.\", \"alt\": \"Macro photo of gold bangles and a chain on a brass balance scale, over a paper band with the headline.\", \"art\": {\"prompt\": \"real macro photograph, a pile of plain gold bangles and a thin gold chain on one pan of an old brass balance scale on a pale lavender-grey counter, the other pan raised and empty, hard top-left key light, crisp shadow, 100 mm macro lens, shallow focus, fine film grain, plain pale backdrop in the top fifth of the frame; no text, no letters, no numbers, no logos, no display, no people, no hands\", \"size\": \"1280x1600\", \"position\": \"50% 40%\"}, \"label\": {\"text\": \"17 December · Midday\", \"x\": 60, \"y\": 842, \"size\": 26}, \"claim\": {\"lines\": [\"When gold *falls*,\", \"Muthoot and IIFL\", \"feel it.\"], \"x\": 60, \"y\": 886, \"w\": 960, \"size\": 84, \"ink\": \"type\", \"emph\": \"loss\"}, \"dek\": {\"lines\": [\"Gold backs every gold loan. A fall in\", \"gold's price cuts that backing.\"], \"x\": 60, \"y\": 1168, \"w\": 940, \"size\": 34, \"ink\": \"type_soft\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real macro still-life photograph, full bleed top, solid paper band below\", \"kept\": \"the taste sheet's real-photo macro: hard light, shallow focus, grain\", \"fresh\": \"no cut-out, no shelf, no tin and no hands (unlike midday-2026-12-11); a balance instead, and type on a solid band, not over the art\"}, \"artwork\": {\"offered\": [\"20261128-191440-shots-17\", \"20261130-173110-shots-03\"], \"chose\": null, \"why\": \"The wild option is a newly photographed scene. No offered artwork shows a scale or collateral.\", \"taste\": {\"from\": \"20261128-191440-shots-23\", \"took\": \"a single real object photographed close with warm hard light on a plain backdrop\"}}}}], \"chosen\": \"a\", \"why\": \"The ingot losing slices under an unchanged loan slip shows the mechanism (backing shrinks, loan doesn't) in one glance. It is a medium the last five posts never used. Cover c's gold photo sits closer to midday-2026-12-11's gold cut-outs, so a is fresher.\"}, \"strategy\": \"**Idea.** Gold is the floor under every gold loan. When gold falls, the floor thins, while the loan on top stays the same size.\\n\\n**Why this picture.** A 3D gold ingot with a paper loan slip on top, slices sliding off its base. Anyone can read it: less gold, same loan. It is a charged metaphor for LTV without needing a single number on the cover.\\n\\n**Palette story.** A cool lavender field is new to the feed. It keeps the post calm and regulatory, not alarmist. Gold E3A82B is object paint only: the collateral. Brick A8402C marks every fall and every cap breach. Plum 7A2A78 is the RBI's voice (the 85/80/75 tiers). Slate 3B4A7A names the lenders. Green 2E7558 is kept for loan-book growth only (+46%, +90%).\\n\\n**The series (what each slide carries from the cover).**\\n- Slide 2 (paper): the ingot returns small, beside two stacked bars. Gold is 92% of Muthoot's loans (C3); IIFL is not shown as a share, only as named.\\n- Slide 3 (lavender wash): three plum rule lines at 85 / 80 / 75 % stepping down as loan size grows (F8), with 'holds every day' (F9) in soft ink.\\n- Slide 4 (peach): the cushion as a gold_hi bar under a ₹75 slip. A 10% fall shrinks the bar and the slip crosses the plum line, marked in brick.\\n- Slide 5 (paper): the ingot with fewer layers. The lenders' cushion thins, in brick.\\n- Slide 6 (lavender wash): growth in green: Muthoot gold-loan AUM ₹1,93,212 cr, +46% (C1); IIFL ₹65,729 cr, +90% (I1), to 30 Sep 2026. Never put C4 on this slide.\\n- Slide 7 (peach): 'only as safe as gold's price'. The full ingot again, with a slate caption: cap in force since 1 April 2026 (F10).\\n- Slide 8 (paper): follow card, ink and slate, with a small gold ingot mark.\\n\\n**Slide-3 character echo.** The cover's ingot shows up as a small 3D cut-out on slide 3, standing at the 85% line. Same render, same light, so the series reads as one object losing layers.\\n\\n**Rules kept.** No SVG figures. Text sits only on the flat field or paper. No targets or ratings (F11/F12 stay out). Gold is never a ground or text colour.\"}"
+   ],
+   "problems_found": [
+    "a: coverTest.mode \"keep\" or \"reimagine\" with an editor picture as art.src",
+    "a: coverTest.artwork.chose must be the art.src it uses"
+   ]
+  }
+ ]
+}
