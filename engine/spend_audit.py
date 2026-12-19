@@ -125,6 +125,10 @@ def bench_usd(day):
             if not isinstance(d, dict) or (not pattern and not str(d.get("at", d.get("started", ""))).startswith(day)):
                 continue
             v = d.get("billed_usd") if d.get("billed_usd") is not None else d.get("balance_delta_usd")
+            if not (isinstance(v, (int, float)) and v > 0):
+                # a small bench moves the balance by less than a cent (or it is read before the bill lands): its own per-call
+                # estimate is a better figure than zero (2026-12-19 reconciliation)
+                v = sum(float(r.get("est_usd") or 0) for r in d.get("results") or [] if isinstance(r, dict)) or None
             if isinstance(v, (int, float)) and v > 0:
                 total += float(v)
                 n += 1
