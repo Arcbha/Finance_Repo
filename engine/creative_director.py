@@ -42,6 +42,9 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
 - Claim: ≤ 12 words, ≥ 80 px (huge type), one tension word marked *like this*. Dek: ≤ 26 words, a child could repeat it.
 - Boxes stay inside x 48–1032, y 132–1258 (the 0–124 px band is the wordmark's) and never overlap; text never over busy art.
+- The engine sets your type in a browser before any picture is bought. Lines never wrap: the claim (Inter 800, line height 1.0)
+  sets about 0.52 × size px per character (measured 0.45–0.48), the dek and label (500/700, line height 1.2) about 0.5 × size. So the longest line
+  × that factor must fit w, and lines × size × line height must end by y 1258.
 - Pre/post-market covers carry the label "<D Month> · Open|Close".
 - Famous business with public-facing leaders: a real photo of the leader fits the story better than a stand-in scene.
 - Image prompts say "no text, no letters, no logos"; never an artist's name, a brand mark or a real person rendered by AI.
@@ -199,6 +202,8 @@ def problems(reply, slug):
         if seeds.is_file():
             shutil.copy(seeds, t / "palette-seeds.json")
         out += [line.lstrip("✗ ").strip() for ok, line in palette_seeds.check_rows(t) if not ok]
+    if not out:                                          # only a sound spec is worth a browser: the type as it really sets
+        out += cover_build.preflight(spec, color, slug)
     return out
 
 

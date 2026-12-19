@@ -21,6 +21,8 @@ art and renders the options. No DeepSeek call at all.
   Inks are color.json token NAMES (type, type_soft, loss, accent_text …), never hexes: the colorist's gate holds.
 
   python3 engine/cover_build.py check <slug>      the spec alone (zones, words, inks, label), no AI, no images
+  python3 engine/cover_build.py preflight <slug>  the type set in a browser with its fonts (no picture bought: the editor's
+                                                  picture if given, else a flat neutral stand-in) — overflow, frame, overlap
   python3 engine/cover_build.py options <slug>    pictures (Seedream, only those missing) → concepts/<id>.html → poster.py concepts
   python3 engine/cover_build.py finish <slug> [a|c]   the chosen option → poster.html → poster.py render
 """
@@ -254,6 +256,77 @@ def page(o, color, art_src, title):
 """
 
 
+PREFLIGHT_JS = """() => [...document.querySelectorAll('.lab,.hl,.dk')].map(el => {
+  const r = el.getBoundingClientRect();
+  const lines = [...el.children].map(c => ({w: c.scrollWidth, h: c.getBoundingClientRect().height}));
+  return {kind: {lab: 'label', hl: 'claim', dk: 'dek'}[el.className], x: r.left, y: r.top, w: r.width, h: r.height,
+          inner: el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight),
+          widest: Math.max(0, ...lines.map(l => l.w))};
+})"""
+
+
+def preflight(spec, color, slug=None):
+    """the options' type as the browser sets it (real fonts, real widths), before any picture is bought: a line wider than its
+    block, a block outside the safe frame, two blocks overlapping. The editor's picture is used when the option names one
+    (so settle() can also put plates where the art is busy); otherwise a flat neutral stand-in. → [problems]; [] when the
+    browser is not installed (the spec check still ran)."""
+    import tempfile
+    from PIL import Image
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return []
+    from poster import serve
+    out = []
+    (ROOT / "out").mkdir(exist_ok=True)                  # ignored by git; the page server serves the repo root
+    tmp = Path(tempfile.mkdtemp(prefix="preflight-", dir=ROOT / "out"))
+    try:
+        Image.new("RGB", (W, H), (128, 128, 128)).save(tmp / "stand-in.png")
+        stand_in = tmp.relative_to(ROOT).as_posix() + "/stand-in.png"
+        pages = {}
+        for o in json.loads(json.dumps(spec.get("options") or [])):
+            src = (o.get("art") or {}).get("src")
+            src = src if src and (ROOT / src).is_file() else stand_in
+            if src != stand_in:
+                settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
+            (tmp / f"{o.get('id', 'x')}.html").write_text(page(o, color, src, "preflight"))
+            pages[o.get("id", "x")] = tmp / f"{o.get('id', 'x')}.html"
+        port = serve()
+        with sync_playwright() as p:
+            try:
+                b = p.chromium.launch()
+            except Exception:  # noqa: BLE001 — cloud sessions ship their own Chromium
+                import glob, shutil
+                exe = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))), None) or shutil.which("chromium")
+                if not exe:
+                    return []
+                b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+            pg = b.new_page(viewport={"width": W, "height": H})
+            for oid, f in pages.items():
+                pg.goto(f"http://127.0.0.1:{port}/{f.relative_to(ROOT).as_posix()}")
+                pg.wait_for_load_state("networkidle")
+                pg.evaluate("async () => { await document.fonts.ready; }")
+                blocks = pg.evaluate(PREFLIGHT_JS)
+                for k in blocks:
+                    if k["widest"] > k["inner"] + 2:
+                        out.append(f"{oid}: {k['kind']} — a line sets {k['widest']:.0f} px wide in a {k['inner']:.0f} px block "
+                                   f"(measured in the browser): shorten the line, give it width or a smaller size")
+                    right = max(k["x"] + k["w"], k["x"] + k["widest"])
+                    if k["y"] < BAND + 8 or k["y"] + k["h"] > H - FOOT or k["x"] < SIDE - 18 or right > W - SIDE + 18:
+                        out.append(f"{oid}: {k['kind']} sets at ({k['x']:.0f},{k['y']:.0f}) {right - k['x']:.0f}×{k['h']:.0f} px, "
+                                   f"outside the safe frame (y {BAND + 8}–{H - FOOT}, x {SIDE}–{W - SIDE})")
+                for i, a in enumerate(blocks):
+                    for c in blocks[i + 1:]:
+                        if overlap((a["x"], a["y"], max(a["w"], a["widest"]), a["h"]), (c["x"], c["y"], max(c["w"], c["widest"]), c["h"])):
+                            out.append(f"{oid}: {a['kind']} and {c['kind']} overlap as set ({a['kind']} ends at y "
+                                       f"{a['y'] + a['h']:.0f}, {c['kind']} starts at y {c['y']:.0f})")
+            b.close()
+    finally:
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
 def picture(slug, o):
     """the option's picture: its given src, a picture already bought, or one Seedream call"""
     art = o.get("art") or {}
@@ -300,7 +373,7 @@ def provenance(slug, src):
 def options(slug):
     d, spec, color = load(slug)
     spec = json.loads(json.dumps(spec))
-    bad = problems(spec, color, kind_of(slug))
+    bad = problems(spec, color, kind_of(slug)) or preflight(spec, color, slug)   # the type set for real, before any purchase
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
         return 3                                  # never buy a picture for a spec that fails (2026-12-18 review)
@@ -343,7 +416,7 @@ def options(slug):
 def finish(slug, pick=None):
     d, spec, color = load(slug)
     # A direct finish can buy artwork without going through options().
-    bad = problems(spec, color, kind_of(slug))
+    bad = problems(spec, color, kind_of(slug)) or preflight(spec, color, slug)   # the type set for real, before any purchase
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
         return 3
@@ -378,15 +451,17 @@ def finish(slug, pick=None):
 def main():
     import post_budget
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "options", "finish"])
+    ap.add_argument("cmd", choices=["check", "preflight", "options", "finish"])
     ap.add_argument("slug")
     ap.add_argument("pick", nargs="?")
     ap.add_argument("--force", action="store_true", help="run although the 4_cover_build switch is off (benchmarks, tests)")
     a = ap.parse_args()
-    if a.cmd == "check":
+    if a.cmd in ("check", "preflight"):
         _, spec, color = load(a.slug)
         bad = problems(spec, color, kind_of(a.slug))
-        print("\n".join("✗ " + b for b in bad) or "✓ cover-spec.json")
+        if a.cmd == "preflight" and not bad:
+            bad = preflight(spec, color, a.slug)
+        print("\n".join("✗ " + b for b in bad) or f"✓ cover-spec.json ({a.cmd})")
         sys.exit(3 if bad else 0)
     import cover_trial
     if not (a.force or post_budget.phase_on("4_cover_build") or cover_trial.active(a.slug)):
