@@ -38,7 +38,21 @@
   }
  ],
  "failedFonts": [],
- "imgs": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    600,
+    640
+   ],
+   "up": 0.94,
+   "ok": false
+  }
+ ],
  "title": [
   {
    "l": 72,

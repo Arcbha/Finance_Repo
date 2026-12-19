@@ -3,6 +3,19 @@
 Internal notes. Never print the news outlet name on a slide. Saturday, market closed: figures are Friday 18 Dec 2026 last close.
 Lens: index mechanics (passive buying), not a call. No buy/sell lines.
 
+## Structure
+
+HOOK: Vedanta Aluminium fell 33%. Index funds must still buy.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): A 33% fall in 2026, yet an estimated $320 million of index-fund buying.
+BODY 1 — insight: Index funds copy an index by weight; a fall in price does not change the order.
+REHOOK 1: Nuvama's $320 million is an estimate, not a disclosed number.
+BODY 2 — insight: The buy is a fixed weight, so a lower price buys more shares.
+REHOOK 2: The stock sits 35% below its June high.
+BODY 3 — insight: The board meets 22 December on a buyback; no terms disclosed.
+CLOSING: Index funds buy by weight. That is not a view on price.
+CTA: Follow The Rupee Magazine for the next index night, before the bell.
+
 ## Prices (both recorded, 18 Dec 2026)
 
 | series | 18 Dec close | source 1 | source 2 |

@@ -83,7 +83,7 @@
    "chromeColors": {
     "wm": "#000000",
     "brand": "#000000",
-    "swipe": "#000000",
+    "swipe": "#1D5078",
     "wmBg": "#CDD3D8",
     "swipeBg": "#CDD3D8"
    }
@@ -95,8 +95,8 @@
    "medium": "editor-art",
    "block": "rows",
    "graphic": "markets",
-   "heading": "Vedanta Aluminium's shares fell 33% in 2026.",
-   "dek": "Shareholders of Vedanta Aluminium watch a stock that fell 33% this year.",
+   "heading": "Vedanta Aluminium shareholders saw shares fall 33% in 2026.",
+   "dek": "Shareholders of Vedanta Aluminium saw the stock fall 33% this year.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "fall_33",
    "comparison": "The 2026 fall since 1 January, the 3-month fall and the 1-week fall of the same stock, all percentages.",
@@ -134,6 +134,10 @@
     "swipe": "#3D4246",
     "wmBg": "#CDD3D8",
     "swipeBg": "#CDD3D8"
+   },
+   "palette": {
+    "ground": "#CDD3D8",
+    "accent": "#A3140E"
    }
   },
   {
@@ -146,12 +150,8 @@
    "who": "Vedanta Aluminium shareholders",
    "cite": "listing_jun15",
    "fact": "Vedanta Aluminium Metal listed 15 Jun 2026 after four-way demerger (Aluminium, Power, Oil & Gas, Iron & Steel); first close ₹495.90; 18 Dec close ₹349.15.",
-   "copy": [
-    "Vedanta Aluminium Metal listed on 15 June 2026, the largest of four demerged Vedanta arms.",
-    "It closed its first day at ₹495.90 and finished Friday at ₹349.15, the NSE close.",
-    "Follow The Rupee Magazine for how index weights move stocks."
-   ],
-   "follow": "follow the rupee magazine for how index changes move real stocks",
+   "copy": [],
+   "follow": "Follow The Rupee Magazine for how index changes move real stocks.",
    "picture": {
     "subject": "The red-faced chairman character from the cover, same face and brush hand, seen at a factory gate with one aluminium ingot on a pallet.",
     "kind": "literal",
@@ -159,7 +159,7 @@
     "medium": "editor-art",
     "seedream": "slide-3"
    },
-   "block": "para",
+   "block": "bullets",
    "seedreamAssets": [
     "studio/carousels/midday-2026-12-19/assets/seedream/slide-3.png"
    ],
@@ -169,10 +169,30 @@
     "wm": "#111214",
     "brand": "#A3140E",
     "swipe": "#3D4246",
-    "wmBg": "#CDD3D8",
-    "swipeBg": "#CDD3D8"
+    "wmBg": "#EEF0F1",
+    "swipeBg": "#EEF0F1"
    },
-   "composition": "top"
+   "composition": "top",
+   "palette": {
+    "ground": "#EEF0F1",
+    "accent": "#A3140E"
+   },
+   "bullets": [
+    "**15 June:** Vedanta Aluminium Metal listed, the largest of four demerged Vedanta arms.",
+    "**First close:** ₹495.90. **Friday:** ₹349.15, the NSE close.",
+    "**Since listing:** the stock is down, and an index fund must still buy it."
+   ],
+   "art": "The red-faced chairman character from the cover, same face and brush hand, seen at a factory gate with one aluminium ingot on a pallet.",
+   "artFact": "listing 15 June 2026, ₹495.90 first close",
+   "textOn": "scrim",
+   "cta": "Follow The Rupee Magazine for how index changes move real stocks.",
+   "follow3": "Follow The Rupee Magazine for how index changes move real stocks.",
+   "coverEcho": {
+    "element": "the red-faced chairman and the aluminium ingot",
+    "cover": "Anil Agarwal in red brush, one aluminium ingot held to his chest",
+    "s3": "the same red-faced chairman at a factory gate, the ingot on a pallet beside him, as the stock lists",
+    "context": "slide 3 is the 15 June listing of the aluminium arm; the ingot is the company's metal"
+   }
   },
   {
    "type": "clip",
@@ -204,10 +224,14 @@
    "frame": 0,
    "chromeColors": {
     "wm": "#111214",
-    "brand": "#A3140E",
+    "brand": "#2E6A93",
     "swipe": "#3D4246",
-    "wmBg": "#CDD3D8",
-    "swipeBg": "#CDD3D8"
+    "wmBg": "#CFDCE6",
+    "swipeBg": "#CFDCE6"
+   },
+   "palette": {
+    "ground": "#CFDCE6",
+    "accent": "#2E6A93"
    }
   },
   {
@@ -240,10 +264,14 @@
    "frame": 0,
    "chromeColors": {
     "wm": "#111214",
-    "brand": "#A3140E",
+    "brand": "#2E6A93",
     "swipe": "#3D4246",
     "wmBg": "#CDD3D8",
     "swipeBg": "#CDD3D8"
+   },
+   "palette": {
+    "ground": "#CDD3D8",
+    "accent": "#2E6A93"
    }
   },
   {
@@ -251,14 +279,14 @@
    "slot": "proof",
    "layout": "frame-in-frame",
    "medium": "editor-art",
-   "heading": "Vedanta Aluminium sits 35% below its 52-week high of ₹537.",
-   "dek": "The stock is 35% below the 52-week high of ₹537, which it set in June.",
+   "heading": "Vedanta Aluminium shareholders see the stock 35% below its June high.",
+   "dek": "Shareholders have watched Vedanta Aluminium fall from its 52-week high. That high price was ₹537, set in June.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "listing_jun15",
    "fact": "Yahoo VAML.NS: first close 15 Jun 2026 ₹495.90; 18 Dec close ₹349.15; 52-wk high ₹537, low ₹334; 2026 low close ₹344.35 (23 Oct). The stock sits 35% below its 52-week high.",
    "copy": [
-    "52-week high ₹537 (June), low ₹334 (October).",
-    "The stock fell 35% from that ₹537 high to Friday's close."
+    "52-week low: ₹334 (October).",
+    "The 35% is the fall from the 52-week high of ₹537 to Friday's close."
    ],
    "picture": {
     "subject": "A ladder of aluminium ingots, tall column to short column, a red marker near the bottom.",
@@ -277,8 +305,12 @@
     "wm": "#111214",
     "brand": "#A3140E",
     "swipe": "#3D4246",
-    "wmBg": "#CDD3D8",
-    "swipeBg": "#CDD3D8"
+    "wmBg": "#EEF0F1",
+    "swipeBg": "#EEF0F1"
+   },
+   "palette": {
+    "ground": "#EEF0F1",
+    "accent": "#A3140E"
    }
   },
   {
@@ -294,7 +326,7 @@
    "copy": [
     "Board meets 22 December 2026 to consider a share buyback.",
     "No price, size, method or record date has been disclosed.",
-    "Also watch: the index date for the FTSE Russell inclusion."
+    "Next: the FTSE Russell index date, still to come."
    ],
    "picture": {
     "subject": "A board room table with an empty chair and a desk calendar stand, no people.",
@@ -312,8 +344,12 @@
     "wm": "#111214",
     "brand": "#A3140E",
     "swipe": "#3D4246",
-    "wmBg": "#CDD3D8",
-    "swipeBg": "#CDD3D8"
+    "wmBg": "#CFDCE6",
+    "swipeBg": "#CFDCE6"
+   },
+   "palette": {
+    "ground": "#CFDCE6",
+    "accent": "#A3140E"
    }
   },
   {
@@ -346,6 +382,10 @@
     "swipe": "#3D4246",
     "wmBg": "#CDD3D8",
     "swipeBg": "#CDD3D8"
+   },
+   "palette": {
+    "ground": "#CDD3D8",
+    "accent": "#A3140E"
    }
   }
  ],
@@ -354,5 +394,9 @@
   "slide": 1,
   "photo": "assets/photo/agarwal-src.jpg",
   "source": "https://commons.wikimedia.org/wiki/File:Anil_Agarwal_at_2017_FICCI_-_IIFA_Global_Business_Forum_02_(cropped).jpg"
+ },
+ "artShelf": {
+  "bookmark": "20261128-191440-shots-34",
+  "why": "editor's note on it: a CEO caricature for a news item; Vedanta has a public-facing founder"
  }
 }

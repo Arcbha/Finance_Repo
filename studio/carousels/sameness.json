@@ -122,7 +122,8 @@
     "picture band above headline and rate rows",
     "picture band above headline, body and rows (shared with evening-2026-12-11 slide 3)",
     "headline over data rows over body",
-    "photo in top half with text panel below"
+    "photo in top half with text panel below",
+    "red vertical speed streaks down the frame"
    ],
    "concepts": [
     "frame",
@@ -290,7 +291,8 @@
     "framed portrait of jeweller ceo beside text",
     "framed portrait photo beside text",
     "portrait picture beside a text column",
-    "chain and padlock portrait beside text column"
+    "chain and padlock portrait beside text column",
+    "portrait of a bald man in glasses beside a quote"
    ],
    "concepts": [
     "frame",
@@ -860,7 +862,8 @@
     "framed portrait photo beside giant percent numeral",
     "illustrated face figure with hands at head on cover",
     "duotone portrait photo beside a giant percent numeral",
-    "giant numeral bleed with percent items beside the photo (slide 5)"
+    "giant numeral bleed with percent items beside the photo (slide 5)",
+    "chairman character in a red face at a factory gate pallet"
    ],
    "concepts": [
     "disc",
@@ -2029,7 +2032,8 @@
     "portrait photo beside headline",
     "framed portrait beside a headline",
     "figure portrait with spirit level on head, headline over foot",
-    "large engraved purple-ink moose portrait in cream frame"
+    "large engraved purple-ink moose portrait in cream frame",
+    "centred poster headline over a portrait over a swipe pill"
    ],
    "concepts": [
     "brimm",
@@ -5130,7 +5134,8 @@
   "E629": {
    "name": "framed painted illustration card at the top of slides 2, 3, 6",
    "aliases": [
-    "framed painted illustration card at the top of slides 3, 6"
+    "framed painted illustration card at the top of slides 3, 6",
+    "framed picture card at the top of slide 6 above the copy (a painted illustration window inset in the page)"
    ],
    "concepts": [
     "card",
@@ -7834,6 +7839,171 @@
     "photo",
     "poster"
    ]
+  },
+  "E915": {
+   "name": "stock exchange index board on a wall with one row lighting up",
+   "aliases": [],
+   "concepts": [
+    "board",
+    "exchange",
+    "index",
+    "light",
+    "row",
+    "stock",
+    "up",
+    "wall"
+   ]
+  },
+  "E916": {
+   "name": "aluminium ingot on bare ground",
+   "aliases": [],
+   "concepts": [
+    "aluminium",
+    "bare",
+    "ground",
+    "ingot"
+   ]
+  },
+  "E917": {
+   "name": "aluminium ingot stack as falling bar columns beside a giant numeral",
+   "aliases": [],
+   "concepts": [
+    "aluminium",
+    "bars",
+    "fall",
+    "giant",
+    "ingot",
+    "numeral",
+    "stack"
+   ]
+  },
+  "E918": {
+   "name": "ruling pen hand adding a red tick to a wall ledger of ruled lines",
+   "aliases": [],
+   "concepts": [
+    "add",
+    "hand",
+    "ledger",
+    "lin",
+    "pen",
+    "red",
+    "rul",
+    "tick",
+    "wall"
+   ]
+  },
+  "E919": {
+   "name": "level balance scale with two identical ingots and a steel-blue weight",
+   "aliases": [],
+   "concepts": [
+    "balance",
+    "identical",
+    "ingot",
+    "level",
+    "scale",
+    "steel-blue",
+    "weight"
+   ]
+  },
+  "E920": {
+   "name": "framed card of an ingot ladder with a red marker near the bottom",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "frame",
+    "ingot",
+    "ladder",
+    "marker",
+    "red"
+   ]
+  },
+  "E921": {
+   "name": "board room table with an empty chair and a desk calendar stand",
+   "aliases": [],
+   "concepts": [
+    "board",
+    "calendar",
+    "chair",
+    "desk",
+    "empty",
+    "room",
+    "stand",
+    "table"
+   ]
+  },
+  "E922": {
+   "name": "chairman character in a red face at a factory gate pallet",
+   "aliases": [],
+   "concepts": [
+    "chairman",
+    "factory",
+    "figure",
+    "gate",
+    "pallet",
+    "portrait",
+    "red"
+   ]
+  },
+  "E923": {
+   "name": "framed duotone photo of a bald man in glasses beside a quote",
+   "aliases": [],
+   "concepts": [
+    "bald",
+    "figure",
+    "frame",
+    "glass",
+    "photo",
+    "quote"
+   ]
+  },
+  "E924": {
+   "name": "centred poster headline over a portrait over a swipe pill",
+   "aliases": [],
+   "concepts": [
+    "centr",
+    "headline",
+    "pill",
+    "portrait",
+    "poster",
+    "swipe"
+   ]
+  },
+  "E925": {
+   "name": "chairman character in a red face at a factory gate pallet",
+   "aliases": [],
+   "concepts": [
+    "chairman",
+    "factory",
+    "figure",
+    "gate",
+    "pallet",
+    "portrait",
+    "red"
+   ]
+  },
+  "E926": {
+   "name": "framed duotone photo of a bald man in glasses beside a quote",
+   "aliases": [],
+   "concepts": [
+    "bald",
+    "figure",
+    "frame",
+    "glass",
+    "photo",
+    "quote"
+   ]
+  },
+  "E927": {
+   "name": "centred poster headline over a portrait over a swipe pill",
+   "aliases": [],
+   "concepts": [
+    "centr",
+    "headline",
+    "pill",
+    "portrait",
+    "poster",
+    "swipe"
+   ]
   }
  },
  "posts": {
@@ -9084,6 +9254,90 @@
     "weekday board notice acting as a timeline rail",
     "split-horizontal photo beside text rows (slide 2)",
     "centered closing poster over photo (slide 8)"
+   ]
+  },
+  "midday-2026-12-19": {
+   "elements": [
+    "E915",
+    "E916",
+    "E917",
+    "E925",
+    "E918",
+    "E919",
+    "E920",
+    "E921",
+    "E926",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E927",
+    "E629"
+   ],
+   "phrases": [
+    "stock exchange index board on a wall with one row lighting up",
+    "aluminium ingot on bare ground",
+    "aluminium ingot stack as falling bar columns beside a giant numeral",
+    "chairman character in a red face at a factory gate pallet",
+    "ruling pen hand adding a red tick to a wall ledger of ruled lines",
+    "level balance scale with two identical ingots and a steel-blue weight",
+    "framed card of an ingot ladder with a red marker near the bottom",
+    "board room table with an empty chair and a desk calendar stand",
+    "framed duotone photo of a bald man in glasses beside a quote",
+    "red vertical speed streaks down the frame",
+    "centred poster headline over a portrait over a swipe pill",
+    "framed picture card at the top of slide 6 above the copy (a painted illustration window inset in the page)"
    ]
   }
  }
