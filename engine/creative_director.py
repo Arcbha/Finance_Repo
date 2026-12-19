@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""engine/creative_director.py — Opus as ONE structured creative call (Phase 8A, GPT review 2026-12-19; engine/CONTROLLER.md step 4).
+
+Why: on evening-2026-12-19 the poster-artist (Opus, also the colorist) ran as an agent: 59 turns, 5.37 M tokens, 15 % of a Claude
+session, to write what is data — a palette, two cover options and a strategy note. The engine already builds the cover from that
+data (engine/cover_build.py) and already checks it (cover_build.problems, palette_seeds.check_rows). Here Opus gets one packed
+brief plus three contact sheets it must see (the editor's taste sheet, the last posts, the palette seeds), the Read tool only,
+and answers once in JSON. One repair call, text only, carries just the problems. No shell, no repo, no agent loop.
+
+  python3 engine/creative_director.py brief <slug>            print the packed brief (no call)
+  python3 engine/creative_director.py run <slug> [--dry]      call, validate, repair once, write (unless --dry)
+  python3 engine/creative_director.py check <slug> <reply.json>   validate a recorded reply (no call)
+
+Writes (only when valid): studio/posters/<slug>-cover/{color.json, cover-spec.json}, studio/carousels/<slug>/color.json (the
+same palette) and cover-strategy.md. chosen_by stays "colorist": Opus is the colorist (editor 2026-12-04, iron gate).
+"""
+import argparse
+import json
+import re
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+
+SHEETS = ("taste-sheet.jpg", "recent.jpg", "palette-seeds.jpg")
+HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
+COLOR_KEYS = ("theme", "signals", "seeds", "accent", "accent_text", "counter", "counter_text", "gain", "loss", "ground", "base",
+              "type", "type_soft", "scrim", "hairline", "roles", "chromeColors", "seedream", "seedream_c", "grade_vf", "slides",
+              "rhythm", "rejected")
+TOKENS = ("accent", "accent_text", "counter", "counter_text", "gain", "loss", "base", "type", "type_soft")
+EXAMPLES = ("postmarket-2026-12-18", "midday-2026-12-18")   # shipped colorist palettes: the shape the engine reads (never the post's own)
+
+RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine checks every line it can):
+- Two options, exactly: id "a" kind "same-art" (the editor's artwork as the base — keep it, upscaled, or reimagine it in its own
+  medium — or the taste sheet's language when no artwork fits) and id "c" kind "wild" (any PIXEL medium: photo, archive print,
+  3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
+- The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
+- Claim: ≤ 12 words, ≥ 80 px (huge type), one tension word marked *like this*. Dek: ≤ 26 words, a child could repeat it.
+- Boxes stay inside x 48–1032, y 132–1258 (the 0–124 px band is the wordmark's) and never overlap; text never over busy art.
+- Pre/post-market covers carry the label "<D Month> · Open|Close".
+- Famous business with public-facing leaders: a real photo of the leader fits the story better than a stand-in scene.
+- Image prompts say "no text, no letters, no logos"; never an artist's name, a brand mark or a real person rendered by AI.
+- Inks in the cover spec are color.json token NAMES (type, type_soft, accent_text, loss, gain …), never hexes.
+- Colour: draw on ≥ 1 palette from the seed sheet (its id in seeds.used), reshape it — never copy one (≥ 3 colours within ΔE 6
+  of one seed fails); no earth/noir grounds (cream, tan, espresso, near-black brown); contrast ≥ 4.5:1 for body type; the
+  last posts' grounds and accents rest (see the recent sheet). Neutrals are free; every other colour is a token.
+- Freshness: nothing that appears on the recent sheet twice comes back (a prop, a layout, an effect)."""
+
+
+def cover_dir(slug):
+    return ROOT / "studio/posters" / f"{slug}-cover"
+
+
+def example_color(slug=""):
+    name = next(e for e in EXAMPLES if e != slug)
+    c = json.loads((ROOT / "studio/posters" / f"{name}-cover/color.json").read_text())
+    c["signals"] = {k: (v[:120] + "…") if isinstance(v, str) and len(v) > 120 else v for k, v in (c.get("signals") or {}).items()}
+    for k in ("slides", "explainer", "roles", "chromeColors"):
+        if isinstance(c.get(k), dict) and len(json.dumps(c[k])) > 700:
+            c[k] = dict(list(c[k].items())[:3])
+    return c
+
+
+def confirmed_facts(notes):
+    import editorial_coordinator as ec
+    idx, status = ec.fact_index(ec.numbered(notes)), ec.fact_status(ec.numbered(notes))
+    return {k: v for k, v in idx.items() if status.get(k, "confirmed") == "confirmed"}
+
+
+def offered_art(slug):
+    """the editor's unused pictures the cover may take as its base (schedule.py art taste wrote taste.json)"""
+    f = ROOT / "studio/carousels" / slug / "taste.json"
+    if not f.is_file():
+        return []
+    out = []
+    for b in json.loads(f.read_text()).get("bookmarks", []):
+        if not b.get("used"):
+            out.append({"id": b["id"], "note": (b.get("note") or "")[:160],
+                        "src": f"studio/artwork/bm-{b['id']}/{(b.get('images') or ['01.jpg'])[0]}"})
+    return out
+
+
+def brief(slug):
+    d = ROOT / "studio/carousels" / slug
+    spec = json.loads((d / "carousel.json").read_text())
+    notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
+    slides = spec.get("slides") or []
+    cover = slides[0] if slides else {}
+    story = [f"{i}. {s.get('heading') or s.get('title') or ''} — {s.get('dek') or s.get('sub') or ''}".strip(" —")
+             for i, s in enumerate(slides, 1)]
+    seeds = json.loads((d / "palette-seeds.json").read_text()).get("seeds", []) if (d / "palette-seeds.json").is_file() else []
+    fresh = (d / "fresh-brief.md").read_text()[:2500] if (d / "fresh-brief.md").is_file() else ""
+    m = re.match(r"(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})", slug)
+    sheets = [str(d / s) for s in SHEETS if (d / s).is_file()]
+    facts = confirmed_facts(notes)
+    leader = spec.get("leaderFace")
+    return "\n".join([
+        "You are the poster-artist and the colorist of The Rupee Magazine (Instagram carousels on Indian markets, 4:5, 1080×1350).",
+        "Make this post's palette and its two cover options as DATA. The engine buys the pictures, sets the type and renders.",
+        "",
+        "FIRST, in ONE turn, Read these sheets together (three Read calls in the same reply): " + ", ".join(sheets) + ".",
+        "  taste-sheet.jpg = the editor's taste (every bookmark picture; ≥ 60 % of posts take one as the cover's base),",
+        "  recent.jpg = the last posts (what rests), palette-seeds.jpg = today's palette library (ids on the swatches).",
+        "THEN answer with ONE JSON object and nothing else. No other tool, no second look.",
+        "",
+        f"POST: {slug} · edition {m.group(1) if m else spec.get('kind', 'carousel')} · date {m.group(2) if m else spec.get('date', '')}",
+        f"COVER LINE (the planner's): {cover.get('heading') or cover.get('title') or ''} — {cover.get('dek') or cover.get('sub') or ''}",
+        "THE STORY, slide by slide:", *story,
+        *([f"LEADER FACE PLANNED: {json.dumps(leader, ensure_ascii=False)[:300]}"] if leader else []),
+        "",
+        "VERIFIED FACTS (only these may appear as figures):",
+        *[f"- {k}: {v[:220]}" for k, v in list(facts.items())[:30]],
+        "",
+        "EDITOR ARTWORK OFFERED (unused; option a may take one as art.src, by its path):",
+        *([f"- {a['id']} · {a['src']} · note: {a['note'] or '—'}" for a in offered_art(slug)[:40]] or ["- none"]),
+        "",
+        "PALETTE SEEDS (id: hexes):",
+        *[f"- {s['id']}: {' '.join(s['hex'])}" for s in seeds[:24]],
+        "",
+        "FRESHNESS BRIEF:", fresh or "- none",
+        "",
+        RULES,
+        "",
+        "ANSWER SHAPE:",
+        '{"color": <color.json: every key of the example below, chosen_by "colorist", seeds {"used": [ids], "how": "…"}>,',
+        ' "cover_spec": {"options": [{"id": "a", "kind": "same-art", "title": "…", "idea": "…", "beats": "…", "alt": "…",',
+        '     "art": {"src": "<an offered artwork path>", "position": "50% 0%"}',
+        '        or {"prompt": "…", "ref": ["<artwork path>"], "size": "1280x1600", "position": "50% 50%"},',
+        '     "label": {"text": "…", "x": 60, "y": 150, "size": 28},',
+        '     "claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type", "emph": "accent_text"},',
+        '     "dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44, "ink": "type"}},',
+        '   {"id": "c", "kind": "wild", …}], "chosen": "a" or "c", "why": "…"},',
+        ' "strategy": "<markdown, ≤ 40 lines: the idea, why this picture tells the news, the palette story, what each later slide',
+        '   should carry from the cover (the series), and the slide-3 character echo>"}',
+        "",
+        "EXAMPLE color.json (shape only — never these colours):",
+        json.dumps(example_color(slug), ensure_ascii=False)[:6000],
+    ]), sheets
+
+
+def problems(reply, slug):
+    """every engine check the answer can be held to before anything is bought"""
+    import cover_build
+    import palette_seeds
+    out = []
+    color, spec = reply.get("color"), reply.get("cover_spec")
+    if not isinstance(color, dict) or not isinstance(spec, dict) or not isinstance(reply.get("strategy"), str):
+        return ["the answer needs color (object), cover_spec (object) and strategy (text)"]
+    missing = [k for k in COLOR_KEYS if k not in color]
+    if missing:
+        out.append(f"color.json misses {', '.join(missing)}")
+    for k in TOKENS:
+        if k in color and not (isinstance(color[k], str) and HEX.fullmatch(color[k].strip())):
+            out.append(f"color.{k} must be one #RRGGBB hex")
+    if color.get("chosen_by") != "colorist":
+        out.append('color.chosen_by must be "colorist"')
+    if HEX.search(json.dumps(spec)):
+        out.append("cover_spec carries a hex: inks are color.json token names")
+    kind = (re.match(r"(premarket|postmarket|midday|evening)", slug) or [None, ""])[1]
+    out += cover_build.problems(spec, color, kind)
+    offered = {a["src"] for a in offered_art(slug)}
+    for o in spec.get("options") or []:
+        src = (o.get("art") or {}).get("src")
+        if src and src not in offered and not (ROOT / src).is_file():
+            out.append(f"{o.get('id')}: art.src {src} is not an offered picture")
+    with tempfile.TemporaryDirectory() as t:              # the colorist's seed checks, on a scratch copy
+        t = Path(t) / slug
+        t.mkdir()
+        (t / "color.json").write_text(json.dumps(color))
+        seeds = ROOT / "studio/carousels" / slug / "palette-seeds.json"
+        if seeds.is_file():
+            shutil.copy(seeds, t / "palette-seeds.json")
+        out += [line.lstrip("✗ ").strip() for ok, line in palette_seeds.check_rows(t) if not ok]
+    return out
+
+
+def repair_prompt(reply, issues):
+    return ("Your answer below fails these engine checks. Return the WHOLE JSON again with only what they name changed.\n"
+            + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + json.dumps(reply, ensure_ascii=False))
+
+
+def call(text, sheets, log_rows, model="opus"):
+    """one Opus call: Read only, scoped to the sheets' folder (inside a build, through the role server, which holds the keys)"""
+    import os
+    t0 = time.time()
+    if os.environ.get("RM_STUDIO_ROLE_SOCKET"):
+        import studio_role
+        got = studio_role.call_role_server("creative-call", json.dumps({"prompt": text, "sheets": sheets}, ensure_ascii=False))
+        rc, reply, rows, error = (75 if got.get("retry_at") else 1 if got.get("error") else 0), got.get("result") or "", [], \
+            str(got.get("error") or "")[:400]
+    else:
+        import studio_role
+        det, rc, reply, error = {}, 0, "", ""
+        try:
+            reply = run_vision(text, sheets, os.environ, det, model)
+        except studio_role.RoleFailure as exc:
+            rc, error = (75 if exc.retry_at else 1), str(exc)[:400]
+        rows = [det] if det else []
+    log_rows.append({"provider": "claude-opus", "role": "creative-director", "rc": rc, "seconds": round(time.time() - t0),
+                     "chars_in": len(text), "sheets": len(sheets), "usage": rows, **({"error": error} if error else {})})
+    if rc:
+        raise RuntimeError("limit" if rc == 75 else f"opus failed (exit {rc}): {error}")
+    return reply
+
+
+def run_vision(text, sheets, env, detail, model="opus"):
+    """Claude with the Read tool only, run from the sheets' folder (no CLAUDE.md, no settings, no MCP); a text-only repair passes
+    no sheets and runs bare"""
+    import studio_role
+    folder = Path(sheets[0]).parent if sheets else ROOT
+    if not sheets:
+        return studio_role.run_claude(folder, "creative-director", model, text, {**env, "CLAUDE_RUN_BARE": "1"}, tools=[],
+                                      budget=900, detail=detail)
+    return studio_role.run_claude(folder, "creative-director", model, text, {**env, "CLAUDE_RUN_VISION": str(folder)},
+                                  tools=["Read"], budget=900, detail=detail)
+
+
+def direct(slug, *, write=True, replies=None, context="production"):
+    """→ (reply, problems, calls, log_rows). replies: recorded answers replayed instead of calls (tests, the regression set)."""
+    import editorial_coordinator as ec
+    text, sheets = brief(slug)
+    log_rows, reply, issues, calls = [], None, None, 0
+    while calls < 2:
+        if replies is not None:
+            if not replies:
+                break
+            raw = replies.pop(0)
+        else:
+            raw = call(text if reply is None else repair_prompt(reply, issues), sheets if reply is None else [], log_rows)
+        calls += 1
+        try:
+            got = ec.parse(raw)
+        except ValueError as exc:
+            issues = [f"the reply was not one JSON object ({exc})"]
+            reply = reply or {}
+            continue
+        reply, issues = got, problems(got, slug)
+        if not issues:
+            break
+    if write and reply and not issues:
+        save(slug, reply)
+    record(slug, log_rows, calls, issues, context)
+    return reply, issues or [], calls, log_rows
+
+
+def save(slug, reply):
+    cd, d = cover_dir(slug), ROOT / "studio/carousels" / slug
+    cd.mkdir(parents=True, exist_ok=True)
+    color = {**reply["color"], "chosen_by": "colorist", "madeBy": "creative-director"}
+    for target in (cd / "color.json", d / "color.json"):
+        target.write_text(json.dumps(color, indent=1, ensure_ascii=False) + "\n")
+    (cd / "cover-spec.json").write_text(json.dumps(reply["cover_spec"], indent=1, ensure_ascii=False) + "\n")
+    (d / "cover-strategy.md").write_text(reply["strategy"].strip() + "\n")
+
+
+def record(slug, rows, calls, issues, context):
+    if context != "production":
+        return
+    p = ROOT / "studio/model-usage/creative.jsonl"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a") as f:
+        f.write(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "calls": calls,
+                            "open_problems": len(issues or []),
+                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "sheets", "error") if r.get(k) not in (None, "")}
+                                         for r in rows]}, ensure_ascii=False) + "\n")
+
+
+def bench(slugs, run_id=None):
+    """replay on shipped posts (their own sheets, notes and plan), nothing written to the post: answers, problems and Claude
+    usage per post → studio/benchmarks/coordinator/<run>/creative/. PASS = every post valid in ≤ 2 calls with measured usage."""
+    import editorial_coordinator as ec
+    run_id = run_id or time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+    out = ROOT / "studio/benchmarks/coordinator" / run_id / "creative"
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for slug in slugs:
+        t0 = time.time()
+        try:
+            reply, issues, calls, log_rows = direct(slug, write=False, context="bench")
+        except (RuntimeError, OSError, ValueError, KeyError) as exc:
+            reply, issues, calls, log_rows = None, [f"could not run: {exc}"], 0, []
+        u = ec.usage_of(log_rows)
+        claude = u["providers"].get("claude", {})
+        (out / f"{slug}.json").write_text(json.dumps({"reply": reply, "problems": issues, "calls": log_rows}, indent=1,
+                                                     ensure_ascii=False) + "\n")
+        rows.append({"slug": slug, "calls": calls, "problems": len(issues), "seconds": round(time.time() - t0),
+                     "claude_pct": claude.get("session_pct"), "claude_state": claude.get("state"),
+                     "tokens": {k: u[k] for k in ("input", "cache_read", "cache_write", "output")},
+                     "verdict": "PASS" if not issues and calls <= 2 else "FAIL"})
+        print(f"{slug}: {rows[-1]['verdict']} · {calls} call(s) · {len(issues)} problem(s) · Claude "
+              f"{claude.get('session_pct')} % ({claude.get('state')})" + "".join(f"\n  ✗ {p}" for p in issues[:8]))
+    measured = all(r["claude_state"] == "measured" for r in rows)
+    report = {"run": run_id, "label": __import__("os").environ.get("RM_BENCH_LABEL", ""), "posts": rows,
+              "verdict": "PASS" if rows and all(r["verdict"] == "PASS" for r in rows) and measured else "FAIL",
+              "consumption": "measured" if measured else "partial"}
+    (out / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+    print(f"creative bench {run_id}: {report['verdict']} ({report['consumption']} usage)")
+    return report
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["brief", "run", "check", "bench"])
+    ap.add_argument("slug")
+    ap.add_argument("reply", nargs="*")
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--run-id")
+    a = ap.parse_args()
+    if a.cmd == "bench":
+        return 0 if bench([a.slug, *a.reply], a.run_id)["verdict"] == "PASS" else 1
+    if a.cmd == "brief":
+        text, sheets = brief(a.slug)
+        print(text)
+        print(f"\n[{len(text):,} chars · sheets: {', '.join(sheets) or 'none'}]")
+        return 0
+    if a.cmd == "check":
+        import editorial_coordinator as ec
+        issues = problems(ec.parse(Path(a.reply[0]).read_text()), a.slug)
+        print("\n".join(f"✗ {p}" for p in issues) or "✓ creative answer passes every engine check")
+        return 1 if issues else 0
+    reply, issues, calls, rows = direct(a.slug, write=not a.dry)
+    print(f"{calls} call(s) · {len(issues)} open problem(s)" + "".join(f"\n✗ {p}" for p in issues))
+    return 1 if issues else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

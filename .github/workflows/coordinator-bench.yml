@@ -59,7 +59,7 @@ jobs:
           r = json.load(open(sys.argv[1]))
           slugs = [s for s in r["slugs"] if re.fullmatch(r"[a-z0-9][a-z0-9-]*", s)]
           order = r.get("order", "sol")
-          assert re.fullmatch(r"(sol|claude-sonnet)(,(sol|claude-sonnet))?", order), order
+          assert re.fullmatch(r"(sol|claude-sonnet)(,(sol|claude-sonnet))?|opus-creative", order), order   # opus-creative: Phase 8A
           print("slugs=" + " ".join(slugs))
           print("order=" + order)
           print("label=" + re.sub(r"[^\w ·.,:()+/-]", "", r.get("label", ""))[:80])
@@ -87,7 +87,7 @@ jobs:
         env:
           ORDER: ${{ needs.request.outputs.order }}
         run: |
-          case "$ORDER" in *claude*) npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version ;; esac
+          case "$ORDER" in *claude*|opus-creative) npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version ;; esac
           case "$ORDER" in *sol*) npm install -g @openai/codex >/dev/null 2>&1 && codex --version ;; esac
       - name: Replay the editions
         env:
@@ -102,7 +102,11 @@ jobs:
         run: |
           set +e
           echo "slugs: $SLUGS · order: $RM_COORD_ORDER"
-          python3 engine/editorial_coordinator.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
+          if [ "$RM_COORD_ORDER" = opus-creative ]; then     # Phase 8A: Opus as one structured creative call (engine/creative_director.py)
+            python3 engine/creative_director.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
+          else
+            python3 engine/editorial_coordinator.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
+          fi
           echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Save the refreshed Codex login

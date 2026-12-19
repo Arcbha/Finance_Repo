@@ -173,3 +173,34 @@ class SolCoordinatorHome(unittest.TestCase):
         self.assertEqual(json.loads((live / "auth.json").read_text())["tokens"]["refresh_token"], "r" * 10)
         fake.env = {}
         self.assertIn("no Codex login", studio_role.RoleServer.run_coordinator_call(fake, json.dumps({"provider": "sol", "prompt": "p"}))["error"])
+
+
+class CreativeDirector(unittest.TestCase):
+    """Phase 8A: Opus answers once as data; the engine's own checks decide; one text-only repair carries only the problems"""
+    SLUG = "postmarket-2026-12-18"
+
+    def reply(self, ink="type"):
+        import creative_director as cd
+        color = json.loads((cd.ROOT / f"studio/posters/{self.SLUG}-cover/color.json").read_text())
+        opt = lambda i, k: {"id": i, "kind": k, "title": "t", "idea": "i", "beats": "b", "alt": "x",
+                            "art": {"prompt": "photo, no text, no letters, no logos"},
+                            "label": {"text": "18 December · Close", "x": 60, "y": 150, "size": 28},
+                            "claim": {"lines": ["Banks *rescued*"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type"},
+                            "dek": {"lines": ["Nifty still fell."], "x": 60, "y": 980, "w": 520, "size": 44, "ink": ink}}
+        return {"color": color, "cover_spec": {"options": [opt("a", "same-art"), opt("c", "wild")], "chosen": "a", "why": "w"},
+                "strategy": "s"}
+
+    def test_replay_repairs_once_and_passes(self):
+        import creative_director as cd
+        if not (cd.ROOT / f"studio/carousels/{self.SLUG}/carousel.json").is_file():
+            self.skipTest("shipped post not in this checkout")
+        bad, good = json.dumps(self.reply("#FF0000")), json.dumps(self.reply())
+        reply, issues, calls, _ = cd.direct(self.SLUG, write=False, replies=[bad, good], context="test")
+        self.assertEqual((issues, calls), ([], 2))
+        self.assertIn("hex", " ".join(cd.problems(json.loads(bad), self.SLUG)))
+        self.assertIn("cover_spec", cd.repair_prompt(json.loads(bad), ["x"]))
+
+    def test_brief_never_shows_the_posts_own_palette(self):
+        import creative_director as cd
+        self.assertNotEqual(cd.example_color(self.SLUG).get("theme"),
+                            json.loads((cd.ROOT / f"studio/posters/{self.SLUG}-cover/color.json").read_text()).get("theme"))

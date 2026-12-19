@@ -38,7 +38,7 @@ current. Paid steps (Seedream, Seedance) run only from the controller, never fro
 | 1 | picks | menu (deepdive menu / morning.py) | Sol, one structured call over the fetched feed | 1 call |
 | 2 | facts | `fact_pack.py sources` + `draft` (built, off: 3_fact_pack) | Flash, one call; engine verifies every figure in ≥ 2 sources | 1–3 calls |
 | 3 | plan | `editorial_coordinator.py` (trial) | Sol (Sonnet fallback), 1–3 bare calls | 1–3 % Codex |
-| 4 | creative | `creative_director.py` (to build — Claude track) | Opus, 1 bare call (+1 repair): cover-spec.json + color.json + cover-strategy.md | 2–5 % Claude |
+| 4 | creative | `creative_director.py` (built 2026-12-19, bench C0; off) | Opus, 1 bare call (+1 repair): cover-spec.json + color.json + cover-strategy.md | 2–5 % Claude |
 | 5 | cover | `cover_build.py options` / `finish` (built, off: 4_cover_build) + Seedream | none | 0 Flash calls |
 | 6 | slides | `slide_build.py plan` (built, off: 2_slide_build; bench 44/47 slides valid at ~$0.001 an edition) | Flash, 1 call + ≤ 2 re-asks | 1–3 calls |
 | 7 | slide art | `slide_build.py art` + Seedream | none | images only |

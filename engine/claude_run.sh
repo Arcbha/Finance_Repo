@@ -31,6 +31,11 @@ CWD="$PWD"
 if [ "${CLAUDE_RUN_BARE:-}" = 1 ]; then
   ALLOW=(--tools "" --strict-mcp-config --setting-sources "")
   CWD="$(mktemp -d "${RT:-/tmp}/claude-bare.XXXXXX")"
+elif [ -n "${CLAUDE_RUN_VISION:-}" ]; then
+  # Phase 8A (engine/creative_director.py): one look at the contact sheets, then a JSON answer — the Read tool only, scoped to the
+  # sheets' folder; no settings, no MCP, an empty working folder (no CLAUDE.md / AGENTS.md)
+  ALLOW=(--tools Read --allowedTools Read --strict-mcp-config --setting-sources "" --add-dir "$CLAUDE_RUN_VISION")
+  CWD="$(mktemp -d "${RT:-/tmp}/claude-vision.XXXXXX")"
 fi
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
 have=(); for l in main B A; do   # tie order only — accounts.py order puts the most weekly usage left first (editor 2026-11-29)
