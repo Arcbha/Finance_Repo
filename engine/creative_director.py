@@ -201,7 +201,7 @@ def problems(reply, slug):
         seeds = ROOT / "studio/carousels" / slug / "palette-seeds.json"
         if seeds.is_file():
             shutil.copy(seeds, t / "palette-seeds.json")
-        out += [line.lstrip("✗ ").strip() for ok, line in palette_seeds.check_rows(t) if not ok]
+        out += [line.lstrip("✗ ").strip() for ok, line in palette_seeds.check_rows(t, record=False) if not ok]
     if not out:                                          # only a sound spec is worth a browser: the type as it really sets
         out += cover_build.preflight(spec, color, slug)
     return out

@@ -206,6 +206,18 @@ class CreativeDirector(unittest.TestCase):
         bad = cover_build.preflight(spec, color, self.SLUG)
         self.assertTrue(any("a: claim — a line sets" in b for b in bad), bad)
 
+    def test_judging_a_draft_never_marks_a_palette_used(self):
+        """2026-12-19: problems() on a bench reply appended the post to studio/palettes/library.json's use list"""
+        import creative_director as cd
+        lib = cd.ROOT / "studio/palettes/library.json"
+        if not (cd.ROOT / f"studio/carousels/{self.SLUG}/carousel.json").is_file() or not lib.is_file():
+            self.skipTest("shipped post not in this checkout")
+        before = lib.read_bytes()
+        r = self.reply()
+        r["color"] = {**r["color"], "seeds": {"from": "library", "used": ["p0016"], "how": "h"}}
+        cd.problems(r, self.SLUG)
+        self.assertEqual(lib.read_bytes(), before)
+
     def test_replay_repairs_once_and_passes(self):
         import creative_director as cd
         if not (cd.ROOT / f"studio/carousels/{self.SLUG}/carousel.json").is_file():
