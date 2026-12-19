@@ -101,7 +101,7 @@ class Coordinator(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
     def test_recorded_responses_replay_offline(self):
-        for run in sorted(ec.BENCH.glob("*/responses")):
+        for run in sorted(ec.BENCH.rglob("responses")):
             for slug, want, got in ec.regression(run.parent):
                 if (ROOT / "studio/carousels" / slug).is_dir():
                     self.assertEqual(got, want, f"{run.parent.name} {slug}")
@@ -246,6 +246,24 @@ class FactIndex(unittest.TestCase):
         self.assertEqual(sorted(idx), ["F01", "R1", "revQ2"])
         self.assertIn("148", idx["R1"])
         self.assertIn("| R1 |", ec.numbered(notes))
+
+
+class Repairs(unittest.TestCase):
+    """B1 (2026-12-19): a repair that returns only picks is patched on, and an unused pick is dropped with no call"""
+    def test_picks_only_repair_keeps_the_slides(self):
+        kept = plan()
+        self.assertEqual(ec.patch_plan(kept, {"picks": [{"key": "n50cl"}]})["slides"], kept["slides"])
+
+    def test_unused_pick_dropped_locally(self):
+        p = {**plan(), "picks": [{"key": k} for k in ("n50cl", "nbnk", "x1", "x2")]}
+        with patch.object(ec, "validate", lambda plan, *a: []):
+            fixed, problems = ec.local_repairs(p, ["picks: x2 picked but on no slide — cite it or drop the pick"], 4, NOTES, "", None)
+            self.assertEqual(([x["key"] for x in fixed["picks"]], problems), (["n50cl", "nbnk", "x1"], []))
+            two = ["picks: x1, x2 picked but on no slide — cite it or drop the pick"]
+            self.assertEqual(ec.local_repairs(p, two, 4, NOTES, "", None), (p, two))          # fewer than 3 would stay: a call
+            mixed = ["slide 2: numbers not in fact", "picks: x2 picked but on no slide"]
+            self.assertEqual(ec.local_repairs(p, mixed, 4, NOTES, "", None), (p, mixed))      # never beside a words/figure problem
+
 
 
 if __name__ == "__main__":

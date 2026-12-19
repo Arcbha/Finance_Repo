@@ -158,6 +158,19 @@ def prompt_for(slug, problems=None, previous=None):
     return text
 
 
+def local_repairs(plan, problems, n, notes, slug, skeleton):
+    """fixes that need no model call (GPT: repair only the invalid fields): a pick no slide cites is dropped when ≥ 3 picks
+    stay. Never a word or a figure: those go back to the planner."""
+    unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]
+    if unused and len(problems) == 1:
+        drop = {k.strip() for k in unused[0].split(",")}
+        kept = [p for p in plan.get("picks") or [] if not (isinstance(p, dict) and p.get("key") in drop)]
+        if len(kept) >= 3:
+            plan = {**plan, "picks": kept}
+            return plan, validate(plan, n, notes, slug, skeleton)
+    return plan, problems
+
+
 def patch_plan(previous, part):
     """a repair's parts merged onto the kept plan: slides replaced by n, named top-level parts replaced"""
     plan = json.loads(json.dumps(previous))
@@ -565,8 +578,11 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         except ValueError as exc:
             problems = [f"the reply was not one JSON object ({exc})"]
             continue
-        plan = patch_plan(previous, got) if previous and "slides" in got and len(got.get("slides") or []) < n else got
+        # a repair returns only the parts it replaces (slides by n, or just picks / structure / follow): patched onto the kept
+        # plan; a whole plan (all n slides) replaces it. B1 (2026-12-19): a picks-only repair once replaced the whole plan.
+        plan = patch_plan(previous, got) if previous and len(got.get("slides") or []) < n else got
         problems = validate(plan, n, notes, slug, spec.get("slides"))
+        plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
         if problems:
             continue
