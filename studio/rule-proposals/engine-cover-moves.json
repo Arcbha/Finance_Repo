@@ -2,15 +2,14 @@
  "id": "engine-cover-moves",
  "kind": "engine",
  "gate": "Cover moves",
- "why": "'Cover moves' kept failing after 3+ fix rounds on 4 posts (premarket-2026-12-17, midday-2026-12-17, evening-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1 is a still",
+ "why": "'Cover moves' kept failing after 3+ fix rounds on 3 posts (premarket-2026-12-17, midday-2026-12-17, evening-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1 is a still",
  "posts": [
   "premarket-2026-12-17",
   "midday-2026-12-17",
-  "evening-2026-12-18",
-  "midday-2026-12-19"
+  "evening-2026-12-18"
  ],
  "status": "pending",
  "created": "2026-12-09T23:24:20Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T08:54:17Z"
+ "updated": "2026-12-19T09:15:02Z"
 }

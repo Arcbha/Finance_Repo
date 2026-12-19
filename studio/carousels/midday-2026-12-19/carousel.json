@@ -86,6 +86,9 @@
     "swipe": "#1D5078",
     "wmBg": "#CDD3D8",
     "swipeBg": "#CDD3D8"
+   },
+   "clip": {
+    "src": "studio/posters/midday-2026-12-19-cover/loop.mp4"
    }
   },
   {
@@ -95,23 +98,23 @@
    "medium": "editor-art",
    "block": "rows",
    "graphic": "markets",
-   "heading": "Vedanta Aluminium shareholders saw shares fall 33% in 2026.",
-   "dek": "Shareholders of Vedanta Aluminium saw the stock fall 33% this year.",
+   "heading": "Vedanta Aluminium shareholders: shares fell in 2026.",
+   "dek": "The company listed on 15 June. The fall is measured from a 31 December 2025 reference price.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "fall_33",
    "comparison": "The 2026 fall since 1 January, the 3-month fall and the 1-week fall of the same stock, all percentages.",
    "fact": "2026 fall ~33%, 3-month -16%, 1-week -6%; Nuvama est. ~$320 mn passive inflow on FTSE Russell inclusion. 2026 fall -33%.",
    "rows": [
     {
-     "name": "2026 fall",
+     "name": "Since 31 Dec 2025",
      "value": "-33%"
     },
     {
-     "name": "3-month fall",
+     "name": "Three months",
      "value": "-16%"
     },
     {
-     "name": "1-week fall",
+     "name": "One week",
      "value": "-6%"
     }
    ],
@@ -145,8 +148,8 @@
    "slot": "signature-follow",
    "layout": "split-vertical",
    "medium": "editor-art",
-   "heading": "Vedanta Aluminium Metal listed 15 June after demerger.",
-   "dek": "Vedanta Aluminium shareholders are down since listing day on ₹349.15.",
+   "heading": "Vedanta Aluminium Metal lists after demerger.",
+   "dek": "Vedanta Aluminium Metal listed at ₹495.90 on its first day. Its Friday close was ₹349.15.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "listing_jun15",
    "fact": "Vedanta Aluminium Metal listed 15 Jun 2026 after four-way demerger (Aluminium, Power, Oil & Gas, Iron & Steel); first close ₹495.90; 18 Dec close ₹349.15.",
@@ -178,9 +181,9 @@
     "accent": "#A3140E"
    },
    "bullets": [
-    "**15 June:** Vedanta Aluminium Metal listed, the largest of four demerged Vedanta arms.",
-    "**First close:** ₹495.90. **Friday:** ₹349.15, the NSE close.",
-    "**Since listing:** the stock is down, and an index fund must still buy it."
+    "**15 June:** Vedanta Aluminium Metal listed as the largest of four demerged Vedanta arms, so its shareholders now hold these shares.",
+    "**First close:** ₹495.90. **Friday:** ₹349.15, the close on that day.",
+    "**Different baseline:** the fall is measured from a reference price set in December, not the listing close, so the drop looks bigger than day-one holders saw."
    ],
    "art": "The red-faced chairman character from the cover, same face and brush hand, seen at a factory gate with one aluminium ingot on a pallet.",
    "artFact": "listing 15 June 2026, ₹495.90 first close",
@@ -199,8 +202,8 @@
    "slot": "explainer",
    "layout": "statement",
    "medium": "editor-art",
-   "heading": "Nuvama sees $320 million of index funds buying Vedanta Aluminium.",
-   "dek": "Index funds do not pick stocks. Index fund investors buy the Vedanta Aluminium weight.",
+   "heading": "Nuvama sees index funds buying Vedanta Aluminium.",
+   "dek": "Vedanta Aluminium joins a global index. Funds that copy it will buy.",
    "who": "index fund investors",
    "cite": "ftse_inclusion",
    "fact": "Passive index funds replicate an index by weight; on inclusion they must buy the new constituent to match its weight, usually across a short rebalance window. Example: a ₹100 fund in a stock at 1% weight holds ₹1. Estimate ~$320 million.",
@@ -213,9 +216,9 @@
    },
    "block": "bullets",
    "bullets": [
-    "An index is a list of stocks with weights. Index funds copy those weights instead of picking stocks.",
+    "An index is a list of stocks with weights. Index funds copy the weights instead of picking stocks.",
     "On inclusion they add the name, buying enough to match its weight.",
-    "The figure is Nuvama's estimate, not a disclosed number."
+    "The figure for index funds buying Vedanta Aluminium is Nuvama's estimate, not a disclosed number."
    ],
    "seedreamAssets": [
     "studio/carousels/midday-2026-12-19/assets/seedream/slide-4.png"
@@ -255,7 +258,7 @@
    "bullets": [
     "A 1% weight in a ₹100 index fund means ₹1 of Vedanta Aluminium per ₹100, however the stock trades.",
     "If the price falls, the same weight buys more shares; if it rises, fewer.",
-    "The 22 December buyback is a separate question. Index funds buy to a weight, not because of the meeting."
+    "Vedanta's own buyback, with its board meeting on 22 December, is a separate event."
    ],
    "seedreamAssets": [
     "studio/carousels/midday-2026-12-19/assets/seedream/slide-5.png"
@@ -318,7 +321,7 @@
    "slot": "explainer",
    "layout": "split-horizontal",
    "medium": "editor-art",
-   "heading": "Vedanta Aluminium's board meets 22 December on a buyback.",
+   "heading": "Vedanta Aluminium's board meets 22 December for a buyback decision.",
    "dek": "Vedanta Aluminium shareholders wait for the board decision on 22 December.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "buyback_dec22",
@@ -326,7 +329,7 @@
    "copy": [
     "Board meets 22 December 2026 to consider a share buyback.",
     "No price, size, method or record date has been disclosed.",
-    "Next: the FTSE Russell index date, still to come."
+    "Also ahead: the FTSE Russell inclusion date."
    ],
    "picture": {
     "subject": "A board room table with an empty chair and a desk calendar stand, no people.",
@@ -357,12 +360,12 @@
    "slot": "end",
    "layout": "centered-poster",
    "medium": "editor-art",
-   "heading": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
-   "dek": "Vedanta Aluminium is now in a FTSE Russell index, and the stock is down in 2026.",
+   "heading": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow.",
+   "dek": "Vedanta Aluminium joins a FTSE Russell index, and the stock is down 33% in 2026.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "fall_33",
-   "line": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
-   "cta": "Follow The Rupee Magazine for the next index night, before the bell.",
+   "line": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow.",
+   "cta": "Follow The Rupee Magazine for the next index change, before the bell.",
    "follow": "own",
    "picture": {
     "subject": "One single aluminium ingot alone on pale steel-mist ground.",

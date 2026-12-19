@@ -611,9 +611,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/01.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-19/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-19/01.jpg",
+     "full": "studio/carousels/midday-2026-12-19/out/01.mp4"
     },
     {
      "type": "image",
@@ -652,7 +653,7 @@
     }
    ],
    "caption": "Vedanta Aluminium's shares are down about 33% in 2026 and join a FTSE Russell global index. Nuvama estimates ~$320 million of index-fund buying. Board meets 22 December on a buyback.",
-   "rendered": "2026-12-19T08:54:17Z",
+   "rendered": "2026-12-19T09:10:02Z",
    "created": "2026-12-19T07:08:17Z",
    "postDate": "2026-12-19",
    "coverOptions": {

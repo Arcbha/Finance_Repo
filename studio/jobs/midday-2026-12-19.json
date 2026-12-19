@@ -52,18 +52,22 @@
   {
    "stage": "freshness",
    "at": "2026-12-19T08:56:00Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-19T09:15:44Z",
+   "note": "Audit: 0 mandatory; optional left: cover headline type ladder/safe area (poster), slide-1 dek paragraph, slide 3 followCarrier, rehook wording, caps, sameness review stale after last render. Cover loop: only 'nothing slides as one piece' fails (figure sway). Desk NOT PASS (baseline/index-date clarity partly fixed in words); fresh reader 2/5 after 2 rounds: still flags Vedanta name variants, 33% vs 30% baseline, index date unconfirmed, buyback setup. DeepSeek ~$0.2 incl. 3 Seedance takes."
   }
  ],
  "command": "/deepdive midday 2026-12-19",
  "pipeline": "carousel",
- "status": "open",
- "stage": "freshness",
- "updated": "2026-12-19T08:56:00Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-19T09:15:44Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "Sol: Seedream art for options a/c, concepts a.html/c.html, poster.py concepts, carousel.py --options",
  "cost": {
   "session_pct": 21.0,
   "weekly_pct": 2.0,

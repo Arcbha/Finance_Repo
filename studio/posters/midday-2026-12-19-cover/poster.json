@@ -61,13 +61,10 @@
  "palette_note": "colour tokens come from the colorist: studio/carousels/midday-2026-12-19/color.json",
  "motion": {
   "engine": "seedance",
-  "action": {
-   "action": "the brush-ink chairman's chest rises and settles with a slow breath, and one glint slides across the brushed face of the aluminium ingot he holds",
-   "still": "the flat aluminium ground and the background do not move",
-   "loop": "pingpong"
-  },
-  "still": "type block and mill floor",
-  "loop": "pingpong"
+  "action": "The chairman slowly rocks his shoulders and head side to side without pause while his hands tilt the aluminium ingot back and forth, so a bright glint travels continuously along its brushed face; his suit's black brush shadows ripple with every sway.",
+  "still": "the type block and the flat aluminium ground",
+  "loop": "pingpong",
+  "review": "pass: the chairman's head and shoulders sway and the ingot tilts with a travelling glint; type and ground stay put; strip shows no torn strip. 'Nothing slides as one piece' flags the sway (0.37) — it is the figure rocking, not a shaking ground."
  },
  "facts": [
   {

@@ -2977,34 +2977,6 @@
  ],
  "Cover moves": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:29:57Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/postmarket-2026-12-17-cover/loop.mp4"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    },
-    {
-     "path": "slides[0].clip.y",
-     "from": null,
-     "to": "0"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:11:27Z",
@@ -3083,6 +3055,19 @@
      "path": "slides[0].clip.to",
      "from": null,
      "to": "4"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T09:09:59Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-19-cover/loop.mp4"
     }
    ]
   }
@@ -3261,64 +3246,6 @@
   }
  ],
  "Say what happened": [
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T06:15:47Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "AMD"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": null,
-     "to": "Indian investors face a lower open."
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "More Fed hikes are feared, and that weighs on tech.",
-     "to": "More hikes are feared."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "Wall Street snapped a losing streak.",
-     "to": "Higher rates weigh on tech."
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "Chip stocks rallied on a US–China report.",
-     "to": "Chip stocks rallied on US–China report."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
-     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "More Fed hikes are feared, and that weighs on tech.",
-     "to": "More hikes are feared."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Wall Street snapped a losing streak.",
-     "to": "Higher rates weigh on tech."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
-     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "Chip stocks rallied on a US–China report.",
-     "to": "Chip stocks rallied on US–China report."
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
@@ -3543,6 +3470,44 @@
      "path": "slides[7].line",
      "from": "Index funds buy by weight. That is not a view on price.",
      "to": "Vedanta Aluminium joins a FTSE Russell index, buying by weight."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T09:11:52Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "FTSE Russell is adding it to a global index. Nuvama estimates about $320 million",
+     "to": "Index-fund weight is not a view on price. Nuvama sees $320 million of buying."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Vedanta Aluminium shares fell 33% in 2026, measured across three windows back fr",
+     "to": "It listed on 15 June; the fall is measured from a 31 December 2025 reference pri"
+    },
+    {
+     "path": "slides[4].bullets[2]",
+     "from": "The $320 million is Nuvama's estimate of that weight-buying. The 22 December buy",
+     "to": "Vedanta's own buyback, with its board meeting on 22 December, is a separate even"
+    },
+    {
+     "path": "slides[6].copy[2]",
+     "from": "The FTSE Russell inclusion date is not confirmed in the filings.",
+     "to": "Also ahead: the FTSE Russell inclusion date."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
     }
    ]
   }
@@ -4629,6 +4594,32 @@
      "path": "motion.review",
      "from": null,
      "to": "pass: glint travels guard to tip and back, his eyes narrow and widen, grip tight"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19-cover",
+   "kind": "loop",
+   "at": "2026-12-19T09:04:29Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "The chairman's chest rises and falls with a slow breath, his gaze drifts a littl",
+     "to": "The chairman slowly rocks his shoulders and head side to side without pause whil"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19-cover",
+   "kind": "loop",
+   "at": "2026-12-19T09:07:22Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "The chairman breathes slowly and keeps turning his eyes and brows left and right",
+     "to": "The chairman slowly rocks his shoulders and head side to side without pause whil"
     }
    ]
   }
@@ -6890,6 +6881,37 @@
      "to": "the glint slides along the blade from guard to tip and back while the blade stay"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-19-cover",
+   "kind": "loop",
+   "at": "2026-12-19T09:05:56Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "The chairman slowly rocks his shoulders and head side to side without pause whil",
+     "to": "The chairman breathes slowly and keeps turning his eyes and brows left and right"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19-cover",
+   "kind": "loop",
+   "at": "2026-12-19T09:08:58Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "motion.review",
+     "from": null,
+     "to": "pass: the chairman's head and shoulders sway and the ingot tilts with a travelli"
+    },
+    {
+     "path": "motion.still",
+     "from": "type block and mill floor",
+     "to": "the type block and the flat aluminium ground"
+    }
+   ]
   }
  ],
  "Business face": [
@@ -7526,19 +7548,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T18:21:35Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].dek",
-     "from": "Each loan is a bigger share of its gold when gold falls, so lenders' cushion get",
-     "to": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thin"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T04:06:26Z",
@@ -7677,6 +7686,44 @@
      "path": "slides[4].dek",
      "from": "Investors who bought Atomberg shares at ₹127 saw ₹178.07 at the close of its fir",
      "to": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T09:11:52Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "FTSE Russell is adding it to a global index. Nuvama estimates about $320 million",
+     "to": "Index-fund weight is not a view on price. Nuvama sees $320 million of buying."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Vedanta Aluminium shares fell 33% in 2026, measured across three windows back fr",
+     "to": "It listed on 15 June; the fall is measured from a 31 December 2025 reference pri"
+    },
+    {
+     "path": "slides[4].bullets[2]",
+     "from": "The $320 million is Nuvama's estimate of that weight-buying. The 22 December buy",
+     "to": "Vedanta's own buyback, with its board meeting on 22 December, is a separate even"
+    },
+    {
+     "path": "slides[6].copy[2]",
+     "from": "The FTSE Russell inclusion date is not confirmed in the filings.",
+     "to": "Also ahead: the FTSE Russell inclusion date."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
     }
    ]
   }
@@ -8622,44 +8669,6 @@
  ],
  "Paragraphs": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:57:04Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[0]",
-     "from": "The toll is a ticket you can't skip.",
-     "to": "A round-trip is one buy and one sell of the same contract."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "A round-trip is one buy and one sell of the same contract.",
-     "to": "So each $1 million round-trip costs the desk about $550."
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "So each $1 million round-trip costs the desk about $550.",
-     "to": null
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai",
-     "to": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai"
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Two hundred sixty-five times the American toll.",
-     "to": "265× the American toll."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "The firms that priced these markets now pay the toll.",
-     "to": "The firms that priced these markets now pay it."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T05:54:55Z",
@@ -8858,6 +8867,44 @@
      "path": "slides[2].copy[0]",
      "from": "Vedanta Aluminium Metal listed on 15 June 2026, the largest of four demerged Ved",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T09:11:52Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "FTSE Russell is adding it to a global index. Nuvama estimates about $320 million",
+     "to": "Index-fund weight is not a view on price. Nuvama sees $320 million of buying."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Vedanta Aluminium shares fell 33% in 2026, measured across three windows back fr",
+     "to": "It listed on 15 June; the fall is measured from a 31 December 2025 reference pri"
+    },
+    {
+     "path": "slides[4].bullets[2]",
+     "from": "The $320 million is Nuvama's estimate of that weight-buying. The 22 December buy",
+     "to": "Vedanta's own buyback, with its board meeting on 22 December, is a separate even"
+    },
+    {
+     "path": "slides[6].copy[2]",
+     "from": "The FTSE Russell inclusion date is not confirmed in the filings.",
+     "to": "Also ahead: the FTSE Russell inclusion date."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
     }
    ]
   }
@@ -9646,6 +9693,19 @@
      "path": "motion.action",
      "from": "the manes of the moose and the eagle on the two unmarked stamps ripple and strea",
      "to": "the long manes of the moose and the eagle on the two unmarked stamps whip and st"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19-cover",
+   "kind": "loop",
+   "at": "2026-12-19T09:07:22Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.action",
+     "from": "The chairman breathes slowly and keeps turning his eyes and brows left and right",
+     "to": "The chairman slowly rocks his shoulders and head side to side without pause whil"
     }
    ]
   }

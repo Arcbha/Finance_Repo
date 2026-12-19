@@ -2,7 +2,7 @@
  "id": "engine-type-case",
  "kind": "engine",
  "gate": "Type case",
- "why": "'Type case' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: 8: 'Vedanta Aluminium joins a FTSE Russell i'; 7: 'Next: the FTSE Russell index date, still'; 8: 'Vedanta Aluminium joins a FTSE Russell i'",
+ "why": "'Type case' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: 8: 'Vedanta Aluminium joins a FTSE Russell i'; 7: 'Also ahead: the FTSE Russell inclusion d'; 8: 'Vedanta Aluminium joins a FTSE Russell i'",
  "posts": [
   "evening-2026-12-18",
   "midday-2026-12-19"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-19T08:42:16Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T08:54:17Z"
+ "updated": "2026-12-19T09:15:02Z"
 }
