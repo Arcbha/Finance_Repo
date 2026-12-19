@@ -1,0 +1,38 @@
+{
+ "run": "run-50526503042",
+ "label": "C0 \u00b7 Opus one structured creative call (8A) \u00b7 2 shipped posts",
+ "posts": [
+  {
+   "slug": "postmarket-2026-12-18",
+   "calls": 2,
+   "problems": 1,
+   "seconds": 85,
+   "claude_pct": 2.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 16556,
+    "cache_write": 22360,
+    "output": 8614
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "slug": "evening-2026-12-17",
+   "calls": 2,
+   "problems": 1,
+   "seconds": 82,
+   "claude_pct": 2.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 16363,
+    "cache_write": 22157,
+    "output": 8425
+   },
+   "verdict": "FAIL"
+  }
+ ],
+ "verdict": "FAIL",
+ "consumption": "measured"
+}
