@@ -105,7 +105,8 @@ def brief(slug):
         "FIRST, in ONE turn, Read these sheets together (three Read calls in the same reply): " + ", ".join(sheets) + ".",
         "  taste-sheet.jpg = the editor's taste (every bookmark picture; ≥ 60 % of posts take one as the cover's base),",
         "  recent.jpg = the last posts (what rests), palette-seeds.jpg = today's palette library (ids on the swatches).",
-        "THEN answer with ONE JSON object and nothing else. No other tool, no second look.",
+        "THEN answer with ONE JSON object and nothing else: no prose before or after, no code fence, keys exactly color,",
+        "cover_spec and strategy at the top level. No other tool, no second look.",
         "",
         f"POST: {slug} · edition {m.group(1) if m else spec.get('kind', 'carousel')} · date {m.group(2) if m else spec.get('date', '')}",
         f"COVER LINE (the planner's): {cover.get('heading') or cover.get('title') or ''} — {cover.get('dek') or cover.get('sub') or ''}",
@@ -178,9 +179,50 @@ def problems(reply, slug):
     return out
 
 
-def repair_prompt(reply, issues):
-    return ("Your answer below fails these engine checks. Return the WHOLE JSON again with only what they name changed.\n"
-            + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + json.dumps(reply, ensure_ascii=False))
+ALIASES = {"cover-spec": "cover_spec", "coverSpec": "cover_spec", "cover": "cover_spec", "palette": "color", "colour": "color",
+           "color_json": "color", "cover_strategy": "strategy"}
+
+
+def extract(raw):
+    """the answer object from a reply: a ```json fence, else the first decodable object holding color / cover_spec (at any depth,
+    under any of the usual aliases). C0 (2026-12-19): one reply carried text around the JSON, one had another shape."""
+    text = raw or ""
+    fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S)
+    cands = [fence.group(1)] if fence else []
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"\{", text):
+        try:
+            obj, _ = dec.raw_decode(text[m.start():])
+        except ValueError:
+            continue
+        cands.append(obj)
+        if isinstance(obj, dict) and len(json.dumps(obj)) > 500:
+            break
+
+    def norm(o, depth=0):
+        if not isinstance(o, dict) or depth > 3:
+            return None
+        o = {ALIASES.get(k, k): v for k, v in o.items()}
+        if "color" in o or "cover_spec" in o:
+            return o
+        return next((r for v in o.values() for r in [norm(v, depth + 1)] if r), None)
+    for c in cands:
+        if isinstance(c, str):
+            try:
+                c = json.loads(c)
+            except ValueError:
+                continue
+        got = norm(c)
+        if got:
+            return got
+    raise ValueError("no answer object (color, cover_spec, strategy) in the reply")
+
+
+def repair_prompt(reply, issues, raw=""):
+    body = json.dumps(reply, ensure_ascii=False) if reply else (raw or "")[-30000:]
+    return ("Your answer below fails these engine checks. Return the WHOLE answer again as ONE JSON object "
+            '{"color": …, "cover_spec": …, "strategy": "…"} and nothing else, with only what the checks name changed.\n'
+            + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + body)
 
 
 def call(text, sheets, log_rows, model="opus"):
@@ -221,26 +263,28 @@ def run_vision(text, sheets, env, detail, model="opus"):
 
 def direct(slug, *, write=True, replies=None, context="production"):
     """→ (reply, problems, calls, log_rows). replies: recorded answers replayed instead of calls (tests, the regression set)."""
-    import editorial_coordinator as ec
     text, sheets = brief(slug)
-    log_rows, reply, issues, calls = [], None, None, 0
+    log_rows, reply, issues, calls, raw, raws = [], None, None, 0, "", []
     while calls < 2:
         if replies is not None:
             if not replies:
                 break
             raw = replies.pop(0)
         else:
-            raw = call(text if reply is None else repair_prompt(reply, issues), sheets if reply is None else [], log_rows)
+            first = calls == 0
+            raw = call(text if first else repair_prompt(reply, issues, raw), sheets if first else [], log_rows)
         calls += 1
+        raws.append((raw or "")[-40000:])
         try:
-            got = ec.parse(raw)
+            got = extract(raw)
         except ValueError as exc:
-            issues = [f"the reply was not one JSON object ({exc})"]
-            reply = reply or {}
+            issues = [str(exc)]
             continue
         reply, issues = got, problems(got, slug)
         if not issues:
             break
+    if log_rows:
+        log_rows[-1]["raw"] = raws          # the bench report keeps the replies; the production ledger never does
     if write and reply and not issues:
         save(slug, reply)
     record(slug, log_rows, calls, issues, context)
@@ -318,8 +362,7 @@ def main():
         print(f"\n[{len(text):,} chars · sheets: {', '.join(sheets) or 'none'}]")
         return 0
     if a.cmd == "check":
-        import editorial_coordinator as ec
-        issues = problems(ec.parse(Path(a.reply[0]).read_text()), a.slug)
+        issues = problems(extract(Path(a.reply[0]).read_text()), a.slug)
         print("\n".join(f"✗ {p}" for p in issues) or "✓ creative answer passes every engine check")
         return 1 if issues else 0
     reply, issues, calls, rows = direct(a.slug, write=not a.dry)
