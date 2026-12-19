@@ -1,144 +1,150 @@
 {
- "id": "evening-2026-12-19",
- "started": "2026-12-19T17:36:13Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-19T17:36:13Z",
-   "note": "/deepdive evening 2026-12-19"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-19T17:40:28Z",
-   "note": "evening menu saved news/deepdive/2026-12-19/evening.json; top c1 Essar Ports Dadri Rs 8,000 cr hub (BusinessLine 16:44 19 Dec + PTI), c2 Patanjali buyback on hold (flagged: already morning post-market pick), c3 Gangwal/Adani airline talks, c4 India-US farm tariff quotas (overlap check vs 17 Dec pending), c5 POWERGRID data centre; Saturday build, Fri 18 Dec close is latest trading date"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-19T17:40:41Z"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-19T17:44:27Z"
-  },
-  {
-   "stage": "plan-fields",
-   "at": "2026-12-19T17:48:17Z"
-  },
-  {
-   "stage": "plan",
-   "at": "2026-12-19T17:48:25Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-19T17:54:57Z"
-  },
-  {
-   "stage": "cover-assets",
-   "at": "2026-12-19T17:57:01Z"
-  },
-  {
-   "stage": "cover-assets",
-   "at": "2026-12-19T17:57:06Z"
-  },
-  {
-   "stage": "cover-layout",
-   "at": "2026-12-19T18:00:01Z"
-  },
-  {
-   "stage": "cover-layout",
-   "at": "2026-12-19T18:00:17Z"
-  },
-  {
-   "stage": "slides-2-4",
-   "at": "2026-12-19T18:03:25Z"
-  },
-  {
-   "stage": "slides-2-4",
-   "at": "2026-12-19T18:03:30Z"
-  },
-  {
-   "stage": "slides-2-4",
-   "at": "2026-12-19T18:03:43Z"
-  },
-  {
-   "stage": "compose-recovery",
-   "at": "2026-12-19T18:09:30Z"
-  },
-  {
-   "stage": "compose-recovery",
-   "at": "2026-12-19T18:09:37Z"
-  },
-  {
-   "stage": "rendered",
-   "at": "2026-12-19T18:10:27Z"
-  },
-  {
-   "stage": "repair",
-   "at": "2026-12-19T18:14:06Z"
-  },
-  {
-   "stage": "mandatory-fix",
-   "at": "2026-12-19T18:20:08Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-19T18:29:21Z",
-   "note": "Cold-read copy correction hit the Flash 150-call stop with no changes; reader score 2/5 and nine audit gates remain. Eight-slide export preserved; desk and final cover loop pending. Flash worker spend $0.574 (above advisory target)."
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-19T18:29:26Z",
-   "note": "Cold-reader correction hit the Flash 150-call stop; partial revised export now fails 11 gates (including body block, headline/dek, edition copy and cover metadata). Desk and cover loop pending. Reader score 2 before revision. Flash workers $0.574, above advisory target."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-19T18:36:26Z"
-  },
-  {
-   "stage": "resume-cover",
-   "at": "2026-12-19T18:40:04Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-19T18:44:07Z",
-   "note": "Single repair blocked: option A cover still fails Editor art kept (original bookmark base not visible in saved reimagined plate); cover fix hit 40 calls with no file changes. Eight gates remain: Type ladder, Cover moves, Poster cover, Spacing, Body block, Follow accent, Carousel framework, Sameness review. Cold-reader final and desk pending. Flash worker spend this repair $0.113 (total at least $0.687). Preserve option A and verified facts."
-  }
- ],
- "command": "/deepdive evening 2026-12-19",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "resume-cover",
- "next": "cover-render",
- "updated": "2026-12-19T18:44:07Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "cost": {
-  "session_pct": 22.0,
-  "weekly_pct": 2.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "evening-2026-12-19",
+  "started": "2026-12-19T17:36:13Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-19T17:36:13Z",
+      "note": "/deepdive evening 2026-12-19"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-19T17:40:28Z",
+      "note": "evening menu saved news/deepdive/2026-12-19/evening.json; top c1 Essar Ports Dadri Rs 8,000 cr hub (BusinessLine 16:44 19 Dec + PTI), c2 Patanjali buyback on hold (flagged: already morning post-market pick), c3 Gangwal/Adani airline talks, c4 India-US farm tariff quotas (overlap check vs 17 Dec pending), c5 POWERGRID data centre; Saturday build, Fri 18 Dec close is latest trading date"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-19T17:40:41Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-19T17:44:27Z"
+    },
+    {
+      "stage": "plan-fields",
+      "at": "2026-12-19T17:48:17Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-19T17:48:25Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-19T17:54:57Z"
+    },
+    {
+      "stage": "cover-assets",
+      "at": "2026-12-19T17:57:01Z"
+    },
+    {
+      "stage": "cover-assets",
+      "at": "2026-12-19T17:57:06Z"
+    },
+    {
+      "stage": "cover-layout",
+      "at": "2026-12-19T18:00:01Z"
+    },
+    {
+      "stage": "cover-layout",
+      "at": "2026-12-19T18:00:17Z"
+    },
+    {
+      "stage": "slides-2-4",
+      "at": "2026-12-19T18:03:25Z"
+    },
+    {
+      "stage": "slides-2-4",
+      "at": "2026-12-19T18:03:30Z"
+    },
+    {
+      "stage": "slides-2-4",
+      "at": "2026-12-19T18:03:43Z"
+    },
+    {
+      "stage": "compose-recovery",
+      "at": "2026-12-19T18:09:30Z"
+    },
+    {
+      "stage": "compose-recovery",
+      "at": "2026-12-19T18:09:37Z"
+    },
+    {
+      "stage": "rendered",
+      "at": "2026-12-19T18:10:27Z"
+    },
+    {
+      "stage": "repair",
+      "at": "2026-12-19T18:14:06Z"
+    },
+    {
+      "stage": "mandatory-fix",
+      "at": "2026-12-19T18:20:08Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-19T18:29:21Z",
+      "note": "Cold-read copy correction hit the Flash 150-call stop with no changes; reader score 2/5 and nine audit gates remain. Eight-slide export preserved; desk and final cover loop pending. Flash worker spend $0.574 (above advisory target)."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-19T18:29:26Z",
+      "note": "Cold-reader correction hit the Flash 150-call stop; partial revised export now fails 11 gates (including body block, headline/dek, edition copy and cover metadata). Desk and cover loop pending. Reader score 2 before revision. Flash workers $0.574, above advisory target."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-19T18:36:26Z"
+    },
+    {
+      "stage": "resume-cover",
+      "at": "2026-12-19T18:40:04Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-19T18:44:07Z",
+      "note": "Single repair blocked: option A cover still fails Editor art kept (original bookmark base not visible in saved reimagined plate); cover fix hit 40 calls with no file changes. Eight gates remain: Type ladder, Cover moves, Poster cover, Spacing, Body block, Follow accent, Carousel framework, Sameness review. Cold-reader final and desk pending. Flash worker spend this repair $0.113 (total at least $0.687). Preserve option A and verified facts."
+    },
+    {
+      "at": "2026-12-19T18:52:00Z",
+      "stage": "dead",
+      "note": "editor-approved single repair failed (8 gates, cover fix 40 calls no change); no further paid loops (GPT review 2026-12-19)"
+    }
   ],
-  "by_account": {
-   "main": {
+  "command": "/deepdive evening 2026-12-19",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "resume-cover",
+  "next": "cover-render",
+  "updated": "2026-12-19T18:44:07Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
     "session_pct": 22.0,
     "weekly_pct": 2.0,
-    "minutes": 8.7
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 22.0,
+        "weekly_pct": 2.0,
+        "minutes": 8.7
+      }
+    },
+    "tokens": {
+      "input": 104,
+      "output": 57446,
+      "cache_read": 5253083,
+      "cache_write": 228175,
+      "total": 5538808
+    },
+    "minutes": 8.7,
+    "failovers": 0,
+    "finished": "2026-12-19T18:20:41+00:00",
+    "kind": "evening"
   },
-  "tokens": {
-   "input": 104,
-   "output": 57446,
-   "cache_read": 5253083,
-   "cache_write": 228175,
-   "total": 5538808
-  },
-  "minutes": 8.7,
-  "failovers": 0,
-  "finished": "2026-12-19T18:20:41+00:00",
-  "kind": "evening"
- },
- "blocked": "Single repair blocked: option A cover still fails Editor art kept (original bookmark base not visible in saved reimagined plate); cover fix hit 40 calls with no file changes. Eight gates remain: Type ladder, Cover moves, Poster cover, Spacing, Body block, Follow accent, Carousel framework, Sameness review. Cold-reader final and desk pending. Flash worker spend this repair $0.113 (total at least $0.687). Preserve option A and verified facts."
+  "blocked": "Single repair blocked: option A cover still fails Editor art kept (original bookmark base not visible in saved reimagined plate); cover fix hit 40 calls with no file changes. Eight gates remain: Type ladder, Cover moves, Poster cover, Spacing, Body block, Follow accent, Carousel framework, Sameness review. Cold-reader final and desk pending. Flash worker spend this repair $0.113 (total at least $0.687). Preserve option A and verified facts.",
+  "dead_why": "editor-approved single repair failed (8 gates, cover fix 40 calls no change); no further paid loops (GPT review 2026-12-19)"
 }

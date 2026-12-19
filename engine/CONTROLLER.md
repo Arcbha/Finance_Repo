@@ -1,0 +1,79 @@
+# Production controller — the execution contract (Phase 8, GPT review 2026-12-19)
+
+Why: evening-2026-12-19 planned well (coordinator: 2 calls, 5 %), then ran 1,029 DeepSeek calls, 59 Opus turns and two fix
+loops that left 11 failing gates. Over the 7 days to 19 Dec only 13 % of recorded DeepSeek spend went to first builds that finished
+(`spend_audit.py week`). The engine pieces that replace the loops were built on 18 Dec and are switched off; the planner still
+improvises worker stages around them. The controller is Python: it owns sequence, checkpoints, retries and recovery. Each model
+gets one defined task, returns a result and exits.
+
+## The step contract (every step, every track)
+
+```
+step(post) -> StepResult
+  inputs     declared paths; their content hash decides "unchanged"
+  outputs    declared paths, written atomically (temp file, then rename)
+  status     done | skipped (outputs current for these inputs) | failed | blocked (needs the editor)
+  calls      [{post, step, role, provider, model, purpose, tokens, usd | session_pct, seconds, rc, error}]
+  problems   validator lines still failing after the step
+```
+
+Rules (GPT's six, enforced here, not in prompts):
+1. **No shell for models.** A model call is bare: a prompt in, JSON out. No tools, no repo access, no agent loop.
+2. **No re-reading.** The controller packs only what a step needs (the fact rows, the plan, the failing fields), once.
+3. **No regeneration.** A step whose outputs are newer than its inputs' hash is `skipped`. Approved art, a chosen cover, verified
+   facts and passing slides are never rebuilt on a retry or a repair. Only changed slides are rebuilt.
+4. **No repair that makes it worse.** Corrective steps snapshot first and roll back when the audit shows more failing gates or
+   any new mandatory gate (flash_agent.guard_verdict, E-116).
+5. **No repeat without progress.** A retry sends only the fields still failing; ≤ 2 attempts; an attempt whose problems read the
+   same as the last one ends the step.
+6. **Every call attributed** to post, step, role, provider and purpose (production · repair · testing), in the run ledger.
+
+Checkpoint after every step with `jobs.py stage <slug> <step>`; a resumed run starts at the first step whose outputs are not
+current. Paid steps (Seedream, Seedance) run only from the controller, never from a model.
+
+## The steps
+
+| # | step | engine module (state) | model call | target |
+|---|---|---|---|---|
+| 1 | picks | menu (deepdive menu / morning.py) | Sol, one structured call over the fetched feed | 1 call |
+| 2 | facts | `fact_pack.py sources` + `draft` (built, off: 3_fact_pack) | Flash, one call; engine verifies every figure in ≥ 2 sources | 1–3 calls |
+| 3 | plan | `editorial_coordinator.py` (trial) | Sol (Sonnet fallback), 1–3 bare calls | 1–3 % Codex |
+| 4 | creative | `creative_director.py` (to build — Claude track) | Opus, 1 bare call (+1 repair): cover-spec.json + color.json + cover-strategy.md | 2–5 % Claude |
+| 5 | cover | `cover_build.py options` / `finish` (built, off: 4_cover_build) + Seedream | none | 0 Flash calls |
+| 6 | slides | `slide_build.py plan` (built, off: 2_slide_build; bench 44/47 slides valid at ~$0.001 an edition) | Flash, 1 call + ≤ 2 re-asks | 1–3 calls |
+| 7 | slide art | `slide_build.py art` + Seedream | none | images only |
+| 8 | render + audit | `carousel.py` | none | — |
+| 9 | repair | `repair.py` (on: autofix, then one bare call per failing slide's fields, ≤ 2) | Flash, failing fields only | ≤ 5 calls |
+| 10 | review | cold-reader + desk-editor + freshness | Sonnet, one call on the slide images with all three criteria, one combined answer | 1–2 % Claude |
+| 11 | deliver | `jobs.py done`, previews | none | — |
+
+A step that cannot finish blocks with its problems; it never hands the post to an open-ended worker.
+
+## Interfaces the tracks agree on before parallel work
+
+- **StepResult** (above) and the ledger row format: `studio/model-usage/<YYYY-MM>.json` runs → measurements, plus one
+  `steps` list per run: `{step, status, calls, usd_est, usd_billed, session_pct, problems}`.
+- **creative → cover**: `studio/posters/<slug>-cover/cover-spec.json` exactly as `cover_build.py` documents it, validated by
+  `cover_build.problems`; `color.json` as the colorist writes it, validated by `color_gate.py`.
+- **plan → slides**: carousel.json slides with `plannedBy: editorial-coordinator`; slide_build fills only open fields (layout,
+  medium, picture prompt, block items) and never rewrites a coordinator line.
+- **repair → anything**: only the failing fields of the named slides; figures locked to the fact rows.
+
+## Who builds what
+
+| Codex track | Claude track |
+|---|---|
+| the controller (`engine/produce.py`): sequence, skip-if-current, checkpoints, retries, rollback | `creative_director.py`: Opus as one structured creative spec |
+| switching Flash to structured steps 2, 6, 9 (fact_pack, slide_build, repair) | the combined review call (step 10) |
+| deterministic slide assembly and cover composition (steps 5, 7, 8) | Sol fallback diagnosis on the next live run (E-116 logging) |
+| DeepSeek billing reconciliation (`spend_audit.py`, request-level ledger) | premium-role consumption instrumentation |
+
+Shared files — one track at a time, announced in the PR title: `studio/model-routing.json`, `engine/build_now.py`,
+`engine/studio_role.py`, `.github/workflows/build-now.yml`.
+
+## Acceptance before any switch
+
+A full-workflow bench on the 8 editions of 16–17 Dec, offline (shipped pictures reused, no Seedream): calls and $ per step,
+first-pass audit, mandatory gates, cold-reader score. Then controlled live trials, one edition at a time (`trial_slugs`), with
+both verdicts (coordinator and production). Targets per post: DeepSeek 10–30 calls and $0.05–0.10, Claude 3–7 % (Opus
+included), Codex 1–3 %, first-pass audit ≥ 95 %. The $0.20 stays advisory; no new providers.

@@ -127,6 +127,9 @@ class RepairGuard(unittest.TestCase):
             self.assertEqual((d / "out/01.png").read_bytes(), b"good")
             self.assertFalse((d / "out/09.png").exists())
             self.assertEqual(flash_agent.audit_fails("p")[0], 9)
+            # fewer gates but a NEW mandatory one: still rolled back
+            self.assertEqual(flash_agent.guard_verdict((9, 0, {"Safe area"}), (5, started + 5, {"Safe area", "Text contrast"}), started), "rollback")
+            self.assertEqual(flash_agent.guard_verdict((9, 0, {"Safe area"}), (5, started + 5, set()), started), "")
             self.assertTrue((d / "assets/pic.png").exists())
         finally:
             flash_agent.ROOT = old
