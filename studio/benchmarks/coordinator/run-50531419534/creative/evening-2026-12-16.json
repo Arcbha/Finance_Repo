@@ -1,0 +1,434 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A cost story, not a price move: India's index-futures round trip now costs about $550 per $1m, the world's highest, after April's STT hike. The picture is a toll gate, so the palette is a loud candy-pink toll plaza on a calm blush sky: a price you can't skip, painted cheerfully and a little absurdly.",
+    "news": "Evening 16 Dec 2026: a global cost study puts India at ≈$550 per $1m round trip in index futures, against $46 in China and $2.08 in the US (≈12× China, ≈265× US). The count covers exchange and clearing fees, taxes and levies, not brokerage, market impact or capital-gains tax. The rise follows April 2026's STT hike on derivatives. Zerodha's Nithin Kamath calls equity futures 'essentially dead'.",
+    "brand": "Taste from the bookmark 20261128-191440-shots-43: a glossy 3D toy diorama with candy colours and soft studio light. Cover a uses its rendering language for a fresh Seedream toll plaza. The editor's picture is taste only, not the base.",
+    "sector": "Hot pink = the toll as object paint (the barrier arm, the meter's housing, the gatehouse roof). Cobalt = the cheap elsewhere (America's $2.08 and China's $46) as text and as the far lane in the art. Magenta-wine = every cost figure set as text ($550, 265×, 12×).",
+    "moment": "Evening, with no sunset: an even, soft blush studio sky. The clock is not the idea.",
+    "hook_word": "'toll' in magenta-wine #A8155E on the blush field at ≥ 112 px (≈ 9.6:1). The claim is navy ink on blush (≈ 15:1). Cobalt #2A44C4 is for the US/China figures on paper (≈ 7.3:1)."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0469",
+     "p0516",
+     "p0465"
+    ],
+    "how": "p0469: navy 021A54 lifted and warmed to ink 0E1A45; pink FF85BB pushed hotter and deeper to toll pink F0509A (object paint) and lifted to FF6FA8 for highlights; its pale pink FFCEE3 washed to blush FBE3EE as a ground. p0516: 4361EE darkened to cobalt 2A44C4 for the cheap-elsewhere text; its purples and 4CC9F0 refused. p0465: FE81D4 deepened and dulled to magenta-wine A8155E for cost figures; its peach FFEABB refused (it reads too close to the butter yellow evening-2026-12-11 just used). Paper, periwinkle wash, cover sky, soft ink and green are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "candy-toll-plaza-pink-cobalt",
+   "accent": "#F0509A",
+   "accent_text": "#A8155E",
+   "accent_hi": "#FF6FA8",
+   "counter": "#2A44C4",
+   "counter_text": "#2A44C4",
+   "counter_hi": "#4F6AE0",
+   "gain": "#17704F",
+   "loss": "#A8155E",
+   "ground": [
+    "#FBF8FB",
+    "#FBE3EE",
+    "#ECEBFA"
+   ],
+   "base": "#FBF8FB",
+   "type": "#0E1A45",
+   "type_soft": "#4A4F6E",
+   "scrim": "rgba(251,248,251,0.92)",
+   "hairline": "rgba(14,26,69,0.16)",
+   "roles": {
+    "sky": {
+     "hex": "#F7D3E4",
+     "role": "Cover a's field: the blush toll-plaza sky and series-a sky paint. Ink ≈ 13:1, soft ≈ 5.6:1, wine 'toll' as display only. Not a ground for slides 2–8, so the cover stays special."
+    },
+    "toll_pink": {
+     "hex": "#F0509A",
+     "role": "Object paint only: the barrier arm's stripes, the toll meter's body, the gatehouse roof, and one chip behind the date label (ink ≈ 5.2:1 on it). Never a full ground, never small text."
+    },
+    "wine": {
+     "hex": "#A8155E",
+     "role": "Every cost as text: $550, 265×, 12×, 'highest', 'dead', set on paper, blush or periwinkle (≥ 8:1)."
+    },
+    "cobalt": {
+     "hex": "#2A44C4",
+     "role": "The cheap elsewhere: US $2.08 and China $46 as text; in the art, the far, free-flowing lane. ≥ 6.5:1 on every light ground."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#0E1A45",
+    "wordmark": "#0E1A45",
+    "date": "#0E1A45",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: the top 52% of the picture is flat blush sky (no props, no barrier tip), so the wordmark, label, claim and dek sit on calm colour. Cover c: the top 124 px are plain seamless backdrop, and ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#FBF8FB",
+     "#FBE3EE",
+     "#ECEBFA"
+    ],
+    "type": "#0E1A45",
+    "type_soft": "#4A4F6E",
+    "accent_role": "A8155E for India's costs and falls",
+    "counter_role": "2A44C4 for the US and China figures",
+    "hairline": "rgba(14,26,69,0.16)"
+   },
+   "seedream": "glossy 3D toy diorama render, soft rounded clay-and-plastic shapes, isometric three-quarter view from slightly above, soft studio softbox light with gentle ambient occlusion and soft contact shadows, subtle subsurface sheen, fine grain; plain flat blush sky F7D3E4, toll pink F0509A barrier, roof and meter, navy 0E1A45 details, one cobalt 2A44C4 free lane in the distance; no text, no letters, no numbers, no logos, no flags, no people's faces.",
+   "seedream_c": "real studio still-life photograph, plain seamless blush backdrop FBE3EE, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a heavy vintage coin-operated turnstile toll box in worn brass and enamel painted toll pink F0509A, one coin caught half-way in the slot; no text, no letters, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.04:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#F7D3E4",
+      "accent": "#F0509A"
+     },
+     "note": "cover a: candy toll plaza on blush sky, ink type, 'toll' in wine. cover c: brass-and-pink turnstile still life on blush seamless."
+    },
+    "2": {
+     "palette": {
+      "ground": "#FBF8FB",
+      "accent": "#A8155E"
+     },
+     "note": "$550 in wine, $2.08 in cobalt"
+    },
+    "3": {
+     "palette": {
+      "ground": "#ECEBFA",
+      "accent": "#A8155E"
+     },
+     "note": "the cover's toll meter in a new pose"
+    },
+    "4": {
+     "palette": {
+      "ground": "#FBE3EE",
+      "accent": "#A8155E"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#FBF8FB",
+      "accent": "#A8155E"
+     },
+     "note": "real Kamath photo, no tint on the face, 'dead' in wine"
+    },
+    "6": {
+     "palette": {
+      "ground": "#ECEBFA",
+      "accent": "#2A44C4"
+     },
+     "note": "12× and 265× in wine; $46 and $2.08 in cobalt"
+    },
+    "7": {
+     "palette": {
+      "ground": "#FBE3EE",
+      "accent": "#A8155E"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FBF8FB",
+      "accent": "#F0509A"
+     },
+     "note": "the cover's gatehouse, end card"
+    }
+   },
+   "rhythm": "1 sky · 2 paper · 3 periwinkle · 4 blush · 5 paper · 6 periwinkle · 7 blush · 8 paper. Never the same ground twice in a row; sky on the cover only; no dark slide.",
+   "rejected": "Butter yellow and cream grounds (evening-2026-12-11). Pale mint grounds and leaf green (postmarket-2026-12-10). Dark teal with saffron (premarket-2026-12-09). Pale sky blue with the red car (premarket-2026-12-08). Navy ground (midday-2026-12-11), so navy stays as ink only. The purples of p0516. Earth and noir grounds. Sunset oranges.",
+   "approved": [
+    "#0E1A45",
+    "#4A4F6E",
+    "#F7D3E4",
+    "#F0509A",
+    "#FF6FA8",
+    "#A8155E",
+    "#2A44C4",
+    "#4F6AE0",
+    "#17704F",
+    "#FBF8FB",
+    "#FBE3EE",
+    "#ECEBFA",
+    "rgba(251,248,251,0.92)",
+    "rgba(14,26,69,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The candy toll plaza",
+     "idea": "A cheerful toy toll plaza. A tiny trader's cart carrying one fat sack waits at a candy-pink striped barrier, and a big rounded toll meter towers over the booth. Far away, a cobalt lane runs free. The picture is cute; the price is not.",
+     "beats": "Read the claim first, then see the barrier, the waiting cart and the towering meter. The free cobalt lane in the distance says other markets pass almost for nothing.",
+     "alt": "A glossy 3D toy toll plaza on a blush-pink sky. A small cart with a heavy sack waits at a pink-and-white striped barrier beside a pink gatehouse with an oversized toll meter, while a blue lane in the distance runs open.",
+     "art": {
+      "prompt": "glossy 3D toy diorama of a tiny toll plaza seen from slightly above in three-quarter view, placed in the lower half of the frame: a small rounded pink gatehouse with a soft toll-pink roof, an oversized chunky toll meter dial (blank face, no numbers) towering beside it, a pink-and-white striped barrier arm lowered across the road, a tiny wooden trader's cart with one fat bulging cloth sack waiting at the barrier; far in the background a slim cobalt-blue lane runs open with no gate; the entire upper half of the frame is a flat, empty blush-pink sky F7D3E4 with nothing in it; soft studio light, gentle contact shadows, candy colours toll pink F0509A, navy 0E1A45 accents, cobalt 2A44C4; no text, no letters, no numbers, no logos, no flags, no people",
+      "ref": [
+       "studio/artwork/bm-20261128-191440-shots-43/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 100%"
+     },
+     "label": {
+      "text": "16 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "India charges",
+       "the world's",
+       "highest *toll*."
+      ],
+      "x": 60,
+      "y": 210,
+      "w": 820,
+      "size": 112,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "A $1 million round trip costs",
+       "$550 here. America pays $2.08."
+      ],
+      "x": 60,
+      "y": 580,
+      "w": 660,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "glossy 3D toy diorama (Seedream), in the bookmark's language",
+       "kept": "soft rounded toy forms, candy colours, studio softbox light, a miniature world with a single object made huge",
+       "fresh": "the toll plaza, the meter and the gatehouse are new, and they become the series' recurring characters (slides 3 and 8)"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19",
+        "20261130-173110-shots-21"
+       ],
+       "chose": null,
+       "why": "No offered picture shows a toll, a gate or a fee, so using one as the base would not tell this news. Slides 3 and 8 are already built from the cover's meter and gatehouse (a-art.png), so the cover has to be a fresh picture of the toll plaza drawn in the editor's toy-diorama taste.",
+       "taste": {
+        "from": "20261128-191440-shots-43",
+        "took": "glossy candy-coloured 3D toy rendering, soft studio light, isometric miniature-world framing"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The coin in the slot",
+     "idea": "A real studio photograph of a heavy vintage turnstile toll box in pink enamel and worn brass, with one coin stuck half-way in its slot. It is a ticket you can't skip, shot like a museum object.",
+     "beats": "The coin caught mid-slot shows the toll being paid. The claim names where, and the dek gives the price and the gap.",
+     "alt": "A studio photograph of an old brass-and-pink coin-operated turnstile box on a pale pink backdrop, with one coin half-inserted in its slot.",
+     "art": {
+      "prompt": "real studio still-life photograph of a heavy vintage coin-operated turnstile toll box, worn brass fittings and chipped enamel painted toll pink F0509A, one plain blank coin caught half-way into the slot, set in the upper half of the frame on a plain seamless blush backdrop FBE3EE that stays empty in the lower half, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no numbers, no logos, no people, no hands",
+      "size": "1280x1600",
+      "position": "50% 0%"
+     },
+     "label": {
+      "text": "16 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "The world's",
+       "highest *toll*",
+       "is in India."
+      ],
+      "x": 60,
+      "y": 760,
+      "w": 800,
+      "size": 120,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "$550 per $1 million round trip.",
+       "America pays $2.08."
+      ],
+      "x": 60,
+      "y": 1150,
+      "w": 600,
+      "size": 36,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "one object, one light, one plain backdrop",
+       "fresh": "a turnstile toll box is a new prop; the recent posts used a red car, bears, wrestlers, blades and gold"
+      },
+      "artwork": {
+       "offered": [
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-17"
+       ],
+       "chose": null,
+       "why": "A wild photographic option; no editor picture is used as its base.",
+       "taste": {
+        "from": "20261128-191440-shots-23",
+        "took": "a single glossy object lit like a product shot on a flat colour field"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The toy toll plaza tells the whole story in one look: a barrier, a meter and a waiting trade, with a free lane elsewhere. It also sets up the characters that slides 3 and 8 already reuse (the meter and the gatehouse). It follows the editor's bookmark taste and keeps all type on a flat blush sky."
+  },
+  "strategy": "**Idea.** India's index-futures market is now a toll gate: about $550 per $1m round trip, the world's highest, after April's STT hike. The cover is a candy-coloured 3D toy toll plaza. A tiny trader's cart waits at a striped pink barrier under a giant meter, while a cobalt lane in the distance runs free.\n\n**Why this picture.** A toll is the planner's own word, and anyone can repeat it: you pay to pass, and you can't skip it. The toy look keeps it friendly, and the oversized meter makes the price feel absurd. The free cobalt lane is America ($2.08) without needing a single number in the art.\n\n**Palette story.** The recent posts used butter yellow, mint, dark teal, pale blue and red cars, so all of those rest. Today is blush and periwinkle grounds with navy ink. Toll pink (F0509A) is object paint only: barrier, meter, roof. Magenta-wine (A8155E) carries every India cost as text ($550, 265×, 12×, 'dead'). Cobalt (2A44C4) carries the cheap elsewhere (US $2.08, China $46). The seeds are p0469 (navy and pink), p0516 (cobalt) and p0465 (pink pushed to wine), all reshaped.\n\n**Series.**\n- Slide 2: paper ground; $550 big in wine and $2.08 smaller in cobalt, the gap shown as size.\n- Slide 3: periwinkle; **character echo**: the cover's toll meter in a new pose, its dial swung hard to the far end, with the April STT hike as the cause.\n- Slide 4: blush; the barrier and a stream of small market-maker carts queueing all day ('a ticket you can't skip').\n- Slide 5: paper; the real Kamath photo (Wikimedia, CC BY 2.0, credited), untinted, with 'dead' in wine.\n- Slide 6: periwinkle; three bars or lanes: India in wine, China $46 and US $2.08 in cobalt; 12× and 265× (never 279× on the same slide).\n- Slide 7: blush; the firms that make markets, with the stated options (moderate expansion, less capital, other centres) as possibilities, not forecasts.\n- Slide 8: paper; the cover's gatehouse as the end card, with the follow line.\n\n**Rules carried.** Every slide keeps the toy-diorama language, the same light, and pink used only on objects. Never put type over the busy lower half of a picture. Ink chrome on every slide. Exclusions note (no brokerage, impact or capital-gains tax) goes in small type_soft on slide 2 or 6."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 91,
+   "chars_in": 19445,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.5,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 9537,
+        "cache_read": 14994,
+        "cache_write": 19115,
+        "total": 43652
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 43652,
+         "weight": 0.3241138,
+         "detail": {
+          "input": 6,
+          "cache_read": 14994,
+          "cache_write": 19115,
+          "output": 9537
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19115,
+      "cache_read_input_tokens": 14994,
+      "output_tokens": 9537,
+      "output_tokens_details": {
+       "thinking_tokens": 2876
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 11592,
+       "ephemeral_5m_input_tokens": 7523
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9253,
+        "cache_read_input_tokens": 13293,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7523,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3241138,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9537,
+       "cacheReadInputTokens": 14994,
+       "cacheCreationInputTokens": 19115,
+       "webSearchRequests": 0,
+       "costUSD": 0.3241138,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2876,
+       "cacheCreationEphemeral5mInputTokens": 7523,
+       "cacheCreationEphemeral1hInputTokens": 11592,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A cost story, not a price move: India's index-futures round trip now costs about $550 per $1m, the world's highest, after April's STT hike. The picture is a toll gate, so the palette is a loud candy-pink toll plaza on a calm blush sky: a price you can't skip, painted cheerfully and a little absurdly.\",\"news\":\"Evening 16 Dec 2026: a global cost study puts India at ≈$550 per $1m round trip in index futures, against $46 in China and $2.08 in the US (≈12× China, ≈265× US). The count covers exchange and clearing fees, taxes and levies, not brokerage, market impact or capital-gains tax. The rise follows April 2026's STT hike on derivatives. Zerodha's Nithin Kamath calls equity futures 'essentially dead'.\",\"brand\":\"Taste from the bookmark 20261128-191440-shots-43: a glossy 3D toy diorama with candy colours and soft studio light. Cover a uses its rendering language for a fresh Seedream toll plaza. The editor's picture is taste only, not the base.\",\"sector\":\"Hot pink = the toll as object paint (the barrier arm, the meter's housing, the gatehouse roof). Cobalt = the cheap elsewhere (America's $2.08 and China's $46) as text and as the far lane in the art. Magenta-wine = every cost figure set as text ($550, 265×, 12×).\",\"moment\":\"Evening, with no sunset: an even, soft blush studio sky. The clock is not the idea.\",\"hook_word\":\"'toll' in magenta-wine #A8155E on the blush field at ≥ 112 px (≈ 9.6:1). The claim is navy ink on blush (≈ 15:1). Cobalt #2A44C4 is for the US/China figures on paper (≈ 7.3:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0469\",\"p0516\",\"p0465\"],\"how\":\"p0469: navy 021A54 lifted and warmed to ink 0E1A45; pink FF85BB pushed hotter and deeper to toll pink F0509A (object paint) and lifted to FF6FA8 for highlights; its pale pink FFCEE3 washed to blush FBE3EE as a ground. p0516: 4361EE darkened to cobalt 2A44C4 for the cheap-elsewhere text; its purples and 4CC9F0 refused. p0465: FE81D4 deepened and dulled to magenta-wine A8155E for cost figures; its peach FFEABB refused (it reads too close to the butter yellow evening-2026-12-11 just used). Paper, periwinkle wash, cover sky, soft ink and green are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"candy-toll-plaza-pink-cobalt\",\"accent\":\"#F0509A\",\"accent_text\":\"#A8155E\",\"accent_hi\":\"#FF6FA8\",\"counter\":\"#2A44C4\",\"counter_text\":\"#2A44C4\",\"counter_hi\":\"#4F6AE0\",\"gain\":\"#17704F\",\"loss\":\"#A8155E\",\"ground\":[\"#FBF8FB\",\"#FBE3EE\",\"#ECEBFA\"],\"base\":\"#FBF8FB\",\"type\":\"#0E1A45\",\"type_soft\":\"#4A4F6E\",\"scrim\":\"rgba(251,248,251,0.92)\",\"hairline\":\"rgba(14,26,69,0.16)\",\"roles\":{\"sky\":{\"hex\":\"#F7D3E4\",\"role\":\"Cover a's field: the blush toll-plaza sky and series-a sky paint. Ink ≈ 13:1, soft ≈ 5.6:1, wine 'toll' as display only. Not a ground for slides 2–8, so the cover stays special.\"},\"toll_pink\":{\"hex\":\"#F0509A\",\"role\":\"Object paint only: the barrier arm's stripes, the toll meter's body, the gatehouse roof, and one chip behind the date label (ink ≈ 5.2:1 on it). Never a full ground, never small text.\"},\"wine\":{\"hex\":\"#A8155E\",\"role\":\"Every cost as text: $550, 265×, 12×, 'highest', 'dead', set on paper, blush or periwinkle (≥ 8:1).\"},\"cobalt\":{\"hex\":\"#2A44C4\",\"role\":\"The cheap elsewhere: US $2.08 and China $46 as text; in the art, the far, free-flowing lane. ≥ 6.5:1 on every light ground.\"}},\"chromeColors\":{\"swipe\":\"#0E1A45\",\"wordmark\":\"#0E1A45\",\"date\":\"#0E1A45\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 52% of the picture is flat blush sky (no props, no barrier tip), so the wordmark, label, claim and dek sit on calm colour. Cover c: the top 124 px are plain seamless backdrop, and ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#FBF8FB\",\"#FBE3EE\",\"#ECEBFA\"],\"type\":\"#0E1A45\",\"type_soft\":\"#4A4F6E\",\"accent_role\":\"A8155E for India's costs and falls\",\"counter_role\":\"2A44C4 for the US and China figures\",\"hairline\":\"rgba(14,26,69,0.16)\"},\"seedream\":\"glossy 3D toy diorama render, soft rounded clay-and-plastic shapes, isometric three-quarter view from slightly above, soft studio softbox light with gentle ambient occlusion and soft contact shadows, subtle subsurface sheen, fine grain; plain flat blush sky F7D3E4, toll pink F0509A barrier, roof and meter, navy 0E1A45 details, one cobalt 2A44C4 free lane in the distance; no text, no letters, no numbers, no logos, no flags, no people's faces.\",\"seedream_c\":\"real studio still-life photograph, plain seamless blush backdrop FBE3EE, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; a heavy vintage coin-operated turnstile toll box in worn brass and enamel painted toll pink F0509A, one coin caught half-way in the slot; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.04:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#F7D3E4\",\"accent\":\"#F0509A\"},\"note\":\"cover a: candy toll plaza on blush sky, ink type, 'toll' in wine. cover c: brass-and-pink turnstile still life on blush seamless.\"},\"2\":{\"palette\":{\"ground\":\"#FBF8FB\",\"accent\":\"#A8155E\"},\"note\":\"$550 in wine, $2.08 in cobalt\"},\"3\":{\"palette\":{\"ground\":\"#ECEBFA\",\"accent\":\"#A8155E\"},\"note\":\"the cover's toll meter in a new pose\"},\"4\":{\"palette\":{\"ground\":\"#FBE3EE\",\"accent\":\"#A8155E\"}},\"5\":{\"palette\":{\"ground\":\"#FBF8FB\",\"accent\":\"#A8155E\"},\"note\":\"real Kamath photo, no tint on the face, 'dead' in wine\"},\"6\":{\"palette\":{\"ground\":\"#ECEBFA\",\"accent\":\"#2A44C4\"},\"note\":\"12× and 265× in wine; $46 and $2.08 in cobalt\"},\"7\":{\"palette\":{\"ground\":\"#FBE3EE\",\"accent\":\"#A8155E\"}},\"8\":{\"palette\":{\"ground\":\"#FBF8FB\",\"accent\":\"#F0509A\"},\"note\":\"the cover's gatehouse, end card\"}},\"rhythm\":\"1 sky · 2 paper · 3 periwinkle · 4 blush · 5 paper · 6 periwinkle · 7 blush · 8 paper. Never the same ground twice in a row; sky on the cover only; no dark slide.\",\"rejected\":\"Butter yellow and cream grounds (evening-2026-12-11). Pale mint grounds and leaf green (postmarket-2026-12-10). Dark teal with saffron (premarket-2026-12-09). Pale sky blue with the red car (premarket-2026-12-08). Navy ground (midday-2026-12-11), so navy stays as ink only. The purples of p0516. Earth and noir grounds. Sunset oranges.\",\"approved\":[\"#0E1A45\",\"#4A4F6E\",\"#F7D3E4\",\"#F0509A\",\"#FF6FA8\",\"#A8155E\",\"#2A44C4\",\"#4F6AE0\",\"#17704F\",\"#FBF8FB\",\"#FBE3EE\",\"#ECEBFA\",\"rgba(251,248,251,0.92)\",\"rgba(14,26,69,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The candy toll plaza\",\"idea\":\"A cheerful toy toll plaza. A tiny trader's cart carrying one fat sack waits at a candy-pink striped barrier, and a big rounded toll meter towers over the booth. Far away, a cobalt lane runs free. The picture is cute; the price is not.\",\"beats\":\"Read the claim first, then see the barrier, the waiting cart and the towering meter. The free cobalt lane in the distance says other markets pass almost for nothing.\",\"alt\":\"A glossy 3D toy toll plaza on a blush-pink sky. A small cart with a heavy sack waits at a pink-and-white striped barrier beside a pink gatehouse with an oversized toll meter, while a blue lane in the distance runs open.\",\"art\":{\"prompt\":\"glossy 3D toy diorama of a tiny toll plaza seen from slightly above in three-quarter view, placed in the lower half of the frame: a small rounded pink gatehouse with a soft toll-pink roof, an oversized chunky toll meter dial (blank face, no numbers) towering beside it, a pink-and-white striped barrier arm lowered across the road, a tiny wooden trader's cart with one fat bulging cloth sack waiting at the barrier; far in the background a slim cobalt-blue lane runs open with no gate; the entire upper half of the frame is a flat, empty blush-pink sky F7D3E4 with nothing in it; soft studio light, gentle contact shadows, candy colours toll pink F0509A, navy 0E1A45 accents, cobalt 2A44C4; no text, no letters, no numbers, no logos, no flags, no people\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-43/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"16 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"India charges\",\"the world's\",\"highest *toll*.\"],\"x\":60,\"y\":210,\"w\":820,\"size\":112,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"A $1 million round trip costs\",\"$550 here. America pays $2.08.\"],\"x\":60,\"y\":580,\"w\":660,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"glossy 3D toy diorama (Seedream), in the bookmark's language\",\"kept\":\"soft rounded toy forms, candy colours, studio softbox light, a miniature world with a single object made huge\",\"fresh\":\"the toll plaza, the meter and the gatehouse are new, and they become the series' recurring characters (slides 3 and 8)\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"No offered picture shows a toll, a gate or a fee, so using one as the base would not tell this news. Slides 3 and 8 are already built from the cover's meter and gatehouse (a-art.png), so the cover has to be a fresh picture of the toll plaza drawn in the editor's toy-diorama taste.\",\"taste\":{\"from\":\"20261128-191440-shots-43\",\"took\":\"glossy candy-coloured 3D toy rendering, soft studio light, isometric miniature-world framing\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The coin in the slot\",\"idea\":\"A real studio photograph of a heavy vintage turnstile toll box in pink enamel and worn brass, with one coin stuck half-way in its slot. It is a ticket you can't skip, shot like a museum object.\",\"beats\":\"The coin caught mid-slot shows the toll being paid. The claim names where, and the dek gives the price and the gap.\",\"alt\":\"A studio photograph of an old brass-and-pink coin-operated turnstile box on a pale pink backdrop, with one coin half-inserted in its slot.\",\"art\":{\"prompt\":\"real studio still-life photograph of a heavy vintage coin-operated turnstile toll box, worn brass fittings and chipped enamel painted toll pink F0509A, one plain blank coin caught half-way into the slot, set in the upper half of the frame on a plain seamless blush backdrop FBE3EE that stays empty in the lower half, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no numbers, no logos, no people, no hands\",\"size\":\"1280x1600\",\"position\":\"50% 0%\"},\"label\":{\"text\":\"16 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"The world's\",\"highest *toll*\",\"is in India.\"],\"x\":60,\"y\":760,\"w\":800,\"size\":120,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"$550 per $1 million round trip.\",\"America pays $2.08.\"],\"x\":60,\"y\":1150,\"w\":600,\"size\":36,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"one object, one light, one plain backdrop\",\"fresh\":\"a turnstile toll box is a new prop; the recent posts used a red car, bears, wrestlers, blades and gold\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-43\",\"20261128-191440-shots-17\"],\"chose\":null,\"why\":\"A wild photographic option; no editor picture is used as its base.\",\"taste\":{\"from\":\"20261128-191440-shots-23\",\"took\":\"a single glossy object lit like a product shot on a flat colour field\"}}}}],\"chosen\":\"a\",\"why\":\"The toy toll plaza tells the whole story in one look: a barrier, a meter and a waiting trade, with a free lane elsewhere. It also sets up the characters that slides 3 and 8 already reuse (the meter and the gatehouse). It follows the editor's bookmark taste and keeps all type on a flat blush sky.\"},\"strategy\":\"**Idea.** India's index-futures market is now a toll gate: about $550 per $1m round trip, the world's highest, after April's STT hike. The cover is a candy-coloured 3D toy toll plaza. A tiny trader's cart waits at a striped pink barrier under a giant meter, while a cobalt lane in the distance runs free.\\n\\n**Why this picture.** A toll is the planner's own word, and anyone can repeat it: you pay to pass, and you can't skip it. The toy look keeps it friendly, and the oversized meter makes the price feel absurd. The free cobalt lane is America ($2.08) without needing a single number in the art.\\n\\n**Palette story.** The recent posts used butter yellow, mint, dark teal, pale blue and red cars, so all of those rest. Today is blush and periwinkle grounds with navy ink. Toll pink (F0509A) is object paint only: barrier, meter, roof. Magenta-wine (A8155E) carries every India cost as text ($550, 265×, 12×, 'dead'). Cobalt (2A44C4) carries the cheap elsewhere (US $2.08, China $46). The seeds are p0469 (navy and pink), p0516 (cobalt) and p0465 (pink pushed to wine), all reshaped.\\n\\n**Series.**\\n- Slide 2: paper ground; $550 big in wine and $2.08 smaller in cobalt, the gap shown as size.\\n- Slide 3: periwinkle; **character echo**: the cover's toll meter in a new pose, its dial swung hard to the far end, with the April STT hike as the cause.\\n- Slide 4: blush; the barrier and a stream of small market-maker carts queueing all day ('a ticket you can't skip').\\n- Slide 5: paper; the real Kamath photo (Wikimedia, CC BY 2.0, credited), untinted, with 'dead' in wine.\\n- Slide 6: periwinkle; three bars or lanes: India in wine, China $46 and US $2.08 in cobalt; 12× and 265× (never 279× on the same slide).\\n- Slide 7: blush; the firms that make markets, with the stated options (moderate expansion, less capital, other centres) as possibilities, not forecasts.\\n- Slide 8: paper; the cover's gatehouse as the end card, with the follow line.\\n\\n**Rules carried.** Every slide keeps the toy-diorama language, the same light, and pink used only on objects. Never put type over the busy lower half of a picture. Ink chrome on every slide. Exclusions note (no brokerage, impact or capital-gains tax) goes in small type_soft on slide 2 or 6.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

@@ -1,0 +1,525 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A split morning: US chipmakers bounced (AMD +9.30%, Micron +7.87%, Nasdaq +1.5%) while India's open looks lower (GIFT Nifty about 25,684, −0.18%; Sensex down a third straight day). One electric chip-cyan for the US bounce, one hot crimson for India's lower open, set on clean white and pale aqua.",
+    "news": "Premarket 17 Dec: GIFT Nifty about 25,684 at 6:40 am IST, −0.18% vs previous close (indicative); Nifty 50 25,666.70 (−0.90%), Sensex 83,537.32 (−1.09%, third straight fall); S&P 500 +1.2%, Nasdaq +1.5%; AMD +9.30%, Micron +7.87%; Brent 86.68 early 17 Dec; US 10-year about 4.9%; Nifty IT about +19% this quarter vs −28% for Asia IT.",
+    "brand": "Editor bookmark 20261128-191440-shots-42 (white field, loose pink and coloured ribbons around a dancing figure; editor's note: 'is your portfolio dancing to positive / negative news') is the base of cover a. Its open white paper and ribbon colour give the series its lightness.",
+    "sector": "chip cyan = semiconductors / the US bounce, used as object paint only; crimson = India's falls and the lower open as text; deep green = rises as text (AMD, Micron, Nasdaq, Nifty IT).",
+    "moment": "premarket at dawn without sunrise clichés: cool, clear early-morning light, white paper and pale aqua, no orange sky.",
+    "hook_word": "claim in ink on white (17:1); 'lower' in crimson C8174F as display (5.4:1 on white, 4.8:1 on aqua); green 08704F for rises (5.9:1 on white, 5.2:1 on aqua)."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0470",
+     "p0546"
+    ],
+    "how": "p0470: 6FD1D7 deepened and cleaned to chip cyan 1FB5C9 (object paint), and washed to D8F1F1 (aqua ground); its 093C5D navy is refused because navy rests after midday-2026-12-11 and evening-2026-12-16; 3B7597 and 5DF8D8 are refused. p0546: F72585 darkened to crimson C8174F for falls and the tension word, and lifted to F2457E as display/object paint; 7209B7, 3A0CA3 and 4361EE are refused (no purple, no deep-space blue); 4CC9F0 is refused (too close to the cyan). Green 08704F, white, stone, ink and soft are mine. No seed has more than two tokens within ΔE 6."
+   },
+   "theme": "chip-cyan-crimson-dawn",
+   "accent": "#1FB5C9",
+   "accent_text": "#C8174F",
+   "accent_hi": "#F2457E",
+   "counter": "#08704F",
+   "counter_text": "#08704F",
+   "counter_hi": "#08704F",
+   "gain": "#08704F",
+   "loss": "#C8174F",
+   "ground": [
+    "#FAFBFC",
+    "#D8F1F1",
+    "#EDEAE6"
+   ],
+   "base": "#FAFBFC",
+   "type": "#12161F",
+   "type_soft": "#4A5160",
+   "scrim": "rgba(250,251,252,0.92)",
+   "hairline": "rgba(18,22,31,0.16)",
+   "roles": {
+    "cyan": {
+     "hex": "#1FB5C9",
+     "role": "OBJECT paint only: the chip's glow in cover c, the rule under the date label, the chart line for the US bounce. Never small text, never a full ground."
+    },
+    "crimson": {
+     "hex": "#C8174F",
+     "role": "every fall as text (GIFT Nifty −0.18%, Sensex −1.09%, Nifty −0.90%, Asia IT −28%) and the claim's tension word 'lower'; ≥ 4.7:1 on all three light grounds."
+    },
+    "crimson_hi": {
+     "hex": "#F2457E",
+     "role": "display ≥ 120 px or object paint only (the oil drop's rim light in cover c, the slide 5 Brent marker)."
+    },
+    "green": {
+     "hex": "#08704F",
+     "role": "rises as text: AMD +9.30%, Micron +7.87%, Nasdaq +1.5%, Nifty IT +19%, Brent +3% is shown as a cost (crimson), not as a gain."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#12161F",
+    "wordmark": "#12161F",
+    "date": "#12161F",
+    "note": "Ink chrome on every slide, no box behind Swipe. Cover a: crop so the top 124 px and the bottom 92 px of the bookmark stay white paper, no ribbon there. Cover c: the top 124 px over the plain pale backdrop."
+   },
+   "explainer": {
+    "ground": [
+     "#FAFBFC",
+     "#D8F1F1",
+     "#EDEAE6"
+    ],
+    "type": "#12161F",
+    "type_soft": "#4A5160",
+    "accent_role": "C8174F for falls",
+    "counter_role": "08704F for rises",
+    "hairline": "rgba(18,22,31,0.16)"
+   },
+   "seedream": "loose contemporary editorial illustration on open white paper, a single dancing figure drawn with flowing ribbon lines, flat colour, generous empty white space, fine paper grain; ribbons in chip cyan 1FB5C9 and crimson F2457E with one green 08704F stroke; no lettering, no numbers, no logos, no flags.",
+   "seedream_c": "real macro studio photograph, a bare silicon computer chip lying on a plain seamless pale backdrop FAFBFC, one glossy drop of dark crude oil sliding across its surface, cool cyan 1FB5C9 rim light from the left, crisp contact shadow, 100 mm macro lens, shallow focus, fine film grain; no text, no letters, no logos, no brand marks, no people, no hands.",
+   "grade_vf": "eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#FAFBFC",
+      "accent": "#C8174F"
+     },
+     "note": "cover a: white-paper dancing figure, ink claim, 'lower' in crimson. cover c: macro chip with an oil drop on a pale backdrop, ink type"
+    },
+    "2": {
+     "palette": {
+      "ground": "#D8F1F1",
+      "accent": "#C8174F"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#FAFBFC",
+      "accent": "#08704F"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#EDEAE6",
+      "accent": "#08704F"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#D8F1F1",
+      "accent": "#C8174F"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#FAFBFC",
+      "accent": "#08704F"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#EDEAE6",
+      "accent": "#08704F"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#D8F1F1",
+      "accent": "#C8174F"
+     }
+    }
+   },
+   "rhythm": "1 white · 2 aqua · 3 white · 4 stone · 5 aqua · 6 white · 7 stone · 8 aqua; never the same ground twice in a row; no dark slides; no dark/light alternation.",
+   "rejected": "dark teal ground and saffron (premarket-2026-12-09), sage and apple red (postmarket-2026-12-10), navy and gold (midday-2026-12-11), butter yellow and maroon (evening-2026-12-11), cobalt, blush and lavender-blue (evening-2026-12-16), purple and violet from p0546, cream/tan/espresso earth grounds, sunrise oranges.",
+   "approved": [
+    "#12161F",
+    "#4A5160",
+    "#1FB5C9",
+    "#C8174F",
+    "#F2457E",
+    "#08704F",
+    "#FAFBFC",
+    "#D8F1F1",
+    "#EDEAE6",
+    "rgba(250,251,252,0.92)",
+    "rgba(18,22,31,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Dancing to whose news?",
+     "idea": "The editor's dancing-ribbon figure on white paper stands for the market dancing to the news: the US danced to the chip bounce, India's feet are heavier this morning.",
+     "beats": "Label at the top, a huge two-tone claim ('lower' in crimson) on the empty white upper paper, the dancing figure in the middle, and a short dek on white at the foot.",
+     "alt": "A loosely drawn figure dances among flowing coloured ribbons on white paper, under the headline 'US chips bounced. India's open looks lower.'",
+     "art": {
+      "src": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+      "position": "50% 60%"
+     },
+     "label": {
+      "text": "17 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "US chips bounced.",
+       "India's open",
+       "looks *lower*."
+      ],
+      "x": 60,
+      "y": 212,
+      "w": 960,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Wall Street's chipmakers jumped after a",
+       "selloff. India still fears more US rate",
+       "hikes and costlier oil."
+      ],
+      "x": 60,
+      "y": 1080,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "reimagine",
+      "language": {
+       "medium": "the editor's own illustration (flowing ribbon lines on white paper), upscaled",
+       "kept": "the figure, its ribbons and the white paper, all original pixels",
+       "fresh": "cropped lower (position 50% 60%) so the claim sits on clear white at the top and the dek on clear white at the foot"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19",
+        "20261130-173110-shots-21",
+        "20261130-173110-shots-22"
+       ],
+       "chose": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+       "why": "The editor wrote this one for exactly this kind of day ('is your portfolio dancing to positive / negative news'). Its open white paper takes huge type without a scrim, and its light ribbons are unlike anything on the recent sheet (no retro figures, no dark grounds).",
+       "taste": {
+        "from": "20261128-191440-shots-42",
+        "took": "used as the base itself: the white paper, the ribbon colour and the movement"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Oil on the chip",
+     "idea": "A macro photo of a bare silicon chip with one drop of crude oil sliding across it: the chip bounce is real, but oil and rates still weigh on India's morning.",
+     "beats": "Label and claim on the plain pale backdrop at the top, the chip with its glossy oil drop in the lower middle, and the dek on clear backdrop at the foot.",
+     "alt": "Macro photograph of a silicon computer chip lit in cyan, with a glossy drop of crude oil sliding across it, on a pale backdrop.",
+     "art": {
+      "prompt": "real macro studio photograph, a bare silicon computer chip lying slightly angled on a plain seamless pale white backdrop, one glossy drop of dark crude oil sliding across its mirrored surface and leaving a thin trail, cool cyan rim light from the left, soft crimson reflection on the oil drop, crisp contact shadow, 100 mm macro lens at table height, shallow focus, fine film grain, the upper half of the frame empty pale backdrop; no text, no letters, no logos, no brand marks, no people, no hands",
+      "size": "1280x1600",
+      "position": "50% 70%"
+     },
+     "label": {
+      "text": "17 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "US chips bounced.",
+       "India's open",
+       "looks *lower*."
+      ],
+      "x": 60,
+      "y": 212,
+      "w": 960,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Wall Street's chipmakers jumped after a",
+       "selloff. India still fears more US rate",
+       "hikes and costlier oil."
+      ],
+      "x": 60,
+      "y": 1080,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real macro studio photograph",
+       "kept": "the house's clean light grounds and ink type",
+       "fresh": "a tech-object macro with no illustration, no figure and no retro print; the oil drop is today's metaphor"
+      },
+      "artwork": {
+       "offered": [
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-19"
+       ],
+       "chose": null,
+       "why": "The wild option is a photograph, so no editor picture is its base.",
+       "taste": {
+        "from": "20261128-191440-shots-42",
+        "took": "the open white field and one bright accent kept small against it"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "It uses the editor's own bookmark, which was noted for exactly this question (dancing to good or bad news). Its white paper and light ribbons are fresh against the recent sheet's dark teal, navy and retro-illustrated covers, and the split mood reads at a glance. Option c is a strong backup if the crop of shots-42 puts ribbons under the type."
+  },
+  "strategy": "## Idea\nThe markets danced to different news: Wall Street's chipmakers bounced (AMD +9.30%, Micron +7.87%), while India wakes to a lower open (GIFT Nifty about 25,684, −0.18%) and a third straight Sensex fall.\n\n## Why this picture\nCover a is the editor's dancing-ribbon figure (shots-42), whose note asks whether your portfolio is dancing to positive or negative news. The claim answers it: the US danced, India's open looks *lower*. Cover c is a macro photo of a chip with an oil drop sliding across it: the chip bounce, weighed down by oil (Brent about $86) and fears of more Fed hikes.\n\n## Palette story\n- Built from p0470 and p0546, reshaped.\n- Chip cyan 1FB5C9 is object paint only. Crimson C8174F carries every fall and the word 'lower'. Green 08704F carries every rise.\n- Grounds are white, a clearer pale aqua and a warm stone grey: no navy, teal, sage, butter or blush, because those rest after the last five posts.\n\n## The series (what later slides carry)\n- Every slide keeps the cover's white paper and ink type. Numbers are tinted only by direction (crimson down, green up).\n- One thin cyan rule under each slide label echoes the cover's ribbon and the date chip.\n- Slide 2: the Sensex third fall and GIFT Nifty in crimson, on aqua.\n- Slide 3 (chips): AMD and Micron in green; the US–China chip cooperation is marked 'reported'.\n- Slide 4: a two-bar comparison, Nifty IT +19% in green vs Asia IT −28% in crimson, on stone. The three trade pacts sit as a small footnote.\n- Slide 5: Brent as a crimson marker; tankers near Hormuz marked 'reported'.\n- Slide 6: the real Baba Ramdev photo (assets/leaders/ramdev-x4.png) cut out on white, with the Patanjali buyback (up to ₹965 crore, max ₹400 a share) and the Honasa block deal (about ₹1,600 crore, reported).\n- Slide 7: the Accenture watch (revenue about $19.3bn expected) on stone.\n- Slide 8: the follow card on aqua; no dark ending.\n\n## Slide-3 character echo\nOn slide 3, a crop of the same shots-42 dancing figure appears small in a corner, mid-leap: the chips are the ones dancing. Slide 7 can show it again, standing still, as 'today's watch'."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 82,
+   "chars_in": 20101,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.3,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 8767,
+        "cache_read": 15436,
+        "cache_write": 19560,
+        "total": 43769
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 43769,
+         "weight": 0.3123532,
+         "detail": {
+          "input": 6,
+          "cache_read": 15436,
+          "cache_write": 19560,
+          "output": 8767
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19560,
+      "cache_read_input_tokens": 15436,
+      "output_tokens": 8767,
+      "output_tokens_details": {
+       "thinking_tokens": 2765
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 12034,
+       "ephemeral_5m_input_tokens": 7526
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 8480,
+        "cache_read_input_tokens": 13735,
+        "cache_creation_input_tokens": 7526,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7526,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3123532,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8767,
+       "cacheReadInputTokens": 15436,
+       "cacheCreationInputTokens": 19560,
+       "webSearchRequests": 0,
+       "costUSD": 0.3123532,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2765,
+       "cacheCreationEphemeral5mInputTokens": 7526,
+       "cacheCreationEphemeral1hInputTokens": 12034,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "Seed copied whole · p0538 (3 tokens) — reshape it: keep at most 2 of its colours, build the rest from the story [ground[0] #FAFBFC is ΔE 3.7 from p0538's #EDF6F9; ground[1] #E3F4F4 is ΔE 3.5 from p0538's #EDF6F9; ground[2] #EEF0F2 is ΔE 2.9 from p0538's #EDF6F9; base #FAFBFC is ΔE 3.7 from p0538's #EDF6F9: move all but two of these ≥ ΔE 6 away]"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 70,
+   "chars_in": 14048,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.1,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 9144,
+        "cache_read": 649,
+        "cache_write": 8447,
+        "total": 18242
+       },
+       "turns": 1,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 18242,
+         "weight": 0.2505938,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 8447,
+          "output": 9144
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8447,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 9144,
+      "output_tokens_details": {
+       "thinking_tokens": 3218
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8447,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 9144,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 8447,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 8447
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.2505938,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 9144,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 8447,
+       "webSearchRequests": 0,
+       "costUSD": 0.2505938,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 3218,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 8447,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A split morning: US chipmakers bounced (AMD +9.30%, Micron +7.87%, Nasdaq +1.5%) while India's open looks lower (GIFT Nifty about 25,684, −0.18%; Sensex down a third straight day). One electric chip-cyan for the US bounce, one hot crimson for India's lower open, set on clean white and pale aqua.\",\"news\":\"Premarket 17 Dec: GIFT Nifty about 25,684 at 6:40 am IST, −0.18% vs previous close (indicative); Nifty 50 25,666.70 (−0.90%), Sensex 83,537.32 (−1.09%, third straight fall); S&P 500 +1.2%, Nasdaq +1.5%; AMD +9.30%, Micron +7.87%; Brent 86.68 early 17 Dec; US 10-year about 4.9%; Nifty IT about +19% this quarter vs −28% for Asia IT.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 (white field, loose pink and coloured ribbons around a dancing figure; editor's note: 'is your portfolio dancing to positive / negative news') is the base of cover a. Its open white paper and ribbon colour give the series its lightness.\",\"sector\":\"chip cyan = semiconductors / the US bounce, used as object paint only; crimson = India's falls and the lower open as text; deep green = rises as text (AMD, Micron, Nasdaq, Nifty IT).\",\"moment\":\"premarket at dawn without sunrise clichés: cool, clear early-morning light, white paper and pale aqua, no orange sky.\",\"hook_word\":\"claim in ink on white (17:1); 'lower' in crimson C8174F as display (5.4:1 on white, 5.0:1 on aqua); green 08704F for rises (5.9:1 on white, 5.4:1 on aqua).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0470\",\"p0546\"],\"how\":\"p0470: 6FD1D7 deepened and cleaned to chip cyan 1FB5C9 (object paint), and washed to E3F4F4 (aqua ground); its 093C5D navy is refused because navy rests after midday-2026-12-11 and evening-2026-12-16; 3B7597 and 5DF8D8 are refused. p0546: F72585 darkened to crimson C8174F for falls and the tension word, and lifted to F2457E as display/object paint; 7209B7, 3A0CA3 and 4361EE are refused (no purple, no deep-space blue); 4CC9F0 is refused (too close to the cyan). Green 08704F, white, silver, ink and soft are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"chip-cyan-crimson-dawn\",\"accent\":\"#1FB5C9\",\"accent_text\":\"#C8174F\",\"accent_hi\":\"#F2457E\",\"counter\":\"#08704F\",\"counter_text\":\"#08704F\",\"counter_hi\":\"#08704F\",\"gain\":\"#08704F\",\"loss\":\"#C8174F\",\"ground\":[\"#FAFBFC\",\"#E3F4F4\",\"#EEF0F2\"],\"base\":\"#FAFBFC\",\"type\":\"#12161F\",\"type_soft\":\"#4A5160\",\"scrim\":\"rgba(250,251,252,0.92)\",\"hairline\":\"rgba(18,22,31,0.16)\",\"roles\":{\"cyan\":{\"hex\":\"#1FB5C9\",\"role\":\"OBJECT paint only: the chip's glow in cover c, the rule under the date label, the chart line for the US bounce. Never small text, never a full ground.\"},\"crimson\":{\"hex\":\"#C8174F\",\"role\":\"every fall as text (GIFT Nifty −0.18%, Sensex −1.09%, Nifty −0.90%, Asia IT −28%) and the claim's tension word 'lower'; ≥ 5.0:1 on both light grounds.\"},\"crimson_hi\":{\"hex\":\"#F2457E\",\"role\":\"display ≥ 120 px or object paint only (the oil drop's rim light in cover c, the slide 5 Brent marker).\"},\"green\":{\"hex\":\"#08704F\",\"role\":\"rises as text: AMD +9.30%, Micron +7.87%, Nasdaq +1.5%, Nifty IT +19%, Brent +3% is shown as a cost (crimson), not as a gain.\"}},\"chromeColors\":{\"swipe\":\"#12161F\",\"wordmark\":\"#12161F\",\"date\":\"#12161F\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover a: crop so the top 124 px and the bottom 92 px of the bookmark stay white paper, no ribbon there. Cover c: the top 124 px over the plain pale backdrop.\"},\"explainer\":{\"ground\":[\"#FAFBFC\",\"#E3F4F4\",\"#EEF0F2\"],\"type\":\"#12161F\",\"type_soft\":\"#4A5160\",\"accent_role\":\"C8174F for falls\",\"counter_role\":\"08704F for rises\",\"hairline\":\"rgba(18,22,31,0.16)\"},\"seedream\":\"loose contemporary editorial illustration on open white paper, a single dancing figure drawn with flowing ribbon lines, flat colour, generous empty white space, fine paper grain; ribbons in chip cyan 1FB5C9 and crimson F2457E with one green 08704F stroke; no lettering, no numbers, no logos, no flags.\",\"seedream_c\":\"real macro studio photograph, a bare silicon computer chip lying on a plain seamless pale backdrop FAFBFC, one glossy drop of dark crude oil sliding across its surface, cool cyan 1FB5C9 rim light from the left, crisp contact shadow, 100 mm macro lens, shallow focus, fine film grain; no text, no letters, no logos, no brand marks, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FAFBFC\",\"accent\":\"#C8174F\"},\"note\":\"cover a: white-paper dancing figure, ink claim, 'lower' in crimson. cover c: macro chip with an oil drop on a pale backdrop, ink type\"},\"2\":{\"palette\":{\"ground\":\"#E3F4F4\",\"accent\":\"#C8174F\"}},\"3\":{\"palette\":{\"ground\":\"#FAFBFC\",\"accent\":\"#08704F\"}},\"4\":{\"palette\":{\"ground\":\"#EEF0F2\",\"accent\":\"#08704F\"}},\"5\":{\"palette\":{\"ground\":\"#E3F4F4\",\"accent\":\"#C8174F\"}},\"6\":{\"palette\":{\"ground\":\"#FAFBFC\",\"accent\":\"#08704F\"}},\"7\":{\"palette\":{\"ground\":\"#EEF0F2\",\"accent\":\"#08704F\"}},\"8\":{\"palette\":{\"ground\":\"#E3F4F4\",\"accent\":\"#C8174F\"}}},\"rhythm\":\"1 white · 2 aqua · 3 white · 4 silver · 5 aqua · 6 white · 7 silver · 8 aqua; never the same ground twice in a row; no dark slides; no dark/light alternation.\",\"rejected\":\"dark teal ground and saffron (premarket-2026-12-09), sage and apple red (postmarket-2026-12-10), navy and gold (midday-2026-12-11), butter yellow and maroon (evening-2026-12-11), cobalt, blush and lavender-blue (evening-2026-12-16), purple and violet from p0546, cream/tan/espresso earth grounds, sunrise oranges.\",\"approved\":[\"#12161F\",\"#4A5160\",\"#1FB5C9\",\"#C8174F\",\"#F2457E\",\"#08704F\",\"#FAFBFC\",\"#E3F4F4\",\"#EEF0F2\",\"rgba(250,251,252,0.92)\",\"rgba(18,22,31,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Dancing to whose news?\",\"idea\":\"The editor's dancing-ribbon figure on white paper stands for the market dancing to the news: the US danced to the chip bounce, India's feet are heavier this morning.\",\"beats\":\"Label at the top, a huge two-tone claim ('lower' in crimson) on the empty white upper paper, the dancing figure in the middle, and a short dek on white at the foot.\",\"alt\":\"A loosely drawn figure dances among flowing coloured ribbons on white paper, under the headline 'US chips bounced. India's open looks lower.'\",\"art\":{\"src\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"position\":\"50% 60%\"},\"label\":{\"text\":\"17 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"US chips bounced.\",\"India's open\",\"looks *lower*.\"],\"x\":60,\"y\":212,\"w\":960,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Wall Street's chipmakers jumped after a\",\"selloff. India still fears more US rate\",\"hikes and costlier oil.\"],\"x\":60,\"y\":1080,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"reimagine\",\"language\":{\"medium\":\"the editor's own illustration (flowing ribbon lines on white paper), upscaled\",\"kept\":\"the figure, its ribbons and the white paper, all original pixels\",\"fresh\":\"cropped lower (position 50% 60%) so the claim sits on clear white at the top and the dek on clear white at the foot\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-21\",\"20261130-173110-shots-22\"],\"chose\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"why\":\"The editor wrote this one for exactly this kind of day ('is your portfolio dancing to positive / negative news'). Its open white paper takes huge type without a scrim, and its light ribbons are unlike anything on the recent sheet (no retro figures, no dark grounds).\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"used as the base itself: the white paper, the ribbon colour and the movement\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Oil on the chip\",\"idea\":\"A macro photo of a bare silicon chip with one drop of crude oil sliding across it: the chip bounce is real, but oil and rates still weigh on India's morning.\",\"beats\":\"Label and claim on the plain pale backdrop at the top, the chip with its glossy oil drop in the lower middle, and the dek on clear backdrop at the foot.\",\"alt\":\"Macro photograph of a silicon computer chip lit in cyan, with a glossy drop of crude oil sliding across it, on a pale backdrop.\",\"art\":{\"prompt\":\"real macro studio photograph, a bare silicon computer chip lying slightly angled on a plain seamless pale white backdrop, one glossy drop of dark crude oil sliding across its mirrored surface and leaving a thin trail, cool cyan rim light from the left, soft crimson reflection on the oil drop, crisp contact shadow, 100 mm macro lens at table height, shallow focus, fine film grain, the upper half of the frame empty pale backdrop; no text, no letters, no logos, no brand marks, no people, no hands\",\"size\":\"1280x1600\",\"position\":\"50% 70%\"},\"label\":{\"text\":\"17 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"US chips bounced.\",\"India's open\",\"looks *lower*.\"],\"x\":60,\"y\":212,\"w\":960,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Wall Street's chipmakers jumped after a\",\"selloff. India still fears more US rate\",\"hikes and costlier oil.\"],\"x\":60,\"y\":1080,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real macro studio photograph\",\"kept\":\"the house's clean light grounds and ink type\",\"fresh\":\"a tech-object macro with no illustration, no figure and no retro print; the oil drop is today's metaphor\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261128-191440-shots-47\",\"20261130-173110-shots-19\"],\"chose\":null,\"why\":\"The wild option is a photograph, so no editor picture is its base.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"the open white field and one bright accent kept small against it\"}}}}],\"chosen\":\"a\",\"why\":\"It uses the editor's own bookmark, which was noted for exactly this question (dancing to good or bad news). Its white paper and light ribbons are fresh against the recent sheet's dark teal, navy and retro-illustrated covers, and the split mood reads at a glance. Option c is a strong backup if the crop of shots-42 puts ribbons under the type.\"},\"strategy\":\"## Idea\\nThe markets danced to different news: Wall Street's chipmakers bounced (AMD +9.30%, Micron +7.87%), while India wakes to a lower open (GIFT Nifty about 25,684, −0.18%) and a third straight Sensex fall.\\n\\n## Why this picture\\nCover a is the editor's dancing-ribbon figure (shots-42), whose note asks whether your portfolio is dancing to positive or negative news. The claim answers it: the US danced, India's open looks *lower*. Cover c is a macro photo of a chip with an oil drop sliding across it: the chip bounce, weighed down by oil (Brent about $86) and fears of more Fed hikes.\\n\\n## Palette story\\n- Built from p0470 and p0546, reshaped.\\n- Chip cyan 1FB5C9 is object paint only. Crimson C8174F carries every fall and the word 'lower'. Green 08704F carries every rise.\\n- Grounds are white, pale aqua and neutral silver: no navy, teal, sage, butter or blush, because those rest after the last five posts.\\n\\n## The series (what later slides carry)\\n- Every slide keeps the cover's white paper and ink type. Numbers are tinted only by direction (crimson down, green up).\\n- One thin cyan rule under each slide label echoes the cover's ribbon and the date chip.\\n- Slide 2: the Sensex third fall and GIFT Nifty in crimson, on aqua.\\n- Slide 3 (chips): AMD and Micron in green; the US–China chip cooperation is marked 'reported'.\\n- Slide 4: a two-bar comparison, Nifty IT +19% in green vs Asia IT −28% in crimson, on silver. The three trade pacts sit as a small footnote.\\n- Slide 5: Brent as a crimson marker; tankers near Hormuz marked 'reported'.\\n- Slide 6: the real Baba Ramdev photo (assets/leaders/ramdev-x4.png) cut out on white, with the Patanjali buyback (up to ₹965 crore, max ₹400 a share) and the Honasa block deal (about ₹1,600 crore, reported).\\n- Slide 7: the Accenture watch (revenue about $19.3bn expected) on silver.\\n- Slide 8: the follow card on aqua; no dark ending.\\n\\n## Slide-3 character echo\\nOn slide 3, a crop of the same shots-42 dancing figure appears small in a corner, mid-leap: the chips are the ones dancing. Slide 7 can show it again, standing still, as 'today's watch'.\"}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"A split morning: US chipmakers bounced (AMD +9.30%, Micron +7.87%, Nasdaq +1.5%) while India's open looks lower (GIFT Nifty about 25,684, −0.18%; Sensex down a third straight day). One electric chip-cyan for the US bounce, one hot crimson for India's lower open, set on clean white and pale aqua.\", \"news\": \"Premarket 17 Dec: GIFT Nifty about 25,684 at 6:40 am IST, −0.18% vs previous close (indicative); Nifty 50 25,666.70 (−0.90%), Sensex 83,537.32 (−1.09%, third straight fall); S&P 500 +1.2%, Nasdaq +1.5%; AMD +9.30%, Micron +7.87%; Brent 86.68 early 17 Dec; US 10-year about 4.9%; Nifty IT about +19% this quarter vs −28% for Asia IT.\", \"brand\": \"Editor bookmark 20261128-191440-shots-42 (white field, loose pink and coloured ribbons around a dancing figure; editor's note: 'is your portfolio dancing to positive / negative news') is the base of cover a. Its open white paper and ribbon colour give the series its lightness.\", \"sector\": \"chip cyan = semiconductors / the US bounce, used as object paint only; crimson = India's falls and the lower open as text; deep green = rises as text (AMD, Micron, Nasdaq, Nifty IT).\", \"moment\": \"premarket at dawn without sunrise clichés: cool, clear early-morning light, white paper and pale aqua, no orange sky.\", \"hook_word\": \"claim in ink on white (17:1); 'lower' in crimson C8174F as display (5.4:1 on white, 4.8:1 on aqua); green 08704F for rises (5.9:1 on white, 5.2:1 on aqua).\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0470\", \"p0546\"], \"how\": \"p0470: 6FD1D7 deepened and cleaned to chip cyan 1FB5C9 (object paint), and washed to D8F1F1 (aqua ground); its 093C5D navy is refused because navy rests after midday-2026-12-11 and evening-2026-12-16; 3B7597 and 5DF8D8 are refused. p0546: F72585 darkened to crimson C8174F for falls and the tension word, and lifted to F2457E as display/object paint; 7209B7, 3A0CA3 and 4361EE are refused (no purple, no deep-space blue); 4CC9F0 is refused (too close to the cyan). Green 08704F, white, stone, ink and soft are mine. No seed has more than two tokens within ΔE 6.\"}, \"theme\": \"chip-cyan-crimson-dawn\", \"accent\": \"#1FB5C9\", \"accent_text\": \"#C8174F\", \"accent_hi\": \"#F2457E\", \"counter\": \"#08704F\", \"counter_text\": \"#08704F\", \"counter_hi\": \"#08704F\", \"gain\": \"#08704F\", \"loss\": \"#C8174F\", \"ground\": [\"#FAFBFC\", \"#D8F1F1\", \"#EDEAE6\"], \"base\": \"#FAFBFC\", \"type\": \"#12161F\", \"type_soft\": \"#4A5160\", \"scrim\": \"rgba(250,251,252,0.92)\", \"hairline\": \"rgba(18,22,31,0.16)\", \"roles\": {\"cyan\": {\"hex\": \"#1FB5C9\", \"role\": \"OBJECT paint only: the chip's glow in cover c, the rule under the date label, the chart line for the US bounce. Never small text, never a full ground.\"}, \"crimson\": {\"hex\": \"#C8174F\", \"role\": \"every fall as text (GIFT Nifty −0.18%, Sensex −1.09%, Nifty −0.90%, Asia IT −28%) and the claim's tension word 'lower'; ≥ 4.7:1 on all three light grounds.\"}, \"crimson_hi\": {\"hex\": \"#F2457E\", \"role\": \"display ≥ 120 px or object paint only (the oil drop's rim light in cover c, the slide 5 Brent marker).\"}, \"green\": {\"hex\": \"#08704F\", \"role\": \"rises as text: AMD +9.30%, Micron +7.87%, Nasdaq +1.5%, Nifty IT +19%, Brent +3% is shown as a cost (crimson), not as a gain.\"}}, \"chromeColors\": {\"swipe\": \"#12161F\", \"wordmark\": \"#12161F\", \"date\": \"#12161F\", \"note\": \"Ink chrome on every slide, no box behind Swipe. Cover a: crop so the top 124 px and the bottom 92 px of the bookmark stay white paper, no ribbon there. Cover c: the top 124 px over the plain pale backdrop.\"}, \"explainer\": {\"ground\": [\"#FAFBFC\", \"#D8F1F1\", \"#EDEAE6\"], \"type\": \"#12161F\", \"type_soft\": \"#4A5160\", \"accent_role\": \"C8174F for falls\", \"counter_role\": \"08704F for rises\", \"hairline\": \"rgba(18,22,31,0.16)\"}, \"seedream\": \"loose contemporary editorial illustration on open white paper, a single dancing figure drawn with flowing ribbon lines, flat colour, generous empty white space, fine paper grain; ribbons in chip cyan 1FB5C9 and crimson F2457E with one green 08704F stroke; no lettering, no numbers, no logos, no flags.\", \"seedream_c\": \"real macro studio photograph, a bare silicon computer chip lying on a plain seamless pale backdrop FAFBFC, one glossy drop of dark crude oil sliding across its surface, cool cyan 1FB5C9 rim light from the left, crisp contact shadow, 100 mm macro lens, shallow focus, fine film grain; no text, no letters, no logos, no brand marks, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#FAFBFC\", \"accent\": \"#C8174F\"}, \"note\": \"cover a: white-paper dancing figure, ink claim, 'lower' in crimson. cover c: macro chip with an oil drop on a pale backdrop, ink type\"}, \"2\": {\"palette\": {\"ground\": \"#D8F1F1\", \"accent\": \"#C8174F\"}}, \"3\": {\"palette\": {\"ground\": \"#FAFBFC\", \"accent\": \"#08704F\"}}, \"4\": {\"palette\": {\"ground\": \"#EDEAE6\", \"accent\": \"#08704F\"}}, \"5\": {\"palette\": {\"ground\": \"#D8F1F1\", \"accent\": \"#C8174F\"}}, \"6\": {\"palette\": {\"ground\": \"#FAFBFC\", \"accent\": \"#08704F\"}}, \"7\": {\"palette\": {\"ground\": \"#EDEAE6\", \"accent\": \"#08704F\"}}, \"8\": {\"palette\": {\"ground\": \"#D8F1F1\", \"accent\": \"#C8174F\"}}}, \"rhythm\": \"1 white · 2 aqua · 3 white · 4 stone · 5 aqua · 6 white · 7 stone · 8 aqua; never the same ground twice in a row; no dark slides; no dark/light alternation.\", \"rejected\": \"dark teal ground and saffron (premarket-2026-12-09), sage and apple red (postmarket-2026-12-10), navy and gold (midday-2026-12-11), butter yellow and maroon (evening-2026-12-11), cobalt, blush and lavender-blue (evening-2026-12-16), purple and violet from p0546, cream/tan/espresso earth grounds, sunrise oranges.\", \"approved\": [\"#12161F\", \"#4A5160\", \"#1FB5C9\", \"#C8174F\", \"#F2457E\", \"#08704F\", \"#FAFBFC\", \"#D8F1F1\", \"#EDEAE6\", \"rgba(250,251,252,0.92)\", \"rgba(18,22,31,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"Dancing to whose news?\", \"idea\": \"The editor's dancing-ribbon figure on white paper stands for the market dancing to the news: the US danced to the chip bounce, India's feet are heavier this morning.\", \"beats\": \"Label at the top, a huge two-tone claim ('lower' in crimson) on the empty white upper paper, the dancing figure in the middle, and a short dek on white at the foot.\", \"alt\": \"A loosely drawn figure dances among flowing coloured ribbons on white paper, under the headline 'US chips bounced. India's open looks lower.'\", \"art\": {\"src\": \"studio/artwork/bm-20261128-191440-shots-42/01.jpg\", \"position\": \"50% 60%\"}, \"label\": {\"text\": \"17 December · Open\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"US chips bounced.\", \"India's open\", \"looks *lower*.\"], \"x\": 60, \"y\": 212, \"w\": 960, \"size\": 104, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"Wall Street's chipmakers jumped after a\", \"selloff. India still fears more US rate\", \"hikes and costlier oil.\"], \"x\": 60, \"y\": 1080, \"w\": 900, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"reimagine\", \"language\": {\"medium\": \"the editor's own illustration (flowing ribbon lines on white paper), upscaled\", \"kept\": \"the figure, its ribbons and the white paper, all original pixels\", \"fresh\": \"cropped lower (position 50% 60%) so the claim sits on clear white at the top and the dek on clear white at the foot\"}, \"artwork\": {\"offered\": [\"20261126-214040-shots\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-36\", \"20261128-191440-shots-38\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-10\", \"20261130-173110-shots-11\", \"20261130-173110-shots-12\", \"20261130-173110-shots-13\", \"20261130-173110-shots-14\", \"20261130-173110-shots-16\", \"20261130-173110-shots-17\", \"20261130-173110-shots-18\", \"20261130-173110-shots-19\", \"20261130-173110-shots-21\", \"20261130-173110-shots-22\"], \"chose\": \"studio/artwork/bm-20261128-191440-shots-42/01.jpg\", \"why\": \"The editor wrote this one for exactly this kind of day ('is your portfolio dancing to positive / negative news'). Its open white paper takes huge type without a scrim, and its light ribbons are unlike anything on the recent sheet (no retro figures, no dark grounds).\", \"taste\": {\"from\": \"20261128-191440-shots-42\", \"took\": \"used as the base itself: the white paper, the ribbon colour and the movement\"}}}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"Oil on the chip\", \"idea\": \"A macro photo of a bare silicon chip with one drop of crude oil sliding across it: the chip bounce is real, but oil and rates still weigh on India's morning.\", \"beats\": \"Label and claim on the plain pale backdrop at the top, the chip with its glossy oil drop in the lower middle, and the dek on clear backdrop at the foot.\", \"alt\": \"Macro photograph of a silicon computer chip lit in cyan, with a glossy drop of crude oil sliding across it, on a pale backdrop.\", \"art\": {\"prompt\": \"real macro studio photograph, a bare silicon computer chip lying slightly angled on a plain seamless pale white backdrop, one glossy drop of dark crude oil sliding across its mirrored surface and leaving a thin trail, cool cyan rim light from the left, soft crimson reflection on the oil drop, crisp contact shadow, 100 mm macro lens at table height, shallow focus, fine film grain, the upper half of the frame empty pale backdrop; no text, no letters, no logos, no brand marks, no people, no hands\", \"size\": \"1280x1600\", \"position\": \"50% 70%\"}, \"label\": {\"text\": \"17 December · Open\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"US chips bounced.\", \"India's open\", \"looks *lower*.\"], \"x\": 60, \"y\": 212, \"w\": 960, \"size\": 104, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"Wall Street's chipmakers jumped after a\", \"selloff. India still fears more US rate\", \"hikes and costlier oil.\"], \"x\": 60, \"y\": 1080, \"w\": 900, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real macro studio photograph\", \"kept\": \"the house's clean light grounds and ink type\", \"fresh\": \"a tech-object macro with no illustration, no figure and no retro print; the oil drop is today's metaphor\"}, \"artwork\": {\"offered\": [\"20261128-191440-shots-42\", \"20261128-191440-shots-47\", \"20261130-173110-shots-19\"], \"chose\": null, \"why\": \"The wild option is a photograph, so no editor picture is its base.\", \"taste\": {\"from\": \"20261128-191440-shots-42\", \"took\": \"the open white field and one bright accent kept small against it\"}}}}], \"chosen\": \"a\", \"why\": \"It uses the editor's own bookmark, which was noted for exactly this question (dancing to good or bad news). Its white paper and light ribbons are fresh against the recent sheet's dark teal, navy and retro-illustrated covers, and the split mood reads at a glance. Option c is a strong backup if the crop of shots-42 puts ribbons under the type.\"}, \"strategy\": \"## Idea\\nThe markets danced to different news: Wall Street's chipmakers bounced (AMD +9.30%, Micron +7.87%), while India wakes to a lower open (GIFT Nifty about 25,684, −0.18%) and a third straight Sensex fall.\\n\\n## Why this picture\\nCover a is the editor's dancing-ribbon figure (shots-42), whose note asks whether your portfolio is dancing to positive or negative news. The claim answers it: the US danced, India's open looks *lower*. Cover c is a macro photo of a chip with an oil drop sliding across it: the chip bounce, weighed down by oil (Brent about $86) and fears of more Fed hikes.\\n\\n## Palette story\\n- Built from p0470 and p0546, reshaped.\\n- Chip cyan 1FB5C9 is object paint only. Crimson C8174F carries every fall and the word 'lower'. Green 08704F carries every rise.\\n- Grounds are white, a clearer pale aqua and a warm stone grey: no navy, teal, sage, butter or blush, because those rest after the last five posts.\\n\\n## The series (what later slides carry)\\n- Every slide keeps the cover's white paper and ink type. Numbers are tinted only by direction (crimson down, green up).\\n- One thin cyan rule under each slide label echoes the cover's ribbon and the date chip.\\n- Slide 2: the Sensex third fall and GIFT Nifty in crimson, on aqua.\\n- Slide 3 (chips): AMD and Micron in green; the US–China chip cooperation is marked 'reported'.\\n- Slide 4: a two-bar comparison, Nifty IT +19% in green vs Asia IT −28% in crimson, on stone. The three trade pacts sit as a small footnote.\\n- Slide 5: Brent as a crimson marker; tankers near Hormuz marked 'reported'.\\n- Slide 6: the real Baba Ramdev photo (assets/leaders/ramdev-x4.png) cut out on white, with the Patanjali buyback (up to ₹965 crore, max ₹400 a share) and the Honasa block deal (about ₹1,600 crore, reported).\\n- Slide 7: the Accenture watch (revenue about $19.3bn expected) on stone.\\n- Slide 8: the follow card on aqua; no dark ending.\\n\\n## Slide-3 character echo\\nOn slide 3, a crop of the same shots-42 dancing figure appears small in a corner, mid-leap: the chips are the ones dancing. Slide 7 can show it again, standing still, as 'today's watch'.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

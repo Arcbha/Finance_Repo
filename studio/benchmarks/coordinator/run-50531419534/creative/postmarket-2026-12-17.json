@@ -1,0 +1,468 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A flat close with heat underneath. On the surface Nifty went nowhere (Sensex 83,525.82, −0.01%), but prices kept rising and the rupee slipped. The palette is a cool, calm lilac surface with one hot coral object (the heat of inflation) and a lemon flame under it.",
+    "news": "Post-market 17 Dec: Sensex 83,525.82, −0.01% vs 83,537.32. November CPI 6.17%, above the RBI's 6% upper limit, 13th straight monthly rise; food 9.04%, rural 6.74%, urban 5.46%. Rupee 92.41 in early trade vs 92.13. Patanjali Foods about −9% to ₹300 (from ₹330) despite a buyback of up to ₹965 crore at up to ₹400 a share.",
+    "brand": "The taste sheet leans toward bold flat-colour posters and riso-like two-ink prints with clean graphic objects. The recent sheet is five illustrated, grainy-textured covers in a row (toll gate, swordsman, gold tin, bear, wrestlers), so the wild option goes to a real studio photograph.",
+    "sector": "Coral = heat/inflation, used as object paint only (the cooker, the steam glow). Brick = falls as text (Patanjali −9%, the rupee's slide, CPI above the band). Indigo = the counter voice (RBI band, the 6% line). Green = a rise only if one appears; this story has almost none.",
+    "moment": "Post-market in flat daylight studio light. No dusk, no sunset; the heat comes from the object, not the sky.",
+    "hook_word": "Claim in ink on the lilac field (11.9:1). 'boiling'/'level' in brick B42A1E is display only on lilac (4.2:1, ≥ 104 px). On paper, brick body text reaches 6.1:1 and indigo 9.3:1."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0003",
+     "p0464",
+     "p0546"
+    ],
+    "how": "p0003: lilac CDB4DB pushed bluer and lighter to D9CCF0 (the cover field) and washed to EEEAF7 (a slide ground); its pinks and baby blues refused (evening-2026-12-16's pink/blue grounds rest). p0464: coral FA5C5C turned toward tomato F05A44 (object paint), darkened to brick B42A1E (falls as text); lemon FBEF76 deepened to a flame yellow F5D84A (object paint only); its peaches refused (cream/earth risk). p0546: 3A0CA3 greyed and lifted to indigo 3D32A0 (counter, the RBI line); its neon pink and cyan refused. Paper, ink, soft and green are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "lilac-calm-coral-heat",
+   "accent": "#F05A44",
+   "accent_text": "#B42A1E",
+   "accent_hi": "#FF7A5C",
+   "counter": "#3D32A0",
+   "counter_text": "#3D32A0",
+   "counter_hi": "#5A4FC4",
+   "gain": "#0E7A55",
+   "loss": "#B42A1E",
+   "ground": [
+    "#F9F9FB",
+    "#EEEAF7"
+   ],
+   "base": "#F9F9FB",
+   "type": "#17142A",
+   "type_soft": "#4A4560",
+   "scrim": "rgba(249,249,251,0.92)",
+   "hairline": "rgba(23,20,42,0.16)",
+   "roles": {
+    "lilac": {
+     "hex": "#D9CCF0",
+     "role": "Cover FIELD only (the calm surface): seamless backdrop in c, flat poster field in a. Ink 11.9:1, soft 5.9:1, brick display only ≥ 104 px. Not a slide 2–8 ground."
+    },
+    "coral": {
+     "hex": "#F05A44",
+     "role": "OBJECT paint only: the pressure cooker body, the steam glow, one chip behind the date label (ink ≈ 4.8:1, label 700 weight). Never small coloured text, never a full ground."
+    },
+    "flame": {
+     "hex": "#F5D84A",
+     "role": "OBJECT paint only: the stove flame in a, a lemon trivet/gas ring in c, chart highlight bands. Never text, never a ground."
+    },
+    "brick": {
+     "hex": "#B42A1E",
+     "role": "Every fall or over-the-limit figure as text on paper/lilac wash: 6.17% vs 6%, food 9.04%, rupee 92.41, Patanjali −9%, ₹300."
+    },
+    "indigo": {
+     "hex": "#3D32A0",
+     "role": "The counter voice: the RBI 6% band line, the buyback ₹400 ceiling, 'what to watch' markers; text on light grounds (9.3:1)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#17142A",
+    "wordmark": "#17142A",
+    "date": "#17142A",
+    "note": "Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px and bottom 130 px flat lilac (no steam, no flame there). Cover c: the backdrop above the cooker is plain lilac paper so the wordmark clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#F9F9FB",
+     "#EEEAF7"
+    ],
+    "type": "#17142A",
+    "type_soft": "#4A4560",
+    "accent_role": "B42A1E for falls and above-the-band figures",
+    "counter_role": "3D32A0 for the RBI band and reference lines; 0E7A55 only for an actual rise",
+    "hairline": "rgba(23,20,42,0.16)"
+   },
+   "seedream": "bold flat-colour screen-print poster, two-to-three ink overprint with slight misregistration, crisp geometric shapes, fine riso grain, no outlines heavier than the shapes; a classic Indian aluminium pressure cooker painted coral F05A44 on a single gas ring with a lemon F5D84A flame, a tall plume of steam rising from the whistle, set in the lower-middle of the frame on a flat lilac D9CCF0 field, top 45 percent and bottom 12 percent plain lilac; no text, no letters, no numbers, no logos, no people, no hands, no kitchen clutter.",
+   "seedream_c": "real studio still-life photograph, seamless pale lilac D9CCF0 paper backdrop, a coral F05A44 Indian pressure cooker on a plain surface with a slim metal spirit level resting perfectly flat across its lid, the bubble centred, a thin jet of steam escaping the whistle, hard single top-left key light with crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain, top third and bottom eighth plain backdrop; no text, no letters, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.04:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#D9CCF0",
+      "accent": "#F05A44"
+     },
+     "note": "cover: lilac field, coral cooker, ink claim, brick tension word"
+    },
+    "2": {
+     "palette": {
+      "ground": "#F9F9FB",
+      "accent": "#3D32A0"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#EEEAF7",
+      "accent": "#B42A1E"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#F9F9FB",
+      "accent": "#B42A1E"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#EEEAF7",
+      "accent": "#B42A1E"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#F9F9FB",
+      "accent": "#B42A1E"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#EEEAF7",
+      "accent": "#3D32A0"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F9F9FB",
+      "accent": "#B42A1E"
+     }
+    }
+   },
+   "rhythm": "1 lilac field · 2 paper · 3 lilac wash · 4 paper · 5 lilac wash · 6 paper · 7 lilac wash · 8 paper; never one ground twice in a row; the deep lilac only on the cover; no dark slides.",
+   "rejected": "sage/forest greens (postmarket-2026-12-10), dark teal (premarket-2026-12-09), navy/denim (midday-2026-12-11), amber-yellow grounds (evening-2026-12-11), pale pink and blue-grey grounds and cobalt (evening-2026-12-16), cream/tan/espresso earth grounds, p0464 peaches, p0546 neon pink/cyan, coral or lemon as a ground or small text.",
+   "approved": [
+    "#17142A",
+    "#4A4560",
+    "#D9CCF0",
+    "#F05A44",
+    "#FF7A5C",
+    "#F5D84A",
+    "#B42A1E",
+    "#3D32A0",
+    "#5A4FC4",
+    "#0E7A55",
+    "#F9F9FB",
+    "#EEEAF7",
+    "rgba(249,249,251,0.92)",
+    "rgba(23,20,42,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The cooker on the flame",
+     "idea": "The index sat flat like a closed lid, but inflation is the flame underneath: a pressure cooker on a lit ring, its whistle already steaming.",
+     "beats": "Flat surface → hidden heat → the steam is the worry that stayed.",
+     "alt": "Flat screen-print poster of a coral pressure cooker on a lemon gas flame, steam rising from its whistle, on a plain lilac field.",
+     "art": {
+      "prompt": "bold flat-colour screen-print poster, two-to-three ink overprint with slight misregistration, crisp geometric shapes, fine riso grain; a classic Indian aluminium pressure cooker painted coral F05A44 on a single gas ring with a lemon F5D84A flame, a tall plume of steam rising from the whistle, placed in the lower-middle of the frame on a flat lilac D9CCF0 field, top 45 percent and bottom 12 percent plain lilac; no text, no letters, no numbers, no logos, no people, no hands, no kitchen clutter.",
+      "ref": [
+       "studio/artwork/bm-20261128-191440-shots-42/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 60%"
+     },
+     "label": {
+      "text": "17 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Flat close.",
+       "Prices still",
+       "*boiling*."
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 800,
+      "size": 120,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Nifty barely moved. Prices rose 6.17%,",
+       "and the rupee slipped past 92."
+      ],
+      "x": 60,
+      "y": 1130,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "flat screen-print / riso poster",
+       "kept": "the taste sheet's bold flat inks, overprint and grain, one central graphic object",
+       "fresh": "a household pressure cooker as the inflation metaphor, on a lilac field none of the last posts used"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24"
+       ],
+       "chose": null,
+       "why": "None of the offered pictures says 'calm surface, heat underneath' without forcing it. Their notes (scared portfolio, dancing to news, Avengers) speak to rallies or panics, not a flat day with simmering prices. So the bookmark lends only its print language.",
+       "taste": {
+        "from": "20261128-191440-shots-42",
+        "took": "bold flat poster colour with overprinted inks and a single playful central object, the 'is your portfolio dancing to news' mood turned into a household object reacting to heat"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The spirit level on the lid",
+     "idea": "A real studio photograph: a spirit level lies perfectly flat across a pressure-cooker lid (the flat close) while steam escapes the whistle (inflation still building).",
+     "beats": "The bubble says 'level' → the steam says 'not really' → the story's tension sits in one object.",
+     "alt": "Studio photo of a coral pressure cooker on a lilac backdrop, a metal spirit level balanced flat on its lid with the bubble centred, a thin jet of steam rising.",
+     "art": {
+      "prompt": "real studio still-life photograph, seamless pale lilac D9CCF0 paper backdrop, a coral F05A44 Indian pressure cooker on a plain surface with a slim metal spirit level resting perfectly flat across its lid, the bubble centred, a thin jet of steam escaping the whistle, hard single top-left key light with crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain, top third and bottom eighth plain backdrop; no text, no letters, no numbers, no logos, no people, no hands.",
+      "size": "1280x1600",
+      "position": "50% 65%"
+     },
+     "label": {
+      "text": "17 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Nifty held *level*.",
+       "Prices didn't."
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 950,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Two down days, then a flat close.",
+       "Prices rose 6.17%; food rose 9.04%."
+      ],
+      "x": 60,
+      "y": 1130,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "one hero object on a plain field, hard key light, the taste sheet's single-object poster clarity",
+       "fresh": "a photograph after five illustrated, grainy covers in a row; a lilac backdrop; the spirit level as a new 'flat' sign"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24"
+       ],
+       "chose": null,
+       "why": "The wild option is a fresh photograph; no editor picture is its base.",
+       "taste": {
+        "from": "20261128-191440-shots-42",
+        "took": "one everyday object carrying the whole news mood on a clean colour field"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "c",
+   "why": "Every cover on the recent sheet is an illustrated, textured scene, so a crisp real photograph breaks the run. The spirit level plus the steaming cooker states the whole story (flat index, inflation still building) in one object a child could explain, and its claim puts the tension in a single word."
+  },
+  "strategy": "**Idea:** Flat on top, heat underneath. The market closed level (Sensex −0.01%), but prices kept rising: 13 straight months, 6.17%, above the RBI's 6% limit.\n\n**Why this picture:** The pressure cooker is the most Indian picture of building heat. Its lid is the flat close, and the steam is the worry that didn't go away. In cover c, a spirit level on the lid literally says 'level' while the whistle says otherwise.\n\n**Palette story:** The calm surface is lilac (from p0003, pushed cooler). The heat is coral and a lemon flame (p0464, used only as object paint). Brick carries every fall or over-the-limit figure. Indigo (from p0546) is the counter voice: the RBI band and the reference lines. The recent posts' sage, teal, navy, amber and pink grounds all rest.\n\n**Series (what later slides carry from the cover):**\n- 2: paper ground. A thin flat line (like the spirit level) under the 'ended roughly flat' headline. No Nifty figure; only the verified Sensex 83,525.82 / −0.01%.\n- 3: the slide-3 character echo (below).\n- 4: rupee 92.41 vs 92.13 in brick. A small coral steam wisp drifts off the number; label it early trade.\n- 5: the real photo of Baba Ramdev (planned asset), duotoned ink-on-lilac-wash. ₹965 crore and ₹400 ceiling in indigo; −9% and ₹300 in brick.\n- 6: three bars (food 9.04%, rural 6.74%, urban 5.46%) with food in brick, the 6% band as an indigo rule, and lemon highlight bands only.\n- 7: three watch items, each marked by a small coral cooker-whistle icon cut from the cover photo (pixels, not drawn).\n- 8: paper ground with the small cooker cut-out and the follow line in ink.\n\n**Slide-3 character echo:** The cover's cooker comes back (cropped from the same photo) beside the 6.17% figure. The spirit level is now tilted, with the bubble pushed past an indigo '6%' mark, so the RBI's upper limit is visibly crossed. Text stays on the plain lilac-wash ground, never over the steam.\n\n**Rules kept:** inks are tokens only; brick on lilac is display-only (≥ 104 px); coral and lemon are never text or grounds; no dark slides; type always sits over plain field, not over the object."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 103,
+   "chars_in": 17494,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.7,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 10867,
+        "cache_read": 14128,
+        "cache_write": 18255,
+        "total": 43256
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 43256,
+         "weight": 0.34364259999999996,
+         "detail": {
+          "input": 6,
+          "cache_read": 14128,
+          "cache_write": 18255,
+          "output": 10867
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 18255,
+      "cache_read_input_tokens": 14128,
+      "output_tokens": 10867,
+      "output_tokens_details": {
+       "thinking_tokens": 4006
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 10726,
+       "ephemeral_5m_input_tokens": 7529
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 10577,
+        "cache_read_input_tokens": 12427,
+        "cache_creation_input_tokens": 7529,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7529,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.34364259999999996,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 10867,
+       "cacheReadInputTokens": 14128,
+       "cacheCreationInputTokens": 18255,
+       "webSearchRequests": 0,
+       "costUSD": 0.34364259999999996,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 4006,
+       "cacheCreationEphemeral5mInputTokens": 7529,
+       "cacheCreationEphemeral1hInputTokens": 10726,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A flat close with heat underneath. On the surface Nifty went nowhere (Sensex 83,525.82, −0.01%), but prices kept rising and the rupee slipped. The palette is a cool, calm lilac surface with one hot coral object (the heat of inflation) and a lemon flame under it.\",\"news\":\"Post-market 17 Dec: Sensex 83,525.82, −0.01% vs 83,537.32. November CPI 6.17%, above the RBI's 6% upper limit, 13th straight monthly rise; food 9.04%, rural 6.74%, urban 5.46%. Rupee 92.41 in early trade vs 92.13. Patanjali Foods about −9% to ₹300 (from ₹330) despite a buyback of up to ₹965 crore at up to ₹400 a share.\",\"brand\":\"The taste sheet leans toward bold flat-colour posters and riso-like two-ink prints with clean graphic objects. The recent sheet is five illustrated, grainy-textured covers in a row (toll gate, swordsman, gold tin, bear, wrestlers), so the wild option goes to a real studio photograph.\",\"sector\":\"Coral = heat/inflation, used as object paint only (the cooker, the steam glow). Brick = falls as text (Patanjali −9%, the rupee's slide, CPI above the band). Indigo = the counter voice (RBI band, the 6% line). Green = a rise only if one appears; this story has almost none.\",\"moment\":\"Post-market in flat daylight studio light. No dusk, no sunset; the heat comes from the object, not the sky.\",\"hook_word\":\"Claim in ink on the lilac field (11.9:1). 'boiling'/'level' in brick B42A1E is display only on lilac (4.2:1, ≥ 104 px). On paper, brick body text reaches 6.1:1 and indigo 9.3:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0003\",\"p0464\",\"p0546\"],\"how\":\"p0003: lilac CDB4DB pushed bluer and lighter to D9CCF0 (the cover field) and washed to EEEAF7 (a slide ground); its pinks and baby blues refused (evening-2026-12-16's pink/blue grounds rest). p0464: coral FA5C5C turned toward tomato F05A44 (object paint), darkened to brick B42A1E (falls as text); lemon FBEF76 deepened to a flame yellow F5D84A (object paint only); its peaches refused (cream/earth risk). p0546: 3A0CA3 greyed and lifted to indigo 3D32A0 (counter, the RBI line); its neon pink and cyan refused. Paper, ink, soft and green are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"lilac-calm-coral-heat\",\"accent\":\"#F05A44\",\"accent_text\":\"#B42A1E\",\"accent_hi\":\"#FF7A5C\",\"counter\":\"#3D32A0\",\"counter_text\":\"#3D32A0\",\"counter_hi\":\"#5A4FC4\",\"gain\":\"#0E7A55\",\"loss\":\"#B42A1E\",\"ground\":[\"#F9F9FB\",\"#EEEAF7\"],\"base\":\"#F9F9FB\",\"type\":\"#17142A\",\"type_soft\":\"#4A4560\",\"scrim\":\"rgba(249,249,251,0.92)\",\"hairline\":\"rgba(23,20,42,0.16)\",\"roles\":{\"lilac\":{\"hex\":\"#D9CCF0\",\"role\":\"Cover FIELD only (the calm surface): seamless backdrop in c, flat poster field in a. Ink 11.9:1, soft 5.9:1, brick display only ≥ 104 px. Not a slide 2–8 ground.\"},\"coral\":{\"hex\":\"#F05A44\",\"role\":\"OBJECT paint only: the pressure cooker body, the steam glow, one chip behind the date label (ink ≈ 4.8:1, label 700 weight). Never small coloured text, never a full ground.\"},\"flame\":{\"hex\":\"#F5D84A\",\"role\":\"OBJECT paint only: the stove flame in a, a lemon trivet/gas ring in c, chart highlight bands. Never text, never a ground.\"},\"brick\":{\"hex\":\"#B42A1E\",\"role\":\"Every fall or over-the-limit figure as text on paper/lilac wash: 6.17% vs 6%, food 9.04%, rupee 92.41, Patanjali −9%, ₹300.\"},\"indigo\":{\"hex\":\"#3D32A0\",\"role\":\"The counter voice: the RBI 6% band line, the buyback ₹400 ceiling, 'what to watch' markers; text on light grounds (9.3:1).\"}},\"chromeColors\":{\"swipe\":\"#17142A\",\"wordmark\":\"#17142A\",\"date\":\"#17142A\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px and bottom 130 px flat lilac (no steam, no flame there). Cover c: the backdrop above the cooker is plain lilac paper so the wordmark clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#F9F9FB\",\"#EEEAF7\"],\"type\":\"#17142A\",\"type_soft\":\"#4A4560\",\"accent_role\":\"B42A1E for falls and above-the-band figures\",\"counter_role\":\"3D32A0 for the RBI band and reference lines; 0E7A55 only for an actual rise\",\"hairline\":\"rgba(23,20,42,0.16)\"},\"seedream\":\"bold flat-colour screen-print poster, two-to-three ink overprint with slight misregistration, crisp geometric shapes, fine riso grain, no outlines heavier than the shapes; a classic Indian aluminium pressure cooker painted coral F05A44 on a single gas ring with a lemon F5D84A flame, a tall plume of steam rising from the whistle, set in the lower-middle of the frame on a flat lilac D9CCF0 field, top 45 percent and bottom 12 percent plain lilac; no text, no letters, no numbers, no logos, no people, no hands, no kitchen clutter.\",\"seedream_c\":\"real studio still-life photograph, seamless pale lilac D9CCF0 paper backdrop, a coral F05A44 Indian pressure cooker on a plain surface with a slim metal spirit level resting perfectly flat across its lid, the bubble centred, a thin jet of steam escaping the whistle, hard single top-left key light with crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain, top third and bottom eighth plain backdrop; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.04:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#D9CCF0\",\"accent\":\"#F05A44\"},\"note\":\"cover: lilac field, coral cooker, ink claim, brick tension word\"},\"2\":{\"palette\":{\"ground\":\"#F9F9FB\",\"accent\":\"#3D32A0\"}},\"3\":{\"palette\":{\"ground\":\"#EEEAF7\",\"accent\":\"#B42A1E\"}},\"4\":{\"palette\":{\"ground\":\"#F9F9FB\",\"accent\":\"#B42A1E\"}},\"5\":{\"palette\":{\"ground\":\"#EEEAF7\",\"accent\":\"#B42A1E\"}},\"6\":{\"palette\":{\"ground\":\"#F9F9FB\",\"accent\":\"#B42A1E\"}},\"7\":{\"palette\":{\"ground\":\"#EEEAF7\",\"accent\":\"#3D32A0\"}},\"8\":{\"palette\":{\"ground\":\"#F9F9FB\",\"accent\":\"#B42A1E\"}}},\"rhythm\":\"1 lilac field · 2 paper · 3 lilac wash · 4 paper · 5 lilac wash · 6 paper · 7 lilac wash · 8 paper; never one ground twice in a row; the deep lilac only on the cover; no dark slides.\",\"rejected\":\"sage/forest greens (postmarket-2026-12-10), dark teal (premarket-2026-12-09), navy/denim (midday-2026-12-11), amber-yellow grounds (evening-2026-12-11), pale pink and blue-grey grounds and cobalt (evening-2026-12-16), cream/tan/espresso earth grounds, p0464 peaches, p0546 neon pink/cyan, coral or lemon as a ground or small text.\",\"approved\":[\"#17142A\",\"#4A4560\",\"#D9CCF0\",\"#F05A44\",\"#FF7A5C\",\"#F5D84A\",\"#B42A1E\",\"#3D32A0\",\"#5A4FC4\",\"#0E7A55\",\"#F9F9FB\",\"#EEEAF7\",\"rgba(249,249,251,0.92)\",\"rgba(23,20,42,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The cooker on the flame\",\"idea\":\"The index sat flat like a closed lid, but inflation is the flame underneath: a pressure cooker on a lit ring, its whistle already steaming.\",\"beats\":\"Flat surface → hidden heat → the steam is the worry that stayed.\",\"alt\":\"Flat screen-print poster of a coral pressure cooker on a lemon gas flame, steam rising from its whistle, on a plain lilac field.\",\"art\":{\"prompt\":\"bold flat-colour screen-print poster, two-to-three ink overprint with slight misregistration, crisp geometric shapes, fine riso grain; a classic Indian aluminium pressure cooker painted coral F05A44 on a single gas ring with a lemon F5D84A flame, a tall plume of steam rising from the whistle, placed in the lower-middle of the frame on a flat lilac D9CCF0 field, top 45 percent and bottom 12 percent plain lilac; no text, no letters, no numbers, no logos, no people, no hands, no kitchen clutter.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 60%\"},\"label\":{\"text\":\"17 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Flat close.\",\"Prices still\",\"*boiling*.\"],\"x\":60,\"y\":200,\"w\":800,\"size\":120,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Nifty barely moved. Prices rose 6.17%,\",\"and the rupee slipped past 92.\"],\"x\":60,\"y\":1130,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"flat screen-print / riso poster\",\"kept\":\"the taste sheet's bold flat inks, overprint and grain, one central graphic object\",\"fresh\":\"a household pressure cooker as the inflation metaphor, on a lilac field none of the last posts used\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\"],\"chose\":null,\"why\":\"None of the offered pictures says 'calm surface, heat underneath' without forcing it. Their notes (scared portfolio, dancing to news, Avengers) speak to rallies or panics, not a flat day with simmering prices. So the bookmark lends only its print language.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"bold flat poster colour with overprinted inks and a single playful central object, the 'is your portfolio dancing to news' mood turned into a household object reacting to heat\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The spirit level on the lid\",\"idea\":\"A real studio photograph: a spirit level lies perfectly flat across a pressure-cooker lid (the flat close) while steam escapes the whistle (inflation still building).\",\"beats\":\"The bubble says 'level' → the steam says 'not really' → the story's tension sits in one object.\",\"alt\":\"Studio photo of a coral pressure cooker on a lilac backdrop, a metal spirit level balanced flat on its lid with the bubble centred, a thin jet of steam rising.\",\"art\":{\"prompt\":\"real studio still-life photograph, seamless pale lilac D9CCF0 paper backdrop, a coral F05A44 Indian pressure cooker on a plain surface with a slim metal spirit level resting perfectly flat across its lid, the bubble centred, a thin jet of steam escaping the whistle, hard single top-left key light with crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain, top third and bottom eighth plain backdrop; no text, no letters, no numbers, no logos, no people, no hands.\",\"size\":\"1280x1600\",\"position\":\"50% 65%\"},\"label\":{\"text\":\"17 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty held *level*.\",\"Prices didn't.\"],\"x\":60,\"y\":200,\"w\":950,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Two down days, then a flat close.\",\"Prices rose 6.17%; food rose 9.04%.\"],\"x\":60,\"y\":1130,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"one hero object on a plain field, hard key light, the taste sheet's single-object poster clarity\",\"fresh\":\"a photograph after five illustrated, grainy covers in a row; a lilac backdrop; the spirit level as a new 'flat' sign\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\"],\"chose\":null,\"why\":\"The wild option is a fresh photograph; no editor picture is its base.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"one everyday object carrying the whole news mood on a clean colour field\"}}}}],\"chosen\":\"c\",\"why\":\"Every cover on the recent sheet is an illustrated, textured scene, so a crisp real photograph breaks the run. The spirit level plus the steaming cooker states the whole story (flat index, inflation still building) in one object a child could explain, and its claim puts the tension in a single word.\"},\"strategy\":\"**Idea:** Flat on top, heat underneath. The market closed level (Sensex −0.01%), but prices kept rising: 13 straight months, 6.17%, above the RBI's 6% limit.\\n\\n**Why this picture:** The pressure cooker is the most Indian picture of building heat. Its lid is the flat close, and the steam is the worry that didn't go away. In cover c, a spirit level on the lid literally says 'level' while the whistle says otherwise.\\n\\n**Palette story:** The calm surface is lilac (from p0003, pushed cooler). The heat is coral and a lemon flame (p0464, used only as object paint). Brick carries every fall or over-the-limit figure. Indigo (from p0546) is the counter voice: the RBI band and the reference lines. The recent posts' sage, teal, navy, amber and pink grounds all rest.\\n\\n**Series (what later slides carry from the cover):**\\n- 2: paper ground. A thin flat line (like the spirit level) under the 'ended roughly flat' headline. No Nifty figure; only the verified Sensex 83,525.82 / −0.01%.\\n- 3: the slide-3 character echo (below).\\n- 4: rupee 92.41 vs 92.13 in brick. A small coral steam wisp drifts off the number; label it early trade.\\n- 5: the real photo of Baba Ramdev (planned asset), duotoned ink-on-lilac-wash. ₹965 crore and ₹400 ceiling in indigo; −9% and ₹300 in brick.\\n- 6: three bars (food 9.04%, rural 6.74%, urban 5.46%) with food in brick, the 6% band as an indigo rule, and lemon highlight bands only.\\n- 7: three watch items, each marked by a small coral cooker-whistle icon cut from the cover photo (pixels, not drawn).\\n- 8: paper ground with the small cooker cut-out and the follow line in ink.\\n\\n**Slide-3 character echo:** The cover's cooker comes back (cropped from the same photo) beside the 6.17% figure. The spirit level is now tilted, with the bubble pushed past an indigo '6%' mark, so the RBI's upper limit is visibly crossed. Text stays on the plain lilac-wash ground, never over the steam.\\n\\n**Rules kept:** inks are tokens only; brick on lilac is display-only (≥ 104 px); coral and lemon are never text or grounds; no dark slides; type always sits over plain field, not over the object.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

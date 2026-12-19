@@ -1,0 +1,441 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "No index move. The story is about a risk: gold backs every gold loan, and when gold's price falls that backing shrinks. The palette is a cool, quiet plum-lilac room with one warm gold object in it, so the gold is the only warm thing on the page.",
+    "news": "Midday 17 Dec 2026: RBI's tiered LTV caps (85/80/75% by loan size, F8), held every day of the loan (F9), in force since 1 April 2026 (F10). Gold is ~92% of Muthoot's consolidated loans (C3) and IIFL's gold-loan AUM is up 90% YoY to ₹65,729 cr (I1).",
+    "brand": "From the taste sheet: real studio still-life photos and 3D objects on plain seamless backdrops, plus riso and collage grain. I took the language of one object on a quiet ground with big type above it.",
+    "sector": "Gold is object paint only (bangles, chains, coins). Plum is the lenders' voice and every emphasis word. Teal is for growth figures (+46%, +90%). Brick is only for falls (a 10% fall, a breached cap).",
+    "moment": "Midday: flat, even daylight in the studio. No dusk, no glow, no spotlight drama.",
+    "hook_word": "'falls' in plum 7A1E78 on lilac (7.5:1). The claim is in indigo ink 1B1838 (about 14:1). Brick B3262F appears only for falls on slides 4–5 (5.3:1)."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0461",
+     "p0028",
+     "p0538",
+     "p0007"
+    ],
+    "how": "p0461: indigo 15173D kept close as type ink 1B1838. Magenta 982598 darkened and cooled to plum 7A1E78 for emphasis text, and lifted to A53A9E as display/object paint. F1E9E9 shifted cooler to a lilac ground EFE6F2. Its pink E491C9 refused (evening-2026-12-16 pink). p0028: FFC300 deepened and warmed to a metal gold E0A824, object paint only; its navies refused (midday-12-11 navy). p0538: teal 006D77 shifted greener and darker to gain 0F6E66; its pale aqua and peach refused. p0007: red E63946 darkened to brick B3262F for loss. Paper FBF9FC, periwinkle mist E7E3F4 and soft ink 4A4566 are mine. No seed has more than two tokens within ΔE 6."
+   },
+   "theme": "plum-room-gold-object",
+   "accent": "#E0A824",
+   "accent_text": "#7A1E78",
+   "accent_hi": "#A53A9E",
+   "counter": "#0F6E66",
+   "counter_text": "#0F6E66",
+   "counter_hi": "#0F6E66",
+   "gain": "#0F6E66",
+   "loss": "#B3262F",
+   "ground": [
+    "#FBF9FC",
+    "#EFE6F2",
+    "#E7E3F4"
+   ],
+   "base": "#FBF9FC",
+   "type": "#1B1838",
+   "type_soft": "#4A4566",
+   "scrim": "rgba(251,249,252,0.92)",
+   "hairline": "rgba(27,24,56,0.16)",
+   "roles": {
+    "lilac": {
+     "hex": "#EFE6F2",
+     "role": "The cover's studio backdrop paper (a FIELD) and a slide ground. Ink 14:1, soft 7.3:1, plum 7.5:1, brick 5.3:1, teal 4.9:1."
+    },
+    "gold": {
+     "hex": "#E0A824",
+     "role": "OBJECT paint only: the bangles, coins and chain in the pictures, and thin rule chips. Never text, never a ground."
+    },
+    "plum": {
+     "hex": "#7A1E78",
+     "role": "Every emphasis word (falls, cap, cushion), the lenders' names in charts, and the tier labels 85/80/75 as display type."
+    },
+    "brick": {
+     "hex": "#B3262F",
+     "role": "Falls and breaches only: the 10% fall and the loan crossing its cap (slides 4–5)."
+    },
+    "teal": {
+     "hex": "#0F6E66",
+     "role": "Growth figures: Muthoot gold loans +46% (C1) and IIFL +90% (I1) on slide 6."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#1B1838",
+    "wordmark": "#1B1838",
+    "date": "#1B1838",
+    "note": "Ink chrome on every slide, no box behind Swipe. Cover: the top 124 px and the claim/dek zone (y 132–720) sit on plain lilac backdrop with no object, no shadow and no gradient. The object lives below y 760."
+   },
+   "explainer": {
+    "ground": [
+     "#FBF9FC",
+     "#EFE6F2",
+     "#E7E3F4"
+    ],
+    "type": "#1B1838",
+    "type_soft": "#4A4566",
+    "accent_role": "7A1E78 for emphasis and the tier labels; B3262F only for falls",
+    "counter_role": "0F6E66 for loan-book growth",
+    "hairline": "rgba(27,24,56,0.16)"
+   },
+   "seedream": "risograph poster print in three spot inks (metallic gold E0A824, plum A53A9E, deep indigo 1B1838) on pale lilac EFE6F2 paper, coarse riso grain, slight ink misregistration, flat shapes with halftone shading, one central object, large empty paper area at the top; no text, no letters, no numbers, no logos, no people.",
+   "seedream_c": "real studio still-life photograph, seamless pale lilac EFE6F2 paper backdrop, soft even midday key light from upper left, crisp contact shadow, 90 mm macro lens at table height, shallow focus, fine film grain, warm gold E0A824 metal as the only warm colour; no text, no letters, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#EFE6F2",
+      "accent": "#E0A824"
+     },
+     "note": "Cover: a lilac studio field, a gold object on a brass balance in the lower half, ink type above, 'falls' in plum."
+    },
+    "2": {
+     "palette": {
+      "ground": "#FBF9FC",
+      "accent": "#7A1E78"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#EFE6F2",
+      "accent": "#7A1E78"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#E7E3F4",
+      "accent": "#B3262F"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#FBF9FC",
+      "accent": "#B3262F"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#EFE6F2",
+      "accent": "#0F6E66"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#E7E3F4",
+      "accent": "#7A1E78"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FBF9FC",
+      "accent": "#7A1E78"
+     }
+    }
+   },
+   "rhythm": "1 lilac field · 2 paper · 3 lilac · 4 mist · 5 paper · 6 lilac · 7 mist · 8 paper. Never the same ground twice in a row, no dark slide, all light.",
+   "rejected": "Navy and gold together (midday-2026-12-11), pink and cobalt (evening-2026-12-16), yellow ground (evening-2026-12-11), green ground (postmarket-2026-12-10), dark teal (premarket-2026-12-09). Cream, tan and espresso earth grounds (gate). Gold as a ground or as text.",
+   "approved": [
+    "#1B1838",
+    "#4A4566",
+    "#EFE6F2",
+    "#FBF9FC",
+    "#E7E3F4",
+    "#E0A824",
+    "#7A1E78",
+    "#A53A9E",
+    "#0F6E66",
+    "#B3262F",
+    "rgba(251,249,252,0.92)",
+    "rgba(27,24,56,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The gold pillar",
+     "idea": "A riso poster: a tall stack of gold bangles used as a pillar, holding up a small plain strongbox (the loan). The bottom bangles are thinning and sinking into the paper.",
+     "beats": "Gold holds the loan up. When gold weakens, the support under the loan shrinks. That is the whole story in one object.",
+     "alt": "Riso-print poster of gold bangles stacked into a pillar holding up a small indigo strongbox, with the lowest bangles thinning and sinking, on pale lilac paper.",
+     "art": {
+      "prompt": "risograph poster print: a tall column of stacked gold bangles standing upright like a pillar, holding up a small plain indigo strongbox on top; the lowest bangles look thinner and are sinking into the ground; the object sits in the lower half, the upper half is empty pale lilac EFE6F2 paper; three spot inks (metallic gold E0A824, plum A53A9E, deep indigo 1B1838), coarse riso grain, slight misregistration, halftone shading; no text, no letters, no numbers, no logos, no people.",
+      "ref": [
+       "studio/artwork/bm-20261128-191440-shots-17/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 100%"
+     },
+     "label": {
+      "text": "17 December · Midday",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "When gold *falls*,",
+       "Muthoot and IIFL",
+       "feel it."
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 960,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Gold backs every gold loan.",
+       "When gold's price falls,",
+       "that backing shrinks."
+      ],
+      "x": 60,
+      "y": 562,
+      "w": 700,
+      "size": 40,
+      "ink": "type_soft"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Seedream risograph poster",
+       "kept": "the taste sheet's riso grain, flat spot inks, and one object on an empty poster ground",
+       "fresh": "riso has not appeared in the last five posts, and a single object replaces the framed figure band"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24"
+       ],
+       "chose": null,
+       "why": "The offered pieces are character, comic and caricature scenes (Avengers, a CEO caricature, dancing portfolios). Used as the base, any of them would bring back the mascot-in-a-frame look the ledger already repeats, and none shows gold backing a loan. So I used one only as taste.",
+       "taste": {
+        "from": "20261128-191440-shots-17",
+        "took": "The editor's 'cover art' tag. It lent the poster framing: one object, a big empty ground, and type above it."
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The balance tips",
+     "idea": "A real studio photo of an old brass two-pan balance. Gold bangles and a chain sit on the pan that has swung up, because it is now the lighter side. The other pan holds a plain indigo-enamelled weight, the loan, sitting low.",
+     "beats": "The gold no longer outweighs the loan. A price fall moves the scale without anyone touching the gold. That is the LTV cap in one picture.",
+     "alt": "Studio photo on pale lilac paper of a brass two-pan balance. The pan of gold bangles has risen and the pan with a dark indigo weight has sunk.",
+     "art": {
+      "prompt": "real studio still-life photograph of an antique brass two-pan balance scale on seamless pale lilac EFE6F2 paper; the left pan holds a small heap of gold bangles and a gold chain and is tipped UP, lighter; the right pan holds one plain dark indigo enamelled cylindrical weight and is tipped DOWN; the scale fills the lower half of the frame, the upper half is empty plain backdrop; soft even midday key light from upper left, crisp contact shadow, 90 mm macro lens at table height, shallow focus, fine film grain; no text, no letters, no numbers, no engravings, no logos, no people, no hands.",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 100%"
+     },
+     "label": {
+      "text": "17 December · Midday",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "When gold *falls*,",
+       "Muthoot and IIFL",
+       "feel it."
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 960,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Gold backs every gold loan.",
+       "When gold's price falls,",
+       "that backing shrinks."
+      ],
+      "x": 60,
+      "y": 562,
+      "w": 700,
+      "size": 40,
+      "ink": "type_soft"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "the taste sheet's real-photo macro and 3D-object still lifes on seamless grounds",
+       "fresh": "a balance instead of cut-out hands with jewellery (midday-12-11). No figure, no arch, no frame band, and a lilac room instead of navy."
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-19"
+       ],
+       "chose": null,
+       "why": "The wild option is a fresh pixel medium: a real photo of the mechanism itself. No editor picture is the base.",
+       "taste": {
+        "from": "20261128-191440-shots-17",
+        "took": "one object, plain ground, and generous empty space for type"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "c",
+   "why": "The tipping balance is the news itself: gold on one side, the loan on the other, and the price moves the scale. It is literal and charged, and a child could read it. A real photograph also breaks the run of illustrated framed figures on the recent sheet."
+  },
+  "strategy": "## Idea\nGold is the floor under every gold loan. On the cover, a brass balance has tipped: the gold pan has risen, so it now weighs less than the loan. Nobody touched the gold. Only its price moved.\n\n## Why this picture\n- It shows the LTV mechanism without a number: loan divided by today's gold value (F9).\n- It is a real photo on a lilac studio sweep. It is not the navy and cut-out hands of midday-12-11, and there is no arch, frame band or mascot.\n- Type sits in the empty upper half, so it is never over busy art.\n\n## Palette story\nThe room is cool lilac and indigo, and the only warm thing is the gold, so the eye goes to the metal. Plum is the voice of risk and carries each emphasis word. Teal is only for growth. Brick appears only when something breaks (the 10% fall, the crossed cap). All grounds are light: paper, lilac and mist, rotating.\n\n## Series (what each slide carries)\n- Slide 2: the gold pan cropped tight as a photo strip at the top, with 92% (C3) and 53% in plum display type.\n- Slide 3 (character echo): the same balance, shot three times small in a row, each tipped a little further. Labels 85 / 80 / 75% sit under the pans in plum, with small ₹2.5 lakh / ₹5 lakh tier notes (F8). The caption 'it holds every day' cites F9.\n- Slide 4: the ₹75-loan worked example. The gold value falls 10% and the bar crosses its cap line, drawn in brick. Data bars are fine; no drawn figures.\n- Slide 5: the cushion thins. The same balance from above, with the gold pan's shadow shrinking.\n- Slide 6: Muthoot gold loans ₹1,93,212 cr, +46% (C1, consolidated basis only; never with C4). IIFL ₹65,729 cr, +90% (I1). Both growth figures in teal, both as of 30 Sep 2026.\n- Slide 7: the balance level again, small. RBI's cap applies since 1 April 2026 (F10).\n- Slide 8: follow card on paper, with plum emphasis.\n\n## Guards\nNo targets or ratings (F11/F12). No figures outside the verified list. Gold is never text and never a ground."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 95,
+   "chars_in": 20225,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.6,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 9798,
+        "cache_read": 15424,
+        "cache_write": 19545,
+        "total": 44773
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 44773,
+         "weight": 0.33285980000000004,
+         "detail": {
+          "input": 6,
+          "cache_read": 15424,
+          "cache_write": 19545,
+          "output": 9798
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19545,
+      "cache_read_input_tokens": 15424,
+      "output_tokens": 9798,
+      "output_tokens_details": {
+       "thinking_tokens": 3696
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 12022,
+       "ephemeral_5m_input_tokens": 7523
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9514,
+        "cache_read_input_tokens": 13723,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7523,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.33285980000000004,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9798,
+       "cacheReadInputTokens": 15424,
+       "cacheCreationInputTokens": 19545,
+       "webSearchRequests": 0,
+       "costUSD": 0.33285980000000004,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 3696,
+       "cacheCreationEphemeral5mInputTokens": 7523,
+       "cacheCreationEphemeral1hInputTokens": 12022,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No index move. The story is about a risk: gold backs every gold loan, and when gold's price falls that backing shrinks. The palette is a cool, quiet plum-lilac room with one warm gold object in it, so the gold is the only warm thing on the page.\",\"news\":\"Midday 17 Dec 2026: RBI's tiered LTV caps (85/80/75% by loan size, F8), held every day of the loan (F9), in force since 1 April 2026 (F10). Gold is ~92% of Muthoot's consolidated loans (C3) and IIFL's gold-loan AUM is up 90% YoY to ₹65,729 cr (I1).\",\"brand\":\"From the taste sheet: real studio still-life photos and 3D objects on plain seamless backdrops, plus riso and collage grain. I took the language of one object on a quiet ground with big type above it.\",\"sector\":\"Gold is object paint only (bangles, chains, coins). Plum is the lenders' voice and every emphasis word. Teal is for growth figures (+46%, +90%). Brick is only for falls (a 10% fall, a breached cap).\",\"moment\":\"Midday: flat, even daylight in the studio. No dusk, no glow, no spotlight drama.\",\"hook_word\":\"'falls' in plum 7A1E78 on lilac (7.5:1). The claim is in indigo ink 1B1838 (about 14:1). Brick B3262F appears only for falls on slides 4–5 (5.3:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0461\",\"p0028\",\"p0538\",\"p0007\"],\"how\":\"p0461: indigo 15173D kept close as type ink 1B1838. Magenta 982598 darkened and cooled to plum 7A1E78 for emphasis text, and lifted to A53A9E as display/object paint. F1E9E9 shifted cooler to a lilac ground EFE6F2. Its pink E491C9 refused (evening-2026-12-16 pink). p0028: FFC300 deepened and warmed to a metal gold E0A824, object paint only; its navies refused (midday-12-11 navy). p0538: teal 006D77 shifted greener and darker to gain 0F6E66; its pale aqua and peach refused. p0007: red E63946 darkened to brick B3262F for loss. Paper FBF9FC, periwinkle mist E7E3F4 and soft ink 4A4566 are mine. No seed has more than two tokens within ΔE 6.\"},\"theme\":\"plum-room-gold-object\",\"accent\":\"#E0A824\",\"accent_text\":\"#7A1E78\",\"accent_hi\":\"#A53A9E\",\"counter\":\"#0F6E66\",\"counter_text\":\"#0F6E66\",\"counter_hi\":\"#0F6E66\",\"gain\":\"#0F6E66\",\"loss\":\"#B3262F\",\"ground\":[\"#FBF9FC\",\"#EFE6F2\",\"#E7E3F4\"],\"base\":\"#FBF9FC\",\"type\":\"#1B1838\",\"type_soft\":\"#4A4566\",\"scrim\":\"rgba(251,249,252,0.92)\",\"hairline\":\"rgba(27,24,56,0.16)\",\"roles\":{\"lilac\":{\"hex\":\"#EFE6F2\",\"role\":\"The cover's studio backdrop paper (a FIELD) and a slide ground. Ink 14:1, soft 7.3:1, plum 7.5:1, brick 5.3:1, teal 4.9:1.\"},\"gold\":{\"hex\":\"#E0A824\",\"role\":\"OBJECT paint only: the bangles, coins and chain in the pictures, and thin rule chips. Never text, never a ground.\"},\"plum\":{\"hex\":\"#7A1E78\",\"role\":\"Every emphasis word (falls, cap, cushion), the lenders' names in charts, and the tier labels 85/80/75 as display type.\"},\"brick\":{\"hex\":\"#B3262F\",\"role\":\"Falls and breaches only: the 10% fall and the loan crossing its cap (slides 4–5).\"},\"teal\":{\"hex\":\"#0F6E66\",\"role\":\"Growth figures: Muthoot gold loans +46% (C1) and IIFL +90% (I1) on slide 6.\"}},\"chromeColors\":{\"swipe\":\"#1B1838\",\"wordmark\":\"#1B1838\",\"date\":\"#1B1838\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover: the top 124 px and the claim/dek zone (y 132–720) sit on plain lilac backdrop with no object, no shadow and no gradient. The object lives below y 760.\"},\"explainer\":{\"ground\":[\"#FBF9FC\",\"#EFE6F2\",\"#E7E3F4\"],\"type\":\"#1B1838\",\"type_soft\":\"#4A4566\",\"accent_role\":\"7A1E78 for emphasis and the tier labels; B3262F only for falls\",\"counter_role\":\"0F6E66 for loan-book growth\",\"hairline\":\"rgba(27,24,56,0.16)\"},\"seedream\":\"risograph poster print in three spot inks (metallic gold E0A824, plum A53A9E, deep indigo 1B1838) on pale lilac EFE6F2 paper, coarse riso grain, slight ink misregistration, flat shapes with halftone shading, one central object, large empty paper area at the top; no text, no letters, no numbers, no logos, no people.\",\"seedream_c\":\"real studio still-life photograph, seamless pale lilac EFE6F2 paper backdrop, soft even midday key light from upper left, crisp contact shadow, 90 mm macro lens at table height, shallow focus, fine film grain, warm gold E0A824 metal as the only warm colour; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.04:saturation=1.03:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#EFE6F2\",\"accent\":\"#E0A824\"},\"note\":\"Cover: a lilac studio field, a gold object on a brass balance in the lower half, ink type above, 'falls' in plum.\"},\"2\":{\"palette\":{\"ground\":\"#FBF9FC\",\"accent\":\"#7A1E78\"}},\"3\":{\"palette\":{\"ground\":\"#EFE6F2\",\"accent\":\"#7A1E78\"}},\"4\":{\"palette\":{\"ground\":\"#E7E3F4\",\"accent\":\"#B3262F\"}},\"5\":{\"palette\":{\"ground\":\"#FBF9FC\",\"accent\":\"#B3262F\"}},\"6\":{\"palette\":{\"ground\":\"#EFE6F2\",\"accent\":\"#0F6E66\"}},\"7\":{\"palette\":{\"ground\":\"#E7E3F4\",\"accent\":\"#7A1E78\"}},\"8\":{\"palette\":{\"ground\":\"#FBF9FC\",\"accent\":\"#7A1E78\"}}},\"rhythm\":\"1 lilac field · 2 paper · 3 lilac · 4 mist · 5 paper · 6 lilac · 7 mist · 8 paper. Never the same ground twice in a row, no dark slide, all light.\",\"rejected\":\"Navy and gold together (midday-2026-12-11), pink and cobalt (evening-2026-12-16), yellow ground (evening-2026-12-11), green ground (postmarket-2026-12-10), dark teal (premarket-2026-12-09). Cream, tan and espresso earth grounds (gate). Gold as a ground or as text.\",\"approved\":[\"#1B1838\",\"#4A4566\",\"#EFE6F2\",\"#FBF9FC\",\"#E7E3F4\",\"#E0A824\",\"#7A1E78\",\"#A53A9E\",\"#0F6E66\",\"#B3262F\",\"rgba(251,249,252,0.92)\",\"rgba(27,24,56,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The gold pillar\",\"idea\":\"A riso poster: a tall stack of gold bangles used as a pillar, holding up a small plain strongbox (the loan). The bottom bangles are thinning and sinking into the paper.\",\"beats\":\"Gold holds the loan up. When gold weakens, the support under the loan shrinks. That is the whole story in one object.\",\"alt\":\"Riso-print poster of gold bangles stacked into a pillar holding up a small indigo strongbox, with the lowest bangles thinning and sinking, on pale lilac paper.\",\"art\":{\"prompt\":\"risograph poster print: a tall column of stacked gold bangles standing upright like a pillar, holding up a small plain indigo strongbox on top; the lowest bangles look thinner and are sinking into the ground; the object sits in the lower half, the upper half is empty pale lilac EFE6F2 paper; three spot inks (metallic gold E0A824, plum A53A9E, deep indigo 1B1838), coarse riso grain, slight misregistration, halftone shading; no text, no letters, no numbers, no logos, no people.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-17/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"17 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"When gold *falls*,\",\"Muthoot and IIFL\",\"feel it.\"],\"x\":60,\"y\":222,\"w\":960,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Gold backs every gold loan.\",\"When gold's price falls,\",\"that backing shrinks.\"],\"x\":60,\"y\":562,\"w\":700,\"size\":40,\"ink\":\"type_soft\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Seedream risograph poster\",\"kept\":\"the taste sheet's riso grain, flat spot inks, and one object on an empty poster ground\",\"fresh\":\"riso has not appeared in the last five posts, and a single object replaces the framed figure band\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\"],\"chose\":null,\"why\":\"The offered pieces are character, comic and caricature scenes (Avengers, a CEO caricature, dancing portfolios). Used as the base, any of them would bring back the mascot-in-a-frame look the ledger already repeats, and none shows gold backing a loan. So I used one only as taste.\",\"taste\":{\"from\":\"20261128-191440-shots-17\",\"took\":\"The editor's 'cover art' tag. It lent the poster framing: one object, a big empty ground, and type above it.\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The balance tips\",\"idea\":\"A real studio photo of an old brass two-pan balance. Gold bangles and a chain sit on the pan that has swung up, because it is now the lighter side. The other pan holds a plain indigo-enamelled weight, the loan, sitting low.\",\"beats\":\"The gold no longer outweighs the loan. A price fall moves the scale without anyone touching the gold. That is the LTV cap in one picture.\",\"alt\":\"Studio photo on pale lilac paper of a brass two-pan balance. The pan of gold bangles has risen and the pan with a dark indigo weight has sunk.\",\"art\":{\"prompt\":\"real studio still-life photograph of an antique brass two-pan balance scale on seamless pale lilac EFE6F2 paper; the left pan holds a small heap of gold bangles and a gold chain and is tipped UP, lighter; the right pan holds one plain dark indigo enamelled cylindrical weight and is tipped DOWN; the scale fills the lower half of the frame, the upper half is empty plain backdrop; soft even midday key light from upper left, crisp contact shadow, 90 mm macro lens at table height, shallow focus, fine film grain; no text, no letters, no numbers, no engravings, no logos, no people, no hands.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"17 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"When gold *falls*,\",\"Muthoot and IIFL\",\"feel it.\"],\"x\":60,\"y\":222,\"w\":960,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Gold backs every gold loan.\",\"When gold's price falls,\",\"that backing shrinks.\"],\"x\":60,\"y\":562,\"w\":700,\"size\":40,\"ink\":\"type_soft\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"the taste sheet's real-photo macro and 3D-object still lifes on seamless grounds\",\"fresh\":\"a balance instead of cut-out hands with jewellery (midday-12-11). No figure, no arch, no frame band, and a lilac room instead of navy.\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-09\",\"20261128-191440-shots-17\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-42\",\"20261128-191440-shots-47\",\"20261130-173110-shots-19\"],\"chose\":null,\"why\":\"The wild option is a fresh pixel medium: a real photo of the mechanism itself. No editor picture is the base.\",\"taste\":{\"from\":\"20261128-191440-shots-17\",\"took\":\"one object, plain ground, and generous empty space for type\"}}}}],\"chosen\":\"c\",\"why\":\"The tipping balance is the news itself: gold on one side, the loan on the other, and the price moves the scale. It is literal and charged, and a child could read it. A real photograph also breaks the run of illustrated framed figures on the recent sheet.\"},\"strategy\":\"## Idea\\nGold is the floor under every gold loan. On the cover, a brass balance has tipped: the gold pan has risen, so it now weighs less than the loan. Nobody touched the gold. Only its price moved.\\n\\n## Why this picture\\n- It shows the LTV mechanism without a number: loan divided by today's gold value (F9).\\n- It is a real photo on a lilac studio sweep. It is not the navy and cut-out hands of midday-12-11, and there is no arch, frame band or mascot.\\n- Type sits in the empty upper half, so it is never over busy art.\\n\\n## Palette story\\nThe room is cool lilac and indigo, and the only warm thing is the gold, so the eye goes to the metal. Plum is the voice of risk and carries each emphasis word. Teal is only for growth. Brick appears only when something breaks (the 10% fall, the crossed cap). All grounds are light: paper, lilac and mist, rotating.\\n\\n## Series (what each slide carries)\\n- Slide 2: the gold pan cropped tight as a photo strip at the top, with 92% (C3) and 53% in plum display type.\\n- Slide 3 (character echo): the same balance, shot three times small in a row, each tipped a little further. Labels 85 / 80 / 75% sit under the pans in plum, with small ₹2.5 lakh / ₹5 lakh tier notes (F8). The caption 'it holds every day' cites F9.\\n- Slide 4: the ₹75-loan worked example. The gold value falls 10% and the bar crosses its cap line, drawn in brick. Data bars are fine; no drawn figures.\\n- Slide 5: the cushion thins. The same balance from above, with the gold pan's shadow shrinking.\\n- Slide 6: Muthoot gold loans ₹1,93,212 cr, +46% (C1, consolidated basis only; never with C4). IIFL ₹65,729 cr, +90% (I1). Both growth figures in teal, both as of 30 Sep 2026.\\n- Slide 7: the balance level again, small. RBI's cap applies since 1 April 2026 (F10).\\n- Slide 8: follow card on paper, with plum emphasis.\\n\\n## Guards\\nNo targets or ratings (F11/F12). No figures outside the verified list. Gold is never text and never a ground.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

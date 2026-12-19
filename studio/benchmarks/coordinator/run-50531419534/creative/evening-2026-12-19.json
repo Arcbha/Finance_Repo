@@ -1,0 +1,437 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A ports company moves inland: Essar Ports' first hub away from the sea, 769 acres at Dadri where both freight rail lines meet. This is building news, not a market move, so the palette is a calm, bright toy-model daylight with one hot coral for the containers.",
+    "news": "Evening 19 Dec 2026: Essar Ports got a Letter of Award from DMIC IITGNL (a Centre–UP joint venture) for a 769-acre multi-modal logistics hub at Dadri, Greater Noida. About ₹8,000 crore is Essar's own estimate. It can handle 1.44 million TEU a year plus 7.8 million tonnes of bulk, with 5.5 million sq ft of warehouses and 0.5 million sq ft of cold storage. Essar says about 20,000 jobs. The Eastern and Western Dedicated Freight Corridors meet at the site.",
+    "brand": "The taste sheet leans a lot on glossy soft 3D renders: clay or plastic objects on seamless pastel backdrops with one saturated hero colour (e.g. 20261128-191440-shots-25). Cover a borrows that language. None of the recent five posts used 3D, so it is fresh for the feed.",
+    "sector": "coral-orange = the shipping containers (the port's goods moving inland), used as object paint only. Slate indigo = the two freight rail lines and the structure; it becomes counter text for capacity numbers. Green = gain, used rarely (jobs, capacity), with no market rises to report.",
+    "moment": "evening edition, but no sunset: the clock is not the idea. Soft overcast studio daylight on a pale lilac-grey seamless backdrop.",
+    "hook_word": "The claim is set in ink on the lilac field (about 14:1). 'inland' is in accent_text brick-coral B23A1E on the field (about 4.6:1 at ≥ 120 px display). Container coral F0643C never carries text."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0549",
+     "p0464",
+     "p0457"
+    ],
+    "how": "p0549: slate 3D405B pushed bluer and darker to 343A6E (counter, the rail lines). Terracotta E07A5F and p0464 coral FA5C5C/FD8A6B merged into a cleaner container coral F0643C (object paint), then darkened to B23A1E for accent_text/loss. A lighter FF8A5C is the 3D highlight. p0457 FFD6A6 and p0464 FEC288 washed to a peach ground FCEAE0. Refused: p0549 cream F4F1DE and sand F2CC8F (earth grounds), sage 81B29A (mint ground rests after postmarket-2026-12-10), and p0464 yellow FBEF76 (evening-2026-12-11's mustard). Paper F5F6F8, lilac-grey ECEAF3, cover field E3E1EE, ink and soft are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "toy-diorama-coral-containers-inland",
+   "accent": "#F0643C",
+   "accent_text": "#B23A1E",
+   "accent_hi": "#FF8A5C",
+   "counter": "#343A6E",
+   "counter_text": "#343A6E",
+   "counter_hi": "#5A62A0",
+   "gain": "#1F7A55",
+   "loss": "#B23A1E",
+   "ground": [
+    "#F5F6F8",
+    "#ECEAF3",
+    "#FCEAE0"
+   ],
+   "base": "#F5F6F8",
+   "type": "#161826",
+   "type_soft": "#4A4E63",
+   "scrim": "rgba(245,246,248,0.92)",
+   "hairline": "rgba(22,24,38,0.16)",
+   "roles": {
+    "field": {
+     "hex": "#E3E1EE",
+     "role": "Cover FIELD only: the seamless lilac-grey studio backdrop of the 3D diorama (cover a) and the haze sky tint (cover c). Ink about 14:1, soft about 6.5:1. accent_text only as display ≥ 120 px. Not used as a ground on slides 2–8."
+    },
+    "container": {
+     "hex": "#F0643C",
+     "role": "OBJECT paint only: the stacked shipping containers, one chip behind a key number, the follow-card dot. Never a ground, never text."
+    },
+    "rail": {
+     "hex": "#343A6E",
+     "role": "the two freight rail lines and the crane in the art; counter_text for capacity figures (1.44 million TEU, 7.8 million tonnes, 5.5 million sq ft) on light grounds (≥ 8:1)."
+    },
+    "brick": {
+     "hex": "#B23A1E",
+     "role": "the tension word 'inland' and any caution note ('estimate', 'Essar said') as text on paper, lilac or peach (≥ 5:1 on paper, ≥ 4.6:1 on lilac and peach)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#161826",
+    "wordmark": "#161826",
+    "date": "#161826",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and bottom 120 px stay plain lilac backdrop (no track, no crane there). Cover c: the top 124 px is flat pale haze sky, so ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#F5F6F8",
+     "#ECEAF3",
+     "#FCEAE0"
+    ],
+    "type": "#161826",
+    "type_soft": "#4A4E63",
+    "accent_role": "B23A1E for the tension word and estimate/claim cautions",
+    "counter_role": "343A6E for capacity and size figures",
+    "hairline": "rgba(22,24,38,0.16)"
+   },
+   "seedream": "soft glossy 3D render, miniature toy diorama, matte clay and satin plastic materials, rounded bevelled edges, seamless pale lilac-grey studio backdrop E3E1EE, soft overcast top light with gentle ambient occlusion and soft contact shadows, isometric three-quarter view from above, tilt-shift shallow depth; containers in coral F0643C with highlights FF8A5C, rail tracks and crane in slate indigo 343A6E, small touches of white; no sunset, no dark ground, no brown, no text, no letters, no numbers, no logos, no flags, no people.",
+   "seedream_c": "real documentary photograph, low wide angle at track level, 24 mm lens, two railway freight lines curving in from left and right and meeting in front of a large inland container yard on flat open plains, stacks of coral-orange F0643C shipping containers with some slate-blue 343A6E ones, a gantry crane, soft pale overcast haze sky taking the upper half of the frame, natural colour, fine film grain; no sunset, no text, no letters, no numbers, no logos, no markings on containers, no people.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#E3E1EE",
+      "accent": "#F0643C"
+     },
+     "note": "cover a: 3D toy diorama on lilac-grey, coral containers, ink type, 'inland' in brick. cover c: track-level photo, haze sky, ink type"
+    },
+    "2": {
+     "palette": {
+      "ground": "#F5F6F8",
+      "accent": "#343A6E"
+     },
+     "note": "real photo of Prashant Ruia (assets/prashant-ruia.png); the four port names (JNPA, Mundra, Kandla, Pipavav) in counter"
+    },
+    "3": {
+     "palette": {
+      "ground": "#FCEAE0",
+      "accent": "#B23A1E"
+     },
+     "note": "'estimate' in brick; character echo: the cover's coral toy container with a blank paper tag"
+    },
+    "4": {
+     "palette": {
+      "ground": "#ECEAF3",
+      "accent": "#343A6E"
+     },
+     "note": "the two slate rail lines from the cover meeting at the hub"
+    },
+    "5": {
+     "palette": {
+      "ground": "#F5F6F8",
+      "accent": "#343A6E"
+     },
+     "note": "1.44 million TEU and 7.8 million tonnes in counter; one coral container as the unit"
+    },
+    "6": {
+     "palette": {
+      "ground": "#FCEAE0",
+      "accent": "#343A6E"
+     },
+     "note": "5.5 vs 0.5 million sq ft as two blocks, 11 to 1"
+    },
+    "7": {
+     "palette": {
+      "ground": "#ECEAF3",
+      "accent": "#B23A1E"
+     },
+     "note": "'Essar said' about 20,000 jobs, with the caution in brick"
+    },
+    "8": {
+     "palette": {
+      "ground": "#F5F6F8",
+      "accent": "#F0643C"
+     },
+     "note": "follow card, with the coral dot as object paint"
+    }
+   },
+   "rhythm": "1 lilac field · 2 paper · 3 peach · 4 lilac · 5 paper · 6 peach · 7 lilac · 8 paper. No ground repeats twice in a row, the field stays on the cover, and there is no dark slide.",
+   "rejected": "dark teal + saffron (premarket-2026-12-09), mint/sage ground (postmarket-2026-12-10), navy + gold (midday-2026-12-11), mustard yellow ground (evening-2026-12-11), cobalt + pale pink (evening-2026-12-16), cream/sand/espresso earth grounds, sunset oranges as a sky, coral as a ground or small text.",
+   "approved": [
+    "#161826",
+    "#4A4E63",
+    "#E3E1EE",
+    "#F0643C",
+    "#FF8A5C",
+    "#B23A1E",
+    "#343A6E",
+    "#5A62A0",
+    "#1F7A55",
+    "#F5F6F8",
+    "#ECEAF3",
+    "#FCEAE0",
+    "rgba(245,246,248,0.92)",
+    "rgba(22,24,38,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The toy hub inland",
+     "idea": "A miniature 3D diorama: two slate toy rail lines come in from the lower corners and meet at a square plot stacked with coral containers and a small gantry crane. It sits alone on a big empty lilac backdrop, with no sea anywhere, so the port's boxes have arrived inland.",
+     "beats": "Label → claim 'Essar Ports goes inland.' on the empty backdrop → the diorama shows two rail lines meeting at a box yard → the dek gives the size, place and price.",
+     "alt": "A glossy toy model of a container yard with coral shipping boxes and a small crane, where two slate-blue rail tracks meet, on a plain pale lilac background.",
+     "art": {
+      "prompt": "soft glossy 3D render of a miniature toy diorama: a square flat plot holding neat stacks of coral-orange shipping containers and one small slate-blue gantry crane, two slate-blue toy railway tracks entering from the lower-left and lower-right and meeting at the plot, a tiny freight train on each track, matte clay and satin plastic, rounded bevelled edges, isometric three-quarter view from above, the diorama placed in the middle of the frame between 36% and 80% of the height, the top third and the bottom 18% empty seamless pale lilac-grey studio backdrop, soft overcast top light, gentle ambient occlusion, soft contact shadows, slight tilt-shift; no sea, no water, no sunset, no text, no letters, no numbers, no logos, no markings, no flags, no people",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 55%"
+     },
+     "label": {
+      "text": "19 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Essar Ports",
+       "goes *inland*."
+      ],
+      "x": 60,
+      "y": 204,
+      "w": 960,
+      "size": 120,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Its first hub away from the sea: 769 acres",
+       "at Dadri, Greater Noida, about ₹8,000 crore,",
+       "by its own estimate."
+      ],
+      "x": 60,
+      "y": 1100,
+      "w": 960,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "glossy soft 3D toy-diorama render",
+       "kept": "the taste sheet's pastel seamless-backdrop 3D language: one saturated hero colour, rounded clay forms, lots of air",
+       "fresh": "none of the last five posts used 3D; they were all illustration or photo, so a toy-model hub is new to the feed"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24",
+        "20261130-173110-shots-25",
+        "20261130-173110-shots-26"
+       ],
+       "chose": null,
+       "why": "No offered picture shows freight, ports, rail or land. The CEO-caricature note (shots-34) suits a market-mood story, not a land award, and the real leader photo belongs on slide 2. So the cover is a Seedream picture in the taste sheet's 3D language.",
+       "taste": {
+        "from": "20261128-191440-shots-25",
+        "took": "one glossy saturated 3D object alone on a seamless pastel backdrop, soft studio light and wide empty space for type"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Where the lines meet",
+     "idea": "A real track-level photograph: two freight lines curve in from left and right and meet in front of a field of coral containers on flat plains, under a big pale haze sky. This is the literal news: the hub sits where two freight rail lines meet.",
+     "beats": "Label → claim 'Two freight lines, one hub.' on the sky → dek on the sky → the photo below shows the lines meeting at the box yard.",
+     "alt": "A low photograph along two railway lines curving together towards stacks of orange shipping containers and a crane on flat land under a pale hazy sky.",
+     "art": {
+      "prompt": "real documentary photograph, low wide angle from track level, 24 mm lens, two railway freight lines curving in from the left and the right and meeting in front of a large inland container yard on flat open plains, stacks of coral-orange and a few slate-blue shipping containers, one gantry crane, the upper 48% of the frame a soft plain pale overcast haze sky with no clouds or birds, natural colour, fine film grain; no sunset, no sea, no text, no letters, no numbers, no logos, no markings on containers, no people",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "19 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Two freight lines,",
+       "one *hub*."
+      ],
+      "x": 60,
+      "y": 200,
+      "w": 960,
+      "size": 100,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Essar Ports' first inland hub: 769 acres",
+       "at Dadri, where both freight rail lines meet.",
+       "About ₹8,000 crore, its own estimate."
+      ],
+      "x": 60,
+      "y": 430,
+      "w": 960,
+      "size": 38,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real documentary photograph (Seedream photo, no real person)",
+       "kept": "the taste sheet's single bold hero colour against a calm field",
+       "fresh": "a plain track-level photograph with a big sky; none of the recent covers is a landscape photo"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-47"
+       ],
+       "chose": null,
+       "why": "A wild option: a literal photo of the site's main fact (two freight lines meeting) rather than an editor picture.",
+       "taste": {
+        "from": "20261130-173110-shots-07",
+        "took": "a big quiet field of space over one strong subject in the lower half"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The toy diorama says 'the port's boxes have moved inland' in one look: coral containers, two rail lines and no sea. It gives clean empty backdrop above and below for huge type. The 3D language comes straight from the editor's taste and is fresh against the last five posts, which were all illustration or photo. Option c is more literal but reads like generic logistics stock."
+  },
+  "strategy": "**The idea.** Essar Ports, so far a ports-only company, wins its first hub on land: 769 acres at Dadri. The cover is a toy model of that move: coral shipping boxes stacked on a plot far from any sea, with two rail lines arriving from the two corners.\n\n**Why this picture tells the news.** Three facts sit in one object:\n- the containers = a port business\n- no water anywhere = inland\n- two tracks meeting = the Eastern and Western freight corridors converging at Dadri\n\nThe claim 'Essar Ports goes *inland*.' names the tension, and the dek gives the size, place and price (₹8,000 crore marked as Essar's own estimate).\n\n**Palette story.**\n- Coral F0643C: the boxes, object paint only.\n- Slate indigo 343A6E: the rails and structure; it also carries every capacity figure.\n- Brick B23A1E: the tension word and every caution ('estimate', 'Essar said').\n- Grounds: cool paper, lilac-grey and a soft peach. They are bright and calm, with no earth and no dark slide.\n- Rested on purpose: the teal/saffron, mint, navy/gold, mustard and cobalt/pink of the last five posts.\n\n**The series (what each slide carries from the cover).**\n- 2: the real photo of Prashant Ruia on paper. The four ports (JNPA, Mundra, Kandla, Pipavav) are set as slate text pointing to one coral dot, Dadri.\n- 3: the price is an estimate, with the word in brick (see the echo below).\n- 4: the two slate tracks from the cover, flattened into a simple meeting diagram: East line, West line, hub.\n- 5: one coral container = one teu. Show 1.44 million TEU and 7.8 million tonnes in slate.\n- 6: two blocks, 5.5 vs 0.5 million sq ft, so the eye sees roughly 11 to 1.\n- 7: 'Essar said' about 20,000 jobs. The caution is in brick, with a note that construction and permanent roles are not split.\n- 8: a follow card on paper with the coral dot.\n\n**Slide-3 character echo.** The cover's coral toy container comes back alone on peach, same 3D render, same light. A blank paper tag hangs on it (no numbers in the art). The type sets '₹8,000 crore' beside it with 'estimate' in brick, so the box is still waiting for its final bill.\n\n**Guard rails.** Containers are never a ground and coral is never text. Type sits only on plain backdrop. No sunset, because the evening clock is not the story."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 111,
+   "chars_in": 22984,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.8,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 11569,
+        "cache_read": 16783,
+        "cache_write": 20904,
+        "total": 49262
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 49262,
+         "weight": 0.3794236,
+         "detail": {
+          "input": 6,
+          "cache_read": 16783,
+          "cache_write": 20904,
+          "output": 11569
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 20904,
+      "cache_read_input_tokens": 16783,
+      "output_tokens": 11569,
+      "output_tokens_details": {
+       "thinking_tokens": 4664
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 13381,
+       "ephemeral_5m_input_tokens": 7523
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 11285,
+        "cache_read_input_tokens": 15082,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7523,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3794236,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 11569,
+       "cacheReadInputTokens": 16783,
+       "cacheCreationInputTokens": 20904,
+       "webSearchRequests": 0,
+       "costUSD": 0.3794236,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 4664,
+       "cacheCreationEphemeral5mInputTokens": 7523,
+       "cacheCreationEphemeral1hInputTokens": 13381,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A ports company moves inland: Essar Ports' first hub away from the sea, 769 acres at Dadri where both freight rail lines meet. This is building news, not a market move, so the palette is a calm, bright toy-model daylight with one hot coral for the containers.\",\"news\":\"Evening 19 Dec 2026: Essar Ports got a Letter of Award from DMIC IITGNL (a Centre–UP joint venture) for a 769-acre multi-modal logistics hub at Dadri, Greater Noida. About ₹8,000 crore is Essar's own estimate. It can handle 1.44 million TEU a year plus 7.8 million tonnes of bulk, with 5.5 million sq ft of warehouses and 0.5 million sq ft of cold storage. Essar says about 20,000 jobs. The Eastern and Western Dedicated Freight Corridors meet at the site.\",\"brand\":\"The taste sheet leans a lot on glossy soft 3D renders: clay or plastic objects on seamless pastel backdrops with one saturated hero colour (e.g. 20261128-191440-shots-25). Cover a borrows that language. None of the recent five posts used 3D, so it is fresh for the feed.\",\"sector\":\"coral-orange = the shipping containers (the port's goods moving inland), used as object paint only. Slate indigo = the two freight rail lines and the structure; it becomes counter text for capacity numbers. Green = gain, used rarely (jobs, capacity), with no market rises to report.\",\"moment\":\"evening edition, but no sunset: the clock is not the idea. Soft overcast studio daylight on a pale lilac-grey seamless backdrop.\",\"hook_word\":\"The claim is set in ink on the lilac field (about 14:1). 'inland' is in accent_text brick-coral B23A1E on the field (about 4.6:1 at ≥ 120 px display). Container coral F0643C never carries text.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0549\",\"p0464\",\"p0457\"],\"how\":\"p0549: slate 3D405B pushed bluer and darker to 343A6E (counter, the rail lines). Terracotta E07A5F and p0464 coral FA5C5C/FD8A6B merged into a cleaner container coral F0643C (object paint), then darkened to B23A1E for accent_text/loss. A lighter FF8A5C is the 3D highlight. p0457 FFD6A6 and p0464 FEC288 washed to a peach ground FCEAE0. Refused: p0549 cream F4F1DE and sand F2CC8F (earth grounds), sage 81B29A (mint ground rests after postmarket-2026-12-10), and p0464 yellow FBEF76 (evening-2026-12-11's mustard). Paper F5F6F8, lilac-grey ECEAF3, cover field E3E1EE, ink and soft are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"toy-diorama-coral-containers-inland\",\"accent\":\"#F0643C\",\"accent_text\":\"#B23A1E\",\"accent_hi\":\"#FF8A5C\",\"counter\":\"#343A6E\",\"counter_text\":\"#343A6E\",\"counter_hi\":\"#5A62A0\",\"gain\":\"#1F7A55\",\"loss\":\"#B23A1E\",\"ground\":[\"#F5F6F8\",\"#ECEAF3\",\"#FCEAE0\"],\"base\":\"#F5F6F8\",\"type\":\"#161826\",\"type_soft\":\"#4A4E63\",\"scrim\":\"rgba(245,246,248,0.92)\",\"hairline\":\"rgba(22,24,38,0.16)\",\"roles\":{\"field\":{\"hex\":\"#E3E1EE\",\"role\":\"Cover FIELD only: the seamless lilac-grey studio backdrop of the 3D diorama (cover a) and the haze sky tint (cover c). Ink about 14:1, soft about 6.5:1. accent_text only as display ≥ 120 px. Not used as a ground on slides 2–8.\"},\"container\":{\"hex\":\"#F0643C\",\"role\":\"OBJECT paint only: the stacked shipping containers, one chip behind a key number, the follow-card dot. Never a ground, never text.\"},\"rail\":{\"hex\":\"#343A6E\",\"role\":\"the two freight rail lines and the crane in the art; counter_text for capacity figures (1.44 million TEU, 7.8 million tonnes, 5.5 million sq ft) on light grounds (≥ 8:1).\"},\"brick\":{\"hex\":\"#B23A1E\",\"role\":\"the tension word 'inland' and any caution note ('estimate', 'Essar said') as text on paper, lilac or peach (≥ 5:1 on paper, ≥ 4.6:1 on lilac and peach).\"}},\"chromeColors\":{\"swipe\":\"#161826\",\"wordmark\":\"#161826\",\"date\":\"#161826\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and bottom 120 px stay plain lilac backdrop (no track, no crane there). Cover c: the top 124 px is flat pale haze sky, so ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#F5F6F8\",\"#ECEAF3\",\"#FCEAE0\"],\"type\":\"#161826\",\"type_soft\":\"#4A4E63\",\"accent_role\":\"B23A1E for the tension word and estimate/claim cautions\",\"counter_role\":\"343A6E for capacity and size figures\",\"hairline\":\"rgba(22,24,38,0.16)\"},\"seedream\":\"soft glossy 3D render, miniature toy diorama, matte clay and satin plastic materials, rounded bevelled edges, seamless pale lilac-grey studio backdrop E3E1EE, soft overcast top light with gentle ambient occlusion and soft contact shadows, isometric three-quarter view from above, tilt-shift shallow depth; containers in coral F0643C with highlights FF8A5C, rail tracks and crane in slate indigo 343A6E, small touches of white; no sunset, no dark ground, no brown, no text, no letters, no numbers, no logos, no flags, no people.\",\"seedream_c\":\"real documentary photograph, low wide angle at track level, 24 mm lens, two railway freight lines curving in from left and right and meeting in front of a large inland container yard on flat open plains, stacks of coral-orange F0643C shipping containers with some slate-blue 343A6E ones, a gantry crane, soft pale overcast haze sky taking the upper half of the frame, natural colour, fine film grain; no sunset, no text, no letters, no numbers, no logos, no markings on containers, no people.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#E3E1EE\",\"accent\":\"#F0643C\"},\"note\":\"cover a: 3D toy diorama on lilac-grey, coral containers, ink type, 'inland' in brick. cover c: track-level photo, haze sky, ink type\"},\"2\":{\"palette\":{\"ground\":\"#F5F6F8\",\"accent\":\"#343A6E\"},\"note\":\"real photo of Prashant Ruia (assets/prashant-ruia.png); the four port names (JNPA, Mundra, Kandla, Pipavav) in counter\"},\"3\":{\"palette\":{\"ground\":\"#FCEAE0\",\"accent\":\"#B23A1E\"},\"note\":\"'estimate' in brick; character echo: the cover's coral toy container with a blank paper tag\"},\"4\":{\"palette\":{\"ground\":\"#ECEAF3\",\"accent\":\"#343A6E\"},\"note\":\"the two slate rail lines from the cover meeting at the hub\"},\"5\":{\"palette\":{\"ground\":\"#F5F6F8\",\"accent\":\"#343A6E\"},\"note\":\"1.44 million TEU and 7.8 million tonnes in counter; one coral container as the unit\"},\"6\":{\"palette\":{\"ground\":\"#FCEAE0\",\"accent\":\"#343A6E\"},\"note\":\"5.5 vs 0.5 million sq ft as two blocks, 11 to 1\"},\"7\":{\"palette\":{\"ground\":\"#ECEAF3\",\"accent\":\"#B23A1E\"},\"note\":\"'Essar said' about 20,000 jobs, with the caution in brick\"},\"8\":{\"palette\":{\"ground\":\"#F5F6F8\",\"accent\":\"#F0643C\"},\"note\":\"follow card, with the coral dot as object paint\"}},\"rhythm\":\"1 lilac field · 2 paper · 3 peach · 4 lilac · 5 paper · 6 peach · 7 lilac · 8 paper. No ground repeats twice in a row, the field stays on the cover, and there is no dark slide.\",\"rejected\":\"dark teal + saffron (premarket-2026-12-09), mint/sage ground (postmarket-2026-12-10), navy + gold (midday-2026-12-11), mustard yellow ground (evening-2026-12-11), cobalt + pale pink (evening-2026-12-16), cream/sand/espresso earth grounds, sunset oranges as a sky, coral as a ground or small text.\",\"approved\":[\"#161826\",\"#4A4E63\",\"#E3E1EE\",\"#F0643C\",\"#FF8A5C\",\"#B23A1E\",\"#343A6E\",\"#5A62A0\",\"#1F7A55\",\"#F5F6F8\",\"#ECEAF3\",\"#FCEAE0\",\"rgba(245,246,248,0.92)\",\"rgba(22,24,38,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The toy hub inland\",\"idea\":\"A miniature 3D diorama: two slate toy rail lines come in from the lower corners and meet at a square plot stacked with coral containers and a small gantry crane. It sits alone on a big empty lilac backdrop, with no sea anywhere, so the port's boxes have arrived inland.\",\"beats\":\"Label → claim 'Essar Ports goes inland.' on the empty backdrop → the diorama shows two rail lines meeting at a box yard → the dek gives the size, place and price.\",\"alt\":\"A glossy toy model of a container yard with coral shipping boxes and a small crane, where two slate-blue rail tracks meet, on a plain pale lilac background.\",\"art\":{\"prompt\":\"soft glossy 3D render of a miniature toy diorama: a square flat plot holding neat stacks of coral-orange shipping containers and one small slate-blue gantry crane, two slate-blue toy railway tracks entering from the lower-left and lower-right and meeting at the plot, a tiny freight train on each track, matte clay and satin plastic, rounded bevelled edges, isometric three-quarter view from above, the diorama placed in the middle of the frame between 36% and 80% of the height, the top third and the bottom 18% empty seamless pale lilac-grey studio backdrop, soft overcast top light, gentle ambient occlusion, soft contact shadows, slight tilt-shift; no sea, no water, no sunset, no text, no letters, no numbers, no logos, no markings, no flags, no people\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 55%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Essar Ports\",\"goes *inland*.\"],\"x\":60,\"y\":204,\"w\":960,\"size\":120,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Its first hub away from the sea: 769 acres\",\"at Dadri, Greater Noida, about ₹8,000 crore,\",\"by its own estimate.\"],\"x\":60,\"y\":1100,\"w\":960,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"glossy soft 3D toy-diorama render\",\"kept\":\"the taste sheet's pastel seamless-backdrop 3D language: one saturated hero colour, rounded clay forms, lots of air\",\"fresh\":\"none of the last five posts used 3D; they were all illustration or photo, so a toy-model hub is new to the feed\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\"],\"chose\":null,\"why\":\"No offered picture shows freight, ports, rail or land. The CEO-caricature note (shots-34) suits a market-mood story, not a land award, and the real leader photo belongs on slide 2. So the cover is a Seedream picture in the taste sheet's 3D language.\",\"taste\":{\"from\":\"20261128-191440-shots-25\",\"took\":\"one glossy saturated 3D object alone on a seamless pastel backdrop, soft studio light and wide empty space for type\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Where the lines meet\",\"idea\":\"A real track-level photograph: two freight lines curve in from left and right and meet in front of a field of coral containers on flat plains, under a big pale haze sky. This is the literal news: the hub sits where two freight rail lines meet.\",\"beats\":\"Label → claim 'Two freight lines, one hub.' on the sky → dek on the sky → the photo below shows the lines meeting at the box yard.\",\"alt\":\"A low photograph along two railway lines curving together towards stacks of orange shipping containers and a crane on flat land under a pale hazy sky.\",\"art\":{\"prompt\":\"real documentary photograph, low wide angle from track level, 24 mm lens, two railway freight lines curving in from the left and the right and meeting in front of a large inland container yard on flat open plains, stacks of coral-orange and a few slate-blue shipping containers, one gantry crane, the upper 48% of the frame a soft plain pale overcast haze sky with no clouds or birds, natural colour, fine film grain; no sunset, no sea, no text, no letters, no numbers, no logos, no markings on containers, no people\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Two freight lines,\",\"one *hub*.\"],\"x\":60,\"y\":200,\"w\":960,\"size\":100,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Essar Ports' first inland hub: 769 acres\",\"at Dadri, where both freight rail lines meet.\",\"About ₹8,000 crore, its own estimate.\"],\"x\":60,\"y\":430,\"w\":960,\"size\":38,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real documentary photograph (Seedream photo, no real person)\",\"kept\":\"the taste sheet's single bold hero colour against a calm field\",\"fresh\":\"a plain track-level photograph with a big sky; none of the recent covers is a landscape photo\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-34\",\"20261128-191440-shots-42\",\"20261128-191440-shots-47\"],\"chose\":null,\"why\":\"A wild option: a literal photo of the site's main fact (two freight lines meeting) rather than an editor picture.\",\"taste\":{\"from\":\"20261130-173110-shots-07\",\"took\":\"a big quiet field of space over one strong subject in the lower half\"}}}}],\"chosen\":\"a\",\"why\":\"The toy diorama says 'the port's boxes have moved inland' in one look: coral containers, two rail lines and no sea. It gives clean empty backdrop above and below for huge type. The 3D language comes straight from the editor's taste and is fresh against the last five posts, which were all illustration or photo. Option c is more literal but reads like generic logistics stock.\"},\"strategy\":\"**The idea.** Essar Ports, so far a ports-only company, wins its first hub on land: 769 acres at Dadri. The cover is a toy model of that move: coral shipping boxes stacked on a plot far from any sea, with two rail lines arriving from the two corners.\\n\\n**Why this picture tells the news.** Three facts sit in one object:\\n- the containers = a port business\\n- no water anywhere = inland\\n- two tracks meeting = the Eastern and Western freight corridors converging at Dadri\\n\\nThe claim 'Essar Ports goes *inland*.' names the tension, and the dek gives the size, place and price (₹8,000 crore marked as Essar's own estimate).\\n\\n**Palette story.**\\n- Coral F0643C: the boxes, object paint only.\\n- Slate indigo 343A6E: the rails and structure; it also carries every capacity figure.\\n- Brick B23A1E: the tension word and every caution ('estimate', 'Essar said').\\n- Grounds: cool paper, lilac-grey and a soft peach. They are bright and calm, with no earth and no dark slide.\\n- Rested on purpose: the teal/saffron, mint, navy/gold, mustard and cobalt/pink of the last five posts.\\n\\n**The series (what each slide carries from the cover).**\\n- 2: the real photo of Prashant Ruia on paper. The four ports (JNPA, Mundra, Kandla, Pipavav) are set as slate text pointing to one coral dot, Dadri.\\n- 3: the price is an estimate, with the word in brick (see the echo below).\\n- 4: the two slate tracks from the cover, flattened into a simple meeting diagram: East line, West line, hub.\\n- 5: one coral container = one teu. Show 1.44 million TEU and 7.8 million tonnes in slate.\\n- 6: two blocks, 5.5 vs 0.5 million sq ft, so the eye sees roughly 11 to 1.\\n- 7: 'Essar said' about 20,000 jobs. The caution is in brick, with a note that construction and permanent roles are not split.\\n- 8: a follow card on paper with the coral dot.\\n\\n**Slide-3 character echo.** The cover's coral toy container comes back alone on peach, same 3D render, same light. A blank paper tag hangs on it (no numbers in the art). The type sets '₹8,000 crore' beside it with 'estimate' in brick, so the box is still waiting for its final bill.\\n\\n**Guard rails.** Containers are never a ground and coral is never text. Type sits only on plain backdrop. No sunset, because the evening clock is not the story.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

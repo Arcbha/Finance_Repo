@@ -1,0 +1,149 @@
+{
+ "run": "run-50531419534",
+ "label": "C3 \u00b7 base vs taste rule, engine settles bookkeeping, seed-clash detail, browser ",
+ "posts": [
+  {
+   "slug": "premarket-2026-12-16",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 94,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 15357,
+    "cache_write": 19481,
+    "output": 9971
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "premarket-2026-12-17",
+   "calls": 2,
+   "problems": 0,
+   "first_pass": false,
+   "first_problems": [
+    "Seed copied whole \u00b7 p0538 (3 tokens) \u2014 reshape it: keep at most 2 of its colours, build the rest from the story [ground[0] #FAFBFC is \u0394E 3.7 from p0538's #EDF6F9; ground[1] #E3F4F4 is \u0394E 3.5 from p0538's #EDF6F9; ground[2] #EEF0F2 is \u0394E 2.9 from p0538's #EDF6F9; base #FAFBFC is \u0394E 3.7 from p0538's #EDF6F9: move all but two of these \u2265 \u0394E 6 away]"
+   ],
+   "seconds": 154,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 16085,
+    "cache_write": 28007,
+    "output": 17911
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "postmarket-2026-12-16",
+   "calls": 2,
+   "problems": 0,
+   "first_pass": false,
+   "first_problems": [
+    "Seed copied whole \u00b7 p0461 (3 tokens), p0469 (3 tokens) \u2014 reshape it: keep at most 2 of its colours, build the rest from the story [ground[0] #FAF9FC is \u0394E 5.9 from p0461's #F1E9E9; ground[1] #F3EEF7 is \u0394E 5.0 from p0461's #F1E9E9; ground[2] #F8ECF1 is \u0394E 3.3 from p0461's #F1E9E9; base #FAF9FC is \u0394E 5.9 from p0461's #F1E9E9; ground[0] #FAF9FC is \u0394E 2.2 from p0469's #F5F5F5; ground[1] #F3EEF7 is \u0394E 5.3 from p0469's #F5F5F5; ground[2] #F8ECF1 is \u0394E 5.4 from p0469's #F5F5F5; base #FAF9FC is \u0394E 2.2 from p0469's #F5F5F5: move all but two of these \u2265 \u0394E 6 away]"
+   ],
+   "seconds": 154,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 15733,
+    "cache_write": 27810,
+    "output": 18000
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "postmarket-2026-12-17",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 105,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 14128,
+    "cache_write": 18255,
+    "output": 10867
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "midday-2026-12-17",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 96,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 15424,
+    "cache_write": 19545,
+    "output": 9798
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "evening-2026-12-10",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 125,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 15006,
+    "cache_write": 19199,
+    "output": 12721
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "evening-2026-12-16",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 92,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 14994,
+    "cache_write": 19115,
+    "output": 9537
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "evening-2026-12-19",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 113,
+   "claude_pct": 0.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 16783,
+    "cache_write": 20904,
+    "output": 11569
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "first_pass_rate": 0.75,
+ "verdict": "PASS",
+ "consumption": "measured"
+}

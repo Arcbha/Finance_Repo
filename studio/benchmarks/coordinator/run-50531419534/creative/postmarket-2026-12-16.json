@@ -1,0 +1,528 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A broad red close with a shock behind it. A partner stopped answering, so the colour is a cool ghost-hour lilac and violet, not a hot alarm red. Berry marks the falls, and one teal stands for the steel that held.",
+    "news": "Post-market 16 Dec: Sensex 83,598, −861 pts, −1.02%; Nifty 50 25,647, −0.96%; Bank Nifty −1.30%; India VIX 14.57, +2.25%; declines 1,935 vs advances 1,149; India–EU investment pact not concluded; US 10-yr >4.85%; Nifty PSU Bank −3.6%, Nifty IT −2.8%; steel held (Jindal +1.3%, Tata +1.2%).",
+    "brand": "Editor bookmark 20261128-191440-shots-02 (the cartoon ghost poster; the editor's note says 'for negative news or getting Booed by'). It gives the cover its base picture and the series its one character: a white sheet-ghost drawn with flat shapes and a heavy outline.",
+    "sector": "berry = every fall (PSU banks, IT, Bank of Maharashtra, the indices); teal = the one thing that held (steel, the FII buying); violet = the EU-pact thread, used as emphasis and object paint only.",
+    "moment": "post-market at dusk, but I left out the sunset: a pale violet ghost-hour light with flat, even tones and no orange sky.",
+    "hook_word": "'ghosted' is set in accent_text violet 7A1F86 on the lilac field EEE5F8 (about 8.3:1). Claim ink 1C1A2B on EEE5F8 is about 14:1. The −861 and the other falls are berry B8195F (about 5.4:1). Teal 0F6E6A for steel is about 5.1:1."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0461",
+     "p0473",
+     "p0470"
+    ],
+    "how": "p0461: violet 982598 deepened to 7A1F86 (accent_text); orchid E491C9 cooled and lifted to C98BDB (object paint); its F1E9E9 ground was refused for a deeper, cooler lilac EEE5F8; its navy 15173D was refused for a warmer ink 1C1A2B. p0473: hot pink F13E93 darkened to berry B8195F (loss) and kept mid-tone as D94C8A (accent_hi object paint); its yellow FAFFCB was refused. p0470: 3B7597 turned to teal 0F6E6A (gain/counter); its mint 5DF8D8 was refused. Paper FCFCFF, lilac EEE5F8, blush F9DDEA and soft ink 4A4660 are mine. Every ground sits ≥ ΔE 6 from p0461's F1E9E9; only the paper (base and ground[0], one colour) sits near p0469's F5F5F5."
+   },
+   "theme": "ghost-hour-lilac-berry",
+   "accent": "#C98BDB",
+   "accent_text": "#7A1F86",
+   "accent_hi": "#D94C8A",
+   "counter": "#0F6E6A",
+   "counter_text": "#0F6E6A",
+   "counter_hi": "#2E8F88",
+   "gain": "#0F6E6A",
+   "loss": "#B8195F",
+   "ground": [
+    "#FCFCFF",
+    "#EEE5F8",
+    "#F9DDEA"
+   ],
+   "base": "#FCFCFF",
+   "type": "#1C1A2B",
+   "type_soft": "#4A4660",
+   "scrim": "rgba(252,252,255,0.92)",
+   "hairline": "rgba(28,26,43,0.16)",
+   "roles": {
+    "lilac": {
+     "hex": "#EEE5F8",
+     "role": "cover field behind the type and a later-slide ground; ink 14:1, soft 7.5:1, berry 5.4:1, teal 5.1:1."
+    },
+    "orchid": {
+     "hex": "#C98BDB",
+     "role": "OBJECT paint only: the ghost's glow, one chip behind the date label (ink about 7:1), and the pact thread in charts. Never small text, never a ground."
+    },
+    "berry": {
+     "hex": "#B8195F",
+     "role": "every fall as text (−861, −1.02%, PSU Bank −3.6%, IT −2.8%, BoM −9.0%) on light grounds (≥ 5.2:1)."
+    },
+    "teal": {
+     "hex": "#0F6E6A",
+     "role": "rises only: steel +1.2/+1.3%, Nifty Metal +0.75% (labelled as the DRV figure), FII +₹1,068 cr."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#1C1A2B",
+    "wordmark": "#1C1A2B",
+    "date": "#1C1A2B",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px must be flat poster ground after the crop, with no ghost or lettering. Cover c: the top 124 px stays plain lilac backdrop paper."
+   },
+   "explainer": {
+    "ground": [
+     "#FCFCFF",
+     "#EEE5F8",
+     "#F9DDEA"
+    ],
+    "type": "#1C1A2B",
+    "type_soft": "#4A4660",
+    "accent_role": "B8195F for falls",
+    "counter_role": "0F6E6A for rises (steel, FII)",
+    "hairline": "rgba(28,26,43,0.16)"
+   },
+   "seedream": "flat graphic cartoon poster, a simple white sheet-ghost with a heavy black outline and round hollow eyes, flat cel colour with no gradients, slight screen-print grain and misregistration, pale lilac EEE5F8 field, orchid C98BDB glow, berry D94C8A accents; no text, no letters, no logos, no flags, no numbers.",
+   "seedream_c": "real studio photograph of a long empty negotiation table, one chair draped in a plain white sheet like a ghost, an unsigned closed folder and a capped pen in front of it, the opposite chair pushed back and empty, seamless pale lilac EEE5F8 backdrop, soft single top-left key light with a crisp contact shadow, 50 mm lens at table height, fine film grain, one berry D94C8A water glass; no text, no letters, no logos, no flags, no people, no hands.",
+   "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#EEE5F8",
+      "accent": "#7A1F86"
+     },
+     "note": "cover a: the editor's ghost poster, cropped close; claim in ink with 'ghosted' in violet. Cover c: the sheet-draped chair at the empty table."
+    },
+    "2": {
+     "palette": {
+      "ground": "#FCFCFF",
+      "accent": "#B8195F"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#EEE5F8",
+      "accent": "#7A1F86"
+     },
+     "note": "the ghost echo: a small cut-out of the cover ghost beside the 'one of them new' reason (the EU pact)."
+    },
+    "4": {
+     "palette": {
+      "ground": "#F9DDEA",
+      "accent": "#0F6E6A"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#FCFCFF",
+      "accent": "#B8195F"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#EEE5F8",
+      "accent": "#0F6E6A"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#F9DDEA",
+      "accent": "#7A1F86"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FCFCFF",
+      "accent": "#B8195F"
+     }
+    }
+   },
+   "rhythm": "1 lilac art · 2 paper · 3 lilac · 4 blush · 5 paper · 6 lilac · 7 blush · 8 paper. No ground runs twice in a row, there are no dark slides, and there is no dark/light alternation.",
+   "rejected": "butter yellow (evening-2026-12-11), navy/blue-grey (midday-2026-12-11), mint with tomato red (postmarket-2026-12-10), dark teal with mustard (premarket-2026-12-09), pale blue with orange-red (premarket-2026-12-08), cream/tan/espresso earth grounds, near-black noir, a sunset sky, and bears (bear cover on 12-10).",
+   "approved": [
+    "#1C1A2B",
+    "#4A4660",
+    "#FCFCFF",
+    "#EEE5F8",
+    "#F9DDEA",
+    "#C98BDB",
+    "#7A1F86",
+    "#D94C8A",
+    "#B8195F",
+    "#0F6E6A",
+    "#2E8F88",
+    "rgba(252,252,255,0.92)",
+    "rgba(28,26,43,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Ghosted",
+     "idea": "India sat waiting for the EU, and the pact never came. The editor's ghost poster carries the word on the cover: India was ghosted, and the Sensex paid 861 points for it.",
+     "beats": "Read the ghost first, then the word 'ghosted', then the 861 fall, then the dek's plain explanation.",
+     "alt": "A cartoon white sheet-ghost on a flat poster field, under the headline 'The EU pact ghosted India. The Sensex fell 861.'",
+     "art": {
+      "src": "studio/artwork/bm-20261128-191440-shots-02/01.jpg",
+      "position": "50% 90%"
+     },
+     "label": {
+      "text": "16 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "The EU pact",
+       "*ghosted* India.",
+       "The Sensex",
+       "fell 861."
+      ],
+      "x": 60,
+      "y": 204,
+      "w": 900,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "India–EU investment talks",
+       "ended with no deal.",
+       "Every index fell."
+      ],
+      "x": 60,
+      "y": 1100,
+      "w": 520,
+      "size": 38,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "reimagine",
+      "language": {
+       "medium": "the editor's flat cartoon poster: a white sheet-ghost with a heavy outline and screen-print grain",
+       "kept": "the ghost figure, its outline and grain, exactly as the pixels are",
+       "fresh": "a tighter, lower crop that drops the poster's own lettering out of frame and leaves flat ground at the top for our claim"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-19"
+       ],
+       "chose": "studio/artwork/bm-20261128-191440-shots-02/01.jpg",
+       "why": "The editor tagged it 'for negative news or getting Booed by'. A ghost is a direct picture of 'ghosted': the partner who stopped answering. It gives the news literally and as a charged metaphor, and no ghost has appeared on the recent sheet.",
+       "taste": null
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The empty chair",
+     "idea": "Here the photo tells the news without a cartoon: a real negotiation table where the other side never sat down. One chair is draped in a white sheet, and the folder is closed and unsigned.",
+     "beats": "Read the sheet-draped chair first, then the unsigned folder, then the claim, then the 861.",
+     "alt": "A studio photo of an empty negotiation table: one chair covered in a white sheet like a ghost, a closed folder and a capped pen, on a pale lilac backdrop.",
+     "art": {
+      "prompt": "real studio photograph of a long empty negotiation table, one chair draped in a plain white sheet like a ghost, an unsigned closed folder and a capped pen in front of it, the opposite chair pushed back and empty, seamless pale lilac backdrop, soft single top-left key light, crisp contact shadow, 50 mm lens at table height, fine film grain, one berry-pink water glass, generous empty backdrop in the upper half; no text, no letters, no logos, no flags, no people, no hands.",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 70%"
+     },
+     "label": {
+      "text": "16 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "The EU pact",
+       "*ghosted* India.",
+       "The Sensex",
+       "fell 861."
+      ],
+      "x": 60,
+      "y": 204,
+      "w": 900,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "India–EU investment talks",
+       "ended with no deal.",
+       "Every index fell."
+      ],
+      "x": 60,
+      "y": 1100,
+      "w": 520,
+      "size": 38,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "the ghost as the idea, carried by a white sheet",
+       "fresh": "a photographic table scene with a pale lilac backdrop; no cartoon"
+      },
+      "artwork": {
+       "offered": [
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-47"
+       ],
+       "chose": null,
+       "why": "This is the wild option: a pixel photograph, so no editor picture is the base.",
+       "taste": {
+        "from": "20261128-191440-shots-02",
+        "took": "the sheet-ghost silhouette, turned into a real draped chair"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The editor's own ghost bookmark carries the word 'ghosted' at a glance, keeps the cover in the house taste (most posts take an editor picture as the base), and gives the series a character to echo. Option c stands as the photographic fallback if the crop cannot clear the poster's lettering."
+  },
+  "strategy": "**Idea:** *Ghosted.* India waited at the table and the EU never answered; the Sensex fell 861 points the same day.\n\n**Why this picture:** The editor tagged the ghost bookmark for negative news and getting booed. A sheet-ghost reads as 'ghosted' at a glance, so the cover gives the context before the type does. Option c makes the same joke as a real photograph: a sheet-draped chair at an empty negotiation table.\n\n**Palette story:** Ghost-hour lilac instead of alarm red.\n- p0461 violet, deepened, marks the pact thread ('ghosted' and the pact slides).\n- p0473 pink, darkened to berry, marks every fall.\n- p0470 blue, turned to teal, marks the one thing that held (steel) and the FII buying.\n- Grounds rotate paper, lilac and blush. The recent grounds all rest: butter yellow, navy, mint, dark teal and pale blue.\n\n**Series, slide by slide:**\n- 2: index table on paper. All the falls in berry, and VIX +2.25% also in berry as 'fear up'. Breadth shown as a 1,935 vs 1,149 bar.\n- 3: four reasons on lilac. The EU pact is the 'new' one and gets violet plus the ghost echo. US 10-yr >4.85% and Nasdaq −1% are in ink.\n- 4: sector bars on blush. PSU Bank −3.6% and IT −2.8% in berry; steel in teal, with Metal +0.75% labelled as the DRV figure.\n- 5: Bank of Maharashtra on paper. −12% intraday to ₹92.30, then a close of 94.85 (−9.0%), both in berry. Show it as a simple intraday drop line.\n- 6: five moves on lilac: the Happiest Minds swap (25 for 81), the GAIL interim dividend, FII +₹1,068 cr in teal and DII −₹2,476 cr in berry.\n- 7: what has to change, on blush: the EU pact leg (violet) and the US 10-yr (ink).\n- 8: follow card on paper, with the ghost waving from a corner.\n\n**Slide-3 character echo:** A small cut-out of the cover ghost from the same pixels, never redrawn. It sits beside the EU-pact reason, as if it has just left the room. It appears only on slides 3 and 8, so it stays a wink rather than wallpaper.\n\n**Rules kept:** No bear (it was on the 12-10 cover), no sunset, no dark slides. No text over the ghost: the claim sits on flat poster ground and the dek has a scrim if the crop runs busy."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 78,
+   "chars_in": 19086,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.3,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 8309,
+        "cache_read": 15084,
+        "cache_write": 19211,
+        "total": 42610
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 42610,
+         "weight": 0.30032179999999997,
+         "detail": {
+          "input": 6,
+          "cache_read": 15084,
+          "cache_write": 19211,
+          "output": 8309
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19211,
+      "cache_read_input_tokens": 15084,
+      "output_tokens": 8309,
+      "output_tokens_details": {
+       "thinking_tokens": 2302
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 11682,
+       "ephemeral_5m_input_tokens": 7529
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 8019,
+        "cache_read_input_tokens": 13383,
+        "cache_creation_input_tokens": 7529,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7529,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.30032179999999997,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8309,
+       "cacheReadInputTokens": 15084,
+       "cacheCreationInputTokens": 19211,
+       "webSearchRequests": 0,
+       "costUSD": 0.30032179999999997,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2302,
+       "cacheCreationEphemeral5mInputTokens": 7529,
+       "cacheCreationEphemeral1hInputTokens": 11682,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "Seed copied whole · p0461 (3 tokens), p0469 (3 tokens) — reshape it: keep at most 2 of its colours, build the rest from the story [ground[0] #FAF9FC is ΔE 5.9 from p0461's #F1E9E9; ground[1] #F3EEF7 is ΔE 5.0 from p0461's #F1E9E9; ground[2] #F8ECF1 is ΔE 3.3 from p0461's #F1E9E9; base #FAF9FC is ΔE 5.9 from p0461's #F1E9E9; ground[0] #FAF9FC is ΔE 2.2 from p0469's #F5F5F5; ground[1] #F3EEF7 is ΔE 5.3 from p0469's #F5F5F5; ground[2] #F8ECF1 is ΔE 5.4 from p0469's #F5F5F5; base #FAF9FC is ΔE 2.2 from p0469's #F5F5F5: move all but two of these ≥ ΔE 6 away]"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 74,
+   "chars_in": 13975,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.2,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 9691,
+        "cache_read": 649,
+        "cache_write": 8599,
+        "total": 18941
+       },
+       "turns": 1,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 18941,
+         "weight": 0.26274980000000003,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 8599,
+          "output": 9691
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8599,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 9691,
+      "output_tokens_details": {
+       "thinking_tokens": 3701
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8599,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 9691,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 8599,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 8599
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.26274980000000003,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 9691,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 8599,
+       "webSearchRequests": 0,
+       "costUSD": 0.26274980000000003,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 3701,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 8599,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A broad red close with a shock behind it. A partner stopped answering, so the colour is a cool ghost-hour lilac and violet, not a hot alarm red. Berry marks the falls, and one teal stands for the steel that held.\",\"news\":\"Post-market 16 Dec: Sensex 83,598, −861 pts, −1.02%; Nifty 50 25,647, −0.96%; Bank Nifty −1.30%; India VIX 14.57, +2.25%; declines 1,935 vs advances 1,149; India–EU investment pact not concluded; US 10-yr >4.85%; Nifty PSU Bank −3.6%, Nifty IT −2.8%; steel held (Jindal +1.3%, Tata +1.2%).\",\"brand\":\"Editor bookmark 20261128-191440-shots-02 (the cartoon ghost poster; the editor's note says 'for negative news or getting Booed by'). It gives the cover its base picture and the series its one character: a white sheet-ghost drawn with flat shapes and a heavy outline.\",\"sector\":\"berry = every fall (PSU banks, IT, Bank of Maharashtra, the indices); teal = the one thing that held (steel, the FII buying); violet = the EU-pact thread, used as emphasis and object paint only.\",\"moment\":\"post-market at dusk, but I left out the sunset: a pale violet ghost-hour light with flat, even tones and no orange sky.\",\"hook_word\":\"'ghosted' is set in accent_text violet 7A1F86 on the pale field (about 8.4:1). Claim ink 1C1A2B on F3EEF7 is about 15:1. The −861 and the other falls are berry B8195F (about 5.8:1). Teal 0F6E6A for steel is about 5.5:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0461\",\"p0473\",\"p0470\"],\"how\":\"p0461: violet 982598 deepened to 7A1F86 (accent_text); orchid E491C9 cooled and lifted to C98BDB (object paint); F1E9E9 shifted toward lilac F3EEF7 (ground); its navy 15173D was refused for a warmer ink 1C1A2B. p0473: hot pink F13E93 darkened to berry B8195F (loss) and kept mid-tone as D94C8A (accent_hi object paint); its yellow FAFFCB was refused. p0470: 3B7597 turned to teal 0F6E6A (gain/counter); its mint 5DF8D8 was refused. Paper FAF9FC, blush F8ECF1 and soft ink 4A4660 are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"ghost-hour-lilac-berry\",\"accent\":\"#C98BDB\",\"accent_text\":\"#7A1F86\",\"accent_hi\":\"#D94C8A\",\"counter\":\"#0F6E6A\",\"counter_text\":\"#0F6E6A\",\"counter_hi\":\"#2E8F88\",\"gain\":\"#0F6E6A\",\"loss\":\"#B8195F\",\"ground\":[\"#FAF9FC\",\"#F3EEF7\",\"#F8ECF1\"],\"base\":\"#FAF9FC\",\"type\":\"#1C1A2B\",\"type_soft\":\"#4A4660\",\"scrim\":\"rgba(250,249,252,0.92)\",\"hairline\":\"rgba(28,26,43,0.16)\",\"roles\":{\"lilac\":{\"hex\":\"#F3EEF7\",\"role\":\"cover field behind the type and a later-slide ground; ink 15:1, soft 8:1, berry 5.8:1, teal 5.5:1.\"},\"orchid\":{\"hex\":\"#C98BDB\",\"role\":\"OBJECT paint only: the ghost's glow, one chip behind the date label (ink about 7:1), and the pact thread in charts. Never small text, never a ground.\"},\"berry\":{\"hex\":\"#B8195F\",\"role\":\"every fall as text (−861, −1.02%, PSU Bank −3.6%, IT −2.8%, BoM −9.0%) on light grounds (≥ 5.3:1).\"},\"teal\":{\"hex\":\"#0F6E6A\",\"role\":\"rises only: steel +1.2/+1.3%, Nifty Metal +0.75% (labelled as the DRV figure), FII +₹1,068 cr.\"}},\"chromeColors\":{\"swipe\":\"#1C1A2B\",\"wordmark\":\"#1C1A2B\",\"date\":\"#1C1A2B\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px must be flat poster ground after the crop, with no ghost or lettering. Cover c: the top 124 px stays plain lilac backdrop paper.\"},\"explainer\":{\"ground\":[\"#FAF9FC\",\"#F3EEF7\",\"#F8ECF1\"],\"type\":\"#1C1A2B\",\"type_soft\":\"#4A4660\",\"accent_role\":\"B8195F for falls\",\"counter_role\":\"0F6E6A for rises (steel, FII)\",\"hairline\":\"rgba(28,26,43,0.16)\"},\"seedream\":\"flat graphic cartoon poster, a simple white sheet-ghost with a heavy black outline and round hollow eyes, flat cel colour with no gradients, slight screen-print grain and misregistration, pale lilac F3EEF7 field, orchid C98BDB glow, berry D94C8A accents; no text, no letters, no logos, no flags, no numbers.\",\"seedream_c\":\"real studio photograph of a long empty negotiation table, one chair draped in a plain white sheet like a ghost, an unsigned closed folder and a capped pen in front of it, the opposite chair pushed back and empty, seamless pale lilac F3EEF7 backdrop, soft single top-left key light with a crisp contact shadow, 50 mm lens at table height, fine film grain, one berry D94C8A water glass; no text, no letters, no logos, no flags, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.04:saturation=1.03:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#F3EEF7\",\"accent\":\"#7A1F86\"},\"note\":\"cover a: the editor's ghost poster, cropped close; claim in ink with 'ghosted' in violet. Cover c: the sheet-draped chair at the empty table.\"},\"2\":{\"palette\":{\"ground\":\"#FAF9FC\",\"accent\":\"#B8195F\"}},\"3\":{\"palette\":{\"ground\":\"#F3EEF7\",\"accent\":\"#7A1F86\"},\"note\":\"the ghost echo: a small cut-out of the cover ghost beside the 'one of them new' reason (the EU pact).\"},\"4\":{\"palette\":{\"ground\":\"#F8ECF1\",\"accent\":\"#0F6E6A\"}},\"5\":{\"palette\":{\"ground\":\"#FAF9FC\",\"accent\":\"#B8195F\"}},\"6\":{\"palette\":{\"ground\":\"#F3EEF7\",\"accent\":\"#0F6E6A\"}},\"7\":{\"palette\":{\"ground\":\"#F8ECF1\",\"accent\":\"#7A1F86\"}},\"8\":{\"palette\":{\"ground\":\"#FAF9FC\",\"accent\":\"#B8195F\"}}},\"rhythm\":\"1 lilac art · 2 paper · 3 lilac · 4 blush · 5 paper · 6 lilac · 7 blush · 8 paper. No ground runs twice in a row, there are no dark slides, and there is no dark/light alternation.\",\"rejected\":\"butter yellow (evening-2026-12-11), navy/blue-grey (midday-2026-12-11), mint with tomato red (postmarket-2026-12-10), dark teal with mustard (premarket-2026-12-09), pale blue with orange-red (premarket-2026-12-08), cream/tan/espresso earth grounds, near-black noir, a sunset sky, and bears (bear cover on 12-10).\",\"approved\":[\"#1C1A2B\",\"#4A4660\",\"#FAF9FC\",\"#F3EEF7\",\"#F8ECF1\",\"#C98BDB\",\"#7A1F86\",\"#D94C8A\",\"#B8195F\",\"#0F6E6A\",\"#2E8F88\",\"rgba(250,249,252,0.92)\",\"rgba(28,26,43,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Ghosted\",\"idea\":\"India sat waiting for the EU, and the pact never came. The editor's ghost poster carries the word on the cover: India was ghosted, and the Sensex paid 861 points for it.\",\"beats\":\"Read the ghost first, then the word 'ghosted', then the 861 fall, then the dek's plain explanation.\",\"alt\":\"A cartoon white sheet-ghost on a flat poster field, under the headline 'The EU pact ghosted India. The Sensex fell 861.'\",\"art\":{\"src\":\"studio/artwork/bm-20261128-191440-shots-02/01.jpg\",\"position\":\"50% 90%\"},\"label\":{\"text\":\"16 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"The EU pact\",\"*ghosted* India.\",\"The Sensex\",\"fell 861.\"],\"x\":60,\"y\":204,\"w\":900,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"India–EU investment talks\",\"ended with no deal.\",\"Every index fell.\"],\"x\":60,\"y\":1100,\"w\":520,\"size\":38,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"reimagine\",\"language\":{\"medium\":\"the editor's flat cartoon poster: a white sheet-ghost with a heavy outline and screen-print grain\",\"kept\":\"the ghost figure, its outline and grain, exactly as the pixels are\",\"fresh\":\"a tighter, lower crop that drops the poster's own lettering out of frame and leaves flat ground at the top for our claim\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-02\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\"],\"chose\":\"studio/artwork/bm-20261128-191440-shots-02/01.jpg\",\"why\":\"The editor tagged it 'for negative news or getting Booed by'. A ghost is a direct picture of 'ghosted': the partner who stopped answering. It gives the news literally and as a charged metaphor, and no ghost has appeared on the recent sheet.\",\"taste\":null}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The empty chair\",\"idea\":\"Here the photo tells the news without a cartoon: a real negotiation table where the other side never sat down. One chair is draped in a white sheet, and the folder is closed and unsigned.\",\"beats\":\"Read the sheet-draped chair first, then the unsigned folder, then the claim, then the 861.\",\"alt\":\"A studio photo of an empty negotiation table: one chair covered in a white sheet like a ghost, a closed folder and a capped pen, on a pale lilac backdrop.\",\"art\":{\"prompt\":\"real studio photograph of a long empty negotiation table, one chair draped in a plain white sheet like a ghost, an unsigned closed folder and a capped pen in front of it, the opposite chair pushed back and empty, seamless pale lilac backdrop, soft single top-left key light, crisp contact shadow, 50 mm lens at table height, fine film grain, one berry-pink water glass, generous empty backdrop in the upper half; no text, no letters, no logos, no flags, no people, no hands.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 70%\"},\"label\":{\"text\":\"16 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"The EU pact\",\"*ghosted* India.\",\"The Sensex\",\"fell 861.\"],\"x\":60,\"y\":204,\"w\":900,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"India–EU investment talks\",\"ended with no deal.\",\"Every index fell.\"],\"x\":60,\"y\":1100,\"w\":520,\"size\":38,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"the ghost as the idea, carried by a white sheet\",\"fresh\":\"a photographic table scene with a pale lilac backdrop; no cartoon\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-02\",\"20261128-191440-shots-47\"],\"chose\":null,\"why\":\"This is the wild option: a pixel photograph, so no editor picture is the base.\",\"taste\":{\"from\":\"20261128-191440-shots-02\",\"took\":\"the sheet-ghost silhouette, turned into a real draped chair\"}}}}],\"chosen\":\"a\",\"why\":\"The editor's own ghost bookmark carries the word 'ghosted' at a glance, keeps the cover in the house taste (most posts take an editor picture as the base), and gives the series a character to echo. Option c stands as the photographic fallback if the crop cannot clear the poster's lettering.\"},\"strategy\":\"**Idea:** *Ghosted.* India waited at the table and the EU never answered; the Sensex fell 861 points the same day.\\n\\n**Why this picture:** The editor tagged the ghost bookmark for negative news and getting booed. A sheet-ghost reads as 'ghosted' at a glance, so the cover gives the context before the type does. Option c makes the same joke as a real photograph: a sheet-draped chair at an empty negotiation table.\\n\\n**Palette story:** Ghost-hour lilac instead of alarm red.\\n- p0461 violet, deepened, marks the pact thread ('ghosted' and the pact slides).\\n- p0473 pink, darkened to berry, marks every fall.\\n- p0470 blue, turned to teal, marks the one thing that held (steel) and the FII buying.\\n- Grounds rotate paper, lilac and blush. The recent grounds all rest: butter yellow, navy, mint, dark teal and pale blue.\\n\\n**Series, slide by slide:**\\n- 2: index table on paper. All the falls in berry, and VIX +2.25% also in berry as 'fear up'. Breadth shown as a 1,935 vs 1,149 bar.\\n- 3: four reasons on lilac. The EU pact is the 'new' one and gets violet plus the ghost echo. US 10-yr >4.85% and Nasdaq −1% are in ink.\\n- 4: sector bars on blush. PSU Bank −3.6% and IT −2.8% in berry; steel in teal, with Metal +0.75% labelled as the DRV figure.\\n- 5: Bank of Maharashtra on paper. −12% intraday to ₹92.30, then a close of 94.85 (−9.0%), both in berry. Show it as a simple intraday drop line.\\n- 6: five moves on lilac: the Happiest Minds swap (25 for 81), the GAIL interim dividend, FII +₹1,068 cr in teal and DII −₹2,476 cr in berry.\\n- 7: what has to change, on blush: the EU pact leg (violet) and the US 10-yr (ink).\\n- 8: follow card on paper, with the ghost waving from a corner.\\n\\n**Slide-3 character echo:** A small cut-out of the cover ghost from the same pixels, never redrawn. It sits beside the EU-pact reason, as if it has just left the room. It appears only on slides 3 and 8, so it stays a wink rather than wallpaper.\\n\\n**Rules kept:** No bear (it was on the 12-10 cover), no sunset, no dark slides. No text over the ghost: the claim sits on flat poster ground and the dek has a scrim if the crop runs busy.\"}}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"A broad red close with a shock behind it. A partner stopped answering, so the colour is a cool ghost-hour lilac and violet, not a hot alarm red. Berry marks the falls, and one teal stands for the steel that held.\", \"news\": \"Post-market 16 Dec: Sensex 83,598, −861 pts, −1.02%; Nifty 50 25,647, −0.96%; Bank Nifty −1.30%; India VIX 14.57, +2.25%; declines 1,935 vs advances 1,149; India–EU investment pact not concluded; US 10-yr >4.85%; Nifty PSU Bank −3.6%, Nifty IT −2.8%; steel held (Jindal +1.3%, Tata +1.2%).\", \"brand\": \"Editor bookmark 20261128-191440-shots-02 (the cartoon ghost poster; the editor's note says 'for negative news or getting Booed by'). It gives the cover its base picture and the series its one character: a white sheet-ghost drawn with flat shapes and a heavy outline.\", \"sector\": \"berry = every fall (PSU banks, IT, Bank of Maharashtra, the indices); teal = the one thing that held (steel, the FII buying); violet = the EU-pact thread, used as emphasis and object paint only.\", \"moment\": \"post-market at dusk, but I left out the sunset: a pale violet ghost-hour light with flat, even tones and no orange sky.\", \"hook_word\": \"'ghosted' is set in accent_text violet 7A1F86 on the lilac field EEE5F8 (about 8.3:1). Claim ink 1C1A2B on EEE5F8 is about 14:1. The −861 and the other falls are berry B8195F (about 5.4:1). Teal 0F6E6A for steel is about 5.1:1.\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0461\", \"p0473\", \"p0470\"], \"how\": \"p0461: violet 982598 deepened to 7A1F86 (accent_text); orchid E491C9 cooled and lifted to C98BDB (object paint); its F1E9E9 ground was refused for a deeper, cooler lilac EEE5F8; its navy 15173D was refused for a warmer ink 1C1A2B. p0473: hot pink F13E93 darkened to berry B8195F (loss) and kept mid-tone as D94C8A (accent_hi object paint); its yellow FAFFCB was refused. p0470: 3B7597 turned to teal 0F6E6A (gain/counter); its mint 5DF8D8 was refused. Paper FCFCFF, lilac EEE5F8, blush F9DDEA and soft ink 4A4660 are mine. Every ground sits ≥ ΔE 6 from p0461's F1E9E9; only the paper (base and ground[0], one colour) sits near p0469's F5F5F5.\"}, \"theme\": \"ghost-hour-lilac-berry\", \"accent\": \"#C98BDB\", \"accent_text\": \"#7A1F86\", \"accent_hi\": \"#D94C8A\", \"counter\": \"#0F6E6A\", \"counter_text\": \"#0F6E6A\", \"counter_hi\": \"#2E8F88\", \"gain\": \"#0F6E6A\", \"loss\": \"#B8195F\", \"ground\": [\"#FCFCFF\", \"#EEE5F8\", \"#F9DDEA\"], \"base\": \"#FCFCFF\", \"type\": \"#1C1A2B\", \"type_soft\": \"#4A4660\", \"scrim\": \"rgba(252,252,255,0.92)\", \"hairline\": \"rgba(28,26,43,0.16)\", \"roles\": {\"lilac\": {\"hex\": \"#EEE5F8\", \"role\": \"cover field behind the type and a later-slide ground; ink 14:1, soft 7.5:1, berry 5.4:1, teal 5.1:1.\"}, \"orchid\": {\"hex\": \"#C98BDB\", \"role\": \"OBJECT paint only: the ghost's glow, one chip behind the date label (ink about 7:1), and the pact thread in charts. Never small text, never a ground.\"}, \"berry\": {\"hex\": \"#B8195F\", \"role\": \"every fall as text (−861, −1.02%, PSU Bank −3.6%, IT −2.8%, BoM −9.0%) on light grounds (≥ 5.2:1).\"}, \"teal\": {\"hex\": \"#0F6E6A\", \"role\": \"rises only: steel +1.2/+1.3%, Nifty Metal +0.75% (labelled as the DRV figure), FII +₹1,068 cr.\"}}, \"chromeColors\": {\"swipe\": \"#1C1A2B\", \"wordmark\": \"#1C1A2B\", \"date\": \"#1C1A2B\", \"note\": \"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px must be flat poster ground after the crop, with no ghost or lettering. Cover c: the top 124 px stays plain lilac backdrop paper.\"}, \"explainer\": {\"ground\": [\"#FCFCFF\", \"#EEE5F8\", \"#F9DDEA\"], \"type\": \"#1C1A2B\", \"type_soft\": \"#4A4660\", \"accent_role\": \"B8195F for falls\", \"counter_role\": \"0F6E6A for rises (steel, FII)\", \"hairline\": \"rgba(28,26,43,0.16)\"}, \"seedream\": \"flat graphic cartoon poster, a simple white sheet-ghost with a heavy black outline and round hollow eyes, flat cel colour with no gradients, slight screen-print grain and misregistration, pale lilac EEE5F8 field, orchid C98BDB glow, berry D94C8A accents; no text, no letters, no logos, no flags, no numbers.\", \"seedream_c\": \"real studio photograph of a long empty negotiation table, one chair draped in a plain white sheet like a ghost, an unsigned closed folder and a capped pen in front of it, the opposite chair pushed back and empty, seamless pale lilac EEE5F8 backdrop, soft single top-left key light with a crisp contact shadow, 50 mm lens at table height, fine film grain, one berry D94C8A water glass; no text, no letters, no logos, no flags, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.04:saturation=1.03:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#EEE5F8\", \"accent\": \"#7A1F86\"}, \"note\": \"cover a: the editor's ghost poster, cropped close; claim in ink with 'ghosted' in violet. Cover c: the sheet-draped chair at the empty table.\"}, \"2\": {\"palette\": {\"ground\": \"#FCFCFF\", \"accent\": \"#B8195F\"}}, \"3\": {\"palette\": {\"ground\": \"#EEE5F8\", \"accent\": \"#7A1F86\"}, \"note\": \"the ghost echo: a small cut-out of the cover ghost beside the 'one of them new' reason (the EU pact).\"}, \"4\": {\"palette\": {\"ground\": \"#F9DDEA\", \"accent\": \"#0F6E6A\"}}, \"5\": {\"palette\": {\"ground\": \"#FCFCFF\", \"accent\": \"#B8195F\"}}, \"6\": {\"palette\": {\"ground\": \"#EEE5F8\", \"accent\": \"#0F6E6A\"}}, \"7\": {\"palette\": {\"ground\": \"#F9DDEA\", \"accent\": \"#7A1F86\"}}, \"8\": {\"palette\": {\"ground\": \"#FCFCFF\", \"accent\": \"#B8195F\"}}}, \"rhythm\": \"1 lilac art · 2 paper · 3 lilac · 4 blush · 5 paper · 6 lilac · 7 blush · 8 paper. No ground runs twice in a row, there are no dark slides, and there is no dark/light alternation.\", \"rejected\": \"butter yellow (evening-2026-12-11), navy/blue-grey (midday-2026-12-11), mint with tomato red (postmarket-2026-12-10), dark teal with mustard (premarket-2026-12-09), pale blue with orange-red (premarket-2026-12-08), cream/tan/espresso earth grounds, near-black noir, a sunset sky, and bears (bear cover on 12-10).\", \"approved\": [\"#1C1A2B\", \"#4A4660\", \"#FCFCFF\", \"#EEE5F8\", \"#F9DDEA\", \"#C98BDB\", \"#7A1F86\", \"#D94C8A\", \"#B8195F\", \"#0F6E6A\", \"#2E8F88\", \"rgba(252,252,255,0.92)\", \"rgba(28,26,43,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"Ghosted\", \"idea\": \"India sat waiting for the EU, and the pact never came. The editor's ghost poster carries the word on the cover: India was ghosted, and the Sensex paid 861 points for it.\", \"beats\": \"Read the ghost first, then the word 'ghosted', then the 861 fall, then the dek's plain explanation.\", \"alt\": \"A cartoon white sheet-ghost on a flat poster field, under the headline 'The EU pact ghosted India. The Sensex fell 861.'\", \"art\": {\"src\": \"studio/artwork/bm-20261128-191440-shots-02/01.jpg\", \"position\": \"50% 90%\"}, \"label\": {\"text\": \"16 December · Close\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"The EU pact\", \"*ghosted* India.\", \"The Sensex\", \"fell 861.\"], \"x\": 60, \"y\": 204, \"w\": 900, \"size\": 104, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"India–EU investment talks\", \"ended with no deal.\", \"Every index fell.\"], \"x\": 60, \"y\": 1100, \"w\": 520, \"size\": 38, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"reimagine\", \"language\": {\"medium\": \"the editor's flat cartoon poster: a white sheet-ghost with a heavy outline and screen-print grain\", \"kept\": \"the ghost figure, its outline and grain, exactly as the pixels are\", \"fresh\": \"a tighter, lower crop that drops the poster's own lettering out of frame and leaves flat ground at the top for our claim\"}, \"artwork\": {\"offered\": [\"20261126-214040-shots\", \"20261128-191440-shots-02\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-36\", \"20261128-191440-shots-38\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-09\", \"20261130-173110-shots-10\", \"20261130-173110-shots-11\", \"20261130-173110-shots-12\", \"20261130-173110-shots-13\", \"20261130-173110-shots-14\", \"20261130-173110-shots-16\", \"20261130-173110-shots-17\", \"20261130-173110-shots-18\", \"20261130-173110-shots-19\"], \"chose\": \"studio/artwork/bm-20261128-191440-shots-02/01.jpg\", \"why\": \"The editor tagged it 'for negative news or getting Booed by'. A ghost is a direct picture of 'ghosted': the partner who stopped answering. It gives the news literally and as a charged metaphor, and no ghost has appeared on the recent sheet.\", \"taste\": null}}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"The empty chair\", \"idea\": \"Here the photo tells the news without a cartoon: a real negotiation table where the other side never sat down. One chair is draped in a white sheet, and the folder is closed and unsigned.\", \"beats\": \"Read the sheet-draped chair first, then the unsigned folder, then the claim, then the 861.\", \"alt\": \"A studio photo of an empty negotiation table: one chair covered in a white sheet like a ghost, a closed folder and a capped pen, on a pale lilac backdrop.\", \"art\": {\"prompt\": \"real studio photograph of a long empty negotiation table, one chair draped in a plain white sheet like a ghost, an unsigned closed folder and a capped pen in front of it, the opposite chair pushed back and empty, seamless pale lilac backdrop, soft single top-left key light, crisp contact shadow, 50 mm lens at table height, fine film grain, one berry-pink water glass, generous empty backdrop in the upper half; no text, no letters, no logos, no flags, no people, no hands.\", \"ref\": [], \"size\": \"1280x1600\", \"position\": \"50% 70%\"}, \"label\": {\"text\": \"16 December · Close\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"The EU pact\", \"*ghosted* India.\", \"The Sensex\", \"fell 861.\"], \"x\": 60, \"y\": 204, \"w\": 900, \"size\": 104, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"India–EU investment talks\", \"ended with no deal.\", \"Every index fell.\"], \"x\": 60, \"y\": 1100, \"w\": 520, \"size\": 38, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real studio still-life photograph\", \"kept\": \"the ghost as the idea, carried by a white sheet\", \"fresh\": \"a photographic table scene with a pale lilac backdrop; no cartoon\"}, \"artwork\": {\"offered\": [\"20261128-191440-shots-02\", \"20261128-191440-shots-47\"], \"chose\": null, \"why\": \"This is the wild option: a pixel photograph, so no editor picture is the base.\", \"taste\": {\"from\": \"20261128-191440-shots-02\", \"took\": \"the sheet-ghost silhouette, turned into a real draped chair\"}}}}], \"chosen\": \"a\", \"why\": \"The editor's own ghost bookmark carries the word 'ghosted' at a glance, keeps the cover in the house taste (most posts take an editor picture as the base), and gives the series a character to echo. Option c stands as the photographic fallback if the crop cannot clear the poster's lettering.\"}, \"strategy\": \"**Idea:** *Ghosted.* India waited at the table and the EU never answered; the Sensex fell 861 points the same day.\\n\\n**Why this picture:** The editor tagged the ghost bookmark for negative news and getting booed. A sheet-ghost reads as 'ghosted' at a glance, so the cover gives the context before the type does. Option c makes the same joke as a real photograph: a sheet-draped chair at an empty negotiation table.\\n\\n**Palette story:** Ghost-hour lilac instead of alarm red.\\n- p0461 violet, deepened, marks the pact thread ('ghosted' and the pact slides).\\n- p0473 pink, darkened to berry, marks every fall.\\n- p0470 blue, turned to teal, marks the one thing that held (steel) and the FII buying.\\n- Grounds rotate paper, lilac and blush. The recent grounds all rest: butter yellow, navy, mint, dark teal and pale blue.\\n\\n**Series, slide by slide:**\\n- 2: index table on paper. All the falls in berry, and VIX +2.25% also in berry as 'fear up'. Breadth shown as a 1,935 vs 1,149 bar.\\n- 3: four reasons on lilac. The EU pact is the 'new' one and gets violet plus the ghost echo. US 10-yr >4.85% and Nasdaq −1% are in ink.\\n- 4: sector bars on blush. PSU Bank −3.6% and IT −2.8% in berry; steel in teal, with Metal +0.75% labelled as the DRV figure.\\n- 5: Bank of Maharashtra on paper. −12% intraday to ₹92.30, then a close of 94.85 (−9.0%), both in berry. Show it as a simple intraday drop line.\\n- 6: five moves on lilac: the Happiest Minds swap (25 for 81), the GAIL interim dividend, FII +₹1,068 cr in teal and DII −₹2,476 cr in berry.\\n- 7: what has to change, on blush: the EU pact leg (violet) and the US 10-yr (ink).\\n- 8: follow card on paper, with the ghost waving from a corner.\\n\\n**Slide-3 character echo:** A small cut-out of the cover ghost from the same pixels, never redrawn. It sits beside the EU-pact reason, as if it has just left the room. It appears only on slides 3 and 8, so it stays a wink rather than wallpaper.\\n\\n**Rules kept:** No bear (it was on the 12-10 cover), no sunset, no dark slides. No text over the ghost: the claim sits on flat poster ground and the dek has a scrim if the crop runs busy.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

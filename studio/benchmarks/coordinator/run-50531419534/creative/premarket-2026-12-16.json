@@ -1,0 +1,469 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A mixed pre-open: a trade deal is signed (good for Indian exporters), but the US tech sell-off is still going (S&P 500 −1.3%, Nasdaq 100 −0.86%, Dow −786). Warm pink for the deal, cool ice-blue for the chip that is cooling, on a pale lilac morning field.",
+    "news": "Pre-market 16 Dec: Nifty 50 closed 25,900.60 (−0.12%) on 15 Dec; GIFT Nifty about 25,885 at 6:35 am IST; India–US interim deal signed at the Miami G20, with a 17% US tariff on eligible Indian goods (China/Vietnam 20%); Coastal Corporation +11.21%, Apex Frozen Foods +10.21%; Oracle +9.4%.",
+    "brand": "Editor bookmark 20261128-191440-shots-42 (a ribbon-line dancer on white, flat bright inks). The editor's note says 'is your portfolio dancing to (positive news) / (negative) news'. It lends the cover its base and its loose, graphic, colourful line language.",
+    "sector": "pink = the deal and its winners (exporters, shrimp, textiles) as object paint; ice-blue = tech and the AI trade cooling; green = rises (Coastal, Apex, Avanti, Oracle); crimson = falls (S&P 500, Nasdaq 100, Dow, Nifty −0.12%).",
+    "moment": "pre-market, early morning: clean flat light on a pale lilac field, no dusk, no night, no sunrise cliché.",
+    "hook_word": "'cooling' set in counter_text ice-steel blue #2F5F8A on the lilac field (5.2:1, display ≥ 112 px); claim ink #1A1838 on the field 13.9:1; magenta #B0176A for emphasis on paper 6.3:1."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0469",
+     "p0467",
+     "p0473"
+    ],
+    "how": "p0469: FF85BB deepened and cooled to a hot deal-pink FF6FAE (object paint only); its 021A54 navy refused as a ground (midday-2026-12-11 navy rests), kept only as the hue behind the ink 1A1838; FFCEE3 washed to a blush ground FBE6EE. p0467: 6594B1 darkened to the counter ice-steel 2F5F8A; DDAED3 greyed to a lilac field E4DDF3; its 213C51 refused. p0473: F13E93 darkened to a text magenta B0176A; F9D0CD/FAFFCB refused. Ice-blue CFE3F1, paper, lavender, green, crimson, ink and soft are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "lilac-morning-deal-pink-chip-ice",
+   "accent": "#FF6FAE",
+   "accent_text": "#B0176A",
+   "accent_hi": "#FF6FAE",
+   "counter": "#2F5F8A",
+   "counter_text": "#2F5F8A",
+   "counter_hi": "#CFE3F1",
+   "gain": "#11795A",
+   "loss": "#B42A3A",
+   "ground": [
+    "#FAF8FC",
+    "#FBE6EE",
+    "#EFECF8"
+   ],
+   "base": "#FAF8FC",
+   "type": "#1A1838",
+   "type_soft": "#4C4A66",
+   "scrim": "rgba(250,248,252,0.92)",
+   "hairline": "rgba(26,24,56,0.16)",
+   "roles": {
+    "lilac": {
+     "hex": "#E4DDF3",
+     "role": "cover FIELD only (the morning field behind the dancer, the backdrop for option c). Ink 13.9:1, soft 6.6:1, counter_text 5.2:1, display only. Not a ground for slides 2–8."
+    },
+    "deal_pink": {
+     "hex": "#FF6FAE",
+     "role": "OBJECT paint only: the dancer's 'deal' ribbon, the signed-paper ribbon in c, one chip behind the date label (ink 7.6:1). Never small text, never a full ground."
+    },
+    "ice": {
+     "hex": "#CFE3F1",
+     "role": "OBJECT paint only: the frost, the ice block, the chip's cold ribbon. Never a ground (the pale blue of premarket-2026-12-08 rests)."
+    },
+    "magenta": {
+     "hex": "#B0176A",
+     "role": "emphasis words and the series' running kicker on paper/blush/lavender (≥ 5.6:1)."
+    },
+    "crimson": {
+     "hex": "#B42A3A",
+     "role": "every fall as text: S&P 500 −1.3%, Nasdaq 100 −0.86%, Dow −786, Nifty −0.12% (≥ 5.6:1 on light grounds)."
+    },
+    "green": {
+     "hex": "#11795A",
+     "role": "every rise as text: Coastal +11.21%, Apex +10.21%, Avanti +5.58%, Oracle +9.4% (≥ 5.0:1)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#1A1838",
+    "wordmark": "#1A1838",
+    "date": "#1A1838",
+    "note": "Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px and the bottom 92 px flat lilac/white (no ribbon crossing them). Cover c: the top 124 px sit on the plain lilac backdrop, so the ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#FAF8FC",
+     "#FBE6EE",
+     "#EFECF8"
+    ],
+    "type": "#1A1838",
+    "type_soft": "#4C4A66",
+    "accent_role": "B0176A for emphasis, B42A3A for falls",
+    "counter_role": "2F5F8A for tech/cooling, 11795A for rises",
+    "hairline": "rgba(26,24,56,0.16)"
+   },
+   "seedream": "flat graphic editorial illustration, loose confident brush-ribbon lines, a single dancing figure drawn as flowing colour ribbons on a clean pale lilac E4DDF3 field, one ribbon hot pink FF6FAE, one ribbon frosted ice-blue CFE3F1 with tiny frost crystals, ink-navy 1A1838 contour accents, generous empty space top-left, fine riso grain; no text, no letters, no numbers, no logos, no flags.",
+   "seedream_c": "real studio still-life photograph, plain seamless pale lilac backdrop E4DDF3, a bare green-gold microchip half frozen inside a clear block of ice with frost and a small meltwater pool, beside it a fountain pen resting on a single signed sheet of paper tied with a hot pink FF6FAE ribbon, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no numbers, no logos, no people, no hands, no flags.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#E4DDF3",
+      "accent": "#FF6FAE"
+     },
+     "note": "cover a: the ribbon dancer on a lilac field, pink deal ribbon, ice chip ribbon, ink type with 'cooling' in counter_text. cover c: chip in ice + signed sheet on lilac."
+    },
+    "2": {
+     "palette": {
+      "ground": "#FAF8FC",
+      "accent": "#B42A3A"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#FBE6EE",
+      "accent": "#2F5F8A"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#EFECF8",
+      "accent": "#B0176A"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#FAF8FC",
+      "accent": "#B0176A"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#FBE6EE",
+      "accent": "#11795A"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#EFECF8",
+      "accent": "#2F5F8A"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FAF8FC",
+      "accent": "#B0176A"
+     }
+    }
+   },
+   "rhythm": "1 lilac field · 2 paper · 3 blush · 4 lavender · 5 paper · 6 blush · 7 lavender · 8 paper; never one ground twice in a row; lilac field on the cover only; no dark slide.",
+   "rejected": "butter yellow ground (evening-2026-12-11), navy ground (midday-2026-12-11), mint/sage ground (postmarket-2026-12-10), dark teal and terracotta (premarket-2026-12-09), pale blue-teal and the red car (premarket-2026-12-08), red as the lead accent (on every recent post), cream/tan/espresso earth grounds, p0469 navy as a ground, ice-blue as a ground.",
+   "approved": [
+    "#1A1838",
+    "#4C4A66",
+    "#E4DDF3",
+    "#FF6FAE",
+    "#B0176A",
+    "#2F5F8A",
+    "#CFE3F1",
+    "#11795A",
+    "#B42A3A",
+    "#FAF8FC",
+    "#FBE6EE",
+    "#EFECF8",
+    "rgba(250,248,252,0.92)",
+    "rgba(26,24,56,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Dancing to two songs",
+     "idea": "The editor's ribbon dancer moves to mixed news: one hot-pink ribbon swings up (the trade deal), one ribbon turns to frost and drags (the chip, the AI trade, cooling).",
+     "beats": "Label: date · Open → huge claim, 'cooling' in ice-steel → the dancer below right, half warm and half frosted → dek at the foot on clear field.",
+     "alt": "A flat graphic illustration of a figure dancing in flowing ribbons on a pale lilac field; one ribbon is hot pink, the other is icy blue and frosted. Headline: Trade deal signed. The chip is cooling.",
+     "art": {
+      "src": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+      "position": "70% 55%"
+     },
+     "label": {
+      "text": "16 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Trade deal",
+       "signed.",
+       "The chip is",
+       "*cooling*."
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 680,
+      "size": 112,
+      "ink": "type",
+      "emph": "counter_text"
+     },
+     "dek": {
+      "lines": [
+       "A tariff pact is on paper;",
+       "the tech sell-off is not over."
+      ],
+      "x": 60,
+      "y": 1150,
+      "w": 640,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "reimagine",
+      "language": {
+       "medium": "the editor's own flat ribbon-line illustration, upscaled; a fresh crop that moves the dancer into the right-hand two-thirds",
+       "kept": "its pixels, its line, its open white/pale field and its dance gesture",
+       "fresh": "the crop and framing (figure lower right, empty field top-left for the claim, clean foot for the dek), graded into the lilac/pink/ice palette"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-13",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-32",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17"
+       ],
+       "chose": "studio/artwork/bm-20261128-191440-shots-42/01.jpg",
+       "why": "The editor tagged it for exactly this: 'is your portfolio dancing to (positive news) / (negative) news'. Today is one good song (the deal) and one bad one (the tech sell-off). Its open light field takes huge type, and a dancer is new against the recent wrestlers, the bear, the villain and the car. shots-32 ('getting heat') points the wrong way for a chip that is cooling.",
+       "taste": null
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Chip on ice, deal on paper",
+     "idea": "A literal studio still life: a microchip frozen in a block of ice beside a fountain pen on a signed sheet tied with pink ribbon. The deal is on paper; the chip is cooling.",
+     "beats": "Label → two-line claim at the top on clear lilac backdrop → the ice block and signed sheet in the middle band → dek on the clear backdrop at the foot.",
+     "alt": "Studio photograph of a microchip half frozen in a clear block of ice, next to a fountain pen on a signed sheet tied with a pink ribbon, on a pale lilac backdrop. Headline: Deal signed. Chip on ice.",
+     "art": {
+      "prompt": "real studio still-life photograph, plain seamless pale lilac backdrop, a bare green-gold microchip half frozen inside a clear block of ice with frost and a small meltwater pool, beside it a fountain pen resting on a single signed sheet of paper tied with a hot pink ribbon, objects grouped in the middle band of the frame with wide empty backdrop above and below, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no logos, no numbers, no people, no hands, no flags.",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "16 December · Open",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Deal signed.",
+       "Chip on *ice*."
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 780,
+      "size": 120,
+      "ink": "type",
+      "emph": "counter_text"
+     },
+     "dek": {
+      "lines": [
+       "India and the US signed a 17% tariff deal.",
+       "Overnight, US tech stocks fell again."
+      ],
+      "x": 60,
+      "y": 1150,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "the house's clean single-light still-life discipline and a plain backdrop that keeps type clear",
+       "fresh": "ice and a microchip, a prop never seen on the recent sheet; a lilac backdrop instead of the recent yellow/teal/blue"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-13",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-32",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17"
+       ],
+       "chose": null,
+       "why": "The wild option goes literal and photographic, so no editor picture is its base.",
+       "taste": {
+        "from": "20261128-191440-shots-24",
+        "took": "the taste sheet's single-object studio still life on a plain coloured backdrop: one hero object, hard light, lots of air"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The editor's own bookmark carries a note written for exactly this kind of day: mixed news, a portfolio dancing to two songs. It keeps the cover in the house's illustrated taste, and a dancer is fresh against everything on the recent sheet. Option c is the clear literal backup."
+  },
+  "strategy": "## The idea\nTwo songs at once. A trade deal is signed (good for Indian exporters), and the AI/tech trade keeps cooling overnight. The editor's ribbon dancer (shots-42, noted 'is your portfolio dancing to positive/negative news') moves to both: a **hot-pink ribbon** swings up for the deal, a **frosted ice ribbon** drags for the chip.\n\n## Why this picture tells the news\n- Literal enough: one body, two ribbons, warm against cold, matches 'signed' against 'cooling'.\n- A charged metaphor for the reader: your portfolio is dancing to two songs this morning.\n- Option c is the plain version: a chip frozen in ice next to a signed sheet tied with pink ribbon.\n\n## Palette story\n- Pale **lilac field** (cover only) = a clean pre-open morning, no dusk.\n- **Deal pink FF6FAE** = the pact and its winners, used as object paint only.\n- **Ice CFE3F1 / ice-steel 2F5F8A** = tech cooling; 'cooling' is set in 2F5F8A.\n- **Magenta B0176A** = emphasis text; **crimson B42A3A** = falls; **green 11795A** = rises.\n- Grounds rest the recent ones: no butter, no mint, no teal, no navy, no pale blue, and red is not the lead.\n\n## The series (what each slide carries)\n1. Cover: the dancer, two ribbons.\n2. Set-up (paper): Nifty 25,900.60 −0.12% in crimson, 'about 25,885' GIFT Nifty in ink; a thin flat pink ribbon as the rule line.\n3. Overnight (blush): **character echo**, the same dancer small at the right, the ice ribbon slipping from their hand ('let go, again'); S&P 500 −1.3%, Nasdaq 100 −0.86%, Dow −786 in crimson.\n4. Deal signed, paperwork not (lavender): the pink ribbon tied around a sheet; 17% in magenta; the EU pact still open.\n5. Two doors (paper): 17% India vs 20% China/Vietnam as two ribbon bars, pink against ice.\n6. Winners and losers (blush): Coastal +11.21%, Apex +10.21%, Avanti +5.58%, Oracle +9.4% in green; crimson only for the US indices.\n7. Watch list (lavender): IST times on a single ice-steel timeline; open 9:15 am.\n8. Follow (paper): the pink ribbon settles into a line under 'Tomorrow's open, read before 9:15.'\n\n## Rules carried\n- The ribbons stay out of the top 124 px and the bottom 92 px.\n- No text over the dancer.\n- Lilac and ice are never ground colours on slides 2–8."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 92,
+   "chars_in": 19626,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.5,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 9971,
+        "cache_read": 15357,
+        "cache_write": 19481,
+        "total": 44815
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 44815,
+         "weight": 0.33578539999999996,
+         "detail": {
+          "input": 6,
+          "cache_read": 15357,
+          "cache_write": 19481,
+          "output": 9971
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19481,
+      "cache_read_input_tokens": 15357,
+      "output_tokens": 9971,
+      "output_tokens_details": {
+       "thinking_tokens": 2923
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 11955,
+       "ephemeral_5m_input_tokens": 7526
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9684,
+        "cache_read_input_tokens": 13656,
+        "cache_creation_input_tokens": 7526,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7526,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.33578539999999996,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9971,
+       "cacheReadInputTokens": 15357,
+       "cacheCreationInputTokens": 19481,
+       "webSearchRequests": 0,
+       "costUSD": 0.33578539999999996,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2923,
+       "cacheCreationEphemeral5mInputTokens": 7526,
+       "cacheCreationEphemeral1hInputTokens": 11955,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A mixed pre-open: a trade deal is signed (good for Indian exporters), but the US tech sell-off is still going (S&P 500 −1.3%, Nasdaq 100 −0.86%, Dow −786). Warm pink for the deal, cool ice-blue for the chip that is cooling, on a pale lilac morning field.\",\"news\":\"Pre-market 16 Dec: Nifty 50 closed 25,900.60 (−0.12%) on 15 Dec; GIFT Nifty about 25,885 at 6:35 am IST; India–US interim deal signed at the Miami G20, with a 17% US tariff on eligible Indian goods (China/Vietnam 20%); Coastal Corporation +11.21%, Apex Frozen Foods +10.21%; Oracle +9.4%.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 (a ribbon-line dancer on white, flat bright inks). The editor's note says 'is your portfolio dancing to (positive news) / (negative) news'. It lends the cover its base and its loose, graphic, colourful line language.\",\"sector\":\"pink = the deal and its winners (exporters, shrimp, textiles) as object paint; ice-blue = tech and the AI trade cooling; green = rises (Coastal, Apex, Avanti, Oracle); crimson = falls (S&P 500, Nasdaq 100, Dow, Nifty −0.12%).\",\"moment\":\"pre-market, early morning: clean flat light on a pale lilac field, no dusk, no night, no sunrise cliché.\",\"hook_word\":\"'cooling' set in counter_text ice-steel blue #2F5F8A on the lilac field (5.2:1, display ≥ 112 px); claim ink #1A1838 on the field 13.9:1; magenta #B0176A for emphasis on paper 6.3:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0469\",\"p0467\",\"p0473\"],\"how\":\"p0469: FF85BB deepened and cooled to a hot deal-pink FF6FAE (object paint only); its 021A54 navy refused as a ground (midday-2026-12-11 navy rests), kept only as the hue behind the ink 1A1838; FFCEE3 washed to a blush ground FBE6EE. p0467: 6594B1 darkened to the counter ice-steel 2F5F8A; DDAED3 greyed to a lilac field E4DDF3; its 213C51 refused. p0473: F13E93 darkened to a text magenta B0176A; F9D0CD/FAFFCB refused. Ice-blue CFE3F1, paper, lavender, green, crimson, ink and soft are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"lilac-morning-deal-pink-chip-ice\",\"accent\":\"#FF6FAE\",\"accent_text\":\"#B0176A\",\"accent_hi\":\"#FF6FAE\",\"counter\":\"#2F5F8A\",\"counter_text\":\"#2F5F8A\",\"counter_hi\":\"#CFE3F1\",\"gain\":\"#11795A\",\"loss\":\"#B42A3A\",\"ground\":[\"#FAF8FC\",\"#FBE6EE\",\"#EFECF8\"],\"base\":\"#FAF8FC\",\"type\":\"#1A1838\",\"type_soft\":\"#4C4A66\",\"scrim\":\"rgba(250,248,252,0.92)\",\"hairline\":\"rgba(26,24,56,0.16)\",\"roles\":{\"lilac\":{\"hex\":\"#E4DDF3\",\"role\":\"cover FIELD only (the morning field behind the dancer, the backdrop for option c). Ink 13.9:1, soft 6.6:1, counter_text 5.2:1, display only. Not a ground for slides 2–8.\"},\"deal_pink\":{\"hex\":\"#FF6FAE\",\"role\":\"OBJECT paint only: the dancer's 'deal' ribbon, the signed-paper ribbon in c, one chip behind the date label (ink 7.6:1). Never small text, never a full ground.\"},\"ice\":{\"hex\":\"#CFE3F1\",\"role\":\"OBJECT paint only: the frost, the ice block, the chip's cold ribbon. Never a ground (the pale blue of premarket-2026-12-08 rests).\"},\"magenta\":{\"hex\":\"#B0176A\",\"role\":\"emphasis words and the series' running kicker on paper/blush/lavender (≥ 5.6:1).\"},\"crimson\":{\"hex\":\"#B42A3A\",\"role\":\"every fall as text: S&P 500 −1.3%, Nasdaq 100 −0.86%, Dow −786, Nifty −0.12% (≥ 5.6:1 on light grounds).\"},\"green\":{\"hex\":\"#11795A\",\"role\":\"every rise as text: Coastal +11.21%, Apex +10.21%, Avanti +5.58%, Oracle +9.4% (≥ 5.0:1).\"}},\"chromeColors\":{\"swipe\":\"#1A1838\",\"wordmark\":\"#1A1838\",\"date\":\"#1A1838\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px and the bottom 92 px flat lilac/white (no ribbon crossing them). Cover c: the top 124 px sit on the plain lilac backdrop, so the ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#FAF8FC\",\"#FBE6EE\",\"#EFECF8\"],\"type\":\"#1A1838\",\"type_soft\":\"#4C4A66\",\"accent_role\":\"B0176A for emphasis, B42A3A for falls\",\"counter_role\":\"2F5F8A for tech/cooling, 11795A for rises\",\"hairline\":\"rgba(26,24,56,0.16)\"},\"seedream\":\"flat graphic editorial illustration, loose confident brush-ribbon lines, a single dancing figure drawn as flowing colour ribbons on a clean pale lilac E4DDF3 field, one ribbon hot pink FF6FAE, one ribbon frosted ice-blue CFE3F1 with tiny frost crystals, ink-navy 1A1838 contour accents, generous empty space top-left, fine riso grain; no text, no letters, no numbers, no logos, no flags.\",\"seedream_c\":\"real studio still-life photograph, plain seamless pale lilac backdrop E4DDF3, a bare green-gold microchip half frozen inside a clear block of ice with frost and a small meltwater pool, beside it a fountain pen resting on a single signed sheet of paper tied with a hot pink FF6FAE ribbon, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no numbers, no logos, no people, no hands, no flags.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#E4DDF3\",\"accent\":\"#FF6FAE\"},\"note\":\"cover a: the ribbon dancer on a lilac field, pink deal ribbon, ice chip ribbon, ink type with 'cooling' in counter_text. cover c: chip in ice + signed sheet on lilac.\"},\"2\":{\"palette\":{\"ground\":\"#FAF8FC\",\"accent\":\"#B42A3A\"}},\"3\":{\"palette\":{\"ground\":\"#FBE6EE\",\"accent\":\"#2F5F8A\"}},\"4\":{\"palette\":{\"ground\":\"#EFECF8\",\"accent\":\"#B0176A\"}},\"5\":{\"palette\":{\"ground\":\"#FAF8FC\",\"accent\":\"#B0176A\"}},\"6\":{\"palette\":{\"ground\":\"#FBE6EE\",\"accent\":\"#11795A\"}},\"7\":{\"palette\":{\"ground\":\"#EFECF8\",\"accent\":\"#2F5F8A\"}},\"8\":{\"palette\":{\"ground\":\"#FAF8FC\",\"accent\":\"#B0176A\"}}},\"rhythm\":\"1 lilac field · 2 paper · 3 blush · 4 lavender · 5 paper · 6 blush · 7 lavender · 8 paper; never one ground twice in a row; lilac field on the cover only; no dark slide.\",\"rejected\":\"butter yellow ground (evening-2026-12-11), navy ground (midday-2026-12-11), mint/sage ground (postmarket-2026-12-10), dark teal and terracotta (premarket-2026-12-09), pale blue-teal and the red car (premarket-2026-12-08), red as the lead accent (on every recent post), cream/tan/espresso earth grounds, p0469 navy as a ground, ice-blue as a ground.\",\"approved\":[\"#1A1838\",\"#4C4A66\",\"#E4DDF3\",\"#FF6FAE\",\"#B0176A\",\"#2F5F8A\",\"#CFE3F1\",\"#11795A\",\"#B42A3A\",\"#FAF8FC\",\"#FBE6EE\",\"#EFECF8\",\"rgba(250,248,252,0.92)\",\"rgba(26,24,56,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Dancing to two songs\",\"idea\":\"The editor's ribbon dancer moves to mixed news: one hot-pink ribbon swings up (the trade deal), one ribbon turns to frost and drags (the chip, the AI trade, cooling).\",\"beats\":\"Label: date · Open → huge claim, 'cooling' in ice-steel → the dancer below right, half warm and half frosted → dek at the foot on clear field.\",\"alt\":\"A flat graphic illustration of a figure dancing in flowing ribbons on a pale lilac field; one ribbon is hot pink, the other is icy blue and frosted. Headline: Trade deal signed. The chip is cooling.\",\"art\":{\"src\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"position\":\"70% 55%\"},\"label\":{\"text\":\"16 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Trade deal\",\"signed.\",\"The chip is\",\"*cooling*.\"],\"x\":60,\"y\":222,\"w\":680,\"size\":112,\"ink\":\"type\",\"emph\":\"counter_text\"},\"dek\":{\"lines\":[\"A tariff pact is on paper;\",\"the tech sell-off is not over.\"],\"x\":60,\"y\":1150,\"w\":640,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"reimagine\",\"language\":{\"medium\":\"the editor's own flat ribbon-line illustration, upscaled; a fresh crop that moves the dancer into the right-hand two-thirds\",\"kept\":\"its pixels, its line, its open white/pale field and its dance gesture\",\"fresh\":\"the crop and framing (figure lower right, empty field top-left for the claim, clean foot for the dek), graded into the lilac/pink/ice palette\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-02\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-13\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-32\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\"],\"chose\":\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\",\"why\":\"The editor tagged it for exactly this: 'is your portfolio dancing to (positive news) / (negative) news'. Today is one good song (the deal) and one bad one (the tech sell-off). Its open light field takes huge type, and a dancer is new against the recent wrestlers, the bear, the villain and the car. shots-32 ('getting heat') points the wrong way for a chip that is cooling.\",\"taste\":null}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Chip on ice, deal on paper\",\"idea\":\"A literal studio still life: a microchip frozen in a block of ice beside a fountain pen on a signed sheet tied with pink ribbon. The deal is on paper; the chip is cooling.\",\"beats\":\"Label → two-line claim at the top on clear lilac backdrop → the ice block and signed sheet in the middle band → dek on the clear backdrop at the foot.\",\"alt\":\"Studio photograph of a microchip half frozen in a clear block of ice, next to a fountain pen on a signed sheet tied with a pink ribbon, on a pale lilac backdrop. Headline: Deal signed. Chip on ice.\",\"art\":{\"prompt\":\"real studio still-life photograph, plain seamless pale lilac backdrop, a bare green-gold microchip half frozen inside a clear block of ice with frost and a small meltwater pool, beside it a fountain pen resting on a single signed sheet of paper tied with a hot pink ribbon, objects grouped in the middle band of the frame with wide empty backdrop above and below, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; no text, no letters, no logos, no numbers, no people, no hands, no flags.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"16 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Deal signed.\",\"Chip on *ice*.\"],\"x\":60,\"y\":222,\"w\":780,\"size\":120,\"ink\":\"type\",\"emph\":\"counter_text\"},\"dek\":{\"lines\":[\"India and the US signed a 17% tariff deal.\",\"Overnight, US tech stocks fell again.\"],\"x\":60,\"y\":1150,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"the house's clean single-light still-life discipline and a plain backdrop that keeps type clear\",\"fresh\":\"ice and a microchip, a prop never seen on the recent sheet; a lilac backdrop instead of the recent yellow/teal/blue\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-02\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-13\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-32\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\"],\"chose\":null,\"why\":\"The wild option goes literal and photographic, so no editor picture is its base.\",\"taste\":{\"from\":\"20261128-191440-shots-24\",\"took\":\"the taste sheet's single-object studio still life on a plain coloured backdrop: one hero object, hard light, lots of air\"}}}}],\"chosen\":\"a\",\"why\":\"The editor's own bookmark carries a note written for exactly this kind of day: mixed news, a portfolio dancing to two songs. It keeps the cover in the house's illustrated taste, and a dancer is fresh against everything on the recent sheet. Option c is the clear literal backup.\"},\"strategy\":\"## The idea\\nTwo songs at once. A trade deal is signed (good for Indian exporters), and the AI/tech trade keeps cooling overnight. The editor's ribbon dancer (shots-42, noted 'is your portfolio dancing to positive/negative news') moves to both: a **hot-pink ribbon** swings up for the deal, a **frosted ice ribbon** drags for the chip.\\n\\n## Why this picture tells the news\\n- Literal enough: one body, two ribbons, warm against cold, matches 'signed' against 'cooling'.\\n- A charged metaphor for the reader: your portfolio is dancing to two songs this morning.\\n- Option c is the plain version: a chip frozen in ice next to a signed sheet tied with pink ribbon.\\n\\n## Palette story\\n- Pale **lilac field** (cover only) = a clean pre-open morning, no dusk.\\n- **Deal pink FF6FAE** = the pact and its winners, used as object paint only.\\n- **Ice CFE3F1 / ice-steel 2F5F8A** = tech cooling; 'cooling' is set in 2F5F8A.\\n- **Magenta B0176A** = emphasis text; **crimson B42A3A** = falls; **green 11795A** = rises.\\n- Grounds rest the recent ones: no butter, no mint, no teal, no navy, no pale blue, and red is not the lead.\\n\\n## The series (what each slide carries)\\n1. Cover: the dancer, two ribbons.\\n2. Set-up (paper): Nifty 25,900.60 −0.12% in crimson, 'about 25,885' GIFT Nifty in ink; a thin flat pink ribbon as the rule line.\\n3. Overnight (blush): **character echo**, the same dancer small at the right, the ice ribbon slipping from their hand ('let go, again'); S&P 500 −1.3%, Nasdaq 100 −0.86%, Dow −786 in crimson.\\n4. Deal signed, paperwork not (lavender): the pink ribbon tied around a sheet; 17% in magenta; the EU pact still open.\\n5. Two doors (paper): 17% India vs 20% China/Vietnam as two ribbon bars, pink against ice.\\n6. Winners and losers (blush): Coastal +11.21%, Apex +10.21%, Avanti +5.58%, Oracle +9.4% in green; crimson only for the US indices.\\n7. Watch list (lavender): IST times on a single ice-steel timeline; open 9:15 am.\\n8. Follow (paper): the pink ribbon settles into a line under 'Tomorrow's open, read before 9:15.'\\n\\n## Rules carried\\n- The ribbons stay out of the top 124 px and the bottom 92 px.\\n- No text over the dancer.\\n- Lilac and ice are never ground colours on slides 2–8.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

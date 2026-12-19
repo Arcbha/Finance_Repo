@@ -1,0 +1,475 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "No market move today. This is a structure story: an unlisted holding house, a regulator that said no, and one day left to file a plan. The palette is calm and formal, a lilac register room, with one hot plum-magenta for the thing that is sealed shut.",
+    "news": "Evening 10 Dec 2026: the RBI gave Tata Sons until 11 December to submit a compliance/listing plan (F01). The plan is to list within six months of shareholder approval (F02). The RBI rejected the request to surrender its core-investment-company registration (F03). Tata Sons is classified as a CIC / upper-layer NBFC (F04).",
+    "brand": "The editor's bookmark 20261126-173349-shots (layered artwork: one main object with two or three small secondary graphics) lends the build: one cabinet, plus a strip of tape and a key as the secondary graphics. The taste sheet's soft matte 3D renders lend the medium.",
+    "sector": "Plum-magenta = the seal and the lock (the regulator's hold and the suspended holder) as object paint and the hook word. Indigo = the route out (new shares, holders selling). Brick and green exist only as tokens; this post carries no price move.",
+    "moment": "Evening with no sunset: even, diffuse studio light on a pale lilac field. No dusk orange, no clock face (round shapes are in cooldown).",
+    "hook_word": "'one day' set in accent_text plum 8E1F8A on the lilac field E3D3EE (5.2:1) at 104 px. Claim in type ink on the field (13.4:1)."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0461",
+     "p0464"
+    ],
+    "how": "p0461: magenta 982598 darkened to plum 8E1F8A (accent_text, the only token within ΔE 6 of this seed). Its 15173D night pushed to violet ink 1C1530 (ΔE ≈ 9). F1E9E9 cooled to lilac wash EDE3F4. E491C9 refused as too sweet; object magenta C93C9A is mine. p0464: FA5C5C darkened to brick B3262F for loss. FD8A6B/FEC288 washed to blush FCE7DF (a light ground). Its yellow FBEF76 refused (yellow rests after carousel-1205 and postmarket-04). Paper, indigo, soft ink and lilac field are mine. No seed has 3 tokens within ΔE 6."
+   },
+   "theme": "lilac-register-plum-seal",
+   "accent": "#C93C9A",
+   "accent_text": "#8E1F8A",
+   "accent_hi": "#F07A9E",
+   "counter": "#33409A",
+   "counter_text": "#33409A",
+   "counter_hi": "#6B78D6",
+   "gain": "#1E7A57",
+   "loss": "#B3262F",
+   "ground": [
+    "#FAF7FB",
+    "#EDE3F4",
+    "#FCE7DF"
+   ],
+   "base": "#FAF7FB",
+   "type": "#1C1530",
+   "type_soft": "#4E4763",
+   "scrim": "rgba(250,247,251,0.92)",
+   "hairline": "rgba(28,21,48,0.16)",
+   "roles": {
+    "lilac_field": {
+     "hex": "#E3D3EE",
+     "role": "Cover FIELD only (option a backdrop, option c lacquer table). Ink 13.4:1, soft 6.9:1, plum 5.2:1. Not a ground on slides 2–8, which keeps the cover special."
+    },
+    "magenta": {
+     "hex": "#C93C9A",
+     "role": "OBJECT paint only: the tape across the sealed drawer, the key's tassel, the one hand in option c. Never small text, never a ground."
+    },
+    "plum": {
+     "hex": "#8E1F8A",
+     "role": "Hook word and emphasis text on light grounds (7.8:1 on paper, 6.1:1 on lilac wash, 6.6:1 on blush)."
+    },
+    "indigo": {
+     "hex": "#33409A",
+     "role": "The route: 'new shares', 'six months after approval', slide 6 emphasis (9:1 on paper)."
+    },
+    "blush": {
+     "hex": "#FCE7DF",
+     "role": "A light ground for slides 3 and 6 (ink 15.5:1)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#1C1530",
+    "wordmark": "#1C1530",
+    "date": "#1C1530",
+    "note": "Ink chrome on every slide, no box behind Swipe. Cover a: the top 124 px are flat lilac field with no object. Cover c: the top 124 px are plain lacquer with no hands or reflections, so ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#FAF7FB",
+     "#EDE3F4",
+     "#FCE7DF"
+    ],
+    "type": "#1C1530",
+    "type_soft": "#4E4763",
+    "accent_role": "8E1F8A plum for the blocked and sealed (RBI said no, the suspended holder)",
+    "counter_role": "33409A indigo for the route out (new shares, holders selling, six-month clock)",
+    "hairline": "rgba(28,21,48,0.16)"
+   },
+   "seedream": "soft matte 3D render, toy-like clay material with fine surface grain, gentle diffuse studio light from upper left, one soft contact shadow, pale lilac E3D3EE seamless backdrop and floor; object colours: pale paper FAF7FB, violet ink 1C1530 details, one magenta C93C9A accent, small brushed-brass parts; no circles or round shapes, no lettering, no numbers, no logos, no people, no faces.",
+   "seedream_c": "real photograph from directly overhead, polished pale lilac-grey lacquer tabletop E3D3EE with soft reflections, diffuse window light from the left, 50 mm lens, fine film grain, natural skin tones, cuffs in white and violet-grey, one magenta C93C9A sleeve; no wood, no brown, no lettering, no numbers, no logos, no faces, no jewellery, no round objects.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#E3D3EE",
+      "accent": "#C93C9A"
+     },
+     "note": "cover a: 3D cabinet on the lilac field, magenta tape, 'one day' in plum. cover c: overhead lacquer table, three hands against one, ink type."
+    },
+    "2": {
+     "palette": {
+      "ground": "#FAF7FB",
+      "accent": "#8E1F8A"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#FCE7DF",
+      "accent": "#8E1F8A"
+     },
+     "note": "character echo: the cabinet alone, its top drawer taped in magenta: the way out refused"
+    },
+    "4": {
+     "palette": {
+      "ground": "#EDE3F4",
+      "accent": "#33409A"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#FAF7FB",
+      "accent": "#8E1F8A"
+     },
+     "note": "seven drawers, one taped: the suspended holder"
+    },
+    "6": {
+     "palette": {
+      "ground": "#FCE7DF",
+      "accent": "#33409A"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#EDE3F4",
+      "accent": "#8E1F8A"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FAF7FB",
+      "accent": "#8E1F8A"
+     }
+    }
+   },
+   "rhythm": "1 lilac field · 2 paper · 3 blush · 4 lilac wash · 5 paper · 6 blush · 7 lilac wash · 8 paper. Never one ground twice in a row. No dark slide, so no dark/light alternation and no solid-colour follow card (E218).",
+   "rejected": "mint/sage and dark teal-green grounds (postmarket-2026-12-10, premarket-2026-12-09, postmarket-2026-12-04), pale aqua-blue (premarket-2026-12-08), navy + saffron-yellow (carousel-20261205, postmarket-2026-12-04 follow), signal red as an accent (postmarket-10, premarket-08), cream/tan/espresso and wood-brown grounds (earth/noir gate), sunset orange, any round shape (cooldown).",
+   "approved": [
+    "#1C1530",
+    "#4E4763",
+    "#E3D3EE",
+    "#C93C9A",
+    "#8E1F8A",
+    "#F07A9E",
+    "#33409A",
+    "#6B78D6",
+    "#1E7A57",
+    "#B3262F",
+    "#FAF7FB",
+    "#EDE3F4",
+    "#FCE7DF",
+    "rgba(250,247,251,0.92)",
+    "rgba(28,21,48,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Seven drawers, one taped",
+     "idea": "A house that has never had a market price is a tall, closed cabinet. Seven drawers hold the shares. One is taped shut in magenta (the suspended holder), and a single brass key stands in the top lock: one day to open it.",
+     "beats": "cover: cabinet with tape and key → 2 the cabinet is the business (holding shares) → 3 the taped top drawer (RBI said no) → 4 two drawer columns, two sides → 5 seven drawers, one taped → 6 a drawer pulled out (new shares) → 7 the key half-turned → 8 follow, paper",
+     "alt": "A soft clay 3D cabinet with seven drawers on a pale lilac floor. One drawer is crossed with magenta tape and a brass key stands in the top lock.",
+     "art": {
+      "prompt": "soft matte 3D render, toy-like clay material with fine surface grain: one tall narrow filing cabinet in pale paper colour FAF7FB with violet-ink 1C1530 drawer edges, seven stacked drawers with flat rectangular bar pulls, the fifth drawer crossed with two strips of magenta C93C9A tape in an X, one small brushed-brass key with a magenta tassel standing in the top drawer's square lock; the cabinet stands in the lower right of the frame, its top at about 42% of the height, on a pale lilac E3D3EE seamless floor and backdrop, one soft contact shadow, diffuse light from upper left; the upper 40% of the frame and the bottom 16% are plain empty lilac; no circles or round shapes, no lettering, no numbers, no logos, no people",
+      "ref": [
+       "studio/artwork/bm-20261126-173349-shots/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "10 December · Evening",
+      "x": 60,
+      "y": 140,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Tata Sons has",
+       "*one day* to",
+       "answer the RBI"
+      ],
+      "x": 60,
+      "y": 196,
+      "w": 820,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "The RBI said no to its way out.",
+       "By 11 December it must file a plan",
+       "to go public."
+      ],
+      "x": 60,
+      "y": 1090,
+      "w": 700,
+      "size": 38,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "soft matte clay 3D render on a seamless pastel field",
+       "kept": "the taste sheet's pastel 3D object language and the bookmark's build: one main object plus two or three small secondary graphics on it (tape, key)",
+       "fresh": "a cabinet of drawers as the holding structure; lilac and plum, which no recent post used; no figure, no building, no plinth"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-173349-shots",
+        "20261126-214040-shots",
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-06",
+        "20261128-191440-shots-08",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-13",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-18",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-28",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-32",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-39",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-44",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09"
+       ],
+       "chose": null,
+       "why": "No offered picture shows a holding structure, a refusal or a deadline as it stands. The brief's 'replace the central item' would need a redraw of the editor's pixels, which is not allowed. Most offered pictures are figures or crowds, and those shapes are shut this week. So the bookmark lends its layered build to a fresh picture instead of being the base.",
+       "taste": {
+        "from": "20261126-173349-shots",
+        "took": "one main object carrying two or three small secondary graphics in the same picture (here the tape and the key), set on a calm empty field"
+       }
+      }
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Three hands, one hand",
+     "idea": "Seen from overhead on a lacquered board table, three hands from the left pull a single brass key toward themselves while one magenta-sleeved hand from the right holds the other end. Two-thirds want quiet, a few want out, and they share one table and one key.",
+     "beats": "cover: hands on the key → 2 the empty table (a company that only holds shares) → 3 the RBI's hand flat on the key → 4 three against one → 5 seven cuffs, one sleeve taped → 6 the key slid to the middle → 7 the key lifted → 8 follow, paper",
+     "alt": "An overhead photo of a pale lilac lacquer table. Three hands from the left and one hand in a magenta sleeve from the right all grip one brass key.",
+     "art": {
+      "prompt": "real photograph from directly overhead of a polished pale lilac-grey lacquer tabletop E3D3EE, three anonymous hands in white and violet-grey shirt cuffs reaching in from the left edge and one hand in a magenta C93C9A sleeve reaching in from the right edge, all gripping one long brushed-brass key in the exact centre of the frame, the hands between 46% and 80% of the frame height; the upper 40% and the bottom 16% of the table are plain and empty with soft window reflections; diffuse light from the left, 50 mm lens, fine film grain; no wood, no papers, no lettering, no numbers, no logos, no faces, no jewellery, no round objects",
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "10 December · Evening",
+      "x": 60,
+      "y": 140,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Tata Sons has",
+       "*one day* to",
+       "answer the RBI"
+      ],
+      "x": 60,
+      "y": 196,
+      "w": 820,
+      "size": 104,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Most owners want quiet. A few want out.",
+       "By 11 December the RBI wants",
+       "a plan to go public."
+      ],
+      "x": 60,
+      "y": 1090,
+      "w": 800,
+      "size": 38,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real overhead photograph, staged hands on a lacquer table",
+       "kept": "the taste sheet's single gesture as the whole picture: one hand doing one thing, nothing else",
+       "fresh": "a top-down tabletop with hands only, which no recent cover used; no full figure, no building, no plinth, no document grid"
+      },
+      "artwork": {
+       "offered": [
+        "20261126-173349-shots",
+        "20261126-214040-shots",
+        "20261128-191440-shots-02",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-06",
+        "20261128-191440-shots-08",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-13",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-18",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-28",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-32",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-36",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-39",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-44",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-09"
+       ],
+       "chose": null,
+       "why": "This is the wild option: a fresh photograph. The editor's 'getting heat' hand picture only lends the idea of a gesture carrying the whole frame.",
+       "taste": {
+        "from": "20261128-191440-shots-32",
+        "took": "a hand gesture as the entire picture, cropped tight, on a flat colour field"
+       }
+      }
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "The cabinet makes 'a company that only holds shares' something you can touch. The taped drawer and the key carry the refusal and the one-day deadline without any number on the picture. It also gives the series one object to return to on slides 3, 5 and 6. Option c is strong on slide 4's split but weaker on the cover line's deadline."
+  },
+  "strategy": "**Idea.** Tata Sons has never had a market price. It is a closed cabinet of shares. The RBI refused its way out (F03) and gave it until 11 December to file a plan (F01). The cover shows the house as an object: seven drawers, one taped shut in magenta, and a brass key in the top lock. One day to turn it.\n\n**Why this picture tells the news.** Drawers = holdings (a company whose business is holding shares, F04). Tape = what is blocked (the suspended holder, the refused surrender). Key = the plan due tomorrow. No figure, building or plinth; those shapes are shut this week. No circles, because round shapes are in cooldown.\n\n**Palette story.** A lilac register room instead of the week's mint, teal, navy and yellow. Plum 8E1F8A marks what is sealed or refused. Indigo 33409A marks the route out (new shares, holders selling, six months after approval, F02). Magenta C93C9A is only ever paint on the object. Paper, lilac wash and blush rotate on light pages. No dark slide, no solid follow card.\n\n**Series: what each slide carries from the cover.**\n- 1: the cabinet, tape and key on the lilac field. 'one day' in plum.\n- 2: the cabinet alone, drawers closed: 'a company that only holds shares'. Paper.\n- 3: **character echo.** The same cabinet with its top drawer taped in magenta: 'RBI said no to giving it up'. Blush.\n- 4: two drawer columns, the larger one closed and quiet, the smaller one half-pulled. 'Most want quiet. A few want out.' The turn: 66% and 18.4%, set as type, never painted. Lilac wash.\n- 5: seven drawers, one taped: the suspended holder that stops the Trusts meeting. Paper.\n- 6: one drawer slid open in indigo light: new shares, or old holders selling. The real clock runs six months from shareholder approval. Blush.\n- 7: the key half-turned: 'Tomorrow answers which way, not whether.' Lilac wash.\n- 8: 'One deadline. One answer.' Then a single centred follow line on paper, nothing else.\n\n**Rules for the series.** Figures appear only where verified (11 December, six months, 66%, 18.4%) and always as type. The cabinet is the only recurring object, shot the same way each time, at three-quarter view on a seamless field. Claim ink is type and emphasis is accent_text on every slide. Chrome is in ink with no Swipe box."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 124,
+   "chars_in": 20052,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 2.0,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 12721,
+        "cache_read": 15006,
+        "cache_write": 19199,
+        "total": 46932
+       },
+       "turns": 6,
+       "session_left_after": 0,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 46932,
+         "weight": 0.3882522,
+         "detail": {
+          "input": 6,
+          "cache_read": 15006,
+          "cache_write": 19199,
+          "output": 12721
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19199,
+      "cache_read_input_tokens": 15006,
+      "output_tokens": 12721,
+      "output_tokens_details": {
+       "thinking_tokens": 5601
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 11604,
+       "ephemeral_5m_input_tokens": 7595
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 12437,
+        "cache_read_input_tokens": 13305,
+        "cache_creation_input_tokens": 7595,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 7595,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3882522,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 12721,
+       "cacheReadInputTokens": 15006,
+       "cacheCreationInputTokens": 19199,
+       "webSearchRequests": 0,
+       "costUSD": 0.3882522,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 5601,
+       "cacheCreationEphemeral5mInputTokens": 7595,
+       "cacheCreationEphemeral1hInputTokens": 11604,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market move today. This is a structure story: an unlisted holding house, a regulator that said no, and one day left to file a plan. The palette is calm and formal, a lilac register room, with one hot plum-magenta for the thing that is sealed shut.\",\"news\":\"Evening 10 Dec 2026: the RBI gave Tata Sons until 11 December to submit a compliance/listing plan (F01). The plan is to list within six months of shareholder approval (F02). The RBI rejected the request to surrender its core-investment-company registration (F03). Tata Sons is classified as a CIC / upper-layer NBFC (F04).\",\"brand\":\"The editor's bookmark 20261126-173349-shots (layered artwork: one main object with two or three small secondary graphics) lends the build: one cabinet, plus a strip of tape and a key as the secondary graphics. The taste sheet's soft matte 3D renders lend the medium.\",\"sector\":\"Plum-magenta = the seal and the lock (the regulator's hold and the suspended holder) as object paint and the hook word. Indigo = the route out (new shares, holders selling). Brick and green exist only as tokens; this post carries no price move.\",\"moment\":\"Evening with no sunset: even, diffuse studio light on a pale lilac field. No dusk orange, no clock face (round shapes are in cooldown).\",\"hook_word\":\"'one day' set in accent_text plum 8E1F8A on the lilac field E3D3EE (5.2:1) at 104 px. Claim in type ink on the field (13.4:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0461\",\"p0464\"],\"how\":\"p0461: magenta 982598 darkened to plum 8E1F8A (accent_text, the only token within ΔE 6 of this seed). Its 15173D night pushed to violet ink 1C1530 (ΔE ≈ 9). F1E9E9 cooled to lilac wash EDE3F4. E491C9 refused as too sweet; object magenta C93C9A is mine. p0464: FA5C5C darkened to brick B3262F for loss. FD8A6B/FEC288 washed to blush FCE7DF (a light ground). Its yellow FBEF76 refused (yellow rests after carousel-1205 and postmarket-04). Paper, indigo, soft ink and lilac field are mine. No seed has 3 tokens within ΔE 6.\"},\"theme\":\"lilac-register-plum-seal\",\"accent\":\"#C93C9A\",\"accent_text\":\"#8E1F8A\",\"accent_hi\":\"#F07A9E\",\"counter\":\"#33409A\",\"counter_text\":\"#33409A\",\"counter_hi\":\"#6B78D6\",\"gain\":\"#1E7A57\",\"loss\":\"#B3262F\",\"ground\":[\"#FAF7FB\",\"#EDE3F4\",\"#FCE7DF\"],\"base\":\"#FAF7FB\",\"type\":\"#1C1530\",\"type_soft\":\"#4E4763\",\"scrim\":\"rgba(250,247,251,0.92)\",\"hairline\":\"rgba(28,21,48,0.16)\",\"roles\":{\"lilac_field\":{\"hex\":\"#E3D3EE\",\"role\":\"Cover FIELD only (option a backdrop, option c lacquer table). Ink 13.4:1, soft 6.9:1, plum 5.2:1. Not a ground on slides 2–8, which keeps the cover special.\"},\"magenta\":{\"hex\":\"#C93C9A\",\"role\":\"OBJECT paint only: the tape across the sealed drawer, the key's tassel, the one hand in option c. Never small text, never a ground.\"},\"plum\":{\"hex\":\"#8E1F8A\",\"role\":\"Hook word and emphasis text on light grounds (7.8:1 on paper, 6.1:1 on lilac wash, 6.6:1 on blush).\"},\"indigo\":{\"hex\":\"#33409A\",\"role\":\"The route: 'new shares', 'six months after approval', slide 6 emphasis (9:1 on paper).\"},\"blush\":{\"hex\":\"#FCE7DF\",\"role\":\"A light ground for slides 3 and 6 (ink 15.5:1).\"}},\"chromeColors\":{\"swipe\":\"#1C1530\",\"wordmark\":\"#1C1530\",\"date\":\"#1C1530\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover a: the top 124 px are flat lilac field with no object. Cover c: the top 124 px are plain lacquer with no hands or reflections, so ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#FAF7FB\",\"#EDE3F4\",\"#FCE7DF\"],\"type\":\"#1C1530\",\"type_soft\":\"#4E4763\",\"accent_role\":\"8E1F8A plum for the blocked and sealed (RBI said no, the suspended holder)\",\"counter_role\":\"33409A indigo for the route out (new shares, holders selling, six-month clock)\",\"hairline\":\"rgba(28,21,48,0.16)\"},\"seedream\":\"soft matte 3D render, toy-like clay material with fine surface grain, gentle diffuse studio light from upper left, one soft contact shadow, pale lilac E3D3EE seamless backdrop and floor; object colours: pale paper FAF7FB, violet ink 1C1530 details, one magenta C93C9A accent, small brushed-brass parts; no circles or round shapes, no lettering, no numbers, no logos, no people, no faces.\",\"seedream_c\":\"real photograph from directly overhead, polished pale lilac-grey lacquer tabletop E3D3EE with soft reflections, diffuse window light from the left, 50 mm lens, fine film grain, natural skin tones, cuffs in white and violet-grey, one magenta C93C9A sleeve; no wood, no brown, no lettering, no numbers, no logos, no faces, no jewellery, no round objects.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#E3D3EE\",\"accent\":\"#C93C9A\"},\"note\":\"cover a: 3D cabinet on the lilac field, magenta tape, 'one day' in plum. cover c: overhead lacquer table, three hands against one, ink type.\"},\"2\":{\"palette\":{\"ground\":\"#FAF7FB\",\"accent\":\"#8E1F8A\"}},\"3\":{\"palette\":{\"ground\":\"#FCE7DF\",\"accent\":\"#8E1F8A\"},\"note\":\"character echo: the cabinet alone, its top drawer taped in magenta: the way out refused\"},\"4\":{\"palette\":{\"ground\":\"#EDE3F4\",\"accent\":\"#33409A\"}},\"5\":{\"palette\":{\"ground\":\"#FAF7FB\",\"accent\":\"#8E1F8A\"},\"note\":\"seven drawers, one taped: the suspended holder\"},\"6\":{\"palette\":{\"ground\":\"#FCE7DF\",\"accent\":\"#33409A\"}},\"7\":{\"palette\":{\"ground\":\"#EDE3F4\",\"accent\":\"#8E1F8A\"}},\"8\":{\"palette\":{\"ground\":\"#FAF7FB\",\"accent\":\"#8E1F8A\"}}},\"rhythm\":\"1 lilac field · 2 paper · 3 blush · 4 lilac wash · 5 paper · 6 blush · 7 lilac wash · 8 paper. Never one ground twice in a row. No dark slide, so no dark/light alternation and no solid-colour follow card (E218).\",\"rejected\":\"mint/sage and dark teal-green grounds (postmarket-2026-12-10, premarket-2026-12-09, postmarket-2026-12-04), pale aqua-blue (premarket-2026-12-08), navy + saffron-yellow (carousel-20261205, postmarket-2026-12-04 follow), signal red as an accent (postmarket-10, premarket-08), cream/tan/espresso and wood-brown grounds (earth/noir gate), sunset orange, any round shape (cooldown).\",\"approved\":[\"#1C1530\",\"#4E4763\",\"#E3D3EE\",\"#C93C9A\",\"#8E1F8A\",\"#F07A9E\",\"#33409A\",\"#6B78D6\",\"#1E7A57\",\"#B3262F\",\"#FAF7FB\",\"#EDE3F4\",\"#FCE7DF\",\"rgba(250,247,251,0.92)\",\"rgba(28,21,48,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Seven drawers, one taped\",\"idea\":\"A house that has never had a market price is a tall, closed cabinet. Seven drawers hold the shares. One is taped shut in magenta (the suspended holder), and a single brass key stands in the top lock: one day to open it.\",\"beats\":\"cover: cabinet with tape and key → 2 the cabinet is the business (holding shares) → 3 the taped top drawer (RBI said no) → 4 two drawer columns, two sides → 5 seven drawers, one taped → 6 a drawer pulled out (new shares) → 7 the key half-turned → 8 follow, paper\",\"alt\":\"A soft clay 3D cabinet with seven drawers on a pale lilac floor. One drawer is crossed with magenta tape and a brass key stands in the top lock.\",\"art\":{\"prompt\":\"soft matte 3D render, toy-like clay material with fine surface grain: one tall narrow filing cabinet in pale paper colour FAF7FB with violet-ink 1C1530 drawer edges, seven stacked drawers with flat rectangular bar pulls, the fifth drawer crossed with two strips of magenta C93C9A tape in an X, one small brushed-brass key with a magenta tassel standing in the top drawer's square lock; the cabinet stands in the lower right of the frame, its top at about 42% of the height, on a pale lilac E3D3EE seamless floor and backdrop, one soft contact shadow, diffuse light from upper left; the upper 40% of the frame and the bottom 16% are plain empty lilac; no circles or round shapes, no lettering, no numbers, no logos, no people\",\"ref\":[\"studio/artwork/bm-20261126-173349-shots/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"10 December · Evening\",\"x\":60,\"y\":140,\"size\":28},\"claim\":{\"lines\":[\"Tata Sons has\",\"*one day* to\",\"answer the RBI\"],\"x\":60,\"y\":196,\"w\":820,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The RBI said no to its way out.\",\"By 11 December it must file a plan\",\"to go public.\"],\"x\":60,\"y\":1090,\"w\":700,\"size\":38,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"soft matte clay 3D render on a seamless pastel field\",\"kept\":\"the taste sheet's pastel 3D object language and the bookmark's build: one main object plus two or three small secondary graphics on it (tape, key)\",\"fresh\":\"a cabinet of drawers as the holding structure; lilac and plum, which no recent post used; no figure, no building, no plinth\"},\"artwork\":{\"offered\":[\"20261126-173349-shots\",\"20261126-214040-shots\",\"20261128-191440-shots-02\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-08\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-13\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-18\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-28\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-32\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-39\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-44\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\"],\"chose\":null,\"why\":\"No offered picture shows a holding structure, a refusal or a deadline as it stands. The brief's 'replace the central item' would need a redraw of the editor's pixels, which is not allowed. Most offered pictures are figures or crowds, and those shapes are shut this week. So the bookmark lends its layered build to a fresh picture instead of being the base.\",\"taste\":{\"from\":\"20261126-173349-shots\",\"took\":\"one main object carrying two or three small secondary graphics in the same picture (here the tape and the key), set on a calm empty field\"}}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Three hands, one hand\",\"idea\":\"Seen from overhead on a lacquered board table, three hands from the left pull a single brass key toward themselves while one magenta-sleeved hand from the right holds the other end. Two-thirds want quiet, a few want out, and they share one table and one key.\",\"beats\":\"cover: hands on the key → 2 the empty table (a company that only holds shares) → 3 the RBI's hand flat on the key → 4 three against one → 5 seven cuffs, one sleeve taped → 6 the key slid to the middle → 7 the key lifted → 8 follow, paper\",\"alt\":\"An overhead photo of a pale lilac lacquer table. Three hands from the left and one hand in a magenta sleeve from the right all grip one brass key.\",\"art\":{\"prompt\":\"real photograph from directly overhead of a polished pale lilac-grey lacquer tabletop E3D3EE, three anonymous hands in white and violet-grey shirt cuffs reaching in from the left edge and one hand in a magenta C93C9A sleeve reaching in from the right edge, all gripping one long brushed-brass key in the exact centre of the frame, the hands between 46% and 80% of the frame height; the upper 40% and the bottom 16% of the table are plain and empty with soft window reflections; diffuse light from the left, 50 mm lens, fine film grain; no wood, no papers, no lettering, no numbers, no logos, no faces, no jewellery, no round objects\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"10 December · Evening\",\"x\":60,\"y\":140,\"size\":28},\"claim\":{\"lines\":[\"Tata Sons has\",\"*one day* to\",\"answer the RBI\"],\"x\":60,\"y\":196,\"w\":820,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Most owners want quiet. A few want out.\",\"By 11 December the RBI wants\",\"a plan to go public.\"],\"x\":60,\"y\":1090,\"w\":800,\"size\":38,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real overhead photograph, staged hands on a lacquer table\",\"kept\":\"the taste sheet's single gesture as the whole picture: one hand doing one thing, nothing else\",\"fresh\":\"a top-down tabletop with hands only, which no recent cover used; no full figure, no building, no plinth, no document grid\"},\"artwork\":{\"offered\":[\"20261126-173349-shots\",\"20261126-214040-shots\",\"20261128-191440-shots-02\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-08\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-13\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-18\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-28\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-32\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-39\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-44\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-09\"],\"chose\":null,\"why\":\"This is the wild option: a fresh photograph. The editor's 'getting heat' hand picture only lends the idea of a gesture carrying the whole frame.\",\"taste\":{\"from\":\"20261128-191440-shots-32\",\"took\":\"a hand gesture as the entire picture, cropped tight, on a flat colour field\"}}}}],\"chosen\":\"a\",\"why\":\"The cabinet makes 'a company that only holds shares' something you can touch. The taped drawer and the key carry the refusal and the one-day deadline without any number on the picture. It also gives the series one object to return to on slides 3, 5 and 6. Option c is strong on slide 4's split but weaker on the cover line's deadline.\"},\"strategy\":\"**Idea.** Tata Sons has never had a market price. It is a closed cabinet of shares. The RBI refused its way out (F03) and gave it until 11 December to file a plan (F01). The cover shows the house as an object: seven drawers, one taped shut in magenta, and a brass key in the top lock. One day to turn it.\\n\\n**Why this picture tells the news.** Drawers = holdings (a company whose business is holding shares, F04). Tape = what is blocked (the suspended holder, the refused surrender). Key = the plan due tomorrow. No figure, building or plinth; those shapes are shut this week. No circles, because round shapes are in cooldown.\\n\\n**Palette story.** A lilac register room instead of the week's mint, teal, navy and yellow. Plum 8E1F8A marks what is sealed or refused. Indigo 33409A marks the route out (new shares, holders selling, six months after approval, F02). Magenta C93C9A is only ever paint on the object. Paper, lilac wash and blush rotate on light pages. No dark slide, no solid follow card.\\n\\n**Series: what each slide carries from the cover.**\\n- 1: the cabinet, tape and key on the lilac field. 'one day' in plum.\\n- 2: the cabinet alone, drawers closed: 'a company that only holds shares'. Paper.\\n- 3: **character echo.** The same cabinet with its top drawer taped in magenta: 'RBI said no to giving it up'. Blush.\\n- 4: two drawer columns, the larger one closed and quiet, the smaller one half-pulled. 'Most want quiet. A few want out.' The turn: 66% and 18.4%, set as type, never painted. Lilac wash.\\n- 5: seven drawers, one taped: the suspended holder that stops the Trusts meeting. Paper.\\n- 6: one drawer slid open in indigo light: new shares, or old holders selling. The real clock runs six months from shareholder approval. Blush.\\n- 7: the key half-turned: 'Tomorrow answers which way, not whether.' Lilac wash.\\n- 8: 'One deadline. One answer.' Then a single centred follow line on paper, nothing else.\\n\\n**Rules for the series.** Figures appear only where verified (11 December, six months, 66%, 18.4%) and always as type. The cabinet is the only recurring object, shot the same way each time, at three-quarter view on a seamless field. Claim ink is type and emphasis is accent_text on every slide. Chrome is in ink with no Swipe box.\"}}"
+   ],
+   "problems_found": []
+  }
+ ]
+}
