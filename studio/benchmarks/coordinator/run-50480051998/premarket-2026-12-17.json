@@ -1,0 +1,308 @@
+{
+ "slug": "premarket-2026-12-17",
+ "verdict": "FAIL",
+ "calls": 3,
+ "unsupported_figures": 7,
+ "missing_elements": 0,
+ "problems": [
+  "slide 2: cite 'F09' is not a verified fact ID (one of the backticked keys in notes.md)",
+  "slide 3: cite 'F07' is not a verified fact ID (one of the backticked keys in notes.md)",
+  "slide 4: cite 'F11' is not a verified fact ID (one of the backticked keys in notes.md)",
+  "slide 5: cite 'F14' is not a verified fact ID (one of the backticked keys in notes.md)",
+  "slide 6: cite 'F14' is not a verified fact ID (one of the backticked keys in notes.md)",
+  "slide 7: cite 'F01' is not a verified fact ID (one of the backticked keys in notes.md)",
+  "picks: 3-6 picks, each a verified fact ID"
+ ],
+ "error": null,
+ "usage": {
+  "calls": 3,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 21118,
+  "cache_read": 27648,
+  "cache_write": 0,
+  "output": 5816,
+  "seconds": 126,
+  "providers": {
+   "codex": {
+    "calls": 3,
+    "read": 2,
+    "session_pct": 0.0,
+    "readings": [
+     "window-reset",
+     "measured",
+     "measured"
+    ],
+    "state": "partial"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "F01",
+    "why": "An early signal of how Indian stocks could open today."
+   },
+   {
+    "key": "F09",
+    "why": "Overnight chip gains show where investors regained confidence."
+   },
+   {
+    "key": "F07",
+    "why": "Rising crude prices could increase costs for Indian businesses."
+   },
+   {
+    "key": "F11",
+    "why": "Higher US interest rates could limit the technology stock recovery."
+   },
+   {
+    "key": "F14",
+    "why": "Accenture's earnings could reveal how much clients are spending on technology."
+   }
+  ],
+  "structure": {
+   "HOOK": "GIFT Nifty signals a weaker open",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "US chip stock holders enjoyed a rebound while India's opening signal stayed weak."
+   },
+   "BODY 1": {
+    "slides": [
+     3,
+     4
+    ],
+    "insight": "An overseas technology rally can coexist with rising costs and borrowing pressures for Indian businesses."
+   },
+   "REHOOK 1": "For Indian oil importers, the overnight oil jump could mean a bigger bill.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Indian IT companies depend on what international clients actually spend on technology."
+   },
+   "CLOSING": "Indian stock holders will see whether the weak early signal carries into actual trading.",
+   "CTA": "Follow The Rupee Magazine for the next update on India's market, oil and technology stocks."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "F01",
+    "who": "Indian stock holders",
+    "heading": "GIFT Nifty signals a weaker open",
+    "dek": "Indian stock holders woke up to a lower opening signal from Nifty futures.",
+    "block": "para",
+    "copy": [
+     "GIFT Nifty traded below its previous close this morning."
+    ],
+    "picture": {
+     "subject": "A market screen displaying GIFT Nifty futures",
+     "kind": "object",
+     "why": "Shows the morning trading signal before India's regular market opens."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "F09",
+    "who": "US chip stock holders",
+    "heading": "AMD and Micron jump overnight",
+    "dek": "US chip stock holders enjoyed a rebound while India's opening signal stayed weak.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "AMD",
+      "value": "+9.3%",
+      "note": "vs previous close"
+     },
+     {
+      "name": "Micron",
+      "value": "+7.9%",
+      "note": "vs previous close"
+     }
+    ],
+    "picture": {
+     "subject": "AMD processor and Micron memory chip",
+     "kind": "product",
+     "why": "Makes the businesses behind the overnight share price gains recognisable."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "F07",
+    "who": "Indian oil importers",
+    "heading": "Brent crude climbs overnight",
+    "dek": "For Indian oil importers, the overnight oil jump could mean a bigger bill.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Brent crude",
+      "value": "$86.18",
+      "note": "Wednesday's close per barrel"
+     },
+     {
+      "name": "Early Thursday",
+      "value": "$86.68",
+      "note": "Price per barrel"
+     }
+    ],
+    "picture": {
+     "subject": "A crude oil tanker at a shipping terminal",
+     "kind": "object",
+     "why": "Connects international oil prices with the physical fuel India imports."
+    }
+   },
+   {
+    "n": 4,
+    "component": "BODY 1",
+    "cite": "F11",
+    "who": "technology stock holders",
+    "heading": "Fed rate hike puts pressure on tech",
+    "dek": "For technology stock holders, last week's US rate hike still matters. Investors fear further increases.",
+    "block": "bullets",
+    "items": [
+     "Higher interest rates make borrowing more expensive.",
+     "Expensive borrowing can slow business expansion."
+    ],
+    "picture": {
+     "subject": "Federal Reserve headquarters in Washington",
+     "kind": "place",
+     "why": "Identifies the institution whose interest rate decisions influence technology companies."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "F14",
+    "who": "Indian IT stock holders",
+    "heading": "Accenture reports earnings today",
+    "dek": "Indian IT stock holders get a fresh clue about international client spending from Accenture's results.",
+    "block": "para",
+    "copy": [
+     "Analysts expect Accenture's revenue to grow about 3% compared with the same period last year."
+    ],
+    "picture": {
+     "subject": "Accenture office building",
+     "kind": "place",
+     "why": "Introduces the global technology services company whose earnings matter to Indian IT investors."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "F14",
+    "who": "Indian IT investors",
+    "heading": "Accenture's outlook could matter for Indian IT",
+    "dek": "Indian IT investors can learn about future technology demand from Accenture's business expectations.",
+    "block": "bullets",
+    "items": [
+     "Are international clients spending more on technology?",
+     "Does Accenture expect that demand to continue?"
+    ],
+    "picture": {
+     "subject": "An Accenture earnings presentation containing business outlook forecasts",
+     "kind": "document",
+     "why": "Shows where investors look for clues about future client demand."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "F01",
+    "who": "Indian stock holders",
+    "heading": "GIFT Nifty gives India an early clue",
+    "dek": "Indian stock holders will see whether the weak early signal carries into actual trading.",
+    "block": "bullets",
+    "items": [
+     "The direction of Nifty when regular trading begins.",
+     "Whether stocks recover after the opening trades."
+    ],
+    "picture": {
+     "subject": "An Indian stock market trading terminal at the opening bell",
+     "kind": "object",
+     "why": "Brings the story back to the actual Indian market session."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "F01",
+    "who": "Indian stock holders",
+    "heading": "Indian stock holders get the next market update",
+    "dek": "Follow The Rupee Magazine for the next update on India's market, oil and technology stocks.",
+    "picture": {
+     "subject": "A smartphone displaying Indian stock market updates from The Rupee Magazine",
+     "kind": "object",
+     "why": "Connects the follow action with the market information readers will receive."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to see how global oil prices reach Indian businesses.",
+   "last": "Follow The Rupee Magazine for the next update on India's market, oil and technology stocks."
+  },
+  "caption": "American chip stocks bounced overnight, but rising oil prices and a weak opening signal tell another story for India."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "US chip stocks bounced back. India's open looks lower.",
+   "coordinator": "GIFT Nifty signals a weaker open",
+   "published_dek": "Wall Street's chipmakers jumped after a selloff. India still carries fears of more US rate hikes and costlier oil.",
+   "coordinator_dek": "Indian stock holders woke up to a lower opening signal from Nifty futures."
+  },
+  {
+   "n": 2,
+   "published": "The Sensex fell a third straight day.",
+   "coordinator": "AMD and Micron jump overnight",
+   "published_dek": "Wall Street's chipmakers rallied, but Indian investors face a lower open. GIFT Nifty, an early read on India's open, points lower.",
+   "coordinator_dek": "US chip stock holders enjoyed a rebound while India's opening signal stayed weak."
+  },
+  {
+   "n": 3,
+   "published": "Chips rallied on a US–China report.",
+   "coordinator": "Brent crude climbs overnight",
+   "published_dek": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US and China may cooperate on chips.",
+   "coordinator_dek": "For Indian oil importers, the overnight oil jump could mean a bigger bill."
+  },
+  {
+   "n": 4,
+   "published": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%.",
+   "coordinator": "Fed rate hike puts pressure on tech",
+   "published_dek": "Nifty IT's lead over Asia's IT is the widest since 2000. Separately, India signed three trade pacts in six days.",
+   "coordinator_dek": "For technology stock holders, last week's US rate hike still matters. Investors fear further increases."
+  },
+  {
+   "n": 5,
+   "published": "Tankers reportedly hit near Hormuz; Brent rises.",
+   "coordinator": "Accenture reports earnings today",
+   "published_dek": "For oil importers, tanker attacks near Hormuz are reported.",
+   "coordinator_dek": "Indian IT stock holders get a fresh clue about international client spending from Accenture's results."
+  },
+  {
+   "n": 6,
+   "published": "Patanjali Foods approves a buyback.",
+   "coordinator": "Accenture's outlook could matter for Indian IT",
+   "published_dek": "For investors, Honasa's block deal and Patanjali's buyback were reported before the open.",
+   "coordinator_dek": "Indian IT investors can learn about future technology demand from Accenture's business expectations."
+  },
+  {
+   "n": 7,
+   "published": "Today's watch: Accenture's results and India's IT lead.",
+   "coordinator": "GIFT Nifty gives India an early clue",
+   "published_dek": "For Indian investors, Accenture reports today; its guidance will show demand for Indian IT services.",
+   "coordinator_dek": "Indian stock holders will see whether the weak early signal carries into actual trading."
+  },
+  {
+   "n": 8,
+   "published": "",
+   "coordinator": "Indian stock holders get the next market update",
+   "published_dek": "GIFT Nifty is an early read of the open. This page is information only.",
+   "coordinator_dek": "Follow The Rupee Magazine for the next update on India's market, oil and technology stocks."
+  }
+ ]
+}

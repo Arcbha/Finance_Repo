@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "run": "run-50480051998",
+  "prompt_version": "722877964cc3",
+  "order": [
+   "sol"
+  ],
+  "posts": 1,
+  "planned": 0,
+  "unsupported_figures": 7,
+  "missing_elements": 0,
+  "avg_calls": 3.0,
+  "max_calls": 3,
+  "providers": {
+   "codex": {
+    "calls": 3,
+    "read": 2,
+    "session_pct": 0.0,
+    "state": "partial",
+    "posts": 1,
+    "per_post": null
+   }
+  },
+  "tokens": {
+   "input": 21118,
+   "cache_read": 27648,
+   "cache_write": 0,
+   "output": 5816
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "left_for_builders": 0,
+  "coordinator_verdict": "FAIL",
+  "consumption": "incomplete — not a PASS until every call is read",
+  "production_verdict": "not run (plan-only benchmark; the controlled end-to-end trial gives it)",
+  "verdict": "FAIL"
+ },
+ "label": "B0 · Sol smoke",
+ "posts": [
+  {
+   "slug": "premarket-2026-12-17",
+   "verdict": "FAIL",
+   "calls": 3,
+   "unsupported_figures": 7,
+   "missing_elements": 0,
+   "problems": [
+    "slide 2: cite 'F09' is not a verified fact ID (one of the backticked keys in notes.md)",
+    "slide 3: cite 'F07' is not a verified fact ID (one of the backticked keys in notes.md)",
+    "slide 4: cite 'F11' is not a verified fact ID (one of the backticked keys in notes.md)",
+    "slide 5: cite 'F14' is not a verified fact ID (one of the backticked keys in notes.md)",
+    "slide 6: cite 'F14' is not a verified fact ID (one of the backticked keys in notes.md)",
+    "slide 7: cite 'F01' is not a verified fact ID (one of the backticked keys in notes.md)",
+    "picks: 3-6 picks, each a verified fact ID"
+   ],
+   "error": null,
+   "usage": {
+    "calls": 3,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 21118,
+    "cache_read": 27648,
+    "cache_write": 0,
+    "output": 5816,
+    "seconds": 126,
+    "providers": {
+     "codex": {
+      "calls": 3,
+      "read": 2,
+      "session_pct": 0.0,
+      "readings": [
+       "window-reset",
+       "measured",
+       "measured"
+      ],
+      "state": "partial"
+     }
+    }
+   },
+   "left_for_builders": []
+  }
+ ]
+}
