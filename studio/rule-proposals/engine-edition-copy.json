@@ -2,9 +2,8 @@
  "id": "engine-edition-copy",
  "kind": "engine",
  "gate": "Edition copy",
- "why": "'Edition copy' kept failing after 3+ fix rounds on 4 posts (postmarket-2026-12-16, midday-2026-12-18, postmarket-2026-12-18, evening-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: explain bps at first use; slide 1: cite must match a source reference in notes.md; slide 1: name the subject in a short headline; slide 2: cite must ma",
+ "why": "'Edition copy' kept failing after 3+ fix rounds on 3 posts (midday-2026-12-18, postmarket-2026-12-18, evening-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: comparison labels or bar widths differ from rows",
  "posts": [
-  "postmarket-2026-12-16",
   "midday-2026-12-18",
   "postmarket-2026-12-18",
   "evening-2026-12-18"
@@ -12,5 +11,5 @@
  "status": "pending",
  "created": "2026-12-17T05:52:24Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T03:46:01Z"
+ "updated": "2026-12-19T08:40:26Z"
 }

@@ -2,7 +2,7 @@
  "id": "engine-reader-clarity",
  "kind": "engine",
  "gate": "Reader clarity",
- "why": "'Reader clarity' kept failing after 3+ fix rounds on 3 posts (postmarket-2026-12-17, premarket-2026-12-18, postmarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: Nifty 50: supply a cited marketMoves row; slide 2: Sensex: supply a cited marketMoves row; slide 2: Bank Nifty: supply a cited marketMoves row",
+ "why": "'Reader clarity' kept failing after 3+ fix rounds on 3 posts (postmarket-2026-12-17, premarket-2026-12-18, postmarket-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 6: 537  appears in both ‘52-week high ₹537 (June), low ₹334 (October)’ and ‘The stock fell 35% from that ₹537 high to Fr’",
  "posts": [
   "postmarket-2026-12-17",
   "premarket-2026-12-18",
@@ -11,5 +11,5 @@
  "status": "pending",
  "created": "2026-12-18T03:41:55Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T03:46:01Z"
+ "updated": "2026-12-19T08:40:26Z"
 }

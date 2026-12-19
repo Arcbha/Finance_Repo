@@ -54,6 +54,10 @@ and https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?range=5d&interval=
 7. explainer — what to watch: board meets 22 Dec on buyback (no terms yet); FTSE inclusion date; closing line no CTA · cite `buyback_dec22`
 8. end — solo follow line + sub (own words, tied to index/passive/aluminium) · cite `fall_33`
 
+## Leader face (cover §7h)
+- Anil Agarwal (chairman, Vedanta) — real photo source: https://commons.wikimedia.org/wiki/File:Anil_Agarwal_at_2017_FICCI_-_IIFA_Global_Business_Forum_02_(cropped).jpg
+- local copy: studio/carousels/midday-2026-12-19/assets/photo/agarwal-src.jpg (= poster assets/agarwal-ref.jpg); Seedream identity ref for cover option a and slide 3–8 follow art
+
 ## PICTURE PLAN NOTES
 No SVG/canvas-drawn figures. Slide 2 comparison graphic is the engine's row block (edition_graphic.bars) with cite.
 Pictures: literal first — stock exchange/index board, aluminium ingots, office building; metaphors only where literal fails.

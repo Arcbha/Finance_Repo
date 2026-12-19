@@ -2,7 +2,7 @@
  "id": "engine-follow-on-slide-3",
  "kind": "engine",
  "gate": "Follow on slide 3",
- "why": "'Follow on slide 3' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-18, evening-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3 is `body1`, not `signature-follow` (the second signature art + the follow call); no \"Follow The Rupee Magazine\" on slide 3; slide 3 has no `textOn` (ope",
+ "why": "'Follow on slide 3' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-18, evening-2026-12-18): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3 has no `textOn` (open-space | scrim | plate): how its text stays readable over the art; slide 3 has no `art` (the signature background: what it shows an",
  "posts": [
   "midday-2026-12-18",
   "evening-2026-12-18"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-16T04:44:11Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T03:46:01Z"
+ "updated": "2026-12-19T08:40:26Z"
 }
