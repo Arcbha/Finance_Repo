@@ -1191,3 +1191,18 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   cover auto-pick always runs); `spend_audit.py day` reconciles each China billing day: production · repair · failed-recovered ·
   failed-wasted · testing · unattributed, alert over 5 % or $0.02; usage.yml keeps a 35-day balance history and reads it at
   21:34 IST. Tests: test_dead_runs.
+
+## E-116 · 2026-12-19 · A repair made the post worse and kept it; Sol's first production call failed with no reason
+- Symptom: evening-2026-12-19's cold-reader correction hit the 150-call stop and left 11 failing gates where it found 9, and that
+  half-revised export stayed as the post; the coordinator's Sol call failed (Sonnet took over) and the ledger had only "failed 1".
+- Cause: corrective worker stages edit the live post with no copy of the last valid version; the role server ran the
+  coordinator's Codex call on the planner's live CODEX_HOME while the planner's own turn was running (the bench never did);
+  the coordinator's row kept counts, not the failing call's exit and message.
+- Rule: flash_agent snapshots the carousel and its cover (not the bought pictures) before any corrective stage (fix, repair,
+  correct, cold, mandatory, revis, polish) and restores it when the stage's own audit shows more failing gates (status
+  rolled-back, report "ROLLED BACK"); the coordinator's Sol call gets its own Codex home with the current access token and no
+  refresh token; coordinator.jsonl keeps every attempt (provider, exit, seconds, error, fallback). Tests: test_dead_runs.
+- Correction to E-115: the dashboard draws days in the browser's local time (19 Dec's 23:30 IST bar holds the evening run), so
+  spend_audit.py reconciles IST days by default (`--tz cn` kept) and usage.yml reads the balance at 00:04 IST. The $0.69 China-day
+  match was a coincidence. evening-2026-12-19 has no bill (the balance was topped up mid-run), so its $0.573 is an estimate; the
+  dashboard's evening bars read ≈ $0.31.

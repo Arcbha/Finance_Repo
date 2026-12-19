@@ -1,10 +1,10 @@
 {
  "day": "2026-12-19",
- "billing_window": "2026-12-19T00:00:00+08:00 \u2192 2026-12-20T00:00:00+08:00 (China time, DeepSeek's dashboard day)",
+ "billing_window": "2026-12-19T00:00:00+05:30 \u2192 2026-12-20T00:00:00+05:30",
  "production": 0.1,
  "repair": 0.17,
  "failed-recovered": 0.29,
- "failed-wasted": 0.13,
+ "failed-wasted": 0.704,
  "testing": 0.0,
  "testing_runs": [
   {
@@ -12,36 +12,18 @@
    "run": "50374721455",
    "started": "2026-12-18T19:45:30Z",
    "conclusion": "success"
-  },
-  {
-   "workflow": "copy-bench.yml",
-   "run": "50350850516",
-   "started": "2026-12-18T17:34:29Z",
-   "conclusion": "success"
-  },
-  {
-   "workflow": "copy-bench.yml",
-   "run": "50342061194",
-   "started": "2026-12-18T16:48:03Z",
-   "conclusion": "success"
-  },
-  {
-   "workflow": "copy-bench.yml",
-   "run": "50340968057",
-   "started": "2026-12-18T16:42:15Z",
-   "conclusion": "success"
   }
  ],
- "testing_unmetered": 4,
- "recorded": 0.69,
- "reference": 0.85,
+ "testing_unmetered": 1,
+ "recorded": 1.264,
+ "reference": 1.16,
  "reference_source": "dashboard",
  "balance": {
   "burn": null,
   "topup": false,
   "why": "no balance snapshots around the day boundary"
  },
- "runs_without_a_bill": 0,
+ "runs_without_a_bill": 1,
  "runs": {
   "production": [
    {
@@ -137,9 +119,17 @@
     "billed": true,
     "status": "failed",
     "phase": "continuation"
+   },
+   {
+    "run": "build-20261219-225954-evening-2026-12-19:1",
+    "slug": "evening-2026-12-19",
+    "usd": 0.574,
+    "billed": false,
+    "status": "failed",
+    "phase": "first-build"
    }
   ]
  },
- "unattributed": 0.16,
+ "unattributed": -0.104,
  "alert": true
 }

@@ -3,12 +3,14 @@
 
 GPT's review of 19 Dec: the dashboard showed $0.85 while the repo recorded $0.69 (18.8 % unreconciled) and $0.42 of the $0.69 sat on
 "failed" runs. Three causes, each handled here:
-  · the billing day: DeepSeek's dashboard counts China days (UTC+8, which ends 21:30 IST); the old reconcile used IST dates;
+  · the billing day: the dashboard draws days in the browser's local time (IST here: 19 Dec's 23:30 bar holds the evening run of
+    23:02–23:59 IST), so the default window is the IST day; `--tz cn` gives China days (UTC+8) if a reading needs them. Runs
+    are placed by the time they finished, so a run across midnight lands on the later day;
   · spend outside the production ledger: benchmark workflows (copy-bench, coordinator-bench, provider trials) use the same key;
   · "failed" mixed two things: a run that died at a finishing gate whose work then shipped (recovered) and a run that produced
     nothing (wasted). Only the wasted part is waste.
 
-  python3 engine/spend_audit.py day [YYYY-MM-DD] [--dashboard USD] [--write] [--json]
+  python3 engine/spend_audit.py day [YYYY-MM-DD] [--dashboard USD] [--tz ist|cn] [--write] [--json]
 
 Buckets: production (first builds and continuations that finished) · repair (revise, fix, resume, cover selection) ·
 failed-recovered · failed-wasted · testing (benchmark runs that day) · unattributed = reference − the rest.
@@ -26,13 +28,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "studio/model-usage/reconcile"
 CN = timezone(timedelta(hours=8))
+IST = timezone(timedelta(hours=5, minutes=30))
+ZONES = {"ist": IST, "cn": CN}
 REPAIR = re.compile(r"revise|fix|repair|resume|retry|stall|cover-selection|auto-pick|continue", re.I)
 BENCH_WORKFLOWS = ("copy-bench.yml", "postmarket-provider-trial.yml")   # coordinator-bench spends no DeepSeek
 VARIANCE_PCT, VARIANCE_USD = 0.05, 0.02
 
 
-def window(day):
-    start = datetime.fromisoformat(day).replace(tzinfo=CN)
+def window(day, tz=IST):
+    start = datetime.fromisoformat(day).replace(tzinfo=tz)
     return start, start + timedelta(days=1)
 
 
@@ -153,9 +157,9 @@ def history():
         return []
 
 
-def audit(day, dashboard=None, runs=None, hist=None, benches=None, bench_measured=None):
+def audit(day, dashboard=None, runs=None, hist=None, benches=None, bench_measured=None, tz=IST):
     import post_budget
-    start, end = window(day)
+    start, end = window(day, tz)
     runs = post_budget._runs() if runs is None else runs
     buckets, unbilled = classify(runs, start, end)
     benches = bench_runs(start, end) if benches is None else benches
@@ -163,7 +167,7 @@ def audit(day, dashboard=None, runs=None, hist=None, benches=None, bench_measure
     bal = balance_burn(history() if hist is None else hist, start, end)
     reference = dashboard if dashboard is not None else bal["burn"]
     known = sum(b["usd"] for b in buckets.values()) + test_usd
-    rep = {"day": day, "billing_window": f"{start.isoformat()} → {end.isoformat()} (China time, DeepSeek's dashboard day)",
+    rep = {"day": day, "billing_window": f"{start.isoformat()} → {end.isoformat()}",
            **{k: round(v["usd"], 3) for k, v in buckets.items()},
            "testing": round(test_usd, 3), "testing_runs": benches, "testing_unmetered": (len(benches or []) - test_n)
            if benches is not None else None,
@@ -204,9 +208,11 @@ def main():
     ap.add_argument("--dashboard", type=float)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--tz", choices=sorted(ZONES), default="ist")
     a = ap.parse_args()
-    day = a.day or (datetime.now(CN) - timedelta(days=1)).date().isoformat()
-    rep = audit(day, a.dashboard)
+    tz = ZONES[a.tz]
+    day = a.day or (datetime.now(tz) - timedelta(days=1)).date().isoformat()
+    rep = audit(day, a.dashboard, tz=tz)
     if a.write:
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / f"{day}.json").write_text(json.dumps(rep, indent=1) + "\n")

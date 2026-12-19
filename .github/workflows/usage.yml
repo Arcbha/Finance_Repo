@@ -16,7 +16,7 @@ on:
   schedule:
     - cron: '23 */3 * * *'
     - cron: '30 20 * * *'  # 02:00 IST the following day
-    - cron: '4 16 * * *'   # 21:34 IST: just after DeepSeek's billing day ends (China midnight) — spend_audit.py reconciles on it
+    - cron: '34 18 * * *'  # 00:04 IST: just after the dashboard's day ends (it draws IST days) — spend_audit.py reconciles on it
 concurrency:
   group: usage
   cancel-in-progress: true
