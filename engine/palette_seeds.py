@@ -745,8 +745,9 @@ def audit(a):
 
 
 # ── check ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-def check_rows(d):
-    """→ [(ok, line)] — used by `check`, engine/color_gate.py and engine/color_check.py"""
+def check_rows(d, record=True):
+    """→ [(ok, line)] — used by `check`, engine/color_gate.py and engine/color_check.py. record=False: a draft being judged
+    (creative_director's answer before it is accepted, a bench replay) never marks a library palette as used"""
     cj = d / "color.json"
     if not cj.exists(): return []
     spec = json.loads(cj.read_text())
@@ -773,7 +774,7 @@ def check_rows(d):
             rows.append((bool(ok_used), f"✓ Library palette used · {', '.join(ok_used)}" if ok_used else
                          "✗ No library palette used · every post draws on ≥ 1 palette from studio/palettes/library.json — put its id "
                          "(p…) in color.json seeds.used and reshape it (editor 2026-11-29)"))
-            if ok_used: record_use(d, spec)
+            if ok_used and record: record_use(d, spec)
         rows.append((not copied, ("✗ Seed copied whole · " + ", ".join(copied) + " — reshape it: keep at most 2 of its colours, build the rest from the story")
                      if copied else f"✓ Seeds reshaped, not copied · {len(seeds)} seeds · used {', '.join(used) if used else 'none'}"))
         if used is None:
