@@ -16,6 +16,7 @@ on:
   schedule:
     - cron: '23 */3 * * *'
     - cron: '30 20 * * *'  # 02:00 IST the following day
+    - cron: '4 16 * * *'   # 21:34 IST: just after DeepSeek's billing day ends (China midnight) — spend_audit.py reconciles on it
 concurrency:
   group: usage
   cancel-in-progress: true
@@ -62,10 +63,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - name: Read the previous balance history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/contents/usage.json?ref=usage-deepseek" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/deepseek-prev.json" || echo '{}' > "$RUNNER_TEMP/deepseek-prev.json"
       - name: Read DeepSeek balance
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-        run: python3 engine/provider_usage.py deepseek "$RUNNER_TEMP/deepseek-usage.json"
+        run: python3 engine/provider_usage.py deepseek "$RUNNER_TEMP/deepseek-usage.json" --history "$RUNNER_TEMP/deepseek-prev.json"
       - name: Publish DeepSeek balance
         env:
           GH_TOKEN: ${{ github.token }}

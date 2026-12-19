@@ -27,14 +27,19 @@
       "stage": "blocked",
       "at": "2026-12-14T07:15:33Z",
       "note": "Seedream 5.5 returns HTTP 403 (model activation / project access); cover strategy, palette, notes, storyboard and x4 bookmark upscale are ready. Restore Seedream access, then re-run stage cover-options (brief: cover-strategy.md a/c, poster.py render+concepts, carousel.py --options)."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-14, more than 3 days old, left blocked at cover-options (Seedream 5.5 returns HTTP 403 (model activation / project access); cover strategy, palette, notes, storyboard and x4 bookmark upscale are ready. Restore Seedream access, then re-run stage cover-option)"
     }
   ],
   "command": "/deepdive midday 2026-12-14",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "cover-options",
   "next": "cover a/c stills once Seedream works",
-  "updated": "2026-12-14T07:15:33Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -65,5 +70,6 @@
     "failovers": 0,
     "finished": "2026-12-14T07:15:38+00:00",
     "kind": "midday"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-14, more than 3 days old, left blocked at cover-options (Seedream 5.5 returns HTTP 403 (model activation / project access); cover strategy, palette, notes, storyboard and x4 bookmark upscale are ready. Restore Seedream access, then re-run stage cover-option)"
 }

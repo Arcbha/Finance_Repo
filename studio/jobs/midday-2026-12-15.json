@@ -62,14 +62,19 @@
       "stage": "blocked",
       "at": "2026-12-15T14:42:07Z",
       "note": "Flash hit its token cap in fix-1 (27 calls). Cover c finished (poster rendered, JPMorgan removed from dek); carousel.json planned 8 slides, Seedream art s2-7 done. Carousel render crashed in freshness (slide palette shape) and ~20 audit gates fail (words per slide, palette.ground/accent, follow slide 3 textOn/art, slide 8 chrome contrast, rulebook Structure map, Same artist, plain English). Freshness, desk-editor and cover loop not run. Needs a fresh coordinator for fix-1."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-15, more than 3 days old, left blocked at render-1 (Flash hit its token cap in fix-1 (27 calls). Cover c finished (poster rendered, JPMorgan removed from dek); carousel.json planned 8 slides, Seedream art s2-7 done. Carousel render crashed in freshness)"
     }
   ],
   "command": "/deepdive midday 2026-12-15",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "render-1",
   "next": "fix-1 batched",
-  "updated": "2026-12-15T14:42:07Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "engine",
@@ -102,5 +107,6 @@
     "total_pct": 30.0,
     "runs": 2
   },
-  "blocked": "Flash hit its token cap in fix-1 (27 calls). Cover c finished (poster rendered, JPMorgan removed from dek); carousel.json planned 8 slides, Seedream art s2-7 done. Carousel render crashed in freshness (slide palette shape) and ~20 audit gates fail (words per slide, palette.ground/accent, follow slide 3 textOn/art, slide 8 chrome contrast, rulebook Structure map, Same artist, plain English). Freshness, desk-editor and cover loop not run. Needs a fresh coordinator for fix-1."
+  "blocked": "Flash hit its token cap in fix-1 (27 calls). Cover c finished (poster rendered, JPMorgan removed from dek); carousel.json planned 8 slides, Seedream art s2-7 done. Carousel render crashed in freshness (slide palette shape) and ~20 audit gates fail (words per slide, palette.ground/accent, follow slide 3 textOn/art, slide 8 chrome contrast, rulebook Structure map, Same artist, plain English). Freshness, desk-editor and cover loop not run. Needs a fresh coordinator for fix-1.",
+  "dead_why": "stale: dated 2026-12-15, more than 3 days old, left blocked at render-1 (Flash hit its token cap in fix-1 (27 calls). Cover c finished (poster rendered, JPMorgan removed from dek); carousel.json planned 8 slides, Seedream art s2-7 done. Carousel render crashed in freshness)"
 }

@@ -100,14 +100,19 @@
       "stage": "blocked",
       "at": "2026-12-12T21:07:21Z",
       "note": "Slides 2-8 built; 10 audit gates still failing (chrome/header contrast s1/s2, type ladder s5/s7, plain English + audit-read + Same artist s5, spacing s2, sameness); Flash hit its 50-call cap on two more fix stages with partial, unverified edits (engine/carousel.py, carousel.json, notes.md REHOOK line changed, no re-render confirmed). Cover loop, freshness, desk-editor not run. Needs the Sol coordinator."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-10, more than 3 days old, left blocked at fix-all (Slides 2-8 built; 10 audit gates still failing (chrome/header contrast s1/s2, type ladder s5/s7, plain English + audit-read + Same artist s5, spacing s2, sameness); Flash hit its 50-call cap on two mo)"
     }
   ],
   "command": "/deepdive midday 2026-12-10",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "fix-all",
   "next": "remaining audit gates, freshness + desk review, cover loop",
-  "updated": "2026-12-12T21:07:21Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -140,5 +145,6 @@
     "total_pct": 31.0,
     "runs": 4
   },
-  "blocked": "Slides 2-8 built; 10 audit gates still failing (chrome/header contrast s1/s2, type ladder s5/s7, plain English + audit-read + Same artist s5, spacing s2, sameness); Flash hit its 50-call cap on two more fix stages with partial, unverified edits (engine/carousel.py, carousel.json, notes.md REHOOK line changed, no re-render confirmed). Cover loop, freshness, desk-editor not run. Needs the Sol coordinator."
+  "blocked": "Slides 2-8 built; 10 audit gates still failing (chrome/header contrast s1/s2, type ladder s5/s7, plain English + audit-read + Same artist s5, spacing s2, sameness); Flash hit its 50-call cap on two more fix stages with partial, unverified edits (engine/carousel.py, carousel.json, notes.md REHOOK line changed, no re-render confirmed). Cover loop, freshness, desk-editor not run. Needs the Sol coordinator.",
+  "dead_why": "stale: dated 2026-12-10, more than 3 days old, left blocked at fix-all (Slides 2-8 built; 10 audit gates still failing (chrome/header contrast s1/s2, type ladder s5/s7, plain English + audit-read + Same artist s5, spacing s2, sameness); Flash hit its 50-call cap on two mo)"
 }

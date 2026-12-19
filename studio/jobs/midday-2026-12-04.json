@@ -64,14 +64,19 @@
       "stage": "blocked",
       "at": "2026-12-04T09:18:47Z",
       "note": "Cover option a still passed the poster audit. DeepSeek Flash could not build slides 4–8: Artifact is outside the builder role. Carousel audit and desk review pending."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-04, more than 3 days old, left blocked at slide-build (Cover option a still passed the poster audit. DeepSeek Flash could not build slides 4–8: Artifact is outside the builder role. Carousel audit and desk review pending.)"
     }
   ],
   "command": "/deepdive midday 2026-12-04",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "slide-build",
   "next": "Build slides 4–8, render stills for spacing and review",
-  "updated": "2026-12-04T09:18:47Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "builder",
@@ -111,5 +116,6 @@
     "total_pct": 35.0,
     "runs": 2
   },
-  "blocked": "Cover option a still passed the poster audit. DeepSeek Flash could not build slides 4–8: Artifact is outside the builder role. Carousel audit and desk review pending."
+  "blocked": "Cover option a still passed the poster audit. DeepSeek Flash could not build slides 4–8: Artifact is outside the builder role. Carousel audit and desk review pending.",
+  "dead_why": "stale: dated 2026-12-04, more than 3 days old, left blocked at slide-build (Cover option a still passed the poster audit. DeepSeek Flash could not build slides 4–8: Artifact is outside the builder role. Carousel audit and desk review pending.)"
 }

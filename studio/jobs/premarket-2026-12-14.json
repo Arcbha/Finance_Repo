@@ -32,13 +32,18 @@
       "stage": "blocked",
       "at": "2026-12-14T01:52:47Z",
       "note": "Seedream 5.5 returned HTTP 403 on retry: check model activation and project access. The approved cover strategy is saved; cover options and slides are pending."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-19T17:47:08Z",
+      "note": "stale: dated 2026-12-14, more than 3 days old, left blocked at cover-strategy (Seedream 5.5 returned HTTP 403 on retry: check model activation and project access. The approved cover strategy is saved; cover options and slides are pending.)"
     }
   ],
   "command": "/premarket 2026-12-14",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "cover-strategy",
-  "updated": "2026-12-14T01:52:47Z",
+  "updated": "2026-12-19T17:47:08Z",
   "branch": "main",
   "where": "github",
   "agent": "poster-artist",
@@ -70,5 +75,6 @@
     "failovers": 0,
     "finished": "2026-12-14T01:51:51+00:00",
     "kind": "premarket"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-14, more than 3 days old, left blocked at cover-strategy (Seedream 5.5 returned HTTP 403 on retry: check model activation and project access. The approved cover strategy is saved; cover options and slides are pending.)"
 }

@@ -178,13 +178,31 @@ def usage_snapshot(provider, access_only=False):
     return snapshot
 
 
+def with_history(snapshot, previous, days=35):
+    """balance readings over time, so engine/spend_audit.py can reconcile a billing day against the balance burn (E-115)"""
+    try:
+        old = json.loads(previous.read_text()).get("history") or []
+    except (OSError, ValueError, AttributeError):
+        old = []
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc)
+    bal = snapshot.get("balance") or {}
+    if bal.get("total") is not None:
+        old.append({"at": now.isoformat(timespec="seconds"), "total": str(bal["total"]), "currency": bal.get("currency")})
+    cut = (now - timedelta(days=days)).isoformat()
+    return [h for h in old if isinstance(h, dict) and str(h.get("at", "")) >= cut]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("provider", choices=("codex", "deepseek", "byteplus"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--access-only", action="store_true", help="read using a temporary Codex login without its refresh token")
+    parser.add_argument("--history", type=Path, help="the previous snapshot: carry its balance history forward (spend_audit.py)")
     args = parser.parse_args()
     snapshot = usage_snapshot(args.provider, args.access_only)
+    if args.history:
+        snapshot["history"] = with_history(snapshot, args.history)
     args.output.write_text(json.dumps(snapshot, indent=2) + "\n")
 
 
