@@ -452,6 +452,16 @@ def audit_fails(slug):
     return (int(m.group(1)) if m else 0 if "PASS" in text else None), f.stat().st_mtime, critical
 
 
+def cover_state(slug):
+    """Changing shell commands and freshly generated audit logs are not cover edits."""
+    import hashlib
+    root = ROOT / "studio"
+    d = root / "posters" / f"{slug}-cover"
+    files = [d / name for name in ("poster.json", "poster.html", "color.json", "cover-spec.json")]
+    files.append(root / "carousels" / slug / "carousel.json")
+    return tuple(hashlib.sha256(p.read_bytes()).digest() if p.is_file() else None for p in files)
+
+
 def snapshot(slug):
     """GPT review 2026-12-19 (E-116): a corrective stage works on the live post, so keep the last valid version first — every file
     of the carousel and its cover except the bought pictures (assets/, concepts/), which a repair never deletes"""
@@ -553,6 +563,9 @@ def main():
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
     touched = []
     gate_runs, gates_sent_back = {}, set()   # gate → failing audits in a row in this stage (E-106 loop guard)
+    watch_cover = a.slug and CORRECTIVE.search(a.stage) and "cover" in a.stage.lower()
+    if watch_cover:
+        last_cover, idle_cover = cover_state(a.slug), 0
     idle, over_limit = 0, False              # calls with no new file and no new call · past the kind's observed limit
     fails = collections.deque(maxlen=5)      # the last failing results: the same failure 3 times in 5 is a loop, not progress
     exit_code = 1
@@ -681,6 +694,12 @@ def main():
                         f"These gates have failed {GATE_ROUNDS} audits in a row in this stage: {'; '.join(back)}. Stop working "
                         "on them: finish the other gates, then report them as 'SEND BACK: <gate> — what you tried, why it still "
                         "fails' so the planner re-plans them.")})
+            if watch_cover:
+                current = cover_state(a.slug)
+                idle_cover = idle_cover + 1 if current == last_cover else 0
+                last_cover = current
+                if idle_cover >= 8:
+                    stuck = "no new file content in the cover or carousel after 8 turns"
             idle = 0 if progress else idle + 1
             if idle >= idle_calls and not stuck:
                 stuck = f"no new file and no new call for {idle} calls"

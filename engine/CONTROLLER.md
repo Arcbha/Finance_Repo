@@ -77,3 +77,14 @@ A full-workflow bench on the 8 editions of 16–17 Dec, offline (shipped picture
 first-pass audit, mandatory gates, cold-reader score. Then controlled live trials, one edition at a time (`trial_slugs`), with
 both verdicts (coordinator and production). Targets per post: DeepSeek 10–30 calls and $0.05–0.10, Claude 3–7 % (Opus
 included), Codex 1–3 %, first-pass audit ≥ 95 %. The $0.20 stays advisory; no new providers.
+
+### Offline diagnostics and slide handoff
+
+Run `python3 engine/produce.py <slug> [<slug> ...]` to inspect body fields and saved audit results.
+A nonzero exit reports a blocker. This command never renders, calls a provider, updates jobs or certifies
+publication. Run a fresh full audit for publication.
+
+`produce.structured_slides(slug, ask)` is a trial adapter for a scratch edition with a coordinator plan,
+notes and checked facts. Inject recorded answers for offline testing. The local .produce-slides.json
+checkpoint prevents repeating unchanged work. Reconcile an interrupted request before clearing a running
+checkpoint. The scheduler does not dispatch this adapter. Tests live in engine/test_produce.py.

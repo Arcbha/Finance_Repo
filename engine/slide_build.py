@@ -101,6 +101,26 @@ def cites(s):
     return [c] if isinstance(c, str) else list(c)
 
 
+def missing_body(s):
+    key = {"numbered": "items", "para": "copy"}.get(s.get("block"), s.get("block"))
+    body = s.get(key)
+    return not isinstance(body, list) or not body or not all(body)
+
+
+def prepared(spec):
+    """Coordinator supplies editorial copy before composition. Keep it immutable."""
+    if spec.get("plannedBy") != "editorial-coordinator":
+        return False
+    for s in spec["slides"][1:-1]:
+        if s.get("type") == "statement" and not s.get("text") and s.get("compose") is not False:
+            s["type"] = "clip"
+            s.pop("text", None)
+        s["lockedCopy"] = {k: s[k] for k in ("heading", "dek") if s.get(k)}
+        if s.get("block") in BLOCKS:
+            s["blockFixed"] = True
+    return True
+
+
 def open_slides(spec, nums=None, overwrite=False):
     import compose
     sl = spec["slides"]
@@ -111,7 +131,9 @@ def open_slides(spec, nums=None, overwrite=False):
             continue
         if not compose.composable(s, n, N) or s.get("type") == "end":
             continue
-        if s.get("heading") and not overwrite:
+        unfinished = spec.get("plannedBy") == "editorial-coordinator" and (
+            missing_body(s) or not s.get("layout") or not (s.get("art") or s.get("seedreamAssets")))
+        if s.get("heading") and not overwrite and not unfinished:
             continue
         out.append(n)
     return out
@@ -165,7 +187,7 @@ def problems(n, s, prev, nxt, pack, allowed):
         out.append(f"block {b!r} is not one of {', '.join(BLOCKS)}")
     else:
         body = s.get({"numbered": "items", "para": "copy"}.get(b, b)) or []
-        if not body:
+        if missing_body(s):
             out.append(f"block {b} has no {({'numbered': 'items', 'para': 'copy'}.get(b, b))}")
         cap = 5 if b in ("numbered", "bullets", "rows") else 99      # SLIDE-GRAMMAR §1: lists 3–5
         if len(body) > cap:
@@ -315,7 +337,11 @@ def merge(spec, nums, answer):
 
 
 def save(slug, spec):
-    (folder(slug) / "carousel.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    import tempfile
+    target = folder(slug) / "carousel.json"
+    with tempfile.NamedTemporaryFile(mode="w", dir=target.parent, delete=False) as f:
+        f.write(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    Path(f.name).replace(target)
 
 
 def log_row(slug, stage, calls, usage, status, notes):
@@ -325,8 +351,9 @@ def log_row(slug, stage, calls, usage, status, notes):
         f.write(json.dumps(row) + "\n")
 
 
-def plan(slug, nums=None, overwrite=False):
+def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     spec = load(slug)
+    coordinated = prepared(spec)
     todo = open_slides(spec, nums, overwrite)
     if not todo:
         print("no open slides (every composable slide has its heading; --overwrite to redo)")
@@ -343,7 +370,7 @@ def plan(slug, nums=None, overwrite=False):
         if not ask_nums:
             break
         before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
-        answer, u = ask(request(spec, ask_nums, pack, allowed, brief, fails))
+        answer, u = (ask_fn or ask)(request(spec, ask_nums, pack, allowed, brief, fails))
         calls += 1
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)
@@ -354,7 +381,8 @@ def plan(slug, nums=None, overwrite=False):
         print(f"round {rnd + 1}: {len(ask_nums)} slide(s) asked, {len(todo) - len(fails)}/{len(todo)} valid")
         if not fails:
             break
-    save(slug, spec)
+    if not (coordinated and fails):
+        save(slug, spec)
     status = "ok" if not fails else "left"
     notes = "; ".join(f"slide {n}: {' · '.join(p[:2])}" for n, p in sorted((fails or {}).items()))
     log_row(slug, "slide-build", calls, used, status, notes or f"{len(todo)} slide(s) written")

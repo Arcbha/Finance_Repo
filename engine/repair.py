@@ -32,7 +32,7 @@ import compose  # noqa: E402
 
 CLASSES = json.loads((ROOT / "studio/audit-classes.json").read_text())
 TEXT_FIELDS = ("title", "sub", "dek", "heading", "line", "kicker", "para", "head", "text", "followLine")
-LIST_FIELDS = ("items", "bullets")
+LIST_FIELDS = ("items", "bullets", "copy")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # a figure with its sign and unit (2026-12-18 review: "Profit fell -5%" → "Profit rose +5%" passed a digits-only check)
 FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|x\b|pts|points|"
@@ -128,6 +128,11 @@ def check_patch(s, patch, sources):
         return None, "empty answer"
     clean = {}
     for k, v in patch.items():
+        if k in (s.get("lockedCopy") or {}) and v != s.get(k):
+            return None, f"field {k!r} is locked"
+        if k == "copy" and (not isinstance(v, list) or not v or len(v) != len(s.get(k) or [])
+                            or not all(isinstance(line, str) and line.strip() for line in v)):
+            return None, "paragraph repair must preserve nonempty lines"
         if k in TEXT_FIELDS and isinstance(v, str) and v.strip():
             clean[k] = v.strip()
         elif k in LIST_FIELDS and isinstance(v, list) and all(isinstance(i, (str, dict)) for i in v):
@@ -199,6 +204,26 @@ def log_row(slug, calls, used, status, notes):
         pass
 
 
+def check_repair(before, after):
+    """Only keep a copy edit that removes a failure without adding another."""
+    if not set(after) < set(before):
+        raise AuditFailed("no net progress or new failures: " + ", ".join(sorted(set(after) - set(before))))
+
+
+def compose_and_check(slug, changed, d, before):
+    cmd = [sys.executable, str(ROOT / "engine/compose.py"), slug, "--slides", ",".join(map(str, changed))]
+    if subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).returncode:
+        raise AuditFailed("composition failed")
+    audit(slug)
+    lines = (d / "audit.txt").read_text().splitlines()
+    after = autofix.failing(d)
+    header = lines[0].strip() if lines else ""
+    if header != ("FAIL — %d gate(s)" % len(after) if after else "PASS"):
+        raise AuditFailed("incomplete or inconsistent audit")
+    if before is not None:
+        check_repair(before, after)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
@@ -227,7 +252,7 @@ def main():
         audit_failed = ([l for l in r.stdout.splitlines() if l.startswith("AUDIT FAILED")]
                                         or ["autofix did not finish: " + ((r.stderr or "").strip().splitlines() or ["?"])[-1][:200]])[0]
     last = {}
-    for attempt in range(a.attempts):
+    for attempt in range(min(2, a.attempts)):
         bad = autofix.failing(d)
         spec = json.loads(cj.read_text())
         S, N = spec["slides"], len(spec["slides"])
@@ -243,6 +268,9 @@ def main():
             break
         changed = []
         for n, lines in sorted(todo.items()):
+            if calls >= 5:
+                break
+            calls += 1
             tries[n] = tries.get(n, 0) + 1
             last[n] = lines
             s = S[n - 1]
@@ -254,7 +282,6 @@ def main():
                     break
                 notes.append(f"slide {n}: DeepSeek did not answer ({type(exc).__name__})")
                 continue
-            calls += 1
             for k in used:
                 used[k] += u[k]
             patch, problem = check_patch(s, answer.get("set") if isinstance(answer, dict) else None, s.get("fact", ""))
@@ -268,17 +295,15 @@ def main():
             break
         backup = cj.read_text()
         cj.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
-        subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), a.slug, "--slides", ",".join(map(str, changed))],
-                       cwd=ROOT, capture_output=True, text=True)
         try:
-            audit(a.slug)
+            compose_and_check(a.slug, changed, d, bad)
         except AuditFailed as exc:
-            # a repair whose audit cannot be read is not accepted: put the words back and re-render those slides
             cj.write_text(backup)
-            subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), a.slug, "--slides", ",".join(map(str, changed))],
-                           cwd=ROOT, capture_output=True, text=True)
-            notes.append(f"AUDIT FAILED after the copy repair of slide(s) {','.join(map(str, changed))}: {exc} — rolled back")
-            audit_failed = str(exc)
+            try:
+                compose_and_check(a.slug, changed, d, None)
+            except AuditFailed as restore:
+                audit_failed = f"Restored source but failed to rebuild it: {restore}"
+            notes.append(f"ROLLED BACK copy repair of slide(s) {','.join(map(str, changed))}: {exc}")
             break
 
     # 3 · the hand-on: what is left, mandatory first
@@ -289,7 +314,7 @@ def main():
             "audit_failed": audit_failed, "notes": notes}
     out = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"repair-{a.slug}.json"
     out.write_text(json.dumps(hand, indent=1, ensure_ascii=False) + "\n")
-    log_row(a.slug, calls, used, "budget" if budget_note else "done", notes)
+    log_row(a.slug, calls, used, "failed" if audit_failed else "budget" if budget_note else "done", notes)
     print("\n".join(notes) or "nothing repaired")
     if budget_note:
         print(f"BUDGET: {budget_note}")
