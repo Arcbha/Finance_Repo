@@ -1,10 +1,10 @@
 {
  "about": "DeepSeek billed (balance delta) \u00f7 table-price estimate, runs \u2265 $0.10 (engine/post_budget.py calibrate); the budget uses `enforce` = the larger rate, so it never under-counts",
  "peak": {
-  "factor": 0.62,
-  "runs": 37,
-  "billed_usd": 7.25,
-  "table_usd": 11.69
+  "factor": 0.6144,
+  "runs": 38,
+  "billed_usd": 7.38,
+  "table_usd": 12.01
  },
  "offpeak": {
   "factor": 0.456,
