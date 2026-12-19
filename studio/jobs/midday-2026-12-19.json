@@ -1,97 +1,99 @@
 {
- "id": "midday-2026-12-19",
- "started": "2026-12-19T07:08:17Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-19T07:08:17Z",
-   "note": "/deepdive midday 2026-12-19"
-  },
-  {
-   "stage": "story",
-   "at": "2026-12-19T07:08:23Z"
-  },
-  {
-   "stage": "facts-plan",
-   "at": "2026-12-19T07:14:34Z"
-  },
-  {
-   "stage": "copy-fix",
-   "at": "2026-12-19T07:15:07Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-19T07:18:43Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-19T07:23:11Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-19T07:28:44Z",
-   "note": "COVER OPTIONS midday-2026-12-19: two covers in RM Inbox (a · same art, c · wild)"
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-19T08:34:46Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "slides",
-   "at": "2026-12-19T08:40:32Z"
-  },
-  {
-   "stage": "fix-gates",
-   "at": "2026-12-19T08:44:02Z"
-  },
-  {
-   "stage": "sameness",
-   "at": "2026-12-19T08:55:54Z"
-  },
-  {
-   "stage": "freshness",
-   "at": "2026-12-19T08:56:00Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-19T09:15:44Z",
-   "note": "Audit: 0 mandatory; optional left: cover headline type ladder/safe area (poster), slide-1 dek paragraph, slide 3 followCarrier, rehook wording, caps, sameness review stale after last render. Cover loop: only 'nothing slides as one piece' fails (figure sway). Desk NOT PASS (baseline/index-date clarity partly fixed in words); fresh reader 2/5 after 2 rounds: still flags Vedanta name variants, 33% vs 30% baseline, index date unconfirmed, buyback setup. DeepSeek ~$0.2 incl. 3 Seedance takes."
-  }
- ],
- "command": "/deepdive midday 2026-12-19",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-19T09:15:44Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "cost": {
-  "session_pct": 21.0,
-  "weekly_pct": 2.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-19",
+  "started": "2026-12-19T07:08:17Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-19T07:08:17Z",
+      "note": "/deepdive midday 2026-12-19"
+    },
+    {
+      "stage": "story",
+      "at": "2026-12-19T07:08:23Z"
+    },
+    {
+      "stage": "facts-plan",
+      "at": "2026-12-19T07:14:34Z"
+    },
+    {
+      "stage": "copy-fix",
+      "at": "2026-12-19T07:15:07Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-19T07:18:43Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-19T07:23:11Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-19T07:28:44Z",
+      "note": "COVER OPTIONS midday-2026-12-19: two covers in RM Inbox (a · same art, c · wild)"
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-19T08:34:46Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "slides",
+      "at": "2026-12-19T08:40:32Z"
+    },
+    {
+      "stage": "fix-gates",
+      "at": "2026-12-19T08:44:02Z"
+    },
+    {
+      "stage": "sameness",
+      "at": "2026-12-19T08:55:54Z"
+    },
+    {
+      "stage": "freshness",
+      "at": "2026-12-19T08:56:00Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-19T09:15:44Z",
+      "note": "Audit: 0 mandatory; optional left: cover headline type ladder/safe area (poster), slide-1 dek paragraph, slide 3 followCarrier, rehook wording, caps, sameness review stale after last render. Cover loop: only 'nothing slides as one piece' fails (figure sway). Desk NOT PASS (baseline/index-date clarity partly fixed in words); fresh reader 2/5 after 2 rounds: still flags Vedanta name variants, 33% vs 30% baseline, index date unconfirmed, buyback setup. DeepSeek ~$0.2 incl. 3 Seedance takes."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 21.0,
+  "command": "/deepdive midday 2026-12-19",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-19T09:15:44Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
+    "session_pct": 16.0,
     "weekly_pct": 2.0,
-    "minutes": 24.5
-   }
-  },
-  "tokens": {
-   "input": 100,
-   "output": 29350,
-   "cache_read": 3865965,
-   "cache_write": 163988,
-   "total": 4059403
-  },
-  "minutes": 24.5,
-  "failovers": 0,
-  "finished": "2026-12-19T07:28:49+00:00",
-  "kind": "midday"
- }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 16.0,
+        "weekly_pct": 2.0,
+        "minutes": 43.5
+      }
+    },
+    "tokens": {
+      "input": 96,
+      "output": 26804,
+      "cache_read": 4014582,
+      "cache_write": 252765,
+      "total": 4294247
+    },
+    "minutes": 43.5,
+    "failovers": 0,
+    "finished": "2026-12-19T09:15:50+00:00",
+    "kind": "revise",
+    "total_pct": 37.0,
+    "runs": 2
+  }
 }
