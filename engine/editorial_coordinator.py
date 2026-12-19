@@ -608,6 +608,7 @@ def fact_line(d, key):
 
 def call(text, provider, cfg, log_rows):
     """one bare planner call → reply text; provider 'sol' (Codex) or 'claude-sonnet'. Raises RuntimeError('limit') at a limit."""
+    error = ""
     with tempfile.TemporaryDirectory(prefix="coord-") as t:
         t = Path(t)
         (t / "prompt.md").write_text(text)
@@ -619,12 +620,14 @@ def call(text, provider, cfg, log_rows):
                                                                                ensure_ascii=False))
             rc = 75 if got.get("retry_at") else (1 if got.get("error") else 0)
             out.write_text(got.get("result") or "")
+            error = str(got.get("error") or "")[:400]
             rows = []                           # the build's own Codex / Claude measurement counts these calls (once)
         elif provider == "sol":
             env = {**os.environ, "CODEX_RUN_BARE": "1",
                    "RM_CODEX_USAGE_LOG": os.environ.get("RM_CODEX_USAGE_LOG") or str(t / "usage.jsonl")}
-            rc = subprocess.run(["bash", "engine/codex_run.sh", str(t / "prompt.md"), str(out), "low"], cwd=ROOT, env=env,
-                                capture_output=True, text=True, timeout=1500).returncode
+            proc = subprocess.run(["bash", "engine/codex_run.sh", str(t / "prompt.md"), str(out), "low"], cwd=ROOT, env=env,
+                                  capture_output=True, text=True, timeout=1500)
+            rc, error = proc.returncode, (redact(proc.stderr[-400:]) if proc.returncode else "")
             usage = Path(env["RM_CODEX_USAGE_LOG"])
             rows = [json.loads(x) for x in usage.read_text().splitlines()[-1:]] if usage.is_file() else []
         else:
@@ -635,16 +638,21 @@ def call(text, provider, cfg, log_rows):
                                                {**os.environ, "CLAUDE_RUN_BARE": "1"}, tools=[], budget=900, detail=det)
                 out.write_text(reply or "")
             except studio_role.RoleFailure as exc:
-                rc = 75 if exc.retry_at else 1
+                rc, error = (75 if exc.retry_at else 1), str(exc)[:400]
             rows = [det] if det else []          # a failed call keeps the session readings it made (never read as zero)
         log_rows.append({"provider": provider, "role": "editorial-coordinator", "rc": rc, "seconds": round(time.time() - t0),
                          **({"via": "role-server"} if via_role_server(provider) else {}),
-                         "chars_in": len(text), "usage": rows})
+                         "chars_in": len(text), "usage": rows, **({"error": error} if error else {})})
         if rc == 75:
             raise RuntimeError("limit")
         if rc != 0 or not out.is_file():
             raise RuntimeError(f"{provider} failed (exit {rc})")
         return out.read_text()
+
+
+def redact(text):
+    """an error tail for the ledger, never a credential (long token-like runs are cut)"""
+    return re.sub(r"[A-Za-z0-9_\-\.=+/]{32,}", "[…]", text or "").strip()
 
 
 def via_role_server(provider):
@@ -727,7 +735,10 @@ def record(slug, rows, calls, problems, context="production"):
     with p.open("a") as f:
         f.write(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "calls": calls,
                             "failed": sum(1 for r in rows if r.get("rc")), "fallbacks": sum(1 for r in rows if r.get("fallback_to")),
-                            "open_problems": len(problems or [])}, ensure_ascii=False) + "\n")
+                            "open_problems": len(problems or []),
+                            # 8C (GPT review 2026-12-19): evening-19's Sol call failed with no reason on record — every call keeps it
+                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "via", "error", "fallback_to", "fallback_why")
+                                          if r.get(k) not in (None, "")} for r in rows]}, ensure_ascii=False) + "\n")
 
 
 def bypassed(slug, what):

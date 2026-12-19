@@ -188,6 +188,21 @@ def run_astra(directory, slug, role, model, brief, env):
         return result.read_text()
 
 
+def _last_codex_error(stdout):
+    """the last error event in `codex exec --json` output (the turn that failed says why there, not on stderr)"""
+    for line in reversed((stdout or "").splitlines()):
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(ev, dict) or not (ev.get("type") in ("error", "turn.failed") or "error" in ev):
+            continue
+        err = ev.get("error")
+        msg = ev.get("message") or (err.get("message") if isinstance(err, dict) else err)
+        return str(msg or ev)[:300]
+    return "no error text"
+
+
 def coordinator_planned(slug):
     """the post's carousel.json was planned by engine/editorial_coordinator.py (its lines are written)"""
     f = ROOT / "studio/carousels" / slug / "carousel.json"
@@ -259,7 +274,7 @@ class RoleServer(socketserver.UnixStreamServer):
 
     def run_coordinator_call(self, brief):
         """engine/editorial_coordinator.py's call from inside a build: the planner has no keys, the server does. Sol runs on the
-        planner's own live login (CODEX_HOME, so one login, never two copies racing to rotate it), bare: an empty folder,
+        planner's current access token in a home of its own (no refresh token: it cannot rotate the login), bare: an empty folder,
         read-only, no web, no tools; Claude Sonnet runs bare through claude_run.sh with account failover."""
         try:
             job = json.loads(brief)
@@ -278,19 +293,39 @@ class RoleServer(socketserver.UnixStreamServer):
         with tempfile.TemporaryDirectory(dir=self.directory, prefix="coord-") as work:
             bare, result = Path(work) / "bare", Path(work) / "reply.txt"
             bare.mkdir()
+            # 8C (evening-2026-12-19: the first production call failed, the bench's never did): the bench ran Codex alone; here the
+            # planner's own Codex turn is live on the same CODEX_HOME (its session files, state database and token refresh). The
+            # call gets its own home with the planner's current access token and NO refresh token, so it can never rotate the login.
+            home = Path(work) / "codex-home"
+            live = Path(self.env.get("CODEX_HOME") or "") / "auth.json"
+            try:
+                auth = json.loads(live.read_text())
+                if not (auth.get("tokens") or {}).get("access_token"):
+                    raise ValueError
+            except (OSError, ValueError, AttributeError):
+                return {"error": f"Sol coordinator call has no Codex login to use (CODEX_HOME {'set' if self.env.get('CODEX_HOME') else 'unset'})."}
+            auth["tokens"]["refresh_token"] = ""
+            home.mkdir(mode=0o700)
+            (home / "auth.json").write_text(json.dumps(auth))
+            (home / "auth.json").chmod(0o600)
+            (home / "config.toml").write_text('cli_auth_credentials_store = "file"\n')
+            env = {**self.env, "CODEX_HOME": str(home)}
+            env.pop("GH_TOKEN", None)
             try:
                 proc = subprocess.run([
                     "codex", "-a", "never", "exec", "--model", model, "-c", 'model_reasoning_effort="low"',
                     "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(bare), "-c", 'web_search="disabled"',
                     "-c", "agents.enabled=false", "--json", "--output-last-message", str(result), "-",
-                ], input=text, cwd=ROOT, env=self.env, text=True, capture_output=True, timeout=1500)
+                ], input=text, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1500)
             except (OSError, subprocess.SubprocessError) as exc:
                 return {"error": f"Sol coordinator call could not run ({type(exc).__name__})."}
             record_codex_turn(self.directory, proc.stdout, model, "editorial-coordinator")
             if proc.returncode and CODEX_LIMIT.search(proc.stdout + proc.stderr):
                 return {"error": "Sol reached its limit.", "retry_at": codex_retry_at(usage_snapshot("codex")), "provider": "codex"}
             if proc.returncode or not result.is_file() or not result.stat().st_size:
-                return {"error": f"Sol coordinator call failed (exit {proc.returncode})."}
+                import editorial_coordinator      # 8C: the reason travels to coordinator.jsonl (no credential: redact)
+                tail = editorial_coordinator.redact((proc.stderr or "")[-300:] or _last_codex_error(proc.stdout))
+                return {"error": f"Sol coordinator call failed (exit {proc.returncode}): {tail}"}
             return {"model": model, "result": result.read_text()}
 
     def run_worker(self, brief):

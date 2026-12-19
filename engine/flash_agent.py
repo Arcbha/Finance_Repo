@@ -427,6 +427,67 @@ def run_claude_stage(a, brief, ctx, route):
     sys.exit(exit_code)
 
 
+CORRECTIVE = re.compile(r"fix|repair|correct|cold|mandatory|revis|polish", re.I)
+SNAP_SKIP = {"assets", "build", "concepts", "cold-read"}
+FAIL_COUNT = re.compile(r"FAIL — (\d+) gate")
+
+
+def audit_fails(slug):
+    """(failing gates, audit.txt mtime) of the post's last audit, or (None, 0)"""
+    f = ROOT / "studio/carousels" / slug / "audit.txt"
+    try:
+        text = f.read_text()
+    except OSError:
+        return None, 0
+    m = FAIL_COUNT.search(text)
+    return (int(m.group(1)) if m else 0 if "PASS" in text else None), f.stat().st_mtime
+
+
+def snapshot(slug):
+    """GPT review 2026-12-19 (E-116): a corrective stage works on the live post, so keep the last valid version first — every file
+    of the carousel and its cover except the bought pictures (assets/, concepts/), which a repair never deletes"""
+    import shutil
+    import tempfile
+    keep = Path(tempfile.mkdtemp(prefix=f"snap-{slug}-"))
+    for folder in (ROOT / "studio/carousels" / slug, ROOT / "studio/posters" / f"{slug}-cover"):
+        if not folder.is_dir():
+            continue
+        for f in folder.rglob("*"):
+            rel = f.relative_to(folder)
+            if f.is_file() and rel.parts[0] not in SNAP_SKIP:
+                dest = keep / folder.name / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dest)
+    return keep
+
+
+def roll_back(slug, keep):
+    """put the snapshot back; files the stage added to out/ go (a half-written export must not ship)"""
+    import shutil
+    for folder in (ROOT / "studio/carousels" / slug, ROOT / "studio/posters" / f"{slug}-cover"):
+        saved = keep / folder.name
+        if not saved.is_dir():
+            continue
+        out = folder / "out"
+        if out.is_dir():
+            for f in out.iterdir():
+                if f.is_file() and not (saved / "out" / f.name).is_file():
+                    f.unlink()
+        for f in saved.rglob("*"):
+            if f.is_file():
+                dest = folder / f.relative_to(saved)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dest)
+
+
+def guard_verdict(before, after, started):
+    """"rollback" when a corrective stage left more failing gates than it found, on an audit it ran itself"""
+    (n0, _), (n1, t1) = before, after
+    if n0 is None or n1 is None or t1 <= started:
+        return ""
+    return "rollback" if n1 > n0 else ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", default="job")
@@ -459,6 +520,9 @@ def main():
         sys.exit(1)
     kind, limit, emergency, idle_calls, enforce = safeguards(a.stage)
     STAGE["kinds"] = stage_kinds(a.stage)
+    guard = None
+    if a.slug and CORRECTIVE.search(a.stage) and os.environ.get("RM_REPAIR_GUARD") != "0":
+        guard = (snapshot(a.slug), audit_fails(a.slug), time.time())
     if enforce and limit:
         a.max_turns = min(a.max_turns or limit, limit)
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
@@ -641,13 +705,23 @@ def main():
             (", ".join(dict.fromkeys(f for f in touched if f)) or "none")
     finally:
         # always one row, even on a 402, a crash or the planner's timeout (2026-12-16: $1.62 of the day had no stage row)
+        rolled = ""
+        if guard:
+            after = audit_fails(a.slug)
+            if guard_verdict(guard[1], after, guard[2]):
+                roll_back(a.slug, guard[0])
+                rolled = f"{guard[1][0]}→{after[0]}"
+                report = (f"ROLLED BACK: stage {a.stage} left {after[0]} failing gates where it found {guard[1][0]}; the last valid "
+                          "version is restored (audit.txt included). Do not brief the same fix again: hand the listed gates to "
+                          "the engine (repair.py) or report them. " + report)[:1500]
+                status, exit_code = "rolled-back", 1
         report = report[-1500:] or "BLOCKED: no report"
         est = round(edition_budget.cost(used), 4)
         row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
                "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls,
                "pointers": pointers, "trims": trims, "handovers": handovers, "sent_back": sorted(gates_sent_back),
                "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:],
-               "blocked": report.startswith("BLOCKED"), "kind": kind, "limit": limit, "over_limit": over_limit or bool(limit and turns > limit),
+               "blocked": report.startswith(("BLOCKED", "ROLLED")), "rolled_back": rolled, "kind": kind, "limit": limit, "over_limit": over_limit or bool(limit and turns > limit),
                "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         log = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
         try:

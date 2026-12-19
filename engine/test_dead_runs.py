@@ -60,15 +60,17 @@ class Reconcile(unittest.TestCase):
                      "measurements": [{"model": "deepseek", "spend": 0.20, "detail": {}}]})]
 
     def test_china_day_buckets_and_alert(self):
-        rep = spend_audit.audit("2026-12-19", 0.40, runs=self.RUNS, hist=[], benches=[], bench_measured=(0.0, 0))
+        rep = spend_audit.audit("2026-12-19", 0.40, runs=self.RUNS, hist=[], benches=[], bench_measured=(0.0, 0), tz=spend_audit.CN)
         self.assertEqual((rep["failed-recovered"], rep["failed-wasted"], rep["repair"], rep["production"]), (0.11, 0.13, 0.04, 0.0))
         self.assertAlmostEqual(rep["unattributed"], 0.12)          # 22:00 IST is the next China day
         self.assertTrue(rep["alert"])
-        ok = spend_audit.audit("2026-12-19", 0.285, runs=self.RUNS, hist=[], benches=[], bench_measured=(0.0, 0))
+        ok = spend_audit.audit("2026-12-19", 0.285, runs=self.RUNS, hist=[], benches=[], bench_measured=(0.0, 0), tz=spend_audit.CN)
+        ist = spend_audit.audit("2026-12-19", 0.48, runs=self.RUNS, hist=[], benches=[], bench_measured=(0.0, 0))
+        self.assertEqual(ist["production"], 0.2)             # the IST day keeps the 22:00 IST run
         self.assertFalse(ok["alert"])
 
     def test_balance_burn_refuses_a_day_with_a_top_up(self):
-        start, end = spend_audit.window("2026-12-19")
+        start, end = spend_audit.window("2026-12-19", spend_audit.CN)
         hist = [{"at": "2026-12-18T15:00:00Z", "total": "1.00"}, {"at": "2026-12-19T03:00:00Z", "total": "0.70"},
                 {"at": "2026-12-19T15:30:00Z", "total": "0.50"}]
         self.assertEqual(spend_audit.balance_burn(hist, start, end)["burn"], 0.5)
@@ -91,3 +93,80 @@ class CoverSource(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RepairGuard(unittest.TestCase):
+    """E-116: a corrective stage that leaves more failing gates than it found is rolled back to the last valid version"""
+
+    def test_snapshot_and_roll_back(self):
+        import flash_agent
+        root = Path(tempfile.mkdtemp())
+        old, flash_agent.ROOT = flash_agent.ROOT, root
+        try:
+            d = root / "studio/carousels/p"
+            (d / "out").mkdir(parents=True)
+            (d / "assets").mkdir()
+            (d / "carousel.json").write_text('{"v": 1}')
+            (d / "out/01.png").write_bytes(b"good")
+            (d / "audit.txt").write_text("FAIL — 9 gate(s)")
+            (d / "assets/pic.png").write_bytes(b"art")
+            before = flash_agent.audit_fails("p")
+            keep = flash_agent.snapshot("p")
+            import time
+            started = time.time() - 1
+            (d / "carousel.json").write_text('{"v": 2}')
+            (d / "out/01.png").write_bytes(b"half")
+            (d / "out/09.png").write_bytes(b"new")
+            (d / "audit.txt").write_text("FAIL — 11 gate(s)")
+            after = flash_agent.audit_fails("p")
+            self.assertEqual(flash_agent.guard_verdict(before, after, started), "rollback")
+            self.assertEqual(flash_agent.guard_verdict(before, (8, after[1]), started), "")
+            self.assertEqual(flash_agent.guard_verdict(before, (11, started - 5), started), "")   # no fresh audit: no verdict
+            flash_agent.roll_back("p", keep)
+            self.assertEqual((d / "carousel.json").read_text(), '{"v": 1}')
+            self.assertEqual((d / "out/01.png").read_bytes(), b"good")
+            self.assertFalse((d / "out/09.png").exists())
+            self.assertEqual(flash_agent.audit_fails("p")[0], 9)
+            self.assertTrue((d / "assets/pic.png").exists())
+        finally:
+            flash_agent.ROOT = old
+
+    def test_which_stages_are_guarded(self):
+        import flash_agent
+        for stage in ("mandatory-fix", "cold-copy", "fix-copy", "repair", "revise-slides"):
+            self.assertTrue(flash_agent.CORRECTIVE.search(stage), stage)
+        for stage in ("facts", "slides-2-4", "cover-layout", "picks"):
+            self.assertFalse(flash_agent.CORRECTIVE.search(stage), stage)
+
+
+class SolCoordinatorHome(unittest.TestCase):
+    """8C: the coordinator's Sol call runs in its own Codex home, access token only, and says why it failed"""
+
+    def test_isolated_home_and_reason(self):
+        import subprocess as sp
+        import types
+        import studio_role
+        live = Path(tempfile.mkdtemp())
+        (live / "auth.json").write_text(json.dumps({"tokens": {"access_token": "a" * 10, "refresh_token": "r" * 10}}))
+        work = Path(tempfile.mkdtemp())
+        fake = types.SimpleNamespace(env={"CODEX_HOME": str(live), "GH_TOKEN": "x"}, directory=work)
+        seen = {}
+
+        def run(cmd, **kw):
+            home = Path(kw["env"]["CODEX_HOME"])
+            seen["home"], seen["gh"] = home, "GH_TOKEN" in kw["env"]
+            seen["auth"] = json.loads((home / "auth.json").read_text())
+            return sp.CompletedProcess(cmd, 1, stdout='{"type":"turn.failed","error":{"message":"model busy"}}\n', stderr="")
+        old_run, old_rec = studio_role.subprocess.run, studio_role.record_codex_turn
+        studio_role.subprocess.run, studio_role.record_codex_turn = run, lambda *a, **k: None
+        try:
+            got = studio_role.RoleServer.run_coordinator_call(fake, json.dumps({"provider": "sol", "prompt": "plan"}))
+        finally:
+            studio_role.subprocess.run, studio_role.record_codex_turn = old_run, old_rec
+        self.assertNotEqual(seen["home"], live)
+        self.assertEqual(seen["auth"]["tokens"]["refresh_token"], "")
+        self.assertFalse(seen["gh"])
+        self.assertIn("model busy", got["error"])
+        self.assertEqual(json.loads((live / "auth.json").read_text())["tokens"]["refresh_token"], "r" * 10)
+        fake.env = {}
+        self.assertIn("no Codex login", studio_role.RoleServer.run_coordinator_call(fake, json.dumps({"provider": "sol", "prompt": "p"}))["error"])
