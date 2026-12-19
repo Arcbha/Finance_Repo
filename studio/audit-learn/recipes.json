@@ -2323,74 +2323,6 @@
  ],
  "Text contrast": [
   {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T05:54:55Z",
-   "changed": 16,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "GIFT"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
-     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
-     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
-     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
-     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
-     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
-     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
-     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
-     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:12:20Z",
@@ -2586,37 +2518,47 @@
      "to": "#16379C"
     }
    ]
-  }
- ],
- "Header contrast (pixels)": [
+  },
   {
-   "post": "midday-2026-12-17",
+   "post": "midday-2026-12-19",
    "kind": "carousel",
-   "at": "2026-12-17T17:43:01Z",
-   "changed": 4,
+   "at": "2026-12-19T08:41:23Z",
+   "changed": 6,
    "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "IIFL"
-    },
     {
      "path": "slides[0].chromeColors.brand",
      "from": null,
-     "to": "#A8301A"
+     "to": "#000000"
     },
     {
      "path": "slides[0].chromeColors.swipe",
      "from": null,
-     "to": "#16181D"
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#CDD3D8"
     },
     {
      "path": "slides[0].chromeColors.wm",
      "from": null,
-     "to": "#16181D"
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#CDD3D8"
+    },
+    {
+     "path": "slides[2].composition",
+     "from": null,
+     "to": "top"
     }
    ]
-  },
+  }
+ ],
+ "Header contrast (pixels)": [
   {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
@@ -2761,6 +2703,44 @@
      "path": "slides[2].line",
      "from": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
      "to": "Follow The Rupee Magazine"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T08:41:23Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#CDD3D8"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#CDD3D8"
+    },
+    {
+     "path": "slides[2].composition",
+     "from": null,
+     "to": "top"
     }
    ]
   }
@@ -3429,39 +3409,6 @@
  ],
  "Say what happened": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T18:17:54Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[6].bullets[1]",
-     "from": "**Possible, not certain** — firms could shrink India books",
-     "to": "**The risk** — firms could shrink India books"
-    },
-    {
-     "path": "slides[6].copy[0]",
-     "from": "Watch the desks that make the market.",
-     "to": "Watch the desks that make markets."
-    },
-    {
-     "path": "slides[6].copy[3]",
-     "from": "Possible, not certain — firms could shrink India books",
-     "to": "The risk — firms could shrink India books"
-    },
-    {
-     "path": "slides[6].heading",
-     "from": "Watch the desks that make the market.",
-     "to": "Watch the desks that make markets."
-    },
-    {
-     "path": "slides[6].text",
-     "from": "Watch the desks that make the market.",
-     "to": "Watch the desks that make markets."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T06:15:47Z",
@@ -3695,6 +3642,54 @@
      "path": "slides[2].copy[0]",
      "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
      "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T08:42:16Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "since 1 Jan 2026",
+     "to": "2026 fall"
+    },
+    {
+     "path": "slides[1].rows[1].name",
+     "from": "3 months",
+     "to": "3-month fall"
+    },
+    {
+     "path": "slides[1].rows[2].name",
+     "from": "1 week",
+     "to": "1-week fall"
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Vedanta Aluminium Metal listed 15 June after a four-way demerger.",
+     "to": "Vedanta Aluminium Metal listed 15 June after demerger."
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Vedanta Aluminium shareholders are 35% below the ₹537 52-week high.",
+     "to": "The stock is 35% below its 52-week high, which it set in June."
+    },
+    {
+     "path": "slides[5].heading",
+     "from": "Vedanta Aluminium sits 35% below its ₹537 52-week high.",
+     "to": "Vedanta Aluminium sits 35% below its 52-week high."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Index funds buy by weight. That is not a view on price.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, buying by weight."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Index funds buy by weight. That is not a view on price.",
+     "to": "Vedanta Aluminium joins a FTSE Russell index, buying by weight."
     }
    ]
   }

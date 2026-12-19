@@ -40,13 +40,17 @@
   {
    "stage": "slides",
    "at": "2026-12-19T08:40:32Z"
+  },
+  {
+   "stage": "fix-gates",
+   "at": "2026-12-19T08:44:02Z"
   }
  ],
  "command": "/deepdive midday 2026-12-19",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
- "updated": "2026-12-19T08:40:32Z",
+ "stage": "fix-gates",
+ "updated": "2026-12-19T08:44:02Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",

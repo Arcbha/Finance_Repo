@@ -79,6 +79,13 @@
      "props": "red-faced chairman in dark suit = Vedanta Aluminium (Anil Agarwal, stylised); stacked ingots = the metal; red down arrow = the 33% fall; steel weight scale = index-fund buying",
      "headline": "Vedanta fell 33%. Index funds must still buy."
     }
+   },
+   "chromeColors": {
+    "wm": "#000000",
+    "brand": "#000000",
+    "swipe": "#000000",
+    "wmBg": "#CDD3D8",
+    "swipeBg": "#CDD3D8"
    }
   },
   {
@@ -89,22 +96,22 @@
    "block": "rows",
    "graphic": "markets",
    "heading": "Vedanta Aluminium's shares fell 33% in 2026.",
-   "dek": "Vedanta Aluminium shareholders watch a stock that fell 33%.",
+   "dek": "Shareholders of Vedanta Aluminium watch a stock that fell 33% this year.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "fall_33",
    "comparison": "The 2026 fall since 1 January, the 3-month fall and the 1-week fall of the same stock, all percentages.",
    "fact": "2026 fall ~33%, 3-month -16%, 1-week -6%; Nuvama est. ~$320 mn passive inflow on FTSE Russell inclusion. 2026 fall -33%.",
    "rows": [
     {
-     "name": "since 1 Jan 2026",
+     "name": "2026 fall",
      "value": "-33%"
     },
     {
-     "name": "3 months",
+     "name": "3-month fall",
      "value": "-16%"
     },
     {
-     "name": "1 week",
+     "name": "1-week fall",
      "value": "-6%"
     }
    ],
@@ -134,7 +141,7 @@
    "slot": "signature-follow",
    "layout": "split-vertical",
    "medium": "editor-art",
-   "heading": "Vedanta Aluminium Metal listed 15 June after a four-way demerger.",
+   "heading": "Vedanta Aluminium Metal listed 15 June after demerger.",
    "dek": "Vedanta Aluminium shareholders are down since listing day on ₹349.15.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "listing_jun15",
@@ -164,7 +171,8 @@
     "swipe": "#3D4246",
     "wmBg": "#CDD3D8",
     "swipeBg": "#CDD3D8"
-   }
+   },
+   "composition": "top"
   },
   {
    "type": "clip",
@@ -243,8 +251,8 @@
    "slot": "proof",
    "layout": "frame-in-frame",
    "medium": "editor-art",
-   "heading": "Vedanta Aluminium sits 35% below its ₹537 52-week high.",
-   "dek": "Vedanta Aluminium shareholders are 35% below the ₹537 52-week high.",
+   "heading": "Vedanta Aluminium sits 35% below its 52-week high of ₹537.",
+   "dek": "The stock is 35% below the 52-week high of ₹537, which it set in June.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "listing_jun15",
    "fact": "Yahoo VAML.NS: first close 15 Jun 2026 ₹495.90; 18 Dec close ₹349.15; 52-wk high ₹537, low ₹334; 2026 low close ₹344.35 (23 Oct). The stock sits 35% below its 52-week high.",
@@ -313,11 +321,11 @@
    "slot": "end",
    "layout": "centered-poster",
    "medium": "editor-art",
-   "heading": "Index funds buy by weight. That is not a view on price.",
+   "heading": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
    "dek": "Vedanta Aluminium is now in a FTSE Russell index, and the stock is down in 2026.",
    "who": "Vedanta Aluminium shareholders",
    "cite": "fall_33",
-   "line": "Index funds buy by weight. That is not a view on price.",
+   "line": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
    "cta": "Follow The Rupee Magazine for the next index night, before the bell.",
    "follow": "own",
    "picture": {

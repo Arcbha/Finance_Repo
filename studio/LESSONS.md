@@ -19,7 +19,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 10 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** midday-2026-12-19 — slide 2: comparison labels or bar widths differ from rows
+- **Last seen:** midday-2026-12-19 — slide 2: name the affected group (who) in the headline, dek or copy; slide 2: comparison labels or bar widths differ from rows; slide 6: name the affected group (who) in the headline, dek or copy
 - **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → A bigger share of gold backs each loan when gold falls, so lenders' cushion thin
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].clip.src` → studio/posters/premarket-2026-12-18-cover/loop.mp4; `slides[3].dek` → For memory-chip stock holders, Micron's weak outlook cooled the rally after the ; `slides[6].fact` → Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% 
 
@@ -38,8 +38,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Header contrast (pixels) — failed in 9 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 - **Last seen:** midday-2026-12-19 — 1 “The Rupee Magazi” rgb(255, 255, 255) 1.5:1; 1 “Swipe →” rgb(255, 255, 255) 1.5:1
-- **Cleared before** on midday-2026-12-18 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #FBE3D2; `slides[0].chromeColors.wm` → #000000
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].line` → Follow The Rupee Magazine
+- **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #CDD3D8; `slides[0].chromeColors.wm` → #000000
 
 ## Spacing — failed in 9 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -72,7 +72,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Type case — failed in 7 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-- **Last seen:** midday-2026-12-19 — 7: 'Also watch: the index date for the FTSE '
+- **Last seen:** midday-2026-12-19 — 8: 'Vedanta Aluminium joins a FTSE Russell i'; 7: 'Also watch: the index date for the FTSE '; 8: 'Vedanta Aluminium joins a FTSE Russell i'
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].dek` → Micron's own outlook fell short after the close, even as chips ran.; `slides[0].sub` → Micron's outlook fell short after the close; the AI trade has two voices.; `slides[1].picture.medium` → glossy 3D product render; `slides[1].rows[0].name` → GIFT Nifty 25,781 vs previous close
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. Nifty may rise.; `slides[1].dek` → For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher ; `slides[2].fact` → Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains.; `slides[3].dek` → For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo
 
@@ -91,14 +91,14 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Say what happened — failed in 6 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 - **Last seen:** midday-2026-12-19 — slide 8: 'Index funds buy by weight. That is not a vie'
-- **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 - **Cleared before** on evening-2026-12-18 by changing: `slides[0].dek` → Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n; `slides[0].kind` → cover; `slides[0].title` → Governor Malhotra wanted a sharper hike; one member said stop; `slides[1].chartArea` → 0.58
+- **Cleared before** on midday-2026-12-19 by changing: `slides[1].rows[0].name` → 2026 fall; `slides[1].rows[1].name` → 3-month fall; `slides[1].rows[2].name` → 1-week fall; `slides[2].heading` → Vedanta Aluminium Metal listed 15 June after demerger.
 
 ## Text contrast — failed in 6 of the last 10 posts
 - **Needs:** WCAG AA
 - **Last seen:** midday-2026-12-19 — 1 “Swipe →” 4.3:1
-- **Cleared before** on midday-2026-12-17 by changing: `slides[0].chromeColors.swipeBg` → #D4A72C; `slides[0].chromeColors.wmBg` → #F6F5F0
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[1].chromeColors.brand` → #A8231A; `slides[1].chromeColors.swipe` → #17191E; `slides[1].chromeColors.swipeBg` → #EDEDE9; `slides[1].chromeColors.wm` → #17191E
+- **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #CDD3D8; `slides[0].chromeColors.wm` → #000000
 
 ## Follow visible — failed in 6 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
