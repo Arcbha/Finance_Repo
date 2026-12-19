@@ -39,6 +39,8 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
   upscales it and sets our words in its type language; mode "keep", or "reimagine" with a fresh crop/framing of the same
   pixels — never a Seedream redraw of it — or, when no artwork fits, a Seedream picture in the taste sheet's language) and id "c" kind "wild" (any PIXEL medium: photo, archive print,
   3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
+- An editor picture is either the BASE (coverTest.artwork.chose = it = art.src; mode keep|reimagine) or only TASTE (chose null,
+  it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
 - Claim: ≤ 12 words, ≥ 80 px (huge type), one tension word marked *like this*. Dek: ≤ 26 words, a child could repeat it.
 - Boxes stay inside x 48–1032, y 132–1258 (the 0–124 px band is the wordmark's) and never overlap; text never over busy art.
@@ -150,6 +152,54 @@ def brief(slug):
     ]), sheets
 
 
+def seed_detail(color, line, seeds_file):
+    """C2 (2026-12-19): "Seed copied whole · p0461 (3 tokens)" twice in a row — the repair needs WHICH tokens sit on which seed
+    colours, and how far to move them"""
+    import palette_seeds
+    m = re.search(r"Seed copied whole · (.+?) —", line)
+    if not m or not seeds_file.is_file():
+        return ""
+    seeds = {x["id"]: x for x in json.loads(seeds_file.read_text()).get("seeds", [])}
+    toks = []                                     # the gate's own token list (palette_seeds.CORE), each with its key
+    for k in palette_seeds.CORE:
+        v = color.get(k)
+        for i, h in enumerate(v if isinstance(v, list) else [v]):
+            if isinstance(h, str) and palette_seeds.norm(h):
+                toks.append((f"{k}[{i}]" if isinstance(v, list) else k, "#" + palette_seeds.norm(h).lstrip("#").upper()))
+    out = []
+    for sid in re.findall(r"(p\d+)", m.group(1)):
+        for k, v in toks:
+            near = min(((palette_seeds.de(v, h), h) for h in seeds.get(sid, {}).get("hex", [])), default=None)
+            if near and near[0] < 6:
+                out.append(f"{k} {v} is ΔE {near[0]:.1f} from {sid}'s {near[1]}")
+    return (" [" + "; ".join(out) + ": move all but two of these ≥ ΔE 6 away]") if out else ""
+
+
+def normalize(reply):
+    """the fields the engine can settle itself, so no call is spent on them (C2 2026-12-19: 5 of 9 repairs were bookkeeping):
+    an editor picture as art.src is the base → artwork.chose = it, mode keep unless the answer said reimagine. → [what changed]"""
+    done = []
+    editor = re.compile(r"^studio/(artwork|editor-assets)/")
+    for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
+        src = (o.get("art") or {}).get("src")
+        if not (src and editor.match(str(src))):
+            continue
+        ct = o.setdefault("coverTest", {})
+        if not isinstance(ct.get("artwork"), dict):
+            ct["artwork"] = {}
+        rec = ct["artwork"]
+        if rec.get("chose") != src:
+            rec["chose"] = src
+            done.append(f"{o.get('id')}: artwork.chose = art.src")
+        rec.setdefault("offered", True)
+        if ct.get("mode") not in ("keep", "reimagine"):
+            lang = ct.get("language") or {}
+            # "reimagine" only when the answer described the same medium kept with a fresh angle; otherwise the pixels as they are
+            ct["mode"] = "reimagine" if all(str(lang.get(k, "")).strip() for k in ("medium", "kept", "fresh")) else "keep"
+            done.append(f"{o.get('id')}: mode {ct['mode']} (an editor picture as art.src)")
+    return done
+
+
 def problems(reply, slug):
     """every engine check the answer can be held to before anything is bought"""
     import cover_build
@@ -179,11 +229,12 @@ def problems(reply, slug):
             out.append(f"{oid}: art.src {src} is not an offered picture")
         # evening-2026-12-19 (E-117): option a sent a Seedream "reimagine" of the editor's picture, and the poster then failed
         # "Editor art kept" — that gate wants the editor's own pixels on the page. A chosen editor picture is the art itself.
-        refs = [r for r in art.get("ref") or [] if editor.match(str(r))]
-        if refs and not (src and editor.match(src)):
-            out.append(f"{oid}: an editor picture ({refs[0]}) is the base, so it must be art.src (kept, upscaled by the engine), "
-                       "not a Seedream reference: a generated reimagine fails 'Editor art kept' (E-086)")
         art_rec = ct.get("artwork") if isinstance(ct.get("artwork"), dict) else None
+        chose = (art_rec or {}).get("chose")
+        if chose and editor.match(str(chose)) and src != chose:
+            # the gate reads artwork.chose: a base picture must reach the page as its own pixels (a taste-only picture: chose null)
+            out.append(f"{oid}: coverTest.artwork.chose {chose} makes it the base, so it must be art.src (kept, upscaled by the "
+                       "engine), not a Seedream redraw — a generated base fails 'Editor art kept' (E-086). Taste only: chose null")
         if not art_rec or not all(k in art_rec for k in ("offered", "chose", "why", "taste")):
             out.append(f"{oid}: coverTest.artwork needs offered, chose, why and taste (gate 'Artwork 60/40')")
         mode = ct.get("mode")
@@ -201,7 +252,8 @@ def problems(reply, slug):
         seeds = ROOT / "studio/carousels" / slug / "palette-seeds.json"
         if seeds.is_file():
             shutil.copy(seeds, t / "palette-seeds.json")
-        out += [line.lstrip("✗ ").strip() for ok, line in palette_seeds.check_rows(t, record=False) if not ok]
+        out += [line.lstrip("✗ ").strip() + seed_detail(color, line, seeds) for ok, line in palette_seeds.check_rows(t, record=False)
+                if not ok]
     if not out:                                          # only a sound spec is worth a browser: the type as it really sets
         out += cover_build.preflight(spec, color, slug)
     return out
@@ -309,6 +361,9 @@ def direct(slug, *, write=True, replies=None, context="production"):
             issues = [str(exc)]
             seen.append(issues)
             continue
+        fixed = normalize(got)
+        if fixed and log_rows:
+            log_rows[-1]["normalized"] = fixed
         reply, issues = got, problems(got, slug)
         seen.append(issues)
         if not issues:

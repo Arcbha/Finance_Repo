@@ -1219,6 +1219,10 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   reimagine without `language {medium, kept, fresh}`; cover_build.finish() carries the option's coverTest into poster.json and
   sets `base` to the art. engine/test_workflows.py yaml-parses every workflow (jobs, triggers, no run line read as a mapping).
   The creative bench records each call's problems (`first_pass_rate`).
+- Correction (C2 bench, same day, first pass 2/9): the gate reads `coverTest.artwork.chose`, so an editor picture is either the
+  BASE (chose = art.src, keep|reimagine) or TASTE only (chose null, may be a Seedream ref, mode own); the first rule also banned
+  taste refs. The engine now settles the bookkeeping itself (`normalize`: chose = an editor art.src, mode keep unless the answer
+  describes a reimagine), and a copied-seed problem names each clashing token and its ΔE. Re-measured as C3.
 
 ## 2026-12-19 · Evening cover stall and empty paragraphs
 - Essar's saved poster showed a generated plate without the required visible editor base. A correction spent

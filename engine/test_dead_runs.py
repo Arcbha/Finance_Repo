@@ -233,9 +233,21 @@ class CreativeDirector(unittest.TestCase):
         r = self.reply()
         r["cover_spec"]["options"][0]["art"] = {"prompt": "reimagine, no text, no letters, no logos",
                                                 "ref": ["studio/artwork/bm-x/01.jpg"]}
+        self.assertFalse(any("Editor art kept" in p for p in cd.problems(r, self.SLUG)))     # taste only (chose null): allowed
+        r["cover_spec"]["options"][0]["coverTest"]["artwork"]["chose"] = "studio/artwork/bm-x/01.jpg"   # the base: Essar's case
         self.assertTrue(any("Editor art kept" in p for p in cd.problems(r, self.SLUG)))
         del r["cover_spec"]["options"][1]["coverTest"]
         self.assertTrue(any("Artwork 60/40" in p for p in cd.problems(r, self.SLUG)))
+
+    def test_engine_settles_the_bookkeeping(self):
+        """C2: five repairs were spent on artwork.chose / mode for an editor picture already given as art.src"""
+        import creative_director as cd
+        r = self.reply()
+        o = r["cover_spec"]["options"][0]
+        o["art"] = {"src": "studio/artwork/bm-x/01.jpg"}
+        self.assertEqual(len(cd.normalize(r)), 2)
+        self.assertEqual((o["coverTest"]["artwork"]["chose"], o["coverTest"]["mode"]), ("studio/artwork/bm-x/01.jpg", "keep"))
+        self.assertEqual(cd.normalize(r), [])
 
     def test_brief_never_shows_the_posts_own_palette(self):
         import creative_director as cd
