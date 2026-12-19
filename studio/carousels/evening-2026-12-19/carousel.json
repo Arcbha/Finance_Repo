@@ -18,10 +18,10 @@
    "component": "HOOK",
    "cite": "essar_first",
    "who": "Essar Ports",
-   "dek": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investment is about ₹8,000 crore.",
+   "dek": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. Its first inland hub is 769 acres at Dadri, about ₹8,000 crore.",
    "block": "para",
    "copy": [
-    "A logistics hub is a site where cargo is stored and moved between trains and trucks."
+    "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. Its first inland hub is 769 acres at Dadri, about ₹8,000 crore."
    ],
    "picture": {
     "subject": "The yellow-oilskin seaman from the editor's bookmark, walked inland to the Dadri rail junction with a freight container on his shoulder",
@@ -30,7 +30,7 @@
     "why": "A port man far from the sea, at the junction the hub is built on: the story in one glance."
    },
    "title": "Essar Ports wins its first inland hub at Dadri",
-   "sub": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investment is about ₹8,000 crore.",
+   "sub": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. Its first inland hub is 769 acres at Dadri, about ₹8,000 crore.",
    "fact": "`essar_first` | Essar Ports' first inland-logistics contract (ports-only operator so far) | `CNBC` 19 Dec: \"The contract is the first for Essar Ports in inland logistics.\" | `BL` 19 Dec: \"marking its entry into inland logistics infrastructure beyond its traditional port operations\" · values 19 · `award_8000` ₹8,000 crore (BL+ET+Mint+CNBC) · `land_769` 769 acres (BL+ET+Mint+CNBC) · values 8,000 8000 ₹8,000 769",
    "chromeColors": {
     "wm": "#000000",
@@ -42,11 +42,24 @@
    "palette": {
     "ground": "#DDE7E9",
     "accent": "#9E2F22"
+   },
+   "coverTest": {
+    "artwork": {
+     "offered": 78,
+     "chose": "bm-20261128-191440-shots-16-evening-2026-12-19",
+     "why": "A seaman is the port business made human; the bookmark puts a container box in his arms on a slate hill with two gulls, a port company walking inland away from the sea (cover-strategy.md, Artwork 60/40).",
+     "taste": {
+      "from": [
+       "bm-20261128-191440-shots-16"
+      ],
+      "took": "mid-century flat vector with brown ink outlines on grainy cream paper, a yellow oilskin and the slate-hill seascape: our own covers borrow this hand, not this picture (SAME-ART series of option A)"
+     }
+    }
    }
   },
   {
    "type": "clip",
-   "text": "Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav ports.",
+   "text": "Essar Ports links the Dadri hub by rail to four ports.",
    "component": "LOCK-IN",
    "cite": "rajgarhia_quote",
    "who": "Essar Ports",
@@ -141,7 +154,7 @@
   },
   {
    "type": "clip",
-   "text": "Eastern and Western goods-only lines meet here, so goods from both regions reach the hub.",
+   "text": "Two freight rail corridors meet at the hub.",
    "component": "REHOOK 1",
    "cite": "rail_dfc",
    "who": "Essar Ports",
@@ -389,5 +402,8 @@
   "TEU",
   "DMIC",
   "IITGNL"
- ]
+ ],
+ "editorOverrides": {
+  "coverCopy": "Editor-expanded repair (2026-12-20, build-20261220-000148): dek names the award DMIC IITGNL (Greater Noida's developer) gave and keeps the 769 acres / ₹8,000 crore figures; type ladder 28/44/96 + hero, sub at 44 px."
+ }
 }

@@ -3,9 +3,13 @@
   "kind": "resume",
   "note": "Editor-approved single repair of evening-2026-12-19 (Essar Ports Dadri hub). Keep the story, the facts in notes.md, the palette and the studio's cover pick (option a). Fix, in order: (1) finish the cover: poster.py render for carousel-cover, then poster.py loop so slide 1 is the cover loop, with coverTest.artwork {offered, chose, why, taste}; (2) cold-reader: slide 1 must say who awarded what (DMIC IITGNL's letter of award), slide 2 must explain why an inland hub helps a port business and caption the person shown, add the so-what for an investor; (3) grammar: every headline + dek printed, slide 5 para block gets its copy list, type ladder 28/44/96 + one hero, words per slide within limits, slide 2 the dense payoff; (4) Follow The Rupee Magazine on slide 3 in the contrasting accent from color.json; (5) freshness review (sameness.md) then desk-editor and cold-reader final. Repair only: do not rewrite slides that pass. One attempt; if it cannot finish, block with the remaining gates.",
   "added": "2026-12-20T00:01:48+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "editor",
   "started": "2026-12-20T00:05:19+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "Single repair blocked: option A cover still fails Editor art kept (original bookmark base not visible in saved reimagined plate); cover fix hit 40 calls with no file changes. Eight gates remain: Type ladder, Cover moves, Poster cover, Spacing, Body block, Follow accent, Carousel framework, Sameness review. Cold-reader final and desk pending. Flash worker spend this repair $0.113 (total at least $0.687). Preserve option A and verified facts.",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-20T00:14:18+05:30"
 }

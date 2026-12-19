@@ -85,3 +85,6 @@ BODY 2 — slides 5, 6 — insight: Capacity and storage show what the hub is bu
 CLOSING: Essar went inland to move cargo, and the jobs figure is still only the company's claim.
 CTA: Follow The Rupee Magazine for the next logistics deal, broken down in plain words.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+
+## Editor override — 2026-12-20 (resume-cover, build-20261220-000148)
+Editor-approved single repair of option A cover, no new facts or URLs. Poster `evening-2026-12-19-cover` poster.json: added `for: carousel-cover`, `size [1080,1350]`, `credits []`, `references` (editor artwork `cover-bm-20261128-191440-shots-16-evening-2026-12-19`), `seedreamAsset option-a.png`, and `coverTest.artwork {offered: 78, chose: bm-20261128-191440-shots-16-evening-2026-12-19, why, taste}` from the recorded cover-strategy.md artwork note. Headline unchanged from the approved option A poster: "Essar Ports wins its first inland hub at Dadri". Dek names DMIC IITGNL (Greater Noida's township developer) and the letter of award — facts from `loa_dmic`, `iitgnl_jv`, `land_769`, `award_8000` (same sources as above).

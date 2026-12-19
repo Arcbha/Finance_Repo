@@ -20,8 +20,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Edition copy — failed in 10 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** evening-2026-12-19 — slide 1: missing explanation on render
-- **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → A bigger share of gold backs each loan when gold falls, so lenders' cushion thin
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].clip.src` → studio/posters/premarket-2026-12-18-cover/loop.mp4; `slides[3].dek` → For memory-chip stock holders, Micron's weak outlook cooled the rally after the ; `slides[6].fact` → Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% 
+- **Cleared before** on evening-2026-12-19 by changing: `editorOverrides.coverCopy` → Editor-expanded repair (2026-12-20, build-20261220-000148): dek names the award ; `slides[0].copy[0]` → Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. ; `slides[0].coverTest.artwork.chose` → bm-20261128-191440-shots-16-evening-2026-12-19; `slides[0].coverTest.artwork.offered` → 78
 
 ## Follow on slide 3 — failed in 10 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
@@ -41,6 +41,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on evening-2026-12-19 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #F3EEE2; `slides[0].chromeColors.wm` → #000000
 - **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
 
+## Spacing — failed in 9 of the last 10 posts
+- **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+- **Last seen:** evening-2026-12-19 — slide 1: hero→body gap 27 px < 28 — “hub at Dadri” → “Essar Ports gets a lette”
+- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
+
 ## Follow accent — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
 - **Last seen:** evening-2026-12-19 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (39, 59, 73) vs body (39, 53, 73), ΔE 5 < 25) — set it in the post's contrasting accent
@@ -50,20 +56,14 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Headline + dek — failed in 9 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
 - **Last seen:** evening-2026-12-19 — slide 1: the dek “DMIC IITGNL gave Essar Ports its first i” is not on the slide
-- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].dek` → If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.; `slides[2].heading` → Nifty IT stocks rose for the first time in seven sessions; `slides[4].dek` → Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].dek` → Index-fund weight is not a view on price. Nuvama sees $320 million of buying.; `slides[1].dek` → It listed on 15 June; the fall is measured from a 31 December 2025 reference pri; `slides[4].bullets[2]` → Vedanta's own buyback, with its board meeting on 22 December, is a separate even; `slides[6].copy[2]` → Also ahead: the FTSE Russell inclusion date.
+- **Cleared before** on evening-2026-12-19 by changing: `editorOverrides.coverCopy` → Editor-expanded repair (2026-12-20, build-20261220-000148): dek names the award ; `slides[0].copy[0]` → Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. ; `slides[0].coverTest.artwork.chose` → bm-20261128-191440-shots-16-evening-2026-12-19; `slides[0].coverTest.artwork.offered` → 78
 
 ## Colour plan followed — failed in 9 of the last 10 posts
 - **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 - **Last seen:** evening-2026-12-19 — slide 3 ground #DDE7E9 ≠ plan #F6E7B8
 - **Cleared before** on midday-2026-12-19 by changing: `artShelf.bookmark` → 20261128-191440-shots-34; `artShelf.why` → editor's note on it: a CEO caricature for a news item; Vedanta has a public-faci; `slides[1].palette.accent` → #A3140E; `slides[1].palette.ground` → #CDD3D8
 - **Cleared before** on evening-2026-12-19 by changing: `slides[0].palette.accent` → #9E2F22; `slides[0].palette.ground` → #DDE7E9; `slides[1].textOn`; `slides[2].textOn`
-
-## Spacing — failed in 8 of the last 10 posts
-- **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** midday-2026-12-19 — slide 1: text outside the safe area (72–1020 px of 1080) — “Vedanta fell 33%.”: rewrap or shorten
-- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
 
 ## Follow visible — failed in 8 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
@@ -73,12 +73,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Type ladder — failed in 8 of the last 10 posts
 - **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-- **Last seen:** evening-2026-12-19 — slide 1: 34px 'Essar Ports won the Lett'
+- **Last seen:** evening-2026-12-19 — slide 1: 40px 'Essar Ports gets a lette'
 - **Cleared before** on midday-2026-12-17 by changing: `slides[1].chromeInk` → dark; `slides[2].chromeInk` → dark; `slides[3].chromeInk` → dark; `slides[4].chromeInk` → dark
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].chromeColors.brand` → #17191E; `slides[0].chromeColors.swipe` → #17191E; `slides[0].chromeColors.wm` → #17191E
 
 ## Editor art kept — failed in 7 of the last 10 posts
-- **Last seen:** evening-2026-12-19 — reimagine changed the medium (flat mid-century vector illustration on grainy cream paper (editor's bookmark), as Seedream raster pixels → flat vector illustration, even brown outline, cream paper grain): keep the picture's medium  → COVER-P
+- **Last seen:** evening-2026-12-19 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same me
 - **Cleared before** on midday-2026-12-19-cover by changing: `created` → 2026-11-30; `motion.still` → type block and mill floor
 - **Cleared before** on evening-2026-12-19-cover by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
 
@@ -96,9 +96,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Words per slide — failed in 6 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** evening-2026-12-19 — 2:text 16w, 4:text 15w · words/limit per slide 1:37/38 2:16/38 3:15/50 4:15/38 5:0/50 6:0/50 7:0/38 8:20/38
-- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].line` → Follow The Rupee Magazine
+- **Last seen:** evening-2026-12-19 — 2:text 16w, 4:text 15w · words/limit per slide 1:38/38 2:16/38 3:15/50 4:15/38 5:0/50 6:0/50 7:0/38 8:20/38
 - **Cleared before** on evening-2026-12-18 by changing: `slides[0].dek` → Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n; `slides[0].kind` → cover; `slides[0].title` → Governor Malhotra wanted a sharper hike; one member said stop; `slides[1].chartArea` → 0.58
+- **Cleared before** on evening-2026-12-19 by changing: `slides[1].text` → Essar Ports links the Dadri hub by rail to four ports.; `slides[3].text` → Two freight rail corridors meet at the hub.
 
 ## Say what happened — failed in 6 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -129,6 +129,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-19 — 29 words (≤ 24: one line + the follow)
 - **Cleared before** on evening-2026-12-19 by changing: `slides[0].palette.accent` → #9E2F22; `slides[0].palette.ground` → #DDE7E9; `slides[1].textOn`; `slides[2].textOn`
 - **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
+
+## Carousel chrome zones — failed in 5 of the last 10 posts
+- **Last seen:** evening-2026-12-19 — text in the bar/footer zone: Essar Ports gets a l  → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
+- **Cleared before** on midday-2026-12-19-cover by changing: `dek` → Index-fund weight is not a view on price. Nuvama sees $320 million of buying.; `facts[0].cite` → NSE market data 2026; story notes.md; `facts[0].text` → 33%; `facts[1].cite` → Nuvama estimate; story notes.md
+- **Cleared before** on evening-2026-12-19-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Plain English — failed in 4 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
@@ -172,14 +177,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Poster cover — failed in 4 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-- **Last seen:** evening-2026-12-19 — poster is for 'None', not carousel-cover
+- **Last seen:** evening-2026-12-19 — ✗ Editor art kept: coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. India's up.
 - **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
-
-## Carousel chrome zones — failed in 4 of the last 10 posts
-- **Last seen:** midday-2026-12-19 — own chrome: 19 December · Midday, Swipe →; text in the bar/footer zone: 19 December · Midday, Swipe →  → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
-- **Cleared before** on midday-2026-12-18-cover by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on midday-2026-12-19-cover by changing: `dek` → Index-fund weight is not a view on price. Nuvama sees $320 million of buying.; `facts[0].cite` → NSE market data 2026; story notes.md; `facts[0].text` → 33%; `facts[1].cite` → Nuvama estimate; story notes.md
 
 ## Cover readability — failed in 4 of the last 10 posts
 - **Last seen:** evening-2026-12-19 — local contrast below 3:1 on ‘Essar Ports wins its first inland hub at D’ — move the text off the artwork

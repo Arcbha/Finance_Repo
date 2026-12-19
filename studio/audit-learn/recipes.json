@@ -138,29 +138,6 @@
   {
    "post": "postmarket-2026-12-17-cover",
    "kind": "poster",
-   "at": "2026-12-17T11:39:51Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "assets/seedream/option-a.png (Seedream 5.5 i2i on the ×4 upscale of the reserved",
-     "to": "assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser"
-    },
-    {
-     "path": "coverTest.dek",
-     "from": "After two down days, the index held still as price worries stayed.",
-     "to": "Two down days, then a flat close; the price worries stayed."
-    },
-    {
-     "path": "dek",
-     "from": "After two down days, the index held still as price worries stayed.",
-     "to": "Two down days, then a flat close; the price worries stayed."
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-17-cover",
-   "kind": "poster",
    "at": "2026-12-17T12:02:22Z",
    "changed": 0,
    "changes": [
@@ -221,6 +198,17 @@
      "path": "facts[1].text",
      "from": null,
      "to": "$320 million"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19-cover",
+   "kind": "poster",
+   "at": "2026-12-19T18:39:35Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -2253,49 +2241,6 @@
  ],
  "Words per slide": [
   {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T06:23:20Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[1].copy[5]",
-     "from": null,
-     "to": "Indian investors face a lower open."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
-     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report says ",
-     "to": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US "
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
-     "to": "Tankers reportedly hit near Hormuz; Brent rises."
-    },
-    {
-     "path": "slides[4].heading",
-     "from": "Tankers reportedly hit near Hormuz; Brent up 3.6%.",
-     "to": "Tankers reportedly hit near Hormuz; Brent rises."
-    },
-    {
-     "path": "slides[5].heading",
-     "from": "Patanjali Foods approves a buyback; Honasa's block deal is due.",
-     "to": "Patanjali Foods approves a buyback."
-    },
-    {
-     "path": "slides[7].sub",
-     "from": "GIFT Nifty is an early read, not the open. Nothing here is a buy or sell call.",
-     "to": "GIFT Nifty is an early read of the open. This page is information only."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:40:56Z",
@@ -2429,6 +2374,24 @@
      "path": "slides[2].copy[0]",
      "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
      "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:41:42Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].text",
+     "from": "Essar Ports links the Dadri hub by rail to the jnpa, Mundra, Kandla and Pipavav ",
+     "to": "Essar Ports links the Dadri hub by rail to four ports."
+    },
+    {
+     "path": "slides[3].text",
+     "from": "Eastern and Western goods-only lines meet here, so goods from both regions reach",
+     "to": "Two freight rail corridors meet at the hub."
     }
    ]
   }
@@ -6258,6 +6221,59 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:41:03Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "editorOverrides.coverCopy",
+     "from": null,
+     "to": "Editor-expanded repair (2026-12-20, build-20261220-000148): dek names the award "
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "A logistics hub is a site where cargo is stored and moved between trains and tru",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.chose",
+     "from": null,
+     "to": "bm-20261128-191440-shots-16-evening-2026-12-19"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.offered",
+     "from": null,
+     "to": "78"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "bm-20261128-191440-shots-16"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.took",
+     "from": null,
+     "to": "mid-century flat vector with brown ink outlines on grainy cream paper, a yellow "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.why",
+     "from": null,
+     "to": "A seaman is the port business made human; the bookmark puts a container box in h"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    }
+   ]
   }
  ],
  "Text fits its box": [
@@ -7711,29 +7727,6 @@
   {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-18T04:06:26Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#17191E"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
    "at": "2026-12-18T04:17:38Z",
    "changed": 5,
    "changes": [
@@ -7885,6 +7878,59 @@
      "path": "slides[7].line",
      "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
      "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:41:03Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "editorOverrides.coverCopy",
+     "from": null,
+     "to": "Editor-expanded repair (2026-12-20, build-20261220-000148): dek names the award "
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "A logistics hub is a site where cargo is stored and moved between trains and tru",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.chose",
+     "from": null,
+     "to": "bm-20261128-191440-shots-16-evening-2026-12-19"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.offered",
+     "from": null,
+     "to": "78"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "bm-20261128-191440-shots-16"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.took",
+     "from": null,
+     "to": "mid-century flat vector with brown ink outlines on grainy cream paper, a yellow "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.why",
+     "from": null,
+     "to": "A seaman is the port business made human; the bookmark puts a container box in h"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
     }
    ]
   }
@@ -8217,19 +8263,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T17:49:09Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].dek",
-     "from": "The cap must hold every day, so a gold fall shrinks the cushion behind each loan",
-     "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:00:10Z",
    "changed": 2,
    "changes": [
@@ -8291,6 +8324,59 @@
      "path": "slides[6].fact",
      "from": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec.",
      "to": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% "
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-19",
+   "kind": "carousel",
+   "at": "2026-12-19T18:41:03Z",
+   "changed": 9,
+   "changes": [
+    {
+     "path": "editorOverrides.coverCopy",
+     "from": null,
+     "to": "Editor-expanded repair (2026-12-20, build-20261220-000148): dek names the award "
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "A logistics hub is a site where cargo is stored and moved between trains and tru",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.chose",
+     "from": null,
+     "to": "bm-20261128-191440-shots-16-evening-2026-12-19"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.offered",
+     "from": null,
+     "to": "78"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "bm-20261128-191440-shots-16"
+    },
+    {
+     "path": "slides[0].coverTest.artwork.taste.took",
+     "from": null,
+     "to": "mid-century flat vector with brown ink outlines on grainy cream paper, a yellow "
+    },
+    {
+     "path": "slides[0].coverTest.artwork.why",
+     "from": null,
+     "to": "A seaman is the port business made human; the bookmark puts a container box in h"
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
+     "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
     }
    ]
   }

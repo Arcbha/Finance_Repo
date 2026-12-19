@@ -3,11 +3,11 @@
   {
    "role": "copy",
    "text": "19 December 2026 · explained",
-   "px": 26,
+   "px": 28,
    "l": 72,
-   "r": 494.6875,
+   "r": 479,
    "t": 124,
-   "b": 155,
+   "b": 158,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -21,14 +21,14 @@
   {
    "role": "headline",
    "text": "Essar Ports wins its first inland hub at Dadri",
-   "px": 124,
+   "px": 118,
    "l": 72,
    "r": 1008,
    "t": 660,
-   "b": 1009.640625,
+   "b": 992.71875,
    "cite": "",
    "bleed": false,
-   "hero": false,
+   "hero": true,
    "sub": false,
    "fams": [
     "Fraunces"
@@ -38,20 +38,20 @@
   },
   {
    "role": "copy",
-   "text": "Essar Ports won the Letter of Award for a 769-acre goods hub at Dadri, Greater Noida, that it estimates will cost about ₹8,000 crore.",
-   "px": 34,
+   "text": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. Its first inland hub is 769 acres at Dadri, about ₹8,000 crore.",
+   "px": 40,
    "l": 72,
-   "r": 952,
-   "t": 1088,
-   "b": 1218.546875,
-   "cite": "award_8000: BusinessLine + ET + Mint + CNBC, 19 Dec; land_769: BusinessLine + ET + Mint + CNBC, 19 Dec",
+   "r": 1008,
+   "t": 1020,
+   "b": 1215.1875,
+   "cite": "award_8000: BusinessLine + ET + Mint + CNBC, 19 Dec; land_769: BusinessLine + ET + Mint + CNBC, 19 Dec; loa_dmic: BusinessLine + CNBC, 19 Dec; iitgnl_jv: Mint + ET, 19 Dec",
    "bleed": false,
    "hero": false,
    "sub": true,
    "fams": [
     "Inter"
    ],
-   "lh": 1.28,
+   "lh": 1.22,
    "squeeze": 0
   }
  ],
@@ -67,42 +67,43 @@
     1080,
     1350
    ],
-   "up": 1.69,
+   "up": 0.84,
    "ok": true
   }
  ],
  "title": [
   {
    "l": 72,
-   "r": 900.328125,
-   "t": 641,
-   "b": 794,
+   "r": 862.25,
+   "t": 642,
+   "b": 787,
    "family": "Fraunces",
-   "bridge": 2.49
+   "bridge": 2.5
   },
   {
    "l": 72,
-   "r": 206.09375,
-   "t": 757.546875,
-   "b": 910.546875,
+   "r": 200.5625,
+   "t": 752.90625,
+   "b": 897.90625,
    "family": "Fraunces",
-   "bridge": 2.49
+   "bridge": 2.5
   },
   {
-   "l": 206.09375,
-   "r": 745.34375,
-   "t": 757.546875,
-   "b": 910.546875,
+   "l": 200.5625,
+   "r": 715.25,
+   "t": 752.90625,
+   "b": 897.90625,
    "family": "Fraunces",
-   "bridge": 2.49
+   "bridge": 2.5
   },
   {
    "l": 72,
-   "r": 694.25,
-   "t": 874.09375,
-   "b": 1027.09375,
+   "r": 662.6875,
+   "t": 863.8125,
+   "b": 1008.8125,
    "family": "Fraunces",
-   "bridge": 2.49
+   "bridge": 2.5
   }
- ]
+ ],
+ "readerIssues": []
 }
