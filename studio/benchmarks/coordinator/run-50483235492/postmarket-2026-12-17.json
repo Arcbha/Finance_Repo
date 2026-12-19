@@ -1,0 +1,302 @@
+{
+ "slug": "postmarket-2026-12-17",
+ "verdict": "PASS",
+ "calls": 2,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 2,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 4,
+  "cache_read": 1298,
+  "cache_write": 26709,
+  "output": 14149,
+  "seconds": 106,
+  "providers": {
+   "claude": {
+    "calls": 2,
+    "read": 2,
+    "session_pct": 3.0,
+    "readings": [],
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "F05",
+    "why": "Biggest single-stock move of the day, and the cause matters for holders."
+   },
+   {
+    "key": "F06",
+    "why": "Explains the buyback terms that most readers will misread as a price floor."
+   },
+   {
+    "key": "F07",
+    "why": "Inflation above RBI's limit shapes rate expectations and every market that follows."
+   },
+   {
+    "key": "F11",
+    "why": "A weaker rupee changes costs for importers and returns for foreign investors."
+   },
+   {
+    "key": "F01",
+    "why": "The Nifty 50 close, set against the previous close, shows how the day ended."
+   }
+  ],
+  "structure": {
+   "HOOK": "Patanjali Foods holders see shares drop about 9%",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "A buyback usually props up a price, but on Thursday Patanjali Foods shareholders saw the opposite."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "A buyback cap is a ceiling the company may pay, not a promise the price will reach it."
+   },
+   "REHOOK 1": "Step back from one stock, because the bigger squeeze is in your kitchen bills.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Rising prices at home and a weaker rupee abroad push everyday costs up from two sides."
+   },
+   "CLOSING": "Nifty 50 investors saw a flat close, but single stocks and prices at home moved more.",
+   "CTA": "Tap follow to get the next market close in plain words, with each number checked."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "F05",
+    "who": "Patanjali Foods holders",
+    "heading": "Patanjali Foods holders see shares drop about 9%",
+    "dek": "On Thursday the stock touched ₹300 on BSE, against ₹330 at Wednesday's close. The fall was intraday, so the final close may differ.",
+    "block": "para",
+    "copy": [
+     "Intraday means during trading hours, not the final price when the market shuts."
+    ],
+    "picture": {
+     "subject": "Patanjali Foods packaged goods on a shop shelf",
+     "kind": "product",
+     "why": "Shows the company whose shares fell, in a form a teenager recognises."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "F06",
+    "who": "Patanjali Foods shareholders",
+    "heading": "Patanjali Foods announced a buyback and its shares still fell",
+    "dek": "A buyback usually props up a price, but on Thursday Patanjali Foods shareholders saw the opposite. Buyback means a company buys its own shares from holders.",
+    "block": "para",
+    "copy": [
+     "In an open-market buyback, the company buys on the exchange, just like any other buyer."
+    ],
+    "picture": {
+     "subject": "Patanjali Foods board buyback announcement",
+     "kind": "document",
+     "why": "The buyback announcement is the thing the contrast is built on."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "F06",
+    "who": "Patanjali Foods shareholders",
+    "heading": "Patanjali Foods shareholders face a buyback of up to ₹965 crore",
+    "dek": "The company may spend that much buying its own shares, capped at a set price.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Highest price",
+      "value": "₹400 a share",
+      "note": "the most the company will pay"
+     },
+     {
+      "name": "Shares it may buy",
+      "value": "up to 2.41 crore",
+      "note": "bought on the open market"
+     }
+    ],
+    "picture": {
+     "subject": "Patanjali Foods share price on a BSE display",
+     "kind": "object",
+     "why": "Shows the price the buyback cap is measured against."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "F07",
+    "who": "Indian households",
+    "heading": "Indian households saw food prices rise 9.04% over a year",
+    "dek": "Step back from one stock, because the bigger squeeze is in your kitchen bills. Food moved faster than prices overall in November.",
+    "block": "para",
+    "copy": [
+     "Inflation is how much more the same basket of things costs than a year ago."
+    ],
+    "picture": {
+     "subject": "Vegetables on a street market stall",
+     "kind": "product",
+     "why": "Food prices are easiest to picture at a local market."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "F07",
+    "who": "Rural families",
+    "heading": "Rural families felt November price rises more than city families",
+    "dek": "Prices climbed for the 13th month running, and the rural reading beat the city one.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Overall, vs year ago",
+      "value": "6.17%",
+      "note": "above RBI's 6% upper limit"
+     },
+     {
+      "name": "Rural, vs year ago",
+      "value": "6.74%",
+      "note": "faster than urban"
+     },
+     {
+      "name": "Urban, vs year ago",
+      "value": "5.46%",
+      "note": "slowest of the three"
+     }
+    ],
+    "picture": {
+     "subject": "A village market in rural India",
+     "kind": "place",
+     "why": "Anchors the rural reading in a real setting."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "F11",
+    "who": "People paying in dollars",
+    "heading": "People paying in dollars needed more rupees on Thursday morning",
+    "dek": "In early trade the rupee fell against the dollar, so each dollar cost more.",
+    "block": "numbered",
+    "items": [
+     "Wednesday's close: 92.13 rupees for one dollar.",
+     "Thursday's early trade: 92.41 rupees for one dollar.",
+     "Each dollar fetched more rupees, so imports can cost more."
+    ],
+    "picture": {
+     "subject": "Indian rupee notes next to a US dollar note",
+     "kind": "object",
+     "why": "Shows the two currencies whose exchange rate moved."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "F01",
+    "who": "Nifty 50 investors",
+    "heading": "Nifty 50 closes Thursday almost flat versus Wednesday",
+    "dek": "Nifty 50 investors saw a flat close, but single stocks and prices at home moved more.",
+    "block": "bullets",
+    "items": [
+     "Nifty 50 ended at 25,662.55 on Thursday, vs previous close 25,666.70.",
+     "The index slipped just 0.02% vs the previous close.",
+     "Next to watch: whether the Patanjali Foods buyback steadies its price once buying starts."
+    ],
+    "picture": {
+     "subject": "Nifty 50 index board at the NSE in Mumbai",
+     "kind": "place",
+     "why": "The index close is the day's headline number."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "F01",
+    "who": "Market-curious readers",
+    "heading": "Market-curious readers get tomorrow's close here, in plain words",
+    "dek": "Tap follow to get the next market close in plain words, with each number checked.",
+    "copy": [],
+    "picture": {
+     "subject": "The Rupee Magazine logo",
+     "kind": "object",
+     "why": "Brand sign-off on the follow slide."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to get buybacks, inflation and the rupee explained in plain words.",
+   "last": "Tap follow to get the next market close in plain words, with each number checked."
+  },
+  "caption": "A company offered to buy back its own shares, so why did the price still drop? Patanjali Foods, food prices and the rupee, explained for Thursday's market."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "Nifty ended flat as inflation kept investors on edge.",
+   "coordinator": "Patanjali Foods holders see shares drop about 9%",
+   "published_dek": "Two down days, then a flat close; the price worries stayed.",
+   "coordinator_dek": "On Thursday the stock touched ₹300 on BSE, against ₹330 at Wednesday's close. The fall was intraday, so the final close may differ."
+  },
+  {
+   "n": 2,
+   "published": "Nifty opened at 25,596 and ended roughly flat.",
+   "coordinator": "Patanjali Foods announced a buyback and its shares still fell",
+   "published_dek": "For investors, the index ended near where it began; the close is not confirmed.",
+   "coordinator_dek": "A buyback usually props up a price, but on Thursday Patanjali Foods shareholders saw the opposite. Buyback means a company buys its own shares from holders."
+  },
+  {
+   "n": 3,
+   "published": "Prices rose for a 13th straight month, above the RBI's band.",
+   "coordinator": "Patanjali Foods shareholders face a buyback of up to ₹965 crore",
+   "published_dek": "For households, November prices were 6.17% above a year earlier, past the RBI's 6% upper limit.",
+   "coordinator_dek": "The company may spend that much buying its own shares, capped at a set price."
+  },
+  {
+   "n": 4,
+   "published": "The rupee slid past 92 to the dollar in early trade.",
+   "coordinator": "Indian households saw food prices rise 9.04% over a year",
+   "published_dek": "For investors and importers, a weaker rupee makes imports costlier; this is early-trade data.",
+   "coordinator_dek": "Step back from one stock, because the bigger squeeze is in your kitchen bills. Food moved faster than prices overall in November."
+  },
+  {
+   "n": 5,
+   "published": "Patanjali Foods fell about 9% despite a ₹965 crore buyback.",
+   "coordinator": "Rural families felt November price rises more than city families",
+   "published_dek": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
+   "coordinator_dek": "Prices climbed for the 13th month running, and the rural reading beat the city one."
+  },
+  {
+   "n": 6,
+   "published": "Food prices rose 9.04%, the fastest of the three.",
+   "coordinator": "People paying in dollars needed more rupees on Thursday morning",
+   "published_dek": "For households, each figure compares prices with a year earlier.",
+   "coordinator_dek": "In early trade the rupee fell against the dollar, so each dollar cost more."
+  },
+  {
+   "n": 7,
+   "published": "The rupee, inflation and Patanjali: what to watch.",
+   "coordinator": "Nifty 50 closes Thursday almost flat versus Wednesday",
+   "published_dek": "For investors, each one shows up in prices or in the share price.",
+   "coordinator_dek": "Nifty 50 investors saw a flat close, but single stocks and prices at home moved more."
+  },
+  {
+   "n": 8,
+   "published": "Follow for the rupee and the RBI's next move.",
+   "coordinator": "Market-curious readers get tomorrow's close here, in plain words",
+   "published_dek": "One page for investors on a flat close that still carried the inflation worry.",
+   "coordinator_dek": "Tap follow to get the next market close in plain words, with each number checked."
+  }
+ ]
+}

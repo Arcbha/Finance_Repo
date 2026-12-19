@@ -1,0 +1,105 @@
+{
+ "summary": {
+  "run": "run-50483235492",
+  "prompt_version": "d08f28359e88",
+  "order": [
+   "claude-sonnet"
+  ],
+  "posts": 2,
+  "planned": 2,
+  "unsupported_figures": 0,
+  "missing_elements": 0,
+  "avg_calls": 2.0,
+  "max_calls": 2,
+  "providers": {
+   "claude": {
+    "calls": 4,
+    "read": 4,
+    "session_pct": 5.0,
+    "state": "measured",
+    "posts": 2,
+    "below_step": 0,
+    "per_post": 2.5
+   }
+  },
+  "tokens": {
+   "input": 8,
+   "cache_read": 2596,
+   "cache_write": 51086,
+   "output": 28113
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "left_for_builders": 1,
+  "coordinator_verdict": "PASS",
+  "consumption": "measured",
+  "production_verdict": "not run (plan-only benchmark; the controlled end-to-end trial gives it)",
+  "verdict": "PASS"
+ },
+ "label": "B3 · Sonnet · matched with B2",
+ "posts": [
+  {
+   "slug": "postmarket-2026-12-17",
+   "verdict": "PASS",
+   "calls": 2,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 2,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 4,
+    "cache_read": 1298,
+    "cache_write": 26709,
+    "output": 14149,
+    "seconds": 106,
+    "providers": {
+     "claude": {
+      "calls": 2,
+      "read": 2,
+      "session_pct": 3.0,
+      "readings": [],
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": []
+  },
+  {
+   "slug": "evening-2026-12-17",
+   "verdict": "PASS",
+   "calls": 2,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 2,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 4,
+    "cache_read": 1298,
+    "cache_write": 24377,
+    "output": 13964,
+    "seconds": 103,
+    "providers": {
+     "claude": {
+      "calls": 2,
+      "read": 2,
+      "session_pct": 2.0,
+      "readings": [],
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": [
+    "Follow on slide 3: slide 3's follow carrier \"a plum-outlined postal label under the text, the f\" echoes evening-2026-12-17 (\"a plum-outlined postal label under the text, the f\") — make one of this post's own world"
+   ]
+  }
+ ]
+}
