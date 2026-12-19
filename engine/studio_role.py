@@ -328,6 +328,24 @@ class RoleServer(socketserver.UnixStreamServer):
                 return {"error": f"Sol coordinator call failed (exit {proc.returncode}): {tail}"}
             return {"model": model, "result": result.read_text()}
 
+    def run_creative_call(self, brief):
+        """engine/creative_director.py's Opus call from inside a build: the Read tool only, on this post's own contact sheets"""
+        try:
+            job = json.loads(brief)
+            text, sheets = job["prompt"], [str(x) for x in job.get("sheets") or []]
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError
+        except (ValueError, TypeError, KeyError):
+            return {"error": "Pass a creative call: JSON with prompt and sheets."}
+        own = (ROOT / "studio/carousels" / self.slug).resolve()
+        if any(Path(x).resolve().parent != own or not Path(x).is_file() for x in sheets):
+            return {"error": f"Sheets must be this post's own files in studio/carousels/{self.slug}/."}
+        import creative_director
+        try:
+            return {"model": "opus", "result": creative_director.run_vision(text, sheets, self.env, {}, "opus")}
+        except RoleFailure as exc:
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+
     def run_worker(self, brief):
         try:
             job = json.loads(brief)
@@ -396,6 +414,8 @@ class RoleServer(socketserver.UnixStreamServer):
             return self.run_worker(brief)
         if role == "coordinator-call":        # one bare editorial-coordinator call (B4: the planner holds no keys)
             return self.run_coordinator_call(brief)
+        if role == "creative-call":           # Phase 8A: Opus as one structured creative call (engine/creative_director.py)
+            return self.run_creative_call(brief)
         config = self.matrix.get(role)
         if not config or config["provider"] == "codex":
             return {"error": "Use the registered Codex agent for that role."}
