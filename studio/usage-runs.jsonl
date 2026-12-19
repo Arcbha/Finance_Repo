@@ -195,3 +195,4 @@
 {"at": "2026-12-18T22:27:50+00:00", "kind": "postmarket", "slug": "postmarket-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 51.0, "weekly_pct": 4.0, "tokens": 7033339, "minutes": 33.6, "status": "failed"}
 {"at": "2026-12-18T23:47:58+00:00", "kind": "revise", "slug": "postmarket-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 1117316, "minutes": 14.9, "status": "done"}
 {"at": "2026-12-19T01:19:40+00:00", "kind": "resume", "slug": "postmarket-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 15.0, "weekly_pct": 1.0, "tokens": 5729732, "minutes": 36.5, "status": "done"}
+{"at": "2026-12-19T01:29:06+00:00", "kind": "menu", "slug": "menu-evening-2026-12-18", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 462136, "minutes": 4.6, "status": "done"}
