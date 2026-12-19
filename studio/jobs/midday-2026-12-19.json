@@ -48,13 +48,17 @@
   {
    "stage": "sameness",
    "at": "2026-12-19T08:55:54Z"
+  },
+  {
+   "stage": "freshness",
+   "at": "2026-12-19T08:56:00Z"
   }
  ],
  "command": "/deepdive midday 2026-12-19",
  "pipeline": "carousel",
  "status": "open",
- "stage": "sameness",
- "updated": "2026-12-19T08:55:54Z",
+ "stage": "freshness",
+ "updated": "2026-12-19T08:56:00Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
