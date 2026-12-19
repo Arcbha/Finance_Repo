@@ -3,6 +3,8 @@
   "recurring": "midday",
   "date": "2026-12-19",
   "slug": "midday-2026-12-19",
-  "status": "started",
-  "started": "2026-12-19T12:38:17+05:30"
+  "status": "failed",
+  "started": "2026-12-19T12:38:17+05:30",
+  "finished": "2026-12-19T12:58:57+05:30",
+  "error": "Record the Seedream artwork path before finishing."
 }
