@@ -275,3 +275,36 @@ class BlindReview(unittest.TestCase):
             self.assertTrue(cold_read.combined("anything"))
         with patch.dict(os.environ, {"RM_BLIND_REVIEW": "0"}):
             self.assertFalse(cold_read.combined("postmarket-2026-12-21"))
+
+
+class RoundLimits(unittest.TestCase):
+    """Phase 8 P0: at most two repair rounds and two reader rounds per run, counted in code"""
+
+    def test_buckets_and_counts(self):
+        import flash_agent as fa
+        self.assertEqual(fa.round_bucket("cold-copy"), "reader")
+        self.assertEqual(fa.round_bucket("fix-1"), "repair")
+        self.assertEqual(fa.round_bucket("cover-a-fix"), "repair")
+        self.assertIsNone(fa.round_bucket("slides-2-4"))
+        with tempfile.TemporaryDirectory() as t:
+            log = Path(t) / "flash-stages.jsonl"
+            log.write_text("\n".join(json.dumps(r) for r in [
+                {"stage": "fix-1", "turns": 30}, {"stage": "cold-copy", "turns": 8}, {"stage": "fix-2", "turns": 0},
+                {"stage": "repair-words", "turns": 12}, {"stage": "slides", "turns": 40}]) + "\n")
+            self.assertEqual(fa.rounds_spent("fix-cover", log), ("repair", 2))    # the empty fix-2 never ran a call
+            self.assertEqual(fa.rounds_spent("cold-fix", log), ("reader", 1))
+            self.assertEqual(fa.rounds_spent("slides-5-8", log), (None, 0))
+
+    def test_third_round_is_refused(self):
+        import os
+        import subprocess
+        with tempfile.TemporaryDirectory() as t:
+            log = Path(t) / "flash-stages.jsonl"
+            log.write_text(json.dumps({"stage": "fix-1", "turns": 30}) + "\n" + json.dumps({"stage": "fix-2", "turns": 9}) + "\n")
+            brief = Path(t) / "b.md"
+            brief.write_text("x")
+            r = subprocess.run([sys.executable, str(Path(__file__).parent / "flash_agent.py"), "--stage", "fix-3",
+                                "--slug", "postmarket-2026-12-18", "--brief-file", str(brief)], capture_output=True, text=True,
+                               env={**os.environ, "RM_FLASH_LOG": str(log), "RM_FIX_WITHOUT_REPAIR": "1", "DEEPSEEK_API_KEY": ""})
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertIn("2 repair rounds already ran", r.stdout)

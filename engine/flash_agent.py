@@ -406,7 +406,7 @@ def run_claude_stage(a, brief, ctx, route):
         status, exit_code = "relay-down", 2
     finally:
         u = detail.get("usage") or {}
-        row = {"stage": a.stage, "role": a.role, "status": status, "worker": f"claude-{model}", "turns": detail.get("num_turns"),
+        row = {"stage": a.stage, "slug": a.slug, "round": bucket and f"{bucket} {spent + 1}", "role": a.role, "status": status, "worker": f"claude-{model}", "turns": detail.get("num_turns"),
                "input": int(u.get("input_tokens") or 0), "output": int(u.get("output_tokens") or 0),
                "cache_read": int(u.get("cache_read_input_tokens") or 0), "cache_write": int(u.get("cache_creation_input_tokens") or 0),
                "est_usd": 0, "api_equivalent_usd": detail.get("cost_usd"), "pack_chars": len(ctx),
@@ -428,6 +428,30 @@ def run_claude_stage(a, brief, ctx, route):
 
 
 CORRECTIVE = re.compile(r"fix|repair|correct|cold|mandatory|revis|polish", re.I)
+# Phase 8 P0 (2026-12-19, target "at most 2 repair attempts"): rounds per run, counted from this run's stage rows. The prompts
+# already say "at most two rounds"; evening-2026-12-19 still ran a chain of corrective stages. Two buckets, as the prompts have
+# two loops: audit repairs (audit + freshness + desk findings, one round each) and the fresh reader's word fixes.
+ROUND_BUCKETS = (("reader", re.compile(r"cold|reader", re.I)), ("repair", CORRECTIVE))
+
+
+def round_bucket(stage):
+    return next((name for name, rx in ROUND_BUCKETS if rx.search(stage or "")), None)
+
+
+def rounds_spent(stage, log):
+    """corrective stages of this stage's bucket already run in this run (rows with at least one call)"""
+    bucket = round_bucket(stage)
+    if not bucket or not log.is_file():
+        return bucket, 0
+    n = 0
+    for line in log.read_text().splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get("turns") and round_bucket(r.get("stage")) == bucket:
+            n += 1
+    return bucket, n
 SNAP_SKIP = {"assets", "build", "concepts", "cold-read"}
 FAIL_COUNT = re.compile(r"FAIL — (\d+) gate")
 
@@ -538,6 +562,14 @@ def main():
     if {"facts", "planning"} <= set(stage_kinds(a.stage)):
         print(f"BLOCKED: stage '{a.stage}' mixes research and planning. Run the facts stage first (it writes notes.md), then a "
               "separate planning stage that reads notes.md (Phase 7, 2026-12-19: one facts-plan stage ran 555 calls).")
+        sys.exit(1)
+    log_path = Path(os.environ.get("RM_FLASH_LOG") or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "flash-stages.jsonl")
+    bucket, spent = rounds_spent(a.stage, log_path) if a.slug else (None, 0)
+    max_rounds = int(os.environ.get("RM_MAX_ROUNDS") or SAFE.get("max_rounds") or 2)
+    if bucket and spent >= max_rounds and os.environ.get("RM_MORE_ROUNDS") != "1":
+        print(f"BLOCKED: {spent} {bucket} rounds already ran in this run (at most {max_rounds}, Phase 8 target). Do not start "
+              f"another: finish with `jobs.py done {a.slug} --force --note \"<the gates or lines still open>\"`, or block the job "
+              "for the editor. A larger change goes back to the plan, not to a third round.")
         sys.exit(1)
     kind, limit, emergency, idle_calls, enforce = safeguards(a.stage)
     STAGE["kinds"] = stage_kinds(a.stage)
@@ -749,7 +781,7 @@ def main():
                 status, exit_code = "rolled-back", 1
         report = report[-1500:] or "BLOCKED: no report"
         est = round(edition_budget.cost(used), 4)
-        row = {"stage": a.stage, "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
+        row = {"stage": a.stage, "slug": a.slug, "round": bucket and f"{bucket} {spent + 1}", "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
                "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls,
                "pointers": pointers, "trims": trims, "handovers": handovers, "sent_back": sorted(gates_sent_back),
                "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:],
