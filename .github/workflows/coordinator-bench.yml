@@ -82,7 +82,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q pillow
+      - run: pip install -q pillow pyyaml
+      - name: Browser for the cover preflight (type measured before any purchase)
+        if: needs.request.outputs.order == 'opus-creative'
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium >/dev/null
       - name: Install Claude Code and Codex
         env:
           ORDER: ${{ needs.request.outputs.order }}

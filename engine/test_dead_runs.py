@@ -185,12 +185,26 @@ class CreativeDirector(unittest.TestCase):
         opt = lambda i, k: {"id": i, "kind": k, "title": "t", "idea": "i", "beats": "b", "alt": "x",
                             "art": {"prompt": "photo, no text, no letters, no logos"},
                             "label": {"text": "18 December · Close", "x": 60, "y": 150, "size": 28},
-                            "claim": {"lines": ["Banks *rescued*"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type"},
+                            "claim": {"lines": ["Banks *rescued*"], "x": 60, "y": 222, "w": 760, "size": 96, "ink": "type"},
                             "dek": {"lines": ["Nifty still fell."], "x": 60, "y": 980, "w": 520, "size": 44, "ink": ink},
                             "coverTest": {"mode": "own", "artwork": {"offered": [], "chose": None, "why": "w",
                                                                      "taste": {"from": "x", "took": "y"}}}}
         return {"color": color, "cover_spec": {"options": [opt("a", "same-art"), opt("c", "wild")], "chosen": "a", "why": "w"},
                 "strategy": "s"}
+
+    def test_preflight_measures_the_type_before_any_purchase(self):
+        """evening-2026-12-17 (C1): the spec check passed, but the claim set 1000 px wide in a 960 px block"""
+        import cover_build
+        try:
+            from playwright.sync_api import sync_playwright  # noqa: F401
+        except ImportError:
+            self.skipTest("no browser")
+        r = self.reply()
+        spec, color = r["cover_spec"], r["color"]
+        self.assertEqual(cover_build.preflight(spec, color, self.SLUG), [])
+        spec["options"][0]["claim"]["lines"] = ["Three deals in six days."]
+        bad = cover_build.preflight(spec, color, self.SLUG)
+        self.assertTrue(any("a: claim — a line sets" in b for b in bad), bad)
 
     def test_replay_repairs_once_and_passes(self):
         import creative_director as cd
