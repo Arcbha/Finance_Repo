@@ -320,3 +320,12 @@ class RoundLimits(unittest.TestCase):
                                env={**os.environ, "RM_FLASH_LOG": str(log), "RM_FIX_WITHOUT_REPAIR": "1", "DEEPSEEK_API_KEY": ""})
             self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
             self.assertIn("2 repair rounds already ran", r.stdout)
+
+
+class SaturatedWindow(unittest.TestCase):
+    def test_a_full_window_is_not_measured(self):
+        import claude_cost as c
+        w = lambda u, r="2026-12-19T22:00:00+00:00": {"session": {"left": 100 - u, "resets_at": r}}
+        self.assertEqual(c.delta(w(100), w(100), "session"), (None, False))      # C3: "0 %" with a full window
+        self.assertEqual(c.delta(w(40), w(43), "session"), (3.0, False))
+        self.assertEqual(c.delta(w(100), w(2, "2026-12-20T03:00:00+00:00"), "session"), (2.0, True))

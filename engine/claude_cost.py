@@ -79,6 +79,10 @@ def delta(b, a, key):
             reset = (datetime.fromisoformat(ra) - datetime.fromisoformat(rb)).total_seconds() > 600
         except ValueError:
             reset = False
+    if not reset and ub >= 99.5:
+        # a window already full reads 100 before and after: the attempt's share cannot be seen (C3 bench, 2026-12-19: eight Opus
+        # calls "measured" 0 % with session_left_after 0). Not measured, never zero.
+        return None, False
     d = ua + (100 - ub) if reset else ua - ub
     return round(max(0.0, d), 1), reset
 
@@ -146,7 +150,9 @@ def attempt(label, before, after, rc, outcome, secs, out_p=None):
     row = {"account": label, "outcome": outcome, "rc": int(rc), "minutes": round(float(secs) / 60, 1),
            "session_pct": sp, "weekly_pct": wp, **({"window_reset": True} if sr else {}),
            **({"tokens": tok} if tok else {}), **({"turns": turns} if turns else {}),
-           "session_left_after": (a.get("session") or {}).get("left")}
+           "session_left_after": (a.get("session") or {}).get("left"),
+           **({"saturated": True} if sp is None and used((b or {}).get("session")) is not None
+              and used((b or {}).get("session")) >= 99.5 else {})}
     models = model_usage_of(out_p) if out_p else {}
     if models:
         row["models"] = models
