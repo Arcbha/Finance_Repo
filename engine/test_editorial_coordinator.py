@@ -145,6 +145,10 @@ class Signs(unittest.TestCase):
         have = set(edition.NUMBER.findall(f))
         self.assertTrue({"-4.19%", "−4.19%", "4.19%", "0.27%"} <= have)
         self.assertFalse({"-0.27%", "−0.27%"} & have)
+        self.assertIn("+0.27%", have)                                     # "up 0.27%"
+        have = set(edition.NUMBER.findall(ec.fact_with_values("| down ~33% in 2026 · rose 2% on Friday | `y` |")))
+        self.assertTrue({"-33%", "−33%", "+2%"} <= have)
+        self.assertFalse({"-2%", "+33%"} & have)                          # never the opposite direction
 
 
 class NoDuplicateCopy(unittest.TestCase):
