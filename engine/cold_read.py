@@ -10,7 +10,17 @@ the exports' hash, so changing a slide asks for a new read.
   python3 engine/cold_read.py brief <slug>      the reader's brief (chat runs: give it to a FRESH subagent, nothing else)
   python3 engine/cold_read.py save <slug> <reply.json|->   store a reader's JSON reply against the current exports
   python3 engine/cold_read.py check <slug>      PASS or the problems (jobs.py done requires PASS for posts from 2026-12-17)
+  python3 engine/cold_read.py brief <slug> --combined   the same reader also does the blind freshness review (below)
+  python3 engine/cold_read.py bench <slug…> [--run-id R]  the combined review replayed on shipped posts (nothing written to
+                                                them) beside their own fresh read and freshness verdicts → studio/benchmarks/coordinator/R/blind/
   python3 engine/cold_read.py trend             the last 15 reads: scores, confusions, repeats (studio/cold-read-ledger.jsonl)
+
+Combined blind review (Phase 8 P1, 2026-12-19; switch economics.budget.phases "7_blind_review", or the coordinator's trial_slugs):
+the freshness review was a Flash worker stage of ~100 turns (≈ $0.12 a post) and a second look at the same pictures. Both reviews
+are blind (pictures only), so one Sonnet call does them in order: first the reading from the slides alone, then the freshness
+naming with recent.jpg. Separate verdicts: cold-read.json for the reader; sameness.md + the ledger (sameness.record) for freshness,
+and the engine's own measured checks (Composition echo, resting elements, Fresh build) still judge it. The desk-editor, who
+knows the story, stays a separate review; facts stay with the engine's two-source checks.
 """
 import hashlib
 import json
@@ -42,6 +52,73 @@ Then reply with ONLY this JSON object:
 score: 5 = a newcomer follows every slide at first read; 4 = follows, one small bump; 3 or less = had to guess somewhere.
 Be strict and literal: if you had to guess what a line meant, it is a confusion. If you understood everything, leave both lists empty.
 If a slide shows no readable text or an empty picture, list it as a confusion."""
+
+
+FRESH = """
+
+PART 2 — only AFTER your reading above is settled (it must rest on the slides alone): the FRESHNESS review.
+The one other file you may now Read: {recent} — the last posts of this page, newest first.
+Name every visual element of THIS post's slides in short plain phrases, its defining shape first, then where it sits: shapes and
+props (sun disc on a horizon, coin stack), compositions (figure at the edge of a cliff), textures and effects (radial glow blob
+in a corner, halftone), layout habits (headline over a giant numeral over body), worlds (time-of-day light world). Not colours,
+not the fixed chrome (wordmark, follow slide, CTA pill, the house type).
+Use these names when it is the same element: {vocab}
+Resting for this post (seen in ≥ 2 of the last 5 posts, or flagged by the editor — never again, not even renamed): {rest}
+Verdict FAIL when any element of this post is resting, or when the post as a whole reads as the same post again beside the recent
+sheet (then name that shared thing as an element).
+Add one more key to the same JSON object:
+"freshness": {{"elements": ["…"], "resting_hits": [{{"slide": 4, "element": "…", "instead": "one fresh angle"}}],
+"verdict": "PASS or FAIL", "why": "one sentence"}}"""
+
+
+def combined(slug):
+    """the blind review is on for this post: its phase switch, the controlled trial's slugs, or RM_BLIND_REVIEW=1 (bench)"""
+    if os.environ.get("RM_BLIND_REVIEW") in ("0", "1"):
+        return os.environ["RM_BLIND_REVIEW"] == "1"
+    sys.path.insert(0, str(ROOT / "engine"))
+    try:
+        import post_budget
+        import editorial_coordinator
+        return post_budget.phase_on("7_blind_review") or slug in editorial_coordinator.config()["trial_slugs"]
+    except (ImportError, OSError, ValueError, KeyError):
+        return False
+
+
+def fresh_part(slug):
+    sys.path.insert(0, str(ROOT / "engine"))
+    import sameness
+    d = ROOT / "studio/carousels" / slug
+    if not (d / "recent.jpg").is_file():
+        sameness.brief(slug)
+    if not (d / "recent.jpg").is_file():
+        return None
+    L = sameness.ledger()
+    ids = []
+    for p in sameness.recent(slug, 10):
+        ids += [e for e in L["posts"].get(p, {}).get("elements", []) if e not in ids]
+    rest = sameness.resting(slug)
+    return FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),
+                        vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
+                        rest="; ".join(sameness.name(L, e) for e in rest) or "(none)")
+
+
+def save_fresh(slug, fr, reader):
+    """the freshness half of a combined reply → the ledger + sameness.md; the engine's gate rows"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    import sameness
+    els = [str(e).replace(";", ",").strip() for e in (fr.get("elements") or []) if str(e).strip()]
+    if not els:
+        return [("Sameness review", False, "the combined reviewer named no elements", "")]
+    sameness.record(slug, "; ".join(els))
+    hits = fr.get("resting_hits") or []
+    verdict_ = "PASS" if str(fr.get("verdict", "")).upper().startswith("PASS") and not hits else "FAIL"
+    lines = [f"# Freshness review — {slug}", "",
+             f"Reviewer: {reader}, blind (pictures only), in the same call as the fresh read (cold_read.py, Phase 8 P1).", "",
+             "Elements:", *[f"- {e}" for e in els], "",
+             "Resting hits:", *([f"- slide {h.get('slide')}: {h.get('element')} → {h.get('instead')}" for h in hits] or ["- none"]),
+             "", f"Why: {fr.get('why', '')}", "", f"Verdict: {verdict_}"]
+    (ROOT / "studio/carousels" / slug / "sameness.md").write_text("\n".join(lines) + "\n")
+    return [r for r in sameness.problems(slug) if r[0] == "Sameness review"]
 
 
 def folder(slug):
@@ -81,9 +158,13 @@ def frames(d):
     return files
 
 
-def brief(slug):
+def brief(slug, both=False):
     d = folder(slug)
-    return BRIEF.format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
+    text = BRIEF.format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
+    part = fresh_part(slug) if both else None
+    if part:
+        text = text.replace("Do not open any other file,", "Do not open any other file (one exception: PART 2 below),") + part
+    return text
 
 
 def parse(text):
@@ -151,7 +232,9 @@ def applies(slug, spec):
 
 def run(slug):
     path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
-    text = brief(slug)
+    both = combined(slug)
+    text = brief(slug, both)
+    both = both and "PART 2" in text
     if not path:
         print("No role server in this run. In a chat: give the brief below to a FRESH subagent (it must not have seen the "
               "story), then `python3 engine/cold_read.py save " + slug + " <reply.json>`.\n\n" + text)
@@ -165,10 +248,71 @@ def run(slug):
     if reply.get("error"):
         print(f"The fresh reader could not run: {reply['error']}")
         return 3
-    rec = save(slug, parse(reply.get("result", "")), reply.get("model", "claude"))
+    data = parse(reply.get("result", ""))
+    rec = save(slug, data, reply.get("model", "claude"))
     bad = verdict(folder(slug), rec)
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")
+    if both:
+        rows = save_fresh(slug, data.get("freshness") or {}, reply.get("model", "claude"))
+        for gate, ok, seen, _ in rows:
+            print(f"Freshness review recorded (blind, same call) — {gate}: {'PASS' if ok else 'FAIL'} · {seen}")
+            bad = bad + ([] if ok else [seen])
+        print("Do not start the freshness agent for this post: fix these findings in the same round as the reader's.")
     return 1 if bad else 0
+
+
+def bench(slugs, run_id=None):
+    """Phase 8 P1: one Sonnet call per shipped post (Read only, inside the post's folder) doing both blind reviews; compared with
+    the post's own cold-read.json and sameness.md. PASS = valid JSON with both halves for every post, usage measured."""
+    import time
+    sys.path.insert(0, str(ROOT / "engine"))
+    import editorial_coordinator as ec
+    import sameness
+    import studio_role
+    run_id = run_id or time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+    out = ROOT / "studio/benchmarks/coordinator" / run_id / "blind"
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for slug in slugs:
+        d = folder(slug)
+        t0, det, row = time.time(), {}, {"slug": slug}
+        try:
+            text = brief(slug, both=True).replace("studio/carousels/", f"{ROOT}/studio/carousels/")
+            raw = studio_role.run_claude(d, "cold-reader", "sonnet", text, {**os.environ, "CLAUDE_RUN_VISION": str(d)},
+                                         tools=["Read"], budget=900, detail=det)
+            data = parse(raw)
+            fr = data.get("freshness") or {}
+            L = sameness.ledger()
+            mine = {sameness.match(L, sameness.key(e))[0] for e in fr.get("elements") or []} - {None}
+            shipped = set(L["posts"].get(slug, {}).get("elements", []))
+            old = json.loads((d / "cold-read.json").read_text()) if (d / "cold-read.json").is_file() else {}
+            sm = d / "sameness.md"
+            old_v = re.search(r"^Verdict:\s*(PASS|FAIL)", sm.read_text(), re.M) if sm.is_file() else None
+            row.update({"ok": bool(fr.get("elements")) and fr.get("verdict") in ("PASS", "FAIL"),
+                        "score": data.get("score"), "score_shipped": old.get("score"),
+                        "confusions": len(data.get("confusions") or []), "confusions_shipped": len(old.get("confusions") or []),
+                        "fresh_verdict": fr.get("verdict"), "fresh_verdict_shipped": old_v.group(1) if old_v else None,
+                        "elements": len(fr.get("elements") or []), "elements_shipped": len(shipped),
+                        "elements_shared": len(mine & shipped)})
+            (out / f"{slug}.json").write_text(json.dumps({"reply": data, "raw": raw[-20000:]}, indent=1, ensure_ascii=False) + "\n")
+        except (studio_role.RoleFailure, ValueError, OSError, KeyError) as exc:
+            row.update({"ok": False, "error": str(exc)[:300]})
+        u = ec.usage_of([{"provider": "claude", "usage": [det] if det else []}])
+        c = u["providers"].get("claude", {})
+        row.update({"seconds": round(time.time() - t0), "claude_pct": c.get("session_pct"), "claude_state": c.get("state"),
+                    "tokens": {k: u[k] for k in ("input", "cache_read", "cache_write", "output")}})
+        rows.append(row)
+        print(f"{slug}: {'ok' if row['ok'] else 'FAIL'} · score {row.get('score')} (shipped {row.get('score_shipped')}) · fresh "
+              f"{row.get('fresh_verdict')} (shipped {row.get('fresh_verdict_shipped')}) · elements {row.get('elements')} "
+              f"({row.get('elements_shared')} shared of {row.get('elements_shipped')}) · Claude {row['claude_pct']} % ({row['claude_state']})"
+              + (f"\n  ✗ {row['error']}" if row.get("error") else ""))
+    measured = all(r["claude_state"] == "measured" for r in rows)
+    report = {"run": run_id, "label": os.environ.get("RM_BENCH_LABEL", ""), "posts": rows,
+              "verdict": "PASS" if rows and all(r["ok"] for r in rows) and measured else "FAIL",
+              "consumption": "measured" if measured else "partial"}
+    (out / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+    print(f"blind-review bench {run_id}: {report['verdict']} ({report['consumption']} usage)")
+    return report
 
 
 def trend(n=15):
@@ -181,14 +325,21 @@ def trend(n=15):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("run", "brief", "save", "check", "trend"):
+    if len(argv) < 2 or argv[1] not in ("run", "brief", "save", "check", "trend", "bench"):
         sys.exit(__doc__)
     cmd = argv[1]
+    if cmd == "bench":
+        args, rid = [a for a in argv[2:]], None
+        if "--run-id" in args:
+            i = args.index("--run-id")
+            rid = args[i + 1]
+            del args[i:i + 2]
+        return 0 if bench(args, rid)["verdict"] == "PASS" else 1
     if cmd == "trend":
         return trend()
     slug = argv[2]
     if cmd == "brief":
-        print(brief(slug))
+        print(brief(slug, "--combined" in argv))
         return 0
     if cmd == "save":
         src = argv[3] if len(argv) > 3 else "-"

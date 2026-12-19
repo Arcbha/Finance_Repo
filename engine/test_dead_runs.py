@@ -241,3 +241,37 @@ class CreativeDirector(unittest.TestCase):
         import creative_director as cd
         self.assertNotEqual(cd.example_color(self.SLUG).get("theme"),
                             json.loads((cd.ROOT / f"studio/posters/{self.SLUG}-cover/color.json").read_text()).get("theme"))
+
+
+class BlindReview(unittest.TestCase):
+    """Phase 8 P1: the fresh read and the freshness naming in one blind call, separate verdicts"""
+
+    def test_freshness_half_writes_its_own_verdict(self):
+        import tempfile
+        from unittest.mock import patch
+        import cold_read
+        import sameness
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            (root / "studio/carousels/x").mkdir(parents=True)
+            got = {}
+            with patch.object(cold_read, "ROOT", root), \
+                 patch.object(sameness, "record", lambda slug, els: got.setdefault("els", els)), \
+                 patch.object(sameness, "problems", lambda slug: [("Sameness review", True, "PASS", "")]):
+                rows = cold_read.save_fresh("x", {"elements": ["sun disc; on a horizon", "coin stack"], "verdict": "PASS",
+                                                  "resting_hits": [{"slide": 3, "element": "sun disc", "instead": "a map"}]}, "sonnet")
+                md = (root / "studio/carousels/x/sameness.md").read_text()
+            self.assertEqual(got["els"], "sun disc, on a horizon; coin stack")
+            self.assertIn("Verdict: FAIL", md)                     # a resting hit fails whatever the reviewer's word
+            self.assertEqual(rows[0][0], "Sameness review")
+            rows = cold_read.save_fresh("x", {}, "sonnet")
+            self.assertFalse(rows[0][1])
+
+    def test_switch(self):
+        import os
+        from unittest.mock import patch
+        import cold_read
+        with patch.dict(os.environ, {"RM_BLIND_REVIEW": "1"}):
+            self.assertTrue(cold_read.combined("anything"))
+        with patch.dict(os.environ, {"RM_BLIND_REVIEW": "0"}):
+            self.assertFalse(cold_read.combined("postmarket-2026-12-21"))
