@@ -1,0 +1,360 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A week that went downhill and a Friday that climbed one step back. The colour is a rescue: lifebuoy orange-red for the rescue and for the losses as text, ultramarine for the state-run banks that came to help, all on bright white paper and a cool lilac mist.",
+    "news": "Postmarket 18 Dec: Nifty 50 closed at 25,728.55, up 0.27% on Friday but down 0.75% for the week. Nifty PSU Bank rose 3.13%, Realty fell 1.83%, IT rose 1.35% and broke a six-day slide, India VIX fell 5.44%. Atomberg closed 40.21% above its ₹127 IPO price. Foreign funds bought ₹4,126 crore and domestic funds sold ₹151 crore.",
+    "brand": "No bank brand cues. No SBI blue, Kotak red or IndusInd maroon as identity colours. Ultramarine is the rescuers' uniform, not a logo colour.",
+    "sector": "State-run banks are the rescuers (ultramarine). Realty and private banks are the drag (orange-red as text). Gains as text in a deep leaf green that only appears in numbers.",
+    "moment": "Friday close, weekend ahead. Flat bright studio light with no sky and no dusk. The week reads as steps, not as time of day.",
+    "hook_word": "'rescued' in accent_text #B8341A on paper #F5F5F2 (5.4:1). Lifebuoy #F2542D only as object paint and display type ≥ 48 px."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0569",
+     "p0546",
+     "p0003"
+    ],
+    "how": "p0569: FF595E turned toward a lifebuoy orange-red F2542D and darkened to accent_text B8341A. Its 8AC926 darkened hard to gain-only leaf green 1E7A3C and lightened to a lime mist EFF5DA. Its yellow, blue and purple dropped. p0546: 4361EE deepened to ultramarine 2F45D8 and counter_text 2A3BBF. Its magenta, violet and cyan dropped. p0003: CDB4DB lifted to a pale lilac mist EAE4F6. Its pinks and blues dropped. Paper F5F5F2, ink 14161C and soft 474A55 are neutrals. No seed has more than one token within ΔE 6."
+   },
+   "theme": "lifebuoy-ultramarine-on-white",
+   "accent": "#F2542D",
+   "accent_text": "#B8341A",
+   "accent_hi": "#F2542D",
+   "counter": "#2F45D8",
+   "counter_text": "#2A3BBF",
+   "counter_hi": "#2F45D8",
+   "gain": "#1E7A3C",
+   "loss": "#B8341A",
+   "ground": [
+    "#F5F5F2",
+    "#EAE4F6",
+    "#EFF5DA"
+   ],
+   "base": "#F5F5F2",
+   "type": "#14161C",
+   "type_soft": "#474A55",
+   "scrim": "rgba(245,245,242,0.94)",
+   "hairline": "rgba(20,22,28,0.16)",
+   "roles": {
+    "paper": {
+     "hex": "#F5F5F2",
+     "role": "main light ground (cover, slides 2, 5, 8) and every text plate. ink 17.0:1, soft 8.3:1, counter_text 7.8:1, accent_text 5.4:1, gain 4.9:1"
+    },
+    "lilac": {
+     "hex": "#EAE4F6",
+     "role": "cool lilac mist ground (slides 3, 6). ink 14.8:1, soft 7.2:1, counter_text 6.8:1, accent_text 4.7:1 (accent_text ≥ 24 px here)"
+    },
+    "lime": {
+     "hex": "#EFF5DA",
+     "role": "pale lime mist ground (slides 4, 7). ink 16.1:1, soft 7.8:1, accent_text 5.1:1, gain 4.6:1. Yellower and brighter than the 12-10 sage, so it does not read as that post"
+    },
+    "stamp": {
+     "hex": "#FFFFFF",
+     "role": "pure white for photo sweeps and plates. Neutral"
+    }
+   },
+   "chromeColors": {
+    "swipe": "#14161C",
+    "wordmark": "#14161C",
+    "date": "#474A55",
+    "note": "Ink chrome sits straight on the paper with no plate. Covers keep the top 124 px plain paper and the bottom-right corner calm."
+   },
+   "explainer": {
+    "ground": [
+     "#F5F5F2",
+     "#EAE4F6",
+     "#EFF5DA"
+    ],
+    "type": "#14161C",
+    "type_soft": "#474A55",
+    "accent_role": "lifebuoy F2542D as rescue ring, chips and down-step bars. accent_text B8341A for losses and the hook word as text",
+    "counter_role": "ultramarine 2F45D8 for PSU-bank bars, chips and the rescuers' uniforms. counter_text 2A3BBF for PSU-bank names and figures",
+    "hairline": "rgba(20,22,28,0.16)"
+   },
+   "seedream": "Reimagined in the medium and finish of the editor's bookmark 20261128-191440-shots-36 (a heroic team arriving): a long white paper staircase descends from upper left to lower right across a bright white F5F5F2 ground, and its steps tilt slightly downward. On the lowest step, at centre right, a team of four sturdy caped heroes in ultramarine 2F45D8 vintage bank-clerk uniforms (sleeve garters, rolled sleeves) push together and lift that last step back up by one stair. One hero carries a lifebuoy-orange F2542D life ring on the shoulder. Heroic low angle, crisp shapes, soft contact shadows, flat bright studio light. The left half and the bottom right are clean empty white paper. Generic invented figures, no real people, no faces of real people, no text, no letters, no numbers, no logos, no sky, no sun.",
+   "seedream_c": "Real studio still-life photograph, 85 mm lens, one hard key light from the upper right, crisp contact shadows, fine film grain. On a seamless pale lilac EAE4F6 sweep, a small staircase of five folded white paper steps descends left to right. A real orange-red F2542D lifebuoy ring with white rope hangs hooked over the lowest step, pulling it upward. One ultramarine 2F45D8 rope runs out of frame to the top right. Objects sit in the right half and the left 55% is empty clean lilac. No text, no letters, no numbers, no logos, no people.",
+   "grade_vf": "eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#F5F5F2",
+      "accent": "#B8341A"
+     },
+     "note": "cover a: caped ultramarine clerk-heroes lift the last step of a descending paper staircase. Cover c: photo of a lifebuoy hooked on the last paper step. Claim in ink, 'rescued' in accent_text"
+    },
+    "2": {
+     "palette": {
+      "ground": "#F5F5F2",
+      "accent": "#2A3BBF"
+     },
+     "note": "index card: Nifty 50 25,728.55 +0.27%, Nifty Bank 63,909.60 +0.52%, VIX 13.39 −5.44%, week −0.75% in accent_text. Small staircase icon in the margin. Not a broker wall"
+    },
+    "3": {
+     "palette": {
+      "ground": "#EAE4F6",
+      "accent": "#2A3BBF"
+     },
+     "note": "character echo: one caped clerk-hero turns an IT gear-wheel up a single step. IT +1.35%, first rise in seven sessions"
+    },
+    "4": {
+     "palette": {
+      "ground": "#EFF5DA",
+      "accent": "#B8341A"
+     },
+     "note": "torn newspaper sector strip in two bands: PSU Bank +3.13% and Pharma +1.48% in ultramarine/gain, Realty −1.83% and Private Bank −0.46% in accent_text"
+    },
+    "5": {
+     "palette": {
+      "ground": "#F5F5F2",
+      "accent": "#1E7A3C"
+     },
+     "note": "Atomberg: ₹127 → ₹178.07 as two steps up, +40.21% in gain"
+    },
+    "6": {
+     "palette": {
+      "ground": "#EAE4F6",
+      "accent": "#2A3BBF"
+     },
+     "note": "stocks in the news as four object chips: Kotak RBI nod, Urban Company record ₹206.25, Krsnaa +15.39%, Waaree −8.28%. No shareholder register on a desk"
+    },
+    "7": {
+     "palette": {
+      "ground": "#EFF5DA",
+      "accent": "#2A3BBF"
+     },
+     "note": "metro-line diagram: foreign funds in ₹4,126 cr (ultramarine line), domestic funds out ₹151 cr (orange-red spur)"
+    },
+    "8": {
+     "palette": {
+      "ground": "#F5F5F2",
+      "accent": "#B8341A"
+     },
+     "note": "follow card on paper (not a solid dark card): the staircase with the rescued top step, follow line in accent_text"
+    }
+   },
+   "rhythm": "1 paper · 2 paper · 3 lilac · 4 lime · 5 paper · 6 lilac · 7 lime · 8 paper. All light, with no dark/light alternation (E218 watched). Ultramarine figures and the lifebuoy are the only saturated masses.",
+   "rejected": "the 12-16 photoreal trading-desk world and its royal blue, butter and pale pink grounds; the 12-11 butter/cream and gold serif; the 12-10 sage green and forest; the 12-09 deep teal; the giant-numeral column (E030); a solid dark follow card; earth or noir grounds; bank brand colours",
+   "approved": [
+    "#14161C",
+    "#474A55",
+    "#F2542D",
+    "#B8341A",
+    "#2F45D8",
+    "#2A3BBF",
+    "#1E7A3C",
+    "#F5F5F2",
+    "#EAE4F6",
+    "#EFF5DA",
+    "#FFFFFF",
+    "rgba(245,245,242,0.94)",
+    "rgba(20,22,28,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The rescue squad on the last step",
+     "idea": "The editor's 'Avengers for your portfolio will arrive' bookmark, reimagined: the week is a paper staircase going down, and on Friday a squad of state-run-bank clerk-heroes lifts the last step back up.",
+     "beats": "Steps down = the week's −0.75%. Heroes lifting the last step = Friday's +0.27%. Ultramarine uniforms = PSU banks +3.13%. The lifebuoy = the rescue.",
+     "alt": "Illustration: a white paper staircase descends across the page. On its lowest step, four caped heroes in blue bank-clerk uniforms push the step back up, and one carries an orange life ring.",
+     "art": {
+      "prompt": "Reimagined in the medium and finish of the reference bookmark (a heroic team arriving): a long white paper staircase descends from upper left to lower right across a bright white F5F5F2 ground. On the lowest step, at centre right, four sturdy caped heroes in ultramarine 2F45D8 vintage bank-clerk uniforms with sleeve garters push together and lift that last step up by one stair. One carries a lifebuoy-orange F2542D life ring on the shoulder. Heroic low angle, crisp shapes, soft contact shadows, flat bright studio light. The left 50% and the bottom-right corner are clean empty white paper. Generic invented figures, no real people, no text, no letters, no numbers, no logos, no sky, no sun.",
+      "ref": [
+       "studio/artwork/bm-20261128-191440-shots-36/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "60% 50%"
+     },
+     "label": {
+      "text": "18 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Nifty lost",
+       "the week.",
+       "State banks",
+       "*rescued* Friday."
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 560,
+      "size": 96,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Nifty fell 0.75% this week,",
+       "then rose 0.27% on Friday as",
+       "state-run banks jumped 3.13%."
+      ],
+      "x": 60,
+      "y": 1040,
+      "w": 560,
+      "size": 40,
+      "ink": "type"
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Lifebuoy on the last step",
+     "idea": "A real studio photograph: a paper staircase going down, with an orange lifebuoy hooked on the bottom step and pulled up by a blue rope from outside the frame. The rescue comes from elsewhere, the way state-run banks lifted Friday.",
+     "beats": "Paper steps = the losing week. Lifebuoy = Friday's rebound. Ultramarine rope off-frame = PSU banks pulling.",
+     "alt": "Photograph: on a pale lilac sweep, five folded white paper steps descend to the right. An orange-red life ring hangs on the lowest step, pulled upward by a blue rope.",
+     "art": {
+      "prompt": "Real studio still-life photograph, 85 mm lens, one hard key light from the upper right, crisp contact shadows, fine film grain. On a seamless pale lilac EAE4F6 sweep, a small staircase of five folded white paper steps descends left to right. A real orange-red F2542D lifebuoy ring with white rope hangs hooked over the lowest step. An ultramarine 2F45D8 rope runs from it out of frame to the top right, pulling it upward. Objects sit in the right half, and the left 55% is empty clean lilac. No text, no letters, no numbers, no logos, no people.",
+      "size": "1280x1600",
+      "position": "65% 50%"
+     },
+     "label": {
+      "text": "18 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Nifty lost",
+       "the week.",
+       "State banks",
+       "*rescued* Friday."
+      ],
+      "x": 60,
+      "y": 222,
+      "w": 540,
+      "size": 92,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Nifty fell 0.75% this week,",
+       "then rose 0.27% on Friday as",
+       "state-run banks jumped 3.13%."
+      ],
+      "x": 60,
+      "y": 1040,
+      "w": 540,
+      "size": 40,
+      "ink": "type"
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "Option a builds on the editor's own 'Avengers will arrive' bookmark (the house takes a bookmark as the base on ≥ 60% of covers) and makes the rescue literal: state-run banks as a squad lifting the week's last step. It also seeds the slide-3 character echo. Its white paper and ultramarine share nothing with the last five posts' grounds or media."
+  },
+  "strategy": "## Idea\nThe week went down a staircase and Friday climbed one step back. **State-run banks were the rescue squad.**\n\n## Why this picture tells the news\n- The descending paper steps are the week's −0.75% on Nifty, readable without a number.\n- The caped clerk-heroes in ultramarine are the PSU banks (+3.13%), and they lift only the *last* step. Friday's +0.27% did not undo the week, and the picture says so.\n- The rescue comes from the editor's bookmark 20261128-191440-shots-36 ('When your Avengers for your portfolio will arrive'), reimagined, not copied.\n- The text sits on the left over clean white paper and the figures sit centre-right, as on the taste sheet.\n\n## Palette story\n- **Ultramarine 2F45D8** (from p0546) = the rescuers / PSU banks.\n- **Lifebuoy orange-red F2542D** (from p0569) = the rescue ring. Its dark form **B8341A** carries losses and the word *rescued*.\n- **Leaf green 1E7A3C** is for gains as text only.\n- Grounds: bright paper F5F5F2, lilac mist EAE4F6 (from p0003), lime mist EFF5DA. All light and cool, a clean break from 12-16's royal blue and pink, 12-11's butter, 12-10's sage and 12-09's teal.\n\n## The series (what each slide carries)\n- **2** Index card on paper. A tiny staircase glyph marks the week −0.75% next to Friday's +0.27%. No broker wall and no trading desk.\n- **3** Character echo on lilac: one caped ultramarine clerk-hero from the cover hauls an IT gear up a single step (IT +1.35%, first rise in seven sessions).\n- **4** Torn newspaper sector strip on lime, two bands. PSU Bank and Pharma are up in ultramarine and green; Realty and Private Bank are down in orange-red.\n- **5** Atomberg as two steps up: ₹127 → ₹178.07, +40.21%.\n- **6** Stocks in the news as object chips on lilac: Kotak RBI nod, Urban Company record, Krsnaa, Waaree. No shareholder register on a desk.\n- **7** Metro-line money map: foreign ₹4,126 cr in on the ultramarine line, domestic ₹151 cr out on an orange-red spur.\n- **8** Follow card on paper (not a dark solid). The staircase reappears with its top step lifted.\n\n## Guards\n- No giant-numeral column (E030).\n- No dark/light alternation (E218).\n- No photoreal desk world from 12-16.\n- No real faces, and no bank brand colours."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 81,
+   "chars_in": 20984,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.3,
+       "session_pct": 2.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 6,
+        "output": 8647,
+        "cache_read": 15941,
+        "cache_write": 20068,
+        "total": 44662
+       },
+       "turns": 6,
+       "session_left_after": 37,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 44662,
+         "weight": 0.3366962,
+         "detail": {
+          "input": 6,
+          "cache_read": 15941,
+          "cache_write": 20068,
+          "output": 8647
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 20068,
+      "cache_read_input_tokens": 15941,
+      "output_tokens": 8647,
+      "output_tokens_details": {
+       "thinking_tokens": 2549
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 20068,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 8357,
+        "cache_read_input_tokens": 14240,
+        "cache_creation_input_tokens": 7529,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7529
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3366962,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8647,
+       "cacheReadInputTokens": 15941,
+       "cacheCreationInputTokens": 20068,
+       "webSearchRequests": 0,
+       "costUSD": 0.3366962,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2549,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 20068,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A week that went downhill and a Friday that climbed one step back. The colour is a rescue: lifebuoy orange-red for the rescue and for the losses as text, ultramarine for the state-run banks that came to help, all on bright white paper and a cool lilac mist.\",\"news\":\"Postmarket 18 Dec: Nifty 50 closed at 25,728.55, up 0.27% on Friday but down 0.75% for the week. Nifty PSU Bank rose 3.13%, Realty fell 1.83%, IT rose 1.35% and broke a six-day slide, India VIX fell 5.44%. Atomberg closed 40.21% above its ₹127 IPO price. Foreign funds bought ₹4,126 crore and domestic funds sold ₹151 crore.\",\"brand\":\"No bank brand cues. No SBI blue, Kotak red or IndusInd maroon as identity colours. Ultramarine is the rescuers' uniform, not a logo colour.\",\"sector\":\"State-run banks are the rescuers (ultramarine). Realty and private banks are the drag (orange-red as text). Gains as text in a deep leaf green that only appears in numbers.\",\"moment\":\"Friday close, weekend ahead. Flat bright studio light with no sky and no dusk. The week reads as steps, not as time of day.\",\"hook_word\":\"'rescued' in accent_text #B8341A on paper #F5F5F2 (5.4:1). Lifebuoy #F2542D only as object paint and display type ≥ 48 px.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0569\",\"p0546\",\"p0003\"],\"how\":\"p0569: FF595E turned toward a lifebuoy orange-red F2542D and darkened to accent_text B8341A. Its 8AC926 darkened hard to gain-only leaf green 1E7A3C and lightened to a lime mist EFF5DA. Its yellow, blue and purple dropped. p0546: 4361EE deepened to ultramarine 2F45D8 and counter_text 2A3BBF. Its magenta, violet and cyan dropped. p0003: CDB4DB lifted to a pale lilac mist EAE4F6. Its pinks and blues dropped. Paper F5F5F2, ink 14161C and soft 474A55 are neutrals. No seed has more than one token within ΔE 6.\"},\"theme\":\"lifebuoy-ultramarine-on-white\",\"accent\":\"#F2542D\",\"accent_text\":\"#B8341A\",\"accent_hi\":\"#F2542D\",\"counter\":\"#2F45D8\",\"counter_text\":\"#2A3BBF\",\"counter_hi\":\"#2F45D8\",\"gain\":\"#1E7A3C\",\"loss\":\"#B8341A\",\"ground\":[\"#F5F5F2\",\"#EAE4F6\",\"#EFF5DA\"],\"base\":\"#F5F5F2\",\"type\":\"#14161C\",\"type_soft\":\"#474A55\",\"scrim\":\"rgba(245,245,242,0.94)\",\"hairline\":\"rgba(20,22,28,0.16)\",\"roles\":{\"paper\":{\"hex\":\"#F5F5F2\",\"role\":\"main light ground (cover, slides 2, 5, 8) and every text plate. ink 17.0:1, soft 8.3:1, counter_text 7.8:1, accent_text 5.4:1, gain 4.9:1\"},\"lilac\":{\"hex\":\"#EAE4F6\",\"role\":\"cool lilac mist ground (slides 3, 6). ink 14.8:1, soft 7.2:1, counter_text 6.8:1, accent_text 4.7:1 (accent_text ≥ 24 px here)\"},\"lime\":{\"hex\":\"#EFF5DA\",\"role\":\"pale lime mist ground (slides 4, 7). ink 16.1:1, soft 7.8:1, accent_text 5.1:1, gain 4.6:1. Yellower and brighter than the 12-10 sage, so it does not read as that post\"},\"stamp\":{\"hex\":\"#FFFFFF\",\"role\":\"pure white for photo sweeps and plates. Neutral\"}},\"chromeColors\":{\"swipe\":\"#14161C\",\"wordmark\":\"#14161C\",\"date\":\"#474A55\",\"note\":\"Ink chrome sits straight on the paper with no plate. Covers keep the top 124 px plain paper and the bottom-right corner calm.\"},\"explainer\":{\"ground\":[\"#F5F5F2\",\"#EAE4F6\",\"#EFF5DA\"],\"type\":\"#14161C\",\"type_soft\":\"#474A55\",\"accent_role\":\"lifebuoy F2542D as rescue ring, chips and down-step bars. accent_text B8341A for losses and the hook word as text\",\"counter_role\":\"ultramarine 2F45D8 for PSU-bank bars, chips and the rescuers' uniforms. counter_text 2A3BBF for PSU-bank names and figures\",\"hairline\":\"rgba(20,22,28,0.16)\"},\"seedream\":\"Reimagined in the medium and finish of the editor's bookmark 20261128-191440-shots-36 (a heroic team arriving): a long white paper staircase descends from upper left to lower right across a bright white F5F5F2 ground, and its steps tilt slightly downward. On the lowest step, at centre right, a team of four sturdy caped heroes in ultramarine 2F45D8 vintage bank-clerk uniforms (sleeve garters, rolled sleeves) push together and lift that last step back up by one stair. One hero carries a lifebuoy-orange F2542D life ring on the shoulder. Heroic low angle, crisp shapes, soft contact shadows, flat bright studio light. The left half and the bottom right are clean empty white paper. Generic invented figures, no real people, no faces of real people, no text, no letters, no numbers, no logos, no sky, no sun.\",\"seedream_c\":\"Real studio still-life photograph, 85 mm lens, one hard key light from the upper right, crisp contact shadows, fine film grain. On a seamless pale lilac EAE4F6 sweep, a small staircase of five folded white paper steps descends left to right. A real orange-red F2542D lifebuoy ring with white rope hangs hooked over the lowest step, pulling it upward. One ultramarine 2F45D8 rope runs out of frame to the top right. Objects sit in the right half and the left 55% is empty clean lilac. No text, no letters, no numbers, no logos, no people.\",\"grade_vf\":\"eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#F5F5F2\",\"accent\":\"#B8341A\"},\"note\":\"cover a: caped ultramarine clerk-heroes lift the last step of a descending paper staircase. Cover c: photo of a lifebuoy hooked on the last paper step. Claim in ink, 'rescued' in accent_text\"},\"2\":{\"palette\":{\"ground\":\"#F5F5F2\",\"accent\":\"#2A3BBF\"},\"note\":\"index card: Nifty 50 25,728.55 +0.27%, Nifty Bank 63,909.60 +0.52%, VIX 13.39 −5.44%, week −0.75% in accent_text. Small staircase icon in the margin. Not a broker wall\"},\"3\":{\"palette\":{\"ground\":\"#EAE4F6\",\"accent\":\"#2A3BBF\"},\"note\":\"character echo: one caped clerk-hero turns an IT gear-wheel up a single step. IT +1.35%, first rise in seven sessions\"},\"4\":{\"palette\":{\"ground\":\"#EFF5DA\",\"accent\":\"#B8341A\"},\"note\":\"torn newspaper sector strip in two bands: PSU Bank +3.13% and Pharma +1.48% in ultramarine/gain, Realty −1.83% and Private Bank −0.46% in accent_text\"},\"5\":{\"palette\":{\"ground\":\"#F5F5F2\",\"accent\":\"#1E7A3C\"},\"note\":\"Atomberg: ₹127 → ₹178.07 as two steps up, +40.21% in gain\"},\"6\":{\"palette\":{\"ground\":\"#EAE4F6\",\"accent\":\"#2A3BBF\"},\"note\":\"stocks in the news as four object chips: Kotak RBI nod, Urban Company record ₹206.25, Krsnaa +15.39%, Waaree −8.28%. No shareholder register on a desk\"},\"7\":{\"palette\":{\"ground\":\"#EFF5DA\",\"accent\":\"#2A3BBF\"},\"note\":\"metro-line diagram: foreign funds in ₹4,126 cr (ultramarine line), domestic funds out ₹151 cr (orange-red spur)\"},\"8\":{\"palette\":{\"ground\":\"#F5F5F2\",\"accent\":\"#B8341A\"},\"note\":\"follow card on paper (not a solid dark card): the staircase with the rescued top step, follow line in accent_text\"}},\"rhythm\":\"1 paper · 2 paper · 3 lilac · 4 lime · 5 paper · 6 lilac · 7 lime · 8 paper. All light, with no dark/light alternation (E218 watched). Ultramarine figures and the lifebuoy are the only saturated masses.\",\"rejected\":\"the 12-16 photoreal trading-desk world and its royal blue, butter and pale pink grounds; the 12-11 butter/cream and gold serif; the 12-10 sage green and forest; the 12-09 deep teal; the giant-numeral column (E030); a solid dark follow card; earth or noir grounds; bank brand colours\",\"approved\":[\"#14161C\",\"#474A55\",\"#F2542D\",\"#B8341A\",\"#2F45D8\",\"#2A3BBF\",\"#1E7A3C\",\"#F5F5F2\",\"#EAE4F6\",\"#EFF5DA\",\"#FFFFFF\",\"rgba(245,245,242,0.94)\",\"rgba(20,22,28,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The rescue squad on the last step\",\"idea\":\"The editor's 'Avengers for your portfolio will arrive' bookmark, reimagined: the week is a paper staircase going down, and on Friday a squad of state-run-bank clerk-heroes lifts the last step back up.\",\"beats\":\"Steps down = the week's −0.75%. Heroes lifting the last step = Friday's +0.27%. Ultramarine uniforms = PSU banks +3.13%. The lifebuoy = the rescue.\",\"alt\":\"Illustration: a white paper staircase descends across the page. On its lowest step, four caped heroes in blue bank-clerk uniforms push the step back up, and one carries an orange life ring.\",\"art\":{\"prompt\":\"Reimagined in the medium and finish of the reference bookmark (a heroic team arriving): a long white paper staircase descends from upper left to lower right across a bright white F5F5F2 ground. On the lowest step, at centre right, four sturdy caped heroes in ultramarine 2F45D8 vintage bank-clerk uniforms with sleeve garters push together and lift that last step up by one stair. One carries a lifebuoy-orange F2542D life ring on the shoulder. Heroic low angle, crisp shapes, soft contact shadows, flat bright studio light. The left 50% and the bottom-right corner are clean empty white paper. Generic invented figures, no real people, no text, no letters, no numbers, no logos, no sky, no sun.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-36/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"60% 50%\"},\"label\":{\"text\":\"18 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty lost\",\"the week.\",\"State banks\",\"*rescued* Friday.\"],\"x\":60,\"y\":222,\"w\":560,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Nifty fell 0.75% this week,\",\"then rose 0.27% on Friday as\",\"state-run banks jumped 3.13%.\"],\"x\":60,\"y\":1040,\"w\":560,\"size\":40,\"ink\":\"type\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Lifebuoy on the last step\",\"idea\":\"A real studio photograph: a paper staircase going down, with an orange lifebuoy hooked on the bottom step and pulled up by a blue rope from outside the frame. The rescue comes from elsewhere, the way state-run banks lifted Friday.\",\"beats\":\"Paper steps = the losing week. Lifebuoy = Friday's rebound. Ultramarine rope off-frame = PSU banks pulling.\",\"alt\":\"Photograph: on a pale lilac sweep, five folded white paper steps descend to the right. An orange-red life ring hangs on the lowest step, pulled upward by a blue rope.\",\"art\":{\"prompt\":\"Real studio still-life photograph, 85 mm lens, one hard key light from the upper right, crisp contact shadows, fine film grain. On a seamless pale lilac EAE4F6 sweep, a small staircase of five folded white paper steps descends left to right. A real orange-red F2542D lifebuoy ring with white rope hangs hooked over the lowest step. An ultramarine 2F45D8 rope runs from it out of frame to the top right, pulling it upward. Objects sit in the right half, and the left 55% is empty clean lilac. No text, no letters, no numbers, no logos, no people.\",\"size\":\"1280x1600\",\"position\":\"65% 50%\"},\"label\":{\"text\":\"18 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty lost\",\"the week.\",\"State banks\",\"*rescued* Friday.\"],\"x\":60,\"y\":222,\"w\":540,\"size\":92,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Nifty fell 0.75% this week,\",\"then rose 0.27% on Friday as\",\"state-run banks jumped 3.13%.\"],\"x\":60,\"y\":1040,\"w\":540,\"size\":40,\"ink\":\"type\"}}],\"chosen\":\"a\",\"why\":\"Option a builds on the editor's own 'Avengers will arrive' bookmark (the house takes a bookmark as the base on ≥ 60% of covers) and makes the rescue literal: state-run banks as a squad lifting the week's last step. It also seeds the slide-3 character echo. Its white paper and ultramarine share nothing with the last five posts' grounds or media.\"},\"strategy\":\"## Idea\\nThe week went down a staircase and Friday climbed one step back. **State-run banks were the rescue squad.**\\n\\n## Why this picture tells the news\\n- The descending paper steps are the week's −0.75% on Nifty, readable without a number.\\n- The caped clerk-heroes in ultramarine are the PSU banks (+3.13%), and they lift only the *last* step. Friday's +0.27% did not undo the week, and the picture says so.\\n- The rescue comes from the editor's bookmark 20261128-191440-shots-36 ('When your Avengers for your portfolio will arrive'), reimagined, not copied.\\n- The text sits on the left over clean white paper and the figures sit centre-right, as on the taste sheet.\\n\\n## Palette story\\n- **Ultramarine 2F45D8** (from p0546) = the rescuers / PSU banks.\\n- **Lifebuoy orange-red F2542D** (from p0569) = the rescue ring. Its dark form **B8341A** carries losses and the word *rescued*.\\n- **Leaf green 1E7A3C** is for gains as text only.\\n- Grounds: bright paper F5F5F2, lilac mist EAE4F6 (from p0003), lime mist EFF5DA. All light and cool, a clean break from 12-16's royal blue and pink, 12-11's butter, 12-10's sage and 12-09's teal.\\n\\n## The series (what each slide carries)\\n- **2** Index card on paper. A tiny staircase glyph marks the week −0.75% next to Friday's +0.27%. No broker wall and no trading desk.\\n- **3** Character echo on lilac: one caped ultramarine clerk-hero from the cover hauls an IT gear up a single step (IT +1.35%, first rise in seven sessions).\\n- **4** Torn newspaper sector strip on lime, two bands. PSU Bank and Pharma are up in ultramarine and green; Realty and Private Bank are down in orange-red.\\n- **5** Atomberg as two steps up: ₹127 → ₹178.07, +40.21%.\\n- **6** Stocks in the news as object chips on lilac: Kotak RBI nod, Urban Company record, Krsnaa, Waaree. No shareholder register on a desk.\\n- **7** Metro-line money map: foreign ₹4,126 cr in on the ultramarine line, domestic ₹151 cr out on an orange-red spur.\\n- **8** Follow card on paper (not a dark solid). The staircase reappears with its top step lifted.\\n\\n## Guards\\n- No giant-numeral column (E030).\\n- No dark/light alternation (E218).\\n- No photoreal desk world from 12-16.\\n- No real faces, and no bank brand colours.\"}"
+   ]
+  }
+ ]
+}

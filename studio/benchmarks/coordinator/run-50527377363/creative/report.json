@@ -1,0 +1,38 @@
+{
+ "run": "run-50527377363",
+ "label": "C1 \u00b7 creative call, robust answer parsing + raw kept \u00b7 same 2 posts",
+ "posts": [
+  {
+   "slug": "postmarket-2026-12-18",
+   "calls": 1,
+   "problems": 0,
+   "seconds": 81,
+   "claude_pct": 2.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 15941,
+    "cache_write": 20068,
+    "output": 8647
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "evening-2026-12-17",
+   "calls": 2,
+   "problems": 0,
+   "seconds": 165,
+   "claude_pct": 7.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 16399,
+    "cache_write": 27625,
+    "output": 18275
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "verdict": "PASS",
+ "consumption": "measured"
+}

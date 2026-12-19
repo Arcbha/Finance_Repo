@@ -1,0 +1,450 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "No market move today. This is a paperwork story: three deals closed in six days, one set of legal documents signed (EU, 16 Dec), and none of the new duty cuts in force yet. The palette works like an office desk: clean cool paper, one red for the rubber stamp, one yellow for the highlighter, a blue for the clerk's ink.",
+    "news": "Evening 17 Dec 2026: India concluded talks with Canada (12 Dec), announced the US first tranche (14 Dec) and signed EU legal documents (16 Dec). That is 3 pacts in 6 days. The gains come only after ratification and domestic approvals. EU cars 110% → 10% within a 250,000 quota; wine 150% → 20%/30%; 1,850+ US categories exempt.",
+    "brand": "The taste sheet's bold screen-printed poster language (flat spot inks, heavy grain, oversized objects, as in bookmark 20261128-191440-shots-17, 'Randome Cover art'). Cover a reimagines it as a two-ink print of rubber stamps over a blank page. No arch, gate, tree or bear.",
+    "sector": "stamp red = the act of signing and every price or duty FALL as text; clerk blue = dates, stages and pending steps; green = what Indian exporters gain (access, exemptions); highlighter yellow = one highlighted line per slide, object paint only.",
+    "moment": "Evening edition, but the clock is not the idea: flat, even office daylight, no dusk and no lamp glow.",
+    "hook_word": "Cover a: 'signed' in stamp-red C2234F on the blotter-grey field D4D9DF (about 4:1, display size only). Cover c: 'None' in stamp-red on white paper (about 8:1). The claim is ink 121826 everywhere (≥ 12:1)."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0016",
+     "p0538"
+    ],
+    "how": "p0016: EF476F darkened to stamp-red text C2234F and shifted cooler/deeper to object red D9344F. FFD166 pushed warmer and deeper to highlighter F5BF3A (object paint only). 118AB2 darkened to clerk blue 0B6A8C. 06D6A0 darkened to exporter green 0B6E52. Its 073B4C dark teal is refused (premarket-2026-12-09's ground). p0538: only its EDF6F9 survives, split into the paper F8F9FB and steel E6E9EF grounds; its 006D77 teal and FFDCD2/E29578 blush are refused (the peach/pink grounds of 12-16 rest). The ice-blue grounds are dropped: the cover field is now blotter grey D4D9DF, built from the story (the desk blotter under the stamps), which also breaks the p0467 overlap. Ink and soft are mine. No seed keeps more than two tokens within ΔE 6."
+   },
+   "theme": "customs-desk-stamp-and-highlighter",
+   "accent": "#D9344F",
+   "accent_text": "#C2234F",
+   "accent_hi": "#E8566C",
+   "counter": "#0B6A8C",
+   "counter_text": "#0B6A8C",
+   "counter_hi": "#2C8DB0",
+   "gain": "#0B6E52",
+   "loss": "#C2234F",
+   "ground": [
+    "#F8F9FB",
+    "#E6E9EF"
+   ],
+   "base": "#F8F9FB",
+   "type": "#121826",
+   "type_soft": "#4A5263",
+   "scrim": "rgba(248,249,251,0.93)",
+   "hairline": "rgba(18,24,38,0.16)",
+   "roles": {
+    "blotter": {
+     "hex": "#D4D9DF",
+     "role": "Cover FIELD only (the flat desk-blotter grey behind the stamps). Ink about 12.6:1, soft about 5.5:1, stamp-red at display size about 4:1. Not a slide 2–8 ground."
+    },
+    "stamp": {
+     "hex": "#D9344F",
+     "role": "OBJECT paint: the inked stamp face and the one pressed impression on cover a, and a stamp mark on slide 3. Never a full ground, never small text on it."
+    },
+    "highlighter": {
+     "hex": "#F5BF3A",
+     "role": "OBJECT paint: one highlighter stroke behind a single line per slide (the 'document' device). Ink on it is about 11:1. Never a ground, never text colour."
+    },
+    "clerk": {
+     "hex": "#0B6A8C",
+     "role": "Dates (12, 14, 16 Dec), stages ('talks concluded', 'needs approvals') as text on light grounds (≥ 5.1:1)."
+    },
+    "green": {
+     "hex": "#0B6E52",
+     "role": "Indian exporters' gains (1,850+ exempt, EU access sectors) as text (≥ 5.3:1)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#121826",
+    "wordmark": "#121826",
+    "date": "#121826",
+    "note": "Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 260 px must be flat blotter-grey/paper in the print with no stamp and no grain clusters. Cover c: the top 124 px falls on blank white paper so ink clears 3:1 at the 10th percentile."
+   },
+   "explainer": {
+    "ground": [
+     "#F8F9FB",
+     "#E6E9EF"
+    ],
+    "type": "#121826",
+    "type_soft": "#4A5263",
+    "accent_role": "C2234F for duty falls (110% → 10%) and for 'signed'",
+    "counter_role": "0B6A8C for dates and pending stages; 0B6E52 for exporter gains",
+    "hairline": "rgba(18,24,38,0.16)"
+   },
+   "seedream": "two-colour screen-printed poster, flat spot inks with slight misregistration, coarse paper grain and halftone in the shadows, bold graphic shapes; flat blotter-grey field D4D9DF, stamp ink red D9344F, deep ink 121826 for contours; no lettering, no numbers, no logos, no flags, no seals with writing.",
+   "seedream_c": "real overhead photograph of a desk, soft even daylight from the top left, crisp short shadows, 50 mm lens straight down, fine film grain; bright white paper F8F9FB, one yellow highlighter F5BF3A, one red rubber stamp D9344F, a dark blue fountain pen; no lettering, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#D4D9DF",
+      "accent": "#D9344F"
+     },
+     "note": "Cover a: print of three stamps on a blotter-grey field, one pressed. Cover c: overhead desk photo on white paper."
+    },
+    "2": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#C2234F"
+     },
+     "note": "EU cars 110% → 10% and wine 150% → 20%/30% in stamp-red; the 'once in force' line highlighted in yellow"
+    },
+    "3": {
+     "palette": {
+      "ground": "#E6E9EF",
+      "accent": "#0B6A8C"
+     },
+     "note": "three dates as three stamp impressions"
+    },
+    "4": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#0B6A8C"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#E6E9EF",
+      "accent": "#0B6E52"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#0B6E52"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#E6E9EF",
+      "accent": "#C2234F"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F8F9FB",
+      "accent": "#0B6A8C"
+     }
+    }
+   },
+   "rhythm": "1 blotter field · 2 paper · 3 steel · 4 paper · 5 steel · 6 paper · 7 steel · 8 paper. No ground twice in a row, no dark slide, no dark/light alternation (both grounds are light). The blotter grey D4D9DF is used on the cover only.",
+   "rejected": "cobalt and peach/pink/lavender grounds (evening-2026-12-16), butter yellow and cream (evening-2026-12-11), navy (midday-2026-12-11), mint/sage (postmarket-2026-12-10), dark teal 264653/073B4C/006D77 (premarket-2026-12-09), ice-blue grounds E2F0F7/D6EAF4 (too close to seeds p0538/p0467), earth and noir grounds, flag tricolour literalism, yellow as a ground or as text.",
+   "approved": [
+    "#121826",
+    "#4A5263",
+    "#D4D9DF",
+    "#E6E9EF",
+    "#F8F9FB",
+    "#D9344F",
+    "#C2234F",
+    "#E8566C",
+    "#F5BF3A",
+    "#0B6A8C",
+    "#2C8DB0",
+    "#0B6E52",
+    "rgba(248,249,251,0.93)",
+    "rgba(18,24,38,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Three stamps, one pressed",
+     "idea": "Three huge rubber stamps hang over one blank agreement page. One has come down and left a red impression; two are still raised. That is three deals with only one set of papers signed, so the news is the paperwork still to come, not the headline.",
+     "beats": "Read order: claim → the one red impression → the two raised stamps → dek.",
+     "alt": "Screen-printed poster: three large rubber stamps above a blank sheet of paper on a pale grey field. One stamp has pressed a red mark onto the page; the other two hang raised and dry.",
+     "art": {
+      "prompt": "Two-colour screen-printed poster in a bold retro print style: three oversized wooden rubber stamps with dark handles float in a row over one large blank sheet of white paper lying flat in the middle of the frame. The left stamp has pressed down and left one clean red ink impression shaped as a plain circle with an empty centre; the middle and right stamps hang raised above the page, their red rubber faces dry. Flat blotter-grey field D4D9DF, stamp red D9344F, deep ink 121826 contours, slight misregistration, coarse paper grain, halftone shadows. The top 38% of the frame and the bottom 20% are completely empty flat blotter grey with no grain clusters; the objects sit between 40% and 78% of the height. No text, no letters, no numbers, no logos, no flags, no emblems.",
+      "ref": [
+       "studio/artwork/bm-20261128-191440-shots-17/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "17 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Three deals in six days.",
+       "Only one *signed*."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 960,
+      "size": 92,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "India closed talks with Canada, the US and",
+       "the EU. None of the new duty cuts",
+       "works yet."
+      ],
+      "x": 60,
+      "y": 1086,
+      "w": 900,
+      "size": 40,
+      "ink": "type"
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The highlighted blank line",
+     "idea": "A real overhead photo of an agreement page with two empty signature lines. A yellow highlighter stroke runs across one of them, a red stamp lies unused and a fountain pen is still capped. The deal exists, but the ink that makes it count has not been applied yet.",
+     "beats": "Read order: claim on white paper → the yellow stroke across the empty line → the idle stamp and capped pen → dek.",
+     "alt": "Overhead photograph of a white document with blank ruled lines and two empty signature lines, one marked with a yellow highlighter, next to a red rubber stamp and a capped dark blue fountain pen.",
+     "art": {
+      "prompt": "Real overhead photograph straight down onto a large sheet of bright white paper filling the frame, soft even daylight from the top left, short crisp shadows, fine film grain. In the lower half of the page: faint grey blank ruled lines and two empty signature lines; a bold yellow F5BF3A highlighter stroke runs across one signature line; a red D9344F rubber stamp lies on its side, uninked, at the lower right; a capped dark blue fountain pen lies diagonally at the lower left. The top 45% of the frame is plain blank white paper with nothing on it, and the bottom 10% is plain too. No text, no letters, no numbers, no logos, no people, no hands.",
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "17 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Three deals in six days.",
+       "*None* in force yet."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 960,
+      "size": 92,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Canada, the US and the EU closed talks.",
+       "Prices change only after both sides approve."
+      ],
+      "x": 60,
+      "y": 440,
+      "w": 940,
+      "size": 38,
+      "ink": "type_soft"
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "Cover a tells the whole story in one object: three stamps, one pressed. It uses the editor's poster-print language, no recent post has done it (no arch, tree, bear or wrestler), and it keeps the type on flat field. Cover c is a strong photo, but a document-on-desk scene is quieter in the feed."
+  },
+  "strategy": "**The idea.** This is a paperwork story. India closed three trade deals in six days (Canada 12 Dec, US 14 Dec, EU 16 Dec), but only the EU legal documents are signed and no duty cut works yet. The picture is the act of signing: three stamps with only one pressed.\n\n**Why this picture tells the news.** Readers saw '3 trade deals' in the headlines. The cover shows them right away that the important part is which stamp has come down, and that the gains (cheaper EU cars and wine, US exemptions) follow the ink, not the press conference.\n\n**Palette story.** Office desk on a clean cool day. Paper F8F9FB and steel E6E9EF grounds, with a blotter-grey D4D9DF field on the cover only, all fresh against the last five posts (no peach, pink, butter, mint, navy or teal). Stamp-red C2234F marks signing and every duty that falls. Clerk-blue 0B6A8C marks dates and pending stages. Green 0B6E52 marks what Indian exporters gain. Highlighter yellow F5BF3A is object paint only: one stroke behind one line per slide.\n\n**The series (what each slide carries from the cover).**\n- One device per slide: either a stamp impression or a single highlighted line. Never both, and never a numbered list under a dek, because the last posts used that.\n- S2: an EU-car photo. The figures '110% → 10%' and '150% → 20%/30%' are in stamp-red, and the line 'once both sides approve' is highlighted.\n- S3: **character echo.** The same three stamps from the cover, now each above a date: 12 Dec (raised), 14 Dec (raised), 16 Dec (pressed, red impression). The dates are in clerk-blue.\n- S4: Canada. A single raised stamp with the words 'talks concluded, not yet signed'. Signing is targeted for 2027.\n- S5: US first stage. '1,850+ categories, about $16 bn exempt' is in green, and the labour-intensive sectors are named.\n- S6: EU access for Indian textiles, apparel, leather, marine, and gems & jewellery. A real photo of fabric or a port, with the sector line highlighted.\n- S7: 'Until both sides approve, the list is only a plan.' Show a blank signature line with a yellow stroke, the same motif as cover c.\n- S8: follow card on paper, with one small stamp mark in red.\n\n**Avoid.** Giant hero numerals (12-10 and 12-16 used them), arches and illustrated mascots. One picture per slide, real photo or editor art only."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 82,
+   "chars_in": 21112,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.3,
+       "session_pct": 4.0,
+       "weekly_pct": 1.0,
+       "tokens": {
+        "input": 6,
+        "output": 8350,
+        "cache_read": 15750,
+        "cache_write": 19871,
+        "total": 43977
+       },
+       "turns": 6,
+       "session_left_after": 33,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 43977,
+         "weight": 0.32914200000000005,
+         "detail": {
+          "input": 6,
+          "cache_read": 15750,
+          "cache_write": 19871,
+          "output": 8350
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19871,
+      "cache_read_input_tokens": 15750,
+      "output_tokens": 8350,
+      "output_tokens_details": {
+       "thinking_tokens": 2846
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 19871,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 8066,
+        "cache_read_input_tokens": 14049,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7523
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.32914200000000005,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8350,
+       "cacheReadInputTokens": 15750,
+       "cacheCreationInputTokens": 19871,
+       "webSearchRequests": 0,
+       "costUSD": 0.32914200000000005,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2846,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 19871,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 83,
+   "chars_in": 13014,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.4,
+       "session_pct": 3.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 9925,
+        "cache_read": 649,
+        "cache_write": 7754,
+        "total": 18330
+       },
+       "turns": 1,
+       "session_left_after": 30,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 18330,
+         "weight": 0.2606698,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 7754,
+          "output": 9925
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 7754,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 9925,
+      "output_tokens_details": {
+       "thinking_tokens": 4446
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 7754,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 9925,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 7754,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7754
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.2606698,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 9925,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 7754,
+       "webSearchRequests": 0,
+       "costUSD": 0.2606698,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 4446,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 7754,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market move today. This is a paperwork story: three deals closed in six days, one set of legal documents signed (EU, 16 Dec), and none of the new duty cuts in force yet. The palette works like an office desk: clean cool paper, one red for the rubber stamp, one yellow for the highlighter, a blue for the clerk's ink.\",\"news\":\"Evening 17 Dec 2026: India concluded talks with Canada (12 Dec), announced the US first tranche (14 Dec) and signed EU legal documents (16 Dec). That is 3 pacts in 6 days. The gains come only after ratification and domestic approvals. EU cars 110% → 10% within a 250,000 quota; wine 150% → 20%/30%; 1,850+ US categories exempt.\",\"brand\":\"The taste sheet's bold screen-printed poster language (flat spot inks, heavy grain, oversized objects, as in bookmark 20261128-191440-shots-17, 'Randome Cover art'). Cover a reimagines it as a two-ink print of rubber stamps over a blank page. No arch, gate, tree or bear.\",\"sector\":\"stamp red = the act of signing and every price or duty FALL as text; clerk blue = dates, stages and pending steps; green = what Indian exporters gain (access, exemptions); highlighter yellow = one highlighted line per slide, object paint only.\",\"moment\":\"Evening edition, but the clock is not the idea: flat, even office daylight, no dusk and no lamp glow.\",\"hook_word\":\"Cover a: 'signed' in stamp-red C2234F on the ice field (about 7.4:1). Cover c: 'None' in stamp-red on white paper (about 8:1). The claim is ink 121826 everywhere (≥ 15:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0016\",\"p0538\"],\"how\":\"p0016: EF476F darkened to stamp-red text C2234F and shifted cooler/deeper to object red D9344F. FFD166 pushed warmer and deeper to highlighter F5BF3A (object paint only). 118AB2 darkened to clerk blue 0B6A8C. 06D6A0 darkened to exporter green 0B6E52. Its 073B4C dark teal is refused (premarket-2026-12-09's ground). p0538: EDF6F9 deepened to the ice ground E2F0F7 and to the cover field D6EAF4. Its 006D77 teal and FFDCD2/E29578 blush are refused (the peach/pink grounds of 12-16 rest). Paper F8F9FB, steel E6E9EF, ink and soft are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"customs-desk-stamp-and-highlighter\",\"accent\":\"#D9344F\",\"accent_text\":\"#C2234F\",\"accent_hi\":\"#E8566C\",\"counter\":\"#0B6A8C\",\"counter_text\":\"#0B6A8C\",\"counter_hi\":\"#2C8DB0\",\"gain\":\"#0B6E52\",\"loss\":\"#C2234F\",\"ground\":[\"#F8F9FB\",\"#E2F0F7\",\"#E6E9EF\"],\"base\":\"#F8F9FB\",\"type\":\"#121826\",\"type_soft\":\"#4A5263\",\"scrim\":\"rgba(248,249,251,0.93)\",\"hairline\":\"rgba(18,24,38,0.16)\",\"roles\":{\"ice\":{\"hex\":\"#D6EAF4\",\"role\":\"Cover FIELD only (the flat print sky behind the stamps). Ink about 14:1, soft about 6.3:1, stamp-red text about 7:1. Not a slide 2–8 ground.\"},\"stamp\":{\"hex\":\"#D9344F\",\"role\":\"OBJECT paint: the inked stamp face and the one pressed impression on cover a, and a stamp mark on slide 3. Never a full ground, never small text on it.\"},\"highlighter\":{\"hex\":\"#F5BF3A\",\"role\":\"OBJECT paint: one highlighter stroke behind a single line per slide (the 'document' device). Ink on it is about 11:1. Never a ground, never text colour.\"},\"clerk\":{\"hex\":\"#0B6A8C\",\"role\":\"Dates (12, 14, 16 Dec), stages ('talks concluded', 'needs approvals') as text on light grounds (≥ 5.1:1).\"},\"green\":{\"hex\":\"#0B6E52\",\"role\":\"Indian exporters' gains (1,850+ exempt, EU access sectors) as text (≥ 5.3:1).\"}},\"chromeColors\":{\"swipe\":\"#121826\",\"wordmark\":\"#121826\",\"date\":\"#121826\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 260 px must be flat ice/paper in the print with no stamp and no grain clusters. Cover c: the top 124 px falls on blank white paper so ink clears 3:1 at the 10th percentile.\"},\"explainer\":{\"ground\":[\"#F8F9FB\",\"#E2F0F7\",\"#E6E9EF\"],\"type\":\"#121826\",\"type_soft\":\"#4A5263\",\"accent_role\":\"C2234F for duty falls (110% → 10%) and for 'signed'\",\"counter_role\":\"0B6A8C for dates and pending stages; 0B6E52 for exporter gains\",\"hairline\":\"rgba(18,24,38,0.16)\"},\"seedream\":\"two-colour screen-printed poster, flat spot inks with slight misregistration, coarse paper grain and halftone in the shadows, bold graphic shapes; flat ice-blue field D6EAF4, stamp ink red D9344F, deep ink 121826 for contours; no lettering, no numbers, no logos, no flags, no seals with writing.\",\"seedream_c\":\"real overhead photograph of a desk, soft even daylight from the top left, crisp short shadows, 50 mm lens straight down, fine film grain; bright white paper F8F9FB, one yellow highlighter F5BF3A, one red rubber stamp D9344F, a dark blue fountain pen; no lettering, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#D6EAF4\",\"accent\":\"#D9344F\"},\"note\":\"Cover a: print of three stamps on an ice field, one pressed. Cover c: overhead desk photo on white paper.\"},\"2\":{\"palette\":{\"ground\":\"#F8F9FB\",\"accent\":\"#C2234F\"},\"note\":\"EU cars 110% → 10% and wine 150% → 20%/30% in stamp-red; the 'once in force' line highlighted in yellow\"},\"3\":{\"palette\":{\"ground\":\"#E6E9EF\",\"accent\":\"#0B6A8C\"},\"note\":\"three dates as three stamp impressions\"},\"4\":{\"palette\":{\"ground\":\"#E2F0F7\",\"accent\":\"#0B6A8C\"}},\"5\":{\"palette\":{\"ground\":\"#F8F9FB\",\"accent\":\"#0B6E52\"}},\"6\":{\"palette\":{\"ground\":\"#E6E9EF\",\"accent\":\"#0B6E52\"}},\"7\":{\"palette\":{\"ground\":\"#E2F0F7\",\"accent\":\"#C2234F\"}},\"8\":{\"palette\":{\"ground\":\"#F8F9FB\",\"accent\":\"#0B6A8C\"}}},\"rhythm\":\"1 ice field · 2 paper · 3 steel · 4 ice · 5 paper · 6 steel · 7 ice · 8 paper. No ground twice in a row, no dark slide, no dark/light alternation. The deeper ice D6EAF4 is used on the cover only.\",\"rejected\":\"cobalt and peach/pink/lavender grounds (evening-2026-12-16), butter yellow and cream (evening-2026-12-11), navy (midday-2026-12-11), mint/sage (postmarket-2026-12-10), dark teal 264653/073B4C/006D77 (premarket-2026-12-09), earth and noir grounds, flag tricolour literalism, yellow as a ground or as text.\",\"approved\":[\"#121826\",\"#4A5263\",\"#D6EAF4\",\"#E2F0F7\",\"#E6E9EF\",\"#F8F9FB\",\"#D9344F\",\"#C2234F\",\"#E8566C\",\"#F5BF3A\",\"#0B6A8C\",\"#2C8DB0\",\"#0B6E52\",\"rgba(248,249,251,0.93)\",\"rgba(18,24,38,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Three stamps, one pressed\",\"idea\":\"Three huge rubber stamps hang over one blank agreement page. One has come down and left a red impression; two are still raised. That is three deals with only one set of papers signed, so the news is the paperwork still to come, not the headline.\",\"beats\":\"Read order: claim → the one red impression → the two raised stamps → dek.\",\"alt\":\"Screen-printed poster: three large rubber stamps above a blank sheet of paper on a pale blue field. One stamp has pressed a red mark onto the page; the other two hang raised and dry.\",\"art\":{\"prompt\":\"Two-colour screen-printed poster in a bold retro print style: three oversized wooden rubber stamps with dark handles float in a row over one large blank sheet of white paper lying flat in the middle of the frame. The left stamp has pressed down and left one clean red ink impression shaped as a plain circle with an empty centre; the middle and right stamps hang raised above the page, their red rubber faces dry. Flat ice-blue field D6EAF4, stamp red D9344F, deep ink 121826 contours, slight misregistration, coarse paper grain, halftone shadows. The top 38% of the frame and the bottom 20% are completely empty flat ice-blue with no grain clusters; the objects sit between 40% and 78% of the height. No text, no letters, no numbers, no logos, no flags, no emblems.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-17/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"17 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Three deals in six days.\",\"Only one *signed*.\"],\"x\":60,\"y\":214,\"w\":960,\"size\":92,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"India closed talks with Canada, the US and\",\"the EU. None of the new duty cuts\",\"works yet.\"],\"x\":60,\"y\":1086,\"w\":900,\"size\":40,\"ink\":\"type\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The highlighted blank line\",\"idea\":\"A real overhead photo of an agreement page with two empty signature lines. A yellow highlighter stroke runs across one of them, a red stamp lies unused and a fountain pen is still capped. The deal exists, but the ink that makes it count has not been applied yet.\",\"beats\":\"Read order: claim on white paper → the yellow stroke across the empty line → the idle stamp and capped pen → dek.\",\"alt\":\"Overhead photograph of a white document with blank ruled lines and two empty signature lines, one marked with a yellow highlighter, next to a red rubber stamp and a capped dark blue fountain pen.\",\"art\":{\"prompt\":\"Real overhead photograph straight down onto a large sheet of bright white paper filling the frame, soft even daylight from the top left, short crisp shadows, fine film grain. In the lower half of the page: faint grey blank ruled lines and two empty signature lines; a bold yellow F5BF3A highlighter stroke runs across one signature line; a red D9344F rubber stamp lies on its side, uninked, at the lower right; a capped dark blue fountain pen lies diagonally at the lower left. The top 45% of the frame is plain blank white paper with nothing on it, and the bottom 10% is plain too. No text, no letters, no numbers, no logos, no people, no hands.\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"17 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Three deals in six days.\",\"*None* in force yet.\"],\"x\":60,\"y\":214,\"w\":960,\"size\":92,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Canada, the US and the EU closed talks.\",\"Prices change only after both sides approve.\"],\"x\":60,\"y\":440,\"w\":940,\"size\":38,\"ink\":\"type_soft\"}}],\"chosen\":\"a\",\"why\":\"Cover a tells the whole story in one object: three stamps, one pressed. It uses the editor's poster-print language, no recent post has done it (no arch, tree, bear or wrestler), and it keeps the type on flat field. Cover c is a strong photo, but a document-on-desk scene is quieter in the feed.\"},\"strategy\":\"**The idea.** This is a paperwork story. India closed three trade deals in six days (Canada 12 Dec, US 14 Dec, EU 16 Dec), but only the EU legal documents are signed and no duty cut works yet. The picture is the act of signing: three stamps with only one pressed.\\n\\n**Why this picture tells the news.** Readers saw '3 trade deals' in the headlines. The cover shows them right away that the important part is which stamp has come down, and that the gains (cheaper EU cars and wine, US exemptions) follow the ink, not the press conference.\\n\\n**Palette story.** Office desk on a clean cool day. Paper F8F9FB, ice E2F0F7 and steel E6E9EF grounds, all fresh against the last five posts (no peach, pink, butter, mint, navy or teal). Stamp-red C2234F marks signing and every duty that falls. Clerk-blue 0B6A8C marks dates and pending stages. Green 0B6E52 marks what Indian exporters gain. Highlighter yellow F5BF3A is object paint only: one stroke behind one line per slide.\\n\\n**The series (what each slide carries from the cover).**\\n- One device per slide: either a stamp impression or a single highlighted line. Never both, and never a numbered list under a dek, because the last posts used that.\\n- S2: an EU-car photo. The figures '110% → 10%' and '150% → 20%/30%' are in stamp-red, and the line 'once both sides approve' is highlighted.\\n- S3: **character echo.** The same three stamps from the cover, now each above a date: 12 Dec (raised), 14 Dec (raised), 16 Dec (pressed, red impression). The dates are in clerk-blue.\\n- S4: Canada. A single raised stamp with the words 'talks concluded, not yet signed'. Signing is targeted for 2027.\\n- S5: US first stage. '1,850+ categories, about $16 bn exempt' is in green, and the labour-intensive sectors are named.\\n- S6: EU access for Indian textiles, apparel, leather, marine, and gems & jewellery. A real photo of fabric or a port, with the sector line highlighted.\\n- S7: 'Until both sides approve, the list is only a plan.' Show a blank signature line with a yellow stroke, the same motif as cover c.\\n- S8: follow card on paper, with one small stamp mark in red.\\n\\n**Avoid.** Giant hero numerals (12-10 and 12-16 used them), arches and illustrated mascots. One picture per slide, real photo or editor art only.\"}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"No market move today. This is a paperwork story: three deals closed in six days, one set of legal documents signed (EU, 16 Dec), and none of the new duty cuts in force yet. The palette works like an office desk: clean cool paper, one red for the rubber stamp, one yellow for the highlighter, a blue for the clerk's ink.\", \"news\": \"Evening 17 Dec 2026: India concluded talks with Canada (12 Dec), announced the US first tranche (14 Dec) and signed EU legal documents (16 Dec). That is 3 pacts in 6 days. The gains come only after ratification and domestic approvals. EU cars 110% → 10% within a 250,000 quota; wine 150% → 20%/30%; 1,850+ US categories exempt.\", \"brand\": \"The taste sheet's bold screen-printed poster language (flat spot inks, heavy grain, oversized objects, as in bookmark 20261128-191440-shots-17, 'Randome Cover art'). Cover a reimagines it as a two-ink print of rubber stamps over a blank page. No arch, gate, tree or bear.\", \"sector\": \"stamp red = the act of signing and every price or duty FALL as text; clerk blue = dates, stages and pending steps; green = what Indian exporters gain (access, exemptions); highlighter yellow = one highlighted line per slide, object paint only.\", \"moment\": \"Evening edition, but the clock is not the idea: flat, even office daylight, no dusk and no lamp glow.\", \"hook_word\": \"Cover a: 'signed' in stamp-red C2234F on the blotter-grey field D4D9DF (about 4:1, display size only). Cover c: 'None' in stamp-red on white paper (about 8:1). The claim is ink 121826 everywhere (≥ 12:1).\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0016\", \"p0538\"], \"how\": \"p0016: EF476F darkened to stamp-red text C2234F and shifted cooler/deeper to object red D9344F. FFD166 pushed warmer and deeper to highlighter F5BF3A (object paint only). 118AB2 darkened to clerk blue 0B6A8C. 06D6A0 darkened to exporter green 0B6E52. Its 073B4C dark teal is refused (premarket-2026-12-09's ground). p0538: only its EDF6F9 survives, split into the paper F8F9FB and steel E6E9EF grounds; its 006D77 teal and FFDCD2/E29578 blush are refused (the peach/pink grounds of 12-16 rest). The ice-blue grounds are dropped: the cover field is now blotter grey D4D9DF, built from the story (the desk blotter under the stamps), which also breaks the p0467 overlap. Ink and soft are mine. No seed keeps more than two tokens within ΔE 6.\"}, \"theme\": \"customs-desk-stamp-and-highlighter\", \"accent\": \"#D9344F\", \"accent_text\": \"#C2234F\", \"accent_hi\": \"#E8566C\", \"counter\": \"#0B6A8C\", \"counter_text\": \"#0B6A8C\", \"counter_hi\": \"#2C8DB0\", \"gain\": \"#0B6E52\", \"loss\": \"#C2234F\", \"ground\": [\"#F8F9FB\", \"#E6E9EF\"], \"base\": \"#F8F9FB\", \"type\": \"#121826\", \"type_soft\": \"#4A5263\", \"scrim\": \"rgba(248,249,251,0.93)\", \"hairline\": \"rgba(18,24,38,0.16)\", \"roles\": {\"blotter\": {\"hex\": \"#D4D9DF\", \"role\": \"Cover FIELD only (the flat desk-blotter grey behind the stamps). Ink about 12.6:1, soft about 5.5:1, stamp-red at display size about 4:1. Not a slide 2–8 ground.\"}, \"stamp\": {\"hex\": \"#D9344F\", \"role\": \"OBJECT paint: the inked stamp face and the one pressed impression on cover a, and a stamp mark on slide 3. Never a full ground, never small text on it.\"}, \"highlighter\": {\"hex\": \"#F5BF3A\", \"role\": \"OBJECT paint: one highlighter stroke behind a single line per slide (the 'document' device). Ink on it is about 11:1. Never a ground, never text colour.\"}, \"clerk\": {\"hex\": \"#0B6A8C\", \"role\": \"Dates (12, 14, 16 Dec), stages ('talks concluded', 'needs approvals') as text on light grounds (≥ 5.1:1).\"}, \"green\": {\"hex\": \"#0B6E52\", \"role\": \"Indian exporters' gains (1,850+ exempt, EU access sectors) as text (≥ 5.3:1).\"}}, \"chromeColors\": {\"swipe\": \"#121826\", \"wordmark\": \"#121826\", \"date\": \"#121826\", \"note\": \"Ink chrome on every slide, with no box behind Swipe. Cover a: the top 124 px and the bottom 260 px must be flat blotter-grey/paper in the print with no stamp and no grain clusters. Cover c: the top 124 px falls on blank white paper so ink clears 3:1 at the 10th percentile.\"}, \"explainer\": {\"ground\": [\"#F8F9FB\", \"#E6E9EF\"], \"type\": \"#121826\", \"type_soft\": \"#4A5263\", \"accent_role\": \"C2234F for duty falls (110% → 10%) and for 'signed'\", \"counter_role\": \"0B6A8C for dates and pending stages; 0B6E52 for exporter gains\", \"hairline\": \"rgba(18,24,38,0.16)\"}, \"seedream\": \"two-colour screen-printed poster, flat spot inks with slight misregistration, coarse paper grain and halftone in the shadows, bold graphic shapes; flat blotter-grey field D4D9DF, stamp ink red D9344F, deep ink 121826 for contours; no lettering, no numbers, no logos, no flags, no seals with writing.\", \"seedream_c\": \"real overhead photograph of a desk, soft even daylight from the top left, crisp short shadows, 50 mm lens straight down, fine film grain; bright white paper F8F9FB, one yellow highlighter F5BF3A, one red rubber stamp D9344F, a dark blue fountain pen; no lettering, no numbers, no logos, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.05:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#D4D9DF\", \"accent\": \"#D9344F\"}, \"note\": \"Cover a: print of three stamps on a blotter-grey field, one pressed. Cover c: overhead desk photo on white paper.\"}, \"2\": {\"palette\": {\"ground\": \"#F8F9FB\", \"accent\": \"#C2234F\"}, \"note\": \"EU cars 110% → 10% and wine 150% → 20%/30% in stamp-red; the 'once in force' line highlighted in yellow\"}, \"3\": {\"palette\": {\"ground\": \"#E6E9EF\", \"accent\": \"#0B6A8C\"}, \"note\": \"three dates as three stamp impressions\"}, \"4\": {\"palette\": {\"ground\": \"#F8F9FB\", \"accent\": \"#0B6A8C\"}}, \"5\": {\"palette\": {\"ground\": \"#E6E9EF\", \"accent\": \"#0B6E52\"}}, \"6\": {\"palette\": {\"ground\": \"#F8F9FB\", \"accent\": \"#0B6E52\"}}, \"7\": {\"palette\": {\"ground\": \"#E6E9EF\", \"accent\": \"#C2234F\"}}, \"8\": {\"palette\": {\"ground\": \"#F8F9FB\", \"accent\": \"#0B6A8C\"}}}, \"rhythm\": \"1 blotter field · 2 paper · 3 steel · 4 paper · 5 steel · 6 paper · 7 steel · 8 paper. No ground twice in a row, no dark slide, no dark/light alternation (both grounds are light). The blotter grey D4D9DF is used on the cover only.\", \"rejected\": \"cobalt and peach/pink/lavender grounds (evening-2026-12-16), butter yellow and cream (evening-2026-12-11), navy (midday-2026-12-11), mint/sage (postmarket-2026-12-10), dark teal 264653/073B4C/006D77 (premarket-2026-12-09), ice-blue grounds E2F0F7/D6EAF4 (too close to seeds p0538/p0467), earth and noir grounds, flag tricolour literalism, yellow as a ground or as text.\", \"approved\": [\"#121826\", \"#4A5263\", \"#D4D9DF\", \"#E6E9EF\", \"#F8F9FB\", \"#D9344F\", \"#C2234F\", \"#E8566C\", \"#F5BF3A\", \"#0B6A8C\", \"#2C8DB0\", \"#0B6E52\", \"rgba(248,249,251,0.93)\", \"rgba(18,24,38,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"Three stamps, one pressed\", \"idea\": \"Three huge rubber stamps hang over one blank agreement page. One has come down and left a red impression; two are still raised. That is three deals with only one set of papers signed, so the news is the paperwork still to come, not the headline.\", \"beats\": \"Read order: claim → the one red impression → the two raised stamps → dek.\", \"alt\": \"Screen-printed poster: three large rubber stamps above a blank sheet of paper on a pale grey field. One stamp has pressed a red mark onto the page; the other two hang raised and dry.\", \"art\": {\"prompt\": \"Two-colour screen-printed poster in a bold retro print style: three oversized wooden rubber stamps with dark handles float in a row over one large blank sheet of white paper lying flat in the middle of the frame. The left stamp has pressed down and left one clean red ink impression shaped as a plain circle with an empty centre; the middle and right stamps hang raised above the page, their red rubber faces dry. Flat blotter-grey field D4D9DF, stamp red D9344F, deep ink 121826 contours, slight misregistration, coarse paper grain, halftone shadows. The top 38% of the frame and the bottom 20% are completely empty flat blotter grey with no grain clusters; the objects sit between 40% and 78% of the height. No text, no letters, no numbers, no logos, no flags, no emblems.\", \"ref\": [\"studio/artwork/bm-20261128-191440-shots-17/01.jpg\"], \"size\": \"1280x1600\", \"position\": \"50% 50%\"}, \"label\": {\"text\": \"17 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Three deals in six days.\", \"Only one *signed*.\"], \"x\": 60, \"y\": 214, \"w\": 960, \"size\": 92, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"India closed talks with Canada, the US and\", \"the EU. None of the new duty cuts\", \"works yet.\"], \"x\": 60, \"y\": 1086, \"w\": 900, \"size\": 40, \"ink\": \"type\"}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"The highlighted blank line\", \"idea\": \"A real overhead photo of an agreement page with two empty signature lines. A yellow highlighter stroke runs across one of them, a red stamp lies unused and a fountain pen is still capped. The deal exists, but the ink that makes it count has not been applied yet.\", \"beats\": \"Read order: claim on white paper → the yellow stroke across the empty line → the idle stamp and capped pen → dek.\", \"alt\": \"Overhead photograph of a white document with blank ruled lines and two empty signature lines, one marked with a yellow highlighter, next to a red rubber stamp and a capped dark blue fountain pen.\", \"art\": {\"prompt\": \"Real overhead photograph straight down onto a large sheet of bright white paper filling the frame, soft even daylight from the top left, short crisp shadows, fine film grain. In the lower half of the page: faint grey blank ruled lines and two empty signature lines; a bold yellow F5BF3A highlighter stroke runs across one signature line; a red D9344F rubber stamp lies on its side, uninked, at the lower right; a capped dark blue fountain pen lies diagonally at the lower left. The top 45% of the frame is plain blank white paper with nothing on it, and the bottom 10% is plain too. No text, no letters, no numbers, no logos, no people, no hands.\", \"size\": \"1280x1600\", \"position\": \"50% 50%\"}, \"label\": {\"text\": \"17 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Three deals in six days.\", \"*None* in force yet.\"], \"x\": 60, \"y\": 214, \"w\": 960, \"size\": 92, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"Canada, the US and the EU closed talks.\", \"Prices change only after both sides approve.\"], \"x\": 60, \"y\": 440, \"w\": 940, \"size\": 38, \"ink\": \"type_soft\"}}], \"chosen\": \"a\", \"why\": \"Cover a tells the whole story in one object: three stamps, one pressed. It uses the editor's poster-print language, no recent post has done it (no arch, tree, bear or wrestler), and it keeps the type on flat field. Cover c is a strong photo, but a document-on-desk scene is quieter in the feed.\"}, \"strategy\": \"**The idea.** This is a paperwork story. India closed three trade deals in six days (Canada 12 Dec, US 14 Dec, EU 16 Dec), but only the EU legal documents are signed and no duty cut works yet. The picture is the act of signing: three stamps with only one pressed.\\n\\n**Why this picture tells the news.** Readers saw '3 trade deals' in the headlines. The cover shows them right away that the important part is which stamp has come down, and that the gains (cheaper EU cars and wine, US exemptions) follow the ink, not the press conference.\\n\\n**Palette story.** Office desk on a clean cool day. Paper F8F9FB and steel E6E9EF grounds, with a blotter-grey D4D9DF field on the cover only, all fresh against the last five posts (no peach, pink, butter, mint, navy or teal). Stamp-red C2234F marks signing and every duty that falls. Clerk-blue 0B6A8C marks dates and pending stages. Green 0B6E52 marks what Indian exporters gain. Highlighter yellow F5BF3A is object paint only: one stroke behind one line per slide.\\n\\n**The series (what each slide carries from the cover).**\\n- One device per slide: either a stamp impression or a single highlighted line. Never both, and never a numbered list under a dek, because the last posts used that.\\n- S2: an EU-car photo. The figures '110% → 10%' and '150% → 20%/30%' are in stamp-red, and the line 'once both sides approve' is highlighted.\\n- S3: **character echo.** The same three stamps from the cover, now each above a date: 12 Dec (raised), 14 Dec (raised), 16 Dec (pressed, red impression). The dates are in clerk-blue.\\n- S4: Canada. A single raised stamp with the words 'talks concluded, not yet signed'. Signing is targeted for 2027.\\n- S5: US first stage. '1,850+ categories, about $16 bn exempt' is in green, and the labour-intensive sectors are named.\\n- S6: EU access for Indian textiles, apparel, leather, marine, and gems & jewellery. A real photo of fabric or a port, with the sector line highlighted.\\n- S7: 'Until both sides approve, the list is only a plan.' Show a blank signature line with a yellow stroke, the same motif as cover c.\\n- S8: follow card on paper, with one small stamp mark in red.\\n\\n**Avoid.** Giant hero numerals (12-10 and 12-16 used them), arches and illustrated mascots. One picture per slide, real photo or editor art only.\"}"
+   ]
+  }
+ ]
+}
