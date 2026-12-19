@@ -5,13 +5,12 @@
   "item": "2026-12-18-evening-menu",
   "prefer": "main",
   "added": "2026-12-18T18:33:10+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "scheduler",
   "kicked_at": "2026-12-18T18:33:17+05:30",
-  "started": "2026-12-18T18:38:02+05:30",
-  "attempts": 1,
+  "started": "2026-12-19T06:52:53+05:30",
+  "attempts": 2,
   "provider": "studio",
   "retry_at": "2026-12-19T06:42:50+05:30",
-  "error": "Codex reached a usage limit. Work is saved. Retry after 06:42 IST.",
   "finished": "2026-12-18T18:42:55+05:30"
 }
