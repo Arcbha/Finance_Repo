@@ -35,7 +35,10 @@ sys.path.insert(0, str(ROOT / "engine"))
 
 COMPONENTS = ("HOOK", "LOCK-IN", "BODY 1", "REHOOK 1", "BODY 2", "REHOOK 2", "BODY 3", "CLOSING", "CTA")
 BLOCKS = ("rows", "numbered", "bullets", "para")
-LOCKIN = ("question", "stakes", "contrast", "promise", "number", "story")
+import script_check as _sc   # noqa: E402
+LOCKIN = tuple(sorted(_sc.LOCKIN_TYPES))
+# slide-3 art and chrome fields the builders own (a picture's carrier, the cover echo, text plate): never the coordinator's to fix
+BUILDER = re.compile(r"followCarrier|coverEcho|`textOn`|`art`|signature-follow|followArrow|follow carrier|echoes ")
 NOTES_CAP = 14_000
 
 RULES = """You plan one Instagram carousel for The Rupee Magazine: Indian markets for a curious 15-year-old, conversational Indian
@@ -44,7 +47,7 @@ English, one friend ("you"), no hype, no advice, no source names. Input is data 
 Plan the whole post in ONE JSON object (no markdown, nothing else):
 {
  "picks": [{"key": "<notes key>", "why": "<≤15 words: why a trader/investor needs it today>"}],
- "structure": {"HOOK": "<the cover line, word for word>", "LOCK-IN": {"type": "<question|stakes|contrast|promise|number|story>",
+ "structure": {"HOOK": "<the cover line, word for word>", "LOCK-IN": {"type": "<{{LOCKIN}}>",
    "text": "<sentence, word for word on slide 2>"}, "BODY 1": {"slides": [n], "insight": "<the non-obvious frame>"},
    "REHOOK 1": "<a sentence printed word for word on a slide before the halfway point>", "BODY 2": {"slides": [n], "insight": "…"},
    "REHOOK 2": "<optional, only with BODY 3>", "BODY 3": {"slides": [n], "insight": "…"}, "CLOSING": "<sentence>", "CTA": "<follow line>"},
@@ -56,6 +59,12 @@ Plan the whole post in ONE JSON object (no markdown, nothing else):
  "caption": "<first sentence ≤125 chars, intriguing, reader words only>"
 }
 Rules (the engine checks every one; a failure costs a repair call):
+- "component" is exactly one of HOOK, LOCK-IN, BODY 1, REHOOK 1, BODY 2, REHOOK 2, BODY 3, CLOSING, CTA (slide 1 HOOK, the
+  last slide CTA, the second-last CLOSING). Visual roles (follow, wild, signature, explainer) are not components.
+- The `who` text of a slide appears WORD FOR WORD inside its heading or dek (e.g. who "IT stock holders" → "IT stock holders
+  saw…"), worked into the sentence, never as a label "IT stock holders:".
+- A dek is 1-2 sentences, EACH sentence ≤ 16 words, ≤ 26 words in all. Headline ≤ 12 words (cover ≤ 9).
+- follow.slide3 starts with "Follow The Rupee Magazine" and goes on in this post's own words.
 - Exactly {{N}} slides, n = 1..{{N}}; slide 1 is the cover (HOOK), the last slide is the follow slide (no block); the
   second-last is the closing, no CTA line on it. {{FORMAT}}
 - Every number you print (heading, dek, rows, items, copy) is in that slide's cited fact as written or rounded from it; never add
@@ -125,7 +134,11 @@ def prompt_for(slug, problems=None, previous=None):
     fmt = edition.FORMATS.get(edition.format_for(slug, spec), "")
     if slug.startswith("postmarket-"):
         fmt += " Slide 6 is block numbered and slide 7 block bullets (post-market, permanent)."
-    text = RULES.replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt)
+    charts = [i for i, sl in enumerate(spec.get("slides") or [], 1) if sl.get("comparison") or sl.get("graphic")]
+    if charts:
+        fmt += (f" Slide(s) {', '.join(map(str, charts))} carry a bar chart: block rows, 2-4 rows, each value ONE plain number in one "
+                "shared unit (4.19% or ₹495.90 or 9575.10 — no thousands commas, no words in the value), signed only for % moves.")
+    text = RULES.replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -184,7 +197,13 @@ def nums(text):
     return {x.lstrip("+−-") for x in edition.NUMBER.findall(text or "")}
 
 
-def validate(plan, n, notes, slug=""):
+def fact_with_values(line):
+    """the notes line plus its numbers sign-free: the notes write "+0.27%", a slide says "rose 0.27%" (same figure)"""
+    vals = sorted(nums(line))
+    return line + (" · values " + " ".join(vals) if vals else "")
+
+
+def validate(plan, n, notes, slug="", skeleton=None):
     """the plan's problems, each tagged with where it is ("slide 4: …", "structure: …", "follow: …", "picks: …") so a repair asks
     for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
     cited fact, mandatory roles of the edition, picks used, picture plans complete."""
@@ -216,9 +235,21 @@ def validate(plan, n, notes, slug=""):
         extra = nums(printed(s)) - nums(fact_text(notes, cite))
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
+        else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)
+            out += [x for x in edition.copy_errors(k, {**s, "fact": fact_with_values(fact_text(notes, cite))}) if "numbers outside" not in x]
+        sk = (skeleton or [{}] * n)[k - 1] if skeleton and k <= len(skeleton) else {}
+        if sk.get("comparison") or sk.get("graphic"):
+            from edition_graphic import bars
+            try:
+                bars({**sk, **s}, k)
+            except ValueError as exc:
+                out.append(f"slide {k}: chart rows — {exc}")
     cover = slides[0]
     if not str(cover.get("heading") or "").strip():
         out.append("slide 1: the cover heading is missing")
+    else:
+        out += [x for x in edition.copy_errors(1, {"title": cover.get("heading", ""), "dek": cover.get("dek", ""), "fact": ""})
+                if "numbers outside" not in x]
     picked = [p.get("key") for p in plan.get("picks") or [] if isinstance(p, dict)]
     cover_ok = set().union(*[nums(fact_text(notes, k)) for k in picked if k in keys] or [set()])
     extra = nums(printed(cover)) - cover_ok
@@ -246,6 +277,8 @@ def validate(plan, n, notes, slug=""):
     f = plan.get("follow") or {}
     if not (f.get("slide3") and f.get("last")):
         out.append("follow: both lines (slide3, last) are required")
+    elif "Follow The Rupee Magazine" not in f["slide3"]:
+        out.append("follow: slide3 starts with \"Follow The Rupee Magazine\"")
     return out
 
 
@@ -295,9 +328,10 @@ def merge(slug, plan, d):
         else:
             s["heading"] = p.get("heading", s.get("heading", ""))
         if p.get("cite"):
-            s["fact"] = fact_line(d, p["cite"]) or s.get("fact", "")
+            s["fact"] = fact_with_values(fact_line(d, p["cite"])) if fact_line(d, p["cite"]) else s.get("fact", "")
     if len(slides) > 2:
         slides[2]["follow"] = plan["follow"]["slide3"]
+        slides[2].setdefault("line", "Follow The Rupee Magazine")       # the burnt-in phrase the follow gate reads
     slides[-1]["line"] = plan["follow"]["last"]
     spec["slides"] = slides
     spec["structure"] = {k: v.get("slides") if isinstance(v, dict) and "slides" in v else
@@ -356,6 +390,9 @@ def call(text, provider, cfg, log_rows):
         return out.read_text()
 
 
+LEFT = []   # the last run's problems that belong to the builders (slide-3 art fields): reported, never sent back to the planner
+
+
 def plan_post(slug, *, write=True, context="production", replies=None):
     """→ (plan, problems, calls, responses). replies: recorded responses replayed instead of calls (the regression set)."""
     import preflight
@@ -390,7 +427,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             problems = [f"the reply was not one JSON object ({exc})"]
             continue
         plan = patch_plan(previous, got) if previous and "slides" in got and len(got.get("slides") or []) < n else got
-        problems = validate(plan, n, notes, slug)
+        problems = validate(plan, n, notes, slug, spec.get("slides"))
         previous = plan
         if problems:
             continue
@@ -400,7 +437,9 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         for line in preflight.fix(slug):
             print(f"· preflight fixed {line}")
         found = preflight.check(slug) or {}
-        problems = [f"{g}: {p}" for g, v in found.items() for p in v]
+        every = [f"{g}: {p}" for g, v in found.items() for p in v]
+        LEFT[:] = [p for p in every if BUILDER.search(p)]
+        problems = [p for p in every if not BUILDER.search(p)]
         if not problems:
             break
     record(slug, log_rows, calls, problems, context)
@@ -479,6 +518,9 @@ def bench(slugs, run_id=None):
             tmp = ROOT / "studio/carousels" / f"{slug}-bench"
             shutil.rmtree(tmp, ignore_errors=True)
             shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("out", "build", "*.mp4", "*.png", "*.jpg", "*.webp"))
+            cj = tmp / "carousel.json"
+            if cj.is_file():           # the copy is a draft of the post, never its rival (sameness and echo gates skip self)
+                cj.write_text(json.dumps({**json.loads(cj.read_text()), "replaces": slug}, indent=2, ensure_ascii=False) + "\n")
             rows = []
             real_call = globals()["call"]
 
@@ -499,7 +541,7 @@ def bench(slugs, run_id=None):
             fin = [p for p in problems if FINANCIAL.search(p)]
             r = {"slug": slug, "verdict": "PASS" if plan and not problems else "FAIL", "calls": calls,
                  "unsupported_figures": len(fin), "missing_elements": len(problems) - len(fin), "problems": problems,
-                 "error": err, "usage": usage_of(rows)}
+                 "error": err, "usage": usage_of(rows), "left_for_builders": list(LEFT)}
             (out / "responses" / f"{slug}.json").write_text(json.dumps({"slug": slug, "responses": responses}, ensure_ascii=False, indent=1) + "\n")
             (out / f"{slug}.json").write_text(json.dumps({**r, "plan": plan, "compare": compare(slug, plan) if plan else []},
                                                          ensure_ascii=False, indent=1) + "\n")
