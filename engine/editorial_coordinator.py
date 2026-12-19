@@ -17,6 +17,7 @@ Behind a switch: studio/model-routing.json `editorial_coordinator.enabled` false
   python3 engine/editorial_coordinator.py brief <slug>            the prompt and its size (free)
   python3 engine/editorial_coordinator.py run <slug> [--force]    plan → carousel.json + notes.md ## Structure (1–3 calls),
                                                                   PASS/FAIL, exit 1 on FAIL
+  python3 engine/editorial_coordinator.py ledger <dir>…           every run's consumption by provider (Claude, Codex apart)
   python3 engine/editorial_coordinator.py bench <slug>…           the replay benchmark on scratch copies → studio/benchmarks/coordinator/<run>/
                                                                   (PASS/FAIL per post and overall; exit 1 on FAIL)
 """
@@ -197,21 +198,112 @@ def nums(text):
     return {x.lstrip("+−-") for x in edition.NUMBER.findall(text or "")}
 
 
+APPROX = r"(?:~|≈|about|approximately|approx\.?|around|roughly|nearly|almost|some|over|close to)"
+DOWN = r"(?:down|fell|fall(?:s|en)?|lost|lower|declin\w*|dropp?\w*|slid\w*|slump\w*|shed|sank|tumbl\w*|plung\w*)"
+UP = r"(?:up|rose|ris(?:es|en)|gain\w*|higher|jump\w*|climb\w*|added|surg\w*|rall\w*|advanc\w*)"
+
+
 def fact_with_values(line):
-    """the notes line plus its numbers as a slide may type them: sign-free ("+0.27%" in the notes, "rose 0.27%" on a slide) and,
-    for a figure the notes write negative, the same negative in either minus glyph ("−33%" / "-33%"). A sign is never added
-    or flipped: a positive or unsigned figure never gains a minus (O11, sign flips are the financial error the gates stop)."""
+    """the notes line plus its numbers as a slide may type them: sign-free ("+0.27%" in the notes, "rose 0.27%" on a slide),
+    each signed figure as the notes sign it, and a negative in either minus glyph ("−33%" / "-33%"). A sign comes only from
+    the fact: its own sign, or its own direction word next to a % figure ("down ~33%" → −33%, "33% lower" → −33%). A sign is
+    never added against the fact or flipped (O11; GPT review 2026-12-19: every relaxed rule has an opposing test)."""
     import edition
     vals = set(nums(line))
     for x in edition.NUMBER.findall(line or ""):
+        if x[:1] in "+−-":
+            vals.add(x)
         if x[:1] in "−-":
             vals |= {"-" + x[1:], "−" + x[1:]}
-    num = r"[~≈]?\s*(?:about\s+|by\s+|nearly\s+)?(\d[\d,]*(?:\.\d+)?%)"
-    for m in re.finditer(r"(?i)\b(?:down|fell|fall(?:s|en)?|lost|lower|declin\w*|dropp?\w*|slid\w*|slump\w*)\s+" + num, line or ""):
-        vals |= {"-" + m[1], "−" + m[1]}          # "down ~33%" is −33%: the direction is the fact's own word
-    for m in re.finditer(r"(?i)\b(?:up|rose|ris(?:es|en)|gain\w*|higher|jump\w*|climb\w*)\s+" + num, line or ""):
-        vals.add("+" + m[1])
+    num = APPROX + r"?\s*(?:by\s+)?(\d[\d,]*(?:\.\d+)?%)"
+    for words, sign in ((DOWN, "-"), (UP, "+")):
+        for m in re.finditer(r"(?i)\b" + words + r"\s+" + num, line or ""):
+            vals |= {"-" + m[1], "−" + m[1]} if sign == "-" else {"+" + m[1]}
+        for m in re.finditer(r"(?i)(\d[\d,]*(?:\.\d+)?%)\s+" + words + r"\b", line or ""):
+            vals |= {"-" + m[1], "−" + m[1]} if sign == "-" else {"+" + m[1]}
     return line + (" · values " + " ".join(sorted(vals)) if vals else "")
+
+
+STOP = set("the a an and or of in on at to for from with by vs than its it is was were has had have this that their our your "
+           "at about approximately approx around roughly nearly almost some over close".split())
+LABEL_SKIP = re.compile(r"(?i)^(?:" + DOWN + "|" + UP + r"|closed|ended|traded|stood|hit|now|just|only|still|more|less|at)$")
+
+
+def segments(slide):
+    """each printed text of a slide on its own (a row reads "name value note"), so a label never runs across two texts"""
+    out = [("prose", str(slide.get(k) or "")) for k in ("heading", "dek", "title")]
+    for k in ("copy", "items", "bullets"):
+        v = slide.get(k)
+        out += [("prose", str(x)) for x in (v if isinstance(v, list) else [v] if v else [])]
+    for r in slide.get("rows") or []:
+        if isinstance(r, dict):
+            out.append(("row", " ".join(str(r.get(k) or "") for k in ("name", "value", "note"))))
+    return [(kind, t) for kind, t in out if t.strip()]
+
+
+def label_before(text, start):
+    """the word a printed figure belongs to: the last content word in the three words before it ("Profit −33%" → profit),
+    never across another figure ("Nifty rose 0.27% to 25,966": 25,966 has no label of its own)"""
+    import edition
+    before = text[max(0, start - 40):start]
+    prev = list(edition.NUMBER.finditer(before))
+    before = before[prev[-1].end():] if prev else before
+    for w in reversed(re.findall(r"[A-Za-z][A-Za-z&.'-]+", before)[-3:]):
+        if w.lower() not in STOP and not LABEL_SKIP.match(w) and len(w) >= 3:
+            return w.lower().strip(".'")
+    return None
+
+
+TIGHT = r"\s+(?:(?:[a-z]+)\s+){0,2}?(?:by\s+|at\s+|to\s+)?" + APPROX.replace("(?:", "(?:", 1) + r"?\s*([+−-]?₹?\d[\d,]*(?:\.\d+)?%?)"
+
+
+DATES = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b(?:\s+\d{4})?")
+
+
+def same_label(a, b):
+    return a == b or a.rstrip("s") == b.rstrip("s")
+
+
+def bound(low, lab):
+    """the figures the fact ties to a label: the label, at most two words (a verb: "rose", "fell by"), then the figure"""
+    return [m[1].lstrip("+−-") for m in re.finditer(r"\b" + re.escape(lab.rstrip("s")) + r"s?" + TIGHT, low)]
+
+
+def bound_elsewhere(low, lab, bare):
+    """another label the fact ties this figure to ("revenue fell 33%" when the slide says "profit −33%")"""
+    for m in re.finditer(r"\b([a-z][a-z&'-]{2,})" + TIGHT, low):
+        if not same_label(m[1], lab) and m[1] not in STOP and not LABEL_SKIP.match(m[1]) and m[2].lstrip("+−-") == bare:
+            return m[1]
+    return None
+
+
+def figure_problems(k, slide, fact, key):
+    """what the number check alone misses (GPT review 2026-12-19, D): a sign the fact never gives ("down ~33%" printed +33%,
+    "rose 33%" printed −33%), a figure moved to another label ("revenue fell 33%, profit rose 10%" printed "Profit −33%"),
+    and an approximation dropped in prose ("down ~33%" printed "fell 33%"). Units are the number check's: "33 basis points"
+    never matches "33%"."""
+    import edition
+    vals = set(fact_with_values(fact).split(" · values ")[-1].split()) if " · values " in fact_with_values(fact) else set()
+    low = DATES.sub(" date ", fact.lower())          # "18 Dec" is a date, never a figure a label owns
+    out = []
+    for kind, text in segments(slide):
+        for m in edition.NUMBER.finditer(text):
+            tok = m.group()
+            bare = tok.lstrip("+−-")
+            if bare not in vals:
+                continue                      # the number check names a figure the fact lacks
+            if tok[:1] in "+−-" and tok not in vals:
+                out.append(f"slide {k}: \"{tok}\" carries a sign fact `{key}` does not give — print it as the fact signs it")
+            lab = label_before(text, m.start())
+            if lab and lab.rstrip("s") in low:
+                owned, elsewhere = bound(low, lab), bound_elsewhere(low, lab, bare)
+                if owned and bare not in owned and elsewhere:
+                    out.append(f"slide {k}: \"{lab} {tok}\" — fact `{key}` gives {lab} {owned[0]} and {bare} to "
+                               f"{elsewhere}; a figure keeps its owner")
+            if kind == "prose" and re.search(r"(?i)" + APPROX + r"\s*(?:by\s+)?[+−-]?" + re.escape(bare) + r"(?!\d)", fact) \
+                    and not re.search(r"(?i)" + APPROX + r"\s*(?:by\s+)?$", text[:m.start()].rstrip("+−- ")):
+                out.append(f"slide {k}: fact `{key}` gives about {bare} — keep the approximation (~ or about) in the words")
+    return list(dict.fromkeys(out))
 
 
 def validate(plan, n, notes, slug="", skeleton=None):
@@ -248,6 +340,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)
             out += [x for x in edition.copy_errors(k, {**s, "fact": fact_with_values(fact_text(notes, cite))}) if "numbers outside" not in x]
+            out += figure_problems(k, s, fact_text(notes, cite), cite)
         sk = (skeleton or [{}] * n)[k - 1] if skeleton and k <= len(skeleton) else {}
         if sk.get("comparison") or sk.get("graphic"):
             from edition_graphic import bars
@@ -384,14 +477,14 @@ def call(text, provider, cfg, log_rows):
             rows = [json.loads(x) for x in usage.read_text().splitlines()[-1:]] if usage.is_file() else []
         else:
             import studio_role
-            rc, rows = 0, []
+            rc, det = 0, {}
             try:
                 reply = studio_role.run_claude(t, "editorial-coordinator", cfg["claude_model"], text,
-                                               {**os.environ, "CLAUDE_RUN_BARE": "1"}, tools=[], budget=900, detail=(det := {}))
+                                               {**os.environ, "CLAUDE_RUN_BARE": "1"}, tools=[], budget=900, detail=det)
                 out.write_text(reply or "")
-                rows = [det] if det else []
             except studio_role.RoleFailure as exc:
                 rc = 75 if exc.retry_at else 1
+            rows = [det] if det else []          # a failed call keeps the session readings it made (never read as zero)
         log_rows.append({"provider": provider, "role": "editorial-coordinator", "rc": rc, "seconds": round(time.time() - t0),
                          "chars_in": len(text), "usage": rows})
         if rc == 75:
@@ -489,28 +582,72 @@ FINANCIAL = re.compile(r"numbers? (not in|outside)|cite|fact ID|FINANCIAL", re.I
 
 
 def usage_of(rows):
+    """a run's consumption by provider (GPT review 2026-12-19, B): each call's session reading is measured, or it is not; a call
+    with no reading is never counted as zero. state per provider: measured (every call read) · partial (some) · unavailable
+    (none) — session_pct is then None (unavailable) or the read calls only (partial, a lower bound). Claude and Codex never
+    add up into one figure."""
     u = {"calls": len(rows), "failed": sum(1 for r in rows if r.get("rc")), "fallbacks": sum(1 for r in rows if r.get("fallback_to")),
-         "input": 0, "cache_read": 0, "cache_write": 0, "output": 0, "session_pct": 0.0, "session_pct_known": True, "seconds": 0}
+         "retries": 0, "input": 0, "cache_read": 0, "cache_write": 0, "output": 0, "seconds": 0, "providers": {}}
     for r in rows:
         u["seconds"] += r.get("seconds", 0)
+        prov = "codex" if r.get("provider") == "sol" else "claude"
+        p = u["providers"].setdefault(prov, {"calls": 0, "read": 0, "session_pct": 0.0, "readings": []})
+        p["calls"] += 1
+        pct, read = 0.0, False
         for m in r.get("usage") or []:
             x = m.get("usage") or {}
             u["input"] += int(x.get("input_tokens") or 0)
             u["cache_read"] += int(x.get("cache_read_input_tokens") or 0)
             u["cache_write"] += int(x.get("cache_creation_input_tokens") or 0)
             u["output"] += int(x.get("output_tokens") or 0)
-            for at in m.get("attempts") or []:
-                if at.get("session_pct") is None:
-                    u["session_pct_known"] = False
+            ats = m.get("attempts") or []
+            u["retries"] += max(0, len(ats) - 1)          # claude_run.sh's account failover inside one call
+            if ats and all(at.get("session_pct") is not None for at in ats):
+                pct, read = pct + sum(float(at["session_pct"]) for at in ats), True
+            for mm in m.get("measurements") or []:        # a Codex call: model rows carry tokens, the account row the 5-hour delta
+                if mm.get("model") == "codex-account":
+                    p["readings"].append(mm.get("reading"))
+                    if mm.get("reading") == "measured" and mm.get("session_pct") is not None:
+                        pct, read = pct + float(mm["session_pct"]), True
+                    continue
+                split = mm.get("attempt") or {}           # fresh / cached / output, when the CLI log gave the split
+                if split:
+                    for k in ("input", "cache_read", "output"):
+                        u[k] += int(split.get(k) or 0)
                 else:
-                    u["session_pct"] += float(at["session_pct"])
-            for mm in m.get("measurements") or []:          # a Codex run's measurement rows
-                u["input"] += int(mm.get("tokens") or 0)
-                if mm.get("session_pct") is None:
-                    u["session_pct_known"] = False
-                else:
-                    u["session_pct"] += float(mm["session_pct"])
+                    u["input"] += int(mm.get("tokens") or 0)
+        if read:
+            p["read"] += 1
+            p["session_pct"] += pct
+    for p in u["providers"].values():
+        p["state"] = "measured" if p["read"] == p["calls"] else "partial" if p["read"] else "unavailable"
+        p["session_pct"] = round(p["session_pct"], 2) if p["read"] else None
     return u
+
+
+def provider_totals(results):
+    """the run's consumption by provider over its posts, with the weakest state any post had"""
+    rank = {"measured": 0, "partial": 1, "unavailable": 2}
+    out = {}
+    for r in results:
+        for prov, p in r["usage"]["providers"].items():
+            t = out.setdefault(prov, {"calls": 0, "read": 0, "session_pct": 0.0, "state": "measured", "posts": 0})
+            t["calls"] += p["calls"]
+            t["read"] += p["read"]
+            t["posts"] += 1
+            t["session_pct"] += p["session_pct"] or 0
+            if rank[p["state"]] > rank[t["state"]]:
+                t["state"] = p["state"]
+    for t in out.values():
+        t["session_pct"] = round(t["session_pct"], 2) if t["read"] else None
+        t["per_post"] = round(t["session_pct"] / t["posts"], 2) if t["session_pct"] is not None and t["state"] == "measured" else None
+    return out
+
+
+def prompt_version():
+    """what makes two runs comparable (GPT: same prompt, validation and rules for both providers): the rules text and this file"""
+    import hashlib
+    return hashlib.sha256((RULES + Path(__file__).read_text()).encode()).hexdigest()[:12]
 
 
 def bench(slugs, run_id=None):
@@ -559,28 +696,82 @@ def bench(slugs, run_id=None):
             results.append(r)
             print(f"{r['verdict']} {slug}: {calls} call(s) · {r['unsupported_figures']} unsupported figure(s) · "
                   f"{r['missing_elements']} other problem(s) · in {r['usage']['input']:,} cached {r['usage']['cache_read']:,} "
-                  f"out {r['usage']['output']:,} · session {r['usage']['session_pct']:.1f} %" +
-                  ("" if r["usage"]["session_pct_known"] else " (partly unread)"), flush=True)
+                  f"out {r['usage']['output']:,} · " + " · ".join(
+                      f"{prov} {p['session_pct'] if p['session_pct'] is not None else '?'} % ({p['state']})"
+                      for prov, p in r["usage"]["providers"].items()), flush=True)
     finally:
         for f, b in saved.items():
             (ROOT / f).write_bytes(b)
     n = len(results) or 1
-    summary = {"run": run_id, "posts": len(results), "planned": sum(r["verdict"] == "PASS" for r in results),
+    providers = provider_totals(results)
+    summary = {"run": run_id, "prompt_version": prompt_version(), "order": config()["order"], "posts": len(results),
+               "planned": sum(r["verdict"] == "PASS" for r in results),
                "unsupported_figures": sum(r["unsupported_figures"] for r in results),
                "missing_elements": sum(r["missing_elements"] for r in results),
                "avg_calls": round(sum(r["calls"] for r in results) / n, 2), "max_calls": max((r["calls"] for r in results), default=0),
-               "session_pct": round(sum(r["usage"]["session_pct"] for r in results), 1),
-               "session_pct_per_post": round(sum(r["usage"]["session_pct"] for r in results) / n, 2),
+               "providers": providers,
                "tokens": {k: sum(r["usage"][k] for r in results) for k in ("input", "cache_read", "cache_write", "output")},
-               "failed_calls": sum(r["usage"]["failed"] for r in results), "fallbacks": sum(r["usage"]["fallbacks"] for r in results)}
-    summary["verdict"] = "PASS" if (summary["planned"] == summary["posts"] and not summary["unsupported_figures"]
-                                    and not summary["missing_elements"] and summary["avg_calls"] <= 2
-                                    and summary["max_calls"] <= 3) else "FAIL"
-    (out / "report.json").write_text(json.dumps({"summary": summary, "posts": results}, ensure_ascii=False, indent=1) + "\n")
+               "failed_calls": sum(r["usage"]["failed"] for r in results), "fallbacks": sum(r["usage"]["fallbacks"] for r in results),
+               "retries": sum(r["usage"]["retries"] for r in results),
+               "left_for_builders": sum(len(r["left_for_builders"]) for r in results)}
+    quality = (summary["planned"] == summary["posts"] and not summary["unsupported_figures"] and not summary["missing_elements"]
+               and summary["avg_calls"] <= 2 and summary["max_calls"] <= 3)
+    measured = bool(providers) and all(t["state"] == "measured" for t in providers.values())
+    # two verdicts (GPT review 2026-12-19): the plan is valid here; a publishable edition is the controlled trial's to show
+    summary["coordinator_verdict"] = "PASS" if quality else "FAIL"
+    summary["consumption"] = "measured" if measured else "incomplete — not a PASS until every call is read"
+    summary["production_verdict"] = "not run (plan-only benchmark; the controlled end-to-end trial gives it)"
+    summary["verdict"] = "PASS" if quality and measured else "FAIL"
+    (out / "report.json").write_text(json.dumps({"summary": summary, "label": os.environ.get("RM_BENCH_LABEL", ""), "posts": results}, ensure_ascii=False, indent=1) + "\n")
     print(f"BENCH {summary['verdict']} · {summary['planned']}/{summary['posts']} planned · {summary['unsupported_figures']} "
           f"unsupported figures · {summary['missing_elements']} missing elements · avg {summary['avg_calls']} / max "
-          f"{summary['max_calls']} calls · {summary['session_pct_per_post']} % of a session a post → {out}")
+          f"{summary['max_calls']} calls · " + " · ".join(
+              f"{prov} {t['per_post'] if t['per_post'] is not None else '?'} % a post ({t['state']})" for prov, t in providers.items())
+          + f" → {out}")
     return summary
+
+
+def ledger(*dirs):
+    """every benchmark run's consumption in one table (GPT review 2026-12-19, C: Batch A was 5 + 4 + 2 = 11 % of a session,
+    not the 9 % first reported). Reads each run's report.json, old (one Claude figure) and new (by provider) alike."""
+    runs = {}
+    for d in dirs:
+        for f in sorted(Path(d).glob("*/report.json")):
+            rep = json.loads(f.read_text())
+            s = rep["summary"]
+            prov = s.get("providers") or {"claude": {"session_pct": s.get("session_pct"), "calls": sum(p["calls"] for p in rep["posts"]),
+                                                     "state": "measured" if all(p["usage"].get("session_pct_known", True)
+                                                                                for p in rep["posts"]) else "partial"}}
+            runs[s["run"]] = {"run": s["run"], "label": rep.get("label", ""), "posts": [p["slug"] for p in rep["posts"]],
+                              "verdicts": [p["verdict"] for p in rep["posts"]], "verdict": s["verdict"], "providers": prov,
+                              "calls": sum(p["calls"] for p in rep["posts"]), "failed": s.get("failed_calls", 0),
+                              "fallbacks": s.get("fallbacks", 0), "retries": s.get("retries", 0)}
+    rows = sorted(runs.values(), key=lambda r: r["run"])
+    total = {}
+    for r in rows:
+        for prov, p in r["providers"].items():
+            t = total.setdefault(prov, {"session_pct": 0.0, "posts": 0, "calls": 0, "state": "measured"})
+            t["session_pct"] += p.get("session_pct") or 0
+            t["posts"] += len(r["posts"])
+            t["calls"] += p.get("calls") or 0
+            if p.get("state") != "measured":
+                t["state"] = "partial (a run had unread calls: the total is a lower bound)"
+    lines = ["# Coordinator benchmark ledger", "", "Generated by `python3 engine/editorial_coordinator.py ledger`. Session % is each "
+             "call's own before/after reading of the 5-hour window (whole-percent readings: ±1 % a call). Claude and Codex are never "
+             "added together.", "", "| run | label | posts | verdicts | calls | Claude % | Codex % | failed | fallbacks | retries |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    def cell(p):
+        if not p:
+            return "—"
+        v = p.get("session_pct")
+        return ("?" if v is None else f"{v:g}") + ("" if p.get("state") == "measured" else f" ({p.get('state')})")
+    for r in rows:
+        lines.append(f"| {r['run']} | {r['label']} | {', '.join(r['posts'])} | {', '.join(r['verdicts'])} | {r['calls']} | "
+                     f"{cell(r['providers'].get('claude'))} | {cell(r['providers'].get('codex'))} | {r['failed']} | "
+                     f"{r['fallbacks']} | {r['retries']} |")
+    lines += ["", "Totals: " + " · ".join(f"{prov} {t['session_pct']:g} % of a session over {t['posts']} post-runs, {t['calls']} calls"
+                                           f" ({t['state']})" for prov, t in total.items())]
+    return "\n".join(lines) + "\n", total
 
 
 def regression(run_dir):
@@ -596,7 +787,7 @@ def regression(run_dir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["brief", "run", "bench"])
+    ap.add_argument("cmd", choices=["brief", "run", "bench", "ledger"])
     ap.add_argument("slugs", nargs="+")
     ap.add_argument("--force", action="store_true", help="run while the switch is off")
     ap.add_argument("--run-id")
@@ -605,6 +796,10 @@ def main():
         text = prompt_for(a.slugs[0])
         print(text)
         print(f"\n[{len(text):,} chars ≈ {len(text) // 4:,} tokens · one bare call, no tools, no CLAUDE.md]", file=sys.stderr)
+        return
+    if a.cmd == "ledger":            # ledger <run dirs…>: e.g. studio/benchmarks/coordinator/history + the bench branch's runs
+        text, _ = ledger(*a.slugs)
+        print(text, end="")
         return
     if a.cmd == "bench":
         sys.exit(0 if bench(a.slugs, a.run_id)["verdict"] == "PASS" else 1)

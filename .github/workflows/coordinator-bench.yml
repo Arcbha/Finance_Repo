@@ -1,9 +1,12 @@
 name: Coordinator benchmark
 # Phase 7 P1D (editor + GPT + Claude, 2026-12-19): the editorial coordinator replays past editions from their own notes on
 # scratch copies (engine/editorial_coordinator.py bench). Nothing of the posts or the production ledgers changes; the report,
-# plans and recorded responses go to the coordinator-bench branch. Each Claude call's session % is read before and after.
-# Start it by merging studio/benchmarks/coordinator/requests/<name>.json {"slugs": [...], "order": "claude-sonnet"} into main,
-# or from the Actions tab.
+# plans and recorded responses go to the coordinator-bench branch, with LEDGER.md (every run's consumption, Claude and Codex apart).
+# Start it by merging studio/benchmarks/coordinator/requests/<name>.json {"slugs": [...], "order": "sol" | "claude-sonnet",
+# "label": "…"} into main, or from the Actions tab.
+# Sol (GPT review 2026-12-19, A): the Codex login comes from CODEX_AUTH_JSON, a login Codex refreshes is saved back by its own step
+# (RM_SECRETS_TOKEN only there), and a Sol run holds the rm-codex-account lock that build-now holds, so two jobs never spend or
+# rotate the same refresh token at once and the 5-hour readings before/after each call are this run's alone.
 on:
   push:
     branches: [main]
@@ -15,25 +18,64 @@ on:
         required: true
         type: string
       order:
-        description: Planner order (claude-sonnet while the Codex login is expired)
+        description: Planner order (sol, claude-sonnet, or both comma separated)
         required: true
-        default: claude-sonnet
+        default: sol
+        type: string
+      label:
+        description: A short label for the ledger
+        required: false
         type: string
 permissions:
   contents: write
-concurrency:
-  group: coordinator-bench
-  queue: max
 jobs:
-  bench:
+  request:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    outputs:
+      slugs: ${{ steps.read.outputs.slugs }}
+      order: ${{ steps.read.outputs.order }}
+      label: ${{ steps.read.outputs.label }}
     steps:
       - uses: actions/checkout@v4
         with:
           lfs: false
           fetch-depth: 2
+          sparse-checkout: studio/benchmarks/coordinator/requests
+      - id: read
+        env:
+          IN_ORDER: ${{ inputs.order }}
+          IN_SLUGS: ${{ inputs.slugs }}
+          IN_LABEL: ${{ inputs.label }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$IN_SLUGS" ]; then
+            printf 'slugs=%s\norder=%s\nlabel=%s\n' "$IN_SLUGS" "$IN_ORDER" "$IN_LABEL" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          req=$(git diff --name-only "$BEFORE" HEAD -- 'studio/benchmarks/coordinator/requests/*.json' 2>/dev/null | tail -1)
+          [ -n "$req" ] || req=$(ls -t studio/benchmarks/coordinator/requests/*.json | head -1)
+          python3 - "$req" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, re, sys
+          r = json.load(open(sys.argv[1]))
+          slugs = [s for s in r["slugs"] if re.fullmatch(r"[a-z0-9][a-z0-9-]*", s)]
+          order = r.get("order", "sol")
+          assert re.fullmatch(r"(sol|claude-sonnet)(,(sol|claude-sonnet))?", order), order
+          print("slugs=" + " ".join(slugs))
+          print("order=" + order)
+          print("label=" + re.sub(r"[^\w ·.,:()+/-]", "", r.get("label", ""))[:80])
+          PY
+          cat "$GITHUB_OUTPUT"
+  bench:
+    needs: request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    concurrency:
+      group: ${{ contains(needs.request.outputs.order, 'sol') && 'rm-codex-account' || 'coordinator-bench' }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -41,40 +83,59 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q pillow
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+      - name: Install Claude Code and Codex
+        env:
+          ORDER: ${{ needs.request.outputs.order }}
+        run: |
+          case "$ORDER" in *claude*) npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version ;; esac
+          case "$ORDER" in *sol*) npm install -g @openai/codex >/dev/null 2>&1 && codex --version ;; esac
       - name: Replay the editions
         env:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
           CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
-          IN_ORDER: ${{ inputs.order }}
-          IN_SLUGS: ${{ inputs.slugs }}
-          BEFORE: ${{ github.event.before }}
+          CODEX_AUTH_JSON: ${{ contains(needs.request.outputs.order, 'sol') && secrets.CODEX_AUTH_JSON || '' }}
+          RM_COORD_ORDER: ${{ needs.request.outputs.order }}
+          RM_BENCH_LABEL: ${{ needs.request.outputs.label }}
+          SLUGS: ${{ needs.request.outputs.slugs }}
         run: |
           set +e
-          if [ -n "$IN_SLUGS" ]; then SLUGS="$IN_SLUGS"; export RM_COORD_ORDER="$IN_ORDER"
-          else   # the request files this push added or changed
-            req=$(git diff --name-only "$BEFORE" HEAD -- 'studio/benchmarks/coordinator/requests/*.json' 2>/dev/null | tail -1)
-            [ -n "$req" ] || req=$(ls -t studio/benchmarks/coordinator/requests/*.json | head -1)
-            SLUGS=$(python3 -c 'import json,sys;print(" ".join(json.load(open(sys.argv[1]))["slugs"]))' "$req")
-            export RM_COORD_ORDER=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("order","claude-sonnet"))' "$req")
-          fi
           echo "slugs: $SLUGS · order: $RM_COORD_ORDER"
           python3 engine/editorial_coordinator.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
           echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
           exit 0
+      - name: Save the refreshed Codex login
+        if: always() && contains(needs.request.outputs.order, 'sol')
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
       - name: Save the results to the coordinator-bench branch
         if: always()
         run: |
           dir="studio/benchmarks/coordinator/run-${{ github.run_id }}"
           [ -d "$dir" ] || { echo "no results"; exit 0; }
           cp -r "$dir" "$RUNNER_TEMP/results"
+          cp engine/editorial_coordinator.py "$RUNNER_TEMP/ec.py"
+          cp -r studio/benchmarks/coordinator/history "$RUNNER_TEMP/history"
           git config user.name "rm-bench"; git config user.email "rm-bench@users.noreply.github.com"
           if git fetch --depth=1 origin coordinator-bench; then git checkout -f -B coordinator-bench FETCH_HEAD   # keeps every earlier run
           else git checkout --orphan coordinator-bench && git rm -rq --cached . >/dev/null 2>&1; fi
           mkdir -p "$(dirname "$dir")" && rm -rf "$dir" && cp -r "$RUNNER_TEMP/results" "$dir"
-          git add "$dir" && git commit -qm "coordinator bench run-${{ github.run_id }}" && \
+          # the ledger: Batch A from main's history plus every run on this branch (the script only reads report.json files)
+          (cd "$GITHUB_WORKSPACE" && python3 - "$RUNNER_TEMP/ec.py" "$RUNNER_TEMP/history" studio/benchmarks/coordinator \
+             > studio/benchmarks/coordinator/LEDGER.md <<'PY'
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location("ec_ledger", sys.argv[1])
+          src = open(sys.argv[1]).read()
+          start, end = src.index("def ledger("), src.index("def regression(")
+          ns = {"Path": __import__("pathlib").Path, "json": __import__("json")}
+          exec(src[start:end], ns)
+          print(ns["ledger"](*sys.argv[2:])[0], end="")
+          PY
+          ) || echo "ledger not written"
+          git add "$dir" studio/benchmarks/coordinator/LEDGER.md && git commit -qm "coordinator bench run-${{ github.run_id }}" && \
             git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" coordinator-bench
           cat "$RUNNER_TEMP/bench.txt" >> "$GITHUB_STEP_SUMMARY"
+          cat studio/benchmarks/coordinator/LEDGER.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

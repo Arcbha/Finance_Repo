@@ -188,6 +188,15 @@ def run_astra(directory, slug, role, model, brief, env):
         return result.read_text()
 
 
+def coordinator_planned(slug):
+    """the post's carousel.json was planned by engine/editorial_coordinator.py (its lines are written)"""
+    f = ROOT / "studio/carousels" / slug / "carousel.json"
+    try:
+        return json.loads(f.read_text()).get("plannedBy") == "editorial-coordinator"
+    except (OSError, ValueError):
+        return False
+
+
 def worker_route():
     """studio/model-routing.json primary.workers: who does the build stages (editor 2026-12-17: Claude Haiku)"""
     primary = json.loads((ROOT / "studio/model-routing.json").read_text()).get("primary") or {}
@@ -319,6 +328,11 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"error": "Use the registered Codex agent for that role."}
         if not isinstance(brief, str) or not brief.strip() or len(brief) > 15_000:
             return {"error": "Pass a stage brief of up to 15,000 characters."}
+        if role == "storyteller" and self.carousel_job and not self.carousel_edit and coordinator_planned(self.slug):
+            # Phase 7 (GPT review 2026-12-19): a coordinator plan already holds every line — no second words call
+            return {"model": "editorial-coordinator", "result": (
+                "No storyteller call: the editorial coordinator already wrote every headline, dek, follow line and the structure "
+                "(carousel.json plannedBy editorial-coordinator). Fix only a line preflight or the desk-editor names, yourself.")}
         if role == "cold-reader":       # the fresh reader (E-105): only the slide images, no house rules, no words-role brief
             pass
         elif config.get("words"):       # Claude writes the words (editor 2026-12-09); one call per batch of lines
