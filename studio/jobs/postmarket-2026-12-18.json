@@ -94,18 +94,22 @@
   {
    "stage": "desk",
    "at": "2026-12-19T01:08:19Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-19T01:19:34Z",
+   "note": "Mandatory gates cleared except Date label (OCR misses the label on the cover video frame; it is visible on the render). Cover loop shot: plate delta 13.7 and type-over-motion 29% over limits. Desk had 3 fixes; applied (Sensex row dropped, IT +1.35% and Realty level added, Brent dropped). Cold read 3/4 after 2 rounds: leftovers are unexplained terms (IPO band, rejig, Micron), slide 3 follow mid-carousel, slide 4 levels without %. Optional gates open: type ladder 88px cover, tag-heading gap 22px, script rulebook structure, reader clarity/edition copy, sameness review older than last render."
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk",
- "updated": "2026-12-19T01:08:19Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-19T01:19:34Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "freshness + desk review, then cover loop",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,

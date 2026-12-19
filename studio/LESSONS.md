@@ -20,8 +20,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Cover moves — failed in 10 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** postmarket-2026-12-18 — slide 1 is a still
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].clip.src` → studio/posters/premarket-2026-12-18-cover/loop.mp4; `slides[3].dek` → For memory-chip stock holders, Micron's weak outlook cooled the rally after the ; `slides[6].fact` → Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% 
 - **Cleared before** on midday-2026-12-18 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/midday-2026-12-18-cover/loop.mp4; `slides[0].clip.to` → 4
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-18-cover/loop.mp4; `slides[0].clip.to` → 4
 
 ## Edition copy — failed in 10 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
@@ -31,9 +31,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** postmarket-2026-12-18 — no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)
+- **Last seen:** postmarket-2026-12-18 — review is older than the latest render — review again
 - **Cleared before** on midday-2026-12-17 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on midday-2026-12-17 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[1].heading` → Indian stock investors: Nifty 50 and Nifty Bank rose Friday; `slides[1].marketMoves.Sensex.cite`; `slides[1].marketMoves.Sensex.open`; `slides[1].marketMoves.Sensex.value`
 
 ## Spacing — failed in 10 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
@@ -44,8 +44,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Headline + dek — failed in 9 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
 - **Last seen:** postmarket-2026-12-18 — slide 3: a dek sentence of 19 words (≤ 16: a child reads it in one breath); slide 5: a dek sentence of 17 words (≤ 16: a child reads it in one breath)
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. Nifty may rise.; `slides[1].dek` → For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher ; `slides[2].fact` → Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains.; `slides[3].dek` → For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[1].dek` → For Indian stock investors, Friday's gains still left the week lower. The fear g; `slides[1].heading` → Indian stock investors: Nifty 50 rose 0.27% Friday, lost 0.75% for the week; `slides[2].bullets[0]` → **Nifty IT:** the first rise in seven sessions, after six straight falls; `slides[2].bullets[0].text`
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].dek` → If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.; `slides[2].heading` → Nifty IT stocks rose for the first time in seven sessions; `slides[4].dek` → Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.
 
 ## Follow on slide 3 — failed in 9 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
@@ -165,8 +165,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Writing — failed in 5 of the last 10 posts
 - **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
 - **Last seen:** postmarket-2026-12-18 — named, one home, no gloss · slide 3: the slide opens on ‘IT’ — name the thing first (‘IT stocks rose for the first time in seven session’)
-- **Cleared before** on midday-2026-12-17 by changing: `slides[3].items[0]` → Gold worth ₹100 backs a ₹75 loan (illustration).; `slides[3].items[2]` → The loan is now 83% of the gold's value, above its cap.; `slides[4].dek` → A gold fall leaves each loan lenders hold with less backing against the cap.; `slides[6].copy[0]` → Each loan lenders hold rests on the gold pledged for it.
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[2].fact` → Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag; `slides[2].rows[1].name` → Philadelphia semis index, second day; `slides[2].rows[1].value` → Up again
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].dek` → If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.; `slides[2].heading` → Nifty IT stocks rose for the first time in seven sessions; `slides[4].dek` → Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.
 
 ## Figures cited — failed in 4 of the last 10 posts
 - **Last seen:** postmarket-2026-12-18 — no source: 0.75%, 0.27%  → data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)
@@ -219,3 +219,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** postmarket-2026-12-18 — cover (slide 1): no "18 December · Close" on the render
 - **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
+
+## Loop type clear — failed in 3 of the last 10 posts
+- **Last seen:** postmarket-2026-12-18 — type over motion 0.288
+- **Cleared before** on premarket-2026-12-16-cover by changing: `motion.review` → pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, 
+- **Cleared before** on evening-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`

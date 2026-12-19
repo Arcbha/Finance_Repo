@@ -569,9 +569,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-18/01.jpg",
-     "full": "studio/carousels/postmarket-2026-12-18/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-18/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-18/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-18/out/01.mp4"
     },
     {
      "type": "image",
@@ -610,7 +611,7 @@
     }
    ],
    "caption": "Nifty rose 0.27% on Friday but still lost 0.75% on the week.\n\nPSU banks jumped 3.13%, Atomberg listed 40% above its IPO price, and foreign funds bought ₹4,126 crore.\n\nWatch the Sensex rejig on 21 December.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
-   "rendered": "2026-12-19T01:06:23Z",
+   "rendered": "2026-12-19T01:18:54Z",
    "created": "2026-12-18T22:04:57Z",
    "coverOptions": {
     "poster": "postmarket-2026-12-18-cover",

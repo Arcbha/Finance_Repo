@@ -56,6 +56,11 @@
     "swipe": "#FFFFFF",
     "wmBg": "#E2F2EE",
     "swipeBg": "#465063"
+   },
+   "clip": {
+    "src": "studio/posters/postmarket-2026-12-18-cover/loop.mp4",
+    "from": 0,
+    "to": 4
    }
   },
   {
@@ -67,7 +72,7 @@
    "component": "LOCK-IN",
    "who": "Indian equity investors",
    "cite": "n50cl",
-   "heading": "Indian stock investors: Nifty 50, Sensex, Nifty Bank rose Friday",
+   "heading": "Indian stock investors: Nifty 50 and Nifty Bank rose Friday",
    "dek": "For Indian stock investors, Friday's gains still left the week lower. The fear gauge also fell, showing calmer sentiment.",
    "block": "rows",
    "rows": [
@@ -75,11 +80,6 @@
      "name": "Nifty 50 index",
      "value": "25,728.55",
      "note": "+0.27% vs previous close"
-    },
-    {
-     "name": "Sensex index",
-     "value": "83,912.12",
-     "note": "BSE close, 18 December"
     },
     {
      "name": "Nifty Bank index",
@@ -135,11 +135,6 @@
      "value": 25728.55,
      "cite": "n50cl"
     },
-    "Sensex": {
-     "open": 83825.4,
-     "value": 83912.12,
-     "cite": "n50cl"
-    },
     "Bank Nifty": {
      "previousClose": 63579.75,
      "value": 63909.6,
@@ -174,8 +169,8 @@
    "cite": "nit",
    "block": "bullets",
    "follow": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
-   "heading": "IT stocks rose for the first time in seven sessions",
-   "dek": "If you hold IT stocks: the IT sector ended a six-day slide and helped the Nifty 50 close higher.",
+   "heading": "Nifty IT stocks rose for the first time in seven sessions",
+   "dek": "If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.",
    "picture": {
     "subject": "an empty IT-park office floor, rows of dark desks and a single lit monitor",
     "kind": "place",
@@ -184,7 +179,7 @@
    },
    "factNote": "Public-sector banks drove the day: Nifty PSU Bank rose 3.13% to 9,575.10, the best sector on the board.",
    "bullets": [
-    "**Nifty IT:** the first rise in seven sessions, after six straight falls",
+    "**Nifty IT:** up 1.35% to 32,692.70, the first rise in seven sessions",
     "**Index:** its bounce helped the Nifty 50 end Friday higher",
     "**Who it affects:** people who hold IT stocks"
    ],
@@ -243,7 +238,7 @@
     {
      "name": "Nifty Realty",
      "value": "929.70",
-     "note": "-1.83%, worst sector"
+     "note": "-1.83% from the prior close, worst sector"
     },
     {
      "name": "Nifty Private Bank",
@@ -286,21 +281,12 @@
    "who": "Atomberg Technologies and its new shareholders",
    "cite": "atom",
    "heading": "Atomberg closed its first day 40% above its IPO band",
-   "dek": "Investors who bought Atomberg shares at ₹127 saw ₹178.07 at the close of its first trading day.",
+   "dek": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.",
    "block": "numbered",
    "items": [
-    {
-     "value": "+40.21%",
-     "text": "Atomberg's close of ₹178.07 against its ₹127 IPO band"
-    },
-    {
-     "value": "31%",
-     "text": "the premium at which it listed"
-    },
-    {
-     "value": "₹178.07",
-     "text": "the closing price on its first day"
-    }
+    "Atomberg's close of ₹178.07 against its ₹127 IPO band",
+    "the premium at which it listed",
+    "the closing price on its first day"
    ],
    "fact": "Atomberg Technologies listed and closed its debut day on 18 December at 178.07 (NSE sec_bhavdata_full_18122026.csv), 40.21% above its 127 IPO band; Business Standard and YourStory report the stock listed at a 31% premium and closed 40% higher than the issue price. The debut day was its first session on the exchanges.",
    "picture": {
@@ -340,26 +326,10 @@
    "dek": "If you own these names: Krsnaa rose 15.39% and Waaree Energies fell 8.28%.",
    "block": "numbered",
    "items": [
-    {
-     "value": "+3.02%",
-     "text": "IndusInd Bank, after the RBI let Kotak Mahindra Bank buy up to 9.99%"
-    },
-    {
-     "value": "+7.79%",
-     "text": "Urban Company, a record close of ₹206.25 with no news trigger"
-    },
-    {
-     "value": "+15.39%",
-     "text": "Krsnaa Diagnostics, the best of these, closing at ₹584.85"
-    },
-    {
-     "value": "−8.28%",
-     "text": "Waaree Energies, a 52-week low at ₹2,119.00 after a scheme update"
-    },
-    {
-     "value": "+2.00%",
-     "text": "Shriram Finance, which joins the Sensex on 21 December as Trent leaves"
-    }
+    "IndusInd Bank, after the RBI let Kotak Mahindra Bank buy up to 9.99%",
+    "Urban Company, a record close of ₹206.25 with no news trigger",
+    "Krsnaa Diagnostics, the best of these, closing at ₹584.85",
+    "Waaree Energies, a 52-week low at ₹2,119.00 after a scheme update"
    ],
    "fact": "Moves in the news on 18 December (NSE sec_bhavdata_full_18122026.csv; second outlet): Kotak Mahindra Bank got the RBI's 18 December letter to buy up to 9.99% of IndusInd Bank, IndusInd closed 1,015.45, +3.02% (Mint, ET); Urban Company closed at a record 206.25, +7.79%, the most in the Nifty 500, on 31.2 million shares, 4.52x its weekly average, +54% this year, with no trigger (Mint, NSE); Krsnaa Diagnostics closed 584.85, +15.39%, the day's best among these names (Moneycontrol 'rise up to 16%'); Waaree Energies closed 2,119.00, -8.28%, a 52-week low after a PM Surya Ghar update (Mint 'crashes 8.36%'); Shriram Finance +2.00% in and Trent -0.78% out of the Sensex from 21 December (NSE, Mint). Crude Brent $88.19, -1.64% from 89.66 on 17 December (Yahoo BZ=F), and the rupee 92.3050, low 92.4875 (ET; Reuters 92.295).",
    "picture": {
@@ -399,21 +369,10 @@
    "dek": "If you trade the open on Monday: domestic funds sold ₹151 crore on provisional data.",
    "block": "bullets",
    "bullets": [
-    {
-     "text": "**Flows:** foreign funds bought ₹4,126 crore, domestic funds sold ₹151 crore, provisional"
-    },
-    {
-     "text": "**Rupee:** closed at 92.3050 per dollar"
-    },
-    {
-     "text": "**Oil:** Brent fell 1.64% to $88.19"
-    },
-    {
-     "text": "**World:** Wall Street edged higher, while Micron fell 11% on its outlook"
-    },
-    {
-     "text": "**Next week:** Sensex rejig on 21 December, Vedanta Aluminium buyback board on 22 December"
-    }
+    "**Flows:** foreign funds bought ₹4,126 crore, domestic funds sold ₹151 crore, provisional",
+    "**Rupee:** closed at 92.3050 per dollar",
+    "**World:** Wall Street edged higher, while Micron fell 11% on its outlook",
+    "**Next week:** Sensex rejig on 21 December, Vedanta Aluminium buyback board on 22 December"
    ],
    "fact": "Flows on 18 December (Financial Express, CNBC-TV18): FII bought 4,126 crore provisional, DII sold 151 crore. Crude Brent $88.19, -1.64% from 89.66 on 17 December (Yahoo BZ=F); rupee 92.3050, low 92.4875 (ET; Reuters 92.295). Wall Street edged higher, Micron fell -11% on its outlook and dragged AI names, Asia mixed (ET, Mint). Next week: Sensex rejig from 21 December, IPOs of Sagar Defence, Krishna Buildspace and Supreet Chemicals with APPL Containers Day 2 at 3.73x, Vedanta Aluminium buyback board meeting 22 December (NSE, Mint).",
    "picture": {

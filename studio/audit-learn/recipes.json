@@ -3147,19 +3147,6 @@
  ],
  "Cover moves": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T18:10:05Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/evening-2026-12-16-cover/loop.mp4"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:29:57Z",
@@ -3245,20 +3232,32 @@
      "to": "4"
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:15:05Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].clip.from",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/postmarket-2026-12-18-cover/loop.mp4"
+    },
+    {
+     "path": "slides[0].clip.to",
+     "from": null,
+     "to": "4"
+    }
+   ]
   }
  ],
  "Sameness review": [
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T06:33:28Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-17",
    "kind": "carousel",
@@ -3300,6 +3299,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:09:20Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "slides[1].heading",
+     "from": "Indian stock investors: Nifty 50, Sensex, Nifty Bank rose Friday",
+     "to": "Indian stock investors: Nifty 50 and Nifty Bank rose Friday"
+    },
+    {
+     "path": "slides[1].marketMoves.Sensex.cite",
+     "from": "n50cl",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.Sensex.open",
+     "from": "83825.4",
+     "to": null
+    },
+    {
+     "path": "slides[1].marketMoves.Sensex.value",
+     "from": "83912.12",
+     "to": null
+    },
+    {
+     "path": "slides[1].rows[1].name",
+     "from": "Sensex index",
+     "to": "Nifty Bank index"
+    },
+    {
+     "path": "slides[1].rows[1].note",
+     "from": "BSE close, 18 December",
+     "to": "+0.52% vs previous close"
+    },
+    {
+     "path": "slides[1].rows[1].value",
+     "from": "83,912.12",
+     "to": "63,909.60"
+    },
+    {
+     "path": "slides[1].rows[2].name",
+     "from": "Nifty Bank index",
+     "to": "India VIX"
+    },
+    {
+     "path": "slides[1].rows[2].note",
+     "from": "+0.52% vs previous close",
+     "to": "−5.44% vs previous close"
+    },
+    {
+     "path": "slides[1].rows[2].value",
+     "from": "63,909.60",
+     "to": "13.39"
+    },
+    {
+     "path": "slides[1].rows[3].name",
+     "from": "India VIX",
+     "to": null
+    },
+    {
+     "path": "slides[1].rows[3].note",
+     "from": "−5.44% vs previous close",
+     "to": null
     }
    ]
   }
@@ -7434,24 +7501,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T18:00:10Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "Gold loans are 92% of Muthoot's loan book and 53% of IIFL's.",
-     "to": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
-     "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:21:35Z",
    "changed": 1,
    "changes": [
@@ -7578,6 +7627,29 @@
      "path": "slides[3].heading",
      "from": "PSU banks and pharma led; realty and private banks lagged",
      "to": "Sector indices: PSU banks and pharma rose, realty and private banks fell"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:11:45Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].dek",
+     "from": "If you hold IT stocks: the IT sector ended a six-day slide and helped the Nifty ",
+     "to": "If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "IT stocks rose for the first time in seven sessions",
+     "to": "Nifty IT stocks rose for the first time in seven sessions"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "Investors who bought Atomberg shares at ₹127 saw ₹178.07 at the close of its fir",
+     "to": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close."
     }
    ]
   }
@@ -9363,6 +9435,29 @@
      "path": "slides[2].rows[1].value",
      "from": "+7%",
      "to": "Up again"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:11:45Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].dek",
+     "from": "If you hold IT stocks: the IT sector ended a six-day slide and helped the Nifty ",
+     "to": "If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "IT stocks rose for the first time in seven sessions",
+     "to": "Nifty IT stocks rose for the first time in seven sessions"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "Investors who bought Atomberg shares at ₹127 saw ₹178.07 at the close of its fir",
+     "to": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close."
     }
    ]
   }
