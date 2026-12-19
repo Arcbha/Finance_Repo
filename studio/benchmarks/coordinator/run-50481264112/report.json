@@ -1,0 +1,113 @@
+{
+ "summary": {
+  "run": "run-50481264112",
+  "prompt_version": "2c1e8dd7e5fd",
+  "order": [
+   "sol"
+  ],
+  "posts": 2,
+  "planned": 1,
+  "unsupported_figures": 0,
+  "missing_elements": 1,
+  "avg_calls": 2.0,
+  "max_calls": 3,
+  "providers": {
+   "codex": {
+    "calls": 4,
+    "read": 4,
+    "session_pct": 2.0,
+    "state": "measured",
+    "posts": 2,
+    "below_step": 2,
+    "per_post": 1.0
+   }
+  },
+  "tokens": {
+   "input": 26448,
+   "cache_read": 36864,
+   "cache_write": 0,
+   "output": 7374
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "left_for_builders": 0,
+  "coordinator_verdict": "FAIL",
+  "consumption": "measured",
+  "production_verdict": "not run (plan-only benchmark; the controlled end-to-end trial gives it)",
+  "verdict": "FAIL"
+ },
+ "label": "B1 · Sol · Batch A editions",
+ "posts": [
+  {
+   "slug": "postmarket-2026-12-18",
+   "verdict": "PASS",
+   "calls": 1,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 1,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 5496,
+    "cache_read": 9216,
+    "cache_write": 0,
+    "output": 3026,
+    "seconds": 66,
+    "providers": {
+     "codex": {
+      "calls": 1,
+      "read": 1,
+      "session_pct": 1.0,
+      "readings": [
+       "measured"
+      ],
+      "below_step": 0,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": []
+  },
+  {
+   "slug": "midday-2026-12-19",
+   "verdict": "FAIL",
+   "calls": 3,
+   "unsupported_figures": 0,
+   "missing_elements": 1,
+   "problems": [
+    "slides: must be exactly n = 1..8, in order"
+   ],
+   "error": null,
+   "usage": {
+    "calls": 3,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 20952,
+    "cache_read": 27648,
+    "cache_write": 0,
+    "output": 4348,
+    "seconds": 96,
+    "providers": {
+     "codex": {
+      "calls": 3,
+      "read": 3,
+      "session_pct": 1.0,
+      "readings": [
+       "measured",
+       "measured",
+       "measured"
+      ],
+      "below_step": 2,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": []
+  }
+ ]
+}

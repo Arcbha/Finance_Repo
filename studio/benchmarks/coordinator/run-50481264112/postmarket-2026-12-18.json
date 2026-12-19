@@ -1,0 +1,307 @@
+{
+ "slug": "postmarket-2026-12-18",
+ "verdict": "PASS",
+ "calls": 1,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 1,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 5496,
+  "cache_read": 9216,
+  "cache_write": 0,
+  "output": 3026,
+  "seconds": 66,
+  "providers": {
+   "codex": {
+    "calls": 1,
+    "read": 1,
+    "session_pct": 1.0,
+    "readings": [
+     "measured"
+    ],
+    "below_step": 0,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "n50cl",
+    "why": "Shows how the benchmark recovered during Friday's session."
+   },
+   {
+    "key": "n50wk",
+    "why": "Puts Friday's recovery into perspective against the weekly loss."
+   },
+   {
+    "key": "psubk",
+    "why": "Identifies a major sector behind the market recovery."
+   },
+   {
+    "key": "fii",
+    "why": "Reveals opposing buying and selling activity among large investors."
+   },
+   {
+    "key": "rejig",
+    "why": "Changes the companies held by funds tracking the Sensex."
+   }
+  ],
+  "structure": {
+   "HOOK": "Nifty rises on Friday",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "Nifty investors gained on Friday but lost ground over the week."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "Government-owned bank shares supplied a strong push during a modest market recovery."
+   },
+   "REHOOK 1": "Foreign investors kept buying Indian shares.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Large investors traded in opposite directions ahead of a change in Sensex membership."
+   },
+   "CLOSING": "For Nifty investors, Friday's recovery only softened the weekly loss.",
+   "CTA": "Follow The Rupee Magazine for Monday's market moves."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "n50cl",
+    "who": "Nifty investors",
+    "heading": "Nifty rises on Friday",
+    "dek": "Nifty investors saw the index close at 25,728.55, up 0.27% vs previous close.",
+    "block": "para",
+    "copy": [
+     "The Nifty tracks some of India's largest listed companies."
+    ],
+    "picture": {
+     "subject": "Nifty trading screen",
+     "kind": "object",
+     "why": "Shows the benchmark behind Friday's market recovery."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "n50wk",
+    "who": "Nifty investors",
+    "heading": "Nifty ends the week lower",
+    "dek": "Nifty investors gained on Friday but lost ground over the week.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Friday",
+      "value": "Higher",
+      "note": "Compared with Thursday's close"
+     },
+     {
+      "name": "Full week",
+      "value": "−0.75%",
+      "note": "Vs last week's close"
+     }
+    ],
+    "picture": {
+     "subject": "Stock market trading chart across the week",
+     "kind": "object",
+     "why": "Illustrates the difference between a daily recovery and a weekly loss."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "psubk",
+    "who": "Government-owned bank shareholders",
+    "heading": "Government-owned banks power Friday's recovery",
+    "dek": "Government-owned bank shareholders saw their sector rise much faster than the wider market.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "PSU bank index",
+      "value": "9,575.10",
+      "note": "Friday's closing level"
+     },
+     {
+      "name": "Daily gain",
+      "value": "+3.13%",
+      "note": "Vs previous close"
+     }
+    ],
+    "picture": {
+     "subject": "Government-owned bank branch",
+     "kind": "place",
+     "why": "Makes the banking sector behind the recovery familiar to the reader."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "fii",
+    "who": "Foreign investors",
+    "heading": "Foreign investors kept buying Indian shares.",
+    "dek": "Foreign investors bought more Indian shares than they sold again on Friday.",
+    "block": "para",
+    "copy": [
+     "When the value of purchases exceeds sales, investors are called net buyers."
+    ],
+    "picture": {
+     "subject": "Indian equity trading terminal",
+     "kind": "object",
+     "why": "Connects overseas investment activity with the Indian share market."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "fii",
+    "who": "Domestic institutional investors",
+    "heading": "Domestic funds sell as foreign funds buy",
+    "dek": "Domestic institutional investors sold more than they bought. Friday's trading totals are provisional.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Foreign institutional investors",
+      "value": "₹4,126 crore",
+      "note": "Net buying"
+     },
+     {
+      "name": "Domestic institutional investors",
+      "value": "₹151 crore",
+      "note": "Net selling"
+     }
+    ],
+    "picture": {
+     "subject": "Share market buy and sell order book",
+     "kind": "document",
+     "why": "Illustrates the opposing trades made by large investor groups."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "rejig",
+    "who": "Sensex fund investors",
+    "heading": "Shriram Finance replaces Trent in Sensex",
+    "dek": "Sensex fund investors will see a change in the index from 21 December.",
+    "block": "numbered",
+    "items": [
+     "Shriram Finance enters the Sensex.",
+     "Trent leaves the Sensex.",
+     "Funds tracking the Sensex adjust their share holdings to reflect the change."
+    ],
+    "picture": {
+     "subject": "Sensex constituent list",
+     "kind": "document",
+     "why": "Shows the company membership change affecting index-linked investments."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "n50wk",
+    "who": "Nifty investors",
+    "heading": "Nifty carries a weekly loss into Monday",
+    "dek": "For Nifty investors, Friday's recovery only softened the weekly loss.",
+    "block": "bullets",
+    "items": [
+     "Friday ended with a daily recovery.",
+     "The Nifty remained below last week's closing level."
+    ],
+    "picture": {
+     "subject": "Weekly Nifty closing chart",
+     "kind": "object",
+     "why": "Captures the broader market position heading into the next trading week."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "n50cl",
+    "who": "Nifty investors",
+    "heading": "Follow The Rupee Magazine for Monday's market moves.",
+    "dek": "Nifty investors have a fresh trading week ahead.",
+    "picture": {
+     "subject": "Stock exchange opening bell",
+     "kind": "object",
+     "why": "Connects the follow line with the upcoming trading session."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to see which sectors move your market.",
+   "last": "Follow The Rupee Magazine for Monday's market moves."
+  },
+  "caption": "The Nifty climbed on Friday, but the week tells a different story. Here's what moved your market before the weekend."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "Nifty lost the week; state-run banks rescued Friday",
+   "coordinator": "Nifty rises on Friday",
+   "published_dek": "Nifty slipped 0.75% this week, then rose 0.27% Friday as state-run banks led the rebound.",
+   "coordinator_dek": "Nifty investors saw the index close at 25,728.55, up 0.27% vs previous close."
+  },
+  {
+   "n": 2,
+   "published": "Indian stock investors: Nifty 50 and Nifty Bank rose Friday",
+   "coordinator": "Nifty ends the week lower",
+   "published_dek": "For Indian stock investors, Friday's gains still left the week lower. The fear gauge also fell, showing calmer sentiment.",
+   "coordinator_dek": "Nifty investors gained on Friday but lost ground over the week."
+  },
+  {
+   "n": 3,
+   "published": "Nifty IT stocks rose for the first time in seven sessions",
+   "coordinator": "Government-owned banks power Friday's recovery",
+   "published_dek": "If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.",
+   "coordinator_dek": "Government-owned bank shareholders saw their sector rise much faster than the wider market."
+  },
+  {
+   "n": 4,
+   "published": "PSU bank and pharma stocks rose while realty and private bank stocks fell",
+   "coordinator": "Foreign investors kept buying Indian shares.",
+   "published_dek": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%, the biggest moves among sector indices. Nifty Pharma gained 1.48% and Nifty Private Bank lost 0.46%.",
+   "coordinator_dek": "Foreign investors bought more Indian shares than they sold again on Friday."
+  },
+  {
+   "n": 5,
+   "published": "Atomberg closed its first day 40% above its IPO band",
+   "coordinator": "Domestic funds sell as foreign funds buy",
+   "published_dek": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.",
+   "coordinator_dek": "Domestic institutional investors sold more than they bought. Friday's trading totals are provisional."
+  },
+  {
+   "n": 6,
+   "published": "Kotak's RBI nod and Urban Company's record led the stocks in the news",
+   "coordinator": "Shriram Finance replaces Trent in Sensex",
+   "published_dek": "If you own these names: Krsnaa rose 15.39% and Waaree Energies fell 8.28%.",
+   "coordinator_dek": "Sensex fund investors will see a change in the index from 21 December."
+  },
+  {
+   "n": 7,
+   "published": "Foreign funds bought ₹4,126 crore as the week closed",
+   "coordinator": "Nifty carries a weekly loss into Monday",
+   "published_dek": "If you trade the open on Monday: domestic funds sold ₹151 crore on provisional data.",
+   "coordinator_dek": "For Nifty investors, Friday's recovery only softened the weekly loss."
+  },
+  {
+   "n": 8,
+   "published": "Nifty lost the week; PSU banks won Friday",
+   "coordinator": "Follow The Rupee Magazine for Monday's market moves.",
+   "published_dek": "One page on Friday's close, before Monday's open.",
+   "coordinator_dek": "Nifty investors have a fresh trading week ahead."
+  }
+ ]
+}

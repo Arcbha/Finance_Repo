@@ -1,0 +1,58 @@
+{
+ "slug": "midday-2026-12-19",
+ "verdict": "FAIL",
+ "calls": 3,
+ "unsupported_figures": 0,
+ "missing_elements": 1,
+ "problems": [
+  "slides: must be exactly n = 1..8, in order"
+ ],
+ "error": null,
+ "usage": {
+  "calls": 3,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 20952,
+  "cache_read": 27648,
+  "cache_write": 0,
+  "output": 4348,
+  "seconds": 96,
+  "providers": {
+   "codex": {
+    "calls": 3,
+    "read": 3,
+    "session_pct": 1.0,
+    "readings": [
+     "measured",
+     "measured",
+     "measured"
+    ],
+    "below_step": 2,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "fall_33",
+    "why": "Shows how much ground the stock has lost before index inclusion."
+   },
+   {
+    "key": "ftse_inclusion",
+    "why": "Index inclusion introduces demand from funds that track global markets."
+   },
+   {
+    "key": "passive_320",
+    "why": "Quantifies the potential demand from index funds."
+   },
+   {
+    "key": "buyback_dec22",
+    "why": "An upcoming board decision could create another source of demand."
+   }
+  ]
+ },
+ "compare": []
+}
