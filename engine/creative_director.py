@@ -220,6 +220,11 @@ def problems(reply, slug):
         out.append("cover_spec carries a hex: inks are color.json token names")
     kind = (re.match(r"(premarket|postmarket|midday|evening)", slug) or [None, ""])[1]
     out += cover_build.problems(spec, color, kind)
+    for o in spec.get("options") or []:                  # zero financial errors: a cover figure is a confirmed notes fact
+        _, missing = cover_build.cite_figures(o, slug)
+        if missing:
+            out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
+                       "figures from the confirmed facts above, as written there")
     offered = {a["src"] for a in offered_art(slug)}
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in spec.get("options") or []:

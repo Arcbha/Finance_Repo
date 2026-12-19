@@ -329,3 +329,23 @@ class SaturatedWindow(unittest.TestCase):
         self.assertEqual(c.delta(w(100), w(100), "session"), (None, False))      # C3: "0 %" with a full window
         self.assertEqual(c.delta(w(40), w(43), "session"), (3.0, False))
         self.assertEqual(c.delta(w(100), w(2, "2026-12-20T03:00:00+00:00"), "session"), (2.0, True))
+
+
+class CoverFigures(unittest.TestCase):
+    """dry run 2026-12-19: the engine-built cover failed only on 'Figures cited' and 'Picture resolution'"""
+
+    def test_figure_pattern_matches_the_gate(self):
+        import cover_build
+        import poster
+        self.assertEqual(cover_build.FIG.pattern, poster.NUM.pattern)
+
+    def test_cover_figures_cite_confirmed_facts(self):
+        import cover_build
+        slug = "evening-2026-12-19"
+        if not (cover_build.ROOT / f"studio/carousels/{slug}/notes.md").is_file():
+            self.skipTest("shipped post not in this checkout")
+        o = {"claim": {"lines": ["Essar Ports goes *inland*."]}, "dek": {"lines": ["about ₹8,000 crore, by its own estimate."]}}
+        cited, missing = cover_build.cite_figures(o, slug)
+        self.assertEqual((list(cited), missing), (["₹8,000 cr"], []))   # the gate's own token (poster.NUM reads "cr" in "crore")
+        o["dek"]["lines"] = ["about ₹9,100 crore"]
+        self.assertEqual(cover_build.cite_figures(o, slug)[1], ["₹9,100 cr"])

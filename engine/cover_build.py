@@ -327,6 +327,60 @@ def preflight(spec, color, slug=None):
     return out
 
 
+FIG = re.compile(r"[+−-]?[₹$€]\s?\d[\d,]*(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d[\d,]*(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
+# the figures poster.py's "Figures cited" gate reads (poster.NUM); kept in step by test_dead_runs
+
+
+def cover_figures(o):
+    """every figure the option prints (label, claim, dek)"""
+    out = []
+    for kind in ("label", "claim", "dek"):
+        b = o.get(kind) or {}
+        for line in b.get("lines") or ([b["text"]] if b.get("text") else []):
+            out += [t.strip() for t in FIG.findall(str(line).replace("*", ""))]
+    return out
+
+
+def cite_figures(o, slug):
+    """{figure: fact id} from the post's CONFIRMED notes facts (the coordinator's fact index), and [figures with no fact].
+    A figure matches a fact whose line holds the same digits (₹8,000 cr ↔ "₹8,000 crore")."""
+    import editorial_coordinator as ec
+    notes_p = ROOT / "studio/carousels" / post_slug(Path(slug).name) / "notes.md"
+    notes = notes_p.read_text() if notes_p.is_file() else ""
+    idx, status = ec.fact_index(ec.numbered(notes)), ec.fact_status(ec.numbered(notes))
+    facts = {k: v for k, v in idx.items() if status.get(k, "confirmed") == "confirmed"}
+    cited, missing = {}, []
+    for fig in cover_figures(o):
+        core = re.search(r"\d[\d,]*(?:\.\d+)?", fig).group(0)
+        pat = re.compile(r"(?<![\d.,])" + re.escape(core) + r"(?![\d,]|\.\d)")
+        hit = next((k for k, line in facts.items() if pat.search(line)), None)
+        if hit:
+            cited[fig] = hit
+        else:
+            missing.append(fig)
+    return cited, missing
+
+
+def sharpen(src, scale=2):
+    """a bought picture smaller than the render (1080×1350 × scale) is upscaled once (engine/upscale.py; gate "Picture
+    resolution"); the upscaled copy sits beside it and is the one used"""
+    from PIL import Image
+    p = ROOT / src
+    with Image.open(p) as im:
+        short = min(im.size)
+    need = round(min(W, H) * scale)
+    if short >= need:
+        return src
+    out = p.with_name(p.stem + f"-x{need}.png")
+    if not out.is_file():
+        r = subprocess.run([sys.executable, str(ROOT / "engine/upscale.py"), str(p), "-o", str(out), "--min-short", str(need)],
+                           capture_output=True, text=True, cwd=ROOT)
+        if r.returncode or not out.is_file():
+            print(f"· upscale failed for {src}: {(r.stderr or r.stdout or "").strip()[-200:]} — the picture stays as it is")
+            return src
+    return out.relative_to(ROOT).as_posix()
+
+
 def picture(slug, o):
     """the option's picture: its given src, a picture already bought, or one Seedream call"""
     art = o.get("art") or {}
@@ -427,14 +481,21 @@ def finish(slug, pick=None):
     cj = d / "concepts/concepts.json"
     src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
     src = src or picture(slug, o)
-    notes = settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
-    (d / "poster.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
+    shown = sharpen(src)                                  # the page shows the upscaled copy; provenance keeps the bought file
+    notes = settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
+    (d / "poster.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"
     p = json.loads(pj.read_text()) if pj.exists() else {}
+    if o.get("coverTest"):
+        # the creative call's record replaces the old one whole (dry run 2026-12-19: a merged-in coverTest.artwork.chose from an
+        # earlier version failed "Editor art kept" on a cover that used no editor picture)
+        p["coverTest"] = json.loads(json.dumps(o["coverTest"]))
     ct = p.setdefault("coverTest", {})
-    for k, v in (o.get("coverTest") or {}).items():   # the creative call's record (mode, language, artwork 60/40): E-117
-        ct.setdefault(k, v)
-    ct["base"] = src
+    ct["base"] = shown
+    cited, _ = cite_figures(o, slug)
+    if cited:                                             # gate "Figures cited": the cover's figures point at notes.md facts
+        keep = [f for f in p.get("facts") or [] if f.get("text") not in cited]
+        p["facts"] = keep + [{"text": fig, "cite": f"notes.md {fid}"} for fig, fid in cited.items()]
     p.pop("artworkReference", None)
     p.pop("seedreamAsset", None)
     p.update(provenance(slug, src))
