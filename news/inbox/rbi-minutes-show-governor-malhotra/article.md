@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-19 01:28 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-19 03:46 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://www.livemint.com/economy/rbi-minutes-show-governor-malhotra-made-strongest-case-for-sharper-rate-hike-monetary-policy-committee-mpc-11797598155451.html
 Published: 2026-12-18T21:33:32+05:30 · updated 2026-12-18T21:33:32+05:30
 Headline: RBI minutes show governor Malhotra made strongest case for sharper rate hike

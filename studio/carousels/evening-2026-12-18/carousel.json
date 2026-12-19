@@ -1,0 +1,303 @@
+{
+  "slug": "evening-2026-12-18",
+  "kind": "carousel",
+  "edition": "explained",
+  "date": "2026-12-18",
+  "title": "Malhotra wanted sharper; one member said stop",
+  "story": "Evening deep dive, 2026-12-18: RBI MPC minutes",
+  "shape": "versus",
+  "shapeWhy": "The minutes are a duel on every slide: Malhotra and Bhattacharyya for a decisive 50 bps, Kumar for 25, Singh for a neutral stance. Two camps, one vote count.",
+  "caption": "The Reserve Bank's December minutes put a 50 bps repo hike to a 5-1 vote, to 6%. Governor Malhotra argued the tightening had to be sharper, one member wanted 25 bps and one kept a neutral stance.",
+  "structure": {
+    "slides": 8,
+    "beat": "duel",
+    "cover": 1,
+    "lockin": 2,
+    "body": [
+      3,
+      4
+    ],
+    "rehook": 5,
+    "closing": 7,
+    "follow": 8
+  },
+  "slides": [
+    {
+      "slot": "signature",
+      "layout": "centered-poster",
+      "medium": "editor-art",
+      "kicker": "Evening explained · RBI minutes",
+      "title": "Malhotra wanted a sharper hike; one member said stop",
+      "dek": "Five members backed a 50 basis points (bps) repo hike to 6%. One asked for 25 bps, one a neutral stance.",
+      "figure": "50 bps",
+      "figureLabel": "the repo hike decided on 4 December",
+      "cite": "F01",
+      "who": "Reserve Bank of India Monetary Policy Committee, December 2026 minutes",
+      "fact": "Minutes of the 2-4 December policy meeting, published 18 December 2026, record a 50 bps repo hike to 6% with five of six members voting for the magnitude; Nagesh Kumar voted 25 bps and Ram Singh kept a neutral stance.",
+      "picture": {
+        "subject": "a split ballot board: five identical marks on the left, one alone on the right",
+        "kind": "literal",
+        "why": "the vote count is the story in one image"
+      },
+      "openLine": "On 4 December, five of the six members of the RBI's Monetary Policy Committee voted to raise the repo rate by 50 basis points. One did not.",
+      "pays": "slide 2 counts the vote",
+      "artFact": "five votes for 50 bps, one for 25 bps",
+      "poster": "evening-2026-12-18-cover",
+      "type": "cover",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "cover"
+    },
+    {
+      "slot": "data",
+      "layout": "numeral-bleed",
+      "medium": "editor-art",
+      "heading": "Five members backed 50 bps; Nagesh Kumar voted 25 bps",
+      "dek": "Five of six members backed the hike. Nagesh Kumar wanted 25 bps, Ram Singh a neutral stance.",
+      "block": "numbered",
+      "items": [
+        {
+          "value": "5 of 6",
+          "text": "voted for the full 50 bps hike"
+        },
+        {
+          "value": "25 bps",
+          "text": "the smaller hike Nagesh Kumar voted for"
+        },
+        {
+          "value": "Neutral",
+          "text": "the stance Ram Singh voted for"
+        }
+      ],
+      "cite": "F01",
+      "who": "RBI MPC members, December 2026 meeting",
+      "fact": "The minutes record five of six members voting for the 50 bps hike to 6%; Nagesh Kumar voted for a 25 bps increase. Ram Singh backed the hike but kept a neutral stance.",
+      "picture": {
+        "subject": "a five-to-one vote tally written on a minute sheet",
+        "kind": "document",
+        "why": "the minutes record the split in the vote"
+      },
+      "art": "a two-column tally: five marks against one",
+      "artFact": "5 members for 50 bps; 1 for 25 bps; 1 neutral stance",
+      "chartArea": 0.58,
+      "openLine": "The vote was 5-1 on the size of the hike.",
+      "pays": "slide 3 gives the governor's own words",
+      "type": "clip",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "data-art"
+    },
+    {
+      "slot": "body1",
+      "layout": "numeral-bleed",
+      "medium": "editor-art",
+      "heading": "Malhotra called for a sharper tightening in his own minute",
+      "dek": "The Governor's written minute argued the tightening had to get sharper, not just continue.",
+      "block": "para",
+      "copy": [
+        "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the committee to go further than the previous meeting."
+      ],
+      "cite": "F04",
+      "who": "Sanjay Malhotra, RBI Governor",
+      "fact": "Malhotra's minute called for 'not only continuing the policy tightening initiated in the last policy meeting but also for a sharper tightening'.",
+      "picture": {
+        "subject": "the governor's written minute, page one, on a desk",
+        "kind": "document",
+        "why": "the quote is a document, not a picture"
+      },
+      "art": "a plain page carrying one quoted line and one underline",
+      "artFact": "one quoted sentence, one underline",
+      "openLine": "That is the governor's own minute, not a headline.",
+      "pays": "slide 4 explains why the split was about pace",
+      "type": "clip",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "quote"
+    },
+    {
+      "slot": "body1",
+      "layout": "numeral-bleed",
+      "medium": "editor-art",
+      "heading": "Nagesh Kumar's dissent was about pace, not direction",
+      "dek": "Kumar urged a gradual path so private capex can recover. Bhattacharyya called a smaller move inadequate.",
+      "block": "para",
+      "cite": "F11",
+      "who": "Nagesh Kumar and Saugata Bhattacharyya, RBI MPC members",
+      "fact": "Nagesh Kumar argued for a gradual, measured approach 'lest it disrupt the nascent recovery of the private capex cycle'; Saugata Bhattacharyya said 25 bps 'might be inadequate' to bring inflation down quickly.",
+      "picture": {
+        "subject": "two arrows on one axis, one short and one long, both pointing up",
+        "kind": "document",
+        "why": "pace is the difference between the two camps"
+      },
+      "art": "two arrows of different length on one upward axis",
+      "artFact": "25 bps arrow beside a 50 bps arrow",
+      "openLine": "So the split was about pace, not direction.",
+      "pays": "slide 5 points to the number both camps watched",
+      "type": "clip",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "sentence",
+      "copy": [
+        "Kumar argued for a gradual, measured path so the private capex recovery would not be disrupted. Bhattacharyya said a smaller move might be inadequate for a quick fall in inflation."
+      ]
+    },
+    {
+      "slot": "body2",
+      "layout": "numeral-bleed",
+      "medium": "editor-art",
+      "heading": "October CPI of 6.1% broke the tolerance line for the first time in two years",
+      "dek": "October CPI was 6.1%, a first breach of the inflation tolerance band in two years. Forecast growth rose to 7.5%.",
+      "block": "rows",
+      "cite": "F06",
+      "who": "Indian households and borrowers",
+      "fact": "October headline CPI 6.09%, above the RBI's 6% upper tolerance; FY27 GDP projection revised up 40 bps to 7.5% from 7.1%; inflation seen around 6% for three quarters.",
+      "picture": {
+        "subject": "the October CPI print: 6.1%, just above the 6% tolerance line",
+        "kind": "document",
+        "why": "one number crossing a line is the whole slide"
+      },
+      "art": "a bar chart with a 6% tolerance line and two bars",
+      "artFact": "CPI 6.1% vs 6% tolerance; FY27 growth 7.5%",
+      "chartArea": 0.6,
+      "openLine": "Both camps cited the same number.",
+      "pays": "slide 6 puts it in a borrower's rupees",
+      "type": "clip",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "data-art",
+      "rows": [
+        {
+          "name": "October CPI",
+          "value": "6.1%",
+          "change": "up from 5.5% in September"
+        },
+        {
+          "name": "Economy growth, FY27 forecast",
+          "value": "7.5%",
+          "change": "up from 7.1%, a 40 bps raise"
+        },
+        {
+          "name": "Inflation path, next three quarters",
+          "value": "~6%",
+          "change": "close to or above the tolerance line"
+        }
+      ]
+    },
+    {
+      "slot": "body2",
+      "layout": "numeral-bleed",
+      "medium": "editor-art",
+      "heading": "A ₹50 lakh home loan costs about ₹2,800 more a month",
+      "dek": "Passed on in full, a ₹50 lakh, 20-year loan costs about ₹2,800 more a month.",
+      "block": "para",
+      "copy": [
+        "The hike adds about ₹2,800 to the monthly instalment on a ₹50 lakh, 20-year loan."
+      ],
+      "cite": "F16",
+      "who": "home-loan borrowers",
+      "fact": "Arithmetic on a ₹50 lakh, 20-year loan: the 50 bps rise adds about ₹2,800 to the monthly instalment (illustrative, not a quoted bank rate).",
+      "picture": {
+        "subject": "a home-loan repayment schedule, monthly instalment column",
+        "kind": "document",
+        "why": "the loan maths is what the reader can check"
+      },
+      "art": "an EMI slip with the old figure struck through and a new one written beside it",
+      "artFact": "one EMI figure struck through, one raised by ₹2,800",
+      "openLine": "That is what the split means for a borrower.",
+      "pays": "slide 7 says what to watch next",
+      "type": "clip",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "number",
+      "blockCopy": [
+        "A borrower on a ₹50 lakh, 20-year loan pays about ₹2,800 more each month once the hike is passed on, before the next review decides anything more."
+      ]
+    },
+    {
+      "slot": "closing",
+      "layout": "numeral-bleed",
+      "medium": "editor-art",
+      "heading": "Two members already sit at a stop; watch the next CPI print",
+      "dek": "The minutes leave the next move open: watch the January inflation print and the two dissenters.",
+      "block": "bullets",
+      "bullets": [
+        "**The next CPI print** — a second month above tolerance settles the pace debate",
+        "**Nagesh Kumar and Ram Singh** — two members already at a stop",
+        "**El Niño** — the RBI names it as a food-price risk"
+      ],
+      "cite": "F03",
+      "who": "retail investors and borrowers",
+      "fact": "The minutes record inflation expected to hover around or exceed tolerance for three quarters and name El Niño and strong demand as upside risks; Kumar voted 25 bps and Singh kept a neutral stance.",
+      "picture": {
+        "subject": "two dissenters' written notes side by side",
+        "kind": "document",
+        "why": "the next move depends on these two"
+      },
+      "art": "a path with three numbered checkpoints",
+      "artFact": "three checkpoints, no figures",
+      "openLineLabel": "Watch next",
+      "openLine": "Three things decide the next move.",
+      "type": "clip",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "steps"
+    },
+    {
+      "slot": "follow",
+      "layout": "centered-poster",
+      "medium": "editor-art",
+      "heading": "Follow for the next policy review",
+      "dek": "We read the minutes so you do not have to.",
+      "follow": "own",
+      "line": "Follow for the next policy review",
+      "cta": "Follow The Rupee Magazine for the January minutes.",
+      "cite": "minutes_vote",
+      "who": "readers",
+      "fact": "The next RBI monetary policy statement is due in the next scheduled review; this account publishes the minutes review each time.",
+      "picture": {
+        "subject": "a single sealed envelope with the RBI seal, centred",
+        "kind": "document",
+        "why": "the next minutes are a letter still to open",
+        "art": "a sealed envelope with a seal, centred"
+      },
+      "art": "a sealed envelope with a round seal, centred",
+      "artFact": "one envelope, one seal",
+      "type": "end",
+      "src": "",
+      "frame": "0",
+      "chromeInk": "dark",
+      "kind": "end"
+    }
+  ],
+  "postDate": "2026-12-18",
+  "insight": {
+    "line": "The committee did not agree on the next move: one member voted neutral and one wanted half the hike.",
+    "slide": 3
+  },
+  "dinnerNumber": {
+    "text": "5 of 6 members backed 50 bps; one wanted 25 bps and one wanted a neutral stance.",
+    "slide": 2,
+    "cite": "minutes_vote"
+  },
+  "rupeeMaths": {
+    "text": "On a ₹50 lakh home loan, the 50 bps hike adds about ₹2,800 a month — if the bank passes it on.",
+    "slide": 6
+  },
+  "screenshot": {
+    "slide": 5,
+    "why": "the minutes page shows the two camps side by side; a screenshot is the evidence the vote was split, not a chart of it"
+  },
+  "ctaKind": "come-back",
+  "artShelf": {
+    "bookmark": "none",
+    "why": "no bookmark fits a rate-vote record; the art is a ballot count drawn for this story"
+  },
+  "facts": "RBI MPC minutes published 18 December 2026 for the 2-4 December meeting: repo raised 50 bps to 6% on 5-1; Nagesh Kumar voted 25 bps; Ram Singh voted a neutral stance; October CPI 6.09%; core 4.5% from 3.7%; FY27 GDP revised up 40 bps to 7.5%."
+}

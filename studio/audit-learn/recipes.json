@@ -1086,74 +1086,6 @@
  ],
  "Jargon explained": [
   {
-   "post": "postmarket-2026-12-09",
-   "kind": "carousel",
-   "at": "2026-12-09T12:46:27Z",
-   "changed": 32,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "IST"
-    },
-    {
-     "path": "acronyms[10]",
-     "from": null,
-     "to": "GQG"
-    },
-    {
-     "path": "acronyms[11]",
-     "from": null,
-     "to": "IPO"
-    },
-    {
-     "path": "acronyms[12]",
-     "from": null,
-     "to": "SEBI"
-    },
-    {
-     "path": "acronyms[13]",
-     "from": null,
-     "to": "HUDCO"
-    },
-    {
-     "path": "acronyms[14]",
-     "from": null,
-     "to": "QIP"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "FMCG"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "VIX"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "AM"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T07:54:50Z",
@@ -1367,6 +1299,74 @@
      "path": "leaderFace.none",
      "from": null,
      "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T03:46:01Z",
+   "changed": 44,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "The RBI's December minutes show five members backing a 50 bps repo hike to 6%, o",
+     "to": "Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n"
+    },
+    {
+     "path": "slides[0].kind",
+     "from": null,
+     "to": "cover"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Governor Malhotra wanted a sharper hike. One member said stop.",
+     "to": "Governor Malhotra wanted a sharper hike; one member said stop"
+    },
+    {
+     "path": "slides[1].chartArea",
+     "from": null,
+     "to": "0.58"
+    },
+    {
+     "path": "slides[1].chartArea.h",
+     "from": "0.58",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.w",
+     "from": "1",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.x",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.y",
+     "from": "0.42",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Five of six members backed the 50 bps hike to 6%. Nagesh Kumar wanted 25 bps ins",
+     "to": "Five of six members backed the hike to a 6% repo rate. Nagesh Kumar wanted 25 bp"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Five members chose 50 bps; Nagesh Kumar chose to stop",
+     "to": "Five members backed 50 bps; Nagesh Kumar voted 25 bps"
+    },
+    {
+     "path": "slides[1].kind",
+     "from": null,
+     "to": "data-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
+     "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
     }
    ]
   }
@@ -2156,64 +2156,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T06:15:47Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "AMD"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": null,
-     "to": "Indian investors face a lower open."
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "More Fed hikes are feared, and that weighs on tech.",
-     "to": "More hikes are feared."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "Wall Street snapped a losing streak.",
-     "to": "Higher rates weigh on tech."
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "Chip stocks rallied on a US–China report.",
-     "to": "Chip stocks rallied on US–China report."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
-     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "More Fed hikes are feared, and that weighs on tech.",
-     "to": "More hikes are feared."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Wall Street snapped a losing streak.",
-     "to": "Higher rates weigh on tech."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "AMD's share price rose 9.30% and Micron's 7.87%. The report of chip cooperation ",
-     "to": "US investors saw AMD's share price rise 9.30% and Micron's 7.87%. A report on ch"
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "Chip stocks rallied on a US–China report.",
-     "to": "Chip stocks rallied on US–China report."
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:23:20Z",
    "changed": 7,
    "changes": [
@@ -2320,6 +2262,74 @@
      "path": "slides[2].line",
      "from": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
      "to": "Follow The Rupee Magazine"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T03:46:01Z",
+   "changed": 44,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "The RBI's December minutes show five members backing a 50 bps repo hike to 6%, o",
+     "to": "Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n"
+    },
+    {
+     "path": "slides[0].kind",
+     "from": null,
+     "to": "cover"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Governor Malhotra wanted a sharper hike. One member said stop.",
+     "to": "Governor Malhotra wanted a sharper hike; one member said stop"
+    },
+    {
+     "path": "slides[1].chartArea",
+     "from": null,
+     "to": "0.58"
+    },
+    {
+     "path": "slides[1].chartArea.h",
+     "from": "0.58",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.w",
+     "from": "1",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.x",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.y",
+     "from": "0.42",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Five of six members backed the 50 bps hike to 6%. Nagesh Kumar wanted 25 bps ins",
+     "to": "Five of six members backed the hike to a 6% repo rate. Nagesh Kumar wanted 25 bp"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Five members chose 50 bps; Nagesh Kumar chose to stop",
+     "to": "Five members backed 50 bps; Nagesh Kumar voted 25 bps"
+    },
+    {
+     "path": "slides[1].kind",
+     "from": null,
+     "to": "data-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
+     "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
     }
    ]
   }
@@ -3434,44 +3444,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:57:04Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[3].copy[0]",
-     "from": "The toll is a ticket you can't skip.",
-     "to": "A round-trip is one buy and one sell of the same contract."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "A round-trip is one buy and one sell of the same contract.",
-     "to": "So each $1 million round-trip costs the desk about $550."
-    },
-    {
-     "path": "slides[3].copy[2]",
-     "from": "So each $1 million round-trip costs the desk about $550.",
-     "to": null
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai",
-     "to": "\"India's equity futures market is essentially dead,\" Zerodha's Nithin Kamath sai"
-    },
-    {
-     "path": "slides[4].copy[1]",
-     "from": "Two hundred sixty-five times the American toll.",
-     "to": "265× the American toll."
-    },
-    {
-     "path": "slides[4].copy[2]",
-     "from": "The firms that priced these markets now pay the toll.",
-     "to": "The firms that priced these markets now pay it."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T18:17:54Z",
    "changed": 5,
    "changes": [
@@ -3670,52 +3642,77 @@
      "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T03:46:01Z",
+   "changed": 44,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "The RBI's December minutes show five members backing a 50 bps repo hike to 6%, o",
+     "to": "Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n"
+    },
+    {
+     "path": "slides[0].kind",
+     "from": null,
+     "to": "cover"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Governor Malhotra wanted a sharper hike. One member said stop.",
+     "to": "Governor Malhotra wanted a sharper hike; one member said stop"
+    },
+    {
+     "path": "slides[1].chartArea",
+     "from": null,
+     "to": "0.58"
+    },
+    {
+     "path": "slides[1].chartArea.h",
+     "from": "0.58",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.w",
+     "from": "1",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.x",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.y",
+     "from": "0.42",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Five of six members backed the 50 bps hike to 6%. Nagesh Kumar wanted 25 bps ins",
+     "to": "Five of six members backed the hike to a 6% repo rate. Nagesh Kumar wanted 25 bp"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Five members chose 50 bps; Nagesh Kumar chose to stop",
+     "to": "Five members backed 50 bps; Nagesh Kumar voted 25 bps"
+    },
+    {
+     "path": "slides[1].kind",
+     "from": null,
+     "to": "data-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
+     "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
+    }
+   ]
   }
  ],
  "Body ≤ 25 words": [
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:53:55Z",
-   "changed": 7,
-   "changes": [
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "In April 2026 India raised it to cool a retail boom.",
-     "to": "In April 2026 India raised it on derivatives."
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": null,
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].chromeColors.swipe",
-     "from": null,
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#FDE6EA"
-    },
-    {
-     "path": "slides[2].chromeColors.wm",
-     "from": null,
-     "to": "#14161F"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#FDE6EA"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "In April 2026 India raised it to cool a retail boom.",
-     "to": "In April 2026 India raised it on derivatives."
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
@@ -3850,6 +3847,74 @@
      "path": "slides[3].heading",
      "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
      "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T03:46:01Z",
+   "changed": 44,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "The RBI's December minutes show five members backing a 50 bps repo hike to 6%, o",
+     "to": "Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n"
+    },
+    {
+     "path": "slides[0].kind",
+     "from": null,
+     "to": "cover"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Governor Malhotra wanted a sharper hike. One member said stop.",
+     "to": "Governor Malhotra wanted a sharper hike; one member said stop"
+    },
+    {
+     "path": "slides[1].chartArea",
+     "from": null,
+     "to": "0.58"
+    },
+    {
+     "path": "slides[1].chartArea.h",
+     "from": "0.58",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.w",
+     "from": "1",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.x",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.y",
+     "from": "0.42",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Five of six members backed the 50 bps hike to 6%. Nagesh Kumar wanted 25 bps ins",
+     "to": "Five of six members backed the hike to a 6% repo rate. Nagesh Kumar wanted 25 bp"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Five members chose 50 bps; Nagesh Kumar chose to stop",
+     "to": "Five members backed 50 bps; Nagesh Kumar voted 25 bps"
+    },
+    {
+     "path": "slides[1].kind",
+     "from": null,
+     "to": "data-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
+     "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
     }
    ]
   }
@@ -6846,6 +6911,74 @@
      "path": "slides[2].textOn",
      "from": null,
      "to": "plate"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T03:46:01Z",
+   "changed": 44,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "The RBI's December minutes show five members backing a 50 bps repo hike to 6%, o",
+     "to": "Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n"
+    },
+    {
+     "path": "slides[0].kind",
+     "from": null,
+     "to": "cover"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Governor Malhotra wanted a sharper hike. One member said stop.",
+     "to": "Governor Malhotra wanted a sharper hike; one member said stop"
+    },
+    {
+     "path": "slides[1].chartArea",
+     "from": null,
+     "to": "0.58"
+    },
+    {
+     "path": "slides[1].chartArea.h",
+     "from": "0.58",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.w",
+     "from": "1",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.x",
+     "from": "0",
+     "to": null
+    },
+    {
+     "path": "slides[1].chartArea.y",
+     "from": "0.42",
+     "to": null
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "Five of six members backed the 50 bps hike to 6%. Nagesh Kumar wanted 25 bps ins",
+     "to": "Five of six members backed the hike to a 6% repo rate. Nagesh Kumar wanted 25 bp"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Five members chose 50 bps; Nagesh Kumar chose to stop",
+     "to": "Five members backed 50 bps; Nagesh Kumar voted 25 bps"
+    },
+    {
+     "path": "slides[1].kind",
+     "from": null,
+     "to": "data-art"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
+     "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
     }
    ]
   }
