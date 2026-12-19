@@ -26,16 +26,22 @@
   {
    "stage": "cover-options",
    "at": "2026-12-19T07:23:11Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-19T07:28:44Z",
+   "note": "COVER OPTIONS midday-2026-12-19: two covers in RM Inbox (a · same art, c · wild)"
   }
  ],
  "command": "/deepdive midday 2026-12-19",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
- "updated": "2026-12-19T07:23:11Z",
+ "updated": "2026-12-19T07:28:44Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
  "progress": "",
- "next": "Sol: Seedream art for options a/c, concepts a.html/c.html, poster.py concepts, carousel.py --options"
+ "next": "Sol: Seedream art for options a/c, concepts a.html/c.html, poster.py concepts, carousel.py --options",
+ "blocked": "COVER OPTIONS midday-2026-12-19: two covers in RM Inbox (a · same art, c · wild)"
 }
