@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-19 01:27 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-19 01:28 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://www.livemint.com/market/stock-market-news/nse-vs-bse-which-exchange-stock-to-buy-after-sharp-rally-brokerage-upgrades-and-fee-changes-experts-decode-target-11797580673602.html
 Published: 2026-12-18T14:22:28+05:30 · updated 2026-12-18T14:22:28+05:30
 Headline: NSE vs BSE: Which exchange stock to buy after sharp rally, brokerage upgrades and fee changes? Experts decode, target

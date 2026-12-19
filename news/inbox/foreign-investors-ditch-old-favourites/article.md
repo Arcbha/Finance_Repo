@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-19 01:26 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-19 01:28 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://economictimes.indiatimes.com/news/company/corporate-trends/foreign-investors-ditch-old-favourites-of-dalal-street-stock-market-for-a-very-different-new-india-bet/articleshow/136866485.cms
 Published: 2026-12-19T06:44:10+05:30 · updated 2026-12-19T06:44:10+05:30
 Headline: Foreign investors ditch old favourites for a very different 'new India' bet
