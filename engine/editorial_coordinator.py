@@ -15,8 +15,10 @@ Behind a switch: studio/model-routing.json `editorial_coordinator.enabled` false
 ("editorial-coordinator"): Claude through claude_run.sh's cost file, Codex through RM_CODEX_USAGE_LOG.
 
   python3 engine/editorial_coordinator.py brief <slug>            the prompt and its size (free)
-  python3 engine/editorial_coordinator.py run <slug> [--force]    plan → carousel.json + notes.md ## Structure (1–3 calls)
-  python3 engine/editorial_coordinator.py replay <slug>           plan into coordinator-replay.json only, compared with the post
+  python3 engine/editorial_coordinator.py run <slug> [--force]    plan → carousel.json + notes.md ## Structure (1–3 calls),
+                                                                  PASS/FAIL, exit 1 on FAIL
+  python3 engine/editorial_coordinator.py bench <slug>…           the replay benchmark on scratch copies → studio/benchmarks/coordinator/<run>/
+                                                                  (PASS/FAIL per post and overall; exit 1 on FAIL)
 """
 import argparse
 import json
@@ -74,7 +76,7 @@ def config():
     c = r.get("editorial_coordinator") or {}
     order = (r.get("primary") or {}).get("planner_order") or ["sol", "claude-sonnet"]
     return {"enabled": bool(c.get("enabled")), "editions": c.get("editions") or [], "max_calls": int(c.get("max_calls") or 3),
-            "order": c.get("order") or order, "claude_model": c.get("claude_model") or "sonnet"}
+            "order": os.environ["RM_COORD_ORDER"].split(",") if os.environ.get("RM_COORD_ORDER") else (c.get("order") or order), "claude_model": c.get("claude_model") or "sonnet"}
 
 
 def enabled(slug, spec=None):
@@ -129,9 +131,26 @@ def prompt_for(slug, problems=None, previous=None):
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
     text += f"\n\nPOST: {slug}\nNOTES (facts; keys in backticks are the cite keys):\n{notes}"
     if problems:
-        text += ("\n\nYOUR PREVIOUS PLAN failed these checks. Return the whole JSON again with only these fixed:\n- "
-                 + "\n- ".join(problems[:20]) + "\nPREVIOUS PLAN:\n" + json.dumps(previous, ensure_ascii=False)[:9000])
+        if previous:
+            text += ("\n\nYOUR PLAN (kept as it is):\n" + json.dumps(previous, ensure_ascii=False)[:9000] +
+                     "\n\nThese parts failed the checks:\n- " + "\n- ".join(problems[:20]) +
+                     "\nReturn ONLY the parts to replace, as JSON: {\"slides\": [the whole corrected slide objects named above, with "
+                     "their n]} plus \"structure\", \"follow\", \"picks\" or \"caption\" only if a line above names them. Every other "
+                     "decision stays as it is.")
+        else:
+            text += "\n\nYour last reply could not be read (" + problems[0] + "). Return the whole plan as one JSON object."
     return text
+
+
+def patch_plan(previous, part):
+    """a repair's parts merged onto the kept plan: slides replaced by n, named top-level parts replaced"""
+    plan = json.loads(json.dumps(previous))
+    by_n = {s.get("n"): s for s in part.get("slides") or [] if isinstance(s, dict)}
+    plan["slides"] = [by_n.get(s.get("n"), s) for s in plan.get("slides") or []]
+    for k in ("structure", "follow", "picks", "caption"):
+        if k in part:
+            plan[k] = part[k]
+    return plan
 
 
 def parse(text):
@@ -140,25 +159,83 @@ def parse(text):
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
 
 
-def validate(plan, n, notes):
-    """shape problems the engine can name before any merge (the content checks are preflight's)"""
+def keys_of(notes):
+    """the verified fact IDs: backticked keys in notes.md tables and lines (`n50cl`) — a cite must be one of them exactly"""
+    return set(re.findall(r"`([A-Za-z][\w-]{1,30})`", notes))
+
+
+def fact_text(notes, key):
+    for line in notes.splitlines():
+        if f"`{key}`" in line:
+            return line
+    return ""
+
+
+def printed(slide):
+    import grammar
+    keys = ("heading", "dek", "rows", "items", "bullets", "copy")
+    return " ".join(grammar.words_of([slide.get(k) for k in keys])) + " " + " ".join(
+        str(slide.get(k) or "") for k in ("heading", "dek"))
+
+
+def nums(text):
+    """the numbers a text states, sign-free (the notes write "+0.27%", a slide says "rose 0.27%")"""
+    import edition
+    return {x.lstrip("+−-") for x in edition.NUMBER.findall(text or "")}
+
+
+def validate(plan, n, notes, slug=""):
+    """the plan's problems, each tagged with where it is ("slide 4: …", "structure: …", "follow: …", "picks: …") so a repair asks
+    for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
+    cited fact, mandatory roles of the edition, picks used, picture plans complete."""
+    import edition
     out = []
     slides = plan.get("slides")
     if not isinstance(slides, list) or [s.get("n") for s in slides if isinstance(s, dict)] != list(range(1, n + 1)):
-        return [f"slides must be exactly n = 1..{n}, in order"]
-    for s in slides[1:-1]:
-        k = s.get("cite")
-        if not isinstance(k, str) or not re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", notes):
-            out.append(f"slide {s['n']}: cite '{k}' is not a key in notes.md")
+        return [f"slides: must be exactly n = 1..{n}, in order"]
+    keys = keys_of(notes)
+    for s in slides:
+        k = s["n"]
+        if s.get("component") not in COMPONENTS:
+            out.append(f"slide {k}: component must be one of {', '.join(COMPONENTS)}")
+        if k < n and not (isinstance(s.get("picture"), dict) and s["picture"].get("subject") and s["picture"].get("kind")):
+            out.append(f"slide {k}: picture plan needs subject and kind")
+        if k == 1 or k == n:
+            continue
+        cite = s.get("cite")
+        if cite not in keys:
+            out.append(f"slide {k}: cite '{cite}' is not a verified fact ID (one of the backticked keys in notes.md)")
+            continue
         if s.get("block") not in BLOCKS:
-            out.append(f"slide {s['n']}: block must be one of {', '.join(BLOCKS)}")
+            out.append(f"slide {k}: block must be one of {', '.join(BLOCKS)}")
         if not str(s.get("who") or "").strip():
-            out.append(f"slide {s['n']}: who (the affected group) is missing")
+            out.append(f"slide {k}: who (the affected group) is missing")
         for f in ("heading", "dek"):
             if not str(s.get(f) or "").strip():
-                out.append(f"slide {s['n']}: {f} is missing")
-    if not str(slides[0].get("heading") or "").strip():
+                out.append(f"slide {k}: {f} is missing")
+        extra = nums(printed(s)) - nums(fact_text(notes, cite))
+        if extra:
+            out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
+    cover = slides[0]
+    if not str(cover.get("heading") or "").strip():
         out.append("slide 1: the cover heading is missing")
+    picked = [p.get("key") for p in plan.get("picks") or [] if isinstance(p, dict)]
+    cover_ok = set().union(*[nums(fact_text(notes, k)) for k in picked if k in keys] or [set()])
+    extra = nums(printed(cover)) - cover_ok
+    if extra:
+        out.append(f"slide 1: numbers not in any picked fact: {sorted(extra)}")
+    if not 3 <= len(picked) <= 6 or any(k not in keys for k in picked):
+        out.append("picks: 3-6 picks, each a verified fact ID")
+    cited = {s.get("cite") for s in slides}
+    unused = [k for k in picked if k in keys and k not in cited]
+    if unused:
+        out.append(f"picks: {', '.join(unused)} picked but on no slide — cite it or drop the pick")
+    if n >= 4 and slides[-2].get("component") != "CLOSING":
+        out.append(f"slide {n - 1}: the second-last slide is the CLOSING")
+    if slug.startswith("postmarket-") and n >= 8:
+        for k, b in ((6, "numbered"), (7, "bullets")):
+            if slides[k - 1].get("block") != b:
+                out.append(f"slide {k}: post-market slide {k} is block {b} (permanent)")
     st = plan.get("structure") or {}
     for k in ("HOOK", "LOCK-IN", "BODY 1", "REHOOK 1", "BODY 2", "CTA"):
         if not st.get(k):
@@ -229,6 +306,7 @@ def merge(slug, plan, d):
     if plan.get("caption"):
         spec["caption"] = plan["caption"]
     spec["picks"] = plan.get("picks", [])
+    spec["plannedBy"] = "editorial-coordinator"         # edition.draft skips its words call: the headlines and deks are written
     cj.parent.mkdir(parents=True, exist_ok=True)
     cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     np_ = d / "notes.md"
@@ -278,11 +356,12 @@ def call(text, provider, cfg, log_rows):
         return out.read_text()
 
 
-def plan_post(slug, *, write=True):
+def plan_post(slug, *, write=True, context="production", replies=None):
+    """→ (plan, problems, calls, responses). replies: recorded responses replayed instead of calls (the regression set)."""
     import preflight
     cfg = config()
     d = ROOT / "studio/carousels" / slug
-    log_rows, problems, previous, plan = [], None, None, None
+    log_rows, problems, previous, plan, responses = [], None, None, None, []
     spec = json.loads((d / "carousel.json").read_text()) if (d / "carousel.json").is_file() else {}
     n = slide_count(slug, spec)
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
@@ -290,48 +369,60 @@ def plan_post(slug, *, write=True):
     calls = 0
     while calls < cfg["max_calls"]:
         text = prompt_for(slug, problems, previous)
-        try:
-            reply = call(text, providers[0], cfg, log_rows)
-        except RuntimeError as exc:
-            if str(exc) == "limit" and len(providers) > 1:
-                providers.pop(0)
-                continue
-            raise
+        if replies is not None:
+            if not replies:
+                break
+            reply = replies.pop(0)
+        else:
+            try:
+                reply = call(text, providers[0], cfg, log_rows)
+            except RuntimeError as exc:
+                if str(exc) == "limit" and len(providers) > 1:
+                    log_rows[-1]["fallback_to"] = providers[1]
+                    providers.pop(0)
+                    continue
+                raise
         calls += 1
+        responses.append(reply)
         try:
-            plan = parse(reply)
+            got = parse(reply)
         except ValueError as exc:
-            problems, previous = [f"the reply was not one JSON object ({exc})"], None
+            problems = [f"the reply was not one JSON object ({exc})"]
             continue
-        problems = validate(plan, n, notes)
+        plan = patch_plan(previous, got) if previous and "slides" in got and len(got.get("slides") or []) < n else got
+        problems = validate(plan, n, notes, slug)
+        previous = plan
         if problems:
-            previous = plan
             continue
         if not write:
             break
         merge(slug, plan, d)
         for line in preflight.fix(slug):
             print(f"· preflight fixed {line}")
-        got = preflight.check(slug) or {}
-        problems = [f"{g}: {p}" for g, v in got.items() for p in v]
+        found = preflight.check(slug) or {}
+        problems = [f"{g}: {p}" for g, v in found.items() for p in v]
         if not problems:
             break
-        previous = plan
-    record(slug, log_rows, calls, problems)
-    return plan, problems, calls
+    record(slug, log_rows, calls, problems, context)
+    return plan, problems or [], calls, responses
 
 
-def record(slug, rows, calls, problems):
-    """one row per run in studio/model-usage/coordinator.jsonl: provider, calls, tokens (Phase 7 P1A measures it per provider)"""
+def record(slug, rows, calls, problems, context="production"):
+    """one row per run: production → studio/model-usage/coordinator.jsonl (calls, failures, fallbacks; the tokens and session %
+    reach studio/carousel-usage.json through the run's own Claude/Codex measurement, so claude_share counts them once);
+    a benchmark keeps its rows in its own report, never in the production ledgers"""
+    if context != "production":
+        return
     p = ROOT / "studio/model-usage/coordinator.jsonl"
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a") as f:
         f.write(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "calls": calls,
-                            "open_problems": len(problems or []), "attempts": rows}, ensure_ascii=False) + "\n")
+                            "failed": sum(1 for r in rows if r.get("rc")), "fallbacks": sum(1 for r in rows if r.get("fallback_to")),
+                            "open_problems": len(problems or [])}, ensure_ascii=False) + "\n")
 
 
 def compare(slug, plan):
-    """replay: the coordinator's lines beside the published ones, for the editor's side-by-side"""
+    """the coordinator's lines beside the published ones, for the editor's side-by-side"""
     d = ROOT / "studio/carousels" / slug
     spec = json.loads((d / "carousel.json").read_text())
     rows = []
@@ -341,42 +432,140 @@ def compare(slug, plan):
     return rows
 
 
+BENCH = ROOT / "studio/benchmarks/coordinator"
+# files a Claude / Codex run may touch (account order, usage readings, the post index): restored after a benchmark
+MUTABLE = ("studio/schedule/accounts.json", "studio/usage.json", "studio/usage-runs.jsonl", "studio/previews/index.json")
+FINANCIAL = re.compile(r"numbers? (not in|outside)|cite|fact ID|FINANCIAL", re.I)
+
+
+def usage_of(rows):
+    u = {"calls": len(rows), "failed": sum(1 for r in rows if r.get("rc")), "fallbacks": sum(1 for r in rows if r.get("fallback_to")),
+         "input": 0, "cache_read": 0, "cache_write": 0, "output": 0, "session_pct": 0.0, "session_pct_known": True, "seconds": 0}
+    for r in rows:
+        u["seconds"] += r.get("seconds", 0)
+        for m in r.get("usage") or []:
+            x = m.get("usage") or {}
+            u["input"] += int(x.get("input_tokens") or 0)
+            u["cache_read"] += int(x.get("cache_read_input_tokens") or 0)
+            u["cache_write"] += int(x.get("cache_creation_input_tokens") or 0)
+            u["output"] += int(x.get("output_tokens") or 0)
+            for at in m.get("attempts") or []:
+                if at.get("session_pct") is None:
+                    u["session_pct_known"] = False
+                else:
+                    u["session_pct"] += float(at["session_pct"])
+            for mm in m.get("measurements") or []:          # a Codex run's measurement rows
+                u["input"] += int(mm.get("tokens") or 0)
+                if mm.get("session_pct") is None:
+                    u["session_pct_known"] = False
+                else:
+                    u["session_pct"] += float(mm["session_pct"])
+    return u
+
+
+def bench(slugs, run_id=None):
+    """the replay benchmark (P1D): each post planned again from its own notes on a scratch copy, nothing of the post or the
+    production ledgers changed; results, recorded responses and a report under studio/benchmarks/coordinator/<run>/.
+    Exit 1 when any post FAILS."""
+    import shutil
+    run_id = run_id or time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+    out = BENCH / run_id
+    (out / "responses").mkdir(parents=True, exist_ok=True)
+    saved = {f: (ROOT / f).read_bytes() for f in MUTABLE if (ROOT / f).is_file()}
+    results = []
+    try:
+        for slug in slugs:
+            src = ROOT / "studio/carousels" / slug
+            tmp = ROOT / "studio/carousels" / f"{slug}-bench"
+            shutil.rmtree(tmp, ignore_errors=True)
+            shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("out", "build", "*.mp4", "*.png", "*.jpg", "*.webp"))
+            rows = []
+            real_call = globals()["call"]
+
+            def counted(text, provider, cfg, log_rows, _rows=rows):
+                try:
+                    return real_call(text, provider, cfg, log_rows)
+                finally:
+                    _rows[:] = list(log_rows)
+            globals()["call"] = counted
+            err = None
+            try:
+                plan, problems, calls, responses = plan_post(tmp.name, context="benchmark")
+            except (RuntimeError, SystemExit, ValueError, OSError) as exc:
+                plan, problems, calls, responses, err = None, [f"run error: {exc}"], len(rows), [], str(exc)
+            finally:
+                globals()["call"] = real_call
+                shutil.rmtree(tmp, ignore_errors=True)
+            fin = [p for p in problems if FINANCIAL.search(p)]
+            r = {"slug": slug, "verdict": "PASS" if plan and not problems else "FAIL", "calls": calls,
+                 "unsupported_figures": len(fin), "missing_elements": len(problems) - len(fin), "problems": problems,
+                 "error": err, "usage": usage_of(rows)}
+            (out / "responses" / f"{slug}.json").write_text(json.dumps({"slug": slug, "responses": responses}, ensure_ascii=False, indent=1) + "\n")
+            (out / f"{slug}.json").write_text(json.dumps({**r, "plan": plan, "compare": compare(slug, plan) if plan else []},
+                                                         ensure_ascii=False, indent=1) + "\n")
+            results.append(r)
+            print(f"{r['verdict']} {slug}: {calls} call(s) · {r['unsupported_figures']} unsupported figure(s) · "
+                  f"{r['missing_elements']} other problem(s) · in {r['usage']['input']:,} cached {r['usage']['cache_read']:,} "
+                  f"out {r['usage']['output']:,} · session {r['usage']['session_pct']:.1f} %" +
+                  ("" if r["usage"]["session_pct_known"] else " (partly unread)"), flush=True)
+    finally:
+        for f, b in saved.items():
+            (ROOT / f).write_bytes(b)
+    n = len(results) or 1
+    summary = {"run": run_id, "posts": len(results), "planned": sum(r["verdict"] == "PASS" for r in results),
+               "unsupported_figures": sum(r["unsupported_figures"] for r in results),
+               "missing_elements": sum(r["missing_elements"] for r in results),
+               "avg_calls": round(sum(r["calls"] for r in results) / n, 2), "max_calls": max((r["calls"] for r in results), default=0),
+               "session_pct": round(sum(r["usage"]["session_pct"] for r in results), 1),
+               "session_pct_per_post": round(sum(r["usage"]["session_pct"] for r in results) / n, 2),
+               "tokens": {k: sum(r["usage"][k] for r in results) for k in ("input", "cache_read", "cache_write", "output")},
+               "failed_calls": sum(r["usage"]["failed"] for r in results), "fallbacks": sum(r["usage"]["fallbacks"] for r in results)}
+    summary["verdict"] = "PASS" if (summary["planned"] == summary["posts"] and not summary["unsupported_figures"]
+                                    and not summary["missing_elements"] and summary["avg_calls"] <= 2
+                                    and summary["max_calls"] <= 3) else "FAIL"
+    (out / "report.json").write_text(json.dumps({"summary": summary, "posts": results}, ensure_ascii=False, indent=1) + "\n")
+    print(f"BENCH {summary['verdict']} · {summary['planned']}/{summary['posts']} planned · {summary['unsupported_figures']} "
+          f"unsupported figures · {summary['missing_elements']} missing elements · avg {summary['avg_calls']} / max "
+          f"{summary['max_calls']} calls · {summary['session_pct_per_post']} % of a session a post → {out}")
+    return summary
+
+
+def regression(run_dir):
+    """the recorded responses of a benchmark run replayed offline (no call): the code still turns them into the same verdicts"""
+    out = []
+    for f in sorted((Path(run_dir) / "responses").glob("*.json")):
+        rec = json.loads(f.read_text())
+        want = json.loads((Path(run_dir) / f.name).read_text())["verdict"]
+        plan, problems, calls, _ = plan_post(rec["slug"], write=False, context="regression", replies=list(rec["responses"]))
+        out.append((rec["slug"], want, "PASS" if plan and not problems else "FAIL"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["brief", "run", "replay"])
-    ap.add_argument("slug")
-    ap.add_argument("--force", action="store_true", help="run while the switch is off (benchmark only)")
+    ap.add_argument("cmd", choices=["brief", "run", "bench"])
+    ap.add_argument("slugs", nargs="+")
+    ap.add_argument("--force", action="store_true", help="run while the switch is off")
+    ap.add_argument("--run-id")
     a = ap.parse_args()
     if a.cmd == "brief":
-        text = prompt_for(a.slug)
+        text = prompt_for(a.slugs[0])
         print(text)
         print(f"\n[{len(text):,} chars ≈ {len(text) // 4:,} tokens · one bare call, no tools, no CLAUDE.md]", file=sys.stderr)
         return
-    if a.cmd == "run" and not (enabled(a.slug) or a.force):
+    if a.cmd == "bench":
+        sys.exit(0 if bench(a.slugs, a.run_id)["verdict"] == "PASS" else 1)
+    slug = a.slugs[0]
+    if not (enabled(slug) or a.force):
         sys.exit("editorial coordinator is off (studio/model-routing.json editorial_coordinator.enabled) — the planner plans as "
-                 "before; --force runs it for a benchmark")
-    if a.cmd == "replay":
-        import shutil
-        src = ROOT / "studio/carousels" / a.slug
-        tmp = ROOT / "studio/carousels" / f"{a.slug}-replay"
-        shutil.rmtree(tmp, ignore_errors=True)
-        shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("out", "build", "*.mp4", "*.png", "*.jpg"))
-        try:
-            plan, problems, calls = plan_post(tmp.name)
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-        out = src / "coordinator-replay.json"
-        out.write_text(json.dumps({"calls": calls, "problems": problems, "plan": plan, "compare": compare(a.slug, plan or {})},
-                                  indent=1, ensure_ascii=False) + "\n")
-        print(f"replay {a.slug}: {calls} call(s), {len(problems or [])} open problem(s) → {out.relative_to(ROOT)}")
-        return
-    plan, problems, calls = plan_post(a.slug)
+                 "before; --force runs it anyway")
+    plan, problems, calls, _ = plan_post(slug)
     if problems:
-        print(f"coordinator {a.slug}: {calls} call(s), {len(problems)} problem(s) left — fix these lines only:")
+        print(f"FAIL coordinator {slug}: {calls} call(s), {len(problems)} problem(s) left — fix these lines only:")
         for p in problems:
             print(f"✗ {p}")
         sys.exit(1)
-    print(f"coordinator {a.slug}: planned in {calls} call(s) · preflight PASS")
+    print(f"PASS coordinator {slug}: planned in {calls} call(s) · preflight PASS")
 
 
 if __name__ == "__main__":
