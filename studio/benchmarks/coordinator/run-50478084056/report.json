@@ -1,0 +1,51 @@
+{
+ "summary": {
+  "run": "run-50478084056",
+  "posts": 1,
+  "planned": 0,
+  "unsupported_figures": 1,
+  "missing_elements": 1,
+  "avg_calls": 3.0,
+  "max_calls": 3,
+  "session_pct": 2.0,
+  "session_pct_per_post": 2.0,
+  "tokens": {
+   "input": 6,
+   "cache_read": 1947,
+   "cache_write": 30363,
+   "output": 15262
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "verdict": "FAIL"
+ },
+ "posts": [
+  {
+   "slug": "midday-2026-12-19",
+   "verdict": "FAIL",
+   "calls": 3,
+   "unsupported_figures": 1,
+   "missing_elements": 1,
+   "problems": [
+    "Edition copy: slide 2: numbers outside fact ['-33%']",
+    "Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3"
+   ],
+   "error": null,
+   "usage": {
+    "calls": 3,
+    "failed": 0,
+    "fallbacks": 0,
+    "input": 6,
+    "cache_read": 1947,
+    "cache_write": 30363,
+    "output": 15262,
+    "session_pct": 2.0,
+    "session_pct_known": true,
+    "seconds": 116
+   },
+   "left_for_builders": [
+    "Follow on slide 3: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)"
+   ]
+  }
+ ]
+}

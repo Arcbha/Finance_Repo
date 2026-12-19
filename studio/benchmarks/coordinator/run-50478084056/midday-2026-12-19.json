@@ -1,0 +1,301 @@
+{
+ "slug": "midday-2026-12-19",
+ "verdict": "FAIL",
+ "calls": 3,
+ "unsupported_figures": 1,
+ "missing_elements": 1,
+ "problems": [
+  "Edition copy: slide 2: numbers outside fact ['-33%']",
+  "Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3"
+ ],
+ "error": null,
+ "usage": {
+  "calls": 3,
+  "failed": 0,
+  "fallbacks": 0,
+  "input": 6,
+  "cache_read": 1947,
+  "cache_write": 30363,
+  "output": 15262,
+  "session_pct": 2.0,
+  "session_pct_known": true,
+  "seconds": 116
+ },
+ "left_for_builders": [
+  "Follow on slide 3: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)"
+ ],
+ "plan": {
+  "picks": [
+   {
+    "key": "fall_33",
+    "why": "Shows the stock's 2026 slide that makes the index inclusion unusual."
+   },
+   {
+    "key": "passive_320",
+    "why": "Sizes the passive buying that an index inclusion could bring."
+   },
+   {
+    "key": "listing_jun15",
+    "why": "Gives the demerger listing and first close that set the 2026 starting point."
+   },
+   {
+    "key": "ftse_inclusion",
+    "why": "Explains the inclusion trigger and that its effective date is unconfirmed."
+   },
+   {
+    "key": "buyback_dec22",
+    "why": "Board meets 22 Dec on a buyback, a dated event with no terms yet."
+   }
+  ],
+  "structure": {
+   "HOOK": "Vedanta Aluminium sank in 2026, yet index buyers arrive",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "A stock can fall all year and still get buyers when an index adds it."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "A demerger created a brand-new stock that began trading near a high and has slid since."
+   },
+   "REHOOK 1": "So why would funds buy a stock that keeps falling?",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Index funds follow a list and its weights, not a view, so a fall does not cancel the order."
+   },
+   "CLOSING": "Until terms and an inclusion date are confirmed, the picture stays half drawn.",
+   "CTA": "Follow The Rupee Magazine for the inclusion date and buyback terms the day they land."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "fall_33",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Vedanta Aluminium sank in 2026, yet index buyers arrive",
+    "dek": "Vedanta Aluminium Metal shareholders watch a FTSE Russell inclusion land on a stock that keeps sliding.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Here is why an index can buy a falling stock."
+    ],
+    "picture": {
+     "subject": "Anil Agarwal, chairman of Vedanta",
+     "kind": "person",
+     "why": "The leader's face anchors the cover in the company's real story."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "fall_33",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Vedanta Aluminium Metal shareholders hold a stock far down in 2026",
+    "dek": "A stock can fall all year and still get buyers when an index adds it. Friday added one more fall to the pile.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "2026 so far",
+      "value": "-33%",
+      "note": "about, vs the year-start price"
+     },
+     {
+      "name": "Friday's move",
+      "value": "-4.19%",
+      "note": "vs previous close"
+     }
+    ],
+    "items": [],
+    "copy": [],
+    "picture": {
+     "subject": "Stock exchange index board showing red numbers",
+     "kind": "place",
+     "why": "A literal market board shows the fall the chart measures."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "listing_jun15",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Vedanta Aluminium Metal shareholders got a new stock in a four-way demerger",
+    "dek": "Vedanta split into four firms: Aluminium, Power, Oil & Gas, and Iron & Steel. Aluminium listed on 15 Jun 2026.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Each unit trades on its own now, so each gets judged on its own."
+    ],
+    "picture": {
+     "subject": "Vedanta Aluminium office building",
+     "kind": "place",
+     "why": "Shows the company that was carved out in the demerger."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "passive_320",
+    "who": "passive index fund investors",
+    "heading": "Vedanta Aluminium may draw about $320 million from passive index fund investors",
+    "dek": "So why would funds buy a stock that keeps falling? Nuvama's estimate rides on the FTSE Russell inclusion, whose date is not confirmed.",
+    "block": "numbered",
+    "rows": [],
+    "items": [
+     "An index lists which stocks it holds and how much of each.",
+     "Funds that copy the index must hold the same stocks.",
+     "When a stock is added, they buy it around the change."
+    ],
+    "copy": [],
+    "picture": {
+     "subject": "Index board listing stocks with weights",
+     "kind": "object",
+     "why": "A literal list of stocks and weights shows what funds copy."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "ftse_inclusion",
+    "who": "index fund investors",
+    "heading": "Vedanta Aluminium meets index fund investors who buy by weight, not opinion",
+    "dek": "A fund copying the index buys what the index says, even after a fall.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "A fund copies its index list; it does not judge whether a share fell."
+    ],
+    "picture": {
+     "subject": "Aluminium ingots stacked in a warehouse",
+     "kind": "product",
+     "why": "The literal product behind the stock being bought."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "listing_prem",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Vedanta Aluminium Metal shareholders saw a premium listing in June",
+    "dek": "Example: one share bought at the June listing close has since lost value. Index funds buying now pay Friday's lower price.",
+    "block": "bullets",
+    "rows": [],
+    "items": [
+     "Passive buying follows weight, so a fall does not stop the order.",
+     "Exception: the inclusion date is not confirmed, so timing could slip."
+    ],
+    "copy": [],
+    "picture": {
+     "subject": "Share price chart of Vedanta Aluminium since listing",
+     "kind": "document",
+     "why": "Shows the path from the listing close to Friday's close."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "buyback_dec22",
+    "who": "Vedanta Aluminium Metal shareholders",
+    "heading": "Vedanta Aluminium Metal shareholders hear on 22 Dec about a share buyback",
+    "dek": "Until terms and an inclusion date are confirmed, the picture stays half drawn. The board has disclosed no price, size or method for the buyback.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "A buyback means the company buys its own shares back from holders."
+    ],
+    "picture": {
+     "subject": "Exchange filing announcing the board meeting",
+     "kind": "document",
+     "why": "The filing is the literal source of the 22 Dec date."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "fall_33",
+    "who": "readers tracking index changes",
+    "heading": "Here, readers tracking index changes get the next answers first",
+    "dek": "Next here: the FTSE Russell inclusion date and any buyback terms, explained plainly.",
+    "block": "",
+    "rows": [],
+    "items": [],
+    "copy": [],
+    "picture": {
+     "subject": "Stock exchange building exterior",
+     "kind": "place",
+     "why": "A calm literal closing image for the follow slide."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine for the next plain-words breakdown of who buys a stock and why.",
+   "last": "Follow The Rupee Magazine for the inclusion date and buyback terms the day they land."
+  },
+  "caption": "A stock down all year just got a global index invite, so who is buying it?"
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "Vedanta Aluminium fell 33%. Index funds must still buy.",
+   "coordinator": "Vedanta Aluminium sank in 2026, yet index buyers arrive",
+   "published_dek": "Index-fund weight is not a view on price. Nuvama sees $320 million of buying.",
+   "coordinator_dek": "Vedanta Aluminium Metal shareholders watch a FTSE Russell inclusion land on a stock that keeps sliding."
+  },
+  {
+   "n": 2,
+   "published": "Vedanta Aluminium shareholders: shares fell in 2026.",
+   "coordinator": "Vedanta Aluminium Metal shareholders hold a stock far down in 2026",
+   "published_dek": "The company listed on 15 June. The fall is measured from a 31 December 2025 reference price.",
+   "coordinator_dek": "A stock can fall all year and still get buyers when an index adds it. Friday added one more fall to the pile."
+  },
+  {
+   "n": 3,
+   "published": "Vedanta Aluminium Metal lists after demerger.",
+   "coordinator": "Vedanta Aluminium Metal shareholders got a new stock in a four-way demerger",
+   "published_dek": "Vedanta Aluminium Metal listed at ₹495.90 on its first day. Its Friday close was ₹349.15.",
+   "coordinator_dek": "Vedanta split into four firms: Aluminium, Power, Oil & Gas, and Iron & Steel. Aluminium listed on 15 Jun 2026."
+  },
+  {
+   "n": 4,
+   "published": "Nuvama sees index funds buying Vedanta Aluminium.",
+   "coordinator": "Vedanta Aluminium may draw about $320 million from passive index fund investors",
+   "published_dek": "Vedanta Aluminium joins a global index. Funds that copy it will buy.",
+   "coordinator_dek": "So why would funds buy a stock that keeps falling? Nuvama's estimate rides on the FTSE Russell inclusion, whose date is not confirmed."
+  },
+  {
+   "n": 5,
+   "published": "Index funds in Vedanta Aluminium buy to a weight, not a view.",
+   "coordinator": "Vedanta Aluminium meets index fund investors who buy by weight, not opinion",
+   "published_dek": "Weight comes from market value, not opinion. Index fund investors hold a fixed weight.",
+   "coordinator_dek": "A fund copying the index buys what the index says, even after a fall."
+  },
+  {
+   "n": 6,
+   "published": "Vedanta Aluminium shareholders see the stock 35% below its June high.",
+   "coordinator": "Vedanta Aluminium Metal shareholders saw a premium listing in June",
+   "published_dek": "Shareholders have watched Vedanta Aluminium fall from its 52-week high. That high price was ₹537, set in June.",
+   "coordinator_dek": "Example: one share bought at the June listing close has since lost value. Index funds buying now pay Friday's lower price."
+  },
+  {
+   "n": 7,
+   "published": "Vedanta Aluminium's board meets 22 December for a buyback decision.",
+   "coordinator": "Vedanta Aluminium Metal shareholders hear on 22 Dec about a share buyback",
+   "published_dek": "Vedanta Aluminium shareholders wait for the board decision on 22 December.",
+   "coordinator_dek": "Until terms and an inclusion date are confirmed, the picture stays half drawn. The board has disclosed no price, size or method for the buyback."
+  },
+  {
+   "n": 8,
+   "published": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow.",
+   "coordinator": "Here, readers tracking index changes get the next answers first",
+   "published_dek": "Vedanta Aluminium joins a FTSE Russell index, and the stock is down 33% in 2026.",
+   "coordinator_dek": "Next here: the FTSE Russell inclusion date and any buyback terms, explained plainly."
+  }
+ ]
+}
