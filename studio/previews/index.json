@@ -709,7 +709,17 @@
     "kind": "revise",
     "total_pct": 37.0,
     "runs": 2
-   }
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Script rulebook · rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Nuvama's $320 million is an estimate, not a disclosed number”; rulebook: the `REHOOK 2` sentence isn't in the",
+    "Type case · 8: 'Vedanta Aluminium joins a FTSE Russell i'; 7: 'Also ahead: the FTSE Russell inclusion d'; 8: 'Vedanta Aluminium joins a FTSE Russell i'",
+    "Type ladder · slide 1: 116px 'Vedanta fell 33%. Index ', 34px 'Index-fund weight is not'",
+    "Spacing · slide 1: text outside the safe area (72–1020 px of 1080) — “Vedanta fell 33%.”: rewrap or shorten",
+    "Edition copy · slide 2: numbers outside fact ['15', '2025', '31']; slide 2: comparison labels or bar widths differ from rows; slide 3: name the affected group (who) in the headline, dek or copy; slide",
+    "Follow on slide 3 · slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)",
+    "Sameness review · review is older than the latest render — review again"
+   ]
   },
   {
    "slug": "postmarket-2026-12-18",

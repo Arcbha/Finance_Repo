@@ -21,8 +21,17 @@
 # it returns 75 at once). The reason each account was chosen is printed (accounts.py explain).
 set -u
 RT="${CLAUDE_RUN_TMP:-/tmp}"     # scratch files; the Sol fallback sets its own so the role server's Opus runs (default /tmp) never overwrite them
+RT="$(cd "$RT" 2>/dev/null && pwd || printf '%s' "$RT")"
 PROMPT="$1"; LOG="$2"; shift 2
 MODEL_ARGS=(); [ -n "${CLAUDE_MODEL:-}" ] && MODEL_ARGS=(--model "$CLAUDE_MODEL")
+# CLAUDE_RUN_BARE=1 (Phase 7 P1, the editorial coordinator): one structured answer — no tools, no settings, no MCP, run from an
+# empty folder so neither CLAUDE.md nor AGENTS.md (57 KB) rides along; the prompt is the whole context
+ALLOW=(); [ $# -gt 0 ] && ALLOW=(--allowedTools "$@")
+CWD="$PWD"
+if [ "${CLAUDE_RUN_BARE:-}" = 1 ]; then
+  ALLOW=(--tools "" --strict-mcp-config --setting-sources "")
+  CWD="$(mktemp -d "${RT:-/tmp}/claude-bare.XXXXXX")"
+fi
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
 have=(); for l in main B A; do   # tie order only — accounts.py order puts the most weekly usage left first (editor 2026-11-29)
   t="$(printf '%s' "${TOK[$l]}" | tr -d '[:space:]')"; [ -n "$t" ] && TOK[$l]="$t" && have+=("$l"); done
@@ -50,10 +59,10 @@ try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none c
     tmo=(); if [ "$BUDGET" -gt 0 ]; then left=$((BUDGET - SECONDS)); [ "$left" -lt 60 ] && left=60; tmo=(timeout --kill-after=30 "$left"); fi
     t0=$SECONDS
     if [ -n "${CLAUDE_RUN_TEXT:-}" ]; then
-      "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format text --allowedTools "$@" > $RT/claude_out.json 2> $RT/claude_err.txt
+      (cd "$CWD" && "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format text "${ALLOW[@]}") > $RT/claude_out.json 2> $RT/claude_err.txt
       rc=$?; cat $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt
     else
-      "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format json --allowedTools "$@" > $RT/claude_out.json 2> $RT/claude_err.txt
+      (cd "$CWD" && "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format json "${ALLOW[@]}") > $RT/claude_out.json 2> $RT/claude_err.txt
       rc=$?; python3 engine/claude_cost.py text $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt
     fi
     secs=$((SECONDS - t0))

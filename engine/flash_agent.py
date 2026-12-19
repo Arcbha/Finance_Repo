@@ -120,6 +120,23 @@ def inside(path):
     return p
 
 
+STAGE = {"kinds": [], "wrote": set()}    # this stage's kinds and the post files it has written (research vs plan)
+
+
+def role_guard(p):
+    """research and planning stay separate stages whatever the stage is called (Phase 7 P1): a stage that wrote the facts
+    (notes.md) may not then write the plan (carousel.json), and a facts stage never writes the plan"""
+    if "repairs" in STAGE["kinds"] or p.parent.parent.name != "carousels":
+        return None
+    if p.name == "carousel.json" and ("facts" in STAGE["kinds"] or "notes.md" in STAGE["wrote"]):
+        return ("refused: this stage gathered the facts (notes.md); the plan (carousel.json) is a separate stage that reads "
+                "notes.md. Report DONE with the facts now.")
+    if p.name == "notes.md" and "carousel.json" in STAGE["wrote"] and "repairs" not in STAGE["kinds"]:
+        return "refused: this stage wrote the plan; new facts are a separate facts stage. Report what is missing instead."
+    STAGE["wrote"].add(p.name)
+    return None
+
+
 def run_tool(name, args):
     try:
         if name == "bash":
@@ -139,6 +156,10 @@ def run_tool(name, args):
                 cmd[1:1] = ["-g", args["glob"]]
             r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=60)
             return cap(r.stdout or "no match")
+        if name in ("write", "edit"):
+            refused = role_guard(inside(args["path"]))
+            if refused:
+                return refused
         if name == "write":
             p = inside(args["path"])
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -437,6 +458,7 @@ def main():
               "separate planning stage that reads notes.md (Phase 7, 2026-12-19: one facts-plan stage ran 555 calls).")
         sys.exit(1)
     kind, limit, emergency, idle_calls, enforce = safeguards(a.stage)
+    STAGE["kinds"] = stage_kinds(a.stage)
     if enforce and limit:
         a.max_turns = min(a.max_turns or limit, limit)
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
@@ -457,6 +479,7 @@ def main():
     touched = []
     gate_runs, gates_sent_back = {}, set()   # gate → failing audits in a row in this stage (E-106 loop guard)
     idle, over_limit = 0, False              # calls with no new file and no new call · past the kind's observed limit
+    fails = collections.deque(maxlen=5)      # the last failing results: the same failure 3 times in 5 is a loop, not progress
     exit_code = 1
 
     def on_term(signum, _frame):                 # the planner's timeout or a cancelled run still leaves its stage row (E-106)
@@ -565,6 +588,13 @@ def main():
                 results.append(block)
                 if seen[ask] >= 5:
                     stuck = trail[-1]
+                bad = out.startswith(("edit failed", "error:", "timed out", "refused:")) or \
+                    bool(re.match(r"exit [1-9]", out) and re.search(r"Traceback|Error|FAIL|✗", out))
+                if bad:
+                    sig = re.sub(r"\d+", "#", out[:160])
+                    fails.append(sig)
+                    if fails.count(sig) >= 3 and not stuck:
+                        stuck = f"the same failure 3 times: {out[:90]!r}"
             messages.append({"role": "user", "content": results})
             if audits:          # the gate loop guard (E-106): 646 calls on one fix stage on 2026-12-16 chased the same gates
                 failing = set().union(*audits)
@@ -580,7 +610,7 @@ def main():
             if idle >= idle_calls and not stuck:
                 stuck = f"no new file and no new call for {idle} calls"
             if stuck:          # not a budget: the worker is going round in circles and more calls will not change that
-                why = stuck if stuck.startswith("no new file") else f"it asked for the same thing 5 times ({stuck})"
+                why = stuck if stuck.startswith(("no new file", "the same failure")) else f"it asked for the same thing 5 times ({stuck})"
                 report = (f"BLOCKED: stage {a.stage} is stuck — {why}. The brief needs a different approach, not another run.")
                 break
             if max(seen.values()) == 3:

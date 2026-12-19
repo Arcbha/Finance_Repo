@@ -291,6 +291,33 @@ class SafeguardTests(unittest.TestCase):
         self.assertIn("observed, not stopped", r.stderr)
 
 
+class LoopGuardTests(unittest.TestCase):
+    """Phase 7 P1: the same failure 3 times stops a stage; research and plan stay apart whatever the stage is called"""
+    def test_same_failure_three_times(self):
+        cmd = "python3 -c 'raise SystemExit(\"FAIL Spacing slide 3\")' # {}"
+        srv, bodies = scripted(lambda n, body: (200, tool(n, cmd.format(n))))
+        r, rows = run_agent(srv)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("the same failure 3 times", r.stdout)
+        self.assertEqual(len(bodies), 3)
+
+    def test_research_then_plan_refused_under_any_name(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import flash_agent as fa
+        base = ROOT / "studio/carousels/x-test"
+        fa.STAGE.update(kinds=[], wrote=set())
+        self.assertIsNone(fa.role_guard(base / "notes.md"))
+        self.assertIn("separate stage", fa.role_guard(base / "carousel.json"))
+        fa.STAGE.update(kinds=["facts"], wrote=set())
+        self.assertIn("refused", fa.role_guard(base / "carousel.json"))
+        fa.STAGE.update(kinds=["repairs"], wrote={"notes.md"})
+        self.assertIsNone(fa.role_guard(base / "carousel.json"))
+        fa.STAGE.update(kinds=[], wrote=set())
+        self.assertIsNone(fa.role_guard(base / "carousel.json"))
+        self.assertIn("refused", fa.role_guard(base / "notes.md"))
+        self.assertIsNone(fa.role_guard(ROOT / "studio/posters/x/notes.md"))
+
+
 class HandoverTests(unittest.TestCase):
     """E-106: a long stage moves to a fresh context every HANDOVER_CALLS calls and keeps working — never a stop"""
     def test_long_stage_hands_over_and_finishes(self):

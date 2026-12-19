@@ -74,7 +74,15 @@ def by_post(rows):
         p["measurements"] += r.get("measurements", [])
     for slug, p in posts.items():
         flash = sum(float(m.get("spend") or 0) for m in p["measurements"] if (bucket(m) or "").startswith("flash"))
-        print(f"{slug:<28} {p['runs']} run(s) [{', '.join(p['statuses'])}] · Flash ${flash:.2f}")
+        ms = p["measurements"]
+        claude = sum(float(m.get("session_pct") or 0) for m in ms if (bucket(m) or "").startswith("claude"))
+        codex = sum(int(m.get("tokens") or 0) for m in ms if m.get("model") in ("sol", "astra"))
+        codex_pct = [float(m["session_pct"]) for m in ms if m.get("model") in ("sol", "astra", "codex-account") and m.get("session_pct") is not None]
+        attempts = sum(1 for m in ms if m.get("attempt"))
+        unread = sum(1 for m in ms if m.get("reading") == "unavailable")
+        print(f"{slug:<28} {p['runs']} run(s) [{', '.join(p['statuses'])}] · Flash ${flash:.2f} · Claude {claude:.0f} % of a session · "
+              f"Codex {codex:,} tok" + (f" ({sum(codex_pct):.0f} % of a session)" if codex_pct else "") +
+              (f" · {attempts} measured attempt(s)" if attempts else "") + (f" · {unread} reading(s) unavailable" if unread else ""))
         for b, d in sorted(split_of(p["measurements"]).items()):
             if b.startswith(("claude", "codex", "sol")):
                 print("      " + fmt(b, d))

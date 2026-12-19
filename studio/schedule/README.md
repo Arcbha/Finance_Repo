@@ -162,6 +162,10 @@ bookmarks that have pictures.
   per run, union-merged; market-now as kind `top5`). % = used_after − used_before per attempt, summed over attempts and
   accounts; a window that reset mid-attempt counts used_after + (100 − used_before) (an upper bound). Other runs on the same
   account at the same time inflate it.
+- **Publication state** (Phase 7 P1, 2026-12-19): `engine/jobs.py done` writes `state` (`ready`, or `needs-repair` when
+  closed with `--force` past failing checks) and `issues` (≤ 12 lines) on the post's entry in `studio/previews/index.json`;
+  `jobs.py published <slug>` → `published`. RM Inbox → Studio shows Needs repair · n / Ready to publish / Published. A figure
+  no cited fact holds blocks `done` even with `--force` (engine/preflight.py).
 - **Usage left** (editor 2026-11-27): `.github/workflows/usage.yml` (every 3 h, RM Inbox → Pre & Post → Claude usage left →
   Refresh → `repository_dispatch` `usage-refresh`, only Contents write needed; a change to the check on main; and the last step of every build-now / market-now run) runs `engine/claude_usage.py` → `studio/usage.json`
   `{updated, accounts:[{label, ok, session:{left, resets_at}, weekly:{left, resets_at}, error?, limited_until?}]}` (% left, ISO
