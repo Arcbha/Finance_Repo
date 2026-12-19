@@ -1,0 +1,72 @@
+{
+ "summary": {
+  "run": "run-50477383577",
+  "posts": 2,
+  "planned": 1,
+  "unsupported_figures": 1,
+  "missing_elements": 0,
+  "avg_calls": 2.5,
+  "max_calls": 3,
+  "session_pct": 4.0,
+  "session_pct_per_post": 2.0,
+  "tokens": {
+   "input": 10,
+   "cache_read": 3245,
+   "cache_write": 47710,
+   "output": 26121
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "verdict": "FAIL"
+ },
+ "posts": [
+  {
+   "slug": "postmarket-2026-12-18",
+   "verdict": "PASS",
+   "calls": 2,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 2,
+    "failed": 0,
+    "fallbacks": 0,
+    "input": 4,
+    "cache_read": 1298,
+    "cache_write": 17716,
+    "output": 13327,
+    "session_pct": 2.0,
+    "session_pct_known": true,
+    "seconds": 99
+   },
+   "left_for_builders": []
+  },
+  {
+   "slug": "midday-2026-12-19",
+   "verdict": "FAIL",
+   "calls": 3,
+   "unsupported_figures": 1,
+   "missing_elements": 0,
+   "problems": [
+    "Edition copy: slide 2: numbers outside fact ['-33%', '-4.19%']"
+   ],
+   "error": null,
+   "usage": {
+    "calls": 3,
+    "failed": 0,
+    "fallbacks": 0,
+    "input": 6,
+    "cache_read": 1947,
+    "cache_write": 29994,
+    "output": 12794,
+    "session_pct": 2.0,
+    "session_pct_known": true,
+    "seconds": 98
+   },
+   "left_for_builders": [
+    "Follow on slide 3: slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)"
+   ]
+  }
+ ]
+}

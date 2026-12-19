@@ -1,7 +1,0 @@
-# Desk — evening deep dive, 14 Dec 2026 — PASS (no change to picks)
-**Top: c1 inflation at 6.17% vs the RBI's 6% line** — ranked 1 (useful tonight: EMI/rate path; 2 sources both carry 6.17%/6.09%, food 9.04%, WPI 11.92%/12.29%; not a repeat: neither 14 Dec post led on inflation, and no deep dive in 7 days touched it). Order c1 · c2 SEBI hours · c3 Fitch growth · c4 AMCA/Data Patterns.
-1. c2 re-lens (a): **kept macro** — SEBI on trading hours + SLB is regulator policy; no named broking/exchange P&L, no sector move, so calling it "sector" would be a label with nothing behind it.
-2. Sector add (b): **not possible** — rooftop solar (PM Surya Ghar) is paywalled at 48 words on Mint with only the ₹1-trillion outlay, and no second outlet carries its figures; reads used: 1 (already in `excluded`). All other 14 Dec sector items are single-outlet or excluded topics. Menu stays 4 candidates (3 macro, 1 stock).
-3. c1 `not_a_repeat` corrected: post-market 14 Dec led on the PSU-bank pension order, not "equities, rupee, Canada" — now states CPI was a one-line candidate-feed item only.
-4. Build check for c1: `why_today` calls Nirmala Sitharaman Food & Consumer Affairs Minister while `angle` calls her Finance Minister — confirm her designation as printed in both 14 Dec articles before building.
-5. No calendar hook gone by; c1–c3 SEBI-safe (no call), c4 keeps "no order signed" and no price figure. JSON loads.
