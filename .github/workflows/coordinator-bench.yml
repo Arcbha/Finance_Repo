@@ -59,7 +59,7 @@ jobs:
           r = json.load(open(sys.argv[1]))
           slugs = [s for s in r["slugs"] if re.fullmatch(r"[a-z0-9][a-z0-9-]*", s)]
           order = r.get("order", "sol")
-          assert re.fullmatch(r"(sol|claude-sonnet)(,(sol|claude-sonnet))?|opus-creative", order), order   # opus-creative: Phase 8A
+          assert re.fullmatch(r"(sol|claude-sonnet)(,(sol|claude-sonnet))?|opus-creative|blind-review", order), order   # opus-creative: Phase 8A; blind-review: Phase 8 P1
           print("slugs=" + " ".join(slugs))
           print("order=" + order)
           print("label=" + re.sub(r"[^\w ·.,:()+/-]", "", r.get("label", ""))[:80])
@@ -83,6 +83,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q pillow pyyaml
+      - name: ffmpeg for video slides (blind review reads a video slide's last frame)
+        if: needs.request.outputs.order == 'blind-review'
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
       - name: Browser for the cover preflight (type measured before any purchase)
         if: needs.request.outputs.order == 'opus-creative'
         run: |
@@ -92,7 +95,7 @@ jobs:
         env:
           ORDER: ${{ needs.request.outputs.order }}
         run: |
-          case "$ORDER" in *claude*|opus-creative) npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version ;; esac
+          case "$ORDER" in *claude*|opus-creative|blind-review) npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version ;; esac
           case "$ORDER" in *sol*) npm install -g @openai/codex >/dev/null 2>&1 && codex --version ;; esac
       - name: Replay the editions
         env:
@@ -107,7 +110,9 @@ jobs:
         run: |
           set +e
           echo "slugs: $SLUGS · order: $RM_COORD_ORDER"
-          if [ "$RM_COORD_ORDER" = opus-creative ]; then     # Phase 8A: Opus as one structured creative call (engine/creative_director.py)
+          if [ "$RM_COORD_ORDER" = blind-review ]; then       # Phase 8 P1: fresh read + freshness in one blind Sonnet call
+            python3 engine/cold_read.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
+          elif [ "$RM_COORD_ORDER" = opus-creative ]; then     # Phase 8A: Opus as one structured creative call (engine/creative_director.py)
             python3 engine/creative_director.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
           else
             python3 engine/editorial_coordinator.py bench $SLUGS --run-id "run-${{ github.run_id }}" | tee "$RUNNER_TEMP/bench.txt"
