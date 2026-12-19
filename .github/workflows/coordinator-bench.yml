@@ -72,8 +72,8 @@ jobs:
           [ -d "$dir" ] || { echo "no results"; exit 0; }
           cp -r "$dir" "$RUNNER_TEMP/results"
           git config user.name "rm-bench"; git config user.email "rm-bench@users.noreply.github.com"
-          git fetch --depth=1 origin coordinator-bench && git checkout -B coordinator-bench FETCH_HEAD || git checkout --orphan coordinator-bench
-          git rm -rq --cached . >/dev/null 2>&1 || true
+          if git fetch --depth=1 origin coordinator-bench; then git checkout -f -B coordinator-bench FETCH_HEAD   # keeps every earlier run
+          else git checkout --orphan coordinator-bench && git rm -rq --cached . >/dev/null 2>&1; fi
           mkdir -p "$(dirname "$dir")" && rm -rf "$dir" && cp -r "$RUNNER_TEMP/results" "$dir"
           git add "$dir" && git commit -qm "coordinator bench run-${{ github.run_id }}" && \
             git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" coordinator-bench

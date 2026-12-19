@@ -38,7 +38,7 @@ BLOCKS = ("rows", "numbered", "bullets", "para")
 import script_check as _sc   # noqa: E402
 LOCKIN = tuple(sorted(_sc.LOCKIN_TYPES))
 # slide-3 art and chrome fields the builders own (a picture's carrier, the cover echo, text plate): never the coordinator's to fix
-BUILDER = re.compile(r"followCarrier|coverEcho|`textOn`|`art`|signature-follow|followArrow|follow carrier|echoes ")
+BUILDER = re.compile(r"followCarrier|coverEcho|`textOn`|`art`|signature-follow|followArrow|follow carrier|echoes |no \"Follow The Rupee")
 NOTES_CAP = 14_000
 
 RULES = """You plan one Instagram carousel for The Rupee Magazine: Indian markets for a curious 15-year-old, conversational Indian
@@ -206,6 +206,11 @@ def fact_with_values(line):
     for x in edition.NUMBER.findall(line or ""):
         if x[:1] in "−-":
             vals |= {"-" + x[1:], "−" + x[1:]}
+    num = r"[~≈]?\s*(?:about\s+|by\s+|nearly\s+)?(\d[\d,]*(?:\.\d+)?%)"
+    for m in re.finditer(r"(?i)\b(?:down|fell|fall(?:s|en)?|lost|lower|declin\w*|dropp?\w*|slid\w*|slump\w*)\s+" + num, line or ""):
+        vals |= {"-" + m[1], "−" + m[1]}          # "down ~33%" is −33%: the direction is the fact's own word
+    for m in re.finditer(r"(?i)\b(?:up|rose|ris(?:es|en)|gain\w*|higher|jump\w*|climb\w*)\s+" + num, line or ""):
+        vals.add("+" + m[1])
     return line + (" · values " + " ".join(sorted(vals)) if vals else "")
 
 
