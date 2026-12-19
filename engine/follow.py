@@ -106,7 +106,7 @@ def story_text(slug):
     spec = spec_of(slug)
     if spec:
         story = spec.get("story") or slug
-        out.append(" ".join(str(x) for s_ in spec.get("slides", [])[:-1] for x in (s_.get("copy") or [s_.get("title", "")])))
+        out.append(" ".join(str(x) for s_ in spec.get("slides", [])[:-1] for x in (s_.get("copy") or [s_.get("title", ""), s_.get("heading", ""), s_.get("dek", "")])))
     for p in (CAROUSELS / slug / "script.md", CAROUSELS / slug / "notes.md", ROOT / "studio/reels" / slug / "script.md",
               ROOT / "news/inbox" / story / "meta.json", ROOT / "news/inbox" / story / "article.md"):
         if p.exists():
@@ -228,7 +228,7 @@ def novelty(slug, spec=None):
             if mine.get(w) and similar(mine["s3"], mine[w]):
                 probs.append(f"slide 3's follow line repeats the last slide's {w} — two different calls")
     # tied to THIS post: the head + sub share a real word with the post's own slides
-    body = " ".join(str(x) for s_ in (spec.get("slides") or [])[:-1] for x in (s_.get("copy") or [s_.get("title", "")])
+    body = " ".join(str(x) for s_ in (spec.get("slides") or [])[:-1] for x in (s_.get("copy") or [s_.get("title", ""), s_.get("heading", ""), s_.get("dek", "")])
                     if not re.match(r"\s*follow\b", str(x), re.I))
     own = _content(_core(mine.get("head", "") + " " + mine.get("sub", ""))) - GENERIC
     if own and not own & _content(_toks(body)):

@@ -86,18 +86,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-19T00:44:56Z"
+  },
+  {
+   "stage": "repair",
+   "at": "2026-12-19T01:07:14Z"
   }
  ],
  "command": "/postmarket 2026-12-18",
  "pipeline": "carousel",
  "status": "open",
  "stage": "repair",
- "updated": "2026-12-19T00:44:56Z",
+ "updated": "2026-12-19T01:07:14Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
  "progress": "",
- "next": "finish cover a",
+ "next": "freshness + desk review, then cover loop",
  "cost": {
   "session_pct": 3.0,
   "weekly_pct": 0.0,

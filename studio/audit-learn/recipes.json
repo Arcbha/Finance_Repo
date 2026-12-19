@@ -1373,74 +1373,6 @@
  ],
  "Follow slide": [
   {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T17:45:23Z",
-   "changed": 78,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "STT"
-    },
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261130-173110-shots-09"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the cover reimagines the editor's psychedelic gateway poster as a toll gate."
-    },
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "India charges about $550 to round-trip $1 million of index futures. America char",
-     "to": "A $1 million round trip costs $550 here — the world's highest toll."
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.date",
-     "from": "#474B5A",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": "#FFF4D6",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": "#14161F",
-     "to": null
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": "#FFF4D6",
-     "to": null
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FFF4D6",
-     "to": "#EAF0FB"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:05:29Z",
@@ -1609,6 +1541,74 @@
      "path": "slides[7].line",
      "from": "Gold is the collateral behind every gold loan.",
      "to": "Gold is the collateral behind each loan. Watch its price."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:48:25Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#AE3426"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F9FAFC"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#E2F2EE"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": null,
+     "to": "#F9FAFC"
+    },
+    {
+     "path": "slides[6].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
     }
    ]
   }
@@ -2156,74 +2156,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T05:57:22Z",
-   "changed": 19,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Sensex closed at 83,537.32, a fall of 1.09% on the day.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The Nifty 50 closed at 25,666.70, a fall of 0.90%.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The S&P 500 closed at 6,974.08, a gain of 1.17%.",
-     "to": null
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "The Nasdaq closed at 23,448.50, a gain of 1.48%.",
-     "to": null
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex",
-     "to": "Wall Street's chipmakers rallied, but Indian investors face a lower open. The Se"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell ",
-     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
-    },
-    {
-     "path": "slides[2].fact",
-     "from": "AMD +9.30%, Micron +7.87% on 16 Dec; Fed raised rates a quarter-point last week;",
-     "to": "AMD 9.30% (+9.30%), Micron 7.87% (+7.87%) on 16 Dec; Fed raised rates a quarter-"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "For Indian IT investors, India signed three trade pacts in six days. Canada talk",
-     "to": "India signed three trade pacts in six days. Canada talks are nearly done, a firs"
-    },
-    {
-     "path": "slides[3].fact",
-     "from": "Three trade pacts in six days (12–16 Dec); Nifty IT +about 19% this quarter vs M",
-     "to": "Three trade pacts in six days (12–16 Dec); Nifty IT up 19% (+19%) this quarter v"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Nifty IT is up 19% this quarter. Asia's IT is down 28%.",
-     "to": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%."
-    },
-    {
-     "path": "slides[3].who",
-     "from": "Indian IT investors",
-     "to": "Indian IT stocks"
-    },
-    {
-     "path": "slides[4].bullets[0]",
-     "from": "Brent crude settled at $86.18 on 16 Dec, up from $83.17.",
-     "to": "Brent crude settled at $86.18 on 16 Dec, up 3.6% (+3.62%) from $83.17."
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:15:47Z",
    "changed": 10,
    "changes": [
@@ -2375,6 +2307,19 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine for the week Nifty lost and PSU banks won.",
      "to": "Follow The Rupee Magazine for next week's market cards."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:53:55Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[2].line",
+     "from": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
+     "to": "Follow The Rupee Magazine"
     }
    ]
   }
@@ -2648,74 +2593,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T16:45:23Z",
-   "changed": 27,
-   "changes": [
-    {
-     "path": "slides[0].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#F5F1E4",
-     "to": "#E7F0EA"
-    },
-    {
-     "path": "slides[2].art",
-     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
-     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
-    },
-    {
-     "path": "slides[2].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[2].picture.subject",
-     "from": "three stamp prints of the cover series: a moose, an eagle and the bull in its po",
-     "to": "the bull from the cover looking back over its shoulder at a ringed calendar page"
-    },
-    {
-     "path": "slides[2].seedreamAssets[0]",
-     "from": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3.png",
-     "to": "studio/carousels/evening-2026-12-17/assets/seedream/slide-3b.png"
-    },
-    {
-     "path": "slides[3].chromeInk",
-     "from": null,
-     "to": "dark"
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Goyal says the Canada talks were substantially concluded on 12 December.",
-     "to": "Goyal says the talks were substantially concluded."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "Reports describe the text as concluded, not signed, with signing targeted for 20",
-     "to": "Signing is targeted for 2027."
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "Indian exporters get no new Canadian duty cuts until the deal is signed. Signing",
-     "to": "Indian exporters get no new Canadian duty cuts until the deal is signed."
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Canada: talks ended on 12 Dec, but nothing is signed yet.",
-     "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:43:01Z",
@@ -2876,138 +2753,22 @@
      "to": "top"
     }
    ]
-  }
- ],
- "Spacing": [
-  {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:24:14Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[2].dek",
-     "from": "Prices vs a year earlier: November inflation hit 6.17%, above the RBI's 6% upper",
-     "to": "For households, November prices were 6.17% above a year earlier, past the RBI's "
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "For importers and travellers, this is early-trade data, so the day's close may d",
-     "to": "For investors and importers, this is early-trade data, so the day's close may di"
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "Shareholders: a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
-     "to": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300."
-    },
-    {
-     "path": "slides[4].fact",
-     "from": "Patanjali Foods about −9% intraday to ₹300 (BSE) vs ₹330 on 16 December; buyback",
-     "to": "Patanjali Foods about 9% lower intraday to ₹300 (BSE) vs ₹330 on 16 December; bu"
-    },
-    {
-     "path": "slides[4].who",
-     "from": "Patanjali Foods shareholders",
-     "to": "shareholders"
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Each figure is against a year earlier, from the same print.",
-     "to": "For households, each figure is against a year earlier, from the same print."
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "Each is a question the next print or session will answer.",
-     "to": "For investors, each is a question the next print or session will answer."
-    },
-    {
-     "path": "slides[7].dek",
-     "from": "One page for a flat close that still carried the inflation worry.",
-     "to": "One page for investors on a flat close that still carried the inflation worry."
-    }
-   ]
   },
   {
-   "post": "evening-2026-12-17",
+   "post": "postmarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-17T16:53:39Z",
+   "at": "2026-12-19T00:53:55Z",
    "changed": 1,
    "changes": [
     {
-     "path": "artShelf.bookmark",
-     "from": "bm-20261207-172447-shots-30-evening-2026-12-17",
-     "to": "20261207-172447-shots-30"
+     "path": "slides[2].line",
+     "from": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
+     "to": "Follow The Rupee Magazine"
     }
    ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:40:03Z",
-   "changed": 18,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "editor-pick:bm-20261207-172447-shots-14"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "the Rinpa gold-leaf painting whose line is \"Gold is a neutral\": gold leaf is the"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#7E5B0C"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#F6F5F0"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": null,
-     "to": "Follow The Rupee Magazine for the rule behind every gold loan."
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a small azurite tag on the bottom edge"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#1F6B52"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#DCEBE2"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#A8301A"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": null,
-     "to": "#E1E7F4"
-    },
-    {
-     "path": "slides[4].palette.accent",
-     "from": null,
-     "to": "#A8301A"
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": null,
-     "to": "#F6F5F0"
-    }
-   ]
-  },
+  }
+ ],
+ "Spacing": [
   {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
@@ -3096,6 +2857,39 @@
      "path": "slides[6].who",
      "from": "India",
      "to": "importers and travellers"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:54:47Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:58:11Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:01:27Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3223,17 +3017,6 @@
  ],
  "Poster cover": [
   {
-   "post": "postmarket-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T11:57:02Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-12",
    "kind": "carousel",
    "at": "2026-12-12T09:43:14Z",
@@ -3347,6 +3130,17 @@
      "path": "slides[0].title",
      "from": "Chips surged. India opens up.",
      "to": "Chips surged. India's up."
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:01:27Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3514,17 +3308,6 @@
   {
    "post": "postmarket-2026-12-16-cover",
    "kind": "poster",
-   "at": "2026-12-16T18:59:54Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-16-cover",
-   "kind": "poster",
    "at": "2026-12-16T19:08:17Z",
    "changed": 0,
    "changes": [
@@ -3561,6 +3344,17 @@
    "post": "midday-2026-12-17-cover",
    "kind": "poster",
    "at": "2026-12-17T17:48:14Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18-cover",
+   "kind": "poster",
+   "at": "2026-12-19T01:00:42Z",
    "changed": 0,
    "changes": [
     {
@@ -4531,24 +4325,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T06:03:44Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "Wall Street snapped a losing streak as the index rose on the day.",
-     "to": null
-    },
-    {
-     "path": "slides[2].foot",
-     "from": "Follow The Rupee Magazine for the chip story",
-     "to": "Follow The Rupee Magazine"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:10:34Z",
    "changed": 0,
    "changes": [
@@ -4758,6 +4534,64 @@
      "path": "slides[3].palette.accent",
      "from": null,
      "to": "#B83A0E"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:50:58Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[3].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#F9FAFC",
+     "to": "#E2F2EE"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#F9FAFC",
+     "to": "#E2F2EE"
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[4].chromeColors.swipeBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[4].chromeColors.wmBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[5].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[6].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[6].chromeColors.swipeBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[6].chromeColors.wmBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
     }
    ]
   }
@@ -5011,77 +4845,20 @@
      "to": "The cap must hold every day, so a gold fall shrinks the cushion lenders hold."
     }
    ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:01:27Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Colour plan followed": [
-  {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:05:29Z",
-   "changed": 138,
-   "changes": [
-    {
-     "path": "caption",
-     "from": "Nifty ended flat after two down days, and inflation was still the thing investor",
-     "to": "Nifty ended flat after two down days, and inflation was still the thing investor"
-    },
-    {
-     "path": "leaderFace.photo",
-     "from": "",
-     "to": "studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png"
-    },
-    {
-     "path": "leaderFace.source",
-     "from": "",
-     "to": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg"
-    },
-    {
-     "path": "leaderFace.todo",
-     "from": "real photo of Baba Ramdev (Patanjali founder) from any web source, upscaled, mar",
-     "to": null
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#17141A"
-    },
-    {
-     "path": "slides[0].cite",
-     "from": "F1",
-     "to": "F01"
-    },
-    {
-     "path": "slides[0].fact",
-     "from": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr",
-     "to": "Nifty 50 ended roughly flat on 17 December after falls on 15 and 16 December (pr"
-    },
-    {
-     "path": "slides[1].block",
-     "from": "rows",
-     "to": "para"
-    },
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A61E2A"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#17141A"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-17",
    "kind": "carousel",
@@ -5351,6 +5128,74 @@
      "path": "slides[3].palette.accent",
      "from": null,
      "to": "#B83A0E"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:48:25Z",
+   "changed": 14,
+   "changes": [
+    {
+     "path": "slides[1].palette.accent",
+     "from": null,
+     "to": "#AE3426"
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#F9FAFC"
+    },
+    {
+     "path": "slides[2].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[3].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#E2F2EE"
+    },
+    {
+     "path": "slides[4].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[5].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[5].palette.ground",
+     "from": null,
+     "to": "#F9FAFC"
+    },
+    {
+     "path": "slides[6].palette.accent",
+     "from": null,
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[6].palette.ground",
+     "from": null,
+     "to": "#EEE8F6"
     }
    ]
   }
@@ -5753,44 +5598,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T06:12:33Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[2].copy[0]",
-     "from": null,
-     "to": "Chip stocks rallied on a US–China report."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": null,
-     "to": "For US investors, chip stocks rose Wednesday: AMD 9.30%, Micron 7.87%. A report "
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": null,
-     "to": "The Fed, the US central bank, raised rates a quarter-point last week; more hikes"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": null,
-     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": null,
-     "to": "Wall Street snapped a losing streak."
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": null,
-     "to": "Follow The Rupee Magazine"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:12:20Z",
@@ -6004,6 +5811,24 @@
      "path": "slides[1].rows[1].change",
      "from": "+3.86%",
      "to": ""
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:52:51Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].dek",
+     "from": "If you hold IT stocks, this matters: the IT sector ended a six-day slide, which ",
+     "to": "If you hold IT stocks: the IT sector ended a six-day slide and helped the Nifty "
+    },
+    {
+     "path": "slides[2].line",
+     "from": null,
+     "to": "Follow The Rupee Magazine to see which sector turns next after a week like this."
     }
    ]
   }
@@ -6298,17 +6123,6 @@
  ],
  "Follow visible": [
   {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:11:39Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T06:03:44Z",
@@ -6527,6 +6341,64 @@
      "path": "slides[3].palette.accent",
      "from": null,
      "to": "#B83A0E"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:50:58Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[3].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[3].chromeColors.swipeBg",
+     "from": "#F9FAFC",
+     "to": "#E2F2EE"
+    },
+    {
+     "path": "slides[3].chromeColors.wmBg",
+     "from": "#F9FAFC",
+     "to": "#E2F2EE"
+    },
+    {
+     "path": "slides[4].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[4].chromeColors.swipeBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[4].chromeColors.wmBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[5].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[6].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[6].chromeColors.swipeBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[6].chromeColors.wmBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
     }
    ]
   }
@@ -6849,6 +6721,64 @@
      "path": "leaderFace.none",
      "from": null,
      "to": "This post is an index wrap, not a company story: the only businesses named are T"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:50:07Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#AE3426",
+     "to": "#0F6E5C"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#F9FAFC",
+     "to": "#EEE8F6"
+    },
+    {
+     "path": "slides[2].coverEcho.context",
+     "from": null,
+     "to": "the hero stands for the buyers who lifted IT stocks after a six-day slide"
+    },
+    {
+     "path": "slides[2].coverEcho.cover",
+     "from": null,
+     "to": "the hero flicks the falling week upward on the comic sky"
+    },
+    {
+     "path": "slides[2].coverEcho.element",
+     "from": null,
+     "to": "caped saffron hero"
+    },
+    {
+     "path": "slides[2].coverEcho.s3",
+     "from": null,
+     "to": "the same hero hops onto a dark IT desk beside one lit monitor"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide. I",
+     "to": "If you hold IT stocks, this matters: the IT sector ended a six-day slide, which "
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine to see which sector turns next after a week like this."
+    },
+    {
+     "path": "slides[2].textOn",
+     "from": null,
+     "to": "plate"
     }
    ]
   }
@@ -7474,6 +7404,28 @@
      "path": "slides[2].palette.ground",
      "from": null,
      "to": "#16379C"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T00:57:21Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-18",
+   "kind": "carousel",
+   "at": "2026-12-19T01:06:23Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

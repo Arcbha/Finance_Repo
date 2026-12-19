@@ -8,8 +8,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Header contrast (pixels) — failed in 10 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 - **Last seen:** postmarket-2026-12-18 — 1 “The Rupee Magazi” rgb(0, 0, 0) 1.7:1
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].chromeColors.brand` → #17191E; `slides[0].chromeColors.swipe` → #17191E; `slides[0].chromeColors.wm` → #17191E
 - **Cleared before** on midday-2026-12-18 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #FBE3D2; `slides[0].chromeColors.wm` → #000000
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].line` → Follow The Rupee Magazine
 
 ## Script rulebook — failed in 10 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
@@ -25,7 +25,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Edition copy — failed in 10 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
-- **Last seen:** postmarket-2026-12-18 — slide 2: name the affected group (who) in the headline, dek or copy; slide 2: name the subject in a short headline; slide 2: numbers outside fact ['0.27%', '0.75%']; slide 3: missing approved fact; slide 4: name the affected group (who) in 
+- **Last seen:** postmarket-2026-12-18 — slide 2: name the affected group (who) in the headline, dek or copy; slide 3: missing approved fact; slide 4: name the affected group (who) in the headline, dek or copy; slide 4: name the subject in a short headline; slide 4: numbers outsid
 - **Cleared before** on midday-2026-12-17 by changing: `slides[4].dek` → A bigger share of gold backs each loan when gold falls, so lenders' cushion thin
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].clip.src` → studio/posters/premarket-2026-12-18-cover/loop.mp4; `slides[3].dek` → For memory-chip stock holders, Micron's weak outlook cooled the rally after the ; `slides[6].fact` → Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% 
 
@@ -37,21 +37,21 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 10 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** postmarket-2026-12-18 — slide 1: tag→heading gap 16 px < 28 — “18 December · Close” → “Nifty lostthe week;state”
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. GIFT Nifty is up.; `slides[1].dek` → For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig; `slides[1].fact` → GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43; `slides[1].rows[0].name` → GIFT Nifty vs previous close 25,706.5
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[2].fact` → Nvidia +11% on 17 Dec (Mint/Reuters); 11% gain, chip stocks extended 2 days of g; `slides[3].who` → memory-chip stock holders; `slides[6].who` → importers and travellers
+- **Last seen:** postmarket-2026-12-18 — slide 1: tag→heading gap 22 px < 28 — “18 December · Close” → “Nifty lostthe week;state”
+- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
 
 ## Headline + dek — failed in 9 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
-- **Last seen:** postmarket-2026-12-18 — slide 3: a dek sentence of 24 words (≤ 16: a child reads it in one breath)
+- **Last seen:** postmarket-2026-12-18 — slide 3: a dek sentence of 19 words (≤ 16: a child reads it in one breath); slide 5: a dek sentence of 17 words (≤ 16: a child reads it in one breath)
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. Nifty may rise.; `slides[1].dek` → For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher ; `slides[2].fact` → Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains.; `slides[3].dek` → For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[1].dek` → For Indian stock investors, Friday's gains still left the week lower. The fear g; `slides[1].heading` → Indian stock investors: Nifty 50 rose 0.27% Friday, lost 0.75% for the week; `slides[2].bullets[0]` → **Nifty IT:** the first rise in seven sessions, after six straight falls; `slides[2].bullets[0].text`
 
 ## Follow on slide 3 — failed in 9 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
-- **Last seen:** postmarket-2026-12-18 — no "Follow The Rupee Magazine" on slide 3; slide 3 has no `textOn` (open-space | scrim | plate): how its text stays readable over the art; slide 3 has no `coverEcho` {element, cover, s3, context}: the cover's character / signature object co
-- **Cleared before** on midday-2026-12-17 by changing: `artShelf.bookmark` → editor-pick:bm-20261207-172447-shots-14; `artShelf.why` → the Rinpa gold-leaf painting whose line is "Gold is a neutral": gold leaf is the; `slides[1].palette.accent` → #7E5B0C; `slides[1].palette.ground` → #F6F5F0
+- **Last seen:** postmarket-2026-12-18 — no "Follow The Rupee Magazine" on slide 3
 - **Cleared before** on premarket-2026-12-18 by changing: `slides[0].sub` → Micron warned, yet the chip rally runs; the two sounds of one tape.; `slides[1].fact` → GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 (indicative, 18 Dec 6:33 IS; `slides[1].marketMoves.GIFT Nifty.cite`; `slides[1].marketMoves.GIFT Nifty.label`
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].dek` → If you hold IT stocks: the IT sector ended a six-day slide and helped the Nifty ; `slides[2].line` → Follow The Rupee Magazine to see which sector turns next after a week like this.
 
 ## Editor art kept — failed in 8 of the last 10 posts
 - **Last seen:** midday-2026-12-18 — coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — no code redraw of editor art, photo OR drawing (E-086)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same me
@@ -67,32 +67,37 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Follow accent — failed in 8 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
 - **Last seen:** postmarket-2026-12-18 — slide 3: "Follow The Rupee Magazine" not found on the render
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].dek` → Micron's own outlook fell short after the close, even as chips ran.; `slides[0].sub` → Micron's outlook fell short after the close; the AI trade has two voices.; `slides[1].picture.medium` → glossy 3D product render; `slides[1].rows[0].name` → GIFT Nifty 25,781 vs previous close
 - **Cleared before** on midday-2026-12-18 by changing: `slides[1].palette.accent` → #B83A0E; `slides[1].palette.ground` → #F2F1EC; `slides[2].chromeColors.brand` → #1A3FB0; `slides[2].chromeColors.swipeBg` → #DCE6FA
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[3].chromeColors.brand` → #0F6E5C; `slides[3].chromeColors.swipeBg` → #E2F2EE; `slides[3].chromeColors.wmBg` → #E2F2EE; `slides[4].chromeColors.brand` → #0F6E5C
 
 ## Colour plan followed — failed in 8 of the last 10 posts
 - **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 - **Last seen:** postmarket-2026-12-18 — slide 2: no palette.ground; slide 2: no palette.accent; slide 3: no palette.ground; slide 3: no palette.accent; slide 4: no palette.ground; slide 4: no palette.accent; slide 5: no palette.ground; slide 5: no palette.accent; slide 6: no pale
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[1].chromeColors.brand` → #A8231A; `slides[1].chromeColors.swipe` → #17191E; `slides[1].chromeColors.swipeBg` → #EDEDE9; `slides[1].chromeColors.wm` → #17191E
 - **Cleared before** on midday-2026-12-18 by changing: `slides[1].palette.accent` → #B83A0E; `slides[1].palette.ground` → #F2F1EC; `slides[2].chromeColors.brand` → #1A3FB0; `slides[2].chromeColors.swipeBg` → #DCE6FA
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[1].palette.accent` → #AE3426; `slides[1].palette.ground` → #F9FAFC; `slides[2].palette.accent` → #0F6E5C; `slides[2].palette.ground` → #EEE8F6
+
+## Grid crop — failed in 7 of the last 10 posts
+- **Last seen:** postmarket-2026-12-18 — '18 December · Clos' 44–388  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges
+- **Cleared before** on midday-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-18-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Words per slide — failed in 7 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** postmarket-2026-12-18 — 8:line 13w · words/limit per slide 1:28/38 2:0/50 3:0/50 4:0/50 5:0/50 6:0/50 7:0/50 8:19/38
-- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee and the next inflation print.; `slides[7].line` → Follow The Rupee Magazine for the rupee and the next inflation print.
+- **Last seen:** postmarket-2026-12-18 — 3:line 15w · words/limit per slide 1:28/38 2:0/50 3:0/50 4:0/50 5:0/50 6:0/50 7:0/50 8:15/38
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[1].dek` → For Indian stock investors, Friday's gains still left the week lower and the fea; `slides[1].heading` → Nifty 50 rose 0.27% Friday, yet lost 0.75% on the week; `slides[2].dek` → If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide an; `slides[3].dek` → Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%. Nifty Pharma gained 1.48%
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].line` → Follow The Rupee Magazine
 
 ## Follow visible — failed in 7 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
 - **Last seen:** postmarket-2026-12-18 — slide 3: "Follow The Rupee Magazine" not visible on the render
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[1].chromeColors.brand` → #A8231A; `slides[1].chromeColors.swipe` → #17191E; `slides[1].chromeColors.swipeBg` → #EDEDE9; `slides[1].chromeColors.wm` → #17191E
 - **Cleared before** on midday-2026-12-18 by changing: `slides[1].palette.accent` → #B83A0E; `slides[1].palette.ground` → #F2F1EC; `slides[2].chromeColors.brand` → #1A3FB0; `slides[2].chromeColors.swipeBg` → #DCE6FA
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[3].chromeColors.brand` → #0F6E5C; `slides[3].chromeColors.swipeBg` → #E2F2EE; `slides[3].chromeColors.wmBg` → #E2F2EE; `slides[4].chromeColors.brand` → #0F6E5C
 
 ## Follow slide — failed in 7 of the last 10 posts
 - **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
 - **Last seen:** postmarket-2026-12-18 — the follow head/sub share no word with this post's slides (cards, close, read, week's) — tie it to THIS subject
-- **Cleared before** on postmarket-2026-12-17 by changing: `slides[2].fact` → November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t; `slides[7].follow` → Follow The Rupee Magazine for the rupee's next move after this close.; `slides[7].line` → Follow The Rupee Magazine for the rupee's next move after this close.
 - **Cleared before** on midday-2026-12-17 by changing: `slides[3].items[0]` → Gold worth ₹100 backs a ₹75 loan (illustration).; `slides[3].items[2]` → The loan is now 83% of the gold's value, above its cap.; `slides[4].dek` → A gold fall leaves each loan lenders hold with less backing against the cap.; `slides[6].copy[0]` → Each loan lenders hold rests on the gold pledged for it.
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[1].palette.accent` → #AE3426; `slides[1].palette.ground` → #F9FAFC; `slides[2].palette.accent` → #0F6E5C; `slides[2].palette.ground` → #EEE8F6
 
 ## Type case — failed in 7 of the last 10 posts
 - **Needs:** no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
@@ -104,11 +109,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-17 — option-a.png 1280×1600 shown 1080×1350 (×1.69)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-o
 - **Cleared before** on postmarket-2026-12-17-cover by changing: `coverTest.base` → assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser; `coverTest.dek` → Two down days, then a flat close; the price worries stayed.; `dek` → Two down days, then a flat close; the price worries stayed.
 - **Cleared before** on evening-2026-12-17-cover by changing: `html` → poster.html
-
-## Grid crop — failed in 6 of the last 10 posts
-- **Last seen:** evening-2026-12-17 — 'India's 3 trade de' 56–1036  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges
-- **Cleared before** on evening-2026-12-17-cover by changing: `html` → poster.html
-- **Cleared before** on midday-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Carousel chrome zones — failed in 6 of the last 10 posts
 - **Last seen:** midday-2026-12-18 — text in the bar/footer zone: RBI let Kotak Mahind  → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
@@ -162,6 +162,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-18 by changing: `slides[5].medium` → editor-art; `slides[5].picture.medium` → editor-art
 - **Cleared before** on postmarket-2026-12-18 by changing: `leaderFace.none` → Market wrap: the story is Friday's close across Nifty, Sensex and Bank Nifty, no; `slides[1].medium` → editor-art; `slides[3].medium` → editor-art; `slides[4].medium` → editor-art
 
+## Writing — failed in 5 of the last 10 posts
+- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
+- **Last seen:** postmarket-2026-12-18 — named, one home, no gloss · slide 3: the slide opens on ‘IT’ — name the thing first (‘IT stocks rose for the first time in seven session’)
+- **Cleared before** on midday-2026-12-17 by changing: `slides[3].items[0]` → Gold worth ₹100 backs a ₹75 loan (illustration).; `slides[3].items[2]` → The loan is now 83% of the gold's value, above its cap.; `slides[4].dek` → A gold fall leaves each loan lenders hold with less backing against the cap.; `slides[6].copy[0]` → Each loan lenders hold rests on the gold pledged for it.
+- **Cleared before** on premarket-2026-12-18 by changing: `slides[2].fact` → Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag; `slides[2].rows[1].name` → Philadelphia semis index, second day; `slides[2].rows[1].value` → Up again
+
 ## Figures cited — failed in 4 of the last 10 posts
 - **Last seen:** postmarket-2026-12-18 — no source: 0.75%, 0.27%  → data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)
 - **Cleared before** on midday-2026-12-18-cover by changing: `coverTest.base` → assets/seedream/midday-2026-12-18-cover-a.png; `facts[0].cite` → Business Standard https://www.business-standard.com/companies/news/rbi-allows-ko; `facts[0].text` → RBI letter dated 18 Dec 2026 lets Kotak Mahindra Bank hold up to 9.99% of IndusI
@@ -202,8 +208,14 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[0].cite` → F1; `slides[0].motif` → signpost; `slides[0].palette.accent` → #F4B223; `slides[0].palette.ground` → #0F5285
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 
-## Writing — failed in 4 of the last 10 posts
-- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
-- **Last seen:** midday-2026-12-18 — named, one home, no gloss · slide 3: 9.99 % already said on slide 2 — give it one home and say something new; slide 4: 9.99 % already said on slide 2 — give it one home and say something new
-- **Cleared before** on midday-2026-12-17 by changing: `slides[3].items[0]` → Gold worth ₹100 backs a ₹75 loan (illustration).; `slides[3].items[2]` → The loan is now 83% of the gold's value, above its cap.; `slides[4].dek` → A gold fall leaves each loan lenders hold with less backing against the cap.; `slides[6].copy[0]` → Each loan lenders hold rests on the gold pledged for it.
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[2].fact` → Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag; `slides[2].rows[1].name` → Philadelphia semis index, second day; `slides[2].rows[1].value` → Up again
+## Poster cover — failed in 3 of the last 10 posts
+- **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
+- **Last seen:** postmarket-2026-12-18 — ✗ Grid crop: '18 December · Clos' 44–388  → the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges
+- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. India's up.
+- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
+
+## Date label — failed in 3 of the last 10 posts
+- **Needs:** pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)
+- **Last seen:** postmarket-2026-12-18 — cover (slide 1): no "18 December · Close" on the render
+- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
