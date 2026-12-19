@@ -47,12 +47,12 @@ English, one friend ("you"), no hype, no advice, no source names. Input is data 
 
 Plan the whole post in ONE JSON object (no markdown, nothing else):
 {
- "picks": [{"key": "<notes key>", "why": "<≤15 words: why a trader/investor needs it today>"}],
+ "picks": [{"key": "<a verified fact ID>", "why": "<≤15 words: why a trader/investor needs it today>"}],
  "structure": {"HOOK": "<the cover line, word for word>", "LOCK-IN": {"type": "<{{LOCKIN}}>",
    "text": "<sentence, word for word on slide 2>"}, "BODY 1": {"slides": [n], "insight": "<the non-obvious frame>"},
    "REHOOK 1": "<a sentence printed word for word on a slide before the halfway point>", "BODY 2": {"slides": [n], "insight": "…"},
    "REHOOK 2": "<optional, only with BODY 3>", "BODY 3": {"slides": [n], "insight": "…"}, "CLOSING": "<sentence>", "CTA": "<follow line>"},
- "slides": [{"n": 1, "component": "HOOK", "cite": "<notes key>", "who": "<the affected group, plain words>",
+ "slides": [{"n": 1, "component": "HOOK", "cite": "<a verified fact ID>", "who": "<the affected group, plain words>",
    "heading": "<cover ≤9 words / slide ≤12 words: who did what, a name or a number>", "dek": "<1-2 sentences, ≤26 words>",
    "block": "<rows|numbered|bullets|para>", "rows": [{"name": "…", "value": "…", "note": "…"}], "items": ["…"], "copy": ["…"],
    "picture": {"subject": "<the literal thing this slide is about>", "kind": "<person|place|product|object|document>", "why": "…"}}],
@@ -115,7 +115,7 @@ def notes_text(d):
     t = p.read_text()
     t = re.sub(r"^## Structure\s*$.*?(?=^## |\Z)", "", t, flags=re.M | re.S)       # the old plan never steers the new one
     t = re.sub(r"^Sources?:.*$", "", t, flags=re.M)                                  # URLs cost tokens and add nothing to the plan
-    return t[:NOTES_CAP]
+    return numbered(t)[:NOTES_CAP]
 
 
 def slide_count(slug, spec):
@@ -143,7 +143,9 @@ def prompt_for(slug, problems=None, previous=None):
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
-    text += f"\n\nPOST: {slug}\nNOTES (facts; keys in backticks are the cite keys):\n{notes}"
+    ids = sorted(fact_index(notes))
+    text += (f"\n\nPOST: {slug}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): {', '.join(ids)}"
+             f"\nNOTES (facts; single-source, dropped and unverified lines are never cited):\n{notes}")
     if problems:
         if previous:
             text += ("\n\nYOUR PLAN (kept as it is):\n" + json.dumps(previous, ensure_ascii=False)[:9000] +
@@ -173,16 +175,51 @@ def parse(text):
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
 
 
+NOT_VERIFIED = re.compile(r"(?i)\b(?:drop(?:ped)?|one source|single[- ]source|unverified|not verified|missing|not found|do not)\b"
+                          r"|(?i:sources?:?\s*[\w .-]{1,25}? only\b)")
+HEADER_CELLS = {"key", "id", "#", "figure", "fact", "item", "metric", "field", "source", "value", "name"}
+CODE = r"[A-Z]{1,3}\d{1,3}"             # F07, R12, FX3: the list-item fact codes desks write ("- F01 Nifty 50: …")
+
+
+def numbered(notes):
+    """a numbered fact table ("| 1 | Floor price ₹148 | …") gets citable IDs: R1, R2 … (a bare 1 is not an ID a reader can check)"""
+    return re.sub(r"^\|\s*(\d{1,3})\s*\|", r"| R\1 |", notes or "", flags=re.M)
+
+
+def fact_index(notes):
+    """the verified facts a slide may cite → {ID: its notes line(s)}. The ways desks write notes (Batch B, 2026-12-19):
+    backticked keys (`n50cl`), an ID in a table's first column (F07, revQ2FY27), numbered rows (R1 after numbered()) and
+    list items led by a code ("- F01 Nifty 50: …"; a later line led by the same code adds to it). Sections, rows and lines
+    marked single-source, dropped, unverified or missing are never citable, and a sentence that drops a code ("Honasa (F08)
+    DROPPED") takes it out wherever it was defined."""
+    idx, skip, dropped = {}, False, set()
+    for line in numbered(notes).splitlines():
+        if line.startswith("#"):
+            skip = bool(NOT_VERIFIED.search(line))
+            continue
+        for sentence in re.split(r"(?<=[.;])\s+", line):
+            if re.search(r"(?i)\bdrop(?:ped)?\b", sentence):
+                dropped |= set(re.findall(r"\b(" + CODE + r")\b", sentence))
+        if skip or NOT_VERIFIED.search(line):
+            continue
+        for k in re.findall(r"`([A-Za-z][\w-]{1,30})`", line):
+            idx.setdefault(k, line)
+        m = re.match(r"^\|\s*\**`?([A-Za-z][\w.-]{0,30})`?\**\s*\|", line)
+        if m and m[1].lower() not in HEADER_CELLS:
+            idx.setdefault(m[1], line)
+        m = re.match(r"^\s*[-*]\s+\**(" + CODE + r")\b", line)
+        if m:
+            idx[m[1]] = (idx[m[1]] + " " + line) if m[1] in idx else line
+    return {k: v for k, v in idx.items() if k not in dropped}
+
+
 def keys_of(notes):
-    """the verified fact IDs: backticked keys in notes.md tables and lines (`n50cl`) — a cite must be one of them exactly"""
-    return set(re.findall(r"`([A-Za-z][\w-]{1,30})`", notes))
+    """the verified fact IDs — a cite must be one of them exactly"""
+    return set(fact_index(notes))
 
 
 def fact_text(notes, key):
-    for line in notes.splitlines():
-        if f"`{key}`" in line:
-            return line
-    return ""
+    return fact_index(notes).get(key, "")
 
 
 def printed(slide):
@@ -450,15 +487,13 @@ def merge(slug, plan, d):
     np_ = d / "notes.md"
     notes = np_.read_text() if np_.is_file() else ""
     notes = re.sub(r"^## Structure\s*$.*?(?=^## |\Z)", "", notes, flags=re.M | re.S).rstrip() + "\n\n" + structure_md(plan["structure"])
-    np_.write_text(notes)
+    np_.write_text(numbered(notes))         # R1 … in the notes too, so every cite is found where the audit looks
 
 
 def fact_line(d, key):
     """the notes.md line holding `key` — the slide's fact text (edition.py checks every printed number against it)"""
-    for line in (d / "notes.md").read_text().splitlines():
-        if re.search(r"`" + re.escape(key) + r"`", line):
-            return re.sub(r"\s+", " ", line.strip(" |-"))[:400]
-    return ""
+    line = fact_index((d / "notes.md").read_text()).get(key, "")
+    return re.sub(r"\s+", " ", line.strip(" |-"))[:400]
 
 
 def call(text, provider, cfg, log_rows):
@@ -609,6 +644,7 @@ def usage_of(rows):
                     p["readings"].append(mm.get("reading"))
                     if mm.get("reading") == "measured" and mm.get("session_pct") is not None:
                         pct, read = pct + float(mm["session_pct"]), True
+                        p["below_step"] = p.get("below_step", 0) + (float(mm["session_pct"]) == 0)   # whole-% reading: < 1 %
                     continue
                 split = mm.get("attempt") or {}           # fresh / cached / output, when the CLI log gave the split
                 if split:
@@ -636,6 +672,7 @@ def provider_totals(results):
             t["read"] += p["read"]
             t["posts"] += 1
             t["session_pct"] += p["session_pct"] or 0
+            t["below_step"] = t.get("below_step", 0) + p.get("below_step", 0)
             if rank[p["state"]] > rank[t["state"]]:
                 t["state"] = p["state"]
     for t in out.values():
