@@ -1,0 +1,288 @@
+{
+ "slug": "premarket-2026-12-17",
+ "verdict": "PASS",
+ "calls": 1,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 1,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 5983,
+  "cache_read": 9216,
+  "cache_write": 0,
+  "output": 3439,
+  "seconds": 73,
+  "providers": {
+   "codex": {
+    "calls": 1,
+    "read": 1,
+    "session_pct": 1.0,
+    "readings": [
+     "measured"
+    ],
+    "below_step": 0,
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "F01",
+    "why": "Sets expectations for India's opening trade."
+   },
+   {
+    "key": "F09",
+    "why": "Shows where buying returned overnight."
+   },
+   {
+    "key": "F11",
+    "why": "Explains the interest-rate pressure on technology shares."
+   },
+   {
+    "key": "F07",
+    "why": "Higher crude prices could raise costs for Indian businesses."
+   },
+   {
+    "key": "F14",
+    "why": "Accenture's outlook offers fresh clues about Indian IT demand."
+   }
+  ],
+  "structure": {
+   "HOOK": "GIFT Nifty signals a softer open for India",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "US chip stock holders saw a sharp rebound, even as India's opening signal looked weak."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "Technology shares can recover while higher borrowing costs continue to weigh on company valuations."
+   },
+   "REHOOK 1": "For Indian fuel buyers, the overnight news also brings a more expensive barrel of oil.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Today's domestic market has two distinct business concerns, rising fuel costs and demand for technology services."
+   },
+   "CLOSING": "For Indian stock holders, the actual open will show whether GIFT Nifty's weak signal holds.",
+   "CTA": "Follow The Rupee Magazine for India's next opening cues"
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "F01",
+    "who": "Indian stock holders",
+    "heading": "GIFT Nifty signals a softer open for India",
+    "dek": "Indian stock holders saw GIFT Nifty trade 45.5 points below its previous close before trading.",
+    "block": "para",
+    "copy": [
+     "GIFT Nifty gives an early indication of how Indian shares could open."
+    ],
+    "picture": {
+     "subject": "A GIFT Nifty trading screen",
+     "kind": "object",
+     "why": "Makes the early market signal immediately recognisable."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "F09",
+    "who": "US chip stock holders",
+    "heading": "AMD and Micron climb overnight",
+    "dek": "US chip stock holders saw a sharp rebound, even as India's opening signal looked weak.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "AMD",
+      "value": "+9.3%",
+      "note": "vs previous close"
+     },
+     {
+      "name": "Micron",
+      "value": "+7.9%",
+      "note": "vs previous close"
+     }
+    ],
+    "picture": {
+     "subject": "AMD and Micron semiconductor chips",
+     "kind": "product",
+     "why": "Connects the overnight rally to the companies behind it."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "F11",
+    "who": "Tech stock holders",
+    "heading": "Fed's rate rise still weighs on tech",
+    "dek": "Tech stock holders face fears of further US rate rises after last week's hike. Higher rates can make future company profits worth less today.",
+    "block": "para",
+    "copy": [
+     "Follow The Rupee Magazine to see how US rates reach Indian shares."
+    ],
+    "picture": {
+     "subject": "The US Federal Reserve headquarters",
+     "kind": "place",
+     "why": "Identifies the institution behind the interest-rate pressure."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "F07",
+    "who": "Indian fuel buyers",
+    "heading": "Brent crude climbs overnight",
+    "dek": "For Indian fuel buyers, the overnight news also brings a more expensive barrel of oil.",
+    "block": "para",
+    "copy": [
+     "Brent crude settled at $86.18 a barrel on Wednesday."
+    ],
+    "picture": {
+     "subject": "A crude oil barrel",
+     "kind": "object",
+     "why": "Makes the rising cost of imported energy tangible."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "F07",
+    "who": "Indian businesses",
+    "heading": "Costlier crude could squeeze Indian businesses",
+    "dek": "Indian businesses that use imported fuel could face higher costs if Brent stays elevated.",
+    "block": "bullets",
+    "items": [
+     "Transport companies could spend more on fuel.",
+     "Manufacturers could face higher delivery costs."
+    ],
+    "picture": {
+     "subject": "An Indian commercial truck refuelling at a petrol pump",
+     "kind": "object",
+     "why": "Shows how international crude prices could reach everyday business expenses."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "F14",
+    "who": "Indian IT investors",
+    "heading": "Accenture reports today as Indian IT watches",
+    "dek": "Indian IT investors can read Accenture's outlook for clues about demand for technology services.",
+    "block": "bullets",
+    "items": [
+     "Analysts expect revenue of about $19.3 billion.",
+     "Watch what Accenture says about future client spending."
+    ],
+    "picture": {
+     "subject": "A real photograph of Accenture's chief executive",
+     "kind": "person",
+     "why": "Connects the company's upcoming earnings update to its leadership."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "F01",
+    "who": "Indian stock holders",
+    "heading": "GIFT Nifty signals weakness before trading begins",
+    "dek": "For Indian stock holders, the actual open will show whether GIFT Nifty's weak signal holds.",
+    "block": "para",
+    "copy": [
+     "Brent's next move and Accenture's outlook could shape the day's trade."
+    ],
+    "picture": {
+     "subject": "The National Stock Exchange building in Mumbai",
+     "kind": "place",
+     "why": "Brings the overnight developments back to the Indian trading session."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "F01",
+    "who": "Indian stock investor",
+    "heading": "Follow The Rupee Magazine for India's next opening cues",
+    "dek": "As an Indian stock investor, you get the overnight market moves explained before trading.",
+    "picture": {
+     "subject": "The Rupee Magazine displayed on a smartphone",
+     "kind": "product",
+     "why": "Associates the follow action with the next morning's market briefing."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to see how US rates reach Indian shares.",
+   "last": "Follow The Rupee Magazine for India's next opening cues"
+  },
+  "caption": "US chip stocks bounced overnight, but India's early market signal points lower. Here's how crude prices, US rates and Accenture's earnings fit into your morning market picture."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "US chip stocks bounced back. India's open looks lower.",
+   "coordinator": "GIFT Nifty signals a softer open for India",
+   "published_dek": "Wall Street's chipmakers jumped after a selloff. India still carries fears of more US rate hikes and costlier oil.",
+   "coordinator_dek": "Indian stock holders saw GIFT Nifty trade 45.5 points below its previous close before trading."
+  },
+  {
+   "n": 2,
+   "published": "The Sensex fell a third straight day.",
+   "coordinator": "AMD and Micron climb overnight",
+   "published_dek": "Wall Street's chipmakers rallied, but Indian investors face a lower open. GIFT Nifty, an early read on India's open, points lower.",
+   "coordinator_dek": "US chip stock holders saw a sharp rebound, even as India's opening signal looked weak."
+  },
+  {
+   "n": 3,
+   "published": "Chips rallied on a US–China report.",
+   "coordinator": "Fed's rate rise still weighs on tech",
+   "published_dek": "US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US and China may cooperate on chips.",
+   "coordinator_dek": "Tech stock holders face fears of further US rate rises after last week's hike. Higher rates can make future company profits worth less today."
+  },
+  {
+   "n": 4,
+   "published": "Indian IT stocks: Nifty IT up 19%, Asia's IT down 28%.",
+   "coordinator": "Brent crude climbs overnight",
+   "published_dek": "Nifty IT's lead over Asia's IT is the widest since 2000. Separately, India signed three trade pacts in six days.",
+   "coordinator_dek": "For Indian fuel buyers, the overnight news also brings a more expensive barrel of oil."
+  },
+  {
+   "n": 5,
+   "published": "Tankers reportedly hit near Hormuz; Brent rises.",
+   "coordinator": "Costlier crude could squeeze Indian businesses",
+   "published_dek": "For oil importers, tanker attacks near Hormuz are reported.",
+   "coordinator_dek": "Indian businesses that use imported fuel could face higher costs if Brent stays elevated."
+  },
+  {
+   "n": 6,
+   "published": "Patanjali Foods approves a buyback.",
+   "coordinator": "Accenture reports today as Indian IT watches",
+   "published_dek": "For investors, Honasa's block deal and Patanjali's buyback were reported before the open.",
+   "coordinator_dek": "Indian IT investors can read Accenture's outlook for clues about demand for technology services."
+  },
+  {
+   "n": 7,
+   "published": "Today's watch: Accenture's results and India's IT lead.",
+   "coordinator": "GIFT Nifty signals weakness before trading begins",
+   "published_dek": "For Indian investors, Accenture reports today; its guidance will show demand for Indian IT services.",
+   "coordinator_dek": "For Indian stock holders, the actual open will show whether GIFT Nifty's weak signal holds."
+  },
+  {
+   "n": 8,
+   "published": "",
+   "coordinator": "Follow The Rupee Magazine for India's next opening cues",
+   "published_dek": "GIFT Nifty is an early read of the open. This page is information only.",
+   "coordinator_dek": "As an Indian stock investor, you get the overnight market moves explained before trading."
+  }
+ ]
+}

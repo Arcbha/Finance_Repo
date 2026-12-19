@@ -1,0 +1,76 @@
+{
+ "summary": {
+  "run": "run-50480810059",
+  "prompt_version": "2c1e8dd7e5fd",
+  "order": [
+   "sol"
+  ],
+  "posts": 1,
+  "planned": 1,
+  "unsupported_figures": 0,
+  "missing_elements": 0,
+  "avg_calls": 1.0,
+  "max_calls": 1,
+  "providers": {
+   "codex": {
+    "calls": 1,
+    "read": 1,
+    "session_pct": 1.0,
+    "state": "measured",
+    "posts": 1,
+    "below_step": 0,
+    "per_post": 1.0
+   }
+  },
+  "tokens": {
+   "input": 5983,
+   "cache_read": 9216,
+   "cache_write": 0,
+   "output": 3439
+  },
+  "failed_calls": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "left_for_builders": 0,
+  "coordinator_verdict": "PASS",
+  "consumption": "measured",
+  "production_verdict": "not run (plan-only benchmark; the controlled end-to-end trial gives it)",
+  "verdict": "PASS"
+ },
+ "label": "B0b · Sol smoke (fact index)",
+ "posts": [
+  {
+   "slug": "premarket-2026-12-17",
+   "verdict": "PASS",
+   "calls": 1,
+   "unsupported_figures": 0,
+   "missing_elements": 0,
+   "problems": [],
+   "error": null,
+   "usage": {
+    "calls": 1,
+    "failed": 0,
+    "fallbacks": 0,
+    "retries": 0,
+    "input": 5983,
+    "cache_read": 9216,
+    "cache_write": 0,
+    "output": 3439,
+    "seconds": 73,
+    "providers": {
+     "codex": {
+      "calls": 1,
+      "read": 1,
+      "session_pct": 1.0,
+      "readings": [
+       "measured"
+      ],
+      "below_step": 0,
+      "state": "measured"
+     }
+    }
+   },
+   "left_for_builders": []
+  }
+ ]
+}
