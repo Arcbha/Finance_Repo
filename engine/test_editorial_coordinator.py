@@ -224,6 +224,30 @@ class StorytellerBypass(unittest.TestCase):
             self.assertEqual(server.run_role("storyteller", "write the lines")["result"], "lines")
 
 
+class FactIndex(unittest.TestCase):
+    """Batch B (2026-12-19): desks write fact IDs three ways; only verified lines are citable"""
+    def test_three_formats_and_no_unverified(self):
+        notes = """## Figures
+| # | Figure | Source 1 | Source 2 | Verdict |
+|---|---|---|---|---|
+| 1 | Floor price ₹148 | B | C | OK |
+| 2 | ₹2.72 trn outstanding | ET only | — | DROP |
+| key | value | source 1 | source 2 |
+| revQ2 | Revenue ₹852.4 cr | P | SA |
+- F01 Nifty 50: 25,662.55 vs 25,666.70. Sources: Yahoo, TE.
+- F04 India VIX 14.16. Single source.
+- F08 Honasa record ₹571.50. Source: Mint only.
+- F05 Patanjali about −9%. Sources: PTI, Mint.
+- Slide 6: Honasa (F05) DROPPED. Now food (F01, MoSPI).
+## Single-source — do not put on screen
+| x9 | Retail 16.5% | A | — |
+"""
+        idx = ec.fact_index(notes)
+        self.assertEqual(sorted(idx), ["F01", "R1", "revQ2"])
+        self.assertIn("148", idx["R1"])
+        self.assertIn("| R1 |", ec.numbered(notes))
+
+
 if __name__ == "__main__":
     unittest.main()
 
