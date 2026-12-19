@@ -604,6 +604,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-19",
+   "kind": "carousel",
+   "title": "Vedanta Aluminium Metal joins a FTSE Russell index, 33% down in 2026",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-19-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-19-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "Vedanta Aluminium's shares are down about 33% in 2026 and join a FTSE Russell global index. Nuvama estimates ~$320 million of index-fund buying. Board meets 22 December on a buyback.",
+   "rendered": "2026-12-19T07:23:11Z",
+   "created": "2026-12-19T07:08:17Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-19-cover",
+    "chosen": "a",
+    "why": "Option a keeps the editor's bookmark hand (brush ink on cold aluminium ground) and puts the literal event on screen: the chairman holding the ingot while the claim says the shares fell 33% and index funds must still buy. Option c is colder and clearer about the mechanism but carries no face.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The red-faced chairman",
+      "idea": "Anil Agarwal, reimagined in the editor's brush hand, holds one aluminium ingot against flat cold aluminium ground.",
+      "beats": "the editor's brush hand on cold aluminium, the chairman's face and the ingot he holds; the claim sits on plain ground",
+      "src": "studio/posters/midday-2026-12-19-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The index board takes a new name",
+      "idea": "A split-flap departure board with one row mid-flip and a red lamp lit beside it.",
+      "beats": "wholly new medium: a real split-flap departure board, one row mid-flip with a red lamp lit",
+      "src": "studio/posters/midday-2026-12-19-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "postmarket-2026-12-18",
    "kind": "carousel",
    "title": "Nifty lost the week; state-run banks rescued Friday",

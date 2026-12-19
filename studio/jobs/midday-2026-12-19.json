@@ -22,16 +22,20 @@
   {
    "stage": "cover-strategy",
    "at": "2026-12-19T07:18:43Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-19T07:23:11Z"
   }
  ],
  "command": "/deepdive midday 2026-12-19",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-strategy",
- "updated": "2026-12-19T07:18:43Z",
+ "stage": "cover-options",
+ "updated": "2026-12-19T07:23:11Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist (opus)",
+ "agent": "flash",
  "progress": "",
  "next": "Sol: Seedream art for options a/c, concepts a.html/c.html, poster.py concepts, carousel.py --options"
 }
