@@ -31,13 +31,18 @@
    "stage": "blocked",
    "at": "2026-12-19T07:28:44Z",
    "note": "COVER OPTIONS midday-2026-12-19: two covers in RM Inbox (a · same art, c · wild)"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-19T08:34:46Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive midday 2026-12-19",
  "pipeline": "carousel",
  "status": "open",
  "stage": "cover-options",
- "updated": "2026-12-19T08:29:44Z",
+ "updated": "2026-12-19T08:34:46Z",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -68,6 +73,5 @@
   "failovers": 0,
   "finished": "2026-12-19T07:28:49+00:00",
   "kind": "midday"
- },
- "_ref": "local"
+ }
 }
