@@ -406,7 +406,7 @@ def run_claude_stage(a, brief, ctx, route):
         status, exit_code = "relay-down", 2
     finally:
         u = detail.get("usage") or {}
-        row = {"stage": a.stage, "slug": a.slug, "round": bucket and f"{bucket} {spent + 1}", "role": a.role, "status": status, "worker": f"claude-{model}", "turns": detail.get("num_turns"),
+        row = {"stage": a.stage, "slug": a.slug, "round": round_bucket(a.stage), "role": a.role, "status": status, "worker": f"claude-{model}", "turns": detail.get("num_turns"),
                "input": int(u.get("input_tokens") or 0), "output": int(u.get("output_tokens") or 0),
                "cache_read": int(u.get("cache_read_input_tokens") or 0), "cache_write": int(u.get("cache_creation_input_tokens") or 0),
                "est_usd": 0, "api_equivalent_usd": detail.get("cost_usd"), "pack_chars": len(ctx),
