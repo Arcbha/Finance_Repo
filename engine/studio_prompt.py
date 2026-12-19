@@ -159,11 +159,12 @@ Optional gates left after repair are listed in the done note, never chased with 
 one fix stage → `python3 engine/jobs.py block {{SLUG}} "MANDATORY <gate>: <one line>"` and stop. A worker reporting "SEND BACK:
 <gate>" tried it 3 times: re-plan it or list it, never re-run the same brief. Freshness and desk stages are READERS: brief the
 verdict only, never fixes inside them.
-POST BUDGET (editor 2026-12-18, engine/post_budget.py): DeepSeek has a ceiling of $0.20 per post across every run (target
-$0.08–0.12); the relay refuses requests past it, and optional work past $0.12. A stage that reports "BUDGET:" stopped cleanly: do
-NOT brief another Flash stage and do NOT do the worker's work yourself (that moves the cost to Claude/GPT, which the editor forbids);
-finish with engine commands only (compose, repair --no-ai, carousel.py) and list what is left in the done note, or block on a
-mandatory gate.
+POST BUDGET (editor 2026-12-18, engine/post_budget.py; ADVISORY since 2026-12-18 — studio/model-routing.json budget.enforce false):
+DeepSeek targets $0.08–0.12 per post and $0.20 is a warning, not a stop. Spend past $0.20 is NEVER a reason to block, park or end
+the post: finish it, and name the spend in the done note. Still be frugal: fewer, tighter stages. Only a stage that reports
+"BUDGET:" (the relay refused, which happens only when enforce is true) stopped cleanly: then do NOT brief another Flash stage and
+do NOT do the worker's work yourself (that moves the cost to Claude/GPT, which the editor forbids); finish with engine commands
+only (compose, repair --no-ai, carousel.py) and list what is left in the done note, or block on a mandatory gate.
 A stage hands itself over to a fresh context every 50 calls by itself (same stage, nothing lost) — never split a stage just for that.
 Run plain commands yourself
 (a render, `carousel.py --audit`, `audit_digest.py`, `jobs.py`): a stage only to run a command and report costs ~10 calls.
