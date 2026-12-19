@@ -432,15 +432,24 @@ SNAP_SKIP = {"assets", "build", "concepts", "cold-read"}
 FAIL_COUNT = re.compile(r"FAIL — (\d+) gate")
 
 
+def mandatory_gates():
+    try:
+        return json.loads((ROOT / "studio/audit-classes.json").read_text()).get("mandatory") or []
+    except (OSError, ValueError):
+        return []
+
+
 def audit_fails(slug):
-    """(failing gates, audit.txt mtime) of the post's last audit, or (None, 0)"""
+    """(failing gates, audit.txt mtime, the failing mandatory gates) of the post's last audit, or (None, 0, set())"""
     f = ROOT / "studio/carousels" / slug / "audit.txt"
     try:
         text = f.read_text()
     except OSError:
-        return None, 0
+        return None, 0, set()
     m = FAIL_COUNT.search(text)
-    return (int(m.group(1)) if m else 0 if "PASS" in text else None), f.stat().st_mtime
+    names = {line[1:].split(" · ")[0].strip() for line in text.splitlines() if line.startswith("✗")}
+    critical = {n for n in names if any(n.startswith(g) for g in mandatory_gates())}
+    return (int(m.group(1)) if m else 0 if "PASS" in text else None), f.stat().st_mtime, critical
 
 
 def snapshot(slug):
@@ -481,11 +490,13 @@ def roll_back(slug, keep):
 
 
 def guard_verdict(before, after, started):
-    """"rollback" when a corrective stage left more failing gates than it found, on an audit it ran itself"""
-    (n0, _), (n1, t1) = before, after
+    """"rollback" when a corrective stage, on an audit it ran itself, left more failing gates than it found OR any mandatory gate
+    failing that did not fail before (GPT review 2026-12-19: a new critical failure is never traded for fewer small ones)"""
+    n0, _, crit0 = (tuple(before) + (set(),))[:3]
+    n1, t1, crit1 = (tuple(after) + (set(),))[:3]
     if n0 is None or n1 is None or t1 <= started:
         return ""
-    return "rollback" if n1 > n0 else ""
+    return "rollback" if n1 > n0 or (set(crit1) - set(crit0)) else ""
 
 
 def main():
@@ -710,8 +721,10 @@ def main():
             after = audit_fails(a.slug)
             if guard_verdict(guard[1], after, guard[2]):
                 roll_back(a.slug, guard[0])
-                rolled = f"{guard[1][0]}→{after[0]}"
-                report = (f"ROLLED BACK: stage {a.stage} left {after[0]} failing gates where it found {guard[1][0]}; the last valid "
+                new = sorted(set(after[2]) - set(guard[1][2]))
+                rolled = f"{guard[1][0]}→{after[0]}" + (f" new mandatory: {', '.join(new)}" if new else "")
+                report = (f"ROLLED BACK: stage {a.stage} left {after[0]} failing gates where it found {guard[1][0]}"
+                          + (f" and broke mandatory gate(s) {', '.join(new)}" if new else "") + "; the last valid "
                           "version is restored (audit.txt included). Do not brief the same fix again: hand the listed gates to "
                           "the engine (repair.py) or report them. " + report)[:1500]
                 status, exit_code = "rolled-back", 1

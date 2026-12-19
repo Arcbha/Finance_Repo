@@ -11,6 +11,9 @@ GPT's review of 19 Dec: the dashboard showed $0.85 while the repo recorded $0.69
     nothing (wasted). Only the wasted part is waste.
 
   python3 engine/spend_audit.py day [YYYY-MM-DD] [--dashboard USD] [--tz ist|cn] [--write] [--json]
+  python3 engine/spend_audit.py week [YYYY-MM-DD]     the 7 days ending that day (default yesterday), with every dashboard
+                                                       reading in studio/model-usage/reconcile/dashboard.json ({day: USD})
+No price recalibration from one evening (GPT review 2026-12-19): the week's billed ÷ estimated ratio is printed, never applied.
 
 Buckets: production (first builds and continuations that finished) · repair (revise, fix, resume, cover selection) ·
 failed-recovered · failed-wasted · testing (benchmark runs that day) · unattributed = reference − the rest.
@@ -201,9 +204,41 @@ def show(rep):
         print(f"  {rep['runs_without_a_bill']} run(s) carry an estimate, not a bill")
 
 
+DASHBOARD = OUT / "dashboard.json"
+
+
+def week(end, tz=IST):
+    """seven daily audits ending `end`; dashboard readings from DASHBOARD where the editor gave them"""
+    readings = json.loads(DASHBOARD.read_text()) if DASHBOARD.is_file() else {}
+    last = datetime.fromisoformat(end).date()
+    days = [(last - timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
+    import post_budget
+    runs, hist = post_budget._runs(), history()
+    reps = [audit(d, readings.get(d), runs=runs, hist=hist, tz=tz) for d in days]
+    est = billed = 0.0
+    for _, r in runs:
+        t = at(r)
+        if t and days[0] <= t.astimezone(tz).date().isoformat() <= days[-1]:
+            c = post_budget.run_cost(r, 1.0)
+            if c["deepseek_billed"] is not None and c["deepseek_est"]:
+                billed, est = billed + c["deepseek_billed"], est + c["deepseek_est"]
+    print(f"{'day':10} {'prod':>6} {'repair':>6} {'f-rec':>6} {'f-waste':>7} {'test':>5} {'recorded':>8} {'reference':>9} {'gap':>7}")
+    for r in reps:
+        ref = "—" if r["reference"] is None else f"{r['reference']:.2f}"
+        gap = "—" if r["unattributed"] is None else f"{r['unattributed']:+.2f}" + ("!" if r["alert"] else "")
+        topup = " top-up" if r["balance"].get("topup") else ""
+        print(f"{r['day']:10} {r['production']:6.2f} {r['repair']:6.2f} {r['failed-recovered']:6.2f} {r['failed-wasted']:7.2f} "
+              f"{r['testing']:5.2f} {r['recorded']:8.2f} {ref:>9} {gap:>7}{topup}")
+    tot = {k: sum(r[k] for r in reps) for k in ("production", "repair", "failed-recovered", "failed-wasted", "testing", "recorded")}
+    print("week       " + " ".join(f"{k} ${v:.2f}" for k, v in tot.items()))
+    if est:
+        print(f"billed ÷ table estimate on runs with a bill: {billed / est:.2f} (information only — never applied from fewer than 7 days)")
+    return reps
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["day"])
+    ap.add_argument("cmd", choices=["day", "week"])
     ap.add_argument("day", nargs="?")
     ap.add_argument("--dashboard", type=float)
     ap.add_argument("--write", action="store_true")
@@ -212,6 +247,9 @@ def main():
     a = ap.parse_args()
     tz = ZONES[a.tz]
     day = a.day or (datetime.now(tz) - timedelta(days=1)).date().isoformat()
+    if a.cmd == "week":
+        reps = week(day, tz)
+        return 2 if any(r["alert"] for r in reps) else 0
     rep = audit(day, a.dashboard, tz=tz)
     if a.write:
         OUT.mkdir(parents=True, exist_ok=True)
