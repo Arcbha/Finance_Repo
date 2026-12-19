@@ -128,6 +128,8 @@ def run_claude(directory, name, model, text, env, tools=ROLE_TOOLS, budget=1800,
         if attempt_cost.is_file():
             from claude_cost import COST, close, rj
             current = rj(attempt_cost)
+            if detail is not None:      # per-call session % by account (Phase 7 P1: the coordinator benchmark reads it)
+                detail["attempts"] = [dict(x) for x in current.get("attempts", [])]
             for attempt in current["attempts"]:
                 attempt["role"] = name
             previous = rj(COST)

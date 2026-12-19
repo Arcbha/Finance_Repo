@@ -65,6 +65,21 @@ def detail_lines(r):
     return [fmt(b, d) for b, d in sorted(split_of(r.get("measurements", [])).items())]
 
 
+def coordinator_rows(slug):
+    p = ROOT / "studio/model-usage/coordinator.jsonl"
+    if not p.is_file():
+        return []
+    out = []
+    for line in p.read_text().splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get("slug") == slug:
+            out.append(r)
+    return out
+
+
 def by_post(rows):
     posts = {}
     for r in rows:
@@ -83,6 +98,11 @@ def by_post(rows):
         print(f"{slug:<28} {p['runs']} run(s) [{', '.join(p['statuses'])}] · Flash ${flash:.2f} · Claude {claude:.0f} % of a session · "
               f"Codex {codex:,} tok" + (f" ({sum(codex_pct):.0f} % of a session)" if codex_pct else "") +
               (f" · {attempts} measured attempt(s)" if attempts else "") + (f" · {unread} reading(s) unavailable" if unread else ""))
+        co = coordinator_rows(slug)
+        if co:              # calls / failures / fallbacks only: its tokens and session % are already in the measurements above
+            print(f"      coordinator: {sum(r['calls'] for r in co)} call(s) in {len(co)} run(s) · "
+                  f"{sum(r.get('failed', 0) for r in co)} failed · {sum(r.get('fallbacks', 0) for r in co)} fallback(s) · "
+                  f"{sum(r.get('open_problems', 0) for r in co)} problem(s) left")
         for b, d in sorted(split_of(p["measurements"]).items()):
             if b.startswith(("claude", "codex", "sol")):
                 print("      " + fmt(b, d))
