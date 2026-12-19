@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-18 19:33 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-19 01:25 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://economictimes.indiatimes.com/markets/bonds/india-bonds-end-week-flat-as-oil-spike-spooks-bulls/articleshow/136852851.cms
 Published: 2026-12-18T18:21:28+05:30 · updated 2026-12-18T18:21:28+05:30
 Headline: India bonds end week flat as oil spike spooks bulls

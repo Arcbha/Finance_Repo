@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-18 19:32 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-19 01:26 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://economictimes.indiatimes.com/markets/bonds/india-bonds-sink-further-on-oil-spike-supply-glut/articleshow/136841491.cms
 Published: 2026-12-18T11:42:28+05:30 · updated 2026-12-18T11:42:28+05:30
 Headline: India bonds sink further on oil spike, supply glut

@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-18 19:34 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-19 01:27 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://www.business-standard.com/companies/news/rbi-allows-kotak-mahindra-bank-to-buy-up-to-9-99-stake-in-indusind-bank-126121801377_1.html
 Published: 2026-12-18T21:57:29+05:30 · updated 2026-12-18T22:04:29+05:30
 Headline: Kotak Mahindra Bank gets RBI nod to buy up to 9.99% in IndusInd Bank

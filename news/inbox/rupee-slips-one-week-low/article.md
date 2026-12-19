@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-12-18 19:32 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-12-19 01:25 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-slips-to-one-week-low-on-dollar-rally-debt-outflows/articleshow/136849926.cms
 Published: 2026-12-18T16:39:55+05:30 · updated 2026-12-18T16:39:55+05:30
 Headline: Rupee slips to one-week low on dollar rally, debt outflows
