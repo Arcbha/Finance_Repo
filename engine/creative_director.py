@@ -408,6 +408,16 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
     if write and reply and not issues:
         save(slug, reply)
     record(slug, log_rows, calls, issues, context)
+    if context == "production":
+        import step_result as sr
+        try:
+            sr.record(slug, sr.StepResult("creative", "done" if reply and not issues else "failed",
+                                          calls=sr.claude_calls(log_rows, "creative-director"), problems=issues or [],
+                                          outputs=[f"studio/posters/{slug}-cover/cover-spec.json", f"studio/carousels/{slug}/color.json"]
+                                          if write and reply and not issues else [],
+                                          error="" if reply else "no valid answer"))
+        except (OSError, ValueError) as exc:
+            print(f"(step row not written: {exc})", file=sys.stderr)
     return reply, issues or [], calls, log_rows
 
 
