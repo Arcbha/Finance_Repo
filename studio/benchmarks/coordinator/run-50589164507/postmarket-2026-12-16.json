@@ -1,0 +1,293 @@
+{
+ "slug": "postmarket-2026-12-16",
+ "verdict": "FAIL",
+ "calls": 3,
+ "unsupported_figures": 1,
+ "missing_elements": 1,
+ "problems": [
+  "Edition copy: slide 2: explain yield at first use",
+  "Edition copy: slide 3: cite must match a source reference in notes.md"
+ ],
+ "error": null,
+ "usage": {
+  "calls": 3,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 6,
+  "cache_read": 1947,
+  "cache_write": 29989,
+  "output": 19516,
+  "seconds": 142,
+  "providers": {
+   "claude": {
+    "calls": 3,
+    "read": 3,
+    "session_pct": 3.0,
+    "readings": [],
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [
+  "Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3"
+ ],
+ "plan": {
+  "picks": [
+   {
+    "key": "nifty_close",
+    "why": "Sets the day's scoreboard: how far India's top-50 index slipped from Tuesday."
+   },
+   {
+    "key": "us_yield",
+    "why": "US bond returns pull money away from shares everywhere, India included."
+   },
+   {
+    "key": "it",
+    "why": "Software was a heavy loser and is tied to overseas clients."
+   },
+   {
+    "key": "psu_bank",
+    "why": "Government-owned banks fell hardest among the sectors, so holders need to know."
+   },
+   {
+    "key": "bom_move",
+    "why": "One bank's biggest fall in over two years shows how single news moves a stock."
+   }
+  ],
+  "structure": {
+   "HOOK": "Indian share investors lose 250 Nifty points on Wednesday",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "Safe US bonds pay more, so shares in India can lose some pull."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "Worries from the US reach Indian software first, through its overseas clients."
+   },
+   "REHOOK 1": "Software fell hard, but government banks fell harder.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "Company-specific news can move one stock far more than the index, in either direction."
+   },
+   "CLOSING": "The main index closed below Tuesday's level, with software and government banks hit hardest.",
+   "CTA": "Follow along for tomorrow's close and the story behind each move."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "nifty_close",
+    "who": "Indian share investors",
+    "heading": "Indian share investors lose 250 Nifty points on Wednesday",
+    "dek": "Nifty, India's main share index, ended at 25,647, down 0.96% vs previous close.",
+    "block": "para",
+    "copy": [
+     "Here is what pulled Wednesday's market down, slide by slide."
+    ],
+    "picture": {
+     "subject": "Nifty index board on a trading screen showing red",
+     "kind": "object",
+     "why": "Shows the day's fall at a glance"
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "us_yield",
+    "who": "Global investors",
+    "heading": "Global investors earn over 4.85% on US 10-year bonds",
+    "dek": "A bond is a loan to a government; yield is its yearly pay. The 30-year bond pays over 5.25%, more than the 10-year.",
+    "block": "para",
+    "copy": [
+     "Safe US bonds pay more, so shares in India can lose some pull."
+    ],
+    "picture": {
+     "subject": "US Treasury bond certificate",
+     "kind": "document",
+     "why": "Makes the bond idea tangible"
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "it",
+    "who": "IT stock holders",
+    "heading": "IT stock holders saw Nifty IT drop 2.8% vs previous close",
+    "dek": "Nifty IT, the index of software exporters, ended at 32,926.75, from 33,867.05 the day before.",
+    "block": "para",
+    "copy": [
+     "Software firms that serve overseas clients were among the heavier losers."
+    ],
+    "picture": {
+     "subject": "Software office with developers at screens",
+     "kind": "place",
+     "why": "Shows the sector that fell"
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "psu_bank",
+    "who": "PSU bank shareholders",
+    "heading": "PSU bank shareholders saw their index fall 3.6% vs previous close",
+    "dek": "Software fell hard, but government banks fell harder. PSU banks are banks the government owns.",
+    "block": "para",
+    "copy": [
+     "The index ended at 9,244.65, down from 9,591.45 the day before."
+    ],
+    "picture": {
+     "subject": "Public sector bank branch",
+     "kind": "place",
+     "why": "Shows a government-owned bank"
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "bom_move",
+    "who": "Bank of Maharashtra shareholders",
+    "heading": "Bank of Maharashtra shareholders saw shares drop 12% intraday",
+    "dek": "Shares fell against the previous close, the sharpest drop in over two years.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Day's low",
+      "value": "₹92.30",
+      "note": "lowest price touched during trading, the day's bottom"
+     },
+     {
+      "name": "Last bigger fall",
+      "value": "June 2024",
+      "note": "the stock had not dropped this much since"
+     }
+    ],
+    "picture": {
+     "subject": "Bank of Maharashtra branch",
+     "kind": "place",
+     "why": "Names the bank at the centre"
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "steel_lead",
+    "who": "Steel stock holders",
+    "heading": "Steel stock holders saw Jindal Steel gain 1.3% intraday vs previous close",
+    "dek": "While the wider market fell, steel makers rose, led by Jindal Steel.",
+    "block": "numbered",
+    "items": [
+     "Tata Steel gained 1.2% intraday vs previous close.",
+     "JSW Steel gained 0.4% intraday, the smallest of the three."
+    ],
+    "picture": {
+     "subject": "Steel plant furnace",
+     "kind": "place",
+     "why": "Shows the sector that rose"
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "eu_pact",
+    "who": "Share investors",
+    "heading": "Share investors wait on an India–EU pact and US bond yields",
+    "dek": "The main index closed below Tuesday's level, with software and government banks hit hardest.",
+    "block": "bullets",
+    "items": [
+     "India–EU talks on protecting each side's investors have not concluded.",
+     "US bond yields stay high, so shares may stay sensitive to them."
+    ],
+    "picture": {
+     "subject": "India and EU flags side by side",
+     "kind": "object",
+     "why": "Shows the pending pact"
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "nifty_close",
+    "who": "Curious readers",
+    "heading": "Curious readers can follow tomorrow's market story in plain words",
+    "dek": "No hype, no advice, just what moved and who felt it.",
+    "copy": [
+     "Follow along for tomorrow's close and the story behind each move."
+    ],
+    "picture": {
+     "subject": "Phone showing a market chart",
+     "kind": "object",
+     "why": "Invites the follow"
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine for the next sector that moves against the market, explained plainly.",
+   "last": "Follow along for tomorrow's close and the story behind each move."
+  },
+  "caption": "Why did Indian shares slip on Wednesday while steel makers quietly rose?"
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "The EU pact ghosted India. The Sensex fell 861.",
+   "coordinator": "Indian share investors lose 250 Nifty points on Wednesday",
+   "published_dek": "The India–EU investment pact ended without a deal.",
+   "coordinator_dek": "Nifty, India's main share index, ended at 25,647, down 0.96% vs previous close."
+  },
+  {
+   "n": 2,
+   "published": "Every index down, and the fear gauge up.",
+   "coordinator": "Global investors earn over 4.85% on US 10-year bonds",
+   "published_dek": "Every index closed against investors. Declines outnumbered advances 1,935 to 1,149.",
+   "coordinator_dek": "A bond is a loan to a government; yield is its yearly pay. The 30-year bond pays over 5.25%, more than the 10-year."
+  },
+  {
+   "n": 3,
+   "published": "Four reasons, one of them new.",
+   "coordinator": "IT stock holders saw Nifty IT drop 2.8% vs previous close",
+   "published_dek": "The India–EU investment pact ended without a deal. US 10-year yields above 4.85% added pressure.",
+   "coordinator_dek": "Nifty IT, the index of software exporters, ended at 32,926.75, from 33,867.05 the day before."
+  },
+  {
+   "n": 4,
+   "published": "PSU banks and IT dragged; steel held.",
+   "coordinator": "PSU bank shareholders saw their index fall 3.6% vs previous close",
+   "published_dek": "PSU bank and IT holders fell hard. Steel steadied while state lenders slid 3.6%.",
+   "coordinator_dek": "Software fell hard, but government banks fell harder. PSU banks are banks the government owns."
+  },
+  {
+   "n": 5,
+   "published": "One lender can fall more than 12% before lunch.",
+   "coordinator": "Bank of Maharashtra shareholders saw shares drop 12% intraday",
+   "published_dek": "Bank of Maharashtra shareholders saw a 12% intraday slide, then a close 9.0% lower.",
+   "coordinator_dek": "Shares fell against the previous close, the sharpest drop in over two years."
+  },
+  {
+   "n": 6,
+   "published": "Five moves worth reading on a red day.",
+   "coordinator": "Steel stock holders saw Jindal Steel gain 1.3% intraday vs previous close",
+   "published_dek": "Deals and a dividend landed while the index fell. Happiest Minds shareholders learn the share swap.",
+   "coordinator_dek": "While the wider market fell, steel makers rose, led by Jindal Steel."
+  },
+  {
+   "n": 7,
+   "published": "What has to change on Thursday.",
+   "coordinator": "Share investors wait on an India–EU pact and US bond yields",
+   "published_dek": "The same two triggers have to clear for investors. The EU pact leg and the US 10-year yield are the ones to watch.",
+   "coordinator_dek": "The main index closed below Tuesday's level, with software and government banks hit hardest."
+  },
+  {
+   "n": 8,
+   "published": "Follow for the close.",
+   "coordinator": "Curious readers can follow tomorrow's market story in plain words",
+   "published_dek": "One page for the day a stalled pact cost the Sensex 861 points.",
+   "coordinator_dek": "No hype, no advice, just what moved and who felt it."
+  }
+ ]
+}

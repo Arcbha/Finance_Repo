@@ -1,0 +1,310 @@
+{
+ "slug": "evening-2026-12-17",
+ "verdict": "PASS",
+ "calls": 2,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 2,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 4,
+  "cache_read": 1298,
+  "cache_write": 25024,
+  "output": 14231,
+  "seconds": 105,
+  "providers": {
+   "claude": {
+    "calls": 2,
+    "read": 2,
+    "session_pct": 2.0,
+    "readings": [],
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [
+  "Follow on slide 3: slide 3's follow carrier \"a plum-outlined postal label under the text, the f\" echoes evening-2026-12-17 (\"a plum-outlined postal label under the text, the f\") — make one of this post's own world"
+ ],
+ "plan": {
+  "picks": [
+   {
+    "key": "us_status",
+    "why": "Shows the US deal is a first tranche and still needs signatures and approvals."
+   },
+   {
+    "key": "eu_ratify",
+    "why": "EU cuts apply only after both sides ratify, so nothing changes today."
+   },
+   {
+    "key": "eu_cars",
+    "why": "Biggest consumer-facing duty cut in the EU pact, with a quota catch."
+   },
+   {
+    "key": "us_exempt",
+    "why": "Names the exporters who actually skip the extra US tariff."
+   },
+   {
+    "key": "ca_status",
+    "why": "Canada is the third pact and is still unsigned, with signing targeted for 2027."
+   }
+  ],
+  "structure": {
+   "HOOK": "Indian exporters got three trade pacts in six days",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "Signed on paper is not the same as cheaper in the shop."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "The headline car duty cut works only inside a fixed quota, so it is a limited door, not an open gate."
+   },
+   "REHOOK 1": "Cars are only one shelf, so what else could get cheaper at home?",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "The US list protects a big block of exports, yet it is a first tranche that still needs signatures and legal approvals."
+   },
+   "CLOSING": "Until both sides say yes, the EU list is a plan, the US list a first tranche.",
+   "CTA": "Follow The Rupee Magazine to see which tariff cuts finally start, and for whom."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "pacts_count",
+    "who": "Indian exporters",
+    "heading": "Indian exporters got three trade pacts in six days",
+    "dek": "Canada, the US and the EU each moved in one week. But has a single tariff, a tax on imported goods, changed yet?",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Here is what each pact promises, and what is still on paper."
+    ],
+    "picture": {
+     "subject": "Commerce minister at the Brussels press conference announcing the pacts",
+     "kind": "person",
+     "why": "Puts a face and a place to the three-pacts announcement."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "eu_ratify",
+    "who": "Indian importers",
+    "heading": "Indian importers wait: the EU pact needs approval from both sides",
+    "dek": "Indian importers see no cut until EU lawmakers and India's Cabinet approve it. That formal approval is called ratification.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Signed on paper is not the same as cheaper in the shop."
+    ],
+    "picture": {
+     "subject": "The India-EU trade agreement document with signature pages",
+     "kind": "document",
+     "why": "Shows the text that still needs approval on both sides."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "eu_cars",
+    "who": "Indian car buyers",
+    "heading": "Indian car buyers could pay far less duty on EU cars",
+    "dek": "Duty, the tax on imports, would drop only for cars inside a quota, a fixed cap. Cars beyond it are not covered.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Example: duty before",
+      "value": "110 %",
+      "note": "of an EU car's price"
+     },
+     {
+      "name": "Example: duty after",
+      "value": "10 %",
+      "note": "same car, inside the quota"
+     },
+     {
+      "name": "Quota",
+      "value": "250,000 cars",
+      "note": "the cap on cars getting the lower duty"
+     }
+    ],
+    "items": [],
+    "copy": [],
+    "picture": {
+     "subject": "European-made cars parked at an Indian showroom",
+     "kind": "product",
+     "why": "Makes the car duty cut concrete."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "eu_wine",
+    "who": "Indian wine buyers",
+    "heading": "Indian wine buyers could see EU wine duty slashed",
+    "dek": "Premium wine carries 150 % duty today, the tax on imports. The pact would cut that to 20 %, or 30 % for medium wine.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Cars are only one shelf, so what else could get cheaper at home?"
+    ],
+    "picture": {
+     "subject": "Bottles of European wine on a shop shelf",
+     "kind": "product",
+     "why": "Shows the next product whose duty could fall."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "us_exempt",
+    "who": "Indian exporters",
+    "heading": "Indian exporters get 1,850+ product categories exempt from the extra US tariff",
+    "dek": "These goods add up to about $16 bn of exports. Goods outside the list may still face the extra tariff.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Exempt means the extra tariff is waived, not that trade is free."
+    ],
+    "picture": {
+     "subject": "Shipping containers of Indian goods being loaded at a port",
+     "kind": "object",
+     "why": "Shows the exports that skip the extra US tariff."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "us_status",
+    "who": "Indian exporters",
+    "heading": "Indian exporters wait: the US deal needs final signatures and legal approvals",
+    "dek": "It is only a first tranche, the first part of a bigger deal. Nothing takes effect until the final text and domestic steps are done.",
+    "block": "numbered",
+    "rows": [],
+    "items": [
+     "Final text of the first tranche is agreed",
+     "Final signatures go on the deal",
+     "Domestic legal approvals come through, then it takes effect"
+    ],
+    "copy": [],
+    "picture": {
+     "subject": "India-US interim trade deal document awaiting signatures",
+     "kind": "document",
+     "why": "Shows the paper step still pending."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "ca_status",
+    "who": "Indian exporters",
+    "heading": "Indian exporters face a Canada pact that is still unsigned",
+    "dek": "Talks with Canada concluded in December, yet nothing is signed. Signing is targeted for 2027.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Until both sides say yes, the EU list is a plan, the US list a first tranche."
+    ],
+    "picture": {
+     "subject": "Parliament Hill in Ottawa",
+     "kind": "place",
+     "why": "Anchors the Canada pact that is still unsigned."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "trade_timing",
+    "who": "Indian exporters",
+    "heading": "Indian exporters should watch for the day each pact takes effect",
+    "dek": "We will tell you the day each tariff cut starts, in plain words.",
+    "block": "",
+    "rows": [],
+    "items": [],
+    "copy": [],
+    "picture": {
+     "subject": "Stack of Indian rupee notes",
+     "kind": "object",
+     "why": "Ties the follow line back to money and trade."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine and we will tell you the day each tariff cut actually starts.",
+   "last": "Follow The Rupee Magazine to see which tariff cuts finally start, and for whom."
+  },
+  "caption": "Three trade pacts in six days, and not one tariff has changed yet. Here is what is still on paper."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "India's 3 trade deals in 6 days: one signed",
+   "coordinator": "Indian exporters got three trade pacts in six days",
+   "published_dek": "India closed talks with Canada, the US and the EU in six days. None of the new duty cuts is in force yet.",
+   "coordinator_dek": "Canada, the US and the EU each moved in one week. But has a single tariff, a tax on imported goods, changed yet?"
+  },
+  {
+   "n": 2,
+   "published": "Once in force, EU cars and wine get much cheaper in India.",
+   "coordinator": "Indian importers wait: the EU pact needs approval from both sides",
+   "published_dek": "Duties on EU cars, wine and machinery drop once both sides approve the deal. Indian buyers pay less only then.",
+   "coordinator_dek": "Indian importers see no cut until EU lawmakers and India's Cabinet approve it. That formal approval is called ratification."
+  },
+  {
+   "n": 3,
+   "published": "Three deals, three dates: 12, 14 and 16 December.",
+   "coordinator": "Indian car buyers could pay far less duty on EU cars",
+   "published_dek": "Indian exporters and buyers now wait for the paperwork. Each deal sits at a different stage.",
+   "coordinator_dek": "Duty, the tax on imports, would drop only for cars inside a quota, a fixed cap. Cars beyond it are not covered."
+  },
+  {
+   "n": 4,
+   "published": "Canada and India concluded talks on 12 Dec; signing is still ahead.",
+   "coordinator": "Indian wine buyers could see EU wine duty slashed",
+   "published_dek": "Indian exporters get no new Canadian duty cuts until the deal is signed.",
+   "coordinator_dek": "Premium wine carries 150 % duty today, the tax on imports. The pact would cut that to 20 %, or 30 % for medium wine."
+  },
+  {
+   "n": 5,
+   "published": "US first stage: 17% tariff on eligible Indian goods; 1,850 exempt.",
+   "coordinator": "Indian exporters get 1,850+ product categories exempt from the extra US tariff",
+   "published_dek": "Indian exporters of textiles, leather, toys and other labour-intensive goods are named as gainers.",
+   "coordinator_dek": "These goods add up to about $16 bn of exports. Goods outside the list may still face the extra tariff."
+  },
+  {
+   "n": 6,
+   "published": "EU access opens for Indian textiles, apparel, leather, marine and gems.",
+   "coordinator": "Indian exporters wait: the US deal needs final signatures and legal approvals",
+   "published_dek": "Indian exporters in these sectors gain access once the EU deal takes effect.",
+   "coordinator_dek": "It is only a first tranche, the first part of a bigger deal. Nothing takes effect until the final text and domestic steps are done."
+  },
+  {
+   "n": 7,
+   "published": "Until both sides approve, the EU list is only a plan.",
+   "coordinator": "Indian exporters face a Canada pact that is still unsigned",
+   "published_dek": "Indian buyers and exporters should watch the approval dates, not the signing headlines.",
+   "coordinator_dek": "Talks with Canada concluded in December, yet nothing is signed. Signing is targeted for 2027."
+  },
+  {
+   "n": 8,
+   "published": "",
+   "coordinator": "Indian exporters should watch for the day each pact takes effect",
+   "published_dek": "",
+   "coordinator_dek": "We will tell you the day each tariff cut starts, in plain words."
+  }
+ ]
+}

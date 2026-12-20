@@ -1,0 +1,309 @@
+{
+ "slug": "midday-2026-12-17",
+ "verdict": "FAIL",
+ "calls": 3,
+ "unsupported_figures": 7,
+ "missing_elements": 0,
+ "problems": [
+  "Edition copy: slide 1: cite must match a source reference in notes.md",
+  "Edition copy: slide 2: cite must match a source reference in notes.md",
+  "Edition copy: slide 3: cite must match a source reference in notes.md",
+  "Edition copy: slide 4: cite must match a source reference in notes.md",
+  "Edition copy: slide 5: cite must match a source reference in notes.md",
+  "Edition copy: slide 6: cite must match a source reference in notes.md",
+  "Edition copy: slide 7: cite must match a source reference in notes.md"
+ ],
+ "error": null,
+ "usage": {
+  "calls": 3,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 6,
+  "cache_read": 1947,
+  "cache_write": 40709,
+  "output": 21044,
+  "seconds": 157,
+  "providers": {
+   "claude": {
+    "calls": 3,
+    "read": 3,
+    "session_pct": 4.0,
+    "readings": [],
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [
+  "Follow on slide 3: slide 3's follow carrier \"a small outlined azurite tag on the mint ground\" echoes midday-2026-12-17 (\"a small outlined azurite tag on the mint ground\") — make one of this post's own world"
+ ],
+ "plan": {
+  "picks": [
+   {
+    "key": "F8",
+    "why": "RBI's loan-to-value tiers set how big a cushion every gold loan must keep."
+   },
+   {
+    "key": "F9",
+    "why": "The limit is checked daily through the loan, so a price fall hits existing loans."
+   },
+   {
+    "key": "C1",
+    "why": "Shows how large Muthoot Finance's gold-loan book is, and how fast it grew."
+   },
+   {
+    "key": "C3",
+    "why": "Shows how much of Muthoot Finance's whole loan book depends on gold's price."
+   },
+   {
+    "key": "I1",
+    "why": "IIFL Finance's gold book doubled-ish in a year, so more loans are exposed to gold."
+   }
+  ],
+  "structure": {
+   "HOOK": "Muthoot Finance holds ₹1,93,212 crore of gold loans",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "RBI caps what gold-loan borrowers get against their gold"
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "The loan-to-value limit is checked on gold's price every day, so a price fall hits loans already given."
+   },
+   "REHOOK 1": "So what happens when gold's price slips?",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "The more of a lender's book sits on gold, and the faster it grew, the more loans a gold fall can touch."
+   },
+   "CLOSING": "Gold is the thing pledged; the loan book is the bet.",
+   "CTA": "Follow The Rupee Magazine for the next step, when pledged gold gets auctioned."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "C1",
+    "who": "Muthoot Finance investors",
+    "heading": "Muthoot Finance holds ₹1,93,212 crore of gold loans",
+    "dek": "Muthoot Finance investors own a lender whose gold loans grew 46% from a year earlier. All of it rests on gold's price holding.",
+    "block": "para",
+    "copy": [
+     "Gold loan: cash lent against pledged gold."
+    ],
+    "picture": {
+     "subject": "Muthoot Finance branch counter where gold is weighed for a loan",
+     "kind": "place",
+     "why": "Shows the everyday gold-loan business behind the big number."
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "F8",
+    "who": "gold-loan borrowers",
+    "heading": "RBI caps what gold-loan borrowers get against their gold",
+    "dek": "Loan-to-value is the loan as a share of the gold's price. Small loans may borrow more of gold's value than big ones.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Loans up to ₹2.5 lakh",
+      "value": "85%",
+      "note": "most room to borrow"
+     },
+     {
+      "name": "Loans ₹2.5–5 lakh",
+      "value": "80%",
+      "note": "middle tier"
+     },
+     {
+      "name": "Loans above ₹5 lakh",
+      "value": "75%",
+      "note": "least room to borrow"
+     }
+    ],
+    "copy": [
+     "RBI is India's central bank."
+    ],
+    "picture": {
+     "subject": "RBI Lending Against Gold and Silver Collateral Directions 2025 table of loan-to-value tiers",
+     "kind": "document",
+     "why": "The tier table is the rule the slide explains."
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "F9",
+    "who": "gold-loan lenders",
+    "heading": "RBI makes gold-loan lenders hold the limit every day of the loan",
+    "dek": "The loan-to-value limit uses gold's price that day, through the loan's whole life. A price fall therefore hits loans already given.",
+    "block": "bullets",
+    "items": [
+     "Loan-to-value: the loan owed, divided by the gold's worth that day.",
+     "Cushion: the gap between the gold's worth and the loan.",
+     "Gold falls, the cushion thins, and the limit can break mid-loan."
+    ],
+    "picture": {
+     "subject": "Gold ornaments pledged against a loan, on a jeweller's scale",
+     "kind": "object",
+     "why": "The pledged gold is what gets re-valued every day."
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "F9",
+    "who": "gold-loan borrower",
+    "heading": "Example: a gold-loan borrower sees pledged gold lose value mid-loan",
+    "dek": "So what happens when gold's price slips? The loan stays the same size while the gold behind it shrinks.",
+    "block": "numbered",
+    "items": [
+     "Start: the loan sits inside the limit, with a cushion of gold.",
+     "Gold falls: the same loan is now a bigger share of the gold.",
+     "Borrower adds gold or cash, or the lender may sell the pledged gold."
+    ],
+    "copy": [
+     "Illustration, not a company figure."
+    ],
+    "picture": {
+     "subject": "Gold bangles beside a falling price board",
+     "kind": "object",
+     "why": "Makes the example of gold losing value concrete."
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "C3",
+    "who": "Muthoot Finance shareholders",
+    "heading": "Muthoot Finance shareholders own a lender that is almost all gold loans",
+    "dek": "About 92% of everything it has lent sits against gold. So gold's price decides how safe most loans are.",
+    "block": "para",
+    "copy": [
+     "The group also lends elsewhere, but gold is the part that matters most."
+    ],
+    "picture": {
+     "subject": "Muthoot Finance head office signboard",
+     "kind": "place",
+     "why": "Anchors the slide in the company whose loan book is described."
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "I1",
+    "who": "IIFL Finance shareholders",
+    "heading": "IIFL Finance shareholders saw gold loans jump 90% in a year",
+    "dek": "Its gold loans stood at ₹65,729 crore on 30 September 2026. The bigger the book, the more loans a gold fall can touch.",
+    "block": "para",
+    "copy": [
+     "If gold rises instead, the cushion widens and the pressure eases."
+    ],
+    "picture": {
+     "subject": "IIFL Finance gold loan branch",
+     "kind": "place",
+     "why": "Shows the lender whose gold book grew fast."
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "F8",
+    "who": "gold-loan lenders",
+    "heading": "RBI's cushion tiers decide how gold-loan lenders weather a price fall",
+    "dek": "Gold is the thing pledged; the loan book is the bet. The cushion rules decide how much a fall can hurt.",
+    "block": "para",
+    "copy": [
+     "Lenders feel a gold fall first in loans that go bad, then in money set aside for them."
+    ],
+    "picture": {
+     "subject": "Gold bars locked in a lender's vault",
+     "kind": "object",
+     "why": "Gold held as security is the closing image of the bet."
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "F9",
+    "who": "gold-loan borrowers",
+    "heading": "Next up: what happens to gold-loan borrowers who miss a top-up",
+    "dek": "Follow The Rupee Magazine for the next step, when pledged gold gets auctioned.",
+    "copy": [],
+    "picture": {
+     "subject": "Gold ornaments being valued before an auction",
+     "kind": "object",
+     "why": "Previews the next story about what follows a missed top-up."
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine for the next lender story, with gold prices and loan rules side by side.",
+   "last": "Follow The Rupee Magazine for the next step, when pledged gold gets auctioned."
+  },
+  "caption": "The gold behind a loan can lose value while the loan stays the same size."
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "When gold falls, Muthoot and IIFL feel it",
+   "coordinator": "Muthoot Finance holds ₹1,93,212 crore of gold loans",
+   "published_dek": "Gold backs every gold loan, and a fall in gold's price cuts that backing.",
+   "coordinator_dek": "Muthoot Finance investors own a lender whose gold loans grew 46% from a year earlier. All of it rests on gold's price holding."
+  },
+  {
+   "n": 2,
+   "published": "Gold is most of the loans at Muthoot and IIFL.",
+   "coordinator": "RBI caps what gold-loan borrowers get against their gold",
+   "published_dek": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loans and 53% of IIFL's.",
+   "coordinator_dek": "Loan-to-value is the loan as a share of the gold's price. Small loans may borrow more of gold's value than big ones."
+  },
+  {
+   "n": 3,
+   "published": "RBI caps gold loans at 85%, 80% or 75% of gold's value.",
+   "coordinator": "RBI makes gold-loan lenders hold the limit every day of the loan",
+   "published_dek": "Gold-loan borrowers get a lower cap as the loan grows. Bigger loans get the lower cap, and it holds every day.",
+   "coordinator_dek": "The loan-to-value limit uses gold's price that day, through the loan's whole life. A price fall therefore hits loans already given."
+  },
+  {
+   "n": 4,
+   "published": "A 10% gold fall can push a ₹75 loan past its cap.",
+   "coordinator": "Example: a gold-loan borrower sees pledged gold lose value mid-loan",
+   "published_dek": "Gold-loan borrowers hold a cushion that a price fall can use up.",
+   "coordinator_dek": "So what happens when gold's price slips? The loan stays the same size while the gold behind it shrinks."
+  },
+  {
+   "n": 5,
+   "published": "Muthoot and IIFL carry the risk when gold falls.",
+   "coordinator": "Muthoot Finance shareholders own a lender that is almost all gold loans",
+   "published_dek": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thins.",
+   "coordinator_dek": "About 92% of everything it has lent sits against gold. So gold's price decides how safe most loans are."
+  },
+  {
+   "n": 6,
+   "published": "Muthoot and IIFL grew their gold loans sharply in a year.",
+   "coordinator": "IIFL Finance shareholders saw gold loans jump 90% in a year",
+   "published_dek": "Lenders grew their gold-loan books fast, to 30 September 2026. More loans means more borrowers depending on gold's price.",
+   "coordinator_dek": "Its gold loans stood at ₹65,729 crore on 30 September 2026. The bigger the book, the more loans a gold fall can touch."
+  },
+  {
+   "n": 7,
+   "published": "Muthoot and IIFL are only as safe as gold's price.",
+   "coordinator": "RBI's cushion tiers decide how gold-loan lenders weather a price fall",
+   "published_dek": "RBI's cap has applied to lenders since 1 April 2026.",
+   "coordinator_dek": "Gold is the thing pledged; the loan book is the bet. The cushion rules decide how much a fall can hurt."
+  },
+  {
+   "n": 8,
+   "published": "",
+   "coordinator": "Next up: what happens to gold-loan borrowers who miss a top-up",
+   "published_dek": "",
+   "coordinator_dek": "Follow The Rupee Magazine for the next step, when pledged gold gets auctioned."
+  }
+ ]
+}

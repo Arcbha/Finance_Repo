@@ -1,0 +1,319 @@
+{
+ "slug": "postmarket-2026-12-17",
+ "verdict": "PASS",
+ "calls": 2,
+ "unsupported_figures": 0,
+ "missing_elements": 0,
+ "problems": [],
+ "error": null,
+ "usage": {
+  "calls": 2,
+  "failed": 0,
+  "fallbacks": 0,
+  "retries": 0,
+  "input": 4,
+  "cache_read": 1298,
+  "cache_write": 27537,
+  "output": 16119,
+  "seconds": 118,
+  "providers": {
+   "claude": {
+    "calls": 2,
+    "read": 2,
+    "session_pct": 2.0,
+    "readings": [],
+    "state": "measured"
+   }
+  }
+ },
+ "left_for_builders": [],
+ "plan": {
+  "picks": [
+   {
+    "key": "F05",
+    "why": "Biggest single-stock fall of the day, and it happened right after good-looking news."
+   },
+   {
+    "key": "F06",
+    "why": "Shows a buyback price ceiling and the money behind it, which explains the puzzle."
+   },
+   {
+    "key": "F07",
+    "why": "Inflation above the central bank's limit shapes how the whole market feels."
+   },
+   {
+    "key": "F11",
+    "why": "A weaker rupee raises import costs, which markets watch closely every morning."
+   },
+   {
+    "key": "F03",
+    "why": "Banks gained on a flat day, so the headline index hid a real move."
+   }
+  ],
+  "structure": {
+   "HOOK": "Patanjali Foods shareholders saw shares sink 9% in trading",
+   "LOCK-IN": {
+    "type": "contrast",
+    "text": "The company offered to pay more than the market was paying, and shares still fell."
+   },
+   "BODY 1": {
+    "slides": [
+     3
+    ],
+    "insight": "A stock's fall can sit beside a bigger worry: prices rising faster than the central bank wants."
+   },
+   "REHOOK 1": "Prices are one pressure; the rupee was also slipping against the dollar that morning.",
+   "BODY 2": {
+    "slides": [
+     5,
+     6
+    ],
+    "insight": "A flat index can hide a group that quietly gained, and a stock that sharply fell."
+   },
+   "CLOSING": "Nifty 50 investors ended the day nearly where they began",
+   "CTA": "Follow The Rupee Magazine for tomorrow's market story, one number at a time, in plain words."
+  },
+  "slides": [
+   {
+    "n": 1,
+    "component": "HOOK",
+    "cite": "F05",
+    "who": "Patanjali Foods shareholders",
+    "heading": "Patanjali Foods shareholders saw shares sink 9% in trading",
+    "dek": "Shares touched ₹300 on the BSE exchange, against ₹330 at the previous close. Why would a firm buying back its own shares see them slide?",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "A buyback is when a company pays to take its own shares from owners."
+    ],
+    "picture": {
+     "subject": "Patanjali Foods packaged products on a shelf",
+     "kind": "product",
+     "why": "Shows the company whose shares fell"
+    }
+   },
+   {
+    "n": 2,
+    "component": "LOCK-IN",
+    "cite": "F06",
+    "who": "Patanjali Foods shareholders",
+    "heading": "Patanjali Foods shareholders can sell back shares at up to ₹400 each",
+    "dek": "The company offered to pay more than the market was paying, and shares still fell.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Money it may spend",
+      "value": "up to ₹965 crore",
+      "note": "the most the company will put into the buyback"
+     },
+     {
+      "name": "Shares it may buy",
+      "value": "up to 2.41 crore",
+      "note": "bought on the exchange like any other trade"
+     }
+    ],
+    "items": [],
+    "copy": [],
+    "picture": {
+     "subject": "Patanjali Foods buyback announcement notice",
+     "kind": "document",
+     "why": "The buyback terms are the answer to the cover question"
+    }
+   },
+   {
+    "n": 3,
+    "component": "BODY 1",
+    "cite": "F07",
+    "who": "Indian households",
+    "heading": "Indian households saw inflation hit 6.17% in November",
+    "dek": "Inflation, how fast prices climb, sits above the 6% limit the RBI accepts. RBI is India's central bank; food rose fastest, at 9.04%.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Rural",
+      "value": "6.74%",
+      "note": "villages felt prices rise faster than the limit"
+     },
+     {
+      "name": "Urban",
+      "value": "5.46%",
+      "note": "cities stayed under the limit"
+     },
+     {
+      "name": "Streak",
+      "value": "13th",
+      "note": "monthly rise in a row"
+     }
+    ],
+    "items": [],
+    "copy": [],
+    "picture": {
+     "subject": "A household grocery basket of vegetables and staples",
+     "kind": "object",
+     "why": "Makes food-price inflation tangible"
+    }
+   },
+   {
+    "n": 4,
+    "component": "REHOOK 1",
+    "cite": "F11",
+    "who": "Indians buying imported goods",
+    "heading": "Indians buying imported goods saw the rupee slip to 92.41 a dollar",
+    "dek": "Prices are one pressure; the rupee was also slipping against the dollar that morning. Wednesday's close was 92.13, so each dollar cost a little more.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "A weaker rupee makes imported goods, like fuel and gadgets, costlier for the people buying them."
+    ],
+    "picture": {
+     "subject": "Indian rupee notes next to a US dollar bill",
+     "kind": "object",
+     "why": "Shows the two currencies in the story"
+    }
+   },
+   {
+    "n": 5,
+    "component": "BODY 2",
+    "cite": "F03",
+    "who": "Bank shareholders",
+    "heading": "Bank shareholders saw Nifty Bank rise while the wider market stood still",
+    "dek": "Nifty Bank tracks India's biggest bank shares and ended higher than the day before. The wider market, by contrast, barely moved.",
+    "block": "para",
+    "rows": [],
+    "items": [],
+    "copy": [
+     "Bank shares stood out on a day most of the market stood still."
+    ],
+    "picture": {
+     "subject": "A busy Indian bank branch counter",
+     "kind": "place",
+     "why": "Puts a face on the bank shares that gained"
+    }
+   },
+   {
+    "n": 6,
+    "component": "BODY 2",
+    "cite": "F02",
+    "who": "Sensex investors",
+    "heading": "Sensex investors saw almost no change by the close",
+    "dek": "The Sensex, a basket of large BSE-listed companies, finished almost exactly where the previous session ended.",
+    "block": "numbered",
+    "rows": [],
+    "items": [
+     "Start with the cover: a company buying back shares still saw them slide.",
+     "Check the pressure: inflation above the central bank's limit, and a weaker rupee.",
+     "Then look wider: banks gained while the main indexes sat almost still."
+    ],
+    "copy": [],
+    "picture": {
+     "subject": "Sensex display board outside the BSE building in Mumbai",
+     "kind": "place",
+     "why": "The index this slide reports on"
+    }
+   },
+   {
+    "n": 7,
+    "component": "CLOSING",
+    "cite": "F01",
+    "who": "Nifty 50 investors",
+    "heading": "Nifty 50 investors ended the day nearly where they began",
+    "dek": "The Nifty 50, an index of India's largest companies, finished almost level with the previous close.",
+    "block": "bullets",
+    "rows": [],
+    "items": [
+     "Drivers: inflation above the central bank's limit and a weaker rupee.",
+     "Who felt it most: Patanjali Foods shareholders, while bank shares gained.",
+     "Next: whether the Patanjali Foods buyback steadies its share price.",
+     "Closing figures are provisional until the exchanges publish final prints."
+    ],
+    "copy": [],
+    "picture": {
+     "subject": "Nifty 50 index display at the NSE",
+     "kind": "object",
+     "why": "The headline index behind the closing numbers"
+    }
+   },
+   {
+    "n": 8,
+    "component": "CTA",
+    "cite": "F07",
+    "who": "Followers of Indian markets",
+    "heading": "Followers of Indian markets get one clear story each day",
+    "dek": "Follow The Rupee Magazine for tomorrow's market story, one number at a time, in plain words.",
+    "rows": [],
+    "items": [],
+    "copy": [],
+    "picture": {
+     "subject": "The Rupee Magazine masthead",
+     "kind": "document",
+     "why": "Brand sign-off for the follow ask"
+    }
+   }
+  ],
+  "follow": {
+   "slide3": "Follow The Rupee Magazine to see how prices, the rupee and one stock pulled the market today.",
+   "last": "Tomorrow we size one more market number, so you can explain it to a friend."
+  },
+  "caption": "A company offered to buy its own shares at a higher price, and they still dropped. Why?"
+ },
+ "compare": [
+  {
+   "n": 1,
+   "published": "Nifty ended flat as inflation kept investors on edge.",
+   "coordinator": "Patanjali Foods shareholders saw shares sink 9% in trading",
+   "published_dek": "Two down days, then a flat close; the price worries stayed.",
+   "coordinator_dek": "Shares touched ₹300 on the BSE exchange, against ₹330 at the previous close. Why would a firm buying back its own shares see them slide?"
+  },
+  {
+   "n": 2,
+   "published": "Nifty opened at 25,596 and ended roughly flat.",
+   "coordinator": "Patanjali Foods shareholders can sell back shares at up to ₹400 each",
+   "published_dek": "For investors, the index ended near where it began; the close is not confirmed.",
+   "coordinator_dek": "The company offered to pay more than the market was paying, and shares still fell."
+  },
+  {
+   "n": 3,
+   "published": "Prices rose for a 13th straight month, above the RBI's band.",
+   "coordinator": "Indian households saw inflation hit 6.17% in November",
+   "published_dek": "For households, November prices were 6.17% above a year earlier, past the RBI's 6% upper limit.",
+   "coordinator_dek": "Inflation, how fast prices climb, sits above the 6% limit the RBI accepts. RBI is India's central bank; food rose fastest, at 9.04%."
+  },
+  {
+   "n": 4,
+   "published": "The rupee slid past 92 to the dollar in early trade.",
+   "coordinator": "Indians buying imported goods saw the rupee slip to 92.41 a dollar",
+   "published_dek": "For investors and importers, a weaker rupee makes imports costlier; this is early-trade data.",
+   "coordinator_dek": "Prices are one pressure; the rupee was also slipping against the dollar that morning. Wednesday's close was 92.13, so each dollar cost a little more."
+  },
+  {
+   "n": 5,
+   "published": "Patanjali Foods fell about 9% despite a ₹965 crore buyback.",
+   "coordinator": "Bank shareholders saw Nifty Bank rise while the wider market stood still",
+   "published_dek": "Shareholders saw a buyback at up to ₹400 a share, yet the stock fell to ₹300.",
+   "coordinator_dek": "Nifty Bank tracks India's biggest bank shares and ended higher than the day before. The wider market, by contrast, barely moved."
+  },
+  {
+   "n": 6,
+   "published": "Food prices rose 9.04%, the fastest of the three.",
+   "coordinator": "Sensex investors saw almost no change by the close",
+   "published_dek": "For households, each figure compares prices with a year earlier.",
+   "coordinator_dek": "The Sensex, a basket of large BSE-listed companies, finished almost exactly where the previous session ended."
+  },
+  {
+   "n": 7,
+   "published": "The rupee, inflation and Patanjali: what to watch.",
+   "coordinator": "Nifty 50 investors ended the day nearly where they began",
+   "published_dek": "For investors, each one shows up in prices or in the share price.",
+   "coordinator_dek": "The Nifty 50, an index of India's largest companies, finished almost level with the previous close."
+  },
+  {
+   "n": 8,
+   "published": "Follow for the rupee and the RBI's next move.",
+   "coordinator": "Followers of Indian markets get one clear story each day",
+   "published_dek": "One page for investors on a flat close that still carried the inflation worry.",
+   "coordinator_dek": "Follow The Rupee Magazine for tomorrow's market story, one number at a time, in plain words."
+  }
+ ]
+}
