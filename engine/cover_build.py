@@ -381,6 +381,20 @@ def sharpen(src, scale=2):
     return out.relative_to(ROOT).as_posix()
 
 
+BOUGHT = []          # this process's Seedream calls (step_result rows) for the step ledger
+
+
+def step_row(slug, step, rc, problems=(), outputs=()):
+    import step_result as sr
+    try:
+        sr.record(post_slug(Path(slug).name), sr.StepResult(step, "done" if rc == 0 else "failed", calls=list(BOUGHT),
+                                                            problems=list(problems), outputs=list(outputs)))
+    except (OSError, ValueError) as exc:
+        print(f"(step row not written: {exc})", file=sys.stderr)
+    BOUGHT.clear()
+    return rc
+
+
 def picture(slug, o):
     """the option's picture: its given src, a picture already bought, or one Seedream call"""
     art = o.get("art") or {}
@@ -404,6 +418,9 @@ def picture(slug, o):
     if r.returncode:
         raise SystemExit(f"option {o['id']}: Seedream failed — {(r.stderr or r.stdout).strip()[-300:]}")
     reply = json.loads(r.stdout.strip().splitlines()[-1])
+    import step_result as sr
+    BOUGHT.append(sr.call("seedream", f"cover option {o['id']}", model=str(reply.get("model") or ""),
+                          usd=0 if reply.get("reused") else (reply.get("usage") or {}).get("spend")))
     # Separate the cover trial from slide costs. The provider ledger already counts the purchase.
     usage = reply.get("usage") or {}
     with (d / "cover-image-trial.jsonl").open("a") as log:
@@ -529,7 +546,11 @@ def main():
     import cover_trial
     if not (a.force or post_budget.phase_on("4_cover_build") or cover_trial.active(a.slug)):
         sys.exit("Phase 4 is off (studio/model-routing.json economics.budget.phases \"4_cover_build\"); --force to run anyway")
-    sys.exit(options(a.slug) if a.cmd == "options" else finish(a.slug, a.pick))
+    if a.cmd == "options":
+        rc = options(a.slug)
+        sys.exit(step_row(a.slug, "cover-options", rc, outputs=[f"{folder(a.slug).relative_to(ROOT)}/concepts/concepts.json"]))
+    rc = finish(a.slug, a.pick)
+    sys.exit(step_row(a.slug, "cover", rc, outputs=[f"{folder(a.slug).relative_to(ROOT)}/poster.png"]))
 
 
 if __name__ == "__main__":

@@ -388,3 +388,31 @@ class CreativeTrialRouting(unittest.TestCase):
     def test_trial_list_starts_empty(self):
         import creative_director
         self.assertFalse(creative_director.trial("postmarket-2026-12-21"))
+
+
+class StepLedger(unittest.TestCase):
+    """CONTROLLER.md step contract: one row per structured step in the post's steps.jsonl; testing never writes it"""
+
+    def test_record_report_and_testing(self):
+        from unittest.mock import patch
+        import step_result as sr
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            (root / "studio/carousels/p").mkdir(parents=True)
+            with patch.object(sr, "ROOT", root):
+                rows = [{"provider": "claude-opus", "rc": 0, "seconds": 80,
+                         "usage": [{"attempts": [{"session_pct": 3.0, "tokens": {"total": 44000}}]}]},
+                        {"provider": "sol", "rc": 1, "error": "x" * 40 + " token abcdefghijklmnopqrstuvwxyz0123456789ABCD"}]
+                sr.record("p", sr.StepResult("creative", "done", calls=sr.claude_calls(rows[:1], "creative-director")))
+                sr.record("p", sr.StepResult("plan", "failed", calls=sr.claude_calls(rows[1:], "coordinator"),
+                                             problems=["slide 3: no cite"]))
+                self.assertIsNone(sr.record("p", sr.StepResult("creative", "done", purpose="testing")))
+                got = sr.rows("p")
+                text = "\n".join(sr.report("p"))
+            self.assertEqual([r["step"] for r in got], ["creative", "plan"])
+            self.assertEqual(got[0]["calls"][0]["session_pct"], 3.0)
+            self.assertNotIn("session_pct", got[1]["calls"][0])                 # unread is not zero
+            self.assertNotIn("abcdefghijklmnopqrstuvwxyz", json.dumps(got))      # long tokens redacted
+            self.assertIn("slide 3: no cite", text)
+            with self.assertRaises(ValueError):
+                sr.StepResult("x", "maybe")

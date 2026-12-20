@@ -61,6 +61,9 @@ def main():
         ap.error("slug or --day")
     lines, summary = report(a.slug)
     print("\n".join(lines))
+    import step_result                              # the structured steps (plan, creative, cover, review), 2026-12-20
+    if step_result.rows(a.slug):
+        print("\nStructured steps:\n" + "\n".join(step_result.report(a.slug)))
     if a.note and summary:
         with open(a.note, "a") as f:
             f.write("\n" + summary + "\n")

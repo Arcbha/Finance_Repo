@@ -247,6 +247,12 @@ def run(slug):
             reply = json.loads(stream.readline())
     if reply.get("error"):
         print(f"The fresh reader could not run: {reply['error']}")
+        import step_result as sr
+        try:
+            sr.record(slug, sr.StepResult("review", "failed", calls=[sr.call("claude", "cold-reader", rc=1, error=reply["error"])],
+                                          error=str(reply["error"])))
+        except (OSError, ValueError):
+            pass
         return 3
     data = parse(reply.get("result", ""))
     rec = save(slug, data, reply.get("model", "claude"))
@@ -258,6 +264,15 @@ def run(slug):
             print(f"Freshness review recorded (blind, same call) — {gate}: {'PASS' if ok else 'FAIL'} · {seen}")
             bad = bad + ([] if ok else [seen])
         print("Do not start the freshness agent for this post: fix these findings in the same round as the reader's.")
+    import step_result as sr
+    try:
+        sr.record(slug, sr.StepResult("review", "failed" if bad else "done",
+                                      calls=[sr.call("claude", "cold-reader" + ("+freshness" if both else ""),
+                                                     model=str(reply.get("model") or ""))],
+                                      problems=bad, outputs=[f"studio/carousels/{slug}/cold-read.json"]
+                                      + ([f"studio/carousels/{slug}/sameness.md"] if both else [])))
+    except (OSError, ValueError) as exc:
+        print(f"(step row not written: {exc})", file=sys.stderr)
     return 1 if bad else 0
 
 

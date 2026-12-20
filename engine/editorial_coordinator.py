@@ -739,6 +739,13 @@ def record(slug, rows, calls, problems, context="production"):
                             # 8C (GPT review 2026-12-19): evening-19's Sol call failed with no reason on record — every call keeps it
                             "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "via", "error", "fallback_to", "fallback_why")
                                           if r.get(k) not in (None, "")} for r in rows]}, ensure_ascii=False) + "\n")
+    import step_result as sr                     # the post's step ledger (CONTROLLER.md step contract, 2026-12-20)
+    try:
+        sr.record(slug, sr.StepResult("plan", "failed" if problems else "done", calls=sr.claude_calls(rows, "coordinator"),
+                                      problems=list(problems or []), outputs=[f"studio/carousels/{slug}/carousel.json"],
+                                      error=next((r.get("error") for r in rows if r.get("error")), "")))
+    except (OSError, ValueError) as exc:
+        print(f"(step row not written: {exc})", file=sys.stderr)
 
 
 def bypassed(slug, what):
