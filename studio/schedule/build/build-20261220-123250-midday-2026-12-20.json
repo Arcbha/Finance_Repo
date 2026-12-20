@@ -5,7 +5,10 @@
   "item": "2026-12-20-midday",
   "prefer": "B",
   "added": "2026-12-20T12:32:50+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "scheduler",
-  "kicked_at": "2026-12-20T12:32:55+05:30"
+  "kicked_at": "2026-12-20T12:32:55+05:30",
+  "started": "2026-12-20T12:36:48+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
