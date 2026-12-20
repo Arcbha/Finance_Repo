@@ -5,9 +5,14 @@
   "item": "2026-12-20-midday-menu",
   "prefer": "main",
   "added": "2026-12-20T11:34:20+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-20T12:05:14+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "5 candidates",
+  "preview": "",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-20T12:18:18+05:30"
 }

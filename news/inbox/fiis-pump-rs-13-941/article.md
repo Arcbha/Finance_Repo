@@ -1,0 +1,32 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-20 06:37 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://economictimes.indiatimes.com/markets/stocks/news/fiis-pump-rs-13941-crore-into-equities-will-christmas-cheer-keep-the-buying-momentum-alive/articleshow/136872163.cms
+Published: 2026-12-19T13:57:32+05:30 · updated 2026-12-19T13:57:32+05:30
+Headline: FIIs pump Rs 13,941 crore into equities: Will Christmas cheer keep the buying momentum alive?
+Standfirst: Foreign investors bought Rs 13,941 crore worth of Indian equities in the week ended December 18, remaining net buyers across five sessions. Yet Sensex and Nifty declined amid oil price concerns, central bank uncertainty and sectoral weakness, raising questions about inflow sustainability.
+
+Foreign institutional investors (FIIs) bought equities worth Rs 13,941 crore in the week ended December 18, according to settled data, remaining net buyers across all five trading sessions. However, the sustained inflows failed to support benchmark indices, with the Nifty and Sensex ending the week lower. The Nifty declined 0.8% to close at 25,728., while the Sensex fell 1.1% to 83,654.
+
+The divergence between foreign fund flows and market performance has brought the sustainability of FII buying into focus, particularly as trading activity is expected to remain subdued around the Christmas holiday period. Also read | Sensex to cross 1 lakh by 2027, Nifty at 30,000? ICICI Direct explains why it is ‘super bullish’, lists 10 top picksAccording to Dheeraj Gaur, Chief Investment Strategy Officer at Choice Wealth Private Limited, foreign investors remained consistent buyers during the week, although the broader market took a breather."Foreign investors increased flows, purchasing nearly Rs 14,000 crore worth of shares.
+
+Yet during the week the market took a bit of breather. The culprits, oil and central banks!" Gaur said. Provisional cash market data showed FIIs were net buyers in all five sessions, with purchases of Rs 1,742 crore on Monday, Rs 1,068 crore on Tuesday, Rs 1,984 crore on Wednesday, Rs 1,473 crore on Thursday and Rs 4,126 crore on Friday.
+
+Their cumulative net purchases through the cash market stood at approximately Rs 10,393 crore. The higher figure of Rs 13,941 crore in settled data also included investments through primary market instruments, such as initial public offerings (IPOs) and qualified institutional placements (QIPs), which accounted for approximately Rs 5,200 crore during the week. Domestic institutional investors (DIIs), meanwhile, turned net sellers, offloading equities worth around Rs 890 crore during the week, according to provisional cash market data.
+
+Gaur said the market decline did not indicate a broad-based risk-off environment, attributing the weakness largely to select sectors."My reading: it was not a true 'risk-off' scenario – just a couple of sectors (IT and banks) retreating," he said. December FII inflows remain strong, but annual picture is differentForeign investor participation has improved significantly in December, with settled data showing cumulative FPI equity purchases of Rs 30,684 crore through December 18. However, the monthly recovery comes against a broader trend of foreign selling.
+
+FIIs remain net sellers of more than Rs 1.1 lakh crore in Indian equities in 2026 so far."This is a period of recovery not yet of reversal," Gaur said, distinguishing the recent improvement in foreign flows from a sustained turnaround in investor positioning. Sumit Singhania, Head of Research at Bajaj Broking, also highlighted the return of foreign buying interest. According to provisional NSE data, FIIs purchased equities worth Rs 10,390 crore during the week, while their December-to-date net purchases stood at Rs 9,140 crore.
+
+ALSO READ: Coal India, DLF and AIA Engineering: Inside Parag Parikh Mutual Fund's Rs 1,500 crore bet on 3 stocksSinghania noted that DIIs snapped their three-week buying streak, turning net sellers to the tune of Rs 890 crore during the week. Their December-to-date net purchases, however, remained healthy at Rs 24,810 crore. What could determine the sustainability of FII buying?
+
+The sustainability of foreign inflows will depend on global monetary policy developments, crude oil prices, currency movements and geopolitical developments. Gaur identified crude oil prices and central bank policy as two key factors influencing market sentiment. Brent crude has moved towards $89 per barrel amid concerns over supply disruptions in the Middle East, raising concerns over inflation, the rupee and corporate profitability.
+
+Domestic inflation and the US Federal Reserve's policy stance will also remain important variables. With December CPI inflation at 6.17%, Gaur flagged the possibility of another interest rate increase in February, particularly given the firm policy stance of the US Federal Reserve. Currency movements will be another factor to watch.
+
+Gaur pointed to the rupee's ability to sustain itself in the 92.0-92.2 range, supported by equity inflows, while cautioning that a stronger dollar could put renewed pressure on the domestic currency. The immediate question is whether foreign investors will maintain their buying appetite through the relatively lean trading period around Christmas."Will foreign investor flows sustain themselves through the leaner period around Christmas? Or will they gradually tail off?" Gaur said, identifying foreign fund flows as a key monitorable for the coming week.
+
+Investors will also track key US economic indicators, including third-quarter GDP growth and initial jobless claims, Singhania noted. Disclosure: This article has been written by Kumar Gaurav, who is not a Sebi-registered Research Analyst or an Investment Adviser. Gaurav and their ‘relative(s)’ (as defined under Section 2(77) of the Companies Act, 2013) do not hold any financial interest in the companies mentioned in this article as of the date of publication.
+
+The views/recommendations mentioned in this article, wherever applicable, are those of the respective Sebi-registered Research Analyst/brokerage and have been reproduced/reported with due attribution. They should not be construed as the views or recommendations of The Economic Times Digital or the journalist. Readers are advised to consider the original research report and make their investment decisions based on their own assessment.
+
+Brokerage disclaimers here
