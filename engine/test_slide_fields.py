@@ -84,5 +84,16 @@ class CopyRules(unittest.TestCase):
             del os.environ["RM_COPY_RULES"]
 
 
+class Mend(unittest.TestCase):
+    def test_brace_slips_are_mended_words_untouched(self):
+        from json_mend import mend
+        short = '{"a": {"opts": [{"id": "a", "ct": {"m": {"x": "b, c"}}, {"id": "c", "ct": {"m": {"x": "d"}}]}, "s": "t"}'
+        got = mend("Here it is:\n" + short + "\nthanks")
+        self.assertEqual([o["id"] for o in got["a"]["opts"]], ["a", "c"])
+        self.assertEqual(got["s"], "t")
+        self.assertEqual(mend('{"a": [1, 2'), {"a": [1, 2]})                 # cut off at the end
+        self.assertIsNone(mend('{"a": nope}'))                                # a word problem is never guessed
+
+
 if __name__ == "__main__":
     unittest.main()

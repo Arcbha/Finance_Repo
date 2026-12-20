@@ -204,6 +204,11 @@ def normalize(reply):
     """the fields the engine can settle itself, so no call is spent on them (C2 2026-12-19: 5 of 9 repairs were bookkeeping):
     an editor picture as art.src is the base → artwork.chose = it, mode keep unless the answer said reimagine. → [what changed]"""
     done = []
+    for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
+        ct = o.get("coverTest") if isinstance(o, dict) else None
+        if isinstance(ct, dict) and isinstance(ct.get("motion"), dict) and not o.get("motion"):
+            o["motion"] = ct.pop("motion")              # the loop's motion belongs to the option, not its coverTest (C4)
+            done.append(f"{o.get('id')}: motion moved out of coverTest")
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
         src = (o.get("art") or {}).get("src")
@@ -302,6 +307,9 @@ def extract(raw):
     text = raw or ""
     fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S)
     cands = [fence.group(1)] if fence else []
+    whole = mend(fence.group(1) if fence else text)     # the whole answer first, brace slips mended (C4), then any fragment
+    if isinstance(whole, dict):
+        cands.insert(0, whole)
     dec = json.JSONDecoder()
     for m in re.finditer(r"\{", text):
         try:
@@ -329,6 +337,9 @@ def extract(raw):
         if got:
             return got
     raise ValueError("no answer object (color, cover_spec, strategy) in the reply")
+
+
+from json_mend import mend  # noqa: E402  (C4: brace slips mended locally, shared with the coordinator)
 
 
 def repair_prompt(reply, issues, raw=""):

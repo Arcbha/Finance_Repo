@@ -229,7 +229,14 @@ def patch_plan(previous, part):
 def parse(text):
     if "{" not in text:
         raise ValueError("no JSON in the reply")
-    return json.loads(text[text.index("{"): text.rindex("}") + 1])
+    try:
+        return json.loads(text[text.index("{"): text.rindex("}") + 1])
+    except ValueError:
+        from json_mend import mend
+        got = mend(text)                     # brace slips only (C4); otherwise the repair call as before
+        if isinstance(got, dict):
+            return got
+        raise
 
 
 NOT_VERIFIED = re.compile(r"(?i)\b(?:drop(?:ped)?|one source|single[- ]source|unverified|not verified|missing|not found|do not)\b"
