@@ -1,0 +1,390 @@
+{
+ "id": "flow-2026-12-20",
+ "about": "Reliance Industries statutory segment EBITDA, Q2 FY26 vs Q2 FY27 (quarters ended 30 Sep 2025 / 30 Sep 2026), ₹ crore. Oil to Chemicals (O2C) passes Digital Services (Jio) to take rank 1.",
+ "theme": "lora",
+ "grammar": "rank",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 8.66,
+ "scale": 0.0128,
+ "bandAlpha": 0.78,
+ "palette": {
+  "bg": "#f9f4ef",
+  "ink": "#1a1514",
+  "marker": "#f7d353",
+  "red": {
+   "bar": "#de4a3d",
+   "band": "#d98a83",
+   "dash": "#bf5e57"
+  },
+  "blue": {
+   "bar": "#3d72d0",
+   "band": "#8aa8e2",
+   "dash": "#5a7fc6"
+  },
+  "pale": {
+   "bar": "#b5c7ee",
+   "band": "#d3dbf3",
+   "dash": "#8ea3d6"
+  }
+ },
+ "styles": {
+  "cname": {
+   "f": "FV Lora",
+   "w": 700,
+   "s": 13.5,
+   "lh": 1.12
+  },
+  "valSm": {
+   "f": "FV Lora",
+   "w": 500,
+   "s": 12.5,
+   "lh": 1.1
+  },
+  "valBig": {
+   "f": "FV Lora",
+   "w": 600,
+   "s": 17,
+   "lh": 1.1
+  },
+  "axis": {
+   "f": "FV Lora",
+   "w": 700,
+   "s": 18.5
+  },
+  "subtitle": {
+   "f": "FV Lora",
+   "w": 400,
+   "s": 14.5,
+   "i": 1,
+   "lh": 1.3
+  },
+  "takeaway": {
+   "f": "FV Lora",
+   "w": 700,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Lora",
+   "w": 400,
+   "s": 10,
+   "i": 1
+  }
+ },
+ "title": {
+  "text": "Reliance refining & chemicals\n**overtook Digital Services**\nSegment EBITDA up 67.9%",
+  "x": 44,
+  "y": 196,
+  "o": {
+   "s": 39,
+   "lh": 1.0
+  },
+  "hlFrom": 52,
+  "hlTo": 109
+ },
+ "subtitle": {
+  "text": "Statutory segment EBITDA · ₹ crore\nEBITDA = earnings before interest, tax, depreciation & amortisation",
+  "x": 44,
+  "y": 322
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 176,
+   "thick": 9,
+   "align": "start",
+   "start": 396,
+   "gap": 6,
+   "header": {
+    "text": "Q2 FY26",
+    "gap": 4
+   },
+   "labelGap": 9
+  },
+  {
+   "id": "R",
+   "pos": 526,
+   "thick": 9,
+   "align": "start",
+   "start": 396,
+   "gap": 6,
+   "header": {
+    "text": "Q2 FY27",
+    "gap": 4
+   },
+   "labelGap": 9
+  }
+ ],
+ "nodes": [
+  {
+   "id": "Lo2c",
+   "col": "L",
+   "value": 15008,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "Refining &amp; chemicals<br>15,008",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelGap": 9,
+   "labelSide": "left"
+  },
+  {
+   "id": "Ldig",
+   "col": "L",
+   "value": 18882,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "Digital/Jio<br>18,882",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelGap": 9,
+   "labelSide": "left"
+  },
+  {
+   "id": "Lret",
+   "col": "L",
+   "value": 6817,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Retail<br>6,817",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelGap": 9,
+   "labelSide": "left"
+  },
+  {
+   "id": "Loag",
+   "col": "L",
+   "value": 5002,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Oil &amp; gas<br>5,002",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelGap": 9,
+   "labelSide": "left"
+  },
+  {
+   "id": "Loth",
+   "col": "L",
+   "value": 2771,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Others<br>2,771",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelGap": 9,
+   "labelSide": "left"
+  },
+  {
+   "id": "Ro2c",
+   "col": "R",
+   "value": 25203,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "Refining &amp; chemicals<br>25,203",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9
+  },
+  {
+   "id": "Rdig",
+   "col": "R",
+   "value": 22223,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "Digital/Jio<br>22,223",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9
+  },
+  {
+   "id": "Rret",
+   "col": "R",
+   "value": 6120,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Retail<br>6,120",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9
+  },
+  {
+   "id": "Roag",
+   "col": "R",
+   "value": 4901,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Oil &amp; gas<br>4,901",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9
+  },
+  {
+   "id": "Roth",
+   "col": "R",
+   "value": 2777,
+   "color": "pale",
+   "label": [
+    [
+     {
+      "t": "Others<br>2,777",
+      "s": "cname",
+      "o": {
+       "lh": 1.1
+      }
+     }
+    ]
+   ],
+   "labelSide": "right",
+   "labelGap": 9
+  }
+ ],
+ "links": [
+  {
+   "from": "Lo2c",
+   "to": "Ro2c",
+   "value": 15008,
+   "valueTo": 25203
+  },
+  {
+   "from": "Ldig",
+   "to": "Rdig",
+   "value": 18882,
+   "valueTo": 22223
+  },
+  {
+   "from": "Lret",
+   "to": "Rret",
+   "value": 6817,
+   "valueTo": 6120
+  },
+  {
+   "from": "Loag",
+   "to": "Roag",
+   "value": 5002,
+   "valueTo": 4901
+  },
+  {
+   "from": "Loth",
+   "to": "Roth",
+   "value": 2771,
+   "valueTo": 2777
+  }
+ ],
+ "particles": {
+  "speed": 40,
+  "len": 10,
+  "thick": 2.4,
+  "density": 1.5
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Refining earnings swing with fuel margins: O2C ₹25,203 cr, +67.9%",
+  "source": "Source: RIL media release p.8 · Finology segment EBITDA comparison",
+  "x": 44,
+  "y": 1226,
+  "sourceDy": 22
+ },
+ "free": [
+  {
+   "text": "Refining earnings swing\nwith fuel margins",
+   "x": 380,
+   "y": 460
+  }
+ ],
+ "brand": {
+  "x": 548,
+  "y": 1034,
+  "r": 16,
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ],
+  "letter": "R"
+ },
+ "look": "C",
+ "topic": {
+  "subject": "Reliance Industries",
+  "side": "company"
+ },
+ "sources": [
+  {
+   "name": "Reliance Industries · Q2 FY2026-27 media release, consolidated segment results, p. 8 of 20 (Segment Results (EBITDA))",
+   "url": "https://www.ril.com/sites/default/files/2026-10/30102026_Media%20Release_RIL_Q2_FY2026-27_Financial_and_Operational_Performance.pdf#page=30",
+   "figures": "Segment EBITDA ₹ cr, Q2 FY27: O2C 25,203 · Digital Services 22,223 · Retail 6,120 · Oil & Gas 4,901 · Others 2,777 · total 61,224. Q2 FY26: 15,008 · 18,882 · 6,817 · 5,002 · 2,771 · total 48,480. O2C +67.9%, Digital +17.7%."
+  },
+  {
+   "name": "Finology · market update, Segment EBITDA Comparison (Q2 FY27 and Q2 FY26 tables)",
+   "url": "https://ticker.finology.in/discover/market-update/reliance-q2-fy27-results-analysis",
+   "figures": "Both Q2 tables agree on every row: 25,203 / 22,223 / 6,120 / 4,901 / 2,777 and 15,008 / 18,882 / 6,817 / 5,002 / 2,771; Δ O2C +10,195, Digital +3,341; rank flip to O2C first."
+  }
+ ]
+}

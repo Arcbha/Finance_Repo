@@ -1,0 +1,53 @@
+{
+ "id": "flow-2026-12-20",
+ "started": "2026-12-20T06:11:40Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-20T06:11:40Z",
+   "note": "/flowviz 2026-12-20"
+  },
+  {
+   "stage": "topic",
+   "at": "2026-12-20T06:12:31Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-20T06:17:28Z"
+  },
+  {
+   "stage": "layout-fix",
+   "at": "2026-12-20T06:19:59Z"
+  },
+  {
+   "stage": "build",
+   "at": "2026-12-20T06:19:59Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-20T06:23:37Z"
+  },
+  {
+   "stage": "desk-fix",
+   "at": "2026-12-20T06:26:18Z"
+  },
+  {
+   "stage": "desk-final",
+   "at": "2026-12-20T06:30:36Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-20T06:30:36Z",
+   "note": "PASS · look C · Reliance refining and chemicals overtook Digital Services in statutory segment EBITDA · Flash spend approximately $0.175 · optional: small source/footer and repeated fuel-margin wording; final desk PASS"
+  }
+ ],
+ "command": "/flowviz 2026-12-20",
+ "pipeline": "reel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-20T06:30:36Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
+}
