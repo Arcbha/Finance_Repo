@@ -20,14 +20,19 @@
       "stage": "blocked",
       "at": "2026-12-17T06:42:33Z",
       "note": "flowviz 17 Dec: no company subject has a full two-source per-₹100 breakdown. Closest is Hero MotoCorp Q2 FY27 (sales ₹14,971 cr, raw material ₹10,186.65 cr, employee ₹809.21 cr, but no other-expense line and single-source cost lines). Paste the NSE filing's P&L lines for Hero MotoCorp, or name a subject."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-20T01:08:50Z",
+      "note": "stale: dated 2026-12-17, more than 3 days old, left blocked at topic (flowviz 17 Dec: no company subject has a full two-source per-₹100 breakdown. Closest is Hero MotoCorp Q2 FY27 (sales ₹14,971 cr, raw material ₹10,186.65 cr, employee ₹809.21 cr, but no other-expense l)"
     }
   ],
   "command": "/flowviz 2026-12-17",
   "pipeline": "reel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "topic",
   "next": "pick company with two-source breakdown",
-  "updated": "2026-12-17T06:42:33Z",
+  "updated": "2026-12-20T01:08:50Z",
   "branch": "main",
   "where": "github",
   "blocked": "flowviz 17 Dec: no company subject has a full two-source per-₹100 breakdown. Closest is Hero MotoCorp Q2 FY27 (sales ₹14,971 cr, raw material ₹10,186.65 cr, employee ₹809.21 cr, but no other-expense line and single-source cost lines). Paste the NSE filing's P&L lines for Hero MotoCorp, or name a subject.",
@@ -64,5 +69,6 @@
     "failovers": 1,
     "finished": "2026-12-17T06:42:37+00:00",
     "kind": "flowviz"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-17, more than 3 days old, left blocked at topic (flowviz 17 Dec: no company subject has a full two-source per-₹100 breakdown. Closest is Hero MotoCorp Q2 FY27 (sales ₹14,971 cr, raw material ₹10,186.65 cr, employee ₹809.21 cr, but no other-expense l)"
 }
