@@ -94,15 +94,18 @@ def kind_of(s):
     return (p.get("kind") if isinstance(p, dict) else None) or ""
 
 
-def medium_of(s):
+def named_medium(s):
+    """the medium the picture plan names in words ("editor-art series (Seedream…)", "real photo"), else None"""
     import carousel
     p = s.get("picture") if isinstance(s.get("picture"), dict) else {}
     text = str(p.get("medium") or "").lower().replace("editor art", "editor-art").replace("3-d", "3d")
     hits = sorted((m.start(), name) for name in carousel.MEDIA
                   for m in [re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text)] if m)
-    if hits:
-        return hits[0][1]
-    return KIND_MEDIUM.get(kind_of(s), "photo")
+    return hits[0][1] if hits else None
+
+
+def medium_of(s):
+    return named_medium(s) or KIND_MEDIUM.get(kind_of(s), "photo")
 
 
 def prev_cover_layout(slug):
@@ -147,7 +150,11 @@ def fill_media(slides, is_series):
     for i, s in enumerate(slides):
         if s.get("medium"):
             continue
-        s["medium"] = "editor-art" if is_series else medium_of(s)
+        named = named_medium(s)
+        if is_series:      # a real leader's face is a photograph (E-097): labelled so, never relabelled to pass "Same artist"
+            s["medium"] = named or ("photo" if kind_of(s) in ("leader", "person") else "editor-art")
+        else:
+            s["medium"] = medium_of(s)
         filled.append(i)
         changed.append((i + 1, "medium", s["medium"]))
     if is_series or not filled:
@@ -169,30 +176,159 @@ def fill_media(slides, is_series):
     return changed
 
 
-def fill_colours(d, slides):
+def plan_palette(c, i):
+    """the colorist's plan for slide i in either shape ({"palette": {ground, accent}} or {ground, type, accent}) → (palette, ink)"""
+    p = (c.get("slides") or {}).get(str(i)) or {}
+    pal = p.get("palette") if isinstance(p.get("palette"), dict) else {}
+    g = pal.get("ground") or p.get("ground")
+    g = g[0] if isinstance(g, list) and g else g
+    if not isinstance(g, str) or not g.startswith("#"):
+        return None, None
+    acc = pal.get("accent") or p.get("accent") or c.get("accent_text") or c.get("accent")
+    acc = acc if isinstance(acc, str) and acc.startswith("#") else None
+    ink = p.get("type") if isinstance(p.get("type"), str) else None
+    return {"ground": g, **({"accent": acc} if acc else {})}, ink
+
+
+def light_grounds(c):
+    g = c.get("ground")
+    return [x for x in (g if isinstance(g, list) else [g]) if isinstance(x, str) and x.startswith("#")]
+
+
+def safe_ground(slug, c, g):
+    """a planned ground the earth/noir gate refuses (the colorist's plan said paper F5F1E4; builders swapped it by hand) →
+    the nearest of the colorist's own approved grounds that passes; else the plan's"""
+    import carousel
+    try:
+        if carousel.created_of(slug, carousel._preview_idx(), None) < carousel.NO_EARTH_NOIR_SINCE:
+            return g
+    except Exception:
+        pass
+    fam = carousel.ground_family(g)
+    if not (fam["earth"] or fam["noir"]):
+        return g
+    ok = [x for x in light_grounds(c) + sorted(c.get("approved") or []) if isinstance(x, str) and x.startswith("#")
+          and not (carousel.ground_family(x)["earth"] or carousel.ground_family(x)["noir"])
+          and carousel.ground_family(x)["dark"] == fam["dark"]]
+    return min(ok, key=lambda x: carousel.delta_e(x, g)) if ok else g
+
+
+def fill_colours(d, slides, slug=""):
     cj = d / "color.json"
     if not cj.is_file():
         return []
     c = json.loads(cj.read_text())
-    plan = c.get("slides") or {}
-    approved = {h.upper() for h in c.get("approved") or []}
-    cc = c.get("chromeColors") or {}
     changed = []
     for i, s in enumerate(slides, 1):
         if i == 1 and s.get("poster"):
             continue                                  # the cover's colours are its poster's
-        pal = (plan.get(str(i)) or {}).get("palette")
-        if not s.get("palette") and isinstance(pal, dict) and pal.get("ground"):
-            s["palette"] = {k: pal[k] for k in ("ground", "accent") if pal.get(k)}
+        pal, ink = plan_palette(c, i)
+        if not s.get("palette") and pal:
+            pal["ground"] = safe_ground(slug, c, pal["ground"])
+            s["palette"] = pal
             changed.append((i, "palette", s["palette"]))
-        if not s.get("chromeColors") and cc and approved:
-            want = {"wm": cc.get("wm") or cc.get("wordmark"), "swipe": cc.get("swipe"),
-                    "brand": cc.get("brand") or (s.get("palette") or {}).get("accent")}
-            got = {k: v for k, v in want.items() if isinstance(v, str) and v.upper() in approved | NEUTRAL}
-            if got:
-                s["chromeColors"] = got
-                changed.append((i, "chromeColors", got))
+        if ink and not s.get("ink"):
+            s["_ink"] = ink                            # the plan's type colour: chrome tries it first (not saved)
     return changed
+
+
+REGIONS = {"wm": (58, 46, 380, 110), "swipe": (860, 1242, 1036, 1310)}   # x0, y0, x1, y1 at 1080×1350: the chrome boxes (.wm 28 px at the top-left, the .foot row at y 1256) + the gate's 14 px ring
+
+
+def _lum(rgb):
+    import numpy as np
+    a = np.asarray(rgb, dtype=float) / 255.0
+    a = np.where(a <= 0.03928, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+
+
+def _hex_rgb(h):
+    h = h.lstrip("#")
+    return [int(h[k:k + 2], 16) for k in (0, 2, 4)]
+
+
+def p10(ink, px):
+    """10th-percentile contrast of an ink against the pixels (as the "Header contrast (pixels)" gate measures it)"""
+    import numpy as np
+    lt, bg = float(_lum(_hex_rgb(ink))), _lum(px)
+    return float(np.percentile((np.maximum(lt, bg) + 0.05) / (np.minimum(lt, bg) + 0.05), 10))
+
+
+def picture_of(s):
+    """the slide's own finished picture, when it exists (a built clip slide, the cover's poster), else None"""
+    if s.get("poster"):
+        f = ROOT / "studio/posters" / s["poster"] / "poster.png"
+        return f if f.is_file() else None
+    src = s.get("src")
+    f = ROOT / src if isinstance(src, str) else None
+    return f if f and f.is_file() and f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") else None
+
+
+def fill_chrome(d, slides, slug=""):
+    """chromeColors {wm, brand, swipe, wmBg, swipeBg} for every slide without them, chosen on the pixels the wordmark and Swipe
+    sit on (the slide's picture, else its planned ground): the plan's ink first, then the colorist's other approved hexes,
+    then black/white — the first that reads ≥ 4.5:1 at the 10th percentile, else the best. Backgrounds snap to the nearest
+    approved colour (the text-contrast gate reads them). Never a hex color.json does not approve."""
+    import numpy as np
+    from PIL import Image
+    import carousel
+    cj = d / "color.json"
+    c = json.loads(cj.read_text()) if cj.is_file() else {}
+    hexes = lambda xs: [h.upper() for h in xs or [] if isinstance(h, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", h)]
+    approved = hexes(c.get("approved"))
+    for s in slides[:1]:
+        if s.get("poster"):
+            pc = ROOT / "studio/posters" / s["poster"] / "color.json"
+            if pc.is_file():
+                approved += hexes(json.loads(pc.read_text()).get("approved"))
+    approved = list(dict.fromkeys(approved))
+    if not approved:
+        return []
+    cc = c.get("chromeColors") or {}
+    pref = hexes([cc.get("wordmark"), cc.get("wm"), c.get("type"), cc.get("swipe")])
+    changed = []
+    for i, s in enumerate(slides, 1):
+        ink0 = s.pop("_ink", None)
+        if s.get("chromeColors"):
+            continue
+        pic = picture_of(s)
+        g = (s.get("palette") or {}).get("ground")
+        if pic is not None:
+            im = np.asarray(Image.open(pic).convert("RGB").resize((1080, 1350)), dtype=float)
+        elif isinstance(g, str) and g.startswith("#"):
+            im = np.ones((1350, 1080, 3)) * np.array(_hex_rgb(g), dtype=float)
+        else:
+            continue
+        out = {}
+        for part, (x0, y0, x1, y1) in REGIONS.items():
+            px = im[y0:y1, x0:x1].reshape(-1, 3)
+            cands = list(dict.fromkeys(hexes([ink0]) + pref + approved + ["#000000", "#FFFFFF"]))
+            med = "#%02X%02X%02X" % tuple(int(v) for v in np.median(px, axis=0))
+            near = sorted(approved + ["#000000", "#FFFFFF"], key=lambda h: carousel.delta_e(h, med))
+            bgs = [near[0]] + [h for h in near[1:] if carousel.delta_e(h, med) <= 30]   # colours that honestly describe the pixels (gold leaf ≈ the gold token at ΔE 25)
+            # both gates: "Header contrast (pixels)" ≥ 3:1 at p10 and "Text contrast" ≥ 4.5:1 on the declared background
+            score = lambda h, b: min(p10(h, px) / 3.0, carousel.contrast(carousel.hex_rgb(h), carousel.hex_rgb(b)) / 4.5)
+            pairs = [(h, b) for h in cands for b in bgs]
+            best = next((x for x in pairs if score(*x) >= 1.5), None) or next((x for x in pairs if score(*x) >= 1), None) \
+                or max(pairs, key=lambda x: score(*x))
+            out[part], out[part + "Bg"] = best
+        acc = (s.get("palette") or {}).get("accent")
+        px = im[REGIONS["wm"][1]:REGIONS["wm"][3], REGIONS["wm"][0]:REGIONS["wm"][2]].reshape(-1, 3)
+        brand = acc if isinstance(acc, str) and acc.upper() in approved and p10(acc, px) >= 4.5 else out["wm"]
+        s["chromeColors"] = {"wm": out["wm"], "brand": brand.upper(), "swipe": out["swipe"],
+                             "wmBg": out["wmBg"], "swipeBg": out["swipeBg"]}
+        s["chromeBy"] = "engine" + ("-pixels" if pic is not None else "-ground")
+        changed.append((i, "chromeColors", s["chromeColors"]))
+    return changed
+
+
+def refresh_chrome(d, slides, slug=""):
+    """before a render: chrome the engine chose on the planned ground is measured again on the slide's finished picture"""
+    redo = [s for s in slides if s.get("chromeBy") == "engine-ground" and picture_of(s) is not None]
+    for s in redo:
+        s.pop("chromeColors", None)
+        s.pop("chromeBy", None)
+    return fill_chrome(d, slides, slug) if redo else []
 
 
 def fill(slug, write=True, d=None):
@@ -206,7 +342,8 @@ def fill(slug, write=True, d=None):
     spec.setdefault("slug", slug)
     slides = spec.get("slides") or []
     ser = series(spec)
-    changes = fill_layouts(slug, slides) + fill_media(slides, ser) + fill_colours(d, slides)
+    changes = fill_layouts(slug, slides) + fill_media(slides, ser) + fill_colours(d, slides, slug) + fill_chrome(d, slides, slug)
+    spec["engineFields"] = True             # carousel.py measures chrome again on the built slides (fill_chrome) before it renders
     if write and changes:
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     lp, _ = carousel.layout_problems(slug, slides)

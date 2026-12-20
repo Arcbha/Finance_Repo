@@ -3037,6 +3037,13 @@ def main():
     try:
         d, spec, slides, theme = load(a.slug)
         sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)
+        if spec.get("engineFields"):
+            # P1 (O27): chrome the engine chose on a planned ground is measured again on the finished picture, before the render
+            import slide_fields
+            raw_ = json.loads((d / "carousel.json").read_text())
+            if slide_fields.refresh_chrome(d, raw_.get("slides") or [], a.slug):
+                (d / "carousel.json").write_text(json.dumps(raw_, indent=2, ensure_ascii=False) + "\n")
+                d, spec, slides, theme = load(a.slug)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
         import follow as F_
