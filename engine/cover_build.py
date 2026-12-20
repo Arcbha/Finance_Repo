@@ -492,6 +492,8 @@ def finish(slug, pick=None):
         p["coverTest"] = json.loads(json.dumps(o["coverTest"]))
     ct = p.setdefault("coverTest", {})
     ct["base"] = shown
+    if (o.get("motion") or {}).get("action"):              # the cover loop (poster.py loop, Seedance, E-090) from the creative call
+        p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}}
     cited, _ = cite_figures(o, slug)
     if cited:                                             # gate "Figures cited": the cover's figures point at notes.md facts
         keep = [f for f in p.get("facts") or [] if f.get("text") not in cited]
