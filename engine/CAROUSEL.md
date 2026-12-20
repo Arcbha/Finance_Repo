@@ -104,6 +104,7 @@ shot so the last frame is the complete picture (every label, figure and line on 
   centered-poster · statement · split-vertical · split-horizontal · numeral-bleed · full-bleed-caption · magazine-columns ·
   cards-grid · frame-in-frame · diagonal · timeline-rail · quote-portrait · annotated-object · inset-zoom · corner-stack · map-callouts.
 - Gate **"Layout rotation"**: ≤ 2 slides per layout, neighbours never share one, the cover's layout ≠ the last post's cover layout.
+- **The engine fills the builder fields** (GPT plan P1, 2026-12-20): `python3 engine/slide_fields.py <slug>` sets every EMPTY `layout`, `medium`, `palette` (the colorist's per-slide plan) and `chromeColors` (only approved hexes) so both gates pass; the coordinator merge and the creative director run it themselves. No model stage plans these fields; set one by hand only to override.
   Gap consistency (gate "Spacing") is now kept within each layout, not across different layouts. Gate "Composition echo"
   (engine/sameness.py) measures whether the slides still look like a recent post's, with no words involved.
 

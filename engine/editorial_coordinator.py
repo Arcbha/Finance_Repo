@@ -80,6 +80,46 @@ Rules (the engine checks every one; a failure costs a repair call):
 - Picks: the 4-5 notes keys a trader/investor needs today, balanced across the format; drop what is stale or single-source.
 """
 
+# P1 (fresh-read findings, O26): every shipped post since 17 Dec scored ≤ 3 on the blind read — figures with no yardstick,
+# terms a 15-year-old can't follow, the same figure told on two slides. Off until B4; then trial slugs, then on.
+COPY_RULES = """- Every figure has a yardstick on the same slide: what it was before, a peer, a total, or what it means for one person
+  ("₹8,000 crore, about a year of the group's port profit"). A bare number a reader cannot size fails.
+- Every term a 15-year-old would not know (TEU, FPI, GIFT Nifty, basis points, capex, yield…) is explained in ≤ 8 plain words
+  the first time it is printed, on that slide; after that it is used as is.
+- A figure is told ONCE: the cover's number is not repeated on slide 2, and no two slides print the same figure. Slide 2 answers
+  the cover's question with a NEW fact.
+- No slide may say the opposite of another (rose here, fell there; first here, second there). Read your slides in order.
+"""
+
+
+def copy_rules_on(slug=""):
+    if os.environ.get("RM_COPY_RULES") in ("0", "1"):
+        return os.environ["RM_COPY_RULES"] == "1"
+    c = json.loads((ROOT / "studio/model-routing.json").read_text()).get("editorial_coordinator") or {}
+    return bool(c.get("copy_rules")) or slug in (c.get("copy_rule_slugs") or [])
+
+
+def told_twice(plan):
+    """the same figure on two slides (the cover's on slide 2 included; the cover's may come back once, later, with context) —
+    the fresh read's most common complaint"""
+    slides = [s for s in plan.get("slides") or [] if isinstance(s, dict)]
+    seen, echoed, out = {}, set(), []
+    for s in slides[:-1]:
+        figs = {}
+        for y in nums(INDEX_NAME.sub(r"\1", printed(s))):
+            x = re.sub(r"[^\d.]", "", y).strip(".")
+            big = len(x.split(".")[0].lstrip("0")) >= 3 or re.search(r"[₹%$]", y)
+            if big and not re.fullmatch(r"20\d\d", x):
+                figs.setdefault(x, y)            # "₹8,000" and "8,000 crore" are one figure; small bare counts and years are not
+        for x, y in sorted(figs.items()):
+            if x in seen:
+                if seen[x] == 1 and s["n"] > 2 and x not in echoed:
+                    echoed.add(x)                # the cover's figure, once, explained later
+                else:
+                    out.append(f"slide {s['n']}: {y} is already told on slide {seen[x]} — give this slide its own fact")
+            seen.setdefault(x, s["n"])
+    return out
+
 
 def config():
     r = json.loads((ROOT / "studio/model-routing.json").read_text())
@@ -143,7 +183,7 @@ def prompt_for(slug, problems=None, previous=None):
     if charts:
         fmt += (f" Slide(s) {', '.join(map(str, charts))} carry a bar chart: block rows, 2-4 rows, each value ONE plain number in one "
                 "shared unit (4.19% or ₹495.90 or 9575.10 — no thousands commas, no words in the value), signed only for % moves.")
-    text = RULES.replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
+    text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -525,6 +565,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
     if lt not in LOCKIN:
         out.append(f"structure: LOCK-IN type must be one of {', '.join(LOCKIN)}")
     out += contradictions(plan, notes)
+    if copy_rules_on(slug):
+        out += told_twice(plan)
     f = plan.get("follow") or {}
     if not (f.get("slide3") and f.get("last")):
         out.append("follow: both lines (slide3, last) are required")
@@ -598,6 +640,11 @@ def merge(slug, plan, d):
     notes = np_.read_text() if np_.is_file() else ""
     notes = re.sub(r"^## Structure\s*$.*?(?=^## |\Z)", "", notes, flags=re.M | re.S).rstrip() + "\n\n" + structure_md(plan["structure"])
     np_.write_text(numbered(notes))         # R1 … in the notes too, so every cite is found where the audit looks
+    try:                                    # P1 (O25): layout, medium, palette, chrome by the engine — no plan-fields stage
+        import slide_fields
+        slide_fields.fill(slug, d=d)
+    except Exception as exc:                # never lose the plan over a filler fault; the gates still judge the build
+        print(f"slide_fields: {exc}", file=sys.stderr)
 
 
 def fact_line(d, key):
@@ -841,7 +888,7 @@ def provider_totals(results):
 def prompt_version():
     """what makes two runs comparable (GPT: same prompt, validation and rules for both providers): the rules text and this file"""
     import hashlib
-    return hashlib.sha256((RULES + Path(__file__).read_text()).encode()).hexdigest()[:12]
+    return hashlib.sha256((RULES + (COPY_RULES if copy_rules_on() else "") + Path(__file__).read_text()).encode()).hexdigest()[:12]
 
 
 def bench(slugs, run_id=None):
@@ -1007,7 +1054,9 @@ def main():
         for p in problems:
             print(f"✗ {p}")
         sys.exit(1)
-    print(f"PASS coordinator {slug}: planned in {calls} call(s) · preflight PASS")
+    print(f"PASS coordinator {slug}: planned in {calls} call(s) · preflight PASS · layout, medium, palette and chrome colours "
+          f"are filled by the engine (engine/slide_fields.py) — no plan-fields stage; after the colorist, "
+          f"`python3 engine/slide_fields.py {slug}` fills the colours")
 
 
 if __name__ == "__main__":
