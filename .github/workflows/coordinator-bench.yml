@@ -35,6 +35,7 @@ jobs:
     outputs:
       slugs: ${{ steps.read.outputs.slugs }}
       order: ${{ steps.read.outputs.order }}
+      copy_rules: ${{ steps.read.outputs.copy_rules }}
       label: ${{ steps.read.outputs.label }}
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +63,7 @@ jobs:
           assert re.fullmatch(r"(sol|claude-sonnet)(,(sol|claude-sonnet))?|opus-creative|blind-review", order), order   # opus-creative: Phase 8A; blind-review: Phase 8 P1
           print("slugs=" + " ".join(slugs))
           print("order=" + order)
+          print("copy_rules=" + ("1" if r.get("copy_rules") else "0"))   # P1: the coordinator's copy-quality rules (O26)
           print("label=" + re.sub(r"[^\w ·.,:()+/-]", "", r.get("label", ""))[:80])
           PY
           cat "$GITHUB_OUTPUT"
@@ -106,6 +108,7 @@ jobs:
           CODEX_AUTH_JSON: ${{ contains(needs.request.outputs.order, 'sol') && secrets.CODEX_AUTH_JSON || '' }}
           RM_COORD_ORDER: ${{ needs.request.outputs.order }}
           RM_BENCH_LABEL: ${{ needs.request.outputs.label }}
+          RM_COPY_RULES: ${{ needs.request.outputs.copy_rules }}
           SLUGS: ${{ needs.request.outputs.slugs }}
         run: |
           set +e

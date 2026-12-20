@@ -76,7 +76,8 @@ studio/carousels/{slug}/cover-strategy.md. Do not call the poster-artist again a
 Next: `python3 engine/cover_build.py options {slug} --force` — the engine buys only the missing pictures (Seedream, through the
 role server), sets the type, keeps words off busy art and renders both options (poster.py concepts). Then continue at the
 cover-options checkpoint as usual; after the pick, `python3 engine/cover_build.py finish {slug} [a|c] --force`. The slides reuse
-the approved color.json tokens and cover-strategy.md."""
+the approved color.json tokens and cover-strategy.md. Layout, medium, palette and chrome colours are already filled by the
+engine (engine/slide_fields.py): no stage plans them."""
 
 
 def cover_dir(slug):
@@ -429,6 +430,11 @@ def save(slug, reply):
         target.write_text(json.dumps(color, indent=1, ensure_ascii=False) + "\n")
     (cd / "cover-spec.json").write_text(json.dumps(reply["cover_spec"], indent=1, ensure_ascii=False) + "\n")
     (d / "cover-strategy.md").write_text(reply["strategy"].strip() + "\n")
+    try:                                    # the slides take the colorist's per-slide palette + chrome now (P1, O25)
+        import slide_fields
+        slide_fields.fill(slug, d=d)
+    except Exception as exc:
+        print(f"slide_fields: {exc}", file=sys.stderr)
 
 
 def record(slug, rows, calls, issues, context):
