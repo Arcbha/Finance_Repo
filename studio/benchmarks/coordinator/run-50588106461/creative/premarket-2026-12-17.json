@@ -1,0 +1,230 @@
+{
+ "reply": {
+  "color": {
+   "ground": "#D6F1F3",
+   "accent": "#E2604A"
+  },
+  "cover_spec": {
+   "a": "Aqua dawn sky, coral gymnast over a chip-blue trampoline, ink type, 'lower' in deep coral.",
+   "c": "Pale-backdrop still life of a chip on a spring."
+  },
+  "strategy": "Cover a: aqua dawn sky, coral gymnast over a chip-blue trampoline, ink type, 'lower' in deep coral. Cover c: pale-backdrop still life of a chip on a spring."
+ },
+ "problems": [
+  "color.json misses theme, signals, seeds, accent_text, counter, counter_text, gain, loss, base, type, type_soft, scrim, hairline, roles, chromeColors, seedream, seedream_c, grade_vf, slides, rhythm, rejected",
+  "color.chosen_by must be \"colorist\"",
+  "options []: want one each of same-art, wild (COVER-PLAYBOOK §11)",
+  "chosen must name one option (the studio's pick, with why)",
+  "No library palette used · every post draws on ≥ 1 palette from studio/palettes/library.json — put its id (p…) in color.json seeds.used and reshape it (editor 2026-11-29)"
+ ],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 90,
+   "chars_in": 20592,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.4,
+       "session_pct": 4.0,
+       "weekly_pct": 1.0,
+       "tokens": {
+        "input": 6,
+        "output": 9487,
+        "cache_read": 15599,
+        "cache_write": 19723,
+        "total": 44815
+       },
+       "turns": 6,
+       "session_left_after": 81,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 44815,
+         "weight": 0.3506678,
+         "detail": {
+          "input": 6,
+          "cache_read": 15599,
+          "cache_write": 19723,
+          "output": 9487
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 19723,
+      "cache_read_input_tokens": 15599,
+      "output_tokens": 9487,
+      "output_tokens_details": {
+       "thinking_tokens": 2546
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 19723,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 9200,
+        "cache_read_input_tokens": 13898,
+        "cache_creation_input_tokens": 7526,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7526
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3506678,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 9487,
+       "cacheReadInputTokens": 15599,
+       "cacheCreationInputTokens": 19723,
+       "webSearchRequests": 0,
+       "costUSD": 0.3506678,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2546,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 19723,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "the answer needs color (object), cover_spec (object) and strategy (text)"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 5,
+   "chars_in": 509,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 0.1,
+       "session_pct": 0.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 241,
+        "cache_read": 649,
+        "cache_write": 2460,
+        "total": 3352
+       },
+       "turns": 1,
+       "session_left_after": 81,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 3352,
+         "weight": 0.0246378,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 2460,
+          "output": 241
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2460,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 241,
+      "output_tokens_details": {
+       "thinking_tokens": 50
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 2460,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 241,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2460,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 2460
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.0246378,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 241,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 2460,
+       "webSearchRequests": 0,
+       "costUSD": 0.0246378,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 50,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 2460,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A split morning. US chipmakers bounced back after a selloff (Nasdaq +1.48%, AMD +9.30%, Micron +7.87%), but India's open looks lower (GIFT Nifty about 25,684, −0.18%) after the Sensex's third straight fall. The palette is a clear dawn sky for the bounce with one hot coral for India's dip. Neither mood takes over.\",\"news\":\"Pre-market 17 Dec: GIFT Nifty about 25,684 at 6:40 am IST, −45.5 pts (−0.18%) indicative; Nifty 50 25,666.70, −0.90%; Sensex 83,537.32, −1.09%, third straight fall; S&P 500 +1.17%, Nasdaq +1.48%; Brent 86.18, up about 3%; US 10-year about 4.9%; Nifty IT about +19% this quarter vs −28% for Asia IT.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 (bold flat poster figures caught mid-dance, saturated flat inks, soft print grain on a calm ground) lends the poster language: one figure in mid-air over a big flat object, with plenty of sky left for huge type.\",\"sector\":\"Chip blue = the US chip bounce (the chip trampoline, the AMD/Micron figures); coral = India's lower open, falls and oil (Brent, Sensex); green = rises (Nifty IT's lead, Kospi).\",\"moment\":\"Pre-market dawn without a sunset cliché: a pale aqua early sky, flat and clean, light from the low left, no orange glow.\",\"hook_word\":\"Claim in ink on the aqua sky (about 14:1). 'lower' in deep coral B23A2A on the sky (about 5.4:1), safe at ≥ 80 px. Chip blue 2F6FE0 only as display ≥ 60 px or as object paint.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0470\",\"p0538\",\"p0459\"],\"how\":\"p0470: 6FD1D7 aqua washed to D6F1F3 (the cover's dawn sky) and to E6F4F5 (an aqua ground). Its navies 093C5D/3B7597 were refused (navy rests after midday-2026-12-11) and its 5DF8D8 neon was refused. p0538: E29578 pushed to a cleaner, hotter coral E2604A (object paint), darkened to B23A2A for falls as text; FFDDD2 lifted to FCEEE8 (apricot wash). Its 006D77 teal was refused (premarket-2026-12-09's ground). p0459: 44ACFF deepened to chip blue 2F6FE0 and darkened to 2058C0 for text; its pink and butter were refused (they rest after evening-2026-12-16 and evening-2026-12-11). Paper, ink, soft and green 0E7A5A are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"dawn-aqua-chip-bounce\",\"accent\":\"#E2604A\",\"accent_text\":\"#B23A2A\",\"accent_hi\":\"#E2604A\",\"counter\":\"#2F6FE0\",\"counter_text\":\"#2058C0\",\"counter_hi\":\"#2F6FE0\",\"gain\":\"#0E7A5A\",\"loss\":\"#B23A2A\",\"ground\":[\"#F7FAFB\",\"#E6F4F5\",\"#FCEEE8\"],\"base\":\"#F7FAFB\",\"type\":\"#13202B\",\"type_soft\":\"#46525E\",\"scrim\":\"rgba(247,250,251,0.92)\",\"hairline\":\"rgba(19,32,43,0.16)\",\"roles\":{\"sky\":{\"hex\":\"#D6F1F3\",\"role\":\"The cover's dawn FIELD (option a's sky) and series sky paint. Ink about 14:1, soft about 6.3:1, coral B23A2A about 5.4:1. Not a ground on slides 2–8, so the cover stays special.\"},\"coral\":{\"hex\":\"#E2604A\",\"role\":\"OBJECT paint only: the gymnast's leotard, the sunken step, the oil drum in option c, the chip behind the date label (ink about 5.6:1). Never small text, never a full ground.\"},\"chip_blue\":{\"hex\":\"#2F6FE0\",\"role\":\"The US chip bounce: the trampoline chip, the AMD/Micron figures as display ≥ 60 px (4.6:1 on paper); 2058C0 for smaller text (about 6:1).\"},\"deep_coral\":{\"hex\":\"#B23A2A\",\"role\":\"Every fall as text (Sensex −1.09%, Nifty −0.90%, GIFT Nifty −0.18%) and Brent's rise as a cost on light grounds (≥ 5.3:1).\"},\"green\":{\"hex\":\"#0E7A5A\",\"role\":\"Rises as text: Nifty IT +19%, Kospi +about 2%, S&P/Nasdaq gains (about 5.2:1 on paper).\"}},\"chromeColors\":{\"swipe\":\"#13202B\",\"wordmark\":\"#13202B\",\"date\":\"#13202B\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover a: keep the top 124 px and the claim band (to y 540) as flat aqua sky, with no figure or cloud edge there. Cover c: the top 124 px sits over the plain pale backdrop.\"},\"explainer\":{\"ground\":[\"#F7FAFB\",\"#E6F4F5\",\"#FCEEE8\"],\"type\":\"#13202B\",\"type_soft\":\"#46525E\",\"accent_role\":\"B23A2A for falls and oil costs\",\"counter_role\":\"0E7A5A for rises; 2058C0 for the chip names\",\"hairline\":\"rgba(19,32,43,0.16)\"},\"seedream\":\"bold flat editorial poster illustration, large simple shapes, flat colour with one soft shadow tone, fine risograph grain and slight print misregistration, low left morning light; sky pale aqua D6F1F3, floor pale apricot FCEEE8, the chip in chip blue 2F6FE0 with pale gold contact lines, the figure in coral E2604A, one sunken step in deep coral B23A2A; no text, no letters, no numbers, no logos, no flags, no purple, no navy, no sunset orange.\",\"seedream_c\":\"real studio still-life photograph, plain seamless pale backdrop F7FAFB fading to pale aqua E6F4F5, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, shallow focus, fine film grain; one chip-blue 2F6FE0 object, chrome spring steel, one coral E2604A element; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#D6F1F3\",\"accent\":\"#E2604A\"},\"note\":\"Cover a: aqua dawn sky, coral gymnast over a chip-blue trampoline, ink type, 'lower' in deep coral. Cover c: pale-backdrop still life of a chip on a spring.\"},\"2\":{\"palette\":{\"ground\":\"#F7FAFB\",\"accent\":\"#B23A2A\"}},\"3\":{\"palette\":{\"ground\":\"#E6F4F5\",\"accent\":\"#2F6FE0\"}},\"4\":{\"palette\":{\"ground\":\"#F7FAFB\",\"accent\":\"#0E7A5A\"}},\"5\":{\"palette\":{\"ground\":\"#FCEEE8\",\"accent\":\"#B23A2A\"}},\"6\":{\"palette\":{\"ground\":\"#F7FAFB\",\"accent\":\"#0E7A5A\"}},\"7\":{\"palette\":{\"ground\":\"#E6F4F5\",\"accent\":\"#2058C0\"}},\"8\":{\"palette\":{\"ground\":\"#F7FAFB\",\"accent\":\"#B23A2A\"}}},\"rhythm\":\"1 sky · 2 paper · 3 aqua · 4 paper · 5 apricot · 6 paper · 7 aqua · 8 paper. Never the same ground twice in a row; sky on the cover only; no dark slide.\",\"rejected\":\"Dark teal 006D77 (premarket-2026-12-09); navy + gold (midday-2026-12-11); butter yellow grounds (evening-2026-12-11); pink/peach-pink and pale-blue comic grounds (evening-2026-12-16); sage/mint grounds (postmarket-2026-12-10); cream/tan/espresso earth grounds (No earth / noir); p0546 neon violet (no purple); sunset orange skies.\",\"approved\":[\"#13202B\",\"#46525E\",\"#D6F1F3\",\"#E2604A\",\"#B23A2A\",\"#2F6FE0\",\"#2058C0\",\"#0E7A5A\",\"#F7FAFB\",\"#E6F4F5\",\"#FCEEE8\",\"rgba(247,250,251,0.92)\",\"rgba(19,32,43,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The chip trampoline\",\"idea\":\"A coral gymnast springs high off a giant blue computer chip lying flat like a trampoline. Her long shadow falls across the floor onto a sunken step at the left. Wall Street's chips bounced; India's open steps down.\",\"beats\":\"Bounce (the chip springs the figure up) → shadow (her shadow lands on the lower step) → the words: chips bounced, India's open looks lower.\",\"alt\":\"Flat poster illustration: a coral-clad gymnast in mid-air above a large blue computer chip used as a trampoline, on a pale apricot floor under a pale aqua dawn sky; her shadow stretches left onto a sunken coral step.\",\"art\":{\"prompt\":\"Bold flat editorial poster illustration, vertical 4:5. Pale aqua dawn sky fills the whole top half, completely empty and flat. In the lower middle, a giant square computer chip in chip blue lies flat on a pale apricot floor like a trampoline, its fine gold contact pins acting as springs and its top surface flexing slightly. A slim gymnast in a coral leotard floats high above it at mid-right in a joyful tuck-and-reach pose. Low morning light from the left casts her long soft shadow across the floor onto a small sunken coral step at the far left. Large simple shapes, flat colour with one soft shadow tone, fine risograph grain, slight print misregistration; the bottom fifth is a calm, empty flat apricot floor. No text, no letters, no numbers, no logos, no flags, no purple, no navy, no sunset.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"17 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Chips bounced.\",\"India's open\",\"looks *lower*.\"],\"x\":60,\"y\":204,\"w\":900,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"US chip stocks jumped after a selloff.\",\"India still fears more US rate hikes\",\"and costlier oil.\"],\"x\":60,\"y\":1090,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"flat editorial poster illustration with risograph grain\",\"kept\":\"the taste sheet's bold flat figures caught mid-motion, saturated flat inks, big calm grounds that leave room for huge type\",\"fresh\":\"a computer chip as a trampoline and a shadow that falls onto a lower step: a prop and layout that have not appeared on the recent sheet (no bear, tree, wrestlers, toll gate, gold or villain)\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-36\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-19\",\"20261130-173110-shots-21\",\"20261130-173110-shots-22\"],\"chose\":null,\"why\":\"No offered picture shows both a chip bounce and India's lower open, and none can be cropped to tell that split. A base picture would mislabel the news, so the editor's taste goes in as reference only.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"Its note (a portfolio dancing to good and bad news) and its language: one bold flat figure in joyful mid-motion, saturated flat inks, grain, a calm ground around the figure.\"}},\"motion\":{\"action\":\"The gymnast rises and falls in a steady bounce over the blue chip, whose top surface dips and springs back with each landing while her shadow on the floor stretches and shrinks.\",\"still\":\"The label, claim and dek; the aqua sky, the apricot floor and the sunken coral step.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Chip on a spring\",\"idea\":\"A real studio photo: a blue computer chip is flung up on a chrome coil spring, while beside it a small coral oil drum sits on a lower block. The bounce and the weight are side by side.\",\"beats\":\"The spring throws the chip up → the oil drum stays low → the words: chips bounced, India's open looks lower.\",\"alt\":\"Studio still life on a pale backdrop: a blue computer chip in mid-air above a chrome coil spring, beside a small coral oil drum on a lower block, with crisp contact shadows.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5, plain seamless pale backdrop softly fading to pale aqua toward the bottom. The upper half is completely empty backdrop. Lower middle right: a chrome coil spring stands on a pale block, and a chip-blue computer chip with gold pins floats just above it as if just thrown up. Lower left: a small coral-painted oil drum sits on a slightly lower, sunken pale block. Hard single top-left key light, crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain; the bottom fifth is plain backdrop. No text, no letters, no numbers, no logos, no people, no hands.\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"17 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Chips bounced.\",\"India's open\",\"looks *lower*.\"],\"x\":60,\"y\":204,\"w\":900,\"size\":104,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"US chip stocks jumped after a selloff.\",\"India still fears more US rate hikes\",\"and costlier oil.\"],\"x\":60,\"y\":1090,\"w\":900,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"studio still-life photograph\",\"kept\":\"the taste sheet's single hero object on a clean ground with hard light, like its 3D/product shots\",\"fresh\":\"a chip on a spring and an oil drum on a lower block: new props, not seen on the recent sheet\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261128-191440-shots-47\",\"20261130-173110-shots-19\"],\"chose\":null,\"why\":\"The wild option is a photograph built from scratch; no editor picture is its base.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"The idea of one object caught mid-motion against a calm ground.\"}},\"motion\":{\"action\":\"The chip lifts and drops in a steady cycle as the chrome spring compresses and rebounds beneath it, while the oil drum sits heavy and still.\",\"still\":\"The label, claim and dek; the backdrop, the blocks and the oil drum.\"}}],\"chosen\":\"a\",\"why\":\"Option a tells both halves of the morning in one picture (the chip bounce and the shadow onto the lower step), in the taste sheet's flat-poster language, with a figure that can return on slide 3. Option c is clean but colder.\"},\"strategy\":\"**Idea:** One morning, two directions. Wall Street's chipmakers bounced back after a selloff; India's open looks lower. On the cover, a coral gymnast springs off a giant blue chip-trampoline, and her shadow falls onto a sunken coral step.\\n\\n**Why this picture tells the news:** The chip is the US rally (AMD +9.30%, Micron +7.87%). The bounce is 'snapped the losing streak'. The shadow landing on the lower step is GIFT Nifty pointing lower (about 25,684, −0.18%) after the Sensex's third straight fall. A reader gets 'up there, down here' before reading a word.\\n\\n**Palette story:** A pale aqua dawn sky (D6F1F3, from p0470) because this is pre-market, with no sunset cliché. Chip blue 2F6FE0 (from p0459) belongs to the US chips only. Coral E2604A / deep coral B23A2A (from p0538) carries India's dip, the falls and oil. Green 0E7A5A marks rises. Grounds rotate paper / aqua / apricot. Navy, dark teal, butter, pink and sage all rest after the last five posts.\\n\\n**Series, slide by slide:**\\n- 2 (Sensex third fall, paper): the sunken coral step as a small spot illustration; GIFT Nifty about 25,684 and Sensex −1.09% in deep coral.\\n- 3 (chips rally, aqua): **the character echo**. The same coral gymnast stands on the blue chip mid-landing, with AMD +9.30% and Micron +7.87% as big chip-blue display figures. The US–China report is flagged as *reported*.\\n- 4 (Nifty IT +19% vs Asia IT −28%, paper): two flat bars, green vs deep coral; the three trade pacts as a small footnote.\\n- 5 (Hormuz, apricot): a small flat coral tanker on a thin sea strip; Brent 86.18, up about 3%, in deep coral. Attacks are 'reported'.\\n- 6 (Patanjali buyback, paper): the planned real photo of Baba Ramdev (Wikimedia source), never AI-drawn; ₹965 crore, max ₹400 a share; Honasa's block deal as a second line.\\n- 7 (Accenture watch, aqua): chip-blue accent, revenue about $19.3bn expected; a small calendar dot.\\n- 8 (close, paper): the gymnast's shadow only, small, with the info-only note.\\n\\n**Rules carried:** ink chrome everywhere; the sky only on the cover; coral never as small text or a full ground; every figure comes from F01–F20.\"}",
+    "{\"color\": {\"ground\": \"#D6F1F3\", \"accent\": \"#E2604A\"}, \"cover_spec\": {\"a\": \"Aqua dawn sky, coral gymnast over a chip-blue trampoline, ink type, 'lower' in deep coral.\", \"c\": \"Pale-backdrop still life of a chip on a spring.\"}, \"strategy\": \"Cover a: aqua dawn sky, coral gymnast over a chip-blue trampoline, ink type, 'lower' in deep coral. Cover c: pale-backdrop still life of a chip on a spring.\"}"
+   ],
+   "problems_found": [
+    "color.json misses theme, signals, seeds, accent_text, counter, counter_text, gain, loss, base, type, type_soft, scrim, hairline, roles, chromeColors, seedream, seedream_c, grade_vf, slides, rhythm, rejected",
+    "color.chosen_by must be \"colorist\"",
+    "options []: want one each of same-art, wild (COVER-PLAYBOOK §11)",
+    "chosen must name one option (the studio's pick, with why)",
+    "No library palette used · every post draws on ≥ 1 palette from studio/palettes/library.json — put its id (p…) in color.json seeds.used and reshape it (editor 2026-11-29)"
+   ]
+  }
+ ]
+}

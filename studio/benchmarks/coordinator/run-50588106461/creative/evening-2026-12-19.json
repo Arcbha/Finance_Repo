@@ -1,0 +1,531 @@
+{
+ "reply": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "A company leaves the coast: a port operator's first step inland. The palette is daylight logistics, with a clean aqua sky over a working yard, coral-painted containers as the one hot colour and a deep rail-teal for the lines that bring the boxes in.",
+    "news": "Evening 19 Dec 2026: Essar Ports gets a Letter of Award from DMIC IITGNL for a 769-acre multi-modal logistics hub at Dadri, Greater Noida, an estimated ₹8,000 crore. It handles 1.44 million TEU a year plus 7.8 million tonnes of bulk, and sits where the Eastern and Western Dedicated Freight Corridors meet. It is Essar Ports' first inland contract.",
+    "brand": "The taste sheet's soft 3D clay renders (rounded objects, toy-like scale, one-light shadows on plain colour grounds) give the cover its medium. Its bold graphic covers (option-a ref 20261128-191440-shots-17, 'Randome Cover art') give the big-type-over-clean-sky layout. No editor picture is the base, because none on the sheet shows freight, rail or a yard.",
+    "sector": "coral = the containers and the cargo (object paint only); teal = the rail lines, the hub's reach and every 'up' figure; vermilion = the tension word and the 'estimate' caveat on slide 3; aqua = cover sky only.",
+    "moment": "Evening edition, but no dusk: flat clear daylight over the yard. The clock is not the idea, the place is.",
+    "hook_word": "The claim is set in ink on the aqua sky (about 13:1). 'inland' is in vermilion B23A1F on the sky as display ≥ 110 px (about 4.8:1). The dek is in ink."
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0524",
+     "p0464"
+    ],
+    "how": "p0524: teal 0A9396 darkened to rail-teal 0B6E70 (counter/gain); mint 94D2BD lifted and cooled to aqua sky C9EBEA (cover only) and washed to DDF1F0 (light ground); its 001219 near-black, ochres, rusts and E9D8A6 sand refused (earth/noir). p0464: FA5C5C pushed toward orange and deepened to container coral E8553F (object paint), darkened to vermilion B23A1F for text; FD8A6B kept warmer as highlight F27A5E; its peach FEC288 and yellow FBEF76 refused (evening-2026-12-11's butter, evening-2026-12-16's peach). Paper F6F8F7, stone ECEFEE, ink and soft are mine. No seed has more than one token within ΔE 6."
+   },
+   "theme": "aqua-yard-coral-containers",
+   "accent": "#E8553F",
+   "accent_text": "#B23A1F",
+   "accent_hi": "#F27A5E",
+   "counter": "#0B6E70",
+   "counter_text": "#0B6E70",
+   "counter_hi": "#1B8A8A",
+   "gain": "#0B6E70",
+   "loss": "#B23A1F",
+   "ground": [
+    "#F6F8F7",
+    "#DDF1F0",
+    "#ECEFEE"
+   ],
+   "base": "#F6F8F7",
+   "type": "#13202A",
+   "type_soft": "#46525C",
+   "scrim": "rgba(246,248,247,0.93)",
+   "hairline": "rgba(19,32,42,0.16)",
+   "roles": {
+    "sky": {
+     "hex": "#C9EBEA",
+     "role": "Cover FIELD only (the clear sky above the yard). Ink 13:1, soft 6.1:1, vermilion only as display ≥ 110 px. Not a ground on slides 2–8."
+    },
+    "coral": {
+     "hex": "#E8553F",
+     "role": "OBJECT paint only: the containers, one wagon, the chip behind the date label (ink on coral is about 5:1, display only). Never a ground and never small text."
+    },
+    "vermilion": {
+     "hex": "#B23A1F",
+     "role": "The tension word and the caveat words ('estimate', 'Essar said') on light grounds (≥ 5.2:1)."
+    },
+    "rail_teal": {
+     "hex": "#0B6E70",
+     "role": "Rail lines in pictures; key figures (769 acres, 1.44 million TEU, 20,000) as text on paper and aqua (≥ 5.3:1)."
+    }
+   },
+   "chromeColors": {
+    "swipe": "#13202A",
+    "wordmark": "#13202A",
+    "date": "#13202A",
+    "note": "Ink chrome on every slide, no box behind Swipe. Cover a: the top 124 px and the claim zone (to y 620) are plain aqua sky with no crane tips or cloud detail. Cover c: the top 124 px are over plain pale seamless backdrop."
+   },
+   "explainer": {
+    "ground": [
+     "#F6F8F7",
+     "#DDF1F0",
+     "#ECEFEE"
+    ],
+    "type": "#13202A",
+    "type_soft": "#46525C",
+    "accent_role": "B23A1F for caveats (estimate, company claims)",
+    "counter_role": "0B6E70 for capacity and size figures",
+    "hairline": "rgba(19,32,42,0.16)"
+   },
+   "seedream": "soft 3D clay render, isometric three-quarter aerial view, rounded toy-like forms, matte surfaces, one soft top-left sun with gentle contact shadows, clean flat aqua sky C9EBEA filling the upper half with nothing in it; coral E8553F shipping containers, rail-teal 0B6E70 tracks, pale stone ground; no text, no letters, no numbers, no logos, no flags, no people.",
+   "seedream_c": "real studio still-life photograph, plain seamless pale backdrop F6F8F7, hard single top-left key light with crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain; one coral E8553F model shipping container, dark rail-teal steel model track; no text, no letters, no numbers, no logos, no people, no hands.",
+   "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=2:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#C9EBEA",
+      "accent": "#E8553F"
+     },
+     "note": "cover a: clay yard under aqua sky, coral boxes, 'inland' in vermilion. cover c: two model tracks crossing under one coral container on pale backdrop"
+    },
+    "2": {
+     "palette": {
+      "ground": "#F6F8F7",
+      "accent": "#0B6E70"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#DDF1F0",
+      "accent": "#B23A1F"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#F6F8F7",
+      "accent": "#0B6E70"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#ECEFEE",
+      "accent": "#0B6E70"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#DDF1F0",
+      "accent": "#0B6E70"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#F6F8F7",
+      "accent": "#B23A1F"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#DDF1F0",
+      "accent": "#0B6E70"
+     }
+    }
+   },
+   "rhythm": "1 sky · 2 paper · 3 aqua · 4 paper · 5 stone · 6 aqua · 7 paper · 8 aqua. No ground twice in a row, the sky on the cover only, no dark slide.",
+   "rejected": "Cobalt and pink/peach (evening-2026-12-16), butter yellow and black-suit noir (evening-2026-12-11), navy and lavender-grey (midday-2026-12-11), sage green (postmarket-2026-12-10), dark teal 264653-type grounds (premarket-2026-12-09), cream/tan/espresso earth grounds, sunset oranges, coral as a ground or small text.",
+   "approved": [
+    "#13202A",
+    "#46525C",
+    "#C9EBEA",
+    "#E8553F",
+    "#F27A5E",
+    "#B23A1F",
+    "#0B6E70",
+    "#1B8A8A",
+    "#F6F8F7",
+    "#DDF1F0",
+    "#ECEFEE",
+    "rgba(246,248,247,0.93)",
+    "rgba(19,32,42,0.16)"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The yard where two lines meet",
+     "idea": "A port company's first yard far from the sea: a clay-toy inland hub where two freight rail lines meet, coral containers stacked high and a gantry crane loading a wagon, all under a big empty aqua sky.",
+     "beats": "Sky (the empty room for the words), then the rail lines arriving from two sides, then the crane and coral boxes at the junction, which is the hub.",
+     "alt": "A soft 3D clay illustration of a large inland container yard seen from above at an angle. Two freight rail lines curve in from left and right and meet at the yard, where a gantry crane lifts a coral shipping container onto a wagon beside rows of coral and pale stacks. The upper half is clear aqua sky.",
+     "art": {
+      "prompt": "Soft 3D clay render, isometric three-quarter aerial view of a vast inland container logistics yard on flat open land far from any sea; two freight rail lines in dark rail-teal 0B6E70 curve in from the left and right edges and converge into the yard at the centre; one large gantry crane lifting a coral E8553F shipping container onto a flat freight wagon; neat rows of stacked coral and pale stone containers, low rounded warehouse blocks; matte toy-like forms, one soft top-left sun, gentle contact shadows; the entire upper half is a clean flat aqua C9EBEA sky with no clouds, no birds, nothing in it; all detail kept in the lower half; no text, no letters, no numbers, no logos, no flags, no people.",
+      "ref": [
+       "studio/artwork/bm-20261128-191440-shots-17/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 100%"
+     },
+     "label": {
+      "text": "19 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Essar Ports",
+       "goes *inland*."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 900,
+      "size": 120,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "A 769-acre hub at Dadri, about ₹8,000 crore,",
+       "where two freight rail lines meet."
+      ],
+      "x": 60,
+      "y": 476,
+      "w": 960,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "soft 3D clay isometric render",
+       "kept": "The taste sheet's clay-toy 3D language and its big type over a clean colour field.",
+       "fresh": "No recent post used a 3D render, a rail yard or containers. The recent sheet is all flat illustration, comic or engraving with portraits, arches and animals."
+      },
+      "artwork": {
+       "offered": [
+        "20261126-214040-shots",
+        "20261128-191440-shots-03",
+        "20261128-191440-shots-05",
+        "20261128-191440-shots-09",
+        "20261128-191440-shots-10",
+        "20261128-191440-shots-11",
+        "20261128-191440-shots-14",
+        "20261128-191440-shots-16",
+        "20261128-191440-shots-17",
+        "20261128-191440-shots-21",
+        "20261128-191440-shots-22",
+        "20261128-191440-shots-26",
+        "20261128-191440-shots-27",
+        "20261128-191440-shots-29",
+        "20261128-191440-shots-31",
+        "20261128-191440-shots-33",
+        "20261128-191440-shots-34",
+        "20261128-191440-shots-38",
+        "20261128-191440-shots-42",
+        "20261128-191440-shots-43",
+        "20261128-191440-shots-47",
+        "20261130-173110-shots-01",
+        "20261130-173110-shots-03",
+        "20261130-173110-shots-04",
+        "20261130-173110-shots-05",
+        "20261130-173110-shots-06",
+        "20261130-173110-shots-07",
+        "20261130-173110-shots-08",
+        "20261130-173110-shots-10",
+        "20261130-173110-shots-11",
+        "20261130-173110-shots-12",
+        "20261130-173110-shots-13",
+        "20261130-173110-shots-14",
+        "20261130-173110-shots-16",
+        "20261130-173110-shots-17",
+        "20261130-173110-shots-18",
+        "20261130-173110-shots-22",
+        "20261130-173110-shots-24",
+        "20261130-173110-shots-25",
+        "20261130-173110-shots-26"
+       ],
+       "chose": null,
+       "why": "No offered picture shows freight, rail, ports or land. Using one as the base would tell the wrong story. The 'CEO caricature' bookmark (shots-34) is refused because a real person must not be drawn by AI; Ruia's real photo goes on slide 2.",
+       "taste": {
+        "from": "20261128-191440-shots-17",
+        "took": "The cover-art layout: a bold, simple central scene with a large empty colour field set aside for huge type."
+       }
+      }
+     },
+     "motion": {
+      "action": "The gantry crane lifts a coral container off the stack, swings it across and lowers it onto the waiting wagon, then rises empty, in a steady repeating cycle.",
+      "still": "The label, claim and dek, the aqua sky, the rail lines and the stacked yard."
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Where two tracks cross",
+     "idea": "A studio still life: two dark steel model-railway tracks come in from opposite sides and meet on a plain pale table, with one coral model shipping container sitting at the junction. The meeting of the lines is the news.",
+     "beats": "Empty backdrop for the words, then the two tracks entering from the left and right, then the single coral box where they meet.",
+     "alt": "A real studio photograph of two dark teal model railway tracks converging on a pale seamless backdrop, with a small coral shipping container model on a flat wagon at the point where they meet, lit hard from the top left.",
+     "art": {
+      "prompt": "Real studio still-life photograph on a plain seamless pale backdrop F6F8F7; two dark rail-teal 0B6E70 steel model-railway tracks enter from the lower left and lower right edges and converge into one point in the lower centre of the frame; a single coral E8553F model shipping container on a small flat model wagon sits exactly at the junction; hard single top-left key light, crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain; upper 45 % of the frame is empty backdrop; no text, no letters, no numbers, no logos, no people, no hands.",
+      "size": "1280x1600",
+      "position": "50% 100%"
+     },
+     "label": {
+      "text": "19 December · Evening",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Two freight lines,",
+       "one *inland* hub."
+      ],
+      "x": 60,
+      "y": 214,
+      "w": 960,
+      "size": 100,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "dek": {
+      "lines": [
+       "Essar Ports wins 769 acres at Dadri,",
+       "about ₹8,000 crore, its first inland hub."
+      ],
+      "x": 60,
+      "y": 440,
+      "w": 960,
+      "size": 40,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "real studio still-life photograph",
+       "kept": "Pale-ground studio still life with one hot object, as in the taste sheet's product shots.",
+       "fresh": "No recent post used a photographed still life of models or rail; the recent covers are illustrated scenes."
+      },
+      "artwork": {
+       "offered": [],
+       "chose": null,
+       "why": "The wild option is a fresh photograph, so no editor picture is used.",
+       "taste": {
+        "from": "20261128-191440-shots-17",
+        "took": "One bold object against a plain field, with room for big type."
+       }
+      }
+     },
+     "motion": {
+      "action": "The coral container on its little wagon rolls slowly forward along one track to the junction, pauses and rolls back, in a steady repeating cycle.",
+      "still": "The label, claim and dek, the pale backdrop and both tracks."
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "Option a shows the whole news in one picture: a port company's yard on dry land, where two rail lines meet and cranes move containers. It is easy to read at thumbnail size, the clay-3D medium is new against the recent sheet, and the crane gives a natural loop. Option c is the sharper metaphor but smaller in scale."
+  },
+  "strategy": "**The idea.** A port company walks away from the sea. Essar Ports' first inland hub is a container yard at Dadri, where the Eastern and Western freight rail lines meet. The cover shows that place: clay-toy rails curving in from both sides, coral boxes, and a crane loading a wagon under an empty aqua sky.\n\n**Why this picture.** The news is about land and location: 769 acres at a rail junction, far from any port. A yard with two converging lines tells you 'inland', 'hub' and 'where two lines meet' before you read a word. The tension word *inland* is set in vermilion.\n\n**Palette story.** Clear daylight logistics: aqua sky (cover only), paper, aqua wash and stone grounds. Coral is the cargo (containers, object paint only). Rail-teal is the reach (tracks, sizes and capacities). Vermilion marks the caveats: 'estimate' and 'Essar said'. It is new against the recent posts: no cobalt or pink, no butter, no navy or lavender, no sage, no dark teal ground.\n\n**The series (slides 2–8).**\n- 2: Ruia's real photo on paper; one teal hairline runs from a coral box to the four port names (JNPA, Mundra, Kandla, Pipavav).\n- 3: aqua ground; the ₹8,000 crore figure with the word *estimate* in vermilion; the coral container echo (below).\n- 4: paper; two teal lines meeting at a coral dot (Eastern + Western DFC), the cover's junction made into a diagram.\n- 5: stone; 1.44 million TEU in teal, one coral box drawn as '1 teu', 7.8 million tonnes bulk below.\n- 6: aqua; two blocks to scale, warehouses at 5.5 and cold storage at 0.5 (one-eleventh).\n- 7: paper; ~20,000 jobs framed as 'Essar said' in vermilion, with no split claimed.\n- 8: aqua; recap and follow line, with a small coral container as the sign-off.\n\n**Slide-3 character echo.** The cover's coral container comes back on slide 3 as one clay box with a hanging price tag, swinging slightly. The tag is blank in the picture; the type says ₹8,000 crore is *an estimate*, not a final bill. The box then returns on slide 5 as the unit, '1 teu'.\n\n**Freshness.** No arches, portraits-as-cover, animals, wrestlers or engraving texture. No 3D render, rail or containers appear on the recent sheet."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 85,
+   "chars_in": 23475,
+   "sheets": 3,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 1.4,
+       "session_pct": 2.0,
+       "weekly_pct": 1.0,
+       "tokens": {
+        "input": 6,
+        "output": 8942,
+        "cache_read": 16948,
+        "cache_write": 21069,
+        "total": 46965
+       },
+       "turns": 6,
+       "session_left_after": 72,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 46965,
+         "weight": 0.3508056,
+         "detail": {
+          "input": 6,
+          "cache_read": 16948,
+          "cache_write": 21069,
+          "output": 8942
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 21069,
+      "cache_read_input_tokens": 16948,
+      "output_tokens": 8942,
+      "output_tokens_details": {
+       "thinking_tokens": 2468
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 21069,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 4,
+        "output_tokens": 8658,
+        "cache_read_input_tokens": 15247,
+        "cache_creation_input_tokens": 7523,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 7523
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 6,
+     "cost_usd": 0.3508056,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 6,
+       "outputTokens": 8942,
+       "cacheReadInputTokens": 16948,
+       "cacheCreationInputTokens": 21069,
+       "webSearchRequests": 0,
+       "costUSD": 0.3508056,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 2468,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 21069,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "problems_found": [
+    "c: claim box (60,214,980×200) leaves the safe frame (y 132–1258, x 48–1032)"
+   ]
+  },
+  {
+   "provider": "claude-opus",
+   "role": "creative-director",
+   "rc": 0,
+   "seconds": 44,
+   "chars_in": 15478,
+   "sheets": 0,
+   "usage": [
+    {
+     "attempts": [
+      {
+       "account": "main",
+       "outcome": "ok",
+       "rc": 0,
+       "minutes": 0.7,
+       "session_pct": 1.0,
+       "weekly_pct": 0.0,
+       "tokens": {
+        "input": 2,
+        "output": 6498,
+        "cache_read": 649,
+        "cache_write": 8755,
+        "total": 15904
+       },
+       "turns": 1,
+       "session_left_after": 71,
+       "models": {
+        "claude-opus-5-5": {
+         "tokens": 15904,
+         "weight": 0.20013780000000003,
+         "detail": {
+          "input": 2,
+          "cache_read": 649,
+          "cache_write": 8755,
+          "output": 6498
+         }
+        }
+       }
+      }
+     ],
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8755,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 6498,
+      "output_tokens_details": {
+       "thinking_tokens": 106
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 8755,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 6498,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 8755,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 8755
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "num_turns": 1,
+     "cost_usd": 0.20013780000000003,
+     "model_usage": {
+      "claude-opus-5-5": {
+       "inputTokens": 2,
+       "outputTokens": 6498,
+       "cacheReadInputTokens": 649,
+       "cacheCreationInputTokens": 8755,
+       "webSearchRequests": 0,
+       "costUSD": 0.20013780000000003,
+       "contextWindow": 1000000,
+       "maxOutputTokens": 128000,
+       "thinkingTokens": 106,
+       "cacheCreationEphemeral5mInputTokens": 0,
+       "cacheCreationEphemeral1hInputTokens": 8755,
+       "canonicalModel": "claude-opus-5-5",
+       "provider": "firstParty",
+       "costBasis": "list"
+      }
+     }
+    }
+   ],
+   "raw": [
+    "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A company leaves the coast: a port operator's first step inland. The palette is daylight logistics, with a clean aqua sky over a working yard, coral-painted containers as the one hot colour and a deep rail-teal for the lines that bring the boxes in.\",\"news\":\"Evening 19 Dec 2026: Essar Ports gets a Letter of Award from DMIC IITGNL for a 769-acre multi-modal logistics hub at Dadri, Greater Noida, an estimated ₹8,000 crore. It handles 1.44 million TEU a year plus 7.8 million tonnes of bulk, and sits where the Eastern and Western Dedicated Freight Corridors meet. It is Essar Ports' first inland contract.\",\"brand\":\"The taste sheet's soft 3D clay renders (rounded objects, toy-like scale, one-light shadows on plain colour grounds) give the cover its medium. Its bold graphic covers (option-a ref 20261128-191440-shots-17, 'Randome Cover art') give the big-type-over-clean-sky layout. No editor picture is the base, because none on the sheet shows freight, rail or a yard.\",\"sector\":\"coral = the containers and the cargo (object paint only); teal = the rail lines, the hub's reach and every 'up' figure; vermilion = the tension word and the 'estimate' caveat on slide 3; aqua = cover sky only.\",\"moment\":\"Evening edition, but no dusk: flat clear daylight over the yard. The clock is not the idea, the place is.\",\"hook_word\":\"The claim is set in ink on the aqua sky (about 13:1). 'inland' is in vermilion B23A1F on the sky as display ≥ 110 px (about 4.8:1). The dek is in ink.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0524\",\"p0464\"],\"how\":\"p0524: teal 0A9396 darkened to rail-teal 0B6E70 (counter/gain); mint 94D2BD lifted and cooled to aqua sky C9EBEA (cover only) and washed to DDF1F0 (light ground); its 001219 near-black, ochres, rusts and E9D8A6 sand refused (earth/noir). p0464: FA5C5C pushed toward orange and deepened to container coral E8553F (object paint), darkened to vermilion B23A1F for text; FD8A6B kept warmer as highlight F27A5E; its peach FEC288 and yellow FBEF76 refused (evening-2026-12-11's butter, evening-2026-12-16's peach). Paper F6F8F7, stone ECEFEE, ink and soft are mine. No seed has more than one token within ΔE 6.\"},\"theme\":\"aqua-yard-coral-containers\",\"accent\":\"#E8553F\",\"accent_text\":\"#B23A1F\",\"accent_hi\":\"#F27A5E\",\"counter\":\"#0B6E70\",\"counter_text\":\"#0B6E70\",\"counter_hi\":\"#1B8A8A\",\"gain\":\"#0B6E70\",\"loss\":\"#B23A1F\",\"ground\":[\"#F6F8F7\",\"#DDF1F0\",\"#ECEFEE\"],\"base\":\"#F6F8F7\",\"type\":\"#13202A\",\"type_soft\":\"#46525C\",\"scrim\":\"rgba(246,248,247,0.93)\",\"hairline\":\"rgba(19,32,42,0.16)\",\"roles\":{\"sky\":{\"hex\":\"#C9EBEA\",\"role\":\"Cover FIELD only (the clear sky above the yard). Ink 13:1, soft 6.1:1, vermilion only as display ≥ 110 px. Not a ground on slides 2–8.\"},\"coral\":{\"hex\":\"#E8553F\",\"role\":\"OBJECT paint only: the containers, one wagon, the chip behind the date label (ink on coral is about 5:1, display only). Never a ground and never small text.\"},\"vermilion\":{\"hex\":\"#B23A1F\",\"role\":\"The tension word and the caveat words ('estimate', 'Essar said') on light grounds (≥ 5.2:1).\"},\"rail_teal\":{\"hex\":\"#0B6E70\",\"role\":\"Rail lines in pictures; key figures (769 acres, 1.44 million TEU, 20,000) as text on paper and aqua (≥ 5.3:1).\"}},\"chromeColors\":{\"swipe\":\"#13202A\",\"wordmark\":\"#13202A\",\"date\":\"#13202A\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Cover a: the top 124 px and the claim zone (to y 620) are plain aqua sky with no crane tips or cloud detail. Cover c: the top 124 px are over plain pale seamless backdrop.\"},\"explainer\":{\"ground\":[\"#F6F8F7\",\"#DDF1F0\",\"#ECEFEE\"],\"type\":\"#13202A\",\"type_soft\":\"#46525C\",\"accent_role\":\"B23A1F for caveats (estimate, company claims)\",\"counter_role\":\"0B6E70 for capacity and size figures\",\"hairline\":\"rgba(19,32,42,0.16)\"},\"seedream\":\"soft 3D clay render, isometric three-quarter aerial view, rounded toy-like forms, matte surfaces, one soft top-left sun with gentle contact shadows, clean flat aqua sky C9EBEA filling the upper half with nothing in it; coral E8553F shipping containers, rail-teal 0B6E70 tracks, pale stone ground; no text, no letters, no numbers, no logos, no flags, no people.\",\"seedream_c\":\"real studio still-life photograph, plain seamless pale backdrop F6F8F7, hard single top-left key light with crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain; one coral E8553F model shipping container, dark rail-teal steel model track; no text, no letters, no numbers, no logos, no people, no hands.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=2:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#C9EBEA\",\"accent\":\"#E8553F\"},\"note\":\"cover a: clay yard under aqua sky, coral boxes, 'inland' in vermilion. cover c: two model tracks crossing under one coral container on pale backdrop\"},\"2\":{\"palette\":{\"ground\":\"#F6F8F7\",\"accent\":\"#0B6E70\"}},\"3\":{\"palette\":{\"ground\":\"#DDF1F0\",\"accent\":\"#B23A1F\"}},\"4\":{\"palette\":{\"ground\":\"#F6F8F7\",\"accent\":\"#0B6E70\"}},\"5\":{\"palette\":{\"ground\":\"#ECEFEE\",\"accent\":\"#0B6E70\"}},\"6\":{\"palette\":{\"ground\":\"#DDF1F0\",\"accent\":\"#0B6E70\"}},\"7\":{\"palette\":{\"ground\":\"#F6F8F7\",\"accent\":\"#B23A1F\"}},\"8\":{\"palette\":{\"ground\":\"#DDF1F0\",\"accent\":\"#0B6E70\"}}},\"rhythm\":\"1 sky · 2 paper · 3 aqua · 4 paper · 5 stone · 6 aqua · 7 paper · 8 aqua. No ground twice in a row, the sky on the cover only, no dark slide.\",\"rejected\":\"Cobalt and pink/peach (evening-2026-12-16), butter yellow and black-suit noir (evening-2026-12-11), navy and lavender-grey (midday-2026-12-11), sage green (postmarket-2026-12-10), dark teal 264653-type grounds (premarket-2026-12-09), cream/tan/espresso earth grounds, sunset oranges, coral as a ground or small text.\",\"approved\":[\"#13202A\",\"#46525C\",\"#C9EBEA\",\"#E8553F\",\"#F27A5E\",\"#B23A1F\",\"#0B6E70\",\"#1B8A8A\",\"#F6F8F7\",\"#DDF1F0\",\"#ECEFEE\",\"rgba(246,248,247,0.93)\",\"rgba(19,32,42,0.16)\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The yard where two lines meet\",\"idea\":\"A port company's first yard far from the sea: a clay-toy inland hub where two freight rail lines meet, coral containers stacked high and a gantry crane loading a wagon, all under a big empty aqua sky.\",\"beats\":\"Sky (the empty room for the words), then the rail lines arriving from two sides, then the crane and coral boxes at the junction, which is the hub.\",\"alt\":\"A soft 3D clay illustration of a large inland container yard seen from above at an angle. Two freight rail lines curve in from left and right and meet at the yard, where a gantry crane lifts a coral shipping container onto a wagon beside rows of coral and pale stacks. The upper half is clear aqua sky.\",\"art\":{\"prompt\":\"Soft 3D clay render, isometric three-quarter aerial view of a vast inland container logistics yard on flat open land far from any sea; two freight rail lines in dark rail-teal 0B6E70 curve in from the left and right edges and converge into the yard at the centre; one large gantry crane lifting a coral E8553F shipping container onto a flat freight wagon; neat rows of stacked coral and pale stone containers, low rounded warehouse blocks; matte toy-like forms, one soft top-left sun, gentle contact shadows; the entire upper half is a clean flat aqua C9EBEA sky with no clouds, no birds, nothing in it; all detail kept in the lower half; no text, no letters, no numbers, no logos, no flags, no people.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-17/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Essar Ports\",\"goes *inland*.\"],\"x\":60,\"y\":214,\"w\":900,\"size\":120,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"A 769-acre hub at Dadri, about ₹8,000 crore,\",\"where two freight rail lines meet.\"],\"x\":60,\"y\":476,\"w\":960,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"soft 3D clay isometric render\",\"kept\":\"The taste sheet's clay-toy 3D language and its big type over a clean colour field.\",\"fresh\":\"No recent post used a 3D render, a rail yard or containers. The recent sheet is all flat illustration, comic or engraving with portraits, arches and animals.\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-16\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\"],\"chose\":null,\"why\":\"No offered picture shows freight, rail, ports or land. Using one as the base would tell the wrong story. The 'CEO caricature' bookmark (shots-34) is refused because a real person must not be drawn by AI; Ruia's real photo goes on slide 2.\",\"taste\":{\"from\":\"20261128-191440-shots-17\",\"took\":\"The cover-art layout: a bold, simple central scene with a large empty colour field set aside for huge type.\"}}},\"motion\":{\"action\":\"The gantry crane lifts a coral container off the stack, swings it across and lowers it onto the waiting wagon, then rises empty, in a steady repeating cycle.\",\"still\":\"The label, claim and dek, the aqua sky, the rail lines and the stacked yard.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Where two tracks cross\",\"idea\":\"A studio still life: two dark steel model-railway tracks come in from opposite sides and meet on a plain pale table, with one coral model shipping container sitting at the junction. The meeting of the lines is the news.\",\"beats\":\"Empty backdrop for the words, then the two tracks entering from the left and right, then the single coral box where they meet.\",\"alt\":\"A real studio photograph of two dark teal model railway tracks converging on a pale seamless backdrop, with a small coral shipping container model on a flat wagon at the point where they meet, lit hard from the top left.\",\"art\":{\"prompt\":\"Real studio still-life photograph on a plain seamless pale backdrop F6F8F7; two dark rail-teal 0B6E70 steel model-railway tracks enter from the lower left and lower right edges and converge into one point in the lower centre of the frame; a single coral E8553F model shipping container on a small flat model wagon sits exactly at the junction; hard single top-left key light, crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain; upper 45 % of the frame is empty backdrop; no text, no letters, no numbers, no logos, no people, no hands.\",\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Two freight lines,\",\"one *inland* hub.\"],\"x\":60,\"y\":214,\"w\":980,\"size\":100,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Essar Ports wins 769 acres at Dadri,\",\"about ₹8,000 crore, its first inland hub.\"],\"x\":60,\"y\":440,\"w\":960,\"size\":40,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"Pale-ground studio still life with one hot object, as in the taste sheet's product shots.\",\"fresh\":\"No recent post used a photographed still life of models or rail; the recent covers are illustrated scenes.\"},\"artwork\":{\"offered\":[],\"chose\":null,\"why\":\"The wild option is a fresh photograph, so no editor picture is used.\",\"taste\":{\"from\":\"20261128-191440-shots-17\",\"took\":\"One bold object against a plain field, with room for big type.\"}}},\"motion\":{\"action\":\"The coral container on its little wagon rolls slowly forward along one track to the junction, pauses and rolls back, in a steady repeating cycle.\",\"still\":\"The label, claim and dek, the pale backdrop and both tracks.\"}}],\"chosen\":\"a\",\"why\":\"Option a shows the whole news in one picture: a port company's yard on dry land, where two rail lines meet and cranes move containers. It is easy to read at thumbnail size, the clay-3D medium is new against the recent sheet, and the crane gives a natural loop. Option c is the sharper metaphor but smaller in scale.\"},\"strategy\":\"**The idea.** A port company walks away from the sea. Essar Ports' first inland hub is a container yard at Dadri, where the Eastern and Western freight rail lines meet. The cover shows that place: clay-toy rails curving in from both sides, coral boxes, and a crane loading a wagon under an empty aqua sky.\\n\\n**Why this picture.** The news is about land and location: 769 acres at a rail junction, far from any port. A yard with two converging lines tells you 'inland', 'hub' and 'where two lines meet' before you read a word. The tension word *inland* is set in vermilion.\\n\\n**Palette story.** Clear daylight logistics: aqua sky (cover only), paper, aqua wash and stone grounds. Coral is the cargo (containers, object paint only). Rail-teal is the reach (tracks, sizes and capacities). Vermilion marks the caveats: 'estimate' and 'Essar said'. It is new against the recent posts: no cobalt or pink, no butter, no navy or lavender, no sage, no dark teal ground.\\n\\n**The series (slides 2–8).**\\n- 2: Ruia's real photo on paper; one teal hairline runs from a coral box to the four port names (JNPA, Mundra, Kandla, Pipavav).\\n- 3: aqua ground; the ₹8,000 crore figure with the word *estimate* in vermilion; the coral container echo (below).\\n- 4: paper; two teal lines meeting at a coral dot (Eastern + Western DFC), the cover's junction made into a diagram.\\n- 5: stone; 1.44 million TEU in teal, one coral box drawn as '1 teu', 7.8 million tonnes bulk below.\\n- 6: aqua; two blocks to scale, warehouses at 5.5 and cold storage at 0.5 (one-eleventh).\\n- 7: paper; ~20,000 jobs framed as 'Essar said' in vermilion, with no split claimed.\\n- 8: aqua; recap and follow line, with a small coral container as the sign-off.\\n\\n**Slide-3 character echo.** The cover's coral container comes back on slide 3 as one clay box with a hanging price tag, swinging slightly. The tag is blank in the picture; the type says ₹8,000 crore is *an estimate*, not a final bill. The box then returns on slide 5 as the unit, '1 teu'.\\n\\n**Freshness.** No arches, portraits-as-cover, animals, wrestlers or engraving texture. No 3D render, rail or containers appear on the recent sheet.\"}",
+    "{\"color\": {\"chosen_by\": \"colorist\", \"signals\": {\"move\": \"A company leaves the coast: a port operator's first step inland. The palette is daylight logistics, with a clean aqua sky over a working yard, coral-painted containers as the one hot colour and a deep rail-teal for the lines that bring the boxes in.\", \"news\": \"Evening 19 Dec 2026: Essar Ports gets a Letter of Award from DMIC IITGNL for a 769-acre multi-modal logistics hub at Dadri, Greater Noida, an estimated ₹8,000 crore. It handles 1.44 million TEU a year plus 7.8 million tonnes of bulk, and sits where the Eastern and Western Dedicated Freight Corridors meet. It is Essar Ports' first inland contract.\", \"brand\": \"The taste sheet's soft 3D clay renders (rounded objects, toy-like scale, one-light shadows on plain colour grounds) give the cover its medium. Its bold graphic covers (option-a ref 20261128-191440-shots-17, 'Randome Cover art') give the big-type-over-clean-sky layout. No editor picture is the base, because none on the sheet shows freight, rail or a yard.\", \"sector\": \"coral = the containers and the cargo (object paint only); teal = the rail lines, the hub's reach and every 'up' figure; vermilion = the tension word and the 'estimate' caveat on slide 3; aqua = cover sky only.\", \"moment\": \"Evening edition, but no dusk: flat clear daylight over the yard. The clock is not the idea, the place is.\", \"hook_word\": \"The claim is set in ink on the aqua sky (about 13:1). 'inland' is in vermilion B23A1F on the sky as display ≥ 110 px (about 4.8:1). The dek is in ink.\"}, \"seeds\": {\"from\": \"library\", \"used\": [\"p0524\", \"p0464\"], \"how\": \"p0524: teal 0A9396 darkened to rail-teal 0B6E70 (counter/gain); mint 94D2BD lifted and cooled to aqua sky C9EBEA (cover only) and washed to DDF1F0 (light ground); its 001219 near-black, ochres, rusts and E9D8A6 sand refused (earth/noir). p0464: FA5C5C pushed toward orange and deepened to container coral E8553F (object paint), darkened to vermilion B23A1F for text; FD8A6B kept warmer as highlight F27A5E; its peach FEC288 and yellow FBEF76 refused (evening-2026-12-11's butter, evening-2026-12-16's peach). Paper F6F8F7, stone ECEFEE, ink and soft are mine. No seed has more than one token within ΔE 6.\"}, \"theme\": \"aqua-yard-coral-containers\", \"accent\": \"#E8553F\", \"accent_text\": \"#B23A1F\", \"accent_hi\": \"#F27A5E\", \"counter\": \"#0B6E70\", \"counter_text\": \"#0B6E70\", \"counter_hi\": \"#1B8A8A\", \"gain\": \"#0B6E70\", \"loss\": \"#B23A1F\", \"ground\": [\"#F6F8F7\", \"#DDF1F0\", \"#ECEFEE\"], \"base\": \"#F6F8F7\", \"type\": \"#13202A\", \"type_soft\": \"#46525C\", \"scrim\": \"rgba(246,248,247,0.93)\", \"hairline\": \"rgba(19,32,42,0.16)\", \"roles\": {\"sky\": {\"hex\": \"#C9EBEA\", \"role\": \"Cover FIELD only (the clear sky above the yard). Ink 13:1, soft 6.1:1, vermilion only as display ≥ 110 px. Not a ground on slides 2–8.\"}, \"coral\": {\"hex\": \"#E8553F\", \"role\": \"OBJECT paint only: the containers, one wagon, the chip behind the date label (ink on coral is about 5:1, display only). Never a ground and never small text.\"}, \"vermilion\": {\"hex\": \"#B23A1F\", \"role\": \"The tension word and the caveat words ('estimate', 'Essar said') on light grounds (≥ 5.2:1).\"}, \"rail_teal\": {\"hex\": \"#0B6E70\", \"role\": \"Rail lines in pictures; key figures (769 acres, 1.44 million TEU, 20,000) as text on paper and aqua (≥ 5.3:1).\"}}, \"chromeColors\": {\"swipe\": \"#13202A\", \"wordmark\": \"#13202A\", \"date\": \"#13202A\", \"note\": \"Ink chrome on every slide, no box behind Swipe. Cover a: the top 124 px and the claim zone (to y 620) are plain aqua sky with no crane tips or cloud detail. Cover c: the top 124 px are over plain pale seamless backdrop.\"}, \"explainer\": {\"ground\": [\"#F6F8F7\", \"#DDF1F0\", \"#ECEFEE\"], \"type\": \"#13202A\", \"type_soft\": \"#46525C\", \"accent_role\": \"B23A1F for caveats (estimate, company claims)\", \"counter_role\": \"0B6E70 for capacity and size figures\", \"hairline\": \"rgba(19,32,42,0.16)\"}, \"seedream\": \"soft 3D clay render, isometric three-quarter aerial view, rounded toy-like forms, matte surfaces, one soft top-left sun with gentle contact shadows, clean flat aqua sky C9EBEA filling the upper half with nothing in it; coral E8553F shipping containers, rail-teal 0B6E70 tracks, pale stone ground; no text, no letters, no numbers, no logos, no flags, no people.\", \"seedream_c\": \"real studio still-life photograph, plain seamless pale backdrop F6F8F7, hard single top-left key light with crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain; one coral E8553F model shipping container, dark rail-teal steel model track; no text, no letters, no numbers, no logos, no people, no hands.\", \"grade_vf\": \"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=2:allf=t\", \"slides\": {\"1\": {\"palette\": {\"ground\": \"#C9EBEA\", \"accent\": \"#E8553F\"}, \"note\": \"cover a: clay yard under aqua sky, coral boxes, 'inland' in vermilion. cover c: two model tracks crossing under one coral container on pale backdrop\"}, \"2\": {\"palette\": {\"ground\": \"#F6F8F7\", \"accent\": \"#0B6E70\"}}, \"3\": {\"palette\": {\"ground\": \"#DDF1F0\", \"accent\": \"#B23A1F\"}}, \"4\": {\"palette\": {\"ground\": \"#F6F8F7\", \"accent\": \"#0B6E70\"}}, \"5\": {\"palette\": {\"ground\": \"#ECEFEE\", \"accent\": \"#0B6E70\"}}, \"6\": {\"palette\": {\"ground\": \"#DDF1F0\", \"accent\": \"#0B6E70\"}}, \"7\": {\"palette\": {\"ground\": \"#F6F8F7\", \"accent\": \"#B23A1F\"}}, \"8\": {\"palette\": {\"ground\": \"#DDF1F0\", \"accent\": \"#0B6E70\"}}}, \"rhythm\": \"1 sky · 2 paper · 3 aqua · 4 paper · 5 stone · 6 aqua · 7 paper · 8 aqua. No ground twice in a row, the sky on the cover only, no dark slide.\", \"rejected\": \"Cobalt and pink/peach (evening-2026-12-16), butter yellow and black-suit noir (evening-2026-12-11), navy and lavender-grey (midday-2026-12-11), sage green (postmarket-2026-12-10), dark teal 264653-type grounds (premarket-2026-12-09), cream/tan/espresso earth grounds, sunset oranges, coral as a ground or small text.\", \"approved\": [\"#13202A\", \"#46525C\", \"#C9EBEA\", \"#E8553F\", \"#F27A5E\", \"#B23A1F\", \"#0B6E70\", \"#1B8A8A\", \"#F6F8F7\", \"#DDF1F0\", \"#ECEFEE\", \"rgba(246,248,247,0.93)\", \"rgba(19,32,42,0.16)\"]}, \"cover_spec\": {\"options\": [{\"id\": \"a\", \"kind\": \"same-art\", \"title\": \"The yard where two lines meet\", \"idea\": \"A port company's first yard far from the sea: a clay-toy inland hub where two freight rail lines meet, coral containers stacked high and a gantry crane loading a wagon, all under a big empty aqua sky.\", \"beats\": \"Sky (the empty room for the words), then the rail lines arriving from two sides, then the crane and coral boxes at the junction, which is the hub.\", \"alt\": \"A soft 3D clay illustration of a large inland container yard seen from above at an angle. Two freight rail lines curve in from left and right and meet at the yard, where a gantry crane lifts a coral shipping container onto a wagon beside rows of coral and pale stacks. The upper half is clear aqua sky.\", \"art\": {\"prompt\": \"Soft 3D clay render, isometric three-quarter aerial view of a vast inland container logistics yard on flat open land far from any sea; two freight rail lines in dark rail-teal 0B6E70 curve in from the left and right edges and converge into the yard at the centre; one large gantry crane lifting a coral E8553F shipping container onto a flat freight wagon; neat rows of stacked coral and pale stone containers, low rounded warehouse blocks; matte toy-like forms, one soft top-left sun, gentle contact shadows; the entire upper half is a clean flat aqua C9EBEA sky with no clouds, no birds, nothing in it; all detail kept in the lower half; no text, no letters, no numbers, no logos, no flags, no people.\", \"ref\": [\"studio/artwork/bm-20261128-191440-shots-17/01.jpg\"], \"size\": \"1280x1600\", \"position\": \"50% 100%\"}, \"label\": {\"text\": \"19 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Essar Ports\", \"goes *inland*.\"], \"x\": 60, \"y\": 214, \"w\": 900, \"size\": 120, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"A 769-acre hub at Dadri, about ₹8,000 crore,\", \"where two freight rail lines meet.\"], \"x\": 60, \"y\": 476, \"w\": 960, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"soft 3D clay isometric render\", \"kept\": \"The taste sheet's clay-toy 3D language and its big type over a clean colour field.\", \"fresh\": \"No recent post used a 3D render, a rail yard or containers. The recent sheet is all flat illustration, comic or engraving with portraits, arches and animals.\"}, \"artwork\": {\"offered\": [\"20261126-214040-shots\", \"20261128-191440-shots-03\", \"20261128-191440-shots-05\", \"20261128-191440-shots-09\", \"20261128-191440-shots-10\", \"20261128-191440-shots-11\", \"20261128-191440-shots-14\", \"20261128-191440-shots-16\", \"20261128-191440-shots-17\", \"20261128-191440-shots-21\", \"20261128-191440-shots-22\", \"20261128-191440-shots-26\", \"20261128-191440-shots-27\", \"20261128-191440-shots-29\", \"20261128-191440-shots-31\", \"20261128-191440-shots-33\", \"20261128-191440-shots-34\", \"20261128-191440-shots-38\", \"20261128-191440-shots-42\", \"20261128-191440-shots-43\", \"20261128-191440-shots-47\", \"20261130-173110-shots-01\", \"20261130-173110-shots-03\", \"20261130-173110-shots-04\", \"20261130-173110-shots-05\", \"20261130-173110-shots-06\", \"20261130-173110-shots-07\", \"20261130-173110-shots-08\", \"20261130-173110-shots-10\", \"20261130-173110-shots-11\", \"20261130-173110-shots-12\", \"20261130-173110-shots-13\", \"20261130-173110-shots-14\", \"20261130-173110-shots-16\", \"20261130-173110-shots-17\", \"20261130-173110-shots-18\", \"20261130-173110-shots-22\", \"20261130-173110-shots-24\", \"20261130-173110-shots-25\", \"20261130-173110-shots-26\"], \"chose\": null, \"why\": \"No offered picture shows freight, rail, ports or land. Using one as the base would tell the wrong story. The 'CEO caricature' bookmark (shots-34) is refused because a real person must not be drawn by AI; Ruia's real photo goes on slide 2.\", \"taste\": {\"from\": \"20261128-191440-shots-17\", \"took\": \"The cover-art layout: a bold, simple central scene with a large empty colour field set aside for huge type.\"}}}, \"motion\": {\"action\": \"The gantry crane lifts a coral container off the stack, swings it across and lowers it onto the waiting wagon, then rises empty, in a steady repeating cycle.\", \"still\": \"The label, claim and dek, the aqua sky, the rail lines and the stacked yard.\"}}, {\"id\": \"c\", \"kind\": \"wild\", \"title\": \"Where two tracks cross\", \"idea\": \"A studio still life: two dark steel model-railway tracks come in from opposite sides and meet on a plain pale table, with one coral model shipping container sitting at the junction. The meeting of the lines is the news.\", \"beats\": \"Empty backdrop for the words, then the two tracks entering from the left and right, then the single coral box where they meet.\", \"alt\": \"A real studio photograph of two dark teal model railway tracks converging on a pale seamless backdrop, with a small coral shipping container model on a flat wagon at the point where they meet, lit hard from the top left.\", \"art\": {\"prompt\": \"Real studio still-life photograph on a plain seamless pale backdrop F6F8F7; two dark rail-teal 0B6E70 steel model-railway tracks enter from the lower left and lower right edges and converge into one point in the lower centre of the frame; a single coral E8553F model shipping container on a small flat model wagon sits exactly at the junction; hard single top-left key light, crisp contact shadows, 85 mm lens at table height, shallow focus, fine film grain; upper 45 % of the frame is empty backdrop; no text, no letters, no numbers, no logos, no people, no hands.\", \"size\": \"1280x1600\", \"position\": \"50% 100%\"}, \"label\": {\"text\": \"19 December · Evening\", \"x\": 60, \"y\": 150, \"size\": 28}, \"claim\": {\"lines\": [\"Two freight lines,\", \"one *inland* hub.\"], \"x\": 60, \"y\": 214, \"w\": 960, \"size\": 100, \"ink\": \"type\", \"emph\": \"accent_text\"}, \"dek\": {\"lines\": [\"Essar Ports wins 769 acres at Dadri,\", \"about ₹8,000 crore, its first inland hub.\"], \"x\": 60, \"y\": 440, \"w\": 960, \"size\": 40, \"ink\": \"type\"}, \"coverTest\": {\"mode\": \"own\", \"language\": {\"medium\": \"real studio still-life photograph\", \"kept\": \"Pale-ground studio still life with one hot object, as in the taste sheet's product shots.\", \"fresh\": \"No recent post used a photographed still life of models or rail; the recent covers are illustrated scenes.\"}, \"artwork\": {\"offered\": [], \"chose\": null, \"why\": \"The wild option is a fresh photograph, so no editor picture is used.\", \"taste\": {\"from\": \"20261128-191440-shots-17\", \"took\": \"One bold object against a plain field, with room for big type.\"}}}, \"motion\": {\"action\": \"The coral container on its little wagon rolls slowly forward along one track to the junction, pauses and rolls back, in a steady repeating cycle.\", \"still\": \"The label, claim and dek, the pale backdrop and both tracks.\"}}], \"chosen\": \"a\", \"why\": \"Option a shows the whole news in one picture: a port company's yard on dry land, where two rail lines meet and cranes move containers. It is easy to read at thumbnail size, the clay-3D medium is new against the recent sheet, and the crane gives a natural loop. Option c is the sharper metaphor but smaller in scale.\"}, \"strategy\": \"**The idea.** A port company walks away from the sea. Essar Ports' first inland hub is a container yard at Dadri, where the Eastern and Western freight rail lines meet. The cover shows that place: clay-toy rails curving in from both sides, coral boxes, and a crane loading a wagon under an empty aqua sky.\\n\\n**Why this picture.** The news is about land and location: 769 acres at a rail junction, far from any port. A yard with two converging lines tells you 'inland', 'hub' and 'where two lines meet' before you read a word. The tension word *inland* is set in vermilion.\\n\\n**Palette story.** Clear daylight logistics: aqua sky (cover only), paper, aqua wash and stone grounds. Coral is the cargo (containers, object paint only). Rail-teal is the reach (tracks, sizes and capacities). Vermilion marks the caveats: 'estimate' and 'Essar said'. It is new against the recent posts: no cobalt or pink, no butter, no navy or lavender, no sage, no dark teal ground.\\n\\n**The series (slides 2–8).**\\n- 2: Ruia's real photo on paper; one teal hairline runs from a coral box to the four port names (JNPA, Mundra, Kandla, Pipavav).\\n- 3: aqua ground; the ₹8,000 crore figure with the word *estimate* in vermilion; the coral container echo (below).\\n- 4: paper; two teal lines meeting at a coral dot (Eastern + Western DFC), the cover's junction made into a diagram.\\n- 5: stone; 1.44 million TEU in teal, one coral box drawn as '1 teu', 7.8 million tonnes bulk below.\\n- 6: aqua; two blocks to scale, warehouses at 5.5 and cold storage at 0.5 (one-eleventh).\\n- 7: paper; ~20,000 jobs framed as 'Essar said' in vermilion, with no split claimed.\\n- 8: aqua; recap and follow line, with a small coral container as the sign-off.\\n\\n**Slide-3 character echo.** The cover's coral container comes back on slide 3 as one clay box with a hanging price tag, swinging slightly. The tag is blank in the picture; the type says ₹8,000 crore is *an estimate*, not a final bill. The box then returns on slide 5 as the unit, '1 teu'.\\n\\n**Freshness.** No arches, portraits-as-cover, animals, wrestlers or engraving texture. No 3D render, rail or containers appear on the recent sheet.\"}"
+   ],
+   "problems_found": []
+  }
+ ]
+}

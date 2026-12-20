@@ -1,0 +1,81 @@
+{
+ "run": "run-50588106461",
+ "label": "C4 \u00b7 motion.action in the answer (cover loop)",
+ "posts": [
+  {
+   "slug": "premarket-2026-12-17",
+   "calls": 2,
+   "problems": 5,
+   "first_pass": false,
+   "first_problems": [
+    "the answer needs color (object), cover_spec (object) and strategy (text)"
+   ],
+   "seconds": 96,
+   "claude_pct": 4.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 16248,
+    "cache_write": 22183,
+    "output": 9728
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "slug": "postmarket-2026-12-16",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 84,
+   "claude_pct": 4.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 15245,
+    "cache_write": 19372,
+    "output": 8717
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "midday-2026-12-17",
+   "calls": 1,
+   "problems": 0,
+   "first_pass": true,
+   "first_problems": [],
+   "seconds": 90,
+   "claude_pct": 3.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 6,
+    "cache_read": 15589,
+    "cache_write": 19710,
+    "output": 9500
+   },
+   "verdict": "PASS"
+  },
+  {
+   "slug": "evening-2026-12-19",
+   "calls": 2,
+   "problems": 0,
+   "first_pass": false,
+   "first_problems": [
+    "c: claim box (60,214,980\u00d7200) leaves the safe frame (y 132\u20131258, x 48\u20131032)"
+   ],
+   "seconds": 131,
+   "claude_pct": 3.0,
+   "claude_state": "measured",
+   "tokens": {
+    "input": 8,
+    "cache_read": 17597,
+    "cache_write": 29824,
+    "output": 15440
+   },
+   "verdict": "PASS"
+  }
+ ],
+ "first_pass_rate": 0.5,
+ "verdict": "FAIL",
+ "consumption": "measured"
+}
