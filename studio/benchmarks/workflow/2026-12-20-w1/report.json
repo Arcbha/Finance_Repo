@@ -1,0 +1,131 @@
+{
+ "run": "w1",
+ "posts": [
+  {
+   "slug": "evening-2026-12-19",
+   "fill": "31 field(s) filled · Layout rotation PASS · Medium mix PASS",
+   "seconds": 82,
+   "gates": 73,
+   "shipped_fail": [
+    "Body block",
+    "Carousel framework",
+    "Cover moves",
+    "Follow accent",
+    "Poster cover",
+    "Sameness review",
+    "Spacing",
+    "Type ladder"
+   ],
+   "engine_fail": [
+    "Body block",
+    "Carousel framework",
+    "Cover moves",
+    "Follow accent",
+    "Poster cover",
+    "Sameness review",
+    "Spacing",
+    "Type ladder"
+   ],
+   "filler_fault": [],
+   "filler_fixed": []
+  },
+  {
+   "slug": "postmarket-2026-12-18",
+   "fill": "31 field(s) filled · Layout rotation PASS · Medium mix PASS",
+   "seconds": 95,
+   "gates": 80,
+   "shipped_fail": [
+    "Cover loops seamlessly",
+    "Cover motion honest",
+    "Date label",
+    "Edition copy",
+    "Reader clarity",
+    "Script rulebook",
+    "Spacing",
+    "Type ladder"
+   ],
+   "engine_fail": [
+    "Cover loops seamlessly",
+    "Cover motion honest",
+    "Date label",
+    "Edition copy",
+    "Reader clarity",
+    "Script rulebook",
+    "Spacing",
+    "Type ladder"
+   ],
+   "filler_fault": [],
+   "filler_fixed": []
+  },
+  {
+   "slug": "premarket-2026-12-17",
+   "fill": "31 field(s) filled · Layout rotation PASS · Medium mix PASS",
+   "seconds": 94,
+   "gates": 78,
+   "shipped_fail": [
+    "Cover moves",
+    "Same artist",
+    "Spacing",
+    "Text on clear ground"
+   ],
+   "engine_fail": [
+    "Cover moves",
+    "Same artist",
+    "Spacing",
+    "Text on clear ground"
+   ],
+   "filler_fault": [],
+   "filler_fixed": []
+  },
+  {
+   "slug": "postmarket-2026-12-16",
+   "fill": "31 field(s) filled · Layout rotation PASS · Medium mix PASS",
+   "seconds": 89,
+   "gates": 76,
+   "shipped_fail": [
+    "Cover moves",
+    "Edition copy",
+    "Follow slide",
+    "Reader clarity",
+    "Sameness review",
+    "Type ladder",
+    "Words per slide"
+   ],
+   "engine_fail": [
+    "Cover moves",
+    "Edition copy",
+    "Follow slide",
+    "Reader clarity",
+    "Sameness review",
+    "Type ladder",
+    "Words per slide"
+   ],
+   "filler_fault": [],
+   "filler_fixed": []
+  },
+  {
+   "slug": "midday-2026-12-17",
+   "fill": "31 field(s) filled · Layout rotation PASS · Medium mix PASS",
+   "seconds": 91,
+   "gates": 80,
+   "shipped_fail": [
+    "Cover moves"
+   ],
+   "engine_fail": [
+    "Cover moves"
+   ],
+   "filler_fault": [],
+   "filler_fixed": []
+  },
+  {
+   "slug": "evening-2026-12-17",
+   "fill": "23 field(s) filled · Layout rotation PASS · Medium mix PASS",
+   "seconds": 91,
+   "gates": 82,
+   "shipped_fail": [],
+   "engine_fail": [],
+   "filler_fault": [],
+   "filler_fixed": []
+  }
+ ]
+}
