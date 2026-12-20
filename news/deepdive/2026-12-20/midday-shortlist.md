@@ -31,6 +31,26 @@ companies / economy front pages fetched today. No `news/inbox/premarket-2026-12-
   (primary) + a second outlet.
 - **Safe:** no buy/sell framing; the ratings are quoted as the brokerage's, not ours.
 
+---
+## Selection (persisted 2026-12-20, picks stage)
+
+- **Subject (chosen candidate c1, top eligible):** Solar and rooftop power — Bernstein cut Waaree Energies and Premier
+  Energies to Underperform as the PM Surya Ghar subsidy ends in March 2027 (lens: sector).
+- **Angle:** not a call on solar demand but on who owns the customer after the scheme: the Rs 75,000 crore subsidy paid
+  rooftop households (6-7 mn of a 10 mn household target covered, per Bernstein) and panel makers were paid by
+  installers — who survives the March 2027 cliff plus the net-metering change.
+- **Cover claim:** `The subsidy ends in March. Who priced it?`
+- **Editor note:** empty (build request `build-20261220-123250-midday-2026-12-20.json` `note: ""`) → top eligible used,
+  no editor pick to honor; `midday.json` `chosen: c1` preserved, `status` → `building`.
+- **Not a repeat:** no premarket/postmarket post on 20 Dec (Sunday, NSE closed); no deep dive in the last 7 days on solar.
+- **Source leads (first selected URL + lead, ingested into `news/inbox/midday-2026-12-20/`):**
+  1. ET story (19 Dec 16:56 IST) — `article.md` (1057 words, plain fetch, complete).
+  2. MNRE PM Surya Ghar scheme portal https://pmsuryaghar.gov.in/ — added as `meta.json` lead; fetch failed (site
+     answers HTTP 403 to automated readers, renders no article body) → figure (a) must be sourced from a second outlet
+     or a screenshot of the MNRE page in the story stage.
+- **Figures to verify in the story stage:** Rs 75,000 cr outlay / March 2027 end; targets Tata Power Rs 430,
+  Waaree Rs 2,539, Premier Rs 814 (`news/deepdive/2026-12-20/notes.md`).
+
 ### 2 — macro · Primary market / IPO supply
 **Cover claim (9 words):** `221 IPOs are queued. Who absorbs the supply?`
 - **Lens:** macro — India's equity supply (IPO pipeline + pre-listing lock-in expiries) against domestic and foreign flows.

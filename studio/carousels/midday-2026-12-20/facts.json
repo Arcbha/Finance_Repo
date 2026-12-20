@@ -1,0 +1,83 @@
+{
+ "slug": "midday-2026-12-20",
+ "from": "notes.md",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Government has paused new PM Surya Ghar rooftop subsidy applications because the target has been reached in the pipeline; 72 lakh active direct applications plus 28 lakh utility-led sanctioned households make up the one crore target; slots reopen as stale applications are removed; target install by 31 March 2027",
+   "who": "Minister / ministry (PIB)",
+   "source1": "PIB 18 Dec 2026 https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351419&lang=1&reg=1",
+   "source2": "Independent Express explainer https://indianexpress.com/article/explained/explained-economics/solar-stocks-fall-waaree-premier-energies-supply-glut-pm-surya-ghar-11011389/ · Business Standard https://www.business-standard.com/markets/news/premier-waaree-energies-emmvee-photovoltaic-tank-up-to-12-here-s-why-126121800554_1.html",
+   "status": "OK",
+   "figures": [
+    "28lakh",
+    "72lakh"
+   ]
+  },
+  {
+   "id": "F02",
+   "text": "PM Surya Ghar scheme outlay ₹75,021 crore and a target of one crore verified household installations; ET rounds the outlay to \"₹75,000 crore\"",
+   "who": "Government",
+   "source1": "PIB https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2010130&lang=2&reg=48 and https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026615893301.pdf",
+   "source2": "ET 19 Dec 2026 (₹75,000 crore, 10 million households) https://economictimes.indiatimes.com/markets/stocks/news/tata-power-over-waaree-premier-energies-bernstein-flags-risks-to-solar-stocks-as-rooftop-subsidy-nears-march-2027-deadline/articleshow/136875113.cms",
+   "status": "OK",
+   "figures": [
+    "75000cr",
+    "75021cr"
+   ]
+  },
+  {
+   "id": "F03",
+   "text": "Bernstein (19 Dec 2026 note): Underperform on Waaree Energies and Premier Energies, Outperform on Tata Power; flags risk of tighter future subsidies, net-billing rules and storage requirements; ratings are current views and were not a fresh downgrade of the rating",
+   "who": "Bernstein (brokerage)",
+   "source1": "ET 19 Dec 2026 https://economictimes.indiatimes.com/markets/stocks/news/tata-power-over-waaree-premier-energies-bernstein-flags-risks-to-solar-stocks-as-rooftop-subsidy-nears-march-2027-deadline/articleshow/136875113.cms",
+   "source2": "The Fox Daily https://thefoxdaily.com/business/bernstein-prefers-tata-power-over-waaree-premier-energies/36470/",
+   "status": "OK",
+   "figures": []
+  },
+  {
+   "id": "F04",
+   "text": "JM Financial channel checks: domestic-content solar module offers ₹22–22.5/Wp for Q2 FY27 delivery vs ₹15–16/Wp for FY28 delivery; these are quoted offers, not realised sales",
+   "who": "JM Financial (channel checks)",
+   "source1": "Indian Express explainer https://indianexpress.com/article/explained/explained-economics/solar-stocks-fall-waaree-premier-energies-supply-glut-pm-surya-ghar-11011389/",
+   "source2": "Business Standard https://www.business-standard.com/markets/news/premier-waaree-energies-emmvee-photovoltaic-tank-up-to-12-here-s-why-126121800554_1.html",
+   "status": "OK",
+   "figures": [
+    "15",
+    "16",
+    "22",
+    "22.5"
+   ]
+  },
+  {
+   "id": "F05",
+   "text": "JM Financial forecast: India domestic solar cell manufacturing capacity grows from 50 GW in December 2026 to 90 GW by June 2027",
+   "who": "JM Financial forecast",
+   "source1": "Indian Express + Business Standard (as F04)",
+   "source2": "Moneycontrol https://www.moneycontrol.com/news/business/markets/premier-waaree-energies-shares-fall-up-to-11-as-jm-financial-flags-decline-in-solar-module-prices-14106985.html",
+   "status": "OK",
+   "figures": [
+    "50",
+    "90"
+   ]
+  },
+  {
+   "id": "F06",
+   "text": "Premier Energies management says module prices are stable and demand is strong",
+   "who": "Premier Energies management (company claim)",
+   "source1": "Moneycontrol https://www.moneycontrol.com/news/business/markets/premier-waaree-energies-shares-fall-up-to-11-as-jm-financial-flags-decline-in-solar-module-prices-14106985.html",
+   "source2": "none",
+   "status": "SINGLE-SOURCE,",
+   "figures": []
+  },
+  {
+   "id": "F07",
+   "text": "Domestic-content (ALMM-style) rules tie rooftop demand to Indian cell makers",
+   "who": "Policy / market structure",
+   "source1": "Indian Express explainer (as F04)",
+   "source2": "CARE Ratings note on Waaree Energies https://www.careratings.com/uploads/CompanyFiles/PR/202612131253_Waaree_Energies_Limited.pdf",
+   "status": "OK",
+   "figures": []
+  }
+ ]
+}

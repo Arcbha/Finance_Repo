@@ -1,0 +1,236 @@
+{
+ "slug": "midday-2026-12-20",
+ "kind": "midday",
+ "edition": "post",
+ "date": "2026-12-20",
+ "title": "The subsidy paused. The factories did not.",
+ "story": "midday-2026-12-20",
+ "facts": "studio/carousels/midday-2026-12-20/notes.md",
+ "caption": "Government paused new PM Surya Ghar rooftop subsidy applications while the one crore target is due by 31 March 2027. Module offers are falling forward and cell capacity is still growing.",
+ "structure": {
+  "THEME": "Rooftop subsidy paused; factory capacity keeps expanding",
+  "TENSION": "DOWN the subsidy queue, UP the factory builds",
+  "LAST LINE": "The subsidy queue is full; the deadline is March 2027 and the factories are still building.",
+  "CALL TO ACTION": "Follow The Rupee Magazine for the rooftop solar follow-up."
+ },
+ "leaderFace": [
+  {
+   "person": "N Chandrasekaran",
+   "role": "Chairman, Tata Sons",
+   "slide": 7,
+   "photo": null,
+   "source": "to be fetched: real photo of N Chandrasekaran (Chairman, Tata Sons) from a web source"
+  }
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "slot": "signature",
+   "kind": "signature",
+   "kicker": "Midday deep dive",
+   "label": "20 December · Midday",
+   "title": "The subsidy paused. The factories did not.",
+   "dek": "The rooftop queue is full; the solar factories are still expanding.",
+   "fact": "Government has paused new PM Surya Ghar rooftop subsidy applications; 72 lakh direct and 28 lakh utility-led sanctioned households make up the one crore target; slots reopen as stale applications are removed",
+   "who": "solar investors",
+   "cite": "F01",
+   "tensionWord": "DOWN",
+   "picture": {
+    "subject": "a rooftop solar panel row on an Indian house at midday with a closed shop shutter sign beside it",
+    "kind": "literal",
+    "why": "the cover: the rooftop demand queue paused while the sun still shines",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "kind": "data",
+   "layout": "frame-in-frame",
+   "kicker": "The price signal",
+   "heading": "Module offers are already lower for FY28 delivery.",
+   "dek": "For module makers, JM's channel checks show ₹22–22.5/Wp offers for Q2 FY27 and ₹15–16/Wp for FY28.",
+   "fact": "JM Financial channel checks: domestic-content solar module offers ₹22–22.5/Wp for Q2 FY27 delivery vs ₹15–16/Wp for FY28 delivery; quoted offers, not realised sales",
+   "who": "module makers",
+   "cite": "F04",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Q2 FY27 delivery offer",
+     "value": "₹22–22.5/Wp",
+     "change": "quoted offer"
+    },
+    {
+     "name": "FY28 delivery offer",
+     "value": "₹15–16/Wp",
+     "change": "quoted offer"
+    }
+   ],
+   "picture": {
+    "subject": "stacks of blue solar modules in a factory yard with a price tag on the top crate",
+    "kind": "product",
+    "why": "the quoted module offers that are already lower for FY28 delivery",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "kind": "explainer",
+   "layout": "split-vertical",
+   "kicker": "The target",
+   "heading": "The rooftop target is one crore households.",
+   "dek": "For rooftop solar buyers, the ₹75,021 crore scheme still targets one crore installations by March 2027.",
+   "fact": "PM Surya Ghar scheme outlay ₹75,021 crore and a target of one crore verified household installations by 31 March 2027; slots reopen as stale applications are removed",
+   "who": "rooftop solar buyers",
+   "cite": "F02",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Scheme outlay",
+     "value": "₹75,021 crore",
+     "change": ""
+    },
+    {
+     "name": "Target install deadline",
+     "value": "31 March 2027",
+     "change": ""
+    }
+   ],
+   "picture": {
+    "subject": "a rooftop solar installation on an Indian home with a calendar page showing March 2027",
+    "kind": "place",
+    "why": "the one crore household target and the 31 March 2027 installation deadline",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "kind": "explainer",
+   "layout": "frame-in-frame",
+   "kicker": "The local rule",
+   "heading": "Local-content rules tie rooftop demand to Indian cell makers.",
+   "dek": "For Indian cell makers, domestic-content rules send rooftop demand to local cells.",
+   "fact": "Domestic-content (ALMM-style) rules tie rooftop demand to Indian cell makers",
+   "who": "Indian cell makers",
+   "cite": "F07",
+   "block": "para",
+   "copy": [
+    "Domestic-content (ALMM-style) rules tie rooftop demand to Indian cell makers, so the queue for rooftop installations is also a queue for locally made cells."
+   ],
+   "picture": {
+    "subject": "a solar cell production line inside an Indian factory, gloved hand holding a wafer",
+    "kind": "literal",
+    "why": "the local-content rule linking rooftop demand to Indian cell makers",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  },
+  {
+   "type": "clip",
+   "slot": "data",
+   "kind": "data",
+   "layout": "frame-in-frame",
+   "kicker": "The build-out",
+   "heading": "Domestic cell capacity rises to 90 GW.",
+   "dek": "For cell manufacturers, JM sees capacity rise from 50 GW to 90 GW by June 2027.",
+   "fact": "JM Financial forecast: India domestic solar cell manufacturing capacity grows from 50 GW in December 2026 to 90 GW by June 2027; cell capacity measure, not rooftop module requirement",
+   "who": "cell manufacturers",
+   "cite": "F05",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Domestic cell capacity, Dec 2026",
+     "value": "50 GW",
+     "change": ""
+    },
+    {
+     "name": "Domestic cell capacity, Jun 2027",
+     "value": "90 GW",
+     "change": "JM projection"
+    }
+   ],
+   "picture": {
+    "subject": "a large solar cell manufacturing hall with long rows of blue wafers on a conveyor",
+    "kind": "place",
+    "why": "the projected jump in India's domestic cell capacity from 50 GW to 90 GW",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "kind": "explainer",
+   "layout": "split-vertical",
+   "kicker": "The policy risk",
+   "heading": "Bernstein flags subsidy, net-billing and storage risks.",
+   "dek": "For solar stock investors, Bernstein flags tighter future subsidies, net-billing rules and storage needs.",
+   "fact": "Bernstein (19 Dec 2026 note): Underperform on Waaree Energies and Premier Energies, Outperform on Tata Power; flags risk of tighter future subsidies, net-billing rules and storage requirements; ratings are current views and were not a fresh downgrade of the rating",
+   "who": "solar stock investors",
+   "cite": "F03",
+   "block": "bullets",
+   "bullets": [
+    "**Tighter future subsidies.** Bernstein flags subsidy risk ahead of the March deadline.",
+    "**Possible net-billing rules.** Future billing rules could cut the rooftop payoff.",
+    "**Storage requirements.** Bernstein flags storage needs as a further policy risk."
+   ],
+   "picture": {
+    "subject": "a rooftop solar meter and net-meter dial on an Indian home wall",
+    "kind": "literal",
+    "why": "the possible net-billing rules Bernstein flags as a policy risk",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  },
+  {
+   "type": "clip",
+   "slot": "explainer",
+   "kind": "explainer",
+   "layout": "split-vertical",
+   "kicker": "The split",
+   "heading": "Manufacturers take price risk; Tata Power owns the customer.",
+   "dek": "For solar stock investors, module makers face falling offers while Bernstein prefers Tata Power.",
+   "fact": "Bernstein's preferred name is Tata Power (discom-led rooftop player) over Waaree Energies and Premier Energies; JM Financial channel checks show domestic-content module offers ₹22–22.5/Wp for Q2 FY27 delivery vs ₹15–16/Wp for FY28 delivery",
+   "who": "solar stock investors",
+   "cite": "F03",
+   "block": "bullets",
+   "bullets": [
+    "**Manufacturers sell modules into a falling forward price.** JM's FY28 offers are already lower than Q2 FY27.",
+    "**Tata Power owns the customer.** Bernstein prefers the discom-led rooftop player over the module makers."
+   ],
+   "picture": {
+    "subject": "N Chandrasekaran, Chairman of Tata Sons, at a public event in a dark suit",
+    "kind": "leader",
+    "why": "Tata Power, the diversified player Bernstein prefers in this story",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  },
+  {
+   "type": "end",
+   "slot": "end",
+   "kind": "end",
+   "kicker": "The follow",
+   "heading": "Premier Energies management says module prices are stable and demand is strong.",
+   "dek": "For module makers, management's line disagrees with JM's falling forward offers — a claim to check against the March 2027 deadline.",
+   "fact": "Premier Energies management says module prices are stable and demand is strong",
+   "who": "module makers",
+   "cite": "F06",
+   "follow": "own",
+   "line": "The subsidy queue is full; the deadline is March 2027 and the factories are still building.",
+   "cta": "Follow The Rupee Magazine for the rooftop solar follow-up.",
+   "picture": {
+    "subject": "a solar module factory gate at dusk with trucks lined up for dispatch",
+    "kind": "literal",
+    "why": "the follow: the manufacturers' output keeps moving against management's demand claim",
+    "medium": "photo"
+   },
+   "motif": "rooftop solar panel"
+  }
+ ]
+}

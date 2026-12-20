@@ -5,10 +5,41 @@
   "item": "2026-12-20-midday",
   "prefer": "B",
   "added": "2026-12-20T12:32:50+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-20T12:32:55+05:30",
   "started": "2026-12-20T12:36:48+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "storyteller": "sonnet"
+  },
+  "error": "The assigned poster-artist stage did not complete.",
+  "finished": "2026-12-20T12:51:50+05:30",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 519,
+      "cache_read": 13519,
+      "cache_write": 42644,
+      "total": 56684
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-20T07:21:27+00:00",
+    "kind": "midday"
+  }
 }

@@ -1,0 +1,74 @@
+{
+  "id": "midday-2026-12-20",
+  "started": "2026-12-20T07:08:09Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-20T07:08:09Z",
+      "note": "/deepdive midday 2026-12-20"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-20T07:09:49Z"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-20T07:09:53Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-20T07:16:26Z",
+      "note": "notes.md written from planner-verified evidence (7 fact rows OK/attributed); facts.json parsed"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-20T07:16:30Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-20T07:20:48Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-20T07:21:36Z",
+      "note": "MANDATORY copy: edition draft rejected slide 4 unexpected fields; preflight has 14 unresolved issues including slide 3 signature follow and script structure. Verified facts and plan retained."
+    }
+  ],
+  "command": "/deepdive midday 2026-12-20",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "plan",
+  "next": "copy",
+  "updated": "2026-12-20T07:21:36Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "blocked": "MANDATORY copy: edition draft rejected slide 4 unexpected fields; preflight has 14 unresolved issues including slide 3 signature follow and script structure. Verified facts and plan retained.",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 519,
+      "cache_read": 13519,
+      "cache_write": 42644,
+      "total": 56684
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-20T07:21:27+00:00",
+    "kind": "midday"
+  }
+}
