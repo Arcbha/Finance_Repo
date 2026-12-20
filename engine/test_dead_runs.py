@@ -188,7 +188,8 @@ class CreativeDirector(unittest.TestCase):
                             "claim": {"lines": ["Banks *rescued*"], "x": 60, "y": 222, "w": 760, "size": 96, "ink": "type"},
                             "dek": {"lines": ["Nifty still fell."], "x": 60, "y": 980, "w": 520, "size": 44, "ink": ink},
                             "coverTest": {"mode": "own", "artwork": {"offered": [], "chose": None, "why": "w",
-                                                                     "taste": {"from": "x", "took": "y"}}}}
+                                                                     "taste": {"from": "x", "took": "y"}}},
+                            "motion": {"action": "the boom swings slowly up and down in a steady repeating arc", "still": "text"}}
         return {"color": color, "cover_spec": {"options": [opt("a", "same-art"), opt("c", "wild")], "chosen": "a", "why": "w"},
                 "strategy": "s"}
 
@@ -248,6 +249,12 @@ class CreativeDirector(unittest.TestCase):
         self.assertEqual(len(cd.normalize(r)), 2)
         self.assertEqual((o["coverTest"]["artwork"]["chose"], o["coverTest"]["mode"]), ("studio/artwork/bm-x/01.jpg", "keep"))
         self.assertEqual(cd.normalize(r), [])
+
+    def test_every_option_names_its_loop_motion(self):
+        import creative_director as cd
+        r = self.reply()
+        r["cover_spec"]["options"][1]["motion"] = {"action": "zoom"}
+        self.assertTrue(any(p.startswith("c: motion.action") for p in cd.problems(r, self.SLUG)))
 
     def test_brief_never_shows_the_posts_own_palette(self):
         import creative_director as cd

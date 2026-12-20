@@ -54,7 +54,10 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - Colour: draw on ≥ 1 palette from the seed sheet (its id in seeds.used), reshape it — never copy one (≥ 3 colours within ΔE 6
   of one seed fails); no earth/noir grounds (cream, tan, espresso, near-black brown); contrast ≥ 4.5:1 for body type; the
   last posts' grounds and accents rest (see the recent sheet). Neutrals are free; every other colour is a token.
-- Freshness: nothing that appears on the recent sheet twice comes back (a prop, a layout, an effect)."""
+- Freshness: nothing that appears on the recent sheet twice comes back (a prop, a layout, an effect).
+- The cover is a short loop (Seedance animates the chosen picture): motion.action names a physical action of an object in the
+  picture (a boom swings, manes stream in the wind, boats rock), never a moving rectangle, a zoom or a text effect; the text
+  fields stay still."""
 
 
 def trial(slug):
@@ -161,7 +164,9 @@ def brief(slug):
         '     "dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44, "ink": "type"},',
         '     "coverTest": {"mode": "keep|reimagine|own", "language": {"medium": "…", "kept": "…", "fresh": "…"},',
         '       "artwork": {"offered": [<offered ids>], "chose": "<art.src path or null>", "why": "…",',
-        '                   "taste": {"from": "<taste-sheet picture id>", "took": "<what you took from it>"}}}},',
+        '                   "taste": {"from": "<taste-sheet picture id>", "took": "<what you took from it>"}}},',
+        '     "motion": {"action": "<the cover loop: one sentence naming what physically moves in THIS picture and how, in a',
+        '                steady repeating cycle>", "still": "<what stays still: the text fields, the ground>"}},',
         '   {"id": "c", "kind": "wild", …}], "chosen": "a" or "c", "why": "…"},',
         ' "strategy": "<markdown, ≤ 40 lines: the idea, why this picture tells the news, the palette story, what each later slide',
         '   should carry from the cover (the series), and the slide-3 character echo>"}',
@@ -253,6 +258,9 @@ def problems(reply, slug):
             out.append(f"{oid}: art.src {src} is not an offered picture")
         # evening-2026-12-19 (E-117): option a sent a Seedream "reimagine" of the editor's picture, and the poster then failed
         # "Editor art kept" — that gate wants the editor's own pixels on the page. A chosen editor picture is the art itself.
+        act = str((o.get("motion") or {}).get("action") or "")
+        if len(re.findall(r"\w+", act)) < 8:
+            out.append(f"{oid}: motion.action must name, in a sentence, what physically moves in the picture (the cover loop)")
         art_rec = ct.get("artwork") if isinstance(ct.get("artwork"), dict) else None
         chose = (art_rec or {}).get("chose")
         if chose and editor.match(str(chose)) and src != chose:
