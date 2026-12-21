@@ -5,7 +5,10 @@
   "shape": "zoom",
   "shapeWhy": "From market reaction to acquired manufacturing capabilities.",
   "lens": "stock",
-  "insight": "The price is committed but completion depends on approval.",
+  "insight": {
+    "line": "The price is committed but completion depends on approval.",
+    "slide": 3
+  },
   "slides": [
     {
       "type": "cover",
@@ -47,7 +50,7 @@
         "mode": "reimagine",
         "artMedium": "photo",
         "route": "reimagine — the editor's lone red bus in a storm field recast as an orange aircraft fuselage section",
-        "base": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evening-2026-12-21.jpg",
+        "base": "studio/posters/evening-2026-12-21-cover/assets/seedream/option-a-render.png",
         "language": {
           "medium": "photo",
           "kept": "desaturated storm field, one saturated object lower-middle, giant condensed white type over a charcoal sky",
@@ -90,18 +93,23 @@
             "ours": "the object is the acquired aircraft part; orange not red; our words and data"
           }
         ]
+      },
+      "chromeColors": {
+        "wm": "#F4F2EE",
+        "brand": "#FF8A4C",
+        "swipe": "#F4F2EE"
       }
     },
     {
-      "type": "editorial",
+      "type": "clip",
       "heading": "Aercal grew annual sales after 2024",
-      "dek": "The Spanish aircraft-parts supplier recorded higher consolidated turnover in its latest reported calendar year.",
+      "dek": "Aercal’s annual sales rose 21.5% in 2025 compared with 2024.",
       "block": "rows",
       "copy": [
-        "The Spanish aircraft-parts supplier recorded higher consolidated turnover in its latest reported calendar year."
+        "Aercal’s annual sales rose 21.5% in 2025 compared with 2024."
       ],
       "picture": {
-        "subject": "Aircraft panel forming jig",
+        "subject": "Stack of curved aircraft skin panels",
         "kind": "product",
         "why": "Illustrates aercal’s annual sales grew"
       },
@@ -110,10 +118,10 @@
       "look": "industrial editorial",
       "motif": "object",
       "layout": "split-vertical",
-      "medium": "chart",
+      "medium": "editor-art",
       "source": "Seedream / verified facts",
       "cite": "FACT-2",
-      "fact": "2024 €25.74m and 2025 €31.27m turnover",
+      "fact": "2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth",
       "who": "Spanish aircraft-parts supplier",
       "artFact": "Aercal’s annual sales grew",
       "kind": "chart",
@@ -129,15 +137,37 @@
       ],
       "graphic": "before-after",
       "comparison": "Comparable calendar-year sales",
-      "chartArea": 0.55
+      "chartArea": 0.55,
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21/assets/seedream/evening-2026-12-21-slide-2.png"
+      ],
+      "art": "Aircraft panel forming jig",
+      "palette": {
+        "ground": "#F1EEE8",
+        "accent": "#E8590C",
+        "accent_text": "#A33A06",
+        "counter": "#9CC3C9",
+        "counter_text": "#2F5F69",
+        "type": "#1B1E21"
+      },
+      "chromeColors": {
+        "wm": "#1B1E21",
+        "brand": "#E8590C",
+        "swipe": "#4A5057",
+        "wmBg": "#F1EEE8",
+        "swipeBg": "#F1EEE8"
+      },
+      "src": "studio/carousels/evening-2026-12-21/build/slide-2.png",
+      "frame": 0
     },
     {
-      "type": "editorial",
+      "type": "clip",
       "heading": "Belrise shares close 15.46% higher",
-      "dek": "Belrise rose against its previous close on 21 December. Spain still needs to approve the deal.",
+      "dek": "Belrise shares rose against the previous close on 21 December after the deal announcement. Spain’s approval remains pending.",
       "block": "para",
       "copy": [
-        "Belrise rose against its previous close on 21 December. Spain still needs to approve the deal."
+        "Belrise shares rose against the previous close on 21 December after the deal announcement. Spain’s approval remains pending.",
+        "Follow The Rupee Magazine for the business behind aircraft supply chains."
       ],
       "picture": {
         "subject": "Aircraft skin beside unfinished fuselage",
@@ -157,11 +187,39 @@
       "artFact": "Belrise shares jump ahead of approval",
       "kind": "photo",
       "follow3": "Follow The Rupee Magazine for the business behind aircraft supply chains.",
-      "coverEcho": true,
-      "follow": "own"
+      "coverEcho": {
+        "element": "orange aircraft fuselage section",
+        "cover": "resting on cradle in storm field",
+        "s3": "suspended by crane cables above cradle",
+        "context": "share price rose while acquisition waits for approval"
+      },
+      "follow": "own",
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21/assets/seedream/evening-2026-12-21-slide-3.png"
+      ],
+      "art": "Orange aircraft fuselage lifted on four crane chains above grass",
+      "palette": {
+        "ground": "#25292D",
+        "accent": "#FF8A4C",
+        "counter": "#9CC3C9",
+        "type": "#F4F2EE"
+      },
+      "textOn": "plate",
+      "chromeColors": {
+        "wm": "#FFFFFF",
+        "brand": "#FF8A4C",
+        "swipe": "#FFFFFF",
+        "wmBg": "#25292D",
+        "swipeBg": "#25292D"
+      },
+      "src": "studio/carousels/evening-2026-12-21/build/slide-3.png",
+      "frame": 0,
+      "followLine": "Follow The Rupee Magazine for the business behind aircraft supply chains.",
+      "followCarrier": "Machined aircraft identification strip with a thin orange edge",
+      "followStyle": "airframe identification strip"
     },
     {
-      "type": "editorial",
+      "type": "clip",
       "heading": "Aercal makes aircraft skins",
       "dek": "Aercal shapes, machines and treats metal panels that form the outer shell of aircraft.",
       "block": "para",
@@ -178,21 +236,40 @@
       "look": "industrial editorial",
       "motif": "object",
       "layout": "annotated-object",
-      "medium": "photo",
+      "medium": "editor-art",
       "source": "Seedream / verified facts",
       "cite": "FACT-4",
       "fact": "Aercal makes and treats aircraft structures",
       "who": "Aercal",
       "artFact": "Aercal makes aircraft skins",
-      "kind": "steps"
+      "kind": "steps",
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21/assets/seedream/evening-2026-12-21-slide-4.png"
+      ],
+      "art": "Metal panel on stretching jig",
+      "palette": {
+        "ground": "#D9DEDD",
+        "accent": "#A33A06",
+        "counter": "#2F5F69",
+        "type": "#1B1E21"
+      },
+      "chromeColors": {
+        "wm": "#1B1E21",
+        "brand": "#A33A06",
+        "swipe": "#4A5057",
+        "wmBg": "#D9DEDD",
+        "swipeBg": "#D9DEDD"
+      },
+      "src": "studio/carousels/evening-2026-12-21/build/slide-4.png",
+      "frame": 0
     },
     {
-      "type": "editorial",
+      "type": "clip",
       "heading": "Belrise seeks a European supply chain",
-      "dek": "Belrise plans to combine European aircraft manufacturing capabilities with its lower-cost Indian production base.",
+      "dek": "Belrise makes two-wheeler chassis. It plans to combine European aircraft expertise with lower-cost Indian production.",
       "block": "para",
       "copy": [
-        "Belrise plans to combine European aircraft manufacturing capabilities with its lower-cost Indian production base."
+        "Belrise makes two-wheeler chassis. It plans to combine European aircraft expertise with lower-cost Indian production."
       ],
       "picture": {
         "subject": "European workshop and Indian manufacturing line",
@@ -204,22 +281,42 @@
       "look": "industrial editorial",
       "motif": "object",
       "layout": "split-horizontal",
-      "medium": "collage",
+      "medium": "editor-art",
       "source": "Seedream / verified facts",
       "cite": "FACT-5",
       "fact": "Management plans hub and spoke across India and Europe",
       "who": "Belrise",
       "artFact": "Belrise seeks a European supply chain",
       "kind": "map",
-      "chartArea": 0.55
+      "chartArea": 0.55,
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21/assets/seedream/evening-2026-12-21-slide-5-refined.png"
+      ],
+      "art": "Orange cargo crate between two grey loading bays",
+      "palette": {
+        "ground": "#25292D",
+        "accent": "#FF8A4C",
+        "counter": "#9CC3C9",
+        "type": "#F4F2EE"
+      },
+      "chromeColors": {
+        "wm": "#FFFFFF",
+        "brand": "#FF8A4C",
+        "swipe": "#FFFFFF",
+        "wmBg": "#25292D",
+        "swipeBg": "#25292D"
+      },
+      "src": "studio/carousels/evening-2026-12-21/build/slide-5.png",
+      "frame": 0,
+      "wild": true
     },
     {
-      "type": "editorial",
-      "heading": "Belrise agrees to pay 2.9 times annual sales",
-      "dek": "Belrise’s cash offer for Aercal is based on its agreed valuation. The final amount remains subject to adjustments.",
+      "type": "clip",
+      "heading": "Belrise offers 2.9 times Aercal’s sales",
+      "dek": "The agreed €90.82 million price divided by 2025 sales gives the multiple. The final cash amount may change.",
       "block": "para",
       "copy": [
-        "Belrise’s cash offer for Aercal is based on its agreed valuation. The final amount remains subject to adjustments."
+        "The agreed €90.82 million price divided by 2025 sales gives the multiple. The final cash amount may change."
       ],
       "picture": {
         "subject": "Machined component and contract",
@@ -231,16 +328,35 @@
       "look": "industrial editorial",
       "motif": "object",
       "layout": "magazine-columns",
-      "medium": "document",
+      "medium": "editor-art",
       "source": "Seedream / verified facts",
       "cite": "FACT-6",
       "fact": "Cash consideration €90.82m divided by 2025 turnover €31.273m ≈ 2.9 times",
       "who": "Belrise",
       "artFact": "Belrise pays a premium to annual sales",
-      "kind": "number"
+      "kind": "number",
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21/assets/seedream/evening-2026-12-21-slide-6.png"
+      ],
+      "art": "Machined component and contract",
+      "palette": {
+        "ground": "#F1EEE8",
+        "accent": "#A33A06",
+        "counter": "#2F5F69",
+        "type": "#1B1E21"
+      },
+      "chromeColors": {
+        "wm": "#1B1E21",
+        "brand": "#A33A06",
+        "swipe": "#4A5057",
+        "wmBg": "#F1EEE8",
+        "swipeBg": "#F1EEE8"
+      },
+      "src": "studio/carousels/evening-2026-12-21/build/slide-6.png",
+      "frame": 0
     },
     {
-      "type": "editorial",
+      "type": "clip",
       "heading": "Spain must approve Belrise’s deal",
       "dek": "Belrise expects completion about six months after signing, subject to Spanish foreign-investment approvals and contractual conditions.",
       "block": "para",
@@ -257,13 +373,32 @@
       "look": "industrial editorial",
       "motif": "object",
       "layout": "timeline-rail",
-      "medium": "photo",
+      "medium": "editor-art",
       "source": "Seedream / verified facts",
       "cite": "FACT-7",
       "fact": "Completion expected about six months after signing subject to approvals",
       "who": "Belrise",
       "artFact": "Spain must approve Belrise’s deal",
-      "kind": "document"
+      "kind": "document",
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21/assets/seedream/evening-2026-12-21-slide-7.png"
+      ],
+      "art": "Spanish ministry building exterior",
+      "palette": {
+        "ground": "#D9DEDD",
+        "accent": "#2F5F69",
+        "counter": "#A33A06",
+        "type": "#1B1E21"
+      },
+      "chromeColors": {
+        "wm": "#1B1E21",
+        "brand": "#2F5F69",
+        "swipe": "#4A5057",
+        "wmBg": "#D9DEDD",
+        "swipeBg": "#D9DEDD"
+      },
+      "src": "studio/carousels/evening-2026-12-21/build/slide-7.png",
+      "frame": 0
     },
     {
       "type": "end",
@@ -272,7 +407,7 @@
       "heading": "Follow the deal beyond the headlines",
       "dek": "The Rupee Magazine follows the milestones that matter to shareholders.",
       "line": "Follow the deal beyond the headlines",
-      "cta": "Follow The Rupee Magazine for the next chapter in Indian aerospace.",
+      "cta": "Follow The Rupee Magazine for updates on the Belrise acquisition.",
       "block": "para",
       "picture": {
         "subject": "aircraft rivet detail",
@@ -285,7 +420,29 @@
       "layout": "statement",
       "medium": "texture",
       "source": "Seedream",
-      "artFact": "Aircraft assembly detail"
+      "artFact": "Aircraft assembly detail",
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21/assets/seedream/evening-2026-12-21-slide-8.png"
+      ],
+      "art": "aircraft rivet detail",
+      "palette": {
+        "ground": "#25292D",
+        "accent": "#FF8A4C",
+        "type": "#F4F2EE"
+      },
+      "src": "studio/carousels/evening-2026-12-21/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#FFFFFF",
+        "brand": "#FF8A4C",
+        "swipe": "#FFFFFF",
+        "wmBg": "#25292D",
+        "swipeBg": "#25292D"
+      },
+      "clip": {
+        "src": "studio/carousels/evening-2026-12-21/build/slide-8.png",
+        "frame": 0
+      }
     }
   ],
   "screenshot": {
@@ -307,7 +464,7 @@
     "mode": "reimagine",
     "artMedium": "photo",
     "route": "reimagine — the editor's lone red bus in a storm field recast as an orange aircraft fuselage section",
-    "base": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evening-2026-12-21.jpg",
+    "base": "studio/posters/evening-2026-12-21-cover/assets/seedream/option-a-render.png",
     "language": {
       "medium": "photo",
       "kept": "desaturated storm field, one saturated object lower-middle, giant condensed white type over a charcoal sky",
@@ -356,5 +513,18 @@
       "Belrise Industries",
       "Aercal"
     ]
+  },
+  "structure": {
+    "hook": 1,
+    "lock-in": 2,
+    "body 1": 3,
+    "rehook 1": 4,
+    "body 2": 5,
+    "closing": 7,
+    "cta": 8
+  },
+  "artShelf": {
+    "bookmark": "20261207-172447-shots-22",
+    "why": "The saved lone-object storm-field photograph anchors the selected reimagined aircraft part."
   }
 }

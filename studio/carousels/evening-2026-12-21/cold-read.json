@@ -1,0 +1,37 @@
+{
+  "export": "ddd91ad2dc4e6cce4c7fda9544344ca11c41ecd40826e6a71de599304bad4912",
+  "reader": "subagent",
+  "at": "2026-12-21T15:38:20+00:00",
+  "what": "Indian two-wheeler chassis maker Belrise Industries agreed on 18 December to buy Spain's aircraft-parts maker Aercal for about €90.82 million (₹898 crore) in cash, and its shares closed 15.46% higher on 21 December.",
+  "why": "Belrise wants a European aircraft-parts supply chain, combining European aircraft expertise with lower-cost Indian production, and Aercal's sales grew 21.5% in 2025.",
+  "soWhat": "Belrise's shares jumped on the news, but the deal still needs Spanish approval and about six months to complete, so the final cash amount and outcome are not certain.",
+  "confusions": [
+    {
+      "slide": 3,
+      "line": "Belrise shares rose against the previous close on 21 December after the deal announcement.",
+      "why": "The deal was agreed on 18 December and the rise is on 21 December. Nothing explains the gap, such as the next trading day after a weekend, so it is unclear whether the announcement happened on the 21st."
+    },
+    {
+      "slide": 1,
+      "line": "Belrise plans ₹898 crore aircraft-parts deal",
+      "why": "The headline says 'plans'; the subtitle says 'agreed' and 'cash'. The slides use ₹898 crore on the cover but only €90.82 million later, and never state the conversion or how the two figures relate."
+    },
+    {
+      "slide": 6,
+      "line": "Belrise offers 2.9 times Aercal's sales",
+      "why": "The slide gives the multiple but no comparison for it. A newcomer cannot tell whether 2.9x sales is expensive or cheap, and the 2025 sales figure is not repeated beside it. The picture of two stacks of sheets does not clearly show the ratio either."
+    },
+    {
+      "slide": 5,
+      "line": "It plans to combine European aircraft expertise with lower-cost Indian production.",
+      "why": "'It' presumably means Belrise. The line does not say how a two-wheeler chassis maker's production fits aircraft parts, so the strategy is hard to follow."
+    },
+    {
+      "slide": 8,
+      "line": "Follow the deal beyond the headlines",
+      "why": "The slide is a promotional follow card. It adds no information and nothing explains what 'beyond the headlines' will cover."
+    }
+  ],
+  "repeats": [],
+  "score": 3
+}

@@ -254,7 +254,8 @@
    "name": "horizontal bar chart of peers",
    "aliases": [
     "horizontal bar chart of peers, country tariff bars over a photo (slide 5)",
-    "horizontal bar chart of sector falls"
+    "horizontal bar chart of sector falls",
+    "horizontal bar chart of annual sales"
    ],
    "concepts": [
     "bars",
@@ -8364,6 +8365,219 @@
     "sitt",
     "ty"
    ]
+  },
+  "E955": {
+   "name": "open cylindrical aircraft fuselage resting on a cradle in a windblown field",
+   "aliases": [],
+   "concepts": [
+    "aircraft",
+    "cradle",
+    "cylindrical",
+    "field",
+    "fuselage",
+    "open",
+    "rest",
+    "windblown"
+   ]
+  },
+  "E956": {
+   "name": "overcast storm cloud over open grassland",
+   "aliases": [],
+   "concepts": [
+    "cloud",
+    "grassland",
+    "open",
+    "overcast",
+    "storm"
+   ]
+  },
+  "E957": {
+   "name": "suspended fuselage hanging from cables",
+   "aliases": [],
+   "concepts": [
+    "cabl",
+    "fuselage",
+    "hang",
+    "suspend"
+   ]
+  },
+  "E958": {
+   "name": "riveted aircraft skin held in forming rig close-up",
+   "aliases": [],
+   "concepts": [
+    "aircraft",
+    "close-up",
+    "document",
+    "held",
+    "rig",
+    "rivet",
+    "skin"
+   ]
+  },
+  "E959": {
+   "name": "industrial hangar with concrete wall and steel beams",
+   "aliases": [],
+   "concepts": [
+    "beam",
+    "concrete",
+    "hangar",
+    "industrial",
+    "steel",
+    "wall"
+   ]
+  },
+  "E960": {
+   "name": "isolated rectangular cargo crate on pallet seen from above",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "cargo",
+    "crate",
+    "isolat",
+    "pallet",
+    "rectangular",
+    "seen"
+   ]
+  },
+  "E961": {
+   "name": "two different height rectangular stacks of aircraft sheets on a bench",
+   "aliases": [],
+   "concepts": [
+    "aircraft",
+    "bench",
+    "different",
+    "height",
+    "rectangular",
+    "sheet",
+    "stack"
+   ]
+  },
+  "E962": {
+   "name": "fabric-covered aircraft component outside warehouse sliding doors",
+   "aliases": [],
+   "concepts": [
+    "aircraft",
+    "component",
+    "door",
+    "fabric-cover",
+    "outside",
+    "slid",
+    "warehouse"
+   ]
+  },
+  "E963": {
+   "name": "wide photograph across upper half above headline and copy",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "copy",
+    "headline",
+    "photo",
+    "wide"
+   ]
+  },
+  "E964": {
+   "name": "single-colour industrial object isolated against desaturated surroundings",
+   "aliases": [],
+   "concepts": [
+    "against",
+    "desaturat",
+    "industrial",
+    "isolat",
+    "object",
+    "single-colour",
+    "surrounding"
+   ]
+  },
+  "E965": {
+   "name": "diagonal soft shadow on closing card",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "clos",
+    "diagonal",
+    "shadow"
+   ]
+  },
+  "E966": {
+   "name": "canvas tarpaulin draped over the fuselage",
+   "aliases": [],
+   "concepts": [
+    "canva",
+    "drap",
+    "fuselage",
+    "tarpaulin"
+   ]
+  },
+  "E967": {
+   "name": "shallow clipped workshop scene atop a sales graph",
+   "aliases": [],
+   "concepts": [
+    "atop",
+    "chart",
+    "clipp",
+    "sal",
+    "scene",
+    "shallow",
+    "workshop"
+   ]
+  },
+  "E968": {
+   "name": "stack of curved aircraft panels on a pallet",
+   "aliases": [],
+   "concepts": [
+    "aircraft",
+    "curv",
+    "pallet",
+    "panel",
+    "stack"
+   ]
+  },
+  "E969": {
+   "name": "vertical photo column beside a narrow headline and deck",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "deck",
+    "headline",
+    "narrow",
+    "photo",
+    "vertical"
+   ]
+  },
+  "E970": {
+   "name": "headline over broad factory photograph",
+   "aliases": [],
+   "concepts": [
+    "broad",
+    "factory",
+    "headline",
+    "photo"
+   ]
+  },
+  "E971": {
+   "name": "macro aircraft seam with rivets",
+   "aliases": [],
+   "concepts": [
+    "aircraft",
+    "macro",
+    "rivet",
+    "seam"
+   ]
+  },
+  "E972": {
+   "name": "split height proof bars above full width workshop photo",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "bars",
+    "height",
+    "photo",
+    "proof",
+    "split",
+    "width",
+    "workshop"
+   ]
   }
  },
  "posts": {
@@ -9728,6 +9942,46 @@
     "white doodle droop line over a product",
     "real wooden trail signpost with blank boards on a ridge",
     "doodle climber sitting on a ridge crest tying shoelace"
+   ]
+  },
+  "evening-2026-12-21": {
+   "elements": [
+    "E955",
+    "E966",
+    "E956",
+    "E957",
+    "E958",
+    "E959",
+    "E960",
+    "E961",
+    "E962",
+    "E963",
+    "E015",
+    "E964",
+    "E968",
+    "E969",
+    "E970",
+    "E971",
+    "E972"
+   ],
+   "phrases": [
+    "open cylindrical aircraft fuselage resting on a cradle in a windblown field",
+    "canvas tarpaulin draped over the fuselage",
+    "overcast storm cloud over open grassland",
+    "suspended fuselage hanging from cables",
+    "riveted aircraft skin held in forming rig close-up",
+    "industrial hangar with concrete wall and steel beams",
+    "isolated rectangular cargo crate on pallet seen from above",
+    "two different height rectangular stacks of aircraft sheets on a bench",
+    "fabric-covered aircraft component outside warehouse sliding doors",
+    "wide photograph across upper half above headline and copy",
+    "horizontal bar chart of annual sales",
+    "single-colour industrial object isolated against desaturated surroundings",
+    "stack of curved aircraft panels on a pallet",
+    "vertical photo column beside a narrow headline and deck",
+    "headline over broad factory photograph",
+    "macro aircraft seam with rivets",
+    "split height proof bars above full width workshop photo"
    ]
   }
  }

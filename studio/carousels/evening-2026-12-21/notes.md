@@ -63,3 +63,23 @@ Belrise logo and AE Group site (ae-group.aero) are the real-asset sources; nothi
 
 ## Citation aliases
 FACT-1 = F1/F2; FACT-2 = F6; FACT-3 = F12/F4; FACT-4 = F5/F8; FACT-5 = F11/F5; FACT-6 = F2/F6; FACT-7 = F4.
+
+## Editor override
+- Cover option a selected from saved concepts, using the approved storm-field visual direction. The cover plate was enlarged to 2160×2700 with the engine's Lanczos+unsharp fallback after the CPU Real-ESRGAN pass exceeded the render window.
+- Round 1 desk/freshness: enlarged the comparable annual sales graph, separated slide 5 copy and crate into adjacent panels, clarified slide 6's denominator, and restored the graphite end artwork.
+
+## Structure
+HOOK: Belrise plans ₹898 crore aircraft-parts deal
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (proof): Aercal's annual sales in 2024 and 2025.
+BODY 1 — insight: Belrise's shares moved before the deal closes.
+REHOOK 1: Aercal makes aircraft skins
+BODY 2 — insight: The acquisition extends European production capabilities and values the business at 2.9 times sales.
+CLOSING: Spain must approve Belrise’s deal
+CTA: Follow The Rupee Magazine for the next chapter in Indian aerospace.
+
+## Taste calls
+- The consistent aviation primer world carries the selected cover's identity across the layouts. The variation comes from each subject and composition, so an extra open-line or figure is unnecessary. The original graphite palette is the approved option A direction.
+
+## Fresh reader corrections
+- Slide 2 now computes 21.5% growth from the cited F6 comparable sales; slide 3 names shares and the deal announcement; slide 5 names the existing two-wheeler chassis business; slide 6 gives the €90.82 million numerator and 2025 denominator; slide 8 follows the acquisition. All added financial figures already appear in FACT-2/F6 and FACT-6/F2/F6.

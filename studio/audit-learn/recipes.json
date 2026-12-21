@@ -1,24 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "midday-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T08:00:39Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "assets/a-art.png",
-     "to": "assets/a-art-up.png"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "gold leaf + flat mineral pigments + ink contour + washi (Rinpa screen)",
-     "to": "Rinpa gold-leaf and mineral-pigment painting"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17-cover",
    "kind": "poster",
    "at": "2026-12-17T11:39:51Z",
@@ -80,6 +62,74 @@
      "path": "seedreamAsset",
      "from": "studio/posters/midday-2026-12-21-cover/assets/seedream/option-a.png",
      "to": "studio/posters/midday-2026-12-21-cover/assets/option-a-base.png"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T15:31:41Z",
+   "changed": 100,
+   "changes": [
+    {
+     "path": "chosenOption",
+     "from": null,
+     "to": "a"
+    },
+    {
+     "path": "concepts[0].artworkReference",
+     "from": null,
+     "to": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin"
+    },
+    {
+     "path": "concepts[0].beats",
+     "from": null,
+     "to": "Reimagines the isolated bus in the field as an aircraft fuselage"
+    },
+    {
+     "path": "concepts[0].coverTest.artMedium",
+     "from": null,
+     "to": "photo"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.chose",
+     "from": null,
+     "to": "bm-20261207-172447-shots-22-evening-2026-12-21"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.looked",
+     "from": null,
+     "to": "20261207-172447-shots-22, 20261130-173110-shots-25, 20261130-173110-shots-12"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.offered",
+     "from": null,
+     "to": "76"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.taste.from[1]",
+     "from": null,
+     "to": "20261130-173110-shots-12"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.taste.took",
+     "from": null,
+     "to": "one saturated object in a desaturated world, object-centred crop with huge open "
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.why",
+     "from": null,
+     "to": "one saturated machine alone in a grey weather-heavy world = one costly aircraft "
+    },
+    {
+     "path": "concepts[0].coverTest.base",
+     "from": null,
+     "to": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin"
     }
    ]
   }
@@ -164,19 +214,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "midday-2026-12-18-cover",
-   "kind": "poster",
-   "at": "2026-12-18T21:08:05Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "midday-2026-12-18-cover-a.png",
-     "to": "/studio/posters/midday-2026-12-18-cover/assets/seedream/midday-2026-12-18-cover-"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-19-cover",
    "kind": "poster",
@@ -286,27 +323,77 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T15:31:41Z",
+   "changed": 100,
+   "changes": [
+    {
+     "path": "chosenOption",
+     "from": null,
+     "to": "a"
+    },
+    {
+     "path": "concepts[0].artworkReference",
+     "from": null,
+     "to": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin"
+    },
+    {
+     "path": "concepts[0].beats",
+     "from": null,
+     "to": "Reimagines the isolated bus in the field as an aircraft fuselage"
+    },
+    {
+     "path": "concepts[0].coverTest.artMedium",
+     "from": null,
+     "to": "photo"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.chose",
+     "from": null,
+     "to": "bm-20261207-172447-shots-22-evening-2026-12-21"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.looked",
+     "from": null,
+     "to": "20261207-172447-shots-22, 20261130-173110-shots-25, 20261130-173110-shots-12"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.offered",
+     "from": null,
+     "to": "76"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.taste.from[0]",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.taste.from[1]",
+     "from": null,
+     "to": "20261130-173110-shots-12"
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.taste.took",
+     "from": null,
+     "to": "one saturated object in a desaturated world, object-centred crop with huge open "
+    },
+    {
+     "path": "concepts[0].coverTest.artwork.why",
+     "from": null,
+     "to": "one saturated machine alone in a grey weather-heavy world = one costly aircraft "
+    },
+    {
+     "path": "concepts[0].coverTest.base",
+     "from": null,
+     "to": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin"
+    }
+   ]
   }
  ],
  "Script rulebook": [
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:45:25Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#D4A72C"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#F6F5F0"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
@@ -456,77 +543,77 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:35:37Z",
+   "changed": 20,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#FF8A4C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "Machined aircraft identification strip with a thin orange edge"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "airframe identification strip"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "collage",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].wild",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "document",
+     "to": "editor-art"
+    }
+   ]
   }
  ],
  "Type ladder": [
-  {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:01:30Z",
-   "changed": 56,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "EU"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "DII"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "GDP"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "UPI"
-    },
-    {
-     "path": "caption",
-     "from": "",
-     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
-    },
-    {
-     "path": "leaderFace.none",
-     "from": null,
-     "to": "This post is an index wrap, not a company story: the only businesses named are T"
-    }
-   ]
-  },
   {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
@@ -619,6 +706,74 @@
      "path": "slides[0].chromeColors.wm",
      "from": null,
      "to": "#17191E"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:35:37Z",
+   "changed": 20,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#FF8A4C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "Machined aircraft identification strip with a thin orange edge"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "airframe identification strip"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "collage",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].wild",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "document",
+     "to": "editor-art"
     }
    ]
   }
@@ -1917,74 +2072,6 @@
  ],
  "Same artist": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:12:20Z",
-   "changed": 24,
-   "changes": [
-    {
-     "path": "leaderFace.photo",
-     "from": "studio/carousels/postmarket-2026-12-17/assets/leaders/ramdev-x4.png",
-     "to": "assets/leaders/ramdev-x4.png"
-    },
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#F4BC1C"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#F4BC1C"
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": null,
-     "to": "#FAF1DE"
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": null,
-     "to": "#FAF1DE"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "type",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#FCEFC4"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#FCEFC4"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a rule-bordered ticket in the accent, the follow line printed inside it under th"
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "two-ink screen-print poster illustration",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[3].chromeColors.swipeBg",
-     "from": null,
-     "to": "#E4F1EC"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": null,
-     "to": "#E4F1EC"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T03:54:32Z",
@@ -2168,6 +2255,74 @@
      "path": "slides[2].followCarrier",
      "from": "the date-book page where the expiry clause is underlined",
      "to": "the expiry clause stamped on the certificate's back, pointing to the Follow butt"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:35:37Z",
+   "changed": 20,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#FF8A4C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "Machined aircraft identification strip with a thin orange edge"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "airframe identification strip"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "collage",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].wild",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "document",
+     "to": "editor-art"
     }
    ]
   }
@@ -2515,44 +2670,6 @@
   {
    "post": "midday-2026-12-19",
    "kind": "carousel",
-   "at": "2026-12-19T08:41:23Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#000000"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#000000"
-    },
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#CDD3D8"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#000000"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#CDD3D8"
-    },
-    {
-     "path": "slides[2].composition",
-     "from": null,
-     "to": "top"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-19",
-   "kind": "carousel",
    "at": "2026-12-19T08:54:17Z",
    "changed": 0,
    "changes": [
@@ -2694,77 +2811,77 @@
      "to": "#9CCBEA"
     }
    ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:35:37Z",
+   "changed": 20,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#FF8A4C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "Machined aircraft identification strip with a thin orange edge"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "airframe identification strip"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "collage",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].wild",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "document",
+     "to": "editor-art"
+    }
+   ]
   }
  ],
  "Spacing": [
-  {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T04:15:43Z",
-   "changed": 41,
-   "changes": [
-    {
-     "path": "slides[0].title",
-     "from": "Chips surged. India's up.",
-     "to": "Chips surged. GIFT Nifty is up."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "For retail investors, GIFT Nifty is up 0.29% and the Nasdaq jumped 3.86% overnig",
-     "to": "For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43",
-     "to": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43"
-    },
-    {
-     "path": "slides[1].rows[0].name",
-     "from": "GIFT Nifty vs prev close 25,706.5",
-     "to": "GIFT Nifty vs previous close 25,706.5"
-    },
-    {
-     "path": "slides[1].rows[1].change",
-     "from": "",
-     "to": "+3.86%"
-    },
-    {
-     "path": "slides[1].rows[1].name",
-     "from": "Nasdaq 17 Dec close 24,353.43",
-     "to": "Nasdaq vs prior close, 17 Dec"
-    },
-    {
-     "path": "slides[1].rows[1].value",
-     "from": "+3.86%",
-     "to": "24,353.43"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "For investors in US tech, Nvidia rose at least 8.5% in the session.",
-     "to": "For investors in US tech, Nvidia's run lifted the whole chip index."
-    },
-    {
-     "path": "slides[2].fact",
-     "from": "Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag",
-     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended a second day of gains"
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "Nvidia and chip stocks ran a second day.",
-     "to": "Nvidia rose 11% as chips ran a second day."
-    },
-    {
-     "path": "slides[2].rows[0].name",
-     "from": "Nvidia, 17 Dec",
-     "to": "Days of gains for the chip rally"
-    },
-    {
-     "path": "slides[2].rows[0].value",
-     "from": "+11%",
-     "to": "2"
-    }
-   ]
-  },
   {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
@@ -2818,6 +2935,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:35:37Z",
+   "changed": 20,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#FF8A4C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "Machined aircraft identification strip with a thin orange edge"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "airframe identification strip"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "collage",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].wild",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "document",
+     "to": "editor-art"
     }
    ]
   }
@@ -3174,17 +3359,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T17:55:39Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:15:36Z",
    "changed": 0,
    "changes": [
@@ -3280,6 +3454,64 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:37:52Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "The Spanish aircraft-parts supplier recorded higher consolidated turnover in its",
+     "to": "Aercal’s annual sales rose 21.5% in 2025 compared with 2024."
+    },
+    {
+     "path": "slides[1].dek",
+     "from": "The Spanish aircraft-parts supplier recorded higher consolidated turnover in its",
+     "to": "Aercal’s annual sales rose 21.5% in 2025 compared with 2024."
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "2024 €25.74m and 2025 €31.27m turnover",
+     "to": "2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Belrise rose against its previous close on 21 December. Spain still needs to app",
+     "to": "Belrise shares rose against the previous close on 21 December after the deal ann"
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Belrise rose against its previous close on 21 December. Spain still needs to app",
+     "to": "Belrise shares rose against the previous close on 21 December after the deal ann"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Belrise plans to combine European aircraft manufacturing capabilities with its l",
+     "to": "Belrise makes two-wheeler chassis. It plans to combine European aircraft experti"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "Belrise plans to combine European aircraft manufacturing capabilities with its l",
+     "to": "Belrise makes two-wheeler chassis. It plans to combine European aircraft experti"
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "The ratio uses Aercal’s 2025 sales. The final cash price remains subject to adju",
+     "to": "The agreed €90.82 million price divided by 2025 sales gives the multiple. The fi"
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "The ratio uses Aercal’s 2025 sales. The final cash price remains subject to adju",
+     "to": "The agreed €90.82 million price divided by 2025 sales gives the multiple. The fi"
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Follow The Rupee Magazine for the next chapter in Indian aerospace.",
+     "to": "Follow The Rupee Magazine for updates on the Belrise acquisition."
     }
    ]
   }
@@ -3929,64 +4161,6 @@
  ],
  "Artwork shelf": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:02:59Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": "bm-20261128-191440-shots-13-midday-2026-12-16",
-     "to": "20261128-191440-shots-13"
-    },
-    {
-     "path": "artShelf.why",
-     "from": "cover-strategy.md Artwork decision (60/40): the 60% cover of this stock lens tak",
-     "to": "COVER-PLAYBOOK §7e / cover-strategy.md Artwork decision: the painted speed scene"
-    },
-    {
-     "path": "slides[2].bullets[0]",
-     "from": "The bill was about ₹46 crore",
-     "to": "The bill was about ₹46 crore."
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "About ₹30 crore was temporary air freight."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "Carmakers cannot wait, so parts fly",
-     "to": "Carmakers cannot wait, so parts fly."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The bill was about ₹46 crore",
-     "to": "The bill was about ₹46 crore."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "About ₹30 crore was temporary air freight."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Carmakers cannot wait, so parts fly",
-     "to": "Carmakers cannot wait, so parts fly."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
-     "to": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T17:45:23Z",
@@ -4200,6 +4374,74 @@
      "path": "slides[2].copy[0]",
      "from": "Vedanta Aluminium Metal listed on 15 June 2026, the largest of four demerged Ved",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:35:37Z",
+   "changed": 20,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#FF8A4C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "Machined aircraft identification strip with a thin orange edge"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "airframe identification strip"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "collage",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].wild",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "document",
+     "to": "editor-art"
     }
    ]
   }
@@ -5826,19 +6068,6 @@
  ],
  "Follow on slide 3": [
   {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T16:46:40Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[2].cta",
-     "from": null,
-     "to": "Follow The Rupee Magazine to see which duty cut lands first."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:40:03Z",
@@ -6057,6 +6286,74 @@
      "path": "slides[7].copy[0]",
      "from": "Follow The Rupee Magazine for the next inland logistics deal.",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T15:35:37Z",
+   "changed": 20,
+   "changes": [
+    {
+     "path": "artShelf.bookmark",
+     "from": null,
+     "to": "20261207-172447-shots-22"
+    },
+    {
+     "path": "artShelf.why",
+     "from": null,
+     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#FF8A4C"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#F4F2EE"
+    },
+    {
+     "path": "slides[1].medium",
+     "from": "chart",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": null,
+     "to": "Machined aircraft identification strip with a thin orange edge"
+    },
+    {
+     "path": "slides[2].followStyle",
+     "from": null,
+     "to": "airframe identification strip"
+    },
+    {
+     "path": "slides[3].medium",
+     "from": "photo",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].medium",
+     "from": "collage",
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[4].wild",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[5].medium",
+     "from": "document",
+     "to": "editor-art"
     }
    ]
   }

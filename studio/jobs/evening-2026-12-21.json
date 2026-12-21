@@ -1,82 +1,138 @@
 {
- "id": "evening-2026-12-21",
- "started": "2026-12-21T14:08:10Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-21T14:08:10Z",
-   "note": "/deepdive evening 2026-12-21"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-21T14:08:18Z"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-21T14:10:22Z"
-  },
-  {
-   "stage": "popculture",
-   "at": "2026-12-21T14:10:35Z"
-  },
-  {
-   "stage": "freshness",
-   "at": "2026-12-21T14:11:07Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-21T14:12:49Z"
-  },
-  {
-   "stage": "cover-art",
-   "at": "2026-12-21T14:17:54Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-21T14:21:18Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-21T14:21:18Z",
-   "note": "COVER OPTIONS evening-2026-12-21: two covers in RM Inbox"
-  }
- ],
- "command": "/deepdive evening 2026-12-21",
- "pipeline": "carousel",
- "status": "open",
- "stage": "cover-options",
- "next": "Select cover, then build slides 2–8",
- "updated": "2026-12-21T15:22:19Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "2/2 covers",
- "heartbeat": "2026-12-21T14:19:32Z",
- "cost": {
-  "session_pct": 23.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "evening-2026-12-21",
+  "started": "2026-12-21T14:08:10Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-21T14:08:10Z",
+      "note": "/deepdive evening 2026-12-21"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-21T14:08:18Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-21T14:10:22Z"
+    },
+    {
+      "stage": "popculture",
+      "at": "2026-12-21T14:10:35Z"
+    },
+    {
+      "stage": "freshness",
+      "at": "2026-12-21T14:11:07Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-21T14:12:49Z"
+    },
+    {
+      "stage": "cover-art",
+      "at": "2026-12-21T14:17:54Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-21T14:21:18Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-21T14:21:18Z",
+      "note": "COVER OPTIONS evening-2026-12-21: two covers in RM Inbox"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-21T15:26:21Z"
+    },
+    {
+      "stage": "cover-selected",
+      "at": "2026-12-21T15:26:21Z"
+    },
+    {
+      "stage": "slide-art",
+      "at": "2026-12-21T15:27:56Z"
+    },
+    {
+      "stage": "spacing",
+      "at": "2026-12-21T15:29:33Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-21T15:30:43Z"
+    },
+    {
+      "stage": "render",
+      "at": "2026-12-21T15:31:51Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-21T15:33:05Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-21T15:36:04Z"
+    },
+    {
+      "stage": "cold-reader-fixes",
+      "at": "2026-12-21T15:36:57Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-21T15:37:39Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-21T15:38:20Z",
+      "note": "Review rounds spent. Audit FAIL: Cover moves (loop withheld after hard failures), Plain English slide 2, Full company names (short name/ticker conflict), Edition copy (slide 2 affected group), No earth/noir (approved graphite palette). Freshness and desk stills passed; cold reader score 3/5 after two calls, final desk approval pending motion and reader. Eight stills rendered; do not treat as publish-ready."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 23.0,
-    "weekly_pct": 1.0,
-    "minutes": 6.9
-   }
+  "command": "/deepdive evening 2026-12-21",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-21T15:38:20Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "desk-editor",
+  "progress": "cold-read fixes verified in stills",
+  "heartbeat": "2026-12-21T14:19:32Z",
+  "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 4.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.1
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 3170,
+      "cache_read": 134488,
+      "cache_write": 109024,
+      "total": 246690
+    },
+    "minutes": 1.1,
+    "failovers": 0,
+    "finished": "2026-12-21T15:37:56+00:00",
+    "kind": "revise",
+    "total_pct": 27.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 96,
-   "output": 40252,
-   "cache_read": 4010181,
-   "cache_write": 258532,
-   "total": 4309061
-  },
-  "minutes": 6.9,
-  "failovers": 0,
-  "finished": "2026-12-21T14:17:29+00:00",
-  "kind": "evening"
- },
- "_ref": "local"
+  "_ref": "local",
+  "publish": "needs-repair",
+  "issues": [
+    "audit.txt is not PASS (run python3 engine/carousel.py evening-2026-12-21)",
+    "fresh reader: slide 3: ‘Belrise shares rose against the previous close on 21 Decembe’ — The deal was agreed on 18 December and the rise is on 21 December. Nothing explains the ga",
+    "fresh reader: slide 1: ‘Belrise plans ₹898 crore aircraft-parts deal’ — The headline says 'plans'; the subtitle says 'agreed' and 'cash'. The slides use ₹898 cror",
+    "fresh reader: slide 6: ‘Belrise offers 2.9 times Aercal's sales’ — The slide gives the multiple but no comparison for it. A newcomer cannot tell whether 2.9x",
+    "fresh reader: slide 5: ‘It plans to combine European aircraft expertise with lower-c’ — 'It' presumably means Belrise. The line does not say how a two-wheeler chassis maker's pro",
+    "fresh reader: slide 8: ‘Follow the deal beyond the headlines’ — The slide is a promotional follow card. It adds no information and nothing explains what '",
+    "fresh reader: reader score 3 < 4"
+  ]
 }

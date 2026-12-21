@@ -640,16 +640,51 @@
    "kind": "carousel",
    "title": "Belrise plans ₹898 crore aircraft-parts deal",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/evening-2026-12-21-cover/concepts/a.jpg",
-     "full": "studio/posters/evening-2026-12-21-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/evening-2026-12-21/01.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21/02.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21/03.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21/04.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21/05.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21/06.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21/07.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21/08.jpg",
+     "full": "studio/carousels/evening-2026-12-21/out/08.png"
     }
    ],
    "caption": "Belrise signed an agreement for Spain’s Aercal aircraft-parts group. The deal awaits approvals.",
-   "rendered": "2026-12-21T14:21:11Z",
+   "rendered": "2026-12-21T15:37:53Z",
    "created": "2026-12-21",
    "coverOptions": {
     "poster": "evening-2026-12-21-cover",
@@ -678,31 +713,43 @@
     ]
    },
    "cost": {
-    "session_pct": 23.0,
-    "weekly_pct": 1.0,
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 23.0,
-      "weekly_pct": 1.0,
-      "minutes": 6.9
+      "session_pct": 4.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.1
      }
     },
     "tokens": {
-     "input": 96,
-     "output": 40252,
-     "cache_read": 4010181,
-     "cache_write": 258532,
-     "total": 4309061
+     "input": 8,
+     "output": 3170,
+     "cache_read": 134488,
+     "cache_write": 109024,
+     "total": 246690
     },
-    "minutes": 6.9,
+    "minutes": 1.1,
     "failovers": 0,
-    "finished": "2026-12-21T14:17:29+00:00",
-    "kind": "evening"
-   }
+    "finished": "2026-12-21T15:37:56+00:00",
+    "kind": "revise",
+    "total_pct": 27.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "audit.txt is not PASS (run python3 engine/carousel.py evening-2026-12-21)",
+    "fresh reader: slide 3: ‘Belrise shares rose against the previous close on 21 Decembe’ — The deal was agreed on 18 December and the rise is on 21 December. Nothing explains the ga",
+    "fresh reader: slide 1: ‘Belrise plans ₹898 crore aircraft-parts deal’ — The headline says 'plans'; the subtitle says 'agreed' and 'cash'. The slides use ₹898 cror",
+    "fresh reader: slide 6: ‘Belrise offers 2.9 times Aercal's sales’ — The slide gives the multiple but no comparison for it. A newcomer cannot tell whether 2.9x",
+    "fresh reader: slide 5: ‘It plans to combine European aircraft expertise with lower-c’ — 'It' presumably means Belrise. The line does not say how a two-wheeler chassis maker's pro",
+    "fresh reader: slide 8: ‘Follow the deal beyond the headlines’ — The slide is a promotional follow card. It adds no information and nothing explains what '",
+    "fresh reader: reader score 3 < 4"
+   ]
   },
   {
    "slug": "midday-2026-12-21-cover",
