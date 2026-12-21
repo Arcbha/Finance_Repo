@@ -35,6 +35,7 @@ class StepResult:
     outputs: list = field(default_factory=list)
     error: str = ""
     purpose: str = "production"
+    fallback: list = field(default_factory=list)   # PR 4: every provider switch inside the step, [{from, to, why}] (never silent)
 
     def __post_init__(self):
         if self.status not in STATUSES:
@@ -119,7 +120,8 @@ def report(slug):
             return "n/m" if any(v is None for v in vals) else f"{sum(vals):.0f}"
         usd = sum(float(c.get("usd") or 0) for c in cs)
         lines.append(f"{r['step']:<10} {r['status']:<9} {len(cs):>5} {pct('claude'):>9} {pct('codex'):>8} {usd:>7.3f}  "
-                     + ("; ".join(r.get("problems") or [])[:120] or (r.get("error") or "")[:120] or "—"))
+                     + ("; ".join(r.get("problems") or [])[:120] or (r.get("error") or "")[:120] or "—")
+                     + "".join(f"  [FALLBACK {f.get('from')} → {f.get('to')}]" for f in r.get("fallback") or []))
     return lines
 
 

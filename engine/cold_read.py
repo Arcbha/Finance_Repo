@@ -71,6 +71,79 @@ Add one more key to the same JSON object:
 "verdict": "PASS or FAIL", "why": "one sentence"}}"""
 
 
+DESK = """
+
+PART 3 — only AFTER parts 1 and 2 are written: the DESK FINAL. Now, and only now, Read {pack} — the verified facts and the
+planned words. You are the desk editor who knows the story. Your fresh reading above stays as you wrote it. Judge the slides you
+already saw against the pack:
+- every figure printed on a slide matches a CONFIRMED fact in the pack (value, unit, date, period); name its fact key, or
+  "none" when no fact holds it;
+- dates and IST times are right; nothing stale (no festival, results day or event that has already gone by);
+- each slide says one clear thing a first-time investor follows; every company by its full listed name; no hype, no advice
+  (no buy/sell/target, nothing SEBI would read as a tip); the source outlet is never named;
+- the cover's claim is paid off; slide 3 carries the follow footer; the post ends on the closing slide then the solo follow slide.
+At most 3 fixes, each naming the slide and the exact change. Add one more key to the same JSON object:
+"desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
+"fixes": [{{"slide": 4, "change": "…"}}], "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
+
+
+def desk_pack(slug):
+    """PR 4: what the desk needs and the blind reader must not see first, in a file read only for part 3"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    import editorial_coordinator as ec
+    d = ROOT / "studio/carousels" / slug
+    notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
+    idx, status = ec.fact_index(ec.numbered(notes)), ec.fact_status(ec.numbered(notes))
+    spec = json.loads((d / "carousel.json").read_text())
+    lines = [f"# Desk pack — {slug}", "", "## Confirmed facts (only these may print a figure)"]
+    flat = {k: " ".join(str(v).split()) for k, v in idx.items()}
+    lines += [f"- {k}: {flat[k][:260]}" for k in idx if status.get(k, "confirmed") == "confirmed"] or ["- none"]
+    other = [f"- {k} ({status[k]}): {flat[k][:200]}" for k in idx if status.get(k, "confirmed") != "confirmed"]
+    if other:
+        lines += ["", "## Not confirmed (may say what happened, never print its numbers)", *other]
+    lines += ["", "## Planned words, slide by slide"]
+    for i, sl in enumerate(spec.get("slides") or [], 1):
+        words = [str(sl.get(k)) for k in ("heading", "title", "dek", "sub", "body", "followLine", "follow3") if sl.get(k)]
+        block = sl.get("block") if isinstance(sl.get("block"), dict) else {}
+        words += [str(x) for x in (block.get("items") or block.get("rows") or [])][:6]
+        cite = sl.get("cite") or sl.get("fact") or ""
+        lines.append(f"{i}. " + " | ".join(w[:240] for w in words) + (f"  [cites {cite}]" if cite else ""))
+    f = d / "desk-pack.md"
+    f.write_text("\n".join(lines) + "\n")
+    return f
+
+
+def save_desk(slug, desk, reader_bad, reader="claude"):
+    """the desk half of a combined reply → desk.md '## Final' in the form jobs.py done reads. PASS only when the desk passes AND
+    the fresh read passes (the desk never passes a post whose fresh read fails, E-105) AND every printed figure has a fact."""
+    d = ROOT / "studio/carousels" / slug
+    desk = desk if isinstance(desk, dict) else {}
+    fixes = [f for f in (desk.get("fixes") or []) if isinstance(f, dict)][:3]
+    unbacked = [f for f in (desk.get("figures") or []) if isinstance(f, dict)
+                and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none"))]
+    for f in unbacked[: max(0, 3 - len(fixes))]:
+        fixes.append({"slide": f.get("slide"), "change": f"{f.get('figure')} has no confirmed fact — cite one or remove it"})
+    voice_ok = str(desk.get("voice", "")).upper().startswith("PASS")
+    desk_ok = str(desk.get("verdict", "")).upper().startswith("PASS") and not fixes and voice_ok and bool(desk)
+    ok = desk_ok and not reader_bad
+    n = max(1, len(fixes) + (1 if reader_bad else 0)) if not ok else 0
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    lines = ["", f"## Final · combined review ({at})", "",
+             f"Reviewer: {reader}, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.",
+             f"Export: {export_hash(d)[:16]}", ""]
+    if not desk:
+        lines.append("- the reviewer returned no desk part")
+    for f in fixes:
+        lines.append(f"- Fix slide {f.get('slide')}: {str(f.get('change', ''))[:300]}")
+    lines += ["", f"Why: {str(desk.get('why', ''))[:300]}",
+              "Cold read: " + ("PASS" if not reader_bad else f"FAIL — {len(reader_bad)} problem(s) in cold-read.json"),
+              "Voice: " + ("PASS" if voice_ok else "FAIL"),
+              "Verdict: " + ("PASS" if ok else f"{n} fix" + ("es" if n > 1 else ""))]
+    with (d / "desk.md").open("a") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return ok, fixes
+
+
 def combined(slug):
     """the blind review is on for this post: its phase switch, the controlled trial's slugs, or RM_BLIND_REVIEW=1 (bench)"""
     if os.environ.get("RM_BLIND_REVIEW") in ("0", "1"):
@@ -163,7 +236,8 @@ def brief(slug, both=False):
     text = BRIEF.format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
     part = fresh_part(slug) if both else None
     if part:
-        text = text.replace("Do not open any other file,", "Do not open any other file (one exception: PART 2 below),") + part
+        text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 and 3 below),") + part
+        text += DESK.format(pack=desk_pack(slug).relative_to(ROOT))   # PR 4: the desk final rides in the same call
     return text
 
 
@@ -259,11 +333,17 @@ def run(slug):
     bad = verdict(folder(slug), rec)
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")
     if both:
+        reader_bad = list(bad)
         rows = save_fresh(slug, data.get("freshness") or {}, reply.get("model", "claude"))
         for gate, ok, seen, _ in rows:
             print(f"Freshness review recorded (blind, same call) — {gate}: {'PASS' if ok else 'FAIL'} · {seen}")
             bad = bad + ([] if ok else [seen])
-        print("Do not start the freshness agent for this post: fix these findings in the same round as the reader's.")
+        desk_ok, fixes = save_desk(slug, data.get("desk"), reader_bad, reply.get("model", "claude"))
+        print(f"Desk final recorded (same call) — {'PASS' if desk_ok else f'{len(fixes)} fix(es)'}")
+        bad = bad + [f"desk: slide {f.get('slide')}: {f.get('change')}" for f in fixes] + \
+            ([] if desk_ok or fixes or reader_bad else ["desk: no PASS"])
+        print("Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, "
+              "re-render, then run this review once more.")
     import step_result as sr
     try:
         sr.record(slug, sr.StepResult("review", "failed" if bad else "done",

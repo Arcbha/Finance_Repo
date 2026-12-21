@@ -203,6 +203,12 @@ def _last_codex_error(stdout):
     return "no error text"
 
 
+def creative_block(slug, why):
+    """PR 4: the planner's instruction when the creative step fails — block, never the poster-artist agent"""
+    return (f"{why}. The cover step failed and nothing was bought. Do not run the poster-artist or write cover pages "
+            f"yourself: `python3 engine/jobs.py block {slug} \"creative: <the reason above>\"` and stop.")
+
+
 def coordinator_planned(slug):
     """the post's carousel.json was planned by engine/editorial_coordinator.py (its lines are written)"""
     f = ROOT / "studio/carousels" / slug / "carousel.json"
@@ -285,8 +291,10 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"error": "Pass a coordinator call: JSON with provider (sol or claude-sonnet) and the prompt."}
         if provider == "claude-sonnet":
             try:
+                import call_limits
                 return {"model": "sonnet", "result": run_claude(self.directory, "editorial-coordinator", "sonnet", text,
-                                                                {**self.env, "CLAUDE_RUN_BARE": "1"}, tools=[], budget=900)}
+                                                                {**self.env, "CLAUDE_RUN_BARE": "1", **call_limits.call_env("plan")},
+                                                                tools=[], budget=900)}
             except RoleFailure as exc:
                 return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
         model = json.loads((ROOT / "studio/model-routing.json").read_text())["coordinator"]
@@ -329,17 +337,32 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"model": model, "result": result.read_text()}
 
     def run_creative_director(self):
-        """Phase 8 trial (creative_director.trial_slugs): the poster-artist's work as one structured Opus call. None when it
-        cannot finish with a valid answer: the normal poster-artist agent then runs, so a trial never leaves a post worse."""
+        """Phase 8 trial (creative_director.trial_slugs): the poster-artist's work as one structured Opus call. PR 4 (plan of
+        2026-12-21, "prohibit silent fallback"): when it cannot finish with a valid answer the step FAILS with its reason; the
+        poster-artist agent (31–51 turns, 9–16 % of a session on 21 Dec) is never started in its place. A usage limit returns
+        retry_at, so the build parks and continues after the reset like any other limit."""
+        import call_limits
         import creative_director
         try:
             reply, issues, calls, _ = creative_director.direct(self.slug, local_env=self.env)
-        except (RuntimeError, OSError, ValueError, KeyError, RoleFailure) as exc:
-            print(f"creative director: fell back to the poster-artist agent ({str(exc)[:200]})", file=sys.stderr)
-            return None
+        except RoleFailure as exc:
+            return {"error": call_limits.refused(self.slug, "creative", "claude-opus", "poster-artist agent", exc),
+                    "retry_at": exc.retry_at, "provider": exc.provider}
+        except RuntimeError as exc:
+            if str(exc) == "limit":
+                return {"error": call_limits.refused(self.slug, "creative", "claude-opus", "poster-artist agent",
+                                                     "Claude Opus is at its limit"),
+                        "retry_at": opus_retry_at({k: os.environ[k] for k in CLAUDE_SECRETS if k in os.environ}),
+                        "provider": "claude"}
+            return {"error": creative_block(self.slug, call_limits.refused(self.slug, "creative", "claude-opus",
+                                                                      "poster-artist agent", exc))}
+        except (OSError, ValueError, KeyError) as exc:
+            return {"error": creative_block(self.slug, call_limits.refused(self.slug, "creative", "claude-opus",
+                                                                      "poster-artist agent", f"{type(exc).__name__}: {exc}"))}
         if issues or not reply:
-            print(f"creative director: fell back to the poster-artist agent ({len(issues)} open problem(s))", file=sys.stderr)
-            return None
+            why = f"{len(issues)} open problem(s) after {calls} call(s): " + "; ".join(issues[:4])
+            return {"error": creative_block(self.slug, call_limits.refused(self.slug, "creative", "claude-opus",
+                                                                      "poster-artist agent", why))}
         self.models["poster-artist"] = "opus (creative-director)"
         return {"model": "opus", "result": creative_director.HANDOFF.format(slug=self.slug, calls=f", {calls} call(s)")}
 
@@ -360,6 +383,27 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"model": "opus", "result": creative_director.run_vision(text, sheets, self.env, {}, "opus")}
         except RoleFailure as exc:
             return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+
+    def run_review(self, brief):
+        """PR 4: the review (fresh read + freshness + desk final, engine/cold_read.py) as ONE structured Sonnet call: the Read
+        tool only, scoped to this post's folder, a hard turn cap, no fail-retry, no agent role file. Before PR 4 the cold-reader
+        ran as a words role with every tool (Write, Bash, web)."""
+        import call_limits
+        own = ROOT / "studio/carousels" / self.slug
+        if not own.is_dir():
+            return {"error": f"No carousel folder for {self.slug}."}
+        text = brief.replace("studio/carousels/", f"{ROOT}/studio/carousels/")
+        detail = {}
+        try:
+            result = run_claude(own, "editorial-review", "sonnet", text,
+                                {**self.env, "CLAUDE_RUN_VISION": str(own), **call_limits.call_env("review", vision=True)},
+                                tools=["Read"], budget=900, detail=detail)
+        except RoleFailure as exc:
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            return {"error": f"Claude Sonnet review could not finish ({type(exc).__name__})."}
+        self.models["cold-reader"] = "sonnet"
+        return {"model": "sonnet", "result": result[-40_000:], "turns": detail.get("num_turns")}
 
     def run_worker(self, brief):
         try:
@@ -444,7 +488,7 @@ class RoleServer(socketserver.UnixStreamServer):
                 "No storyteller call: the editorial coordinator already wrote every headline, dek, follow line and the structure "
                 "(carousel.json plannedBy editorial-coordinator). Fix only a line preflight or the desk-editor names, yourself.")}
         if role == "cold-reader":       # the fresh reader (E-105): only the slide images, no house rules, no words-role brief
-            pass
+            return self.run_review(brief)
         elif config.get("words"):       # Claude writes the words (editor 2026-12-09); one call per batch of lines
             brief += ("\n\nYou are the words role: write or rewrite only reader-facing words (headlines, slide lines, cover line, "
                       "follow lines, closing, caption, picks' wording) and save them where the brief says. Read studio/VOICE.md "
@@ -455,9 +499,9 @@ class RoleServer(socketserver.UnixStreamServer):
                 import creative_director
                 if creative_director.trial(self.slug):
                     got = self.run_creative_director()
-                    if got:
+                    if not got.get("error"):
                         self.cover_result = got
-                        return got
+                    return got                   # PR 4: an error stays an error — no poster-artist agent behind it
             if self.carousel_edit and not self.cover_only:
                 return {"error": "Sol handles carousel revisions using the saved cover and palette."}
             if role != "poster-artist":

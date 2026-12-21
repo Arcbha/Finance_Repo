@@ -207,7 +207,8 @@ THE FRESH READ. After the final render and before the desk's final: `python3 eng
 that sees only the exported slides. Fix every confusion and repeat it lists (words only: one Edit, re-render), then run it again;
 at most two rounds, then `jobs.py done --force --note "<what the reader still flagged>"`. jobs.py done needs its PASS.
 When it prints "Freshness review recorded (blind, same call)", the same reader also did the freshness review: do not start the
-freshness agent; fix its resting hits in the same round as the reader's findings.
+freshness agent; fix its resting hits in the same round as the reader's findings. When it also prints "Desk final recorded (same
+call)", the desk's final is done too (desk.md): do not start the desk-editor for its final (engine/call_limits.py, PR 4).
 
 Continue from the last finished stage in the job file; never redo a finished stage. When a cover selection is requested, end at
 the Studio cover-options checkpoint (the workflow below says how). Finish with a 5-line report.

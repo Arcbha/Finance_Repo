@@ -33,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 
 COMPONENTS = ("HOOK", "LOCK-IN", "BODY 1", "REHOOK 1", "BODY 2", "REHOOK 2", "BODY 3", "CLOSING", "CTA")
 BLOCKS = ("rows", "numbered", "bullets", "para")
@@ -149,7 +150,9 @@ def planner(slug):
             f"editorial_coordinator.py run {slug}` instead of the picks, storyteller and plan stages. It writes the picks, the "
             "structure map, every slide's heading, dek, block, who, cite and picture plan, and both follow lines in 1-3 calls, "
             "then preflight. Do not rewrite its lines unless preflight or the desk-editor names one; then fix only that line. "
-            "If it prints FAIL, fix only the lines it lists; if it could not run at all, plan as before.\n")
+            "If it prints FAIL, fix only the lines it lists. If it could not run at all, `python3 engine/jobs.py block "
+            f"{slug} \"plan: <its reason>\"` and stop: never plan with storyteller or worker stages instead (no silent "
+            "fallback, engine/call_limits.py).\n")
 
 
 def notes_text(d):
@@ -689,7 +692,8 @@ def call(text, provider, cfg, log_rows):
             rc, det = 0, {}
             try:
                 reply = studio_role.run_claude(t, "editorial-coordinator", cfg["claude_model"], text,
-                                               {**os.environ, "CLAUDE_RUN_BARE": "1"}, tools=[], budget=900, detail=det)
+                                               {**os.environ, "CLAUDE_RUN_BARE": "1", **call_limits.call_env("plan")}, tools=[],
+                                               budget=900, detail=det)
                 out.write_text(reply or "")
             except studio_role.RoleFailure as exc:
                 rc, error = (75 if exc.retry_at else 1), str(exc)[:400]
@@ -730,24 +734,36 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     spec = json.loads((d / "carousel.json").read_text()) if (d / "carousel.json").is_file() else {}
     n = slide_count(slug, spec)
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
-    providers = list(cfg["order"])
+    providers = [p for p in cfg["order"] if p in call_limits.LIMITS["plan"].providers] or ["sol"]
+    guard = call_limits.Guard(slug, "plan", cfg["max_calls"])   # PR 4: the cap lives in code; config may only lower it
     calls = 0
-    while calls < cfg["max_calls"]:
+    while calls < guard.max_calls:
         text = prompt_for(slug, problems, previous)
         if replies is not None:
             if not replies:
                 break
             reply = replies.pop(0)
         else:
+            guard.before_call(providers[0])
             try:
                 reply = call(text, providers[0], cfg, log_rows)
             except RuntimeError as exc:
                 if len(providers) > 1:          # a limit or a failure (no login under the Claude planner) → the next provider
+                    try:                        # loud, and refused unless call_limits allows it
+                        guard.fallback(providers[0], providers[1], exc)
+                    except call_limits.FallbackRefused as refused:
+                        record(slug, log_rows, calls, [str(refused)], context, fallbacks=guard.fallbacks)
+                        raise
                     if log_rows:
                         log_rows[-1].update({"fallback_to": providers[1], "fallback_why": str(exc)})
                     providers.pop(0)
+                    guard.calls -= 1            # the failed call returned nothing: the next provider gets the same turn
                     continue
                 raise
+            for row in log_rows[-1:]:
+                v = guard.after_call((row.get("usage") or [{}])[0] if row.get("usage") else {})
+                if v:
+                    row["violation"] = v
         calls += 1
         responses.append(reply)
         try:
@@ -774,16 +790,18 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         problems = [p for p in every if not BUILDER.search(p)]
         if not problems:
             break
-    record(slug, log_rows, calls, problems, context)
+    record(slug, log_rows, calls, problems, context, fallbacks=guard.fallbacks)
     return plan, problems or [], calls, responses
 
 
-def record(slug, rows, calls, problems, context="production"):
+def record(slug, rows, calls, problems, context="production", fallbacks=()):
     """one row per run: production → studio/model-usage/coordinator.jsonl (calls, failures, fallbacks; the tokens and session %
     reach studio/carousel-usage.json through the run's own Claude/Codex measurement, so claude_share counts them once);
     a benchmark keeps its rows in its own report, never in the production ledgers"""
     if context != "production":
         return
+    for rec in fallbacks or ():                  # PR 4: every provider switch on the fallback ledger, allowed or refused
+        call_limits.record_fallback(rec)
     p = ROOT / "studio/model-usage/coordinator.jsonl"
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a") as f:
@@ -797,7 +815,8 @@ def record(slug, rows, calls, problems, context="production"):
     try:
         sr.record(slug, sr.StepResult("plan", "failed" if problems else "done", calls=sr.claude_calls(rows, "coordinator"),
                                       problems=list(problems or []), outputs=[f"studio/carousels/{slug}/carousel.json"],
-                                      error=next((r.get("error") for r in rows if r.get("error")), "")))
+                                      error=next((r.get("error") for r in rows if r.get("error")), ""),
+                                      fallback=[{k: f[k] for k in ("from", "to", "why", "allowed")} for f in fallbacks]))
     except (OSError, ValueError) as exc:
         print(f"(step row not written: {exc})", file=sys.stderr)
 
