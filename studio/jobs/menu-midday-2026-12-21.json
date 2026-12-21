@@ -1,0 +1,39 @@
+{
+ "id": "menu-midday-2026-12-21",
+ "started": "2026-12-21T06:35:44Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-21T06:35:44Z",
+   "note": "/deepdive-menu midday 2026-12-21"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-21T06:35:52Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-21T06:38:32Z"
+  },
+  {
+   "stage": "facts-company",
+   "at": "2026-12-21T06:46:35Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-21T06:48:27Z",
+   "note": "Flash facts-sector reached its 50-call cap without saving evidence after the earlier 150-call facts stop; only HAL and Adani Enterprises verified, sector and macro candidates lack saved two-source figures."
+  }
+ ],
+ "command": "/deepdive-menu midday 2026-12-21",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "facts-company",
+ "next": "verify sector and macro",
+ "updated": "2026-12-21T06:48:27Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": "",
+ "blocked": "Flash facts-sector reached its 50-call cap without saving evidence after the earlier 150-call facts stop; only HAL and Adani Enterprises verified, sector and macro candidates lack saved two-source figures."
+}

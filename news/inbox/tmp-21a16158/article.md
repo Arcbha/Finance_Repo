@@ -1,0 +1,16 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-21 06:36 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/news/india-eyes-banking-reforms-in-unusually-short-parliament-session-11797832782378.html
+Published: 2026-12-21T11:32:42+05:30 · updated 2026-12-21T11:32:42+05:30
+Headline: India eyes banking reforms in unusually short Parliament session
+Standfirst: India’s Parliament begins a seven-day winter session focused on banking, corporate and tax reforms.
+
+Prime Minister Narendra Modi’s administration will seek to advance key banking and corporate reforms in an unusually short winter session of parliament starting Monday, with just seven days of sittings scheduled — less than half the number last year. Among the key proposals are changes to bring the governance of state-owned banks in line with global standards. The reforms aim to give lenders, including State Bank of India, the country’s largest bank, greater operational flexibility and easier access to global capital and technology.
+
+The session follows a four-day special sitting earlier this month, when lawmakers passed legislation to expand parliament, paving the way for redrawing electoral constituencies. The compressed legislative calendar leaves little time to scrutinize proposed laws or debate pressing economic issues, including rising inflation, unemployment and India’s ongoing trade negotiations. Parliamentary sittings have roughly halved since the 1950s and 1960s, according to PRS Legislative Research, a New Delhi-based independent research organization.
+
+Disruptions have further reduced legislative time. During the previous session, held in two parts between July and December, the Lok Sabha functioned for just 31% of its scheduled hours, while the Rajya Sabha worked for 44%, according to PRS. Both chambers used more than 100% of their allotted time during last year’s winter session.“Given that the forthcoming winter session is one of the shortest on record, the government will likely stick to finance bills and routine business, leaving little time for debate and discussion,” said Shumita Deveshwar, chief India economist at TS Lombard.
+
+The government has listed six new bills for the session, which runs through Dec. 30, alongside pending legislation to simplify corporate regulations, according to a parliamentary bulletin dated Dec. 17. Three bills seek to amend the country’s goods and services tax laws following recommendations by the tax council in October. Investors, however, are looking for more substantive economic reforms as India seeks to attract private capital and sustain its position as the world’s fastest-growing major economy.
+
+The lack of significant reforms has overtaken limited exposure to artificial intelligence as the biggest concern about Indian equities among Asian fund managers surveyed by Bank of America Corp. The government will also seek parliamentary approval for additional spending in the financial year ending March, providing a glimpse into its expenditure priorities ahead of the annual budget early next year. A key challenge for the next budget will be balancing measures to spur investment and job creation with the potential cost of higher government salaries and pensions.
