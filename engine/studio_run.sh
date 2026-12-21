@@ -8,11 +8,17 @@
 #   (old: exit 1 also went to) the old Sol coordinator (engine/codex_studio_run.sh) continues from the files on disk;
 #   Sol at its limit → the workflow's Claude Sonnet fallback step, as before.
 set -uo pipefail
+# P0-B (2026-12-21): market data before any model — exit 75 parks the request until the next rung (16:00/16:30/17:30/19:00 IST
+# for post-market), exit 1 blocks it; zero model calls either way (engine/market_gate.py)
+grc=0; python3 engine/market_gate.py gate "${KIND:-}" "${SLUG:-}" || grc=$?
+[ "$grc" -eq 0 ] || exit 1
 mode=$(python3 -c 'import json;print((json.load(open("studio/model-routing.json")).get("primary") or {}).get("mode",""))')
 if [ "$mode" = planner ]; then
   rc=0; bash engine/planner_studio_run.sh || rc=$?
   [ "$rc" -eq 0 ] && exit 0
   [ "$rc" -eq 75 ] && exit 1
+  # P0-B (2026-12-21): a trial post waiting for its provider is not migrated to Sol / Claude (engine/provider_ready.py)
+  if [ "$rc" -eq 76 ]; then echo "::warning::Waiting for the provider: $(tr '\n' ' ' < /tmp/claude.txt 2>/dev/null | cut -c1-300)"; exit 1; fi
   # a planner that ran and failed (a blocked stage, an audit gate) is not handed to a second full coordinator: on 2026-12-10 that
   # re-ran Sol → the Claude Sonnet coordinator from scratch on a post already 8 slides in (19 % of a session). The job stays open
   # with its reason; Retry in Studio, or the next queued run, continues it with the planner.

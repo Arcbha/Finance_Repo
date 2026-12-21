@@ -111,3 +111,23 @@ publication. Run a fresh full audit for publication.
 notes and checked facts. Inject recorded answers for offline testing. The local .produce-slides.json
 checkpoint prevents repeating unchanged work. Reconcile an interrupted request before clearing a running
 checkpoint. The scheduler does not dispatch this adapter. Tests live in engine/test_produce.py.
+
+## P0 readiness and containment (2026-12-21)
+
+- **Desk verdict** (`engine/desk_verdict.py`): `jobs.py done` and the scorecard read only an explicit `Verdict:` line in the last
+  `## Final`; REVISE, FAIL, fixes, missing or ambiguous are not ready. The audit must be newer than carousel.json and every export.
+- **Provider readiness** (`engine/provider_ready.py`): for `provider_readiness.hold_slugs` + creative trial slugs, a missing DeepSeek
+  key or balance, Flash down, or HTTP 402 mid-stage → checkpoint, job blocked as `waiting-provider`, alert row; exit 76, never the Sol
+  or Claude coordinator. Retry after a top-up continues from disk.
+- **Market data** (`engine/market_gate.py`, first thing in `studio_run.sh`): post-market tries 16:00, 16:30, 17:30, 19:00 IST (parked
+  between rungs, blocked after 19:00); pre-market observe-only. Zero model calls.
+- **DeepSeek containment** (`engine/flash_contain.py`): on trial posts kind limits are enforced, ≤ 5 repair stages per edition,
+  ≤ 2 attempts per slide, an identical repair brief is refused; ledger `studio/carousels/<slug>/flash-ledger.jsonl`.
+- **Readiness report** (`engine/readiness.py`, `.github/workflows/readiness.yml` at 06:45 IST): commit, switches, routing and
+  permitted fallbacks, providers, market data, limits, legacy paths, and "optimised" vs "partial optimisation trial".
+- **Stage controller** (`engine/produce.py run <slug>`, P1): readiness → market → selection → facts → Sol plan → Opus creative →
+  slide copy → layout preflight (cover + slides, no model) → art (only after the preflight) → render + audit → Sonnet review → done.
+  Each stage lists its inputs, is validated by exit code + outputs, checkpoints, reuses finished work unless an earlier stage re-ran,
+  and writes a `controller:<stage>` ledger row (model modules record their own calls). `routing.controller` is off: opt-in by CLI.
+- **Scorecard** after every build (`build_now.py finish`): measured (session %, provider tokens), estimated (USD) and unavailable
+  readings kept apart, in the request record and the run summary.

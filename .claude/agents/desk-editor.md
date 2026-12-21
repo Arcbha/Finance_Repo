@@ -41,7 +41,7 @@ Look at `studio/carousels/<slug>/out/*.png` (or `contact.jpg`) and read `carouse
 - the story holds: the cover's claim is paid off; slide 3 carries "Follow The Rupee Magazine" in the accent; the post ends closing (no CTA line — editor 2026-12-01) → solo follow slide, with no summary/recap slide (editor 2026-11-27);
 - the source outlet is never named on screen; no third-party marks on the follow slide; nothing that reads as advice.
 The audit gates "Claims as sourced" and "Whitespace" (E-060) catch the mechanical cases; you still judge the rest.
-Append `## Final` to desk.md and return **PASS** or **≤ 3 fixes** naming the slide and the exact change. Max 2 loops; if a fix
+Append `## Final` to desk.md and return **PASS** or **≤ 3 fixes** naming the slide and the exact change. End the final with ONE explicit line `Verdict: PASS` or `Verdict: n fixes` (or `Verdict: REVISE` / `Verdict: FAIL`): `jobs.py done` reads only that line (engine/desk_verdict.py); a PASS elsewhere in the text, or no verdict line, is not ready. Max 2 loops; if a fix
 needs the editor (a judgement call on a contested figure), `python3 engine/jobs.py block <slug> "<question>"`.
 Report with `python3 engine/jobs.py stage <slug> desk --agent desk-editor --progress "picks|final"`.
 

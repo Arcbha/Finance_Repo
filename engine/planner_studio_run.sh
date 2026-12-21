@@ -9,16 +9,24 @@
 #   workers  = DeepSeek Flash, one fresh small context per stage (engine/flash_agent.py) through engine/deepseek_proxy.py (key holder,
 #              token counter). Opus roles, Seedream and Seedance stay on the role server (engine/studio_role.py).
 #
-# Exit 0 done · 3 Flash unavailable (studio_run.sh hands the run to the old Sol coordinator) · 75 every planner limited (parked; the
+# Exit 0 done · 76 a provider is missing on a hold-list post (waiting-provider, no migration) · 3 Flash unavailable (studio_run.sh hands the run to the old Sol coordinator) · 75 every planner limited (parked; the
 # reset is in /tmp/codex_studio_reset and /tmp/planner_parked tells the Claude fallback step to stay out) · 1 failed.
 set -uo pipefail
 : "${RUNNER_TEMP:?GitHub runner temporary directory is missing}"
 # who does the stages: studio/model-routing.json primary.workers (editor 2026-12-17: Claude Haiku in place of DeepSeek Flash)
+# P0-B (2026-12-21): a trial post never migrates — a missing provider checkpoints the job as waiting-provider (exit 76), and
+# studio_run.sh does not hand it to Sol or the Claude coordinator (engine/provider_ready.py)
+unavailable() {
+  if python3 engine/provider_ready.py hold "${SLUG:-}"; then
+    python3 engine/provider_ready.py wait "$SLUG" "$1" | tee /tmp/claude.txt; touch /tmp/provider_wait; exit 76
+  fi
+  echo "$1 — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3
+}
 workers=$(python3 -c 'import json;w=(json.load(open("studio/model-routing.json")).get("primary") or {}).get("workers") or {};print(w.get("provider","deepseek"))')
 if [ "$workers" = claude ]; then
-  [ -n "${CLAUDE_TOKEN_A:-}${CLAUDE_TOKEN_B:-}${OAUTH_SECRET:-}${KEY_SECRET:-}" ] || { echo "No Claude token for the Haiku workers — the Sol coordinator runs this build."; exit 3; }
+  [ -n "${CLAUDE_TOKEN_A:-}${CLAUDE_TOKEN_B:-}${OAUTH_SECRET:-}${KEY_SECRET:-}" ] || unavailable "No Claude token for the Haiku workers"
 else
-  [ -n "${DEEPSEEK_API_KEY:-}" ] || { echo "DeepSeek is not configured — the Sol coordinator runs this build."; exit 3; }
+  [ -n "${DEEPSEEK_API_KEY:-}" ] || unavailable "DeepSeek is not configured (no DEEPSEEK_API_KEY)"
 fi
 tmp="$RUNNER_TEMP/planner"; mkdir -p "$tmp/claude"; umask 077
 port=8787; role_server=; relay=; live=; snap=
@@ -43,7 +51,7 @@ bal=$(python3 engine/flash_balance.py "$tmp/before.json"); brc=$?
 [ -n "$bal" ] && echo "$bal" | tee "$RUNNER_TEMP/flash-balance-note"
 # editor 2026-12-17 (option 3): an empty DeepSeek balance never hands the build to the Claude coordinator — the Sol coordinator
 # runs it, and if Sol is limited too, engine/claude_studio_run.sh parks it until Sol resets (or the balance is topped up)
-[ "$brc" -eq 3 ] && { touch /tmp/flash_no_balance; echo "$bal — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3; }
+[ "$brc" -eq 3 ] && { touch /tmp/flash_no_balance; unavailable "$bal"; }
 fi
 
 export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-roles.sock"
@@ -56,7 +64,7 @@ if [ "$workers" = deepseek ]; then
 fi
 unset DEEPSEEK_API_KEY SEEDANCE_API_KEYS
 for _ in $(seq 1 30); do [ -S "$RM_STUDIO_ROLE_SOCKET" ] && break; sleep 0.2; done
-[ -S "$RM_STUDIO_ROLE_SOCKET" ] || { echo 'Role server could not start.' | tee /tmp/claude.txt; exit 3; }
+[ -S "$RM_STUDIO_ROLE_SOCKET" ] || unavailable 'Role server could not start.'
 ok=; [ "$workers" = claude ] && ok=1     # Haiku runs through the role server's Claude accounts: no relay to check
 for _ in 1 2 3 4 5; do
   [ -n "$ok" ] && break
@@ -65,7 +73,7 @@ for _ in 1 2 3 4 5; do
     -d '{"model":"deepseek-flash","max_tokens":8,"messages":[{"role":"user","content":"ok"}]}' || true)
   [ "$code" = 200 ] && ok=1 && break; sleep 2
 done
-[ -n "$ok" ] || { echo "DeepSeek Flash did not answer (HTTP ${code:-none}) — the Sol coordinator runs this build." | tee /tmp/claude.txt; exit 3; }
+[ -n "$ok" ] || unavailable "DeepSeek Flash did not answer (HTTP ${code:-none})"
 
 python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner
 ( while sleep 40; do bash engine/live_push.sh "$REQ"; done ) &

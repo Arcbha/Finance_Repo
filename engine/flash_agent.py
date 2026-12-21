@@ -576,9 +576,19 @@ def main():
     guard = None
     if a.slug and CORRECTIVE.search(a.stage) and os.environ.get("RM_REPAIR_GUARD") != "0":
         guard = (snapshot(a.slug), audit_fails(a.slug), time.time())
+    import flash_contain                      # P0-C (2026-12-21): a trial post never runs an unrestricted Flash loop
+    trial = bool(a.slug) and flash_contain.applies(a.slug)
+    enforce = enforce or trial
     if enforce and limit:
         a.max_turns = min(a.max_turns or limit, limit)
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
+    if trial:
+        refused = flash_contain.admit(a.slug, a.stage, brief)
+        if refused:
+            print(refused)
+            sys.exit(1)
+        if not limit:                         # a stage of no known kind still gets a ceiling on a trial post
+            a.max_turns = min(a.max_turns or 40, 40)
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
     ctx = context_pack(a.slug, a.stage, a.role)
     route = worker_route()
@@ -759,6 +769,14 @@ def main():
         if code == 402:
             report = ("BLOCKED: DeepSeek balance is empty (HTTP 402 Insufficient Balance). Top up DeepSeek, then resume; "
                       f"files changed so far: {', '.join(dict.fromkeys(f for f in touched if f)) or 'none'}.")
+            try:                      # P0-B (2026-12-21): a trial post waits for the top-up; nobody does Flash's work instead
+                import provider_ready
+                if provider_ready.hold(a.slug):
+                    provider_ready.wait(a.slug, f"DeepSeek HTTP 402 in stage {a.stage}")
+                    report += (" The job is now waiting-provider (trial post): stop the run here; do not brief another stage and do "
+                               "not do this work yourself or hand it to another model.")
+            except Exception as exc2:  # noqa: BLE001
+                print(f"provider_ready: {exc2}", file=sys.stderr)
         print(f"Flash relay unavailable: {exc}", file=sys.stderr)
         status, exit_code = ("no-balance" if code == 402 else "relay-down"), 2
     except SystemExit as exc:

@@ -159,16 +159,44 @@ def scorecard(slug):
     cold = json.loads((d / "cold-read.json").read_text()).get("score") if (d / "cold-read.json").is_file() else None
     desk = ""
     if (d / "desk.md").is_file():
-        fin = (d / "desk.md").read_text(errors="ignore").rsplit("## Final", 1)[-1]
-        v = re.findall(r"\bPASS\b|\b\d+ fix(?:es)?\b|\bREVISE\b|\bFAIL\b", fin)   # a later REVISE / FAIL wins
-        desk = v[-1] if v else ""
+        import desk_verdict
+        desk = desk_verdict.verdict((d / "desk.md").read_text(errors="ignore"))[0]
     secs = sum(float(c.get("seconds") or 0) for c in calls)
     return {"slug": slug, "steps": len(rs), "first_pass": sum(1 for v in first.values() if v in ("done", "skipped")),
             "first_steps": len(first), "retries": len(rs) - len(first),
             "fallbacks": sum(len(r.get("fallback") or []) for r in rs),
             "flags": [f for r in rs for f in r.get("flags") or []], "providers": by, "call_seconds": round(secs),
             "audit": "PASS" if audit.startswith("PASS") else (audit.strip() or "—"), "cold_read": cold, "desk": desk or "—",
-            "usd": round(sum(p["usd"] for p in by.values()), 3)}
+            "usd": round(sum(p["usd"] for p in by.values()), 3), "consumption": consumption(slug, calls)}
+
+
+def consumption(slug, calls):
+    """Archit 2026-12-21 (mandatory post-build scorecard): measured, estimated and unavailable kept apart, never blended.
+    measured = read from the provider (Claude/Codex session % from the account meter, tokens the provider reported);
+    estimated = derived (USD = tokens × list price, the Flash workers' per-post USD); unavailable = a call with no reading."""
+    meas, est, gone = {}, {}, []
+    for c in calls:
+        p = c.get("provider") or "?"
+        if c.get("session_pct") is not None:
+            meas[f"{p} session %"] = round(meas.get(f"{p} session %", 0) + float(c["session_pct"]), 2)
+        if c.get("tokens"):
+            meas[f"{p} tokens"] = meas.get(f"{p} tokens", 0) + int(c["tokens"])
+        if c.get("usd"):
+            est[f"{p} USD"] = round(est.get(f"{p} USD", 0) + float(c["usd"]), 4)
+        if p in ("claude", "codex") and c.get("session_pct") is None:
+            gone.append(f"{p} {c.get('role') or ''} session %".replace("  ", " "))
+        elif p not in ("claude", "codex") and not c.get("tokens") and not c.get("usd"):
+            gone.append(f"{p} {c.get('role') or ''} usage".replace("  ", " "))
+    try:
+        import edition_budget
+        flash = edition_budget.per_post().get(slug)
+        if flash:
+            est["deepseek flash workers USD"] = round(flash, 4)
+        else:
+            gone.append("deepseek flash workers (no usage ledger row for this post yet)")
+    except Exception:  # noqa: BLE001
+        gone.append("deepseek flash workers (ledger unreadable)")
+    return {"measured": meas, "estimated": est, "unavailable": sorted(set(gone))}
 
 
 def rows(slug):
@@ -204,6 +232,9 @@ def scorecard_lines(slug):
             f"fallbacks {sc['fallbacks']} · model time {sc['call_seconds']} s · ${sc['usd']:.3f}",
             f"  providers: {prov or '—'}",
             f"  quality: audit {sc['audit']} · fresh read {sc['cold_read'] if sc['cold_read'] is not None else '—'} · desk {sc['desk']}",
+            "  measured: " + (" · ".join(f"{k} {v}" for k, v in sc["consumption"]["measured"].items()) or "—"),
+            "  estimated: " + (" · ".join(f"{k} {v}" for k, v in sc["consumption"]["estimated"].items()) or "—"),
+            "  unavailable: " + ("; ".join(sc["consumption"]["unavailable"]) or "—"),
             *[f"  ⚑ {f}" for f in sc["flags"]]]
 
 
