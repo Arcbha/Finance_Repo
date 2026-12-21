@@ -104,6 +104,9 @@ for planner in $order; do
     claude-sonnet)
       [ -n "${CLAUDE_TOKEN_A:-}${CLAUDE_TOKEN_B:-}${OAUTH_SECRET:-}${KEY_SECRET:-}" ] || { echo "No Claude token — skipping Sonnet."; continue; }
       rc=0
+      # Sol quota was captured in resets. Consume the signal before Sonnet starts so a later failure cannot
+      # trigger a second Sonnet coordinator in the workflow. Dual quota still recreates it when parking.
+      if [ "$trial" = 1 ] && [ "${#resets[@]}" -gt 0 ]; then rm -f /tmp/codex_studio_reset || exit 1; fi
       # stages run in the foreground (a 10-min Bash cap made the planner background and poll them: 2026-12-10, 12 % of a session)
       BASH_DEFAULT_TIMEOUT_MS=1800000 BASH_MAX_TIMEOUT_MS=1800000 CLAUDE_RUN_NO_FAIL_RETRY=1 \
       ACCOUNT_POLICY=weekly-left CLAUDE_MODEL=sonnet CLAUDE_RUN_TMP="$tmp/claude" CLAUDE_COST="$tmp/claude/cost.json" \

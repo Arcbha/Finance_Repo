@@ -618,6 +618,9 @@ def main():
             sys.exit(1)
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
     ctx = context_pack(a.slug, a.stage, a.role)
+    if trial and set(stage_kinds(a.stage)) == {"facts"} and not CORRECTIVE.search(a.stage):
+        from trial_start import leads
+        ctx += leads(a.slug, brief)
     route = worker_route()
     if route.get("provider") == "claude":
         run_claude_stage(a, brief, ctx, route)
@@ -724,9 +727,20 @@ def main():
             tools_run += len(calls)
             progress = False
             audits = []
+            reads = {}
             for b in calls:
                 inp = b.get("input") or {}
-                out = run_tool(b["name"], inp)
+                # Only share identical reads within one batch. Shell commands can mutate files.
+                if trial and b["name"] in ("read", "grep"):
+                    key = tool_round([b])
+                    if key not in reads:
+                        reads[key] = run_tool(b["name"], inp)
+                    else:
+                        tools_run -= 1
+                    out = reads[key]
+                else:
+                    reads.clear()
+                    out = run_tool(b["name"], inp)
                 raw_outputs.append(out)
                 trail.append(f"{b['name']}: {str(inp.get('command') or inp.get('path') or inp.get('pattern') or '')[:70]}")
                 if b["name"] in ("write", "edit") and not out.startswith("edit failed"):
