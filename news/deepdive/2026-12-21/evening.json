@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-21",
+ "edition": "evening",
+ "status": "menu",
+ "made": "2026-12-21T19:00:00+05:30",
+ "decide_by": "2026-12-21T19:30:00+05:30",
+ "requested": false,
+ "scheduled_item": "2026-12-21-evening-menu",
+ "excluded": [
+  {"subject": "IPO lock-in expiry wall ($103 bn, 142 companies)", "why": "21 Dec midday deep dive; the evening avoids primary-market supply and takes sector or macro reads instead"},
+  {"subject": "Brent above $90, India CPI 6.17%, Wall Street's third gain, Sebi board 22 Dec, US chip export curbs, retail IPO flows", "why": "21 Dec pre-market roundup slides"},
+  {"subject": "India bonds tread water on oil rally", "why": "21 Dec post-market roundup story"},
+  {"subject": "Patanjali Foods buyback put on hold", "why": "21 Dec post-market story; also a 19 Dec and 20 Dec menu candidate not chosen"},
+  {"subject": "Vedanta Oil and Gas falls 6%", "why": "21 Dec post-market story"},
+  {"subject": "HAL (Jefferies target) and Adani Enterprises block trade", "why": "21 Dec failed midday menu candidates, a one-day target revision and a day's block-deal story"},
+  {"subject": "Solar and rooftop power (Bernstein, Waaree, Premier Energies)", "why": "20 Dec midday deep dive"},
+  {"subject": "Essar Ports Dadri multimodal hub", "why": "19 Dec evening deep dive"},
+  {"subject": "Vedanta Aluminium index entry", "why": "19 Dec midday deep dive"},
+  {"subject": "RBI December MPC minutes", "why": "18 Dec evening deep dive"},
+  {"subject": "Kotak Mahindra Bank and IndusInd Bank stake approval", "why": "18 Dec midday deep dive"},
+  {"subject": "India's three trade pacts (Canada, US, EU)", "why": "17 Dec evening deep dive; c4 below takes only the gem exporters' trade data, not the pacts"},
+  {"subject": "Gold-loan lenders", "why": "17 Dec midday deep dive"},
+  {"subject": "Cost of trading India", "why": "16 Dec evening deep dive"},
+  {"subject": "Rico Auto air-freight loss", "why": "16 Dec midday deep dive"},
+  {"subject": "Bima Sugam beta", "why": "15 Dec evening deep dive"},
+  {"subject": "GAIL after JPMorgan downgrade", "why": "15 Dec midday deep dive"}
+ ],
+ "top": "c1",
+ "candidates": [
+  {
+   "id": "c1",
+   "rank": 1,
+   "lens": "sector",
+   "subject": "EV battery swapping, through Battery Smart's draft IPO papers (DRHP)",
+   "title": "Battery Smart wants IPO cash while losing ₹280 crore",
+   "why_today": "Battery Smart filed draft papers with Sebi today for a ₹1,650 crore IPO, the first look inside India's largest battery-swapping network.",
+   "angle": "Headlines say 'IPO filed'. The better read is how swapping makes money: the company owns the battery, the driver rents the charge, so the business is a lender of batteries, and the draft papers show how much of the new money goes to repaying debt rather than growth.",
+   "not_a_repeat": "Not in today's pre-market or post-market posts and not a deep-dive subject in the last 7 days (it was only an unchosen 19 Dec menu idea before any filing); about the business model, not IPO supply, so it is distinct from the midday lock-in post.",
+   "figures": [
+    "₹1,650 crore IPO = ₹1,500 crore fresh issue + ₹150 crore offer for sale",
+    "₹772 crore of the fresh issue to repay subsidiary borrowings and redeem debentures; ₹500 crore to buy batteries",
+    "FY26 revenue about ₹315 crore, up about 33% from ₹237 crore; FY26 net loss about ₹280 crore (one outlet only; check the draft papers before build)",
+    "Over 3 lakh batteries deployed at 30 June 2026 vs over 1.1 lakh in FY24; about 1,310 swap stations in 80+ cities"
+   ],
+   "sources": [
+    {"outlet": "Mint", "url": "https://www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html"},
+    {"outlet": "Upstox", "url": "https://upstox.com/news/market-news/ipo/new-ipo-alert-battery-smart-files-drhp-with-sebi-for-1-650-crore-public-offer/article-205326/"},
+    {"outlet": "Kotak Neo", "url": "https://www.kotakneo.com/news/ipos/battery-smart-ipo-tiger-global-backed-company-files-for-1650-crore-ipo-key-dates-and-details-investors-should-know/"}
+   ],
+   "verify": "Revenue, issue split and station count agree across Mint and the secondary outlets; the ₹772 crore and ₹280 crore lines come from the secondary outlets only. The draft papers themselves were not opened, so confirm those two on the Sebi/exchange DRHP before build."
+  },
+  {
+   "id": "c2",
+   "rank": 2,
+   "lens": "stock",
+   "subject": "Belrise Industries (NSE: BELRISE)",
+   "title": "Belrise buys Spanish aerospace maker for ₹900 crore",
+   "why_today": "The stock rose as much as 8% today (opened ₹258.02 vs ₹242.23 on Friday) after it agreed on 18 Dec to buy Spain's AE Group (Aercal).",
+   "angle": "A motorcycle-parts maker pays about ₹900 crore in cash for a business with margins more than twice its own: what aerostructures are, why a target growing 2.4x in two years commands that price, and what Belrise must prove in six months.",
+   "not_a_repeat": "Not covered in today's pre-market or post-market posts; no deep dive on Belrise or aerospace in the last 7 days.",
+   "figures": [
+    "€90.82 million (about ₹900 crore), all cash, 100% of Audeline Investments, the holding company of AE Group",
+    "AE Group revenue €13.0 million (2023), €25.7 million (2024), €31.3 million (2025); FY27 estimate €43 million at above 30% EBITDA margin",
+    "Belrise manufacturing EBITDA margin 13.5% in Q2; first big step towards more than 10% of manufacturing revenue from aerospace and defence in 12–18 months"
+   ],
+   "sources": [
+    {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/smallcap-stock-belrise-industries-jumps-8-after-acquisition-of-spanish-defence-firm-what-should-investors-do-11797825521640.html"},
+    {"outlet": "Autocar Professional", "url": "https://www.autocarpro.in/news/belrise-industries-to-acquire-spains-audeline-investments-for-9082-million-136672"},
+    {"outlet": "BSE filing (18 Dec, mirrored)", "url": "https://www.arthneeti.com/announcements/belrise-industries-ltd-announcement-under-regulation-30-lodr-press-release-media-release-18-dec-2026"}
+   ],
+   "verify": "Price, structure and target revenue agree across Mint and Autocar Professional; the BSE filing confirms the deal and target but its summary page does not show the margins, so open the original BSE filing before build."
+  },
+  {
+   "id": "c3",
+   "rank": 3,
+   "lens": "macro",
+   "subject": "India's banking cash shortage and the RBI's response",
+   "title": "India's banks are short of cash; RBI steps in",
+   "why_today": "Banks' cash gap hit about ₹2.85 lakh crore on 16 Dec, a near two-year high, and the RBI held a 28-day cash-lending auction of ₹1 lakh crore today.",
+   "angle": "Not the daily bond move: how a cash shortage reaches a household (loan and deposit rates, bank funding costs), why it peaks before 31 March, and why the RBI lends for 14 to 28 days instead of buying bonds.",
+   "not_a_repeat": "EXCEPTION, the one repeat on this menu: the post-market roundup carries the RBI liquidity story as a single slide; it is big enough to explain in full (mechanism, history, who pays, dates to watch), and the deep dive must go well beyond that slide.",
+   "figures": [
+    "Banking liquidity deficit about ₹2.85 lakh crore on 16 Dec 2026, a near two-year high",
+    "Overnight rates about 6.03%–6.11% on 17 Dec against the 6.00% policy repo rate",
+    "RBI 28-day variable-rate repo auction of ₹1 lakh crore on 21 Dec 2026"
+   ],
+   "sources": [
+    {"outlet": "Free Press Journal", "url": "https://www.freepressjournal.in/business/banking-liquidity-deficit-hits-nearly-2-year-high-at-285-lakh-crore-amid-advance-tax-outflows-credit-growth"},
+    {"outlet": "Daily Pioneer", "url": "https://dailypioneer.com/business/banking-liquidity-deficit-hits-near-2-year-high"},
+    {"outlet": "Mint (Reuters)", "url": "https://www.livemint.com/news/rbi-discusses-liquidity-strain-ahead-of-heavy-bulk-deposit-maturities-bankers-say-11797843991032.html"}
+   ],
+   "verify": "The ₹2.85 lakh crore deficit is in two outlets and Mint says it later passed ₹3 trillion. Mint's ₹6.7 trillion of bank certificates of deposit maturing by 31 March is reported by one outlet only and is NOT used as a figure until a second source or RBI/depository data confirms it. The RBI's own press releases were not opened; do that before build."
+  },
+  {
+   "id": "c4",
+   "rank": 4,
+   "lens": "sector",
+   "subject": "India's gem and jewellery exports to the US",
+   "title": "Gem exports to US rebound from a low base",
+   "why_today": "Mint's Jaipur story shows exporters hoping the interim India–US trade deal cuts tariffs, while the trade data show US shipments already recovering.",
+   "angle": "Most coverage says 'tariff relief hopes'. The numbers say recovery has already begun (US shipments up 14.87% in April–October 2026) from a collapse the year before, and the exact tariff on gems has not been announced.",
+   "not_a_repeat": "The 17 Dec evening dive covered the three trade pacts as a whole; this is one industry's export data and its pricing power, with no repeat in the pre/post posts.",
+   "figures": [
+    "Exports to the US up 14.87% to about USD 3.61 billion in April–October 2026",
+    "Exports to the US down 44.42% to USD 3.86 billion in April–December 2025",
+    "Total gem and jewellery exports up 7.28% to USD 17.22 billion in April–October 2026"
+   ],
+   "sources": [
+    {"outlet": "Business Today", "url": "https://www.businesstoday.in/personal-finance/story/indias-gem-and-jewellery-exports-jump-34-to-2-92-billion-in-october-gold-jewellery-leads-growth-567455-2026-11-14"},
+    {"outlet": "GJEPC (export promotion council)", "url": "https://gjepc.org/solitaire/?p=36869"},
+    {"outlet": "Mint", "url": "https://www.livemint.com/industry/manufacturing/jaipurs-centuries-old-jewellery-legacy-shines-globally-as-hopes-of-us-tariff-relief-lift-india-s-gemstone-export-sector-11797825440777.html"}
+   ],
+   "verify": "Figures came from a search summary of GJEPC-linked reports; open the GJEPC pages and confirm the exact 14.87% and USD 3.61 billion before build. Mint's own '40% lost' and '₹3,000 crore' lines conflict with GJEPC's 44.42% and ₹3,200 crore, so use the council's data only."
+  },
+  {
+   "id": "c5",
+   "rank": 5,
+   "lens": "sector",
+   "subject": "Global liquor makers listing in India (Carlsberg India, Pernod Ricard India)",
+   "title": "Global liquor makers queue up to list in India",
+   "why_today": "Carlsberg India's ₹3,673 crore offer closes today and Pernod Ricard India filed confidential IPO papers today.",
+   "angle": "Why foreign drink makers are selling slices of their Indian units now: the parent keeps the cash and none goes to the Indian company, what a premium spirit is worth to an Indian drinker, and what listed peers already tell us.",
+   "not_a_repeat": "No deep dive on alcohol or consumer listings in the last 7 days; it is about the sector's structure rather than IPO supply, though IPO-flavoured next to the midday lock-in post, so it ranks last.",
+   "figures": [
+    "Carlsberg India: ₹3,672.80 crore offer entirely for sale, 8.64 crore shares at ₹404–425, closes 21 Dec, listing 24 Dec; about ₹24,485 crore value at the top price",
+    "Pernod Ricard India: 32 brands, 20 production sites; India is the group's second-largest market by value and largest by volume",
+    "Pernod Ricard India reported to be eyeing up to USD 1 billion, all through an offer for sale (reported, not confirmed by the company)"
+   ],
+   "sources": [
+    {"outlet": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/absolut-vodka-maker-pernod-ricard-india-confidentially-files-ipo-papers-with-sebi/articleshow/136914500.cms"},
+    {"outlet": "YourStory", "url": "https://yourstory.com/2026/12/carlsberg-india-ipo-priced-at-404-425-per-share-aim-to-raise-rs-3673-cr"},
+    {"outlet": "Kotak Neo", "url": "https://kotakneo.com/news/ipos/carlsberg-india-ipo-sets-404-425-price-band-for-3672-8-crore-issue-opening-on-17-december-2026"}
+   ],
+   "verify": "Carlsberg figures agree across ET, YourStory and Kotak Neo. Pernod's brand and site counts are ET only (from the company website); open that site before build. The USD 1 billion is a media report."
+  }
+ ],
+ "notes": "Lens balance: 1 stock, 3 sector, 1 macro (c3 is the single repeat exception). After the midday IPO lock-in post, c1 and c4 lead on business models and trade data, with the IPO-flavoured c5 last. No editor focus."
+}

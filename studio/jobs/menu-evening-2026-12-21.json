@@ -1,0 +1,30 @@
+{
+ "id": "menu-evening-2026-12-21",
+ "started": "2026-12-21T13:09:45Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-21T13:09:45Z",
+   "note": "/deepdive-menu evening 2026-12-21"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-21T13:10:00Z"
+  },
+  {
+   "stage": "draft-menu",
+   "at": "2026-12-21T13:12:46Z"
+  }
+ ],
+ "command": "/deepdive-menu evening 2026-12-21",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "draft-menu",
+ "next": "desk-editor picks, then jobs.py done",
+ "updated": "2026-12-21T13:12:46Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "",
+ "progress": "",
+ "heartbeat": "2026-12-21T13:12:35Z"
+}
