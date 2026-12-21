@@ -1,0 +1,179 @@
+{
+ "slug": "premarket-2026-12-22",
+ "kind": "premarket",
+ "at": "2026-12-21T23:56+05:30",
+ "model_calls": 0,
+ "commit": {
+  "sha": "4b9fd98",
+  "subject": "Merge pull request #395 from Arcbha/claude/p0-readiness",
+  "date": "2026-12-21T23:28:08+05:30"
+ },
+ "deployed": {
+  "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
+  "PR 5 · production quality gates": true,
+  "P0-B · explicit desk verdict": true,
+  "P0-B · provider readiness (no migration)": true,
+  "P0-B · market-data gate": true,
+  "P0-C · DeepSeek containment": true
+ },
+ "switches": {
+  "structured plan (Sol, editorial_coordinator)": true,
+  "one creative call (Opus, creative_director)": true,
+  "combined review (Sonnet, cold_read)": true,
+  "provider hold (no migration)": true,
+  "DeepSeek containment": true,
+  "2_slide_build · slide copy through the structured path": false,
+  "3_fact_pack · batched facts": false,
+  "4_cover_build · cover layout in Python": false
+ },
+ "routing": {
+  "mode": "planner",
+  "workers": "deepseek",
+  "planner_order": [
+   "sol",
+   "claude-sonnet"
+  ],
+  "permitted_fallbacks": [
+   "plan: sol → claude-sonnet"
+  ],
+  "on_provider_missing": "waiting-provider (no Sol/Claude coordinator)"
+ },
+ "providers": {
+  "deepseek": {
+   "key": true,
+   "balance": {
+    "balance": {
+     "currency": "USD",
+     "total": "1.99"
+    }
+   },
+   "ok": true,
+   "note": "DeepSeek balance low: $1.99 left (top up below $5.00 so no build runs out mid-way)"
+  },
+  "claude": {
+   "tokens": [],
+   "ok": null
+  },
+  "codex": {
+   "login": true
+  }
+ },
+ "market": {
+  "kind": "premarket",
+  "session": "2026-12-21",
+  "checked": "2026-12-22T06:45+05:30",
+  "mode": "observe",
+  "model_calls": 0,
+  "closes": {
+   "Nifty 50": {
+    "close": "25562.55",
+    "change": "-0.65%",
+    "date": "2026-12-21"
+   },
+   "Sensex": {
+    "close": "83165.62",
+    "change": "-0.58%",
+    "date": "2026-12-21"
+   }
+  },
+  "ok": true
+ },
+ "limits": {
+  "calls": {
+   "plan": {
+    "providers": [
+     "sol",
+     "claude-sonnet"
+    ],
+    "max_calls": 3,
+    "max_turns": 1
+   },
+   "creative": {
+    "providers": [
+     "claude-opus"
+    ],
+    "max_calls": 2,
+    "max_turns": 6
+   },
+   "review": {
+    "providers": [
+     "claude-sonnet"
+    ],
+    "max_calls": 1,
+    "max_turns": 16
+   }
+  },
+  "targets": {
+   "picks": {
+    "calls": 2,
+    "share_pct": null
+   },
+   "facts": {
+    "calls": 5,
+    "share_pct": null
+   },
+   "plan": {
+    "calls": 2,
+    "share_pct": 3.0
+   },
+   "slides": {
+    "calls": 3,
+    "share_pct": null
+   },
+   "creative": {
+    "calls": 2,
+    "share_pct": 5.0
+   },
+   "review": {
+    "calls": 1,
+    "share_pct": 2.0
+   },
+   "repair": {
+    "calls": 5,
+    "share_pct": null
+   },
+   "cover": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "layout": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "render": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "audit": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "validate": {
+    "calls": 0,
+    "share_pct": null
+   }
+  },
+  "trial_containment": {
+   "repairs_per_edition": 5,
+   "attempts_per_slide": 2
+  },
+  "stage_safeguards": {
+   "mode": "observe",
+   "emergency_calls": 150
+  }
+ },
+ "legacy_paths": [
+  "Flash agent loop for slide copy through the structured path (2_slide_build off)",
+  "Flash agent loop for batched facts (3_fact_pack off)",
+  "Flash agent loop for cover layout in Python (4_cover_build off)"
+ ],
+ "classification": "partial optimisation trial",
+ "not_active": [
+  "2_slide_build · slide copy through the structured path",
+  "3_fact_pack · batched facts",
+  "4_cover_build · cover layout in Python"
+ ],
+ "warnings": [
+  "no Claude token in this environment (Sonnet review / Opus creative cannot run)"
+ ]
+}
