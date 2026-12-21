@@ -22,3 +22,15 @@ def test_non_trial_slug_shows_the_legacy_handoff():
     r = readiness.report("midday-2026-12-22", "midday", providers=PROV, market={"ok": None})
     assert r["routing"]["on_provider_missing"].startswith("Sol coordinator")
     assert any("poster-artist" in x for x in r["legacy_paths"])
+
+
+def test_provider_presence_and_low_balance(monkeypatch):
+    import provider_ready
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.setenv("RM_CLAUDE_CONFIGURED", "true")
+    monkeypatch.setenv("RM_CODEX_CONFIGURED", "true")
+    providers = provider_ready.status()
+    assert providers["claude"]["tokens"] and providers["codex"]["login"]
+    providers["deepseek"] = dict(key=True, ok=True, note="balance low")
+    result = readiness.report("premarket-2026-12-22", "premarket", providers=providers, market=MKT)
+    assert result["warnings"] == ["DeepSeek: balance low"]
