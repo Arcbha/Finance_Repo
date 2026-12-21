@@ -336,6 +336,9 @@ def finish(rid, outcome):
             who = ("Claude Sonnet and Sol reached" if Path("/tmp/planner_parked").is_file() else
                    "Sol and every Claude account reached" if both else "Codex reached")
             error = f"{who} a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST."
+            market = Path("/tmp/market_wait")
+            if market.is_file():          # P0-B: the session's closes are not published yet; no model was called
+                error = f"Market data: {market.read_text().strip()}. No model called. Retry after {retry_at:%H:%M} IST."
             if Path("/tmp/codex_auth_failed").is_file():
                 # a dead Codex login is not a usage limit (2026-12-18: three posts parked as "Codex reached a usage limit")
                 error = ("Codex login expired: run `codex login` on a computer and paste ~/.codex/auth.json into the "

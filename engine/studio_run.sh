@@ -8,6 +8,10 @@
 #   (old: exit 1 also went to) the old Sol coordinator (engine/codex_studio_run.sh) continues from the files on disk;
 #   Sol at its limit → the workflow's Claude Sonnet fallback step, as before.
 set -uo pipefail
+# P0-B (2026-12-21): market data before any model — exit 75 parks the request until the next rung (16:00/16:30/17:30/19:00 IST
+# for post-market), exit 1 blocks it; zero model calls either way (engine/market_gate.py)
+grc=0; python3 engine/market_gate.py gate "${KIND:-}" "${SLUG:-}" || grc=$?
+[ "$grc" -eq 0 ] || exit 1
 mode=$(python3 -c 'import json;print((json.load(open("studio/model-routing.json")).get("primary") or {}).get("mode",""))')
 if [ "$mode" = planner ]; then
   rc=0; bash engine/planner_studio_run.sh || rc=$?
