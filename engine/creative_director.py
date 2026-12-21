@@ -378,26 +378,35 @@ def run_vision(text, sheets, env, detail, model="opus"):
     """Claude with the Read tool only, run from the sheets' folder (no CLAUDE.md, no settings, no MCP); a text-only repair passes
     no sheets and runs bare"""
     import studio_role
+    import call_limits
     folder = Path(sheets[0]).parent if sheets else ROOT
     if not sheets:
-        return studio_role.run_claude(folder, "creative-director", model, text, {**env, "CLAUDE_RUN_BARE": "1"}, tools=[],
-                                      budget=900, detail=detail)
-    return studio_role.run_claude(folder, "creative-director", model, text, {**env, "CLAUDE_RUN_VISION": str(folder)},
+        return studio_role.run_claude(folder, "creative-director", model, text,
+                                      {**env, "CLAUDE_RUN_BARE": "1", **call_limits.call_env("creative", vision=False)},
+                                      tools=[], budget=900, detail=detail)
+    return studio_role.run_claude(folder, "creative-director", model, text,
+                                  {**env, "CLAUDE_RUN_VISION": str(folder), **call_limits.call_env("creative", vision=True)},
                                   tools=["Read"], budget=900, detail=detail)
 
 
 def direct(slug, *, write=True, replies=None, context="production", local_env=None):
     """→ (reply, problems, calls, log_rows). replies: recorded answers replayed instead of calls (tests, the regression set)."""
+    import call_limits
     text, sheets = brief(slug)
+    guard = call_limits.Guard(slug, "creative")      # PR 4: one call + at most one text-only repair, enforced here
     log_rows, reply, issues, calls, raw, raws, seen = [], None, None, 0, "", [], []
-    while calls < 2:
+    while calls < guard.max_calls:
         if replies is not None:
             if not replies:
                 break
             raw = replies.pop(0)
         else:
             first = calls == 0
+            guard.before_call("claude-opus")
             raw = call(text if first else repair_prompt(reply, issues, raw), sheets if first else [], log_rows, local_env=local_env)
+            v = guard.after_call((log_rows[-1].get("usage") or [{}])[0] if log_rows and log_rows[-1].get("usage") else {})
+            if v:
+                log_rows[-1]["violation"] = v
         calls += 1
         raws.append((raw or "")[-40000:])
         try:

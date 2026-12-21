@@ -49,6 +49,17 @@ current. Paid steps (Seedream, Seedance) run only from the controller, never fro
 
 A step that cannot finish blocks with its problems; it never hands the post to an open-ended worker.
 
+## Execution limits (PR 4, 2026-12-21)
+
+`engine/call_limits.py` holds the Claude-track caps in code: plan ≤ 3 bare calls (Sol, Sonnet only when Sol is limited or has
+no login), creative ≤ 2 Opus calls (one with the three sheets, one text-only repair; both cover options in the first), review
+1 Sonnet call (Read only, on the exports: fresh read → freshness → desk final, the facts read last from desk-pack.md). Each call
+has a turn cap (`--max-turns`) and no fail-retry on another account. Config may lower a cap, never raise it. A fallback is
+allowed only where `ALLOWED_FALLBACKS` names it and is always recorded (`studio/model-usage/fallbacks.jsonl`, the step row's
+`fallback`); a failed creative call never starts the poster-artist agent and a failed plan never starts storyteller stages:
+the step fails and the planner blocks the post with the reason. Switches are unchanged: these paths run only for
+`trial_slugs` until the end-to-end validation passes.
+
 ## Interfaces the tracks agree on before parallel work
 
 - **StepResult** (above) and the ledger row format: `studio/model-usage/<YYYY-MM>.json` runs → measurements, plus one

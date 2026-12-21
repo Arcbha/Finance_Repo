@@ -37,6 +37,8 @@ elif [ -n "${CLAUDE_RUN_VISION:-}" ]; then
   ALLOW=(--tools Read --allowedTools Read --strict-mcp-config --setting-sources "" --add-dir "$CLAUDE_RUN_VISION")
   CWD="$(mktemp -d "${RT:-/tmp}/claude-vision.XXXXXX")"
 fi
+# CLAUDE_RUN_MAX_TURNS (engine/call_limits.py, PR 4): a structured call has a hard turn cap, so it can never become an agent loop
+[ -n "${CLAUDE_RUN_MAX_TURNS:-}" ] && ALLOW+=(--max-turns "$CLAUDE_RUN_MAX_TURNS")
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
 have=(); for l in main B A; do   # tie order only — accounts.py order puts the most weekly usage left first (editor 2026-11-29)
   t="$(printf '%s' "${TOK[$l]}" | tr -d '[:space:]')"; [ -n "$t" ] && TOK[$l]="$t" && have+=("$l"); done

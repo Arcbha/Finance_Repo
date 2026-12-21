@@ -373,17 +373,26 @@ class CreativeTrialRouting(unittest.TestCase):
             got = studio_role.RoleServer.run_creative_director(self._server())
         self.assertIn("cover_build.py options evening-2026-12-19 --force", got["result"])
 
-    def test_problems_or_errors_fall_back_to_the_agent(self):
+    def test_problems_or_errors_never_fall_back_to_the_agent(self):
+        """PR 4 (plan of 2026-12-21: prohibit silent fallback): the step fails with its reason, the agent is never started"""
         from unittest.mock import patch
+        import call_limits
         import creative_director
         import studio_role
         cls = studio_role.RoleServer
-        with patch.object(creative_director, "direct", lambda slug, **k: ({"color": {}}, ["x"], 2, [])):
-            self.assertIsNone(cls.run_creative_director(self._server()))
-        def boom(slug, **k):
-            raise RuntimeError("limit")
-        with patch.object(creative_director, "direct", boom):
-            self.assertIsNone(cls.run_creative_director(self._server()))
+        with tempfile.TemporaryDirectory() as t, patch.object(call_limits, "FALLBACKS", Path(t) / "f.jsonl"):
+            with patch.object(creative_director, "direct", lambda slug, **k: ({"color": {}}, ["x"], 2, [])):
+                got = cls.run_creative_director(self._server())
+            self.assertIn("jobs.py block evening-2026-12-19", got["error"])
+            self.assertNotIn("retry_at", got)
+            def boom(slug, **k):
+                raise RuntimeError("limit")
+            with patch.object(creative_director, "direct", boom):
+                got = cls.run_creative_director(self._server())
+            self.assertIn("limit", got["error"])
+            self.assertEqual(got["provider"], "claude")            # a usage limit parks the build until the reset
+            rows = [json.loads(x) for x in (Path(t) / "f.jsonl").read_text().splitlines()]
+            self.assertEqual([r["allowed"] for r in rows], [False, False])
 
     def test_trial_list_starts_empty(self):
         import creative_director
