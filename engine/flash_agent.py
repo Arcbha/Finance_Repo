@@ -57,6 +57,19 @@ def stage_kinds(stage):
     return [k for k, rx in KINDS if re.search(rx, stage or "", re.I)]
 
 
+def tool_round(calls):
+    """Compare entire tool rounds, ignoring request ids and shell timeout changes."""
+    batch = []
+    for b in calls:
+        if b["name"] not in ("read", "grep", "bash"):
+            return None
+        args = dict(b.get("input") or {})
+        if b["name"] == "bash":
+            args.pop("timeout", None)
+        batch.append((b["name"], json.dumps(args, sort_keys=True)))
+    return tuple(batch) or None
+
+
 def reason_for_stage(stage, trial):
     """Only skip first-turn thinking for narrowly named mechanical stages."""
     if not trial:
@@ -194,6 +207,7 @@ def run_tool(name, args):
         return f"error: {type(exc).__name__}: {exc}"
 
 
+REQUEST_ATTEMPTS = [0]  # includes transport retries; distinct from completed turns
 THINK_PARAM = [True]   # False once the API refuses the `thinking` field: then every call runs at the model's default
 
 
@@ -201,7 +215,7 @@ class BudgetStop(Exception):
     """the relay refused a request: the post's DeepSeek budget (engine/post_budget.py) is spent for this kind of work"""
 
 
-def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
+def call(messages, system, max_tokens=6000, *, draft_only=False, think=True, trial=False):
     """one Flash call. think=False asks for no reasoning. Reasoning is valid only on a stage's FIRST call: once an assistant tool_use
     turn is in the history without its thinking block (old reasoning is never replayed), a thinking-enabled request is refused with
     HTTP 400 (E-103, 2026-12-16: every post of the day blocked the first time a tool failed mid-stage and thinking came back on)"""
@@ -224,7 +238,9 @@ def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
             req = urllib.request.Request(RELAY + "/v1/messages", data=body, headers={
                 "content-type": "application/json", "anthropic-version": "2023-06-01", "x-api-key": "relay",
                 "x-rm-essential": ESSENTIAL[0]})
-            with urllib.request.urlopen(req, timeout=300) as r:
+            REQUEST_ATTEMPTS[0] += 1
+            # The local relay waits 600 s upstream. Never overlap a still-running request.
+            with urllib.request.urlopen(req, timeout=620 if trial else 300) as r:
                 return json.load(r)
         except urllib.error.HTTPError as exc:
             try:
@@ -248,7 +264,9 @@ def call(messages, system, max_tokens=6000, *, draft_only=False, think=True):
                         msg = why
                     raise BudgetStop(msg) from None
                 raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if trial and isinstance(getattr(exc, "reason", exc), TimeoutError):
+                raise RuntimeError("Flash timeout, upstream completion unknown. No automatic replay.") from exc
             if attempt == attempts - 1:
                 raise
         time.sleep(4 * (attempt + 1))
@@ -617,6 +635,8 @@ def main():
     watch_cover = a.slug and CORRECTIVE.search(a.stage) and "cover" in a.stage.lower()
     if watch_cover:
         last_cover, idle_cover = cover_state(a.slug), 0
+    last_batch = repeated = None
+    start_attempts = REQUEST_ATTEMPTS[0]
     idle, over_limit = 0, False              # calls with no new file and no new call · past the kind's observed limit
     fails = collections.deque(maxlen=5)      # the last failing results: the same failure 3 times in 5 is a loop, not progress
     exit_code = 1
@@ -642,7 +662,7 @@ def main():
                 if isinstance(last["content"], str):
                     last["content"] = [{"type": "text", "text": last["content"]}]
                 last["content"].append({"type": "text", "text": HANDOVER_ASK})
-                r = call(messages, system, think=False)
+                r = call(messages, system, trial=trial, think=False)
                 turns += 1
                 count(r)
                 handovers += 1
@@ -665,7 +685,7 @@ def main():
             if limit and turns == limit and not over_limit:
                 over_limit = True
                 print(f"[flash {a.stage}: past the {kind} safeguard of {limit} calls (observed, not stopped)]", file=sys.stderr)
-            r = call(messages, system, think=think)
+            r = call(messages, system, trial=trial, think=think)
             turns += 1
             seg_calls += 1
             think_calls += think
@@ -696,12 +716,18 @@ def main():
                 status = "done"
                 break
             results, failed, stuck = [], False, None
+            signature = tool_round(calls) if trial else None
+            if signature and signature == repeated:
+                report = f"BLOCKED: {a.stage} repeated an unchanged tool round twice. Third execution skipped."
+                break
+            raw_outputs = []
             tools_run += len(calls)
             progress = False
             audits = []
             for b in calls:
                 inp = b.get("input") or {}
                 out = run_tool(b["name"], inp)
+                raw_outputs.append(out)
                 trail.append(f"{b['name']}: {str(inp.get('command') or inp.get('path') or inp.get('pattern') or '')[:70]}")
                 if b["name"] in ("write", "edit") and not out.startswith("edit failed"):
                     touched.append(str(inp.get("path", "")))
@@ -734,6 +760,14 @@ def main():
                     fails.append(sig)
                     if fails.count(sig) >= 3 and not stuck:
                         stuck = f"the same failure 3 times: {out[:90]!r}"
+            if trial:
+                batch = (signature, raw_outputs) if signature else None
+                repeated = signature if batch and batch == last_batch else None
+                if repeated:
+                    # Allow one change of direction before another identical shell round.
+                    results.append({"type": "text", "text": "Unchanged repeated round. Use the results above, "
+                                    "change approach or finish now. Do not poll."})
+                last_batch = batch
             messages.append({"role": "user", "content": results})
             if audits:          # the gate loop guard (E-106): 646 calls on one fix stage on 2026-12-16 chased the same gates
                 failing = set().union(*audits)
@@ -809,7 +843,7 @@ def main():
         report = report[-1500:] or "BLOCKED: no report"
         est = round(edition_budget.cost(used), 4)
         row = {"stage": a.stage, "slug": a.slug, "round": bucket and f"{bucket} {spent + 1}", "role": a.role, "status": status, "turns": turns, "tools": tools_run, **used, "est_usd": est,
-               "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls,
+               "requests_attempted": REQUEST_ATTEMPTS[0] - start_attempts, "thinking_chars": thinking, "pack_chars": len(ctx), "compacted_chars": compacted, "think_calls": think_calls,
                "pointers": pointers, "trims": trims, "handovers": handovers, "sent_back": sorted(gates_sent_back),
                "repeats": [f"{n}× {c}" for c, n in collections.Counter(trail).most_common(5) if n > 1], "last_calls": trail[-6:],
                "blocked": report.startswith(("BLOCKED", "ROLLED")), "rolled_back": rolled, "kind": kind, "limit": limit, "over_limit": over_limit or bool(limit and turns > limit),
