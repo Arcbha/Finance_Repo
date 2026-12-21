@@ -88,7 +88,7 @@
       "market_days": true,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "evening",
@@ -102,7 +102,7 @@
       "market_days": true,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
