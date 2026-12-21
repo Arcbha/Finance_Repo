@@ -5,10 +5,45 @@
   "item": "2026-12-21-premarket",
   "prefer": "main",
   "added": "2026-12-21T07:03:08+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-21T07:03:13+05:30",
   "started": "2026-12-21T07:06:55+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus",
+    "cold-reader": "sonnet"
+  },
+  "verdict": "FAIL — 7 gate(s)",
+  "preview": "studio/carousels/premarket-2026-12-21/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-21T07:59:31+05:30",
+  "cost": {
+    "session_pct": 15.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 15.0,
+        "weekly_pct": 1.0,
+        "minutes": 5.7
+      }
+    },
+    "tokens": {
+      "input": 92,
+      "output": 31926,
+      "cache_read": 4265227,
+      "cache_write": 234321,
+      "total": 4531566
+    },
+    "minutes": 5.7,
+    "failovers": 0,
+    "finished": "2026-12-21T02:24:21+00:00",
+    "kind": "premarket"
+  }
 }

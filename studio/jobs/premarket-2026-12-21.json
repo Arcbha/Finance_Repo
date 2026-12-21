@@ -1,47 +1,104 @@
 {
- "id": "premarket-2026-12-21",
- "started": "2026-12-21T01:38:24Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-21T01:38:24Z",
-   "note": "/premarket 2026-12-21"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-21T01:39:25Z"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-21T01:42:55Z",
-   "note": "facts verified: notes.md ledger + article.md/meta.json updated"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-21T01:43:00Z"
-  },
-  {
-   "stage": "plan",
-   "at": "2026-12-21T01:47:44Z"
-  },
-  {
-   "stage": "copy-fix",
-   "at": "2026-12-21T01:50:34Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-21T01:55:42Z",
-   "note": "poster-artist: cover a (FunRun reimagine, runner on third ridge) + c brief; palette funrun-sky-ridge-lime by colorist; art bm-20261207-172447-shots-12 reserved"
+  "id": "premarket-2026-12-21",
+  "started": "2026-12-21T01:38:24Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-21T01:38:24Z",
+      "note": "/premarket 2026-12-21"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-21T01:39:25Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-21T01:42:55Z",
+      "note": "facts verified: notes.md ledger + article.md/meta.json updated"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-21T01:43:00Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-21T01:47:44Z"
+    },
+    {
+      "stage": "copy-fix",
+      "at": "2026-12-21T01:50:34Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-21T01:55:42Z",
+      "note": "poster-artist: cover a (FunRun reimagine, runner on third ridge) + c brief; palette funrun-sky-ridge-lime by colorist; art bm-20261207-172447-shots-12 reserved"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-21T01:56:06Z"
+    },
+    {
+      "stage": "art",
+      "at": "2026-12-21T02:05:42Z"
+    },
+    {
+      "stage": "spacing",
+      "at": "2026-12-21T02:21:04Z"
+    },
+    {
+      "stage": "fix-layout",
+      "at": "2026-12-21T02:21:15Z"
+    },
+    {
+      "stage": "final",
+      "at": "2026-12-21T02:28:02Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-21T02:28:13Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-21T02:29:19Z",
+      "note": "MANDATORY legibility: cover headline lines overlap and marks obstruct subtitle; slide 3 follow renders a raw list literal. Desk FAIL and blind read 3/5 after two rounds. Audit FAIL 7: Type ladder, Cover moves, Reader clarity (GIFT Nifty lacks two-source baseline), Spacing, Body block, Follow accent, Same artist. Eight exports saved; Flash stages USD 0.383, Seedream approx USD 0.15; repair handoff recovered via /tmp after approval request failed."
+    }
+  ],
+  "command": "/premarket 2026-12-21",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "desk",
+  "next": "final",
+  "updated": "2026-12-21T02:29:19Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "heartbeat": "2026-12-21T02:01:34Z",
+  "blocked": "MANDATORY legibility: cover headline lines overlap and marks obstruct subtitle; slide 3 follow renders a raw list literal. Desk FAIL and blind read 3/5 after two rounds. Audit FAIL 7: Type ladder, Cover moves, Reader clarity (GIFT Nifty lacks two-source baseline), Spacing, Body block, Follow accent, Same artist. Eight exports saved; Flash stages USD 0.383, Seedream approx USD 0.15; repair handoff recovered via /tmp after approval request failed.",
+  "cost": {
+    "session_pct": 15.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 15.0,
+        "weekly_pct": 1.0,
+        "minutes": 5.7
+      }
+    },
+    "tokens": {
+      "input": 92,
+      "output": 31926,
+      "cache_read": 4265227,
+      "cache_write": 234321,
+      "total": 4531566
+    },
+    "minutes": 5.7,
+    "failovers": 0,
+    "finished": "2026-12-21T02:24:21+00:00",
+    "kind": "premarket"
   }
- ],
- "command": "/premarket 2026-12-21",
- "pipeline": "carousel",
- "status": "open",
- "stage": "cover-strategy",
- "next": "cover",
- "updated": "2026-12-21T01:55:42Z",
- "branch": "main",
- "where": "github",
- "agent": "opus",
- "progress": ""
 }

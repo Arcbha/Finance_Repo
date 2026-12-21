@@ -177,8 +177,8 @@ Futures vs last close, explicitly labelled:
 HOOK: The Nasdaq rose 1.92% for a third straight day.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Nifty investors saw technology shares lead a quiet Friday. Nifty 50 barely moved on Friday; its technology shares did the lifting.
-BODY 1 — insight: Wall Street extends its rally. Wall Street rose again Friday, and buyers abroad often start the week in a good mood.
-REHOOK 1: Wall Street extends its rally.
+BODY 1 — insight: The S&P 500 and Dow rose on Friday. Wall Street rose again Friday, and buyers abroad often start the week in a good mood.
+REHOOK 1: The S&P 500 and Dow rose on Friday.
 REHOOK 2: US publishes inflation data on Wednesday.
 BODY 2 — insight: Rupee holders face banks short of cash and a one-week low. When banks run short of lendable cash, rupee holders see the currency slip.
 BODY 3 — insight: US publishes inflation data on Wednesday. PCE inflation, the US price measure the Federal Reserve watches, lands on Wednesday 23 December.

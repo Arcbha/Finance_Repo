@@ -215,24 +215,6 @@
  ],
  "Editor art kept": [
   {
-   "post": "postmarket-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T11:40:23Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser",
-     "to": "assets/seedream/option-a-up.png"
-    },
-    {
-     "path": "coverTest.baseNote",
-     "from": null,
-     "to": "Seedream 5.5 i2i on the ×4 upscale of the reserved bookmark"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17-cover",
    "kind": "poster",
    "at": "2026-12-17T16:22:21Z",
@@ -341,6 +323,19 @@
      "path": "concepts[0].generated.model",
      "from": "dola-seedream-5-5-261028",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T02:10:18Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "coverTest.mode",
+     "from": "learn",
+     "to": "reimagine"
     }
    ]
   }
@@ -2580,19 +2575,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-19T00:53:55Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[2].line",
-     "from": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
-     "to": "Follow The Rupee Magazine"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T08:41:23Z",
@@ -2741,6 +2723,39 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T02:12:51Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": null,
+     "to": "#FFFFFF"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": null,
+     "to": "#3F6B3A"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": null,
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": null,
+     "to": "#9CCBEA"
+    }
+   ]
   }
  ],
  "Spacing": [
@@ -2871,17 +2886,6 @@
  ],
  "Cover typography": [
   {
-   "post": "premarket-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T03:42:22Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17-cover",
    "kind": "poster",
    "at": "2026-12-17T07:54:18Z",
@@ -2986,6 +2990,17 @@
      "path": "title",
      "from": "Chips surged. India opens up.",
      "to": "Chips surged. India's up."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T02:09:46Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -3219,17 +3234,6 @@
  ],
  "Sameness review": [
   {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:25:18Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:55:39Z",
@@ -3327,6 +3331,17 @@
      "path": "slides[1].rows[3].note",
      "from": "−5.44% vs previous close",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T02:29:06Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -5025,74 +5040,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T03:45:28Z",
-   "changed": 42,
-   "changes": [
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8231A"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": null,
-     "to": "#FFFFFF"
-    },
-    {
-     "path": "slides[2].chromeColors.swipe",
-     "from": null,
-     "to": "#F7F7F4"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#16379C"
-    },
-    {
-     "path": "slides[2].chromeColors.wm",
-     "from": null,
-     "to": "#F7F7F4"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#16379C"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#16379C"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T21:16:08Z",
@@ -5361,6 +5308,74 @@
      "path": "slides[7].copy[1]",
      "from": null,
      "to": "Essar Ports put a freight hub at Dadri; the next inland deal lands here."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T02:17:55Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "For Nifty investors, technology shares accounted for much of Friday's gains.",
+     "to": "For Nifty investors, technology shares outpaced the broad index."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EAF0F2"
+    },
+    {
+     "path": "slides[1].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[2].follow3[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the next US close and the open it sets."
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#23401F"
+    },
+    {
+     "path": "slides[2].palette.type",
+     "from": null,
+     "to": "#FAFAF7"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#EAF0F2"
+    },
+    {
+     "path": "slides[3].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#9CCBEA"
+    },
+    {
+     "path": "slides[4].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[4].picture.kind",
+     "from": "wild",
+     "to": "literal"
+    },
+    {
+     "path": "slides[4].picture.why",
+     "from": "Brent climbs and fuel buyers carry the cost",
+     "to": "Brent climbs and fuel carriers shoulder the higher cost"
     }
    ]
   }
@@ -6363,74 +6378,6 @@
  ],
  "Follow visible": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T03:45:28Z",
-   "changed": 42,
-   "changes": [
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8231A"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": null,
-     "to": "#FFFFFF"
-    },
-    {
-     "path": "slides[2].chromeColors.swipe",
-     "from": null,
-     "to": "#F7F7F4"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#16379C"
-    },
-    {
-     "path": "slides[2].chromeColors.wm",
-     "from": null,
-     "to": "#F7F7F4"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#16379C"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#16379C"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T21:16:08Z",
@@ -6582,6 +6529,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T02:17:55Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "For Nifty investors, technology shares accounted for much of Friday's gains.",
+     "to": "For Nifty investors, technology shares outpaced the broad index."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EAF0F2"
+    },
+    {
+     "path": "slides[1].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[2].follow3[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the next US close and the open it sets."
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#23401F"
+    },
+    {
+     "path": "slides[2].palette.type",
+     "from": null,
+     "to": "#FAFAF7"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#EAF0F2"
+    },
+    {
+     "path": "slides[3].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#9CCBEA"
+    },
+    {
+     "path": "slides[4].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[4].picture.kind",
+     "from": "wild",
+     "to": "literal"
+    },
+    {
+     "path": "slides[4].picture.why",
+     "from": "Brent climbs and fuel buyers carry the cost",
+     "to": "Brent climbs and fuel carriers shoulder the higher cost"
     }
    ]
   }
@@ -7725,39 +7740,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T04:17:38Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[0].title",
-     "from": "Chips surged. GIFT Nifty is up.",
-     "to": "Chips surged. Nifty may rise."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "For retail investors: GIFT Nifty, the Nifty futures traded abroad, signals a hig",
-     "to": "For retail investors: GIFT Nifty, Nifty futures traded abroad, signals a higher "
-    },
-    {
-     "path": "slides[2].fact",
-     "from": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended a second day of gains",
-     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains."
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "For holders of memory chips, Micron's weak outlook cooled the rally after the cl",
-     "to": "For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo"
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "A weaker rupee makes imports dearer; the chip rally sets the tone.",
-     "to": "For importers and travellers, a weaker rupee makes imports dearer; the chip rall"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T23:47:06Z",
@@ -7931,6 +7913,19 @@
      "path": "slides[0].sub",
      "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
      "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T02:14:58Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "On Friday, technology shares led the Nifty's gains, with Nifty IT up 1.35% again",
+     "to": "For Nifty investors, technology shares accounted for much of Friday's gains."
     }
    ]
   }
@@ -8263,24 +8258,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T18:00:10Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "Gold loans are 92% of Muthoot's loan book and 53% of IIFL's.",
-     "to": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
-     "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:12:05Z",
    "changed": 1,
    "changes": [
@@ -8377,6 +8354,19 @@
      "path": "slides[0].sub",
      "from": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen",
      "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T02:14:58Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "On Friday, technology shares led the Nifty's gains, with Nifty IT up 1.35% again",
+     "to": "For Nifty investors, technology shares accounted for much of Friday's gains."
     }
    ]
   }
@@ -9479,17 +9469,6 @@
   {
    "post": "premarket-2026-12-18-cover",
    "kind": "poster",
-   "at": "2026-12-18T04:05:26Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-18-cover",
-   "kind": "poster",
    "at": "2026-12-18T04:11:21Z",
    "changed": 3,
    "changes": [
@@ -9593,6 +9572,17 @@
    "post": "evening-2026-12-19-cover",
    "kind": "poster",
    "at": "2026-12-19T17:59:42Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T02:09:46Z",
    "changed": 0,
    "changes": [
     {
@@ -9925,6 +9915,74 @@
      "to": "Canada and India concluded talks on 12 Dec; signing is still ahead."
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T02:17:55Z",
+   "changed": 18,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "For Nifty investors, technology shares accounted for much of Friday's gains.",
+     "to": "For Nifty investors, technology shares outpaced the broad index."
+    },
+    {
+     "path": "slides[1].palette.ground",
+     "from": null,
+     "to": "#EAF0F2"
+    },
+    {
+     "path": "slides[1].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[2].follow3[0]",
+     "from": null,
+     "to": "Follow The Rupee Magazine for the next US close and the open it sets."
+    },
+    {
+     "path": "slides[2].palette.ground",
+     "from": null,
+     "to": "#23401F"
+    },
+    {
+     "path": "slides[2].palette.type",
+     "from": null,
+     "to": "#FAFAF7"
+    },
+    {
+     "path": "slides[3].palette.ground",
+     "from": null,
+     "to": "#EAF0F2"
+    },
+    {
+     "path": "slides[3].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[4].palette.ground",
+     "from": null,
+     "to": "#9CCBEA"
+    },
+    {
+     "path": "slides[4].palette.type",
+     "from": null,
+     "to": "#0E2433"
+    },
+    {
+     "path": "slides[4].picture.kind",
+     "from": "wild",
+     "to": "literal"
+    },
+    {
+     "path": "slides[4].picture.why",
+     "from": "Brent climbs and fuel buyers carry the cost",
+     "to": "Brent climbs and fuel carriers shoulder the higher cost"
+    }
+   ]
   }
  ],
  "Claims as sourced": [
@@ -10120,6 +10178,46 @@
      "path": "slides[4].dek",
      "from": "Investors who bought Atomberg shares at ₹127 saw ₹178.07 at the close of its fir",
      "to": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close."
+    }
+   ]
+  }
+ ],
+ "Reference image": [
+  {
+   "post": "premarket-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T02:09:53Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.mode",
+     "from": "reimagine",
+     "to": "learn"
+    },
+    {
+     "path": "mode",
+     "from": "replicate",
+     "to": "learn"
+    }
+   ]
+  }
+ ],
+ "Side-by-side": [
+  {
+   "post": "premarket-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T02:09:53Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.mode",
+     "from": "reimagine",
+     "to": "learn"
+    },
+    {
+     "path": "mode",
+     "from": "replicate",
+     "to": "learn"
     }
    ]
   }

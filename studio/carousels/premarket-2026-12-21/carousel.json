@@ -17,12 +17,12 @@
   "slides": [
     {
       "type": "cover",
+      "poster": "premarket-2026-12-21-cover",
       "slot": "signature",
       "kind": "signature",
       "kicker": "Pre-market",
       "label": "21 December · Open",
       "title": "The Nasdaq rose 1.92% for a third straight day.",
-      "sub": "US technology shares led Friday's gains.",
       "dek": "US shares extended their rally on Friday.",
       "tensionWord": "rose",
       "fact": "Nasdaq Composite rose 1.92% to 24,888.18 on 18 Dec (Yahoo close; wire print +1.93% to 24,892.04), a third straight up day; Nifty 50 closed 25,728.55 on 18 Dec, up 0.27% from 25,660.25.",
@@ -32,6 +32,13 @@
         "subject": "a white chalk doodle runner leaping off the third and highest of three real green ridges, a neon lime marker trail zig-zagging up all three from a doodle star, clear midday sky",
         "kind": "metaphor",
         "why": "a rally is a run: three up days are three ridges, the runner still going"
+      },
+      "chromeColors": {
+        "wm": "#000000",
+        "brand": "#000000",
+        "swipe": "#FFFFFF",
+        "wmBg": "#9CCBEA",
+        "swipeBg": "#3F6B3A"
       }
     },
     {
@@ -41,7 +48,7 @@
       "layout": "stack-top-left",
       "kicker": "The set-up",
       "heading": "Technology shares lead Nifty's Friday gains.",
-      "dek": "For Nifty investors, technology shares accounted for much of Friday's gains.",
+      "dek": "For Nifty investors, technology shares outpaced the broad index on Friday.",
       "fact": "Nifty 50 25,728.55, +0.27%; Nifty Bank 63,909.60, +0.52%; Nifty IT 32,692.70, +1.35%; up 0.27%, 0.52%, 1.35% vs prior close.",
       "who": "Nifty investors",
       "cite": "NSE-ALL",
@@ -67,7 +74,23 @@
           "value": "32,692.70",
           "change": "+1.35%"
         }
-      ]
+      ],
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-21/assets/seedream/slide-2.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-21/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E2433",
+        "brand": "#1D6B37",
+        "swipe": "#0E2433",
+        "wmBg": "#EAF0F2",
+        "swipeBg": "#EAF0F2"
+      },
+      "palette": {
+        "ground": "#EAF0F2",
+        "type": "#0E2433"
+      }
     },
     {
       "type": "clip",
@@ -75,8 +98,8 @@
       "kind": "metaphor",
       "layout": "split-vertical",
       "kicker": "The rally abroad",
-      "heading": "Wall Street extends its rally.",
-      "dek": "US stock owners saw another session of gains, setting the backdrop for Asia.",
+      "heading": "The S&P 500 and Dow rose on Friday.",
+      "dek": "Gains for US stock owners can support risk appetite when Asian markets reopen.",
       "follow": "own",
       "fact": "S&P 500 closed +1.48% at 7,302.03 (Yahoo 7,301.33, +1.46%); Dow +1.24% at 49,581.44; Nasdaq Composite +1.92% to 24,888.18 (Yahoo; wire +1.93% to 24,892.04). 18 December; third straight up day by Yahoo path.",
       "who": "US stock owners",
@@ -110,6 +133,25 @@
       "followCarrier": "the follow line set in lime type on the deep ridge-green panel below the photo, the far-shore figure facing it",
       "copy": [
         "Follow The Rupee Magazine for the next US close and the open it sets."
+      ],
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-21/assets/seedream/slide-3.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-21/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#FAFAF7",
+        "brand": "#D4F03C",
+        "swipe": "#FAFAF7",
+        "wmBg": "#23401F",
+        "swipeBg": "#23401F"
+      },
+      "palette": {
+        "ground": "#23401F",
+        "type": "#FAFAF7"
+      },
+      "follow3": [
+        "Follow The Rupee Magazine for the next US close and the open it sets."
       ]
     },
     {
@@ -119,7 +161,7 @@
       "layout": "stack-bottom",
       "kicker": "India on Friday",
       "heading": "Rupee ends Friday at a one-week low.",
-      "dek": "For rupee holders, a weaker currency raises the cost of dollar-priced imports.",
+      "dek": "A weaker rupee reduces the overseas purchasing power of rupee holders.",
       "fact": "Rupee closed at 92.3050 per US dollar on 18 Dec, a one-week low, little changed (F04); banks' liquidity deficit above Rs 3 trillion, first time in almost two years — single source (F06), kept off screen; India benchmark bond 7.2191% yield, from 7.2385% (F06).",
       "who": "rupee holders",
       "cite": "F06",
@@ -135,6 +177,22 @@
         "subject": "a real rupee coin lying on a gravel mountain path, a white chalk doodle line showing it rolled a short way downhill",
         "kind": "literal",
         "why": "the rupee ended Friday at a one-week low"
+      },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-21/assets/seedream/slide-4.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-21/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E2433",
+        "brand": "#1D6B37",
+        "swipe": "#0E2433",
+        "wmBg": "#EAF0F2",
+        "swipeBg": "#EAF0F2"
+      },
+      "palette": {
+        "ground": "#EAF0F2",
+        "type": "#0E2433"
       }
     },
     {
@@ -144,7 +202,7 @@
       "layout": "frame-in-frame",
       "kicker": "Oil",
       "heading": "Brent climbs, raising India's import costs.",
-      "dek": "Higher crude prices can squeeze margins for Indian fuel buyers.",
+      "dek": "Brent, the global oil benchmark, rose. Indian fuel buyers face higher dollar prices.",
       "fact": "Brent settled $90.01, +0.4% on 18 Dec (F10); cross-check Yahoo BZ=F 90.02 vs 89.66; WTI $81.25 single source (F10) omitted from screen. On-screen 90 is the $90.01 settle, inside this fact.",
       "who": "Indian fuel buyers",
       "cite": "F10",
@@ -158,8 +216,24 @@
       ],
       "picture": {
         "subject": "the doodle runner, smaller, carrying a real amber jerrycan up a steep green slope on a steeper lime trail",
-        "kind": "wild",
-        "why": "Brent climbs and fuel buyers carry the cost"
+        "kind": "literal",
+        "why": "Brent climbs and fuel carriers shoulder the higher cost"
+      },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-21/assets/seedream/slide-5.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-21/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E2433",
+        "brand": "#1D6B37",
+        "swipe": "#0E2433",
+        "wmBg": "#9CCBEA",
+        "swipeBg": "#9CCBEA"
+      },
+      "palette": {
+        "ground": "#9CCBEA",
+        "type": "#0E2433"
       }
     },
     {
@@ -169,20 +243,35 @@
       "layout": "frame-in-frame",
       "kicker": "Stocks reported",
       "heading": "Micron and Nike flag weakness in China.",
-      "dek": "For US stock owners, China's weakness reaches both chip demand and consumer spending.",
+      "dek": "For US stock owners, the reports show pressure on chip demand and spending in China. Indian investors can watch for spillovers to technology and consumer shares.",
       "fact": "Micron: Q1 earnings beat, flagged US export controls, China weakness, data-centre spending; Nike: missed Q2 revenue estimates, steep China sales slump — reported by one outlet (F01, F07); no Indian stock effect claimed.",
       "who": "US stock owners",
       "cite": "F07",
       "block": "bullets",
       "bullets": [
         "**Micron** beat Q1 estimates but flagged US chip export controls and China weakness",
-        "**Nike** missed Q2 revenue estimates with a steep fall in China sales",
-        ""
+        "**Nike** missed Q2 revenue estimates with a steep fall in China sales"
       ],
       "picture": {
         "subject": "an unbranded memory stick and an unbranded running shoe resting on a flat trail rock, a small white doodle droop line over each",
         "kind": "literal",
         "why": "a chip maker and a shoemaker, both flagging China weakness"
+      },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-21/assets/seedream/slide-6.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-21/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E2433",
+        "brand": "#1D6B37",
+        "swipe": "#0E2433",
+        "wmBg": "#EAF0F2",
+        "swipeBg": "#EAF0F2"
+      },
+      "palette": {
+        "ground": "#EAF0F2",
+        "type": "#0E2433"
       }
     },
     {
@@ -192,19 +281,35 @@
       "layout": "corner-stack",
       "kicker": "What to watch",
       "heading": "US publishes inflation data on Wednesday.",
-      "dek": "For investors, the release offers a fresh signal on US interest rates.",
+      "dek": "For investors, higher-than-expected inflation could push US rate cuts further away.",
       "fact": "US PCE (Personal Consumption Expenditures) inflation for November due Wednesday 23 Dec (F05, F10); core PCE expectations 3.3% y/y (F05) — single source, drop 3.3% from screen; no US CPI this week verified.",
       "who": "investors",
       "cite": "F01",
       "block": "bullets",
       "bullets": [
         "**Wednesday 23 Dec**: US PCE (Personal Consumption Expenditures) inflation for November",
-        "**For investors**: the Federal Reserve, America's central bank, watches PCE prices most closely"
+        "America's central bank, the Federal Reserve, watches PCE prices when setting interest rates."
       ],
       "picture": {
         "subject": "a real wooden trail signpost on a ridge under clear sky, blank boards for typeset dates, the lime trail leading to it",
         "kind": "literal",
         "why": "the next marker on the route: US inflation data on Wednesday"
+      },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-21/assets/seedream/slide-7.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-21/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E2433",
+        "brand": "#1D6B37",
+        "swipe": "#0E2433",
+        "wmBg": "#DCE6EA",
+        "swipeBg": "#DCE6EA"
+      },
+      "palette": {
+        "ground": "#DCE6EA",
+        "type": "#0E2433"
       }
     },
     {
@@ -223,7 +328,23 @@
         "kind": "metaphor",
         "why": "pausing before the next leg"
       },
-      "line": "See how oil and US rates shape India's market."
+      "line": "Track the next oil and inflation updates with us.",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-21/assets/seedream/slide-8.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-21/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E2433",
+        "brand": "#1D6B37",
+        "swipe": "#0E2433",
+        "wmBg": "#EAF0F2",
+        "swipeBg": "#EAF0F2"
+      },
+      "palette": {
+        "ground": "#EAF0F2",
+        "type": "#0E2433"
+      }
     }
   ],
   "acronyms": [
@@ -233,6 +354,29 @@
     "artwork": "bm-20261207-172447-shots-12-premarket-2026-12-21",
     "mode": "reimagine",
     "strategy": "studio/carousels/premarket-2026-12-21/cover-strategy.md",
-    "pick": "a"
+    "pick": "a",
+    "seedreamAsset": "studio/posters/premarket-2026-12-21-cover/assets/seedream/option-a.png",
+    "lineage": {
+      "editorArt": "studio/editor-assets/premarket-2026-12-21/cover-bm-20261207-172447-shots-12-premarket-2026-12-21.jpg",
+      "editorArtSha256": "31ca7628bf1f72055b80ba3d366450e7ed8c65184ab2b44ddc071c4ca7a503db",
+      "crop": {
+        "x": [
+          45,
+          360
+        ],
+        "y": [
+          1268,
+          1662
+        ],
+        "of": [
+          1028,
+          2000
+        ]
+      },
+      "cropFile": "studio/posters/premarket-2026-12-21-cover/assets/funrun-ref.png",
+      "ref": "studio/posters/premarket-2026-12-21-cover/assets/funrun-ref-x4.png",
+      "upscale": "engine/upscale.py --scale 4 (Real-ESRGAN x4plus, 315x394 -> 1260x1576)"
+    },
+    "model": "dola-seedream-5-5-261028"
   }
 }

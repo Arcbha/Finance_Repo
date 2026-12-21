@@ -620,6 +620,49 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-21-cover",
+   "kind": "poster",
+   "title": "The Nasdaq rose 1.92% for a third straight day.",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/premarket-2026-12-21-cover.jpg",
+     "full": "studio/posters/premarket-2026-12-21-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-21T02:10:18Z",
+   "created": "2026-12-21",
+   "cost": {
+    "session_pct": 15.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 15.0,
+      "weekly_pct": 1.0,
+      "minutes": 5.7
+     }
+    },
+    "tokens": {
+     "input": 92,
+     "output": 31926,
+     "cache_read": 4265227,
+     "cache_write": 234321,
+     "total": 4531566
+    },
+    "minutes": 5.7,
+    "failovers": 0,
+    "finished": "2026-12-21T02:24:21+00:00",
+    "kind": "premarket"
+   }
+  },
+  {
    "slug": "evening-2026-12-19",
    "kind": "carousel",
    "title": "Essar Ports wins its first inland hub at Dadri",

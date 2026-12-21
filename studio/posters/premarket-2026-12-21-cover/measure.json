@@ -1,0 +1,181 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "21 December · Open",
+   "px": 28,
+   "l": 108,
+   "r": 389.046875,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 0,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The Nasdaq",
+   "px": 100,
+   "l": 108,
+   "r": 600,
+   "t": 236,
+   "b": 336,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "rose 1.92%",
+   "px": 100,
+   "l": 108,
+   "r": 560,
+   "t": 334,
+   "b": 434,
+   "cite": "F07 · Nasdaq Composite +1.92% to 24,888.18 on 18 Dec (Yahoo close)",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "for a third",
+   "px": 100,
+   "l": 108,
+   "r": 510.5,
+   "t": 432,
+   "b": 532,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "straight day.",
+   "px": 100,
+   "l": 108,
+   "r": 625.5,
+   "t": 530,
+   "b": 630,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "US shares extended",
+   "px": 44,
+   "l": 108,
+   "r": 525.09375,
+   "t": 648,
+   "b": 699.90625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.18,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "their rally on Friday.",
+   "px": 44,
+   "l": 108,
+   "r": 518.328125,
+   "t": 700,
+   "b": 751.90625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.18,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a.png",
+   "nat": [
+    1280,
+    1600
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.84,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 108,
+   "r": 600,
+   "t": 226,
+   "b": 346,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.25
+  },
+  {
+   "l": 108,
+   "r": 560,
+   "t": 324,
+   "b": 444,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.25
+  },
+  {
+   "l": 108,
+   "r": 510.5,
+   "t": 422,
+   "b": 542,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.25
+  },
+  {
+   "l": 108,
+   "r": 625.5,
+   "t": 520,
+   "b": 640,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.25
+  }
+ ],
+ "readerIssues": []
+}

@@ -2945,5 +2945,48 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "premarket-2026-12-21-cover": {
+  "date": "2026-12-21",
+  "title": "The Nasdaq rose 1.92% for a third straight day.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-21",
+  "story": "US shares rose for a third straight session on Friday 18 Dec: Nasdaq Composite +1.92% to 24,888.18 (S&P 500 +1.48%, Dow +1.24%), while Nifty 50 closed up just 0.27% at 25,728.55 and Brent settled above $90 and the rupee ended at a one-week low.",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "chalk doodle figure leaping off the third of three real green ridges, two crests ticked, neon lime marker trail zig-zagging up all three",
+   "copy column set on the open sky band, label at top-left, claim and dek stacked left of the runner"
+  ],
+  "newMove": "chalk doodle runner leaping off the third of three photographed green ridges, two crests ticked, lime marker trail up all three",
+  "palette": {
+   "ground": [
+    "#EAF0F2",
+    "#DCE6EA",
+    "#9CCBEA"
+   ],
+   "base": "#EAF0F2",
+   "type": "#0E2433",
+   "type_soft": "#4D5B63",
+   "accent": "#D4F03C",
+   "accent_text": "#1D6B37",
+   "accent_hi": "#E8731A",
+   "counter": "#3F6B3A",
+   "counter_hi": "#23401F",
+   "gain": "#1D6B37",
+   "loss": "#A3271C"
+  },
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Inter"
+  },
+  "references": [
+   "bm-20261207-172447-shots-12-premarket-2026-12-21"
+  ],
+  "file": "studio/posters/premarket-2026-12-21-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

@@ -1,0 +1,86 @@
+{
+  "export": "1e563ab55166a61eb3057d0cca460ed7e1ae07e17d9cf7051a027fa3879373d1",
+  "reader": "sonnet",
+  "at": "2026-12-21T02:24:21+00:00",
+  "what": "US stocks (Nasdaq, S&P 500, Dow) rose on Friday while India's Nifty indices also gained, the rupee fell to a one-week low and Brent crude rose to $90.01.",
+  "why": "The slides give no cause for the US rally. They say Micron and Nike flagged China weakness, oil is pushing up India's import costs, and US PCE inflation data due on Wednesday could affect rate cuts.",
+  "soWhat": "A strong US close could support risk appetite when Asian markets reopen, but a weak rupee, costlier oil and the US inflation data are things to watch.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "The Nasdaq rose 1.92% for a third straight day.",
+      "why": "Slide 1 reads as a Nasdaq rise on Friday. The Nifty figures on slide 2 are labelled as Friday's gains, but the later slides never say which day each close belongs to. The cover also sits above 'US shares extended their rally on Friday', which only partly separates the days."
+    },
+    {
+      "slide": 1,
+      "line": "US shares extended their rally on Friday.",
+      "why": "The subtitle text is overlapped by small white marks (a tick or arrow shape over 'their' and 'Friday'), which hurts legibility."
+    },
+    {
+      "slide": 2,
+      "line": "For Nifty investors, technology shares outpaced the broad index on Friday.",
+      "why": "'Nifty investors' is an odd phrase, and 'the broad index' is not named."
+    },
+    {
+      "slide": 2,
+      "line": "Nifty 50 vs prior close 25,728.55 +0.27%",
+      "why": "The label says 'vs prior close', but the big number is the level and the % is the change, with no date given. It is unclear whether this is Friday's close or a pre-market figure."
+    },
+    {
+      "slide": 3,
+      "line": "['Follow The Rupee Magazine for the next US close and the open it sets.']",
+      "why": "The line is wrapped in raw list brackets and quote marks, so it looks like a code or formatting leak. 'the open it sets' is also vague."
+    },
+    {
+      "slide": 3,
+      "line": "Gains for US stock owners can support risk appetite when Asian markets reopen.",
+      "why": "It never says whether India is included in 'Asian markets', and the slide gives no cause for the rise."
+    },
+    {
+      "slide": 4,
+      "line": "Rupee per US dollar, 18 Dec close 92.3050",
+      "why": "There is no comparison figure, so the reader can't tell how weak a one-week low is. The slide also says 'ends Friday' while the figure is labelled 18 Dec, so the date label is inconsistent."
+    },
+    {
+      "slide": 4,
+      "line": "A weaker rupee reduces the overseas purchasing power of rupee holders.",
+      "why": "It is a generic dictionary-style sentence. It doesn't say what it means for the investor, such as costlier imports or foreign stocks."
+    },
+    {
+      "slide": 5,
+      "line": "Brent climbs, raising India's import costs. / $90.01 +0.4%",
+      "why": "A 0.4% move is tiny for a headline that says 'climbs, raising import costs'. The date is 18 Dec while other slides say Friday, and 'Brent' is only explained in the sub-line."
+    },
+    {
+      "slide": 6,
+      "line": "Micron and Nike flag weakness in China.",
+      "why": "Micron 'beat Q1 estimates' but the headline says weakness, so the jump is not set up. Nike and Micron are not linked to the US rally or to India beyond 'watch for spillovers', and the picture (a USB stick and a shoe) has to be decoded."
+    },
+    {
+      "slide": 6,
+      "line": "Indian investors can watch for spillovers to technology and consumer shares.",
+      "why": "It names no specific Indian stocks and gives no figure, so it is vague."
+    },
+    {
+      "slide": 7,
+      "line": "Wednesday 23 Dec: US PCE (Personal Consumption Expenditures) inflation for November",
+      "why": "The slide says nothing about what level of inflation is expected, so 'higher-than-expected' has no baseline."
+    },
+    {
+      "slide": 8,
+      "line": "Track the next oil and inflation updates with us.",
+      "why": "The follow line says 'signal on rates and oil', but the slides never gave a clear rates signal, and the rupee and Nifty are not mentioned."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine call",
+      "why": "The follow call appears on slide 3 and again on slide 8 with a similar wording and nothing new."
+    }
+  ],
+  "score": 3
+}

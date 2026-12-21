@@ -2,13 +2,13 @@
  "id": "engine-colour-plan-followed",
  "kind": "engine",
  "gate": "Colour plan followed",
- "why": "'Colour plan followed' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, evening-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3 ground #DDE7E9 ≠ plan #F6E7B8",
+ "why": "'Colour plan followed' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, premarket-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: no palette.ground; slide 3: no palette.ground; slide 4: no palette.ground; slide 5: no palette.ground; slide 6: no palette.ground; slide 7: no palette.",
  "posts": [
   "evening-2026-12-18",
-  "evening-2026-12-19"
+  "premarket-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-19T08:42:16Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T18:16:58Z"
+ "updated": "2026-12-21T02:16:14Z"
 }

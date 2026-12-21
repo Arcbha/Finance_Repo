@@ -2,16 +2,16 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 5 posts (midday-2026-12-18, postmarket-2026-12-18, midday-2026-12-19, evening-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: hero→body gap 27 px < 28 — “hub at Dadri” → “Essar Ports gets a lette”",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 5 posts (postmarket-2026-12-18, midday-2026-12-19, evening-2026-12-19, premarket-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: lines overlap (-12 px) “The Nasdaq” / “rose 1.92%”; slide 1: lines overlap (-12 px) “rose 1.92%” / “for a third”; slide 1: heading→body gap 18 px < 32 ",
  "posts": [
-  "premarket-2026-12-17",
   "midday-2026-12-18",
   "postmarket-2026-12-18",
   "midday-2026-12-19",
-  "evening-2026-12-19"
+  "evening-2026-12-19",
+  "premarket-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T18:42:24Z"
+ "updated": "2026-12-21T02:29:06Z"
 }

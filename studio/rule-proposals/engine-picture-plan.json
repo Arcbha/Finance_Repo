@@ -1,0 +1,14 @@
+{
+ "id": "engine-picture-plan",
+ "kind": "engine",
+ "gate": "Picture plan",
+ "why": "'Picture plan' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, premarket-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 5: `picture` {subject, kind (document|leader|literal|market|metaphor|place|product), why} missing",
+ "posts": [
+  "evening-2026-12-18",
+  "premarket-2026-12-21"
+ ],
+ "status": "pending",
+ "created": "2026-12-21T02:13:55Z",
+ "action": "file an engine request in studio/requests.md for the next maintenance session",
+ "updated": "2026-12-21T02:16:14Z"
+}
