@@ -1,30 +1,67 @@
 {
- "id": "menu-evening-2026-12-21",
- "started": "2026-12-21T13:09:45Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-21T13:09:45Z",
-   "note": "/deepdive-menu evening 2026-12-21"
-  },
-  {
-   "stage": "gather",
-   "at": "2026-12-21T13:10:00Z"
-  },
-  {
-   "stage": "draft-menu",
-   "at": "2026-12-21T13:12:46Z"
+  "id": "menu-evening-2026-12-21",
+  "started": "2026-12-21T13:09:45Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-21T13:09:45Z",
+      "note": "/deepdive-menu evening 2026-12-21"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-21T13:10:00Z"
+    },
+    {
+      "stage": "draft-menu",
+      "at": "2026-12-21T13:12:46Z"
+    },
+    {
+      "stage": "desk-picks",
+      "at": "2026-12-21T13:12:56Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-21T13:15:20Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-21T13:15:30Z"
+    }
+  ],
+  "command": "/deepdive-menu evening 2026-12-21",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-21T13:15:30Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "desk-editor",
+  "progress": "picks",
+  "heartbeat": "2026-12-21T13:15:11Z",
+  "cost": {
+    "session_pct": 8.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 8.0,
+        "weekly_pct": 1.0,
+        "minutes": 2.9
+      }
+    },
+    "tokens": {
+      "input": 131545,
+      "output": 28226,
+      "cache_read": 1351725,
+      "cache_write": 104790,
+      "total": 1616286
+    },
+    "minutes": 2.9,
+    "failovers": 0,
+    "finished": "2026-12-21T13:12:54+00:00",
+    "kind": "menu"
   }
- ],
- "command": "/deepdive-menu evening 2026-12-21",
- "pipeline": "carousel",
- "status": "open",
- "stage": "draft-menu",
- "next": "desk-editor picks, then jobs.py done",
- "updated": "2026-12-21T13:12:46Z",
- "branch": "main",
- "where": "github",
- "agent": "",
- "progress": "",
- "heartbeat": "2026-12-21T13:12:35Z"
 }
