@@ -1,0 +1,29 @@
+{
+ "id": "evening-2026-12-21",
+ "started": "2026-12-21T14:08:10Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-21T14:08:10Z",
+   "note": "/deepdive evening 2026-12-21"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-21T14:08:18Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-21T14:10:22Z"
+  }
+ ],
+ "command": "/deepdive evening 2026-12-21",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "facts",
+ "next": "Verify Belrise acquisition facts",
+ "updated": "2026-12-21T14:10:22Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "storyteller",
+ "progress": "1/8"
+}

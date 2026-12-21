@@ -1,0 +1,21 @@
+{
+  "currency": "INR",
+  "series": {
+    "BELRISE": {
+      "display": "Belrise Industries",
+      "points": [
+        {"date": "2026-12-17", "close": 240.44},
+        {"date": "2026-12-18", "close": 242.23},
+        {"date": "2026-12-21", "close": 279.67}
+      ]
+    }
+  },
+  "checks": [
+    {"symbol": "BELRISE", "date": "2026-12-17", "nse": 240.44, "yahoo": 240.44},
+    {"symbol": "BELRISE", "date": "2026-12-18", "nse": 242.23, "yahoo": 242.23},
+    {"symbol": "BELRISE", "date": "2026-12-21", "nse": 279.67, "yahoo": 279.67}
+  ],
+  "figures": {
+    "BELRISE 21 Dec": {"open": 258.02, "high": 283.40, "low": 250.00, "close": 279.67, "previousClose": 242.23, "volume": 159433591, "previousVolume": 1604244, "nse": "sec_bhavdata_full_21122026.csv / 18122026.csv", "yahoo": "BELRISE.NS chart 1mo 1d"}
+  }
+}
