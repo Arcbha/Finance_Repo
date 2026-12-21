@@ -1,0 +1,49 @@
+{
+ "id": "flow-2026-12-21",
+ "started": "2026-12-21T06:09:13Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-21T06:09:13Z",
+   "note": "/flowviz 2026-12-21"
+  },
+  {
+   "stage": "topic",
+   "at": "2026-12-21T06:12:56Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-21T06:24:28Z"
+  },
+  {
+   "stage": "build",
+   "at": "2026-12-21T06:25:05Z",
+   "note": "locked corrected EBITDA; look B"
+  },
+  {
+   "stage": "build",
+   "at": "2026-12-21T06:27:25Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-21T06:29:59Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-21T06:31:05Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-21T06:31:05Z"
+  }
+ ],
+ "command": "/flowviz 2026-12-21",
+ "pipeline": "reel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-21T06:31:05Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
+}

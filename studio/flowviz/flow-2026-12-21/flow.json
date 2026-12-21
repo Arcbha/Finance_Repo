@@ -1,0 +1,398 @@
+{
+ "id": "flow-2026-12-21",
+ "about": "Maruti Suzuki India Ltd consolidated Q2 FY27 (quarter ended 30 Sep 2026), unaudited, INR million. Every ₹100 of revenue split into materials & stock, staff, other running costs and operating earnings; look B.",
+ "theme": "lora",
+ "grammar": "split",
+ "orientation": "v",
+ "fps": 30,
+ "seconds": 6.25,
+ "scale": 2.59,
+ "palette": {
+  "bg": "#fbf7f1",
+  "ink": "#1a1716",
+  "marker": "#f7d353",
+  "green": {
+   "bar": "#23926d",
+   "band": "#bbddd2",
+   "dash": "#5f9c88",
+   "text": "#23926d"
+  },
+  "red": {
+   "bar": "#d04537",
+   "band": "#efc2bf",
+   "dash": "#c27b78",
+   "text": "#d04537"
+  },
+  "blue": {
+   "bar": "#3e75d4",
+   "band": "#c3d3f0",
+   "dash": "#6f8dc7"
+  },
+  "blue2": {
+   "bar": "#b0c5eb",
+   "band": "#d1def4",
+   "dash": "#8fa6d2"
+  },
+  "yellow": {
+   "bar": "#f1c83f",
+   "band": "#fae9bc",
+   "dash": "#d2b255"
+  },
+  "dark": {
+   "bar": "#454545",
+   "band": "#c9c9c9",
+   "dash": "#8a8a8a"
+  },
+  "lgrey": {
+   "bar": "#c3bfb7",
+   "band": "#e2ddda",
+   "dash": "#aaa59f"
+  }
+ },
+ "styles": {
+  "subtitle": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 13.5,
+   "i": 0
+  },
+  "takeaway": {
+   "f": "FV Inter",
+   "w": 800,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 10.1,
+   "i": 0
+  },
+  "top": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 30,
+   "lh": 1.1
+  },
+  "topNote": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 13.1,
+   "lh": 1.3
+  },
+  "bot": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 25.3,
+   "lh": 1.1
+  },
+  "botName": {
+   "f": "FV Inter",
+   "w": 600,
+   "s": 13.2,
+   "lh": 1.25
+  },
+  "botNote": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 9.6,
+   "lh": 1.25
+  },
+  "brandA": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 9
+  },
+  "brandL": {
+   "f": "FV Lora",
+   "w": 700
+  }
+ },
+ "title": {
+  "text": "For every ₹100 Maruti\nsells, only **__₹8.9__**\nis operating earnings",
+  "x": 44,
+  "y": 128,
+  "o": {
+   "s": 48,
+   "lh": 0.98
+  },
+  "hlFrom": 32,
+  "hlTo": 60
+ },
+ "subtitle": {
+  "text": "₹100 of consolidated revenue · Q2 FY27 (quarter ended 30 Sep 2026)\nOperating earnings = before interest, depreciation and tax",
+  "x": 44,
+  "y": 282,
+  "o": {
+   "s": 13.0
+  }
+ },
+ "columns": [
+  {
+   "id": "T",
+   "pos": 420,
+   "thick": 8,
+   "align": "start",
+   "start": 170,
+   "gap": 20,
+   "labelSide": "above",
+   "labelGapX": 8
+  },
+  {
+   "id": "M",
+   "pos": 520,
+   "thick": 8,
+   "align": "start",
+   "start": 170
+  },
+  {
+   "id": "B",
+   "pos": 840,
+   "thick": 8,
+   "align": "justify",
+   "start": 46,
+   "end": 674,
+   "labelSide": "below",
+   "labelGapX": 0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rev",
+   "col": "T",
+   "value": 100,
+   "color": "dark",
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "top"
+     }
+    ],
+    [
+     {
+      "t": "of sales",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100,
+   "hub": true,
+   "segmented": "in",
+   "labelSide": "left",
+   "labelGap": 8,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "of revenue",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mat",
+   "col": "B",
+   "value": 76.1,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹76.1",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Materials & stock",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "parts, steel, dealer stock change",
+      "s": "botNote"
+     }
+    ]
+   ],
+   "labelUnit": 1,
+   "labelSide": "below",
+   "labels": []
+  },
+  {
+   "id": "staff",
+   "col": "B",
+   "value": 4.4,
+   "color": "blue2",
+   "label": [
+    [
+     {
+      "t": "₹4.4",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Staff",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "wages & salaries",
+      "s": "botNote"
+     }
+    ]
+   ],
+   "labelUnit": 1,
+   "labelSide": "below"
+  },
+  {
+   "id": "other",
+   "col": "B",
+   "value": 10.6,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹10.6",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "net of own-use assets",
+      "s": "botNote"
+     }
+    ]
+   ],
+   "labelUnit": 1,
+   "labelSide": "below"
+  },
+  {
+   "id": "ebitda",
+   "col": "B",
+   "value": 8.9,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹8.9",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Operating",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "earnings",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "before int., dep. & tax",
+      "s": "botNote"
+     }
+    ]
+   ],
+   "labelUnit": 1,
+   "labelSide": "below"
+  }
+ ],
+ "links": [
+  {
+   "from": "rev",
+   "to": "hub",
+   "value": 100
+  },
+  {
+   "from": "hub",
+   "to": "mat",
+   "value": 76.1
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 4.4
+  },
+  {
+   "from": "hub",
+   "to": "other",
+   "value": 10.6
+  },
+  {
+   "from": "hub",
+   "to": "ebitda",
+   "value": 8.9
+  }
+ ],
+ "particles": {
+  "speed": 45,
+  "len": 11,
+  "thick": 2.4,
+  "density": 1.4
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "A year ago it kept ₹12.0 per ₹100 — less room to absorb costs",
+  "source": "Source: Maruti Suzuki consolidated Q2 FY27 results p.5 (INR mn) · financialfilings.com · stocksigma.ai",
+  "x": 44,
+  "y": 1008,
+  "sourceDy": 31
+ },
+ "brand": {
+  "x": 548,
+  "y": 1040,
+  "r": 16,
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ],
+  "letter": "R"
+ },
+ "look": "B",
+ "topic": {
+  "subject": "Maruti Suzuki",
+  "side": "company"
+ },
+ "sources": [
+  {
+   "name": "Maruti Suzuki India Ltd · unaudited consolidated financial results, quarter ended 30 September 2026, statement p. 5 (INR million)",
+   "url": "https://www.marutisuzuki.com/content/dam/arena-eds/corporate/pdf/company-reports/2026-2027/unaudited-financial-results-for-the-quarter-ended-30th-september-2026.pdf#page=5",
+   "figures": "Q2 FY27 / Q2 FY26: revenue 533,555 / 423,442; total expenses 506,190 / 390,184; depreciation 19,599 / 17,030; finance 677 / 572. Materials 374,885 + net stock 59,410 − 28,392 = 405,903; staff 23,505; other operating costs 58,086 − own-use assets 1,580 = 56,506. Operating earnings 47,641 / 50,860 = ₹8.9 / ₹12.0 per ₹100."
+  },
+  {
+   "name": "financialfilings.com · Maruti Suzuki India Ltd interim quarterly report 2026 (independent transcription, same rows)",
+   "url": "https://financialfilings.com/filings/maruti-suzuki-india-ltd/interim-quarterly-report/2026/74783947/",
+   "figures": "Same statement rows transcribed independently: revenue 533,555 / 423,442; total expenses 506,190 / 390,184; depreciation 19,599 / 17,030; finance 677 / 572 — agrees with the company PDF page 5 on every row."
+  },
+  {
+   "name": "stocksigma.ai · MARUTI announcements (Q2 FY27 EBITDA 47,641 and margin 8.9%, down 308 bps)",
+   "url": "https://stocksigma.ai/company/MARUTI/announcements",
+   "figures": "EBITDA 47,641, margin 8.9%, down 308 bps year on year — confirms the ₹8.9 per ₹100 plotted band."
+  }
+ ],
+ "bandAlpha": null,
+ "free": null,
+ "tolerance": 0.006
+}

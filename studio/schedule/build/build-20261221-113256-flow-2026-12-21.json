@@ -5,10 +5,15 @@
   "item": "2026-12-21-flowviz",
   "prefer": "main",
   "added": "2026-12-21T11:32:56+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-21T11:33:02+05:30",
   "started": "2026-12-21T11:37:46+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS · flowviz · look B · checks ✓ · colour gate ✓ · layout ✓ · loop ✓",
+  "preview": "studio/previews/flow-2026-12-21.mp4",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-21T12:01:23+05:30"
 }
