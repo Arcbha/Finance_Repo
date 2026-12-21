@@ -125,3 +125,18 @@ def test_leads_fresh_compact_and_only_once(tmp_path, monkeypatch):
     post.mkdir(parents=True)
     (post / "notes.md").write_text("already verified")
     assert not trial_start.leads(SLUG, "", now)
+
+
+@pytest.mark.parametrize("trial,rc,marker,parked", [(1, 1, False, False), (1, 75, True, True), (0, 1, True, False)])
+def test_quota_handoff(tmp_path, trial, rc, marker, parked):
+    script = Path(__file__).with_name("planner_studio_run.sh").read_text()
+    handoff = script.split("    claude-sonnet)", 1)[1].split("      # stages run", 1)[0]
+    park = script[script.rindex('if [ "$rc" -eq 75 ]; then'):].split('if [ "$rc" -eq 0 ]; then', 1)[0]
+    reset = tmp_path / "codex_studio_reset"
+    reset.write_text("2026-12-22T02:30:00+00:00")
+    code = f'trial={trial}; CLAUDE_TOKEN_A=fake; resets=("$(cat /tmp/codex_studio_reset)")\n'
+    code += f'for planner in claude-sonnet; do\n{handoff}\nrc={rc}\ndone\n{park}'
+    result = subprocess.run(["bash", "-uc", code.replace("/tmp/", str(tmp_path) + "/")])
+    assert result.returncode == (75 if parked else 0)
+    assert reset.exists() == marker
+    assert (tmp_path / "planner_parked").exists() == parked
