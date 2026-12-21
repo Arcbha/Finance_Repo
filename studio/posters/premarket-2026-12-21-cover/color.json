@@ -1,0 +1,98 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "US up for a third straight day (Nasdaq +1.92%, S&P 500 +1.48%, Dow +1.24%); India barely up on Friday (Nifty 50 +0.27%, Nifty IT +1.35%); Brent settled $90.01. One bright climbing colour (neon lime marker trail) for the run, gain green on figures that rose, amber only for oil",
+  "news": "Pre-market 21 December: Wall Street's technology-led rally ran a third day; a quiet Indian Friday; oil and US inflation data on Wednesday as the backdrop",
+  "brand": "no company colours (no Nasdaq blue, no Micron blue, no Nike orange); the editor's bookmark 20261207-172447-shots-12 (FunRun: white imperfect doodle runner over a real green mountain photo, neon lime marker trail, clear sky blue) lends sky blue, mountain green, chalk-white doodle and the neon lime line; its lime is pushed to a marker neon, its sky kept clear and daylight",
+  "sector": "the rally = the neon lime trail (art only, never text on light grounds); gains = gain green; oil = amber (slide 5 only); India and type = deep ink on pale cloud paper",
+  "moment": "pre-market, no dawn and no sunrise: flat clear midday daylight on the hills, no sun disk, no warm horizon",
+  "hook_word": "ROSE / third straight day: the claim in ink on clear sky; the neon lime trail is the brightest thing in the frame and leads the eye to the runner"
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0008",
+   "p0015",
+   "p0012"
+  ],
+  "how": "p0008 gave the sky and ink: 8ECAE6 deepened and cleared to sky 9CCBEA, 023047 cooled and darkened to ink 0E2433, FB8500 muted to amber E8731A (oil only). p0015 gave the hills and the line: 386641 lifted to ridge 3F6B3A, darkened to ridge_deep 23401F, A7C957 pushed to marker-neon lime D4F03C; 6A994E retuned to gain text 1D6B37. p0012 E5E5E5 cooled to cloud paper EAF0F2 (no cream). paper2 DCE6EA, soft 4D5B63, chalk FAFAF7 and loss A3271C are mine. Reshaped, not copied."
+ },
+ "theme": "funrun-sky-ridge-lime",
+ "accent": "#D4F03C",
+ "accent_text": "#1D6B37",
+ "accent_hi": "#E8731A",
+ "counter": "#3F6B3A",
+ "counter_hi": "#23401F",
+ "gain": "#1D6B37",
+ "loss": "#A3271C",
+ "ground": [
+  "#EAF0F2",
+  "#DCE6EA",
+  "#9CCBEA"
+ ],
+ "base": "#EAF0F2",
+ "type": "#0E2433",
+ "type_soft": "#4D5B63",
+ "plate": "#FAFAF7",
+ "tint": "#DCE6EA",
+ "scrim": "rgba(234,240,242,0.94)",
+ "hairline": "rgba(14,36,51,0.16)",
+ "roles": {
+  "paper": {"hex": "#EAF0F2", "role": "main reading ground (pale cloud): slides 2, 4, 6, 8; ink 13.8:1, soft 6.1:1, gain 5.7:1, loss 6.4:1"},
+  "paper2": {"hex": "#DCE6EA", "role": "second light: slide 7, table bands, panels; ink 12.5:1, gain 5.2:1"},
+  "sky": {"hex": "#9CCBEA", "role": "the clear sky in art; cover a text zone and slide 5 ground; ink 9.2:1 (claim and dek only in ink on sky; never gain/soft text on sky)"},
+  "ridge": {"hex": "#3F6B3A", "role": "the photographed mountain green in art; chart bars on paper"},
+  "ridge_deep": {"hex": "#23401F", "role": "slide 3 ground (chalk type 11.0:1, lime follow footer 8.9:1); shaded valleys in art"},
+  "lime": {"hex": "#D4F03C", "role": "the neon marker trail in art, chart highlight on ridge_deep; text only on ridge_deep (8.9:1), never on light grounds (1.1:1)"},
+  "chalk": {"hex": "#FAFAF7", "role": "the white imperfect doodle runner and doodles in art; type on ridge_deep; plates"},
+  "ink": {"hex": "#0E2433", "role": "all type on light grounds and on sky; doodle outline where needed"},
+  "soft": {"hex": "#4D5B63", "role": "secondary type on paper only: baselines, sources (6.1:1)"},
+  "gain": {"hex": "#1D6B37", "role": "signed + figures on paper/paper2 (Nasdaq, S&P 500, Dow, Nifty 50, Nifty Bank, Nifty IT, Brent +0.4%)"},
+  "amber": {"hex": "#E8731A", "role": "oil only: the jerrycan/barrel paint in slide 5 art and its one bar; art and bars only, never text (2.6:1 on paper)"},
+  "loss": {"hex": "#A3271C", "role": "reserved: a negative signed figure if one is ever printed; today none is planned"}
+ },
+ "chrome": {
+  "paper": {"wordmark": "#0E2433", "swipe": "#0E2433"},
+  "paper2": {"wordmark": "#0E2433", "swipe": "#0E2433"},
+  "sky": {"wordmark": "#0E2433", "swipe": "#0E2433"},
+  "ridge_deep": {"wordmark": "#FAFAF7", "swipe": "#FAFAF7"},
+  "note": "chrome sits on flat sky or paper, never over the runner, the trail or a ridge line; 10th-percentile pixel under the wordmark >= 3:1"
+ },
+ "slides": {
+  "1": {"ground": "#9CCBEA", "type": "#0E2433", "note": "a: claim, date label and dek in ink on clear still sky; runner chalk, trail lime, hills ridge. c: see cover-strategy.md"},
+  "2": {"ground": "#EAF0F2", "type": "#0E2433", "note": "market moves: signed % in gain, three hill-trail bars ridge with lime trail on the tallest (Nifty IT)"},
+  "3": {"ground": "#23401F", "type": "#FAFAF7", "note": "signature-follow: the runner returns; follow footer lime #D4F03C"},
+  "4": {"ground": "#EAF0F2", "type": "#0E2433", "note": "rupee: no signed figure, level only"},
+  "5": {"ground": "#9CCBEA", "type": "#0E2433", "note": "wild: oil; amber in the art only; +0.4% in ink on sky (gain text not allowed on sky)"},
+  "6": {"ground": "#EAF0F2", "type": "#0E2433"},
+  "7": {"ground": "#DCE6EA", "type": "#0E2433"},
+  "8": {"ground": "#EAF0F2", "type": "#0E2433"}
+ },
+ "journey": "clear sky over green photographed hills with a white doodle runner on a neon lime trail (the third up day) -> pale cloud reading slides, gain green on what rose -> deep ridge green at slide 3 for the runner's return, lime footer -> sky ground with one amber object for oil at the wild -> pale cloud close.",
+ "grade": "the reference's poster-photo feel: real daylight landscape, slightly lifted blacks, fine 3% grain over everything; the doodles flat chalk white with a slightly wobbly hand line, the trail a flat neon marker stroke with no glow; no bloom, no dawn warmth, no sun disk",
+ "avoid": [
+  "cobalt + lava orange on grey (premarket-2026-12-18)",
+  "sea blue / cerulean signal-lamp look (premarket-2026-12-17)",
+  "navy / violet velvet grounds (V-04)",
+  "full-bleed hot magenta (V-02)",
+  "cream / yellow paper grounds (evening-2026-12-11)",
+  "deep teal printed grounds (premarket-2026-12-09)",
+  "dawn / sunrise light, sun disks",
+  "company colours"
+ ],
+ "approved": [
+  "#EAF0F2",
+  "#DCE6EA",
+  "#9CCBEA",
+  "#3F6B3A",
+  "#23401F",
+  "#D4F03C",
+  "#FAFAF7",
+  "#0E2433",
+  "#4D5B63",
+  "#1D6B37",
+  "#E8731A",
+  "#A3271C"
+ ],
+ "approved_note": "chrome hexes from the colorist's own chrome tokens. Shared by the cover (studio/posters/premarket-2026-12-21-cover/color.json, identical) and every slide."
+}
