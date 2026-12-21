@@ -57,3 +57,12 @@ def test_unavailable_on_a_trial_slug_exits_76_not_3(tmp_path):
 def test_routing_names_tomorrows_trial():
     r = json.loads((ROOT / "studio/model-routing.json").read_text())
     assert "premarket-2026-12-22" in r["provider_readiness"]["hold_slugs"]
+
+
+def test_flash_probe_stops_immediately_on_402():
+    src = (ROOT / "engine/planner_studio_run.sh").read_text()
+    probe = src[src.index("ok=;"):src.index('[ -n "$ok" ] || unavailable')]
+    for code, calls in ((402, 1), (200, 1), (503, 5)):
+        stub = f'curl() {{ echo probe >&2; echo {code}; }}\nsleep() {{ :; }}\nworkers=deepseek\n'
+        result = subprocess.run(["bash", "-c", stub + probe], capture_output=True, text=True, check=True)
+        assert result.stderr.splitlines() == ["probe"] * calls
