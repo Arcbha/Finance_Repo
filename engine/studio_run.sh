@@ -13,6 +13,8 @@ if [ "$mode" = planner ]; then
   rc=0; bash engine/planner_studio_run.sh || rc=$?
   [ "$rc" -eq 0 ] && exit 0
   [ "$rc" -eq 75 ] && exit 1
+  # P0-B (2026-12-21): a trial post waiting for its provider is not migrated to Sol / Claude (engine/provider_ready.py)
+  if [ "$rc" -eq 76 ]; then echo "::warning::Waiting for the provider: $(tr '\n' ' ' < /tmp/claude.txt 2>/dev/null | cut -c1-300)"; exit 1; fi
   # a planner that ran and failed (a blocked stage, an audit gate) is not handed to a second full coordinator: on 2026-12-10 that
   # re-ran Sol → the Claude Sonnet coordinator from scratch on a post already 8 slides in (19 % of a session). The job stays open
   # with its reason; Retry in Studio, or the next queued run, continues it with the planner.

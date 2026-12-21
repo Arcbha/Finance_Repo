@@ -759,6 +759,14 @@ def main():
         if code == 402:
             report = ("BLOCKED: DeepSeek balance is empty (HTTP 402 Insufficient Balance). Top up DeepSeek, then resume; "
                       f"files changed so far: {', '.join(dict.fromkeys(f for f in touched if f)) or 'none'}.")
+            try:                      # P0-B (2026-12-21): a trial post waits for the top-up; nobody does Flash's work instead
+                import provider_ready
+                if provider_ready.hold(a.slug):
+                    provider_ready.wait(a.slug, f"DeepSeek HTTP 402 in stage {a.stage}")
+                    report += (" The job is now waiting-provider (trial post): stop the run here; do not brief another stage and do "
+                               "not do this work yourself or hand it to another model.")
+            except Exception as exc2:  # noqa: BLE001
+                print(f"provider_ready: {exc2}", file=sys.stderr)
         print(f"Flash relay unavailable: {exc}", file=sys.stderr)
         status, exit_code = ("no-balance" if code == 402 else "relay-down"), 2
     except SystemExit as exc:
