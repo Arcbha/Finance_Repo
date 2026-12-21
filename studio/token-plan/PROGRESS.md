@@ -23,8 +23,13 @@ Rules while working:
       (Codex track, shared file engine/build_now.py: after CONTROLLER.md's offline bench, then one midday trial)
 - [ ] S4 creative_director + cover_build on for the whole pre-market edition (switch, not slug), once the
       22 Dec trial lands READY
-- [ ] S5 gates by construction: the top failing gates (Cover moves, Sameness, Follow accent, Script rulebook,
-      Follow visible, Header contrast) checked by the builder before render, not discovered by the audit
+- [x] S5a end-stage gates pending, not ✗: "Cover moves" (still cover) and "Sameness review" (no review yet) print
+      as ◌ pending in draft audits; the verdict still counts them, autofix and the audit ledger skip them. Since 19 Dec
+      101 carousel audits on 7 posts, none PASS: Sameness review 97, Cover moves 92, all by design of the order.
+- [ ] S5b copy gates block the render: preflight already knows Edition copy (74), Script rulebook (63), Follow on
+      slide 3 (41) and Type case (28) before render, but only the financial check stops it. Measure how often
+      preflight and the audit agree, then stop the full render on those too (one render per fix round)
+- [ ] S5c Type ladder (94), Spacing (67), Headline + dek (48): set by slide_build/grammar.css at build, not fixed after
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
 - [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents
 - [ ] S8 menus and the flow reel structured (one fetch in Python, one model call), no Flash shell loop

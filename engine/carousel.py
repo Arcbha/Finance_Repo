@@ -1781,6 +1781,27 @@ def allcaps(text, extra=()):
 GATE_TIERS = json.loads((ROOT / "studio/gates.json").read_text()) if (ROOT / "studio/gates.json").exists() else {}
 
 
+# Gates that only an end stage can pass (token plan S5, 2026-12-22). The commands shoot the cover loop last and run the
+# freshness review on the final render (premarket.md 4b, carousel.md step 5), so every draft audit failed them by design:
+# 101 carousel audits on 7 posts from 19 Dec, none PASS, "Sameness review" in 97 and "Cover moves" in 92. A worker reading
+# ✗ lines kept trying to clear them early. They now print as ◌ pending: the verdict still counts them (nothing ships
+# without the loop and the review), but they leave the ✗ fix list (autofix.failing, audit_learn) until their stage comes.
+END_STAGE_PENDING = {
+    "Cover moves": ("slide 1 is a still",),
+    "Sameness review": ("no sameness.md",),
+}
+
+
+def end_stage_pending(name, seen):
+    """the gate fails only because its end stage has not run yet (no loop shot, no review written)"""
+    marks = END_STAGE_PENDING.get(name)
+    if not marks:
+        return False
+    parts = [p.strip() for p in str(seen).split(";") if p.strip()]
+    ok_parts = ("no sameness.md", "no elements recorded", "slide 1 is a still")
+    return any(str(seen).startswith(m) for m in marks) and all(p.startswith(ok_parts) for p in parts)
+
+
 def audit(slug, d, spec, slides, theme, meas):
     T = THEMES[theme]
     rows, fails = [], 0
@@ -1789,6 +1810,10 @@ def audit(slug, d, spec, slides, theme, meas):
 
     def check(name, ok, seen, want):
         nonlocal fails
+        if not ok and end_stage_pending(name, seen):    # token plan S5 (2026-12-22): still a fail, never a ✗ to fix now
+            fails += 1
+            rows.append(f"◌ {name} · {seen} · pending end stage — do it once every ✗ gate passes, not before · want {want}")
+            return
         if not ok and name in taste:                 # a taste signal, never a fail (studio/gates.json, editor 2026-12-01)
             rows.append(f"◦ {name} · {seen} · taste signal — fix it or say in notes.md why the post is better without it · {want}")
             return
