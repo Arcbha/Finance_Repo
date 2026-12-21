@@ -45,7 +45,7 @@
         4,
         5
       ],
-      "enabled": true,
+      "enabled": false,
       "account": "main"
     },
     {
@@ -60,7 +60,7 @@
       "market_days": false,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "midday",
@@ -74,7 +74,7 @@
       "market_days": false,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "evening-menu",
@@ -88,7 +88,7 @@
       "market_days": true,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "evening",
@@ -102,7 +102,7 @@
       "market_days": true,
       "tz": "Asia/Kolkata",
       "output": "carousel",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
