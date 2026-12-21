@@ -1,0 +1,75 @@
+# The 06:45 IST readiness report before the pre-market edition (P1, 2026-12-21): deployed commit, trial switches, routing and
+# permitted fallbacks, provider capacity, market data, stage limits and legacy paths — engine/readiness.py. Zero model calls:
+# secrets are passed only so the report can say whether each provider is configured (and read the DeepSeek balance).
+name: readiness
+on:
+  schedule:
+    - cron: '15 1 * * 1-5'          # 06:45 IST Mon–Fri
+  workflow_dispatch:
+    inputs:
+      slug: { description: 'post slug (default premarket-<today IST>)', required: false }
+permissions:
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !*.png
+            !*.jpg
+            !*.jpeg
+            !*.webp
+            !*.gif
+            !*.mp4
+            !*.mov
+            !*.webm
+            !*.wav
+            !*.mp3
+            !*.woff2
+            !*.ttf
+            !*.otf
+            !*.glb
+            !*.hdr
+            !*.pdf
+            !*.zip
+            !/studio/reels/
+          sparse-checkout-cone-mode: false
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Readiness report (no model calls)
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          SLUG_IN: ${{ inputs.slug }}
+        run: |
+          slug="${SLUG_IN:-premarket-$(date +%F)}"
+          python3 engine/readiness.py --slug "$slug" --write | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "rm-readiness[bot]"
+          git config user.email "rm-readiness-bot@users.noreply.github.com"
+          git add studio/readiness studio/alerts.jsonl 2>/dev/null || git add studio/readiness
+          git diff --cached --quiet && exit 0
+          git commit -q -m "readiness: $(date +%F) report"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:main && break
+            git pull -q --rebase "$url" main; sleep $((i*3))
+          done
