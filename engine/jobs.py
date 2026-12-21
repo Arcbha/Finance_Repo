@@ -512,9 +512,11 @@ def main():
             au = (cd / "audit.txt").read_text(errors="ignore") if (cd / "audit.txt").exists() else ""
             dk = (cd / "desk.md").read_text(errors="ignore") if (cd / "desk.md").exists() else ""
             fin = dk.rsplit("## Final", 1)[1] if "## Final" in dk else ""
-            verdicts = re.findall(r"\bPASS\b|\b\d+ fix(?:es)?\b|\bfixes\b", fin)
+            import desk_verdict               # P0-B (2026-12-21): only an explicit final verdict line counts
+            dv, dline = desk_verdict.verdict(dk)
             why = ([] if au.startswith("PASS") else ["audit.txt is not PASS (run python3 engine/carousel.py " + A[0] + ")"]) + \
-                  ([] if verdicts and verdicts[-1] == "PASS" else ["desk.md has no final desk-editor PASS (run the desk-editor: final " + A[0] + ")"])
+                  ([] if dv == "PASS" else [f"desk.md final verdict is {dv} ({dline[:120]}) — needs an explicit 'Verdict: PASS' "
+                                            f"(run the desk-editor: final {A[0]})"])
             try:                                  # editor 2026-11-29: "the whole story board is written in manner viewer already knows the story"
                 pdate = str(json.loads((cd / "carousel.json").read_text()).get("postDate") or "")
             except Exception:  # noqa: BLE001
@@ -529,9 +531,7 @@ def main():
                     why.extend(cold_read.problems(cd))
             except (OSError, ValueError) as exc:
                 why.append(f"cannot verify the fresh read: {exc}")
-            au_t = (cd / "audit.txt").stat().st_mtime if (cd / "audit.txt").exists() else 0
-            if au_t and au_t < (cd / "carousel.json").stat().st_mtime - 5:
-                why.append("audit.txt is older than carousel.json (re-run the audit)")
+            why.extend(desk_verdict.stale_audit(cd))
             if why and not a.force:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
         if cd.is_dir() and (cd / "carousel.json").exists():   # Phase 7E (2026-12-19): a figure no cited fact holds blocks, --force or not

@@ -159,9 +159,8 @@ def scorecard(slug):
     cold = json.loads((d / "cold-read.json").read_text()).get("score") if (d / "cold-read.json").is_file() else None
     desk = ""
     if (d / "desk.md").is_file():
-        fin = (d / "desk.md").read_text(errors="ignore").rsplit("## Final", 1)[-1]
-        v = re.findall(r"\bPASS\b|\b\d+ fix(?:es)?\b|\bREVISE\b|\bFAIL\b", fin)   # a later REVISE / FAIL wins
-        desk = v[-1] if v else ""
+        import desk_verdict
+        desk = desk_verdict.verdict((d / "desk.md").read_text(errors="ignore"))[0]
     secs = sum(float(c.get("seconds") or 0) for c in calls)
     return {"slug": slug, "steps": len(rs), "first_pass": sum(1 for v in first.values() if v in ("done", "skipped")),
             "first_steps": len(first), "retries": len(rs) - len(first),
