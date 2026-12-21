@@ -1,0 +1,193 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Toy-diorama lantern light in a pine wood. The editor's bookmark 20261130-173110-shots-30 (a 3D toy-render paper character with round glasses by a warm fire in a blue pine wood) recast for this story: the blue night becomes a deep PINE green (not navy, V-04), the fire becomes one LANTERN amber that means 'unlocked / free to sell', and one clay LOCK-RED means 'still locked' (the later, larger unlocks). Light sage and mint paper grounds carry the explainer slides.",
+  "news": "Midday explained 21 Dec: NSE (1.9 crore shares, 0.8% of capital) and Hero Motors (1.8 crore, 4%) become eligible for sale today; Turtlemint (54%, 28 Dec) and SBI Funds Management (70%, 18 Jan) come next. Eligible is not sold.",
+  "brand": "No NSE, Hero, Turtlemint or SBI identity colours used as cues. Amber = eligible today, lock-red = still locked, pine = the calm wood the shares sit in.",
+  "sector": "capital-markets plumbing: no exchange-red/green tickers; warm lantern against cool pine.",
+  "moment": "no sky-time: no sun, no dawn or dusk; the light source is a lantern inside the scene.",
+  "hook_word": "'unlock' in amber #F2A93B on pine (5.4:1); on light grounds amber words use amber_text #8F5205 (5.4:1 sage, 4.9:1 mint); lock-red as text only red_text #A3221C (6.5:1 sage)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0019",
+   "p0522"
+  ],
+  "how": "p0019: its green 226F54 deepened to pine 12463A; its pale 87C38F paled and cooled to mint D9EAD3; its red DA2C38 warmed to clay lock-red D8413A and darkened to red_text A3221C; its F4F0BB greened to sage EEF1DE; its brown 43291F dropped. p0522: EE964B and F4D35E mixed into lantern amber F2A93B, darkened to amber_text 8F5205; its FAF0CA lifted to paper FBF8EC (type on pine); its navy 0D3B66 dropped (V-04) and F95738 dropped. Ink 14201C and soft 3E4B45 are my own green-blacks. No seed has more than two tokens within dE 6."
+ },
+ "theme": "lantern-in-the-pines",
+ "accent": "#F2A93B",
+ "accent_text": "#8F5205",
+ "accent_hi": "#F2A93B",
+ "counter": "#D8413A",
+ "counter_text": "#A3221C",
+ "counter_hi": "#D8413A",
+ "gain": "#8F5205",
+ "loss": "#A3221C",
+ "ground": [
+  "#12463A",
+  "#EEF1DE",
+  "#D9EAD3"
+ ],
+ "base": "#12463A",
+ "type": "#14201C",
+ "type_soft": "#3E4B45",
+ "type_on_dark": "#FBF8EC",
+ "type_soft_on_dark": "#D9EAD3",
+ "scrim": "rgba(238,241,222,0.94)",
+ "scrim_dark": "rgba(18,70,58,0.92)",
+ "hairline": "rgba(20,32,28,0.18)",
+ "hairline_dark": "rgba(251,248,236,0.22)",
+ "roles": {
+  "pine": {
+   "hex": "#12463A",
+   "role": "dark ground: cover, slides 3, 5, 8; the wood the toy scenes sit in. paper 10.1:1, mint 8.5:1, amber 5.4:1. Never navy."
+  },
+  "sage": {
+   "hex": "#EEF1DE",
+   "role": "light ground: data slides 2 and 6, and every text plate on light. ink 14.6:1, soft 8.0:1, amber_text 5.4:1, red_text 6.5:1"
+  },
+  "mint": {
+   "hex": "#D9EAD3",
+   "role": "light ground: explainer slides 4 and 7; soft type on pine. ink 13.3:1, soft 7.3:1, amber_text 4.9:1, red_text 5.9:1"
+  },
+  "paper": {
+   "hex": "#FBF8EC",
+   "role": "all type on pine (headline, dek, wordmark, Swipe), and the certificate paper of the character in every picture"
+  },
+  "ink": {
+   "hex": "#14201C",
+   "role": "all type on sage/mint, figures, chart axis; the character's glasses frames"
+  },
+  "soft": {
+   "hex": "#3E4B45",
+   "role": "kicker, dek, sources on light grounds"
+  },
+  "amber": {
+   "hex": "#F2A93B",
+   "role": "UNLOCKED / eligible today: the lantern light, the opened padlock's glow, today's two bars (NSE, Hero Motors), the hook word on pine, the follow footer on pine. On light grounds only as a fill (bars, rings), never as text."
+  },
+  "amber_text": {
+   "hex": "#8F5205",
+   "role": "amber words and figures on sage/mint: 0.8%, 4%, 'today'"
+  },
+  "lockred": {
+   "hex": "#D8413A",
+   "role": "STILL LOCKED / later: the clay padlocks and calendar rings of Turtlemint (28 Dec) and SBI Funds Management (18 Jan), their bars on slide 2. Fill only, display type >= 48 px on sage (3.9:1)."
+  },
+  "red_text": {
+   "hex": "#A3221C",
+   "role": "later-unlock words and figures on light grounds: 54%, 70%, 28 Dec, 18 Jan"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#FBF8EC",
+  "wordmark": "#FBF8EC",
+  "date": "#D9EAD3",
+  "on_light": {
+   "swipe": "#14201C",
+   "wordmark": "#14201C",
+   "date": "#3E4B45"
+  },
+  "note": "Paper chrome straight on pine, ink chrome on sage/mint; no plate, no box behind Swipe (E-092). Top 124 px of every slide is plain ground (pine sky or paper), no art."
+ },
+ "explainer": {
+  "ground": [
+   "#EEF1DE",
+   "#D9EAD3"
+  ],
+  "type": "#14201C",
+  "type_soft": "#3E4B45",
+  "accent_role": "amber F2A93B as fills for what unlocks today; amber_text 8F5205 for today's figures as text",
+  "counter_role": "lockred D8413A as fills for what is still locked (later dates); red_text A3221C for those figures as text",
+  "hairline": "rgba(20,32,28,0.18)"
+ },
+ "seedream": "3D toy-diorama render in the language of the editor's bookmark 20261130-173110-shots-30: soft matte vinyl-and-clay toy figures with rounded edges and subtle subsurface glow, a paper share-certificate character with thin round wire glasses and a small stack of loose paper sheets on its head, felt-textured toy pine trees, a mossy clay ground, shallow depth of field with soft bokeh, gentle contact shadows, one warm lantern as the key light (amber F2A93B) against a cool deep pine-green wood (12463A), certificate paper FBF8EC. Clay lock-red D8413A only on things still locked. No lettering, no numbers, no logos, no sun, no sky glow, no navy.",
+ "seedream_c": "Real photograph, 50 mm lens, warm tungsten light: a wall of small brass safe-deposit locker doors in a bank vault, deep pine-green painted steel frame, two doors in the middle row standing open with brass keys in their locks hanging on rings, every other door shut, warm amber light spilling from the two open boxes, fine film grain, shallow focus. Grade cool green in the shadows; amber F2A93B only from the open boxes; one red D8413A tag on a shut door. No lettering, no numbers, no logos, no people.",
+ "grade_vf": "eq=contrast=1.04:saturation=1.02:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#12463A",
+    "accent": "#F2A93B",
+    "type": "#FBF8EC"
+   },
+   "note": "cover a: the certificate character sits on a log by a lantern in the toy pine wood, holding up its opened brass padlock on one finger, the chain slack around its feet; it is not going anywhere. 'unlock' in amber. cover c: safe-deposit wall photo, two doors open."
+  },
+  "2": {
+   "palette": {
+    "ground": "#EEF1DE",
+    "accent": "#8F5205",
+    "counter": "#A3221C"
+   },
+   "note": "data: four bars on one % of capital scale; NSE 0.8% and Hero Motors 4% amber (today), Turtlemint 54% and SBI Funds Mgmt 70% lock-red (later); labels amber_text / red_text"
+  },
+  "3": {
+   "palette": {
+    "ground": "#12463A",
+    "accent": "#F2A93B",
+    "type": "#FBF8EC"
+   },
+   "note": "signature-follow: the cover's character in a new pose, reading its own certificate under the lantern; follow footer in amber on pine"
+  },
+  "4": {
+   "palette": {
+    "ground": "#D9EAD3",
+    "accent": "#8F5205",
+    "counter": "#A3221C"
+   },
+   "note": "numbered: four toy keys on a pegboard; numerals in amber_text"
+  },
+  "5": {
+   "palette": {
+    "ground": "#12463A",
+    "accent": "#F2A93B",
+    "type": "#FBF8EC"
+   },
+   "note": "wild: the $94 billion as a toy warehouse of certificate bundles, empty counter; figure in amber on pine"
+  },
+  "6": {
+   "palette": {
+    "ground": "#EEF1DE",
+    "accent": "#A3221C",
+    "counter": "#8F5205"
+   },
+   "note": "rows: Turtlemint 160m and SBI Funds Mgmt 1,428m shares in red_text; toy trading screen with thin volume"
+  },
+  "7": {
+   "palette": {
+    "ground": "#D9EAD3",
+    "accent": "#A3221C",
+    "counter": "#8F5205"
+   },
+   "note": "bullets: toy wall calendar, two lock-red rings (28 Dec, 18 Jan); dates in red_text"
+  },
+  "8": {
+   "palette": {
+    "ground": "#12463A",
+    "accent": "#F2A93B",
+    "type": "#FBF8EC"
+   },
+   "note": "solo follow slide on pine, paper type, one amber word, the editor's logo"
+  }
+ },
+ "rhythm": "1 pine · 2 sage · 3 pine · 4 mint · 5 pine · 6 sage · 7 mint · 8 pine. Pine and paper alternate; amber = unlocked today, lock-red = still locked.",
+ "rejected": "the bookmark's navy-blue night (V-04: navy as the whole post's ground); fire orange-red as the accent (reads as burning shares); exchange red/green pair (reads as a price move we do not claim); brown earth (p0019 43291F); violet/magenta (shelf wrong).",
+ "approved": [
+  "#12463A",
+  "#EEF1DE",
+  "#D9EAD3",
+  "#FBF8EC",
+  "#14201C",
+  "#3E4B45",
+  "#F2A93B",
+  "#8F5205",
+  "#D8413A",
+  "#A3221C",
+  "rgba(238,241,222,0.94)",
+  "rgba(18,70,58,0.92)",
+  "rgba(20,32,28,0.18)",
+  "rgba(251,248,236,0.22)"
+ ]
+}

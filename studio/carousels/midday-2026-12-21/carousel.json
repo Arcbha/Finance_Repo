@@ -1,0 +1,323 @@
+{
+  "slug": "midday-2026-12-21",
+  "kind": "carousel",
+  "edition": "explained",
+  "date": "2026-12-21",
+  "postDate": "2026-12-21",
+  "story": "midday-2026-12-21",
+  "title": "3.7 crore shares become eligible for sale today",
+  "status": "plan — facts-plan stage: slide plan fixed by planner; copy, art, palette to follow",
+  "shape": "panorama",
+  "shapeWhy": "A calendar-wide story: one lock-in rule, many companies unlocking on different dates; the panorama spine compares unlocks on one denominator and ends on what to watch next.",
+  "insight": "Free to sell is not sold: an expiry adds eligible supply to the float, not a trade — and the share of capital telling that story best is SBI Funds Management's 70% on 18 January, not the two names in today's headlines.",
+  "dinnerNumber": "70% of SBI Funds Management's capital becomes free to sell on 18 January (s6, s7, s8).",
+  "screenshot": {
+    "slide": 2,
+    "why": "One chart, one denominator: four unlocks today to March as % of capital — stands alone when forwarded."
+  },
+  "artShelf": {
+    "bookmark": "bm-20261130-173110-shots-30-midday-2026-12-21",
+    "why": "the editor's 3D toy paper character by a warm light, reimagined as a share certificate holding its opened padlock (cover-strategy.md)"
+  },
+  "leaderFace": {
+    "none": "A lock-in expiry rule story about eligible supply across 119 companies; no one leader is the subject of the December 21 unlock."
+  },
+  "acronyms": [
+    "NSE",
+    "IPO",
+    "Nuvama",
+    "SBI",
+    "ESOP"
+  ],
+  "structure": {
+    "1": "signature",
+    "2": "data",
+    "3": "signature-follow",
+    "4": "explainer-numbered",
+    "5": "wild",
+    "6": "data",
+    "7": "proof-bullets",
+    "8": "end-follow"
+  },
+  "slides": [
+    {
+      "n": 1,
+      "type": "cover",
+      "slot": "signature",
+      "component": "HOOK",
+      "heading": "NSE and Hero Motors shares unlock today",
+      "dek": "NSE's 1.9 crore shares and Hero Motors' 1.8 crore shares become eligible for sale today. Eligible is not sold.",
+      "who": "shareholders of newly listed companies",
+      "fact": "NSE 1.9 crore shares (0.8% of capital) and Hero Motors 1.8 crore shares (4% of capital) are free to sell on 21 Dec (s6, s7, s8).",
+      "cite": "Mint",
+      "picture": {
+        "subject": "a 3D toy share-certificate character seated on a log by a lantern in a toy pine wood, holding up its opened brass padlock, chain slack at its feet",
+        "kind": "metaphor",
+        "why": "the lock is off and the shares are still sitting there: eligible is not sold"
+      },
+      "openLine": "A lock-in expiry is a date, not a trade.",
+      "title": "NSE and Hero Motors shares unlock today",
+      "poster": "midday-2026-12-21-cover",
+      "palette": {
+        "ground": "#12463A",
+        "accent": "#F2A93B",
+        "type": "#FBF8EC"
+      }
+    },
+    {
+      "n": 2,
+      "type": "chart",
+      "slot": "data",
+      "layout": "centered-chart",
+      "medium": "editor-art",
+      "heading": "NSE, Hero Motors, Turtlemint and SBI Funds Management unlock",
+      "dek": "Eligible shares as % of outstanding equity on each unlock date. Shareholders of today's two names can compare the larger upcoming expiries.",
+      "who": "shareholders",
+      "fact": "NSE 0.8%, Hero Motors 4%, Turtlemint 54% on 28 Dec (160m shares) and SBI Funds Management 70% on 18 Jan (1,428m shares) of capital become free to sell (s6, s7, s8).",
+      "cite": "Mint",
+      "block": "rows",
+      "graphic": "compare",
+      "comparison": "share of capital becoming free to sell by unlock date: NSE 21 Dec, Hero Motors 21 Dec, Turtlemint 28 Dec, SBI Funds Mgmt 18 Jan (s6, s7, s8)",
+      "rows": [
+        {
+          "name": "NSE (today)",
+          "value": "0.8%"
+        },
+        {
+          "name": "Hero Motors (today)",
+          "value": "4%"
+        },
+        {
+          "name": "Turtlemint (28 Dec)",
+          "value": "54%"
+        },
+        {
+          "name": "SBI Funds Mgmt (18 Jan)",
+          "value": "70%"
+        }
+      ],
+      "picture": {
+        "subject": "four glass jars of different fullness on a counter, marked 0.8%, 4%, 54%, 70%",
+        "kind": "literal",
+        "why": "the four unlocks side by side on one scale"
+      },
+      "openLine": "Today's two are small; the calendar's largest is in January.",
+      "chart": "series",
+      "series": {
+        "label": "share of capital becoming free to sell (%)",
+        "points": [
+          {
+            "date": "2026-12-21",
+            "close": 0.8,
+            "name": "NSE"
+          },
+          {
+            "date": "2026-12-21",
+            "close": 4,
+            "name": "Hero Motors"
+          },
+          {
+            "date": "2026-12-28",
+            "close": 54,
+            "name": "Turtlemint"
+          },
+          {
+            "date": "2027-01-18",
+            "close": 70,
+            "name": "SBI Funds Mgmt"
+          }
+        ]
+      },
+      "palette": {
+        "ground": "#EEF1DE",
+        "accent": "#8F5205",
+        "counter": "#A3221C"
+      }
+    },
+    {
+      "n": 3,
+      "type": "statement",
+      "slot": "signature-follow",
+      "component": "LOCK_IN",
+      "heading": "NSE and Hero shareholders face expiry day",
+      "dek": "Founders and employees of newly listed firms held shares nobody could trade for a fixed period. On expiry day the ban lifts.",
+      "who": "founders and employees of newly listed firms",
+      "fact": "Lock-in periods run from listing; Nuvama's $94bn across 119 companies covers 7 Dec to 31 Mar, a whole-window estimate (s6, s7).",
+      "cite": "Business Standard",
+      "block": "para",
+      "para": "For months after an IPO these shares cannot be traded. A lock-in expiry is the date the restriction ends; it puts shares on the shelf, it does not push them off it.",
+      "picture": {
+        "subject": "the same certificate character at a tree-stump desk under the lantern, reading its own expiry clause through a magnifier, padlock hung on a peg",
+        "kind": "literal",
+        "why": "an expiry is a date you read, not a sale"
+      },
+      "openLine": "Now who is holding the key?",
+      "copy": [
+        "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour."
+      ],
+      "follow": "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour.",
+      "textOn": "open-space",
+      "art": "the cover's certificate character in a new pose (cover-strategy.md slide 3); art lower band, text above on flat pine",
+      "coverEcho": {
+        "element": "the certificate character and its opened padlock",
+        "cover": "seated by the lantern holding the open padlock up",
+        "s3": "standing at a stump reading its own date clause, padlock hung on a peg",
+        "context": "an expiry is a date you read, not a sale"
+      },
+      "followCarrier": "the date-book page where the expiry clause is underlined",
+      "text": "Founders and employees of newly listed firms held shares nobody could trade for a fixed period. On expiry day the ban lifts.",
+      "palette": {
+        "ground": "#12463A",
+        "accent": "#F2A93B",
+        "type": "#FBF8EC"
+      }
+    },
+    {
+      "n": 4,
+      "type": "steps",
+      "slot": "explainer",
+      "heading": "NSE and Hero owners can sell once the lock-in ends",
+      "dek": "Founders, employees and early backers gain the right to sell. Whether they actually sell is their own choice.",
+      "who": "founders, employees and early backers",
+      "fact": "NSE 1.9 crore shares and Hero Motors 1.8 crore shares become eligible on 21 Dec; founders, employees, early backers and anchor investors hold locked shares (s6, s7).",
+      "cite": "Business Standard",
+      "block": "numbered",
+      "numbered": [
+        "Founders and promoters: other rules, and often the largest holding",
+        "Employees: small slices of ESOP grants",
+        "Early backers: private funds that want cash back",
+        "Anchor investors: eligible to sell once their restrictions expire"
+      ],
+      "picture": {
+        "subject": "four keys hanging on hooks under labels founder, employee, backer, anchor",
+        "kind": "literal",
+        "why": "the four hands that can turn the lock"
+      },
+      "openLine": "Eligible supply is not sold supply.",
+      "items": [
+        "Founders and promoters: other rules, and often the largest holding",
+        "Employees: small slices of ESOP grants",
+        "Early backers: private funds that want cash back",
+        "Anchor investors: eligible to sell once their restrictions expire"
+      ],
+      "palette": {
+        "ground": "#D9EAD3",
+        "accent": "#8F5205",
+        "counter": "#A3221C"
+      }
+    },
+    {
+      "n": 5,
+      "type": "statement",
+      "slot": "wild",
+      "heading": "Nuvama counts $94 billion free to sell across 119 companies",
+      "dek": "Market watchers estimated $94bn in eligible shares over 7 December to 31 March.",
+      "who": "market watchers",
+      "fact": "Nuvama estimates $94bn across 119 companies over 7 Dec–31 Mar, universe through 2 Dec — a whole-window estimate, not remaining unlocks (s6, s7).",
+      "cite": "Mint",
+      "block": "para",
+      "para": "Lock-in expiries change who may sell, not who does. A large sale can require a buyer willing to absorb the stake.",
+      "picture": {
+        "subject": "a newspaper headline chalked '$94 BN' on a shop shutter with nobody behind the counter",
+        "kind": "metaphor",
+        "why": "the figure is a paper number, not a transaction"
+      },
+      "openLine": "Then what does an expiry do?",
+      "text": "Market watchers estimated $94bn in eligible shares over 7 December to 31 March. Lock-in expiries change who may sell, not who does. A large sale can require a buyer willing to absorb the stake.",
+      "palette": {
+        "ground": "#12463A",
+        "accent": "#F2A93B",
+        "type": "#FBF8EC"
+      }
+    },
+    {
+      "n": 6,
+      "type": "steps",
+      "slot": "data",
+      "component": "SUPPLY",
+      "heading": "Turtlemint and SBI face potential fresh supply",
+      "dek": "For shareholders of newly listed companies, market demand matters. So does the amount owners sell.",
+      "who": "shareholders of newly listed companies",
+      "fact": "Liquidity mechanism: after today Turtlemint unlocks on 28 Dec (160m shares) and SBI Funds Management on 18 Jan (1,428m shares); trading depth decides what is absorbed (s6, s7, s8).",
+      "cite": "Financial Express",
+      "block": "rows",
+      "graphic": null,
+      "comparison": null,
+      "picture": {
+        "subject": "an order book screen on a trading desk showing thin daily volume in two listed shares",
+        "kind": "literal",
+        "why": "daily trading depth decides whether a block of shares is absorbed"
+      },
+      "openLine": "Volume tells you whether the market can take it.",
+      "items": [
+        "Turtlemint unlocks 28 Dec: 160m shares come free to sell",
+        "SBI Funds Management unlocks 18 Jan: 1,428m shares come free to sell"
+      ],
+      "palette": {
+        "ground": "#EEF1DE",
+        "accent": "#A3221C",
+        "counter": "#8F5205"
+      }
+    },
+    {
+      "n": 7,
+      "type": "steps",
+      "slot": "explainer-numbered",
+      "heading": "Watch Turtlemint on 28 December and SBI Funds Mgmt on 18 January",
+      "dek": "Two dates ahead for investors. Watch actual disclosures for these listed companies, and how much the market trades.",
+      "who": "investors",
+      "fact": "Dates ahead: Turtlemint unlocks 28 Dec and SBI Funds Management unlocks 18 Jan (s6, s7, s8).",
+      "cite": "Financial Express",
+      "block": "bullets",
+      "bullets": [
+        "28 Dec: Turtlemint's lock-in expires",
+        "18 Jan: SBI Funds Management's lock-in expires",
+        "Every week: read company disclosures on who is selling",
+        "Every week: watch how much these listed shares actually trade"
+      ],
+      "picture": {
+        "subject": "three dates ringed on a wall calendar, the January square largest",
+        "kind": "literal",
+        "why": "the calendar is the next trigger"
+      },
+      "openLine": "No advice here — just the dates.",
+      "items": [
+        "28 Dec: Turtlemint's lock-in expires",
+        "18 Jan: SBI Funds Management's lock-in expires",
+        "Every week: read company disclosures on who is selling",
+        "Every week: watch how much these listed shares actually trade"
+      ],
+      "palette": {
+        "ground": "#D9EAD3",
+        "accent": "#A3221C",
+        "counter": "#8F5205"
+      }
+    },
+    {
+      "n": 8,
+      "type": "end",
+      "slot": "end-follow",
+      "layout": "centered-poster",
+      "motif": "type",
+      "component": "CTA",
+      "who": "The Rupee Magazine readers",
+      "cite": "Mint",
+      "fact": "Closing card of the 21 December explained post; no new figures.",
+      "heading": "Follow The Rupee Magazine for 2027 unlock dates",
+      "dek": "We read the expiry calendar so you know the date, not the rumour.",
+      "line": "Follow The Rupee Magazine — dates first, rumours never.",
+      "cta": "Every unlock is a date, not a sell order.",
+      "picture": {
+        "subject": "a red-and-green desk calendar propped open to 21 December",
+        "kind": "literal",
+        "why": "the date the story is about to close on"
+      },
+      "palette": {
+        "ground": "#12463A",
+        "accent": "#F2A93B",
+        "type": "#FBF8EC"
+      }
+    }
+  ],
+  "caption": "3.7 crore shares become eligible for sale today — and no, that is not a sell order.\nNSE unlocks 1.9 crore shares on 21 December, Hero Motors 1.8 crore. The real questions come next: a far bigger set of lock-ins at Turtlemint on 28 December and SBI Funds Management on 18 January.\nAn unlock changes who may sell, not who does. Thin trading, block deals and a discount between them decide what a stampede looks like.\nSave this for the two dates at the end and share it with someone holding a newly listed stock.\nFor education only, not investment advice."
+}

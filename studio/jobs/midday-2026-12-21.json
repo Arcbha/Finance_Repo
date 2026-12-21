@@ -1,0 +1,66 @@
+{
+ "id": "midday-2026-12-21",
+ "started": "2026-12-21T07:08:23Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-21T07:08:23Z",
+   "note": "/deepdive midday 2026-12-21"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-21T07:09:03Z",
+   "note": "/deepdive midday 2026-12-21"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-21T07:11:27Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-21T07:11:57Z"
+  },
+  {
+   "stage": "plan",
+   "at": "2026-12-21T07:15:16Z"
+  },
+  {
+   "stage": "plan",
+   "at": "2026-12-21T07:15:21Z"
+  },
+  {
+   "stage": "copy-final",
+   "at": "2026-12-21T07:19:46Z"
+  },
+  {
+   "stage": "copy-final",
+   "at": "2026-12-21T07:19:50Z"
+  },
+  {
+   "stage": "copy-final",
+   "at": "2026-12-21T07:19:55Z"
+  },
+  {
+   "stage": "copy-final",
+   "at": "2026-12-21T07:20:15Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-21T07:20:26Z"
+  },
+  {
+   "stage": "cover-strategy",
+   "at": "2026-12-21T07:24:14Z"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-21",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-strategy",
+ "next": "cover-assets",
+ "updated": "2026-12-21T07:24:14Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": ""
+}
