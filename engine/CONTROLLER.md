@@ -125,3 +125,9 @@ checkpoint. The scheduler does not dispatch this adapter. Tests live in engine/t
   ≤ 2 attempts per slide, an identical repair brief is refused; ledger `studio/carousels/<slug>/flash-ledger.jsonl`.
 - **Readiness report** (`engine/readiness.py`, `.github/workflows/readiness.yml` at 06:45 IST): commit, switches, routing and
   permitted fallbacks, providers, market data, limits, legacy paths, and "optimised" vs "partial optimisation trial".
+- **Stage controller** (`engine/produce.py run <slug>`, P1): readiness → market → selection → facts → Sol plan → Opus creative →
+  slide copy → layout preflight (cover + slides, no model) → art (only after the preflight) → render + audit → Sonnet review → done.
+  Each stage lists its inputs, is validated by exit code + outputs, checkpoints, reuses finished work unless an earlier stage re-ran,
+  and writes a `controller:<stage>` ledger row (model modules record their own calls). `routing.controller` is off: opt-in by CLI.
+- **Scorecard** after every build (`build_now.py finish`): measured (session %, provider tokens), estimated (USD) and unavailable
+  readings kept apart, in the request record and the run summary.

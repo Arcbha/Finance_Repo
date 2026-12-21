@@ -372,6 +372,18 @@ def finish(rid, outcome):
         record(rid, r, Path(os.environ.get("RUNNER_TEMP", "/tmp")), _cost_file())
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(f"· analytics not recorded: {type(exc).__name__}")
+    try:                        # Archit 2026-12-21: the mandatory post-build scorecard (measured / estimated / unavailable apart)
+        import step_result
+        if step_result.ledger(r["slug"]):
+            r["scorecard"] = step_result.scorecard(r["slug"])
+            lines = step_result.scorecard_lines(r["slug"])
+            print("\n".join(lines))
+            summary = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary:
+                with open(summary, "a") as fh:
+                    fh.write("```\n" + "\n".join(lines) + "\n```\n")
+    except Exception as exc:  # noqa: BLE001 — the scorecard never fails a post
+        print(f"· scorecard not recorded: {type(exc).__name__}: {exc}")
     wj(p, r)
     sync_schedule(r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")

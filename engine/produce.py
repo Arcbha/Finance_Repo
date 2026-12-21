@@ -42,7 +42,7 @@ def checkpoint(d, name, inputs, outputs, action):
     old = json.loads(state.read_text()) if state.exists() else {}
     if old.get("status") == "running":
         return StepResult(name, "blocked", ["Reconcile interrupted dispatch before retry"])
-    if old.get("inputs") == before and old.get("outputs") == digest(outputs):
+    if old.get("inputs") == before and old.get("outputs") == digest(outputs) and old.get("status") != "parked":
         if old["status"] == "done":
             return StepResult(name, "skipped")
         return StepResult(name, "blocked", old["problems"])
@@ -110,7 +110,136 @@ def structured_slides(slug, ask):
     return checkpoint(d, "slides", inputs, [cj], build)
 
 
+# ---------------------------------------------------------------- the controller (P1, 2026-12-21)
+# scheduler → readiness → selection → facts → Sol plan → Opus creative → slide copy → Python layout + visual preflight → art +
+# render → audit → Sonnet review → readiness. Every stage: only the inputs it needs (listed), a validated result (its exit code +
+# outputs that exist and changed), a checkpoint (checkpoint() above: a finished stage with unchanged inputs is reused, an
+# interrupted one is reconciled, never blindly retried), recorded consumption (a steps.jsonl row per stage; the model modules
+# record their own calls, so controller rows carry none and nothing is counted twice). Paid art runs only after the cover AND the
+# ordinary slide layouts pass their placeholder checks. Opt-in: `produce.py run <slug>`; the build uses it only when
+# studio/model-routing.json controller.enabled or controller.trial_slugs names the post.
+
+
+@dataclass
+class Stage:
+    name: str
+    model: str                     # who is called: "none" for code-only stages
+    inputs: tuple                  # paths relative to the post folder ({date} = the post's date)
+    outputs: tuple
+    cmd: tuple                     # argv, {slug} {date} {session} filled in
+    paid: bool = False             # buys art: needs the layout preflight first
+
+
+STAGES = (
+    Stage("readiness", "none", (), ("../../readiness/{slug}.json",), ("python3", "engine/readiness.py", "--slug", "{slug}",
+                                                                      "--kind", "{kind}", "--write")),
+    Stage("market", "none", (), ("market-gate.json",), ("python3", "engine/market_gate.py", "gate", "{kind}", "{slug}")),
+    Stage("selection", "none", (), ("../../../news/morning/{date}/{pre}candidates.json",),
+          ("python3", "engine/morning.py", "gather", "--date", "{date}", "--session", "{session}")),
+    Stage("facts", "deepseek", ("../../../news/morning/{date}/{pre}candidates.json",), ("facts.json",),
+          ("sh", "-c", "python3 engine/fact_pack.py sources {slug} --candidates 8 && python3 engine/fact_pack.py draft {slug}")),
+    Stage("plan", "sol", ("facts.json",), ("carousel.json", "notes.md"),
+          ("python3", "engine/editorial_coordinator.py", "run", "{slug}")),
+    Stage("creative", "claude-opus", ("carousel.json", "notes.md"), ("cover-spec.json", "color.json"),
+          ("python3", "engine/creative_director.py", "run", "{slug}")),
+    Stage("slides", "deepseek", ("facts.json", "carousel.json"), ("carousel.json",),
+          ("python3", "engine/slide_build.py", "plan", "{slug}")),
+    Stage("layout", "none", ("carousel.json", "cover-spec.json", "color.json"), ("carousel.json",),
+          ("sh", "-c", "python3 engine/cover_build.py preflight {slug} && python3 engine/slide_build.py check {slug}")),
+    Stage("art", "seedream", ("carousel.json", "cover-spec.json"), ("carousel.json",),
+          ("sh", "-c", "python3 engine/cover_build.py options {slug} && python3 engine/slide_build.py art {slug}"), paid=True),
+    Stage("render", "none", ("carousel.json",), ("audit.txt",), ("python3", "engine/carousel.py", "{slug}")),
+    Stage("review", "claude-sonnet", ("audit.txt",), ("desk.md", "cold-read.json"), ("python3", "engine/cold_read.py", "run", "{slug}")),
+    Stage("done", "none", ("audit.txt", "desk.md"), ("../../jobs/{slug}.json",),
+          ("python3", "engine/jobs.py", "done", "{slug}", "--note", "controller")),
+)
+
+ALWAYS = ("readiness", "market")
+
+
+def fill(text, slug):
+    kind = slug.split("-")[0]
+    date = slug[-10:] if re.search(r"\d{4}-\d{2}-\d{2}$", slug) else ""
+    session = "post" if kind == "postmarket" else "pre"
+    return text.format(slug=slug, kind=kind, date=date, session=session, pre="post-" if session == "post" else "")
+
+
+def controller_on(slug):
+    try:
+        c = json.loads((ROOT / "studio/model-routing.json").read_text()).get("controller") or {}
+    except (OSError, ValueError):
+        return False
+    return bool(c.get("enabled")) or slug in (c.get("trial_slugs") or [])
+
+
+def run_stage(slug, st, runner=None, d=None, reuse=False):
+    """one stage through checkpoint(): reuse, block on missing inputs, validate outputs, one ledger row"""
+    import subprocess
+    import time
+    d = d or ROOT / "studio/carousels" / slug
+    d.mkdir(parents=True, exist_ok=True)
+    ins = [(d / fill(x, slug)).resolve() for x in st.inputs]
+    outs = [(d / fill(x, slug)).resolve() for x in st.outputs]
+    argv = [fill(x, slug) for x in st.cmd]
+    runner = runner or (lambda a: subprocess.run(a, cwd=ROOT, capture_output=True, text=True))
+
+    def action():
+        t = time.time()
+        r = runner(argv)
+        tail = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-3:]
+        status = "done" if r.returncode == 0 else ("parked" if r.returncode == 75 else "failed")
+        res = StepResult(st.name, status, [] if status == "done" else tail or [f"exit {r.returncode}"])
+        res.calls = [{"model": st.model, "seconds": round(time.time() - t, 1), "rc": r.returncode}]
+        return res
+    state = d / f".produce-{st.name}.json"
+    old = json.loads(state.read_text()) if reuse and state.is_file() else {}
+    if old.get("status") == "done" and all(p.exists() for p in outs):
+        return StepResult(st.name, "skipped")        # finished before and nothing upstream re-ran in this run
+    res = checkpoint(d, st.name, ins, outs, action)
+    try:
+        import step_result as sr
+        sr.record(slug, sr.StepResult(f"controller:{st.name}", res.status, problems=res.problems[:5],
+                                      outputs=[str(p.relative_to(ROOT)) for p in outs if p.exists()],
+                                      error="; ".join(res.problems[:2])))
+    except Exception:  # noqa: BLE001 — the row never stops the stage
+        pass
+    return res
+
+
+def run(slug, runner=None, d=None, stop_after=None):
+    """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
+    layout stage passed in this run or an earlier one."""
+    out = []
+    layout_ok, upstream_ran = False, False
+    for st in STAGES:
+        if st.paid and not layout_ok:
+            out.append(StepResult(st.name, "blocked", ["cover and slide layouts have not passed their placeholder checks"]))
+            break
+        # a stage's output is shared with later stages (carousel.json): reuse what finished unless something before it re-ran now
+        always = st.name in ALWAYS
+        if always:                                    # checks of the moment: run every time, never mark later work stale
+            (Path(d or ROOT / "studio/carousels" / slug) / f".produce-{st.name}.json").unlink(missing_ok=True)
+        r = run_stage(slug, st, runner, d, reuse=not upstream_ran and not always)
+        upstream_ran = upstream_ran or (r.status == "done" and not always)
+        out.append(r)
+        if st.name == "layout":
+            layout_ok = r.status in ("done", "skipped")
+        if r.status not in ("done", "skipped") or st.name == stop_after:
+            break
+    return out
+
+
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "run":
+        rows = run(sys.argv[2], stop_after=sys.argv[3] if len(sys.argv) > 3 else None)
+        for r in rows:
+            print(f"{r.step:10} {r.status:8} {'; '.join(r.problems)[:200]}")
+        raise SystemExit(0 if rows and rows[-1].status in ("done", "skipped") else 1)
+    if len(sys.argv) > 1 and sys.argv[1] == "stages":
+        for st in STAGES:
+            print(f"{st.name:10} {st.model:14} {' '.join(st.cmd)[:90]}")
+        raise SystemExit(0)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slugs", nargs="+")
     args = parser.parse_args()
