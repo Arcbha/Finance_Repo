@@ -51,10 +51,9 @@ jobs:
       - name: Readiness report (no model calls)
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          # Same options as build-now. Only pass presence flags to the report.
+          RM_CLAUDE_CONFIGURED: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
+          RM_CODEX_CONFIGURED: ${{ secrets.CODEX_AUTH_JSON != '' }}
           SLUG_IN: ${{ inputs.slug }}
         run: |
           slug="${SLUG_IN:-premarket-$(date +%F)}"

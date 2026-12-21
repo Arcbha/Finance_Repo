@@ -85,9 +85,11 @@ def status() -> dict:
             out["deepseek"].update(ok=None, note=f"balance unreadable: {type(exc).__name__} {str(exc)[:120]}")
     else:
         out["deepseek"].update(ok=None, note="no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)")
-    toks = [n for n in ("CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY") if os.environ.get(n)]
+    toks = [n for n in ("CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY_2") if os.environ.get(n)]
+    if os.environ.get("RM_CLAUDE_CONFIGURED") == "true" and not toks:
+        toks.append("configured in build-now")
     out["claude"] = {"tokens": toks, "ok": bool(toks) or None}
-    out["codex"] = {"login": bool(os.environ.get("CODEX_AUTH_JSON")) or (Path.home() / ".codex/auth.json").exists()}
+    out["codex"] = {"login": os.environ.get("RM_CODEX_CONFIGURED") == "true" or bool(os.environ.get("CODEX_AUTH_JSON")) or (Path.home() / ".codex/auth.json").exists()}
     for name, f in (("sol_reset", "/tmp/codex_studio_reset"), ("planner_parked", "/tmp/planner_parked")):
         if Path(f).exists():
             out["codex"][name] = Path(f).read_text().strip()[:40]

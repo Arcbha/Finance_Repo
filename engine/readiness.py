@@ -110,10 +110,12 @@ def report(slug: str, kind: str, providers: dict | None = None, market: dict | N
     out["not_active"] = missing
     warn = []
     ds = (out["providers"] or {}).get("deepseek") or {}
-    if ds.get("ok") is False:
+    if ds.get("ok") is not True or ds.get("note"):
         warn.append(f"DeepSeek: {ds.get('note')}")
-    if not ((out["providers"] or {}).get("claude") or {}).get("tokens") and ds.get("key"):
-        warn.append("no Claude token in this environment (Sonnet review / Opus creative cannot run)")
+    if not ((out["providers"] or {}).get("codex") or {}).get("login"):
+        warn.append("Codex login missing")
+    if not ((out["providers"] or {}).get("claude") or {}).get("tokens"):
+        warn.append("Claude credentials not detected by readiness (check build-now configuration)")
     if market.get("ok") is False:
         warn.append(f"market data: {market.get('why')} (mode {market.get('mode')})")
     out["warnings"] = warn
