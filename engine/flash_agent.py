@@ -57,6 +57,15 @@ def stage_kinds(stage):
     return [k for k, rx in KINDS if re.search(rx, stage or "", re.I)]
 
 
+def reason_for_stage(stage, trial):
+    """Only skip first-turn thinking for narrowly named mechanical stages."""
+    if not trial:
+        return True
+    tokens = set(re.findall(r"[a-z]+", (stage or "").lower()))
+    mechanical = {"spacing", "contrast", "render", "export", "layout", "typography", "resize"}
+    return not (tokens & mechanical and tokens <= mechanical | {"cover", "slide", "slides", "fix", "repair"})
+
+
 def safeguards(stage):
     """(kind, observed limit, emergency calls, idle calls, enforce?)"""
     kinds = stage_kinds(stage)
@@ -599,7 +608,7 @@ def main():
     thinking, tools_run, think_calls, pointers = 0, 0, 0, 0
     report, status, turns, nudged = "", "failed", 0, 0
     compacted, trims, handovers, seg_calls, need_handover = 0, 0, 0, 0, False
-    think = True          # reasoning on the first call of a context only (E-103: re-enabling it mid-loop is a 400)
+    initial_think = think = reason_for_stage(a.stage, trial)
     seen = {}             # (tool, input) → times asked: a worker stuck on one call is told so, then stopped as stuck
     results_by_key = {}   # (tool, input, output) → the tool_result block holding it (for the re-read pointer)
     trail = []            # every call, short: the stage row keeps the most repeated and the last few (why a stage stalled)
@@ -640,7 +649,7 @@ def main():
                 ctx = context_pack(a.slug, a.stage, a.role)
                 messages = [opening(a.stage, ctx, brief, handover_note(r, touched, trail, handovers))]
                 results_by_key.clear()
-                seg_calls, need_handover, think = 0, False, True
+                seg_calls, need_handover, think = 0, False, initial_think
                 continue
             if size(messages) > CONTEXT_CHARS:      # one rare, deep trim: every cut re-sends the tail uncached
                 before = size(messages)

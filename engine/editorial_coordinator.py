@@ -195,7 +195,7 @@ def prompt_for(slug, problems=None, previous=None):
              f"\nNOTES (facts; single-source, dropped and unverified lines are never cited):\n{notes}")
     if problems:
         if previous:
-            text += ("\n\nYOUR PLAN (kept as it is):\n" + json.dumps(previous, ensure_ascii=False)[:9000] +
+            text += ("\n\nYOUR PLAN (kept as it is):\n" + json.dumps(previous, ensure_ascii=False, separators=(",", ":"))[:9000] +
                      "\n\nThese parts failed the checks:\n- " + "\n- ".join(problems[:20]) +
                      "\nReturn ONLY the parts to replace, as JSON: {\"slides\": [the whole corrected slide objects named above, with "
                      "their n]} plus \"structure\", \"follow\", \"picks\" or \"caption\" only if a line above names them. Every other "
@@ -748,7 +748,12 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             try:
                 reply = call(text, providers[0], cfg, log_rows)
             except RuntimeError as exc:
-                if len(providers) > 1:          # a limit or a failure (no login under the Claude planner) → the next provider
+                # Provider attempts share one allowance, including an unsuccessful Sol dispatch.
+                calls += 1
+                if calls >= guard.max_calls:
+                    problems = [f"Planner provider failed on final attempt: {exc}"]
+                    break
+                if len(providers) > 1:
                     try:                        # loud, and refused unless call_limits allows it
                         guard.fallback(providers[0], providers[1], exc)
                     except call_limits.FallbackRefused as refused:
@@ -757,7 +762,6 @@ def plan_post(slug, *, write=True, context="production", replies=None):
                     if log_rows:
                         log_rows[-1].update({"fallback_to": providers[1], "fallback_why": str(exc)})
                     providers.pop(0)
-                    guard.calls -= 1            # the failed call returned nothing: the next provider gets the same turn
                     continue
                 raise
             for row in log_rows[-1:]:
@@ -1052,6 +1056,39 @@ def regression(run_dir):
     return out
 
 
+def plan_key(slug, folder):
+    """Fingerprint the exact validated output and planning inputs, including house rules."""
+    import hashlib
+    digest = hashlib.sha256()
+    for data in (Path(__file__).read_bytes(), (folder / "carousel.json").read_bytes(),
+                 (folder / "notes.md").read_bytes(), prompt_for(slug).encode()):
+        digest.update(hashlib.sha256(data).digest())
+    return digest.hexdigest()
+
+
+def production_plan(slug, force=False):
+    """Avoid paying for an identical successful trial plan on a sequential resume."""
+    if slug not in config()["trial_slugs"]:
+        return plan_post(slug)[1:3]
+    import preflight
+    import step_result as sr
+    folder = ROOT / "studio/carousels" / slug
+    marker = folder / "coordinator-pass.sha256"
+    if marker.is_file():
+        if not force and (folder / "carousel.json").is_file() and (folder / "notes.md").is_file() and (
+                marker.read_text().strip() == plan_key(slug, folder)):
+            checks = preflight.check(slug) or {}
+            if not any(not BUILDER.search(f"{g}: {p}") for g, lines in checks.items() for p in lines):
+                sr.record(slug, sr.StepResult("plan", "skipped"))
+                print("Reused unchanged coordinator plan; preflight passed.")
+                return [], 0
+        marker.unlink(missing_ok=True)
+    plan, problems, calls, _ = plan_post(slug)
+    if plan and not problems:
+        marker.write_text(plan_key(slug, folder) + "\n")
+    return problems, calls
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["brief", "run", "bench", "ledger"])
@@ -1074,7 +1111,7 @@ def main():
     if not (enabled(slug) or a.force):
         sys.exit("editorial coordinator is off (studio/model-routing.json editorial_coordinator.enabled) — the planner plans as "
                  "before; --force runs it anyway")
-    plan, problems, calls, _ = plan_post(slug)
+    problems, calls = production_plan(slug, a.force)
     if problems:
         print(f"FAIL coordinator {slug}: {calls} call(s), {len(problems)} problem(s) left — fix these lines only:")
         for p in problems:

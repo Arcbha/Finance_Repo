@@ -106,7 +106,7 @@ class Planner(Isolated):
                 seen.clear()
                 ec.plan_post(POST, write=False)
         self.assertEqual(rec.call_args.kwargs["fallbacks"][0]["to"], "claude-sonnet")
-        self.assertEqual(seen, ["sol", "claude-sonnet", "claude-sonnet", "claude-sonnet"])   # config 9 → code cap 3
+        self.assertEqual(seen, ["sol", "claude-sonnet", "claude-sonnet"])   # config 9 → code cap 3
         self.assertEqual(calls, 3)
         self.assertTrue(rec.call_args.kwargs["fallbacks"][0]["allowed"])
 
