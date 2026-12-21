@@ -12,7 +12,8 @@ could answer "what did this post's plan, creative, cover and review steps cost, 
     purpose  production | repair | testing  (benches never write a post's ledger)
 
   studio/carousels/<slug>/steps.jsonl          one row per step run, committed with the post (beside Flash's stages.jsonl)
-  python3 engine/step_result.py <slug>         the post's steps: status, calls, Claude %, Codex %, $, open problems
+  python3 engine/step_result.py <slug>         the post's steps: status, calls, Claude %, Codex %, $, open problems, flags,
+                                               and the scorecard (first pass, retries, fallbacks, time, quality, cost)
 """
 import json
 import os
@@ -96,9 +97,78 @@ def record(slug, result):
     if path is None:
         return None
     row = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "run": os.environ.get("REQ", ""), **asdict(result)}
+    try:                                    # per-stage targets + regression vs comparable editions (tracked, never a stop)
+        import call_limits
+        got = call_limits.flags(row, baseline(slug, result.step))
+        if got:
+            row["flags"] = got
+            print("FLAG " + " · ".join(got), file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 — a flag never stops the step's own row
+        print(f"(flags not computed: {exc})", file=sys.stderr)
     with path.open("a") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return row
+
+
+def edition(slug):
+    """premarket-2026-12-21 → premarket (the comparable editions); a slug with no date keeps its whole name"""
+    import re
+    m = re.match(r"(.+?)-\d{4}-\d{2}-\d{2}", slug)
+    return m.group(1) if m else slug
+
+
+def baseline(slug, step, last=10):
+    """done rows of this step on the last comparable editions (same edition kind, not this post)"""
+    kind, out = edition(slug), []
+    base = ROOT / "studio/carousels"
+    if not base.is_dir():
+        return out
+    for d in sorted(base.glob(f"{kind}-*"), reverse=True):
+        if d.name == slug or not (d / "steps.jsonl").is_file():
+            continue
+        got = [r for r in rows(d.name) if r.get("step") == step and r.get("status") == "done"]
+        if got:
+            out.append(got[-1])
+        if len(out) >= last:
+            break
+    return out
+
+
+def scorecard(slug):
+    """Archit 2026-12-21: first-pass success, calls, tokens, provider usage, retries/fallbacks, elapsed time, quality verdict
+    and cost per post — from the step rows and the post's own verdict files"""
+    import re
+    rs = rows(slug)
+    d = (ledger(slug) or Path("/nonexistent")).parent
+    calls = [c for r in rs for c in r.get("calls") or []]
+    by = {}
+    for c in calls:
+        p = by.setdefault(c.get("provider") or "?", {"calls": 0, "tokens": 0, "pct": 0.0, "usd": 0.0, "unread": 0})
+        p["calls"] += 1
+        p["tokens"] += int(c.get("tokens") or 0)
+        p["usd"] += float(c.get("usd") or 0)
+        if c.get("provider") in ("claude", "codex"):
+            if c.get("session_pct") is None:
+                p["unread"] += 1
+            else:
+                p["pct"] += float(c["session_pct"])
+    first = {}
+    for r in rs:
+        first.setdefault(r["step"], r["status"])
+    audit = (d / "audit.txt").read_text(errors="ignore")[:4] if (d / "audit.txt").is_file() else ""
+    cold = json.loads((d / "cold-read.json").read_text()).get("score") if (d / "cold-read.json").is_file() else None
+    desk = ""
+    if (d / "desk.md").is_file():
+        fin = (d / "desk.md").read_text(errors="ignore").rsplit("## Final", 1)[-1]
+        v = re.findall(r"\bPASS\b|\b\d+ fix(?:es)?\b|\bREVISE\b|\bFAIL\b", fin)   # a later REVISE / FAIL wins
+        desk = v[-1] if v else ""
+    secs = sum(float(c.get("seconds") or 0) for c in calls)
+    return {"slug": slug, "steps": len(rs), "first_pass": sum(1 for v in first.values() if v in ("done", "skipped")),
+            "first_steps": len(first), "retries": len(rs) - len(first),
+            "fallbacks": sum(len(r.get("fallback") or []) for r in rs),
+            "flags": [f for r in rs for f in r.get("flags") or []], "providers": by, "call_seconds": round(secs),
+            "audit": "PASS" if audit.startswith("PASS") else (audit.strip() or "—"), "cold_read": cold, "desk": desk or "—",
+            "usd": round(sum(p["usd"] for p in by.values()), 3)}
 
 
 def rows(slug):
@@ -125,7 +195,19 @@ def report(slug):
     return lines
 
 
+def scorecard_lines(slug):
+    sc = scorecard(slug)
+    prov = " · ".join(f"{k} {v['calls']} call(s)" + (f" {v['pct']:.1f} %" if k in ("claude", "codex") else "")
+                      + (f" ({v['unread']} unread)" if v["unread"] else "") + (f" ${v['usd']:.3f}" if v["usd"] else "")
+                      for k, v in sc["providers"].items())
+    return [f"scorecard {slug}: first pass {sc['first_pass']}/{sc['first_steps']} steps · retries {sc['retries']} · "
+            f"fallbacks {sc['fallbacks']} · model time {sc['call_seconds']} s · ${sc['usd']:.3f}",
+            f"  providers: {prov or '—'}",
+            f"  quality: audit {sc['audit']} · fresh read {sc['cold_read'] if sc['cold_read'] is not None else '—'} · desk {sc['desk']}",
+            *[f"  ⚑ {f}" for f in sc["flags"]]]
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    print("\n".join(report(sys.argv[1])))
+    print("\n".join(report(sys.argv[1]) + [""] + scorecard_lines(sys.argv[1])))

@@ -55,6 +55,59 @@ LIMITS = {
 ALLOWED_FALLBACKS = {("plan", "sol", "claude-sonnet"): "Sol is limited or unavailable (editor 2026-12-17 planner order)"}
 
 
+# Per-stage consumption targets (Archit, 2026-12-21, reply to the plan). TRACKED, never a stop: a step row past its target
+# carries a flag (step_result.record), the run goes on. (max model calls, max session % or None). Image purchases are not
+# model calls. "layout"-type steps are Python only: any model call there is flagged.
+TARGETS = {
+    "picks": (2, None),       # story selection · Flash 1–2 calls
+    "facts": (5, None),       # fact extraction · Flash 2–5 calls
+    "plan": (2, 3.0),         # editorial planning · Sol 1–2 calls, ≤ 3 % (the cap stays 3: a third call is flagged)
+    "slides": (3, None),      # slide copy · Flash 1–3 calls
+    "creative": (2, 5.0),     # creative direction · Opus ≤ 2 calls, ≤ 5 %
+    "review": (1, 2.0),       # editorial review · Sonnet 1 call, ≤ 2 %
+    "repair": (5, None),      # repairs · Flash ≤ 5 calls
+    "cover": (0, None), "layout": (0, None), "render": (0, None), "audit": (0, None), "validate": (0, None),
+}
+NOT_MODEL = ("seedream", "seedance")
+REGRESSION = 1.5              # a done step using > 1.5× the median of comparable done editions is flagged too
+BASELINE_MIN = 3              # … once at least this many comparable rows exist
+
+
+def usage(row):
+    """(model calls, session % or None if any call unmeasured) of one step row"""
+    calls = [c for c in row.get("calls") or [] if c.get("provider") not in NOT_MODEL]
+    pcts = [c.get("session_pct") for c in calls if c.get("provider") in ("claude", "codex")]
+    pct = None if not pcts or any(p is None for p in pcts) else round(sum(pcts), 2)
+    return len(calls), pct
+
+
+def flags(row, baseline=()):
+    """the step row's over-target and regression flags (strings); [] when within target or the step has none"""
+    step, out = row.get("step"), []
+    n, pct = usage(row)
+    target = TARGETS.get(step)
+    if target:
+        max_calls, max_pct = target
+        if n > max_calls:
+            out.append(f"over-target: {step} {n} model call(s) > {max_calls}")
+        if max_pct is not None and pct is not None and pct > max_pct:
+            out.append(f"over-target: {step} {pct} % > {max_pct} %")
+    base = [usage(r) for r in baseline if r.get("step") == step and r.get("status") == "done"]
+    if len(base) >= BASELINE_MIN:
+        def median(xs):
+            xs = sorted(xs)
+            return xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+        mc = median([b[0] for b in base])
+        if mc and n > REGRESSION * mc:
+            out.append(f"regression: {step} {n} calls vs median {mc:g} of {len(base)} comparable editions")
+        bp = [b[1] for b in base if b[1] is not None]
+        if len(bp) >= BASELINE_MIN and pct is not None:
+            mp = median(bp)
+            if mp and pct > REGRESSION * mp:
+                out.append(f"regression: {step} {pct} % vs median {mp:g} % of {len(bp)} comparable editions")
+    return out
+
+
 class LimitReached(RuntimeError):
     pass
 
@@ -154,6 +207,8 @@ def fallbacks_for(slug, path=None):
 
 
 def main(argv):
+    print("targets (tracked, never a stop): " + " · ".join(f"{k} ≤ {c} call(s)" + (f" ≤ {p} %" if p is not None else "")
+                                                         for k, (c, p) in TARGETS.items()))
     for k, v in LIMITS.items():
         print(f"{k:<9} {v.role:<22} providers {'→'.join(v.providers):<22} ≤ {v.max_calls} call(s) · ≤ {v.max_turns} turns · "
               f"tools {','.join(v.tools) or 'none'}")

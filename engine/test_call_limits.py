@@ -186,3 +186,45 @@ class Review(Isolated):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Targets(unittest.TestCase):
+    """Archit 2026-12-21: per-stage targets, tracked (flagged), never a stop; regression vs comparable editions"""
+
+    def row(self, step, n, pct=None, provider="claude", status="done"):
+        return {"step": step, "status": status,
+                "calls": [{"provider": provider, **({"session_pct": pct} if pct is not None else {})} for _ in range(n)]}
+
+    def test_over_target_flags(self):
+        self.assertEqual(call_limits.flags(self.row("creative", 2, 2.0)), [])
+        got = call_limits.flags(self.row("creative", 3, 3.0))
+        self.assertEqual(got, ["over-target: creative 3 model call(s) > 2", "over-target: creative 9.0 % > 5.0 %"])
+        self.assertEqual(call_limits.flags(self.row("plan", 1, 4.0, "codex")), ["over-target: plan 4.0 % > 3.0 %"])
+        seedream = {"step": "cover", "status": "done", "calls": [{"provider": "seedream"}] * 2}
+        self.assertEqual(call_limits.flags(seedream), [])                    # image purchases are not model calls
+        self.assertEqual(call_limits.flags(self.row("review", 1)), [])      # unmeasured % is never read as over (or zero)
+
+    def test_regression_against_comparable_editions(self):
+        base = [self.row("repair", 2), self.row("repair", 2), self.row("repair", 3)]
+        self.assertEqual(call_limits.flags(self.row("repair", 4), base), ["regression: repair 4 calls vs median 2 of 3 comparable editions"])
+        self.assertEqual(call_limits.flags(self.row("repair", 4), base[:2]), [])   # too few to compare
+
+    def test_record_writes_flags_and_scorecard_reads_them(self):
+        import step_result as sr
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            d = root / "studio/carousels/premarket-2099-01-02"
+            d.mkdir(parents=True)
+            (d / "audit.txt").write_text("PASS\n")
+            (d / "desk.md").write_text("## Final\nVOICE PASS\nFinal verdict: REVISE\n")
+            with patch.object(sr, "ROOT", root):
+                row = sr.record(d.name, sr.StepResult("creative", "done", calls=[sr.call("claude", "creative-director",
+                                                                                         session_pct=3.0)] * 3))
+                sr.record(d.name, sr.StepResult("creative", "done", calls=[sr.call("claude", "creative-director",
+                                                                                   session_pct=2.0)]))
+                sc = sr.scorecard(d.name)
+                text = "\n".join(sr.scorecard_lines(d.name))
+        self.assertEqual(row["flags"], ["over-target: creative 3 model call(s) > 2", "over-target: creative 9.0 % > 5.0 %"])
+        self.assertEqual((sc["first_steps"], sc["retries"], sc["audit"], sc["desk"]), (1, 1, "PASS", "REVISE"))
+        self.assertEqual(sc["providers"]["claude"]["calls"], 4)
+        self.assertIn("⚑ over-target", text)
