@@ -5,10 +5,44 @@
   "item": "2026-12-21-evening",
   "prefer": "B",
   "added": "2026-12-21T19:32:54+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-21T19:33:00+05:30",
   "started": "2026-12-21T19:36:28+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "storyteller": "sonnet",
+    "pop-wit": "sonnet",
+    "poster-artist": "opus"
+  },
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "finished": "2026-12-21T19:51:28+05:30",
+  "cost": {
+    "session_pct": 23.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 23.0,
+        "weekly_pct": 1.0,
+        "minutes": 6.9
+      }
+    },
+    "tokens": {
+      "input": 96,
+      "output": 40252,
+      "cache_read": 4010181,
+      "cache_write": 258532,
+      "total": 4309061
+    },
+    "minutes": 6.9,
+    "failovers": 0,
+    "finished": "2026-12-21T14:17:29+00:00",
+    "kind": "evening"
+  }
 }

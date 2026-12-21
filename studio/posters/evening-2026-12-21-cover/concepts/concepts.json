@@ -1,0 +1,153 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Belrise plans ₹898 crore aircraft-parts deal",
+   "idea": "an orange aeroplane fuselage section alone in a grey storm field",
+   "beats": "Reimagines the isolated bus in the field as an aircraft fuselage",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-cover/assets/seedream/option-a.png",
+   "coverTest": {
+    "claim": "Belrise plans ₹898 crore aircraft-parts deal",
+    "tension": "₹898 crore",
+    "focal": "an orange aeroplane fuselage section alone in a grey storm field",
+    "oneThing": "an auto-parts maker is paying ₹898 crore in cash for an aircraft-parts maker",
+    "gap": "what does ₹898 crore buy, and has the deal closed?",
+    "typePx": 150,
+    "contrast": 7,
+    "score": 5,
+    "style": "surreal monochrome landscape photograph, extra-condensed grotesk",
+    "mode": "reimagine",
+    "artMedium": "photo",
+    "route": "reimagine — the editor's lone red bus in a storm field recast as an orange aircraft fuselage section",
+    "base": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evening-2026-12-21.jpg",
+    "language": {
+     "medium": "photo",
+     "kept": "desaturated storm field, one saturated object lower-middle, giant condensed white type over a charcoal sky",
+     "fresh": "bus → orange-primer fuselage section on a transport cradle with a flapping tarp: bought, not yet home"
+    },
+    "story": {
+     "news": "Belrise Industries signed to buy Spain's Aercal aircraft-parts group for about ₹898 crore in cash",
+     "shows": "a single orange aircraft fuselage section waiting alone in a storm field",
+     "mode": "mix",
+     "why": "the literal thing being bought, in weather that says approvals are still pending"
+    },
+    "world": {
+     "place": "an open storm field",
+     "number": "₹898 crore is the one bright object in a grey world",
+     "props": [
+      "transport cradle",
+      "strapped tarpaulin",
+      "storm sky"
+     ],
+     "headline": "Belrise plans ₹898 crore aircraft-parts deal"
+    },
+    "artwork": {
+     "offered": 76,
+     "looked": "20261207-172447-shots-22, 20261130-173110-shots-25, 20261130-173110-shots-12",
+     "chose": "bm-20261207-172447-shots-22-evening-2026-12-21",
+     "why": "one saturated machine alone in a grey weather-heavy world = one costly aircraft part bought with approvals still pending",
+     "taste": {
+      "from": [
+       "20261207-172447-shots-22",
+       "20261130-173110-shots-12"
+      ],
+      "took": "one saturated object in a desaturated world, object-centred crop with huge open ground for type"
+     }
+    },
+    "lineage": "bookmark shots-22 red bus in storm field → orange fuselage section on a cradle in the same field; save lineage.jpg (bookmark | cover)",
+    "inspiration": [
+     {
+      "ref": "20261207-172447-shots-22",
+      "took": "monochrome storm field + one coloured object + giant condensed type in the sky",
+      "ours": "the object is the acquired aircraft part; orange not red; our words and data"
+     }
+    ]
+   },
+   "motion": {
+    "engine": "seedance",
+    "loop": "cycle",
+    "action": "The loose grey tarpaulin strapped over the rear of the orange fuselage section flaps and ripples steadily in the wind, its free corner lifting and falling back in a steady rhythm; the grass around the cradle sways in the same gusts. Camera locked.",
+    "still": "the orange fuselage section and its steel cradle, the sky and clouds, the horizon, the dark foreground grass bottom-right, all type"
+   },
+   "fonts": {
+    "display": "Sofia Sans Extra Condensed",
+    "body": "Inter"
+   },
+   "artworkReference": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evening-2026-12-21.jpg",
+   "dek": "Indian auto-parts maker Belrise Industries agreed on 18 December to buy Spain’s Aercal group for cash.",
+   "src": "studio/posters/evening-2026-12-21-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Belrise plans ₹898 crore aircraft-parts deal",
+   "idea": "an orange motorbike frame whose shadow is an aeroplane",
+   "beats": "Transforms the buyer’s core product into an aviation acquisition visual",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-cover/assets/seedream/option-c-refined.png",
+   "coverTest": {
+    "claim": "Belrise plans ₹898 crore aircraft-parts deal",
+    "tension": "₹898 crore",
+    "focal": "an orange motorbike frame whose shadow is an aeroplane",
+    "oneThing": "a two-wheeler parts maker is paying ₹898 crore to make aircraft parts",
+    "gap": "what does ₹898 crore buy, and has the deal closed?",
+    "typePx": 128,
+    "contrast": 7,
+    "score": 5,
+    "style": "hard-light industrial still life photograph, Clash Display",
+    "mode": "new",
+    "artMedium": "photo",
+    "route": "new — our own idea from the story: the buyer's product casts the target's shadow",
+    "story": {
+     "news": "Belrise Industries signed to buy Spain's Aercal aircraft-parts group for about ₹898 crore in cash",
+     "shows": "a two-wheeler chassis whose shadow is an airliner",
+     "mode": "metaphor",
+     "why": "the company's present (bike frames) projecting its purchase (aircraft parts)"
+    },
+    "world": {
+     "place": "an empty hangar",
+     "number": "₹898 crore is the jump from bike frame to airliner",
+     "props": [
+      "crane hook",
+      "hard spotlight",
+      "aircraft shadow"
+     ],
+     "headline": "Belrise plans ₹898 crore aircraft-parts deal"
+    },
+    "artwork": {
+     "offered": 76,
+     "looked": "20261207-172447-shots-22, 20261130-173110-shots-25, 20261130-173110-shots-12",
+     "chose": null,
+     "why": "wild option is our own",
+     "taste": {
+      "from": [
+       "20261207-172447-shots-22",
+       "20261130-173110-shots-12"
+      ],
+      "took": "a single coloured object in a grey world, hard object-centred crop, open dark ground for type"
+     }
+    },
+    "from": "story"
+   },
+   "motion": {
+    "engine": "seedance",
+    "loop": "pingpong",
+    "action": "The orange chassis frame sways gently on its two chains, a slow pendulum left and right, and its airliner-shaped shadow sways with it across the floor and wall. Camera and light locked.",
+    "still": "the hangar floor and wall, the crane hook mount, the light, all type"
+   },
+   "fonts": {
+    "display": "Clash Display",
+    "body": "Inter"
+   },
+   "artworkReference": null,
+   "dek": "Indian auto-parts maker Belrise Industries agreed on 18 December to buy Spain’s Aercal group for cash.",
+   "src": "studio/posters/evening-2026-12-21-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The aircraft fuselage directly shows the acquired capability."
+}

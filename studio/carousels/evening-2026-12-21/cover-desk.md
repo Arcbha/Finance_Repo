@@ -1,0 +1,1 @@
+Cover options PASS after shared dek correction requested by desk-editor. Both exported concepts are legible and show the literal event; full listed company name appears in the revised dek. Final carousel review pending cover selection.

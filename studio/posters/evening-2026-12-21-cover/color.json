@@ -1,0 +1,86 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Storm-field monochrome with ONE signal-orange object per frame. The editor's bookmark 20261207-172447-shots-22 (a lone red bus in a desaturated, wind-combed grass field under a charcoal storm sky, giant condensed white type) recast for this story: the bus becomes an aircraft fuselage section in signal-orange primer; the whole world stays graphite and fog; one cool mist-steel means 'still pending' (Spain's approval).",
+  "news": "Evening deep dive 21 Dec: Belrise Industries (two-wheeler chassis maker) signed on 18 Dec to buy Spain's Aercal aircraft-parts group (AE Group) for EUR 90.82 million (about Rs 898 crore) in cash; shares closed 15.46% above the previous close on 21 Dec; completion expected about six months out, after Spanish approvals.",
+  "brand": "No Belrise, AE Group, CAPZA or airline identity colours. Orange is aviation primer / signal orange, the colour of the thing being bought; mist-steel is the approval weather.",
+  "sector": "aerospace manufacturing: no exchange red/green pair (the move is shown once as type); no navy (V-04).",
+  "moment": "no sky-time: overcast storm light with no sun, no dawn, no dusk.",
+  "hook_word": "'aircraft-parts' or '₹898 crore' in signal orange display type >= 120 px on graphite (4.1:1 fill; use orange_hi #FF8A4C if the word sits below 120 px: 6.3:1). On light grounds orange words use orange_text #A33A06 (5.7:1 on paper, 4.9:1 on fog)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": ["p0037", "p0007"],
+  "how": "p0037: its E85D04 / DC2F02 pulled together into signal orange E8590C, lifted to orange_hi FF8A4C for small type on dark and darkened to orange_text A33A06 for light grounds; its 03071E dropped (near-navy) and the reds/yellows dropped. p0007: its A8DADC cooled and greyed into mist-steel 9CC3C9 (pending / approval), darkened to steel_text 2F5F69; its F1FAEE warmed into paper F1EEE8; its 1D3557 navy and E63946 red dropped (V-04, exchange-red). Graphite 25292D, fog D9DEDD, ink 1B1E21 and soft 4A5057 are my own neutrals measured from the bookmark (sky ~5A5B60, field ~3D3D3D). No seed has more than one token within dE 6."
+ },
+ "theme": "storm-field-signal-orange",
+ "accent": "#E8590C",
+ "accent_text": "#A33A06",
+ "accent_hi": "#FF8A4C",
+ "counter": "#9CC3C9",
+ "counter_text": "#2F5F69",
+ "counter_hi": "#9CC3C9",
+ "gain": "#A33A06",
+ "loss": "#2F5F69",
+ "ground": ["#25292D", "#F1EEE8", "#D9DEDD"],
+ "base": "#25292D",
+ "type": "#1B1E21",
+ "type_soft": "#4A5057",
+ "type_on_dark": "#F4F2EE",
+ "type_soft_on_dark": "#C9CFD1",
+ "scrim": "rgba(241,238,232,0.94)",
+ "scrim_dark": "rgba(37,41,45,0.88)",
+ "sky_fade": "linear-gradient(180deg, rgba(37,41,45,0.85) 0%, rgba(37,41,45,0.55) 45%, rgba(37,41,45,0) 62%)",
+ "hairline": "rgba(27,30,33,0.18)",
+ "hairline_dark": "rgba(244,242,238,0.22)",
+ "roles": {
+  "graphite": {"hex": "#25292D", "role": "dark ground: cover, slides 3, 5, 8; the storm sky behind type (the photo's upper third is graded down to it). paper-white 13.1:1, mist 7.7:1, orange_hi 6.3:1, orange 4.1:1 (fills and display >= 120 px only)."},
+  "paper": {"hex": "#F1EEE8", "role": "light ground: data slides 2 and 6, text plates on light. ink 14.5:1, soft 7.0:1, orange_text 5.7:1, steel_text 6.1:1."},
+  "fog": {"hex": "#D9DEDD", "role": "light ground: explainer slides 4 and 7. ink 12.3:1, soft 6.0:1, orange_text 4.9:1, steel_text 5.2:1."},
+  "paperwhite": {"hex": "#F4F2EE", "role": "all type on graphite (claim, dek, wordmark, Swipe)."},
+  "ink": {"hex": "#1B1E21", "role": "all type on paper/fog, figures, chart axis."},
+  "soft": {"hex": "#4A5057", "role": "kicker, dek, sources, ticker tag on light grounds."},
+  "softdark": {"hex": "#C9CFD1", "role": "dek, ticker tag 'NSE: BELRISE', sources on graphite (9.3:1)."},
+  "orange": {"hex": "#E8590C", "role": "THE THING BEING BOUGHT: the fuselage section's primer, the skin panels, the 2025 sales bar, the price stack. Exactly one orange object per picture. Fill, or display type >= 120 px on graphite."},
+  "orange_hi": {"hex": "#FF8A4C", "role": "orange words below 120 px on graphite: the follow footer on slide 3, a figure on slide 5."},
+  "orange_text": {"hex": "#A33A06", "role": "orange words and figures on paper/fog: 31.27, 2.9 times, 15.46%."},
+  "mist": {"hex": "#9CC3C9", "role": "STILL PENDING: Spain's approval, the 'about six months' span on the timeline, the 2024 comparison bar. Fill on any ground; text on graphite (7.7:1)."},
+  "steel_text": {"hex": "#2F5F69", "role": "pending words and 2024 figures on paper/fog: 25.74, 'about six months', 'approval'."}
+ },
+ "chromeColors": {
+  "swipe": "#F4F2EE",
+  "wordmark": "#F4F2EE",
+  "date": "#C9CFD1",
+  "on_light": {"swipe": "#1B1E21", "wordmark": "#1B1E21", "date": "#4A5057"},
+  "note": "Paper-white chrome straight on graphite sky / dark grass; ink chrome on paper/fog. No plate or box behind Swipe (E-092): the Seedream prompt keeps the bottom-right a calm, dark, out-of-focus grass shadow. Top 124 px of every slide is plain graded sky or flat ground, no art detail."
+ },
+ "explainer": {
+  "ground": ["#F1EEE8", "#D9DEDD"],
+  "type": "#1B1E21",
+  "type_soft": "#4A5057",
+  "accent_role": "orange E8590C as fills for what Belrise is buying / paying; orange_text A33A06 for those figures as text",
+  "counter_role": "mist 9CC3C9 as fills for what is still pending or the earlier comparison; steel_text 2F5F69 for those words as text",
+  "hairline": "rgba(27,30,33,0.18)"
+ },
+ "seedream": "Real photograph in the language of the editor's bookmark 20261207-172447-shots-22: a fully desaturated, near-black-and-white world (graphite storm sky, wind-combed grey grass, grey concrete, grey steel), soft flat overcast light with no sun and no sky glow, fine film grain, slight wide-angle 35 mm lens at eye level, deep focus on the subject with the far horizon softening into haze, wide negative space. Exactly ONE object carries colour: aviation signal-orange primer (E8590C), saturated and matte, with real riveted aluminium detail and soft contact shadow. Upper third of the frame dark charcoal sky (about 25292D) with low-contrast cloud texture, empty for type. Bottom-right corner calm dark out-of-focus grass. No lettering, no numbers, no logos, no aircraft livery, no people's faces, no navy, no red.",
+ "seedream_c": "Real studio-industrial photograph: dark graphite concrete hangar floor and wall (25292D to 3A3F44), one hard low key light from camera-left raking across the floor, long crisp shadow, fine film grain, 50 mm lens, everything desaturated grey except ONE object in matte signal-orange powder coat (E8590C). Upper 45% of the frame plain dark wall with no detail, empty for type. No lettering, no numbers, no logos, no people, no navy, no red.",
+ "grade_vf": "eq=contrast=1.06:saturation=1.0:gamma=0.98,noise=alls=4:allf=t",
+ "slides": {
+  "1": {"palette": {"ground": "#25292D", "accent": "#E8590C", "type": "#F4F2EE", "soft": "#C9CFD1"}, "note": "cover a: orange-primer fuselage section alone in the storm field, claim in paper-white over the graphite sky; cover c: orange two-wheeler chassis on a hook in a dark hangar casting an aircraft-shaped shadow."},
+  "2": {"palette": {"ground": "#F1EEE8", "accent": "#E8590C", "accent_text": "#A33A06", "counter": "#9CC3C9", "counter_text": "#2F5F69", "type": "#1B1E21"}, "note": "data: two zero-based bars, EUR million, 2024 25.74 in mist (label steel_text) and 2025 31.27 in orange (label orange_text); +21.50% vs 2024 once in orange_text. Picture zone separate (orange skin-panel stack photo, desaturated surroundings)."},
+  "3": {"palette": {"ground": "#25292D", "accent": "#FF8A4C", "counter": "#9CC3C9", "type": "#F4F2EE"}, "note": "signature-follow: the cover object returns in a new pose; '15.46% higher' in paper-white display; follow footer in orange_hi; 'Spain still needs to approve' carries mist."},
+  "4": {"palette": {"ground": "#D9DEDD", "accent": "#A33A06", "counter": "#2F5F69", "type": "#1B1E21"}, "note": "explainer: macro photo of a curved skin panel on a stretch-forming jig, panel in orange primer; labels in ink, one orange_text word."},
+  "5": {"palette": {"ground": "#25292D", "accent": "#FF8A4C", "counter": "#9CC3C9", "type": "#F4F2EE"}, "note": "wild: overhead apron photo, two grey loading bays, one orange crate between; place labels paper-white, the path in mist."},
+  "6": {"palette": {"ground": "#F1EEE8", "accent": "#A33A06", "counter": "#2F5F69", "type": "#1B1E21"}, "note": "proof: one orange panel bundle (a year's sales) beside a stack of nearly three (the price); '2.9 times' in orange_text, 'our arithmetic' in soft."},
+  "7": {"palette": {"ground": "#D9DEDD", "accent": "#2F5F69", "counter": "#A33A06", "type": "#1B1E21"}, "note": "timeline-rail: signed 18 Dec (ink) → about six months (mist fill, steel_text words) → expected completion; photo of the orange section on a flatbed waiting at a closed gate of a grey stone government building."},
+  "8": {"palette": {"ground": "#25292D", "accent": "#FF8A4C", "type": "#F4F2EE"}, "note": "solo follow slide on graphite; macro rivet row on orange primer at the bottom third, paper-white type, the editor's logo."}
+ },
+ "rhythm": "1 graphite · 2 paper · 3 graphite · 4 fog · 5 graphite · 6 paper · 7 fog · 8 graphite. Graphite and light alternate; orange = what Belrise buys and pays, mist = what is still pending.",
+ "rejected": "the bookmark's bus red (reads as exchange-red / a loss we do not claim); navy storm sky (V-04); amber (today's midday post owns lantern amber); green (would read as a gain call); violet/magenta (shelf wrong).",
+ "approved": [
+  "#25292D", "#F1EEE8", "#D9DEDD", "#F4F2EE", "#1B1E21", "#4A5057", "#C9CFD1",
+  "#E8590C", "#FF8A4C", "#A33A06", "#9CC3C9", "#2F5F69",
+  "rgba(241,238,232,0.94)", "rgba(37,41,45,0.88)", "rgba(37,41,45,0.85)", "rgba(37,41,45,0.55)", "rgba(37,41,45,0)",
+  "rgba(27,30,33,0.18)", "rgba(244,242,238,0.22)"
+ ]
+}

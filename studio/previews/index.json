@@ -636,6 +636,75 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-21",
+   "kind": "carousel",
+   "title": "Belrise plans ₹898 crore aircraft-parts deal",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/evening-2026-12-21-cover/concepts/a.jpg",
+     "full": "studio/posters/evening-2026-12-21-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "Belrise signed an agreement for Spain’s Aercal aircraft-parts group. The deal awaits approvals.",
+   "rendered": "2026-12-21T14:21:11Z",
+   "created": "2026-12-21",
+   "coverOptions": {
+    "poster": "evening-2026-12-21-cover",
+    "chosen": "a",
+    "why": "The aircraft fuselage directly shows the acquired capability.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Belrise plans ₹898 crore aircraft-parts deal",
+      "idea": "an orange aeroplane fuselage section alone in a grey storm field",
+      "beats": "Reimagines the isolated bus in the field as an aircraft fuselage",
+      "src": "studio/posters/evening-2026-12-21-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Belrise plans ₹898 crore aircraft-parts deal",
+      "idea": "an orange motorbike frame whose shadow is an aeroplane",
+      "beats": "Transforms the buyer’s core product into an aviation acquisition visual",
+      "src": "studio/posters/evening-2026-12-21-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 23.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 23.0,
+      "weekly_pct": 1.0,
+      "minutes": 6.9
+     }
+    },
+    "tokens": {
+     "input": 96,
+     "output": 40252,
+     "cache_read": 4010181,
+     "cache_write": 258532,
+     "total": 4309061
+    },
+    "minutes": 6.9,
+    "failovers": 0,
+    "finished": "2026-12-21T14:17:29+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "midday-2026-12-21-cover",
    "kind": "poster",
    "title": "NSE and Hero Motors shares unlock today",

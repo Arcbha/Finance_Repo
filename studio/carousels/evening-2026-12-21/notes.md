@@ -60,3 +60,6 @@ Facts ✓ two sources except F10/F11 partials (flagged). Prices ✓ NSE = Yahoo.
 
 ## Assets
 Belrise logo and AE Group site (ae-group.aero) are the real-asset sources; nothing downloaded at this stage (image work is another role).
+
+## Citation aliases
+FACT-1 = F1/F2; FACT-2 = F6; FACT-3 = F12/F4; FACT-4 = F5/F8; FACT-5 = F11/F5; FACT-6 = F2/F6; FACT-7 = F4.
