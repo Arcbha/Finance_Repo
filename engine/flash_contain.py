@@ -64,6 +64,13 @@ def slide_of(stage: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def trial_limit(stage, limit, repair_limit):
+    """Use the same corrective classification as the edition ledger."""
+    if CORRECTIVE.search(stage or ""):
+        return min(limit or 40, repair_limit or 20)
+    return limit or 40
+
+
 def brief_hash(brief: str) -> str:
     return hashlib.sha256(" ".join((brief or "").split()).encode()).hexdigest()[:16]
 
@@ -81,13 +88,18 @@ def admit(slug: str, stage: str, brief: str, cfg: dict | None = None, past: list
         if n >= cfg["repairs_per_edition"]:
             return (f"BLOCKED: {n} repair stages already ran for this edition (trial cap {cfg['repairs_per_edition']}). Finish with "
                     f"`jobs.py done {slug} --force --note \"<what is still open>\"` (it records needs-repair) or block for the editor.")
-    if slide is not None:
-        n = sum(1 for r in past if r.get("slide") == slide)
+    targets = {int(n) for n in SLIDE.findall(stage or "")}
+    if corrective and not targets:
+        # Generic fix-gates stages put the target in the brief. Ignore incidental
+        # mentions on non-repairs and prefer explicit stage labels.
+        targets = {int(n) for n in re.findall(r"\bslide[-_ ]?(\d{1,2})\b", brief or "", re.I)}
+    for target in sorted(targets):
+        n = sum(1 for r in past if target in (r.get("slides") or [r.get("slide")]))
         if n >= cfg["attempts_per_slide"]:
-            return (f"BLOCKED: slide {slide} already had {n} worker attempts (trial cap {cfg['attempts_per_slide']}). Keep the best "
+            return (f"BLOCKED: slide {target} already had {n} worker attempts (trial cap {cfg['attempts_per_slide']}). Keep the best "
                     "version on disk and report what is left; a third attempt goes back to the plan.")
     row = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stage": stage, "corrective": corrective,
-           "slide": slide, "brief": h}
+           "slide": slide, "slides": sorted(targets), "brief": h}
     p = ledger(slug)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a") as fh:

@@ -71,7 +71,9 @@ for _ in 1 2 3 4 5; do
   code=$(curl -s -o "$tmp/preflight.json" -w '%{http_code}' -X POST "$RM_FLASH_RELAY/v1/messages" \
     -H 'content-type: application/json' -H 'anthropic-version: 2023-06-01' \
     -d '{"model":"deepseek-flash","max_tokens":8,"messages":[{"role":"user","content":"ok"}]}' || true)
-  [ "$code" = 200 ] && ok=1 && break; sleep 2
+  [ "$code" = 200 ] && ok=1 && break
+  [ "$code" = 402 ] && break  # a balance failure cannot recover on a two-second retry
+  sleep 2
 done
 [ -n "$ok" ] || unavailable "DeepSeek Flash did not answer (HTTP ${code:-none})"
 

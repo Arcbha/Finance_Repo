@@ -41,3 +41,21 @@ def test_flash_agent_enforces_for_trials():
     from pathlib import Path
     src = (Path(fc.__file__).parent / "flash_agent.py").read_text()
     assert "enforce = enforce or trial" in src and "flash_contain.admit(" in src
+
+
+def test_generic_repairs_count_explicit_slide_targets(tmp_path, monkeypatch):
+    monkeypatch.setattr(fc, "ROOT", tmp_path)
+    assert not fc.admit("p", "facts", "slide 3 in source")
+    assert not fc.admit("p", "fix-gates", "Fix slide 3 and slide 4")
+    assert not fc.admit("p", "fix-gates", "Adjust slide 3 contrast")
+    assert "slide 3 already had 2" in fc.admit("p", "repair", "Change slide 3 spacing")
+    assert not fc.admit("p", "fix-s4", "New headline")
+    assert "slide 4 already had 2" in fc.admit("p", "fix-slide4", "Another headline")
+    assert len(fc.rows("p")) == 4
+
+
+def test_trial_repair_ceiling_is_independent_of_name():
+    for stage in ("fix", "polish-cover", "mandatory", "revise-slides"):
+        assert fc.trial_limit(stage, 40, 20) == 20
+    assert fc.trial_limit("facts", 60, 20) == 60
+    assert fc.trial_limit("repair", 5, 20) == 5
