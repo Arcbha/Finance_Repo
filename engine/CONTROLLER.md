@@ -60,6 +60,17 @@ allowed only where `ALLOWED_FALLBACKS` names it and is always recorded (`studio/
 the step fails and the planner blocks the post with the reason. Switches are unchanged: these paths run only for
 `trial_slugs` until the end-to-end validation passes.
 
+## Production quality on the Claude track (PR 5, 2026-12-21)
+
+- Before any cover picture is bought, Opus's answer passes `engine/cover_quality.py`. That checks printing text as plain strings,
+  a claim and a dek, the type ladder (via `carousel.ladder_problems`), stacking gaps of 32 px or more, and an ink contrast floor
+  against the ground and plate. `cover_build.problems` and `preflight` run after it. The validators are shared: Codex owns the
+  engines and this file only wires them in.
+- A creative repair whose answer adds a problem the repaired answer didn't have is rejected, and the earlier answer stands.
+- The combined review isn't called until `audit.txt` is a PASS written after the exports and carousel.json. Its desk final is a
+  PASS only when the audit is fresh and `preflight.financial` is empty. Those engine verdicts are written beside the model's
+  answer and are never overridden by it.
+
 ## Interfaces the tracks agree on before parallel work
 
 - **StepResult** (above) and the ledger row format: `studio/model-usage/<YYYY-MM>.json` runs → measurements, plus one

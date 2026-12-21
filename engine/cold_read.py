@@ -113,7 +113,36 @@ def desk_pack(slug):
     return f
 
 
-def save_desk(slug, desk, reader_bad, reader="claude"):
+def audit_gate(d):
+    """PR 5 (plan of 2026-12-21: "require final rendered audit PASS before publication readiness"): [] when audit.txt is a
+    PASS written after the current exports and carousel.json; else why not. The desk final never certifies unaudited slides,
+    and the combined review is not paid for until the engine's own audit passes (code before model)."""
+    a = d / "audit.txt"
+    if not a.is_file():
+        return ["no audit.txt — run python3 engine/carousel.py <slug> first"]
+    if not a.read_text(errors="ignore").startswith("PASS"):
+        return ["audit.txt is not PASS: fix the engine's failing gates before the review"]
+    try:
+        newest = max([p.stat().st_mtime for p in exports(d)] + [(d / "carousel.json").stat().st_mtime])
+    except (OSError, ValueError) as exc:
+        return [f"cannot compare the audit with the exports: {exc}"]
+    if a.stat().st_mtime < newest - 5:
+        return ["audit.txt is older than the exports or carousel.json — re-run the audit"]
+    return []
+
+
+def money_gate(slug):
+    """the engine's financial verification, independent of any model verdict (preflight.financial: a printed figure no
+    cited fact holds). A desk PASS never overrides it."""
+    sys.path.insert(0, str(ROOT / "engine"))
+    try:
+        import preflight
+        return preflight.financial(preflight.check(slug) or {})
+    except Exception as exc:  # noqa: BLE001 — an unreadable post is not a pass
+        return [f"preflight could not read the post: {type(exc).__name__} {exc}"]
+
+
+def save_desk(slug, desk, reader_bad, reader="claude", gates=()):
     """the desk half of a combined reply → desk.md '## Final' in the form jobs.py done reads. PASS only when the desk passes AND
     the fresh read passes (the desk never passes a post whose fresh read fails, E-105) AND every printed figure has a fact."""
     d = ROOT / "studio/carousels" / slug
@@ -125,8 +154,9 @@ def save_desk(slug, desk, reader_bad, reader="claude"):
         fixes.append({"slide": f.get("slide"), "change": f"{f.get('figure')} has no confirmed fact — cite one or remove it"})
     voice_ok = str(desk.get("voice", "")).upper().startswith("PASS")
     desk_ok = str(desk.get("verdict", "")).upper().startswith("PASS") and not fixes and voice_ok and bool(desk)
-    ok = desk_ok and not reader_bad
-    n = max(1, len(fixes) + (1 if reader_bad else 0)) if not ok else 0
+    gates = list(gates)                      # PR 5: the engine's audit + financial verdicts, which no model answer overrides
+    ok = desk_ok and not reader_bad and not gates
+    n = max(1, len(fixes) + (1 if reader_bad else 0) + len(gates)) if not ok else 0
     at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     lines = ["", f"## Final · combined review ({at})", "",
              f"Reviewer: {reader}, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.",
@@ -135,6 +165,8 @@ def save_desk(slug, desk, reader_bad, reader="claude"):
         lines.append("- the reviewer returned no desk part")
     for f in fixes:
         lines.append(f"- Fix slide {f.get('slide')}: {str(f.get('change', ''))[:300]}")
+    for g in gates:
+        lines.append(f"- Engine (independent of this review): {str(g)[:300]}")
     lines += ["", f"Why: {str(desk.get('why', ''))[:300]}",
               "Cold read: " + ("PASS" if not reader_bad else f"FAIL — {len(reader_bad)} problem(s) in cold-read.json"),
               "Voice: " + ("PASS" if voice_ok else "FAIL"),
@@ -307,6 +339,16 @@ def applies(slug, spec):
 def run(slug):
     path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
     both = combined(slug)
+    if both:                                  # PR 5: the desk final certifies only audited slides — no call before a fresh PASS
+        held = audit_gate(folder(slug))
+        if held:
+            print("Review held (no call): " + "; ".join(held))
+            import step_result as sr
+            try:
+                sr.record(slug, sr.StepResult("review", "blocked", problems=held, error="audit not PASS"))
+            except (OSError, ValueError):
+                pass
+            return 4
     text = brief(slug, both)
     both = both and "PART 2" in text
     if not path:
@@ -338,7 +380,9 @@ def run(slug):
         for gate, ok, seen, _ in rows:
             print(f"Freshness review recorded (blind, same call) — {gate}: {'PASS' if ok else 'FAIL'} · {seen}")
             bad = bad + ([] if ok else [seen])
-        desk_ok, fixes = save_desk(slug, data.get("desk"), reader_bad, reply.get("model", "claude"))
+        gates = audit_gate(folder(slug)) + money_gate(slug)
+        desk_ok, fixes = save_desk(slug, data.get("desk"), reader_bad, reply.get("model", "claude"), gates)
+        bad = bad + [f"engine: {g}" for g in gates]
         print(f"Desk final recorded (same call) — {'PASS' if desk_ok else f'{len(fixes)} fix(es)'}")
         bad = bad + [f"desk: slide {f.get('slide')}: {f.get('change')}" for f in fixes] + \
             ([] if desk_ok or fixes or reader_bad else ["desk: no PASS"])
