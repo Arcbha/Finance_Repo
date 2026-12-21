@@ -42,7 +42,9 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - An editor picture is either the BASE (coverTest.artwork.chose = it = art.src; mode keep|reimagine) or only TASTE (chose null,
   it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
-- Claim: ≤ 12 words, ≥ 80 px (huge type), one tension word marked *like this*. Dek: ≤ 26 words, a child could repeat it.
+- Claim: ≤ 12 words, one tension word marked *like this*. Dek: ≤ 26 words, a child could repeat it. Every line a plain string.
+- Type ladder (the audit's gate): label 28 px, dek 44 px, claim 96 px or ONE hero size ≥ 118 px — no other sizes. Stacked
+  blocks keep ≥ 32 px between them (label → claim → dek). Inks reach ≥ 4.5:1 on the ground (≥ 3:1 at 96 px and above).
 - Boxes stay inside x 48–1032, y 132–1258 (the 0–124 px band is the wordmark's) and never overlap; text never over busy art.
 - The engine sets your type in a browser before any picture is bought. Lines never wrap: the claim (Inter 800, line height 1.0)
   sets about 0.52 × size px per character (measured 0.45–0.48), the dek and label (500/700, line height 1.2) about 0.5 × size. So the longest line
@@ -249,6 +251,8 @@ def problems(reply, slug):
     if HEX.search(json.dumps(spec)):
         out.append("cover_spec carries a hex: inks are color.json token names")
     kind = (re.match(r"(premarket|postmarket|midday|evening)", slug) or [None, ""])[1]
+    import cover_quality                                 # PR 5: ladder, spacing, contrast, printing text — before any purchase
+    out += cover_quality.problems(spec, color)
     out += cover_build.problems(spec, color, kind)
     for o in spec.get("options") or []:                  # zero financial errors: a cover figure is a confirmed notes fact
         _, missing = cover_build.cite_figures(o, slug)
@@ -342,6 +346,20 @@ def extract(raw):
 from json_mend import mend  # noqa: E402  (C4: brace slips mended locally, shared with the coordinator)
 
 
+def problem_key(line):
+    """a problem without its measurements: "a: claim 100 px …" and "a: claim 104 px …" are the same failure"""
+    return re.sub(r"\d+(?:\.\d+)?", "#", str(line)).split(" — ")[0][:80]
+
+
+def regressions(before, after):
+    """PR 5 (plan of 2026-12-21: "reject repairs introducing mandatory failures"): problems in the repaired answer that the
+    answer it repaired did not have. Every creative problem is mandatory (the step fails on any of them)."""
+    if not before:
+        return []
+    old = {problem_key(p) for p in before}
+    return [p for p in after if problem_key(p) not in old]
+
+
 def repair_prompt(reply, issues, raw=""):
     body = json.dumps(reply, ensure_ascii=False) if reply else (raw or "")[-30000:]
     return ("Your answer below fails these engine checks. Return the WHOLE answer again as ONE JSON object "
@@ -418,8 +436,15 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
         fixed = normalize(got)
         if fixed and log_rows:
             log_rows[-1]["normalized"] = fixed
-        reply, issues = got, problems(got, slug)
-        seen.append(issues)
+        found = problems(got, slug)
+        seen.append(found)
+        worse = regressions(issues, found) if reply is not None and found else []
+        if worse:                       # PR 5: a repair that adds a failure is rejected; the earlier answer stands
+            if log_rows:
+                log_rows[-1]["repair_rejected"] = worse[:6]
+            print(f"creative repair rejected: {len(worse)} new problem(s) — {'; '.join(worse[:3])}", file=sys.stderr)
+            continue
+        reply, issues = got, found
         if not issues:
             break
     if log_rows:
