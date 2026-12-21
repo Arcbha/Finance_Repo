@@ -15,14 +15,19 @@
       "stage": "blocked",
       "at": "2026-12-19T03:48:44Z",
       "note": "BUDGET: facts-plan stage cost $0.317 (555 calls), past the $0.20 DeepSeek post ceiling. notes.md + carousel.json plan exist; no colour, art or render yet. Needs colorist, cover options, then slides after the budget is raised or a Sol coordinator takes over."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-21T01:23:04Z",
+      "note": "stale: dated 2026-12-18, more than 3 days old, left blocked at facts-plan (BUDGET: facts-plan stage cost $0.317 (555 calls), past the $0.20 DeepSeek post ceiling. notes.md + carousel.json plan exist; no colour, art or render yet. Needs colorist, cover options, then slides af)"
     }
   ],
   "command": "/deepdive evening 2026-12-18",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "facts-plan",
   "next": "colorist + cover options",
-  "updated": "2026-12-19T03:48:44Z",
+  "updated": "2026-12-21T01:23:04Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -53,5 +58,6 @@
     "failovers": 0,
     "finished": "2026-12-19T03:48:49+00:00",
     "kind": "evening"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-18, more than 3 days old, left blocked at facts-plan (BUDGET: facts-plan stage cost $0.317 (555 calls), past the $0.20 DeepSeek post ceiling. notes.md + carousel.json plan exist; no colour, art or render yet. Needs colorist, cover options, then slides af)"
 }
