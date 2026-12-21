@@ -5,9 +5,13 @@
   "by": "stall-retry",
   "note": "Not an editor question: the workers stopped at a limit. Continue the job from stage facts-company with the hand-over and finish the post (keep the chosen cover and palette). Hand-over: Flash facts-sector reached its 50-call cap without saving evidence after the earlier 150-call facts stop; only HAL and Adani Enterprises verified, sector and macro candidates lack saved two-source figures.",
   "added": "2026-12-21T12:52:53+05:30",
-  "status": "running",
+  "status": "failed",
   "kicked_at": "2026-12-21T12:52:53+05:30",
   "started": "2026-12-21T13:21:30+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "DeepSeek HTTP 402 Insufficient Balance during facts-macro-check; HAL, Adani Enterprises and SIAM auto sector evidence saved in notes.md; macro needs two-source primary corroboration, then desk picks and final midday menu JSON.",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-21T13:28:54+05:30"
 }
