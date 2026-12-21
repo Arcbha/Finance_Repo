@@ -1,7 +1,7 @@
 {
   "date": "2026-12-21",
   "edition": "evening",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-12-21T18:45:30+05:30",
   "decide_by": "2026-12-21T19:30:00+05:30",
   "requested": false,
@@ -234,5 +234,8 @@
       "verify": "FY26 US exports and total exports checked against GJEPC country table and Mint/ET respectively. US market size confirmed by Commerce Ministry and Mint. Product-specific terms and timing remain uncertain; verify current-period rebound separately before asserting it."
     }
   ],
-  "notes": "Desk reviewed: four candidates, one stock, two sectors, one macro. Belrise promoted because it is fresh, distinct, and supported by original NSE filings. The single full-repeat exception is the macro cash-shortage subject. Battery Smart is a one-line roundup mention with a new business-model angle. All figures and underlying primary/secondary outlets checked; uncorroborated figures removed. No editor focus."
+  "notes": "Desk reviewed: four candidates, one stock, two sectors, one macro. Belrise promoted because it is fresh, distinct, and supported by original NSE filings. The single full-repeat exception is the macro cash-shortage subject. Battery Smart is a one-line roundup mention with a new business-model angle. All figures and underlying primary/secondary outlets checked; uncorroborated figures removed. No editor focus.",
+  "chosen": "c2",
+  "chosen_at": "2026-12-21T19:32:54+05:30",
+  "by": "scheduler"
 }
