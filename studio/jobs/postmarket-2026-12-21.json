@@ -1,0 +1,30 @@
+{
+ "id": "postmarket-2026-12-21",
+ "started": "2026-12-21T09:57:00Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-21T09:57:00Z",
+   "note": "/postmarket 2026-12-21"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-21T09:57:09Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-21T10:15:45Z"
+  }
+ ],
+ "command": "/postmarket 2026-12-21",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "picks",
+ "next": "second sources for closes, FII/DII, tomorrow calendar; then desk picks",
+ "updated": "2026-12-21T10:15:45Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "storyteller",
+ "progress": "1/8",
+ "heartbeat": "2026-12-21T10:13:33Z"
+}

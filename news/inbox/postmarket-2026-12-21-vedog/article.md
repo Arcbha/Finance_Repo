@@ -1,0 +1,18 @@
+<!-- fetched-from-link -->
+# Article (read from the link, 2026-12-21 10:14 UTC, plain fetch) — input only: never name or show the source (T36).
+Link: https://www.livemint.com/market/stock-market-news/vedanta-oil-and-gas-shares-anil-agarwal-owned-stock-crashes-6-opportunity-to-buy-or-wait-for-more-dip-experts-views-11797837250402.html
+Published: 2026-12-21T13:46:00+05:30 · updated 2026-12-21T13:46:00+05:30
+Headline: Vedanta Oil and Gas shares: Anil Agarwal-owned stock crashes 6%; opportunity to buy or wait for more dip? Experts' views
+Standfirst: Vedanta Oil and Gas share price today opened with downside gap at ₹26.50 per share and touched an intraday low of ₹24.45 per share, logging 8% loss against previous close of ₹26.68 per share
+
+Following weak trends in the Indian stock market and rising crude oil prices, Vedanta Oil and Gas's share price witnessed a a heavy sell-off on Monday. Vedanta Oil and Gas share price today opened with downside gap at ₹26.50 per share and touched an intraday low of ₹24.45 per share, logging 8% loss against previous close of ₹26.68 per share. However, the Vedanta Group stock witnessed some value buying at the lower levels and pared some early morning losses.
+
+According to stock market experts, weak trends in the Indian stock market and rising crude oil prices are squeezing the company's margins could be the major reason for sharp drop in Vedanta Oil and Gas shares. They said that the drop in Vedanta Oil and Gas share price today is largely an extension of legal, operational, and technical pressure rather than a single brand-new shock. Vedanta Oil and Gas share price crashHighlighting the triggers for sharp selling in Anil Agarwal-led Vedanta Group stock, Avinash Gorakshkar, Founder of Avinash Mentor Research, said, “Weak trends in the Indian stock market and rising crude oil prices could be the major reason for sharp sell-off in Vedanta Oil and Gas share price today.
+
+Crue oil price today shot up by around 0.50% to $88.50 per barrel levels after logging around 5% rise last week. This is signalling that crude oil prices may remain at the elevated levels.”Gorakshkar said that Vedanta Oil and Gas shares are under pressure due to the company's multiple number of legal battles with the Government of India (GoI), which is centered on cost-recovery disputes and contract extensions for its flagship oil and gas blocks. The Vedanta Group company secured a major legal victory regarding the Ravva oilfield, it recently suffered significant setbacks in the Delhi High Court over its Rajasthan and Gujarat assets.
+
+Vedanta Oil and Gas share price targetDecoding the technical chart pattern of Vedanta Oil and Gas shares, Sumeet Bagadia, Executive Director at Choice Broking, said, “Much will depend on the closing price of Vedanta Oil and Gas shares. If Vedanta Oil and Gas shares end above ₹25, and opens above ₹25 and sustains above this levels for few hours on the next session, then we can expect a bounceback in the scrip.”On what technil chart reflects at, Sumeet Bagadia said, “The stock is facing huge resistance at ₹28 to ₹30 band. A decisive break above this resistance would fule a fresh positive start in this Vedanta Group stock.
+
+So, fresh buying is recommened only above ₹30. Existing shareholders are advised to hold the scrip, maintaining the stop-loss below ₹25 for the technical breakout at ₹30 for a fresh uptrend.”Disclaimer: This story is for educational and informational purposes only. The views and recommendations above are those of individual analysts or broking companies, not Mint.
+
+We advise investors to check with certified financial experts before making any investment decisions.
