@@ -576,9 +576,19 @@ def main():
     guard = None
     if a.slug and CORRECTIVE.search(a.stage) and os.environ.get("RM_REPAIR_GUARD") != "0":
         guard = (snapshot(a.slug), audit_fails(a.slug), time.time())
+    import flash_contain                      # P0-C (2026-12-21): a trial post never runs an unrestricted Flash loop
+    trial = bool(a.slug) and flash_contain.applies(a.slug)
+    enforce = enforce or trial
     if enforce and limit:
         a.max_turns = min(a.max_turns or limit, limit)
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
+    if trial:
+        refused = flash_contain.admit(a.slug, a.stage, brief)
+        if refused:
+            print(refused)
+            sys.exit(1)
+        if not limit:                         # a stage of no known kind still gets a ceiling on a trial post
+            a.max_turns = min(a.max_turns or 40, 40)
     system = SYSTEM.format(root=ROOT, role=role_text(a.role))
     ctx = context_pack(a.slug, a.stage, a.role)
     route = worker_route()
