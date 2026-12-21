@@ -54,6 +54,17 @@ bal=$(python3 engine/flash_balance.py "$tmp/before.json"); brc=$?
 [ "$brc" -eq 3 ] && { touch /tmp/flash_no_balance; unavailable "$bal"; }
 fi
 
+trial=0
+if python3 engine/provider_ready.py hold "${SLUG:-}"; then trial=1; fi
+intake=
+if [ "$trial" = 1 ] && [[ "${SLUG:-}" == premarket-* ]] && [ ! -s "studio/carousels/$SLUG/notes.md" ]; then
+  intake="$tmp/intake.txt"
+  python3 engine/trial_start.py "$SLUG" "$intake" >"$tmp/gather.log" 2>/tmp/claude.txt || {
+    cat /tmp/claude.txt >&2
+    exit 1
+  }
+fi
+
 export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-roles.sock"
 rm -f -- "$RM_STUDIO_ROLE_SOCKET"
 env -u GH_TOKEN python3 engine/studio_role.py serve "$RM_STUDIO_ROLE_SOCKET" "$SLUG" "studio/schedule/build/$REQ.json" &
@@ -77,7 +88,10 @@ for _ in 1 2 3 4 5; do
 done
 [ -n "$ok" ] || unavailable "DeepSeek Flash did not answer (HTTP ${code:-none})"
 
-python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner
+python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner || exit 1
+if [ -n "$intake" ]; then
+  printf '\n\nCOMPLETED BEFORE DISPATCH: %s\n' "$(cat "$intake")" >> "$tmp/prompt.md"
+fi
 ( while sleep 40; do bash engine/live_push.sh "$REQ"; done ) &
 live=$!
 started=$(date -d "${RM_RUN_START:-now}" +%s 2>/dev/null || date +%s)
@@ -137,6 +151,11 @@ PY
     break
   fi
   [ "$rc" -eq 75 ] && echo "Planner $planner is at its usage limit — trying the next planner." && continue
+  if [ "$trial" = 1 ]; then
+    echo "Planner error $rc on trial; keeping checkpoints without a second planner session."
+    rc=1  # status 3 is reserved for migration outside trials
+    break
+  fi
   echo "Planner $planner failed (exit $rc) — trying the next planner once."
 done
 tail -c 400 "$tmp/result.txt" > /tmp/claude.txt 2>/dev/null || true
@@ -174,7 +193,7 @@ row = {**deepseek_measurement(read("before.json"), read("after.json"),
        "refused": u.get("refused", 0), "budget_tier": u.get("budget_tier"),
        "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")},
        # one compact row per stage (2026-12-10: only run totals were kept, so nobody could see which stage burned the tokens)
-       "per_stage": [{k: s.get(k) for k in ("stage", "role", "status", "turns", "tools", "est_usd", "input", "cache_read", "output", "thinking_chars",
+       "per_stage": [{k: s.get(k) for k in ("stage", "role", "status", "turns", "requests_attempted", "tools", "est_usd", "input", "cache_read", "output", "thinking_chars",
                                            "pack_chars", "think_calls", "pointers", "compacted_chars", "trims", "handovers", "sent_back", "blocked", "repeats",
                                            "last_calls")} for s in stages]}
 with open(sys.argv[2], "a") as f:
