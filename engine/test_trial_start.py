@@ -54,7 +54,8 @@ def test_planner_restart(trial, code, count):
 
 
 @pytest.mark.parametrize("trial,changing,expected", [(True, False, 2), (True, True, 3), (False, False, 3)])
-def test_shell_rounds(monkeypatch, tmp_path, trial, changing, expected):
+@pytest.mark.parametrize("mixed", [False, True])
+def test_shell_rounds(monkeypatch, tmp_path, trial, changing, expected, mixed):
     brief = tmp_path / "brief"
     brief.write_text("verify news")
     monkeypatch.setattr(sys, "argv", ["flash", "--slug", SLUG, "--stage", "facts", "--brief-file", str(brief)])
@@ -69,8 +70,12 @@ def test_shell_rounds(monkeypatch, tmp_path, trial, changing, expected):
 
     def reply(*args, **kwargs):
         i = next(calls)
-        if i == 3:
+        if i == (1 if mixed else 3):
             return {"content": [{"type": "text", "text": "DONE"}]}
+        if mixed:
+            read = {"type": "tool_use", "name": "read", "input": {"path": "news"}}
+            shell = {"type": "tool_use", "name": "bash", "input": {"command": "pwd"}}
+            return {"content": [dict(b, id=f"{i}-{j}") for j, b in enumerate([read, read, shell, read])]}
         return {"content": [{"type": "tool_use", "id": str(i), "name": "bash",
                              "input": {"command": "pwd", "timeout": 5+i}}]}
 
@@ -82,8 +87,9 @@ def test_shell_rounds(monkeypatch, tmp_path, trial, changing, expected):
     monkeypatch.setattr(fa, "call", reply)
     with pytest.raises(SystemExit) as stop:
         fa.main()
-    assert len(tools) == expected
-    assert stop.value.code == int(expected == 2)
+    batch = ["read", "bash", "read"] if trial else ["read", "read", "bash", "read"]
+    assert tools == (batch if mixed else ["bash"] * expected)
+    assert stop.value.code == int(not mixed and expected == 2)
 
 
 def test_transport_attempts(monkeypatch):
@@ -98,3 +104,24 @@ def test_transport_attempts(monkeypatch):
     with pytest.raises(RuntimeError, match="No automatic replay"):
         fa.call([], "test", trial=True)
     assert fa.REQUEST_ATTEMPTS == [3]
+
+
+def test_leads_fresh_compact_and_only_once(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 22, 7, tzinfo=morning.IST)
+    monkeypatch.setattr(morning, "ROOT", tmp_path)
+    monkeypatch.setattr(morning, "OUT", tmp_path)
+    folder = tmp_path / "2026-12-22"
+    folder.mkdir()
+    row = dict(headline="RBI decision", outlets=["ET"], links=["https://example.org"], summary="x"*9000)
+    data = dict(date=folder.name, gathered=now.isoformat(), candidates=[row])
+    path = folder / "candidates.json"
+    path.write_text(json.dumps(data))
+    packed = trial_start.leads(SLUG, "", now)
+    assert row["headline"] in packed and "https://example.org" in packed and "summary" not in packed
+    assert not trial_start.leads(SLUG, "Read RBI decision", now)
+    assert not trial_start.leads(SLUG, "", now + timedelta(minutes=15))
+    assert not trial_start.leads("midday-2026-12-22", "", now)
+    post = tmp_path / "studio/carousels" / SLUG
+    post.mkdir(parents=True)
+    (post / "notes.md").write_text("already verified")
+    assert not trial_start.leads(SLUG, "", now)
