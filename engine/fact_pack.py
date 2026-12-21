@@ -274,7 +274,7 @@ def main():
         sources(a.slug, list(dict.fromkeys(urls)))
     elif a.cmd == "draft":
         import post_budget
-        if not (a.force or post_budget.phase_on("3_fact_pack")):
+        if not (a.force or post_budget.phase_on("3_fact_pack", a.slug)):
             sys.exit("Phase 3 is off (studio/model-routing.json economics.budget.phases \"3_fact_pack\"); --force to run anyway")
         draft(a.slug, a.brief)
     else:

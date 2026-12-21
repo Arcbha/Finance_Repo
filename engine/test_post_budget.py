@@ -185,3 +185,20 @@ class RepairAnswer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_controller_trial_turns_on_structured_phases_for_that_post_only(monkeypatch):
+    import post_budget
+    monkeypatch.setattr(post_budget.edition_budget, "ECON", {"budget": {"phases": {"3_fact_pack": "off", "6_image_trial": "off"}}})
+    monkeypatch.setattr(post_budget, "controller_trial", lambda slug: slug == "premarket-2099-01-01")
+    assert post_budget.phase_on("3_fact_pack", "premarket-2099-01-01")
+    assert post_budget.phase_on("2_slide_build", "premarket-2099-01-01")
+    assert not post_budget.phase_on("3_fact_pack", "premarket-2099-01-02")
+    assert not post_budget.phase_on("3_fact_pack")
+    assert not post_budget.phase_on("6_image_trial", "premarket-2099-01-01")   # not a controller phase
+
+
+def test_switch_on_still_wins_without_a_slug(monkeypatch):
+    import post_budget
+    monkeypatch.setattr(post_budget.edition_budget, "ECON", {"budget": {"phases": {"2_slide_build": "on 2099"}}})
+    assert post_budget.phase_on("2_slide_build")

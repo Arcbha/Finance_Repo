@@ -478,7 +478,7 @@ def main():
             print(f"✗ slide {n}: " + " · ".join(p))
         print(f"{len(todo) - len(bad)}/{len(todo)} slide(s) valid")
         sys.exit(3 if bad else 0)
-    if not (a.force or post_budget.phase_on("2_slide_build")):
+    if not (a.force or post_budget.phase_on("2_slide_build", a.slug)):
         sys.exit("Phase 2 is off (studio/model-routing.json economics.budget.phases \"2_slide_build\"); --force to run anyway")
     if a.cmd == "plan":
         sys.exit(plan(a.slug, nums, a.overwrite))

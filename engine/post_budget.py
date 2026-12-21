@@ -34,11 +34,30 @@ def config():
             "essential_from": float(b.get("essential_from_usd", 0.12)), "margin": float(b.get("next_call_margin", 1.25))}
 
 
-def phase_on(name):
+# the structured stages a controller trial post runs as one whole edition (token plan S2/S3, 2026-12-22)
+CONTROLLER_PHASES = ("2_slide_build", "3_fact_pack", "4_cover_build")
+
+
+def controller_trial(slug):
+    """the post is named in studio/model-routing.json controller.trial_slugs (engine/produce.py runs it end to end)"""
+    if not slug:
+        return False
+    try:
+        c = json.loads((ROOT / "studio/model-routing.json").read_text()).get("controller") or {}
+    except (OSError, ValueError):
+        return False
+    return slug in (c.get("trial_slugs") or [])
+
+
+def phase_on(name, slug=None):
     """a phase switch in economics.budget.phases is on when its value starts with "on" (2026-12-18: Phases 2 and 3 are built
-    behind switches and stay off until their measured reports)"""
+    behind switches and stay off until their measured reports). With a slug, the structured phases are also on for a
+    controller trial post, so one edition runs the whole structured path while every other post keeps its switch
+    (editor 2026-12-21: "Half bad post worse than one full bad post")."""
     econ = edition_budget.ECON or {}
-    return str(((econ.get("budget") or {}).get("phases") or {}).get(name, "")).lower().startswith("on")
+    if str(((econ.get("budget") or {}).get("phases") or {}).get(name, "")).lower().startswith("on"):
+        return True
+    return name in CONTROLLER_PHASES and controller_trial(slug)
 
 
 def factor():
