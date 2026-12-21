@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-22 · 2026-12-21T23:56+05:30
+# Readiness · premarket-2026-12-22 · 2026-12-22T00:03+05:30
 
 **partial optimisation trial** · model calls for this report: 0
 
-Deployed: `4b9fd98` Merge pull request #395 from Arcbha/claude/p0-readiness (2026-12-21T23:28:08+05:30)
+Deployed: `7ff3a36` Merge pull request #397 from Arcbha/codex/readiness-credentials (2026-12-22T00:03:05+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -29,11 +29,11 @@ Deployed: `4b9fd98` Merge pull request #395 from Arcbha/claude/p0-readiness (202
 
 ## Providers
 - DeepSeek: key on · balance 1.99 USD · DeepSeek balance low: $1.99 left (top up below $5.00 so no build runs out mid-way)
-- Claude tokens: none here
+- Claude tokens: configured in build-now
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-21 · mode observe · in: Nifty 50 25562.55 (-0.65%), Sensex 83165.62 (-0.58%)
+- session 2026-12-21 · mode observe · missing: no completed 21 Dec session yet for Nifty 50, Sensex
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 3 calls, ≤ 1 turns
@@ -52,4 +52,5 @@ Deployed: `4b9fd98` Merge pull request #395 from Arcbha/claude/p0-readiness (202
 - 4_cover_build · cover layout in Python
 
 ## Warnings
-- no Claude token in this environment (Sonnet review / Opus creative cannot run)
+- DeepSeek: DeepSeek balance low: $1.99 left (top up below $5.00 so no build runs out mid-way)
+- market data: no completed 21 Dec session yet for Nifty 50, Sensex (mode observe)

@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-22",
  "kind": "premarket",
- "at": "2026-12-21T23:56+05:30",
+ "at": "2026-12-22T00:03+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "4b9fd98",
-  "subject": "Merge pull request #395 from Arcbha/claude/p0-readiness",
-  "date": "2026-12-21T23:28:08+05:30"
+  "sha": "7ff3a36",
+  "subject": "Merge pull request #397 from Arcbha/codex/readiness-credentials",
+  "date": "2026-12-22T00:03:05+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -51,8 +51,10 @@
    "note": "DeepSeek balance low: $1.99 left (top up below $5.00 so no build runs out mid-way)"
   },
   "claude": {
-   "tokens": [],
-   "ok": null
+   "tokens": [
+    "configured in build-now"
+   ],
+   "ok": true
   },
   "codex": {
    "login": true
@@ -61,22 +63,12 @@
  "market": {
   "kind": "premarket",
   "session": "2026-12-21",
-  "checked": "2026-12-22T06:45+05:30",
+  "checked": "2026-12-22T00:03+05:30",
   "mode": "observe",
   "model_calls": 0,
-  "closes": {
-   "Nifty 50": {
-    "close": "25562.55",
-    "change": "-0.65%",
-    "date": "2026-12-21"
-   },
-   "Sensex": {
-    "close": "83165.62",
-    "change": "-0.58%",
-    "date": "2026-12-21"
-   }
-  },
-  "ok": true
+  "closes": {},
+  "ok": false,
+  "why": "no completed 21 Dec session yet for Nifty 50, Sensex"
  },
  "limits": {
   "calls": {
@@ -174,6 +166,7 @@
   "4_cover_build · cover layout in Python"
  ],
  "warnings": [
-  "no Claude token in this environment (Sonnet review / Opus creative cannot run)"
+  "DeepSeek: DeepSeek balance low: $1.99 left (top up below $5.00 so no build runs out mid-way)",
+  "market data: no completed 21 Dec session yet for Nifty 50, Sensex (mode observe)"
  ]
 }
