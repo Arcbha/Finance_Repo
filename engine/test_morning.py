@@ -49,15 +49,10 @@ def test_morning_queue(tmp_path, monkeypatch):
                 assert edition_budget.family(slug, kind) == edition.format_for(slug, {})
                 assert f"edition.py {slug} --draft" in prompt and "--bars" in prompt
             slots.add(run["id"])
-        assert slots == {
-            "premarket",
-            "postmarket",
-            "midday",
-            "evening",
-            "midday-menu",
-            "evening-menu",
-            "flowviz",
-        }
+        # every slot switched on in recurring.json was queued and prompted; the switches are the editor's (RM Inbox), so the
+        # set follows them (21 Dec: post-market and both deep dives switched off) instead of a fixed list
+        assert slots == {r["id"] for r in schedule.recurring()}
+        assert slots <= {"premarket", "postmarket", "midday", "evening", "midday-menu", "evening-menu", "flowviz"}
 
 
 def test_wallet(monkeypatch):
