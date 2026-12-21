@@ -3,6 +3,8 @@
   "recurring": "postmarket",
   "date": "2026-12-21",
   "slug": "postmarket-2026-12-21",
-  "status": "started",
-  "started": "2026-12-21T15:22:54+05:30"
+  "status": "failed",
+  "started": "2026-12-21T15:22:54+05:30",
+  "finished": "2026-12-21T15:46:34+05:30",
+  "error": "The assigned poster-artist stage did not complete."
 }

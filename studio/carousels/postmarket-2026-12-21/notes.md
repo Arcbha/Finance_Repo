@@ -53,3 +53,8 @@ Nifty Financial Services and Smallcap: Yahoo returned no previous close; not use
 - Cover literal: "Bank shares fell as the RBI quietly lines up cash for lenders" (to confirm: avoid "because").
 - Cover alt: "PSU banks lose 4.39% as cash runs short".
 - Avoid: "liquidity" unexplained; say "cash banks can lend". Name Patanjali Foods in full once, "Patanjali" after.
+
+## Coordinator verification retry
+- NSE live index API https://www.nseindia.com/api/allIndices (post-close session, marketStatus timestamp 15:40) returned Nifty 25,562.55, Bank Nifty 62,906.95, VIX 13.65, PSU Bank 9,163.15, Metal 11,450.30, IT 32,741.80, Realty 929.05. These are provisional and differ from the earlier Yahoo snapshots, particularly VIX and IT. The NSE end-of-day index archive still returns 404 on both archive hosts.
+- Yahoo daily chart https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&range=5d now returns Sensex 83,165.62, open 83,613.89 and previous close 83,654.40. BSE API https://api.bseindia.com/BseIndiaAPI/api/GetSensexData/w returns 403; independently confirmed closing print remains unavailable.
+- NSE institutional flow endpoint https://www.nseindia.com/api/fiidiiTradeReact still returns 18 December. Closing-wrap searches returned pre-close coverage. Leave the job blocked until official closing tables and flows are available.

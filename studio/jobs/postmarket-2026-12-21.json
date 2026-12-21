@@ -1,36 +1,67 @@
 {
- "id": "postmarket-2026-12-21",
- "started": "2026-12-21T09:57:00Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-21T09:57:00Z",
-   "note": "/postmarket 2026-12-21"
-  },
-  {
-   "stage": "gather",
-   "at": "2026-12-21T09:57:09Z"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-21T10:15:45Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-21T10:15:46Z",
-   "note": "MANDATORY closes single-source: NSE csv 404 at 15:34 IST, no closing wrap in ET/Mint feeds by 15:50; Sensex close, FII/DII, tomorrow calendar, Patanjali/Vedanta closes unverified. Re-run after NSE csv publishes (evening)."
+  "id": "postmarket-2026-12-21",
+  "started": "2026-12-21T09:57:00Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-21T09:57:00Z",
+      "note": "/postmarket 2026-12-21"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-21T09:57:09Z"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-21T10:15:45Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-21T10:15:46Z",
+      "note": "MANDATORY closes single-source: NSE csv 404 at 15:34 IST, no closing wrap in ET/Mint feeds by 15:50; Sensex close, FII/DII, tomorrow calendar, Patanjali/Vedanta closes unverified. Re-run after NSE csv publishes (evening)."
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-21T10:16:24Z",
+      "note": "Closing data incomplete: NSE end-of-day index archive still 404; provisional NSE and Yahoo sector/VIX prints differ; Sensex lacks independent confirmation; NSE FII/DII endpoint still shows 18 December. Retry after official closing tables and flows publish."
+    }
+  ],
+  "command": "/postmarket 2026-12-21",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "picks",
+  "next": "second sources for closes, FII/DII, tomorrow calendar; then desk picks",
+  "updated": "2026-12-21T10:16:24Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "storyteller",
+  "progress": "1/8",
+  "heartbeat": "2026-12-21T10:13:33Z",
+  "blocked": "Closing data incomplete: NSE end-of-day index archive still 404; provisional NSE and Yahoo sector/VIX prints differ; Sensex lacks independent confirmation; NSE FII/DII endpoint still shows 18 December. Retry after official closing tables and flows publish.",
+  "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 5.0,
+        "weekly_pct": 0.0,
+        "minutes": 18.7
+      }
+    },
+    "tokens": {
+      "input": 41797,
+      "output": 18281,
+      "cache_read": 1896177,
+      "cache_write": 88221,
+      "total": 2044476
+    },
+    "minutes": 18.7,
+    "failovers": 0,
+    "finished": "2026-12-21T10:15:53+00:00",
+    "kind": "postmarket"
   }
- ],
- "command": "/postmarket 2026-12-21",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "picks",
- "next": "second sources for closes, FII/DII, tomorrow calendar; then desk picks",
- "updated": "2026-12-21T10:15:46Z",
- "branch": "main",
- "where": "github",
- "agent": "storyteller",
- "progress": "1/8",
- "heartbeat": "2026-12-21T10:13:33Z",
- "blocked": "MANDATORY closes single-source: NSE csv 404 at 15:34 IST, no closing wrap in ET/Mint feeds by 15:50; Sensex close, FII/DII, tomorrow calendar, Patanjali/Vedanta closes unverified. Re-run after NSE csv publishes (evening)."
 }

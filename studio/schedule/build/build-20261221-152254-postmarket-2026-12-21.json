@@ -5,10 +5,41 @@
   "item": "2026-12-21-postmarket",
   "prefer": "main",
   "added": "2026-12-21T15:22:54+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-21T15:23:01+05:30",
   "started": "2026-12-21T15:25:39+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "storyteller": "sonnet"
+  },
+  "error": "The assigned poster-artist stage did not complete.",
+  "finished": "2026-12-21T15:46:34+05:30",
+  "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 5.0,
+        "weekly_pct": 0.0,
+        "minutes": 18.7
+      }
+    },
+    "tokens": {
+      "input": 41797,
+      "output": 18281,
+      "cache_read": 1896177,
+      "cache_write": 88221,
+      "total": 2044476
+    },
+    "minutes": 18.7,
+    "failovers": 0,
+    "finished": "2026-12-21T10:15:53+00:00",
+    "kind": "postmarket"
+  }
 }
