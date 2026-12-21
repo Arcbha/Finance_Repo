@@ -2,17 +2,17 @@
  "id": "engine-sameness-review",
  "kind": "engine",
  "gate": "Sameness review",
- "why": "'Sameness review' kept failing after 3+ fix rounds on 7 posts (postmarket-2026-12-18, evening-2026-12-18, midday-2026-12-19, evening-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)",
+ "why": "'Sameness review' kept failing after 3+ fix rounds on 8 posts (evening-2026-12-18, midday-2026-12-19, evening-2026-12-19, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record)",
  "posts": [
-  "premarket-2026-12-18",
   "midday-2026-12-18",
   "postmarket-2026-12-18",
   "evening-2026-12-18",
   "midday-2026-12-19",
-  "evening-2026-12-19"
+  "evening-2026-12-19",
+  "midday-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-21T02:29:06Z"
+ "updated": "2026-12-21T07:48:12Z"
 }

@@ -1,66 +1,146 @@
 {
- "id": "midday-2026-12-21",
- "started": "2026-12-21T07:08:23Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-21T07:08:23Z",
-   "note": "/deepdive midday 2026-12-21"
-  },
-  {
-   "stage": "start",
-   "at": "2026-12-21T07:09:03Z",
-   "note": "/deepdive midday 2026-12-21"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-21T07:11:27Z"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-21T07:11:57Z"
-  },
-  {
-   "stage": "plan",
-   "at": "2026-12-21T07:15:16Z"
-  },
-  {
-   "stage": "plan",
-   "at": "2026-12-21T07:15:21Z"
-  },
-  {
-   "stage": "copy-final",
-   "at": "2026-12-21T07:19:46Z"
-  },
-  {
-   "stage": "copy-final",
-   "at": "2026-12-21T07:19:50Z"
-  },
-  {
-   "stage": "copy-final",
-   "at": "2026-12-21T07:19:55Z"
-  },
-  {
-   "stage": "copy-final",
-   "at": "2026-12-21T07:20:15Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-21T07:20:26Z"
-  },
-  {
-   "stage": "cover-strategy",
-   "at": "2026-12-21T07:24:14Z"
+  "id": "midday-2026-12-21",
+  "started": "2026-12-21T07:08:23Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-21T07:08:23Z",
+      "note": "/deepdive midday 2026-12-21"
+    },
+    {
+      "stage": "start",
+      "at": "2026-12-21T07:09:03Z",
+      "note": "/deepdive midday 2026-12-21"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-21T07:11:27Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-21T07:11:57Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-21T07:15:16Z"
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-21T07:15:21Z"
+    },
+    {
+      "stage": "copy-final",
+      "at": "2026-12-21T07:19:46Z"
+    },
+    {
+      "stage": "copy-final",
+      "at": "2026-12-21T07:19:50Z"
+    },
+    {
+      "stage": "copy-final",
+      "at": "2026-12-21T07:19:55Z"
+    },
+    {
+      "stage": "copy-final",
+      "at": "2026-12-21T07:20:15Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-21T07:20:26Z"
+    },
+    {
+      "stage": "cover-strategy",
+      "at": "2026-12-21T07:24:14Z"
+    },
+    {
+      "stage": "cover-assets",
+      "at": "2026-12-21T07:24:37Z"
+    },
+    {
+      "stage": "cover-assets",
+      "at": "2026-12-21T07:26:34Z"
+    },
+    {
+      "stage": "cover-assets",
+      "at": "2026-12-21T07:26:42Z"
+    },
+    {
+      "stage": "cover-assets",
+      "at": "2026-12-21T07:26:56Z"
+    },
+    {
+      "stage": "cover-concept",
+      "at": "2026-12-21T07:37:01Z"
+    },
+    {
+      "stage": "cover-concept",
+      "at": "2026-12-21T07:37:02Z"
+    },
+    {
+      "stage": "cover-concept",
+      "at": "2026-12-21T07:37:38Z"
+    },
+    {
+      "stage": "slides-2-4",
+      "at": "2026-12-21T07:40:31Z"
+    },
+    {
+      "stage": "slides-2-4",
+      "at": "2026-12-21T07:40:47Z"
+    },
+    {
+      "stage": "slides-5-8",
+      "at": "2026-12-21T07:43:30Z"
+    },
+    {
+      "stage": "slides-5-8",
+      "at": "2026-12-21T07:43:37Z"
+    },
+    {
+      "stage": "repair",
+      "at": "2026-12-21T07:44:43Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-21T07:48:27Z",
+      "note": "MANDATORY Closes on the follow slide; Audit read every slide; Text fits its box; Text contrast; Header contrast (pixels); Follow visible: the single repair stage regressed and was rolled back. Flash stages spent approx USD 0.482."
+    }
+  ],
+  "command": "/deepdive midday 2026-12-21",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "repair",
+  "next": "mandatory-fix",
+  "updated": "2026-12-21T07:48:27Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "blocked": "MANDATORY Closes on the follow slide; Audit read every slide; Text fits its box; Text contrast; Header contrast (pixels); Follow visible: the single repair stage regressed and was rolled back. Flash stages spent approx USD 0.482.",
+  "cost": {
+    "session_pct": 11.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 11.0,
+        "weekly_pct": 0.0,
+        "minutes": 4.5
+      }
+    },
+    "tokens": {
+      "input": 56,
+      "output": 25376,
+      "cache_read": 2465322,
+      "cache_write": 151578,
+      "total": 2642332
+    },
+    "minutes": 4.5,
+    "failovers": 0,
+    "finished": "2026-12-21T07:24:24+00:00",
+    "kind": "midday"
   }
- ],
- "command": "/deepdive midday 2026-12-21",
- "pipeline": "carousel",
- "status": "open",
- "stage": "cover-strategy",
- "next": "cover-assets",
- "updated": "2026-12-21T07:24:14Z",
- "branch": "main",
- "where": "github",
- "agent": "poster-artist",
- "progress": ""
 }

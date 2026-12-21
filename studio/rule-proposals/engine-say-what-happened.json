@@ -2,13 +2,13 @@
  "id": "engine-say-what-happened",
  "kind": "engine",
  "gate": "Say what happened",
- "why": "'Say what happened' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-18, evening-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 4: 'A freight corridor is a rail line built for '",
+ "why": "'Say what happened' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-18, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: 'Founders and employees of newly listed firms'; slide 5: 'Market watchers estimated $94bn in eligible '",
  "posts": [
   "midday-2026-12-18",
-  "evening-2026-12-19"
+  "midday-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-19T03:45:42Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T18:24:14Z"
+ "updated": "2026-12-21T07:48:12Z"
 }

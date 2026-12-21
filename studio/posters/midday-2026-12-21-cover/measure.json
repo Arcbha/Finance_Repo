@@ -1,0 +1,163 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "21 December · Midday",
+   "px": 28,
+   "l": 72,
+   "r": 382.609375,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 0,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "NSE and Hero",
+   "px": 112,
+   "l": 72,
+   "r": 703.96875,
+   "t": 214,
+   "b": 326,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Motors shares",
+   "px": 112,
+   "l": 72,
+   "r": 748.046875,
+   "t": 324,
+   "b": 436,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "unlock today",
+   "px": 112,
+   "l": 72,
+   "r": 672.96875,
+   "t": 434,
+   "b": 546,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "1.9 crore NSE shares and 1.8 crore",
+   "px": 40,
+   "l": 72,
+   "r": 714.40625,
+   "t": 468,
+   "b": 516,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.2,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Hero Motors shares are eligible to sell.",
+   "px": 40,
+   "l": 72,
+   "r": 794.015625,
+   "t": 518,
+   "b": 566,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.2,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-base.png",
+   "nat": [
+    2700,
+    3375
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 0.8,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 72,
+   "r": 703.96875,
+   "t": 203,
+   "b": 337,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.73
+  },
+  {
+   "l": 72,
+   "r": 748.046875,
+   "t": 313,
+   "b": 447,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.73
+  },
+  {
+   "l": 72,
+   "r": 384.484375,
+   "t": 423,
+   "b": 557,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.73
+  },
+  {
+   "l": 384.484375,
+   "r": 672.96875,
+   "t": 423,
+   "b": 557,
+   "family": "\"Bricolage Grotesque\"",
+   "bridge": 4.73
+  }
+ ],
+ "readerIssues": []
+}

@@ -636,6 +636,49 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-21-cover",
+   "kind": "poster",
+   "title": "NSE and Hero Motors shares unlock today",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/midday-2026-12-21-cover.jpg",
+     "full": "studio/posters/midday-2026-12-21-cover/poster.jpg"
+    }
+   ],
+   "caption": "NSE and Hero Motors shares become eligible to sell today; 1.9 crore NSE and 1.8 crore Hero Motors shares leave their lock-in.",
+   "rendered": "2026-12-21T07:37:24Z",
+   "created": "2026-12-21",
+   "cost": {
+    "session_pct": 11.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 11.0,
+      "weekly_pct": 0.0,
+      "minutes": 4.5
+     }
+    },
+    "tokens": {
+     "input": 56,
+     "output": 25376,
+     "cache_read": 2465322,
+     "cache_write": 151578,
+     "total": 2642332
+    },
+    "minutes": 4.5,
+    "failovers": 0,
+    "finished": "2026-12-21T07:24:24+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "premarket-2026-12-21-cover",
    "kind": "poster",
    "title": "The Nasdaq rose 1.92% for a third straight day.",

@@ -1,0 +1,49 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "mode": "reimagine",
+   "title": "The lock is off, the shares stay seated",
+   "idea": "The editor's bookmark paper character recast as a share-certificate: it sits on a mossy toy log, one arm raised, holding its opened brass padlock dangling on a finger; a slack brass chain coils loose at its feet; a toy lantern on the ground lights its face amber; felt toy pines behind. It does not get up — eligible is not sold.",
+   "beats": "the certificate acts the headline: the padlock is open in its hand and the chain is slack, but the character stays seated by the lantern. Upper 40% is calm deep pine (12463A) as the separate headline zone.",
+   "art": "assets/seedream/option-a.png",
+   "seedreamAsset": "studio/posters/midday-2026-12-21-cover/assets/seedream/option-a.png",
+   "artworkReference": "studio/editor-assets/midday-2026-12-21/cover-bm-20261130-173110-shots-30-midday-2026-12-21.jpg",
+   "referenceUpscale": "studio/posters/midday-2026-12-21-cover/assets/shots-30-upscaled-x4.png",
+   "model": "dola-seedream-5-5-261028",
+   "receipt": "studio/posters/midday-2026-12-21-cover/assets/seedream/option-a.seedream.json",
+   "size": [
+    1280,
+    1600
+   ],
+   "src": "/studio/posters/midday-2026-12-21-cover/concepts/a.html",
+   "slides_src": [],
+   "html": "a.html",
+   "picked": true,
+   "pickBy": "auto",
+   "pickWhy": "auto-pick: option a poster render PASS; option c local contrast fails and is unused"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "A wall of doors, two open",
+   "idea": "Real-photo style: a bank vault wall of small brass safe-deposit locker doors in deep pine-green steel; two in the middle row stand open with brass keys on rings, amber light spilling out; every other door shut, one carrying a clay lock-red tag for the later unlocks.",
+   "beats": "wholly new medium — a real photograph, no character: the calendar of unlocks as a wall of safe-deposit doors. Top 30% a plain dark pine vault shadow, empty, as the separate headline zone.",
+   "art": "assets/seedream/option-c.png",
+   "seedreamAsset": "studio/posters/midday-2026-12-21-cover/assets/seedream/option-c.png",
+   "model": "dola-seedream-5-5-261028",
+   "receipt": "studio/posters/midday-2026-12-21-cover/assets/seedream/option-c.seedream.json",
+   "size": [
+    1280,
+    1600
+   ],
+   "src": "/studio/posters/midday-2026-12-21-cover/concepts/c.html",
+   "slides_src": [],
+   "html": "c.html",
+   "picked": false
+  }
+ ],
+ "chosen": "a",
+ "why": "Opus cover-strategy: STUDIO PICK a (same-art reimagine from the reserved bookmark), c as wild alternate. a keeps the editor's signature character and the 'unlocked is not sold' pose; c is the alternate."
+}

@@ -2,13 +2,13 @@
  "id": "engine-body-25-words",
  "kind": "engine",
  "gate": "Body ≤ 25 words",
- "why": "'Body ≤ 25 words' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: 30",
+ "why": "'Body ≤ 25 words' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-18, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 5: 34",
  "posts": [
   "midday-2026-12-18",
-  "midday-2026-12-19"
+  "midday-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-19T03:45:42Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T08:44:14Z"
+ "updated": "2026-12-21T07:44:30Z"
 }

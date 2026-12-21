@@ -1,0 +1,27 @@
+✓ Size: 2160×2700
+✓ Type style: Bricolage Grotesque + Inter · no squeezed type
+✓ Leading: every wrapped line clears the one above
+✓ Cover typography: grid-safe headline with stable strokes at 360 px
+✓ Picture resolution: 1 picture(s), none blown up past ×1.25
+✓ Fonts: all loaded
+✓ Cover readability: copy and local glyph contrast checked
+✓ Text roles: 6 measured
+✓ Text in frame: all inside
+✓ Figures cited: every figure has a source
+✓ Credit: no photo
+✓ Size 4:5: 1080×1350
+✓ One focal point: 1 data-hero · NSE and Hero
+✓ Depth (not flat): flat 5% · cinema 3.61
+✓ Grid crop: all text ≥ 54 px from the sides
+✓ Carousel chrome zones: top bar + footer left to the carousel
+◦ Cover budget: 10 words · 4 groups · editor sub-heading 9 words at 40 px · sub-heading must be 1 copy line ≤ 48 px, ≤ 30 words  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
+◦ Cover test: missing/low: typePx 112 (≥ 120), score 4/5  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest
+✓ Cover story: metaphor · shows: a share certificate still seated with the padlock open and the chain slack
+◦ Cover route: abstract — and so were postmarket-2026-12-18-cover, premarket-2026-12-21-cover: make this one direct  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side
+✓ Editor art kept: reimagine · 3D toy-diorama render, matte vinyl/clay · fresh: the certificate holds up its opened padlock with a slack chain, seated as before
+✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
+✓ No box behind Swipe: the footer sits on the picture
+◦ Data becomes a world: missing: no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference
+✓ Taste references: 1 (studio/editor-assets/midday-2026-12-21/cover-bm-20261130-173110-shots-30-midday-2026-12-21.jpg)
+◦ New move: 3D toy share-certificate character by a lantern holds up an opened brass padlock, chain slack at its feet, seated in a toy pine wood; copy on the calm deep pine band above  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
+✓ Rotation: vs premarket-2026-12-21-cover: different

@@ -2988,5 +2988,45 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-21-cover": {
+  "date": "2026-12-21",
+  "title": "NSE and Hero Motors shares unlock today",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-21",
+  "story": "midday-2026-12-21",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "3D toy-diorama share-certificate character with wire glasses seated on a mossy log, opened brass padlock held up, slack chain, toy lantern amber light, felt toy pines",
+   "copy column set on the calm deep pine band at top-left: label, Bricolage 800 claim with amber <em>unlock</em>, Inter dek"
+  ],
+  "newMove": "3D toy share-certificate character by a lantern holds up an opened brass padlock, chain slack at its feet, seated in a toy pine wood; copy on the calm deep pine band above",
+  "palette": {
+   "ground": "#12463A",
+   "base": "#12463A",
+   "type": "#FBF8EC",
+   "type_soft": "#D9EAD3",
+   "accent": "#F2A93B",
+   "accent_text": "#8F5205",
+   "accent_hi": "#F2A93B",
+   "counter": "#D8413A",
+   "counter_hi": "#D8413A",
+   "gain": "#8F5205",
+   "loss": "#A3221C",
+   "hairline": "rgba(20,32,28,0.18)"
+  },
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-21/cover-bm-20261130-173110-shots-30-midday-2026-12-21.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-21-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

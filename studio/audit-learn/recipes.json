@@ -1,74 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T15:38:26Z",
-   "changed": 13,
-   "changes": [
-    {
-     "path": "artifacts.art.marks",
-     "from": "plates rendered in the Seedream stage: option-a.png and option-c.png, 1280×1600;",
-     "to": "Seedream option-a.png 1280×1600 upscaled with engine/upscale.py --min-short 2700"
-    },
-    {
-     "path": "artifacts.art.source",
-     "from": null,
-     "to": "assets/seedream/option-a.png"
-    },
-    {
-     "path": "artifacts.art.src",
-     "from": "assets/seedream/option-a.png",
-     "to": "assets/seedream/option-a-x2.10938.png"
-    },
-    {
-     "path": "coverTest.base",
-     "from": "studio/posters/midday-2026-12-16-cover/assets/seedream/option-a.png",
-     "to": "studio/posters/midday-2026-12-16-cover/assets/seedream/option-a-x2.10938.png"
-    },
-    {
-     "path": "coverTest.contrast",
-     "from": null,
-     "to": "15.2"
-    },
-    {
-     "path": "coverTest.gap",
-     "from": null,
-     "to": "Why the stock rose on a quarter that lost money — and who eats the freight bill "
-    },
-    {
-     "path": "coverTest.language.fresh",
-     "from": "a cast-aluminium part in cargo-orange freight straps over a teal sea with a cont",
-     "to": "fruit character recast as a cast-aluminium part strapped in cargo-orange freight"
-    },
-    {
-     "path": "coverTest.language.kept",
-     "from": "speed smear, leading-edge glow, hazy layered depth, blurred foreground silhouett",
-     "to": "airbrushed painterly medium, speed smear behind the hero, light bloom on its fro"
-    },
-    {
-     "path": "coverTest.language.medium",
-     "from": "airbrushed digital painting with speed smear",
-     "to": "airbrushed digital painting"
-    },
-    {
-     "path": "coverTest.oneThing",
-     "from": null,
-     "to": "A cast-aluminium part races through lilac haze while the sea-freight ship sits s"
-    },
-    {
-     "path": "coverTest.route",
-     "from": "new",
-     "to": "reimagine"
-    },
-    {
-     "path": "coverTest.score",
-     "from": null,
-     "to": "5"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17-cover",
    "kind": "poster",
    "at": "2026-12-17T08:00:39Z",
@@ -130,6 +62,24 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T07:35:30Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/midday-2026-12-21-cover/assets/seedream/option-a.png",
+     "to": "studio/posters/midday-2026-12-21-cover/assets/option-a-base.png"
+    },
+    {
+     "path": "seedreamAsset",
+     "from": "studio/posters/midday-2026-12-21-cover/assets/seedream/option-a.png",
+     "to": "studio/posters/midday-2026-12-21-cover/assets/option-a-base.png"
     }
    ]
   }
@@ -214,19 +164,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "evening-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T16:22:21Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "html",
-     "from": "concepts/a.html",
-     "to": "poster.html"
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-18-cover",
    "kind": "poster",
@@ -336,6 +273,17 @@
      "path": "coverTest.mode",
      "from": "learn",
      "to": "reimagine"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21-cover",
+   "kind": "poster",
+   "at": "2026-12-21T07:35:46Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -1405,29 +1353,6 @@
  ],
  "Follow slide": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:42:07Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].fact",
-     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
-     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
-    },
-    {
-     "path": "slides[7].follow",
-     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
-     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine for the rupee and the next inflation print.",
-     "to": "Follow The Rupee Magazine for the rupee's next move after this close."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T18:11:12Z",
@@ -1661,6 +1586,19 @@
      "path": "slides[7].copy[0]",
      "from": "Follow The Rupee Magazine for the next inland logistics deal.",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T07:44:30Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for 2027 unlock dates.",
+     "to": "Follow The Rupee Magazine — dates first, rumours never."
     }
    ]
   }
@@ -1979,74 +1917,6 @@
  ],
  "Same artist": [
   {
-   "post": "premarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T13:32:39Z",
-   "changed": 52,
-   "changes": [
-    {
-     "path": "slides[1].image",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-2.png"
-    },
-    {
-     "path": "slides[1].kicker",
-     "from": null,
-     "to": "The set-up"
-    },
-    {
-     "path": "slides[1].leaderFace",
-     "from": null,
-     "to": "none"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "thermal",
-     "to": "photo"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#E4F3F7",
-     "to": "#F4F5F7"
-    },
-    {
-     "path": "slides[1].src",
-     "from": "studio/carousels/premarket-2026-12-16/build/slide-2.png",
-     "to": null
-    },
-    {
-     "path": "slides[1].type",
-     "from": "clip",
-     "to": "photo"
-    },
-    {
-     "path": "slides[2].coverEcho.context",
-     "from": null,
-     "to": "the cover's hand that held the deal, now let go — the AI trade slipping out of i"
-    },
-    {
-     "path": "slides[2].coverEcho.cover",
-     "from": null,
-     "to": "premarket-2026-12-16-cover"
-    },
-    {
-     "path": "slides[2].coverEcho.element",
-     "from": null,
-     "to": "open hand"
-    },
-    {
-     "path": "slides[2].coverEcho.s3",
-     "from": null,
-     "to": "the same open hand, palm up and cooling, on the server-rack aisle"
-    },
-    {
-     "path": "slides[2].image",
-     "from": null,
-     "to": "studio/carousels/premarket-2026-12-16/build/slide-3.png"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T12:12:20Z",
@@ -2230,6 +2100,74 @@
      "path": "slides[5].medium",
      "from": "collage",
      "to": "editor-art"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T07:48:12Z",
+   "changed": 35,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "3.7 crore shares become eligible for sale today — and no, that is not a sell ord",
+     "to": "3.7 crore shares become eligible for sale today — and no, that is not a sell ord"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#FFFFFF",
+     "to": "#F2A93B"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#000000",
+     "to": "#EEF1DE"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#D9EAD3",
+     "to": "#12463A"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": "#FFFFFF",
+     "to": "#EEF1DE"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#3E4B45",
+     "to": "#12463A"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour.",
+     "to": null
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Founders and employees of newly listed firms held shares nobody could trade for ",
+     "to": "Newly listed firms held these shares for a fixed period. On expiry day the ban l"
+    },
+    {
+     "path": "slides[2].follow",
+     "from": "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour.",
+     "to": "None"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine — we track every unlock date as it expires."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "the date-book page where the expiry clause is underlined",
+     "to": "the expiry clause stamped on the certificate's back, pointing to the Follow butt"
     }
    ]
   }
@@ -3701,19 +3639,6 @@
   {
    "post": "evening-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T17:58:55Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].copy[2]",
-     "from": "The firms that priced these markets now pay it.",
-     "to": "Firms that priced these markets now pay it."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T18:07:03Z",
    "changed": 2,
    "changes": [
@@ -3930,6 +3855,74 @@
      "path": "slides[2].copy[0]",
      "from": "Vedanta Aluminium Metal listed on 15 June 2026, the largest of four demerged Ved",
      "to": null
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T07:48:12Z",
+   "changed": 35,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "3.7 crore shares become eligible for sale today — and no, that is not a sell ord",
+     "to": "3.7 crore shares become eligible for sale today — and no, that is not a sell ord"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#FFFFFF",
+     "to": "#F2A93B"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#000000",
+     "to": "#EEF1DE"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#D9EAD3",
+     "to": "#12463A"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": "#FFFFFF",
+     "to": "#EEF1DE"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#3E4B45",
+     "to": "#12463A"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour.",
+     "to": null
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Founders and employees of newly listed firms held shares nobody could trade for ",
+     "to": "Newly listed firms held these shares for a fixed period. On expiry day the ban l"
+    },
+    {
+     "path": "slides[2].follow",
+     "from": "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour.",
+     "to": "None"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine — we track every unlock date as it expires."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "the date-book page where the expiry clause is underlined",
+     "to": "the expiry clause stamped on the certificate's back, pointing to the Follow butt"
     }
    ]
   }
@@ -5382,19 +5375,6 @@
  ],
  "Audit read every slide": [
   {
-   "post": "evening-2026-12-10",
-   "kind": "carousel",
-   "at": "2026-12-10T16:17:33Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].openLine",
-     "from": "How does the money actually reach the market?",
-     "to": "So how would it actually list?"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T09:31:50Z",
@@ -5638,6 +5618,74 @@
      "path": "slides[7].src",
      "from": "studio/carousels/midday-2026-12-16/assets/seedream/slide-8.png",
      "to": "studio/carousels/midday-2026-12-16/build/slide-8.png"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T07:48:12Z",
+   "changed": 35,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "3.7 crore shares become eligible for sale today — and no, that is not a sell ord",
+     "to": "3.7 crore shares become eligible for sale today — and no, that is not a sell ord"
+    },
+    {
+     "path": "slides[0].medium",
+     "from": null,
+     "to": "editor-art"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#FFFFFF",
+     "to": "#F2A93B"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#000000",
+     "to": "#EEF1DE"
+    },
+    {
+     "path": "slides[2].chromeColors.swipeBg",
+     "from": "#D9EAD3",
+     "to": "#12463A"
+    },
+    {
+     "path": "slides[2].chromeColors.wm",
+     "from": "#FFFFFF",
+     "to": "#EEF1DE"
+    },
+    {
+     "path": "slides[2].chromeColors.wmBg",
+     "from": "#3E4B45",
+     "to": "#12463A"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour.",
+     "to": null
+    },
+    {
+     "path": "slides[2].dek",
+     "from": "Founders and employees of newly listed firms held shares nobody could trade for ",
+     "to": "Newly listed firms held these shares for a fixed period. On expiry day the ban l"
+    },
+    {
+     "path": "slides[2].follow",
+     "from": "Follow The Rupee Magazine — every lock-in expiry date, none of the rumour.",
+     "to": "None"
+    },
+    {
+     "path": "slides[2].follow3",
+     "from": null,
+     "to": "Follow The Rupee Magazine — we track every unlock date as it expires."
+    },
+    {
+     "path": "slides[2].followCarrier",
+     "from": "the date-book page where the expiry clause is underlined",
+     "to": "the expiry clause stamped on the certificate's back, pointing to the Follow butt"
     }
    ]
   }
@@ -8506,69 +8554,6 @@
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
-   "at": "2026-12-16T15:59:51Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "caption",
-     "from": "Rico Auto lost ₹26.3 crore last quarter and the stock still closed up 4.75%. The",
-     "to": "Rico Auto Industries Ltd lost ₹26.3 crore last quarter and the stock still close"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Rico Auto lost money. Its stock rose.",
-     "to": "Rico Auto Industries lost money. Its stock rose."
-    },
-    {
-     "path": "slides[2].bullets[0]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "The bill was about ₹46 crore"
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": null,
-     "to": "About ₹30 crore was temporary air freight"
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": null,
-     "to": "Carmakers cannot wait, so parts fly"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "About ₹30 crore was temporary air freight",
-     "to": "The bill was about ₹46 crore"
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Follow The Rupee Magazine for the next quarterly result and the cost behind it.",
-     "to": "About ₹30 crore was temporary air freight"
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": null,
-     "to": "Carmakers cannot wait, so parts fly"
-    },
-    {
-     "path": "slides[2].copy[5]",
-     "from": null,
-     "to": "Follow The Rupee Magazine for the next quarterly result and the cost behind it."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks: abo",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks."
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
    "at": "2026-12-16T16:23:09Z",
    "changed": 8,
    "changes": [
@@ -8700,6 +8685,74 @@
      "path": "slides[5].copy[1]",
      "from": "The 35% is the fall from the 52-week high to Friday's close.",
      "to": "The 35% is the fall from the 52-week high of ₹537 to Friday's close."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21",
+   "kind": "carousel",
+   "at": "2026-12-21T07:43:25Z",
+   "changed": 36,
+   "changes": [
+    {
+     "path": "slides[1].seedreamAssets[0]",
+     "from": null,
+     "to": "studio/carousels/midday-2026-12-21/assets/seedream/slide-2.png"
+    },
+    {
+     "path": "slides[1].seedreamModel",
+     "from": null,
+     "to": "dola-seedream-5-5-261028"
+    },
+    {
+     "path": "slides[1].seedreamReceipt",
+     "from": null,
+     "to": "studio/carousels/midday-2026-12-21/assets/seedream/slide-2.seedream.json"
+    },
+    {
+     "path": "slides[1].seedreamRef",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-21-cover/poster.png"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": null,
+     "to": "studio/carousels/midday-2026-12-21/assets/seedream/slide-3.png"
+    },
+    {
+     "path": "slides[2].seedreamModel",
+     "from": null,
+     "to": "dola-seedream-5-0-flash-260915"
+    },
+    {
+     "path": "slides[2].seedreamReceipt",
+     "from": null,
+     "to": "studio/carousels/midday-2026-12-21/assets/seedream/slide-3.seedream.json"
+    },
+    {
+     "path": "slides[2].seedreamRef",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-21-cover/poster.png"
+    },
+    {
+     "path": "slides[3].seedreamAssets[0]",
+     "from": null,
+     "to": "studio/carousels/midday-2026-12-21/assets/seedream/slide-4.png"
+    },
+    {
+     "path": "slides[3].seedreamModel",
+     "from": null,
+     "to": "dola-seedream-5-0-flash-260915"
+    },
+    {
+     "path": "slides[3].seedreamReceipt",
+     "from": null,
+     "to": "studio/carousels/midday-2026-12-21/assets/seedream/slide-4.seedream.json"
+    },
+    {
+     "path": "slides[3].seedreamRef",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-21-cover/poster.png"
     }
    ]
   }

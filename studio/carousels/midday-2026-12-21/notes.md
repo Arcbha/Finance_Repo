@@ -151,3 +151,9 @@ REHOOK 2: Turtlemint and SBI face potential fresh supply
 BODY 3 — insight: Watch Turtlemint on 28 December and SBI Funds Mgmt on 18 January
 CLOSING: Follow The Rupee Magazine for 2027 unlock dates
 CTA: Every unlock is a date, not a sell order.
+
+## Slide artwork provenance (slides-2-4 stage)
+- slide 2: assets/seedream/slide-2.png — dola-seedream-5-5-261028, ref poster.png (cover), 1280x1600, receipt assets/seedream/slide-2.seedream.json; four glass jars on one counter line (chart rows 0.8% / 4% / 54% / 70% of outstanding equity, common baseline), palette only #12463A/#D9EAD3/#EEF1DE/#F2A93B/#14201C, no text baked.
+- slide 3: assets/seedream/slide-3.png — dola-seedream-5-0-flash-260915, ref poster.png, 1280x1600, receipt slide-3.seedream.json; certificate character at stump desk, magnifier, padlock on peg, blank date-book page band for follow line.
+- slide 4: assets/seedream/slide-4.png — dola-seedream-5-0-flash-260915, ref poster.png, 1280x1600, receipt slide-4.seedream.json; four distinct keys hanging untouched on four hooks under blank labels (founder, employee, backer, anchor); no sale shown.
+- selection bookkeeping: cover pick a recorded in poster concepts.json (picked a, c unused — local contrast fail) and studio/cover-picks.jsonl; cover stays still (no loop); motion.action present in poster.json.
