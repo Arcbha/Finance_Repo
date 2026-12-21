@@ -16,8 +16,11 @@ Rules while working:
 
 ## Queue
 - [x] S1 clock on Haiku: six kicks on session_016sHFEGrb4TffXd9h6enRt7, old Opus kicks paused (PR #401)
-- [ ] S2/S3 per-post trial switch for 3_fact_pack and 2_slide_build (mirror cover_trial.active: request file
-      `trial` may be a list) so premarket-2026-12-22 can run them without turning the phase on for everyone
+- [x] S2/S3 per-post switch: `post_budget.phase_on(name, slug)` turns 2_slide_build, 3_fact_pack and
+      4_cover_build on for a post in `controller.trial_slugs`, so `produce.py run <slug>` runs that one edition
+      whole without --force and without the phase on for everyone. No post listed yet: nothing changes live.
+- [ ] S9a route a controller trial post to `produce.py run` in build-now instead of the planner session
+      (Codex track, shared file engine/build_now.py: after CONTROLLER.md's offline bench, then one midday trial)
 - [ ] S4 creative_director + cover_build on for the whole pre-market edition (switch, not slug), once the
       22 Dec trial lands READY
 - [ ] S5 gates by construction: the top failing gates (Cover moves, Sameness, Follow accent, Script rulebook,

@@ -544,7 +544,7 @@ def main():
         print("\n".join("✗ " + b for b in bad) or f"✓ cover-spec.json ({a.cmd})")
         sys.exit(3 if bad else 0)
     import cover_trial
-    if not (a.force or post_budget.phase_on("4_cover_build") or cover_trial.active(a.slug)):
+    if not (a.force or post_budget.phase_on("4_cover_build", a.slug) or cover_trial.active(a.slug)):
         sys.exit("Phase 4 is off (studio/model-routing.json economics.budget.phases \"4_cover_build\"); --force to run anyway")
     if a.cmd == "options":
         rc = options(a.slug)
