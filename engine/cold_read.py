@@ -340,17 +340,21 @@ def run(slug):
     path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
     both = combined(slug)
     if both:                                  # PR 5: the desk final certifies only audited slides — no call before a fresh PASS
-        held = audit_gate(folder(slug))
+        held = audit_gate(folder(slug)) or money_gate(slug)
+        if not held:
+            text = brief(slug, True)
+            if "PART 2" not in text:
+                held = ["Combined review requires freshness material before calling Sonnet"]
         if held:
             print("Review held (no call): " + "; ".join(held))
             import step_result as sr
             try:
-                sr.record(slug, sr.StepResult("review", "blocked", problems=held, error="audit not PASS"))
+                sr.record(slug, sr.StepResult("review", "blocked", problems=held, error=held[0]))
             except (OSError, ValueError):
                 pass
             return 4
-    text = brief(slug, both)
-    both = both and "PART 2" in text
+    else:
+        text = brief(slug, False)
     if not path:
         print("No role server in this run. In a chat: give the brief below to a FRESH subagent (it must not have seen the "
               "story), then `python3 engine/cold_read.py save " + slug + " <reply.json>`.\n\n" + text)

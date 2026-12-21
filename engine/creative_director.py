@@ -361,7 +361,7 @@ def regressions(before, after):
 
 
 def repair_prompt(reply, issues, raw=""):
-    body = json.dumps(reply, ensure_ascii=False) if reply else (raw or "")[-30000:]
+    body = json.dumps(reply, ensure_ascii=False, separators=(",", ":")) if reply else (raw or "")[-30000:]
     return ("Your answer below fails these engine checks. Return the WHOLE answer again as ONE JSON object "
             '{"color": …, "cover_spec": …, "strategy": "…"} and nothing else, with only what the checks name changed.\n'
             + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + body)
@@ -427,6 +427,10 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
                 log_rows[-1]["violation"] = v
         calls += 1
         raws.append((raw or "")[-40000:])
+        if not (raw or "").strip():
+            issues = ["Empty creative response; no content for a text-only repair"]
+            seen.append(issues)
+            break
         try:
             got = extract(raw)
         except ValueError as exc:
