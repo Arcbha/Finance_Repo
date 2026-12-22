@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-22",
  "kind": "premarket",
- "at": "2026-12-22T00:03+05:30",
+ "at": "2026-12-22T13:00+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "7ff3a36",
-  "subject": "Merge pull request #397 from Arcbha/codex/readiness-credentials",
-  "date": "2026-12-22T00:03:05+05:30"
+  "sha": "aae2d9a",
+  "subject": "S5d: the poster audit measures a carousel cover's spacing (#411)",
+  "date": "2026-12-22T06:52:45Z"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -18,10 +18,10 @@
  },
  "switches": {
   "structured plan (Sol, editorial_coordinator)": true,
-  "one creative call (Opus, creative_director)": true,
+  "one creative call (Opus, creative_director)": false,
   "combined review (Sonnet, cold_read)": true,
-  "provider hold (no migration)": true,
-  "DeepSeek containment": true,
+  "provider hold (no migration)": false,
+  "DeepSeek containment": false,
   "2_slide_build · slide copy through the structured path": false,
   "3_fact_pack · batched facts": false,
   "4_cover_build · cover layout in Python": false
@@ -36,7 +36,7 @@
   "permitted_fallbacks": [
    "plan: sol → claude-sonnet"
   ],
-  "on_provider_missing": "waiting-provider (no Sol/Claude coordinator)"
+  "on_provider_missing": "Sol coordinator (legacy handoff)"
  },
  "providers": {
   "deepseek": {
@@ -44,11 +44,11 @@
    "balance": {
     "balance": {
      "currency": "USD",
-     "total": "1.99"
+     "total": "1.91"
     }
    },
    "ok": true,
-   "note": "DeepSeek balance low: $1.99 left (top up below $5.00 so no build runs out mid-way)"
+   "note": "DeepSeek balance low: $1.91 left (top up below $5.00 so no build runs out mid-way)"
   },
   "claude": {
    "tokens": [
@@ -63,12 +63,22 @@
  "market": {
   "kind": "premarket",
   "session": "2026-12-21",
-  "checked": "2026-12-22T00:03+05:30",
+  "checked": "2026-12-22T13:00+05:30",
   "mode": "observe",
   "model_calls": 0,
-  "closes": {},
-  "ok": false,
-  "why": "no completed 21 Dec session yet for Nifty 50, Sensex"
+  "closes": {
+   "Nifty 50": {
+    "close": "25562.55",
+    "change": "-0.65%",
+    "date": "2026-12-21"
+   },
+   "Sensex": {
+    "close": "83277.82",
+    "change": "-0.45%",
+    "date": "2026-12-21"
+   }
+  },
+  "ok": true
  },
  "limits": {
   "calls": {
@@ -145,28 +155,30 @@
     "share_pct": null
    }
   },
-  "trial_containment": {
-   "repairs_per_edition": 5,
-   "attempts_per_slide": 2
-  },
+  "trial_containment": null,
   "stage_safeguards": {
    "mode": "observe",
    "emergency_calls": 150
   }
  },
  "legacy_paths": [
+  "poster-artist agent for the cover",
   "Flash agent loop for slide copy through the structured path (2_slide_build off)",
   "Flash agent loop for batched facts (3_fact_pack off)",
-  "Flash agent loop for cover layout in Python (4_cover_build off)"
+  "Flash agent loop for cover layout in Python (4_cover_build off)",
+  "Flash stage limits observed, not enforced",
+  "Sol → Claude coordinator handoff when Flash is unavailable"
  ],
  "classification": "partial optimisation trial",
  "not_active": [
+  "one creative call (Opus, creative_director)",
+  "provider hold (no migration)",
+  "DeepSeek containment",
   "2_slide_build · slide copy through the structured path",
   "3_fact_pack · batched facts",
   "4_cover_build · cover layout in Python"
  ],
  "warnings": [
-  "DeepSeek: DeepSeek balance low: $1.99 left (top up below $5.00 so no build runs out mid-way)",
-  "market data: no completed 21 Dec session yet for Nifty 50, Sensex (mode observe)"
+  "DeepSeek: DeepSeek balance low: $1.91 left (top up below $5.00 so no build runs out mid-way)"
  ]
 }
