@@ -3,9 +3,12 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-23T02:03:51+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "art,render,loop,review,certify,done",
-  "why": "TEST BUILD 17 (Archit 2026-12-22, not for publishing): test 16's post from its saved cover and pictures; redo from art (pictures reused by brief) to done. Controller only, no planner."
+  "why": "TEST BUILD 17 (Archit 2026-12-22, not for publishing): test 16's post from its saved cover and pictures; redo from art (pictures reused by brief) to done. Controller only, no planner.",
+  "started": "2026-12-23T02:07:34+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
