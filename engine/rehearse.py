@@ -276,11 +276,11 @@ class Studio:
         top, end = max(((a[1], b[0]) for a, b in zip(edges, edges[1:])), key=lambda g: g[1] - g[0])
         w, h, frames = 832, 1120, 97
         s = w / cover_build.W
-        cy, r = (h - cover_build.H * s) / 2 + (top + end) / 2 * s, min(120, (end - top) * s / 4)
+        cy, r = (h - cover_build.H * s) / 2 + (top + end) / 2 * s, min(170, (end - top) * s / 3.2)
         plate = Image.open(root / spec["plate"]).convert("RGB").resize((w, h))
         disc = Image.new("L", (int(2 * r) + 24,) * 2, 0)
         ImageDraw.Draw(disc).ellipse((12, 12, 12 + 2 * r, 12 + 2 * r), fill=255)
-        disc = disc.filter(ImageFilter.GaussianBlur(3))
+        disc = disc.filter(ImageFilter.GaussianBlur(3)).point(lambda v: v * 0.35)   # see-through: the plate stays recognisable
         dark = sum(plate.resize((1, 1)).getpixel((0, 0))) > 380
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", "24", "-i", "-",
                                "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
@@ -288,7 +288,7 @@ class Studio:
             turn = 2 * math.pi * i / 48
             at = (round(w / 2 + 1.6 * r * math.cos(turn) - disc.width / 2), round(cy + 0.8 * r * math.sin(turn) - disc.height / 2))
             im = plate.copy()
-            im.paste((30, 30, 30) if dark else (225, 225, 225), at, disc)
+            im.paste((0, 0, 0) if dark else (255, 255, 255), at, disc)
             ff.stdin.write(im.tobytes())
         ff.stdin.close()
         if ff.wait():
