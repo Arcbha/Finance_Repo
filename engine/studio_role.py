@@ -566,8 +566,12 @@ class RoleServer(socketserver.UnixStreamServer):
                 return {"error": str(exc)}
             except seedream.ImageError as exc:
                 return {"error": str(exc)}
-            except (OSError, ValueError, TypeError, KeyError, AttributeError):
-                return {"error": "Seedream could not complete the image request. Check the references and API availability."}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+                # name what broke (premarket-2026-12-23-v9, 2026-12-22: the request left, 23 s later this generic line was all
+                # the log held; no key or prompt is in these messages)
+                why = re.sub(r"(?i)(bearer|key|token)\S*\s*\S+", "[hidden]", f"{type(exc).__name__}: {exc}")[:200]
+                return {"error": "Seedream could not complete the image request. Check the references and API availability. "
+                                 f"({why})"}
         if role == "worker":                  # one build stage on Claude Haiku (editor 2026-12-17), sent by engine/flash_agent.py
             return self.run_worker(brief)
         if role == "coordinator-call":        # one bare editorial-coordinator call (B4: the planner holds no keys)
