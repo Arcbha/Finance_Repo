@@ -53,7 +53,13 @@ Rules while working:
       one tool-free call ~4k tokens, validates figures/sources/lenses) replaces a Sonnet storyteller + Sol desk-editor
       (menu-evening-2026-12-21: 3.8M tokens, 7 % of a Claude session). Switch 8_menu_one, on for menu-evening-2026-12-22
       only; any failed check → the planner makes the menu as before.
-- [ ] S8b after menu-evening-2026-12-22: compare with the planner menus; if usable, phases 8_menu_one on for all menus
-- [ ] S8c flow reel structured (flow-2026-12-22 failed after 168 Flash calls): topic + data in Python, one call
+- [ ] S8b after the first menu_one menu: compare with the planner menus; if usable, phases 8_menu_one on for all menus.
+      Waiting: the editor turned midday, evening and post-market off in RM Inbox (21 Dec 23:00), so no menu ran on 22 Dec.
+- [x] S8c flow reel facts in Python: engine/flow_facts.py picks the subject (studio/flowviz/recall.json, 30-day rest,
+      headlines first) and builds the quarterly P&L per ₹100 from Screener (source 1; reproduces flow-2026-12-21's
+      Maruti figures exactly); the planner commissions only a confirm-against-filing stage (--max-turns 15) instead of
+      topic + research facts stages (122–236 turns on 12-18/20/21; 150 + failed on 12-22). Switch 9_flow_facts, on for
+      flow-2026-12-23 only.
+- [ ] S8d after flow-2026-12-23: if its confirm stage held the cap and the reel passed, 9_flow_facts on for every flow reel
 - [ ] S9 produce.py runs the edition end to end (Codex track); DeepSeek balance kept ≥ $5
 - [ ] S10 packed role briefs ≤ 8 KB, run bare; per-call token rows for clock, chat, market-now, benches

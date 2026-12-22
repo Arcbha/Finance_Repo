@@ -96,8 +96,13 @@ python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crash
 if [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
   python3 engine/gift_nifty.py notes "$SLUG" || echo "::warning::GIFT Nifty not read from NSE market data"
 fi
+# token plan S8c (2026-12-22): the flow reel's subject + P&L per ₹100 from Python (engine/flow_facts.py, switch 9_flow_facts);
+# the facts stage then only confirms them against the filing (flow-2026-12-22 failed after 167 Flash calls in its facts stage)
+flow_note="$tmp/flow-note.txt"; rm -f "$flow_note"
+[ "${KIND:-}" = flowviz ] && { python3 engine/flow_facts.py run "${SLUG:-}" "$flow_note" || true; }
 python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner || exit 1
 [ -s "$facts_note" ] && printf '\n\nFACT PACK: %s\n' "$(cat "$facts_note")" >> "$tmp/prompt.md"
+[ -s "$flow_note" ] && printf '\n\n%s\n' "$(cat "$flow_note")" >> "$tmp/prompt.md"
 if [ -n "$intake" ]; then
   printf '\n\nCOMPLETED BEFORE DISPATCH: %s\n' "$(cat "$intake")" >> "$tmp/prompt.md"
 fi
