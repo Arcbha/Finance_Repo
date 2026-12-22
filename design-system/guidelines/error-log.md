@@ -1251,3 +1251,13 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   left by owner. A refused picture or loop is bought again once, told why; the second review looks at the changed slides
   (`engine/recheck.py`). A provider outage is no failure of the work: the stage waits and runs again alone (`provider_ready.outage`).
 - Check: `engine/test_repair_round.py`, `engine/test_recheck.py`, `engine/test_provider_wait.py`.
+
+## E-122 · 2026-12-23 · Old job files merged every branch, before its tests had finished
+- Symptom: PR #437 landed on main by itself on 2026-12-22, minutes after main was merged into its branch and before any build had run on it.
+- Cause: automerge.yml read every job file of the branch. premarket-2026-11-30 and postmarket-2026-12-03 keep `merge_requested` for
+  good, so any push touching studio/jobs, studio/schedule/build or studio/palettes merged the whole branch. Nothing looked at tests.
+- Rule: `engine/automerge.py` counts only what the branch itself changed since main: a new `jobs.py merge`, a build request newly set to
+  pending, or a kick. If the branch changes code, its engine tests pass first (on that commit, merged with main), and the tested commit
+  is what lands. Runs, requests and kicks without code land at once, as before. A failed test leaves the branch alone.
+- Limit: a push runs the workflow file of the pushed branch, so a branch cut earlier keeps the old behaviour until it has this change.
+- Check: `engine/test_automerge.py`.
