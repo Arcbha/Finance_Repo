@@ -3,105 +3,141 @@
   {
    "id": "a",
    "kind": "same-art",
-   "title": "The wave at the shutter",
-   "idea": "A tall wave made of black microchips curls towards a small Indian shop whose shutter is only half up. The shopkeeper peers out: the selloff has arrived before opening time.",
-   "beats": "See the wave, notice it is made of chips, find the shopkeeper under the half-open shutter, then read that Asia has already been hit.",
-   "alt": "Illustration of a wave of black microchips curling towards a small Indian shop as its shopkeeper looks out from under a half-open orange shutter.",
+   "title": "The ribbon dance",
+   "idea": "An ordinary Indian investor is spun on one leg by a long ribbon studded with microchips that sweeps in from abroad. It takes up the editor's note on the dancer bookmark: is your portfolio dancing to the news?",
+   "beats": "Read the question, follow the ribbon in from the right edge, find the investor caught in its loops.",
+   "alt": "Illustration of an Indian man in a tangerine shirt balancing on one leg while a long raspberry ribbon dotted with dark microchips loops around him on a pale lilac ground.",
    "art": {
-    "prompt": "Contemporary editorial illustration, portrait 4:5. In the upper half, a towering ocean-like wave built entirely from hundreds of unmarked black square microchips with pale metal pins rises from the left and curls towards a tiny Indian neighbourhood shop at the right. The shop has a tangerine rolling metal shutter raised only halfway; a middle-aged Indian shopkeeper in a simple rose shirt leans out beneath it, wide-eyed, looking up at the wave. A few loose chips tumble from the crest. Clean confident dark ink contours, flat colour, one soft shadow tone, subtle print grain, clear morning light. The whole scene sits between 11 percent and 52 percent of the image height. The top 10 percent is completely plain flat lilac. The entire lower 46 percent is completely plain flat lilac, empty, with no objects, shadows or texture. No text, no letters, no numbers, no logos, no signs, no flags, no border.",
+    "prompt": "Flat contemporary editorial illustration, vertical 4:5. The upper 58 percent of the frame is completely empty, smooth pale lilac with no objects. In the lower 40 percent, an invented Indian office worker with rounded elongated limbs, tangerine shirt and deep aubergine trousers, balances on one bent leg, arms flung wide, startled but comic. One long raspberry ribbon enters from the right edge low in the frame, loops around his waist and arm and trails off to the lower left. Small square dark aubergine microchips with short silver pins are fixed along the ribbon like beads. Fine grain shading, clean curves, soft orchid shadow under his foot. The ribbon and hands stay entirely in the lower 40 percent. No text, no letters, no logos, no numbers.",
     "ref": [
-     "studio/artwork/bm-20261128-191440-shots-43/01.jpg"
+     "studio/artwork/bm-20261128-191440-shots-42/01.jpg"
     ],
     "size": "1280x1600",
-    "position": "50% 50%"
+    "position": "50% 100%"
    },
    "label": {
     "text": "22 December · Open",
     "x": 60,
-    "y": 760,
-    "size": 28,
-    "plate": "base"
+    "y": 150,
+    "size": 28
    },
    "claim": {
     "lines": [
-     "Chip *selloff*",
-     "reaches Asia before",
-     "India opens"
+     "Is your money",
+     "*dancing* to the",
+     "chip selloff?"
     ],
     "x": 60,
-    "y": 828,
+    "y": 222,
     "w": 960,
-    "size": 96,
+    "size": 118,
     "ink": "type",
-    "emph": "accent_text"
+    "emph": "accent_text",
+    "plate": "base"
    },
    "dek": {
     "lines": [
-     "US chipmaker AMD sank 8%. South Korea's",
-     "Kospi fell 2.2%. India opens next."
+     "AMD fell 8%. Korea's Kospi fell 2.2%.",
+     "India trades next."
     ],
     "x": 60,
-    "y": 1150,
+    "y": 612,
     "w": 960,
     "size": 44,
-    "ink": "type"
+    "ink": "type",
+    "plate": "base"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "Contemporary editorial illustration with ink contours and flat colour",
-     "kept": "The bookmark's ordinary person meeting the day's news, its clean outlines and flat colour",
-     "fresh": "A microchip wave, a half-open shop shutter, a lilac field and a new composition"
+     "medium": "flat editorial illustration with grain shading",
+     "kept": "the looping ribbon, the bending rounded figure and the pale open ground",
+     "fresh": "an Indian investor instead of a dancer, microchips along the ribbon, a lilac dawn field and a clear upper half for type"
     },
     "artwork": {
      "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
       "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
       "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
       "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
       "20261128-191440-shots-42",
-      "20261128-191440-shots-43"
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
      ],
      "chose": null,
-     "why": "None of the offered pictures shows chips or a shock arriving before opening time, and the closest ones fill the frame where the claim and dek must sit. The newspaper reader is used as taste only.",
+     "why": "The ribbon dancer is the closest fit by idea and by the editor's note, but its figure and ribbons fill the frame, so our claim would sit over busy art. It also shows nothing about chips. It serves as taste instead.",
      "taste": {
-      "from": "20261128-191440-shots-43",
-      "took": "An everyday character caught reacting to the news, drawn with clean contours and flat colour"
+      "from": "20261128-191440-shots-42",
+      "took": "the swirling ribbon as the force that moves the body, and the bright figure on a pale ground"
      }
     }
    },
    "motion": {
-    "action": "Loose microchips roll up the face of the wave, tip over its crest and tumble down the curl in a steady repeating cycle.",
-    "still": "The shop, the shopkeeper, the plain lilac ground and all text fields stay still."
+    "action": "The chip-studded ribbon ripples in a steady wave from the right edge around the investor's waist to its tail, and his raised leg bobs gently with each pass before the cycle repeats.",
+    "still": "The empty lilac upper field, the label, claim and dek, and his standing foot stay still."
    }
   },
   {
    "id": "c",
    "kind": "wild",
-   "title": "A chip in the morning chai",
-   "idea": "A black microchip plunges into a glass of Indian cutting chai and throws up a splash. A faraway chip fall has landed in India's morning.",
-   "beats": "Read the selloff line, follow the space down to the splash, spot the microchip, then recognise the chai glass as India's morning.",
-   "alt": "Studio photograph of a black microchip plunging into a small ribbed glass of Indian chai, sending up an amber splash against a lilac background.",
+   "title": "Chips at the shutter",
+   "idea": "India's market is a shop that has not opened yet. A tide of microchips has already slid down the street to its tangerine shutter, and the shopkeeper stands there with the key in his hand.",
+   "beats": "Read the claim, see the bright shutter still down, then notice that the rubble at its foot is microchips.",
+   "alt": "Miniature set of a small clay shopkeeper holding a key beside a half-lowered tangerine shutter as a pile of dark microchips slides towards it, under a plain lilac wall.",
    "art": {
-    "prompt": "Real high-speed studio photograph, portrait 4:5. One small ribbed Indian cutting-chai glass filled with milky tangerine-amber tea stands centred on a seamless lilac tabletop. One unmarked black square microchip with fine silver pins is plunging corner-first into the tea, half submerged, throwing up a crisp crown of chai with a few suspended droplets. The glass, microchip, splash and every droplet stay entirely within the lower 44 percent of the image, with the base of the glass at 93 percent of the image height. The upper 54 percent is a completely plain, evenly lit, empty lilac backdrop with no droplets, shadows or texture. Seamless matching lilac table, soft contact shadow, key light from upper left, 85 mm lens at table height, sharp liquid detail, realistic glass reflections, fine film grain. No text, no letters, no numbers, no logos, no markings on the chip, no people, no hands, no other props.",
+    "prompt": "Photograph of a handmade miniature street set, vertical 4:5, straight-on eye-level view. The upper 54 percent of the frame is a completely bare, evenly lit pale lilac plaster wall with no objects, fixtures or strong shadows. In the lower 44 percent, left of centre, a small Indian shopfront with a ribbed tangerine metal rolling shutter lowered almost to the ground, a thin line of warm light glowing under it. Beside it stands an invented clay shopkeeper figure with a moustache, plain white kurta and orchid waistcoat, holding one large brass key and looking down in surprise. From the right edge, a sloping tide of dozens of oversized square aubergine-black microchips with short silver pins slides down a smooth lilac ramp and piles against the foot of the shutter. Soft low dawn side light, matte clay and painted metal textures, crisp focus. Chip surfaces blank. No text, no letters, no logos, no numbers, no signboard.",
     "ref": [],
     "size": "1280x1600",
-    "position": "50% 50%"
+    "position": "50% 100%"
    },
    "label": {
     "text": "22 December · Open",
     "x": 60,
-    "y": 144,
+    "y": 150,
     "size": 28,
     "ink": "black"
    },
    "claim": {
     "lines": [
      "Chip *selloff*",
-     "reaches Asia before",
-     "India opens"
+     "reaches Asia",
+     "before India opens"
     ],
     "x": 60,
-    "y": 212,
+    "y": 222,
     "w": 960,
     "size": 96,
     "ink": "type",
@@ -109,11 +145,11 @@
    },
    "dek": {
     "lines": [
-     "US chipmaker AMD sank 8%. South Korea's",
-     "Kospi fell 2.2%. India opens next."
+     "AMD fell 8%. South Korea's Kospi fell 2.2%.",
+     "India's market has yet to answer."
     ],
     "x": 60,
-    "y": 536,
+    "y": 548,
     "w": 960,
     "size": 44,
     "ink": "type"
@@ -121,32 +157,67 @@
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "High-speed studio still-life photograph",
-     "kept": "The taste sheet's single bold object on a clean colour field",
-     "fresh": "A microchip splashing into cutting chai, on lilac"
+     "medium": "photograph of a handmade clay and metal miniature set",
+     "kept": "the taste sheet's tactile 3D characters, single bright object colour and plain backdrop",
+     "fresh": "a shop shutter as the market open and microchips as the thing arriving at the door, neither of which is on the recent sheet"
     },
     "artwork": {
      "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
       "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
       "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
       "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
       "20261128-191440-shots-42",
-      "20261128-191440-shots-43"
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
      ],
      "chose": null,
-     "why": "This is the wild option, so it uses its own photographic picture; no editor artwork is its base or reference.",
+     "why": "No offered picture shows chips arriving at a market that is still shut, so the wild option builds that scene and borrows only the tactile 3D character feel.",
      "taste": {
-      "from": "20261127-122411-shots",
-      "took": "One instantly readable subject isolated on a plain, saturated field"
+      "from": "20261130-173110-shots-30",
+      "took": "the rounded handmade 3D character with a comic expression, lit softly against a plain backdrop"
      }
     }
    },
    "motion": {
-    "action": "The microchip bobs in the chai while the splash crown rises, falls back and sends ripples to the rim in a steady repeating cycle.",
-    "still": "The glass, the table, the plain lilac backdrop and all text fields stay still."
+    "action": "Microchips slide one after another down the ramp from the right edge and knock against the foot of the shutter, which rattles slightly with each tap, in an even repeating cycle.",
+    "still": "The bare lilac wall, the label, claim and dek, the shopfront frame and the shopkeeper's feet stay still."
    }
   }
  ],
  "chosen": "c",
- "why": "One object tells the story at thumbnail size: a chip drops into India's morning chai. It joins the global selloff to the Indian reader without a chart, leaves a clean field for the type, and gives the loop a natural physical action. Option a tells the same story well but needs a second look to find the shopkeeper."
+ "why": "Option c tells the whole headline in one picture: chips are the cause, the slide is the selloff and the closed shutter is India before the open. Its plain wall gives the type a clean field. Option a is livelier but needs the words to explain where the ribbon came from."
 }
