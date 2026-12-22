@@ -6,7 +6,7 @@ import trial_facts
 
 def setup(tmp_path, monkeypatch, rows, on=True):
     monkeypatch.setattr(trial_facts, "ROOT", tmp_path)
-    monkeypatch.setattr(post_budget, "phase_on", lambda name, slug=None: on)
+    monkeypatch.setattr(post_budget, "phase_on", lambda name, slug=None: on and name != "12_reserve_stories")
     monkeypatch.setattr(fact_pack, "candidate_urls", lambda slug, n: ["https://a", "https://b"])
     monkeypatch.setattr(fact_pack, "sources", lambda slug, urls: None)
 

@@ -18,6 +18,7 @@ The pack is immutable once written: a refreshed figure is a new row id, so slide
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -83,7 +84,11 @@ def inbox_urls(slug):
     return [u for u in [j.get("url"), *(j.get("links") or [])] if u]
 
 
-def sources(slug, urls):
+def sources(slug, urls, fresh=False):
+    """fetch each link once per edition. fresh (a stage redone on request): the registry holds only THESE links, in this order
+    (2026-12-22, test 11 of premarket-2026-12-22: draft() reads the first ten ids, so an afternoon run's articles crowded out the
+    ones just gathered); a link that refused earlier is tried again, and one that refuses now keeps its earlier text, marked.
+    RM_PAID_FRESH=0 (engine/produce.py resuming a crash) keeps the texts this request already read, so its saved answer still fits."""
     import article
     d = folder(slug)
     sd = d / "sources"
@@ -91,10 +96,12 @@ def sources(slug, urls):
     reg_f = d / "sources.json"
     reg = json.loads(reg_f.read_text()) if reg_f.is_file() else []
     have = {r["url"]: r for r in reg}
+    if fresh:
+        return refreshed(d, urls, have)
     for url in urls:
         if url in have:
             continue                                      # fetched once per edition, never again
-        sid = f"S{len(reg) + 1:02d}"
+        sid = f"S{max([int(re.sub(r'[^0-9]', '', r['id']) or 0) for r in reg], default=0) + 1:02d}"
         try:
             data, method = article.read(url)
         except Exception as exc:                          # noqa: BLE001 — a refusing site is logged, the next source goes on
@@ -109,6 +116,44 @@ def sources(slug, urls):
     reg_f.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
     ok = [r for r in reg if r.get("ok")]
     print(f"{len(ok)} source(s) in studio/carousels/{slug}/sources ({len(reg) - len(ok)} refused)")
+    return reg
+
+
+def refreshed(d, urls, have):
+    import article
+    sd = d / "sources"
+    saved = {u: (sd / f"{r['id']}.md").read_text() for u, r in have.items() if r.get("ok") and (sd / f"{r['id']}.md").is_file()}
+    reg, texts = [], {}
+    for n, url in enumerate(dict.fromkeys(urls), 1):
+        sid = f"S{n:02d}"
+        if url in saved and os.environ.get("RM_PAID_FRESH") == "0":
+            texts[sid] = saved[url]
+            reg.append({**have[url], "id": sid})
+            continue
+        try:
+            data, method = article.read(url)
+            body = "\n\n".join(data.get("paragraphs") or [])
+            texts[sid] = f"# {data.get('headline', '')}\n{data.get('published', '')}\n\n{body}\n"
+            reg.append({"id": sid, "url": url, "ok": True, "domain": data.get("domain"), "headline": data.get("headline"),
+                        "published": data.get("published"), "words": data.get("words"), "method": method,
+                        "sha": hashlib.sha256(body.encode()).hexdigest()[:12]})
+        except Exception as exc:                          # noqa: BLE001 — as in sources(): the next link goes on
+            if url in saved:
+                texts[sid] = saved[url]
+                reg.append({**have[url], "id": sid, "cached": True, "why": str(exc)[:200]})
+            else:
+                reg.append({"id": sid, "url": url, "ok": False, "why": str(exc)[:200]})
+    for f in sd.glob("S[0-9]*.md"):                       # an id now names another article: no old text may answer for it
+        f.unlink()
+    best = list(independent_sources(texts))[:MAX_SOURCES]     # links come best story first; draft() must never trim the top ones
+    for row in reg:
+        if row["id"] in best:
+            (sd / f"{row['id']}.md").write_text(texts[row["id"]])
+        elif row.get("ok"):
+            row["reserve"] = True
+    (d / "sources.json").write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+    cached = sum(1 for r in reg if r.get("cached"))
+    print(f"fresh sources: {len(texts)} of {len(reg)} link(s) read" + (f", {cached} from the earlier copy" if cached else ""))
     return reg
 
 
@@ -227,6 +272,51 @@ def draft(slug, brief="", quotes=None, single_source=False):
     print(f"{len(rows)} fact(s): {sum(x['status'] == 'OK' for x in rows)} OK · {sum(x['status'] == 'HOLD' for x in rows)} HOLD · "
           f"{sum(x['status'] == 'DROPPED' for x in rows)} dropped · 1 DeepSeek call ({u.get('input_tokens', 0)} in, "
           f"{u.get('output_tokens', 0)} out) → facts.json, facts.md")
+    return rows
+
+
+def sent_ids(slug):
+    """the source ids the first extraction read: the articles whose text is on disk (sources() / refreshed() write no other)"""
+    return list(source_texts(slug))
+
+
+def supplement(slug, links, rows, single_source):
+    """one extra extraction on reserve articles alone (engine/reserve_stories.py): the new facts join `rows` under new keys, no
+    earlier row changes. → all rows (unchanged when nothing could be read)"""
+    import flash_agent
+    import paid_calls
+    d = folder(slug)
+    reg_f = d / "sources.json"
+    before = json.loads(reg_f.read_text())
+    reg_f.write_text(json.dumps([r for r in before if r["url"] not in links], indent=1, ensure_ascii=False) + "\n")   # a reserve has no text yet
+    old = {r["id"] for r in before if r["url"] not in links}
+    reg = sources(slug, links)
+    new = {k: t for k, t in source_texts(slug).items() if k not in old}
+    new = {k: t for k, t in new.items() if k in independent_sources({**{x: y for x, y in source_texts(slug).items() if x in old}, **new})}
+    if not new:
+        print("no reserve article could be read")
+        return rows
+    known = "; ".join(r["text"][:90] for r in rows if r.get("status") == "OK")
+    msg = (f"Edition: {slug}. These stories are already covered, do not repeat them: {known or 'none'}. Give one or two facts for each "
+           "article below, each a different story.\n\n" + "\n\n".join(f"=== {k} ===\n{digest(t)}" for k, t in new.items())
+           + "\n\nReturn the JSON object now.")
+    r, key, _ = paid_calls.ask(d, "facts-reserve", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
+        [{"role": "user", "content": msg}], SYSTEM, max_tokens=3000, draft_only=True, think=False))
+    m = re.search(r"\{.*\}", "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"), re.S)
+    try:
+        got = (json.loads(m.group(0)) if m else {}).get("facts") or []
+    except ValueError:
+        got = []
+    paid_calls.settle(d, [key], bool(got))
+    top = max([int(re.sub(r"\D", "", x["id"]) or 0) for x in rows], default=0)
+    extra = check([{**f, "id": f"F{top + i:02d}"} for i, f in enumerate((f for f in got if isinstance(f, dict)), 1)], new, single_source)
+    rows = [*rows, *extra]
+    pack = json.loads((d / "facts.json").read_text())
+    pack.update(facts=rows, usage_reserve=r.get("usage"))
+    (d / "facts.json").write_text(json.dumps(pack, indent=1, ensure_ascii=False) + "\n")
+    quotes = json.loads((d / "market-evidence.json").read_text()) if (d / "market-evidence.json").is_file() else []
+    (d / "facts.md").write_text(table(rows, reg + [dict(q, id=f"M{i:02}") for i, q in enumerate(quotes, 1)]))
+    print(f"reserve articles: {len(extra)} fact(s), {sum(x['status'] == 'OK' for x in extra)} OK · 1 DeepSeek call")
     return rows
 
 
