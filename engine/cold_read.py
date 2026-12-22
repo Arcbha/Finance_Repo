@@ -88,9 +88,11 @@ already saw against the pack:
 - each slide says one clear thing a first-time investor follows; every company by its full listed name; no hype, no advice
   (no buy/sell/target, nothing SEBI would read as a tip); the source outlet is never named;
 - the cover's claim is paid off; slide 3 carries the follow footer; the post ends on the closing slide then the solo follow slide.
-At most 3 fixes, each naming the slide and the exact change. Add one more key to the same JSON object:
+At most 3 fixes, each naming the slide and the exact change. Also describe, for the review record, in one full sentence each:
+"slide3" (what slide 3's picture shows, how it carries the words, whether every line reads in full) and "rule" (the house rule
+above you checked hardest and what on which slide met or broke it). Add one more key to the same JSON object:
 "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
-"fixes": [{{"slide": 4, "change": "…"}}], "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
+"fixes": [{{"slide": 4, "change": "…"}}], "slide3": "…", "rule": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
 
 
 MOTION = """
