@@ -3056,9 +3056,17 @@ def main():
         import preflight
         for line in preflight.fix(a.slug):
             print(f"· preflight fixed {line}")
-        money = preflight.financial(preflight.check(a.slug) or {})
+        found = preflight.check(a.slug) or {}
+        money = preflight.financial(found)
         if money:
             sys.exit("✗ preflight (financial): " + "; ".join(money) + " — fix the copy or the facts; nothing was rendered")
+        # token plan S5b (2026-12-22): the copy gates preflight reads off carousel.json + notes.md fail the final audit
+        # in the same way (19–21 Dec, 7 posts: 0 preflight-only flags), so a full render past them only buys another
+        # repair round. Stop here, fix the words, render once. CAROUSEL_COPY_GATE=off lets the editor render anyway.
+        words = preflight.copy_blockers(found)
+        if words and os.environ.get("CAROUSEL_COPY_GATE", "on").lower() != "off":
+            sys.exit("✗ preflight (copy): " + " | ".join(words[:12]) + " — fix these words in carousel.json / notes.md "
+                     "(python3 engine/preflight.py " + a.slug + " lists them), then render; nothing was rendered")
     try:
         d, spec, slides, theme = load(a.slug)
         sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)
