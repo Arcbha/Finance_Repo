@@ -128,6 +128,16 @@ def sheets_ready(slug, d):
                 print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
 
 
+def leader_need(slug):
+    """the named faces the strategy must carry (leaders.need_line), so the first answer passes the options' leader check"""
+    try:
+        import leaders
+        line = leaders.need_line(slug)
+    except Exception:                                    # noqa: BLE001 — a missing helper only leaves the line out
+        return ""
+    return (line + " — name the person in strategy, or write a line `No leader face: <reason of 8+ words>`") if line else ""
+
+
 def brief(slug):
     d = ROOT / "studio/carousels" / slug
     spec = json.loads((d / "carousel.json").read_text())
@@ -156,6 +166,7 @@ def brief(slug):
         f"COVER LINE (the planner's): {cover.get('heading') or cover.get('title') or ''} — {cover.get('dek') or cover.get('sub') or ''}",
         "THE STORY, slide by slide:", *story,
         *([f"LEADER FACE PLANNED: {json.dumps(leader, ensure_ascii=False)[:300]}"] if leader else []),
+        *([need] if (need := leader_need(slug)) else []),
         "",
         "VERIFIED FACTS (only these may appear as figures):",
         *[f"- {k}: {v[:220]}" for k, v in list(facts.items())[:30]],
@@ -272,6 +283,11 @@ def problems(reply, slug):
         if missing:
             out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
                        "figures from the confirmed facts above, as written there")
+    import leaders                                       # test 15 (2026-12-22): options failed on this after Opus had answered
+    d = ROOT / "studio/carousels" / slug
+    ok, why = leaders.strategy(d, reply["strategy"])
+    if not ok:
+        out.append("strategy: " + why)
     offered = {a["src"] for a in offered_art(slug)}
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in spec.get("options") or []:
