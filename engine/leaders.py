@@ -282,6 +282,12 @@ def record(slug, fetch=wiki_photo):
 def main(argv):
     if len(argv) == 3 and argv[1] == "record":
         print(record(argv[2]))
+        d = post_dir(argv[2])
+        if d and applies(argv[2]):
+            _, ok, seen = check(d)
+            if not ok:                                   # the art stage buys the slide pictures next; the render would refuse the post
+                print(f"✗ Business face: {seen}")
+                return 1
         return 0
     if len(argv) != 3 or argv[1] not in ("need", "strategy", "check"):
         sys.exit(__doc__)
