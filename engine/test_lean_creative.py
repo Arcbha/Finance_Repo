@@ -1,0 +1,80 @@
+"""The Opus cover call: hexes settled by code, sheets inside the message, repairs that return only the changed parts."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import creative_director as cd  # noqa: E402
+import post_budget  # noqa: E402
+import studio_role  # noqa: E402
+
+
+def answer():
+    return {"color": {"accent_text": "#9C1036", "type": "#111111"}, "strategy": "s", "cover_spec": {"chosen": "c", "options": [
+        {"id": "a", "art": {"prompt": "plain flat lilac #C9C0F7. The ground (#c9c0f7) is empty."}, "claim": {"ink": "#111111", "size": 96}},
+        {"id": "c", "art": {"src": "x.png"}, "claim": {"ink": "#ABCDEF", "lines": ["one", "two"]}}]}}
+
+
+def test_hexes_are_settled_without_a_call():
+    got = answer()
+    assert len(cd.named_inks(got)) == 2
+    a, c = got["cover_spec"]["options"]
+    assert a["art"]["prompt"] == "plain flat lilac. The ground is empty." and a["claim"]["ink"] == "type"
+    assert c["claim"]["ink"] == "#ABCDEF"                                   # not a palette value: the check still names it
+    assert got["color"]["type"] == "#111111"
+
+
+def test_a_patch_changes_only_what_it_names():
+    old = answer()
+    new = cd.patched(old, {"cover_spec": {"options": [{"id": "c", "claim": {"lines": ["three"]}, "art": {"src": None, "prompt": "p"}}]}})
+    assert new["cover_spec"]["options"][0] == old["cover_spec"]["options"][0]
+    c = new["cover_spec"]["options"][1]
+    assert c["claim"] == {"ink": "#ABCDEF", "lines": ["three"]} and c["art"] == {"prompt": "p"} and new["cover_spec"]["chosen"] == "c"
+    assert old == answer()
+    whole = {"color": {}, "cover_spec": {}, "strategy": "z"}
+    assert cd.patched(old, whole) is whole
+
+
+@pytest.fixture
+def slim(monkeypatch, tmp_path):
+    monkeypatch.setattr(cd, "lean", lambda slug: True)
+    monkeypatch.setattr(cd, "brief", lambda slug: ("the brief", [str(tmp_path / "taste-sheet.jpg")]))
+    monkeypatch.setattr(cd, "record", lambda *a, **k: None)
+    monkeypatch.setattr(cd, "normalize", lambda got: [])
+    monkeypatch.setattr(cd, "problems", lambda got, slug: [] if got["cover_spec"]["options"][0]["claim"]["size"] == 80 else ["a: claim too big"])
+
+
+def test_repair_asks_for_the_parts_and_is_laid_over(slim):
+    fix = {"cover_spec": {"options": [{"id": "a", "claim": {"size": 80}}]}}
+    reply, issues, calls, _ = cd.direct("x", write=False, context="bench", replies=[json.dumps(answer()), json.dumps(fix)])
+    assert not issues and calls == 2
+    want = answer()
+    want["cover_spec"]["options"][0]["claim"]["size"] = 80
+    assert reply == want
+    assert "ONLY the parts to change" in cd.patch_prompt(answer(), ["a: claim too big"])
+
+
+def test_an_unreadable_patch_leaves_the_real_problem_standing(slim):
+    reply, issues, calls, _ = cd.direct("x", write=False, context="bench", replies=[json.dumps(answer()), "sorry, no"])
+    assert reply == answer() and issues == ["a: claim too big"]
+
+
+def test_sheets_travel_inside_the_message(monkeypatch, tmp_path):
+    sheet = tmp_path / "taste-sheet.jpg"
+    sheet.write_bytes(b"x")
+    seen = {}
+
+    def fake(folder, name, model, text, env, tools=None, budget=0, detail=None):
+        seen.update(env=env, tools=tools, messages=json.loads(Path(env["CLAUDE_RUN_STREAM"]).read_text()))
+        return "ok"
+    monkeypatch.setattr(studio_role, "run_claude", fake)
+    assert cd.run_vision("the brief", [str(sheet)], {}, {}, inline=True) == "ok"
+    assert seen["tools"] == [] and seen["env"]["CLAUDE_RUN_MAX_TURNS"] == "1" and "CLAUDE_RUN_VISION" not in seen["env"]
+    assert seen["messages"] == [{"text": "the brief", "images": [{"label": "taste-sheet.jpg", "path": str(sheet)}]}]
+
+
+def test_switch_is_on_for_the_test_post_only():
+    assert post_budget.phase_on("13_lean_creative", "premarket-2026-12-22")
+    assert not post_budget.phase_on("13_lean_creative", "premarket-2026-12-23")
