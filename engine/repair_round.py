@@ -6,8 +6,10 @@ Until now a failed render, loop or review ended the controller: a test stopped, 
 
   code    engine/autofix.py (ink, layout, the follow footer), a currency sign copied from the slide's own fact, unprinted row notes
   copy    ONE DeepSeek call for all the slides whose words still fail; figures stay locked, Sol's headline and dek open only when
-          the finding names them (repair.unlocked). At most one such call per build request, whichever stage needs it first
-  left    cover, picture, animation, facts, plan, engine: named with the owner; no model is started for them
+          the finding names them (repair.unlocked). At most one such call per build request, whichever stage needs it first.
+          The cover's claim and dek are part of it: same figures, same picture, the lines no longer than they were. The page is
+          set again by cover_build.py and the saved clip is laid under the new words; if that would need a new clip, no repair
+  left    picture, animation, facts, plan, engine: named with the owner; no model is started for them
 
 Only the changed slides are recomposed. The failed stage then runs once more: a render costs nothing; a second Sonnet review is
 bought only when every finding was dealt with and the new render has no open gate. A repair that adds a failing gate, or leaves the
@@ -18,6 +20,7 @@ render worse, is rolled back. What is left is printed and saved, and the post wa
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -38,8 +41,12 @@ unless a finding asks to remove it; keep a figure's direction; keep company name
 never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words and says what
 happened; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; respect word_limit over
 heading, dek and body together; sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
-entries; for rows only the `name` may change, in the same order."""
-NOT_WORDS = re.compile(r"supply a cited|cite must match|source reference|missing approved fact|not in the fact table", re.I)
+entries; for rows only the `name` may change, in the same order.
+Slide 1 is the cover: its `claim` and `dek` are lists of printed lines. Return them as lists with no more lines than now and no
+line longer than its `line_max` characters; the claim is at most 9 words and must be clear with nothing else read; keep the *stars*
+around one stressed word when the claim has them. The picture stays as it is, so the words must still fit it."""
+NOT_WORDS = re.compile(r"supply a cited|cite must match|source reference|missing approved fact|not in the fact table"
+                       r"|is not on the slide", re.I)
 PICTURE = re.compile(r"\b(picture|image|photo|art|artwork|illustration|animation|loop|crop)\b", re.I)
 
 
@@ -88,8 +95,141 @@ def words_owner(d, spec, n):
     if not isinstance(n, int) or not 1 <= n <= len(S):
         return "plan"
     if n == 1:
-        return "cover"
+        return "copy" if cover_of(d, spec) else "cover"
     return "copy" if compose.composable(S[n - 1], n, len(S)) and not (Path(d) / "build" / f"custom-{n}.html").exists() else "plan"
+
+
+# ---- the cover's words (cover-spec.json's chosen option; its picture and clip are never touched)
+
+def poster_dir(d, spec):
+    s1 = (spec.get("slides") or [{}])[0]
+    return Path(d).parents[1] / "posters" / (s1.get("poster") or f"{Path(d).name}-cover")
+
+
+def cover_of(d, spec):
+    """{"path", "spec", "option"} when the engine built this cover from a spec and its picture is already bought, else None"""
+    p = poster_dir(d, spec)
+    try:
+        cs = json.loads((p / "cover-spec.json").read_text())
+        pick = (Path(d) / ".cover-pick").read_text().strip()
+        bought = {c["id"]: c.get("seedreamAsset") or c.get("artworkReference")
+                  for c in json.loads((p / "concepts/concepts.json").read_text())["concepts"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    o = next((x for x in cs.get("options") or [] if x.get("id") == pick), None)
+    if not o or not bought.get(pick) or not (o.get("claim") or {}).get("lines"):
+        return None
+    return {"path": p / "cover-spec.json", "spec": cs, "option": o, "pick": pick}
+
+
+def cover_lines(o):
+    return {k: list(o[k]["lines"]) for k in ("claim", "dek") if (o.get(k) or {}).get("lines")}
+
+
+def said(lines):
+    return " ".join(str(x) for x in lines).replace("*", "").strip()
+
+
+def line_max(lines):
+    return max(len(str(x).replace("*", "")) for x in lines)
+
+
+def cover_patch(s1, o, patch, sources):
+    """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
+    now = cover_lines(o)
+    if not isinstance(patch, dict) or not patch or set(patch) - set(now):
+        return None, "empty answer" if not patch else "changed something other than the claim and the dek"
+    for k, v in patch.items():
+        if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
+            return None, f"{k} must be a list of lines"
+        if len(v) > len(now[k]) or line_max(v) > line_max(now[k]):
+            return None, f"the new {k} does not fit where the old one stood"
+        if repair.numbers(now[k]) != repair.numbers(v):
+            return None, f"the {k}'s figures changed"
+    name = {"claim": "heading", "dek": "dek"}
+    old = {name[k]: said(v) for k, v in now.items()}
+    new = {name[k]: said(v) for k, v in {**now, **patch}.items()}
+    _, why = repair.check_patch({**old, "fact": s1.get("fact")}, {k: v for k, v in new.items() if v != old[k]}, sources)
+    if why:
+        return None, why
+    import edition
+
+    def wrong(t):
+        return {re.sub(r"\d[\d,.]*", "#", x) for x in edition.copy_errors(1, {"title": t["heading"], "dek": t.get("dek", ""),
+                                                                              "fact": s1.get("fact") or ""})}
+    worse = wrong(new) - wrong(old)
+    return ({k: [x.strip() for x in v] for k, v in patch.items()}, "") if not worse else (None, "adds: " + sorted(worse)[0])
+
+
+def clip_is_paid(pdir):
+    """the saved Seedance take is the one this cover would ask for (same plate without its words, same action): laying new words
+    over it buys nothing"""
+    import asyncio
+    import hashlib
+    import tempfile
+    import poster
+    import seedance
+    d, spec = poster.load(pdir.name)
+    m = spec.get("motion") or {}
+    if m.get("engine", "seedance") != "seedance":
+        return True
+    clip = pdir / "assets/seedance/loop.mp4"
+    meta = read(clip.with_suffix(".seedance.json"))
+    if not clip.is_file() or meta.get("sha256") != hashlib.sha256(clip.read_bytes()).hexdigest():
+        return False
+    with tempfile.TemporaryDirectory() as t:
+        plate, sent = Path(t) / "plate.png", Path(t) / "sent.png"
+        asyncio.run(poster.shoot_plate(d, spec, Path(t) / "full.png", plate))
+        poster.seedance_plate(plate, sent)
+        same_plate = hashlib.sha256(sent.read_bytes()).hexdigest() == meta.get("plate_sha256")
+    prompt = seedance.video_prompt(m.get("action"), m.get("still") or "")
+    return same_plate and hashlib.sha256(prompt.encode()).hexdigest() == meta.get("prompt_sha256")
+
+
+def run_engine(*argv):
+    r = subprocess.run([sys.executable, str(ROOT / "engine" / argv[0]), *argv[1:]], cwd=ROOT, capture_output=True, text=True)
+    return "" if r.returncode == 0 else ((r.stdout + r.stderr).strip().splitlines() or [f"exit {r.returncode}"])[-1][:200]
+
+
+def rebuild_cover(slug, pdir, pick, looped):
+    """the page and still with the new words, then the saved clip under them → "" or why not"""
+    motion = {k: v for k, v in (read(pdir / "poster.json").get("motion") or {}).items() if k not in ("review", "model_used")}
+    why = run_engine("cover_build.py", "finish", slug, pick)
+    if why or not looped:
+        return why
+    p = read(pdir / "poster.json")
+    p["motion"] = motion                       # the action the clip was bought for; the reviewer looks at the new loop again
+    paid_calls.write_json(pdir / "poster.json", p)
+    if not clip_is_paid(pdir):
+        return "the new words would need a new clip"
+    return run_engine("poster.py", "loop", pdir.name)
+
+
+def keep_stages(d, path):
+    """the repaired cover-spec.json is what the finished layout and options stages stand on: they are not run again for it"""
+    import hashlib
+    now = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    for name in ("layout", "options"):
+        f = Path(d) / f".produce-{name}.json"
+        got = read(f)
+        for k in got.get("inputs") or {}:
+            if Path(k).resolve() == Path(path).resolve():
+                got["inputs"][k] = now
+                paid_calls.write_json(f, got)
+
+
+class Saved:
+    """the cover's own files and the words they are printed from, as they were before the round"""
+    def __init__(self, d, pdir):
+        self.files = {p: p.read_bytes() for p in [*pdir.glob("*"), Path(d) / "notes.md"] if p.is_file()} if pdir.is_dir() else {}
+        self.pdir = pdir
+
+    def back(self):
+        for p in self.pdir.glob("*") if self.pdir.is_dir() else ():
+            if p.is_file() and p not in self.files:
+                p.unlink()
+        for p, data in self.files.items():
+            p.write_bytes(data)
 
 
 def audit_findings(d, spec):
@@ -108,6 +248,8 @@ def audit_findings(d, spec):
                     out.append(finding(words_owner(d, spec, n), f"{gate_} · {'; '.join(words)}", n))
                 if len(words) < len(rows):         # a missing source is no rewrite
                     out.append(finding("facts", f"{gate_} · {'; '.join(x for x in rows if x not in words)}", n))
+        elif gate.startswith("Cover headline"):
+            out.append(finding(words_owner(d, spec, 1), text, 1))
         elif kind == "mechanical":
             out.append(finding("layout", text.split(" · want ")[0]))
         else:
@@ -144,12 +286,15 @@ def review_findings(d, spec):
         n, line, why = c.get("slide"), str(c.get("line", "")), str(c.get("why", ""))
         owner = words_owner(d, spec, n)
         seen = PICTURE.search(line) or re.match(r"the (picture|image|photo)", why, re.I)
+        if n == 1 and owner == "copy":            # the cover is mostly picture: only a complaint about its printed words is a rewrite
+            text = repair.flat(" ".join(said(v) for v in cover_lines(cover_of(d, spec)["option"]).values()))
+            seen = seen or not any(p in text for p in repair.pieces(line) or [repair.flat(line)] if p)
         out.append(finding("art or engine" if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
     for r in rec.get("repeats") or []:
         told = str(r.get("figure", ""))
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
         at = [n for n in sorted({x for x in r.get("slides") or [] if isinstance(x, int)}, reverse=True)
-              if words_owner(d, spec, n) == "copy" and slide(n).get("type") != "end" and (not fig or editable(slide(n), fig))]
+              if n > 1 and words_owner(d, spec, n) == "copy" and slide(n).get("type") != "end" and (not fig or editable(slide(n), fig))]
         out.append(finding("copy" if at else "plan", f"{r.get('figure')} is told twice (slides {r.get('slides')}): remove it here and "
                            "say something new from the slide's facts", at[0] if at else None, fig if at else ()))
     desk = rec.get("desk") if isinstance(rec.get("desk"), dict) else {}
@@ -160,7 +305,7 @@ def review_findings(d, spec):
     for f in desk.get("figures") or []:
         if isinstance(f, dict) and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none")):
             fig, n = repair.numbers(str(f.get("figure", ""))), f.get("slide")
-            ok = words_owner(d, spec, n) == "copy" and editable(slide(n), fig)
+            ok = n != 1 and words_owner(d, spec, n) == "copy" and editable(slide(n), fig)
             out.append(finding("copy" if ok else "facts", f"desk: {f.get('figure')} has no confirmed fact: remove it", n, fig if ok else ()))
     fresh = rec.get("freshness") if isinstance(rec.get("freshness"), dict) else {}
     for h in fresh.get("resting_hits") or []:
@@ -217,7 +362,7 @@ def code_fixes(spec, found):
     """what code can settle in the words themselves → {slide: note}"""
     out = {}
     for f in found:
-        if f["owner"] != "copy":
+        if f["owner"] != "copy" or f["slide"] == 1:
             continue
         s = spec["slides"][f["slide"] - 1]
         if "numbers outside fact" in f["what"]:
@@ -259,17 +404,27 @@ def opened(s, found):
     return repair.unlocked(s, [f["what"] for f in found]) | {k for k in s.get("lockedCopy") or {} if drop & repair.numbers(s.get(k) or "")}
 
 
-def request(spec, per_slide, pack):
+def fact_rows(s, pack):
+    import slide_build
+    return [pack[c].get("text") for c in slide_build.cites(s) if c in pack] or [s.get("fact")]
+
+
+def request(spec, per_slide, pack, cover=None):
     import slide_build
     rows = []
     for n, found in sorted(per_slide.items()):
         s = spec["slides"][n - 1]
         what = [f["what"] for f in found]
+        if n == 1:
+            now = cover_lines(cover["option"])
+            rows.append({"n": 1, "findings": what, "may_change": list(now), "slide": now, "facts": fact_rows(s, pack),
+                         "line_max": {k: line_max(v) for k, v in now.items()}, "picture": cover["option"].get("alt") or ""})
+            continue
         body = BODY.get(s.get("block"))
         may = [k for k in ("heading", "dek") if s.get(k) and (k not in (s.get("lockedCopy") or {}) or k in opened(s, found))]
         rows.append({"n": n, "findings": what, "may_change": may + ([body] if s.get(body) else []),
                      "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": s.get("who"),
-                     "slide": printed(s), "facts": [pack[c].get("text") for c in slide_build.cites(s) if c in pack] or [s.get("fact")]})
+                     "slide": printed(s), "facts": fact_rows(s, pack)})
     return "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
 
 
@@ -286,17 +441,28 @@ def send(message):
     return [data.get("slides") if isinstance(data.get("slides"), dict) else {}, r.get("usage") or {}]
 
 
-def copy_fixes(d, spec, per_slide):
+def copy_fixes(d, spec, per_slide, cover=None):
     """the round's one model call → ({slide: note}, {slide: why its answer was refused})"""
     import slide_build
     pack = slide_build.facts(Path(d).name)
-    message = request(spec, per_slide, pack)
+    message = request(spec, per_slide, pack, cover)
     (answer, usage), key, reused = paid_calls.ask(d, "repair-round", "deepseek", [SYSTEM, message], lambda: send(message))
     done, refused = {}, {}
     for n, found in sorted(per_slide.items()):
         s = spec["slides"][n - 1]
         got = answer.get(str(n))
         patch = got.get("set") if isinstance(got, dict) else None
+        if n == 1:
+            now = cover_lines(cover["option"])
+            patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
+            clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x])
+            if why:
+                refused[1] = why
+                continue
+            for k, v in clean.items():
+                cover["option"][k]["lines"] = v
+            done[1] = "cover " + "; ".join(f"{k}: “{said(now[k])}” → “{said(v)}”" for k, v in clean.items())
+            continue
         if isinstance(patch, dict):
             body = BODY.get(s.get("block"))
             patch = {k: v for k, v in patch.items() if v != s.get(k)}
@@ -393,6 +559,8 @@ def after_failure(slug, stage, d=None):
             return None                         # a crash or a refused loop, not a defect of the slides
     save(d, stage, {"status": "running", **paid_calls.stamp()})
     fixed, asked = [], False
+    cover, pdir = cover_of(d, spec), poster_dir(d, spec)
+    saved = Saved(d, pdir)
     if any(f["owner"] == "layout" for f in found):
         fixed += mechanical(slug)
         spec = json.loads(cj.read_text())
@@ -409,19 +577,36 @@ def after_failure(slug, stage, d=None):
         save(d, stage, {"status": "running", **paid_calls.stamp()}, asked=True)      # before it leaves: at most one a request
         asked = True
         try:
-            done, refused = copy_fixes(d, spec, per_slide)
+            done, refused = copy_fixes(d, spec, per_slide, cover)
         except Exception as exc:  # noqa: BLE001 — no answer: the round ends with what code fixed
             done, refused = {}, {n: f"no answer ({type(exc).__name__})" for n in per_slide}
         changed |= set(done)
         fixed += [f"slide {n}: {w}" for n, w in done.items()]
         left += [{**f, "what": f"{f['what']} [repair refused: {refused[n]}]"} for n, fs in per_slide.items() if n in refused for f in fs]
+    recover = 1 in changed
+    changed.discard(1)
     if changed:
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
         broke = compose_slides(slug, changed)
         if broke:
             cj.write_text(before)
             compose_slides(slug, changed)
+            recover = False
             fixed, left = [], [finding("engine", f"compose failed, the repair was taken back: {broke}")] + found
+    if recover:
+        after_slides = cj.read_text()
+        cover["path"].write_text(json.dumps(cover["spec"], indent=2, ensure_ascii=False) + "\n")
+        clip = spec["slides"][0].get("clip")
+        looped = isinstance(clip, dict) and str(clip.get("src", "")).endswith("/loop.mp4")
+        try:
+            why = rebuild_cover(slug, pdir, cover["pick"], looped)
+        except Exception as exc:  # noqa: BLE001 — half a cover is never kept
+            why = f"{type(exc).__name__} {str(exc)[:120]}"
+        if why:                                 # the other slides keep their repair, the cover goes back as it was
+            saved.back()
+            cj.write_text(after_slides)
+            fixed = [x for x in fixed if not x.startswith("slide 1: ")]
+            left += [{**f, "what": f"{f['what']} [cover put back: {why}]"} for f in per_slide[1]]
     if fixed:
         if stage == "review":
             retire_review(d)
@@ -432,6 +617,7 @@ def after_failure(slug, stage, d=None):
         new = [r for r in now if r.lstrip("✗ ").strip() not in name]
         if new:                                 # worse than before: the saved words and layout come back
             cj.write_text(before)
+            saved.back()
             compose_slides(slug, range(2, len(spec["slides"]) + 1))
             render(slug)
             fixed, left = [], [finding("engine", f"the repair was taken back, it opened: {'; '.join(new)[:200]}")] + found
@@ -440,6 +626,8 @@ def after_failure(slug, stage, d=None):
                      for r in now if not any(r.lstrip("✗ ").strip() in f["what"] for f in left)]
     elif not left:
         left = found or [finding("engine", f"{stage} failed and named nothing to repair")]
+    if any(x.startswith("slide 1: cover ") for x in fixed):
+        keep_stages(d, cover["path"])
     out = {"retry": bool(fixed) and not left, "fixed": fixed, "left": left, "asked": asked}
     save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked")}})
     return out

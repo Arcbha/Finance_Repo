@@ -132,7 +132,9 @@ answer replays it. Pictures and clips keep `*-sent.json` beside the file. `contr
 - **Repair round** (`engine/repair_round.py`, 2026-12-23): when render, loop or review fails, code fixes run first (autofix, a currency
   sign from the slide's fact, unprinted row notes), then one DeepSeek call covers every slide whose words still fail, once per build
   request. Figures stay locked; Sol's headline and dek open only when a finding names, quotes or counts them. Changed slides are
-  recomposed, the stage runs once more, and a repair that opens a gate is taken back. Cover, picture, animation, facts, plan and
+  recomposed, the stage runs once more, and a repair that opens a gate is taken back. The cover's claim and dek ride in the same
+  call (figures and picture unchanged, no longer than before): `cover_build.py finish` sets them and the saved clip is laid under
+  them; if that clip no longer matches, the cover goes back and nothing is bought. Picture, animation, facts, plan and
   engine findings start no model: they are listed by owner in `.repair-round.json` and the run report. A second Sonnet review is
   bought only when nothing is left; the same request's automatic retry never buys it again.
 - **Stage controller** (`engine/produce.py run <slug>`, P1): readiness → market → selection → facts → Sol plan → Opus creative →

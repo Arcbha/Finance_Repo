@@ -259,6 +259,159 @@ def test_a_weak_story_is_nobodys_line_to_rewrite(post):
     assert got["left"][0]["owner"] == "plan" and not post.asked
 
 
+# ---- the cover's words
+
+CLAIM, DEK = ["Capri Global *raises*", "₹3,500 crore"], ["Old owners now hold a smaller part."]
+
+
+@pytest.fixture
+def cover(post, monkeypatch):
+    p = post.d.parents[1] / "posters" / f"{SLUG}-cover"
+    (p / "concepts").mkdir(parents=True)
+    option = {"id": "c", "claim": {"lines": CLAIM, "size": 96}, "dek": {"lines": DEK}, "art": {"prompt": "a ledger"}, "alt": "a ledger"}
+    (p / "cover-spec.json").write_text(json.dumps({"options": [{"id": "a"}, option], "chosen": "a"}))
+    (p / "concepts/concepts.json").write_text(json.dumps({"concepts": [{"id": "c", "seedreamAsset": "x/option-c.png"}]}))
+    (p / "poster.json").write_text(json.dumps({"motion": {"action": "pages turn", "still": "the desk", "review": "pass: pages turn"}}))
+    (p / "loop.mp4").write_bytes(b"old loop")
+    (post.d / ".cover-pick").write_text("c\n")
+    spec = {"slides": words(post)}
+    spec["slides"][0] = {"type": "cover", "title": "Capri Global raises ₹3,500 crore", "dek": DEK[0], "fact": FACT, "cite": "F05",
+                         "clip": {"src": f"studio/posters/{SLUG}-cover/loop.mp4"}}
+    (post.d / "carousel.json").write_text(json.dumps(spec))
+    ran = []
+
+    def run_engine(*argv):
+        ran.append(argv[:2])
+        if argv[1] == "finish":
+            got = json.loads((p / "cover-spec.json").read_text())["options"][1]
+            cs = json.loads((post.d / "carousel.json").read_text())
+            cs["slides"][0].update(title=rr.said(got["claim"]["lines"]), dek=rr.said(got["dek"]["lines"]))
+            (post.d / "carousel.json").write_text(json.dumps(cs))
+            (p / "poster.json").write_text(json.dumps({"motion": {"action": "another action"}}))
+        else:
+            (p / "loop.mp4").write_bytes(b"new loop")
+        return ""
+    monkeypatch.setattr(rr, "run_engine", run_engine)
+    monkeypatch.setattr(rr, "clip_is_paid", lambda pdir: True)
+    post.p, post.ran, post.option = p, ran, lambda: json.loads((p / "cover-spec.json").read_text())["options"][1]
+    return post
+
+
+def cover_complaint(post, **kw):
+    read(post, confusions=[{"slide": 1, "line": "Old owners now hold a smaller part.", "why": "part of what?"}], **kw)
+
+
+def test_cover_and_slide_words_share_the_one_call(cover):
+    read(cover, confusions=[{"slide": 1, "line": "Old owners now hold a smaller part.", "why": "part of what?"},
+                            {"slide": 2, "line": "Your slice of the company gets smaller.", "why": "which slice?"}])
+    cover.answer = {"1": {"set": {"dek": ["Old owners hold less of it."]}}, "2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and len(cover.asked) == 1 and cover.composed == [[2]]
+    assert cover.ran == [("cover_build.py", "finish"), ("poster.py", "loop")]
+    assert words(cover)[0]["dek"] == "Old owners hold less of it." and words(cover)[1]["copy"] == ["Each old share is a smaller part now."]
+    assert cover.option()["claim"]["lines"] == CLAIM and cover.option()["art"] == {"prompt": "a ledger"}
+    assert json.loads((cover.p / "poster.json").read_text())["motion"] == {"action": "pages turn", "still": "the desk"}
+
+
+@pytest.mark.parametrize("patch", [
+    {"claim": ["Capri Global *raises*", "₹4,500 crore"]}, {"claim": ["Capri Global *raises*", "new money"]},      # figures stay
+    {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners", "hold less."]},           # it must fit
+    {"art": {"prompt": "a coin"}}, {"dek": "Old owners hold less."}, {"dek": []}, {}])
+def test_a_cover_answer_that_breaks_the_rules_changes_nothing(cover, patch):
+    before = {p.name: p.read_bytes() for p in cover.p.iterdir() if p.is_file()}
+    cover_complaint(cover)
+    cover.answer = {"1": {"set": patch}}
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and "refused" in got["left"][0]["what"] and not cover.ran
+    assert before == {p.name: p.read_bytes() for p in cover.p.iterdir() if p.is_file()}
+
+
+def test_a_new_clip_is_never_bought_for_words(cover, monkeypatch):
+    monkeypatch.setattr(rr, "clip_is_paid", lambda pdir: False)
+    read(cover, confusions=[{"slide": 1, "line": "Old owners now hold a smaller part.", "why": "part of what?"},
+                            {"slide": 2, "line": "Your slice of the company gets smaller.", "why": "which slice?"}])
+    cover.answer = {"1": {"set": {"dek": ["Old owners hold less of it."]}}, "2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and "new clip" in got["left"][0]["what"] and ("poster.py", "loop") not in cover.ran
+    assert cover.option()["dek"]["lines"] == DEK and (cover.p / "loop.mp4").read_bytes() == b"old loop"
+    assert words(cover)[0]["dek"] == DEK[0] and words(cover)[1]["copy"] == ["Each old share is a smaller part now."]
+
+
+def test_a_cover_repair_that_opens_a_gate_goes_back_whole(cover):
+    before = {p.name: p.read_bytes() for p in cover.p.iterdir() if p.is_file()}
+    cover_complaint(cover)
+    cover.answer = {"1": {"set": {"dek": ["Old owners hold less of it."]}}}
+    cover.audit = "FAIL — 1 gate(s)\ncarousel x\n✗ Header contrast (pixels) · 1 “x” 2:1 · want 3\n"
+    assert not rr.after_failure(SLUG, "review")["retry"]
+    assert before == {p.name: p.read_bytes() for p in cover.p.iterdir() if p.is_file()} and words(cover)[0]["dek"] == DEK[0]
+
+
+def test_a_complaint_about_the_cover_picture_is_no_rewrite(cover):
+    read(cover, confusions=[{"slide": 1, "line": "The Rupee Magazine (printed twice, overlapping)", "why": "a glitch"}])
+    got = rr.after_failure(SLUG, "review")
+    assert not cover.asked and [f["owner"] for f in got["left"]] == ["art or engine"]
+
+
+def test_before_the_loop_only_the_still_is_set_again(cover):
+    spec = {"slides": words(cover)}
+    del spec["slides"][0]["clip"]
+    (cover.d / "carousel.json").write_text(json.dumps(spec))
+    fail(cover, "Cover headline · 10 words · want ≤ 9")
+    cover.answer = {"1": {"set": {"claim": ["Capri *raises*", "₹3,500 crore"]}}}
+    assert rr.after_failure(SLUG, "render")["retry"] and cover.ran == [("cover_build.py", "finish")]
+
+
+def test_finished_stages_are_not_run_again_for_the_new_words(cover):
+    f = cover.d / ".produce-options.json"
+    f.write_text(json.dumps({"status": "done", "inputs": {str(cover.p / "cover-spec.json"): "old"}}))
+    cover_complaint(cover)
+    cover.answer = {"1": {"set": {"dek": ["Old owners hold less of it."]}}}
+    assert rr.after_failure(SLUG, "review")["retry"]
+    assert json.loads(f.read_text())["inputs"] == produce.digest([cover.p / "cover-spec.json"])
+
+
+def test_the_plate_the_clip_was_bought_for_does_not_hold_the_words(tmp_path, monkeypatch):
+    """in a real browser: new words on the same picture leave the plate, and so the bought clip, unchanged; a new picture does not"""
+    pytest.importorskip("playwright")
+    import hashlib
+
+    from PIL import Image
+
+    import cover_build
+    import poster
+    import seedance
+    root = poster.ROOT
+    base = root / "out" / f"plate-{tmp_path.name}"
+    d = base / "x-cover"
+    (d / "assets/seedance").mkdir(parents=True)
+    try:
+        Image.radial_gradient("L").convert("RGB").resize((1080, 1350)).save(d / "art.png")
+        color = {"base": "#FFFFFF", "type": "#101010", "type_soft": "#303030", "plate": "#F0F0F0"}
+        option = {"label": {"text": "22 December · Open", "x": 60, "y": 150}, "dek": {"lines": DEK, "x": 60, "y": 900, "plate": "plate"},
+                  "claim": {"lines": CLAIM, "x": 60, "y": 222, "w": 900, "size": 96}}
+        write = lambda: (d / "poster.html").write_text(cover_build.page(option, color, (d / "art.png").relative_to(root).as_posix(), "x"))
+        write()
+        motion = {"action": "the pages turn in a slow steady wave", "still": "the desk"}
+        monkeypatch.setattr(poster, "load", lambda slug: (d, {"html": "poster.html", "size": [1080, 1350], "motion": motion}))
+        import asyncio
+        asyncio.run(poster.shoot_plate(d, {"html": "poster.html", "size": [1080, 1350]}, tmp_path / "f.png", tmp_path / "p.png"))
+        poster.seedance_plate(tmp_path / "p.png", tmp_path / "s.png")
+        clip = d / "assets/seedance/loop.mp4"
+        clip.write_bytes(b"clip")
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        clip.with_suffix(".seedance.json").write_text(json.dumps({
+            "sha256": sha(b"clip"), "plate_sha256": sha((tmp_path / "s.png").read_bytes()),
+            "prompt_sha256": sha(seedance.video_prompt(motion["action"], motion["still"]).encode())}))
+        option["claim"]["lines"], option["dek"]["lines"] = ["Capri *sells*", "₹3,500 crore"], ["Owners hold less."]
+        write()
+        assert rr.clip_is_paid(d)
+        Image.linear_gradient("L").convert("RGB").resize((1080, 1350)).save(d / "art.png")
+        assert not rr.clip_is_paid(d)
+    finally:
+        import shutil
+        shutil.rmtree(base, ignore_errors=True)
+
+
 # ---- inside the controller
 
 def controller(tmp_path, monkeypatch, repairs, fail_at, times=1):
