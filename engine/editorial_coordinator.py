@@ -765,9 +765,9 @@ def call(text, provider, cfg, log_rows):
             rc = 75 if got.get("retry_at") else (1 if got.get("error") else 0)
             out.write_text(got.get("result") or "")
             error = str(got.get("error") or "")[:400]
-            rows = []                           # the build's own Codex / Claude measurement counts these calls (once)
+            rows = got.get("usage") or []       # for this post's own rows; the account totals come from the build's measurement
         elif provider == "sol":
-            env = {**os.environ, "CODEX_RUN_BARE": "1",
+            env = {**os.environ, "CODEX_RUN_BARE": "1", "RM_CODEX_ROLE": "editorial-coordinator",
                    "RM_CODEX_USAGE_LOG": os.environ.get("RM_CODEX_USAGE_LOG") or str(t / "usage.jsonl")}
             proc = subprocess.run(["bash", "engine/codex_run.sh", str(t / "prompt.md"), str(out), "low"], cwd=ROOT, env=env,
                                   capture_output=True, text=True, timeout=1500)

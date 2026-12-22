@@ -21,6 +21,12 @@ are blind (pictures only), so one Sonnet call does them in order: first the read
 naming with recent.jpg. Separate verdicts: cold-read.json for the reader; sameness.md + the ledger (sameness.record) for freshness,
 and the engine's own measured checks (Composition echo, resting elements, Fresh build) still judge it. The desk-editor, who
 knows the story, stays a separate review; facts stay with the engine's two-source checks.
+
+Inline review (2026-12-23, switch economics.budget.phases "11_inline_review"; engine/claude_stream.py): the same questions, asked
+without the Read tool. The slides travel full size inside message 1 (a shrunken sheet would lose the 28 px type), so the reading
+costs one model request instead of one per batch of files. Message 2 (last posts, loop frames, desk pack) is sent only after the
+blind reading has come back, so the reader cannot have seen the facts. Every finding of the review and the engine's own gates goes
+into <post>/review.json as one list by slide.
 """
 import hashlib
 import json
@@ -235,11 +241,149 @@ def combined(slug):
         return False
 
 
-def fresh_part(slug):
+def inline(slug):
+    """the review's pictures travel in the message (RM_INLINE_REVIEW=0|1 overrides the switch)"""
+    if os.environ.get("RM_INLINE_REVIEW") in ("0", "1"):
+        return os.environ["RM_INLINE_REVIEW"] == "1"
+    sys.path.insert(0, str(ROOT / "engine"))
+    import post_budget
+    return post_budget.phase_on("11_inline_review", slug)
+
+
+def swap(text, *pairs):
+    """the inline wording of a file-reading prompt; a prompt that changed under us fails loudly instead of asking for a file"""
+    for old, new in pairs:
+        if old not in text:
+            raise ValueError(f"the review prompt no longer says {old[:60]!r}")
+        text = text.replace(old, new)
+    return text
+
+
+def attached(picture, folder_, width):
+    """a sheet at the width the reviewer can use (a 2400 px sheet is cut to the model's limit anyway)"""
+    from PIL import Image
+    out = folder_ / f"{picture.stem}-inline.jpg"
+    im = Image.open(picture).convert("RGB")
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im.save(out, quality=85)
+    return out
+
+
+def inline_messages(slug, both):
+    """[blind reading, everything that needs more than the slides] — engine/claude_stream.py's message list, paths repo-relative"""
+    d = folder(slug)
+    first = swap(BRIEF, (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",
+                         ", attached above in order under their slide numbers. Judge")).replace("{{", "{").replace("}}", "}")
+    out = [{"text": first, "images": [{"label": f"Slide {int(f.stem)}", "path": str(f.relative_to(ROOT))} for f in frames(d)]}]
+    part = fresh_part(slug, rebuild=True) if both else None
+    if not part:
+        return out
+    key = ("Add one more key to the same JSON object:", "Key of this answer's JSON object:")
+    recent = d / "recent.jpg"
+    text = swap(part, ("\n\nPART 2 — only AFTER your reading above is settled (it must rest on the slides alone): the FRESHNESS review.",
+                       "Your blind reading is saved and stays as it is. Now judge the same slides against what you could not see before."
+                       "\n\nPART 1: the FRESHNESS review."),
+                (f"The one other file you may now Read: {recent.relative_to(ROOT)} —", "The sheet \"Recent posts\" above shows"),
+                ("Add one more key to the same JSON object:", key[1]))
+    text += swap(DESK, ("PART 3 — only AFTER parts 1 and 2 are written: the DESK FINAL. Now, and only now, Read {pack} — the verified facts and the\n"
+                        "planned words.", "PART 2: the DESK FINAL. The desk pack below holds the verified facts and the planned words."),
+                 ('name its fact key, or\n  "none" when no fact holds it;', "the engine has already\n  matched every "
+                  'figure in code, so list in "figures" ONLY the ones you judge wrong, "ok": false, or leave the list empty;'),
+                 ('"fact": "F01 or none", "ok": true', '"fact": "F01 or none", "ok": false'), key).replace("{{", "{").replace("}}", "}")
+    pictures = [{"label": "Recent posts", "path": str(attached(recent, d / "cold-read", 1680).relative_to(ROOT))}]
+    keys = ["freshness", "desk"]
+    mp = motion_part(slug)
+    if mp:
+        strip = d / "cold-read/loop-strip.jpg"
+        text += swap(mp[1], ("PART 4 — the COVER LOOP. Read " + str(strip.relative_to(ROOT)) + ":",
+                             'PART 3: the COVER LOOP. "Cover loop" above shows'), key)
+        pictures.append({"label": "Cover loop", "path": str(strip.relative_to(ROOT))})
+        keys.append("motion")
+    text += "\n\nReply with ONLY one JSON object holding the keys " + ", ".join(f'"{k}"' for k in keys) + "."
+    text += "\n\n=== DESK PACK ===\n" + desk_pack(slug).read_text()
+    return out + [{"text": text, "images": pictures}]
+
+
+def merge(results):
+    """the blind reading from reply 1; only the later parts from reply 2, so it can never rewrite the reading"""
+    from json_mend import mend
+    data = parse(results[0]) if results else parse("")
+    for k in ("freshness", "desk", "motion"):
+        data.pop(k, None)
+    second = (mend(results[1]) or {}) if len(results) > 1 else {}
+    return {**data, **{k: second[k] for k in ("freshness", "desk", "motion") if isinstance(second.get(k), dict)}}
+
+
+def ask_inline(slug, both):
+    """→ (reply dict, saved-call key, reused). The same slides and facts asked again get the saved answer, no second payment."""
+    import paid_calls
+    import studio_role
+    messages = inline_messages(slug, both)
+
+    def send():
+        got = studio_role.call_role_server("cold-reader", json.dumps({"messages": messages}, ensure_ascii=False))
+        if got.get("error"):
+            raise ReviewFailed(got)
+        return got
+    pictures = [ROOT / im["path"] for m in messages for im in m["images"]]
+    return paid_calls.ask(folder(slug), "review", "claude-sonnet", messages, send, pictures)
+
+
+class ReviewFailed(RuntimeError):
+    def __init__(self, reply):
+        super().__init__(str(reply.get("error")))
+        self.reply = reply
+
+
+def defects(data, gates=()):
+    """every finding of one review as one list in slide order (slide 0 = the whole post)"""
+    out = []
+
+    def add(slide, area, what, fix=""):
+        slides = slide if isinstance(slide, list) else [slide]
+        nums = [int(s) for s in slides if str(s).strip().isdigit()]
+        out.append({"slide": nums[-1] if nums else 0, "area": area, "what": " ".join(str(what).split())[:300],
+                    **({"fix": " ".join(str(fix).split())[:300]} if fix else {})})
+    rows = lambda part, k: [x for x in ((data.get(part) if part else data) or {}).get(k) or [] if isinstance(x, dict)]  # noqa: E731
+    for c in rows(None, "confusions"):
+        add(c.get("slide"), "reader", f"“{c.get('line', '')}”: {c.get('why', '')}")
+    for r in rows(None, "repeats"):
+        add(r.get("slides"), "repeat", f"{r.get('figure')} told on slides {r.get('slides')}: {r.get('why', '')}")
+    for h in rows("freshness", "resting_hits"):
+        add(h.get("slide"), "freshness", h.get("element"), h.get("instead"))
+    for f in rows("desk", "figures"):
+        if not f.get("ok"):
+            add(f.get("slide"), "desk", f"{f.get('figure')} does not match a confirmed fact (named: {f.get('fact', 'none')})")
+    for f in rows("desk", "fixes"):
+        add(f.get("slide"), "desk", f.get("change"))
+    motion = str((data.get("motion") or {}).get("review") or "")
+    if motion and not motion.lower().startswith("pass"):
+        add(1, "motion", motion)
+    for g in gates:
+        m = re.search(r"slide (\d+)", str(g))
+        add(m.group(1) if m else 0, "engine", g)
+    return sorted(out, key=lambda x: x["slide"])
+
+
+def save_defects(slug, data, gates=()):
+    d = folder(slug)
+    found = defects(data, gates)
+    (d / "review.json").write_text(json.dumps({"slug": slug, "export": export_hash(d)[:16], "defects": found}, indent=1,
+                                              ensure_ascii=False) + "\n")
+    print(f"{len(found)} finding(s), by slide → studio/carousels/{slug}/review.json")
+    for x in found:
+        print(f"  {'post' if not x['slide'] else 'slide ' + str(x['slide'])} · {x['area']}: {x['what']}"
+              + (f" → {x['fix']}" if x.get("fix") else ""))
+    return found
+
+
+def fresh_part(slug, rebuild=False):
     sys.path.insert(0, str(ROOT / "engine"))
     import sameness
     d = ROOT / "studio/carousels" / slug
-    if not (d / "recent.jpg").is_file():
+    # a sheet left by an earlier build shows the wrong "last posts"; making it again is code, no model
+    if rebuild or os.environ.get("RM_PAID_FRESH") == "1" or not (d / "recent.jpg").is_file():
         sameness.brief(slug)
     if not (d / "recent.jpg").is_file():
         return None
@@ -388,9 +532,14 @@ def applies(slug, spec):
 def run(slug):
     path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
     both = combined(slug)
+    direct = bool(path) and inline(slug)
+    text = ""
     if both:                                  # PR 5: the desk final certifies only audited slides — no call before a fresh PASS
         held = audit_gate(folder(slug)) or money_gate(slug)
-        if not held:
+        if not held and direct:
+            if not fresh_part(slug):
+                held = ["Combined review requires freshness material before calling Sonnet"]
+        elif not held:
             text = brief(slug, True)
             if "PART 2" not in text:
                 held = ["Combined review requires freshness material before calling Sonnet"]
@@ -402,28 +551,47 @@ def run(slug):
             except (OSError, ValueError):
                 pass
             return 4
-    else:
+    elif not direct:
         text = brief(slug, False)
     if not path:
         print("No role server in this run. In a chat: give the brief below to a FRESH subagent (it must not have seen the "
               "story), then `python3 engine/cold_read.py save " + slug + " <reply.json>`.\n\n" + text)
         return 2
-    with socket.socket(socket.AF_UNIX) as client:
-        client.settimeout(1900)
-        client.connect(path)
-        client.sendall(json.dumps({"role": "cold-reader", "brief": text}, ensure_ascii=False).encode() + b"\n")
-        with client.makefile("rb") as stream:
-            reply = json.loads(stream.readline())
+    key, reused = None, False
+    if direct:
+        try:
+            reply, key, reused = ask_inline(slug, both)
+        except ReviewFailed as exc:
+            reply = exc.reply
+        except RuntimeError as exc:           # paid_calls.Unresolved: this review already left in this run
+            reply = {"error": str(exc)}
+    else:
+        with socket.socket(socket.AF_UNIX) as client:
+            client.settimeout(1900)
+            client.connect(path)
+            client.sendall(json.dumps({"role": "cold-reader", "brief": text}, ensure_ascii=False).encode() + b"\n")
+            with client.makefile("rb") as stream:
+                reply = json.loads(stream.readline())
     if reply.get("error"):
         print(f"The fresh reader could not run: {reply['error']}")
         import step_result as sr
         try:
-            sr.record(slug, sr.StepResult("review", "failed", calls=[sr.call("claude", "cold-reader", rc=1, error=reply["error"])],
+            sr.record(slug, sr.StepResult("review", "failed", calls=[sr.call("claude", "cold-reader", rc=1, error=reply["error"],
+                                                                                         **sr.measured(reply.get("usage")))],
                                           error=str(reply["error"])))
         except (OSError, ValueError):
             pass
         return 3
-    data = parse(reply.get("result", ""))
+    if direct:
+        import paid_calls
+        try:
+            data = merge(reply.get("results") or [])
+        except ValueError:
+            paid_calls.settle(folder(slug), [key], False)     # unreadable: the same review may be asked again
+            raise
+        paid_calls.settle(folder(slug), [key], not both or bool(data.get("desk") and data.get("freshness")))
+    else:
+        data = parse(reply.get("result", ""))
     rec = save(slug, data, reply.get("model", "claude"))
     bad = verdict(folder(slug), rec)
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")
@@ -446,11 +614,13 @@ def run(slug):
             ([] if desk_ok or fixes or reader_bad else ["desk: no PASS"])
         print("Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, "
               "re-render, then run this review once more.")
+    save_defects(slug, data, gates if both else ())
     import step_result as sr
     try:
         sr.record(slug, sr.StepResult("review", "failed" if bad else "done",
-                                      calls=[sr.call("claude", "cold-reader" + ("+freshness" if both else ""),
-                                                     model=str(reply.get("model") or ""))],
+                                      calls=[] if reused else [
+                                          sr.call("claude", "cold-reader" + ("+freshness" if both else ""),
+                                                  model=str(reply.get("model") or ""), **sr.measured(reply.get("usage")))],
                                       problems=bad, outputs=[f"studio/carousels/{slug}/cold-read.json"]
                                       + ([f"studio/carousels/{slug}/sameness.md"] if both else [])))
     except (OSError, ValueError) as exc:

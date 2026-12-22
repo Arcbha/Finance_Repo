@@ -32,7 +32,10 @@ def run(slug: str, fresh: bool = False) -> str:
     urls = fact_pack.candidate_urls(slug, CANDIDATES)
     if not urls:
         return "Fact pack: no candidate links for today; run one capped facts stage."
-    fact_pack.sources(slug, urls)
+    if fresh:
+        fact_pack.sources(slug, urls, fresh=True)
+    else:
+        fact_pack.sources(slug, urls)
     article = post_budget.phase_on("article_figures", slug)
     try:
         rows = fact_pack.draft(slug, single_source=article) if article else fact_pack.draft(slug)

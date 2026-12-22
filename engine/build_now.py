@@ -412,6 +412,18 @@ def finish(rid, outcome):
                     fh.write("```\n" + "\n".join(lines) + "\n```\n")
     except Exception as exc:  # noqa: BLE001 — the scorecard never fails a post
         print(f"· scorecard not recorded: {type(exc).__name__}: {exc}")
+    try:                        # Archit 2026-12-22: the whole post, every attempt and revision under one id (report only)
+        import post_cost
+        got = post_cost.cost(r["slug"])
+        if got["runs"]:
+            r["post_total"] = post_cost.summary(got)
+            text = "\n".join(post_cost.lines(got))
+            print(text)
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+                    fh.write("```\n" + text + "\n```\n")
+    except Exception as exc:  # noqa: BLE001 — a report never fails a post
+        print(f"· post total not recorded: {type(exc).__name__}: {exc}")
     wj(p, r)
     sync_schedule(r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")

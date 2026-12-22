@@ -37,6 +37,10 @@ cleanup() {
 trap cleanup EXIT
 python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet PyYAML
 rm -f /tmp/codex_studio_reset /tmp/codex_auth_failed /tmp/claude.txt /tmp/planner_parked /tmp/flash-stages.jsonl "$RUNNER_TEMP/studio-roles-result.json"
+# 2026-12-23: Sol's own sessions (the planner, the controller's plan calls) were never in the run's receipt: every build from 19 Dec
+# on this path said "Codex unavailable" and no tokens. codex_run.sh appends each one here; carousel_usage.record adds them up.
+rm -f "$RUNNER_TEMP/codex-run-log.jsonl"
+export RM_CODEX_USAGE_LOG="$RUNNER_TEMP/codex-run-log.jsonl"
 export RM_FLASH_LOG=/tmp/flash-stages.jsonl RM_FLASH_RELAY="http://127.0.0.1:$port"
 
 if [ "$workers" = deepseek ]; then
@@ -238,7 +242,7 @@ PY
       if [ "${#resets[@]}" -gt 0 ] || [ -n "$who" ]; then
         { cat "$tmp/prompt.md"; printf '\n\nNOTE: the Claude planner stopped (usage limit). Its work is on disk: read studio/jobs/%s.json and continue from the last finished stage; never redo a finished stage or a finished Seedream asset.\n' "$SLUG"; } > "$tmp/prompt-sol.md"
       else cp "$tmp/prompt.md" "$tmp/prompt-sol.md"; fi
-      bash engine/codex_run.sh "$tmp/prompt-sol.md" "$tmp/result.txt" medium || rc=$?
+      RM_CODEX_ROLE=planner bash engine/codex_run.sh "$tmp/prompt-sol.md" "$tmp/result.txt" medium || rc=$?
       [ "$rc" -eq 75 ] && resets+=("$(cat /tmp/codex_studio_reset 2>/dev/null)")
       ;;
   esac

@@ -93,7 +93,7 @@ def claude_measurements(cost):
         measured = split_window(total, models, "claude-other")
         # 7A: the token split per model, and once per attempt its turns / minutes / account / outcome (never summed twice)
         measured = [{**row, **({"detail": details[row["model"]]} if row["model"] in details else {})} for row in measured]
-        meta = {k: attempt[k] for k in ("turns", "minutes", "account", "outcome") if attempt.get(k) is not None}
+        meta = {k: attempt[k] for k in ("turns", "requests", "minutes", "account", "outcome") if attempt.get(k) is not None}
         if measured and meta:
             measured[0] = {**measured[0], "attempt": meta}
         if attempt.get("role"):
@@ -245,6 +245,16 @@ def capture_codex(directory, home, model, *, pending=False):
     return rows + [quota]
 
 
+def with_planner_turns(directory, rows):
+    """+ the Sol sessions codex_run.sh logged in this run (engine/planner_studio_run.sh). Their own account readings replace the
+    "unavailable" row that only said nobody had looked."""
+    log = directory / "codex-run-log.jsonl"
+    extra = [m for r in (events(log.read_text()) if log.is_file() else ()) for m in r.get("measurements") or []]
+    if not extra:
+        return rows
+    return [r for r in rows if not (r.get("model") == "codex-account" and r.get("reading") in ("unavailable", "pending"))] + extra
+
+
 def build_phase(request):
     kind = request["kind"]
     if kind == "revise":
@@ -275,7 +285,7 @@ def live_measurements(directory, cost, home=None, model="gpt-6.2-sol"):
     if home is not None:
         try:
             saved = read_json(directory / "codex-measurements.json")
-            rows += saved if saved is not None else capture_codex(directory, home, model, pending=True)
+            rows += with_planner_turns(directory, saved if saved is not None else capture_codex(directory, home, model, pending=True))
         except (OSError, ValueError, KeyError):
             pass
     deepseek = directory / "deepseek-measurements.jsonl"
@@ -311,7 +321,7 @@ def record(request_id, request, directory, cost):
         from studio_models import routing
         home = os.environ.get("CODEX_HOME")
         codex = capture_codex(directory, Path(home) if home else None, routing()["coordinator"])
-    measurements = claude_measurements(cost or {}) + codex
+    measurements = claude_measurements(cost or {}) + with_planner_turns(directory, codex)
     deepseek = directory / "deepseek-measurements.jsonl"
     if deepseek.is_file():
         measurements += list(events(deepseek.read_text()))
