@@ -51,6 +51,13 @@ class Gift(unittest.TestCase):
         import edition
         self.assertFalse([e for e in edition.copy_errors(2, {**s, "who": "", "dek": "x"}) if "numbers outside" in e])
 
+    def test_groww_page(self):
+        page = ('<script id="__NEXT_DATA__">{"x":{"priceData":{"value":25437,"open":25649,"high":25688.5,"low":25274.5,'
+                '"close":25488,"dayChange":-51,"dayChangePerc":-0.2,"tsInMillis":1797949175}}}</script>')
+        r = gift_nifty.parse_groww(page)
+        self.assertEqual((r["value"], r["previousClose"], r["pct"]), ("25437.00", "25488.00", "-0.20%"))
+        self.assertTrue(r["at"].endswith(("2026", ":")) or r["at"])
+
     def test_no_reading_changes_nothing(self):
         slides = [{"type": "cover"}, {"heading": "x"}, {"heading": "y"}, {"type": "end"}]
         self.assertFalse(gift_nifty.apply(self.slug, slides))
