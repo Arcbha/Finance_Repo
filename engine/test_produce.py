@@ -119,7 +119,8 @@ class Adopt(unittest.TestCase):
             (Path(t) / "studio/posters/premarket-2099-01-02-cover").mkdir(parents=True)
             (Path(t) / "studio/posters/premarket-2099-01-02-cover/cover-spec.json").write_text("{}")
             got = produce.adopt("premarket-2099-01-02", d)
-            self.assertEqual(got, ["selection", "facts", "plan", "creative"])
+            # the words come before the Opus call now (2026-12-22 night), so adoption stops after the plan
+            self.assertEqual(got, ["selection", "facts", "plan"])
             self.assertFalse((d / ".produce-slides.json").exists())
             st = json.loads((d / ".produce-plan.json").read_text())
             self.assertEqual(st["status"], "done")
