@@ -318,9 +318,32 @@ def new_pick(d):
         (d / ".produce-pick.json").unlink(missing_ok=True)
 
 
-def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=()):
+def repair_round(slug, st, d):
+    """a failed render, loop or review gets one limited repair round (engine/repair_round.py) → (its row, run the stage again)"""
+    import repair_round as rr
+    try:
+        got = rr.after_failure(slug, st.name, d)
+    except Exception as exc:  # noqa: BLE001 — the stage has failed already; a broken repair only adds its own line
+        return StepResult("repair", "failed", [f"the repair round stopped: {type(exc).__name__} {str(exc)[:160]}"]), False
+    if got is None:                                # a crash, an outage or a refused call: nothing on the slides to repair
+        return None, False
+    if got["retry"]:
+        (d / f".produce-{st.name}.json").unlink(missing_ok=True)
+        return StepResult("repair", "done", []), True
+    left = rr.lines(got)
+    state = state_of(d, st.name)
+    if state.get("inputs"):                        # what is left stays the verdict on the repaired files: this request's automatic
+        atomic(d / f".produce-{st.name}.json",     # retry never buys the same review again; a new build request may
+               {**state, "problems": left, "inputs": digest([Path(p) for p in state["inputs"]]),
+                "outputs": digest([Path(p) for p in state.get("outputs") or {}])})
+    return StepResult("repair", "failed", left), False
+
+
+def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=None):
     """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
-    layout stage passed in this run or an earlier one."""
+    layout stage passed in this run or an earlier one. repair: the round after a failed render, loop or review (repair_round;
+    a fake runner brings its own or none)."""
+    repair = repair or (repair_round if runner is None else None)
     out = []
     layout_ok, upstream_ran = False, False
     d = Path(d or ROOT / "studio/carousels" / slug)
@@ -342,8 +365,14 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=()):
         later = () if always else [x.name for x in STAGES[i + 1:] if x.name not in keep]
         r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                       fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
-        upstream_ran = upstream_ran or (r.status == "done" and not always)
         out.append(r)
+        if r.status == "failed" and repair and st.name in ("render", "loop", "review"):
+            row, again = repair(slug, st, d)
+            out += [row] if row else []
+            if again:
+                r = run_stage(slug, st, runner, d)
+                out.append(r)
+        upstream_ran = upstream_ran or (r.status == "done" and not always)
         if st.name == "layout":
             layout_ok = r.status in ("done", "skipped")
         if r.status not in ("done", "skipped") or st.name == stop_after:
@@ -362,6 +391,9 @@ if __name__ == "__main__":
         rows = run(sys.argv[2], stop_after=pos[0] if pos else None,
                    redo=tuple(x for x in opt.get("redo", "").split(",") if x), keep=tuple(x for x in opt.get("keep", "").split(",") if x))
         for r in rows:
+            if r.step == "repair" and r.problems:      # what is left, one owner a line: the report the next run or the planner reads
+                print("\n".join([f"{r.step:10} {r.status:8} left:"] + ["  " + x[:300] for x in r.problems]))
+                continue
             print(f"{r.step:10} {r.status:8} {'; '.join(r.problems)[:200]}")
         raise SystemExit(0 if rows and rows[-1].status in ("done", "skipped") else 75 if rows and rows[-1].status == "parked" else 1)
     if len(sys.argv) > 1 and sys.argv[1] == "stages":
