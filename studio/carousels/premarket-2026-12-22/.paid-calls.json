@@ -2,28 +2,36 @@
  "facts-281bd6cb33d88495c227": {
   "step": "facts",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-22T17:38:18+00:00",
   "req": "build-20261222-230120-premarket-2026-12-22",
-  "attempt": "51124025392.1",
+  "attempt": "51124025392.1"
+ },
+ "facts-44cb181134401fd5067f": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-22T17:48:00+00:00",
+  "req": "build-20261222-231006-premarket-2026-12-22",
+  "attempt": "51125887772.1",
   "reply": {
-   "id": "a105ecd9-8772-4fcc-a1ac-497b72f71de3",
+   "id": "3e0ee7c8-76c3-4026-ac74-0d81f3dc85cf",
    "type": "message",
    "role": "assistant",
    "model": "deepseek-flash",
    "content": [
     {
      "type": "text",
-     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"Gold declined 0.1% to $3,614.83 per ounce on 22 December 2026, touching its lowest since 2 December 2026.\",\n      \"who\": \"Commodity investors\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"City Union Bank shares plunged 7.66% on Monday, 21 December 2026, their biggest fall since February 2023, before rebounding 4% on 22 December 2026 to an intraday high of ₹200.90.\",\n      \"who\": \"Banking investors\",\n      \"sources\": [\"S02\"]\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"Capri Global Capital shares fell 8.5% on 22 December 2026, shedding 15.4% over two sessions, even as the company raised ₹3,500 crore via QIP at ₹220 per share on 21 December 2026.\",\n      \"who\": \"Microfinance and gold loan investors\",\n      \"sources\": [\"S04\"]\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"Kross shares surged 19% to ₹284.30 on 22 December 2026, their biggest intraday gain since the September 2024 listing, with 12.2 million shares traded by 1:45 PM.\",\n      \"who\": \"Small-cap investors\",\n      \"sources\": [\"S05\"]\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"AGI Infra shares were locked at a 20% lower circuit at ₹306.40 on 22 December 2026, after reports of Enforcement Directorate raids in Punjab.\",\n      \"who\": \"Real estate investors\",\n      \"sources\": [\"S07\"]\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Nvidia shares fell 5.3% and AMD 8% on 22 December 2026 as chip export curbs triggered an AI stock selloff.\",\n      \"who\": \"Technology and AI investors\",\n      \"sources\": [\"S10\"]\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"India's FX reserves stood at $702.04 billion after a $3.45 billion rise, and have fallen more than $80 billion from the $785.7 billion record high of September 2026.\",\n      \"who\": \"Macro and forex investors\",\n      \"sources\": [\"S06\"]\n    },\n    {\n      \"id\": \"F08\",\n      \"text\": \"Nifty 50 closed at 25562.55 and Sensex at 83277.82 on 21 December 2026, while the S&P 500 closed at 7349.16 and Nasdaq 100 index futures had slid 2%.\",\n      \"who\": \"Equity market investors\",\n      \"sources\": [\"S03\", \"S10\"]\n    }\n  ]\n}"
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"AGI Infra shares were locked in a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate searches at nine locations in Punjab.\",\n      \"who\": \"AGI Infra shareholders and retail investors tracking smallcap realty stocks\",\n      \"sources\": [\"S07\"]\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"AGI Infra raised ₹275 crore through a qualified institutional placement (QIP), allotting 1.03 crore equity shares at ₹265 apiece, with promoters' shareholding declining to 65.83 per cent from 71.29 per cent.\",\n      \"who\": \"AGI Infra shareholders and investors tracking promoter holding changes\",\n      \"sources\": [\"S07\"]\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"Acko Technology & Services filed its DRHP with Sebi on 22 December 2026 for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares.\",\n      \"who\": \"Investors awaiting new-age insurance sector listings\",\n      \"sources\": [\"S09\"]\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"Vedanta Aluminium Metal approved a ₹3,400 crore share buyback at ₹425 per share for up to 8 crore fully paid-up equity shares on 22 December 2026, with a record date of 29 December 2026.\",\n      \"who\": \"Vedanta Aluminium shareholders and retail investors considering the tender offer\",\n      \"sources\": [\"S13\", \"S14\", \"S15\"]\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on 22 December 2026; the ₹425 buyback price represents a 23.6% premium to the closing price.\",\n      \"who\": \"Vedanta Aluminium shareholders evaluating the buyback payout\",\n      \"sources\": [\"S13\", \"S14\"]\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Nvidia shares fell 5.3% on 22 December 2026, while AMD plunged 8% and Broadcom shed 5.2%, as tighter semiconductor export restrictions to China triggered an AI stock selloff.\",\n      \"who\": \"Indian investors with exposure to US tech and AI-themed funds\",\n      \"sources\": [\"S10\"]\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026, putting the index on course to snap its four-session winning streak.\",\n      \"who\": \"Investors tracking US market sentiment for impact on Indian equities\",\n      \"sources\": [\"S10\"]\n    },\n    {\n      \"id\": \"F08\",\n      \"text\": \"Nasdaq 100 futures fell 1% and an ETF tracking major chip stocks dropped 3.9% in overnight trading on 22 December 2026, after the US House approved legislation tightening chip export restrictions to China.\",\n      \"who\": \"Indian investors gauging premarket cues from US markets\",\n      \"sources\": [\"S12\"]\n    },\n    {\n      \"id\": \"F09\",\n      \"text\": \"South Korea's Kospi declined 2.2% to 5,173.41 on 22 December 2026, as SK Hynix plunged 5.2% and Samsung Electronics slumped 3.6%; Japan's Nikkei 225 fell 0.7% to 61,013.60.\",\n      \"who\": \"Indian investors assessing Asian market cues\",\n      \"sources\": [\"S12\"]\n    },\n    {\n      \"id\": \"F10\",\n      \"text\": \"Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session as escalating Middle East tensions raised supply disruption concerns.\",\n      \"who\": \"Indian retail investors watching inflation and oil-sensitive sectors\",\n      \"sources\": [\"S12\"]\n    },\n    {\n      \"id\": \"F11\",\n      \"text\": \"Sebi removed its additional disclosure framework for FPIs in its board meeting on 22 December 2026, easing disclosure requirements applicable to subscribers of offshore derivative instruments and segregated portfolios.\",\n      \"who\": \"Foreign portfolio investors and Indian market participants tracking regulatory changes\",\n      \"sources\": [\"S19\"]\n    },\n    {\n      \"id\": \"F12\",\n      \"text\": \"Sebi on 22 December 2026 mandated appointment of a monitoring agency for all issuances, irrespective of size; previously, monitoring agencies were required only for IPOs, QIPs or preferential issues over ₹100 crore.\",\n      \"who\": \"Companies raising capital and investors tracking issue proceeds utilisation\",\n      \"sources\": [\"S19\"]\n    },\n    {\n      \"id\": \"F13\",\n      \"text\": \"Religare Broking recommended Mahindra & Mahindra as a top pick for 2027 with a target price of ₹4,387, implying an upside potential of 26%.\",\n      \"who\": \"Retail investors considering 2027 portfolio ideas\",\n      \"sources\": [\"S17\"]\n    }\n  ]\n}"
     }
    ],
    "stop_reason": "end_turn",
    "stop_sequence": null,
    "usage": {
-    "input_tokens": 211,
+    "input_tokens": 4969,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 4864,
-    "output_tokens": 657,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1170,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -31,5 +39,29 @@
     }
    }
   }
+ },
+ "plan-aadec115ec18414aa1eb": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "rejected",
+  "at": "2026-12-22T17:48:04+00:00",
+  "req": "build-20261222-231006-premarket-2026-12-22",
+  "attempt": "51125887772.1"
+ },
+ "plan-8be9b3d65fb0daac5a60": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "rejected",
+  "at": "2026-12-22T17:49:07+00:00",
+  "req": "build-20261222-231006-premarket-2026-12-22",
+  "attempt": "51125887772.1"
+ },
+ "plan-be08efc05c58645b0c95": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "rejected",
+  "at": "2026-12-22T17:49:27+00:00",
+  "req": "build-20261222-231006-premarket-2026-12-22",
+  "attempt": "51125887772.1"
  }
 }

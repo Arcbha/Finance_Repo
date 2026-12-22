@@ -1,20 +1,26 @@
 {
   "step": "plan",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "✗ roundup: slides 3, 4 tell the same story (source S12) — one story slide per story; cite a fact from another story",
+    "✗ slide 3: the dek repeats its headline (fall, korean, south) — say what it means for the reader instead",
+    "FLAG over-target: plan 3 model call(s) > 2"
+  ],
   "calls": [
     {
       "model": "sol",
-      "seconds": 86.0,
-      "rc": 0
+      "seconds": 104.4,
+      "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "aeea0f4b6afdf86c13b8423e0f0eef6ba1a6a9ef4f038148d2ef6fcac5b5a356"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "05b9afb5c598dc4f409663868e6479fe3273c9da65c1c6c87e0fe8d7b6f3a81c"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "ab9c4aa7d09385eae872f262e4dbcc7f7f3e619ef4974a1c15abc9c0f2e29df5",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/notes.md": "d68135acc32e39e3c14885a7e6464f36ee885ea16cf25c2e68fb7a55e77fce57"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/notes.md": "096f8d03d06aeecaf1196dfce843104de764e285f30476c04c2314c977f81714"
   },
-  "stale": "selection"
+  "at": "2026-12-22T17:49:49+00:00",
+  "req": "build-20261222-231006-premarket-2026-12-22",
+  "attempt": "51125887772.1"
 }

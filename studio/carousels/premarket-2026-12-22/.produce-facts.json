@@ -1,26 +1,22 @@
 {
   "step": "facts",
-  "status": "failed",
-  "problems": [
-    "16 source(s) in studio/carousels/premarket-2026-12-22/sources (3 refused)",
-    "8 fact(s): 2 OK · 0 HOLD · 6 dropped · 1 DeepSeek call (211 in, 657 out) → facts.json, facts.md",
-    "Fact pack drafted 8 rows but only 2 are printed in a fetched article (used as printed, attributed to it) (studio/carousels/premarket-2026-12-22/facts.md). Run ONE facts stage of at most 10 calls that fills the gap from those articles and writes notes.md; then use the article's figure or a reserve story, never a longer search."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 3.1,
-      "rc": 3
+      "seconds": 4.8,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/news/morning/2026-12-22/candidates.json": "d33a36e8573d435df14523e80d3a2e25dbb622bd372644a4f05bc7fb9edbf02d"
+    "/home/runner/work/Finance_Repo/Finance_Repo/news/morning/2026-12-22/candidates.json": "fdcfc96a81618317c66db879fc6a226c0ffbb800a93004537bb7a0cdd6d6f219"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "367b7d5ab42c493914e29e70b23920027167bc9f907a953095273d0caf6c9662",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/notes.md": "7a189b92fdac681565d7600b66d1828dd5ea92a7be80bef4692596cce383f756"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "05b9afb5c598dc4f409663868e6479fe3273c9da65c1c6c87e0fe8d7b6f3a81c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/notes.md": "096f8d03d06aeecaf1196dfce843104de764e285f30476c04c2314c977f81714"
   },
-  "at": "2026-12-22T17:38:21+00:00",
-  "req": "build-20261222-230120-premarket-2026-12-22",
-  "attempt": "51124025392.1"
+  "at": "2026-12-22T17:48:04+00:00",
+  "req": "build-20261222-231006-premarket-2026-12-22",
+  "attempt": "51125887772.1"
 }

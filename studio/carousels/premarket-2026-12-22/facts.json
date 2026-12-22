@@ -1,92 +1,16 @@
 {
  "slug": "premarket-2026-12-22",
- "at": "2026-12-22T23:08:21",
+ "at": "2026-12-22T23:18:04",
  "facts": [
   {
    "id": "F01",
-   "text": "Gold declined 0.1% to $3,614.83 per ounce on 22 December 2026, touching its lowest since 2 December 2026.",
-   "who": "Commodity investors",
-   "sources": [
-    "S01"
-   ],
-   "figures": [
-    "1%",
-    "3614.83"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S01"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F02",
-   "text": "City Union Bank shares plunged 7.66% on Monday, 21 December 2026, their biggest fall since February 2023, before rebounding 4% on 22 December 2026 to an intraday high of ₹200.90.",
-   "who": "Banking investors",
-   "sources": [
-    "S02"
-   ],
-   "figures": [
-    "200.90",
-    "4%",
-    "7.66%"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S02"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F03",
-   "text": "Capri Global Capital shares fell 8.5% on 22 December 2026, shedding 15.4% over two sessions, even as the company raised ₹3,500 crore via QIP at ₹220 per share on 21 December 2026.",
-   "who": "Microfinance and gold loan investors",
-   "sources": [
-    "S04"
-   ],
-   "figures": [
-    "15.4%",
-    "220",
-    "3500cr",
-    "8.5%"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S04"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F04",
-   "text": "Kross shares surged 19% to ₹284.30 on 22 December 2026, their biggest intraday gain since the September 2024 listing, with 12.2 million shares traded by 1:45 PM.",
-   "who": "Small-cap investors",
-   "sources": [
-    "S05"
-   ],
-   "figures": [
-    "12.2million",
-    "19%",
-    "284.30"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S05"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F05",
-   "text": "AGI Infra shares were locked at a 20% lower circuit at ₹306.40 on 22 December 2026, after reports of Enforcement Directorate raids in Punjab.",
-   "who": "Real estate investors",
+   "text": "AGI Infra shares were locked in a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate searches at nine locations in Punjab.",
+   "who": "AGI Infra shareholders and retail investors tracking smallcap realty stocks",
    "sources": [
     "S07"
    ],
    "figures": [
-    "20%",
+    "20",
     "306.40"
    ],
    "verified_in": [
@@ -99,13 +23,105 @@
    "reason": "article"
   },
   {
+   "id": "F02",
+   "text": "AGI Infra raised ₹275 crore through a qualified institutional placement (QIP), allotting 1.03 crore equity shares at ₹265 apiece, with promoters' shareholding declining to 65.83 per cent from 71.29 per cent.",
+   "who": "AGI Infra shareholders and investors tracking promoter holding changes",
+   "sources": [
+    "S07"
+   ],
+   "figures": [
+    "1.03cr",
+    "265",
+    "275cr",
+    "65.83",
+    "71.29"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S07"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F03",
+   "text": "Acko Technology & Services filed its DRHP with Sebi on 22 December 2026 for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares.",
+   "who": "Investors awaiting new-age insurance sector listings",
+   "sources": [
+    "S09"
+   ],
+   "figures": [
+    "1.9cr",
+    "1250cr"
+   ],
+   "verified_in": [
+    "S09"
+   ],
+   "cited": [
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Vedanta Aluminium Metal approved a ₹3,400 crore share buyback at ₹425 per share for up to 8 crore fully paid-up equity shares on 22 December 2026, with a record date of 29 December 2026.",
+   "who": "Vedanta Aluminium shareholders and retail investors considering the tender offer",
+   "sources": [
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "figures": [
+    "3400cr",
+    "425",
+    "8cr"
+   ],
+   "verified_in": [
+    "S14"
+   ],
+   "cited": [
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on 22 December 2026; the ₹425 buyback price represents a 23.6% premium to the closing price.",
+   "who": "Vedanta Aluminium shareholders evaluating the buyback payout",
+   "sources": [
+    "S13",
+    "S14"
+   ],
+   "figures": [
+    "0.39%",
+    "23.6%",
+    "343.75",
+    "425"
+   ],
+   "verified_in": [
+    "S13",
+    "S14"
+   ],
+   "cited": [
+    "S13",
+    "S14"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
    "id": "F06",
-   "text": "Nvidia shares fell 5.3% and AMD 8% on 22 December 2026 as chip export curbs triggered an AI stock selloff.",
-   "who": "Technology and AI investors",
+   "text": "Nvidia shares fell 5.3% on 22 December 2026, while AMD plunged 8% and Broadcom shed 5.2%, as tighter semiconductor export restrictions to China triggered an AI stock selloff.",
+   "who": "Indian investors with exposure to US tech and AI-themed funds",
    "sources": [
     "S10"
    ],
    "figures": [
+    "5.2%",
     "5.3%",
     "8%"
    ],
@@ -118,55 +134,147 @@
   },
   {
    "id": "F07",
-   "text": "India's FX reserves stood at $702.04 billion after a $3.45 billion rise, and have fallen more than $80 billion from the $785.7 billion record high of September 2026.",
-   "who": "Macro and forex investors",
+   "text": "The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026, putting the index on course to snap its four-session winning streak.",
+   "who": "Investors tracking US market sentiment for impact on Indian equities",
    "sources": [
-    "S06"
+    "S10"
    ],
    "figures": [
-    "3.45billion",
-    "702.04billion",
-    "785.7billion",
-    "80billion"
+    "100",
+    "2%",
+    "27376"
    ],
    "verified_in": [
-    "S06"
+    "S10"
    ],
    "cited": [
-    "S06"
+    "S10"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F08",
-   "text": "Nifty 50 closed at 25562.55 and Sensex at 83277.82 on 21 December 2026, while the S&P 500 closed at 7349.16 and Nasdaq 100 index futures had slid 2%.",
-   "who": "Equity market investors",
+   "text": "Nasdaq 100 futures fell 1% and an ETF tracking major chip stocks dropped 3.9% in overnight trading on 22 December 2026, after the US House approved legislation tightening chip export restrictions to China.",
+   "who": "Indian investors gauging premarket cues from US markets",
    "sources": [
-    "S03",
-    "S10"
+    "S12"
    ],
    "figures": [
+    "1%",
     "100",
-    "2%",
-    "25562.55",
-    "7349.16",
-    "83277.82"
+    "3.9%"
    ],
    "verified_in": [],
    "cited": [
-    "S03",
-    "S10"
+    "S12"
    ],
    "status": "DROPPED",
    "reason": "no_match"
+  },
+  {
+   "id": "F09",
+   "text": "South Korea's Kospi declined 2.2% to 5,173.41 on 22 December 2026, as SK Hynix plunged 5.2% and Samsung Electronics slumped 3.6%; Japan's Nikkei 225 fell 0.7% to 61,013.60.",
+   "who": "Indian investors assessing Asian market cues",
+   "sources": [
+    "S12"
+   ],
+   "figures": [
+    "0.7%",
+    "2%",
+    "3.6%",
+    "5.2%",
+    "5173.41",
+    "61013.60"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session as escalating Middle East tensions raised supply disruption concerns.",
+   "who": "Indian retail investors watching inflation and oil-sensitive sectors",
+   "sources": [
+    "S12"
+   ],
+   "figures": [
+    "91"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "Sebi removed its additional disclosure framework for FPIs in its board meeting on 22 December 2026, easing disclosure requirements applicable to subscribers of offshore derivative instruments and segregated portfolios.",
+   "who": "Foreign portfolio investors and Indian market participants tracking regulatory changes",
+   "sources": [
+    "S19"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S19"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F12",
+   "text": "Sebi on 22 December 2026 mandated appointment of a monitoring agency for all issuances, irrespective of size; previously, monitoring agencies were required only for IPOs, QIPs or preferential issues over ₹100 crore.",
+   "who": "Companies raising capital and investors tracking issue proceeds utilisation",
+   "sources": [
+    "S19"
+   ],
+   "figures": [
+    "100cr"
+   ],
+   "verified_in": [
+    "S19"
+   ],
+   "cited": [
+    "S19"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "Religare Broking recommended Mahindra & Mahindra as a top pick for 2027 with a target price of ₹4,387, implying an upside potential of 26%.",
+   "who": "Retail investors considering 2027 portfolio ideas",
+   "sources": [
+    "S17"
+   ],
+   "figures": [
+    "26%",
+    "4387"
+   ],
+   "verified_in": [
+    "S17"
+   ],
+   "cited": [
+    "S17"
+   ],
+   "status": "OK",
+   "reason": "article"
   }
  ],
  "usage": {
-  "input_tokens": 211,
+  "input_tokens": 4969,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 4864,
-  "output_tokens": 657,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1170,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,
