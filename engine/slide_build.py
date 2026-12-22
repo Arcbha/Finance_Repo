@@ -200,9 +200,10 @@ def problems(n, s, prev, nxt, pack, allowed):
         out.append(f"{total} words exceed the shipped length of {copy_limit(s)}")
     if total > limit:
         out.append(f"{total} words on the slide (≤ {limit})")
-    pic = s.get("picture") if isinstance(s.get("picture"), dict) else {}
-    if not all(pic.get(k) for k in ("subject", "kind", "why")):
-        out.append("picture needs subject, kind and why")
+    import grammar
+    pp = grammar.picture_problem(s) if s.get("type") != "end" else ""
+    if pp:
+        out.append(pp)
     if not s.get("art") and not s.get("seedreamAssets"):
         out.append("no art prompt")
     rows = [pack[c] for c in cites(s) if c in pack]
@@ -218,6 +219,12 @@ def problems(n, s, prev, nxt, pack, allowed):
     new = repair.numbers(public(s)) - repair.numbers(source)
     if new:
         out.append(f"figure(s) {sorted(new)[:4]} are not in this slide's fact rows")
+    else:   # the render's own check (edition.copy_errors, run by preflight before carousel.py renders): "3,500" is not "₹3,500"
+        import edition
+        import editorial_coordinator as ec      # the slide's `fact` as merge() writes it: the row plus its values (+3.86% → 3.86%)
+        src = " ".join(ec.fact_with_values(r.get("text") or "") for r in rows) + " " + (s.get("fact") or "")
+        out += [x.split(": ", 1)[-1] + " — print each figure exactly as its fact does (currency sign, sign, %)"
+                for x in edition.copy_errors(2, {**s, "fact": src}) if "numbers outside fact" in x]
     # what the figures say is judged against this slide's OWN cited rows only (2026-12-18 review: "Micron fell 5%" became
     # "rose 5%" because another company rose elsewhere in the pack): sign, unit, currency, direction, whose figure it is
     if rows:

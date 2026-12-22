@@ -73,10 +73,10 @@
  ],
  "command": "/premarket 2026-12-22",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "render",
  "next": "repair audit gates",
- "updated": "2026-12-22T12:27:19Z",
+ "updated": "2026-12-22T13:15:42+00:00",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -109,6 +109,5 @@
   "total_pct": 2.0,
   "runs": 2
  },
- "heartbeat": "2026-12-22T12:02:07Z",
- "blocked": "MANDATORY Reader clarity: slide 2 lacks a cited GIFT Nifty marketMoves row; repair rejected the finished audit (9 reported, 7 active failures), its fix stage is blocked, and Flash audit diagnosis failed with repeated UnicodeDecodeError."
+ "heartbeat": "2026-12-22T12:02:07Z"
 }

@@ -56,7 +56,7 @@ Plan the whole post in ONE JSON object (no markdown, nothing else):
  "slides": [{"n": 1, "component": "HOOK", "cite": "<a verified fact ID>", "who": "<the affected group, plain words>",
    "heading": "<cover ≤9 words / slide ≤12 words: who did what, a name or a number>", "dek": "<1-2 sentences, ≤26 words>",
    "block": "<rows|numbered|bullets|para>", "rows": [{"name": "…", "value": "…", "note": "…"}], "items": ["…"], "copy": ["…"],
-   "picture": {"subject": "<the literal thing this slide is about>", "kind": "<person|place|product|object|document>", "why": "…"}}],
+   "picture": {"subject": "<the literal thing this slide is about>", "kind": "<literal|place|leader|market|product|document|metaphor>", "why": "…"}}],
  "follow": {"slide3": "<this post's own follow line for slide 3>", "last": "<this post's own line for the last slide>"},
  "caption": "<first sentence ≤125 chars, intriguing, reader words only>"
 }
@@ -66,7 +66,10 @@ Rules (the engine checks every one; a failure costs a repair call):
 - The `who` text of a slide appears WORD FOR WORD inside its heading or dek (e.g. who "IT stock holders" → "IT stock holders
   saw…"), worked into the sentence, never as a label "IT stock holders:".
 - A dek is 1-2 sentences, EACH sentence ≤ 16 words, ≤ 26 words in all. Headline ≤ 12 words (cover ≤ 9).
-- follow.slide3 starts with "Follow The Rupee Magazine" and goes on in this post's own words.
+- follow.slide3 starts with "Follow The Rupee Magazine" and goes on in this post's own words, ≤ 12 words in all.
+- picture.kind is one of literal, place, leader, market, product, document, metaphor; "metaphor" only on slide 3 — every
+  other slide shows the real thing (the market, the company, its leader, the place, the product, the filing).
+- Slide 2 is the dense payoff: it prints the key figure of its cited fact.
 - Exactly {{N}} slides, n = 1..{{N}}; slide 1 is the cover (HOOK), the last slide is the follow slide (no block); the
   second-last is the closing, no CTA line on it. {{FORMAT}}
 - Every number you print (heading, dek, rows, items, copy) is in that slide's cited fact as written or rounded from it; never add
@@ -511,6 +514,12 @@ def validate(plan, n, notes, slug="", skeleton=None):
             out.append(f"slide {k}: component must be one of {', '.join(COMPONENTS)}")
         if k < n and not (isinstance(s.get("picture"), dict) and s["picture"].get("subject") and s["picture"].get("kind")):
             out.append(f"slide {k}: picture plan needs subject and kind")
+        elif 1 < k < n:                                  # the audit's "Picture plan" rule, before any render (grammar.py §5)
+            import grammar
+            slot = "signature-follow" if k == 3 else s.get("slot")
+            pp = grammar.picture_problem({**s, "slot": slot})
+            if pp:
+                out.append(f"slide {k}: {pp}")
         if k == 1 or k == n:
             continue
         cite = s.get("cite")
@@ -582,6 +591,10 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out.append("follow: both lines (slide3, last) are required")
     elif "Follow The Rupee Magazine" not in f["slide3"]:
         out.append("follow: slide3 starts with \"Follow The Rupee Magazine\"")
+    elif len(f["slide3"].split()) > 12:                  # carousel.py "Words per slide": a line is a headline, ≤ 12 words
+        out.append(f"follow: slide3 is {len(f['slide3'].split())} words — 12 at most")
+    if n >= 3 and not nums(printed(slides[1])):          # "Carousel framework": slide 2 is the dense payoff (data/proof)
+        out.append("slide 2: the dense payoff — print its fact's key figure (slide 2 is the data slide)")
     return out
 
 
@@ -632,6 +645,16 @@ def merge(slug, plan, d):
             s["heading"] = p.get("heading", s.get("heading", ""))
         if p.get("cite"):
             s["fact"] = fact_with_values(fact_line(d, p["cite"])) if fact_line(d, p["cite"]) else s.get("fact", "")
+    # fields an earlier run left behind are not the plan's (2026-12-22 test 4: a worker's `cta` + follow `line` on the closing
+    # slide failed "Carousel framework"); the last slide is the solo follow slide ("Closes on the follow slide")
+    for s in slides[1:-1]:
+        s.pop("cta", None)
+        if str(s.get("line", "")).startswith("Follow"):
+            s.pop("line", None)
+    if len(slides) > 1:
+        slides[1].setdefault("slot", "data")             # the dense payoff ("Carousel framework")
+    slides[-1]["type"] = "end"
+    slides[-1]["follow"] = True
     if len(slides) > 2:
         slides[2]["follow"] = plan["follow"]["slide3"]
         slides[2].setdefault("line", "Follow The Rupee Magazine")       # the burnt-in phrase the follow gate reads

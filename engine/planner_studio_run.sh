@@ -117,7 +117,10 @@ fi
 # words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. Anything it can't finish goes
 # to the planner below with the controller's report, so the post still ends (never parked waiting for the controller).
 if python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}"; then
-  if python3 engine/produce.py run "${SLUG:-}" > "$tmp/controller.txt" 2>&1; then
+  # a test replay names stages to redo / keep in its request (controller_redo, controller_keep: "plan,slides" …)
+  cargs=$(python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(" ".join(f"--{k}={r["controller_"+k]}" for k in ("redo","keep") if r.get("controller_"+k)))' "studio/schedule/build/$REQ.json" 2>/dev/null)
+  # shellcheck disable=SC2086
+  if python3 engine/produce.py run "${SLUG:-}" $cargs > "$tmp/controller.txt" 2>&1; then
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
   else
     cat "$tmp/controller.txt"

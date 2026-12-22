@@ -55,6 +55,19 @@ PRIVATE = ("fact", "who", "note", "comparison", "art", "artFact", "look", "motif
            "palette", "seedreamAssets", "src", "layout", "slot", "kind", "component", "medium", "textOn", "chromeInk")
 BLOCKS = {"rows": "rows", "numbered": "items", "bullets": "bullets", "para": "copy"}
 METAPHOR_OK = {"signature", "signature-follow", "wild"}
+
+
+def picture_problem(s):
+    """SLIDE-GRAMMAR §5 for one body slide (2…n−1, not the end slide) — the audit's "Picture plan" gate; the plan
+    (editorial_coordinator.validate) and the slide words call (slide_build.problems) use the same rule so it fails before a render
+    (2026-12-22 test 4: kind "object" and metaphors on body slides were found only after the render)"""
+    pic = s.get("picture")
+    if not isinstance(pic, dict) or not pic.get("subject") or pic.get("kind") not in KINDS or not pic.get("why"):
+        return f"`picture` {{subject, kind ({'|'.join(sorted(KINDS))}), why}} missing"
+    if pic["kind"] == "metaphor" and s.get("slot") not in METAPHOR_OK:
+        return (f"a metaphor picture on a {s.get('slot') or 'body'} slide — body slides show the real thing "
+                "(the market, the company, the place, the leader)")
+    return ""
 KINDS = {"literal", "place", "leader", "market", "product", "document", "metaphor"}
 STOP = set("the a an and or of to in on at for from by with is are was were be been it its this that these those as up down into "
            "than then so but not no yes our your you we they he she his her their them out over under per vs via".split())
@@ -375,10 +388,10 @@ def problems(slug, res=None, spec=None):
             pic = s.get("picture")
             if s.get("type") == "end":
                 pass
-            elif not isinstance(pic, dict) or not pic.get("subject") or pic.get("kind") not in KINDS or not pic.get("why"):
-                P["Picture plan"].append(f"slide {n}: `picture` {{subject, kind ({'|'.join(sorted(KINDS))}), why}} missing")
-            elif pic["kind"] == "metaphor" and s.get("slot") not in METAPHOR_OK:
-                P["Picture plan"].append(f"slide {n}: a metaphor picture on a {s.get('slot') or 'body'} slide — body slides show the real thing (the market, the company, the place, the leader)")
+            else:
+                pp = picture_problem(s)
+                if pp:
+                    P["Picture plan"].append(f"slide {n}: {pp}")
     # §3 the declared body block; §6 the Close format
     for n, s in enumerate(slides[:-2], 1):
         if n == 1 or s.get("type") == "end":
