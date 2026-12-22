@@ -1306,3 +1306,14 @@ shell output. The lean cover brief drops repeats (source columns, ids inside pat
 **Also (one run, one count).** The scorecard of a run reads the provider receipt (test 15: DeepSeek 4 requests, Claude 3 %; the card had
 shown neither), and `run_report.reconcile` sets the metered requests against the stage records, with ✗ where they differ.
 **Check.** `engine/test_lean_creative.py`; `python3 engine/run_report.py <run>` shows requests and tokens per stage.
+
+## E-126 · 2026-12-23 · A run after the slide pictures bought the Opus cover call again
+**Symptom.** Offline rehearsal of brand-new midday and post-market posts: every run that started after the `art` stage ran `creative` again.
+**Cause.** `cover_build.finish` writes the cover's sentence into the HOOK line of notes.md. The `creative` stage reads notes.md and `art` did
+not declare it as an output, so `same_inputs` read our own edit as new facts. Every edition was affected, pre-market included.
+**Rule.** A stage declares every file it writes (`Stage.outputs`), or an earlier stage that reads the file is bought again.
+**Also found on brand-new posts.** `produce.atomic` failed when the post had no folder yet. A deep dive held back a dated event its source
+printed. The post-market index rows failed "Plain English" as sentences. "Full company names" failed the ticker tag the "Cover ticker" gate
+asks for (NSE: BELRISE), and a name set over two lines. A cover's short company name was only found after the pictures were bought: the
+cover call is now told, and its answer checked first. A subject in leaders.json no longer stops, because `leaders.py record` fetches the photo.
+**Check.** `test_edition_flow.py::test_the_art_stage_never_buys_the_cover_call_again`, `test_edition_plan.py::test_the_covers_company_name…`.

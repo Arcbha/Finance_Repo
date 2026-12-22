@@ -30,6 +30,7 @@ def digest(files):
 
 
 def atomic(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)          # a brand-new post has no folder yet when adopt() writes its first state
     with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -185,7 +186,9 @@ STAGES = (
     # used to finish the studio's pick on its own; a test build takes the studio's pick
     Stage("pick", "none", ("../../posters/{slug}-cover/concepts/concepts.json",), (".cover-pick",),
           ("python3", "engine/produce_end.py", "pick", "{slug}")),
-    Stage("art", "seedream", ("carousel.json", ".cover-pick"), ("carousel.json",),
+    # notes.md is an output too: finish writes the cover's sentence into its HOOK line, and undeclared that read as "the creative
+    # call's input changed", so every run after the art stage bought the Opus cover call again (offline rehearsal, 2026-12-23)
+    Stage("art", "seedream", ("carousel.json", ".cover-pick"), ("carousel.json", "notes.md"),
           ("sh", "-c", "python3 engine/cover_build.py finish {slug} \"$(cat studio/carousels/{slug}/.cover-pick)\""
                        " && python3 engine/leaders.py record {slug}"
                        " && python3 engine/slide_build.py art {slug} && python3 engine/compose.py {slug}"), paid=True),

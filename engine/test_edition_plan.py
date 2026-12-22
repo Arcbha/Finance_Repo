@@ -151,6 +151,18 @@ def test_the_plan_lands_on_the_carousel_as_the_audit_reads_it(root, monkeypatch)
     assert reply["cover_spec"]["options"][0]["label"]["text"] == "NSE: BELRISE"
 
 
+def test_the_covers_company_name_is_checked_before_a_picture_is_bought(root, monkeypatch):
+    from carousel import short_names
+    monkeypatch.setattr(ep, "companies", lambda slug: ["Belrise Industries Limited"])
+    said = lambda *claim: {"cover_spec": {"options": [{"id": "a", "claim": {"lines": list(claim)}, "dek": {"lines": ["One seller."]}}]}}  # noqa: E731
+    assert ep.cover_names(MID, said("Belrise *Industries*", "fell 6.2%")) == []
+    assert "alone" in ep.cover_names(MID, said("Belrise", "fell 6.2%"))[0]
+    # the rendered page is read line by line: the ticker tag and a name set over two lines are not short names
+    rendered = [(1, "NSE: BELRISE"), (1, "Belrise"), (1, "Industries fell"), (1, "6.2%")]
+    assert short_names(["Belrise Industries"], rendered, "") == []
+    assert short_names(["Belrise Industries"], [(1, "Belrise"), (2, "Industries fell")], "")
+
+
 def test_post_market_slide_two_is_the_close(root):
     ef.write(ef.folder(POST) / "session.json", {n: {"open": "25000.00", "value": "25100.00"} for n in ef.INDICES})
     assert "cite F91" in ep.rules(POST) and "rows" in ep.format_note(POST)

@@ -253,9 +253,24 @@ def ticker(slug):
     return sub.get("ticker", "") if spec.get("lens") == "stock" else ""
 
 
+def companies(slug):
+    spec = flow().read(flow().folder(slug) / "carousel.json") if asks(slug) else {}
+    return (spec.get("practical") or {}).get("companies") or []
+
+
 def cover_brief(slug):
-    t = ticker(slug)
-    return [f'STOCK POST: each option\'s label text is exactly "NSE: {t}" (small, quiet, never the headline).'] if t else []
+    t, cos = ticker(slug), companies(slug)
+    return ([f'STOCK POST: each option\'s label text is exactly "NSE: {t}" (small, quiet, never the headline).'] if t else []) \
+        + ([f"COMPANY NAMES in a claim or dek are written in full ({', '.join(cos)}; Limited/Ltd may go), never the first word alone."] if cos else [])
+
+
+def cover_names(slug, reply):
+    """gate "Full company names" on the cover's own words, before a picture is bought → [problems]"""
+    import carousel
+    cos = [c for c in companies(slug) if len(c.split()) > 1]
+    said = [(1, " ".join(map(str, (o.get(k) or {}).get("lines") or [])).replace("*", ""))
+            for o in ((reply or {}).get("cover_spec") or {}).get("options") or [] for k in ("claim", "dek")]
+    return sorted(set(carousel.short_names(cos, said, ""))) if cos else []
 
 
 def cover_label(slug, reply):
