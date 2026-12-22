@@ -275,14 +275,24 @@ def page(o, color, art_src, title):
 
 PREFLIGHT_JS = """() => [...document.querySelectorAll('.lab,.hl,.dk')].map(el => {
   const r = el.getBoundingClientRect();
-  const lines = [...el.children].map(c => ({w: c.scrollWidth, h: c.getBoundingClientRect().height}));
+  const lines = [...el.children].map(c => {
+    const h = c.getBoundingClientRect().height, lh = parseFloat(getComputedStyle(c).lineHeight) || h;
+    const ws = c.style.whiteSpace; c.style.whiteSpace = 'nowrap'; c.style.display = 'inline-block';
+    const natural = c.getBoundingClientRect().width; c.style.whiteSpace = ws; c.style.display = '';
+    return {w: c.scrollWidth, h, lh, natural};
+  });
   return {kind: {lab: 'label', hl: 'claim', dk: 'dek'}[el.className], x: r.left, y: r.top, w: r.width, h: r.height,
           inner: el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight),
-          widest: Math.max(0, ...lines.map(l => l.w))};
+          widest: Math.max(0, ...lines.map(l => Math.max(l.w, l.natural))),
+          wrapped: lines.filter(l => l.h > l.lh * 1.4).length, nlines: lines.length};
 })"""
 
 
-def preflight(spec, color, slug=None):
+MIN_SIZE = {"label": 22, "claim": 64, "dek": 30}
+CLAIM_SHARE = 0.32          # poster.py cover_type_problems: the headline ≤ 32 % of the cover height
+
+
+def preflight(spec, color, slug=None, fit=False):
     """the options' type as the browser sets it (real fonts, real widths), before any picture is bought: a line wider than its
     block, a block outside the safe frame, two blocks overlapping. The editor's picture is used when the option names one
     (so settle() can also put plates where the art is busy); otherwise a flat neutral stand-in. → [problems]; [] when the
@@ -294,7 +304,7 @@ def preflight(spec, color, slug=None):
     except ImportError:
         return []
     from poster import serve
-    out = []
+    out, fitted = [], []
     (ROOT / "out").mkdir(exist_ok=True)                  # ignored by git; the page server serves the repo root
     tmp = Path(tempfile.mkdtemp(prefix="preflight-", dir=ROOT / "out"))
     try:
@@ -324,7 +334,28 @@ def preflight(spec, color, slug=None):
                 pg.wait_for_load_state("networkidle")
                 pg.evaluate("async () => { await document.fonts.ready; }")
                 blocks = pg.evaluate(PREFLIGHT_JS)
+                if fit:             # the type is fitted by code, never by a model loop (test 6 of premarket-2026-12-22: a dek
+                    # wrapped "a / cheaper / global"; a headline over 32 % of the cover failed poster.py concepts → 40 Flash calls)
+                    opt = next((x for x in spec.get("options") or [] if x.get("id") == oid), None)
+                    for k in blocks:
+                        b_ = (opt or {}).get(k["kind"]) or {}
+                        size = int(b_.get("size") or (28 if k["kind"] == "label" else 44))
+                        scale = min(1.0, k["inner"] / k["widest"]) if k["widest"] > k["inner"] + 1 else 1.0
+                        if k["kind"] == "claim":
+                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size))
+                        if scale < 0.999 and opt is not None:
+                            new = max(MIN_SIZE[k["kind"]], int(size * scale * 0.98))
+                            if new < size:
+                                b_["size"] = new
+                                opt[k["kind"]] = b_
+                                fitted.append(f"{oid} {k['kind']} {size}→{new} px")
+                    continue
                 for k in blocks:
+                    if k.get("wrapped"):
+                        out.append(f"{oid}: {k['kind']} — {k['wrapped']} line(s) wrap in the browser: shorten the line, give it "
+                                   "width or a smaller size")
+                    if k["kind"] == "claim" and k["h"] > H * CLAIM_SHARE:
+                        out.append(f"{oid}: claim sets {k['h']:.0f} px tall, over {CLAIM_SHARE:.0%} of the cover")
                     if k["widest"] > k["inner"] + 2:
                         out.append(f"{oid}: {k['kind']} — a line sets {k['widest']:.0f} px wide in a {k['inner']:.0f} px block "
                                    f"(measured in the browser): shorten the line, give it width or a smaller size")
@@ -341,6 +372,10 @@ def preflight(spec, color, slug=None):
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
+    if fit:
+        for f in fitted:
+            print(f"· fitted {f}")
+        return preflight(spec, color, slug)     # measured again as fitted
     return out
 
 
@@ -458,10 +493,19 @@ def provenance(slug, src):
     return {"artworkReference": src}
 
 
+def fit_and_check(d, spec, color, slug):
+    """preflight with the type fitted by code: sizes that wrap or overfill are scaled down and saved to cover-spec.json"""
+    before = json.dumps(spec, sort_keys=True)
+    bad = preflight(spec, color, slug, fit=True)
+    if json.dumps(spec, sort_keys=True) != before:
+        (d / "cover-spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    return bad
+
+
 def options(slug):
     d, spec, color = load(slug)
     spec = json.loads(json.dumps(spec))
-    bad = problems(spec, color, kind_of(slug)) or preflight(spec, color, slug)   # the type set for real, before any purchase
+    bad = problems(spec, color, kind_of(slug)) or fit_and_check(d, spec, color, slug)   # the type set for real, before any purchase
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
         return 3                                  # never buy a picture for a spec that fails (2026-12-18 review)
@@ -504,7 +548,7 @@ def options(slug):
 def finish(slug, pick=None):
     d, spec, color = load(slug)
     # A direct finish can buy artwork without going through options().
-    bad = problems(spec, color, kind_of(slug)) or preflight(spec, color, slug)   # the type set for real, before any purchase
+    bad = problems(spec, color, kind_of(slug)) or fit_and_check(d, spec, color, slug)   # the type set for real, before any purchase
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
         return 3

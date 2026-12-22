@@ -122,5 +122,20 @@ class CoverBuild(unittest.TestCase):
         self.assertIn("Phase 4 is off", r.stderr)
 
 
+    def test_preflight_fits_a_wrapping_dek_by_code(self):
+        """premarket-2026-12-22 test 6: a 2-line dek in a 700 px block wrapped "a / cheaper / global"; the fit pass sizes it down
+        so every given line sets on one line, and the check then passes (no model call)."""
+        spec = {"options": [option("c", "wild")]}
+        spec["options"][0]["dek"] = {"lines": ["For gold investors in India, a cheaper", "global price tells only part of the story."],
+                                     "x": 60, "y": 1020, "w": 700, "size": 44}
+        bad = cover_build.preflight(json.loads(json.dumps(spec)), COLOR)
+        if not bad:
+            self.skipTest("no browser here")
+        self.assertTrue(any("wrap" in b or "px wide" in b for b in bad), bad)
+        self.assertEqual(cover_build.preflight(spec, COLOR, fit=True), [])
+        self.assertLess(spec["options"][0]["dek"]["size"], 44)
+        self.assertGreaterEqual(spec["options"][0]["dek"]["size"], cover_build.MIN_SIZE["dek"])
+
+
 if __name__ == "__main__":
     unittest.main()
