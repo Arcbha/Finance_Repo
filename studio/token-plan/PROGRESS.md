@@ -74,4 +74,6 @@ Rules while working:
       project thread: claude_cost.py, post_cost.py, studio_role.py). Packed artist briefs are the creative_director path
       (one structured Opus call, about 8k tokens a turn; S4) plus S10a's lean mode. Chat and Top 5 have not run since
       5–8 Dec; the clock is Haiku in a claude.ai session the repo cannot meter. Benches already measure tokens in report.json.
-- [ ] S10d after #439 merges: check that bench reports reach the monthly ledger too (coordinator-bench.yml)
+- [x] S10d checked after #439 merged (23 Dec 02:20 IST): bench reports stay on the coordinator-bench branch, not the
+      monthly ledger. Measured there: 13 runs this month, about 0.6M tokens and 2 % of one session in all (the planner
+      alone: 31M since 18 Dec). Not worth a bench workflow pushing to main beside the builds; left as is.
