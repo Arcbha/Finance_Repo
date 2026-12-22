@@ -202,6 +202,9 @@ def test_closes_become_one_fact_and_slide_two(root):
     slides = [{}, {"heading": "h", "bullets": ["x"]}, {}]
     assert ef.close_rows(POST, slides)
     assert slides[1]["copy"][0] == "Nifty 50 25,100.00 +0.40% vs open" and "bullets" not in slides[1]
+    import carousel
+    rows = [x for x in slides[1]["copy"] if x not in slides[1]["labels"]]           # what the audit's "Plain English" reads
+    assert carousel.english_problems({**slides[1], "slot": "data", "type": "statement"}, rows) == []
     assert editorial.market_issues(POST, slides[1], slides[1]["copy"]) == []
 
 
@@ -297,6 +300,22 @@ def test_a_long_subject_line_does_not_pull_in_strangers(root):
     assert ef.related(sub, date.fromisoformat(DAY), []) == ["https://yes"]
 
 
+def test_a_dated_event_counts_for_a_deep_dive_only():
+    import fact_pack
+    texts = {"S01": "Shares fell. The company will report December quarter results on February 5, 2027. It makes frames."}
+    good = {"id": "F01", "text": "Belrise reports December quarter results on 5 February 2027", "sources": ["S01"]}
+    wrong = {**good, "text": "Belrise reports December quarter results on 6 February 2027"}
+    other = {**good, "text": "Lender sells its whole stake on 5 February 2027"}
+    assert [r["status"] for r in fact_pack.check([good, wrong, other], texts, True, dates=True)] == ["OK", "HOLD", "HOLD"]
+    assert fact_pack.check([good], texts, True)[0]["status"] == "HOLD"
+
+
+def test_a_brand_new_post_without_a_folder_can_start(tmp_path, monkeypatch):
+    monkeypatch.setattr(produce, "ROOT", tmp_path)
+    ef.write(tmp_path / f"news/morning/{DAY}/candidates.json", {"candidates": []})
+    produce.adopt(PRE)
+
+
 def test_a_thin_subject_gives_way_once(root, packs):
     menu(root)
     ef.subject(MID)
@@ -314,12 +333,13 @@ def test_the_editors_thin_pick_is_never_swapped(root, packs):
     assert ef.facts(MID) == 3 and ef.read(ef.folder(MID) / "subject.json")["id"] == "c1"
 
 
-def test_a_famous_business_is_handed_over_before_any_call(root, packs):
+def test_a_famous_business_is_built_like_any_other(root, packs):
     data = menu(root)
     data["candidates"][0]["subject"] = "Reliance Industries splits Jio"
     ef.write(ef.menu_path(MID), data)
     ef.subject(MID)
-    assert ef.facts(MID) == 3 and packs.calls == []
+    packs.answers.append("FACTS DONE")
+    assert ef.facts(MID) == 0 and len(packs.calls) == 1          # its leader's photo is fetched before the art (leaders.record)
 
 
 def test_ticker_is_found_never_guessed():
@@ -356,3 +376,18 @@ def test_a_deep_dive_is_one_story_and_never_counted_as_a_roundup(tmp_path, monke
     monkeypatch.setattr(fact_pack, "draft", lambda *a, **k: [{"id": f"F{n:02}", "text": "x", "status": "OK", "cited": ["S1"]} for n in range(6)])
     monkeypatch.setattr(reserve_stories, "fill", lambda *a: pytest.fail("a deep dive has no reserve stories"))
     assert trial_facts.run("midday-2099-01-05", True, urls=["https://a.example/1"], brief="one subject", need=5).startswith("FACTS DONE")
+
+
+@pytest.mark.parametrize("slug", ["premarket-2026-12-21", MID, "postmarket-2026-12-21"])
+def test_the_art_stage_never_buys_the_cover_call_again(root, slug, tmp_path):
+    """cover_build.finish rewrites the HOOK line of notes.md; the creative stage reads notes.md"""
+    import produce
+    st = next(s for s in produce.stages_for(slug) if s.name == "creative")
+    d = tmp_path / "post"
+    d.mkdir()
+    ins = [d / "carousel.json", d / "notes.md"]
+    ins[0].write_text("{}")
+    ins[1].write_text("HOOK: the plan's heading")
+    old = {"inputs": produce.digest(ins)}
+    ins[1].write_text("HOOK: the cover's own words")
+    assert produce.same_inputs(slug, st, ins, [], old, d)

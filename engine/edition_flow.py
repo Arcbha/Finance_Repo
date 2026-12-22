@@ -220,7 +220,8 @@ def close_rows(slug, slides):
     s["block"], s["cite"] = "rows", KEY
     s["rows"] = [{"name": n, "value": level(m["value"]), "change": f"{m['pct']} vs open"} for n, m in got.items()]
     s["copy"] = [f"{r['name']} {r['value']} {r['change']}" for r in s["rows"]]
-    s["lockedFields"] = ["block", "rows", "copy"]             # the slide words call leaves them alone (slide_build.merge)
+    s["labels"] = list(s["copy"])         # table rows, not sentences: "Plain English" failed all three on the first offline build
+    s["lockedFields"] = ["block", "rows", "copy", "labels"]             # the slide words call leaves them alone (slide_build.merge)
     s["marketMoves"] = {n: {"cite": KEY, "open": m["open"], "value": m["value"]} for n, m in got.items()}
     import editorial_coordinator as ec
     s["fact"] = ec.fact_with_values(f"{KEY} | {closes_text(slug)}")
@@ -396,12 +397,7 @@ def thin(slug, sub):
 
 
 def facts(slug):
-    import leaders
     sub = read(folder(slug) / "subject.json")
-    famous = leaders.hits(f"{sub['subject']} {sub['title']}")
-    if famous:                                         # gate "Business face", known before a call is paid: the planner path finds photos
-        print(f"{famous[0]['name']}: the post needs a real photo of its leader, which these stages do not fetch yet")
-        return 3
     why = thin(slug, sub)
     if why and sub["reserve"]:
         nxt = sub["reserve"][0]

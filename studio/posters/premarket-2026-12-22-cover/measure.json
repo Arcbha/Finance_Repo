@@ -20,7 +20,7 @@
   },
   {
    "role": "headline",
-   "text": "India's currency",
+   "text": "Chip selloff",
    "px": 96,
    "l": 60,
    "r": 1020,
@@ -38,7 +38,7 @@
   },
   {
    "role": "headline",
-   "text": "buffer is",
+   "text": "reaches Asia",
    "px": 96,
    "l": 60,
    "r": 1020,
@@ -56,7 +56,7 @@
   },
   {
    "role": "headline",
-   "text": "filling again",
+   "text": "before India opens",
    "px": 96,
    "l": 60,
    "r": 1020,
@@ -74,7 +74,7 @@
   },
   {
    "role": "copy",
-   "text": "Reserves are up to $702.04 billion,",
+   "text": "AMD fell 8%. South Korea's Kospi fell 2.2%;",
    "px": 44,
    "l": 60,
    "r": 1020,
@@ -92,7 +92,7 @@
   },
   {
    "role": "copy",
-   "text": "over $80 billion below their record.",
+   "text": "India's market has yet to answer.",
    "px": 44,
    "l": 60,
    "r": 1020,
@@ -112,7 +112,7 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "option-a-x2160.png",
+   "src": "option-c-d7c954-x2160.png",
    "nat": [
     2160,
     2700
@@ -128,7 +128,15 @@
  "title": [
   {
    "l": 60,
-   "r": 779.921875,
+   "r": 286.609375,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 286.609375,
+   "r": 566.453125,
    "t": 212,
    "b": 328,
    "family": "Inter",
@@ -136,7 +144,7 @@
   },
   {
    "l": 60,
-   "r": 429.09375,
+   "r": 639.453125,
    "t": 308,
    "b": 424,
    "family": "Inter",
@@ -144,15 +152,7 @@
   },
   {
    "l": 60,
-   "r": 309.84375,
-   "t": 404,
-   "b": 520,
-   "family": "Inter",
-   "bridge": 4.5
-  },
-  {
-   "l": 309.84375,
-   "r": 574.578125,
+   "r": 886.171875,
    "t": 404,
    "b": 520,
    "family": "Inter",

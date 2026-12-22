@@ -515,6 +515,10 @@ def main():
     nums = parse_nums(a.slides)
     if a.cmd == "check":
         spec = load(a.slug)
+        before = json.dumps(spec)
+        save(a.slug, spec)       # the run start re-reads GIFT Nifty; slide 2's line and fact take that reading here
+        if json.dumps(spec) != before:
+            print("slide 2: GIFT Nifty is now this run's reading")
         import compose
         N = len(spec["slides"])
         todo = [n for n in (nums or range(1, N + 1)) if compose.composable(spec["slides"][n - 1], n, N)

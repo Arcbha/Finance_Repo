@@ -1320,3 +1320,38 @@ shell output. The lean cover brief drops repeats (source columns, ids inside pat
 **Also (one run, one count).** The scorecard of a run reads the provider receipt (test 15: DeepSeek 4 requests, Claude 3 %; the card had
 shown neither), and `run_report.reconcile` sets the metered requests against the stage records, with ✗ where they differ.
 **Check.** `engine/test_lean_creative.py`; `python3 engine/run_report.py <run>` shows requests and tokens per stage.
+
+## E-125 · 2026-12-23 · A brand-new post could not finish on the controller, and each stop came after the pictures were paid for
+**Symptom.** Tests 11 to 15 of premarket-2026-12-22 each stopped at a new failure. A rehearsal of every stage after slide copy, with
+stand-ins for the paid answers, found the rest in one pass, on the saved post and on a new one: no poster.json (both covers bought
+first); slide 1 without `poster`; slide 3 without slot, `textOn`, `coverEcho`, `followCarrier`; the end slide without its second line;
+a cover figure ("8%") missing from slide 1's fact, and cited to "8 crore shares"; a three-sentence dek; a fully emphasised cover line
+read as overlapping the next; the plan's rehook gone once the slide words were rewritten; "AMD" printed "Amd"; slide colours of the
+last palette kept after a new creative call; an art stage that passed with a picture missing; and `jobs.py done` asking for a
+slide-review.json that nothing wrote.
+**Cause.** Fields the old planner agent wrote by hand had no stage of their own, and the test post still carried its old ones, so the
+tests never showed it. Checks ran at the render that needed no picture.
+**Rule.** Before a paid test or a controller change goes live, `python3 engine/rehearse.py <slug>` and `… --fresh` reach `done`. What a
+live test still finds goes into the rehearsal's inputs or into `engine/test_fresh_post.py`. A field a gate reads has a stage that
+writes it; a check that needs no picture runs before the purchase.
+**Check.** `engine/rehearse.py`, `engine/test_fresh_post.py`.
+
+## E-126 · 2026-12-23 · A run after the slide pictures bought the Opus cover call again
+**Symptom.** Offline rehearsal of brand-new midday and post-market posts: every run that started after the `art` stage ran `creative` again.
+**Cause.** `cover_build.finish` writes the cover's sentence into the HOOK line of notes.md. The `creative` stage reads notes.md and `art` did
+not declare it as an output, so `same_inputs` read our own edit as new facts. Every edition was affected, pre-market included.
+**Rule.** A stage declares every file it writes (`Stage.outputs`), or an earlier stage that reads the file is bought again.
+**Also found on brand-new posts.** `produce.atomic` failed when the post had no folder yet. A deep dive held back a dated event its source
+printed. The post-market index rows failed "Plain English" as sentences. "Full company names" failed the ticker tag the "Cover ticker" gate
+asks for (NSE: BELRISE), and a name set over two lines. A cover's short company name was only found after the pictures were bought: the
+cover call is now told, and its answer checked first. A subject in leaders.json no longer stops, because `leaders.py record` fetches the photo.
+**Check.** `test_edition_flow.py::test_the_art_stage_never_buys_the_cover_call_again`, `test_edition_plan.py::test_the_covers_company_name…`.
+
+## E-127 · 2026-12-23 · No post on the controller could be closed: its slide review record was never written
+**Symptom.** Offline rehearsal: brand-new midday and post-market posts passed every gate and the review, then `jobs.py done` refused them
+("missing or stale slide-review.json"). Everything had been paid for by then.
+**Cause.** Only a planner's desk-editor ever filled slide-review.json. The controller's one combined review (E-119) replaced that agent.
+**Rule.** The combined review also describes slide 3 and the rule it checked; `certify` writes the record from the reviewer's own words
+(`slide_review.from_review`). A sentence the review left out stays empty and stops the post. Code never makes one up.
+**Also.** A `-v2` test slug now follows its edition's 8-slide format (`carousel.FORMAT_SLUG`).
+**Check.** `test_slide_review.py::test_the_combined_review_fills_the_record`.

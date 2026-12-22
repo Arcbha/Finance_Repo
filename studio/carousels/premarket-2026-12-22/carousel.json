@@ -6,7 +6,7 @@
       "component": "HOOK",
       "cite": "F08",
       "who": "Indian investors",
-      "dek": "Indian investors have fresh global market moves to make sense of this morning.",
+      "dek": "AMD fell 8%. South Korea's Kospi fell 2.2%; India's market has yet to answer.",
       "block": "para",
       "picture": {
         "subject": "South Korean stock exchange trading screens",
@@ -14,52 +14,84 @@
         "why": "Places the overnight semiconductor selloff in an actual Asian market."
       },
       "title": "Chip selloff reaches Asia before India opens",
-      "sub": "Indian investors have fresh global market moves to make sense of this morning.",
-      "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
+      "sub": "AMD fell 8%. South Korea's Kospi fell 2.2%; India's market has yet to answer.",
+      "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2% · F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8%",
       "layout": "full-bleed-caption",
       "medium": "photo",
-      "palette": {
-        "ground": "#BFEAE6",
-        "accent": "#F08A5D"
-      },
       "poster": "premarket-2026-12-22-cover",
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#24122E",
-        "swipe": "#24122E",
-        "wmBg": "#BFEAE6",
-        "swipeBg": "#BFEAE6"
-      },
-      "chromeBy": "engine-pixels",
       "coverTest": {
         "mode": "own",
         "language": {
-          "medium": "flat gouache editorial illustration",
-          "kept": "simple rounded shapes, one clear subject and generous empty ground",
-          "fresh": "a stepwell with a rising waterline, an old high-water mark and a floating brass pot; new aqua, coral and turquoise colours"
+          "medium": "photograph of a handmade clay and metal miniature set",
+          "kept": "the taste sheet's tactile 3D characters, single bright object colour and plain backdrop",
+          "fresh": "a shop shutter as the market open and microchips as the thing arriving at the door, neither of which is on the recent sheet"
         },
         "artwork": {
           "offered": [
-            "20261130-173110-shots-13",
-            "20261130-173110-shots-25",
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
             "20261130-173110-shots-03",
-            "20261128-191440-shots-42"
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
           ],
           "chose": null,
-          "why": "None of the offered pictures shows a store filling up while still short of its old high, which is the whole news. The bouquet picture serves as taste only.",
+          "why": "No offered picture shows chips arriving at a market that is still shut, so the wild option builds that scene and borrows only the tactile 3D character feel.",
           "taste": {
-            "from": "20261130-173110-shots-13",
-            "took": "the simple rounded drawing, single subject and wide empty ground"
+            "from": "20261130-173110-shots-30",
+            "took": "the rounded handmade 3D character with a comic expression, lit softly against a plain backdrop"
           }
         },
-        "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a-x2160.png"
+        "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c-d7c954-x2160.png"
       },
       "clip": {
         "src": "studio/posters/premarket-2026-12-22-cover/loop.mp4"
       },
       "copy": [
         "Chip stocks, crude oil and trade."
-      ]
+      ],
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#24123F",
+        "swipe": "#F8F5FC",
+        "wmBg": "#E3D5F5",
+        "swipeBg": "#5B4A73"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -75,13 +107,9 @@
         "medium": "photo-real editorial still"
       },
       "heading": "Amd shares sink 8% vs previous close",
-      "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,560.00 at 23-Dec-2026 00:46 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25560.00 25488.00 +0.28% 25,560.00 25,488.00",
+      "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,556.00 at 23-Dec-2026 02:02 IST, +0.27% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25556.00 25488.00 +0.27% 25,556.00 25,488.00",
       "layout": "diagonal",
       "medium": "photo",
-      "palette": {
-        "ground": "#FBFAFD",
-        "accent": "#0B6B4F"
-      },
       "lockedCopy": {
         "heading": "Amd shares sink 8% vs previous close",
         "dek": "Global equity investors saw chip export curbs spark a selloff."
@@ -92,28 +120,35 @@
       "builtBy": "slide_build",
       "src": "studio/carousels/premarket-2026-12-22/build/slide-2.png",
       "frame": 0,
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#0B6B4F",
-        "swipe": "#5A4766",
-        "wmBg": "#FBFAFD",
-        "swipeBg": "#FBFAFD"
-      },
-      "chromeBy": "engine-pixels",
       "slot": "data",
       "marketMoves": {
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25560.00"
+          "value": "25556.00"
         }
       },
       "copy": [
         "Chip makers outside the US could also slip.",
         "Watch the market open for early direction.",
-        "GIFT Nifty was at 25,560.00, +0.28% vs previous close of 25,488.00."
+        "GIFT Nifty was at 25,556.00, +0.27% vs previous close of 25,488.00."
       ],
-      "art": "A single semiconductor chip in macro focus, angled across a dark teal ground, cool rim light from the left, shallow depth of field, no text."
+      "art": "A single semiconductor chip in macro focus, angled across a dark teal ground, cool rim light from the left, shallow depth of field, no text.",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s2-d7af41.png"
+      ],
+      "palette": {
+        "ground": "#F8F5FC",
+        "accent": "#A81750"
+      },
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#A81750",
+        "swipe": "#5B4A73",
+        "wmBg": "#F8F5FC",
+        "swipeBg": "#F8F5FC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -135,17 +170,12 @@
       "layout": "split-vertical",
       "medium": "photo",
       "textOn": "open-space",
-      "followStyle": "tally",
-      "followCarrier": "a ruled ledger tally strip on the gold-loan register at the foot, the follow line printed in the tally column beside four counted strokes",
+      "followCarrier": "the slide's own ground panel, the follow line set in the accent below Chips at the shutter",
       "coverEcho": {
-        "element": "the gold bar",
-        "cover": "one gold bar sliding down a dollar-printed slide on the cover, losing height",
-        "s3": "the same gold bar now standing upright on its end inside the rising dollar pool, steady instead of slipping",
-        "context": "the slide's point that the same metal moving on a global dollar price is the reserve and lending story Indian readers follow"
-      },
-      "palette": {
-        "ground": "#F1E6F7",
-        "accent": "#B3261E"
+        "element": "Chips at the shutter",
+        "cover": "Miniature set of a small clay shopkeeper holding a key beside a half-lowered tangerine shutter as a pile of dark microchips slides towards it, under a plain lilac wall",
+        "s3": "seen close up from a low side angle, still and alone, for the slide's point: South Korea's Kospi falls 2.2% vs previous close",
+        "context": "South Korea's Kospi falls 2.2% vs previous close"
       },
       "lockedCopy": {
         "heading": "South Korea's Kospi falls 2.2% vs previous close",
@@ -154,14 +184,6 @@
       "blockFixed": true,
       "src": "studio/carousels/premarket-2026-12-22/build/slide-3.png",
       "frame": 0,
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#B3261E",
-        "swipe": "#5A4766",
-        "wmBg": "#F1E6F7",
-        "swipeBg": "#F1E6F7"
-      },
-      "chromeBy": "engine-pixels",
       "kicker": "Crude climbs",
       "motif": "oil barrel at dawn",
       "builtBy": "slide_build",
@@ -170,7 +192,25 @@
         "Oil also rose, so costs may rise too."
       ],
       "line": "Follow The Rupee Magazine",
-      "art": "A clean-room wafer line inside an East Asian chip plant, overhead strip lighting, blue-white glow, workers in suits blurred in the background, no text."
+      "art": "A clean-room wafer line inside an East Asian chip plant, overhead strip lighting, blue-white glow, workers in suits blurred in the background, no text. The picture's main subject is Chips at the shutter: seen close up from a low side angle, still and alone, for the slide's point: South Korea's Kospi falls 2.2% vs previous close. No text, no letters, no logos.",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s3-4432bd.png"
+      ],
+      "artRefs": [
+        "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c-d7c954.png"
+      ],
+      "palette": {
+        "ground": "#E9DFF7",
+        "accent": "#A81750"
+      },
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#A81750",
+        "swipe": "#5B4A73",
+        "wmBg": "#E9DFF7",
+        "swipeBg": "#E9DFF7"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -189,10 +229,6 @@
       "fact": "F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK · values 01 14 2026 22 ₹3,400 ₹425",
       "layout": "centered-poster",
       "medium": "photo",
-      "palette": {
-        "ground": "#E0F5F2",
-        "accent": "#8E1F7A"
-      },
       "lockedCopy": {
         "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
         "dek": "Vedanta Aluminium shareholders could sell eligible shares back to the company."
@@ -203,19 +239,26 @@
       "builtBy": "slide_build",
       "src": "studio/carousels/premarket-2026-12-22/build/slide-4.png",
       "frame": 0,
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#8E1F7A",
-        "swipe": "#5A4766",
-        "wmBg": "#E0F5F2",
-        "swipeBg": "#E0F5F2"
-      },
-      "chromeBy": "engine-pixels",
       "copy": [
         "A buyback is the company buying its own shares from investors.",
         "The price offered is ₹425 per share."
       ],
-      "art": "An aluminium ingot stack in a smelter hall, warm orange glow from a furnace door behind, cool steel in front, no text."
+      "art": "An aluminium ingot stack in a smelter hall, warm orange glow from a furnace door behind, cool steel in front, no text.",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4-beead9.png"
+      ],
+      "palette": {
+        "ground": "#F9E4F0",
+        "accent": "#0A6350"
+      },
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#0A6350",
+        "swipe": "#5B4A73",
+        "wmBg": "#F9E4F0",
+        "swipeBg": "#F9E4F0"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -234,10 +277,6 @@
       "fact": "F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK · values 12 17% 20 2026 22 301 53%",
       "layout": "frame-in-frame",
       "medium": "3d",
-      "palette": {
-        "ground": "#FBFAFD",
-        "accent": "#8E1F7A"
-      },
       "lockedCopy": {
         "heading": "US tariff proposal puts Indian exports at risk",
         "dek": "About 53% of India's exports to the US may face an extra 17% duty. Indian exporters could face tougher competition."
@@ -248,18 +287,25 @@
       "builtBy": "slide_build",
       "src": "studio/carousels/premarket-2026-12-22/build/slide-5.png",
       "frame": 0,
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#8E1F7A",
-        "swipe": "#5A4766",
-        "wmBg": "#FBFAFD",
-        "swipeBg": "#FBFAFD"
-      },
-      "chromeBy": "engine-pixels",
       "copy": [
         "Higher duty could make Indian goods costlier in America."
       ],
-      "art": "Stacked export containers at an Indian port seen through a doorway frame, early morning haze, cranes behind, no text."
+      "art": "Stacked export containers at an Indian port seen through a doorway frame, early morning haze, cranes behind, no text.",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s5-5b3661.png"
+      ],
+      "palette": {
+        "ground": "#E9DFF7",
+        "accent": "#A81750"
+      },
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#A81750",
+        "swipe": "#5B4A73",
+        "wmBg": "#E9DFF7",
+        "swipeBg": "#E9DFF7"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -278,10 +324,6 @@
       "fact": "F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK · values -0.39% 0.39% 04 13 14 2026 22 ₹343.75 −0.39%",
       "layout": "diagonal",
       "medium": "document",
-      "palette": {
-        "ground": "#F1E6F7",
-        "accent": "#8E1F7A"
-      },
       "lockedCopy": {
         "heading": "Vedanta Aluminium shares slip 0.39% vs previous close",
         "dek": "Vedanta Aluminium shareholders saw the stock close at ₹343.75."
@@ -292,19 +334,26 @@
       "builtBy": "slide_build",
       "src": "studio/carousels/premarket-2026-12-22/build/slide-6.png",
       "frame": 0,
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#8E1F7A",
-        "swipe": "#5A4766",
-        "wmBg": "#F1E6F7",
-        "swipeBg": "#F1E6F7"
-      },
-      "chromeBy": "engine-pixels",
       "copy": [
         "The buyback plan was approved this week.",
         "Shareholders should read the full terms before deciding."
       ],
-      "art": "An aluminium smelter at night, orange glow spilling from the pot room windows, dark sky, wide shot, no text."
+      "art": "An aluminium smelter at night, orange glow spilling from the pot room windows, dark sky, wide shot, no text.",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s6-a6920c.png"
+      ],
+      "palette": {
+        "ground": "#F8F5FC",
+        "accent": "#A81750"
+      },
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#A81750",
+        "swipe": "#5B4A73",
+        "wmBg": "#F8F5FC",
+        "swipeBg": "#F8F5FC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -323,10 +372,6 @@
       "fact": "F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK · values 11 12 2026 22 91",
       "layout": "stack-top-left",
       "medium": "engraving",
-      "palette": {
-        "ground": "#E0F5F2",
-        "accent": "#0B6B4F"
-      },
       "lockedCopy": {
         "heading": "Brent crude puts India's import bill in focus",
         "dek": "Indian investors could see higher oil costs squeeze company profits."
@@ -337,25 +382,32 @@
       "builtBy": "slide_build",
       "src": "studio/carousels/premarket-2026-12-22/build/slide-7.png",
       "frame": 0,
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#0B6B4F",
-        "swipe": "#5A4766",
-        "wmBg": "#E0F5F2",
-        "swipeBg": "#E0F5F2"
-      },
-      "chromeBy": "engine-pixels",
       "bullets": [
         "Brent crude holds above $91",
         "Chip shares across Asia",
         "US tariff proposal"
       ],
-      "art": "Oil storage tanks at an Indian refinery at dusk, purple-orange sky, pump silhouettes in the foreground, no text."
+      "art": "Oil storage tanks at an Indian refinery at dusk, purple-orange sky, pump silhouettes in the foreground, no text.",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s7-39d4fd.png"
+      ],
+      "palette": {
+        "ground": "#F9E4F0",
+        "accent": "#F47A3C"
+      },
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#A81750",
+        "swipe": "#5B4A73",
+        "wmBg": "#F9E4F0",
+        "swipeBg": "#F9E4F0"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
       "line": "Follow The Rupee Magazine for India's next market cues",
-      "cta": "Gold moves in dollars, loans move in rupees",
+      "cta": "Indian investors get the overnight market stories explained in everyday words.",
       "component": "CTA",
       "cite": "F08",
       "who": "Indian investors",
@@ -369,21 +421,21 @@
       "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
       "layout": "stack-bottom",
       "medium": "collage",
-      "palette": {
-        "ground": "#FBFAFD",
-        "accent": "#8E1F7A"
-      },
       "src": "studio/carousels/premarket-2026-12-22/build/slide-8.png",
       "frame": 0,
-      "chromeColors": {
-        "wm": "#24122E",
-        "brand": "#8E1F7A",
-        "swipe": "#5A4766",
-        "wmBg": "#FBFAFD",
-        "swipeBg": "#FBFAFD"
+      "follow": true,
+      "palette": {
+        "ground": "#E9DFF7",
+        "accent": "#F47A3C"
       },
-      "chromeBy": "engine-pixels",
-      "follow": true
+      "chromeColors": {
+        "wm": "#24123F",
+        "brand": "#A81750",
+        "swipe": "#5B4A73",
+        "wmBg": "#E9DFF7",
+        "swipeBg": "#E9DFF7"
+      },
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {

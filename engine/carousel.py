@@ -58,8 +58,10 @@ def slide_word_limit(s):
 def short_names(companies, copy_by, caption):
     """the editor's rule is "Kalyan Jewellers, never Kalyan": a name of ≥ 2 words, not the legal name on every line. "Rico Auto
     Industries Ltd" everywhere read like a filing (editor 2026-12-16); the legal suffix may appear once. copy_by: (slide, line).
-    One rule for the plan (edition_plan.py, before anything is bought) and the audit's "Full company names"."""
-    bad = []
+    One rule for the plan (edition_plan.py, before anything is bought) and the audit's "Full company names".
+    The cover's ticker tag ("NSE: BELRISE") is a symbol, not a short name, and a name broken over two set lines ("Belrise" /
+    "Industries fell") is whole."""
+    bad, copy_by = [], [(i, re.sub(r"\b(?:NSE|BSE):\s?[A-Z0-9&-]+", "", str(t))) for i, t in copy_by]
     for c in companies:
         brand = re.sub(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", "", c, flags=re.I).strip()
         if len(brand.split()) < 2:
@@ -68,7 +70,8 @@ def short_names(companies, copy_by, caption):
         pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)}\b)", re.I)
         legal = 0
         for i, t in [*copy_by, ("caption", caption)]:
-            if pat.search(t):
+            whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)
+            if any(not (whole and not t[m.end():].strip()) for m in pat.finditer(t)):
                 bad.append(f"slide {i}: '{first}' alone — write '{first} {rest}' ('{t[:40]}')")
             legal += len(re.findall(rf"\b{re.escape(brand)}\s+(?:Ltd\.?|Limited)\b", t, re.I)) if brand != c else 0
         if legal > 1:
@@ -1346,7 +1349,7 @@ ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD
                "CEO CFO MD OMC PSU MSP FRP ESY PLA PET CAGR YoY QoQ GST UPI NBFC AMC SIP NAV MF DLF ONGC NTPC BPCL HPCL IOC "
                # market names that are acronyms (midday-2026-12-19 failed "Type case" on FTSE Russell)
                "FTSE MSCI IMF OPEC LME ADR GDR OECD WTO FOMC ECB BOJ NYSE ESG REIT AUM NPA CASA NII NIM ARPU EBIT ROE ROCE "
-               "PMI WPI IIP FDI LTCG STCG STT TDS IRDAI PFRDA NCLT SAT CCI MCX NCDEX VIX SEZ PLI GIFT".split())
+               "AMD WTI IST PMI WPI IIP FDI LTCG STCG STT TDS IRDAI PFRDA NCLT SAT CCI MCX NCDEX VIX SEZ PLI GIFT".split())
 CAPS_OK = re.compile(r"^(?:FY\d\d|Q[1-4]|H[12]|[A-Z])$")
 
 

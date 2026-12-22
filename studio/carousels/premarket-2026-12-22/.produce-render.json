@@ -2,21 +2,23 @@
   "step": "render",
   "status": "failed",
   "problems": [
-    "✓ preview → studio/previews/carousels/premarket-2026-12-22/ (8 slides) + studio/previews/index.json",
-    "/home/runner/work/Finance_Repo/Finance_Repo/engine/carousel.py:1619: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.",
-    "  c = im.crop((x, y, x + w, y + h)); px = list(c.getdata())"
+    "art or engine: Business face · Vedanta: leaderFace {person, slide, photo (file in the post's assets/), source URL} — or a list / {people: [...]} for several faces — missing",
+    "art or engine: Sameness review · no sameness.md (freshness agent: review <slug>); measured close to evening-2026-12-11 (top-3 0.754) but the review names nothing they share — look again at slide 03 vs evening-2026-12-11 06"
   ],
   "calls": [
     {
       "model": "none",
-      "seconds": 52.1,
+      "seconds": 71.5,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "e1806f55be35b754ed227fa8c183f003dd6ee8411e49191d6bbf14906f7ea010"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "5fff613daeb2c6eadb458024473d0104ed8894de509a77f4df2dea39617768f3"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "d3876fb837335fb9b291dbb2bd5ad67f46ad79bed5d16320ffce5d6f7a078d6f"
-  }
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "9e56c42ddc121b08b12c1f78fd588b5b957104801c666c6487535f1c239e0af3"
+  },
+  "at": "2026-12-22T20:40:35+00:00",
+  "req": "build-20261223-020351-premarket-2026-12-22",
+  "attempt": "51163210743.1"
 }

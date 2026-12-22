@@ -137,8 +137,7 @@ words=0
 facts_note="$tmp/facts-note.txt"; rm -f "$facts_note"
 [ "$controller$words" != 00 ] || python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
 # 2026-12-22: pre-market slide 2 needs GIFT Nifty from market data (no article had it): NSE's feed → notes.md `F90`, zero model calls
-# On the controller its facts stage reads it, once: a second reading at the cover pick would not match the slides already written.
-if [ "$controller$words" = 00 ] && [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
+if [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
   python3 engine/gift_nifty.py notes "$SLUG" || echo "::warning::GIFT Nifty not read from NSE market data"
 fi
 # token plan S8c (2026-12-22): the flow reel's subject + P&L per ₹100 from Python (engine/flow_facts.py, switch 9_flow_facts);

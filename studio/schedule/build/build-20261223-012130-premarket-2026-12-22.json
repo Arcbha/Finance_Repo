@@ -3,12 +3,158 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-23T01:21:30+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "creative,layout,options,pick,art,render,loop,review,certify,done",
   "why": "TEST BUILD 16 (Archit 2026-12-22, not for publishing): test 15's story from its saved facts, plan and words; redo from the Opus cover call (now names the Vedanta leader) to the end. Controller only, no planner.",
   "started": "2026-12-23T01:24:40+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "ped plan skipped slides skipped copy skipped creative done layout done options done pick done art done render failed · preflight fixed slide 1: 'AMD fell 8%. South Korea's Kos' → 'Amd fell 8%. South Korea's Kos'; ✗ preflight (financial): slide 1: numbers outside fact ['8%']; slide 2: numbers outside fact ['+0.33%', DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T01:42:43+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.7
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 11832,
+      "cache_read": 0,
+      "cache_write": 14912,
+      "total": 26746
+    },
+    "minutes": 1.7,
+    "failovers": 0,
+    "finished": "2026-12-22T19:57:41+00:00",
+    "kind": "revise",
+    "total_pct": 26.0,
+    "runs": 9
+  },
+  "cost_note": [
+    "Whole post, every run so far: 38 worker stages · 502 Flash calls in them · $0.25 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — premarket-2026-12-22: DeepSeek $0.120 of $0.20 · tier watch"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "run": "build-20261223-012130-premarket-2026-12-22",
+    "steps": 11,
+    "first_pass": 10,
+    "first_steps": 11,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 1,
+        "tokens": 26746,
+        "pct": 2.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 64000,
+        "pct": 0.0,
+        "usd": 0.15,
+        "unread": 0
+      }
+    },
+    "call_seconds": 104,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.15,
+    "consumption": {
+      "measured": {
+        "claude tokens": 26746,
+        "claude session %": 2.0,
+        "seedream tokens": 64000
+      },
+      "estimated": {
+        "seedream USD": 0.15
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "opus 1 = 1 · seedream 8 metered, 2 in stage records ✗"
+  },
+  "post_total": {
+    "runs": 19,
+    "test_runs": 16,
+    "finished": false,
+    "phases": {
+      "first-build": 3,
+      "cover-selection": 16
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "deepseek": {
+        "requests": 606,
+        "tokens": 8169019,
+        "usd": 0.12
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877,
+        "not_read": 19
+      },
+      "sonnet": {
+        "calls": 4,
+        "turns": 4,
+        "tokens": 52502,
+        "session_pct": 2.0
+      },
+      "claude": {
+        "calls": 16,
+        "requests": 1,
+        "turns": 49,
+        "tokens": 439449,
+        "session_pct": 26.0
+      },
+      "opus": {
+        "calls": 12,
+        "requests": 1,
+        "turns": 45,
+        "tokens": 386947,
+        "session_pct": 24.0
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877
+      },
+      "seedream": {
+        "calls": 18,
+        "tokens": 144000,
+        "usd": 0.34
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 88270,
+        "usd": 0.0883
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Claude session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }
