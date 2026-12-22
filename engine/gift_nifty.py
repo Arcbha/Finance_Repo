@@ -8,7 +8,7 @@ row could never be written. The editor's facts rule (2026-12-22): index levels c
 Source: NSE's own market-status feed (www.nseindia.com/api/marketStatus → `giftnifty`: LASTPRICE, DAYCHANGE, TIMESTMP), read after
 the home page sets its cookies. Zero model calls. Any failure returns None with the reason; nothing is invented.
 
-  python3 engine/gift_nifty.py fetch                 print the reading (JSON)
+  python3 engine/gift_nifty.py fetch                 print the reading (JSON); .github/workflows/market-probe.yml runs it on GitHub
   python3 engine/gift_nifty.py notes <slug>          add the reading as fact `F90` to the post's notes.md (pre-market only)
 
 The editorial coordinator (merge) then puts the marketMoves row, the slide-2 line and the fact text on slide 2 by code.
