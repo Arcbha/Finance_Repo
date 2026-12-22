@@ -1632,7 +1632,13 @@ def follow_accent(d, i=2):
             break
     if not fol:
         return [f"slide {i + 1}: \"{phrase}\" not found on the render"]
-    others = [w for w in words if w not in fol and len(w[0]) > 3]
+    # the rest of the follow sentence ("… for gold's link to lending stocks") is the follow line, not body text: on a short
+    # slide its words pulled the body median halfway to the follow ink (test 9 of premarket-2026-12-22, ΔE 20)
+    ftop, fbot = min(b[1] for _, b in fol), max(b[1] + b[3] for _, b in fol)
+    fh = max(b[3] for _, b in fol)
+    tail = [w for w in words if w not in fol and ftop - fh * 0.3 <= w[1][1] + w[1][3] / 2 <= fbot + fh * 1.6]
+    others = [w for w in words if w not in fol and w not in tail and len(w[0]) > 3] or \
+             [w for w in words if w not in fol and len(w[0]) > 3]
     fi = [ink(b) for _, b in fol]; oi = [ink(b)[0] for _, b in others]
     f_ink, f_bg = med([x[0] for x in fi if x[0]]), med([x[1] for x in fi])
     o_ink = med([x for x in oi if x])

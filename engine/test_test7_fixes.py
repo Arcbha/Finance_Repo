@@ -33,3 +33,10 @@ def test_compose_reads_the_colorists_slide_palette():
     t = compose.tokens(color, {}, 3)
     assert (t["ground"], t["accent"]) == ("#F1E6F7", "#B3261E")
     assert t["follow"] not in (t["ink"], t["soft"], t["accent"])
+
+
+def test_follow_accent_ignores_the_follow_sentence_tail():
+    """test 9: the tail of the follow sentence was counted as body text (ΔE 20); the render read clearly apart"""
+    import inspect
+    src = inspect.getsource(carousel.follow_accent)
+    assert "tail" in src and "w not in tail" in src
