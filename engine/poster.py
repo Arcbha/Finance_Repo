@@ -47,6 +47,7 @@ class SpecError(Exception):
 
 # ---------------------------------------------------------------- spec + context
 # covers made before "the cover drives the story" (editor 2026-11-26) keep theirs
+COVER_LADDER_SINCE = "2026-12-22"                    # poster audit holds carousel covers to the type ladder (S5c)
 COVER_STORY_GRANDFATHERED = {"apl-apollo-tata-steel-cover", "market-rally-nov25-cover"}
 
 def load(slug):
@@ -1009,6 +1010,15 @@ def cover_depth(png):
     return {"flat": flat, "cinema": depth / 90 + sat / 0.45 + (1 - float(flat > 0.55))}
 
 
+def cover_ladder(spec, m):
+    """the carousel audit's slide-1 type ladder on a carousel cover's measured text (None: the check does not apply)"""
+    if spec.get("for") != "carousel-cover" or str(spec.get("created") or "") < COVER_LADDER_SINCE:
+        return None
+    import carousel
+    return carousel.ladder_problems([{"text": x.get("text", ""), "px": x.get("px", 0)}
+                                     for x in ((m or {}).get("texts") or []) if x.get("text") and x.get("px")])
+
+
 def audit(slug, d, spec, m, png):
     from PIL import Image
     w, h = spec["size"]
@@ -1027,6 +1037,14 @@ def audit(slug, d, spec, m, png):
 
     im = Image.open(png)
     check("Size", im.size == (w * spec["scale"], h * spec["scale"]), f"{im.size[0]}×{im.size[1]}", f"{w * spec['scale']}×{h * spec['scale']}")
+    # token plan S5c (2026-12-22): the carousel audit holds slide 1 to the house type ladder, but the cover's type is set
+    # here, by the poster-artist. Every "Type ladder" fail from 19 Dec was slide 1 (88, 100, 112, 34 px), found only after
+    # the cover was handed over, and repeated in up to 33 audit runs of one post because the slide workers don't own the
+    # cover's type. The same check now runs in the poster-artist's own loop, for carousel covers from 2026-12-22.
+    ladder = cover_ladder(spec, m)
+    if ladder is not None:
+        check("Type ladder", not ladder, "; ".join(ladder[:4]) or "tag 28 · body 44 · heading 96 · one hero ≥ 118",
+              "only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)")
     # type style (editor 2026-11-26 "do font style audit", E-052): no faux-condensed type (a scaleX squeeze distorts the strokes and reads
     # cheap — use a true condensed cut, e.g. Archivo at font-stretch 62 %), and ≤ 2 families + the Devanagari pairing (CAROUSEL.md type system)
     DEVA = {"Mukta", "Tiro Devanagari Hindi"}
