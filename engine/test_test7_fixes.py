@@ -1,0 +1,25 @@
+"""premarket-2026-12-22 test 7: the controller stopped at render on fixes the engine can make itself. No network."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import carousel  # noqa: E402
+import editorial  # noqa: E402
+import gift_nifty  # noqa: E402
+
+
+def test_gift_line_passes_plain_english_and_the_market_check():
+    line = gift_nifty.slide_line({"value": 25494.0, "previousClose": 25488.0, "pct": "+0.02%"})
+    assert carousel.english_problems({"slot": "data", "type": "still"}, [line]) == []
+    s = {"marketMoves": {"GIFT Nifty": {"cite": "F90", "previousClose": 25488.0, "value": 25494.0}}}
+    assert editorial.market_issues("premarket-2026-12-23", s, [line]) == []
+    assert "GIFT" in carousel.ACRONYMS
+
+
+def test_slide3_follow_line_counts_when_the_slide_has_copy():
+    slides = [{"type": "cover"}, {"type": "statement"},
+              {"type": "statement", "slot": "signature-follow", "copy": ["Gold slipped overnight."],
+               "follow": "Follow The Rupee Magazine for gold's link to lending stocks"},
+              {"type": "statement"}, {"type": "statement"}, {"type": "end", "follow": True}]
+    assert not [p for p in carousel.follow3_problems("premarket-2026-12-23", slides) if "on slide 3" in p]

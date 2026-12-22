@@ -1325,7 +1325,7 @@ ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD
                "CEO CFO MD OMC PSU MSP FRP ESY PLA PET CAGR YoY QoQ GST UPI NBFC AMC SIP NAV MF DLF ONGC NTPC BPCL HPCL IOC "
                # market names that are acronyms (midday-2026-12-19 failed "Type case" on FTSE Russell)
                "FTSE MSCI IMF OPEC LME ADR GDR OECD WTO FOMC ECB BOJ NYSE ESG REIT AUM NPA CASA NII NIM ARPU EBIT ROE ROCE "
-               "PMI WPI IIP FDI LTCG STCG STT TDS IRDAI PFRDA NCLT SAT CCI MCX NCDEX VIX SEZ PLI".split())
+               "PMI WPI IIP FDI LTCG STCG STT TDS IRDAI PFRDA NCLT SAT CCI MCX NCDEX VIX SEZ PLI GIFT".split())
 CAPS_OK = re.compile(r"^(?:FY\d\d|Q[1-4]|H[12]|[A-Z])$")
 
 
@@ -1407,6 +1407,9 @@ def follow3_problems(slug, slides):
                 probs.append(f"line `{line}` (fits {', '.join(lines[line]['fits'])}) has nothing to do with this story (tags: {', '.join(sorted(tags)) or '—'}) — "
                              f"use a line that fits the story, or the general `{F.FALLBACK}` (editor 2026-11-29, E-073)")
     burnt = " ".join(str(x) for x in (s3.get("copy") or [s3.get("title", ""), s3.get("line", ""), s3.get("cta", "")]))
+    if isinstance(s3.get("follow"), str) and not F.legacy(slug):   # compose.py prints the planner's follow line as slide 3's
+        burnt += " " + s3["follow"]          # footer (test 7 of premarket-2026-12-22: slide 3 had copy, so its follow went unread;
+        # gate "Follow visible" still reads the render with OCR)
     if F.follow_phrase(slug) not in burnt:
         probs.append(f"no \"{F.follow_phrase(slug)}\" on slide 3")
     if slug in ARROW_ERA or slug in FOLLOW3_GRANDFATHERED:
