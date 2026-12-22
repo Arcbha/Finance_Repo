@@ -103,6 +103,15 @@ started=$(date -d "${RM_RUN_START:-now}" +%s 2>/dev/null || date +%s)
 order=$(python3 -c 'import json;print(" ".join((json.load(open("studio/model-routing.json")).get("primary") or {}).get("planner_order",["sol","claude-sonnet"])))')
 
 rc=1; who=; resets=()
+# token plan S8 (2026-12-22): a deep-dive menu from ONE DeepSeek call (engine/menu_one.py) — Python gathers, excludes, fetches
+# and validates; switch economics.budget.phases "8_menu_one". Exit 2 (off, or the menu not good enough) → the planner below.
+if [ "${KIND:-}" = menu ]; then
+  if python3 engine/menu_one.py run "${SLUG:-}" > "$tmp/result.txt" 2>&1; then
+    cat "$tmp/result.txt"; rc=0; who=menu-one; order=
+  else
+    echo "menu_one: $(tail -n 1 "$tmp/result.txt")"
+  fi
+fi
 for planner in $order; do
   left=$(( started + 125*60 - $(date +%s) )); [ "$left" -lt 900 ] && { echo "Too little time left for another planner."; break; }
   case "$planner" in

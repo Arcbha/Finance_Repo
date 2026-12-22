@@ -46,6 +46,11 @@ Rules while working:
       rendered words) on the same slides, and it is a copy gate: the full render stops until the deks fit (S5b).
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
 - [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents
-- [ ] S8 menus and the flow reel structured (one fetch in Python, one model call), no Flash shell loop
+- [x] S8a deep-dive menu from one DeepSeek call: engine/menu_one.py (Python gathers, excludes, fetches 10 texts in 4 s,
+      one tool-free call ~4k tokens, validates figures/sources/lenses) replaces a Sonnet storyteller + Sol desk-editor
+      (menu-evening-2026-12-21: 3.8M tokens, 7 % of a Claude session). Switch 8_menu_one, on for menu-evening-2026-12-22
+      only; any failed check → the planner makes the menu as before.
+- [ ] S8b after menu-evening-2026-12-22: compare with the planner menus; if usable, phases 8_menu_one on for all menus
+- [ ] S8c flow reel structured (flow-2026-12-22 failed after 168 Flash calls): topic + data in Python, one call
 - [ ] S9 produce.py runs the edition end to end (Codex track); DeepSeek balance kept ≥ $5
 - [ ] S10 packed role briefs ≤ 8 KB, run bare; per-call token rows for clock, chat, market-now, benches
