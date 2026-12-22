@@ -149,17 +149,26 @@
    "stage": "done",
    "at": "2026-12-22T15:46:05Z",
    "note": "TEST BUILD 8, not for publishing. Cover C retained; 8 exports, preflight and editorial PASS; repair exit 0, zero mandatory failures. Optional residual gate: Follow accent (slide 3 delta E 20, requires 25). Cold reader and desk held by non-PASS audit. Flash layout fix reached 20 calls with no edits; planner reconciled slide 2 and 7 to approved accents and clarified slide 4 gold-backed loans. No new art."
+  },
+  {
+   "stage": "repair",
+   "at": "2026-12-22T15:58:21Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-22T15:58:25Z",
+   "note": "Cover option C retained; eight exports. Repair exit 0, zero mandatory failures and zero new DeepSeek calls. Optional Follow accent remains on slide 3 (Delta E 20; threshold 25). Final cold read and desk review held by audit FAIL. Test build, not ready to publish."
   }
  ],
  "command": "/premarket 2026-12-22",
  "pipeline": "carousel",
  "status": "done",
  "stage": "done",
- "updated": "2026-12-22T15:46:05Z",
+ "updated": "2026-12-22T15:58:25Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "",
+ "progress": "8/8",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,

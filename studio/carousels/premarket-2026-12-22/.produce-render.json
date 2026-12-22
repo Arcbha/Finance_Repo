@@ -2,19 +2,21 @@
   "step": "render",
   "status": "failed",
   "problems": [
-    "✗ preflight (copy): Script rulebook: rulebook: the `HOOK` sentence isn't in the narration word for word: “India's foreign exchange reserves rise” — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-22 lists them), then render; nothing was rendered"
+    "✓ preview → studio/previews/carousels/premarket-2026-12-22/ (8 slides) + studio/previews/index.json",
+    "/home/runner/work/Finance_Repo/Finance_Repo/engine/carousel.py:1619: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.",
+    "  c = im.crop((x, y, x + w, y + h)); px = list(c.getdata())"
   ],
   "calls": [
     {
       "model": "none",
-      "seconds": 0.2,
+      "seconds": 61.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "6c08ef54c3c14cfcdd8819fee71584c0f0aade9a9b589d006de19d2d315cc988"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "e1806f55be35b754ed227fa8c183f003dd6ee8411e49191d6bbf14906f7ea010"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "353c323af0b83da8732569ed15eedbf07776b5c31e373c622b81213ce7795e69"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "6ee5028449db83f0f5fe195c14c92b6d06620b0b1129f485cf4c39bd795c4fdd"
   }
 }
