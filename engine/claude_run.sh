@@ -31,6 +31,12 @@ CWD="$PWD"
 if [ "${CLAUDE_RUN_BARE:-}" = 1 ]; then
   ALLOW=(--tools "" --strict-mcp-config --setting-sources "")
   CWD="$(mktemp -d "${RT:-/tmp}/claude-bare.XXXXXX")"
+elif [ -n "${CLAUDE_RUN_LEAN:-}" ]; then
+  # token plan S10a (engine/studio_role.py, switch 10_lean_roles): an Opus role keeps its tools and reaches the repository through
+  # --add-dir, but runs from an empty folder with no settings: no CLAUDE.md / AGENTS.md (57 KB on every turn), no SessionStart
+  # hooks (jobs brief + rules_check), no MCP. The role's own playbook carries its rules; the prompt says where the repository is.
+  ALLOW+=(--strict-mcp-config --setting-sources "" --add-dir "$CLAUDE_RUN_LEAN")
+  CWD="$(mktemp -d "${RT:-/tmp}/claude-lean.XXXXXX")"
 elif [ -n "${CLAUDE_RUN_VISION:-}" ]; then
   # Phase 8A (engine/creative_director.py): one look at the contact sheets, then a JSON answer — the Read tool only, scoped to the
   # sheets' folder; no settings, no MCP, an empty working folder (no CLAUDE.md / AGENTS.md)

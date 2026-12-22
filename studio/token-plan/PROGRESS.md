@@ -62,4 +62,13 @@ Rules while working:
       flow-2026-12-23 only.
 - [ ] S8d after flow-2026-12-23: if its confirm stage held the cap and the reel passed, 9_flow_facts on for every flow reel
 - [ ] S9 produce.py runs the edition end to end (Codex track); DeepSeek balance kept ≥ $5
-- [ ] S10 packed role briefs ≤ 8 KB, run bare; per-call token rows for clock, chat, market-now, benches
+- [x] S10a Opus roles lean: since 18 Dec the Opus poster-artist used 24.5M tokens over 8 runs (141k a turn, 88 % of a
+      session) while the bare creative-director call used 8k a turn. Each artist turn also carried CLAUDE.md + AGENTS.md
+      (57 KB) and the SessionStart hooks (jobs brief + rules_check, which can time out at 20 s). claude_run.sh
+      CLAUDE_RUN_LEAN runs the role from an empty folder with --add-dir <repo>, --setting-sources "" and no MCP; tools
+      unchanged, and the role's own playbook already carries its rules. A lean run that fails (not a limit) reruns once
+      in the normal mode. Switch 10_lean_roles, on for premarket-2026-12-24 (keeps 23 Dec's trial clean); `--bare` is
+      not usable (it reads only an API key, never the OAuth logins).
+- [ ] S10b after premarket-2026-12-24: compare the artist's tokens a turn with 141k; if lower and the cover passed, on for all
+- [ ] S10c packed role briefs ≤ 8 KB (the artist's playbook sections by stage); per-call token rows for clock, chat,
+      market-now, benches
