@@ -68,17 +68,51 @@ def parse_groww(page):
     return parse({"giftnifty": {"LASTPRICE": value, "DAYCHANGE": value - prev, "TIMESTMP": at}})
 
 
+MAX_AGE_H = 12           # a pre-market reading older than this is yesterday's (GIFT trades from 06:30 IST)
+
+
+def stale(r, now=None):
+    """why the reading is not today's, or "" — its time stamp (IST, "22-Dec-2026 21:35") against now, and its % recomputed
+    from value and previous close (2026-12-22 audit: freshness and an independent % before anything paid)"""
+    from datetime import datetime, timedelta, timezone
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now = now or datetime.now(ist)
+    try:
+        v, p = Decimal(str(r["value"])), Decimal(str(r["previousClose"]))
+        pct = ((v - p) * 100 / p).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+    except (KeyError, ArithmeticError, ValueError):
+        return "no value or previous close"
+    if f"{pct:+.2f}%" != r.get("pct"):
+        return f"its % {r.get('pct')} is not ({v} − {p}) / {p} = {pct:+.2f}%"
+    at = str(r.get("at") or "").strip()
+    for f in ("%d-%b-%Y %H:%M", "%d-%b-%Y %H:%M:%S"):
+        try:
+            t = datetime.strptime(at, f).replace(tzinfo=ist)
+            break
+        except ValueError:
+            t = None
+    if t is None:
+        return "" if not at else ""          # an unreadable stamp is not judged (NSE's format varies); the % still was
+    age = (now - t).total_seconds() / 3600
+    if age > MAX_AGE_H or age < -1:
+        return f"the reading is from {at} IST, {age:.0f} h before now"
+    return ""
+
+
 def fetch(timeout=15):
-    """(reading, None) or (None, why): NSE's feed first, then Groww's page"""
+    """(reading, None) or (None, why): NSE's feed first, then Groww's page; a stale reading is no reading"""
     r, why = fetch_nse(timeout)
     if r:
-        return {**r, "source": "NSE"}, None
-    try:
-        page = urllib.request.urlopen(urllib.request.Request(GROWW, headers={"User-Agent": UA, "Accept": "text/html"}),
-                                      timeout=timeout).read().decode("utf-8", "ignore")
-        return {**parse_groww(page), "source": "Groww"}, None
-    except Exception as exc:  # noqa: BLE001
-        return None, f"NSE {why}; Groww {type(exc).__name__}: {str(exc)[:120]}"
+        r = {**r, "source": "NSE"}
+    else:
+        try:
+            page = urllib.request.urlopen(urllib.request.Request(GROWW, headers={"User-Agent": UA, "Accept": "text/html"}),
+                                          timeout=timeout).read().decode("utf-8", "ignore")
+            r = {**parse_groww(page), "source": "Groww"}
+        except Exception as exc:  # noqa: BLE001
+            return None, f"NSE {why}; Groww {type(exc).__name__}: {str(exc)[:120]}"
+    bad = stale(r)
+    return (None, f"{r['source']}: {bad}") if bad else (r, None)
 
 
 def fetch_nse(timeout=15):

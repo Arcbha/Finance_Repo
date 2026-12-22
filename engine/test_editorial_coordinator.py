@@ -136,7 +136,7 @@ class Coordinator(unittest.TestCase):
     def test_recorded_responses_replay_offline(self):
         # 2026-12-22: the plan now also runs the audit's picture-plan, slide-2 payoff and slide-3 line-length rules (test 4 of
         # premarket-2026-12-22 found them only after the render). A recorded PASS may fail on those new rules alone, nothing else.
-        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact", "items on a story slide")
+        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact", "items on a story slide", "tell the same story", "the dek repeats its headline")
         for run in sorted(ec.BENCH.rglob("responses")):
             for slug, want, got in ec.regression(run.parent):
                 if not (ROOT / "studio/carousels" / slug).is_dir() or got == want:
@@ -431,3 +431,14 @@ class NoDuplicateCopy(unittest.TestCase):
                 patch.object(ec, "bypassed") as log:
             self.assertEqual(edition.draft("postmarket-2099-01-04", spec, NOTES), {})
         log.assert_called_once_with("postmarket-2099-01-04", "edition-draft")
+
+
+def test_same_story_and_dek_echo():
+    notes = NOTES + "| A one | 1 | 1 | `a1` | S04 |\n| A two | 2 | 2 | `a2` | S04 |\n| B | 3 | 3 | `b1` | S05 |\n| C | 4 | 4 | `c1` | S06 |\n"
+    p = plan(6)
+    p["slides"][1]["cite"], p["slides"][2]["cite"], p["slides"][3]["cite"] = "a1", "a2", "b1"
+    why = " | ".join(ec.validate(p, 6, notes, slug="premarket-2026-12-23"))
+    assert "tell the same story (source S04)" in why
+    p["slides"][3]["heading"], p["slides"][3]["dek"] = "Global gold trades near recent lows", \
+        "Gold investors face a question as global gold trades near recent lows."
+    assert "slide 4: the dek repeats its headline" in " | ".join(ec.validate(p, 6, notes))

@@ -586,6 +586,24 @@ def validate(plan, n, notes, slug="", skeleton=None):
             if len(ks) > 1:
                 out.append(f"roundup: fact `{cite}` is cited on slides {', '.join(map(str, ks))} — one story slide per fact; "
                            "pick another verified fact for the others")
+        # one story per slide: two facts from the same source article are the same story (test 7: Capri Global's placement and
+        # its gold-loan book, both S04, on two slides). Only when the notes hold enough different stories to fill the slides.
+        src = lambda c: tuple(sorted(set(re.findall(r"\bS\d{1,3}\b", fact_text(notes, c) or ""))))
+        stories, by = {src(k) for k in keys if src(k)}, {}
+        for x in slides[1:n - 2]:
+            if x.get("cite") and src(x["cite"]):
+                by.setdefault(src(x["cite"]), []).append(x["n"])
+        if len(stories) >= len(slides[1:n - 2]):
+            for so, ks in by.items():
+                if len(ks) > 1:
+                    out.append(f"roundup: slides {', '.join(map(str, ks))} tell the same story (source {', '.join(so)}) — one "
+                               "story slide per story; cite a fact from another story")
+    for x in slides[:n - 1]:                         # a dek that only says its headline again (test 10, slide 3: "Global gold
+        hw = {w for w in re.findall(r"[a-z]{4,}", str(x.get("heading") or "").lower())}      # trades near recent lows")
+        dw = set(re.findall(r"[a-z]{4,}", str(x.get("dek") or "").lower()))
+        if len(hw) >= 3 and len(hw & dw) >= 0.6 * len(hw):
+            out.append(f"slide {x['n']}: the dek repeats its headline ({', '.join(sorted(hw & dw))}) — say what it means for "
+                       "the reader instead")
     if n >= 4 and slides[-2].get("component") != "CLOSING":
         out.append(f"slide {n - 1}: the second-last slide is the CLOSING")
     if slug.startswith("postmarket-") and n >= 8:

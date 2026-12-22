@@ -151,11 +151,23 @@ STAGES = (
           ("python3", "engine/slide_build.py", "plan", "{slug}")),
     Stage("layout", "none", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json", "color.json"), ("carousel.json",),
           ("sh", "-c", "python3 engine/cover_build.py preflight {slug} && python3 engine/slide_build.py check {slug}")),
-    Stage("art", "seedream", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json"), ("carousel.json",),
-          ("sh", "-c", "python3 engine/cover_build.py options {slug} && python3 engine/cover_build.py finish {slug}"
+    Stage("options", "seedream", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json"),
+          ("../../posters/{slug}-cover/concepts/concepts.json",), ("python3", "engine/cover_build.py", "options", "{slug}"), paid=True),
+    # the cover pick (2026-12-22 night): a live post waits for the editor's tap (parked, COVER-PLAYBOOK §11) — the controller
+    # used to finish the studio's pick on its own; a test build takes the studio's pick
+    Stage("pick", "none", ("../../posters/{slug}-cover/concepts/concepts.json",), (".cover-pick",),
+          ("python3", "engine/produce_end.py", "pick", "{slug}")),
+    Stage("art", "seedream", ("carousel.json", ".cover-pick"), ("carousel.json",),
+          ("sh", "-c", "python3 engine/cover_build.py finish {slug} \"$(cat studio/carousels/{slug}/.cover-pick)\""
                        " && python3 engine/slide_build.py art {slug} && python3 engine/compose.py {slug}"), paid=True),
-    Stage("render", "none", ("carousel.json",), ("audit.txt",), ("python3", "engine/carousel.py", "{slug}")),
+    # render passes when only the end stage's gates are open; the loop, the one Sonnet review (reader + freshness + desk + the
+    # loop's motion review) and a last audit are stages of their own (tests 9-10: the planner's Flash workers spent ~80 calls on
+    # them and could not see the pictures)
+    Stage("render", "none", ("carousel.json",), ("audit.txt",), ("python3", "engine/produce_end.py", "draft", "{slug}")),
+    Stage("loop", "seedance", ("carousel.json",), ("../../posters/{slug}-cover/loop.mp4", "audit.txt"),
+          ("python3", "engine/produce_end.py", "loop", "{slug}"), paid=True),
     Stage("review", "claude-sonnet", ("audit.txt",), ("desk.md", "cold-read.json"), ("python3", "engine/cold_read.py", "run", "{slug}")),
+    Stage("certify", "none", ("cold-read.json",), ("audit.txt",), ("python3", "engine/produce_end.py", "certify", "{slug}")),
     Stage("done", "none", ("audit.txt", "desk.md"), ("../../jobs/{slug}.json",),
           ("python3", "engine/jobs.py", "done", "{slug}", "--note", "controller")),
 )
@@ -176,6 +188,23 @@ def controller_on(slug):
     except (OSError, ValueError):
         return False
     return bool(c.get("enabled")) or slug in (c.get("trial_slugs") or [])
+
+
+def same_inputs(slug, st, ins, outs, old, d):
+    """reuse only on the inputs it was made from (2026-12-22 audit: a stage was reused when its files existed, whatever had
+    changed upstream in another run). Checked for inputs no later stage rewrites (facts.json, the candidates); a shared file such
+    as carousel.json is every later stage's output, so its digest says nothing about this stage."""
+    later, seen = set(), False
+    for x in STAGES:
+        if seen:
+            later |= {str((d / fill(o, slug)).resolve()) for o in x.outputs}
+        seen = seen or x.name == st.name
+    pure = [p for p in ins if p not in outs and str(p) not in later]
+    was = old.get("inputs") or {}
+    if not pure or not was:
+        return True
+    now = digest(pure)
+    return all(was.get(k) == v for k, v in now.items() if k in was)
 
 
 def run_stage(slug, st, runner=None, d=None, reuse=False):
@@ -199,7 +228,7 @@ def run_stage(slug, st, runner=None, d=None, reuse=False):
         return res
     state = d / f".produce-{st.name}.json"
     old = json.loads(state.read_text()) if reuse and state.is_file() else {}
-    if old.get("status") == "done" and all(p.exists() for p in outs):
+    if old.get("status") == "done" and all(p.exists() for p in outs) and same_inputs(slug, st, ins, outs, old, d):
         return StepResult(st.name, "skipped")        # finished before and nothing upstream re-ran in this run
     res = checkpoint(d, st.name, ins, outs, action)
     try:
@@ -278,7 +307,7 @@ if __name__ == "__main__":
                    redo=tuple(x for x in opt.get("redo", "").split(",") if x), keep=tuple(x for x in opt.get("keep", "").split(",") if x))
         for r in rows:
             print(f"{r.step:10} {r.status:8} {'; '.join(r.problems)[:200]}")
-        raise SystemExit(0 if rows and rows[-1].status in ("done", "skipped") else 1)
+        raise SystemExit(0 if rows and rows[-1].status in ("done", "skipped") else 75 if rows and rows[-1].status == "parked" else 1)
     if len(sys.argv) > 1 and sys.argv[1] == "stages":
         for st in STAGES:
             print(f"{st.name:10} {st.model:14} {' '.join(st.cmd)[:90]}")

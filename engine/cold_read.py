@@ -87,6 +87,48 @@ At most 3 fixes, each naming the slide and the exact change. Add one more key to
 "fixes": [{{"slide": 4, "change": "…"}}], "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
 
 
+MOTION = """
+
+PART 4 — the COVER LOOP. Read {strip}: frames of slide 1's loop, left to right. The cover's planned action: "{action}".
+Still: "{still}". At phone size, is that action what you see? Fail it for a hole, a half-object left behind, a torn strip, a
+moving ground or background, a sliding crop, or no visible action at all. Add one more key to the same JSON object:
+"motion": {{"review": "pass: <what you see moving, in a sentence>" or "fail: <what is wrong>"}}"""
+
+
+def motion_part(slug):
+    """the loop's review rides in the same call when slide 1 plays a shot loop (gate "Cover motion reviewed")"""
+    try:
+        s1 = json.loads((folder(slug) / "carousel.json").read_text())["slides"][0]
+    except (OSError, ValueError, KeyError, IndexError):
+        return None
+    if not (isinstance(s1.get("clip"), dict) and str(s1["clip"].get("src", "")).endswith("/loop.mp4")):
+        return None
+    pdir = ROOT / "studio/posters" / (s1.get("poster") or f"{slug}-cover")
+    try:
+        mo = json.loads((pdir / "poster.json").read_text()).get("motion") or {}
+    except (OSError, ValueError):
+        return None
+    if not (pdir / "loop-strip.jpg").is_file() or not mo.get("action"):
+        return None
+    own = folder(slug) / "cold-read"            # the reviewer reads only inside the post's own folder (studio_role.run_review)
+    own.mkdir(exist_ok=True)
+    (own / "loop-strip.jpg").write_bytes((pdir / "loop-strip.jpg").read_bytes())
+    return pdir, MOTION.format(strip=(own / "loop-strip.jpg").relative_to(ROOT), action=mo["action"], still=mo.get("still", "—"))
+
+
+def save_motion(slug, mo):
+    """PART 4's verdict → poster.json motion.review (read by the audit's "Cover motion reviewed")"""
+    got = motion_part(slug)
+    review = str((mo or {}).get("review") or "").strip()
+    if not got or not review:
+        return None
+    pj = got[0] / "poster.json"
+    p = json.loads(pj.read_text())
+    p.setdefault("motion", {})["review"] = review
+    pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
+    return review
+
+
 def desk_pack(slug):
     """PR 4: what the desk needs and the blind reader must not see first, in a file read only for part 3"""
     sys.path.insert(0, str(ROOT / "engine"))
@@ -120,7 +162,11 @@ def audit_gate(d):
     a = d / "audit.txt"
     if not a.is_file():
         return ["no audit.txt — run python3 engine/carousel.py <slug> first"]
-    if not a.read_text(errors="ignore").startswith("PASS"):
+    text = a.read_text(errors="ignore")
+    # the review itself closes the end stage's gates (◌: freshness, the loop's motion review), so only ✗ rows hold it
+    # (2026-12-22 night: a PASS-only rule made the end stage wait for itself)
+    if not text.startswith("PASS") and (any(ln.startswith("✗ ") for ln in text.splitlines())
+                                        or not any(ln.startswith("◌ ") for ln in text.splitlines())):
         return ["audit.txt is not PASS: fix the engine's failing gates before the review"]
     try:
         newest = max([p.stat().st_mtime for p in exports(d)] + [(d / "carousel.json").stat().st_mtime])
@@ -268,8 +314,11 @@ def brief(slug, both=False):
     text = BRIEF.format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
     part = fresh_part(slug) if both else None
     if part:
-        text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 and 3 below),") + part
+        text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 to 4 below),") + part
         text += DESK.format(pack=desk_pack(slug).relative_to(ROOT))   # PR 4: the desk final rides in the same call
+        mp = motion_part(slug)
+        if mp:
+            text += mp[1]
     return text
 
 
@@ -380,6 +429,11 @@ def run(slug):
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")
     if both:
         reader_bad = list(bad)
+        mr = save_motion(slug, data.get("motion"))
+        if mr is not None:
+            print(f"Cover loop reviewed (same call): {mr}")
+            if not mr.lower().startswith("pass"):
+                bad = bad + [f"cover loop: {mr}"]
         rows = save_fresh(slug, data.get("freshness") or {}, reply.get("model", "claude"))
         for gate, ok, seen, _ in rows:
             print(f"Freshness review recorded (blind, same call) — {gate}: {'PASS' if ok else 'FAIL'} · {seen}")
