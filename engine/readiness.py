@@ -78,7 +78,7 @@ def report(slug: str, kind: str, providers: dict | None = None, market: dict | N
         import market_gate
         now = datetime.now(IST)
         try:                                   # the slug's own session: premarket-2026-12-22 reads 21 Dec's close
-            day = datetime.fromisoformat(re.search(r"(\d{4}-\d{2}-\d{2})$", slug).group(1)).date()
+            day = datetime.fromisoformat(re.search(r"(\d{4}-\d{2}-\d{2})(?:-v\d+)?$", slug).group(1)).date()
             if day != now.date():
                 now = datetime.combine(day, datetime.min.time().replace(hour=6, minute=45), IST)
         except (ValueError, AttributeError):

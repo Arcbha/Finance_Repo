@@ -269,7 +269,25 @@ def ask(msg):
     return data.get("slides") or {}, r.get("usage") or {}
 
 
-def request(spec, nums, pack, allowed, brief, fails=None):
+def gift_words(slug, n, s):
+    """words of the GIFT Nifty sentence save() adds to a pre-market post's slide 2 when its body is a paragraph. Test 13 of
+    premarket-2026-12-22: the call filled slide 2 to its cap, the sentence went on top (54 of 50 words) and the copy check stopped
+    the post (E-124)"""
+    if n != 2 or not str(slug or "").startswith("premarket-") or s.get("block") not in (None, "", "para"):
+        return 0
+    import gift_nifty
+    r = gift_nifty.reading(slug)
+    return words(gift_nifty.slide_line(r)) if r else 0
+
+
+def with_gift(slug, spec):
+    """slide 2 as save() will write it, so the check counts the words the slide will print"""
+    if str(slug).startswith("premarket-"):
+        import gift_nifty
+        gift_nifty.apply(slug, spec.get("slides") or [])
+
+
+def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     sl = spec["slides"]
     want = []
     for n in nums:
@@ -279,7 +297,7 @@ def request(spec, nums, pack, allowed, brief, fails=None):
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
-            remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)))
+            remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)) - gift_words(slug, n, s))
             row["remaining_body_words"] = remaining
             target = max(0, remaining - 4)
             row["body_target"] = target
@@ -383,7 +401,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         if not ask_nums:
             break
         before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
-        msg = request(spec, ask_nums, pack, allowed, brief, fails)
+        msg = request(spec, ask_nums, pack, allowed, brief, fails, slug)
         if ask_fn:
             (answer, u), reused = ask_fn(msg), False
         else:
@@ -393,6 +411,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
+        with_gift(slug, spec)
         fails = check_all(spec, todo, pack, allowed)
         if rnd:
             unchanged.update(n for n in ask_nums if n in fails and before[n] == spec["slides"][n - 1])

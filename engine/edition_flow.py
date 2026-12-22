@@ -17,7 +17,6 @@ Off by default. studio/model-routing.json controller.editions lists the editions
 "evening", "postmarket"); controller.trial_slugs does it for one post. Pre-market never comes through here.
 
   python3 engine/edition_flow.py on <slug>          exit 0 when this post runs on the controller through this file
-  python3 engine/edition_flow.py after-pick <slug>  exit 0 when it also has its cover pick (a failure then never starts a planner)
   python3 engine/edition_flow.py market|subject|facts|closes|tidy|shelf|built <slug>    the stages' own commands
 """
 import json
@@ -74,10 +73,6 @@ def on(slug):
         return False
     c = read(ROOT / "studio/model-routing.json").get("controller") or {}
     return edition in (c.get("editions") or []) or slug in (c.get("trial_slugs") or [])
-
-
-def after_pick(slug):
-    return on(slug) and (folder(slug) / ".cover-pick").is_file()
 
 
 # ---------------------------------------------------------------- the stages that differ
@@ -450,8 +445,8 @@ def built(slug):
 
 def main(argv):
     cmds = {"market": market, "subject": subject, "facts": facts, "closes": closes, "tidy": tidy, "shelf": shelf, "built": built,
-            "on": lambda s: 0 if on(s) else 1, "after-pick": lambda s: 0 if after_pick(s) else 1}
-    if len(argv) != 3 or argv[1] not in cmds or not (parse(argv[2])[0] or argv[1] in ("on", "after-pick")):
+            "on": lambda s: 0 if on(s) else 1}
+    if len(argv) != 3 or argv[1] not in cmds or not (parse(argv[2])[0] or argv[1] == "on"):
         print(__doc__)
         return 2
     return cmds[argv[1]](argv[2])

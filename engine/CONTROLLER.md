@@ -116,6 +116,14 @@ Paid requests (2026-12-23, E-118): `.produce-<stage>.json` says a stage finished
 and holds the reply until the stage has used it (`engine/paid_calls.py`: sent → answered → kept or rejected). A crash after the
 answer replays it. Pictures and clips keep `*-sent.json` beside the file. `controller_redo` buys a fresh answer once per build request.
 
+No handover (2026-12-23): a post on the controller never moves to the planner, the Sol coordinator or the Claude coordinator. A failed
+stage ends the run with "CONTROLLER STOPPED: <stage> …" and Retry goes on from it; an empty DeepSeek balance holds the post
+(`provider_ready.hold`); Sol at its limit parks it. Only the editor's own change ("Fix slide 3 …") goes to the planner, because the
+controller has no stage for it (`produce_end.takes`).
+
+Words first (2026-12-23, off): `economics.budget.phase_slugs["2_slide_build"]` names a post that stays on the planner while facts, plan
+and slide words come from `produce.py run <slug> copy` before the planner starts (`produce.words_first`). One switch, one post.
+
 ## P0 readiness and containment (2026-12-21)
 
 - **Desk verdict** (`engine/desk_verdict.py`): `jobs.py done` and the scorecard read only an explicit `Verdict:` line in the last
@@ -154,7 +162,7 @@ answer replays it. Pictures and clips keep `*-sent.json` beside the file. `contr
   DeepSeek call, and gives a too-thin subject's place to the next on the menu once, never the editor's own. Its shape, slide kinds,
   companies and rupee maths are asked for inside the one Sol plan; only what would block the audit buys a repair. **Off**:
   `controller.editions` is empty. Go-live: after a pre-market post finishes cleanly on the controller, list one edition, watch one
-  post, then the next. After the cover pick a failure on these editions names its stage and waits for Retry; no planner starts.
+  post, then the next. A failed stage waits for Retry; no planner starts (see No handover).
   A subject in `studio/leaders.json` is built like any other: the cover call names the leader, `leaders.py record` fetches the photo.
 - **Scorecard** after every build (`build_now.py finish`): measured (session %, provider tokens), estimated (USD) and unavailable
   readings kept apart, in the request record and the run summary.

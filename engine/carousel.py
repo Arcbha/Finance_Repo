@@ -1716,7 +1716,7 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 
 def date_label_problems(d, slug, slides):
     """pre/post-market posts show '<D Month> · Open' (pre) / '· Close' (post) on the cover (+ the receipt on older posts) (editor 2026-11-27)"""
-    m = re.match(r"(premarket|postmarket)-(\d{4})-(\d{2})-(\d{2})$", slug)
+    m = re.match(r"(premarket|postmarket)-(\d{4})-(\d{2})-(\d{2})(?:-v\d+)?$", slug)
     if not m:
         return []
     want = "Open" if m.group(1) == "premarket" else "Close"
