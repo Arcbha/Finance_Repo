@@ -26,11 +26,17 @@ def folder(slug):
     return ROOT / "studio/carousels" / slug
 
 
-def failing(slug, pending_ok=True):
-    """the audit's open rows: ✗ always; ◌ (end stage pending) only when pending_ok is False"""
+def failing(slug, pending_ok=True, since=None):
+    """the audit's open rows: ✗ always; ◌ (end stage pending) only when pending_ok is False. since: the render's start time —
+    an audit.txt older than that is the last run's, never this one's verdict (2026-12-22 audit of PR 433: a render that
+    crashed before writing its audit could pass on the old file)"""
     a = folder(slug) / "audit.txt"
     if not a.is_file():
         return ["no audit.txt"]
+    if since is not None and a.stat().st_mtime < since:
+        return ["audit.txt was not written by this render (the render stopped before its audit)"]
+    if not a.read_text(errors="ignore").strip():
+        return ["audit.txt is empty"]
     text = a.read_text(errors="ignore")
     if text.startswith("PASS"):
         return []
@@ -39,6 +45,8 @@ def failing(slug, pending_ok=True):
 
 
 def render(slug, *extra):
+    import time
+    render.started = time.time() - 1
     r = subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), slug, *extra], cwd=ROOT, capture_output=True, text=True)
     tail = [ln for ln in (r.stdout + r.stderr).splitlines() if ln.strip() and "Deprecation" not in ln and "getdata" not in ln]
     return r.returncode, tail[-6:]
@@ -46,8 +54,8 @@ def render(slug, *extra):
 
 def draft(slug):
     rc, tail = render(slug)
-    bad = failing(slug)
-    if bad or not (folder(slug) / "audit.txt").is_file():
+    bad = failing(slug, since=render.started)
+    if bad:
         print("\n".join(tail + bad))
         return 1
     print("render: every gate passes but the end stage's (cover loop, its review, the freshness review)")
@@ -100,7 +108,7 @@ def loop(slug):
     spec["slides"][0]["clip"] = {"src": f"studio/posters/{cs}/loop.mp4"}
     cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     rc, tail = render(slug)
-    bad = failing(slug)
+    bad = failing(slug, since=render.started)
     if bad:
         print("\n".join(tail + bad))
         return 1
@@ -110,7 +118,7 @@ def loop(slug):
 
 def certify(slug):
     render(slug, "--audit")
-    bad = failing(slug, pending_ok=False)
+    bad = failing(slug, pending_ok=False, since=render.started)
     if bad:
         print("\n".join(bad))
         return 1

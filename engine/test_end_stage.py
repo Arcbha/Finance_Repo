@@ -57,3 +57,14 @@ def test_controller_facts_stage_is_the_one_call_pack_with_notes():
     st = next(s for s in produce.STAGES if s.name == "facts")
     cmd = " ".join(st.cmd)
     assert "trial_facts.py {slug} /dev/null --fresh" in cmd and "gift_nifty.py notes" in cmd and "notes.md" in st.outputs
+
+
+def test_an_old_audit_never_passes_a_new_render(tmp_path, monkeypatch):
+    import time
+    d = tmp_path / "studio/carousels/x"
+    d.mkdir(parents=True)
+    (d / "audit.txt").write_text(PENDING)
+    monkeypatch.setattr(produce_end, "ROOT", tmp_path)
+    assert produce_end.failing("x", since=time.time() + 5) == ["audit.txt was not written by this render (the render stopped before its audit)"]
+    (d / "audit.txt").write_text("")
+    assert produce_end.failing("x") == ["audit.txt is empty"]
