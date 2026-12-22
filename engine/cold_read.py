@@ -184,7 +184,7 @@ def combined(slug):
     try:
         import post_budget
         import editorial_coordinator
-        return post_budget.phase_on("7_blind_review") or slug in editorial_coordinator.config()["trial_slugs"]
+        return post_budget.phase_on("7_blind_review", slug) or slug in editorial_coordinator.config()["trial_slugs"]
     except (ImportError, OSError, ValueError, KeyError):
         return False
 
