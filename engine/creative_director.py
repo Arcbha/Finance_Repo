@@ -345,6 +345,7 @@ def problems(reply, slug):
         if missing:
             out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
                        "figures from the confirmed facts above, as written there")
+    out += edition_plan.cover_names(slug, reply)         # a company by its full name, before the pictures are bought
     import leaders                                       # test 15 (2026-12-22): options failed on this after Opus had answered
     d = ROOT / "studio/carousels" / slug
     ok, why = leaders.strategy(d, reply["strategy"])

@@ -155,7 +155,7 @@ answer replays it. Pictures and clips keep `*-sent.json` beside the file. `contr
   companies and rupee maths are asked for inside the one Sol plan; only what would block the audit buys a repair. **Off**:
   `controller.editions` is empty. Go-live: after a pre-market post finishes cleanly on the controller, list one edition, watch one
   post, then the next. After the cover pick a failure on these editions names its stage and waits for Retry; no planner starts.
-  Known limit: it does not fetch a leader's real photo, so a subject in `studio/leaders.json` goes to the planner before any call.
+  A subject in `studio/leaders.json` is built like any other: the cover call names the leader, `leaders.py record` fetches the photo.
 - **Scorecard** after every build (`build_now.py finish`): measured (session %, provider tokens), estimated (USD) and unavailable
   readings kept apart, in the request record and the run summary.
 - **Whole-post total** (`engine/post_cost.py <slug>`, 2026-12-23): every run, revision, cover pick and recovery of a post under one id,

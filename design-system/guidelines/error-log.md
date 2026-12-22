@@ -1321,3 +1321,14 @@ tests never showed it. Checks ran at the render that needed no picture.
 live test still finds goes into the rehearsal's inputs or into `engine/test_fresh_post.py`. A field a gate reads has a stage that
 writes it; a check that needs no picture runs before the purchase.
 **Check.** `engine/rehearse.py`, `engine/test_fresh_post.py`.
+
+## E-126 · 2026-12-23 · A run after the slide pictures bought the Opus cover call again
+**Symptom.** Offline rehearsal of brand-new midday and post-market posts: every run that started after the `art` stage ran `creative` again.
+**Cause.** `cover_build.finish` writes the cover's sentence into the HOOK line of notes.md. The `creative` stage reads notes.md and `art` did
+not declare it as an output, so `same_inputs` read our own edit as new facts. Every edition was affected, pre-market included.
+**Rule.** A stage declares every file it writes (`Stage.outputs`), or an earlier stage that reads the file is bought again.
+**Also found on brand-new posts.** `produce.atomic` failed when the post had no folder yet. A deep dive held back a dated event its source
+printed. The post-market index rows failed "Plain English" as sentences. "Full company names" failed the ticker tag the "Cover ticker" gate
+asks for (NSE: BELRISE), and a name set over two lines. A cover's short company name was only found after the pictures were bought: the
+cover call is now told, and its answer checked first. A subject in leaders.json no longer stops, because `leaders.py record` fetches the photo.
+**Check.** `test_edition_flow.py::test_the_art_stage_never_buys_the_cover_call_again`, `test_edition_plan.py::test_the_covers_company_name…`.
