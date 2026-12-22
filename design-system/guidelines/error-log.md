@@ -1271,6 +1271,10 @@ at 8. Checks: `engine/test_reserve_stories.py`, gate "Format slides".
   compared notes.md and cover-spec.json, which later steps rewrite (GIFT Nifty read again at the tap, the cover's HOOK, type fitting).
   Tests on premarket-2026-12-22 could not show it: that post has a job record and takes the studio's pick.
 - **Also:** slide 2's words were checked before the GIFT Nifty sentence went on (test 13: 54 of 50 words after a "valid" answer).
+- **Late, repeated or changed pick:** the loop stage wrote the clip into carousel.json without listing it, so a second tap (or any later
+  run) rendered, animated and reviewed the finished post again. Two different taps each built a whole post, and a retry of the older one
+  put its cover back. A changed cover kept the old cover's clip, and "Cover moves" passed on it. Now the latest tap wins
+  (`produce_end.wanted_pick`), the same tap again runs no paid stage, and a changed one redoes the cover, render, one clip and the review.
 - **Rule:** the controller starts the job record itself and a pick that cannot ask the editor fails; a file several steps write is never
   a reason to re-buy an earlier step; a slide's words are counted as they will be printed. Checks: `engine/test_live_pick.py`.
 
