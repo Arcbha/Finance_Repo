@@ -1,29 +1,30 @@
-**Input check**
-- Only `palette-seeds.jpg` could be read. `taste-sheet.jpg` and `recent.jpg` were not in the post folder.
-- Taste matching and freshness against recent posts are therefore **unchecked**. Compare the petal ground, the bangle and the silk with the last posts before buying the picture.
+## Idea
+Gold is a yo-yo. The world price drops it; the rupee is the string in an Indian hand.
 
-**The idea**
-- Gold slips, so a gold bangle slips. The chosen cover shows one ring sliding down fuchsia silk.
+## Why this picture tells the news
+- Spot gold is down 0.1%, a small slip. A yo-yo drops without crashing.
+- The string makes the second half of the claim visible: the dollar price is only part of what an Indian investor sees.
+- The picture does not say which way the rupee moved, because no verified fact gives that.
 
-**Why this picture tells the news**
-- A bangle is gold as Indian buyers know it, and it is also what borrowers pledge, so it links the price story to the Capri slides.
-- The fall is 0.1%, so the ring slides a little. Nothing breaks, crashes or burns.
+## Palette story
+- Aqua is the calm morning field, kept at full strength for the cover.
+- Gold is always the metal, never a ground or small text.
+- Plum is always the rupee or the Indian holder.
+- Green marks rises and red marks falls, only beside verified figures.
 
-**The palette story**
-- Petal pink is the cover field and appears nowhere else.
-- Gold and fuchsia are paint for objects, never text.
-- Crimson marks falls and risk. Green marks rises.
-- Slides 2–8 rotate paper, pistachio and periwinkle.
+## What each slide carries
+- 2: the yo-yo low on its string; $3,614.83 per ounce, down 0.1%, in red.
+- 3: the character echo (below); reserves up $3.45 billion to $702.04 billion, in green.
+- 4: the plum string looped around a small pile of pledged jewellery; gold loans about 46–48% of the loan book.
+- 5: a full spool of plum string for fresh capital; ₹3,500 crore as the hero figure.
+- 6: one gold disc cut into more slices, for a changed ownership share; ₹220 a share.
+- 7: the yo-yo beside a jewellery pouch, both on one string; keep the question open and forecast nothing.
+- 8: the yo-yo resting in the open palm, string wound; the follow line in ink.
 
-**What each later slide carries**
-- 2: the same bangle beside a plain price tag, for a dollar price paid in rupees.
-- 3: the bangle as character (see below), with $702.04 billion in green.
-- 4: the bangle resting in a lender's tray on fuchsia silk.
-- 5: a ring with about 46–48% of its band in gold, for the share of Capri's loan book.
-- 6: many small identical gold discs, for the new shares; ₹3,500 crore is the figure.
-- 7: the bangle back on the silk slope, tilted, with the risk word in crimson.
-- 8: the bangle at rest on flat silk, closing the series.
+## Slide-3 character echo
+The same hand and plum sleeve return, now winding a thick reel of plum string: India's stock of foreign money has grown. The yo-yo hangs small and still at the edge, leading to the question about lenders.
 
-**Slide-3 character echo**
-- The cover's bangle returns upright and steady on a rising fold of silk. It keeps the same metal, light and thickness, but now it points up because reserves rose.
-- Keep the caveat nearby: reserves are still more than $80 billion below their record high.
+## Guardrails
+- Same aqua-to-paper light, cord thickness and sleeve on every slide.
+- No coins, bangles in tins, bears, wrestlers or arches: those belong to recent posts.
+- If option a runs instead, the gold and plum ribbons replace the yo-yo and string, with the same colour meanings.

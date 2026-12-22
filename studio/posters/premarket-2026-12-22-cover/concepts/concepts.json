@@ -4,9 +4,9 @@
    "id": "a",
    "kind": "same-art",
    "from": "art",
-   "title": "One step down",
-   "idea": "A giant gold bangle has slipped a step down a pale stone staircase while a shopper watches from above. The price is lower, but only by a little.",
-   "beats": "Read the claim at upper left, follow the stairs down from the right, meet the tilted bangle, then the shopper looking at it.",
+   "title": "Two ribbons",
+   "idea": "An Indian dancer handles two ribbons at once: the gold one dips, the plum one is still in play. The gold price abroad is one ribbon; the rupee is the other.",
+   "beats": "Read the claim, follow the gold ribbon down, then find the plum ribbon in the dancer's other hand.",
    "html": "a.html",
    "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a.png",
    "builtBy": "cover_build",
@@ -17,9 +17,9 @@
    "id": "c",
    "kind": "wild",
    "from": "story",
-   "title": "Slipping on silk",
-   "idea": "A real gold bangle slides down a slope of fuchsia silk, the cloth of an Indian jewellery counter. The picture performs the verb in the claim.",
-   "beats": "The gold ring stops the eye, the silk leads it down to the two-word claim, and the dek gives the price and how low it is.",
+   "title": "Gold on a string",
+   "idea": "A polished gold yo-yo drops, but it hangs from a plum string held by an Indian hand. Gold slips abroad; the rupee is the string that decides how much of the drop is felt at home.",
+   "beats": "The gold yo-yo catches the eye, the string leads up to the hand, and the claim explains the string.",
    "html": "c.html",
    "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c.png",
    "builtBy": "cover_build",
@@ -28,5 +28,5 @@
   }
  ],
  "chosen": "c",
- "why": "The picture acts out the claim at a glance, the hero type is large enough for a phone feed, and one object on plain cloth is the more reliable image to generate and animate. The short slide also suits a 0.1% move."
+ "why": "The yo-yo explains the headline in one look: the gold goes down, and the string in an Indian hand matters. It leaves a clean text column, loops naturally and looks unlike the recent gold cover. Option a is closer to the editor's bookmark, but its ribbons need the claim to explain them."
 }

@@ -1,17 +1,21 @@
 {
   "step": "art",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "· c dek: art under the words (spread 0.08, edges 0.000) → base plate",
+    "COVER OPTIONS FAILED: poster.py concepts exit 1",
+    "✗ cover option c · headline occupies over 32% of the cover height; tighten the copy or type block"
+  ],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 26.8,
-      "rc": 0
+      "seconds": 6.5,
+      "rc": 1
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/cover-spec.json": "5ef64444043aabf2a9e06d7f9304ae41e7cb219f49e4424b249876e56b840b22"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/cover-spec.json": "e73ddbb17e1f61f8640582e53ef9bb69a5a535ce84d9178a9287454c838c7d85"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3"

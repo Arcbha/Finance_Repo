@@ -8,8 +8,13 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Edition copy — failed in 10 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** premarket-2026-12-22 — slide 1: missing explanation on render
-- **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares accounted for much of Friday's gains.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].dek` → Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
+
+## Type ladder — failed in 9 of the last 10 posts
+- **Last seen:** premarket-2026-12-22 — 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+- **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Cover moves — failed in 9 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
@@ -17,9 +22,14 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-18-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-19-cover/loop.mp4
 
+## Spacing — failed in 9 of the last 10 posts
+- **Last seen:** premarket-2026-12-22 — slide 1: tag→heading gap 26 px < 28 — “22 December · Open” → “Gold slips”  → the carousel's Spacing gate on slide 1: no overlaps, tag→heading 28, heading→body 32, hero→body 28, 72 px sides
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+- **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
+
 ## Follow accent — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
-- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" not found on the render
+- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (11, 107, 82) vs body (30, 85, 82), ΔE 19 < 25) — set it in the post's contrasting accent
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[3].chromeColors.brand` → #0F6E5C; `slides[3].chromeColors.swipeBg` → #E2F2EE; `slides[3].chromeColors.wmBg` → #E2F2EE; `slides[4].chromeColors.brand` → #0F6E5C
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #EEF0F1; `slides[2].follow3` → Follow The Rupee Magazine for how index changes move real stocks.
 
@@ -32,24 +42,13 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Follow visible — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
 - **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" not visible on the render
-- **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares outpaced the broad index.; `slides[1].palette.ground` → #EAF0F2; `slides[1].palette.type` → #0E2433; `slides[2].follow3[0]` → Follow The Rupee Magazine for the next US close and the open it sets.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[1].art` → A single gold bar resting on two paper currency notes, one crisp and flat, one g; `slides[1].blockFixed` → True; `slides[1].builtBy` → slide_build; `slides[1].chromeBy` → engine-pixels
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
 
 ## Header contrast (pixels) — failed in 8 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 - **Last seen:** evening-2026-12-21 — 1 “Swipe →” rgb(232, 89, 12) 1.9:1
 - **Cleared before** on premarket-2026-12-21 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #FFFFFF; `slides[0].chromeColors.swipeBg` → #3F6B3A; `slides[0].chromeColors.wm` → #000000
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
-
-## Type ladder — failed in 8 of the last 10 posts
-- **Needs:** only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-- **Last seen:** evening-2026-12-21 — slide 1: 32px 'Indian auto-parts maker ', 24px 'NSE: BELRISE'
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].chromeColors.brand` → #17191E; `slides[0].chromeColors.swipe` → #17191E; `slides[0].chromeColors.wm` → #17191E
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
-
-## Spacing — failed in 8 of the last 10 posts
-- **Last seen:** evening-2026-12-21 — spacing couldn't be measured: Error Page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
-- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
 
 ## Follow on slide 3 — failed in 8 of the last 10 posts
@@ -61,8 +60,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Headline + dek — failed in 8 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
 - **Last seen:** premarket-2026-12-22 — slide 1: the dek “For gold investors in India, a cheaper g” is not on the slide
-- **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares accounted for much of Friday's gains.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].dek` → Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
 
 ## Script rulebook — failed in 7 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure

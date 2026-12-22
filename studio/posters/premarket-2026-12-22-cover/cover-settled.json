@@ -3,13 +3,15 @@
   {
    "id": "a",
    "kind": "same-art",
-   "title": "One step down",
-   "idea": "A giant gold bangle has slipped a step down a pale stone staircase while a shopper watches from above. The price is lower, but only by a little.",
-   "beats": "Read the claim at upper left, follow the stairs down from the right, meet the tilted bangle, then the shopper looking at it.",
-   "alt": "Illustration of a large gold bangle tilted on the edge of a pale stone staircase, with a small shopper in a fuchsia sari watching from a higher step.",
+   "title": "Two ribbons",
+   "idea": "An Indian dancer handles two ribbons at once: the gold one dips, the plum one is still in play. The gold price abroad is one ribbon; the rupee is the other.",
+   "beats": "Read the claim, follow the gold ribbon down, then find the plum ribbon in the dancer's other hand.",
+   "alt": "Illustration of a dancer leaping on a pale aqua ground, a gold ribbon dipping from one hand and a plum ribbon curling up from the other.",
    "art": {
-    "prompt": "Flat gouache and screenprint illustration, vertical 4:5 poster. A broad pale periwinkle stone staircase descends diagonally from the middle of the right edge to the bottom left corner, filling only the lower right part of the picture. One oversized polished gold bangle, a plain thick ring as tall as a person, stands upright and slightly tilted on the edge of a step at the right, as if it has just slipped down one step. On a higher step at the far right edge a small Indian woman in a fuchsia sari watches it calmly, seen from the side. The whole upper left two thirds is a completely empty flat petal pink field, and the top band is empty flat petal pink across the full width. Broad matte shapes, crisp edges, one soft shadow tone, light paper grain, plum details. No text, no letters, no numbers, no logos, no flags.",
-    "ref": [],
+    "prompt": "Flat contemporary editorial illustration, portrait 4:5. One Indian dancer in a paper-white kurta and plum leggings, in a wide joyful sideways leap, whole figure visible, placed entirely in the lower 45 percent of the picture and centred. From the left hand a long broad gold ribbon dips down in one deep smooth curve toward the lower left. From the right hand a long plum ribbon curls upward in loops toward the right edge, staying in the lower half. Smooth rounded shapes, looping lines, few flat colours, soft grain shading. The entire upper half is completely empty plain flat pale aqua, no ribbon, no shadow, no texture there. Gold and plum are the only strong colours. No text, no letters, no logos, no numbers, no currency symbols, no flags.",
+    "ref": [
+     "studio/artwork/bm-20261128-191440-shots-42/01.jpg"
+    ],
     "size": "1280x1600",
     "position": "50% 50%"
    },
@@ -22,61 +24,102 @@
    },
    "claim": {
     "lines": [
-     "Gold *slips*",
-     "towards a",
-     "multi-week",
-     "low"
+     "Gold *slips* abroad,",
+     "rupee matters",
+     "at home"
     ],
     "x": 60,
     "y": 222,
-    "w": 600,
+    "w": 960,
     "size": 96,
     "ink": "type",
-    "emph": "accent_text"
+    "emph": "accent_text",
+    "plate": "base"
    },
    "dek": {
     "lines": [
-     "Global gold was down 0.1%",
-     "at $3,614.83 an ounce",
-     "early on Tuesday."
+     "For gold investors in India, a cheaper",
+     "global price tells only part of the story."
     ],
     "x": 60,
-    "y": 642,
-    "w": 590,
+    "y": 546,
+    "w": 960,
     "size": 44,
-    "ink": "type"
+    "ink": "type",
+    "plate": "base"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "gouache and screenprint illustration",
-     "kept": "nothing borrowed: no editor artwork was offered and the taste sheet was missing",
-     "fresh": "a person-sized bangle on a staircase, so the size of the slip can be seen as one step"
+     "medium": "flat grained editorial illustration",
+     "kept": "the dancing figure, the long looping ribbons and the open pale ground of the bookmark",
+     "fresh": "two ribbons with two jobs, gold dipping and plum rising; an Indian dancer; an aqua, gold and plum palette; the upper half left empty for type"
     },
     "artwork": {
-     "offered": [],
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
      "chose": null,
-     "why": "No editor artwork was offered, so this is an original Seedream picture.",
+     "why": "The ribbon dancer is the closest fit, but its figure and ribbons fill the frame, leaving no calm field for the claim, and its ribbons do not separate gold from the rupee. It works better as taste than as the base.",
      "taste": {
-      "from": null,
-      "took": "nothing: taste-sheet.jpg was not in the post folder"
+      "from": "20261128-191440-shots-42",
+      "took": "the dancer, the looping ribbon line, the pale open ground, and the editor's note about a portfolio dancing to the news"
      }
     }
    },
    "motion": {
-    "action": "The gold bangle rocks slowly forward and back on the edge of its step while the loose end of the shopper's sari lifts and settles, in a steady repeating cycle.",
-    "still": "The staircase, the pink field and all text stay still."
+    "action": "The gold ribbon dips and lifts in a slow wave while the plum ribbon ripples the opposite way, and the dancer's kurta hem flutters, in a steady repeating cycle.",
+    "still": "The label, claim and dek, the empty aqua upper half and the camera stay still."
    }
   },
   {
    "id": "c",
    "kind": "wild",
-   "title": "Slipping on silk",
-   "idea": "A real gold bangle slides down a slope of fuchsia silk, the cloth of an Indian jewellery counter. The picture performs the verb in the claim.",
-   "beats": "The gold ring stops the eye, the silk leads it down to the two-word claim, and the dek gives the price and how low it is.",
-   "alt": "Studio photograph of one plain gold bangle sliding down a sloping drape of fuchsia silk against a pale pink backdrop.",
+   "title": "Gold on a string",
+   "idea": "A polished gold yo-yo drops, but it hangs from a plum string held by an Indian hand. Gold slips abroad; the rupee is the string that decides how much of the drop is felt at home.",
+   "beats": "The gold yo-yo catches the eye, the string leads up to the hand, and the claim explains the string.",
+   "alt": "Photograph of a hand in a plum sleeve holding a polished gold yo-yo on a plum string against a pale aqua backdrop.",
    "art": {
-    "prompt": "Real studio still-life photograph, vertical 4:5. A smooth drape of fuchsia silk forms a slope across the upper half of the frame, falling from the upper right to the middle left, with a few soft folds. One plain, thick, polished gold bangle lies tilted halfway down the slope, slightly right of centre, large and sharp, with a shallow smooth track in the silk above it showing that it has slid down. The silk ends above the middle of the frame. The entire lower half is a completely empty, evenly lit petal pink seamless backdrop with no shadow or object in it. The top band of the frame is also empty pale petal pink backdrop. Large soft key light from the upper left, crisp contact shadow under the bangle, 85 mm lens, realistic metal reflections, fine film grain. No text, no letters, no numbers, no logos, no people, no hands.",
+    "prompt": "Real studio photograph, portrait 4:5, seamless plain pale aqua backdrop. On the far right side, an anonymous Indian adult hand in a plum cotton sleeve enters from the right edge at about one fifth of the way down the frame, palm down, a plum cord looped around the middle finger. The taut plum cord drops straight down to one large polished solid-gold yo-yo hanging in mid-air at about three quarters of the way down the frame, its round face turned to the camera, plain and unmarked, with one crisp highlight. The hand, cord and yo-yo all stay within the right third of the picture. The left two thirds and the whole top tenth are completely empty smooth aqua backdrop with no shadow. Large soft key light from upper left, 85 mm lens, sharp subject, natural skin texture, fine film grain. No face, no jewellery, no coins, no text, no letters, no logos, no numbers, no currency symbols.",
     "ref": [],
     "size": "1280x1600",
     "position": "50% 50%"
@@ -84,55 +127,62 @@
    "label": {
     "text": "22 December · Open",
     "x": 60,
-    "y": 790,
+    "y": 150,
     "size": 28,
-    "ink": "black"
+    "ink": "type_soft"
    },
    "claim": {
     "lines": [
-     "Gold *slips*"
+     "Gold *slips*",
+     "abroad,",
+     "rupee matters",
+     "at home"
     ],
     "x": 60,
-    "y": 858,
-    "w": 960,
-    "size": 160,
+    "y": 190,
+    "w": 620,
+    "size": 88,
     "ink": "type",
-    "emph": "black"
+    "emph": "accent_text",
+    "plate": "base"
    },
    "dek": {
     "lines": [
-     "Down 0.1% at $3,614.83 an ounce, near",
-     "its lowest in nearly three weeks."
+     "For gold investors in India, a cheaper",
+     "global price tells only part of the story."
     ],
     "x": 60,
-    "y": 1056,
-    "w": 900,
+    "y": 1020,
+    "w": 700,
     "size": 44,
-    "ink": "type"
+    "ink": "type",
+    "plate": "scrim"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "studio still-life photograph",
-     "kept": "nothing borrowed: no editor artwork was offered and the taste sheet was missing",
-     "fresh": "gold shown as worn jewellery in motion on silk, in place of bars, coins or a price chart"
+     "medium": "studio photograph of one object on a seamless colour field",
+     "kept": "one clear subject on one flat colour, as in the editor's single-subject posters",
+     "fresh": "a gold yo-yo as the falling price and a plum string as the rupee; neither appears on the recent sheet"
     },
     "artwork": {
-     "offered": [],
+     "offered": [
+      "20261128-191440-shots-42"
+     ],
      "chose": null,
-     "why": "No editor artwork was offered, so this is an original photographic scene.",
+     "why": "The wild option needs its own real-object photograph; no offered artwork shows gold falling while something at home holds it.",
      "taste": {
-      "from": null,
-      "took": "nothing: taste-sheet.jpg was not in the post folder"
+      "from": "20261127-122411-shots",
+      "took": "the single white hen on a flat blue field: one subject, one colour, plenty of air"
      }
     }
    },
    "motion": {
-    "action": "The gold bangle slides a short way down the silk, slows in a fold and eases back to its start as the cloth ripples beneath it, in a steady repeating cycle.",
-    "still": "The pink backdrop, the lower half of the frame and all text stay still."
+    "action": "The gold yo-yo spins down to the end of its plum string and climbs partway back up toward the hand, in a steady repeating cycle.",
+    "still": "The label, claim and dek, the aqua backdrop, the sleeve and the camera stay still; the hand gives only a slight wrist flick."
    }
   }
  ],
  "chosen": "c",
- "why": "The picture acts out the claim at a glance, the hero type is large enough for a phone feed, and one object on plain cloth is the more reliable image to generate and animate. The short slide also suits a 0.1% move."
+ "why": "The yo-yo explains the headline in one look: the gold goes down, and the string in an Indian hand matters. It leaves a clean text column, loops naturally and looks unlike the recent gold cover. Option a is closer to the editor's bookmark, but its ribbons need the claim to explain them."
 }

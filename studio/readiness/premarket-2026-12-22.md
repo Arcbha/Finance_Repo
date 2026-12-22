@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-22 · 2026-12-22T18:49+05:30
+# Readiness · premarket-2026-12-22 · 2026-12-22T19:35+05:30
 
 **partial optimisation trial** · model calls for this report: 0
 
-Deployed: `9abd5765` build-now: running build-20261222-184542-premarket-2026-12-22 (2026-12-22T18:48:41+05:30)
+Deployed: `602949b9` build-now: running build-20261222-193111-premarket-2026-12-22 (2026-12-22T19:34:09+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)

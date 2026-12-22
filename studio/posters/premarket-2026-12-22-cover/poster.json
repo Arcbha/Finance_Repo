@@ -36,25 +36,27 @@
  "coverTest": {
   "mode": "own",
   "language": {
-   "medium": "studio still-life photograph",
-   "kept": "nothing borrowed: no editor artwork was offered and the taste sheet was missing",
-   "fresh": "gold shown as worn jewellery in motion on silk, in place of bars, coins or a price chart"
+   "medium": "studio photograph of one object on a seamless colour field",
+   "kept": "one clear subject on one flat colour, as in the editor's single-subject posters",
+   "fresh": "a gold yo-yo as the falling price and a plum string as the rupee; neither appears on the recent sheet"
   },
   "artwork": {
-   "offered": [],
+   "offered": [
+    "20261128-191440-shots-42"
+   ],
    "chose": null,
-   "why": "No editor artwork was offered, so this is an original photographic scene.",
+   "why": "The wild option needs its own real-object photograph; no offered artwork shows gold falling while something at home holds it.",
    "taste": {
-    "from": null,
-    "took": "nothing: taste-sheet.jpg was not in the post folder"
+    "from": "20261127-122411-shots",
+    "took": "the single white hen on a flat blue field: one subject, one colour, plenty of air"
    }
   },
   "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c-x2160.png"
  },
  "motion": {
   "engine": "seedance",
-  "action": "The gold bangle slides a short way down the silk, slows in a fold and eases back to its start as the cloth ripples beneath it, in a steady repeating cycle.",
-  "still": "The pink backdrop, the lower half of the frame and all text stay still."
+  "action": "The gold yo-yo spins down to the end of its plum string and climbs partway back up toward the hand, in a steady repeating cycle.",
+  "still": "The label, claim and dek, the aqua backdrop, the sleeve and the camera stay still; the hand gives only a slight wrist flick."
  },
  "chosenOption": "c",
  "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c.png"

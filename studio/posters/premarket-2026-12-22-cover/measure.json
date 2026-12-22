@@ -6,8 +6,8 @@
    "px": 28,
    "l": 60,
    "r": 352,
-   "t": 790,
-   "b": 824,
+   "t": 150,
+   "b": 184,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -20,12 +20,48 @@
   },
   {
    "role": "headline",
-   "text": "Gold slips",
-   "px": 160,
-   "l": 60,
-   "r": 1020,
-   "t": 858,
-   "b": 1018,
+   "text": "Gold slips abroad,",
+   "px": 96,
+   "l": 72,
+   "r": 1008,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "rupee matters",
+   "px": 96,
+   "l": 72,
+   "r": 1008,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "at home",
+   "px": 96,
+   "l": 72,
+   "r": 1008,
+   "t": 414,
+   "b": 510,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -38,12 +74,12 @@
   },
   {
    "role": "copy",
-   "text": "Down 0.1% at $3,614.83 an ounce, near",
+   "text": "For gold investors in India, a cheaper",
    "px": 44,
    "l": 60,
-   "r": 960,
-   "t": 1056,
-   "b": 1109,
+   "r": 760,
+   "t": 1020,
+   "b": 1126,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -56,12 +92,12 @@
   },
   {
    "role": "copy",
-   "text": "its lowest in nearly three weeks.",
+   "text": "global price tells only part of the story.",
    "px": 44,
    "l": 60,
-   "r": 960,
-   "t": 1109,
-   "b": 1162,
+   "r": 760,
+   "t": 1126,
+   "b": 1232,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -91,20 +127,44 @@
  ],
  "title": [
   {
-   "l": 60,
-   "r": 437.015625,
-   "t": 841,
-   "b": 1035,
+   "l": 72,
+   "r": 297.609375,
+   "t": 212,
+   "b": 328,
    "family": "Inter",
-   "bridge": 7.49
+   "bridge": 4.5
   },
   {
-   "l": 437.015625,
-   "r": 789.03125,
-   "t": 841,
-   "b": 1035,
+   "l": 297.609375,
+   "r": 508.21875,
+   "t": 212,
+   "b": 328,
    "family": "Inter",
-   "bridge": 7.49
+   "bridge": 4.5
+  },
+  {
+   "l": 508.21875,
+   "r": 871.1875,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 72,
+   "r": 703.5625,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 72,
+   "r": 432.84375,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": 4.5
   }
  ],
  "readerIssues": []

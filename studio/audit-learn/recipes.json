@@ -615,17 +615,6 @@
  ],
  "Type ladder": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:10:01Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T16:50:29Z",
@@ -774,6 +763,17 @@
      "path": "slides[5].medium",
      "from": "document",
      "to": "editor-art"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22-cover",
+   "kind": "poster",
+   "at": "2026-12-22T14:10:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -2943,29 +2943,6 @@
  ],
  "Spacing": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T04:18:39Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].fact",
-     "from": "Nvidia +11% on 17 Dec (Mint/Reuters); chip stocks extended 2 days of gains.",
-     "to": "Nvidia +11% on 17 Dec (Mint/Reuters); 11% gain, chip stocks extended 2 days of g"
-    },
-    {
-     "path": "slides[3].who",
-     "from": "memory-chip holders",
-     "to": "memory-chip stock holders"
-    },
-    {
-     "path": "slides[6].who",
-     "from": "India",
-     "to": "importers and travellers"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T00:54:47Z",
@@ -3063,6 +3040,17 @@
      "path": "slides[5].medium",
      "from": "document",
      "to": "editor-art"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22-cover",
+   "kind": "poster",
+   "at": "2026-12-22T14:10:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -6783,64 +6771,6 @@
  ],
  "Follow visible": [
   {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-19T00:50:58Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[3].chromeColors.brand",
-     "from": "#AE3426",
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[3].chromeColors.swipeBg",
-     "from": "#F9FAFC",
-     "to": "#E2F2EE"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": "#F9FAFC",
-     "to": "#E2F2EE"
-    },
-    {
-     "path": "slides[4].chromeColors.brand",
-     "from": "#AE3426",
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[4].chromeColors.swipeBg",
-     "from": "#F9FAFC",
-     "to": "#EEE8F6"
-    },
-    {
-     "path": "slides[4].chromeColors.wmBg",
-     "from": "#F9FAFC",
-     "to": "#EEE8F6"
-    },
-    {
-     "path": "slides[5].chromeColors.brand",
-     "from": "#AE3426",
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[6].chromeColors.brand",
-     "from": "#AE3426",
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[6].chromeColors.swipeBg",
-     "from": "#F9FAFC",
-     "to": "#EEE8F6"
-    },
-    {
-     "path": "slides[6].chromeColors.wmBg",
-     "from": "#F9FAFC",
-     "to": "#EEE8F6"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T08:49:26Z",
@@ -7002,6 +6932,74 @@
      "path": "slides[1].motif",
      "from": null,
      "to": "Gold bar on two currency notes"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T14:12:28Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": "#E3A92B",
+     "to": "#F2B51D"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#A3163F",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#5E4766",
+     "to": "#3D5560"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FCFAFD",
+     "to": "#F7FBFC"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FCFAFD",
+     "to": "#F7FBFC"
     }
    ]
   }
@@ -8213,29 +8211,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-19T01:11:45Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].dek",
-     "from": "If you hold IT stocks: the IT sector ended a six-day slide and helped the Nifty ",
-     "to": "If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50."
-    },
-    {
-     "path": "slides[2].heading",
-     "from": "IT stocks rose for the first time in seven sessions",
-     "to": "Nifty IT stocks rose for the first time in seven sessions"
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "Investors who bought Atomberg shares at ₹127 saw ₹178.07 at the close of its fir",
-     "to": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T09:11:52Z",
@@ -8349,6 +8324,74 @@
      "path": "slides[0].dek",
      "from": "For gold buyers, Tuesday began with a softer global gold price.",
      "to": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T14:12:28Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": "#E3A92B",
+     "to": "#F2B51D"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#A3163F",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#5E4766",
+     "to": "#3D5560"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FCFAFD",
+     "to": "#F7FBFC"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FCFAFD",
+     "to": "#F7FBFC"
     }
    ]
   }
@@ -8747,19 +8790,6 @@
  ],
  "Edition copy": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T18:21:35Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[4].dek",
-     "from": "Each loan is a bigger share of its gold when gold falls, so lenders' cushion get",
-     "to": "A bigger share of gold backs each loan when gold falls, so lenders' cushion thin"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T04:20:39Z",
@@ -8858,6 +8888,74 @@
      "path": "slides[0].dek",
      "from": "For gold buyers, Tuesday began with a softer global gold price.",
      "to": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T14:12:28Z",
+   "changed": 56,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[0].palette.accent",
+     "from": "#E3A92B",
+     "to": "#F2B51D"
+    },
+    {
+     "path": "slides[0].palette.ground",
+     "from": "#F8D0DE",
+     "to": "#BDEBF2"
+    },
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#A3163F",
+     "to": "#B3261E"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#5E4766",
+     "to": "#3D5560"
+    },
+    {
+     "path": "slides[1].chromeColors.swipeBg",
+     "from": "#FCFAFD",
+     "to": "#F7FBFC"
+    },
+    {
+     "path": "slides[1].chromeColors.wm",
+     "from": "#2B1433",
+     "to": "#10242B"
+    },
+    {
+     "path": "slides[1].chromeColors.wmBg",
+     "from": "#FCFAFD",
+     "to": "#F7FBFC"
     }
    ]
   }
