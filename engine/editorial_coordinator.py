@@ -531,7 +531,9 @@ def figure_problems(k, slide, fact, key):
     return list(dict.fromkeys(out))
 
 
-SOFT = re.compile(r"tell the same story|the dek repeats its headline|^house style: ")
+# "tell the same story" is hard again (test 18, 2026-12-22: the soft pass let slides 4 and 6 both tell the Vedanta buyback, and
+# the Sonnet review then failed the post after every picture was bought)
+SOFT = re.compile(r"the dek repeats its headline|^house style: ")
 
 
 def validate(plan, n, notes, slug="", skeleton=None):
