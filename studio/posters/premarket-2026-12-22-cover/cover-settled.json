@@ -17,7 +17,8 @@
     "text": "22 December · Open",
     "x": 60,
     "y": 150,
-    "size": 28
+    "size": 28,
+    "ink": "black"
    },
    "claim": {
     "lines": [
@@ -84,7 +85,8 @@
     "text": "22 December · Open",
     "x": 60,
     "y": 790,
-    "size": 28
+    "size": 28,
+    "ink": "black"
    },
    "claim": {
     "lines": [
@@ -95,7 +97,7 @@
     "w": 960,
     "size": 160,
     "ink": "type",
-    "emph": "accent_text"
+    "emph": "black"
    },
    "dek": {
     "lines": [
