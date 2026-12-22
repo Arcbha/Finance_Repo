@@ -1273,3 +1273,12 @@ at 8. Checks: `engine/test_reserve_stories.py`, gate "Format slides".
 - **Also:** slide 2's words were checked before the GIFT Nifty sentence went on (test 13: 54 of 50 words after a "valid" answer).
 - **Rule:** the controller starts the job record itself and a pick that cannot ask the editor fails; a file several steps write is never
   a reason to re-buy an earlier step; a slide's words are counted as they will be printed. Checks: `engine/test_live_pick.py`.
+
+## E-122 · 2026-12-23 · The cover call was the largest cost of a post, and half of it was avoidable
+**Symptom.** Test 15 of premarket-2026-12-22: Opus used 58,385 of the run's ~80,000 text-model tokens. Call 1 took 6 requests, because it
+opened its three sheets with the Read tool. Call 2 (14,205 tokens) only took "#C9C0F7" out of two picture prompts.
+**Cause.** A hex in a prompt was a check for the model to fix, not for code; a repair had to write the whole answer again.
+**Rule.** What code can settle never costs a call: `creative_director.named_inks` turns palette hexes into token names and drops a hex that
+sits beside its colour word (every post). Switch `13_lean_creative` (test slug only until measured): sheets travel inside the message,
+one request, and a repair returns only the changed parts, laid over the answer and checked again as a whole.
+**Check.** `engine/test_lean_creative.py`; `python3 engine/run_report.py <run>` shows requests and tokens per stage.
