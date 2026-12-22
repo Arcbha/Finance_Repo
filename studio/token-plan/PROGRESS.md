@@ -34,7 +34,12 @@ Rules while working:
       gate the final audit passed (Edition copy 4 both/0 preflight-only, Follow on slide 3 2/0, Script rulebook 3/0),
       so carousel.py now refuses a full render past them as it does past a figure problem; "couldn't be checked"
       never blocks; CAROUSEL_COPY_GATE=off renders anyway. Merged (PR #406) after premarket-2026-12-22 finished (not mid-trial).
-- [ ] S5c Type ladder (94), Spacing (67), Headline + dek (48): set by slide_build/grammar.css at build, not fixed after
+- [x] S5c Type ladder: every "Type ladder" fail from 19 Dec was slide 1, the cover (88/100/112/34 px), set by the
+      poster-artist but checked only by the carousel audit, where slide workers can't fix it (postmarket-2026-12-18: 33
+      audit runs). poster.py's audit now runs the same ladder on carousel covers from 2026-12-22, so the artist clears it
+      in its own render loop. On the last 8 covers it flags exactly the 6 the carousel audit failed.
+- [ ] S5d Spacing (67) and Headline + dek (48): mostly slide 1 too (safe area, tag→heading gap, dek of 20+ words);
+      check whether the cover's poster audit or cover_quality already measures them, else add them there the same way
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
 - [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents
 - [ ] S8 menus and the flow reel structured (one fetch in Python, one model call), no Flash shell loop
