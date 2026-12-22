@@ -186,18 +186,35 @@ def need_line(slug):
 UA = {"User-Agent": "rm-studio/1.0 (carousel engine)"}
 
 
-def wiki_photo(person):
-    """(image URL, page URL) of the person's lead picture on Wikipedia, or (None, None) — no model call, no key"""
+def wiki_photo(person, business=""):
+    """(image URL, page URL) of the person's lead picture on Wikipedia, or (None, None) — no model call, no key. The page of
+    the name first; a disambiguation page or no picture → a search for "<person> <business>" (test 17, 2026-12-22: "Anil
+    Agarwal" alone is a disambiguation page, so no photo was found and the Business face gate failed)."""
     import urllib.parse
     import urllib.request
-    t = urllib.parse.quote(bare(person).replace(" ", "_"))
+
+    def get(url):
+        return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read())
     try:
-        req = urllib.request.Request(f"https://en.wikipedia.org/api/rest_v1/page/summary/{t}", headers=UA)
-        j = json.loads(urllib.request.urlopen(req, timeout=20).read())
-    except Exception:                                    # noqa: BLE001 — the caller records "none" with the reason
-        return None, None
-    img = (j.get("originalimage") or j.get("thumbnail") or {}).get("source")
-    return img, (j.get("content_urls") or {}).get("desktop", {}).get("page")
+        j = get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(bare(person).replace(" ", "_")))
+        img = (j.get("originalimage") or j.get("thumbnail") or {}).get("source")
+        if img and j.get("type") != "disambiguation":
+            return img, (j.get("content_urls") or {}).get("desktop", {}).get("page")
+    except Exception:                                    # noqa: BLE001 — fall through to the search
+        pass
+    try:
+        q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrlimit": 5,
+                                    "gsrsearch": f"{bare(person)} {business}".strip(), "prop": "pageimages|info",
+                                    "piprop": "original", "inprop": "url"})
+        pages = sorted((get("https://en.wikipedia.org/w/api.php?" + q).get("query") or {}).get("pages", {}).values(),
+                       key=lambda p: p.get("index", 99))
+        surname = bare(person).split()[-1].lower()
+        for p in pages:
+            if (p.get("original") or {}).get("source") and surname in p.get("title", "").lower():
+                return p["original"]["source"], p.get("fullurl")
+    except Exception:                                    # noqa: BLE001 — the caller says no photo was found
+        pass
+    return None, None
 
 
 def record(slug, fetch=wiki_photo):
@@ -229,8 +246,12 @@ def record(slug, fetch=wiki_photo):
             continue                                     # named only in the notes (a fact no slide uses)
         named = [face_name(f) for f in g["faces"] if bare(face_name(f)).lower() in plan.lower()]
         person = (named or suggest(read(d / "notes.md") + json.dumps(slides[n - 1]), g)[0])[0]
-        img, page = fetch(person)
+        try:
+            img, page = fetch(person, g["name"])
+        except TypeError:                                # a one-argument fetch (tests)
+            img, page = fetch(person)
         if not img:
+            print(f"no photo found for {person} ({g['name']})", file=sys.stderr)
             continue
         import subprocess
         import urllib.request
