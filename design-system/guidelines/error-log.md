@@ -1285,6 +1285,15 @@ facts, so two facts from one article passed as two stories. `engine/reserve_stor
 ranked articles in one extra DeepSeek call (new keys, old rows untouched), then allows a 7 or 6 slide pre-market post; post-market stays
 at 8. Checks: `engine/test_reserve_stories.py`, gate "Format slides".
 
+## E-121 · 2026-12-23 · Midday and evening still ran as agent loops; one failure after the cover pick re-read the whole post
+- Symptom: midday-2026-12-21 made 835 DeepSeek requests (386 for facts, plan and copy). evening-2026-12-21's step after the cover pick
+  used 22.4M Sol tokens in 81 tool calls. A post-market post on the controller would have read the morning's stories.
+- Cause: the controller only knew the pre-market's start (candidates.json, a roundup), and anything it could not finish went to a
+  planner, also when only code-run stages were left. `fact_pack.candidate_urls` read `candidates.json` for every edition.
+- Rule: an edition differs in its start, never in a copy of the stages (`engine/edition_flow.py`). After the cover pick a failure on
+  those editions stops with its stage named; Retry continues there. A rule the plan can meet is asked for in the plan call.
+- Check: `engine/test_edition_flow.py`, `engine/test_edition_plan.py`.
+
 ## E-122 · 2026-12-23 · The cover call was the largest cost of a post, and half of it was avoidable
 **Symptom.** Test 15 of premarket-2026-12-22: Opus used 58,385 of the run's ~80,000 text-model tokens. Call 1 took 6 requests, because it
 opened its three sheets with the Read tool. Call 2 (14,205 tokens) only took "#C9C0F7" out of two picture prompts.

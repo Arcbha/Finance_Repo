@@ -37,7 +37,8 @@ def hold_slugs(r: dict | None = None) -> set[str]:
 
 
 def hold(slug: str) -> bool:
-    return bool(slug) and slug in hold_slugs()
+    import edition_flow
+    return bool(slug) and (slug in hold_slugs() or edition_flow.on(slug))
 
 
 # what the engine's own callers print when the provider, not the work, was the problem. A refused key, a content refusal, a failing

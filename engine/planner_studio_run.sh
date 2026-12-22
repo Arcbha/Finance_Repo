@@ -63,9 +63,9 @@ fi
 
 trial=0
 if python3 engine/provider_ready.py hold "${SLUG:-}"; then trial=1; fi
-# Only marked pre-market tests on the controller allowlist. A production request on the same slug is unchanged.
+# Only marked tests on the controller allowlist, any edition. A production request on the same slug is unchanged.
 isolated=0
-if [ "$trial" = 1 ] && [[ "${SLUG:-}" == premarket-* ]]; then
+if [ "$trial" = 1 ]; then
   isolated=$(python3 - "$SLUG" "studio/schedule/build/$REQ.json" <<'PYTEST'
 import json, sys
 from pathlib import Path
@@ -207,6 +207,10 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
   elif park_controller "$tmp/controller.txt"; then
     cat "$tmp/controller.txt"
+  elif python3 engine/edition_flow.py after-pick "${SLUG:-}"; then
+    # the cover is picked, so only code-run stages are left: a planner started here re-read the whole post (evening-2026-12-21:
+    # 22.4M Sol tokens, 81 tool calls). The run ends with the failed stage named; Retry continues from that stage (E-121).
+    tee "$tmp/result.txt" < "$tmp/controller.txt"; rc=1; who=controller; order=
   else
     cat "$tmp/controller.txt"
     printf '\n\nCONTROLLER REPORT (code already ran these stages; continue from the first one not done, never redo a done one):\n%s\n' \

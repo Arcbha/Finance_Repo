@@ -1,0 +1,270 @@
+"""engine/edition_plan.py — what a midday, evening or post-market plan carries beyond the shared one (2026-12-23).
+
+engine/editorial_coordinator.py plans every edition in one call and engine/creative_director.py makes every cover in one call. Both
+ask this file for the lines, checks and fields of the editions engine/edition_flow.py runs; for any other post every function
+returns nothing, so their prompts and checks stay as they were.
+
+A deep dive (midday, evening) tells ONE subject in a story shape (studio/SHAPES.md). Its audit has two tiers (studio/gates.json):
+  blocking   the companies by their full names, no resting headline, no outline label, the ticker on a stock post's cover.
+             Checked here, before the cover and the pictures are paid for.
+  taste      the shape, slide kinds, open lines, insight, rupee maths. Asked for in the plan and sent back only together with a
+             repair that is needed anyway: taste alone never buys another planner call.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MISSED = "house style: "           # the mark of a taste line
+
+DEEP_RULES = """
+THIS IS A DEEP DIVE ON ONE SUBJECT: {subject}
+The angle: {angle}
+{context}
+These rules replace the roundup and pre-market rules above:
+- Every slide is about this one subject and adds a layer: 2 the number that makes it matter, 3 what happened, 4 how it works,
+  5 what most coverage missed, 6 the evidence (history, peers, trend), 7 what it means and what to watch, with dates.
+- "picks" are the 3-6 facts the post stands on. A fact may carry two slides when each prints different figures from it.
+- Pick a story shape and follow its spine: {shapes}. Resting, do not use: {resting}.
+- Every company by a name of two words or more, everywhere, the caption too ("Kalyan Jewellers", never "Kalyan").
+- No headline that counts ("Three reasons", "Watch two dates"). No outline words as a headline or label ("The twist", "What to watch").
+Add to the JSON object:
+ "deep": {{"lens": "<{lenses}>", "shape": "<shape>", "shapeWhy": "<why this story fits it, one line>",
+   "companies": ["<each listed company the post names, its full listed name>"],
+   "effect": {{"slide": n, "text": "<the words on that slide that say what it does to profit, margins, earnings or funding costs>"}},
+   "insight": {{"line": "<the non-obvious point>", "slide": <2 or 3>}},
+   "dinnerNumber": {{"text": "<the one figure a reader repeats tonight, as printed on its slide>", "slide": n}},
+   "rupeeMaths": {{"text": "<a line with ₹, as printed on its slide>", "slide": n}},
+   "screenshot": {{"slide": n, "why": "<why this slide stands alone when forwarded>"}}}}
+and to every slide from 2 to 7:
+   "kind": "<{kinds}>" (what the slide is; neighbours differ, at least 4 kinds in the post),
+   "openLine": "<slides 2-5: the last sentence printed on this slide, one only the next slide answers>",
+   "pays": "<how this slide answers the one before it, one clause; never printed>".
+"""
+
+CLOSE_RULES = """
+SLIDE 2 IS THE CLOSE: cite {key}. The engine prints its three rows (Nifty 50, Sensex, Bank Nifty, each "vs open") from exchange
+data. Write "block": "rows" and no rows; its heading and dek say what the session did and to whom, with one of {key}'s figures and
+{room} words at most between them. No other slide prints an index level. A price in the facts from before 15:30 is an intraday price, never a close.
+"""
+
+
+def flow():
+    import edition_flow
+    return edition_flow
+
+
+def asks(slug):
+    """this post's plan carries the deep-dive part"""
+    f = flow()
+    return f.deep(slug) and f.on(slug)
+
+
+def closing(slug):
+    f = flow()
+    return f.parse(slug)[0] == "postmarket" and f.on(slug) and bool(f.moves(slug))
+
+
+def room():
+    """the words left for slide 2's heading and dek beside its three rows ("Nifty 50 25,728.55 +0.41% vs open")"""
+    import carousel
+    return carousel.LIMITS["explain_words"] - 3 * 6
+
+
+def subject(slug):
+    f = flow()
+    return f.read(f.folder(slug) / "subject.json")
+
+
+def shapes():
+    return flow().read(ROOT / "studio/shapes.json")
+
+
+def earlier(slug, n, deep_only=False):
+    """the n posts before this one, newest first, as the audit's shape gates read them"""
+    from carousel import same_post
+    from grammar import post_date
+    f, rows = flow(), []
+    for p in (ROOT / "studio/carousels").glob("*/carousel.json"):
+        name = p.parent.name
+        if same_post(name, slug) or (deep_only and not f.deep(name)):
+            continue
+        spec = f.read(p)
+        day = post_date(name, spec)
+        if day <= post_date(slug, {}) and spec.get("slides") and (spec.get("shape") or not deep_only):
+            rows.append((day, name, spec))
+    return [spec for _, _, spec in sorted(rows, key=lambda r: r[:2], reverse=True)[:n]]
+
+
+def resting(slug):
+    return {s["shape"] for s in earlier(slug, shapes().get("rest", 3), deep_only=True)} & set(shapes()["shapes"])
+
+
+def scaffold(text):
+    """an outline label ("The twist", "What to watch")"""
+    t = str(text or "").replace("*", "").strip()
+    return bool(t) and any(re.search(p, t, re.I) for p in shapes().get("bannedKickers") or [])
+
+
+# ---------------------------------------------------------------- the plan call
+
+def format_note(slug):
+    return " Slide 2 holds the engine's own index rows." if closing(slug) else ""
+
+
+def rules(slug):
+    if closing(slug):
+        return CLOSE_RULES.format(key=flow().KEY, room=room())
+    if not asks(slug):
+        return ""
+    sub, sh = subject(slug), shapes()
+    rest = resting(slug)
+    s = sub.get("session") or {}
+    context = []
+    if s.get("market_open"):
+        context.append("The market is still open: today's prices are intraday, never a close.")
+    if s.get("closed_day"):
+        context.append(f"Today is a closed day. Prices are from {s.get('session')}, never \"today's move\".")
+    if sub.get("note"):
+        context.append(f"The editor's note, follow it: {sub['note']}")
+    return DEEP_RULES.format(
+        subject=sub.get("subject", ""), angle=sub.get("angle") or "explain what happened, how it works and what it changes",
+        context="\n".join(context), resting=", ".join(sorted(rest)) or "none", lenses=sub.get("lens") or "stock|sector|macro",
+        shapes="; ".join(f"{k} ({v['spine']})" for k, v in sh["shapes"].items() if v["for"] == "deep dive" and k not in rest),
+        kinds="|".join(sh["kinds"]))
+
+
+def lines(slide):
+    """every printed line of a planned slide"""
+    import grammar
+    return [str(x).replace("*", "") for x in grammar.words_of([slide.get(k) for k in ("heading", "dek", "rows", "items", "bullets", "copy")])]
+
+
+def on_slide(plan, part):
+    """a planned line really stands on the slide it names"""
+    n, text = part.get("slide"), str(part.get("text") or "").replace("*", "").strip()
+    slides = plan["slides"]
+    return bool(text) and isinstance(n, int) and 1 <= n <= len(slides) and text in " ".join(lines(slides[n - 1]))
+
+
+def check(slug, plan, found):
+    """`found` (the shared checks) plus this edition's own"""
+    if closing(slug) and len(plan.get("slides") or []) > 1:
+        s, out = plan["slides"][1], []
+        if s.get("cite") != flow().KEY:
+            out.append(f"slide 2: cite {flow().KEY}, the session's closes")
+        said = f"{s.get('heading', '')} {s.get('dek', '')}"
+        if len(said.split()) > room():
+            out.append(f"slide 2: heading and dek are {len(said.split())} words, {room()} at most beside the three index rows")
+        return found + out
+    if not asks(slug):
+        return found
+    if not isinstance(plan.get("deep"), dict):
+        return found + ["deep: the deep-dive part is missing"]
+    must = found + blocking(slug, plan)
+    return must + ([MISSED + x for x in taste(slug, plan)] if must else [])
+
+
+def blocking(slug, plan):
+    from carousel import short_names
+    deep, slides, out = plan["deep"], plan["slides"], []
+    lens = subject(slug).get("lens")
+    if deep.get("lens") not in ("stock", "sector", "macro") or (lens and deep["lens"] != lens):
+        out.append(f"deep: lens must be {lens or 'stock, sector or macro'}")
+    if deep.get("lens") == "stock" and not subject(slug).get("ticker"):
+        out.append("deep: no NSE symbol is known for this subject, so lens is sector or macro")
+    names = [c for c in deep.get("companies") or [] if isinstance(c, str) and c.strip()]
+    if deep.get("lens") == "stock" and not names:
+        out.append("deep: companies must hold the company's full listed name")
+    said = [(s["n"], x) for s in slides for x in lines(s)]
+    out += [x.replace("slide caption", "caption", 1) for x in short_names(names, said, str(plan.get("caption") or ""))]
+    out += [f"slide {n}: \"{x}\" is an outline label, say what happened" for n, x in said if scaffold(x)]
+    heads = {s["n"]: str(s.get("heading") or "").replace("*", "").strip() for s in slides}
+    for rule in shapes().get("headlineRest") or []:
+        pat = re.compile(rule["pattern"], re.I)
+        used = any(pat.search(str(s.get("heading") or s.get("title") or "").strip()) for o in earlier(slug, rule["rest"]) for s in o["slides"])
+        mine = [n for n, h in heads.items() if pat.search(h)]
+        out += [f"slide {n}: the counting headline \"{heads[n]}\" is resting, name the fact instead" for n in (mine if used else mine[1:])]
+    return out
+
+
+def taste(slug, plan):
+    deep, slides, sh, out = plan["deep"], plan["slides"], shapes(), []
+    body = slides[1:-1]
+    allowed = [k for k, v in sh["shapes"].items() if v["for"] == "deep dive"]
+    if deep.get("shape") not in allowed or deep["shape"] in resting(slug) or not deep.get("shapeWhy"):
+        out.append("deep: a shape that is not resting, and shapeWhy")
+    kinds = [s.get("kind") for s in body]
+    if any(k not in sh["kinds"] for k in kinds) or any(a == b for a, b in zip(kinds, kinds[1:])) or len(set(kinds)) < 4:
+        out.append("deep: every slide from 2 has a kind from the list, neighbours differ, at least 4 kinds")
+    for s, after in zip(body[:-2], body[1:]):
+        if not s.get("openLine") or str(s["openLine"]).replace("*", "") not in " ".join(lines(s)) or not after.get("pays"):
+            out.append(f"slide {s['n']}: openLine is the last sentence printed on it, and slide {after['n']} says how it `pays`")
+    ins = deep.get("insight") or {}
+    if not ins.get("line") or ins.get("slide") not in (2, 3):
+        out.append("deep: insight needs its line, on slide 2 or 3")
+    for k in ("dinnerNumber", "rupeeMaths"):
+        if not on_slide(plan, deep.get(k) or {}) or (k == "rupeeMaths" and "₹" not in deep[k]["text"]):
+            out.append(f"deep: {k} text must be printed word for word on the slide it names" + (", with ₹" if k == "rupeeMaths" else ""))
+    if deep.get("lens") in ("sector", "macro") and (len(deep.get("companies") or []) < 2 or not on_slide(plan, deep.get("effect") or {})):
+        out.append("deep: a sector or macro post names 2-4 listed companies it hits and prints the effect on their profit")
+    return out
+
+
+# ---------------------------------------------------------------- the plan onto carousel.json
+
+def apply(slug, plan, spec):
+    f = flow()
+    slides = spec["slides"]
+    if closing(slug):
+        f.close_rows(slug, slides)
+        return
+    if not asks(slug):
+        return
+    deep, sub = plan["deep"], subject(slug)
+    spec["postDate"] = f.parse(slug)[1].isoformat()
+    spec["edition"] = "stock" if deep["lens"] == "stock" else "explained"
+    spec["lens"] = deep["lens"]
+    for k in ("shape", "shapeWhy", "insight", "screenshot"):
+        if deep.get(k):
+            spec[k] = deep[k]
+    for k in ("dinnerNumber", "rupeeMaths"):
+        if on_slide(plan, deep.get(k) or {}):
+            spec[k] = {**deep[k], "cite": plan["slides"][deep[k]["slide"] - 1].get("cite")}
+    spec["practical"] = {"companies": deep.get("companies") or [],
+                         **({"effectSlide": deep["effect"]["slide"]} if on_slide(plan, deep.get("effect") or {}) else {})}
+    for s, p in zip(slides[1:-1], plan["slides"][1:-1]):
+        for k in ("kind", "openLine", "pays"):
+            if p.get(k):
+                s[k] = p[k]
+        pic = p.get("picture") or {}
+        s["artFact"] = f"{pic.get('subject', '')}: {pic.get('why', '')}".strip(": ")
+    import leaders
+    passing = [g["name"] for g in leaders.hits(json.dumps(spec, ensure_ascii=False) + leaders.read(f.folder(slug) / "notes.md"))]
+    if passing and not leaders.hits(sub.get("subject", "") + " " + " ".join(deep.get("companies") or [])):
+        spec["leaderFace"] = {"none": f"The post explains {sub.get('subject')}; {', '.join(passing)} is only mentioned in passing, not its subject."}
+
+
+# ---------------------------------------------------------------- the cover call
+
+def ticker(slug):
+    sub = subject(slug) if asks(slug) else {}
+    spec = flow().read(flow().folder(slug) / "carousel.json") if sub else {}
+    return sub.get("ticker", "") if spec.get("lens") == "stock" else ""
+
+
+def cover_brief(slug):
+    t = ticker(slug)
+    return [f'STOCK POST: each option\'s label text is exactly "NSE: {t}" (small, quiet, never the headline).'] if t else []
+
+
+def cover_label(slug, reply):
+    """a stock post's cover label is its ticker, set by code so no repair call is spent on it → [what changed]"""
+    t, done = ticker(slug), []
+    for o in ((reply or {}).get("cover_spec") or {}).get("options") or [] if t else []:
+        want = f"NSE: {t}"
+        label = o.get("label") if isinstance(o.get("label"), dict) else {}
+        if label.get("text") != want:
+            o["label"] = {"x": 60, "y": 150, "size": 28, **label, "text": want}
+            done.append(f"{o.get('id')}: label = {want}")
+    return done
