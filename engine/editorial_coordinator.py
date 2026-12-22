@@ -696,6 +696,10 @@ def merge(slug, plan, d):
         for k in EDITORIAL:
             if k in p and p[k] not in (None, "", []):
                 s[k] = p[k]
+        # the plan writes a list as `items`; a bullets slide is read from `bullets` (slide_build.missing_body, compose.block,
+        # grammar "Body block"): test 11 run 2's finished bullets on slides 4-5 looked empty and the words call rewrote them
+        if s.get("block") == "bullets" and not s.get("bullets") and s.get("items"):
+            s["bullets"] = s.pop("items")
         if p["n"] == 1:
             s["title"] = p.get("heading", s.get("title", ""))
             if p.get("dek"):
