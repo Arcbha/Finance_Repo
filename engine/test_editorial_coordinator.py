@@ -77,6 +77,30 @@ class Coordinator(unittest.TestCase):
             self.assertNotIn("HOOK: old", notes)
             self.assertIn("LOCK-IN (proof): Nifty 50 rose 0.27%", notes)
 
+    def test_house_rules_checked_on_the_plan(self):
+        # 2026-12-22 test 4 of premarket-2026-12-22: these were found only by the final audit
+        p = plan()
+        p["slides"][1]["picture"] = {"subject": "a gold bar", "kind": "object", "why": "w"}
+        p["slides"][2]["picture"] = {"subject": "scales", "kind": "metaphor", "why": "w"}        # slide 3: a metaphor is fine
+        why = " | ".join(ec.validate(p, 4, NOTES))
+        self.assertIn("slide 2: `picture`", why)
+        self.assertNotIn("slide 3: a metaphor", why)
+        p["follow"]["slide3"] = "Follow The Rupee Magazine for every single move of the market on Monday morning"
+        self.assertIn("follow: slide3 is", " | ".join(ec.validate(p, 4, NOTES)))
+
+    def test_merge_clears_old_follow_fields(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "notes.md").write_text(NOTES)
+            (d / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, {"type": "clip"},
+                                                                    {"type": "clip", "cta": "Follow The Rupee Magazine", "line": "Follow us"},
+                                                                    {"type": "end"}]}))
+            ec.merge("postmarket-2099-01-01", plan(), d)
+            sl = json.loads((d / "carousel.json").read_text())["slides"]
+            self.assertNotIn("cta", sl[2])
+            self.assertTrue(sl[-1]["follow"])
+            self.assertEqual(sl[1]["slot"], "data")
+
     def test_repair_round_then_stop_at_max_calls(self):
         slug = "postmarket-2099-01-02"
         d = ROOT / "studio/carousels" / slug
@@ -102,10 +126,21 @@ class Coordinator(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
     def test_recorded_responses_replay_offline(self):
+        # 2026-12-22: the plan now also runs the audit's picture-plan, slide-2 payoff and slide-3 line-length rules (test 4 of
+        # premarket-2026-12-22 found them only after the render). A recorded PASS may fail on those new rules alone, nothing else.
+        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff")
         for run in sorted(ec.BENCH.rglob("responses")):
             for slug, want, got in ec.regression(run.parent):
-                if (ROOT / "studio/carousels" / slug).is_dir():
-                    self.assertEqual(got, want, f"{run.parent.name} {slug}")
+                if not (ROOT / "studio/carousels" / slug).is_dir() or got == want:
+                    continue
+                rec = json.loads(next(f for f in (run).glob("*.json") if json.loads(f.read_text())["slug"] == slug).read_text())
+                real = ec.validate
+
+                def without_new(*a, **k):
+                    return [p for p in real(*a, **k) if not any(r in p for r in new_rules)]
+                with patch.object(ec, "validate", without_new):        # the same replay with the old rule set: same verdict
+                    plan_, problems, _, _ = ec.plan_post(slug, write=False, context="regression", replies=list(rec["responses"]))
+                self.assertEqual(("PASS" if plan_ and not problems else "FAIL"), want, f"{run.parent.name} {slug}: {problems[:3]}")
 
     def test_benchmark_leaves_production_untouched(self):
         slug = "postmarket-2099-01-03"

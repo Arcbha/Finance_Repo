@@ -41,7 +41,12 @@ def checkpoint(d, name, inputs, outputs, action):
         return StepResult(name, "blocked", ["Missing input: " + k for k, v in before.items() if v is None])
     old = json.loads(state.read_text()) if state.exists() else {}
     if old.get("status") == "running":
-        return StepResult(name, "blocked", ["Reconcile interrupted dispatch before retry"])
+        import time
+        # a run that died mid-stage (runner cancelled, usage limit) is retried once it is clearly dead (> 3 h, longer than any
+        # build-now run), never left blocking every later run (Archit 2026-12-22: nothing perennially on hold)
+        if time.time() - state.stat().st_mtime < 3 * 3600:
+            return StepResult(name, "blocked", ["Reconcile interrupted dispatch before retry"])
+        old = {}
     if old.get("inputs") == before and old.get("outputs") == digest(outputs) and old.get("status") != "parked":
         if old["status"] == "done":
             return StepResult(name, "skipped")
@@ -234,7 +239,7 @@ def adopt(slug, d=None):
     return got
 
 
-def run(slug, runner=None, d=None, stop_after=None):
+def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=()):
     """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
     layout stage passed in this run or an earlier one."""
     out = []
@@ -247,7 +252,11 @@ def run(slug, runner=None, d=None, stop_after=None):
         always = st.name in ALWAYS
         if always:                                    # checks of the moment: run every time, never mark later work stale
             (Path(d or ROOT / "studio/carousels" / slug) / f".produce-{st.name}.json").unlink(missing_ok=True)
-        r = run_stage(slug, st, runner, d, reuse=not upstream_ran and not always)
+        # redo: stages to run again although they finished (a test replay); keep: finished stages kept although one before re-ran
+        # (2026-12-22: re-plan premarket-2026-12-22 with the new house checks, keep its Opus cover call)
+        if st.name in redo:
+            (Path(d or ROOT / "studio/carousels" / slug) / f".produce-{st.name}.json").unlink(missing_ok=True)
+        r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo)
         upstream_ran = upstream_ran or (r.status == "done" and not always)
         out.append(r)
         if st.name == "layout":
@@ -263,7 +272,10 @@ if __name__ == "__main__":
         kept = adopt(sys.argv[2])
         if kept:
             print("adopted from disk: " + ", ".join(kept))
-        rows = run(sys.argv[2], stop_after=sys.argv[3] if len(sys.argv) > 3 else None)
+        pos = [a for a in sys.argv[3:] if not a.startswith("--")]
+        opt = dict(a[2:].split("=", 1) for a in sys.argv[3:] if a.startswith("--") and "=" in a)
+        rows = run(sys.argv[2], stop_after=pos[0] if pos else None,
+                   redo=tuple(x for x in opt.get("redo", "").split(",") if x), keep=tuple(x for x in opt.get("keep", "").split(",") if x))
         for r in rows:
             print(f"{r.step:10} {r.status:8} {'; '.join(r.problems)[:200]}")
         raise SystemExit(0 if rows and rows[-1].status in ("done", "skipped") else 1)
