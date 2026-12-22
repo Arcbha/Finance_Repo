@@ -3,7 +3,7 @@
 
 On 2026-12-16 the DeepSeek balance ran out mid-build (HTTP 402) and on 2026-12-17 the whole Flash workload moved to Sol and then to
 the Claude coordinator (31M Claude tokens for one premarket). For a post on the hold list (studio/model-routing.json
-provider_readiness.hold_slugs, plus every creative_director trial slug) a missing provider never hands the work to a bigger model:
+provider_readiness.hold_slugs, plus every creative_director and controller trial slug) a missing provider never hands the work to a bigger model:
 the run checkpoints, the job waits as `waiting-provider` (RM Inbox shows it as a blocked job with the reason), and nothing reruns it
 by itself — a top-up then Retry in RM Inbox continues it from the files on disk.
 
@@ -31,7 +31,8 @@ def routing() -> dict:
 def hold_slugs(r: dict | None = None) -> set[str]:
     r = r or routing()
     pr = r.get("provider_readiness") or {}
-    return set(pr.get("hold_slugs") or []) | set((r.get("creative_director") or {}).get("trial_slugs") or [])
+    return (set(pr.get("hold_slugs") or []) | set((r.get("creative_director") or {}).get("trial_slugs") or [])
+            | set((r.get("controller") or {}).get("trial_slugs") or []))       # a post on the controller never migrates either
 
 
 def hold(slug: str) -> bool:

@@ -86,3 +86,33 @@ def test_words_come_from_code_before_the_planner(tmp_path, code, said):
                                   cwd=tmp_path, text=True)
     assert f"ran run {SLUG} copy" in out and out.endswith("order=sol claude-sonnet rc=1\n")
     assert said in (tmp_path / "prompt.md").read_text()
+
+
+def live(root, code, printed, **request):
+    """a live (unmarked) request for a post on the controller, with the real pick rules and a stand-in produce.py run"""
+    cmd = setup_request(root, request)
+    (root / "engine").mkdir()
+    for f in ("produce_end.py", "jobs.py"):
+        (root / "engine" / f).write_text(Path(__file__).with_name(f).read_text())
+    (root / "engine/produce.py").write_text(
+        f"import sys\ndef controller_on(slug): return True\nif __name__ == '__main__': print({printed!r}); sys.exit({code})")
+    return subprocess.check_output(["bash", "-uc", cmd + "isolated=0; words=0\n" + DISPATCH + 'echo "order=$order rc=$rc"'], cwd=root, text=True)
+
+
+def test_a_live_controller_post_never_goes_to_the_planner(tmp_path):
+    out = live(tmp_path, 1, "copy       done     \nart        failed   slide 4: no picture", kind="premarket")
+    assert out.endswith("order= rc=1\n")
+    assert "CONTROLLER STOPPED: art failed slide 4: no picture." in (tmp_path / "result.txt").read_text()
+
+
+def test_the_editors_own_change_is_not_swallowed_by_a_finished_controller(tmp_path):
+    out = live(tmp_path, 0, "controller ran", kind="revise", note="Fix slide 3: the chart is wrong")
+    assert "controller ran" not in out and out.endswith("order=sol claude-sonnet rc=1\n")
+
+
+def test_a_controller_post_waits_for_sol_instead_of_the_claude_coordinator():
+    fallback = Path(__file__).with_name("claude_studio_run.sh").read_text()
+    guard = fallback.index('produce_end.py takes "${SLUG:-}" "${REQ:-}"')
+    assert fallback.index("if [ ! -f \"$reset\" ]") < guard < fallback.index("out used=true\nsol_reset=")
+    import provider_ready
+    assert "x" in provider_ready.hold_slugs({"controller": {"trial_slugs": ["x"]}})

@@ -117,6 +117,19 @@ def wanted_pick(req):
     return option(best)
 
 
+def takes(slug, req):
+    """does the code controller run this request? Every one for a post it is on, but not the editor's own change ("Fix slide 3 …"):
+    its stages are all done by then, so it would answer "done" and change nothing."""
+    import produce
+    if not slug or not produce.controller_on(slug):
+        return False
+    try:
+        r = json.loads((ROOT / "studio/schedule/build" / f"{req}.json").read_text())
+    except (OSError, ValueError):
+        return True
+    return r.get("kind") != "revise" or bool(wanted_pick(req)) or any(str(k).startswith("controller_") for k in r)
+
+
 def pick(slug):
     """the cover pick before any art is finished. A live post waits for the editor (COVER-PLAYBOOK §11); a test build takes the
     studio's pick (Archit 2026-12-22: tests never wait)."""
@@ -180,6 +193,8 @@ def certify(slug):
 
 
 def main(argv):
+    if len(argv) == 4 and argv[1] == "takes":
+        return 0 if takes(argv[2], argv[3]) else 1
     if len(argv) == 3 and argv[1] == "wanted":
         print(wanted_pick(argv[2]))
         return 0

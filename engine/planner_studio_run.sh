@@ -170,9 +170,9 @@ if [ "${KIND:-}" = menu ]; then
 fi
 # 2026-12-22 (test 3 of premarket-2026-12-22: the slide-assets and cover stages were Flash tool loops, 40 calls each): a post named
 # in controller.trial_slugs runs the code controller (engine/produce.py) — saved facts / plan / creative adopted from disk, slide
-# words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. Anything it can't finish goes
-# to the planner below with the controller's report, so the post still ends (never parked waiting for the controller).
-if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}"; then
+# words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. A stage it can't finish stops the
+# run with the reason. The editor's own change request ("Fix slide 3 …") is no stage of it, so that one goes to the planner.
+if [ "$isolated" = 1 ] || python3 engine/produce_end.py takes "${SLUG:-}" "$REQ"; then
   # a test replay names stages to redo / keep in its request (controller_redo, controller_keep: "plan,slides" …)
   cargs=$(python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(" ".join(f"--{k}={r["controller_"+k]}" for k in ("redo","keep") if r.get("controller_"+k)))' "studio/schedule/build/$REQ.json" 2>/dev/null)
   # the cover pick (produce_end.py pick): the editor's tap arrives as a revise "Cover option <id>" (build-now's auto-pick after the
@@ -201,11 +201,13 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
     # waiting for the editor's cover pick (jobs.py block COVER OPTIONS): the run ends here, no planner takes over
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
   else
-    cat "$tmp/controller.txt"
-    printf '\n\nCONTROLLER REPORT (code already ran these stages; continue from the first one not done, never redo a done one):\n%s\n' \
-      "$(tail -n 20 "$tmp/controller.txt")" >> "$tmp/prompt.md"
-    [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
-      printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
+    # a stage failed: the run stops here with its reason, and Retry goes on from that stage. No planner takes over (coordinator,
+    # 2026-12-23, after Archit's audit): it would work on finished stages' neighbours with open-ended workers
+    { cat "$tmp/controller.txt"
+      printf '\nCONTROLLER STOPPED: %s. Finished stages are saved; Retry goes on from here.\n' \
+        "$(grep -E '^[a-z]+[[:space:]]+(failed|blocked|waiting)' "$tmp/controller.txt" | tail -n 1 | tr -s ' ' | cut -c1-220)"
+    } | tee "$tmp/result.txt"
+    rc=1; who=controller; order=
   fi
 elif [ "$words" = 1 ]; then
   # 2026-12-23: the planner keeps the cover, art and render, but facts, plan and slide words come first from the controller's own

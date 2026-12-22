@@ -116,6 +116,11 @@ Paid requests (2026-12-23, E-118): `.produce-<stage>.json` says a stage finished
 and holds the reply until the stage has used it (`engine/paid_calls.py`: sent → answered → kept or rejected). A crash after the
 answer replays it. Pictures and clips keep `*-sent.json` beside the file. `controller_redo` buys a fresh answer once per build request.
 
+No handover (2026-12-23): a post on the controller never moves to the planner, the Sol coordinator or the Claude coordinator. A failed
+stage ends the run with "CONTROLLER STOPPED: <stage> …" and Retry goes on from it; an empty DeepSeek balance holds the post
+(`provider_ready.hold`); Sol at its limit parks it. Only the editor's own change ("Fix slide 3 …") goes to the planner, because the
+controller has no stage for it (`produce_end.takes`).
+
 Words first (2026-12-23, off): `economics.budget.phase_slugs["2_slide_build"]` names a post that stays on the planner while facts, plan
 and slide words come from `produce.py run <slug> copy` before the planner starts (`produce.words_first`). One switch, one post.
 
