@@ -1,151 +1,155 @@
 {
  "chosen_by": "colorist",
  "signals": {
-  "move": "A signal from abroad arrives before the Indian open: clear, cool cyan air with one warm marigold object receiving the knock.",
-  "news": "Pre-market 22 Dec: traders see an 85% chance of a January US hike; the Fed range is 4.00%-4.25%; spot gold fell 0.1% to $3,614.83 per ounce; AGI Infra was locked in a 20% lower circuit.",
-  "brand": "Editor bookmark 20261128-191440-shots-42 (a dancer wrapped in ribbons on a pale ground) lends option a its flowing line; 20261128-191440-shots-54 (one object on flat candy colour) lends option c its single-object clarity.",
-  "sector": "Marigold is the Indian investor's object, as paint only; blue is the US side; red is falls; green is rises.",
-  "moment": "Pre-market as clean, even morning light: no sunrise, no sunset, no dark slide.",
-  "hook_word": "'reach' in plum on cyan, about 6:1, at 96 px and above; the rest of the claim is navy ink, about 11:1."
+  "move": "A fall abroad, not at home: a cool lilac field holds the unease, and one hot tangerine belt does the squeezing.",
+  "news": "Pre-market 22 Dec: the Nasdaq 100 fell 2% to an intraday low of 27,376 as chip stocks sold off on tighter export restrictions to China; Brent climbed above $91 a barrel; GIFT Nifty was +0.20% at 25,538.50.",
+  "brand": "Editor bookmark 20261128-191440-shots-29 (clean ink contour, flat lime and violet on open white) lends the cover its drawing language.",
+  "sector": "violet-ink = the chip; tangerine = the curb and, later, crude, as object paint only; lime = the slope the chip slides down; berry = falls; green = rises.",
+  "moment": "pre-market in flat, even morning light: no sunrise, no dusk, no night trading floor.",
+  "hook_word": "'slide' in plum on lilac at 96 px (about 5.6:1); the rest of the claim in violet ink on lilac (about 11:1)."
  },
  "seeds": {
   "from": "library",
   "used": [
-   "p0459",
    "p0461",
+   "p0544",
+   "p0562",
    "p0040"
   ],
-  "how": "p0459: sky 89D4FF turned greener and softer into cyan 8FDCEB (the cover field), then washed to C9EEF5 (a slide ground); its pink and yellow refused. p0461: magenta 982598 pushed redder and darker to plum 7D1460 for emphasis, and lifted to orchid C93C98 as object paint; navy 15173D shifted to ink 121A3A. p0040: blue 1E6091 deepened to 0E5A8A for the US side. Marigold, paper, mist (CFDAE2, from the cradle's polished steel), green and red are mine."
+  "how": "p0461: navy 15173D warmed to violet ink 1E1B3A and purple 982598 deepened to plum 86208A; its pink refused. p0544: periwinkle BDB2FF lightened to the cover lilac D9CFFB and washed to EAE4FB; its other pastels refused. p0562: orange FB5607 softened to tangerine FF7A2F for objects; its yellow, pink and blue refused. p0040: D9ED92 sharpened to lime D0EA6E for the slope and washed to EFF5D6; its teals and blues refused. Paper, soft ink, berry and green are mine. No seed is copied for three colours."
  },
- "theme": "cyan-air-marigold-knock",
- "accent": "#C93C98",
- "accent_text": "#7D1460",
- "accent_hi": "#C93C98",
- "counter": "#0E5A8A",
- "counter_text": "#0E5A8A",
- "counter_hi": "#0E5A8A",
- "gain": "#0B6B4F",
- "loss": "#B3261E",
+ "theme": "lilac-chip-tangerine-belt",
+ "accent": "#FF7A2F",
+ "accent_text": "#86208A",
+ "accent_hi": "#FF7A2F",
+ "counter": "#1B6340",
+ "counter_text": "#1B6340",
+ "counter_hi": "#D0EA6E",
+ "gain": "#1B6340",
+ "loss": "#A61B4A",
  "ground": [
-  "#FAFCFD",
-  "#C9EEF5",
-  "#CFDAE2"
+  "#F8F6FD",
+  "#EAE4FB",
+  "#EFF5D6"
  ],
- "base": "#FAFCFD",
- "type": "#121A3A",
- "type_soft": "#46506B",
- "scrim": "rgba(250,252,253,0.92)",
- "hairline": "rgba(18,26,58,0.16)",
+ "base": "#F8F6FD",
+ "type": "#1E1B3A",
+ "type_soft": "#4E4A6B",
+ "scrim": "rgba(248,246,253,0.92)",
+ "hairline": "rgba(30,27,58,0.16)",
  "roles": {
-  "cyan": {
-   "hex": "#8FDCEB",
-   "role": "Cover FIELD only: the seamless backdrop in c and the flat ground in a. Navy ink about 11:1, plum about 6:1, soft ink about 5:1. Not a slide 2-8 ground, so the cover stays special."
+  "lilac": {
+   "hex": "#D9CFFB",
+   "role": "Cover field only, behind the type and the picture; ink about 11:1, soft ink about 5.6:1, plum about 5.6:1. Not a ground on slides 2–8."
   },
-  "marigold": {
-   "hex": "#FF8A1F",
-   "role": "OBJECT paint only: the marigold ball in c, the dancer's kurta in a, and small echoes on later slides. Never text, never a full ground."
+  "tangerine": {
+   "hex": "#FF7A2F",
+   "role": "OBJECT paint only: the belt, the clamp, the oil barrel. Never small text, never a full ground."
+  },
+  "lime": {
+   "hex": "#D0EA6E",
+   "role": "OBJECT paint only: the slope and small supporting shapes. Violet ink may sit on it; never use it as text."
   },
   "plum": {
-   "hex": "#7D1460",
-   "role": "The one emphasised word in a headline, on any light ground or on the cyan cover."
+   "hex": "#86208A",
+   "role": "The one emphasised word in a headline, on light grounds."
   },
-  "us_blue": {
-   "hex": "#0E5A8A",
-   "role": "Everything on the US side: the globe ball, the Fed range and the 85% figure on light grounds."
+  "berry": {
+   "hex": "#A61B4A",
+   "role": "Every fall as text: Nasdaq 100 2%, AGI Infra's 20 per cent lower circuit, Vedanta Aluminium Metal 0.39%."
   },
-  "red": {
-   "hex": "#B3261E",
-   "role": "Falls as text on light grounds: gold -0.1%, AGI Infra 20% lower circuit. Display sizes only on the cyan field."
+  "green": {
+   "hex": "#1B6340",
+   "role": "Every rise as text, on light grounds."
   }
  },
  "chromeColors": {
-  "swipe": "#121A3A",
-  "wordmark": "#121A3A",
-  "date": "#121A3A",
-  "note": "Ink chrome on every slide, no box behind Swipe. Both covers keep the top 124 px as plain cyan with no object in it."
+  "swipe": "#1E1B3A",
+  "wordmark": "#1E1B3A",
+  "date": "#1E1B3A",
+  "note": "Violet-ink chrome on every slide, no box behind Swipe. Both covers keep the top 124 px as flat lilac with no object in it."
  },
  "explainer": {
   "ground": [
-   "#FAFCFD",
-   "#C9EEF5"
+   "#F8F6FD",
+   "#EFF5D6"
   ],
-  "type": "#121A3A",
-  "type_soft": "#46506B",
-  "accent_role": "7D1460 for the emphasised word; B3261E for falls",
-  "counter_role": "0E5A8A for US rates; 0B6B4F for rises",
-  "hairline": "rgba(18,26,58,0.16)"
+  "type": "#1E1B3A",
+  "type_soft": "#4E4A6B",
+  "accent_role": "A61B4A for falls, 86208A for the emphasised word",
+  "counter_role": "1B6340 for rises",
+  "hairline": "rgba(30,27,58,0.16)"
  },
- "seedream": "Contemporary editorial illustration, smooth simplified shapes with confident tapering curves, flat colour with soft grain shading, long flowing ribbons, generous empty space; flat cyan 8FDCEB ground, marigold orange FF8A1F clothing, ribbons in orchid C93C98, deep blue 0E5A8A and white; no text, no letters, no numbers, no logos, no flags.",
- "seedream_c": "Real studio still-life photograph, seamless cyan 8FDCEB paper backdrop, soft top-left key light with a crisp contact shadow, 85 mm lens at table height, fine film grain; polished steel, one deep blue globe ball, one marigold orange FF8A1F flower ball; no text, no letters, no numbers, no logos, no people, no hands.",
+ "seedream": "Hand-drawn editorial cartoon, clean confident dark violet 1E1B3A ink contour of varying weight, flat colour with one soft shadow tone, large open areas of plain flat colour, light paper grain; lilac D9CFFB field, lime D0EA6E slope, violet microchip character with silver pins, tangerine FF7A2F belt; flat even daylight; no text, no letters, no numbers, no logos, no flags, no speech balloons.",
+ "seedream_c": "Real studio still-life photograph, seamless plain lilac D9CFFB backdrop and tabletop, hard single top-left key light with a crisp contact shadow, 85 mm lens at table height, fine film grain; one dark microchip with silver pins, one tangerine FF7A2F enamelled steel clamp; no text, no letters, no numbers, no logos, no people, no hands.",
  "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
  "slides": {
   "1": {
    "palette": {
-    "ground": "#8FDCEB",
-    "accent": "#C93C98"
+    "ground": "#D9CFFB",
+    "accent": "#FF7A2F"
    },
-   "note": "Cyan field, navy type, plum on 'reach', marigold as the only warm object."
+   "note": "Cover a: cartoon chip on a lime slope, tangerine belt. Cover c: photographed chip in a tangerine clamp. Violet-ink type on both."
   },
   "2": {
    "palette": {
-    "ground": "#FAFCFD",
-    "accent": "#0E5A8A"
+    "ground": "#F8F6FD",
+    "accent": "#A61B4A"
    }
   },
   "3": {
    "palette": {
-    "ground": "#C9EEF5",
-    "accent": "#B3261E"
+    "ground": "#EFF5D6",
+    "accent": "#FF7A2F"
    }
   },
   "4": {
    "palette": {
-    "ground": "#CFDAE2",
-    "accent": "#7D1460"
+    "ground": "#EAE4FB",
+    "accent": "#A61B4A"
    }
   },
   "5": {
    "palette": {
-    "ground": "#FAFCFD",
-    "accent": "#B3261E"
+    "ground": "#F8F6FD",
+    "accent": "#86208A"
    }
   },
   "6": {
    "palette": {
-    "ground": "#C9EEF5",
-    "accent": "#7D1460"
+    "ground": "#EAE4FB",
+    "accent": "#86208A"
    }
   },
   "7": {
    "palette": {
-    "ground": "#CFDAE2",
-    "accent": "#0E5A8A"
+    "ground": "#EFF5D6",
+    "accent": "#FF7A2F"
    }
   },
   "8": {
    "palette": {
-    "ground": "#C9EEF5",
-    "accent": "#7D1460"
+    "ground": "#F8F6FD",
+    "accent": "#86208A"
    }
   }
  },
- "rhythm": "1 cyan · 2 paper · 3 aqua · 4 mist · 5 paper · 6 aqua · 7 mist · 8 aqua; never one ground twice in a row; full cyan on the cover only; no dark slide.",
- "rejected": "Royal blue, peach and pink grounds (evening-2026-12-16), pale yellow (evening-2026-12-11), navy knit and lilac-blue (midday-2026-12-11), pale green (postmarket-2026-12-10), dark teal and ochre (premarket-2026-12-09), cream, tan and espresso grounds, marigold as text.",
+ "rhythm": "1 lilac field · 2 paper · 3 lime wash · 4 lilac wash · 5 paper · 6 lilac wash · 7 lime wash · 8 paper; never one ground twice in a row; both crude slides share the lime wash; no dark slide.",
+ "rejected": "Cobalt with candy pink and peach (evening-2026-12-16), butter yellow with crimson (evening-2026-12-11), navy with gold (midday-2026-12-11), mint and orchard green (postmarket-2026-12-10), dark teal with amber (premarket-2026-12-09), cream, tan and espresso grounds, tangerine as text.",
  "approved": [
-  "#121A3A",
-  "#46506B",
-  "#8FDCEB",
-  "#FF8A1F",
-  "#C93C98",
-  "#7D1460",
-  "#0E5A8A",
-  "#0B6B4F",
-  "#B3261E",
-  "#FAFCFD",
-  "#C9EEF5",
-  "#CFDAE2",
-  "rgba(250,252,253,0.92)",
-  "rgba(18,26,58,0.16)"
+  "#1E1B3A",
+  "#4E4A6B",
+  "#D9CFFB",
+  "#FF7A2F",
+  "#D0EA6E",
+  "#86208A",
+  "#A61B4A",
+  "#1B6340",
+  "#F8F6FD",
+  "#EAE4FB",
+  "#EFF5D6",
+  "rgba(248,246,253,0.92)",
+  "rgba(30,27,58,0.16)"
  ],
  "madeBy": "creative-director"
 }

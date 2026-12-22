@@ -4,18 +4,18 @@
     {
       "type": "cover",
       "component": "HOOK",
-      "cite": "F03",
+      "cite": "F06",
       "who": "Indian investors",
-      "dek": "Indian investors have global rates, gold and company developments on their radar.",
+      "dek": "Indian investors tracking technology shares have a fresh global cue.",
       "block": "para",
       "picture": {
-        "subject": "Mumbai stock exchange building with trading screens",
+        "subject": "US semiconductor shares on a falling stock market display",
         "kind": "market",
-        "why": "Connects international developments to the Indian market."
+        "why": "Shows the technology sell-off behind the morning's global cues."
       },
-      "title": "US rate bets reach Indian investors",
-      "sub": "Indian investors have global rates, gold and company developments on their radar.",
-      "fact": "F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK · values -4.25% 01 03 4.00% 4.25% 85% 9 −4.25%",
+      "title": "US chip stocks slide as export curbs tighten",
+      "sub": "Indian investors tracking technology shares have a fresh global cue.",
+      "fact": "F06 | The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China. | Indian investors tracking US technology stocks | S10 | — | OK · values -2% 06 10 100 2% 2026 22 27,376 −2%",
       "layout": "full-bleed-caption",
       "medium": "photo",
       "palette": {
@@ -58,41 +58,38 @@
         "src": "studio/posters/premarket-2026-12-22-cover/loop.mp4"
       },
       "copy": [
-        "Here's how the latest market developments could reach your money."
+        "What could reach your portfolio from overseas?"
       ]
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
-      "cite": "F03",
-      "who": "investors tracking US rates",
-      "dek": "For investors tracking US rates, higher borrowing costs could draw global money towards America.",
+      "cite": "F06",
+      "who": "Indian IT investors",
+      "dek": "The Nasdaq 100 fell 2% vs previous close during trading.",
       "block": "para",
       "picture": {
-        "subject": "US Federal Reserve headquarters",
-        "kind": "place",
-        "why": "Shows the institution responsible for US interest rate decisions."
+        "subject": "A row of microchips cooling in dim light",
+        "kind": "literal",
+        "why": "Shows the chip sell-off that pulled US tech shares down.",
+        "medium": "editorial photo collage with muted teal and warm amber tones"
       },
-      "heading": "US traders expect a January rate hike",
-      "fact": "F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK · values -4.25% 01 03 4.00% 4.25% 85% 9 −4.25% · `F90` | GIFT Nifty was at 25,530.50 at 22-Dec-2026 22:49 IST, +0.17% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25530.50 25488.00 +0.17% 25,530.50 25,488.00",
-      "layout": "split-vertical",
+      "heading": "US technology shares take a hit",
+      "fact": "F06 | The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China. | Indian investors tracking US technology stocks | S10 | — | OK · values -2% 06 10 100 2% 2026 22 27,376 −2% · `F90` | GIFT Nifty was at 25,538.50 at 22-Dec-2026 23:25 IST, +0.20% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25538.50 25488.00 +0.20% 25,538.50 25,488.00",
+      "layout": "diagonal",
       "medium": "photo",
       "palette": {
         "ground": "#FBFAFD",
         "accent": "#0B6B4F"
       },
       "lockedCopy": {
-        "heading": "India rebuilds its currency buffer",
-        "dek": "India's foreign currency reserves climbed to $702.04 billion. For importers, the rupee's stability matters when paying overseas suppliers."
+        "heading": "US technology shares take a hit",
+        "dek": "The Nasdaq 100 fell 2% vs previous close during trading."
       },
       "blockFixed": true,
-      "kicker": "Gold and dollars",
-      "art": "A single gold bar resting on two paper currency notes, one crisp and flat, one gently curling, macro close-up, soft side light from the left, glossy tabletop reflection",
-      "motif": "Gold bar on two currency notes",
+      "kicker": "US tech slump",
+      "motif": "microchip on dark teal ground",
       "builtBy": "slide_build",
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s2.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-22/build/slide-2.png",
       "frame": 0,
       "chromeColors": {
@@ -108,33 +105,36 @@
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25530.50"
+          "value": "25538.50"
         }
       },
       "copy": [
-        "Markets put the chance of a January rate hike at 85%.",
-        "GIFT Nifty was at 25,530.50, +0.17% vs previous close of 25,488.00."
-      ]
+        "Chip stocks sold off worldwide as export rules to China tightened.",
+        "Check how your screen shows the open today.",
+        "Indian IT investors watch US tech for cues.",
+        "GIFT Nifty was at 25,538.50, +0.20% vs previous close of 25,488.00."
+      ],
+      "art": "Close-up of a row of square computer microchips on a dark circuit board, one chip glowing dim amber while others sit cold in soft shadows, diagonal composition, low side light, dark ground; no letters, numbers or logos."
     },
     {
       "type": "clip",
       "component": "BODY 1",
-      "cite": "F01",
-      "who": "Indian gold investors",
-      "dek": "For Indian gold investors, international gold fell to $3,614.83 per ounce.",
+      "cite": "F08",
+      "who": "Indian businesses",
+      "dek": "Middle East tensions push up crude prices, raising potential costs for Indian businesses.",
       "block": "para",
       "picture": {
-        "subject": "Physical gold bars beside Indian rupee notes",
+        "subject": "Brent crude oil at a terminal",
         "kind": "literal",
-        "why": "Connects the international gold price to its cost in India."
+        "why": "Shows the real crude market behind the price rise.",
+        "medium": "editorial photo collage with warm rust and deep blue tones"
       },
-      "heading": "Global gold prices slip on Tuesday",
-      "fact": "F01 | Spot gold fell 0.1% to $3,614.83 per ounce on Tuesday, 22 December, after touching its lowest since 2 December earlier in the session. | Indian retail gold investors | S01 | — | OK · values -0.1% 0.1% 01 2 22 3,614.83 −0.1%",
-      "follow": "Follow The Rupee Magazine to understand what moves your money",
+      "heading": "Brent crude climbs above $91 a barrel",
+      "fact": "F08 | Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session amid Middle East tensions. | Indian investors and businesses exposed to crude oil prices | S12 | — | OK · values 08 12 2026 22 91",
+      "follow": "Follow The Rupee Magazine to understand what moves your portfolio",
       "slot": "signature-follow",
-      "layout": "centered-poster",
+      "layout": "split-vertical",
       "medium": "photo",
-      "art": "A stack of gold bars half-sunk in a rising pool of dollar notes: the metal priced abroad and the currency behind it, drawn straight-on as one calm backdrop so the slide's own headline sits in an open, quiet upper zone and the follow line rests on the bars' lit edge at the foot",
       "textOn": "open-space",
       "followStyle": "tally",
       "followCarrier": "a ruled ledger tally strip on the gold-loan register at the foot, the follow line printed in the tally column beside four counted strokes",
@@ -149,13 +149,10 @@
         "accent": "#B3261E"
       },
       "lockedCopy": {
-        "heading": "Global gold trades near recent lows",
-        "dek": "For gold savers, the overseas price stood at $3,614.83 per ounce."
+        "heading": "Brent crude climbs above $91 a barrel",
+        "dek": "Middle East tensions push up crude prices, raising potential costs for Indian businesses."
       },
       "blockFixed": true,
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s3.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-22/build/slide-3.png",
       "frame": 0,
       "chromeColors": {
@@ -167,42 +164,45 @@
       },
       "chromeBy": "engine-pixels",
       "copy": [
-        "Your local gold price also depends on how the rupee moves against the dollar."
+        "Brent crude gained a fifth day running.",
+        "Higher crude oil lifts transport and fuel bills for Indian businesses.",
+        "Expect raised fuel charges on deliveries soon."
       ],
-      "line": "Follow The Rupee Magazine"
+      "line": "Follow The Rupee Magazine",
+      "kicker": "Crude climbs",
+      "art": "Oil barrels stacked at a port terminal at dawn, crane silhouette and warm orange light on wet concrete, vertical split composition, cool blue shadows, industrial ground; no letters, numbers or logos.",
+      "motif": "oil barrel at dawn",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",
-      "component": "REHOOK 1",
-      "cite": "F05",
-      "who": "Capri Global shareholders",
-      "dek": "Capri Global shareholders saw the lender raise ₹3,500 crore by selling shares to institutional investors.",
-      "block": "bullets",
+      "component": "BODY 2",
+      "cite": "F01",
+      "who": "AGI Infra shareholders",
+      "dek": "Agi Infra shareholders saw shares hit their daily fall limit after reports of searches in Punjab.",
+      "block": "rows",
       "picture": {
-        "subject": "Capri Global Capital office and company signage",
-        "kind": "place",
-        "why": "Identifies the lender behind the fundraising."
+        "subject": "AGI Infra listing board at the BSE",
+        "kind": "literal",
+        "why": "Shows the real stock at the moment it hit its daily fall limit.",
+        "medium": "editorial photo collage with graphite grey and pale blue tones"
       },
-      "heading": "Capri Global raises money by issuing shares",
-      "fact": "F05 | Capri Global Capital raised ₹3,500 crore through a QIP, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue closed on 21 December 2026. | Capri Global shareholders and NBFC investors | S04 | — | OK · values 04 05 159.1 2026 21 ₹220 ₹3,500",
-      "layout": "split-vertical",
+      "heading": "Agi Infra shares hit lower circuit",
+      "fact": "F01 | AGI Infra shares were locked at a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate searches at nine locations in Punjab. | Investors and shareholders of AGI Infra Ltd | S07 | — | OK · values 01 07 20 2026 22 ₹306.40",
+      "layout": "centered-poster",
       "medium": "photo",
       "palette": {
         "ground": "#E0F5F2",
         "accent": "#8E1F7A"
       },
       "lockedCopy": {
-        "heading": "Gold backs nearly half of Capri Global Capital's loans",
-        "dek": "For Capri shareholders, gold loans account for roughly 46–48% of the company's total loans."
+        "heading": "Agi Infra shares hit lower circuit",
+        "dek": "Agi Infra shareholders saw shares hit their daily fall limit after reports of searches in Punjab."
       },
       "blockFixed": true,
-      "kicker": "Gold as security",
-      "art": "A gold-loan counter in a bank branch, a customer handing over a gold necklace that a clerk weighs on a small electronic scale, glass display case, warm indoor light, a few staff and customers in the background, plain walls, simple editorial illustration, no letters, numbers or logos",
-      "motif": "gold jewellery as security",
+      "kicker": "Lower circuit",
+      "motif": "market board",
       "builtBy": "slide_build",
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-22/build/slide-4.png",
       "frame": 0,
       "chromeColors": {
@@ -213,44 +213,44 @@
         "swipeBg": "#E0F5F2"
       },
       "chromeBy": "engine-pixels",
-      "items": [
-        "Fresh money enters the business.",
-        "More shares enter the company's total share count.",
-        "Existing shares represent a smaller ownership percentage."
-      ]
+      "rows": [
+        {
+          "name": "AGI Infra share price",
+          "value": "₹306.40",
+          "change": "20 per cent lower circuit"
+        }
+      ],
+      "art": "A Mumbai stock exchange display board showing a falling stock row, people in silhouette looking up, cold window light, centered poster composition, plain graphite ground; no letters, numbers or logos."
     },
     {
       "type": "clip",
-      "component": "BODY 2",
-      "cite": "F09",
-      "who": "small-cap investors",
-      "dek": "For small-cap investors, agi Infra fell 20% vs previous close after reports of raids.",
-      "block": "bullets",
+      "component": "BODY 3",
+      "cite": "F03",
+      "who": "Indian investors",
+      "dek": "Company-specific developments matter for Indian investors too.",
+      "block": "rows",
       "picture": {
-        "subject": "AGI Infra share trading screen",
-        "kind": "market",
-        "why": "Illustrates the trading restriction affecting the company's shares."
+        "subject": "Acko office building entrance",
+        "kind": "literal",
+        "why": "Shows the company whose listing papers are now public.",
+        "medium": "editorial photo collage with cream and slate grey tones"
       },
-      "heading": "Agi Infra shares hit lower circuit",
-      "fact": "F09 | AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE as of 2:00 PM on 22 December, following reports of Enforcement Directorate raids in Punjab. | Small-cap retail investors | S07 | — | OK · values -20% 00 07 09 2 20% 22 ₹306.40 −20%",
-      "layout": "diagonal",
+      "heading": "Acko files papers for stock market listing",
+      "fact": "F03 | Acko Technology & Services filed a draft red herring prospectus with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Investors tracking Acko's public listing | S09 | — | OK · values 03 09 1,250 1.9",
+      "layout": "frame-in-frame",
       "medium": "3d",
       "palette": {
         "ground": "#FBFAFD",
         "accent": "#8E1F7A"
       },
       "lockedCopy": {
-        "heading": "Capri Global Capital raises ₹3,500 crore",
-        "dek": "For existing Capri shareholders, the fundraising changes their slice of the company."
+        "heading": "Acko files papers for stock market listing",
+        "dek": "Company-specific developments matter for Indian investors too."
       },
       "blockFixed": true,
-      "kicker": "Your slice shrinks",
-      "art": "A boardroom at a lending company's office, several large investors in suits signing placement documents across a long polished table, stacks of share certificates and a company conference screen blurred in the background, daylight from tall windows, simple editorial illustration, no letters, numbers or logos",
-      "motif": "gold jewellery as security",
+      "kicker": "Acko IPO",
+      "motif": "glass doorway",
       "builtBy": "slide_build",
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s5.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-22/build/slide-5.png",
       "frame": 0,
       "chromeColors": {
@@ -261,44 +261,49 @@
         "swipeBg": "#FBFAFD"
       },
       "chromeBy": "engine-pixels",
-      "items": [
-        "The exchange limits how far shares can fall.",
-        "Agi Infra reached the permitted price floor.",
-        "Sellers may struggle to find buyers."
-      ]
+      "rows": [
+        {
+          "name": "New shares company issues",
+          "value": "Rs 1,250 crore",
+          "change": "Cash goes to the company"
+        },
+        {
+          "name": "Shares existing owners sell",
+          "value": "up to 1.9 crore shares",
+          "change": "Cash goes to them"
+        }
+      ],
+      "art": "Modern insurance company office entrance with glass doors seen through a rectangular cut-out in another sheet of paper, soft daylight, shallow depth of field, frame-in-frame composition, pale cream ground; no letters, numbers or logos."
     },
     {
       "type": "clip",
-      "component": "BODY 2",
-      "cite": "F11",
-      "who": "IPO investors",
-      "dek": "IPO investors could soon see another insurance technology company enter the stock market.",
+      "component": "BODY 3",
+      "cite": "F05",
+      "who": "Vedanta Aluminium Metal shareholders",
+      "dek": "Vedanta Aluminium Metal shareholders need to know when buyback eligibility will be determined.",
       "block": "rows",
       "picture": {
-        "subject": "Acko Technology & Services draft IPO filing",
-        "kind": "document",
-        "why": "Shows the formal filing behind the proposed share sale."
+        "subject": "Vedanta Aluminium' metal smelter floor",
+        "kind": "literal",
+        "why": "Shows the real aluminium plant whose shares are being bought back.",
+        "medium": "editorial photo collage with soft red and cream tones"
       },
-      "heading": "Acko files papers to go public",
-      "fact": "F11 | Acko Technology & Services filed a DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | IPO and retail investors | S09 | — | OK · values 09 1,250 1.9 11",
-      "layout": "frame-in-frame",
+      "heading": "Vedanta Aluminium Metal sets buyback record date",
+      "fact": "F05 | Vedanta Aluminium Metal set a record date of 29 December 2026 for its share buyback; shares closed 0.39% lower at ₹343.75 on 22 December 2026. | Shareholders of Vedanta Aluminium Metal Limited | S13 | S14 | OK · values -0.39% 0.39% 05 13 14 2026 22 29 ₹343.75 −0.39%",
+      "layout": "diagonal",
       "medium": "document",
       "palette": {
         "ground": "#F1E6F7",
         "accent": "#8E1F7A"
       },
       "lockedCopy": {
-        "heading": "Acko files papers for its IPO",
-        "dek": "For IPO watchers, Acko's proposed share sale includes fresh shares and shares from existing owners."
+        "heading": "Vedanta Aluminium Metal sets buyback record date",
+        "dek": "Vedanta Aluminium Metal shareholders need to know when buyback eligibility will be determined."
       },
       "blockFixed": true,
-      "kicker": "Fresh shares",
-      "art": "A busy trading desk inside an Indian financial company, computer screens showing charts, a hand writing in a book, cool light from overhead, plain clean ground, no readable text or logos",
-      "motif": "sliced pie",
+      "kicker": "Buyback date",
+      "motif": "smelter glow",
       "builtBy": "slide_build",
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s6.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-22/build/slide-6.png",
       "frame": 0,
       "chromeColors": {
@@ -311,49 +316,47 @@
       "chromeBy": "engine-pixels",
       "rows": [
         {
-          "name": "Fresh shares",
-          "value": "Rs 1,250 crore",
-          "note": "Money raised for the company"
+          "name": "Record date for the buyback",
+          "value": "29 December 2026",
+          "change": "Shares held then count"
         },
         {
-          "name": "Existing shares",
-          "value": "Up to 1.9 crore shares",
-          "note": "Shares offered by existing owners"
+          "name": "Share price at close",
+          "value": "₹343.75",
+          "change": "0.39% lower"
         }
-      ]
+      ],
+      "art": "A molten aluminium smelter line inside a plant, glowing metal and workers in protective gear, diagonal composition, warm furnace light, cement ground; no letters, numbers or logos."
     },
     {
       "type": "clip",
       "component": "CLOSING",
-      "cite": "F03",
-      "who": "Indian investors",
-      "dek": "For Indian investors, US rate expectations can influence where global money flows.",
-      "block": "para",
+      "cite": "F08",
+      "who": "Indian businesses",
+      "dek": "Costlier crude could squeeze profits for Indian businesses.",
+      "block": "bullets",
       "picture": {
-        "subject": "Federal Reserve interest rate announcement",
-        "kind": "document",
-        "why": "Grounds the next global market developments in actual monetary policy."
+        "subject": "Fuel pump at an Indian petrol station",
+        "kind": "literal",
+        "why": "Shows the real fuel costs that will move this week.",
+        "medium": "editorial photo collage with amber and charcoal tones"
       },
-      "heading": "US central bank raised interest rates in December",
-      "fact": "F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK · values -4.25% 01 03 4.00% 4.25% 85% 9 −4.25%",
-      "layout": "centered-poster",
+      "heading": "Brent crude extends its climb",
+      "fact": "F08 | Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session amid Middle East tensions. | Indian investors and businesses exposed to crude oil prices | S12 | — | OK · values 08 12 2026 22 91",
+      "layout": "stack-top-left",
       "medium": "engraving",
       "palette": {
         "ground": "#E0F5F2",
         "accent": "#0B6B4F"
       },
       "lockedCopy": {
-        "heading": "India adds to its currency reserves",
-        "dek": "For rupee watchers, the direction of India's currency reserves remains worth tracking."
+        "heading": "Brent crude extends its climb",
+        "dek": "Costlier crude could squeeze profits for Indian businesses."
       },
       "blockFixed": true,
       "kicker": "What to watch",
-      "art": "A single gold bangle on a brass balance scale, one side dipping, soft low light, dark background, tight framing",
-      "motif": "Gold bar on two currency notes",
+      "motif": "fuel pump at dusk",
       "builtBy": "slide_build",
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s7.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-22/build/slide-7.png",
       "frame": 0,
       "chromeColors": {
@@ -364,25 +367,28 @@
         "swipeBg": "#E0F5F2"
       },
       "chromeBy": "engine-pixels",
-      "copy": [
-        "Upcoming US economic data could change expectations for the Federal Reserve, America's central bank."
-      ]
+      "bullets": [
+        "Brent crude above $91 a barrel",
+        "Middle East tensions easing or worsening",
+        "Your suppliers' fuel and transport bills"
+      ],
+      "art": "A fuel pump nozzle at an Indian petrol station at dusk, amber light on the handle and hose, blurred street in the background, stack-top-left composition, dark charcoal ground; no letters, numbers or logos."
     },
     {
       "type": "end",
-      "line": "Follow The Rupee Magazine for tomorrow's market picture",
+      "line": "Follow The Rupee Magazine for tomorrow's market cues",
       "cta": "Gold moves in dollars, loans move in rupees",
       "component": "CTA",
-      "cite": "F03",
+      "cite": "F06",
       "who": "Indian investors",
-      "dek": "Indian investors can understand global market moves through the things that affect their money.",
+      "dek": "Daily global market moves explained for Indian investors.",
       "picture": {
-        "subject": "Mumbai financial district at sunrise",
-        "kind": "place",
-        "why": "Connects the follow message to the next Indian market session."
+        "subject": "Indian stock market trading screens",
+        "kind": "market",
+        "why": "Returns the reader to the Indian market context."
       },
-      "heading": "Follow The Rupee Magazine for tomorrow's market picture",
-      "fact": "F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK · values -4.25% 01 03 4.00% 4.25% 85% 9 −4.25%",
+      "heading": "Follow The Rupee Magazine for tomorrow's market cues",
+      "fact": "F06 | The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China. | Indian investors tracking US technology stocks | S10 | — | OK · values -2% 06 10 100 2% 2026 22 27,376 −2%",
       "layout": "stack-bottom",
       "medium": "collage",
       "palette": {
@@ -408,35 +414,39 @@
     "BODY 1": [
       3
     ],
-    "REHOOK 1": 4,
+    "REHOOK 1": null,
     "BODY 2": [
+      4
+    ],
+    "BODY 3": [
       5,
       6
     ],
+    "REHOOK 2": null,
     "CLOSING": 7,
     "CTA": 8
   },
-  "caption": "What connects US interest rates, your gold and the Indian shares changing hands?",
+  "caption": "Chip stocks are falling abroad and crude is getting costlier. Here's how these moves could reach your portfolio.",
   "picks": [
     {
-      "key": "F03",
-      "why": "US rate expectations can influence foreign money flowing into Indian markets."
+      "key": "F06",
+      "why": "US technology weakness could influence sentiment towards Indian technology shares."
+    },
+    {
+      "key": "F08",
+      "why": "Costlier crude could increase expenses for Indian businesses."
     },
     {
       "key": "F01",
-      "why": "Global gold prices affect the domestic price of the metal."
+      "why": "Reported searches and the daily fall limit matter to AGI Infra shareholders."
+    },
+    {
+      "key": "F03",
+      "why": "Acko's proposed listing could offer investors another route into the insurance sector."
     },
     {
       "key": "F05",
-      "why": "Fresh shares change Capri Global's capital and existing shareholders' ownership."
-    },
-    {
-      "key": "F09",
-      "why": "The lower circuit highlights selling pressure and difficulty finding buyers."
-    },
-    {
-      "key": "F11",
-      "why": "Acko's filing introduces a potential new investment opportunity in insurance technology."
+      "why": "The buyback record date matters for shareholder eligibility."
     }
   ],
   "plannedBy": "editorial-coordinator",
