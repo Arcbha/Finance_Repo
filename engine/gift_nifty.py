@@ -184,9 +184,11 @@ def apply(slug, slides):
     line = slide_line(r)
     copy = [c for c in (s.get("copy") or []) if "GIFT Nifty" not in str(c)]
     s["copy"] = copy + [line]
-    if KEY not in str(s.get("fact", "")):
-        s["fact"] = (str(s.get("fact") or "") + f" · `{KEY}` | {fact_text(r)} · values {r['value']} {r['previousClose']} "
-                     f"{r['pct']} {fmt(r['value'])} {fmt(r['previousClose'])}").strip(" ·")
+    # the reading is re-taken on every run: an older GIFT segment is replaced, never kept (test 16, 2026-12-22: the line said
+    # +0.33% from the 01:23 reading while the fact still held the 00:46 one at +0.28% → "numbers outside fact" at render)
+    base = re.sub(r"\s*·?\s*`" + KEY + r"`\s*\|.*$", "", str(s.get("fact") or ""), flags=re.S)
+    s["fact"] = (base + f" · `{KEY}` | {fact_text(r)} · values {r['value']} {r['previousClose']} "
+                 f"{r['pct']} {fmt(r['value'])} {fmt(r['previousClose'])}").strip(" ·")
     return True
 
 
