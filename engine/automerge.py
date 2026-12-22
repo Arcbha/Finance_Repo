@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""engine/automerge.py — what the automerge Action does with a pushed claude/ branch (2026-12-23, E-122).
+"""engine/automerge.py — what the automerge Action does with a pushed claude/ branch (2026-12-23, E-123).
 
 The Action used to look for "merge_requested" in EVERY job file of the branch. Two old jobs (premarket-2026-11-30,
 postmarket-2026-12-03) carry it for good, so any push that touched studio/jobs, studio/schedule/build or studio/palettes merged the

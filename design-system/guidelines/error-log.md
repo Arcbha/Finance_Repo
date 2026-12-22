@@ -1252,7 +1252,7 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   (`engine/recheck.py`). A provider outage is no failure of the work: the stage waits and runs again alone (`provider_ready.outage`).
 - Check: `engine/test_repair_round.py`, `engine/test_recheck.py`, `engine/test_provider_wait.py`.
 
-## E-122 · 2026-12-23 · Old job files merged every branch, before its tests had finished
+## E-123 · 2026-12-23 · Old job files merged every branch, before its tests had finished
 - Symptom: PR #437 landed on main by itself on 2026-12-22, minutes after main was merged into its branch and before any build had run on it.
 - Cause: automerge.yml read every job file of the branch. premarket-2026-11-30 and postmarket-2026-12-03 keep `merge_requested` for
   good, so any push touching studio/jobs, studio/schedule/build or studio/palettes merged the whole branch. Nothing looked at tests.
