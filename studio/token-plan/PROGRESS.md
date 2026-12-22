@@ -38,8 +38,11 @@ Rules while working:
       poster-artist but checked only by the carousel audit, where slide workers can't fix it (postmarket-2026-12-18: 33
       audit runs). poster.py's audit now runs the same ladder on carousel covers from 2026-12-22, so the artist clears it
       in its own render loop. On the last 8 covers it flags exactly the 6 the carousel audit failed.
-- [ ] S5d Spacing (67) and Headline + dek (48): mostly slide 1 too (safe area, tag→heading gap, dek of 20+ words);
-      check whether the cover's poster audit or cover_quality already measures them, else add them there the same way
+- [x] S5d cover Spacing: 66 of the 67 carousel "Spacing" fails from 19 Dec were slide 1-only. poster.py's audit now
+      runs the carousel's own spacing check on a new carousel cover's page (spacing.page_problems); on the last 8 covers
+      it reproduces the carousel's slide-1 fails on 6 (overlaps, tag→heading 22 px, text past the safe area).
+- [ ] S5e Headline + dek (48, 35 of them on slides 2+): dek sentences over the child-length limit and decks missing
+      from the slide; slide_build/the planner should write them to the limit, not the audit catch them
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
 - [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents
 - [ ] S8 menus and the flow reel structured (one fetch in Python, one model call), no Flash shell loop
