@@ -608,3 +608,77 @@ def test_a_broken_repair_round_never_hides_the_failure(tmp_path, monkeypatch):
     rows = produce.run(SLUG, runner, d, repair=produce.repair_round)
     assert [r.status for r in rows[-2:]] == ["failed", "failed"] and "ZeroDivisionError" in rows[-1].problems[0]
 
+
+
+# ---- test 18 (2026-12-23): the first real round refused good rewrites on four slides
+
+def desk(post, change, slide_no=2):
+    read(post, desk={"verdict": "FAIL", "voice": "PASS", "fixes": [{"slide": slide_no, "change": change}], "figures": []})
+
+
+def tries(post, monkeypatch, *answers):
+    left = list(answers)
+    monkeypatch.setattr(rr, "send", lambda m: (post.asked.append(m), [left.pop(0), {}])[1])
+
+
+def test_a_refused_rewrite_gets_one_more_try_told_why(post, monkeypatch):
+    desk(post, "Say plainly what a share sale does.")
+    bad, good = {"2": {"set": {"copy": ["That is ₹81.25 too low."]}}}, {"2": {"set": {"copy": ["Your slice shrinks when new shares are sold."]}}}
+    tries(post, monkeypatch, bad, good)
+    r = rr.after_failure(SLUG, "review")
+    assert r["retry"] and not r["left"] and len(post.asked) == 2
+    assert "81.25" in post.asked[1] and "new figure(s)" in post.asked[1]
+    assert words(post)[1]["copy"] == good["2"]["set"]["copy"]
+
+
+def test_two_refusals_end_it(post, monkeypatch):
+    desk(post, "Say plainly what a share sale does.")
+    tries(post, monkeypatch, *[{"2": {"set": {"copy": ["Up 99%."]}}}] * 2)
+    r = rr.after_failure(SLUG, "review")
+    assert not r["retry"] and len(post.asked) == 2 and "repair refused: new figure" in r["left"][0]["what"]
+    assert rr.after_failure(SLUG, "review")["asked"] is False and len(post.asked) == 2
+
+
+def test_only_the_refused_slides_are_asked_again(post, monkeypatch):
+    read(post, desk={"verdict": "FAIL", "voice": "PASS", "figures": [], "fixes": [{"slide": n, "change": "Say it plainly."} for n in (2, 3)]})
+    ok = {"set": {"copy": ["Your share of the company shrinks."]}}
+    tries(post, monkeypatch, {"2": ok}, {"3": ok})
+    assert rr.after_failure(SLUG, "review")["retry"]
+    assert '"n": 2' not in post.asked[1] and '"n": 3' in post.asked[1]
+
+
+def two_facts(post):
+    (post.d / "facts.json").write_text(json.dumps({"facts": [
+        {"id": "F05", "text": FACT, "status": "OK"}, {"id": "F06", "text": "Capri sets a record date of 29 December for it.", "status": "OK"},
+        {"id": "F07", "text": "Another lender fell 44%.", "status": "HOLD"}]}))
+
+
+def test_a_finding_that_names_another_facts_figure_opens_that_fact(post, monkeypatch):
+    two_facts(post)
+    desk(post, "Add that the record date is 29 December.")
+    tries(post, monkeypatch, {"2": {"set": {"copy": ["The record date is 29 December."]}}})
+    assert rr.after_failure(SLUG, "review")["retry"] and len(post.asked) == 1
+    assert "`F06`" in words(post)[1]["fact"] and words(post)[1]["cite"] == "F05"
+
+
+@pytest.mark.parametrize("line", ["The record date is 29 December.", "Another lender fell 44%."])
+def test_no_other_fact_is_opened_by_itself(post, monkeypatch, line):
+    two_facts(post)
+    desk(post, "Say it plainly." if "29" in line else "Say another lender fell 44%.")
+    tries(post, monkeypatch, *[{"2": {"set": {"copy": [line]}}}] * 2)
+    assert not rr.after_failure(SLUG, "review")["retry"] and words(post)[1]["fact"] == FACT
+
+
+@pytest.mark.parametrize("now,new,ok", [(2, 1, True), (1, 2, False), (2, 0, False)])
+def test_a_paragraph_may_lose_a_line_never_gain_one(post, monkeypatch, now, new, ok):
+    spec = {"slides": [{"type": "cover", "title": "Money"}, slide(copy=[f"Line {'x' * i} here." for i in range(1, now + 1)]), {"type": "end"}]}
+    (post.d / "carousel.json").write_text(json.dumps(spec))
+    desk(post, "Say it plainly.")
+    tries(post, monkeypatch, *[{"2": {"set": {"copy": ["Your slice gets smaller."] * new}}}] * 2)
+    assert rr.after_failure(SLUG, "review")["retry"] is ok
+
+
+def test_a_missing_picture_is_not_sent_to_the_copy_call(post):
+    read(post, confusions=[{"slide": 2, "line": "Capri Global raises", "why": "Large blank lower half. It looks like a missing image."}])
+    r = rr.after_failure(SLUG, "review")
+    assert not post.asked and r["left"][0]["owner"] != "copy"

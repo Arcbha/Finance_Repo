@@ -25,7 +25,7 @@ def post(tmp_path, monkeypatch, strategy):
 
 def fake_fetch(img):
     def f(person):
-        return ("https://upload.wikimedia.org/x/Anil_Agarwal.jpg", "https://en.wikipedia.org/wiki/Anil_Agarwal")
+        return ("https://upload.wikimedia.org/x/Anil_Agarwal.jpg?utm_source=commons.org&utm_campaign=api", "https://en.wikipedia.org/wiki/Anil_Agarwal")
     return f
 
 
@@ -84,3 +84,21 @@ def test_no_photo_stops_the_art_stage_before_the_slide_pictures(tmp_path, monkey
     assert leaders.main(["", "record", "premarket-2099-01-02"]) == 1 and "Business face" in capsys.readouterr().out
     monkeypatch.setattr(leaders, "check", lambda d: (True, True, "fine"))
     assert leaders.main(["", "record", "premarket-2099-01-02"]) == 0
+
+
+def test_a_slide_whose_picture_cannot_be_used_is_never_printed_blank(tmp_path):
+    import compose
+    import pytest
+    (tmp_path / "p.org&utm").write_bytes(b"x")
+    color = json.loads((Path(__file__).parents[1] / "studio/carousels/premarket-2026-12-22/color.json").read_text())
+    with pytest.raises(SystemExit, match="slide 2: its picture can't be used"):
+        compose.section({"heading": "A", "layout": "diagonal", "seedreamAssets": [str(tmp_path / "p.org&utm")]}, 2, 8, color, tmp_path)
+
+
+def test_a_leaders_portrait_is_shown_whole(tmp_path):
+    import compose
+    color = json.loads((Path(__file__).parents[1] / "studio/carousels/premarket-2026-12-22/color.json").read_text())
+    for name, cls in (("leader-anil-agarwal.jpg", "cz-pic face"), ("premarket-s4.png", "cz-pic")):
+        (tmp_path / name).write_bytes(b"x")
+        page = compose.section({"heading": "A", "layout": "centered-poster", "seedreamAssets": [str(tmp_path / name)]}, 4, 8, color, tmp_path)
+        assert f'<img class="{cls}" ' in page
