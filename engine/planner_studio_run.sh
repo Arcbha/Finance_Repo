@@ -92,6 +92,10 @@ done
 # the planner (premarket-2026-12-22's Flash facts loop hit its 60-call cap); never blocks — the planner gets a note either way
 facts_note="$tmp/facts-note.txt"; rm -f "$facts_note"
 python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
+# 2026-12-22: pre-market slide 2 needs GIFT Nifty from market data (no article had it): NSE's feed → notes.md `F90`, zero model calls
+if [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
+  python3 engine/gift_nifty.py notes "$SLUG" || echo "::warning::GIFT Nifty not read from NSE market data"
+fi
 python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner || exit 1
 [ -s "$facts_note" ] && printf '\n\nFACT PACK: %s\n' "$(cat "$facts_note")" >> "$tmp/prompt.md"
 if [ -n "$intake" ]; then

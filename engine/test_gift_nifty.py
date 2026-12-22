@@ -1,0 +1,61 @@
+"""engine/gift_nifty.py — GIFT Nifty from NSE market data onto pre-market slide 2. No network."""
+import json
+import shutil
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+
+import gift_nifty  # noqa: E402
+from editorial import market_issues  # noqa: E402
+
+STATUS = {"marketState": [], "giftnifty": {"INSTRUMENTTYPE": "FUTIDX", "SYMBOL": "NIFTY", "EXPIRYDATE": "29-Dec-2099",
+                                          "LASTPRICE": 26150.5, "DAYCHANGE": "-42.5", "PERCHANGE": "-0.16",
+                                          "TIMESTMP": "23-Dec-2099 06:58"}}
+
+
+class Gift(unittest.TestCase):
+    slug = "premarket-2099-12-23"
+
+    def setUp(self):
+        self.d = ROOT / "studio/carousels" / self.slug
+        self.d.mkdir(parents=True, exist_ok=True)
+        (self.d / "notes.md").write_text("# Notes\n\n| key | fact | who | s1 | s2 | status |\n|---|---|---|---|---|---|\n"
+                                         "| F01 | Gold fell 0.1% to $3,614.83 | savers | S01 | — | OK |\n\n- S01 — https://x\n")
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_parse(self):
+        r = gift_nifty.parse(STATUS)
+        self.assertEqual((r["value"], r["previousClose"], r["pct"]), ("26150.50", "26193.00", "-0.16%"))
+        with self.assertRaises(ValueError):
+            gift_nifty.parse({"marketState": []})
+
+    def test_notes_row_and_slide_two_pass_the_audit_check(self):
+        r = gift_nifty.parse(STATUS)
+        gift_nifty.add_to_notes(self.slug, r)
+        notes = (self.d / "notes.md").read_text()
+        self.assertIn("| F90 | GIFT Nifty was at 26,150.50", notes)
+        self.assertLess(notes.index("| F01 |"), notes.index("| F90 |"))
+        slides = [{"type": "cover"}, {"heading": "Gold slips", "cite": "F01", "copy": ["Gold fell 0.1%."], "fact": "F01 Gold fell 0.1%"},
+                  {"heading": "x"}, {"type": "end"}]
+        self.assertTrue(gift_nifty.apply(self.slug, slides))
+        s = slides[1]
+        self.assertEqual(s["marketMoves"]["GIFT Nifty"]["cite"], "F90")
+        self.assertEqual(market_issues(self.slug, s, s["copy"]), [])
+        gift_nifty.apply(self.slug, slides)                              # applying twice keeps one line
+        self.assertEqual(sum("GIFT Nifty" in c for c in s["copy"]), 1)
+        import edition
+        self.assertFalse([e for e in edition.copy_errors(2, {**s, "who": "", "dek": "x"}) if "numbers outside" in e])
+
+    def test_no_reading_changes_nothing(self):
+        slides = [{"type": "cover"}, {"heading": "x"}, {"heading": "y"}, {"type": "end"}]
+        self.assertFalse(gift_nifty.apply(self.slug, slides))
+        self.assertNotIn("marketMoves", slides[1])
+
+
+if __name__ == "__main__":
+    unittest.main()

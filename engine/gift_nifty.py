@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""engine/gift_nifty.py — GIFT Nifty for the pre-market post from market data, not from an article (2026-12-22).
+
+Why: the pre-market audit's "Reader clarity" check wants slide 2 to carry a cited `marketMoves` row for GIFT Nifty (value and
+previous close, the % printed as "vs previous close"). On 2026-12-22 none of the eight fetched articles mentioned GIFT Nifty, so the
+row could never be written. The editor's facts rule (2026-12-22): index levels come from market data.
+
+Source: NSE's own market-status feed (www.nseindia.com/api/marketStatus → `giftnifty`: LASTPRICE, DAYCHANGE, TIMESTMP), read after
+the home page sets its cookies. Zero model calls. Any failure returns None with the reason; nothing is invented.
+
+  python3 engine/gift_nifty.py fetch                 print the reading (JSON)
+  python3 engine/gift_nifty.py notes <slug>          add the reading as fact `F90` to the post's notes.md (pre-market only)
+
+The editorial coordinator (merge) then puts the marketMoves row, the slide-2 line and the fact text on slide 2 by code.
+"""
+import json
+import re
+import sys
+import urllib.request
+from decimal import Decimal, ROUND_HALF_UP
+from http.cookiejar import CookieJar
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KEY = "F90"
+HOME = "https://www.nseindia.com/"
+API = "https://www.nseindia.com/api/marketStatus"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+
+def num(x):
+    return Decimal(str(x).replace(",", "").strip())
+
+
+def parse(data):
+    """the `giftnifty` object of marketStatus → {value, previousClose, change, pct, at, expiry} or raise ValueError"""
+    g = data.get("giftnifty") if isinstance(data, dict) else None
+    if not isinstance(g, dict):
+        raise ValueError("no giftnifty object in marketStatus")
+    value = num(g.get("LASTPRICE"))
+    change = num(g.get("DAYCHANGE"))
+    prev = value - change
+    if not (value > 0 and prev > 0):
+        raise ValueError(f"giftnifty not positive: last {value}, change {change}")
+    pct = ((value - prev) * 100 / prev).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+    q = Decimal(".01")
+    return {"value": str(value.quantize(q)), "previousClose": str(prev.quantize(q)), "change": str(change.quantize(q)),
+            "pct": f"{pct:+.2f}%", "at": str(g.get("TIMESTMP") or ""), "expiry": str(g.get("EXPIRYDATE") or "")}
+
+
+def fetch(timeout=15):
+    """(reading, None) or (None, why)"""
+    jar = CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    head = {"User-Agent": UA, "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9",
+            "Referer": HOME}
+    try:
+        op.open(urllib.request.Request(HOME, headers={**head, "Accept": "text/html"}), timeout=timeout).read()
+        body = op.open(urllib.request.Request(API, headers=head), timeout=timeout).read()
+        return parse(json.loads(body)), None
+    except Exception as exc:  # noqa: BLE001 — the reason is reported, never a made-up figure
+        return None, f"{type(exc).__name__}: {str(exc)[:160]}"
+
+
+def fmt(x):
+    d = num(x)
+    whole, _, frac = f"{d:.2f}".partition(".")
+    return f"{int(whole):,}.{frac}"
+
+
+def fact_text(r):
+    when = f" at {r['at']} IST" if r.get("at") else ""
+    return (f"GIFT Nifty was at {fmt(r['value'])}{when}, {r['pct']} vs previous close of {fmt(r['previousClose'])} "
+            f"(NSE IX, from NSE market data)")
+
+
+def slide_line(r):
+    """the slide-2 sentence editorial.market_issues reads: name, value and "<±x.xx%> vs previous close" together"""
+    return f"GIFT Nifty was at {fmt(r['value'])}, {r['pct']} vs previous close."
+
+
+def add_to_notes(slug, r):
+    """`F90` as a row of the notes table (cited like any fact) + the reading in gift-nifty.json"""
+    d = ROOT / "studio/carousels" / slug
+    (d / "gift-nifty.json").write_text(json.dumps({**r, "key": KEY, "source": API}, indent=2) + "\n")
+    p = d / "notes.md"
+    notes = p.read_text() if p.is_file() else ""
+    notes = re.sub(rf"^\| {KEY} \|.*\n", "", notes, flags=re.M)
+    row = f"| {KEY} | {fact_text(r)} | traders before the open | NSE market data | — | OK |\n"
+    lines = notes.splitlines(keepends=True)
+    at = max((i for i, ln in enumerate(lines) if re.match(r"\| `?F\d+`? \|", ln)), default=None)
+    if at is None:
+        notes = notes.rstrip() + "\n\n| key | fact (as it goes on screen) | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n" + row
+    else:
+        lines.insert(at + 1, row)
+        notes = "".join(lines)
+    p.write_text(notes)
+
+
+def reading(slug):
+    f = ROOT / "studio/carousels" / slug / "gift-nifty.json"
+    try:
+        return json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def apply(slug, slides):
+    """slide 2 of a pre-market post: the marketMoves row, the GIFT Nifty sentence and the fact text its figures are checked
+    against. No reading → nothing changes (the audit then names the gap)."""
+    r = reading(slug)
+    if not slug.startswith("premarket-") or not r or len(slides) < 3:
+        return False
+    s = slides[1]
+    s["marketMoves"] = {"GIFT Nifty": {"cite": KEY, "previousClose": r["previousClose"], "value": r["value"]}}
+    line = slide_line(r)
+    copy = [c for c in (s.get("copy") or []) if "GIFT Nifty" not in str(c)]
+    s["copy"] = copy + [line]
+    if KEY not in str(s.get("fact", "")):
+        s["fact"] = (str(s.get("fact") or "") + f" · `{KEY}` | {fact_text(r)} · values {r['value']} {r['previousClose']} "
+                     f"{r['pct']} {fmt(r['value'])} {fmt(r['previousClose'])}").strip(" ·")
+    return True
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "fetch":
+        r, why = fetch()
+        print(json.dumps(r, indent=2) if r else f"GIFT Nifty not read: {why}")
+        sys.exit(0 if r else 1)
+    if cmd == "notes" and len(sys.argv) > 2:
+        r, why = fetch()
+        if not r:
+            print(f"GIFT Nifty not read: {why}")
+            sys.exit(1)
+        add_to_notes(sys.argv[2], r)
+        print(f"GIFT Nifty {r['value']} ({r['pct']} vs previous close {r['previousClose']}) → notes.md `{KEY}`")
+        sys.exit(0)
+    sys.exit(__doc__)

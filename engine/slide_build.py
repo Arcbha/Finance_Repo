@@ -346,6 +346,11 @@ def merge(spec, nums, answer):
 def save(slug, spec):
     import tempfile
     target = folder(slug) / "carousel.json"
+    try:                         # pre-market slide 2 keeps its GIFT Nifty line from market data whatever the words call wrote
+        import gift_nifty
+        gift_nifty.apply(slug, spec.get("slides") or [])
+    except Exception as exc:  # noqa: BLE001
+        print(f"gift_nifty: {exc}")
     with tempfile.NamedTemporaryFile(mode="w", dir=target.parent, delete=False) as f:
         f.write(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     Path(f.name).replace(target)

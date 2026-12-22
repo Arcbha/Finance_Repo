@@ -69,7 +69,8 @@ Rules (the engine checks every one; a failure costs a repair call):
 - follow.slide3 starts with "Follow The Rupee Magazine" and goes on in this post's own words, ≤ 12 words in all.
 - picture.kind is one of literal, place, leader, market, product, document, metaphor; "metaphor" only on slide 3 — every
   other slide shows the real thing (the market, the company, its leader, the place, the product, the filing).
-- Slide 2 is the dense payoff: it prints the key figure of its cited fact.
+- Slide 2 is the dense payoff: it prints the key figure of its cited fact. On a pre-market post the engine adds the GIFT Nifty
+  line (fact F90, NSE market data) to slide 2 itself: never print GIFT Nifty figures anywhere, and keep slide 2's copy short.
 - Exactly {{N}} slides, n = 1..{{N}}; slide 1 is the cover (HOOK), the last slide is the follow slide (no block); the
   second-last is the closing, no CTA line on it. {{FORMAT}}
 - Every number you print (heading, dek, rows, items, copy) is in that slide's cited fact as written or rounded from it; never add
@@ -659,6 +660,11 @@ def merge(slug, plan, d):
         slides[2]["follow"] = plan["follow"]["slide3"]
         slides[2].setdefault("line", "Follow The Rupee Magazine")       # the burnt-in phrase the follow gate reads
     slides[-1]["line"] = plan["follow"]["last"]
+    try:                         # pre-market: slide 2's GIFT Nifty row, line and fact from NSE market data (engine/gift_nifty.py)
+        import gift_nifty
+        gift_nifty.apply(slug, slides)
+    except Exception as exc:  # noqa: BLE001
+        print(f"gift_nifty: {exc}", file=sys.stderr)
     spec["slides"] = slides
     spec["structure"] = {k: v.get("slides") if isinstance(v, dict) and "slides" in v else
                          next((p["n"] for p in plan["slides"] if p.get("component") == k), None)
