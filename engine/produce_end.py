@@ -66,7 +66,23 @@ def crashed(slug, rc):
         [f"carousel.py stopped with exit {rc}"] if rc not in (0, 1) else []
 
 
+def words_on_slides(slug):
+    """preflight's repairs go into carousel.json, and the slide pictures already hold the old words: a redo of the render alone
+    would check the new GIFT Nifty reading and publish the old one. Repaired words are set again (free, no picture is bought)."""
+    import preflight
+    fixed = preflight.fix(slug)
+    if any(not x.startswith("notes.md") for x in fixed) and (folder(slug) / "build/slides.html").is_file():
+        r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            return [f"compose: {ln}" for ln in (r.stdout + r.stderr).strip().splitlines()[-3:]]
+    print("\n".join(f"· preflight fixed {x}" for x in fixed))
+    return []
+
+
 def draft(slug):
+    if bad := words_on_slides(slug):
+        print("\n".join(bad))
+        return 1
     # a freshness verdict from an earlier render (or a worker that could not see the pictures) is not this render's: it would
     # print ✗ Sameness review, and the review that replaces it never runs while a ✗ stands (repair thread, 2026-12-22 night)
     old = folder(slug) / "sameness.md"
@@ -142,6 +158,13 @@ def certify(slug):
     bad = failing(slug, pending_ok=False, since=render.started) + crashed(slug, rc)
     if bad:
         print("\n".join(bad))
+        return 1
+    import cold_read
+    import slide_review
+    d = folder(slug)
+    left = cold_read.problems(d) or slide_review.from_review(d)      # jobs.py done asks for both on these exports
+    if left:
+        print("\n".join(left))
         return 1
     print("audit: PASS")
     return 0

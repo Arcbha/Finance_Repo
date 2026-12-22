@@ -8,11 +8,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import carousel
-import cold_read
 import cover_build
 import preflight
 import slide_fields
-import slide_review
 
 SLUG = "premarket-2099-01-02"
 
@@ -93,21 +91,25 @@ def test_a_facts_acronym_keeps_its_capitals_and_the_rehook_follows_the_slides(tm
     assert "REHOOK 1: It matters to savers here." in (d / "notes.md").read_text()
 
 
-@pytest.mark.parametrize("answered", (True, False))
-def test_the_review_signs_the_slide_review_that_done_asks_for(tmp_path, monkeypatch, answered):
-    monkeypatch.setattr(cold_read, "ROOT", tmp_path)
+def test_repaired_words_are_set_on_the_slides_again(tmp_path, monkeypatch):
+    """a redo from the render alone: the run start read GIFT Nifty again, the slide picture still held the last reading"""
+    import gift_nifty
+    import produce_end
     d = tmp_path / "studio/carousels" / SLUG
-    (d / "out").mkdir(parents=True)
-    s = [{k: v for k, v in x.items()} for x in slides()]
-    s[0]["clip"] = {"src": "x/loop.mp4"}
-    (d / "carousel.json").write_text(json.dumps({"slides": s}))
-    monkeypatch.setattr(carousel, "is_video", lambda x: bool(x.get("clip")))
-    for n in range(1, 9):
-        (d / "out" / (f"{n:02d}.mp4" if n == 1 else f"{n:02d}.png")).write_bytes(b"x%d" % n)
-    (d / "audit.txt").write_text("PASS\n✓ Spacing · fine\n✓ Type ladder · fine\n✓ Follow slide · fine\n")
-    data = {"what": "Chip shares fell and the fall reached Asia.", "motion": {"review": "pass: the chip bobs in the tea again and again"}}
-    if answered:
-        data["slideReview"] = {"slide3Visual": "a microchip on cloth beside words that all read clearly"}
-    left = cold_read.save_slide_review(SLUG, data)
-    assert bool(left) is not answered
-    assert bool(slide_review.problems(d)) is not answered
+    (d / "build").mkdir(parents=True)
+    (d / "build/slides.html").write_text("<html>")
+    for m in (gift_nifty, preflight, produce_end, cover_build):
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+    old, new = ({"value": v, "previousClose": "25488.00", "pct": p, "at": "23-Dec-2026 01:23", "source": "Groww"}
+                for v, p in (("25560.00", "+0.28%"), ("25571.00", "+0.33%")))
+    spec = {"plannedBy": "editorial-coordinator", "slides": slides()}
+    (d / "gift-nifty.json").write_text(json.dumps(old))
+    gift_nifty.apply(SLUG, spec["slides"])
+    (d / "carousel.json").write_text(json.dumps(spec))
+    ran = []
+    monkeypatch.setattr(produce_end.subprocess, "run", lambda a, **k: ran.append(a) or type("R", (), {"returncode": 0, "stdout": "", "stderr": ""}))
+    assert produce_end.words_on_slides(SLUG) == [] and not ran          # nothing new: the pictures stay as they are
+    (d / "gift-nifty.json").write_text(json.dumps(new))
+    assert produce_end.words_on_slides(SLUG) == [] and "compose.py" in ran[0][1]
+    s2 = json.loads((d / "carousel.json").read_text())["slides"][1]
+    assert "+0.33%" in s2["fact"] and "+0.28%" not in s2["fact"] and "+0.33%" in s2["copy"][-1]

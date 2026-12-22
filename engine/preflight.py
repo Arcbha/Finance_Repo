@@ -168,6 +168,10 @@ def fix(slug):
     for n, sl in enumerate(spec.get("slides") or [], 1):
         if sl.get("type") != "meme":
             walk(sl, n)
+    import gift_nifty                    # a run that redoes only the render still starts with a new GIFT Nifty reading (test 16)
+    was = json.dumps(spec)
+    if gift_nifty.apply(slug, spec.get("slides") or []) and json.dumps(spec) != was:
+        done.append("slide 2: GIFT Nifty is now this run's reading")
     if spec.get("plannedBy") == "editorial-coordinator" and spec.get("slides"):   # a cover finished before finish() did this (test 16)
         import cover_build
         if got := cover_build.hold_facts(spec["slides"][0], slug):

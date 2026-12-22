@@ -51,7 +51,6 @@ def post(tmp_path, monkeypatch):
     monkeypatch.setattr(cold_read, "audit_gate", lambda d: seen.gates)
     monkeypatch.setattr(cold_read, "money_gate", lambda slug: [])
     monkeypatch.setattr(cold_read, "motion_part", lambda slug: None)
-    monkeypatch.setattr(cold_read, "save_slide_review", lambda slug, data: [])      # its own test: engine/test_fresh_post.py
     monkeypatch.setattr(cold_read, "desk_pack", lambda slug: (d / "desk-pack.md", (d / "desk-pack.md").write_text("F05 facts"))[0])
     monkeypatch.setattr(cold_read, "save_fresh", lambda slug, fr, reader: (seen.fresh.append(fr), [])[1])
     return seen

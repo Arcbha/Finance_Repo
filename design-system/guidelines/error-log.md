@@ -1332,3 +1332,12 @@ printed. The post-market index rows failed "Plain English" as sentences. "Full c
 asks for (NSE: BELRISE), and a name set over two lines. A cover's short company name was only found after the pictures were bought: the
 cover call is now told, and its answer checked first. A subject in leaders.json no longer stops, because `leaders.py record` fetches the photo.
 **Check.** `test_edition_flow.py::test_the_art_stage_never_buys_the_cover_call_again`, `test_edition_plan.py::test_the_covers_company_name…`.
+
+## E-127 · 2026-12-23 · No post on the controller could be closed: its slide review record was never written
+**Symptom.** Offline rehearsal: brand-new midday and post-market posts passed every gate and the review, then `jobs.py done` refused them
+("missing or stale slide-review.json"). Everything had been paid for by then.
+**Cause.** Only a planner's desk-editor ever filled slide-review.json. The controller's one combined review (E-119) replaced that agent.
+**Rule.** The combined review also describes slide 3 and the rule it checked; `certify` writes the record from the reviewer's own words
+(`slide_review.from_review`). A sentence the review left out stays empty and stops the post. Code never makes one up.
+**Also.** A `-v2` test slug now follows its edition's 8-slide format (`carousel.FORMAT_SLUG`).
+**Check.** `test_slide_review.py::test_the_combined_review_fills_the_record`.

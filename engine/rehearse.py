@@ -185,10 +185,9 @@ def review_answer(slug, passing):
             "confusions": [], "repeats": [], "score": 9}
     later = {"freshness": {"elements": [f"rehearsal stand-in picture {next(n)} of {slug}" for _ in range(6)], "resting_hits": [],
                            "verdict": "PASS", "why": "Stand-in review: no element was seen before."},
-             "desk": {"figures": [], "fixes": [], "voice": "PASS", "verdict": "PASS", "why": "Stand-in review: every figure is cited."},
-             "slideReview": {"proofKind": "photo", "proofEvidence": "Stand-in review: the picture shows the product the fact names, and no "
-                             "second period was printed to compare", "comparableFigures": False,
-                             "slide3Visual": "Stand-in review: one object fills the picture beside the words, and every line reads at phone size"},
+             "desk": {"figures": [], "fixes": [], "voice": "PASS", "verdict": "PASS", "why": "Stand-in review: every figure is cited.",
+                      "slide3": "Stand-in review: one object fills the picture beside the words, and every line reads at phone size.",
+                      "rule": "Stand-in review: slide 2 names the company in full and prints its cited figure."},
              "motion": {"review": "pass: stand-in review, the named object moves through a full steady cycle and the words stay still"}}
     if not passing:
         base["confusions"] = [{"slide": 4, "line": "stand-in line", "why": "stand-in finding: the reader does not know this term"}]

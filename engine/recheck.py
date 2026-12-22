@@ -57,9 +57,10 @@ The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these}
 - every figure printed there matches a CONFIRMED fact (value, unit, date, period); name its fact key, or "none";
 - dates and IST times are right; companies by their full listed name; no hype, no advice; the source outlet is never named;
 - what the last review asked for is done: {asked}
-At most 3 fixes, each naming the slide and the exact change.
+At most 3 fixes, each naming the slide and the exact change. If slide 3 is among them, describe it in "slide3" in one full
+sentence: what its picture shows, how it carries the words, whether every line reads in full.
 Key: "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
-"fixes": [{{"slide": 4, "change": "…"}}], "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
+"fixes": [{{"slide": 4, "change": "…"}}], "slide3": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
 
 
 def load(path):
@@ -157,9 +158,6 @@ def parts(slug, job, attached):
     pack = cold_read.desk_pack(slug)
     rest += DESK.format(these=these, asked=asked_before(job["old"], n),
                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
-    if 3 in n or 2 in n:                                    # the signed slide review looks at slides 2 and 3 (jobs.py done)
-        rest += cold_read.sign_part(slug)
-        keys.append("slideReview")
     if motion_open(slug):
         strip = d / "cold-read/loop-strip.jpg"
         text = cold_read.motion_part(slug)[1]
@@ -190,7 +188,8 @@ def merged(old, new, job):
     out["confusions"] = kept(old.get("confusions")) + list(new.get("confusions") or [])
     out["repeats"] = [r for r in old.get("repeats") or [] if not changed & set(r.get("slides") or [])] + list(new.get("repeats") or [])
     was, now = (x.get("desk") if isinstance(x.get("desk"), dict) else {} for x in (old, new))
-    out["desk"] = {**now, "figures": kept(was.get("figures")) + list(now.get("figures") or []),
+    seen = {k: was[k] for k in ("rule", *(() if 3 in changed else ("slide3",))) if was.get(k)}      # slide_review.py's record
+    out["desk"] = {**seen, **now, "figures": kept(was.get("figures")) + list(now.get("figures") or []),
                    "fixes": kept(was.get("fixes")) + list(now.get("fixes") or [])} if now else {}
     was = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
     if job["pictures"]:
@@ -202,8 +201,6 @@ def merged(old, new, job):
         out["freshness"] = was
     if isinstance(new.get("motion"), dict):
         out["motion"] = new["motion"]
-    was, now = (x.get("slideReview") if isinstance(x.get("slideReview"), dict) else {} for x in (old, new))
-    out["slideReview"] = {**was, **now}
     return {**out, "recheck": {"slides": sorted(changed), "first": str(old.get("export"))[:16]}}
 
 
@@ -282,7 +279,6 @@ def run(slug, job):
     ok, fixes = cold_read.save_desk(slug, data["desk"], reader_bad, reader, gates)
     bad += [f"engine: {g}" for g in gates] + [f"desk: slide {f.get('slide')}: {f.get('change')}" for f in fixes]
     bad += [] if ok or fixes or reader_bad or gates else ["desk: no PASS"]
-    bad += cold_read.save_slide_review(slug, data)
     if hasattr(cold_read, "save_defects"):
         cold_read.save_defects(slug, data, gates)
     print("\n".join(bad) if bad else f"Second review: PASS (score {rec.get('score')})")
