@@ -40,6 +40,9 @@ rm -f /tmp/codex_studio_reset /tmp/codex_auth_failed /tmp/claude.txt /tmp/planne
 # 2026-12-23: Sol's own sessions (the planner, the controller's plan calls) were never in the run's receipt: every build from 19 Dec
 # on this path said "Codex unavailable" and no tokens. codex_run.sh appends each one here; carousel_usage.record adds them up.
 rm -f "$RUNNER_TEMP/codex-run-log.jsonl"
+# spend lines go here, never into the run's error text: run 1 of test 11 failed after 4 requests and its error read "502 Flash
+# calls · $0.25", the post's total since the morning (ChatGPT's audit, 2026-12-22)
+rm -f "$RUNNER_TEMP/run-cost-note"
 export RM_CODEX_USAGE_LOG="$RUNNER_TEMP/codex-run-log.jsonl"
 export RM_FLASH_LOG=/tmp/flash-stages.jsonl RM_FLASH_RELAY="http://127.0.0.1:$port"
 
@@ -328,11 +331,11 @@ for base in ("studio/carousels", "studio/flowviz"):
         break
 PY
 fi
-[ -n "${SLUG:-}" ] && python3 engine/stage_report.py "$SLUG" --note /tmp/claude.txt 2>/dev/null | tail -12 || true
+[ -n "${SLUG:-}" ] && python3 engine/stage_report.py "$SLUG" --note "$RUNNER_TEMP/run-cost-note" 2>/dev/null | tail -12 || true
 # the post's DeepSeek budget across all its runs (editor 2026-12-18, engine/post_budget.py) + the price factor re-measured from the bills
 if [ -n "${SLUG:-}" ] && [ "$workers" = deepseek ]; then
   python3 engine/post_budget.py calibrate >/dev/null 2>&1 || true
-  python3 engine/post_budget.py status "$SLUG" --live "$tmp/usage.json" 2>/dev/null | tee -a /tmp/claude.txt || true
+  python3 engine/post_budget.py status "$SLUG" --live "$tmp/usage.json" 2>/dev/null | tee -a "$RUNNER_TEMP/run-cost-note" || true
 fi
 
 if [ "$rc" -eq 75 ]; then

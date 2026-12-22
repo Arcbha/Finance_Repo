@@ -1254,3 +1254,7 @@ measured its calls but its replies left the numbers out. The reading order was a
 `python3 engine/post_cost.py <slug>` is the one total for a post (every run, revision, cover pick and recovery; report only). What a
 reviewer must not see yet is not sent yet (`engine/claude_stream.py`). A stage redone fresh rebuilds its list of sources.
 **Checks.** `engine/test_post_cost.py`, `engine/test_inline_review.py`, `engine/test_fresh_sources.py`.
+**Also (reports).** Run 1 of test 11 made 4 DeepSeek requests, and its error text read "502 Flash calls · $0.25": the post's total since
+the morning. The scorecard showed an earlier run's 33,422 Claude tokens. Now a run's report holds that run only, spend is kept beside
+the error (`cost_note`) and never inside it, tests are totalled apart from production, and
+`python3 engine/post_cost.py --finished 2026-12` gives the cost per finished post with the failed ones included.

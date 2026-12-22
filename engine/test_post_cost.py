@@ -65,3 +65,37 @@ def test_step_rows_carry_turns_and_tokens():
     assert step_result.measured([]) == {} and step_result.measured(step_result.usage_rows({})) == {}
     turn = {"tokens": 30, "detail": {"input": 10, "cache_read": 15, "output": 5, "turns": 1, "tool_calls": 0}}
     assert step_result.measured(step_result.codex_usage(turn))["tokens"] == 30
+
+
+def test_tests_production_and_the_latest_run_are_kept_apart(root):
+    build = root / "studio/schedule/build"
+    (build / "r2.json").write_text(json.dumps({"slug": "p-v2", "status": "done", "started": "x", "why": "TEST BUILD 3 (not for publishing)"}))
+    got = post_cost.cost("p")
+    assert got["test_runs"] == 1 and [r["test"] for r in got["runs"]] == [False, True, False]
+    assert got["split"]["production"]["opus"]["calls"] == 1 and "sonnet" not in got["split"]["production"]
+    assert got["split"]["test"]["sonnet"]["calls"] == 1
+    assert "finished: no" in "\n".join(post_cost.lines(got))
+
+
+def test_cost_per_finished_post_carries_the_failed_ones(root):
+    for slug, audit in (("p", "PASS\n"), ("q", "FAIL — 2 gate(s)\n")):
+        (root / "studio/carousels" / slug).mkdir(exist_ok=True)
+        (root / "studio/carousels" / slug / "audit.txt").write_text(audit)
+        (root / "studio/jobs").mkdir(exist_ok=True)
+        (root / "studio/jobs" / f"{slug}.json").write_text('{"status": "done"}')
+    f = root / "studio/model-usage/2026-12.json"
+    d = json.loads(f.read_text())
+    d["runs"]["x:1"]["measurements"].append({"model": "seedream", "spend": 0.03})
+    f.write_text(json.dumps(d))
+    got = post_cost.per_finished("2026-12")
+    assert (got["finished"], got["started"], got["usd_per_finished"]) == (1, 2, 0.04)          # $0.01 on p + $0.03 on q, one post
+
+
+def test_scorecard_of_one_run_ignores_earlier_runs(tmp_path, monkeypatch):
+    d = tmp_path / "studio/carousels/p"
+    d.mkdir(parents=True)
+    monkeypatch.setattr(step_result, "ROOT", tmp_path)
+    row = lambda run, tok: json.dumps({"run": run, "step": "creative", "status": "done", "calls": [{"provider": "claude", "tokens": tok}]})  # noqa: E731
+    (d / "steps.jsonl").write_text(row("r1", 33422) + "\n" + row("r2", 43922) + "\n")
+    assert step_result.scorecard("p", "r2")["providers"]["claude"]["tokens"] == 43922
+    assert step_result.scorecard("p")["providers"]["claude"]["tokens"] == 77344

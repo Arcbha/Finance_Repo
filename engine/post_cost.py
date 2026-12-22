@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """engine/post_cost.py <slug> [--json] — everything one post has used, under one post id (Archit 2026-12-22).
+engine/post_cost.py --finished [YYYY-MM] [--json] — what each FINISHED post cost, and what was spent on posts that never finished.
 
 The pieces existed but nothing added them up: carousel_usage.py keeps a receipt per build run, post_budget.py totals DeepSeek and
 pictures, steps.jsonl counts calls. ChatGPT's audit of PR 433 asked for the whole figure: every attempt, revision, cover pick and
@@ -7,6 +8,7 @@ recovery. This reads the committed receipts (studio/model-usage/*.json and studi
 the post's own step rows, and the build requests that left no receipt.
 
 One post = its slug, a -vN rebuild, the post it `replaces`, and its deep-dive menu (menu-<slug>).
+Test builds are totalled apart from production. Finished = the job is done and the engine's audit is a PASS.
 A call whose usage nobody read is listed as "not read", never as zero. The targets are for the report only: nothing stops a run
 (Archit 2026-12-21: track spend, no ceilings).
 """
@@ -103,6 +105,66 @@ def one_run(receipt):
     return book
 
 
+def is_test(run):
+    """a build request marked as a test (controller_test, or "TEST BUILD …" as its reason)"""
+    r = rj(ROOT / "studio/schedule/build" / f"{run.rsplit(':', 1)[0]}.json", {})
+    return r.get("controller_test") is True or str(r.get("why", "")).strip().upper().startswith("TEST BUILD")
+
+
+def finished(slug):
+    audit = ROOT / "studio/carousels" / slug / "audit.txt"
+    return rj(ROOT / "studio/jobs" / f"{slug}.json", {}).get("status") == "done" and audit.is_file() \
+        and audit.read_text(errors="ignore").startswith("PASS")
+
+
+def dollars(book):
+    return sum(book.get(k, empty())["usd"] for k in ("deepseek", "seedream", "seedance"))
+
+
+def brief(book):
+    """one line: money, DeepSeek requests, session shares"""
+    get = lambda k: book.get(k, empty())  # noqa: E731
+    out = [f"${dollars(book):.3f}", f"{get('deepseek')['requests']:,} DeepSeek requests",
+           f"Claude {get('claude')['session_pct']:.1f} %" + (f" + {get('claude')['not_read']} unread" if get("claude")["not_read"] else ""),
+           f"Codex {get('codex')['session_pct']:.1f} %" + (f" + {get('codex')['not_read']} unread" if get("codex")["not_read"] else "")]
+    return " · ".join(out)
+
+
+def per_finished(month=None):
+    """every carousel with a receipt (in a month): its production spend, and whether it ended as a post"""
+    all_, books = receipts(), {}
+    for k, r in all_.items():
+        slug = re.sub(r"-v\d+$", "", re.sub(r"^menu-", "", str(r.get("slug") or "")))
+        if not slug or not (ROOT / "studio/carousels" / slug).is_dir() or (month and not str(r.get("at", "")).startswith(month)):
+            continue
+        b = books.setdefault(slug, {"slug": slug, "production": [], "test": []})
+        b["test" if is_test(k) else "production"].append(one_run(r))
+    rows = [{"slug": s, "finished": finished(s), "runs": len(b["production"]), "test_runs": len(b["test"]),
+             "production": total(b["production"]), "test": total(b["test"])} for s, b in sorted(books.items())]
+    done = [r for r in rows if r["finished"]]
+    spent = {"finished": sum(dollars(r["production"]) for r in done),
+             "unfinished": sum(dollars(r["production"]) for r in rows if not r["finished"]),
+             "tests": sum(dollars(r["test"]) for r in rows)}
+    production = spent["finished"] + spent["unfinished"]
+    claude = sum(r["production"].get("claude", empty())["session_pct"] for r in rows)
+    return {"posts": rows, "finished": len(done), "started": len(rows), "usd": {k: round(v, 3) for k, v in spent.items()},
+            "usd_per_finished": round(production / len(done), 3) if done else None,        # failed posts' spend is part of the price
+            "claude_pct_per_finished": round(claude / len(done), 1) if done else None}
+
+
+def finished_lines(got):
+    out = [f"{'post':32} {'done':4} runs  production"]
+    out += [f"{r['slug'][:32]:32} {'yes' if r['finished'] else 'no':4} {r['runs']:4}  {brief(r['production'])}"
+            + (f"  | tests ({r['test_runs']}): {brief(r['test'])}" if r["test_runs"] else "") for r in got["posts"]]
+    u = got["usd"]
+    out.append(f"{got['finished']} of {got['started']} posts finished (job done, audit PASS) · spent on them ${u['finished']:.2f} · on unfinished "
+               f"posts ${u['unfinished']:.2f} · on tests ${u['tests']:.2f}")
+    if got["finished"]:
+        out.append(f"cost per finished post, failed posts included: ${got['usd_per_finished']:.3f} and {got['claude_pct_per_finished']} % of a "
+                   "Claude session (DeepSeek and pictures in dollars; Claude and Codex are plan usage; unread meters are not in it)")
+    return out
+
+
 def total(books):
     out = {}
     for b in books:
@@ -149,9 +211,10 @@ def step_calls(slug):
 def cost(slug):
     mine = family(slug)
     runs = sorted(((k, r) for k, r in receipts().items() if mine(r.get("slug"))), key=lambda kv: str(kv[1].get("at", "")))
-    rows = [{"run": k, "at": r.get("at"), "slug": r.get("slug"), "kind": r.get("kind"), "phase": r.get("phase") or "not recorded",
+    rows = [{"run": k, "at": r.get("at"), "test": is_test(k), "slug": r.get("slug"), "kind": r.get("kind"), "phase": r.get("phase") or "not recorded",
              "status": r.get("status"), "usage": one_run(r)} for k, r in runs]
     tot = total(x["usage"] for x in rows)
+    split = {name: total(x["usage"] for x in rows if x["test"] is want) for name, want in (("production", False), ("test", True))}
     phases = {}
     for x in rows:
         phases[x["phase"]] = phases.get(x["phase"], 0) + 1
@@ -165,14 +228,15 @@ def cost(slug):
             got["calls"] += missing
         targets.append({"what": label, "used": round(got[field], 2), "target": most, "over": got[field] > most,
                         **({"not_read": got["not_read"]} if field == "session_pct" and got["not_read"] else {})})
-    return {"slug": slug, "runs": rows, "phases": phases, "total": tot, "targets": targets,
+    return {"slug": slug, "runs": rows, "phases": phases, "total": tot, "split": split,
+            "test_runs": sum(x["test"] for x in rows), "finished": finished(slug), "targets": targets,
             "unmetered": unmetered(slug, [k for k, _ in runs]), "steps": steps}
 
 
 def summary(got):
     """the small record a build request keeps"""
     t = got["total"]
-    return {"runs": len(got["runs"]), "phases": got["phases"], "unmetered_runs": len(got["unmetered"]),
+    return {"runs": len(got["runs"]), "test_runs": got["test_runs"], "finished": got["finished"], "phases": got["phases"], "unmetered_runs": len(got["unmetered"]),
             "providers": {k: {f: p[f] for f in ("calls", "requests", "turns", "tokens", "session_pct", "usd", "not_read") if p[f]}
                           for k, p in t.items() if k not in ("agents", "review")},
             "over_target": [x["what"] for x in got["targets"] if x["over"]]}
@@ -196,6 +260,13 @@ def lines(got):
         bits += [f"${p['usd']:.3f}"] if p["usd"] else []
         bits += [f"{p['not_read']} reading(s) missing"] if p["not_read"] else []
         out.append(f"{indent}{name}: " + (" · ".join(bits) or "nothing read"))
+    if got["test_runs"]:
+        for name, n in (("production", len(got["runs"]) - got["test_runs"]), ("test", got["test_runs"])):
+            out.append(f"  {name}: {n} run(s) · {brief(got['split'][name])}")
+    out.append(f"  finished: {'yes' if got['finished'] else 'no (this spend has not produced a post yet)'}")
+    if got["runs"]:
+        x = got["runs"][-1]
+        out.append(f"  latest run {x['run']} ({x['status']}{', test' if x['test'] else ''}): {brief(x['usage'])}")
     if got["unmetered"]:
         out.append(f"  no receipt for {len(got['unmetered'])} run(s), usage unknown: " + ", ".join(x["run"] for x in got["unmetered"]))
     gone = {k: v for k, v in got["steps"].items() if v[1]}
@@ -211,6 +282,10 @@ def lines(got):
 
 def main(argv):
     args = [a for a in argv[1:] if a != "--json"]
+    if args[:1] == ["--finished"]:
+        got = per_finished(*args[1:2])
+        print(json.dumps(got, indent=1) if "--json" in argv else "\n".join(finished_lines(got)))
+        return 0
     if len(args) != 1:
         sys.exit(__doc__)
     got = cost(args[0])

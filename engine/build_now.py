@@ -341,7 +341,7 @@ def finish(rid, outcome):
     said = ""
     log = os.environ.get("CLAUDE_LOG")
     if log and Path(log).exists():
-        said = " ".join(Path(log).read_text(errors="ignore").split())[-400:]
+        said = " ".join(Path(log).read_text(errors="ignore").split())[-520:]
     state_path = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "studio-roles-result.json"
     if state_path.is_file():
         state = json.loads(state_path.read_text())
@@ -400,11 +400,14 @@ def finish(rid, outcome):
         record(rid, r, Path(os.environ.get("RUNNER_TEMP", "/tmp")), _cost_file())
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(f"· analytics not recorded: {type(exc).__name__}")
+    note = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "run-cost-note"      # spend beside the error, never inside it
+    if note.is_file() and note.read_text().strip():
+        r["cost_note"] = [x.strip() for x in note.read_text().splitlines() if x.strip()][:6]
     try:                        # Archit 2026-12-21: the mandatory post-build scorecard (measured / estimated / unavailable apart)
         import step_result
         if step_result.ledger(r["slug"]):
-            r["scorecard"] = step_result.scorecard(r["slug"])
-            lines = step_result.scorecard_lines(r["slug"])
+            r["scorecard"] = step_result.scorecard(r["slug"], rid)          # this run only; post_total below is the whole post
+            lines = step_result.scorecard_lines(r["slug"], rid)
             print("\n".join(lines))
             summary = os.environ.get("GITHUB_STEP_SUMMARY")
             if summary:
