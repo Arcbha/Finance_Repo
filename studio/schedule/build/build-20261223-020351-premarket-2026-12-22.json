@@ -3,12 +3,109 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-23T02:03:51+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "art,render,loop,review,certify,done",
   "why": "TEST BUILD 17 (Archit 2026-12-22, not for publishing): test 16's post from its saved cover and pictures; redo from art (pictures reused by brief) to done. Controller only, no planner.",
   "started": "2026-12-23T02:07:34+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "oto (file in the post's assets/), source URL} — or a list / {people: [...]} for several faces — missing art or engine: Sameness review · no sameness.md (freshness agent: review <slug>); measured close to evening-2026-12-11 (top-3 0.754) but the review names nothing they share — look again at slide 03 vs evening-2026-12-11 06 ◌ Cover motion reviewed ✗ Business face ✗ Sameness review DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T02:10:41+05:30",
+  "cost_note": [
+    "Whole post, every run so far: 38 worker stages · 502 Flash calls in them · $0.25 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — premarket-2026-12-22: DeepSeek $0.120 of $0.20 · tier watch"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "run": "build-20261223-020351-premarket-2026-12-22",
+    "steps": 5,
+    "first_pass": 4,
+    "first_steps": 5,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {},
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0,
+    "consumption": {
+      "measured": {},
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": ""
+  },
+  "post_total": {
+    "runs": 20,
+    "test_runs": 17,
+    "finished": false,
+    "phases": {
+      "first-build": 3,
+      "cover-selection": 17
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "deepseek": {
+        "requests": 606,
+        "tokens": 8169019,
+        "usd": 0.12
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877,
+        "not_read": 20
+      },
+      "sonnet": {
+        "calls": 4,
+        "turns": 4,
+        "tokens": 52502,
+        "session_pct": 2.0
+      },
+      "claude": {
+        "calls": 16,
+        "requests": 1,
+        "turns": 49,
+        "tokens": 439449,
+        "session_pct": 26.0
+      },
+      "opus": {
+        "calls": 12,
+        "requests": 1,
+        "turns": 45,
+        "tokens": 386947,
+        "session_pct": 24.0
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877
+      },
+      "seedream": {
+        "calls": 18,
+        "tokens": 144000,
+        "usd": 0.34
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 88270,
+        "usd": 0.0883
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Claude session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }

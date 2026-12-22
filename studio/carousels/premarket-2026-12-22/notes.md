@@ -15,7 +15,7 @@
 | F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK |
 | F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
 | F13 | About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
-| F90 | GIFT Nifty was at 25,571.00 at 23-Dec-2026 01:23 IST, +0.33% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F90 | GIFT Nifty was at 25,556.00 at 23-Dec-2026 02:02 IST, +0.27% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S10 — https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-falls-5-amd-drops-8-as-chip-export-curbs-trigger-ai-stock-selloff-nasdaq-100-sinks-2-11797954495485.html
 - S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html
@@ -28,7 +28,7 @@
 HOOK: Chip selloff reaches Asia before India opens
 LOCK-IN (proof): Global equity investors saw chip export curbs spark a selloff.
 BODY 1 — slides 3 — insight: Falling South Korean stocks show how semiconductor worries travel between markets.
-REHOOK 1: The chip selloff has travelled beyond the US.
+REHOOK 1: Oil also rose, so costs may rise too.
 BODY 2 — slides 4, 5, 6 — insight: Indian companies face separate pressures from imported oil, proposed tariffs and company-specific developments.
 CLOSING: Indian investors could see higher oil costs squeeze company profits.
 CTA: Follow The Rupee Magazine for India's next market cues
