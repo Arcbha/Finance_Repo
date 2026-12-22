@@ -44,7 +44,8 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - An editor picture is either the BASE (coverTest.artwork.chose = it = art.src; mode keep|reimagine) or only TASTE (chose null,
   it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
-- Claim: ≤ 12 words, one tension word marked *like this*. Dek: ≤ 26 words, a child could repeat it. Every line a plain string.
+- Claim: ≤ 9 words, one tension word marked *like this*. Dek: ≤ 26 words in at most 2 sentences of ≤ 16 words, a child could
+  repeat it. Every line a plain string.
 - Type ladder (the audit's gate): label 28 px, dek 44 px, claim 96 px or ONE hero size ≥ 118 px — no other sizes. Stacked
   blocks keep ≥ 32 px between them (label → claim → dek). Inks reach ≥ 4.5:1 on the ground (≥ 3:1 at 96 px and above).
 - Boxes stay inside x 48–1032, y 132–1258 (the 0–124 px band is the wordmark's) and never overlap; text never over busy art.
@@ -61,7 +62,9 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - Freshness: nothing that appears on the recent sheet twice comes back (a prop, a layout, an effect).
 - The cover is a short loop (Seedance animates the chosen picture): motion.action names a physical action of an object in the
   picture (a boom swings, manes stream in the wind, boats rock), never a moving rectangle, a zoom or a text effect; the text
-  fields stay still."""
+  fields stay still.
+- The cover's main character or object comes back once, on slide 3, in a different pose, angle or action that acts out slide 3's
+  point (echo): the same thing as the cover's picture shows, never a texture, never the cover's pose again."""
 
 
 def trial(slug):
@@ -218,10 +221,11 @@ def brief(slug):
         '       "artwork": {"offered": [<offered ids>], "chose": "<art.src path or null>", "why": "…",',
         '                   "taste": {"from": "<taste-sheet picture id>", "took": "<what you took from it>"}}},',
         '     "motion": {"action": "<the cover loop: one sentence naming what physically moves in THIS picture and how, in a',
-        '                steady repeating cycle>", "still": "<what stays still: the text fields, the ground>"}},',
+        '                steady repeating cycle>", "still": "<what stays still: the text fields, the ground>"},',
+        '     "echo": {"element": "<the character or object in THIS picture>", "s3": "<what it does on slide 3, ≤ 20 words>"}},',
         '   {"id": "c", "kind": "wild", …}], "chosen": "a" or "c", "why": "…"},',
         ' "strategy": "<markdown, ≤ 40 lines: the idea, why this picture tells the news, the palette story, what each later slide',
-        '   should carry from the cover (the series), and the slide-3 character echo>"}',
+        '   should carry from the cover (the series)>"}',
         "",
         "EXAMPLE color.json (shape only — never these colours):",
         json.dumps(shape(example_color(slug)) if slim else example_color(slug), ensure_ascii=False)[:6000],
@@ -261,6 +265,8 @@ def normalize(reply):
             o["motion"] = ct.pop("motion")              # the loop's motion belongs to the option, not its coverTest (C4)
             done.append(f"{o.get('id')}: motion moved out of coverTest")
     done += named_inks(reply)
+    import cover_build
+    done += [f"{i}: dek's last two sentences joined" for i in cover_build.short_dek((reply or {}).get("cover_spec"))]
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
         src = (o.get("art") or {}).get("src")

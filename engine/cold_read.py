@@ -93,6 +93,46 @@ At most 3 fixes, each naming the slide and the exact change. Add one more key to
 "fixes": [{{"slide": 4, "change": "…"}}], "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
 
 
+# the signed look at the exports that jobs.py done asks for (engine/SLIDE-REVIEW.md, slide-review.json): no controller stage wrote it,
+# so a post with every gate green still could not finish (rehearsal 2026-12-23). The same reviewer has just seen the slides.
+SIGN = """
+
+Also in the same JSON object, "slideReview": {{{proof}"slide3Visual": "<slide 3: the visible subject, how it carries the words, and
+whether every line is readable, in 8 to 30 words>"}}"""
+PROOF = """"proofKind": "graph, diagram, photo or document (what slide 2 shows)", "proofEvidence": "<what slide 2's picture proves,
+or why it cannot show the figures, in 8 to 30 words>", "comparableFigures": <true only when slide 2's own claim compares two or more
+like-for-like figures printed on it, else false>, """
+
+
+def sign_part(slug):
+    from carousel import FORMAT_SLUG
+    return SIGN.format(proof="" if FORMAT_SLUG.match(slug) else PROOF)
+
+
+def save_slide_review(slug, data):
+    """slide-review.json from the review's own answers, bound to these exports → what it still lacks. Only what the reviewer said:
+    readerTakeaway is its blind reading, motion1 its look at the loop; rulesApplied is the engine audit's verdict on the export"""
+    import slide_review
+    d = folder(slug)
+    try:
+        rec = slide_review.template(d)
+    except (OSError, ValueError, KeyError) as exc:
+        return [f"slide review: {exc}"]
+    got = data.get("slideReview") if isinstance(data.get("slideReview"), dict) else {}
+    audit = (d / "audit.txt").read_text(errors="ignore") if (d / "audit.txt").is_file() else ""
+    seen = (data.get("motion") or {}).get("review")
+    if not seen and (got_loop := motion_part(slug)):         # a second look at changed slides keeps the loop's first review
+        seen = (json.loads((got_loop[0] / "poster.json").read_text()).get("motion") or {}).get("review")
+    passed = [ln[2:].split(" · ")[0].strip() for ln in audit.splitlines() if ln.startswith("✓ ")]
+    said = {"readerTakeaway": data.get("what"), "motion1": re.sub(r"(?i)^pass:\s*", "", str(seen or "")),
+            "rulesApplied": f"The engine audit passed {len(passed)} house rules on this export, among them " + ", ".join(passed[:6])}
+    for k in rec:
+        if k != "export":
+            rec[k] = got.get(k, said.get(k, rec[k]))
+    (d / "slide-review.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
+    return ["slide review: " + x for x in slide_review.problems(d)]
+
+
 MOTION = """
 
 PART 4 — the COVER LOOP. Read {strip}: frames of slide 1's loop, left to right. The cover's planned action: "{action}".
@@ -291,8 +331,9 @@ def inline_messages(slug, both):
                  ('name its fact key, or\n  "none" when no fact holds it;', "the engine has already\n  matched every "
                   'figure in code, so list in "figures" ONLY the ones you judge wrong, "ok": false, or leave the list empty;'),
                  ('"fact": "F01 or none", "ok": true', '"fact": "F01 or none", "ok": false'), key).replace("{{", "{").replace("}}", "}")
+    text += sign_part(slug)
     pictures = [{"label": "Recent posts", "path": str(attached(recent, d / "cold-read", 1680).relative_to(ROOT))}]
-    keys = ["freshness", "desk"]
+    keys = ["freshness", "desk", "slideReview"]
     mp = motion_part(slug)
     if mp:
         strip = d / "cold-read/loop-strip.jpg"
@@ -309,10 +350,10 @@ def merge(results):
     """the blind reading from reply 1; only the later parts from reply 2, so it can never rewrite the reading"""
     from json_mend import mend
     data = parse(results[0]) if results else parse("")
-    for k in ("freshness", "desk", "motion"):
+    for k in ("freshness", "desk", "slideReview", "motion"):
         data.pop(k, None)
     second = (mend(results[1]) or {}) if len(results) > 1 else {}
-    return {**data, **{k: second[k] for k in ("freshness", "desk", "motion") if isinstance(second.get(k), dict)}}
+    return {**data, **{k: second[k] for k in ("freshness", "desk", "slideReview", "motion") if isinstance(second.get(k), dict)}}
 
 
 def ask_inline(slug, both):
@@ -460,6 +501,7 @@ def brief(slug, both=False):
     if part:
         text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 to 4 below),") + part
         text += DESK.format(pack=desk_pack(slug).relative_to(ROOT))   # PR 4: the desk final rides in the same call
+        text += sign_part(slug)
         mp = motion_part(slug)
         if mp:
             text += mp[1]
@@ -608,7 +650,7 @@ def run(slug):
             bad = bad + ([] if ok else [seen])
         gates = audit_gate(folder(slug)) + money_gate(slug)
         desk_ok, fixes = save_desk(slug, data.get("desk"), reader_bad, reply.get("model", "claude"), gates)
-        bad = bad + [f"engine: {g}" for g in gates]
+        bad = bad + [f"engine: {g}" for g in gates] + save_slide_review(slug, data)
         print(f"Desk final recorded (same call) — {'PASS' if desk_ok else f'{len(fixes)} fix(es)'}")
         bad = bad + [f"desk: slide {f.get('slide')}: {f.get('change')}" for f in fixes] + \
             ([] if desk_ok or fixes or reader_bad else ["desk: no PASS"])

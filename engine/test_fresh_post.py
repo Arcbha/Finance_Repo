@@ -1,0 +1,113 @@
+"""What a brand-new post lacks when only the controller builds it, and what an older plan leaves behind (rehearsal of 2026-12-23,
+E-125; the whole chain is engine/rehearse.py)."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent))
+import carousel
+import cold_read
+import cover_build
+import preflight
+import slide_fields
+import slide_review
+
+SLUG = "premarket-2099-01-02"
+
+
+def slides():
+    body = [{"type": "clip", "heading": f"Story {n}", "dek": "Investors saw a change.", "copy": ["It matters to savers here."],
+             "art": "A photograph of a port"} for n in range(2, 8)]
+    return [{"type": "cover", "title": "Chip selloff"}, *body, {"type": "end", "line": "Follow The Rupee Magazine", "dek": "Your next cue."}]
+
+
+def test_poster_record_is_made_and_an_old_one_kept(tmp_path):
+    d = tmp_path / f"{SLUG}-cover"
+    assert cover_build.ensure_poster(SLUG, d)
+    p = json.loads((d / "poster.json").read_text())
+    assert (p["for"], p["carousel"], p["created"]) == ("carousel-cover", SLUG, "2099-01-02")
+    (d / "poster.json").write_text(json.dumps({**p, "created": "2098-01-01", "facts": [{"text": "1%"}]}))
+    assert not cover_build.ensure_poster(SLUG, d)
+    assert json.loads((d / "poster.json").read_text())["facts"] == [{"text": "1%"}]
+
+
+def test_slide_three_passes_its_gate_and_an_old_echo_goes(monkeypatch):
+    monkeypatch.setattr(carousel, "follow_novelty", lambda *a, **k: [])
+    spec = {"slides": slides(), "plannedBy": "editorial-coordinator"}
+    s3 = spec["slides"][2]
+    s3.update(follow="Follow The Rupee Magazine for port news", coverEcho={"element": "the gold bar"}, followStyle="tally")
+    slide_fields.fill_follow3(spec["slides"])
+    option = {"title": "Chai chip", "alt": "a microchip plunging into a glass of tea", "echo": {"element": "the microchip", "s3": "drying flat on a folded cloth"}}
+    assert slide_fields.cover_echo(spec, option, "studio/posters/x/a.png")
+    assert carousel.follow3_problems(SLUG, spec["slides"]) == []
+    assert s3["coverEcho"]["element"] == "the microchip" and "followStyle" not in s3
+    first = s3["art"]
+    slide_fields.cover_echo(spec, {**option, "echo": {"element": "the kettle", "s3": "steaming on a ledge"}})
+    assert "microchip" not in s3["art"] and s3["art"].startswith("A photograph of a port") and first != s3["art"]
+    slide_fields.cover_echo(spec, {"title": "Chai chip", "alt": option["alt"]})          # an answer without `echo` still passes
+    assert carousel.follow3_problems(SLUG, spec["slides"]) == []
+
+
+def test_end_slide_takes_the_plans_second_line():
+    spec = {"slides": slides(), "plannedBy": "editorial-coordinator"}
+    spec["slides"][-1]["cta"] = "Gold moves in dollars"
+    slide_fields.fill_end(spec)
+    assert spec["slides"][-1]["cta"] == "Your next cue."
+
+
+def test_colours_of_an_earlier_palette_go():
+    s = [{"palette": {"ground": "#BFEAE6"}, "chromeColors": {"wm": "#24122E"}, "chromeBy": "engine-ground"}, {"palette": {"ground": "#C9C0F7"}}]
+    slide_fields.drop_old_colours({"base": "#C9C0F7", "type": "#1B1730"}, s)
+    assert s == [{}, {"palette": {"ground": "#C9C0F7"}}]
+
+
+def test_a_percentage_is_not_cited_to_a_count(tmp_path, monkeypatch):
+    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
+    d = tmp_path / "studio/carousels" / SLUG
+    d.mkdir(parents=True)
+    (d / "notes.md").write_text("| F02 | A buyback of up to 8 crore shares. | x | S1 | — | OK |\n| F06 | AMD shares plunged 8% on Tuesday. | x | S2 | — | OK |\n")
+    assert cover_build.cite_figures({"dek": {"lines": ["AMD sank 8%."]}}, SLUG)[0] == {"8%": "F06"}
+
+
+def test_three_short_dek_sentences_become_two():
+    spec = {"options": [{"id": "a", "claim": {"lines": ["Chip selloff"]}, "dek": {"lines": ["AMD sank 8%. South Korea's", "Kospi fell 2.2%. India opens next."]}}]}
+    assert cover_build.cover_words(spec["options"][0])
+    assert cover_build.short_dek(spec) == ["a"]
+    assert spec["options"][0]["dek"]["lines"] == ["AMD sank 8%. South Korea's", "Kospi fell 2.2%; India opens next."]
+    assert cover_build.cover_words(spec["options"][0]) == []
+    assert cover_build.short_dek(spec) == []
+
+
+def test_a_facts_acronym_keeps_its_capitals_and_the_rehook_follows_the_slides(tmp_path, monkeypatch):
+    monkeypatch.setattr(preflight, "ROOT", tmp_path)
+    d = tmp_path / "studio/carousels" / SLUG
+    d.mkdir(parents=True)
+    s = slides()
+    s[1]["heading"] = "Abf shares SINK"
+    (d / "carousel.json").write_text(json.dumps({"slides": s, "plannedBy": "editorial-coordinator", "structure": {"BODY 1": [3], "BODY 2": [4]}}))
+    (d / "notes.md").write_text("| F01 | Aluminium Bars and Foils (ABF) shares fell. | x | S1 | — | OK |\n\n## Structure\n\nHOOK: Chip selloff\nREHOOK 1: Something nobody printed.\n")
+    preflight.fix(SLUG)
+    assert json.loads((d / "carousel.json").read_text())["slides"][1]["heading"] == "ABF shares sink"
+    assert "REHOOK 1: It matters to savers here." in (d / "notes.md").read_text()
+
+
+@pytest.mark.parametrize("answered", (True, False))
+def test_the_review_signs_the_slide_review_that_done_asks_for(tmp_path, monkeypatch, answered):
+    monkeypatch.setattr(cold_read, "ROOT", tmp_path)
+    d = tmp_path / "studio/carousels" / SLUG
+    (d / "out").mkdir(parents=True)
+    s = [{k: v for k, v in x.items()} for x in slides()]
+    s[0]["clip"] = {"src": "x/loop.mp4"}
+    (d / "carousel.json").write_text(json.dumps({"slides": s}))
+    monkeypatch.setattr(carousel, "is_video", lambda x: bool(x.get("clip")))
+    for n in range(1, 9):
+        (d / "out" / (f"{n:02d}.mp4" if n == 1 else f"{n:02d}.png")).write_bytes(b"x%d" % n)
+    (d / "audit.txt").write_text("PASS\n✓ Spacing · fine\n✓ Type ladder · fine\n✓ Follow slide · fine\n")
+    data = {"what": "Chip shares fell and the fall reached Asia.", "motion": {"review": "pass: the chip bobs in the tea again and again"}}
+    if answered:
+        data["slideReview"] = {"slide3Visual": "a microchip on cloth beside words that all read clearly"}
+    left = cold_read.save_slide_review(SLUG, data)
+    assert bool(left) is not answered
+    assert bool(slide_review.problems(d)) is not answered

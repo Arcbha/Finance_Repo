@@ -8,6 +8,8 @@ Only EMPTY fields are filled; a field the planner or a builder already set is ke
   medium        from the picture plan (`picture.medium` text, else its kind); the whole post is "editor-art" when the cover
                 keeps or reimagines the editor's picture (gate "Same artist"); otherwise rebalanced to pass "Medium mix"
   palette       the colorist's per-slide plan (color.json "slides") — copied, never invented (iron gate)
+  slot, textOn  slide 3 is always `signature-follow`, its words on compose.py's own plate (gate "Follow on slide 3")
+  cta           the end slide's second line, from the plan's dek
   chromeColors  the colorist's chrome (color.json "chromeColors"), only hexes color.json approves
 
   python3 engine/slide_fields.py <slug> [--dry]       fill and print what changed + the two gates' verdicts
@@ -213,12 +215,30 @@ def safe_ground(slug, c, g):
     return min(ok, key=lambda x: carousel.delta_e(x, g)) if ok else g
 
 
+def drop_old_colours(c, slides):
+    """a slide colour today's palette never approved belongs to an earlier palette: it goes, so the new one fills the slide. A new
+    creative call on a saved post left all eight slides in the old colours and the colour gate stopped the render, after the
+    pictures were bought (rehearsal 2026-12-23)"""
+    import color_gate
+    ok = color_gate.colours(json.dumps({k: v for k, v in c.items() if k not in color_gate.PROSE}))
+    changed = []
+    for i, s in enumerate(slides, 1):
+        for k in ("palette", "chromeColors", "ink"):
+            old = [h for h in color_gate.colours(json.dumps(s.get(k))) if h not in ok and not color_gate.neutral(h)] if s.get(k) else []
+            if old:
+                s.pop(k)
+                if k == "chromeColors":
+                    s.pop("chromeBy", None)
+                changed.append((i, k, f"dropped: {', '.join(sorted(old))} is not in color.json"))
+    return changed
+
+
 def fill_colours(d, slides, slug=""):
     cj = d / "color.json"
     if not cj.is_file():
         return []
     c = json.loads(cj.read_text())
-    changed = []
+    changed = drop_old_colours(c, slides)
     for i, s in enumerate(slides, 1):
         if i == 1 and s.get("poster"):
             continue                                  # the cover's colours are its poster's
@@ -331,6 +351,57 @@ def refresh_chrome(d, slides, slug=""):
     return fill_chrome(d, slides, slug) if redo else []
 
 
+def fill_follow3(slides):
+    """what gate "Follow on slide 3" reads and no controller stage wrote (rehearsal 2026-12-23, a brand-new post): the slot, and
+    how its words stay readable — compose.py sets every slide's words on a plate of the slide's own ground, beside the picture"""
+    changed = []
+    if len(slides) >= 5 and slides[2].get("type") != "end":
+        for k, v in (("slot", "signature-follow"), ("textOn", "plate")):
+            if not slides[2].get(k):
+                slides[2][k] = v
+                changed.append((3, k, v))
+    return changed
+
+
+def fill_end(spec):
+    """the solo follow slide's second line is `cta` (compose.py prints it, gate "Follow slide" reads it), but the plan writes a
+    `dek`: a brand-new post printed one line only, and the test post kept a gold-loan story's (rehearsal 2026-12-23)"""
+    last = (spec.get("slides") or [{}])[-1]
+    dek = str(last.get("dek") or "").strip()
+    if spec.get("plannedBy") != "editorial-coordinator" or last.get("type") != "end" or not dek or last.get("cta") == dek:
+        return []
+    last["cta"] = dek
+    return [(len(spec["slides"]), "cta", dek)]
+
+
+ECHO = " The picture's main subject is "
+
+
+def cover_echo(spec, option, picture=""):
+    """slide 3 brings the cover's character back in a new pose (COVER-PLAYBOOK §9): `coverEcho`, the follow line's carrier and
+    slide 3's art brief, from the chosen cover option. The creative call answers `echo` {element, s3}; without it the option's own
+    title stands in. Written new for every pick, so an older story's echo never stays (the test post kept a gold bar). picture: the
+    cover's picture, a reference for slide 3's so the character is the same one. → True when slide 3 changed"""
+    slides = spec.get("slides") or []
+    if len(slides) < 5 or slides[2].get("type") == "end":
+        return False
+    s3, e = slides[2], option.get("echo") if isinstance(option.get("echo"), dict) else {}
+    before = json.dumps(s3, sort_keys=True)
+    say = lambda x: " ".join(str(x or "").split()).rstrip(" .;,")  # noqa: E731
+    shown = say(option.get("alt") or option.get("idea") or option.get("title"))
+    element = say(e.get("element")) or say(option.get("title")) or shown[:60]
+    point = say(s3.get("heading") or s3.get("title"))
+    new = say(e.get("s3")) or f"seen close up from a low side angle, still and alone, for the slide's point: {point}"
+    s3["coverEcho"] = {"element": element, "cover": shown, "s3": new, "context": point}
+    s3["followCarrier"] = f"the slide's own ground panel, the follow line set in the accent below {element}"
+    for k in ("followStyle", "followPointer", "followArrow", "followArrowTip"):   # an older story's follow form
+        s3.pop(k, None)
+    if s3.get("art"):
+        s3["art"] = str(s3["art"]).split(ECHO)[0].rstrip() + ECHO + f"{element}: {new}. No text, no letters, no logos."
+        s3["artRefs"] = [picture] if picture else []
+    return json.dumps(s3, sort_keys=True) != before
+
+
 def fill(slug, write=True, d=None):
     """fill the empty builder fields of studio/carousels/<slug>/carousel.json → (changes, layout problems, medium problems)"""
     import carousel
@@ -342,7 +413,7 @@ def fill(slug, write=True, d=None):
     spec.setdefault("slug", slug)
     slides = spec.get("slides") or []
     ser = series(spec)
-    changes = fill_layouts(slug, slides) + fill_media(slides, ser) + fill_colours(d, slides, slug) + fill_chrome(d, slides, slug)
+    changes = fill_follow3(slides) + fill_end(spec) + fill_layouts(slug, slides) + fill_media(slides, ser) + fill_colours(d, slides, slug) + fill_chrome(d, slides, slug)
     spec["engineFields"] = True             # carousel.py measures chrome again on the built slides (fill_chrome) before it renders
     if write and changes:
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
