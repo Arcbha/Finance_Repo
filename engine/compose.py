@@ -215,7 +215,9 @@ def section(s, n, N, color, d):
         comp = "top"
     pic = picture(s, d)
     img = f'<img class="cz-pic" src="{html.escape(pic)}" alt="">' if pic else ""
-    follow = s.get("follow3") if n == 3 else None
+    # slide 3's follow sentence: `follow3`, or the planner's `follow` line (editorial_coordinator.merge writes `follow`; 2026-12-22
+    # test 5 rendered no footer on slide 3 → "Follow visible" / "Follow accent" failed)
+    follow = (s.get("follow3") or (s.get("follow") if isinstance(s.get("follow"), str) else None)) if n == 3 else None
     bottom = FOOT + (150 if follow else 0)
     inner = text_zone(s, T, narrow=comp in ("right", "left"), center=comp == "poster")
     if comp == "poster":

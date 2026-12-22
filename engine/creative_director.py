@@ -115,6 +115,19 @@ def offered_art(slug):
     return out
 
 
+def sheets_ready(slug, d):
+    """the three sheets the creative call must see, made by code when a run skipped them (2026-12-22 test 5: no taste-sheet.jpg in
+    the post folder → coverTest.artwork.taste "nothing" → gate "Artwork 60/40"). Zero model calls; a failure only leaves it out."""
+    import subprocess
+    cmds = {"taste-sheet.jpg": ["engine/schedule.py", "art", "taste", slug], "recent.jpg": ["engine/sameness.py", "brief", slug],
+            "palette-seeds.jpg": ["engine/palette_seeds.py", "fetch", str(d.relative_to(ROOT))]}
+    for name, cmd in cmds.items():
+        if not (d / name).is_file():
+            r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)
+            if r.returncode or not (d / name).is_file():
+                print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
+
+
 def brief(slug):
     d = ROOT / "studio/carousels" / slug
     spec = json.loads((d / "carousel.json").read_text())
@@ -410,6 +423,8 @@ def run_vision(text, sheets, env, detail, model="opus"):
 def direct(slug, *, write=True, replies=None, context="production", local_env=None):
     """→ (reply, problems, calls, log_rows). replies: recorded answers replayed instead of calls (tests, the regression set)."""
     import call_limits
+    if context == "production" and replies is None:
+        sheets_ready(slug, ROOT / "studio/carousels" / slug)
     text, sheets = brief(slug)
     guard = call_limits.Guard(slug, "creative")      # PR 4: one call + at most one text-only repair, enforced here
     log_rows, reply, issues, calls, raw, raws, seen = [], None, None, 0, "", [], []
