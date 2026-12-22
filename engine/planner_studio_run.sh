@@ -160,6 +160,11 @@ fi
 if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}"; then
   # a test replay names stages to redo / keep in its request (controller_redo, controller_keep: "plan,slides" …)
   cargs=$(python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(" ".join(f"--{k}={r["controller_"+k]}" for k in ("redo","keep") if r.get("controller_"+k)))' "studio/schedule/build/$REQ.json" 2>/dev/null)
+  # the cover pick (produce_end.py pick): the editor's tap arrives as a revise "Cover option <id>" (build-now's auto-pick after the
+  # wait sends the studio's the same way); a marked test build takes the studio's pick and never waits
+  RM_COVER_PICK=$(python3 -c 'import json,re,sys;r=json.load(open(sys.argv[1]));m=re.match(r"Cover option (\w)\b",str(r.get("note","")));print(m.group(1).lower() if m and r.get("kind")=="revise" else "")' "studio/schedule/build/$REQ.json" 2>/dev/null)
+  RM_CONTROLLER_TEST=0; [ "$isolated" = 1 ] && RM_CONTROLLER_TEST=1
+  export RM_COVER_PICK RM_CONTROLLER_TEST
   # Keep the common usage and quality reporting path even on failures.
   if [ "$isolated" = 1 ]; then
     order=
@@ -179,6 +184,9 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
     fi
   # shellcheck disable=SC2086
   elif python3 engine/produce.py run "${SLUG:-}" $cargs > "$tmp/controller.txt" 2>&1; then
+    cat "$tmp/controller.txt"; rc=0; who=controller; order=
+  elif grep -Eq '^pick[[:space:]]+parked' "$tmp/controller.txt"; then
+    # waiting for the editor's cover pick (jobs.py block COVER OPTIONS): the run ends here, no planner takes over
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
   else
     cat "$tmp/controller.txt"

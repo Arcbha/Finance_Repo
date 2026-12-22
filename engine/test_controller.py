@@ -32,8 +32,10 @@ def fake(d, fail=None, log=None):
 
 def test_order_matches_the_plan():
     assert [s.name for s in produce.STAGES] == ["readiness", "market", "selection", "facts", "plan", "creative", "slides",
-                                                "layout", "art", "render", "review", "done"]
-    assert [s.name for s in produce.STAGES if s.model == "none"] == ["readiness", "market", "selection", "layout", "render", "done"]
+                                                "layout", "options", "pick", "art", "render", "loop", "review", "certify",
+                                                "done"]
+    assert [s.name for s in produce.STAGES if s.model == "none"] == ["readiness", "market", "selection", "layout", "pick", "render",
+                                                                     "certify", "done"]
 
 
 def test_full_run_then_everything_is_reused(tmp_path):

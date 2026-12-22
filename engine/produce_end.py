@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""engine/produce_end.py — the controller's own end of a carousel, in code (2026-12-22 night, tests 9-10 of premarket-2026-12-22).
+
+After the render, the only gates left were the end stage's: the cover loop (Seedance, `poster.py loop`), its motion review and
+the blind freshness review. The controller could not do them, so the planner's Flash workers took them, and Flash cannot see
+pictures: ~80 calls, still FAIL. Here they are stages of their own, with one Sonnet call for every look at a picture.
+
+  python3 engine/produce_end.py draft <slug>     carousel.py render + audit; passes when the only open gates are end-stage ones (◌)
+  python3 engine/produce_end.py pick <slug>      the cover pick: the editor's (RM_COVER_PICK), the studio's on a test build or
+                                                 after the wait (build-now's auto-pick), else options to RM Inbox + park (exit 75)
+  python3 engine/produce_end.py loop <slug>      the cover loop (poster.py loop), slide 1 plays it, re-render; ✗ rows fail it
+  python3 engine/produce_end.py certify <slug>   the audit once more after the review: PASS or the failing rows (exit 1)
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PARKED = 75
+
+
+def folder(slug):
+    return ROOT / "studio/carousels" / slug
+
+
+def failing(slug, pending_ok=True):
+    """the audit's open rows: ✗ always; ◌ (end stage pending) only when pending_ok is False"""
+    a = folder(slug) / "audit.txt"
+    if not a.is_file():
+        return ["no audit.txt"]
+    text = a.read_text(errors="ignore")
+    if text.startswith("PASS"):
+        return []
+    rows = [ln.split(" · ")[0] for ln in text.splitlines() if ln.startswith("✗ ") or (not pending_ok and ln.startswith("◌ "))]
+    return rows or ([] if pending_ok else ["audit is not PASS"])
+
+
+def render(slug, *extra):
+    r = subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), slug, *extra], cwd=ROOT, capture_output=True, text=True)
+    tail = [ln for ln in (r.stdout + r.stderr).splitlines() if ln.strip() and "Deprecation" not in ln and "getdata" not in ln]
+    return r.returncode, tail[-6:]
+
+
+def draft(slug):
+    rc, tail = render(slug)
+    bad = failing(slug)
+    if bad or not (folder(slug) / "audit.txt").is_file():
+        print("\n".join(tail + bad))
+        return 1
+    print("render: every gate passes but the end stage's (cover loop, its review, the freshness review)")
+    return 0
+
+
+def cover_slug(slug):
+    spec = json.loads((folder(slug) / "carousel.json").read_text())
+    s1 = (spec.get("slides") or [{}])[0]
+    return s1.get("poster") or f"{slug}-cover"
+
+
+def pick(slug):
+    """the cover pick before any art is finished. A live post waits for the editor (COVER-PLAYBOOK §11); a test build takes the
+    studio's pick (Archit 2026-12-22: tests never wait)."""
+    spec_p = ROOT / "studio/posters" / cover_slug(slug) / "cover-spec.json"
+    spec = json.loads(spec_p.read_text())
+    ids = [o.get("id") for o in spec.get("options") or []]
+    want = (os.environ.get("RM_COVER_PICK") or "").strip().lower()
+    out = folder(slug) / ".cover-pick"
+    if want in ids:
+        out.write_text(want + "\n")
+        print(f"cover: option {want} (the editor's pick)")
+        return 0
+    if os.environ.get("RM_CONTROLLER_TEST") == "1" or os.environ.get("RM_COVER_AUTO") == "1":
+        out.write_text(str(spec.get("chosen")) + "\n")
+        print(f"cover: option {spec.get('chosen')} (the studio's pick — {'test build' if os.environ.get('RM_CONTROLLER_TEST') == '1' else 'no editor pick in time'})")
+        return 0
+    subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), slug, "--options"], cwd=ROOT)
+    subprocess.run([sys.executable, str(ROOT / "engine/jobs.py"), "block", slug,
+                    f"COVER OPTIONS {slug}: choose {' or '.join(ids)} in RM Inbox → Studio (the studio's pick "
+                    f"{spec.get('chosen')} is used if none comes in time)"], cwd=ROOT)
+    print(f"cover: options in RM Inbox, waiting for the editor's pick (parked, exit {PARKED})")
+    return PARKED
+
+
+def chosen(slug):
+    p = folder(slug) / ".cover-pick"
+    return p.read_text().strip() if p.is_file() else ""
+
+
+def loop(slug):
+    cs = cover_slug(slug)
+    r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "loop", cs], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        print("\n".join((r.stdout + r.stderr).strip().splitlines()[-5:]) or f"poster.py loop exit {r.returncode}")
+        return 1
+    cj = folder(slug) / "carousel.json"
+    spec = json.loads(cj.read_text())
+    spec["slides"][0]["clip"] = {"src": f"studio/posters/{cs}/loop.mp4"}
+    cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    rc, tail = render(slug)
+    bad = failing(slug)
+    if bad:
+        print("\n".join(tail + bad))
+        return 1
+    print("cover loop on slide 1; open: the review's gates only")
+    return 0
+
+
+def certify(slug):
+    render(slug, "--audit")
+    bad = failing(slug, pending_ok=False)
+    if bad:
+        print("\n".join(bad))
+        return 1
+    print("audit: PASS")
+    return 0
+
+
+def main(argv):
+    if len(argv) < 3 or argv[1] not in ("draft", "pick", "loop", "certify"):
+        print(__doc__)
+        return 2
+    return {"draft": draft, "pick": pick, "loop": loop, "certify": certify}[argv[1]](argv[2])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

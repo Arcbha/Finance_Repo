@@ -1798,6 +1798,7 @@ GATE_TIERS = json.loads((ROOT / "studio/gates.json").read_text()) if (ROOT / "st
 END_STAGE_PENDING = {
     "Cover moves": ("slide 1 is a still",),
     "Sameness review": ("no sameness.md",),
+    "Cover motion reviewed": ("no motion.review",),   # the review looks at the loop after it is shot (produce_end.py, cold_read)
 }
 
 
@@ -1807,7 +1808,7 @@ def end_stage_pending(name, seen):
     if not marks:
         return False
     parts = [p.strip() for p in str(seen).split(";") if p.strip()]
-    ok_parts = ("no sameness.md", "no elements recorded", "slide 1 is a still")
+    ok_parts = ("no sameness.md", "no elements recorded", "slide 1 is a still", "no motion.review")
     return any(str(seen).startswith(m) for m in marks) and all(p.startswith(ok_parts) for p in parts)
 
 
