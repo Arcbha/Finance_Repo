@@ -3,6 +3,9 @@
   "kind": "premarket",
   "note": "TEST BUILD requested by Archit 2026-12-22 to measure the new facts path (article figures, one-call fact pack). Not for publishing.",
   "added": "2026-12-22T14:52:29+05:30",
-  "status": "pending",
-  "by": "chat"
+  "status": "running",
+  "by": "chat",
+  "started": "2026-12-22T14:55:56+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
