@@ -367,6 +367,10 @@ def finish(rid, outcome):
             market = Path("/tmp/market_wait")
             if market.is_file():          # P0-B: the session's closes are not published yet; no model was called
                 error = f"Market data: {market.read_text().strip()}. No model called. Retry after {retry_at:%H:%M} IST."
+            outage = Path("/tmp/provider_outage")
+            if outage.is_file():          # 2026-12-23: a paid controller stage the provider never answered (engine/produce.py)
+                error = (f"A provider was out: {' '.join(outage.read_text().split())[:200]}. Work is saved, only this stage runs again. "
+                         f"Retry after {retry_at:%H:%M} IST.")
             if Path("/tmp/codex_auth_failed").is_file():
                 # a dead Codex login is not a usage limit (2026-12-18: three posts parked as "Codex reached a usage limit")
                 error = ("Codex login expired: run `codex login` on a computer and paste ~/.codex/auth.json into the "

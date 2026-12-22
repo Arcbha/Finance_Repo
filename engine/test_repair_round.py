@@ -412,6 +412,148 @@ def test_the_plate_the_clip_was_bought_for_does_not_hold_the_words(tmp_path, mon
         shutil.rmtree(base, ignore_errors=True)
 
 
+# ---- one new picture, one new clip
+
+def picture(post, n=2, **kw):
+    spec = {"slides": words(post)}
+    spec["slides"][n - 1]["seedreamAssets"] = [f"studio/carousels/{SLUG}/assets/seedream/{SLUG}-s{n}.png"]
+    (post.d / "carousel.json").write_text(json.dumps(spec))
+
+
+@pytest.fixture
+def studio(post, monkeypatch):
+    post.bought = []
+
+    def art(slug, nums):
+        spec = slide_build.load(slug)
+        for n in nums:
+            post.bought.append((n, spec["slides"][n - 1]["art"]))
+            if post.deliver:
+                spec["slides"][n - 1]["seedreamAssets"] = [f"studio/carousels/{SLUG}/assets/seedream/{SLUG}-s{n}-new{len(post.bought)}.png"]
+        slide_build.save(slug, spec)
+    post.deliver = True
+    monkeypatch.setattr(slide_build, "art", art)
+    return post
+
+
+RESTING = {"verdict": "FAIL", "elements": ["coin stack"], "resting_hits": [{"slide": 2, "element": "coin stack", "instead": "a share register"}]}
+
+
+def test_only_the_refused_picture_is_bought_again(studio):
+    picture(studio)
+    picture(studio, 3)
+    read(studio, freshness=RESTING)
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not studio.asked and studio.composed == [[2]]
+    (n, brief), = studio.bought
+    assert n == 2 and brief.startswith("a ledger") and "do not show coin stack" in brief and "a share register" in brief
+    assert words(studio)[1]["seedreamAssets"][0].endswith("s2-new1.png") and words(studio)[2]["seedreamAssets"][0].endswith("s3.png")
+    assert rr.current(studio.d)["stages"]["review"]["pictures"] == [2]
+
+
+def test_a_picture_is_bought_once_a_slide_and_build_request(studio, monkeypatch):
+    picture(studio)
+    read(studio, freshness=RESTING)
+    rr.after_failure(SLUG, "review")
+    state = json.loads((studio.d / ".repair-round.json").read_text())
+    state["stages"] = {}
+    (studio.d / ".repair-round.json").write_text(json.dumps(state))
+    read(studio, freshness=RESTING)
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and len(studio.bought) == 1 and "one was made for this build" in got["left"][0]["what"]
+    monkeypatch.setenv("REQ", "build-2")
+    assert rr.after_failure(SLUG, "review")["retry"] and len(studio.bought) == 2
+
+
+def test_no_picture_is_bought_while_something_else_stays_open(studio):
+    picture(studio)
+    read(studio, freshness=RESTING, desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 9, "change": "wrong story"}]})
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and not studio.bought and any("other findings are open" in f["what"] for f in got["left"])
+
+
+def test_a_picture_that_does_not_come_leaves_the_old_one(studio):
+    picture(studio)
+    studio.deliver = False
+    read(studio, freshness=RESTING)
+    before = words(studio)
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and "picture kept" in got["left"][0]["what"] and words(studio) == before
+
+
+@pytest.mark.parametrize("hit", [{"slide": 1, "element": "coin stack"}, {"slide": 2, "element": "headline over a giant numeral"},
+                                 {"slide": 3, "element": "coin stack"}])
+def test_the_cover_a_layout_and_a_slide_without_its_own_picture_buy_nothing(studio, hit):
+    picture(studio)
+    read(studio, freshness={**RESTING, "resting_hits": [{**hit, "instead": "x"}]})
+    assert not rr.after_failure(SLUG, "review")["retry"] and not studio.bought
+
+
+def test_a_refused_loop_gets_one_new_take_told_why(cover):
+    read(cover, motion={"review": "fail: a torn strip at the left"})
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not cover.asked and cover.ran == [("poster.py", "loop")]
+    assert json.loads((cover.p / "poster.json").read_text())["motion"] == \
+        {"action": "pages turn", "still": "the desk", "avoid": "a torn strip at the left"}
+    state = json.loads((cover.d / ".repair-round.json").read_text())
+    (cover.d / ".repair-round.json").write_text(json.dumps({**state, "stages": {}}))
+    read(cover, motion={"review": "fail: still torn"})
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and len(cover.ran) == 1 and "one was made for this build" in got["left"][0]["what"]
+
+
+def test_a_take_that_fails_its_checks_puts_the_old_clip_back(cover, monkeypatch):
+    clip = cover.p / "assets/seedance/loop.mp4"
+    clip.parent.mkdir(parents=True)
+    clip.write_bytes(b"old take")
+
+    def worse(*argv):
+        clip.write_bytes(b"new take")
+        return "✗ seamless loop"
+    monkeypatch.setattr(rr, "run_engine", worse)
+    before = (cover.p / "poster.json").read_text()
+    read(cover, motion={"review": "fail: torn"})
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and "seamless" in got["left"][0]["what"]
+    assert clip.read_bytes() == b"old take" and (cover.p / "poster.json").read_text() == before
+
+
+def test_new_words_and_a_new_take_are_one_loop(cover, monkeypatch):
+    monkeypatch.setattr(rr, "clip_is_paid", lambda pdir: False)
+    cover_complaint(cover, motion={"review": "fail: torn"})
+    cover.answer = {"1": {"set": {"dek": ["Old owners hold less of it."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and cover.ran == [("cover_build.py", "finish"), ("poster.py", "loop")]
+    assert json.loads((cover.p / "poster.json").read_text())["motion"]["avoid"] == "torn"
+
+
+LOOP = {"engine": "seedance", "ok": False, "seam": 4.1, "alive": 0.95, "peak": 0.2, "mean": 0.05, "retrace_ratio": 0.4, "rect_window": 0.5,
+        "clip_delta0": 5.0, "loop": "cycle", "type_over_motion": 0.02, "band_slide": {"score": 0.1, "dx": 0, "dy": 0}}
+
+
+def test_a_take_the_loop_stage_refused_is_replaced(cover):
+    cover.d.joinpath("audit.txt").write_text(CLEAN)
+    (cover.p / "loop.json").write_text(json.dumps(LOOP))
+    got = rr.after_failure(SLUG, "loop")
+    assert got["retry"] and cover.ran == [("poster.py", "loop")]
+    assert "opening pose" in json.loads((cover.p / "poster.json").read_text())["motion"]["avoid"]
+
+
+@pytest.mark.parametrize("loop", [None, {**LOOP, "ok": True}, {**LOOP, "seam": 1.0, "type_over_motion": 0.4}])
+def test_a_provider_error_or_words_on_the_motion_buy_no_take(cover, loop):
+    cover.d.joinpath("audit.txt").write_text(CLEAN)
+    if loop:
+        (cover.p / "loop.json").write_text(json.dumps(loop))
+    got = rr.after_failure(SLUG, "loop")
+    assert not cover.ran and not (got or {}).get("retry")
+
+
+def test_the_refusal_makes_a_new_request_and_the_old_wording_none():
+    import seedance
+    old = seedance.video_prompt("pages turn", "the desk")
+    assert seedance.video_prompt("pages turn", "the desk", "") == old != seedance.video_prompt("pages turn", "the desk", "a torn strip")
+
+
 # ---- inside the controller
 
 def controller(tmp_path, monkeypatch, repairs, fail_at, times=1):

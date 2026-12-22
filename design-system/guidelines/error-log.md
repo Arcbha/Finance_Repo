@@ -1241,12 +1241,13 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   Checkpoints carry their request, run and time. A changed brief gets a new file name; a slide with a new story drops its picture.
 - Check: `engine/test_failure_paths.py`.
 
-## E-119 · 2026-12-23 · A failed picture review locked the post; repairs could not touch the line that failed
+## E-120 · 2026-12-23 · A failed picture review locked the post; repairs could not touch the line that failed
 - Symptom: premarket-2026-12-22 could not pass its render whatever changed. In tests 4 to 6 the copy repair was refused each time
   ("field 'heading' is locked") and a DeepSeek worker loop followed. A failed render or review ended the controller.
 - Cause: any `sameness.md` without a current PASS makes "Sameness review" a ✗; the render refuses every ✗, and the new review is
   only paid for when no ✗ stands. Sol's headline and dek were locked against every repair, also when they were the defect.
-- Rule: x. A locked field opens when the finding names it;
+- Rule: a review that failed is retired before the next render. A locked field opens when the finding names it;
   its figures stay. A failed render, loop or review gets one limited round (`engine/repair_round.py`), then the run reports what is
-  left by owner.
-- Check: `engine/test_repair_round.py`.
+  left by owner. A refused picture or loop is bought again once, told why; the second review looks at the changed slides
+  (`engine/recheck.py`). A provider outage is no failure of the work: the stage waits and runs again alone (`provider_ready.outage`).
+- Check: `engine/test_repair_round.py`, `engine/test_recheck.py`, `engine/test_provider_wait.py`.

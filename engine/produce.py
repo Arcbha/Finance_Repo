@@ -10,6 +10,7 @@ from pathlib import Path
 
 import autofix
 import paid_calls
+import provider_ready
 import slide_build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,7 @@ class StepResult:
     status: str
     problems: list = field(default_factory=list)
     calls: list = field(default_factory=list)
+    retry_at: str = ""             # status "waiting": the provider was out; this stage alone runs again then
 
 
 def digest(files):
@@ -57,19 +59,28 @@ def checkpoint(d, name, inputs, outputs, action, free=False):
         if not paid_calls.dead(old):
             return StepResult(name, "blocked", ["Reconcile interrupted dispatch before retry"])
         old = {}
-    if old.get("status") in ("failed", "blocked") and may_retry(old, free):
-        old = {}
+    waits = old.get("waits", 0) if old.get("req") == paid_calls.request_id() else 0
+    if old.get("status") == "waiting" or old.get("status") in ("failed", "blocked") and may_retry(old, free):
+        old = {}             # the provider never did this stage's work: it runs again, and only it. Answers that did come are saved
     if old.get("inputs") == before and old.get("outputs") == digest(outputs) and old.get("status") != "parked":
         if old["status"] == "done":
             return StepResult(name, "skipped")
         return StepResult(name, "blocked", old["problems"])
     atomic(state, dict(status="running", inputs=before, **paid_calls.stamp()))
     result = action()
+    if result.status == "waiting":
+        waits += 1
+        if waits > len(provider_ready.WAITS_MIN):
+            result.status = "failed"
+            result.problems.append(f"the provider was still out after {waits - 1} waits")
+        else:
+            result.retry_at = provider_ready.wait_until(waits)
     after = digest(outputs)
     if result.status == "done" and (not after or None in after.values() or result.problems):
         result.status = "failed"
         result.problems.append("Incomplete step outputs")
-    atomic(state, dict(**asdict(result), inputs=digest(inputs), outputs=after, **paid_calls.stamp()))
+    row = {k: v for k, v in asdict(result).items() if k != "retry_at" or v}
+    atomic(state, dict(**row, inputs=digest(inputs), outputs=after, **paid_calls.stamp(), **({"waits": waits} if result.retry_at else {})))
     return result
 
 
@@ -241,6 +252,8 @@ def run_stage(slug, st, runner=None, d=None, reuse=False, fresh=False, on_dispat
         r = runner(argv)
         tail = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-3:]
         status = "done" if r.returncode == 0 else ("parked" if r.returncode == 75 else "failed")
+        if status == "failed" and st.model != "none" and provider_ready.outage("\n".join(tail)):
+            status = "waiting"
         res = StepResult(st.name, status, [] if status == "done" else tail or [f"exit {r.returncode}"])
         res.calls = [{"model": st.model, "seconds": round(time.time() - t, 1), "rc": r.returncode}]
         return res
@@ -390,12 +403,14 @@ if __name__ == "__main__":
         opt = dict(a[2:].split("=", 1) for a in sys.argv[3:] if a.startswith("--") and "=" in a)
         rows = run(sys.argv[2], stop_after=pos[0] if pos else None,
                    redo=tuple(x for x in opt.get("redo", "").split(",") if x), keep=tuple(x for x in opt.get("keep", "").split(",") if x))
+        if rows and rows[-1].status == "waiting":       # read by engine/planner_studio_run.sh, which parks the request until then
+            (Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "controller-waiting").write_text(rows[-1].retry_at + "\n")
         for r in rows:
             if r.step == "repair" and r.problems:      # what is left, one owner a line: the report the next run or the planner reads
                 print("\n".join([f"{r.step:10} {r.status:8} left:"] + ["  " + x[:300] for x in r.problems]))
                 continue
             print(f"{r.step:10} {r.status:8} {'; '.join(r.problems)[:200]}")
-        raise SystemExit(0 if rows and rows[-1].status in ("done", "skipped") else 75 if rows and rows[-1].status == "parked" else 1)
+        raise SystemExit(0 if rows and rows[-1].status in ("done", "skipped") else 75 if rows and rows[-1].status in ("parked", "waiting") else 1)
     if len(sys.argv) > 1 and sys.argv[1] == "stages":
         for st in STAGES:
             print(f"{st.name:10} {st.model:14} {' '.join(st.cmd)[:90]}")

@@ -2,17 +2,24 @@
 """engine/repair_round.py — the controller's one limited repair round (2026-12-23).
 
 Until now a failed render, loop or review ended the controller: a test stopped, a live post went to the open-ended planner (tests
-4-10 of premarket-2026-12-22: up to 108 requests each). Every finding now has one owner, and only two of them are worked on here:
+4-10 of premarket-2026-12-22: up to 108 requests each). Every finding now has one owner, and these are worked on here:
 
   code    engine/autofix.py (ink, layout, the follow footer), a currency sign copied from the slide's own fact, unprinted row notes
   copy    ONE DeepSeek call for all the slides whose words still fail; figures stay locked, Sol's headline and dek open only when
           the finding names them (repair.unlocked). At most one such call per build request, whichever stage needs it first.
           The cover's claim and dek are part of it: same figures, same picture, the lines no longer than they were. The page is
           set again by cover_build.py and the saved clip is laid under the new words; if that would need a new clip, no repair
-  left    picture, animation, facts, plan, engine: named with the owner; no model is started for them
+  picture ONE new Seedream picture for a slide whose own picture was refused, its brief naming what was refused; once per slide and
+          build request. The cover's picture is the editor's pick and stays
+  clip    ONE new Seedance take when the cover loop was refused, told why; once per build request
+  left    facts, plan, engine, the cover's picture: named with the owner; nothing is started for them
+
+Words come first. A picture or a clip is bought only when nothing else is left open, because the post would wait anyway and the next
+build may change that slide.
 
 Only the changed slides are recomposed. The failed stage then runs once more: a render costs nothing; a second Sonnet review is
-bought only when every finding was dealt with and the new render has no open gate. A repair that adds a failing gate, or leaves the
+bought only when every finding was dealt with and the new render has no open gate, and it looks at the changed slides only
+(engine/recheck.py). A repair that adds a failing gate, or leaves the
 render worse, is rolled back. What is left is printed and saved, and the post waits there for the next build request.
 
   studio/carousels/<slug>/.repair-round.json    the round of this build request: per stage what was fixed and what is left
@@ -47,6 +54,8 @@ line longer than its `line_max` characters; the claim is at most 9 words and mus
 around one stressed word when the claim has them. The picture stays as it is, so the words must still fit it."""
 NOT_WORDS = re.compile(r"supply a cited|cite must match|source reference|missing approved fact|not in the fact table"
                        r"|is not on the slide", re.I)
+LAYOUT = re.compile(r"\b(headline|heading|numeral|body|layout|composition|type|text|font|card|panel|pill|footer|row|rows|column|crop|"
+                    r"loop|animation|split|grid|chart|table)\b", re.I)
 PICTURE = re.compile(r"\b(picture|image|photo|art|artwork|illustration|animation|loop|crop)\b", re.I)
 
 
@@ -75,11 +84,13 @@ def current(d):
     return got if got and not paid_calls.dead(got) else {}
 
 
-def save(d, stage, row, asked=None):
+def save(d, stage, row, asked=None, bought=()):
+    """asked: the one copy call left; bought: "clip" / "picture-<n>" asked for. Both are written before anything leaves"""
     got = current(d)
     stages = {**got.get("stages", {}), stage: row}
     asked = got.get("asked", False) if asked is None else asked
-    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": asked, "stages": stages})
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": asked, "stages": stages,
+                                          "bought": sorted({*got.get("bought", []), *bought})})
 
 
 # ---- findings: {slide, owner, what, drop}
@@ -97,6 +108,21 @@ def words_owner(d, spec, n):
     if n == 1:
         return "copy" if cover_of(d, spec) else "cover"
     return "copy" if compose.composable(S[n - 1], n, len(S)) and not (Path(d) / "build" / f"custom-{n}.html").exists() else "plan"
+
+
+def own_picture(d, spec, n):
+    """slide n (never the cover) shows a picture bought for its own brief, so another one can take its place"""
+    import compose
+    S = spec["slides"]
+    if not isinstance(n, int) or not 1 < n <= len(S) or not compose.composable(S[n - 1], n, len(S)):
+        return False
+    have = [str(x) for x in S[n - 1].get("seedreamAssets") or []]
+    return bool(S[n - 1].get("art")) and len(have) == 1 and f"/{Path(d).name}/assets/seedream/" in have[0] \
+        and not Path(have[0]).name.startswith("echo-")
+
+
+def art_owner(d, spec, n, said):
+    return "picture" if own_picture(d, spec, n) and not LAYOUT.search(str(said)) else "art or engine"
 
 
 # ---- the cover's words (cover-spec.json's chosen option; its picture and clip are never touched)
@@ -182,7 +208,7 @@ def clip_is_paid(pdir):
         asyncio.run(poster.shoot_plate(d, spec, Path(t) / "full.png", plate))
         poster.seedance_plate(plate, sent)
         same_plate = hashlib.sha256(sent.read_bytes()).hexdigest() == meta.get("plate_sha256")
-    prompt = seedance.video_prompt(m.get("action"), m.get("still") or "")
+    prompt = seedance.video_prompt(m.get("action"), m.get("still") or "", m.get("avoid") or "")
     return same_plate and hashlib.sha256(prompt.encode()).hexdigest() == meta.get("prompt_sha256")
 
 
@@ -191,8 +217,8 @@ def run_engine(*argv):
     return "" if r.returncode == 0 else ((r.stdout + r.stderr).strip().splitlines() or [f"exit {r.returncode}"])[-1][:200]
 
 
-def rebuild_cover(slug, pdir, pick, looped):
-    """the page and still with the new words, then the saved clip under them → "" or why not"""
+def rebuild_cover(slug, pdir, pick, looped, refused=""):
+    """the page and still with the new words, then the saved clip under them → "" or why not. refused: the clip goes too (new_take)"""
     motion = {k: v for k, v in (read(pdir / "poster.json").get("motion") or {}).items() if k not in ("review", "model_used")}
     why = run_engine("cover_build.py", "finish", slug, pick)
     if why or not looped:
@@ -200,9 +226,46 @@ def rebuild_cover(slug, pdir, pick, looped):
     p = read(pdir / "poster.json")
     p["motion"] = motion                       # the action the clip was bought for; the reviewer looks at the new loop again
     paid_calls.write_json(pdir / "poster.json", p)
+    if refused:
+        return new_take(pdir, refused)
     if not clip_is_paid(pdir):
         return "the new words would need a new clip"
     return run_engine("poster.py", "loop", pdir.name)
+
+
+def new_take(pdir, refused):
+    """one more Seedance take of the same picture and action, told what was wrong with the last → "" or why not. poster.py's own
+    checks judge it; the reviewer looks at it again"""
+    p = read(pdir / "poster.json")
+    m = {k: v for k, v in (p.get("motion") or {}).items() if k not in ("review", "model_used")}
+    if not m.get("action") or m.get("engine", "seedance") != "seedance":
+        return "this loop is not a Seedance take"
+    p["motion"] = {**m, "avoid": " ".join(refused.split())[:300]}
+    paid_calls.write_json(pdir / "poster.json", p)
+    return run_engine("poster.py", "loop", pdir.name)
+
+
+def new_picture(slug, n, refused):
+    """one new Seedream picture for slide n: its brief plus what was refused → "" or why not (the old picture is then kept)"""
+    import slide_build
+    spec = slide_build.load(slug)
+    s = spec["slides"][n - 1]
+    old = json.loads(json.dumps(s))
+    s["art"] = f"{s['art'].strip()[:5000]} This replaces a picture that was refused: {' '.join(refused.split())[:600]}"
+    s.pop("seedreamAssets", None)
+    slide_build.save(slug, spec)
+    why = "no new picture came"
+    try:
+        slide_build.art(slug, [n])
+    except Exception as exc:  # noqa: BLE001 — the slide keeps the picture it had
+        why = f"{type(exc).__name__} {str(exc)[:120]}"
+    spec = slide_build.load(slug)
+    got = spec["slides"][n - 1].get("seedreamAssets")
+    if got and got != old.get("seedreamAssets"):
+        return ""
+    spec["slides"][n - 1] = old
+    slide_build.save(slug, spec)
+    return why
 
 
 def keep_stages(d, path):
@@ -221,7 +284,8 @@ def keep_stages(d, path):
 class Saved:
     """the cover's own files and the words they are printed from, as they were before the round"""
     def __init__(self, d, pdir):
-        self.files = {p: p.read_bytes() for p in [*pdir.glob("*"), Path(d) / "notes.md"] if p.is_file()} if pdir.is_dir() else {}
+        self.files = {p: p.read_bytes() for p in [*pdir.glob("*"), *pdir.glob("assets/seedance/loop.*"), Path(d) / "notes.md"]
+                      if p.is_file()} if pdir.is_dir() else {}
         self.pdir = pdir
 
     def back(self):
@@ -257,6 +321,31 @@ def audit_findings(d, spec):
     return out
 
 
+def loop_findings(pdir):
+    """what poster.py loop measured on a take it refused, as instructions for the next one. [] when there is no refused take (a
+    provider error, a crash: produce_end.loop removes the old loop.json first)"""
+    import poster as P
+    j = read(pdir / "loop.json")
+    if not j or j.get("ok") is not False or j.get("engine") != "seedance":
+        return []
+
+    def n(k, default):
+        return default if j.get(k) is None else j[k]
+    slide = j.get("band_slide") or {}
+    bad = [text for hit, text in (
+        (n("clip_delta0", 0) > 9, "the picture was reframed or restyled"),
+        (n("seam", 0) > P.SEAM_MAX, "the action did not come back to its opening pose at the end"),
+        (n("alive", 1) < P.LOOP_ALIVE, "the action stopped for part of the clip"),
+        (n("peak", 1) < P.LOOP_PEAK or n("mean", 1) < P.LOOP_MEAN, "the action was too small to see on a phone"),
+        (n("rect_window", 0) >= 0.92, "a rectangle of the picture moved or darkened as a block"),
+        (n("retrace_ratio", 1) < 0.16 and j.get("loop") != "pingpong", "the action ran backwards"),
+        (n("band_slide", {}) and slide.get("score", 0) >= 0.35 and abs(slide.get("dx", 0)) + abs(slide.get("dy", 0)) >= 4,
+         "a band of the picture slid as one piece")) if hit]
+    if n("type_over_motion", 0) > P.TYPE_OVER_MOTION:      # the words stand on the moving part: another take moves there too
+        return [finding("art or engine", "cover loop: the words sit over the moving part", 1)]
+    return [finding("animation", "; ".join(bad) or "the camera moved or the clip did not open on the cover", 1)]
+
+
 def printed(s):
     return {k: s[k] for k in ("heading", "dek", BODY.get(s.get("block"), "copy")) if s.get(k)}
 
@@ -289,7 +378,7 @@ def review_findings(d, spec):
         if n == 1 and owner == "copy":            # the cover is mostly picture: only a complaint about its printed words is a rewrite
             text = repair.flat(" ".join(said(v) for v in cover_lines(cover_of(d, spec)["option"]).values()))
             seen = seen or not any(p in text for p in repair.pieces(line) or [repair.flat(line)] if p)
-        out.append(finding("art or engine" if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
+        out.append(finding(art_owner(d, spec, n, f"{line} {why}") if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
     for r in rec.get("repeats") or []:
         told = str(r.get("figure", ""))
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
@@ -301,7 +390,7 @@ def review_findings(d, spec):
     for f in desk.get("fixes") or []:
         n, change = f.get("slide"), str(f.get("change", ""))
         owner = words_owner(d, spec, n)
-        out.append(finding("art or engine" if owner == "copy" and PICTURE.search(change) else owner, f"desk: {change}", n))
+        out.append(finding(art_owner(d, spec, n, change) if owner == "copy" and PICTURE.search(change) else owner, f"desk: {change}", n))
     for f in desk.get("figures") or []:
         if isinstance(f, dict) and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none")):
             fig, n = repair.numbers(str(f.get("figure", ""))), f.get("slide")
@@ -309,7 +398,8 @@ def review_findings(d, spec):
             out.append(finding("copy" if ok else "facts", f"desk: {f.get('figure')} has no confirmed fact: remove it", n, fig if ok else ()))
     fresh = rec.get("freshness") if isinstance(rec.get("freshness"), dict) else {}
     for h in fresh.get("resting_hits") or []:
-        out.append(finding("art or engine", f"seen in recent posts: {h.get('element')} → {h.get('instead')}", h.get("slide")))
+        out.append(finding(art_owner(d, spec, h.get("slide"), h.get("element")),
+                           f"seen in recent posts: do not show {h.get('element')}; show {h.get('instead')}", h.get("slide")))
     if fresh and not str(fresh.get("verdict", "")).upper().startswith("PASS") and not fresh.get("resting_hits"):
         out.append(finding("art or engine", f"freshness: {fresh.get('why') or 'no PASS'}"))
     motion = str((rec.get("motion") or {}).get("review") or "") if isinstance(rec.get("motion"), dict) else ""
@@ -554,9 +644,10 @@ def after_failure(slug, stage, d=None):
     else:
         import produce_end
         open_rows = produce_end.failing(slug)
-        found = audit_findings(d, spec)
+        found = audit_findings(d, spec) or (loop_findings(poster_dir(d, spec)) if stage == "loop" else [])
         if not found:
-            return None                         # a crash or a refused loop, not a defect of the slides
+            return None                         # a crash or a provider that never delivered, not a defect of the slides
+    seen = exported(d)                          # what the failed review looked at (engine/recheck.py)
     save(d, stage, {"status": "running", **paid_calls.stamp()})
     fixed, asked = [], False
     cover, pdir = cover_of(d, spec), poster_dir(d, spec)
@@ -567,8 +658,11 @@ def after_failure(slug, stage, d=None):
     notes = code_fixes(spec, found)
     changed = set(notes)
     fixed += [f"slide {n}: {w}" for n, w in notes.items()]
-    per_slide, left = {}, [f for f in found if f["owner"] not in ("copy", "layout")]
+    per_slide, left = {}, [f for f in found if f["owner"] not in ("copy", "layout", "picture", "animation")]
+    pictures, clip = {}, [f for f in found if f["owner"] == "animation"]
     for f in found:
+        if f["owner"] == "picture":
+            pictures.setdefault(f["slide"], []).append(f)
         if f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
             per_slide.setdefault(f["slide"], []).append(f)
     if per_slide and current(d).get("asked"):
@@ -587,26 +681,42 @@ def after_failure(slug, stage, d=None):
     changed.discard(1)
     if changed:
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    left, renewed = pictures_again(d, slug, stage, pictures, bool(clip) and "clip" in current(d).get("bought", []), left)
+    changed |= set(renewed)
+    fixed += [f"slide {n}: a new picture" for n in renewed]
+    refused_clip = "; ".join(re.sub(r"^cover loop: (fail: ?)?", "", f["what"], flags=re.I) for f in clip)
+    if clip and (left or "clip" in current(d).get("bought", [])):
+        left, clip = left + [{**f, "what": f["what"] + " [no new clip: " + ("one was made for this build" if not left else
+                                                                              "other findings are open") + "]"} for f in clip], []
+    if clip:
+        save(d, stage, {"status": "running", **paid_calls.stamp()}, bought=["clip"])
+    if changed:
+        spec = json.loads(cj.read_text())
         broke = compose_slides(slug, changed)
         if broke:
             cj.write_text(before)
             compose_slides(slug, changed)
-            recover = False
+            recover, clip, renewed = False, [], []
             fixed, left = [], [finding("engine", f"compose failed, the repair was taken back: {broke}")] + found
-    if recover:
+    if recover or clip:
         after_slides = cj.read_text()
-        cover["path"].write_text(json.dumps(cover["spec"], indent=2, ensure_ascii=False) + "\n")
-        clip = spec["slides"][0].get("clip")
-        looped = isinstance(clip, dict) and str(clip.get("src", "")).endswith("/loop.mp4")
+        plays = spec["slides"][0].get("clip")
+        looped = bool(clip) or isinstance(plays, dict) and str(plays.get("src", "")).endswith("/loop.mp4")
         try:
-            why = rebuild_cover(slug, pdir, cover["pick"], looped)
+            if recover:
+                cover["path"].write_text(json.dumps(cover["spec"], indent=2, ensure_ascii=False) + "\n")
+                why = rebuild_cover(slug, pdir, cover["pick"], looped, refused_clip if clip else "")
+            else:
+                why = new_take(pdir, refused_clip)
         except Exception as exc:  # noqa: BLE001 — half a cover is never kept
             why = f"{type(exc).__name__} {str(exc)[:120]}"
         if why:                                 # the other slides keep their repair, the cover goes back as it was
             saved.back()
             cj.write_text(after_slides)
             fixed = [x for x in fixed if not x.startswith("slide 1: ")]
-            left += [{**f, "what": f"{f['what']} [cover put back: {why}]"} for f in per_slide[1]]
+            left += [{**f, "what": f"{f['what']} [cover put back: {why}]"} for f in (per_slide[1] if recover else []) + clip]
+        elif clip:
+            fixed.append("slide 1: a new take of the loop")
     if fixed:
         if stage == "review":
             retire_review(d)
@@ -620,6 +730,7 @@ def after_failure(slug, stage, d=None):
             saved.back()
             compose_slides(slug, range(2, len(spec["slides"]) + 1))
             render(slug)
+            renewed = []
             fixed, left = [], [finding("engine", f"the repair was taken back, it opened: {'; '.join(new)[:200]}")] + found
         else:
             left += [finding("layout" if repair.kind(r.lstrip("✗ ").strip()) == "mechanical" else "engine", f"still open: {r}")
@@ -629,8 +740,37 @@ def after_failure(slug, stage, d=None):
     if any(x.startswith("slide 1: cover ") for x in fixed):
         keep_stages(d, cover["path"])
     out = {"retry": bool(fixed) and not left, "fixed": fixed, "left": left, "asked": asked}
-    save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked")}})
+    save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed})
     return out
+
+
+def exported(d):
+    """{export: its hash}, or {} before the first render"""
+    import hashlib
+    import cold_read
+    try:
+        return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in cold_read.exports(Path(d))}
+    except (OSError, ValueError):
+        return {}
+
+
+def pictures_again(d, slug, stage, pictures, clip_spent, left):
+    """the refused pictures, one new one each → (what is left, the slides that got one)"""
+    done = []
+    spent = current(d).get("bought", [])
+    again = [n for n in pictures if f"picture-{n}" in spent]
+    if not pictures or left or again or clip_spent:
+        note = "one was made for this build" if again and not left else "other findings are open"
+        return left + [{**f, "what": f"{f['what']} [no new picture: {note}]"} for fs in pictures.values() for f in fs], done
+    left = list(left)
+    for n, found in sorted(pictures.items()):
+        save(d, stage, {"status": "running", **paid_calls.stamp()}, bought=[f"picture-{n}"])
+        why = new_picture(slug, n, "; ".join(f["what"] for f in found))
+        if why:
+            left += [{**f, "what": f"{f['what']} [picture kept: {why}]"} for f in found]
+        else:
+            done.append(n)
+    return left, done
 
 
 def lines(result):
