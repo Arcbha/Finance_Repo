@@ -8,11 +8,14 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import socket
 import sys
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from PIL import Image
+
+import paid_calls
 from usage_report import IST
 
 MODEL = "dola-seedream-5-5-261028"
@@ -83,6 +86,10 @@ class AccessDenied(ImageError):
     pass
 
 
+class OutcomeUnknown(ImageError):
+    """the request left and no answer came back: it may have been billed"""
+
+
 class ModelNotOpen(ImageError):
     pass
 
@@ -94,6 +101,8 @@ def request_image(key, payload):
         with urlopen(request, timeout=180) as response:
             return json.loads(response.read(40_000_000))
     except HTTPError as exc:
+        if exc.code in (502, 504):
+            raise OutcomeUnknown(f"Seedream returned HTTP {exc.code} after the request was sent.") from None
         try:
             code = (json.loads(exc.read(16_384)).get("error") or {}).get("code")
         except (OSError, ValueError, AttributeError):
@@ -113,6 +122,26 @@ def request_image(key, payload):
                 suffix = "check BytePlus billing, model activation and project permissions"
             raise AccessDenied(f"Seedream returned HTTP {exc.code} · {suffix}.") from None
         raise ImageError(f"Seedream returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
+    except OSError as exc:
+        if isinstance(getattr(exc, "reason", exc), (ConnectionRefusedError, socket.gaierror)):
+            raise ImageError("Seedream could not be reached; nothing was sent.") from None
+        raise OutcomeUnknown("Seedream did not answer after the request was sent.") from None
+
+
+def request_digest(root, model, size, prompt, refs):
+    hashes = [sha256(reference(root, ref).encode()).hexdigest() for ref in refs]
+    return sha256(json.dumps([model, size, prompt.strip(), hashes]).encode()).hexdigest()
+
+
+def asset_name(root, folder, base, spec):
+    """the file name for this brief: `base`, or base-<hash> when `base` already holds the picture of another brief. A post planned
+    again kept its old picture, or failed on "Changed image brief", because the name was only the slide number (2026-12-23)."""
+    meta = verified_metadata(folder / f"{base}.png")
+    if not meta or not meta.get("request_sha256") or not spec["prompt"].strip():
+        return base
+    digest = request_digest(root, slide_route({**spec, "name": base})[0], spec.get("size", SIZES[0]), spec["prompt"], spec["refs"])
+    # a picture bought on the fallback model keeps the asked model's digest, so the asked model is the right one to compare
+    return base if digest == meta["request_sha256"] else f"{base[:73]}-{digest[:6]}"
 
 
 def generate(root, directory, key, slug, spec, *, post_kind):
@@ -149,8 +178,16 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
     if folder.resolve() != folder or path.is_symlink():
         raise ImageError("Image output must stay inside the studio workspace.")
     provenance = path.with_suffix(".seedream.json")
+    pending, sent = path.with_suffix(".tmp"), path.with_suffix(".seedream-sent.json")
     inputs_data = [reference(root, ref) for ref in refs]
-    digest = sha256(json.dumps([model, size, prompt.strip(), [sha256(x.encode()).hexdigest() for x in inputs_data]]).encode()).hexdigest()
+    digest = request_digest(root, model, size, prompt, refs)
+    if not path.exists() and pending.is_file() and provenance.is_file():     # died between the receipt and the rename: finish it
+        try:
+            whole = json.loads(provenance.read_text())["sha256"] == sha256(pending.read_bytes()).hexdigest()
+        except (OSError, ValueError, KeyError):
+            whole = False
+        if whole:
+            pending.replace(path)
     if path.exists() or provenance.exists():
         if (meta := verified_metadata(path)) is not None:
             if spec.get("refine") and meta["model"] != MODEL:
@@ -171,17 +208,33 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
                "output_format": "png", "watermark": False}
     if refs:
         payload["image"] = inputs_data
+    # the note is on disk before the request leaves; it stays only when nobody knows whether the picture was made and billed
+    try:
+        before = json.loads(sent.read_text())
+    except (OSError, ValueError):
+        before = {}
+    if before.get("request_sha256") == digest and not paid_calls.dead(before):
+        raise ImageError(f"This {name} request already left at {before.get('at')} and its outcome is unknown. Not bought again in this run.")
+    folder.mkdir(parents=True, exist_ok=True)
+    sent.write_text(json.dumps({"request_sha256": digest, **paid_calls.stamp()}) + "\n")
     fallback = False
     try:
-        result = request_image(key, payload)
-    except ModelNotOpen:
-        if model != FLASH:
-            raise
-        model, fallback = MODEL, True
-        result = request_image(key, {**payload, "model": model})
+        try:
+            result = request_image(key, payload)
+        except ModelNotOpen:
+            if model != FLASH:
+                raise
+            model, fallback = MODEL, True
+            result = request_image(key, {**payload, "model": model})
+    except OutcomeUnknown:
+        raise
+    except ImageError:                      # a refusal: nothing was made
+        sent.unlink(missing_ok=True)
+        raise
     usage = result.get("usage") or {}
     images = [item for item in result.get("data", []) if item.get("b64_json")]
     if not images:
+        sent.unlink(missing_ok=True)
         code = (result.get("error") or {}).get("code") or next(
             ((item.get("error") or {}).get("code") for item in result.get("data", []) if item.get("error")), None)
         suffix = f" ({code})" if isinstance(code, str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", code) else ""
@@ -208,14 +261,13 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
         if image.format != "PNG":
             raise ImageError("Seedream returned an unexpected image format.")
         image.verify()
-    folder.mkdir(parents=True, exist_ok=True)
-    pending = path.with_suffix(".tmp")
     pending.write_bytes(content)
-    pending.replace(path)
     meta = {"model": model, "sha256": sha256(content).hexdigest(), "request_sha256": digest}
     if slide_number is not None:
         meta["slide_number"] = slide_number
-    provenance.write_text(json.dumps(meta) + "\n")
+    provenance.write_text(json.dumps(meta) + "\n")       # the receipt first, then the rename: a crash here is finished above
+    pending.replace(path)
+    sent.unlink(missing_ok=True)
     return {"model": model, "path": path.relative_to(root).as_posix(), "usage": receipt}
 
 

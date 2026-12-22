@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import autofix
+import paid_calls
 import slide_build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,15 @@ def atomic(path, data):
     os.replace(f.name, path)
 
 
-def checkpoint(d, name, inputs, outputs, action):
+def may_retry(old, free):
+    """the same failure on the same inputs is not repeated inside one run or by its automatic retry; a new build request is an ask
+    to try again, and a code-only stage costs nothing, so any later run tries it again (its engine may have been fixed)"""
+    if old.get("req") and paid_calls.request_id() and old["req"] != paid_calls.request_id():
+        return True
+    return bool(free and old.get("attempt") and paid_calls.attempt() and old["attempt"] != paid_calls.attempt())
+
+
+def checkpoint(d, name, inputs, outputs, action, free=False):
     """Persist intent before dispatch. An interrupted call requires reconciliation, never a blind retry."""
     state = d / f".produce-{name}.json"
     before = digest(inputs)
@@ -41,23 +50,26 @@ def checkpoint(d, name, inputs, outputs, action):
         return StepResult(name, "blocked", ["Missing input: " + k for k, v in before.items() if v is None])
     old = json.loads(state.read_text()) if state.exists() else {}
     if old.get("status") == "running":
-        import time
-        # a run that died mid-stage (runner cancelled, usage limit) is retried once it is clearly dead (> 3 h, longer than any
-        # build-now run), never left blocking every later run (Archit 2026-12-22: nothing perennially on hold)
-        if time.time() - state.stat().st_mtime < 3 * 3600:
+        # a run that died mid-stage (runner cancelled, usage limit) is retried once it is clearly dead: another GitHub run, or > 3 h
+        # by the time written in the row (Archit 2026-12-22: nothing perennially on hold). Never by the file's mtime: a checkout
+        # makes every file new, so a saved "running" row blocked every later run. What the dead run had already bought is
+        # answered from its receipts (engine/paid_calls.py, seedream.py, seedance.py).
+        if not paid_calls.dead(old):
             return StepResult(name, "blocked", ["Reconcile interrupted dispatch before retry"])
+        old = {}
+    if old.get("status") in ("failed", "blocked") and may_retry(old, free):
         old = {}
     if old.get("inputs") == before and old.get("outputs") == digest(outputs) and old.get("status") != "parked":
         if old["status"] == "done":
             return StepResult(name, "skipped")
         return StepResult(name, "blocked", old["problems"])
-    atomic(state, dict(status="running", inputs=before))
+    atomic(state, dict(status="running", inputs=before, **paid_calls.stamp()))
     result = action()
     after = digest(outputs)
     if result.status == "done" and (not after or None in after.values() or result.problems):
         result.status = "failed"
         result.problems.append("Incomplete step outputs")
-    atomic(state, dict(**asdict(result), inputs=digest(inputs), outputs=after))
+    atomic(state, dict(**asdict(result), inputs=digest(inputs), outputs=after, **paid_calls.stamp()))
     return result
 
 
@@ -209,8 +221,9 @@ def same_inputs(slug, st, ins, outs, old, d):
     return all(was.get(k) == v for k, v in now.items() if k in was)
 
 
-def run_stage(slug, st, runner=None, d=None, reuse=False):
+def run_stage(slug, st, runner=None, d=None, reuse=False, fresh=False, on_dispatch=None):
     """one stage through checkpoint(): reuse, block on missing inputs, validate outputs, one ledger row"""
+    import os
     import subprocess
     import time
     d = d or ROOT / "studio/carousels" / slug
@@ -218,9 +231,12 @@ def run_stage(slug, st, runner=None, d=None, reuse=False):
     ins = [(d / fill(x, slug)).resolve() for x in st.inputs]
     outs = [(d / fill(x, slug)).resolve() for x in st.outputs]
     argv = [fill(x, slug) for x in st.cmd]
-    runner = runner or (lambda a: subprocess.run(a, cwd=ROOT, capture_output=True, text=True))
+    runner = runner or (lambda a: subprocess.run(a, cwd=ROOT, capture_output=True, text=True,
+                                                   env={**os.environ, "RM_PAID_FRESH": "1" if fresh else "0"}))
 
     def action():
+        if on_dispatch:
+            on_dispatch()
         t = time.time()
         r = runner(argv)
         tail = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-3:]
@@ -230,9 +246,9 @@ def run_stage(slug, st, runner=None, d=None, reuse=False):
         return res
     state = d / f".produce-{st.name}.json"
     old = json.loads(state.read_text()) if reuse and state.is_file() else {}
-    if old.get("status") == "done" and all(p.exists() for p in outs) and same_inputs(slug, st, ins, outs, old, d):
+    if old.get("status") == "done" and not old.get("stale") and all(p.exists() for p in outs) and same_inputs(slug, st, ins, outs, old, d):
         return StepResult(st.name, "skipped")        # finished before and nothing upstream re-ran in this run
-    res = checkpoint(d, st.name, ins, outs, action)
+    res = checkpoint(d, st.name, ins, outs, action, free=st.model == "none")
     try:
         import step_result as sr
         sr.record(slug, sr.StepResult(f"controller:{st.name}", res.status, problems=res.problems[:5],
@@ -270,24 +286,62 @@ def adopt(slug, d=None):
     return got
 
 
+def state_of(d, name):
+    try:
+        return json.loads((d / f".produce-{name}.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def redone(d, name):
+    old = state_of(d, name)
+    return bool(paid_calls.request_id()) and old.get("status") == "done" and old.get("req") == paid_calls.request_id()
+
+
+def outdate(d, names, why):
+    """a stage is about to run again: what later stages finished before it is no longer reused on trust, also not by the next run if
+    this one dies here (2026-12-23: only this run's memory held that, so the next one reused slides made from the old plan). A stage
+    whose own inputs come out the same is still skipped by checkpoint()."""
+    for name in names:
+        old = state_of(d, name)
+        if old.get("status") == "done" and not old.get("stale"):
+            atomic(d / f".produce-{name}.json", {**old, "stale": why})
+
+
+def new_pick(d):
+    """the editor chose another cover after the post had one: only the pick is reopened; facts, plan, creative call, slide words
+    and both options stay as they are (it used to be skipped as done, and the old cover stayed)"""
+    import os
+    want = (os.environ.get("RM_COVER_PICK") or "").strip().lower()
+    have = d / ".cover-pick"
+    if want and have.is_file() and have.read_text().strip() != want:
+        (d / ".produce-pick.json").unlink(missing_ok=True)
+
+
 def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=()):
     """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
     layout stage passed in this run or an earlier one."""
     out = []
     layout_ok, upstream_ran = False, False
-    for st in STAGES:
+    d = Path(d or ROOT / "studio/carousels" / slug)
+    # a redo is done once per build request: when that run dies and is taken up again, the stages it redid stay done
+    redo = tuple(x for x in redo if not redone(d, x))
+    new_pick(d)
+    for i, st in enumerate(STAGES):
         if st.paid and not layout_ok:
             out.append(StepResult(st.name, "blocked", ["cover and slide layouts have not passed their placeholder checks"]))
             break
         # a stage's output is shared with later stages (carousel.json): reuse what finished unless something before it re-ran now
         always = st.name in ALWAYS
         if always:                                    # checks of the moment: run every time, never mark later work stale
-            (Path(d or ROOT / "studio/carousels" / slug) / f".produce-{st.name}.json").unlink(missing_ok=True)
+            (d / f".produce-{st.name}.json").unlink(missing_ok=True)
         # redo: stages to run again although they finished (a test replay); keep: finished stages kept although one before re-ran
         # (2026-12-22: re-plan premarket-2026-12-22 with the new house checks, keep its Opus cover call)
         if st.name in redo:
-            (Path(d or ROOT / "studio/carousels" / slug) / f".produce-{st.name}.json").unlink(missing_ok=True)
-        r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo)
+            (d / f".produce-{st.name}.json").unlink(missing_ok=True)
+        later = () if always else [x.name for x in STAGES[i + 1:] if x.name not in keep]
+        r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
+                      fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         upstream_ran = upstream_ran or (r.status == "done" and not always)
         out.append(r)
         if st.name == "layout":

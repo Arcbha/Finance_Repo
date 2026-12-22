@@ -586,6 +586,13 @@ def main():
                   "left for a worker (it writes the hand-on this stage needs).")
             sys.exit(1)
         a.max_turns = min(a.max_turns or FIX_TURNS, FIX_TURNS)
+    looks = a.role in ("freshness", "cold-reader") or re.search(r"fresh(ness)?|cold[-_]?read|motion[-_]?review|loop[-_]?review", a.stage, re.I)
+    if looks and a.slug and worker_route().get("provider") == "deepseek":
+        import cold_read
+        if cold_read.combined(a.slug):       # 2026-12-23: tests 9-10 spent ~80 calls here; Flash cannot see a picture
+            print(f"BLOCKED: stage '{a.stage}' judges pictures and Flash cannot see them. The one Sonnet call does the fresh read, "
+                  f"freshness, desk and loop review together: python3 engine/cold_read.py run {a.slug}")
+            sys.exit(1)
     if {"facts", "planning"} <= set(stage_kinds(a.stage)):
         print(f"BLOCKED: stage '{a.stage}' mixes research and planning. Run the facts stage first (it writes notes.md), then a "
               "separate planning stage that reads notes.md (Phase 7, 2026-12-19: one facts-plan stage ran 555 calls).")

@@ -453,7 +453,12 @@ def picture(slug, o):
     if art.get("src") and (ROOT / art["src"]).exists():
         return art["src"]
     d = folder(slug)
-    have = d / "assets/seedream" / f"option-{o['id']}.png"
+    # the picture bought for THIS brief (2026-12-23: a new creative call used to get the old option-a.png whatever it asked for)
+    import seedream
+    refs = [r for r in art.get("ref") or [] if (ROOT / r).exists()]
+    name = seedream.asset_name(ROOT, d / "assets/seedream", f"option-{o['id']}",
+                               {"target": "cover", "prompt": art.get("prompt") or "", "refs": refs, "size": art.get("size", "1280x1600")})
+    have = d / "assets/seedream" / f"{name}.png"
     if have.exists():
         return have.relative_to(ROOT).as_posix()
     import cover_trial
@@ -464,7 +469,7 @@ def picture(slug, o):
                 json.dump({"option": o["id"]}, marker)
         except FileExistsError:
             raise SystemExit("Cover trial already attempted one purchase. Check the saved receipt before continuing.")
-    cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "cover", f"option-{o['id']}", "--prompt", art["prompt"],
+    cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "cover", name, "--prompt", art["prompt"],
            "--size", art.get("size", "1280x1600")] + sum((["--ref", r] for r in art.get("ref") or [] if (ROOT / r).exists()), [])
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
     if r.returncode:

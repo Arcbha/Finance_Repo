@@ -427,7 +427,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
         sheets_ready(slug, ROOT / "studio/carousels" / slug)
     text, sheets = brief(slug)
     guard = call_limits.Guard(slug, "creative")      # PR 4: one call + at most one text-only repair, enforced here
-    log_rows, reply, issues, calls, raw, raws, seen = [], None, None, 0, "", [], []
+    log_rows, reply, issues, calls, raw, raws, seen, keys = [], None, None, 0, "", [], [], []
     while calls < guard.max_calls:
         if replies is not None:
             if not replies:
@@ -435,8 +435,20 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             raw = replies.pop(0)
         else:
             first = calls == 0
-            guard.before_call("claude-opus")
-            raw = call(text if first else repair_prompt(reply, issues, raw), sheets if first else [], log_rows, local_env=local_env)
+            ask, pics = text if first else repair_prompt(reply, issues, raw), sheets if first else []
+
+            def send():
+                guard.before_call("claude-opus")
+                return call(ask, pics, log_rows, local_env=local_env)
+            if context == "production":         # a crash after Opus answered replays the saved answer (engine/paid_calls.py)
+                import paid_calls
+                raw, key, reused = paid_calls.ask(ROOT / "studio/carousels" / slug, "creative", "claude-opus", ask, send, pics)
+                keys.append(key)
+                if reused:
+                    log_rows.append({"provider": "claude-opus", "role": "creative-director", "rc": 0, "seconds": 0, "usage": [],
+                                     "reused": True})
+            else:
+                raw = send()
             v = guard.after_call((log_rows[-1].get("usage") or [{}])[0] if log_rows and log_rows[-1].get("usage") else {})
             if v:
                 log_rows[-1]["violation"] = v
@@ -472,6 +484,9 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             row["problems_found"] = found[:12]   # first-pass rate = calls whose answer needed no repair
     if write and reply and not issues:
         save(slug, reply)
+    if keys and write:
+        import paid_calls
+        paid_calls.settle(ROOT / "studio/carousels" / slug, keys, bool(reply and not issues))
     record(slug, log_rows, calls, issues, context)
     if context == "production":
         import step_result as sr
@@ -509,7 +524,7 @@ def record(slug, rows, calls, issues, context):
     with p.open("a") as f:
         f.write(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "calls": calls,
                             "open_problems": len(issues or []),
-                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "sheets", "error") if r.get(k) not in (None, "")}
+                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "sheets", "error", "reused") if r.get(k) not in (None, "")}
                                          for r in rows]}, ensure_ascii=False) + "\n")
 
 

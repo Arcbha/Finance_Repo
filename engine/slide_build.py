@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import paid_calls  # noqa: E402
 import post_budget  # noqa: E402
 
 BLOCKS = ("rows", "numbered", "bullets", "para")
@@ -375,15 +376,20 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         s = spec["slides"][n - 1]
         if s.get("block") in ("numbered", "bullets") and not s.get("heading"):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
-    calls, used, fails = 0, {"input": 0, "output": 0}, None
+    calls, used, fails, keys = 0, {"input": 0, "output": 0}, None, []
     unchanged = set()
     for rnd in range(1 + MAX_ROUNDS):
         ask_nums = todo if fails is None else sorted(set(fails) - unchanged)
         if not ask_nums:
             break
         before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
-        answer, u = (ask_fn or ask)(request(spec, ask_nums, pack, allowed, brief, fails))
-        calls += 1
+        msg = request(spec, ask_nums, pack, allowed, brief, fails)
+        if ask_fn:
+            (answer, u), reused = ask_fn(msg), False
+        else:
+            (answer, u), key, reused = paid_calls.ask(folder(slug), "slides", "deepseek", [SYSTEM, msg], lambda: list(ask(msg)))
+            keys.append(key)
+        calls, u = (calls, {}) if reused else (calls + 1, u)
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
@@ -395,6 +401,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             break
     if not (coordinated and fails):
         save(slug, spec)
+    paid_calls.settle(folder(slug), keys, not fails)
     status = "ok" if not fails else "left"
     notes = "; ".join(f"slide {n}: {' · '.join(p[:2])}" for n, p in sorted((fails or {}).items()))
     log_row(slug, "slide-build", calls, used, status, notes or f"{len(todo)} slide(s) written")
@@ -427,7 +434,10 @@ def art(slug, nums=None):
                 image_trial.record(folder(slug), n, "cover-echo", echo)
                 continue
         refs = [r for r in (s.get("artRefs") or []) if (ROOT / r).exists()]
-        cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", f"{slug}-s{n}"[:80].lower(), "--slide-number", str(n),
+        import seedream
+        name = seedream.asset_name(ROOT, folder(slug) / "assets/seedream", f"{slug}-s{n}"[:80].lower(),
+                                   {"target": "slide", "slide_number": n, "prompt": s["art"], "refs": refs})
+        cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", name, "--slide-number", str(n),
                "--prompt", s["art"]] + sum((["--ref", r] for r in refs), [])
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
         if r.returncode:

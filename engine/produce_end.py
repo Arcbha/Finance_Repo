@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PARKED = 75
+CRASH = 70                       # the renderer raised (its own exit 1 also means "the audit says FAIL")
 
 
 def folder(slug):
@@ -38,6 +39,8 @@ def failing(slug, pending_ok=True, since=None):
     if not a.read_text(errors="ignore").strip():
         return ["audit.txt is empty"]
     text = a.read_text(errors="ignore")
+    if not re.match(r"(PASS|FAIL)\b", text) or not re.search(r"^[✓✗◌] ", text, re.M):
+        return ["audit.txt holds no finished audit"]      # empty or cut short: a crash mid-write is never a pass
     if text.startswith("PASS"):
         return []
     rows = [ln.split(" · ")[0] for ln in text.splitlines() if ln.startswith("✗ ") or (not pending_ok and ln.startswith("◌ "))]
@@ -45,16 +48,27 @@ def failing(slug, pending_ok=True, since=None):
 
 
 def render(slug, *extra):
+    """→ (exit code, last lines). The old audit goes first, so whatever audit.txt says afterwards was written by THIS render
+    (2026-12-23: a crashed render left the last PASS in place and the draft, loop and certify stages all accepted it)."""
+    (folder(slug) / "audit.txt").unlink(missing_ok=True)
     import time
     render.started = time.time() - 1
     r = subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), slug, *extra], cwd=ROOT, capture_output=True, text=True)
     tail = [ln for ln in (r.stdout + r.stderr).splitlines() if ln.strip() and "Deprecation" not in ln and "getdata" not in ln]
-    return r.returncode, tail[-6:]
+    return CRASH if r.returncode and "Traceback (most recent call last)" in r.stdout + r.stderr else r.returncode, tail[-6:]
+
+
+def crashed(slug, rc):
+    """carousel.py exits 1 on a FAIL audit and on a crash after it (the preview): the audit's own verdict tells them apart"""
+    a = folder(slug) / "audit.txt"
+    verdict = a.read_text(errors="ignore")[:4] if a.is_file() else ""
+    return [f"carousel.py stopped with exit {rc} although its audit says PASS"] if rc and verdict == "PASS" else \
+        [f"carousel.py stopped with exit {rc}"] if rc not in (0, 1) else []
 
 
 def draft(slug):
     rc, tail = render(slug)
-    bad = failing(slug, since=render.started)
+    bad = failing(slug, since=render.started) + crashed(slug, rc)
     if bad:
         print("\n".join(tail + bad))
         return 1
@@ -108,7 +122,7 @@ def loop(slug):
     spec["slides"][0]["clip"] = {"src": f"studio/posters/{cs}/loop.mp4"}
     cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     rc, tail = render(slug)
-    bad = failing(slug, since=render.started)
+    bad = failing(slug, since=render.started) + crashed(slug, rc)
     if bad:
         print("\n".join(tail + bad))
         return 1
@@ -117,8 +131,8 @@ def loop(slug):
 
 
 def certify(slug):
-    render(slug, "--audit")
-    bad = failing(slug, pending_ok=False, since=render.started)
+    rc, tail = render(slug, "--audit")
+    bad = failing(slug, pending_ok=False, since=render.started) + crashed(slug, rc)
     if bad:
         print("\n".join(bad))
         return 1

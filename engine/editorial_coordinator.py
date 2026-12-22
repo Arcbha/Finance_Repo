@@ -33,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 
 COMPONENTS = ("HOOK", "LOCK-IN", "BODY 1", "REHOOK 1", "BODY 2", "REHOOK 2", "BODY 3", "CLOSING", "CTA")
@@ -684,6 +685,12 @@ def merge(slug, plan, d):
     while len(slides) < n:
         slides.append({"type": "cover"} if not slides else ({"type": "end", "line": ""} if len(slides) == n - 1 else {"type": "statement", "text": ""}))
     for s, p in zip(slides, plan["slides"]):
+        # a slide that tells another story drops the last one's picture (2026-12-23: test 11 of premarket-2026-12-22 kept "a
+        # gold-loan counter" under "Capri Global raises money"); the same story reworded keeps the picture already paid for
+        fact = fact_with_values(fact_line(d, p["cite"])) if p.get("cite") and fact_line(d, p["cite"]) else ""
+        if s.get("heading") and p["n"] > 1 and s["heading"] != p.get("heading") and not (fact and s.get("fact") == fact):
+            for k in ("art", "artRefs", "seedreamAssets"):
+                s.pop(k, None)
         for k in ("rows", "items", "bullets", "copy"):
             s.pop(k, None)
         for k in EDITORIAL:
@@ -810,7 +817,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     import preflight
     cfg = config()
     d = ROOT / "studio/carousels" / slug
-    log_rows, problems, previous, plan, responses = [], None, None, None, []
+    log_rows, problems, previous, plan, responses, keys = [], None, None, None, [], []
     spec = json.loads((d / "carousel.json").read_text()) if (d / "carousel.json").is_file() else {}
     n = slide_count(slug, spec)
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
@@ -824,9 +831,20 @@ def plan_post(slug, *, write=True, context="production", replies=None):
                 break
             reply = replies.pop(0)
         else:
-            guard.before_call(providers[0])
+            def send():
+                guard.before_call(providers[0])
+                return call(text, providers[0], cfg, log_rows)
             try:
-                reply = call(text, providers[0], cfg, log_rows)
+                if context == "production" and write:   # a crash after the planner answered replays the saved answer
+                    reply, key, reused = paid_calls.ask(d, "plan", providers[0], text, send)
+                    keys.append(key)
+                    if reused:
+                        log_rows.append({"provider": providers[0], "role": "editorial-coordinator", "rc": 0, "seconds": 0,
+                                         "usage": [], "reused": True})
+                else:
+                    reply = send()
+            except (paid_calls.Unresolved, call_limits.LimitReached, call_limits.FallbackRefused):
+                raise                               # never a reason to ask another provider
             except RuntimeError as exc:
                 # Provider attempts share one allowance, including an unsuccessful Sol dispatch.
                 calls += 1
@@ -874,6 +892,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         problems = [p for p in every if not BUILDER.search(p)]
         if not problems:
             break
+    if keys:
+        paid_calls.settle(d, keys, not problems)
     record(slug, log_rows, calls, problems, context, fallbacks=guard.fallbacks)
     return plan, problems or [], calls, responses
 
@@ -893,7 +913,7 @@ def record(slug, rows, calls, problems, context="production", fallbacks=()):
                             "failed": sum(1 for r in rows if r.get("rc")), "fallbacks": sum(1 for r in rows if r.get("fallback_to")),
                             "open_problems": len(problems or []),
                             # 8C (GPT review 2026-12-19): evening-19's Sol call failed with no reason on record — every call keeps it
-                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "via", "error", "fallback_to", "fallback_why")
+                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "via", "error", "fallback_to", "fallback_why", "reused")
                                           if r.get(k) not in (None, "")} for r in rows]}, ensure_ascii=False) + "\n")
     import step_result as sr                     # the post's step ledger (CONTROLLER.md step contract, 2026-12-20)
     try:

@@ -1229,3 +1229,14 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   40 turns without an edit. Different shell commands counted as progress. Track cover source changes separately.
 - The archived export has empty paragraph lists on slides 5 and 7. Structured planning must keep approved
   headings while completing the bodies. Reject a copy repair if composition fails or the audit regresses.
+
+## E-118 · 2026-12-23 · Old audits passed crashed renders; dead runs paid again or blocked for good
+- Symptom: a crashed render was accepted on the last run's PASS. A run that died after Opus answered asked Opus again. A saved
+  "running" checkpoint blocked every later run. A post planned again kept the last plan's pictures (test 11 of
+  premarket-2026-12-22: a gold-loan counter under "Capri Global raises money"). A second cover pick was skipped as done.
+- Cause: audit.txt was read whoever wrote it; no record between "asked" and "saved"; a dead run was judged by file mtime, which a
+  checkout resets; later stages were outdated only in the memory of the run that redid an earlier one; pictures were named by slide.
+- Rule: render() deletes the old audit first. Every structured model call goes through `engine/paid_calls.py`; Seedream and Seedance
+  write a note before the request leaves. An unknown outcome is never asked again in the same run, and asked once more by the next.
+  Checkpoints carry their request, run and time. A changed brief gets a new file name; a slide with a new story drops its picture.
+- Check: `engine/test_failure_paths.py`.

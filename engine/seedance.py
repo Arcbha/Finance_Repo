@@ -12,13 +12,15 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import socket
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from PIL import Image
 
-from seedream import LOG, ImageError, NAME
+import paid_calls
+from seedream import LOG, ImageError, NAME, OutcomeUnknown
 from usage_report import IST
 
 TASKS = "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks"
@@ -41,6 +43,10 @@ POLL_S, WAIT_S = 6, 20 * 60
 
 class ModelNotOpen(ImageError):
     pass
+
+
+class TaskGone(ImageError):
+    """the provider will never deliver this task"""
 
 
 RIGID_LOCK = ("Rigid objects keep their shape and attachments throughout. Never twist, bend, stretch or morph machinery. "
@@ -75,14 +81,20 @@ def _call(key, url, payload=None):
         except (OSError, ValueError, AttributeError):
             error = {}
         code = error.get("code") if isinstance(error.get("code"), str) else None
+        if exc.code == 404 and payload is None:
+            raise TaskGone("Seedance no longer knows this task.") from None
+        if exc.code in (502, 504):
+            raise OutcomeUnknown(f"Seedance returned HTTP {exc.code} after the request was sent.") from None
         if exc.code == 404 and code == "ModelNotOpen":
             raise ModelNotOpen(f"Seedance model {payload and payload.get('model')} is not activated in BytePlus.") from None
         advice = {401: "check the repository secret", 403: "check model activation and project access",
                   429: "check the project's rate limit or available quota"}
         suffix = advice.get(exc.code) or (code if code and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", code) else None)
         raise ImageError(f"Seedance returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
-    except URLError:
-        raise ImageError("Seedance could not be reached.") from None
+    except OSError as exc:
+        if isinstance(getattr(exc, "reason", exc), (ConnectionRefusedError, socket.gaierror)):
+            raise ImageError("Seedance could not be reached.") from None
+        raise OutcomeUnknown("Seedance did not answer.") from None
 
 
 def payload(model, prompt, plate_uri):
@@ -114,7 +126,7 @@ def wait(key, task_id, sleep=time.sleep, clock=time.monotonic):
         if status in {"failed", "expired", "cancelled"}:
             code = (task.get("error") or {}).get("code")
             suffix = f" ({code})" if isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", code) else ""
-            raise ImageError(f"Seedance task {status}{suffix}.")
+            raise TaskGone(f"Seedance task {status}{suffix}.")
         if clock() > deadline:
             raise ImageError("Seedance took longer than 20 minutes; the task is still queued at BytePlus.")
         sleep(POLL_S)
@@ -171,18 +183,47 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
             pass
     uri = f"data:image/{fmt};base64,{base64.b64encode(content).decode()}"
     asked, fallback = model, False
-    while True:
+    # the task is on disk from the moment it is asked for: a crash or a timeout while it renders picks the same task up again
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sent = out.with_suffix(".seedance-sent.json")
+    ask = {"plate_sha256": plate_sha, "prompt_sha256": prompt_sha, "asked": asked}
+    try:
+        before = json.loads(sent.read_text())
+    except (OSError, ValueError):
+        before = {}
+    if {k: before.get(k) for k in ask} != ask or paid_calls.age_s(before) > 23 * 3600:      # clips are kept a day at BytePlus
+        before = {}
+    task = None
+    if before.get("task"):
         try:
-            created = _call(key, TASKS, payload(model, prompt, uri))
-            break
-        except ModelNotOpen:
-            if spec.get("strict_model") or not FALLBACK.get(model):
+            task_id, model, fallback = before["task"], before["model"], before["model"] != asked
+            task = wait(key, task_id, sleep=sleep)
+        except TaskGone as exc:                       # failed, expired or unknown at the provider: a new take is the only way
+            print(f"seedance: the earlier task did not deliver ({exc}); a new one is made")
+            model, fallback = asked, False
+    elif before and not paid_calls.dead(before):
+        raise ImageError(f"This clip was already asked for at {before.get('at')} and no task id came back. Not bought again in this run.")
+    if task is None:
+        sent.write_text(json.dumps({**ask, **paid_calls.stamp()}) + "\n")
+        while True:
+            try:
+                created = _call(key, TASKS, payload(model, prompt, uri))
+                break
+            except ModelNotOpen:
+                if spec.get("strict_model") or not FALLBACK.get(model):
+                    sent.unlink(missing_ok=True)
+                    raise
+                model, fallback = FALLBACK[model], True
+            except OutcomeUnknown:
                 raise
-            model, fallback = FALLBACK[model], True
-    task_id = created.get("id")
-    if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", task_id):
-        raise ImageError("Seedance did not return a task id.")
-    task = wait(key, task_id, sleep=sleep)
+            except ImageError:                        # a refusal: no task was made
+                sent.unlink(missing_ok=True)
+                raise
+        task_id = created.get("id")
+        if not isinstance(task_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", task_id):
+            raise ImageError("Seedance did not return a task id.")
+        sent.write_text(json.dumps({**ask, **paid_calls.stamp(), "task": task_id, "model": model}) + "\n")
+        task = wait(key, task_id, sleep=sleep)
     video = download((task.get("content") or {}).get("video_url"))
     tokens = (task.get("usage") or {}).get("completion_tokens")
     seconds = task.get("frames", FRAMES) / 24 if task.get("frames") else float(task.get("duration") or 4)
@@ -194,10 +235,10 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
         receipt["routing_reason"] = f"{asked} not activated"
     with (Path(directory) / LOG).open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(receipt) + "\n")
-    out_dir.mkdir(parents=True, exist_ok=True)
     pending = out.with_suffix(".tmp")
     pending.write_bytes(video)
     pending.replace(out)
     meta_path.write_text(json.dumps({"model": model, "asked": asked, "task": task_id, "sha256": sha256(video).hexdigest(),
                                      "plate_sha256": plate_sha, "prompt_sha256": prompt_sha, "prompt": prompt}) + "\n")
+    sent.unlink(missing_ok=True)
     return {"model": model, "path": out.relative_to(root).as_posix(), "usage": receipt, "last_frame": model in LAST_FRAME}
