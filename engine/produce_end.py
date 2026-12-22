@@ -142,6 +142,13 @@ def certify(slug):
     if bad:
         print("\n".join(bad))
         return 1
+    import cold_read
+    import slide_review
+    d = folder(slug)
+    left = cold_read.problems(d) or slide_review.from_review(d)      # jobs.py done asks for both on these exports
+    if left:
+        print("\n".join(left))
+        return 1
     print("audit: PASS")
     return 0
 

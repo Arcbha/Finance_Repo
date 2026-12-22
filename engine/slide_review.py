@@ -27,6 +27,19 @@ def template(directory):
     return {"export": digest.hexdigest(), **fields}
 
 
+def from_review(directory):
+    """slide-review.json from the combined review of these exports (cold_read.py): the reviewer's own sentences, put where
+    jobs.py done reads them. Nothing is made up: what the review did not say stays empty, and problems() names it."""
+    review = json.loads((directory / "cold-read.json").read_text())
+    desk = review.get("desk") if isinstance(review.get("desk"), dict) else {}
+    motion = review.get("motion") if isinstance(review.get("motion"), dict) else {}
+    said = {"readerTakeaway": " ".join(str(review.get(k) or "") for k in ("what", "soWhat")).strip(),
+            "rulesApplied": desk.get("rule"), "slide3Visual": desk.get("slide3"), "motion1": motion.get("review")}
+    out = {k: said.get(k) or v for k, v in template(directory).items()}
+    (directory / "slide-review.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    return problems(directory)
+
+
 def problems(directory):
     try:
         expected = template(directory)

@@ -1387,7 +1387,7 @@ def cover_story_problems(ct):
 
 # the solo follow slide (editor 2026-11-25, studio/follow/README.md): every post made after the rule ends on it; these came before
 # pre-market, post-market and both deep dives are 8 slides (editor 2026-11-27); premarket-2026-11-27 was built with 9 before the rule
-FORMAT_SLUG = re.compile(r"(premarket|postmarket|midday|evening)-\d{4}-\d{2}-\d{2}(-\d+)?$")
+FORMAT_SLUG = re.compile(r"(premarket|postmarket|midday|evening)-\d{4}-\d{2}-\d{2}(-v?\d+)?$")
 FORMAT_SLIDES = 8
 FORMAT_GRANDFATHERED = {"premarket-2026-11-27"}
 FOLLOW_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel"}

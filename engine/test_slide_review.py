@@ -35,6 +35,24 @@ class SlideReviewTests(unittest.TestCase):
         image.save(path)
         carousel.check_artwork(path, 3)
 
+    def test_the_combined_review_fills_the_record(self):
+        """offline rehearsal 2026-12-23: every controller post failed `jobs.py done`, because only a planner ever wrote this file"""
+        root = self.root / "midday-2026-12-21-v2"            # a test slug follows the edition's format like its original
+        (root / "out").mkdir(parents=True)
+        slides = [{"type": "cover", "clip": {"src": "loop.mp4"}}, {"type": "photo"}, {"type": "photo"}]
+        (root / "carousel.json").write_text(json.dumps({"slides": slides}))
+        for name in ["01.mp4", "02.png", "03.png"]:
+            (root / "out" / name).write_bytes(b"fixture")
+        review = {"what": "Belrise Industries fell 6.2% after a block deal.", "soWhat": "One seller moved it, not the business.",
+                  "desk": {"rule": "Slide 2 names the company and prints its cited fall.",
+                           "slide3": "A factory gate stands beside the deal size, and every line reads in full."},
+                  "motion": {"review": "pass: the chain turns while the frame and ground stay still"}}
+        (root / "cold-read.json").write_text(json.dumps(review))
+        self.assertEqual(slide_review.from_review(root), [])
+        del review["desk"]["slide3"]
+        (root / "cold-read.json").write_text(json.dumps(review))
+        self.assertIn("slide3Visual", slide_review.from_review(root)[0])       # never invented
+
     def test_export_review(self):
         slides = [{"type":"cover","clip":{"src":"engine.mp4"}},{"type":"chart"},{"type":"photo"}]
         (self.root / "carousel.json").write_text(json.dumps({"slides":slides}))
