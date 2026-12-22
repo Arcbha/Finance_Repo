@@ -1,31 +1,28 @@
-## Idea
-India's foreign currency reserves are water in a stepwell. The level is **filling again**, but the old waterline sits higher.
+## The idea
+Gold has slipped a little and sits near its recent low. The cover shows that literally: a gold bar near the bottom of a playground slide.
 
 ## Why this picture tells the news
-- **Rising water:** reserves rose by $3.45 billion to $702.04 billion.
-- **Old waterline:** reserves remain more than $80 billion below their $785.7 billion record.
-- **Brass pot:** the everyday user of the store, lifted as the level rises.
-- The picture is a metaphor, not a scale chart. Do not label the steps with amounts.
+- The slope is the fall, the lip is the recent low, and the gap between them is what investors are watching.
+- The mood stays light because the move is small: down 0.1%. No crash, no cracks, no alarm red on the cover.
 
 ## Palette story
-- Aqua is the clear air before the open and belongs to the cover.
-- Turquoise is what India holds; coral is the room still to fill.
-- Magenta marks the tension word. Green means a rise and red means a fall.
-- Later slides rotate paper, orchid and aqua wash, with no dark slide.
+- Lilac is the quiet before the open, and it makes the gold look brighter.
+- Gold is paint for the metal only. Plum marks the tension word. Crimson is for falls, green for rises.
+- Cobalt, butter yellow, navy, sage and dark teal rest after the recent posts.
 
-## What each slide carries
-- **2, reserves:** a close view of water covering a step, with $702.04 billion as the hero figure.
-- **3, gold:** the pot echo described below, with $3,614.83 per ounce.
-- **4, Capri loans:** a brass pot filled nearly halfway, for the 46–48% gold-loan share.
-- **5, Capri fundraise:** new coral blocks join an existing flight of steps, for ₹3,500 crore of new shares.
-- **6, Acko:** two water channels meet in one pool, for fresh shares and existing owners' shares.
-- **7, reserves watch:** return to the waterline and the old mark above it.
-- **8, follow:** the pot rests on a dry step beside calm water, with plenty of paper ground.
+## What each slide carries from the cover
+- 2: the gold bar close up on the steel, with $3,614.83 and −0.1% in crimson.
+- 3: the character echo, described below.
+- 4: plum rails frame ₹3,500 crore, at ₹220 a share. Gold loans are about 46–48% of the loan book.
+- 5: an empty steel chute, with the 20% lower circuit at ₹306.40 in crimson. Keep the raids worded as reports.
+- 6: a blank paper folder at the top of the slide: Acko has filed and has not listed yet. Fresh issue ₹1,250 crore.
+- 7: the slide seen whole, with $785.7 billion at the top and $702.04 billion lower down.
+- 8: the lilac wall and the slide's empty lip, with room for the follow line.
 
 ## Slide-3 character echo
-The cover's brass pot returns alone, sitting on a low coral step with a small dip in the water beside it. Keep its shape, dent and plum shadow the same. It suggests gold near a recent low without implying a crash: spot gold was down only 0.1%.
+The same gold bar now stands on the slide's ladder, one rung up, beside plain bundles of unmarked paper. Reserves rose by $3.45 billion to $702.04 billion, in green. The bar is one item among several, because gold is only part of the story.
 
-## Guardrails
-- Keep the stepwell free of arches, which recent covers have already used.
-- Keep type on flat ground, never across the steps or water.
-- If option c runs, carry the cushion's coral fabric and the same brass pot through the series instead of the water.
+## Checks for the editor
+- F90 (GIFT Nifty) is stamped 22:40 IST on 22 December, after the open this post previews. It is left off the cover; confirm the time before using it.
+- F07 and F09 describe Tuesday's trading session, so slide 5 needs wording that suits a pre-market post.
+- The cover price is as of 0150 GMT; state that time on slide 2.

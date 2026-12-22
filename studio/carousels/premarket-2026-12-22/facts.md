@@ -1,19 +1,13 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | Sensex closed at 83277.82 on Mon, Dec 21, 2026. | Indian retail investors tracking benchmark indices | S07 | — | DROPPED |
-| F02 | City Union Bank shares fell 7.66% on Monday, Dec 21, 2026, their biggest fall since February 2023, before rebounding around 4% on Tuesday, Dec 22, 2026. | City Union Bank shareholders and gold-loan investors | S02 | — | DROPPED |
-| F03 | City Union Bank's portfolio-wide loan-to-value ratio was around 83–84% in December 2026. | Investors assessing gold-loan risk at City Union Bank | S02 | — | DROPPED |
-| F04 | Capri Global Capital raised ₹3,500 crore through a qualified institutional placement, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue opened on December 14 and closed on December 21, 2026. | Capri Global Capital shareholders | S04 | — | OK |
-| F05 | Capri Global Capital shares plunged 8.5% on Tuesday, Dec 22, 2026, extending losses to 15.4% over two trading sessions. | Capri Global Capital shareholders | S04 | — | DROPPED |
-| F06 | Gold loans accounted for approximately 46–48% of Capri Global Capital's total loan book in December 2026. | Investors in gold-loan NBFCs | S04 | — | OK |
-| F07 | Kross shares rose 19% to an intraday high of ₹284.30 on Tuesday, Dec 22, 2026, their biggest intraday gain since listing in September 2024. | Kross shareholders and retail traders | S05 | — | OK |
-| F08 | Kross reported Q2FY27 revenue from operations of ₹235 crore, up 79% year-on-year from ₹131 crore. | Kross investors reviewing quarterly results | S05 | — | DROPPED |
-| F09 | AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE on Tuesday, Dec 22, 2026, following reports of Enforcement Directorate raids in Punjab. | AGI Infra shareholders | S07 | — | OK |
-| F10 | Acko Technology & Services filed its DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares, as reported on Dec 22, 2026. | Retail investors awaiting the Acko IPO | S09 | — | OK |
-| F11 | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK |
-| F12 | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK |
-| F13 | Gold has lost over 16% so far in 2026, putting bullion on track for its biggest annual decline since 2013. | Gold and jewellery investors | S01 | — | DROPPED |
-| F14 | The RBI's gold loan directions require lenders to return pledged jewellery within seven working days after a loan is fully repaid, with compensation of ₹5,000 for each day's delay. | Gold loan borrowers and gold-loan investors | S02 | — | DROPPED |
+| F01 | Gold prices fell to a near three-week low on Tue, with spot gold down 0.1% at $3,614.83 per ounce as of 0150 GMT on 22 December 2026. | Indian retail investors tracking gold and gold loan stocks | S01 | — | DROPPED |
+| F02 | City Union Bank shares fell 7.66% on Mon, 21 December 2026, their biggest fall since February 2023, amid RBI gold loan scrutiny. | Indian retail investors and City Union Bank shareholders | S02 | — | DROPPED |
+| F03 | Capri Global Capital raised ₹3,500 crore through a QIP at ₹220 apiece, with the issue opened on December 14 and closed on December 21, 2026. | Indian retail investors and Capri Global Capital shareholders | S04 | — | HOLD |
+| F04 | Gold loans account for approximately 46–48% of Capri Global's total loan book, as of 22 December 2026. | Indian retail investors holding NBFC and gold loan stocks | S04 | — | HOLD |
+| F05 | AGI Infra shares were locked in a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate raids in Punjab. | Indian retail investors and AGI Infra shareholders | S07 | — | HOLD |
+| F06 | Acko Technology & Services filed its DRHP with Sebi for an IPO with a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Indian retail investors interested in new public listings | S09 | — | HOLD |
+| F07 | Kross reported profit after tax of ₹19.69 crore in Q2FY27 (September quarter 2026), up 143.5% year-on-year from ₹8.08 crore. | Indian retail investors and Kross shareholders | S05 | — | DROPPED |
+| F08 | India's FX reserves fell by more than $80 billion from their record high of $785.7 billion in September 2026, as of 22 December 2026. | Indian retail investors tracking the rupee and macro data | S06 | — | HOLD |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S02 — https://www.livemint.com/market/stock-market-news/bank-stock-under-rs-200-city-union-bank-shares-recover-after-biggest-fall-since-feb-2023-rbi-gold-loan-rules-in-focus-11797916023083.html
@@ -24,6 +18,16 @@
 - S07 — https://www.livemint.com/market/stock-market-news/agi-infra-share-price-crashes-20-to-lower-circuit-biggest-fall-since-mainboard-listing-heres-why-11797928486584.html
 - S08 — https://economictimes.indiatimes.com/markets/ipos/fpos/acko-files-drhp-with-sebi-to-launch-ipo-eyes-rs-1250-crore-fresh-issue-check-key-details-here/articleshow/136945570.cms
 - S09 — https://economictimes.indiatimes.com/markets/ipos/fpos/acko-files-drhp-for-rs-3000-crore-ipo-with-sebi-what-the-draft-papers-reveal/articleshow/136940837.cms
+- S10 — https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-falls-5-amd-drops-8-as-chip-export-curbs-trigger-ai-stock-selloff-nasdaq-100-sinks-2-11797954495485.html
+- S11 — https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-nvidia-intel-broadcom-amd-micron-microsoft-apple-meta-us-stock-market-today-chip-stocks-export-controls-ai-trade-pce-inflation-data-federal-reserve-interest-rates-treasury-yields-wall-street-news-22nd-december-2026/liveblog/136952917.cms
+- S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html
+- S13 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-stock-repurchase-plan-size-per-share-price-and-record-date-full-details-11797955024073.html
+- S14 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-anil-agarwal-s-firm-approves-rs-3-400-crore-plan-at-rs-425-apiece-check-record-date-11797936037138.html
+- S15 — https://economictimes.indiatimes.com/markets/stocks/news/vedanta-aluminium-announces-rs-3400-crore-share-buyback-fixes-december-29-as-record-date/articleshow/136949130.cms
+- S16 — https://economictimes.indiatimes.com/markets/stocks/news/market-trading-guide-cyient-beml-among-4-stocks-to-buy-on-wednesday-for-strong-returns/slideshow/136956195.cms
+- S17 — https://www.livemint.com/market/stock-market-news/religares-10-stock-picks-for-2027-m-m-hal-pnb-among-stocks-with-up-to-31-upside-right-time-to-invest-11797950041318.html
+- S18 — https://economictimes.indiatimes.com/markets/stocks/news/religare-picks-hal-among-10-names-for-its-2027-portfolio-do-you-own-any/slideshow/136945098.cms
+- S19 — https://www.livemint.com/market/sebi-board-fpi-disclosure-mii-governance-sme-ipo-aif-norms-11797856103506.html
 - M01 — https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1797328800&period2=1798020000
 - M02 — https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=1797328800&period2=1798020000
 - M03 — https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&period1=1797328800&period2=1798020000

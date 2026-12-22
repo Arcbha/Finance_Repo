@@ -3,17 +3,17 @@
   {
    "id": "a",
    "kind": "same-art",
-   "title": "The stepwell refills",
-   "idea": "India's reserves are water in a stepwell. The water is climbing the steps again, but a pale old waterline higher up shows how full it once was.",
-   "beats": "Read the claim in clear air, drop to the brass pot riding the water, then notice the dry steps and the old waterline above it.",
-   "alt": "Illustration of a coral stone stepwell partly filled with turquoise water. A small brass pot floats near the steps, below a pale old waterline, under a wide flat aqua background.",
+   "title": "The golden deer loses its footing",
+   "idea": "Gold is a living golden deer, its coat dappled with coin-like spots, skidding down a smooth hillside and stopping just above the valley floor. It has slipped, it is near the bottom, and it is still on its feet.",
+   "beats": "1. The gold deer reads first against the lilac. 2. The skid marks show it has slid. 3. The valley floor sits just below its hooves: the recent low.",
+   "alt": "Painted illustration of a golden spotted deer skidding down a plum hillside, just above the valley floor, under a pale lilac sky.",
    "art": {
-    "prompt": "Vertical 4:5 contemporary editorial illustration. The top 54 percent of the picture is completely flat, empty pale aqua with no clouds, objects or texture changes. In the bottom 44 percent, spanning the full width, an Indian stepwell seen from a slightly raised front view: crisp geometric zigzag flights of coral stone steps descending from both sides toward a broad pool of clear turquoise water in the lower centre. The water has covered the lowest steps. Several dry steps above it, one thin pale horizontal mineral stain runs along the stone, the mark of an older, higher waterline. One small round worn brass water pot floats upright on the pool, slightly right of centre, with gentle ripple rings. Simple rounded shapes, confident clean contours, flat gouache colour, one soft plum shadow tone, fine paper grain, even morning light. Use the reference only for its simplicity and generous empty space; do not copy its hand or flowers. No arches, no pillars, no sun, no people, no text, no letters, no logos, no numbers, no flags.",
+    "prompt": "Hand-painted editorial illustration, vertical poster. A single graceful golden deer with a coat of round, plain, coin-like golden spots skids down a steep smooth plum hillside, front legs braced, hind legs folding, head up and alert, two long skid marks behind its hooves, a few small pebbles rolling ahead of it. The flat valley floor with a thin strip of pale aqua water lies just below its front hooves. The deer is large, fully inside the frame, and placed in the lower half of the picture, slightly right of centre. The entire upper half is an empty, flat, pale lilac sky, hex D9CCF2, with no clouds, no plants and no objects. The hillside enters from the right edge below the middle of the picture and falls to the lower left. Dry gouache texture, visible risograph grain, simplified confident shapes, warm gold F2B51D deer, plum 7A1C68 hillside with aubergine 1E1838 shadows, even morning light. No sunset, no people, no text, no letters, no numbers, no logos.",
     "ref": [
-     "studio/artwork/bm-20261130-173110-shots-13/01.jpg"
+     "studio/artwork/bm-20261128-191440-shots-38/01.jpg"
     ],
     "size": "1280x1600",
-    "position": "50% 100%"
+    "position": "50% 50%"
    },
    "label": {
     "text": "22 December · Open",
@@ -23,64 +23,100 @@
    },
    "claim": {
     "lines": [
-     "India's currency",
-     "buffer is",
-     "*filling* again"
+     "Gold slips near",
+     "its recent *low*"
     ],
     "x": 60,
     "y": 222,
-    "w": 960,
+    "w": 800,
     "size": 96,
     "ink": "type",
     "emph": "accent_text"
    },
    "dek": {
     "lines": [
-     "Reserves are up to $702.04 billion,",
-     "over $80 billion below their record."
+     "The overnight price gives gold",
+     "investors an early signal",
+     "before Indian markets open."
     ],
     "x": 60,
-    "y": 548,
-    "w": 960,
+    "y": 452,
+    "w": 700,
     "size": 44,
     "ink": "type"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "flat gouache editorial illustration",
-     "kept": "simple rounded shapes, one clear subject and generous empty ground",
-     "fresh": "a stepwell with a rising waterline, an old high-water mark and a floating brass pot; new aqua, coral and turquoise colours"
+     "medium": "grainy hand-painted editorial illustration, gouache with a risograph feel",
+     "kept": "the golden spotted animal as the single hero, warm printed grain, simplified body shapes",
+     "fresh": "a new animal, pose and hillside, a lilac field in place of the warm one, and coin-like spots that make the animal stand for gold"
     },
     "artwork": {
      "offered": [
-      "20261130-173110-shots-13",
-      "20261130-173110-shots-25",
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
       "20261130-173110-shots-03",
-      "20261128-191440-shots-42"
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
      ],
      "chose": null,
-     "why": "None of the offered pictures shows a store filling up while still short of its old high, which is the whole news. The bouquet picture serves as taste only.",
+     "why": "No offered picture shows gold slipping. The nearest, shots-38, has the right golden animal but fills its frame, leaving no calm field for the type, and shows no fall. It serves as inspiration only.",
      "taste": {
-      "from": "20261130-173110-shots-13",
-      "took": "the simple rounded drawing, single subject and wide empty ground"
+      "from": "20261128-191440-shots-38",
+      "took": "the spotted golden animal as hero, the warm grain and the simplified painted shapes"
      }
     }
    },
    "motion": {
-    "action": "The turquoise water gently rises up the edge of one stone step and eases back in a slow, steady cycle while the brass pot bobs and ripple rings spread around it.",
-    "still": "The aqua air, all text fields, the stone steps, the old waterline and the camera stay still."
+    "action": "The deer's hooves skid a little way down the slope and scrabble back up to the same spot while its tail flicks and pebbles roll past, in a steady repeating cycle.",
+    "still": "The lilac sky, the hillside, the valley floor and all text fields stay still."
    }
   },
   {
    "id": "c",
    "kind": "wild",
-   "title": "The cushion gets fatter",
-   "idea": "A buffer is a cushion. A real air cushion swells under a heavy brass pot, so the thing that softens a knock is visibly thicker.",
-   "beats": "See the absurdly plump cushion holding the heavy pot, read the short claim beneath it, then get the figure in the dek.",
-   "alt": "Studio photograph of a plump coral air cushion with a turquoise hose, holding up a worn brass pot against a plain pale orchid background.",
+   "title": "Gold on the slide",
+   "idea": "A real playground slide with one gold bar on it, almost at the bottom. Everyone knows what a slide does, so the news reads in one look: gold has slipped and is near its low.",
+   "beats": "1. The bright gold bar near the foot of the slide. 2. The long steel slope above it shows the way it came. 3. The short lip below it: the recent low is close.",
+   "alt": "Photograph of a plain gold bar resting near the bottom of a steel playground slide with plum rails, against a pale lilac wall.",
    "art": {
-    "prompt": "Vertical 4:5 real studio still-life photograph on a seamless pale orchid backdrop and matching tabletop. In the upper half, centred between 16 and 54 percent of the picture height, one very plump square coral fabric air cushion with taut seams and small natural wrinkles, swollen with air, carries one heavy round worn brass water pot that sinks slightly into its top. A short turquoise rubber air hose leaves the cushion's right side and curls close beside it. The top 14 percent is plain empty backdrop. The bottom 43 percent is completely plain, smooth, evenly lit pale orchid surface with no objects and no shadows. Broad soft key light from the upper left, crisp small contact shadow directly beneath the cushion, 85 mm lens at table height, true fabric and metal texture, fine film grain. No people, no hands, no text, no letters, no logos, no numbers, no coins, no flags.",
+    "prompt": "Real photograph, vertical poster composition, side three-quarter view. A polished steel playground slide with plum painted side rails, hex 7A1C68, enters from the right edge of the frame just above the middle and descends diagonally to the lower left, ending in a short flat lip near the bottom left. One large, plain, smooth, solid gold bar, hex F2B51D, with no stamp and no markings, lies tilted on the steel chute close to the bottom, just above the flat lip, with its warm reflection in the metal below it. The gold bar is the brightest object, oversized, about a quarter of the picture's width, fully visible. Behind everything is a plain, matte, evenly lit pale lilac wall, hex D9CCF2. The whole upper left of the picture, from the top edge down to well below the middle, is empty lilac wall, and the top edge is empty across its full width. Pale smooth ground at the very bottom. Soft clear morning light from the upper left, one crisp contact shadow, 50 mm lens, fine film grain, true metal reflections. No people, no hands, no text, no letters, no numbers, no logos.",
     "ref": [],
     "size": "1280x1600",
     "position": "50% 50%"
@@ -93,55 +129,55 @@
    },
    "claim": {
     "lines": [
-     "India's cushion",
-     "gets *fatter*"
+     "Gold slips",
+     "near its",
+     "recent *low*"
     ],
     "x": 60,
-    "y": 800,
-    "w": 960,
-    "size": 118,
+    "y": 222,
+    "w": 700,
+    "size": 132,
     "ink": "type",
     "emph": "accent_text"
    },
    "dek": {
     "lines": [
-     "India's foreign currency savings rose",
-     "by $3.45 billion to $702.04 billion."
+     "Spot gold is at $3,614.83",
+     "an ounce, near its weakest",
+     "in nearly three weeks."
     ],
     "x": 60,
-    "y": 1080,
-    "w": 960,
+    "y": 656,
+    "w": 600,
     "size": 44,
     "ink": "type"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "studio still-life photograph",
-     "kept": "one bold object on a plain coloured field, as in the taste sheet's single-subject posters",
-     "fresh": "an air cushion as the currency buffer, swelling under a brass pot"
+     "medium": "real still-life photograph at playground scale",
+     "kept": "one bold object on one flat colour field, as in the editor's single-object posters",
+     "fresh": "a gold bar on a playground slide: a new prop, a new setting and a diagonal layout not on the recent sheet"
     },
     "artwork": {
      "offered": [
-      "20261130-173110-shots-13",
-      "20261130-173110-shots-25",
-      "20261130-173110-shots-03",
-      "20261128-191440-shots-42"
+      "20261128-191440-shots-38",
+      "20261130-173110-shots-25"
      ],
      "chose": null,
-     "why": "The wild option needs a physical cushion, and no offered picture shows one.",
+     "why": "The wild option is a photograph built for this news; no offered artwork is used as its base.",
      "taste": {
-      "from": "20261130-173110-shots-03",
-      "took": "one main subject with plenty of quiet space around it"
+      "from": "20261130-173110-shots-25",
+      "took": "a single golden-yellow object on one flat, saturated field, with a lot of empty space around it"
      }
     }
    },
    "motion": {
-    "action": "The coral cushion slowly swells with air and settles back in a steady breathing cycle, lifting and lowering the brass pot while the hose flexes slightly.",
-    "still": "The orchid backdrop, tabletop, all text fields and the camera stay still."
+    "action": "The gold bar slides a few centimetres down the steel chute, bumps softly at the lip, rocks, and eases back to its starting place, its reflection moving with it, in a steady repeating cycle.",
+    "still": "The slide, the lilac wall, the ground and all text fields stay still."
    }
   }
  ],
- "chosen": "a",
- "why": "The stepwell tells both halves of the news in one picture: the water is rising, and the old mark is still above it. It is also distinctly Indian, gives the type clean space and has a natural loop. The cushion is quicker to grasp but cannot show the gap to the record."
+ "chosen": "c",
+ "why": "The slide explains the headline without help: gold, going down, close to the bottom. The deer is the more beautiful picture, but it needs a second to be read as gold. The photograph also leaves a large clean field for a bigger claim, and nothing on the recent sheet resembles it."
 }

@@ -3,12 +3,97 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T22:34:01+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "selection,facts,plan,creative,slides,layout,options,pick,art,render,loop,review,certify,done",
   "why": "TEST BUILD 11 (Archit 2026-12-22, not for publishing): fresh from scratch, nothing reused — news gathered again, one-call facts, Sol plan, Opus creative, one-call slide words, layout, cover options, the studio's pick, art, render, the cover loop, ONE Sonnet review (reader + freshness + desk + loop), last audit. Controller only, no planner.",
   "started": "2026-12-22T22:37:14+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": " 3: 1 slide(s) asked, 0/1 valid; 3 DeepSeek call(s), 1800 in / 736 out → carousel.json; STILL FAILING (repair.py / a fix stage takes these): slide 7: cite ['F11'] is not in the fact table DeepSeek balance low: $1.76 left (top up below $5.00 so no build runs out mid-way) Stages so far: 34 · 502 Flash calls · $0.25 (yardstick $0.20 a post) premarket-2026-12-22: DeepSeek $0.101 of $0.20 · tier normal",
+  "finished": "2026-12-22T22:46:58+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.3
+      }
+    },
+    "tokens": {
+      "input": 6,
+      "output": 9274,
+      "cache_read": 15258,
+      "cache_write": 19384,
+      "total": 43922
+    },
+    "minutes": 1.3,
+    "failovers": 0,
+    "finished": "2026-12-22T17:16:48+00:00",
+    "kind": "revise",
+    "total_pct": 9.0,
+    "runs": 5
+  },
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "steps": 82,
+    "first_pass": 11,
+    "first_steps": 15,
+    "retries": 67,
+    "fallbacks": 2,
+    "flags": [
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2"
+    ],
+    "providers": {
+      "codex": {
+        "calls": 10,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 10
+      },
+      "claude": {
+        "calls": 10,
+        "tokens": 33422,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 9
+      },
+      "seedream": {
+        "calls": 2,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.04,
+        "unread": 0
+      }
+    },
+    "call_seconds": 891,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.04,
+    "consumption": {
+      "measured": {
+        "claude session %": 0.0,
+        "claude tokens": 33422
+      },
+      "estimated": {
+        "seedream USD": 0.04,
+        "deepseek flash workers USD": 0.2926
+      },
+      "unavailable": [
+        "claude coordinator session %",
+        "claude creative-director session %",
+        "codex coordinator session %"
+      ]
+    }
+  }
 }

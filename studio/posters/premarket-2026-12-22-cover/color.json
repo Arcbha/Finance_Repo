@@ -1,150 +1,149 @@
 {
  "chosen_by": "colorist",
  "signals": {
-  "move": "A calm refill, not a rally: reserves up $3.45 billion to $702.04 billion, still more than $80 billion under the record. Clear morning aqua for the air, turquoise for the water, warm coral for the dry steps still to be covered.",
-  "news": "Pre-market 22 Dec: FX reserves $702.04 billion; spot gold $3,614.83 an ounce, near a three-week low; Capri Global Capital's ₹3,500 crore placement; Acko's draft IPO papers.",
-  "brand": "Editor bookmark 20261130-173110-shots-13 (an illustrated hand with a bouquet) lends simple rounded shapes, one clear subject and generous empty ground.",
-  "sector": "turquoise = reserves (water, object paint only); coral = the empty room above the water (stone, object paint only); green = rises; red = falls; magenta = the tension word.",
-  "moment": "pre-market as clean, even morning light; no sunrise, no orange sky.",
-  "hook_word": "'filling' and 'fatter' in magenta: about 6.1:1 on aqua and 6.6:1 on orchid. Claim ink is about 13.5:1 on aqua."
+  "move": "A very small slip, not a crash: spot gold down 0.1%, near its weakest level in nearly three weeks. The field stays calm and light, and one warm gold object carries the tension.",
+  "news": "Pre-market 22 Dec: spot gold $3,614.83 an ounce, down 0.1% as of 0150 GMT; India's FX reserves up $3.45 billion to $702.04 billion; Capri Global raised ₹3,500 crore; AGI Infra locked in a 20% lower circuit; Acko filed its draft IPO papers.",
+  "brand": "Editor bookmark 20261128-191440-shots-38 (a spotted golden animal in warm printed grain) lends the gold-as-a-living-body idea and the grain; its orange field is swapped for lilac so the gold stands alone.",
+  "sector": "gold = the metal only, as object paint; crimson = falls (gold, AGI Infra); green = rises (FX reserves).",
+  "moment": "before the open: clear, cool, even morning light, with no sunrise, no orange sky and no night.",
+  "hook_word": "'low' in plum on lilac (about 6.3:1); the rest of the claim in aubergine ink (about 11:1)."
  },
  "seeds": {
   "from": "library",
   "used": [
+   "p0003",
    "p0461",
-   "p0538"
+   "p0028"
   ],
-  "how": "p0461: purple 982598 turned redder and darker to magenta 8E1F7A; its near-white F1E9E9 tinted to orchid F1E6F7; its navy refused. p0538: 83C5BE lifted to a clear aqua BFEAE6; E29578 made cleaner and hotter as coral F08A5D (object paint); its dark teal 006D77 refused as a ground because premarket-2026-12-09 used one. Turquoise, plum ink, paper, aqua wash, green and red are mine. No seed supplies three close matches."
+  "how": "p0003: lilac CDB4DB lifted and cooled to D9CCF2 for the cover field, then washed to EDE6F8 as a light ground; its pinks and blues refused. p0461: purple 982598 darkened to plum 7A1C68 for emphasis; midnight 15173D warmed to aubergine ink 1E1838; its orchid pink refused. p0028: yellow FFC300 warmed and softened to metal gold F2B51D; its navies refused because they are resting. Paper, pale aqua, crimson, green and soft ink are mine. No seed is copied."
  },
- "theme": "stepwell-aqua-refill",
- "accent": "#F08A5D",
- "accent_text": "#8E1F7A",
- "accent_hi": "#C23BA6",
- "counter": "#19A7A0",
- "counter_text": "#0B6B4F",
- "counter_hi": "#19A7A0",
- "gain": "#0B6B4F",
- "loss": "#B3261E",
+ "theme": "lilac-morning-gold-slip",
+ "accent": "#F2B51D",
+ "accent_text": "#7A1C68",
+ "accent_hi": "#F2B51D",
+ "counter": "#0B6352",
+ "counter_text": "#0B6352",
+ "counter_hi": "#0B6352",
+ "gain": "#0B6352",
+ "loss": "#A81E32",
  "ground": [
-  "#FBFAFD",
-  "#F1E6F7",
-  "#E0F5F2"
+  "#FAF8FD",
+  "#EDE6F8",
+  "#E3F1F3"
  ],
- "base": "#FBFAFD",
- "type": "#24122E",
- "type_soft": "#5A4766",
- "scrim": "rgba(251,250,253,0.92)",
- "hairline": "rgba(36,18,46,0.16)",
+ "base": "#FAF8FD",
+ "type": "#1E1838",
+ "type_soft": "#4F4768",
+ "scrim": "rgba(250,248,253,0.92)",
+ "hairline": "rgba(30,24,56,0.16)",
  "roles": {
-  "air": {
-   "hex": "#BFEAE6",
-   "role": "cover a FIELD only: the flat morning air behind all type. Ink about 13.5:1, soft 6.4:1, magenta 6.1:1. Not a slide 2–8 ground."
+  "lilac": {
+   "hex": "#D9CCF2",
+   "role": "cover FIELD only: the plain wall in option c and the open sky in option a. Ink about 11:1, soft about 5.7:1, plum about 6.3:1. Not a slide 2–8 ground, which keeps the cover special."
   },
-  "water": {
-   "hex": "#19A7A0",
-   "role": "OBJECT paint only: the reserves as water. Never small text, never a full ground."
+  "gold": {
+   "hex": "#F2B51D",
+   "role": "OBJECT paint only: the gold bar, the golden deer, one chip behind ink type (about 9:1). Never small coloured text, never a full ground."
   },
-  "stone": {
-   "hex": "#F08A5D",
-   "role": "OBJECT paint only: the stepwell's stone and the cushion in option c. Ink on it about 7:1; never coloured text on it."
+  "plum": {
+   "hex": "#7A1C68",
+   "role": "the one tension word in a headline and small emphasis on light grounds; also the painted side rails of the slide in option c."
   },
-  "magenta": {
-   "hex": "#8E1F7A",
-   "role": "the tension word and small emphasis on light grounds; never means a rise or a fall."
+  "crimson": {
+   "hex": "#A81E32",
+   "role": "every fall as text (gold −0.1%, AGI Infra 20% lower circuit) on light grounds."
   },
-  "red": {
-   "hex": "#B3261E",
-   "role": "falls as text on light grounds, such as spot gold down 0.1%."
+  "green": {
+   "hex": "#0B6352",
+   "role": "every rise as text (FX reserves +$3.45 billion) on light grounds."
   }
  },
  "chromeColors": {
-  "swipe": "#24122E",
-  "wordmark": "#24122E",
-  "date": "#24122E",
-  "note": "Plum-ink chrome on every slide, no box behind Swipe. Cover a: the top 124 px is flat aqua air. Cover c: the top 124 px is plain orchid backdrop."
+  "swipe": "#1E1838",
+  "wordmark": "#1E1838",
+  "date": "#1E1838",
+  "note": "Ink chrome on every slide, no box behind Swipe. Both covers keep the top 124 px as plain flat lilac with no object in it."
  },
  "explainer": {
   "ground": [
-   "#FBFAFD",
-   "#E0F5F2"
+   "#FAF8FD",
+   "#E3F1F3"
   ],
-  "type": "#24122E",
-  "type_soft": "#5A4766",
-  "accent_role": "8E1F7A for the key word; B3261E for falls",
-  "counter_role": "0B6B4F for rises",
-  "hairline": "rgba(36,18,46,0.16)"
+  "type": "#1E1838",
+  "type_soft": "#4F4768",
+  "accent_role": "A81E32 for falls, 7A1C68 for emphasis",
+  "counter_role": "0B6352 for rises",
+  "hairline": "rgba(30,24,56,0.16)"
  },
- "seedream": "Contemporary editorial illustration, simple rounded shapes, confident clean contours, flat gouache colour with one soft shadow tone and fine paper grain; flat aqua BFEAE6 air, coral F08A5D stone steps, turquoise 19A7A0 water, one small brass pot with plum 24122E shadows; even morning light, generous empty ground; no arches, no sun, no people, no text, no letters, no numbers, no logos, no flags.",
- "seedream_c": "Real studio still-life photograph, seamless pale orchid F1E6F7 backdrop, broad soft key light from the upper left with a crisp contact shadow, 85 mm lens at table height, fine film grain; one plump coral F08A5D fabric air cushion, one worn brass pot, one turquoise 19A7A0 rubber hose; no people, no hands, no text, no letters, no numbers, no logos.",
+ "seedream": "hand-painted editorial illustration with dry gouache texture and visible risograph grain, simplified confident shapes, warm gold F2B51D figure against a flat pale lilac D9CCF2 field, plum 7A1C68 and aubergine 1E1838 shadows, small touches of pale aqua E3F1F3, even morning light; no sunset, no cobalt, no dark teal, no lettering, no numbers, no logos, no flags.",
+ "seedream_c": "real photograph, 50 mm lens, soft clear morning light from the upper left with one crisp contact shadow, plain matte lilac D9CCF2 wall, polished steel and plum 7A1C68 painted metal, one solid gold F2B51D object, natural fine film grain, true material reflections; no lettering, no numbers, no logos, no people, no hands.",
  "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
  "slides": {
   "1": {
    "palette": {
-    "ground": "#BFEAE6",
-    "accent": "#F08A5D"
+    "ground": "#D9CCF2",
+    "accent": "#F2B51D"
    },
-   "note": "cover a: aqua air, coral steps, turquoise water, plum type. cover c: orchid backdrop F1E6F7, coral cushion, plum type"
+   "note": "cover c: lilac wall, steel slide, gold bar, ink type, 'low' in plum. cover a: lilac sky, golden deer on a plum slope."
   },
   "2": {
    "palette": {
-    "ground": "#FBFAFD",
-    "accent": "#0B6B4F"
+    "ground": "#FAF8FD",
+    "accent": "#A81E32"
    }
   },
   "3": {
    "palette": {
-    "ground": "#F1E6F7",
-    "accent": "#B3261E"
+    "ground": "#E3F1F3",
+    "accent": "#0B6352"
    }
   },
   "4": {
    "palette": {
-    "ground": "#E0F5F2",
-    "accent": "#8E1F7A"
+    "ground": "#EDE6F8",
+    "accent": "#7A1C68"
    }
   },
   "5": {
    "palette": {
-    "ground": "#FBFAFD",
-    "accent": "#8E1F7A"
+    "ground": "#FAF8FD",
+    "accent": "#A81E32"
    }
   },
   "6": {
    "palette": {
-    "ground": "#F1E6F7",
-    "accent": "#8E1F7A"
+    "ground": "#E3F1F3",
+    "accent": "#7A1C68"
    }
   },
   "7": {
    "palette": {
-    "ground": "#E0F5F2",
-    "accent": "#0B6B4F"
+    "ground": "#EDE6F8",
+    "accent": "#A81E32"
    }
   },
   "8": {
    "palette": {
-    "ground": "#FBFAFD",
-    "accent": "#8E1F7A"
+    "ground": "#FAF8FD",
+    "accent": "#7A1C68"
    }
   }
  },
- "rhythm": "1 aqua · 2 paper · 3 orchid · 4 aqua wash · 5 paper · 6 orchid · 7 aqua wash · 8 paper; never one ground twice in a row; full aqua on the cover only; no dark slide.",
- "rejected": "cobalt with pink (evening-2026-12-16), butter yellow (evening-2026-12-11), navy with pale blue (midday-2026-12-11), sage with red (postmarket-2026-12-10), dark teal with mustard (premarket-2026-12-09); cream, tan and espresso grounds; coral or turquoise as small text.",
+ "rhythm": "1 lilac · 2 paper · 3 aqua · 4 lilac wash · 5 paper · 6 aqua · 7 lilac wash · 8 paper; never one ground twice in a row; full lilac on the cover only; no dark slide.",
+ "rejected": "cobalt with blush pink and peach (evening-2026-12-16), butter yellow with black (evening-2026-12-11), navy cloth with red and gold (midday-2026-12-11), sage and mint (postmarket-2026-12-10), dark teal with ochre (premarket-2026-12-09), cream, tan and espresso grounds, a sunrise sky, gold as a ground or as small text.",
  "approved": [
-  "#24122E",
-  "#5A4766",
-  "#BFEAE6",
-  "#F08A5D",
-  "#19A7A0",
-  "#8E1F7A",
-  "#C23BA6",
-  "#0B6B4F",
-  "#B3261E",
-  "#FBFAFD",
-  "#F1E6F7",
-  "#E0F5F2",
-  "rgba(251,250,253,0.92)",
-  "rgba(36,18,46,0.16)"
+  "#1E1838",
+  "#4F4768",
+  "#D9CCF2",
+  "#F2B51D",
+  "#7A1C68",
+  "#A81E32",
+  "#0B6352",
+  "#FAF8FD",
+  "#EDE6F8",
+  "#E3F1F3",
+  "rgba(250,248,253,0.92)",
+  "rgba(30,24,56,0.16)"
  ],
  "madeBy": "creative-director"
 }
