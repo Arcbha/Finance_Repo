@@ -103,10 +103,14 @@ def pick(slug):
         out.write_text(str(spec.get("chosen")) + "\n")
         print(f"cover: option {spec.get('chosen')} (the studio's pick — {'test build' if os.environ.get('RM_CONTROLLER_TEST') == '1' else 'no editor pick in time'})")
         return 0
-    subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), slug, "--options"], cwd=ROOT)
-    subprocess.run([sys.executable, str(ROOT / "engine/jobs.py"), "block", slug,
-                    f"COVER OPTIONS {slug}: choose {' or '.join(ids)} in RM Inbox → Studio (the studio's pick "
-                    f"{spec.get('chosen')} is used if none comes in time)"], cwd=ROOT)
+    for what, cmd in (("show the options in RM Inbox", ["engine/carousel.py", slug, "--options"]),
+                      ("wait for the editor", ["engine/jobs.py", "block", slug,
+                       f"COVER OPTIONS {slug}: choose {' or '.join(ids)} in RM Inbox → Studio (the studio's pick "
+                       f"{spec.get('chosen')} is used if none comes in time)"])):
+        r = subprocess.run([sys.executable, str(ROOT / cmd[0]), *cmd[1:]], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:                    # parked without the job's block nobody waits: no 60-min fallback, the post just ends
+            print(f"cover: could not {what}: {(r.stderr or r.stdout).strip()[-200:]}")
+            return 1
     print(f"cover: options in RM Inbox, waiting for the editor's pick (parked, exit {PARKED})")
     return PARKED
 

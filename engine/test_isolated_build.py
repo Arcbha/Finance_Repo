@@ -73,3 +73,16 @@ def test_render_failure_names_checks_without_planner(tmp_path):
     out = subprocess.check_output(["bash", "-uc", cmd + SELECT + DISPATCH], cwd=tmp_path, text=True)
     assert "✗ Cover motion reviewed" in out and "✗ Sameness review" in out
     assert "End hold" not in out
+
+
+@pytest.mark.parametrize("code,said", [(0, "WORDS DONE BY CODE"), (1, "CODE STOPPED BEFORE THE WORDS")])
+def test_words_come_from_code_before_the_planner(tmp_path, code, said):
+    """switch 2_slide_build for one post: facts, plan and words from the controller's stages, then the planner still runs"""
+    cmd = setup_request(tmp_path, {}, allow=False)
+    (tmp_path / "engine").mkdir()
+    (tmp_path / "engine/produce.py").write_text(
+        f"import sys\ndef controller_on(slug): return False\nif __name__ == '__main__': print('ran', *sys.argv[1:]); sys.exit({code})")
+    out = subprocess.check_output(["bash", "-uc", cmd + "isolated=0; words=1\n" + DISPATCH + 'echo "order=$order rc=$rc"'],
+                                  cwd=tmp_path, text=True)
+    assert f"ran run {SLUG} copy" in out and out.endswith("order=sol claude-sonnet rc=1\n")
+    assert said in (tmp_path / "prompt.md").read_text()

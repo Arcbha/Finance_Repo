@@ -1263,3 +1263,13 @@ the error (`cost_note`) and never inside it, tests are totalled apart from produ
 facts, so two facts from one article passed as two stories. `engine/reserve_stories.py` counts different stories, reads the next
 ranked articles in one extra DeepSeek call (new keys, old rows untouched), then allows a 7 or 6 slide pre-market post; post-market stays
 at 8. Checks: `engine/test_reserve_stories.py`, gate "Format slides".
+
+## E-121 · 2026-12-23 · A new post on the controller could not wait for the editor's cover, and the tap bought the cover call again
+- **Symptom** (offline rehearsal of premarket-2026-12-23, before any live run): the cover options showed, but the request ended "failed"
+  and the 60-minute studio pick never fired. A tap then re-ran the Opus cover call and the options; a Retry after a failed render too.
+- **Cause:** the planner used to start the job record, so a brand-new post had none and `jobs.py block` refused, unread. `same_inputs`
+  compared notes.md and cover-spec.json, which later steps rewrite (GIFT Nifty read again at the tap, the cover's HOOK, type fitting).
+  Tests on premarket-2026-12-22 could not show it: that post has a job record and takes the studio's pick.
+- **Also:** slide 2's words were checked before the GIFT Nifty sentence went on (test 13: 54 of 50 words after a "valid" answer).
+- **Rule:** the controller starts the job record itself and a pick that cannot ask the editor fails; a file several steps write is never
+  a reason to re-buy an earlier step; a slide's words are counted as they will be printed. Checks: `engine/test_live_pick.py`.

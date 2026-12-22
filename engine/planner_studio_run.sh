@@ -131,10 +131,14 @@ fi
 # controller made the same paid call again.
 controller=$isolated
 python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}" && controller=1
+# 2026-12-23: the same holds for a post whose words come from code before the planner (produce.words_first, switch 2_slide_build)
+words=0
+[ "$controller" = 1 ] || { python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.words_first(sys.argv[1]) else 1)' "${SLUG:-}" && words=1; }
 facts_note="$tmp/facts-note.txt"; rm -f "$facts_note"
-[ "$controller" = 1 ] || python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
+[ "$controller$words" != 00 ] || python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
 # 2026-12-22: pre-market slide 2 needs GIFT Nifty from market data (no article had it): NSE's feed → notes.md `F90`, zero model calls
-if [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
+# On the controller its facts stage reads it, once: a second reading at the cover pick would not match the slides already written.
+if [ "$controller$words" = 00 ] && [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
   python3 engine/gift_nifty.py notes "$SLUG" || echo "::warning::GIFT Nifty not read from NSE market data"
 fi
 # token plan S8c (2026-12-22): the flow reel's subject + P&L per ₹100 from Python (engine/flow_facts.py, switch 9_flow_facts);
@@ -203,6 +207,18 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
     [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
       printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
   fi
+elif [ "$words" = 1 ]; then
+  # 2026-12-23: the planner keeps the cover, art and render, but facts, plan and slide words come first from the controller's own
+  # stages (1-3 DeepSeek calls instead of a ~40-call copy loop). What does not pass goes to the planner as before.
+  if python3 engine/produce.py run "$SLUG" copy > "$tmp/words.txt" 2>&1; then
+    said='WORDS DONE BY CODE: facts, plan and every slide body are in notes.md and carousel.json and passed the copy checks. Do not run the editorial coordinator again and never brief a facts, plan, copy or slide-words stage; continue from the first unfinished stage after the words (the creative call on a new post).'
+  else
+    said='CODE STOPPED BEFORE THE WORDS WERE DONE: continue from the first stage not done, never redo a done one.'
+  fi
+  cat "$tmp/words.txt"
+  printf '\n\n%s\n%s\n' "$said" "$(tail -n 12 "$tmp/words.txt")" >> "$tmp/prompt.md"
+  [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
+    printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
 fi
 for planner in $order; do
   left=$(( started + 125*60 - $(date +%s) )); [ "$left" -lt 900 ] && { echo "Too little time left for another planner."; break; }

@@ -401,5 +401,5 @@ def test_flash_never_gets_the_visual_task(monkeypatch, capsys, args):
 
 def test_controller_posts_have_one_facts_owner():
     sh = Path(__file__).with_name("planner_studio_run.sh").read_text()
-    assert '[ "$controller" = 1 ] || python3 engine/trial_facts.py' in sh
+    assert '[ "$controller$words" != 00 ] || python3 engine/trial_facts.py' in sh
     assert sum("trial_facts.py" in " ".join(s.cmd) for s in produce.STAGES) == 1

@@ -116,6 +116,9 @@ Paid requests (2026-12-23, E-118): `.produce-<stage>.json` says a stage finished
 and holds the reply until the stage has used it (`engine/paid_calls.py`: sent → answered → kept or rejected). A crash after the
 answer replays it. Pictures and clips keep `*-sent.json` beside the file. `controller_redo` buys a fresh answer once per build request.
 
+Words first (2026-12-23, off): `economics.budget.phase_slugs["2_slide_build"]` names a post that stays on the planner while facts, plan
+and slide words come from `produce.py run <slug> copy` before the planner starts (`produce.words_first`). One switch, one post.
+
 ## P0 readiness and containment (2026-12-21)
 
 - **Desk verdict** (`engine/desk_verdict.py`): `jobs.py done` and the scorecard read only an explicit `Verdict:` line in the last
