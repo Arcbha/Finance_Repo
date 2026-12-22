@@ -104,3 +104,23 @@ class Production(unittest.TestCase):
             self.assertNotEqual(run.returncode, 0)
         finally:
             srv.server_close()
+
+
+class Adopt(unittest.TestCase):
+    def test_saved_work_is_adopted_through_creative_only(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "studio/carousels/premarket-2099-01-02"
+            (Path(t) / "news/morning/2099-01-02").mkdir(parents=True)
+            (Path(t) / "news/morning/2099-01-02/candidates.json").write_text("{}")
+            d.mkdir(parents=True)
+            for f in ("facts.json", "carousel.json", "notes.md", "color.json"):
+                (d / f).write_text("{}")
+            (Path(t) / "studio/posters/premarket-2099-01-02-cover").mkdir(parents=True)
+            (Path(t) / "studio/posters/premarket-2099-01-02-cover/cover-spec.json").write_text("{}")
+            got = produce.adopt("premarket-2099-01-02", d)
+            self.assertEqual(got, ["selection", "facts", "plan", "creative"])
+            self.assertFalse((d / ".produce-slides.json").exists())
+            st = json.loads((d / ".produce-plan.json").read_text())
+            self.assertEqual(st["status"], "done")
+

@@ -48,10 +48,10 @@
  ],
  "command": "/premarket 2026-12-22",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "cover-selection",
  "next": "slide artwork and composition",
- "updated": "2026-12-22T12:07:42Z",
+ "updated": "2026-12-22T12:11:34+00:00",
  "branch": "main",
  "where": "github",
  "agent": "flash",
@@ -84,6 +84,5 @@
   "total_pct": 2.0,
   "runs": 2
  },
- "heartbeat": "2026-12-22T12:02:07Z",
- "blocked": "MANDATORY Audit read every slide / Follow visible / Closes on the follow slide: slide-assets worker exhausted 40 calls without completing slide artwork or pages; repair exit 3; cover C recorded and rendered; resume slide production from saved cover."
+ "heartbeat": "2026-12-22T12:02:07Z"
 }

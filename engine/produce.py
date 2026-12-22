@@ -140,14 +140,15 @@ STAGES = (
           ("sh", "-c", "python3 engine/fact_pack.py sources {slug} --candidates 8 && python3 engine/fact_pack.py draft {slug}")),
     Stage("plan", "sol", ("facts.json",), ("carousel.json", "notes.md"),
           ("python3", "engine/editorial_coordinator.py", "run", "{slug}")),
-    Stage("creative", "claude-opus", ("carousel.json", "notes.md"), ("cover-spec.json", "color.json"),
+    Stage("creative", "claude-opus", ("carousel.json", "notes.md"), ("../../posters/{slug}-cover/cover-spec.json", "color.json"),
           ("python3", "engine/creative_director.py", "run", "{slug}")),
     Stage("slides", "deepseek", ("facts.json", "carousel.json"), ("carousel.json",),
           ("python3", "engine/slide_build.py", "plan", "{slug}")),
-    Stage("layout", "none", ("carousel.json", "cover-spec.json", "color.json"), ("carousel.json",),
+    Stage("layout", "none", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json", "color.json"), ("carousel.json",),
           ("sh", "-c", "python3 engine/cover_build.py preflight {slug} && python3 engine/slide_build.py check {slug}")),
-    Stage("art", "seedream", ("carousel.json", "cover-spec.json"), ("carousel.json",),
-          ("sh", "-c", "python3 engine/cover_build.py options {slug} && python3 engine/slide_build.py art {slug}"), paid=True),
+    Stage("art", "seedream", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json"), ("carousel.json",),
+          ("sh", "-c", "python3 engine/cover_build.py options {slug} && python3 engine/cover_build.py finish {slug}"
+                       " && python3 engine/slide_build.py art {slug} && python3 engine/compose.py {slug}"), paid=True),
     Stage("render", "none", ("carousel.json",), ("audit.txt",), ("python3", "engine/carousel.py", "{slug}")),
     Stage("review", "claude-sonnet", ("audit.txt",), ("desk.md", "cold-read.json"), ("python3", "engine/cold_read.py", "run", "{slug}")),
     Stage("done", "none", ("audit.txt", "desk.md"), ("../../jobs/{slug}.json",),
@@ -206,6 +207,33 @@ def run_stage(slug, st, runner=None, d=None, reuse=False):
     return res
 
 
+ADOPTABLE = ("selection", "facts", "plan", "creative")
+
+
+def adopt(slug, d=None):
+    """work already on disk from an earlier (planner) run: the leading stages whose outputs all exist are marked done with
+    today's digests, so the controller continues after them instead of re-buying facts, the plan or the creative call
+    (2026-12-22, test 3 of premarket-2026-12-22: the facts, Sol plan and Opus cover were saved; the slides were not)."""
+    d = d or ROOT / "studio/carousels" / slug
+    got = []
+    for st in STAGES:
+        if st.name in ALWAYS:
+            continue
+        if st.name not in ADOPTABLE:
+            break
+        state = d / f".produce-{st.name}.json"
+        outs = [(d / fill(x, slug)).resolve() for x in st.outputs]
+        ins = [(d / fill(x, slug)).resolve() for x in st.inputs]
+        if state.is_file():
+            got.append(st.name)
+            continue
+        if not all(p.exists() for p in outs + ins):
+            break
+        atomic(state, dict(step=st.name, status="done", problems=[], calls=[], adopted=True, inputs=digest(ins), outputs=digest(outs)))
+        got.append(st.name)
+    return got
+
+
 def run(slug, runner=None, d=None, stop_after=None):
     """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
     layout stage passed in this run or an earlier one."""
@@ -232,6 +260,9 @@ def run(slug, runner=None, d=None, stop_after=None):
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 2 and sys.argv[1] == "run":
+        kept = adopt(sys.argv[2])
+        if kept:
+            print("adopted from disk: " + ", ".join(kept))
         rows = run(sys.argv[2], stop_after=sys.argv[3] if len(sys.argv) > 3 else None)
         for r in rows:
             print(f"{r.step:10} {r.status:8} {'; '.join(r.problems)[:200]}")
