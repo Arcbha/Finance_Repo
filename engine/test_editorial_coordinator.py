@@ -27,13 +27,13 @@ def plan(n=4, cite="n50cl"):
         slides.append({"n": i, "component": "CLOSING" if i == n - 1 else "BODY 1", "cite": cite if i == 2 else "nbnk",
                        "who": "Indian stock investors", "heading": f"Point {chr(64 + i)}" if i != 2 else "Nifty 50 rose 0.27%",
                        "dek": "For Indian stock investors, the index rose.", "block": "bullets", "items": ["a", "b", "c"], "picture": pic})
-    slides.append({"n": n, "component": "CTA"})
+    slides.append({"n": n, "component": "CTA", "dek": "Follow The Rupee Magazine to read the index before the bell."})
     return {"picks": [{"key": "n50cl", "why": "the close"}, {"key": "nbnk", "why": "banks"}, {"key": "n50cl2", "why": "x"}][:2]
             + [{"key": "nbnk", "why": "again"}],
             "structure": {"HOOK": "Nifty 50 closed at 25,728.55", "LOCK-IN": {"type": "proof", "text": "Nifty 50 rose 0.27%"},
                           "BODY 1": {"slides": [2], "insight": "x"}, "REHOOK 1": "Point C", "BODY 2": {"slides": [3], "insight": "y"},
                           "CTA": "Follow for Monday's open"},
-            "slides": slides, "follow": {"slide3": "Follow The Rupee Magazine for Monday's open", "last": "See Monday's open with us"},
+            "slides": slides, "follow": {"slide3": "Follow The Rupee Magazine for Monday's open", "last": "See which way the index turns"},
             "caption": "A calm Friday."}
 
 
@@ -54,6 +54,9 @@ class Coordinator(unittest.TestCase):
         self.assertTrue(any("numbers not in fact `n50cl`: ['0.31%']" in x for x in ec.validate(p, 4, NOTES)))
         p = plan(); p["slides"][2]["picture"] = {}
         self.assertTrue(any("slide 3: picture plan" in x for x in ec.validate(p, 4, NOTES)))
+        p = plan(); del p["slides"][-1]["dek"]          # the solo follow slide, found before any picture is bought
+        said = [x for x in ec.validate(p, 4, NOTES) if x.startswith("slide 4 and follow.last")]
+        self.assertTrue(any("cta" in x for x in said) and any("Follow The Rupee Magazine" in x for x in said), said)
         p = plan(); p["slides"][2]["component"] = "BODY 2"
         self.assertTrue(any("CLOSING" in x for x in ec.validate(p, 4, NOTES)))
         p = plan(); p["picks"].append({"key": "vix", "why": "x"})
@@ -72,7 +75,7 @@ class Coordinator(unittest.TestCase):
             self.assertEqual(spec["slides"][0]["title"], "Nifty 50 closed at 25,728.55")
             self.assertIn("25,728.55", spec["slides"][1]["fact"])          # the cited notes line becomes the fact
             self.assertEqual(spec["slides"][2]["follow"], "Follow The Rupee Magazine for Monday's open")
-            self.assertEqual(spec["slides"][-1]["line"], "See Monday's open with us")
+            self.assertEqual(spec["slides"][-1]["line"], "See which way the index turns")
             self.assertEqual(spec["slides"][1]["bullets"], ["a", "b", "c"])     # a bullets slide reads `bullets`, not `items`
             self.assertNotIn("items", spec["slides"][1])
             notes = (d / "notes.md").read_text()
@@ -138,7 +141,7 @@ class Coordinator(unittest.TestCase):
     def test_recorded_responses_replay_offline(self):
         # 2026-12-22: the plan now also runs the audit's picture-plan, slide-2 payoff and slide-3 line-length rules (test 4 of
         # premarket-2026-12-22 found them only after the render). A recorded PASS may fail on those new rules alone, nothing else.
-        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact", "items on a story slide", "tell the same story", "the dek repeats its headline", "words on the slide (≤")
+        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "follow.last (", "the dense payoff", "names nothing a reader can check", "one story slide per fact", "items on a story slide", "tell the same story", "the dek repeats its headline", "words on the slide (≤")
         for run in sorted(ec.BENCH.rglob("responses")):
             for slug, want, got in ec.regression(run.parent):
                 if not (ROOT / "studio/carousels" / slug).is_dir() or got == want:

@@ -59,7 +59,7 @@ Plan the whole post in ONE JSON object (no markdown, nothing else):
    "heading": "<cover ≤9 words / slide ≤12 words: who did what, a name or a number>", "dek": "<1-2 sentences, ≤26 words>",
    "block": "<rows|numbered|bullets|para>", "rows": [{"name": "…", "value": "…", "note": "…"}], "items": ["…"], "copy": ["…"],
    "picture": {"subject": "<the literal thing this slide is about>", "kind": "<literal|place|leader|market|product|document|metaphor>", "why": "…"}}],
- "follow": {"slide3": "<this post's own follow line for slide 3>", "last": "<this post's own line for the last slide>"},
+ "follow": {"slide3": "<this post's own follow line for slide 3>", "last": "<this post's own line for the last slide, ≤ 12 words>"},
  "caption": "<first sentence ≤125 chars, intriguing, reader words only>"
 }
 Rules (the engine checks every one; a failure costs a repair call):
@@ -87,7 +87,9 @@ Rules (the engine checks every one; a failure costs a repair call):
 - Every slide's words together (heading + dek + body) fit its cap: 50 on a BODY slide, 38 on any other. With 3-5 items, keep
   each item short (≤ 7 words) and the dek one sentence.
 - Capitals only for real acronyms (NSE, RBI, FTSE…). No emoji, no exclamation marks.
-- Both follow lines are this post's own words (never "Follow X for such insights"); they name what the reader gets next.
+- Both follow lines are this post's own words (never "Follow X for such insights"); they name what the reader gets next. The last
+  slide prints follow.last and that slide's own dek (one sentence, no figures), ≤ 24 words together: one of them says "Follow The
+  Rupee Magazine", and they share a real word with the story slides.
 - Picks: the 4-5 notes keys a trader/investor needs today, balanced across the format; drop what is stale or single-source.
 """
 
@@ -680,9 +682,29 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out.append("follow: slide3 starts with \"Follow The Rupee Magazine\"")
     elif len(f["slide3"].split()) > 12:                  # carousel.py "Words per slide": a line is a headline, ≤ 12 words
         out.append(f"follow: slide3 is {len(f['slide3'].split())} words — 12 at most")
+    if f.get("last") and slides:
+        out += last_slide(slug, plan)
     if n >= 3 and not nums(printed(slides[1])):          # "Carousel framework": slide 2 is the dense payoff (data/proof)
         out.append("slide 2: the dense payoff — print its fact's key figure (slide 2 is the data slide)")
     return edition_plan.check(slug, plan, out)
+
+
+def last_slide(slug, plan):
+    """gate "Follow slide" on the plan's own words. It used to be read first at the render, after every picture was bought, and
+    nothing told the planner what the slide needs (offline rehearsal of a brand-new midday post, 2026-12-23)"""
+    import carousel
+    end = plan["slides"][-1]
+    told = [{"type": "statement", **{k: s.get(k) for k in ("heading", "dek", "copy", "items", "rows", "who") if s.get(k)}} for s in plan["slides"][:-1]]
+    if len(told) > 2:                                    # the slide-3 line is held against the same history
+        told[2]["copy"] = [*(told[2].get("copy") or []), plan["follow"].get("slide3") or ""]
+    last = {"type": "end", "follow": True, "line": plan["follow"]["last"], "cta": end.get("dek") or ""}
+    try:
+        found = carousel.follow_problems(slug, [*told, last])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"last slide not checked: {exc}", file=sys.stderr)
+        return []
+    n = len(plan["slides"])
+    return [f"slide {n} and follow.last (the last slide prints follow.last and slide {n}'s dek): {x}" for x in found if not x.endswith("on the slide")]
 
 
 def structure_md(st):
