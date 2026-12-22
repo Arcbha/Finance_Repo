@@ -169,6 +169,12 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
     else
       # shellcheck disable=SC2086
       if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; fi
+      # A preview or a successful export can be the last log line even on audit FAIL.
+      # Only diagnose the render that just ran. Never mark a visual review passed here.
+      audit="studio/carousels/$SLUG/audit.txt"
+      if [ "$rc" != 0 ] && grep -Eq '^render[[:space:]]+failed' "$tmp/result.txt" && [ -s "$audit" ]; then
+        awk -F ' · ' '/^(✗|◌) / {print $1}' "$audit" >> "$tmp/result.txt"
+      fi
       cat "$tmp/result.txt"
     fi
   # shellcheck disable=SC2086

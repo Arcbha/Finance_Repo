@@ -59,3 +59,17 @@ def test_no_inference_probe():
         subprocess.run(["bash", "-uc", cmd + 'curl() { exit 9; }\n' + probe], check=True, timeout=10)
         with server.accept()[0] as conn:
             assert conn.recv(1) == b""
+
+
+def test_render_failure_names_checks_without_planner(tmp_path):
+    cmd = setup_request(tmp_path, {"controller_test": True})
+    folder = tmp_path / "studio/carousels" / SLUG
+    folder.mkdir(parents=True)
+    (folder / "notes.md").write_text("facts")
+    (folder / "facts.json").write_text("[{}]")
+    (folder / "audit.txt").write_text("✗ Cover motion reviewed · missing\n✗ Sameness review · revise\n✓ End hold · good\n")
+    (tmp_path / "engine").mkdir()
+    (tmp_path / "engine/produce.py").write_text("print('render     failed     preview ready'); exit(1)")
+    out = subprocess.check_output(["bash", "-uc", cmd + SELECT + DISPATCH], cwd=tmp_path, text=True)
+    assert "✗ Cover motion reviewed" in out and "✗ Sameness review" in out
+    assert "End hold" not in out
