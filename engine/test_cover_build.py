@@ -58,6 +58,22 @@ class CoverBuild(unittest.TestCase):
         self.assertNotIn("plate", o["dek"])
         self.assertIn(o["dek"]["ink"], ("plate", "base", "white"))                           # a light approved ink
 
+    def test_label_checked_in_the_ink_it_renders(self):
+        # premarket-2026-12-22 test 2: settle checked the label in `type`, page() drew it in `type_soft` → 4.0:1 on pink art
+        pink = Image.new("RGB", (1080, 1350), "#F2A1B4")
+        color = dict(COLOR, type="#17191E", type_soft="#5E4766")
+        o = option("a", "same-art")
+        del o["label"]["ink"]
+        cover_build.settle(o, pink, color)
+        self.assertNotEqual(o["label"].get("ink", "type_soft"), "type_soft")
+
+    def test_emphasis_ink_must_read_too(self):
+        # premarket-2026-12-22 test 2: the claim read in `type`, its *word* in `loss` was 2.9:1 on fuchsia silk
+        silk = Image.new("RGB", (1080, 1350), "#C8577F")
+        o = option("a", "same-art")
+        notes = cover_build.settle(o, silk, COLOR)
+        self.assertNotEqual(o["claim"].get("emph"), "loss", notes)
+
     def test_no_picture_bought_for_a_failing_spec(self):
         d = ROOT / "studio/posters/zz-cover-build-test-cover"
         d.mkdir(parents=True, exist_ok=True)

@@ -187,7 +187,7 @@ def settle(o, page, color):
         def reads(name):
             li = lum(tuple(int(ink(color, name)[i:i + 2], 16) for i in (1, 3, 5)))
             return min(contrast_l(li, dark), contrast_l(li, light))
-        want = b.get("ink") or "type"
+        want = b.get("ink") or ("type_soft" if kind == "label" else "type")   # the ink page() renders it in
         if spread > BUSY or edges > EDGES:
             b["plate"] = "plate" if ink(color, "plate") else "base"
             notes.append(f"{o['id']} {kind}: art under the words (spread {spread:.2f}, edges {edges:.3f}) → {b['plate']} plate")
@@ -199,6 +199,23 @@ def settle(o, page, color):
             else:
                 b["plate"] = "plate" if ink(color, "plate") else "base"
                 notes.append(f"{o['id']} {kind}: no approved ink reads on the art → {b['plate']} plate")
+        # the emphasised word is drawn in its own ink (md()): it must read too, or the gate fails the cover (premarket-2026-12-22
+        # test 2: `accent_text` on fuchsia silk 2.9:1). A plate makes the ground the plate token, so measure on that.
+        e = b.get("emph")
+        if e and ink(color, e):
+            if b.get("plate"):
+                pl = lum(tuple(int(ink(color, b["plate"])[i:i + 2], 16) for i in (1, 3, 5)))
+                dark = light = pl
+            if reads(e) < need:
+                main = b.get("ink") or want
+                alt = [n for n in pool if n not in (main, b.get("plate")) and reads(n) >= need]
+                if alt:
+                    best = max(alt, key=reads)
+                    notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 → {best} ({reads(best):.1f}:1)")
+                    b["emph"] = best
+                else:
+                    notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 and no other approved ink does → bold only")
+                    b["emph"] = None
         o[kind] = b
     return notes
 
