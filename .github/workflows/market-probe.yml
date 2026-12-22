@@ -11,11 +11,13 @@ permissions:
 jobs:
   gift-nifty:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           lfs: false
+          sparse-checkout: engine/gift_nifty.py
+          sparse-checkout-cone-mode: false
       - name: GIFT Nifty from NSE
         continue-on-error: true
         run: |
