@@ -719,7 +719,9 @@ def main(argv):
         bad = problems(folder(slug))
         print("\n".join(bad) or "Fresh read: PASS")
         return 1 if bad else 0
-    return run(slug)
+    import recheck                       # after a repair round the second review looks at the changed slides only
+    job = recheck.due(slug)
+    return recheck.run(slug, job) if job else run(slug)
 
 
 if __name__ == "__main__":

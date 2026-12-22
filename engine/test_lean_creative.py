@@ -78,3 +78,11 @@ def test_sheets_travel_inside_the_message(monkeypatch, tmp_path):
 def test_switch_is_on_for_the_test_post_only():
     assert post_budget.phase_on("13_lean_creative", "premarket-2026-12-22")
     assert not post_budget.phase_on("13_lean_creative", "premarket-2026-12-23")
+
+
+def test_the_lean_brief_drops_repeats_not_decisions():
+    row = "| F08 | Kospi fell 2.2% to 5,173.41. | Asian investors | S12 | — | OK |"
+    assert cd.fact_line("F08", row) == "- F08: Kospi fell 2.2% to 5,173.41."
+    assert cd.fact_line("F08", "a plain line") == "- F08: a plain line"
+    got = cd.shape({"signals": {"move": "x" * 200}, "ground": ["#1", "#2", "#3", "#4"], "accent": "#F2A33A"})
+    assert len(got["signals"]["move"]) == 61 and len(got["ground"]) == 3 and got["accent"] == "#F2A33A"

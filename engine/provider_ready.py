@@ -9,15 +9,17 @@ by itself — a top-up then Retry in RM Inbox continues it from the files on dis
 
   provider_ready.py hold <slug>              exit 0 when the slug must not migrate (trial), 1 otherwise
   provider_ready.py wait <slug> "<why>"      checkpoint + job → waiting-provider (+ RM Inbox alert row); prints the note
+  outage(text) · wait_until(n)         used by engine/produce.py: a paid stage the provider never answered waits and runs again alone
   provider_ready.py status [--json]          zero model calls: DeepSeek key + balance, Claude tokens, Codex login, parked resets
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +39,38 @@ def hold_slugs(r: dict | None = None) -> set[str]:
 
 def hold(slug: str) -> bool:
     return bool(slug) and slug in hold_slugs()
+
+
+# what the engine's own callers print when the provider, not the work, was the problem. A refused key, a content refusal, a failing
+# check or a reply nobody could read is not an outage: the same request would end the same way.
+OUTAGE = re.compile(
+    r"reached (its|their) limits?\b|\bat its (usage )?limit\b|accounts are unavailable|budget_exhausted"
+    r"|HTTP (Error )?(402|408|425|429|5\d\d)\b|\(HTTP (402|408|425|429|5\d\d)\)"
+    r"|could not be reached|did not answer|took longer than 20 minutes|outcome is unknown|no task id came back"
+    r"|upstream completion unknown|completion unknown|\btimed out\b|\bTimeoutError\b|\bURLError\b|\bConnection(Refused|Reset|Aborted)?Error\b"
+    r"|\bRemoteDisconnected\b|: limit$", re.I | re.M)
+WAITS_MIN = (10, 20, 40, 80, 160)      # a provider that names no reset time: about five hours in all, then the stage has failed
+
+
+def outage(text: str) -> bool:
+    return bool(OUTAGE.search(text or ""))
+
+
+def reset_file() -> Path:
+    """the role server writes the provider's own reset time here (engine/studio_role.py)"""
+    return Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "provider-reset"
+
+
+def wait_until(n: int) -> str:
+    """when to try again after the n-th wait of a stage: the provider's reset time when it gave one, else a growing pause"""
+    now = datetime.now(timezone.utc)
+    try:
+        at = datetime.fromisoformat(reset_file().read_text().strip()).astimezone(timezone.utc)
+        if at > now:
+            return at.isoformat(timespec="seconds")
+    except (OSError, ValueError):
+        pass
+    return (now + timedelta(minutes=WAITS_MIN[min(n, len(WAITS_MIN)) - 1])).isoformat(timespec="seconds")
 
 
 def alert(slug: str, why: str) -> None:

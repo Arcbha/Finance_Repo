@@ -115,6 +115,21 @@ def offered_art(slug):
     return out
 
 
+def shape(value, longest=60):
+    """an example shown for its shape only: long strings are cut, lists keep three items"""
+    if isinstance(value, dict):
+        return {k: shape(v, longest) for k, v in value.items()}
+    if isinstance(value, list):
+        return [shape(v, longest) for v in value[:3]]
+    return value[:longest] + "…" if isinstance(value, str) and len(value) > longest else value
+
+
+def fact_line(key, row):
+    """a notes.md table row → key and fact; its source columns and status decide nothing on a cover"""
+    cells = [c.strip() for c in row.strip().strip("|").split("|")]
+    return f"- {key}: {cells[1]}" if len(cells) >= 5 and cells[0] == key else f"- {key}: {row}"
+
+
 def sheets_ready(slug, d):
     """the three sheets the creative call must see, made by code when a run skipped them (2026-12-22 test 5: no taste-sheet.jpg in
     the post folder → coverTest.artwork.taste "nothing" → gate "Artwork 60/40"). Zero model calls; a failure only leaves it out."""
@@ -128,6 +143,16 @@ def sheets_ready(slug, d):
             r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)
             if r.returncode or not (d / name).is_file():
                 print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
+
+
+def leader_need(slug):
+    """the named faces the strategy must carry (leaders.need_line), so the first answer passes the options' leader check"""
+    try:
+        import leaders
+        line = leaders.need_line(slug)
+    except Exception:                                    # noqa: BLE001 — a missing helper only leaves the line out
+        return ""
+    return (line + " — name the person in strategy, or write a line `No leader face: <reason of 8+ words>`") if line else ""
 
 
 def brief(slug):
@@ -144,11 +169,13 @@ def brief(slug):
     sheets = [str(d / s) for s in SHEETS if (d / s).is_file()]
     facts = confirmed_facts(notes)
     leader = spec.get("leaderFace")
+    slim = lean(slug)
+    arts = offered_art(slug)[:40]
     return "\n".join([
         "You are the poster-artist and the colorist of The Rupee Magazine (Instagram carousels on Indian markets, 4:5, 1080×1350).",
         "Make this post's palette and its two cover options as DATA. The engine buys the pictures, sets the type and renders.",
         "",
-        ("FIRST look at the sheets above, each under its file name: " + ", ".join(Path(s).name for s in sheets) + "." if lean(slug) else
+        ("FIRST look at the sheets above, each under its file name: " + ", ".join(Path(s).name for s in sheets) + "." if slim else
          "FIRST, in ONE turn, Read these sheets together (three Read calls in the same reply): " + ", ".join(sheets) + "."),
         "  taste-sheet.jpg = the editor's taste (every bookmark picture; ≥ 60 % of posts take one as the cover's base),",
         "  recent.jpg = the last posts (what rests), palette-seeds.jpg = today's palette library (ids on the swatches).",
@@ -159,12 +186,14 @@ def brief(slug):
         f"COVER LINE (the planner's): {cover.get('heading') or cover.get('title') or ''} — {cover.get('dek') or cover.get('sub') or ''}",
         "THE STORY, slide by slide:", *story,
         *([f"LEADER FACE PLANNED: {json.dumps(leader, ensure_ascii=False)[:300]}"] if leader else []),
+        *([need] if (need := leader_need(slug)) else []),
         "",
         "VERIFIED FACTS (only these may appear as figures):",
-        *[f"- {k}: {v[:220]}" for k, v in list(facts.items())[:30]],
+        *[fact_line(k, v)[:240] if slim else f"- {k}: {v[:220]}" for k, v in list(facts.items())[:30]],
         "",
         "EDITOR ARTWORK OFFERED (unused; option a may take one as art.src, by its path):",
-        *([f"- {a['id']} · {a['src']} · note: {a['note'] or '—'}" for a in offered_art(slug)[:40]] or ["- none"]),
+        *(["(a picture's id is its folder name without bm-)", *[f"- {a['src']}" + (f" · note: {a['note']}" if a["note"] else "") for a in arts]]
+          if slim and arts else [f"- {a['id']} · {a['src']} · note: {a['note'] or '—'}" for a in arts] or ["- none"]),
         "",
         "PALETTE SEEDS (id: hexes):",
         *[f"- {s['id']}: {' '.join(s['hex'])}" for s in seeds[:24]],
@@ -191,7 +220,7 @@ def brief(slug):
         '   should carry from the cover (the series), and the slide-3 character echo>"}',
         "",
         "EXAMPLE color.json (shape only — never these colours):",
-        json.dumps(example_color(slug), ensure_ascii=False)[:6000],
+        json.dumps(shape(example_color(slug)) if slim else example_color(slug), ensure_ascii=False)[:6000],
     ]), sheets
 
 
@@ -306,6 +335,11 @@ def problems(reply, slug):
         if missing:
             out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
                        "figures from the confirmed facts above, as written there")
+    import leaders                                       # test 15 (2026-12-22): options failed on this after Opus had answered
+    d = ROOT / "studio/carousels" / slug
+    ok, why = leaders.strategy(d, reply["strategy"])
+    if not ok:
+        out.append("strategy: " + why)
     offered = {a["src"] for a in offered_art(slug)}
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in spec.get("options") or []:

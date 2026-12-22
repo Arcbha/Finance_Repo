@@ -143,7 +143,40 @@ def report(name, root=HERE):
         if model in CODEX:
             row["commands"] = 0                        # the plan call runs without tools
     return {"run": run, "slug": slug, "status": receipt.get("status") or req.get("status"), "stages": out,
-            "codex_session_pct": codex_pct, "codex_unread": codex_unread, "receipt": bool(receipt)}
+            "codex_session_pct": codex_pct, "codex_unread": codex_unread, "receipt": bool(receipt),
+            "reconciled": reconcile(run, root)}
+
+
+def reconcile(name, root=HERE):
+    """one line: what the providers metered for this run against what its stages say they called"""
+    run, receipt = find(root, name)
+    slug = receipt.get("slug") or ""
+    d = root / "studio/carousels" / slug
+    began = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {}).get("started")
+    metered, logged = {}, {}
+
+    def count(book, key, n=1):
+        book[key] = book.get(key, 0) + n
+    for m in receipt.get("measurements") or []:
+        if m.get("model") != "codex-account":
+            count(metered, str(m.get("model")), int(m.get("requests") or 0) if m.get("model") == "deepseek" else 1)
+        for s in (m.get("per_stage") or []) if m.get("model") == "deepseek" else []:
+            count(logged, "deepseek", int(s.get("requests_attempted") or s.get("turns") or 0))
+    for r in jsonl(d / "steps.jsonl"):
+        if r.get("run") == run:
+            for c in r.get("calls") or []:
+                model = str(c.get("model") or c.get("provider") or "?").replace("claude-", "")
+                count(logged, next((x for x in ("seedream", "seedance") if x in model), model))
+    count(logged, "deepseek", sum(1 for c in post_cost.rj(d / ".paid-calls.json", {}).values()
+                                  if c.get("req") == run and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts")))
+    for r in jsonl(d / "stages.jsonl"):
+        if r.get("stage") == "slide-build" and began and receipt.get("at") and clock(began) <= clock(r["at"]) <= clock(receipt["at"]):
+            count(logged, "deepseek", int(r.get("calls") or 0))
+    out = []
+    for k in sorted({k for b in (metered, logged) for k, v in b.items() if v}):
+        a, b = metered.get(k, 0), logged.get(k, 0)
+        out.append(f"{k} {a} = {b}" if a == b else f"{k} {b} called, not metered" if not a else f"{k} {a} metered, {b} in stage records ✗")
+    return " · ".join(out)
 
 
 def deepseek(cell, m, d, run, start, end):
@@ -220,6 +253,8 @@ def lines(got):
         out.append("Most model tokens: " + " · ".join(f"{n} ({m}) {num(t, st == 'estimated')}" for t, n, m, st in big))
     if any(r["standing"] == "estimated" for r in rows):
         out.append("~ = estimated: nobody metered that call; prompt and reply characters / 4, a floor.")
+    if got.get("reconciled"):
+        out.append(f"Provider requests against stage records: {got['reconciled']}")
     if not got["receipt"]:
         out.append("No receipt: the run is still going, or never saved its usage.")
     return out

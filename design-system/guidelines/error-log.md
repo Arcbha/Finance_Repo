@@ -1241,6 +1241,27 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   Checkpoints carry their request, run and time. A changed brief gets a new file name; a slide with a new story drops its picture.
 - Check: `engine/test_failure_paths.py`.
 
+## E-120 · 2026-12-23 · A failed picture review locked the post; repairs could not touch the line that failed
+- Symptom: premarket-2026-12-22 could not pass its render whatever changed. In tests 4 to 6 the copy repair was refused each time
+  ("field 'heading' is locked") and a DeepSeek worker loop followed. A failed render or review ended the controller.
+- Cause: any `sameness.md` without a current PASS makes "Sameness review" a ✗; the render refuses every ✗, and the new review is
+  only paid for when no ✗ stands. Sol's headline and dek were locked against every repair, also when they were the defect.
+- Rule: a review that failed is retired before the next render. A locked field opens when the finding names it;
+  its figures stay. A failed render, loop or review gets one limited round (`engine/repair_round.py`), then the run reports what is
+  left by owner. A refused picture or loop is bought again once, told why; the second review looks at the changed slides
+  (`engine/recheck.py`). A provider outage is no failure of the work: the stage waits and runs again alone (`provider_ready.outage`).
+- Check: `engine/test_repair_round.py`, `engine/test_recheck.py`, `engine/test_provider_wait.py`.
+
+## E-123 · 2026-12-23 · Old job files merged every branch, before its tests had finished
+- Symptom: PR #437 landed on main by itself on 2026-12-22, minutes after main was merged into its branch and before any build had run on it.
+- Cause: automerge.yml read every job file of the branch. premarket-2026-11-30 and postmarket-2026-12-03 keep `merge_requested` for
+  good, so any push touching studio/jobs, studio/schedule/build or studio/palettes merged the whole branch. Nothing looked at tests.
+- Rule: `engine/automerge.py` counts only what the branch itself changed since main: a new `jobs.py merge`, a build request newly set to
+  pending, or a kick. If the branch changes code, its engine tests pass first (on that commit, merged with main), and the tested commit
+  is what lands. Runs, requests and kicks without code land at once, as before. A failed test leaves the branch alone.
+- Limit: a push runs the workflow file of the pushed branch, so a branch cut earlier keeps the old behaviour until it has this change.
+- Check: `engine/test_automerge.py`.
+
 ## E-119 · 2026-12-23 · A post's usage was missing its largest part, and "one call" was several
 
 **Symptom.** premarket-2026-12-22's scorecard said "13 Codex calls, 13 unread"; its receipts held one Sol call. Builds that Sol
@@ -1285,4 +1306,8 @@ opened its three sheets with the Read tool. Call 2 (14,205 tokens) only took "#C
 **Rule.** What code can settle never costs a call: `creative_director.named_inks` turns palette hexes into token names and drops a hex that
 sits beside its colour word (every post). Switch `13_lean_creative` (test slug only until measured): sheets travel inside the message,
 one request, and a repair returns only the changed parts, laid over the answer and checked again as a whole.
+**Also (what a call is sent).** Every controller call was rebuilt offline: none carries an earlier conversation, repository instructions or
+shell output. The lean cover brief drops repeats (source columns, ids inside paths, long example text): 19,079 → 14,370 characters.
+**Also (one run, one count).** The scorecard of a run reads the provider receipt (test 15: DeepSeek 4 requests, Claude 3 %; the card had
+shown neither), and `run_report.reconcile` sets the metered requests against the stage records, with ✗ where they differ.
 **Check.** `engine/test_lean_creative.py`; `python3 engine/run_report.py <run>` shows requests and tokens per stage.

@@ -507,10 +507,36 @@ def fit_and_check(d, spec, color, slug):
     return bad
 
 
+def before_purchase(slug, d):
+    """every check poster.py concepts makes that needs no picture, run BEFORE the two cover pictures are bought, all reported
+    together (test 15, 2026-12-22: two pictures paid, then concepts stopped on the leader rule; a fresh post also stopped on a
+    missing poster.json). The rendered-type checks stay in concepts."""
+    import poster
+    out = []
+    pj = d / "poster.json"
+    if not pj.is_file():
+        out.append(f"no {pj.relative_to(ROOT)} — the cover poster record (for carousel-cover, carousel, created) is missing")
+    else:
+        try:
+            pspec = json.loads(pj.read_text())
+        except ValueError:
+            pspec = {}
+        if str(pspec.get("created") or "") < poster.TWO_COVER_SINCE:
+            out.append(f"poster.json `created` is missing or before {poster.TWO_COVER_SINCE}: concepts would want 3 covers, not 2")
+    import leaders
+    pd = leaders.post_dir(slug)
+    if pd and leaders.applies(slug):
+        ok, why = leaders.strategy(pd)
+        if not ok:
+            out.append(why)
+    return out
+
+
 def options(slug):
     d, spec, color = load(slug)
     spec = json.loads(json.dumps(spec))
     bad = problems(spec, color, kind_of(slug)) or fit_and_check(d, spec, color, slug)   # the type set for real, before any purchase
+    bad += before_purchase(slug, d)
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
         return 3                                  # never buy a picture for a spec that fails (2026-12-18 review)
@@ -576,7 +602,9 @@ def finish(slug, pick=None):
     ct = p.setdefault("coverTest", {})
     ct["base"] = shown
     if (o.get("motion") or {}).get("action"):              # the cover loop (poster.py loop, Seedance, E-090) from the creative call
-        p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}}
+        was = p.get("motion") or {}                        # a second take was told why the first was refused: the same brief again
+        told = {"avoid": was["avoid"]} if was.get("avoid") and was.get("action") == o["motion"]["action"] else {}
+        p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}, **told}
     cited, _ = cite_figures(o, slug)
     if cited:                                             # gate "Figures cited": the cover's figures point at notes.md facts
         keep = [f for f in p.get("facts") or [] if f.get("text") not in cited]
