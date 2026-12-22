@@ -5,12 +5,15 @@
   "calls": [
     {
       "model": "none",
-      "seconds": 1.4,
+      "seconds": 2.4,
       "rc": 0
     }
   ],
   "inputs": {},
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/news/morning/2026-12-22/candidates.json": "c7580427254394f7f5b3a60d4baf2c12ecb205bc81f05e9c176910a3fcfc3b2c"
-  }
+    "/home/runner/work/Finance_Repo/Finance_Repo/news/morning/2026-12-22/candidates.json": "d33a36e8573d435df14523e80d3a2e25dbb622bd372644a4f05bc7fb9edbf02d"
+  },
+  "at": "2026-12-22T17:38:18+00:00",
+  "req": "build-20261222-230120-premarket-2026-12-22",
+  "attempt": "51124025392.1"
 }

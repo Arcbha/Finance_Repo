@@ -1,19 +1,13 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | Spot gold fell 0.1% to $3,614.83 per ounce on Tuesday, 22 December, after touching its lowest since 2 December earlier in the session. | Indian retail gold investors | S01 | — | OK |
-| F02 | Gold lost over 16% so far in 2026, putting bullion on track for its biggest annual decline since 2013. | Indian retail gold investors | S01 | — | DROPPED |
-| F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK |
-| F04 | City Union Bank shares rose about 4% on 22 December after a 7.66% plunge on Monday, their biggest fall since February 2023; the stock is down 23% over one month. | Banking sector investors | S02 | — | DROPPED |
-| F05 | Capri Global Capital raised ₹3,500 crore through a QIP, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue closed on 21 December 2026. | Capri Global shareholders and NBFC investors | S04 | — | OK |
-| F06 | Capri Global Capital shares fell 8.5% on 22 December, extending losses to 15.4% over two trading sessions; gold loans account for approximately 46–48% of its total loan book. | Capri Global shareholders and gold-loan sector investors | S04 | — | DROPPED |
-| F07 | Kross shares rose 19% to a day's high of ₹284.30 on 22 December, their biggest intraday gain since listing in September 2024, with 12.2 million shares traded as of 1:45 PM. | Small-cap retail investors | S05 | — | DROPPED |
-| F08 | Kross reported Q2FY27 profit after tax of ₹19.69 crore, up 143.5% year-on-year from ₹8.08 crore, with revenue up 79% to ₹235 crore. | Kross shareholders | S05 | — | DROPPED |
-| F09 | AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE as of 2:00 PM on 22 December, following reports of Enforcement Directorate raids in Punjab. | Small-cap retail investors | S07 | — | OK |
-| F10 | AGI Infra raised ₹275 crore through a QIP, allotting 1.03 crore equity shares at ₹265 apiece; promoters' shareholding declined to 65.83% from 71.29%. | AGI Infra shareholders | S07 | — | DROPPED |
-| F11 | Acko Technology & Services filed a DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | IPO and retail investors | S09 | — | OK |
-| F12 | Nvidia shares fell 5.3% on 22 December, Broadcom shed 5.2% and AMD plunged 8% as chip export curbs triggered an AI stock selloff. | Indians invested in US tech stocks and AI theme funds | S10 | — | DROPPED |
-| F13 | X | Investors tracking global markets | S03 | — | HOLD |
-| F14 | Nifty 50 closed at 25562.55 on Monday, 21 December. | Indian equity investors | M04 | — | DROPPED |
+| F01 | Gold declined 0.1% to $3,614.83 per ounce on 22 December 2026, touching its lowest since 2 December 2026. | Commodity investors | S01 | — | DROPPED |
+| F02 | City Union Bank shares plunged 7.66% on Monday, 21 December 2026, their biggest fall since February 2023, before rebounding 4% on 22 December 2026 to an intraday high of ₹200.90. | Banking investors | S02 | — | DROPPED |
+| F03 | Capri Global Capital shares fell 8.5% on 22 December 2026, shedding 15.4% over two sessions, even as the company raised ₹3,500 crore via QIP at ₹220 per share on 21 December 2026. | Microfinance and gold loan investors | S04 | — | DROPPED |
+| F04 | Kross shares surged 19% to ₹284.30 on 22 December 2026, their biggest intraday gain since the September 2024 listing, with 12.2 million shares traded by 1:45 PM. | Small-cap investors | S05 | — | DROPPED |
+| F05 | AGI Infra shares were locked at a 20% lower circuit at ₹306.40 on 22 December 2026, after reports of Enforcement Directorate raids in Punjab. | Real estate investors | S07 | — | OK |
+| F06 | Nvidia shares fell 5.3% and AMD 8% on 22 December 2026 as chip export curbs triggered an AI stock selloff. | Technology and AI investors | S10 | — | DROPPED |
+| F07 | India's FX reserves stood at $702.04 billion after a $3.45 billion rise, and have fallen more than $80 billion from the $785.7 billion record high of September 2026. | Macro and forex investors | S06 | — | OK |
+| F08 | Nifty 50 closed at 25562.55 and Sensex at 83277.82 on 21 December 2026, while the S&P 500 closed at 7349.16 and Nasdaq 100 index futures had slid 2%. | Equity market investors | S03 | S10 | DROPPED |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S02 — https://www.livemint.com/market/stock-market-news/bank-stock-under-rs-200-city-union-bank-shares-recover-after-biggest-fall-since-feb-2023-rbi-gold-loan-rules-in-focus-11797916023083.html

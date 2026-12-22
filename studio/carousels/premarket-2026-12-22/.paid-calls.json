@@ -1,0 +1,35 @@
+{
+ "facts-281bd6cb33d88495c227": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-22T17:38:18+00:00",
+  "req": "build-20261222-230120-premarket-2026-12-22",
+  "attempt": "51124025392.1",
+  "reply": {
+   "id": "a105ecd9-8772-4fcc-a1ac-497b72f71de3",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"Gold declined 0.1% to $3,614.83 per ounce on 22 December 2026, touching its lowest since 2 December 2026.\",\n      \"who\": \"Commodity investors\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"City Union Bank shares plunged 7.66% on Monday, 21 December 2026, their biggest fall since February 2023, before rebounding 4% on 22 December 2026 to an intraday high of ₹200.90.\",\n      \"who\": \"Banking investors\",\n      \"sources\": [\"S02\"]\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"Capri Global Capital shares fell 8.5% on 22 December 2026, shedding 15.4% over two sessions, even as the company raised ₹3,500 crore via QIP at ₹220 per share on 21 December 2026.\",\n      \"who\": \"Microfinance and gold loan investors\",\n      \"sources\": [\"S04\"]\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"Kross shares surged 19% to ₹284.30 on 22 December 2026, their biggest intraday gain since the September 2024 listing, with 12.2 million shares traded by 1:45 PM.\",\n      \"who\": \"Small-cap investors\",\n      \"sources\": [\"S05\"]\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"AGI Infra shares were locked at a 20% lower circuit at ₹306.40 on 22 December 2026, after reports of Enforcement Directorate raids in Punjab.\",\n      \"who\": \"Real estate investors\",\n      \"sources\": [\"S07\"]\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Nvidia shares fell 5.3% and AMD 8% on 22 December 2026 as chip export curbs triggered an AI stock selloff.\",\n      \"who\": \"Technology and AI investors\",\n      \"sources\": [\"S10\"]\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"India's FX reserves stood at $702.04 billion after a $3.45 billion rise, and have fallen more than $80 billion from the $785.7 billion record high of September 2026.\",\n      \"who\": \"Macro and forex investors\",\n      \"sources\": [\"S06\"]\n    },\n    {\n      \"id\": \"F08\",\n      \"text\": \"Nifty 50 closed at 25562.55 and Sensex at 83277.82 on 21 December 2026, while the S&P 500 closed at 7349.16 and Nasdaq 100 index futures had slid 2%.\",\n      \"who\": \"Equity market investors\",\n      \"sources\": [\"S03\", \"S10\"]\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 211,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4864,
+    "output_tokens": 657,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ }
+}

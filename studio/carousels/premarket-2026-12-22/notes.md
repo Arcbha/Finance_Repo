@@ -9,7 +9,7 @@
 | F05 | Capri Global Capital raised ₹3,500 crore through a QIP, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue closed on 21 December 2026. | Capri Global shareholders and NBFC investors | S04 | — | OK |
 | F09 | AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE as of 2:00 PM on 22 December, following reports of Enforcement Directorate raids in Punjab. | Small-cap retail investors | S07 | — | OK |
 | F11 | Acko Technology & Services filed a DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | IPO and retail investors | S09 | — | OK |
-| F90 | GIFT Nifty was at 25,530.50 at 22-Dec-2026 22:49 IST, +0.17% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F90 | GIFT Nifty was at 25,528.50 at 22-Dec-2026 23:05 IST, +0.16% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S04 — https://www.livemint.com/market/stock-market-news/capri-global-capital-shares-plunge-15-in-2-sessions-gold-loan-jitters-overshadow-3-500-crore-qip-fundraising-buy-11797920874124.html
