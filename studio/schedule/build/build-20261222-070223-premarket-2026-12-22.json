@@ -5,10 +5,35 @@
   "item": "2026-12-22-premarket",
   "prefer": "main",
   "added": "2026-12-22T07:02:23+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-22T07:02:29+05:30",
   "started": "2026-12-22T07:06:05+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "The assigned poster-artist stage did not complete.",
+  "finished": "2026-12-22T07:10:49+05:30",
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "steps": 0,
+    "first_pass": 0,
+    "first_steps": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {},
+    "call_seconds": 0,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0,
+    "consumption": {
+      "measured": {},
+      "estimated": {
+        "deepseek flash workers USD": 0.0334
+      },
+      "unavailable": []
+    }
+  }
 }
