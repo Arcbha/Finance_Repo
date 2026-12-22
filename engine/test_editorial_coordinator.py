@@ -88,6 +88,14 @@ class Coordinator(unittest.TestCase):
         p["follow"]["slide3"] = "Follow The Rupee Magazine for every single move of the market on Monday morning"
         self.assertIn("follow: slide3 is", " | ".join(ec.validate(p, 4, NOTES)))
 
+    def test_roundup_one_story_slide_per_fact(self):
+        # premarket-2026-12-22 test 6: 4 of 7 slides on one company (F04 twice, F06 twice)
+        p = plan(6)
+        for x in p["slides"][1:4]:
+            x["cite"] = "nbnk"
+        self.assertNotIn("one story slide per fact", " | ".join(ec.validate(p, 6, NOTES, slug="deepdive-2026-12-22")))
+        self.assertIn("fact `nbnk` is cited on slides 2, 3, 4 ", " | ".join(ec.validate(p, 6, NOTES, slug="premarket-2026-12-23")))
+
     def test_merge_clears_old_follow_fields(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t)
@@ -128,7 +136,7 @@ class Coordinator(unittest.TestCase):
     def test_recorded_responses_replay_offline(self):
         # 2026-12-22: the plan now also runs the audit's picture-plan, slide-2 payoff and slide-3 line-length rules (test 4 of
         # premarket-2026-12-22 found them only after the render). A recorded PASS may fail on those new rules alone, nothing else.
-        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check")
+        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact")
         for run in sorted(ec.BENCH.rglob("responses")):
             for slug, want, got in ec.regression(run.parent):
                 if not (ROOT / "studio/carousels" / slug).is_dir() or got == want:

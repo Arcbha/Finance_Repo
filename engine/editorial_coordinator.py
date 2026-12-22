@@ -71,6 +71,8 @@ Rules (the engine checks every one; a failure costs a repair call):
   other slide shows the real thing (the market, the company, its leader, the place, the product, the filing).
 - Slide 2 is the dense payoff: it prints the key figure of its cited fact. On a pre-market post the engine adds the GIFT Nifty
   line (fact F90, NSE market data) to slide 2 itself: never print GIFT Nifty figures anywhere, and keep slide 2's copy short.
+- Pre/post-market roundups go wide: each story slide (2 to the second-last minus one) cites a different fact, and no one
+  company takes more than two story slides; the closing may look back at any of them.
 - Exactly {{N}} slides, n = 1..{{N}}; slide 1 is the cover (HOOK), the last slide is the follow slide (no block); the
   second-last is the closing, no CTA line on it. {{FORMAT}}
 - Every number you print (heading, dek, rows, items, copy) is in that slide's cited fact as written or rounded from it; never add
@@ -571,6 +573,15 @@ def validate(plan, n, notes, slug="", skeleton=None):
     unused = [k for k in picked if k in keys and k not in cited]
     if unused:
         out.append(f"picks: {', '.join(unused)} picked but on no slide — cite it or drop the pick")
+    if slug.startswith(("premarket-", "postmarket-")):   # a roundup goes wide: premarket-2026-12-22 test 6 spent 4 of 7 slides
+        seen = {}                                          # on one company (F04 twice, F06 twice); the closing may look back
+        for x in slides[1:n - 2]:
+            if x.get("cite"):
+                seen.setdefault(x["cite"], []).append(x["n"])
+        for cite, ks in seen.items():
+            if len(ks) > 1:
+                out.append(f"roundup: fact `{cite}` is cited on slides {', '.join(map(str, ks))} — one story slide per fact; "
+                           "pick another verified fact for the others")
     if n >= 4 and slides[-2].get("component") != "CLOSING":
         out.append(f"slide {n - 1}: the second-last slide is the CLOSING")
     if slug.startswith("postmarket-") and n >= 8:
