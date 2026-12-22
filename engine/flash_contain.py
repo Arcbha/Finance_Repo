@@ -22,7 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULTS = {"repairs_per_edition": 5, "attempts_per_slide": 2}
+DEFAULTS = {"repairs_per_edition": 5, "attempts_per_slide": 2,
+            "kind_limits": {"facts": 10}}   # editor 2026-12-22: outside lookups 5–10 calls, then the article's figure
 CORRECTIVE = re.compile(r"fix|repair|correct|mandatory|revis|polish", re.I)
 SLIDE = re.compile(r"(?:slide[-_ ]?|\bs)(\d{1,2})\b", re.I)
 

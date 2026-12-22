@@ -10,7 +10,7 @@ def setup(tmp_path, monkeypatch, rows, on=True):
     monkeypatch.setattr(fact_pack, "candidate_urls", lambda slug, n: ["https://a", "https://b"])
     monkeypatch.setattr(fact_pack, "sources", lambda slug, urls: None)
 
-    def draft(slug, brief=""):
+    def draft(slug, brief="", single_source=False):
         d = tmp_path / "studio/carousels" / slug
         d.mkdir(parents=True, exist_ok=True)
         (d / "facts.md").write_text("| key | fact |\n|---|---|\n| F01 | x |\n")
@@ -20,7 +20,7 @@ def setup(tmp_path, monkeypatch, rows, on=True):
 
 
 def test_enough_ok_rows_write_notes_and_skip_the_facts_stage(tmp_path, monkeypatch):
-    notes = setup(tmp_path, monkeypatch, [{"status": "OK"}] * 5 + [{"status": "HOLD"}])
+    notes = setup(tmp_path, monkeypatch, [{"id": f"F0{i}", "text": "x 1%", "status": "OK"} for i in range(5)] + [{"status": "HOLD"}])
     note = trial_facts.run("p")
     assert "FACTS DONE" in note and "Do not commission" in note
     assert "| F01 |" in notes.read_text()
@@ -42,3 +42,30 @@ def test_phase_slugs_switch(monkeypatch):
     assert post_budget.phase_on("3_fact_pack", "x-2099-01-01")
     assert not post_budget.phase_on("2_slide_build", "x-2099-01-01")
     assert not post_budget.phase_on("3_fact_pack", "y-2099-01-01")
+
+
+def test_article_mode_accepts_one_source_and_notes_hold_only_usable_rows(tmp_path, monkeypatch):
+    rows = [{"id": f"F0{i}", "text": f"fact {i} rose 5%", "status": "OK", "verified_in": ["S01"]} for i in range(1, 5)]
+    rows.append({"id": "F09", "text": "held 7%", "status": "HOLD", "verified_in": []})
+    notes = setup(tmp_path, monkeypatch, rows)
+    (tmp_path / "studio/carousels/p").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "studio/carousels/p/sources.json").write_text('[{"id": "S01", "url": "https://x/a"}]')
+    note = trial_facts.run("p")
+    text = notes.read_text()
+    assert "FACTS DONE" in note and "at most 10 calls" in note
+    assert "| F01 |" in text and "F09" not in text and "S01 — https://x/a" in text
+
+
+def test_check_single_source_rule():
+    texts = {"S01": "Shares rose 5.2% to Rs 410 on Monday.", "S02": "Unrelated story about rain."}
+    fact = [{"id": "F01", "text": "Shares rose 5.2% to Rs 410", "sources": ["S01"]}]
+    assert fact_pack.check(fact, texts)[0]["status"] == "HOLD"
+    got = fact_pack.check(fact, texts, single_source=True)[0]
+    assert got["status"] == "OK" and got["reason"] == "article"
+    wrong = [{"id": "F02", "text": "Shares rose 9.9% to Rs 410", "sources": ["S01"]}]
+    assert fact_pack.check(wrong, texts, single_source=True)[0]["status"] == "DROPPED"
+
+
+def test_trial_facts_cap_is_ten():
+    import flash_contain
+    assert flash_contain.DEFAULTS["kind_limits"]["facts"] == 10

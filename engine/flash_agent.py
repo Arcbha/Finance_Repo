@@ -608,6 +608,10 @@ def main():
     if trial:
         limit = flash_contain.trial_limit(a.stage, limit, (SAFE.get("limits") or {}).get("repairs"))
     enforce = enforce or trial
+    if trial:                                 # 2026-12-22: tighter per-kind caps on a trial post (facts: 10 calls)
+        cap = (flash_contain.config().get("kind_limits") or {}).get(kind)
+        if cap:
+            limit = min(limit or cap, cap)
     if enforce and limit:
         a.max_turns = min(a.max_turns or limit, limit)
     brief = Path(a.brief_file or a.prompt_file or "/dev/stdin").read_text()
