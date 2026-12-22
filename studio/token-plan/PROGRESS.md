@@ -26,9 +26,10 @@ Rules while working:
 - [x] S5a end-stage gates pending, not ✗: "Cover moves" (still cover) and "Sameness review" (no review yet) print
       as ◌ pending in draft audits; the verdict still counts them, autofix and the audit ledger skip them. Since 19 Dec
       101 carousel audits on 7 posts, none PASS: Sameness review 97, Cover moves 92, all by design of the order.
-- [ ] S5b copy gates block the render: preflight already knows Edition copy (74), Script rulebook (63), Follow on
-      slide 3 (41) and Type case (28) before render, but only the financial check stops it. Measure how often
-      preflight and the audit agree, then stop the full render on those too (one render per fix round)
+- [x] S5b copy gates stop the full render: measured on the 7 posts from 18–21 Dec, preflight never flagged a copy
+      gate the final audit passed (Edition copy 4 both/0 preflight-only, Follow on slide 3 2/0, Script rulebook 3/0),
+      so carousel.py now refuses a full render past them as it does past a figure problem; "couldn't be checked"
+      never blocks; CAROUSEL_COPY_GATE=off renders anyway. Merged after premarket-2026-12-22 finished (not mid-trial).
 - [ ] S5c Type ladder (94), Spacing (67), Headline + dek (48): set by slide_build/grammar.css at build, not fixed after
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
 - [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents

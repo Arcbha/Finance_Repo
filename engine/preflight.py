@@ -166,6 +166,20 @@ def visual(slug):
     return {k: v for k, v in {"Spacing": sp, "Type ladder": ladder}.items() if v}
 
 
+COPY_GATES = ("Edition copy", "Follow on slide 3", "Script rulebook", "Type case")
+
+
+def copy_blockers(problems):
+    """the copy problems that stop a full render (token plan S5b): every line of the copy gates, except a check that could
+    not run ("couldn't be checked" never blocks — a broken checker must not stop a post)"""
+    out = []
+    for gate in COPY_GATES:
+        for line in (problems or {}).get(gate) or []:
+            if not str(line).startswith("couldn't be checked"):
+                out.append(f"{gate}: {line}")
+    return out
+
+
 def financial(problems):
     return [p for v in problems.values() for p in v if re.search(r"numbers? outside fact|missing approved fact|cite must match", p)]
 
