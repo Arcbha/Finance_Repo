@@ -1832,7 +1832,9 @@ def end_stage_pending(name, seen):
     if not marks:
         return False
     parts = [p.strip() for p in str(seen).split(";") if p.strip()]
-    ok_parts = ("no sameness.md", "no elements recorded", "slide 1 is a still", "no motion.review")
+    # test 17 (2026-12-22): with no review yet, the measured echo ("measured close to <post> … the review names nothing they
+    # share") is the review's own question — the combined review answers it after the render
+    ok_parts = ("no sameness.md", "no elements recorded", "slide 1 is a still", "no motion.review", "measured close to")
     return any(str(seen).startswith(m) for m in marks) and all(p.startswith(ok_parts) for p in parts)
 
 

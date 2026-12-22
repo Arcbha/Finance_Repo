@@ -1342,7 +1342,15 @@ cover call is now told, and its answer checked first. A subject in leaders.json 
 **Also.** A `-v2` test slug now follows its edition's 8-slide format (`carousel.FORMAT_SLUG`).
 **Check.** `test_slide_review.py::test_the_combined_review_fills_the_record`.
 
-## E-128 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
+## E-128 · 2026-12-23 · The last slide's words were first checked after every picture was bought
+**Symptom.** A brand-new midday post, rehearsed offline on main, bought two covers and six slide pictures and then failed "Follow slide".
+**Cause.** The slide needs a head, a second line, "Follow The Rupee Magazine", ≤ 24 words and a word shared with the story. The plan prompt
+asked only for "this post's own line" and `validate` checked only that one existed. Pre-market passed because its plan happened to fit.
+**Rule.** The prompt states what the slide needs, and `editorial_coordinator.last_slide` runs the gate's own function on the plan's words.
+**Also.** The gate's "tied to this post" test read a slide's heading and dek only when it had no body copy; it now reads all three.
+**Check.** `test_editorial_coordinator.py::test_validate_names_shape_problems`.
+
+## E-129 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
 Symptom: test 16's art stage ran 14 minutes; its cover step was silent for 12 min 20 s, and test 17, which reused the enlarged copy,
 did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×4 copy of a 1280×1600 picture (208 tiles) that is then
 shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (test slug only until

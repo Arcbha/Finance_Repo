@@ -1,0 +1,14 @@
+{
+  "slug": "premarket-2026-12-22",
+  "kind": "revise",
+  "note": "Cover option c",
+  "added": "2026-12-23T02:12:56+05:30",
+  "status": "running",
+  "by": "chat",
+  "controller_test": true,
+  "controller_redo": "art,render,loop,review,certify,done",
+  "why": "TEST BUILD 18 (Archit 2026-12-22, not for publishing): test 17's post; redo from art (pictures reused) with the leader photo search and the review-pending sameness echo. Controller only, no planner.",
+  "started": "2026-12-23T02:20:50+05:30",
+  "attempts": 1,
+  "provider": "studio"
+}
