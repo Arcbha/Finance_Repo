@@ -1,0 +1,61 @@
+"""Exercise the actual dispatch branches without credentials, APIs or a real build."""
+import json
+import socket
+import subprocess
+from pathlib import Path
+
+import pytest
+
+SCRIPT = Path(__file__).with_name("planner_studio_run.sh").read_text()
+SLUG = "premarket-2099-01-01"
+SELECT = SCRIPT[SCRIPT.index("isolated=0"):SCRIPT.index("intake=\n")]
+DISPATCH = SCRIPT[SCRIPT.index('if [ "$isolated" = 1 ] || python3'):SCRIPT.index("for planner in $order;")]
+
+
+def setup_request(root, request, allow=True):
+    (root / "studio/schedule/build").mkdir(parents=True)
+    (root / "studio/schedule/build/check.json").write_text(json.dumps(dict(slug=SLUG, **request)))
+    (root / "studio/model-routing.json").write_text(json.dumps({
+        "controller": {"trial_slugs": [SLUG] if allow else []}}))
+    return f"SLUG={SLUG}; REQ=check; trial=1; tmp=$PWD; rc=1; order='sol claude-sonnet'\n"
+
+
+@pytest.mark.parametrize("request_data,allow,want", [
+    ({"why": "TEST BUILD 11 (unpublished)"}, True, "1"),
+    ({"controller_test": True}, True, "1"),
+    ({"controller_test": True}, False, "0"),
+    ({"why": "regular scheduled build"}, True, "0"),
+])
+def test_scope(tmp_path, request_data, allow, want):
+    cmd = setup_request(tmp_path, request_data, allow) + SELECT + 'echo "$isolated"'
+    assert subprocess.check_output(["bash", "-uc", cmd], cwd=tmp_path, text=True).strip() == want
+
+
+@pytest.mark.parametrize("complete,code,expected", [(True, 0, 0), (True, 1, 1), (True, 3, 1), (False, 0, 1)])
+def test_checkpoint_without_second_planner(tmp_path, complete, code, expected):
+    cmd = setup_request(tmp_path, {"why": "TEST BUILD 11", "controller_redo": "render"})
+    folder = tmp_path / "studio/carousels" / SLUG
+    folder.mkdir(parents=True)
+    if complete:
+        (folder / "notes.md").write_text("facts")
+        (folder / "facts.json").write_text("[{}]")
+    (tmp_path / "engine").mkdir()
+    (tmp_path / "engine/produce.py").write_text(
+        f'import sys; print("controller", *sys.argv[1:]); sys.exit({code})')
+    cmd += SELECT + DISPATCH + 'test -z "$order" && test "$who" = controller && echo "rc=$rc"'
+    out = subprocess.check_output(["bash", "-uc", cmd], cwd=tmp_path, text=True)
+    assert out.endswith(f"rc={expected}\n")
+    assert out.count("controller run") == int(complete)
+    assert ("--redo=render" if complete else "BLOCKED") in (tmp_path / "result.txt").read_text()
+
+
+def test_no_inference_probe():
+    probe = SCRIPT[SCRIPT.index('if [ "$isolated" = 1 ] && [ "$workers"'):SCRIPT.index("# 2026-12-22: a post with")]
+    with socket.socket() as server:
+        server.bind(("127.0.0.1", 0))
+        server.listen()
+        server.settimeout(2)
+        cmd = f"isolated=1; workers=deepseek; port={server.getsockname()[1]}\n"
+        subprocess.run(["bash", "-uc", cmd + 'curl() { exit 9; }\n' + probe], check=True, timeout=10)
+        with server.accept()[0] as conn:
+            assert conn.recv(1) == b""
