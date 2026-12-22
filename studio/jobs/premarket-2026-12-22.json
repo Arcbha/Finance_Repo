@@ -187,32 +187,32 @@
   "agent": "engine",
   "progress": "",
   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
+    "session_pct": 6.0,
+    "weekly_pct": 1.0,
     "account": "main",
     "accounts": [
       "main"
     ],
     "by_account": {
       "main": {
-        "session_pct": 2.0,
-        "weekly_pct": 0.0,
-        "minutes": 1.3
+        "session_pct": 6.0,
+        "weekly_pct": 1.0,
+        "minutes": 2.4
       }
     },
     "tokens": {
-      "input": 6,
-      "output": 9274,
-      "cache_read": 15258,
-      "cache_write": 19384,
-      "total": 43922
+      "input": 8,
+      "output": 18179,
+      "cache_read": 15577,
+      "cache_write": 28039,
+      "total": 61803
     },
-    "minutes": 1.3,
+    "minutes": 2.4,
     "failovers": 0,
-    "finished": "2026-12-22T17:16:48+00:00",
+    "finished": "2026-12-22T17:27:39+00:00",
     "kind": "revise",
-    "total_pct": 9.0,
-    "runs": 5
+    "total_pct": 15.0,
+    "runs": 6
   },
   "heartbeat": "2026-12-22T12:02:07Z",
   "publish": "needs-repair",

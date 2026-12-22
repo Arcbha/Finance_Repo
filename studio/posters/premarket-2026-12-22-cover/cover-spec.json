@@ -3,14 +3,14 @@
   {
    "id": "a",
    "kind": "same-art",
-   "title": "The golden deer loses its footing",
-   "idea": "Gold is a living golden deer, its coat dappled with coin-like spots, skidding down a smooth hillside and stopping just above the valley floor. It has slipped, it is near the bottom, and it is still on its feet.",
-   "beats": "1. The gold deer reads first against the lilac. 2. The skid marks show it has slid. 3. The valley floor sits just below its hooves: the recent low.",
-   "alt": "Painted illustration of a golden spotted deer skidding down a plum hillside, just above the valley floor, under a pale lilac sky.",
+   "title": "The long ribbon",
+   "idea": "A ribbon flows out of a far-off American-style domed building and wraps an Indian investor, who has to move with it. US rate bets become a pull you can see.",
+   "beats": "See the dancer in marigold, follow the ribbon back to the white dome, then read that US rate bets reach Indian investors.",
+   "alt": "Illustration of an Indian investor in a marigold kurta, spun by long ribbons streaming from a small white domed building, on a plain cyan ground.",
    "art": {
-    "prompt": "Hand-painted editorial illustration, vertical poster. A single graceful golden deer with a coat of round, plain, coin-like golden spots skids down a steep smooth plum hillside, front legs braced, hind legs folding, head up and alert, two long skid marks behind its hooves, a few small pebbles rolling ahead of it. The flat valley floor with a thin strip of pale aqua water lies just below its front hooves. The deer is large, fully inside the frame, and placed in the lower half of the picture, slightly right of centre. The entire upper half is an empty, flat, pale lilac sky, hex D9CCF2, with no clouds, no plants and no objects. The hillside enters from the right edge below the middle of the picture and falls to the lower left. Dry gouache texture, visible risograph grain, simplified confident shapes, warm gold F2B51D deer, plum 7A1C68 hillside with aubergine 1E1838 shadows, even morning light. No sunset, no people, no text, no letters, no numbers, no logos.",
+    "prompt": "Contemporary editorial illustration, vertical 4:5. In the upper part of the frame, between 12% and 56% of the height, an Indian man in a marigold orange kurta and white trousers is caught mid-spin on one foot, arms wide, his expression surprised but steady. Long flowing ribbons in orchid pink, deep blue and white stream out of the doorway of a small white neoclassical domed government building at the upper right and loop once around his waist and arm. Smooth simplified shapes, confident tapering curves, flat colour with soft grain shading. The whole ground is one flat, even cyan, hex 8FDCEB. The top 11% of the frame is empty flat cyan. The entire lower 42% of the frame is empty flat cyan with no ribbon, no shadow and no object. No text, no letters, no numbers, no logos, no flags.",
     "ref": [
-     "studio/artwork/bm-20261128-191440-shots-38/01.jpg"
+     "studio/artwork/bm-20261128-191440-shots-42/01.jpg"
     ],
     "size": "1280x1600",
     "position": "50% 50%"
@@ -18,39 +18,38 @@
    "label": {
     "text": "22 December · Open",
     "x": 60,
-    "y": 150,
+    "y": 836,
     "size": 28
    },
    "claim": {
     "lines": [
-     "Gold slips near",
-     "its recent *low*"
+     "US rate bets *reach*",
+     "Indian investors"
     ],
     "x": 60,
-    "y": 222,
-    "w": 800,
+    "y": 904,
+    "w": 960,
     "size": 96,
     "ink": "type",
     "emph": "accent_text"
    },
    "dek": {
     "lines": [
-     "The overnight price gives gold",
-     "investors an early signal",
-     "before Indian markets open."
+     "Traders see an 85% chance of a US rate",
+     "hike in January. Global money could follow."
     ],
     "x": 60,
-    "y": 452,
-    "w": 700,
+    "y": 1132,
+    "w": 960,
     "size": 44,
     "ink": "type"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "grainy hand-painted editorial illustration, gouache with a risograph feel",
-     "kept": "the golden spotted animal as the single hero, warm printed grain, simplified body shapes",
-     "fresh": "a new animal, pose and hillside, a lilac field in place of the warm one, and coin-like spots that make the animal stand for gold"
+     "medium": "Flat editorial illustration with soft grain shading",
+     "kept": "The dancing figure, the looping ribbons and the open pale space of the bookmark",
+     "fresh": "An Indian investor in marigold, a domed building as the ribbon's source, and a cyan ground with a clear type field"
     },
     "artwork": {
      "offered": [
@@ -96,27 +95,27 @@
       "20261130-173110-shots-27"
      ],
      "chose": null,
-     "why": "No offered picture shows gold slipping. The nearest, shots-38, has the right golden animal but fills its frame, leaving no calm field for the type, and shows no fall. It serves as inspiration only.",
+     "why": "Shots-42 is the closest fit, and the editor's note on it asks if your portfolio is dancing to the news. Its figure and ribbons fill the frame, though, leaving no quiet field for the claim, and nothing in it points to US rates. It serves as taste, not as the base.",
      "taste": {
-      "from": "20261128-191440-shots-38",
-      "took": "the spotted golden animal as hero, the warm grain and the simplified painted shapes"
+      "from": "20261128-191440-shots-42",
+      "took": "The dancer-and-ribbon idea and its loose, looping movement"
      }
     }
    },
    "motion": {
-    "action": "The deer's hooves skid a little way down the slope and scrabble back up to the same spot while its tail flicks and pebbles roll past, in a steady repeating cycle.",
-    "still": "The lilac sky, the hillside, the valley floor and all text fields stay still."
+    "action": "The ribbons ripple in a steady wave from the dome's doorway to the dancer, whose raised arm and kurta hem sway with each pass and return to the start.",
+    "still": "The domed building, the flat cyan ground and all text fields stay still."
    }
   },
   {
    "id": "c",
    "kind": "wild",
-   "title": "Gold on the slide",
-   "idea": "A real playground slide with one gold bar on it, almost at the bottom. Everyone knows what a slide does, so the news reads in one look: gold has slipped and is near its low.",
-   "beats": "1. The bright gold bar near the foot of the slide. 2. The long steel slope above it shows the way it came. 3. The short lip below it: the recent low is close.",
-   "alt": "Photograph of a plain gold bar resting near the bottom of a steel playground slide with plum rails, against a pale lilac wall.",
+   "title": "The knock-on",
+   "idea": "A Newton's cradle: a globe ball showing North America strikes at one end, and a marigold flower ball swings out at the other. A move in America is felt in India without anyone touching it.",
+   "beats": "Read the claim, see the American globe at the left, follow the steel balls across, and land on the marigold swinging out at the right.",
+   "alt": "Photograph of a Newton's cradle on a cyan backdrop, with a blue globe ball showing North America at the left and an orange marigold flower ball swinging out at the right.",
    "art": {
-    "prompt": "Real photograph, vertical poster composition, side three-quarter view. A polished steel playground slide with plum painted side rails, hex 7A1C68, enters from the right edge of the frame just above the middle and descends diagonally to the lower left, ending in a short flat lip near the bottom left. One large, plain, smooth, solid gold bar, hex F2B51D, with no stamp and no markings, lies tilted on the steel chute close to the bottom, just above the flat lip, with its warm reflection in the metal below it. The gold bar is the brightest object, oversized, about a quarter of the picture's width, fully visible. Behind everything is a plain, matte, evenly lit pale lilac wall, hex D9CCF2. The whole upper left of the picture, from the top edge down to well below the middle, is empty lilac wall, and the top edge is empty across its full width. Pale smooth ground at the very bottom. Soft clear morning light from the upper left, one crisp contact shadow, 50 mm lens, fine film grain, true metal reflections. No people, no hands, no text, no letters, no numbers, no logos.",
+    "prompt": "Real studio still-life photograph, vertical 4:5. A large polished steel Newton's cradle stands on a seamless cyan paper backdrop, hex 8FDCEB, seen straight on at table height. The whole cradle, frame included, sits in the lower part of the picture, between 59% and 92% of the height, and spans about 78% of the width. Five equal balls hang from thin wires. The leftmost ball is a small deep blue globe with North America in pale relief facing the camera, resting against its neighbour. The three middle balls are plain mirror-polished steel, hanging still and touching. The rightmost ball is a dense round marigold flower head in vivid orange, swung outward to the right on taut wires, still inside the frame. Two small loose orange petals lie on the surface below it. Soft top-left key light, crisp contact shadow, 85 mm lens, fine film grain. The entire upper 56% of the picture is empty, smooth, evenly lit cyan backdrop. No text, no letters, no numbers, no logos, no flags, no people, no hands.",
     "ref": [],
     "size": "1280x1600",
     "position": "50% 50%"
@@ -129,55 +128,92 @@
    },
    "claim": {
     "lines": [
-     "Gold slips",
-     "near its",
-     "recent *low*"
+     "US rate bets",
+     "*reach* Indian",
+     "investors"
     ],
     "x": 60,
     "y": 222,
-    "w": 700,
-    "size": 132,
+    "w": 960,
+    "size": 120,
     "ink": "type",
     "emph": "accent_text"
    },
    "dek": {
     "lines": [
-     "Spot gold is at $3,614.83",
-     "an ounce, near its weakest",
-     "in nearly three weeks."
+     "Traders see an 85% chance of a US rate",
+     "hike in January. Global money could follow."
     ],
     "x": 60,
-    "y": 656,
-    "w": 600,
+    "y": 620,
+    "w": 960,
     "size": 44,
     "ink": "type"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "real still-life photograph at playground scale",
-     "kept": "one bold object on one flat colour field, as in the editor's single-object posters",
-     "fresh": "a gold bar on a playground slide: a new prop, a new setting and a diagonal layout not on the recent sheet"
+     "medium": "Studio still-life photograph",
+     "kept": "One clear object on a flat, bright colour, as in the bookmark",
+     "fresh": "A Newton's cradle with a globe at one end and a marigold at the other; neither prop appears on the recent sheet"
     },
     "artwork": {
      "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
       "20261128-191440-shots-38",
-      "20261130-173110-shots-25"
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
      ],
      "chose": null,
-     "why": "The wild option is a photograph built for this news; no offered artwork is used as its base.",
+     "why": "No offered picture shows a move in one place being felt in another, which is the whole story here, so the wild option builds that object from scratch.",
      "taste": {
-      "from": "20261130-173110-shots-25",
-      "took": "a single golden-yellow object on one flat, saturated field, with a lot of empty space around it"
+      "from": "20261128-191440-shots-54",
+      "took": "A single appetising object, photographed large on one flat candy colour"
      }
     }
    },
    "motion": {
-    "action": "The gold bar slides a few centimetres down the steel chute, bumps softly at the lip, rocks, and eases back to its starting place, its reflection moving with it, in a steady repeating cycle.",
-    "still": "The slide, the lilac wall, the ground and all text fields stay still."
+    "action": "The marigold ball swings in and taps the row, the globe ball swings out at the left and falls back, and the marigold swings out again, in a steady repeating cycle.",
+    "still": "The three middle steel balls, the cradle frame, the cyan backdrop and all text fields stay still."
    }
   }
  ],
  "chosen": "c",
- "why": "The slide explains the headline without help: gold, going down, close to the bottom. The deer is the more beautiful picture, but it needs a second to be read as gold. The photograph also leaves a large clean field for a bigger claim, and nothing on the recent sheet resembles it."
+ "why": "The cradle explains the headline in one glance: a knock at the American end moves the Indian end. It holds the larger claim on a clean field, loops naturally, and is a photograph after several illustrated covers."
 }

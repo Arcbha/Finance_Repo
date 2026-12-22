@@ -2,22 +2,22 @@
   "step": "slides",
   "status": "failed",
   "problems": [
-    "round 3: 1 slide(s) asked, 0/1 valid",
-    "3 DeepSeek call(s), 1800 in / 736 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 7: cite ['F11'] is not in the fact table"
+    "round 3: 2 slide(s) asked, 0/2 valid",
+    "3 DeepSeek call(s), 3024 in / 1258 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 4: 40 words on the slide (≤ 38); slide 5: 51 words on the slide (≤ 50)"
   ],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 4.6,
+      "seconds": 6.0,
       "rc": 3
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "1c0eba4faa3943f00181ae2f0eb14999349a22edd80a40944b078f92aa73d484",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "c119b1ec65c6d6942a5386980c6cfd40a0f91d6a8e4f3bc7d422116e713a9360"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "aeea0f4b6afdf86c13b8423e0f0eef6ba1a6a9ef4f038148d2ef6fcac5b5a356",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "ab9c4aa7d09385eae872f262e4dbcc7f7f3e619ef4974a1c15abc9c0f2e29df5"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "c119b1ec65c6d6942a5386980c6cfd40a0f91d6a8e4f3bc7d422116e713a9360"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "ab9c4aa7d09385eae872f262e4dbcc7f7f3e619ef4974a1c15abc9c0f2e29df5"
   }
 }

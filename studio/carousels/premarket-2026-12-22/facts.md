@@ -1,13 +1,19 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | Gold prices fell to a near three-week low on Tue, with spot gold down 0.1% at $3,614.83 per ounce as of 0150 GMT on 22 December 2026. | Indian retail investors tracking gold and gold loan stocks | S01 | — | DROPPED |
-| F02 | City Union Bank shares fell 7.66% on Mon, 21 December 2026, their biggest fall since February 2023, amid RBI gold loan scrutiny. | Indian retail investors and City Union Bank shareholders | S02 | — | DROPPED |
-| F03 | Capri Global Capital raised ₹3,500 crore through a QIP at ₹220 apiece, with the issue opened on December 14 and closed on December 21, 2026. | Indian retail investors and Capri Global Capital shareholders | S04 | — | HOLD |
-| F04 | Gold loans account for approximately 46–48% of Capri Global's total loan book, as of 22 December 2026. | Indian retail investors holding NBFC and gold loan stocks | S04 | — | HOLD |
-| F05 | AGI Infra shares were locked in a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate raids in Punjab. | Indian retail investors and AGI Infra shareholders | S07 | — | HOLD |
-| F06 | Acko Technology & Services filed its DRHP with Sebi for an IPO with a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Indian retail investors interested in new public listings | S09 | — | HOLD |
-| F07 | Kross reported profit after tax of ₹19.69 crore in Q2FY27 (September quarter 2026), up 143.5% year-on-year from ₹8.08 crore. | Indian retail investors and Kross shareholders | S05 | — | DROPPED |
-| F08 | India's FX reserves fell by more than $80 billion from their record high of $785.7 billion in September 2026, as of 22 December 2026. | Indian retail investors tracking the rupee and macro data | S06 | — | HOLD |
+| F01 | Spot gold fell 0.1% to $3,614.83 per ounce on Tuesday, 22 December, after touching its lowest since 2 December earlier in the session. | Indian retail gold investors | S01 | — | OK |
+| F02 | Gold lost over 16% so far in 2026, putting bullion on track for its biggest annual decline since 2013. | Indian retail gold investors | S01 | — | DROPPED |
+| F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK |
+| F04 | City Union Bank shares rose about 4% on 22 December after a 7.66% plunge on Monday, their biggest fall since February 2023; the stock is down 23% over one month. | Banking sector investors | S02 | — | DROPPED |
+| F05 | Capri Global Capital raised ₹3,500 crore through a QIP, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue closed on 21 December 2026. | Capri Global shareholders and NBFC investors | S04 | — | OK |
+| F06 | Capri Global Capital shares fell 8.5% on 22 December, extending losses to 15.4% over two trading sessions; gold loans account for approximately 46–48% of its total loan book. | Capri Global shareholders and gold-loan sector investors | S04 | — | DROPPED |
+| F07 | Kross shares rose 19% to a day's high of ₹284.30 on 22 December, their biggest intraday gain since listing in September 2024, with 12.2 million shares traded as of 1:45 PM. | Small-cap retail investors | S05 | — | DROPPED |
+| F08 | Kross reported Q2FY27 profit after tax of ₹19.69 crore, up 143.5% year-on-year from ₹8.08 crore, with revenue up 79% to ₹235 crore. | Kross shareholders | S05 | — | DROPPED |
+| F09 | AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE as of 2:00 PM on 22 December, following reports of Enforcement Directorate raids in Punjab. | Small-cap retail investors | S07 | — | OK |
+| F10 | AGI Infra raised ₹275 crore through a QIP, allotting 1.03 crore equity shares at ₹265 apiece; promoters' shareholding declined to 65.83% from 71.29%. | AGI Infra shareholders | S07 | — | DROPPED |
+| F11 | Acko Technology & Services filed a DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | IPO and retail investors | S09 | — | OK |
+| F12 | Nvidia shares fell 5.3% on 22 December, Broadcom shed 5.2% and AMD plunged 8% as chip export curbs triggered an AI stock selloff. | Indians invested in US tech stocks and AI theme funds | S10 | — | DROPPED |
+| F13 | X | Investors tracking global markets | S03 | — | HOLD |
+| F14 | Nifty 50 closed at 25562.55 on Monday, 21 December. | Indian equity investors | M04 | — | DROPPED |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S02 — https://www.livemint.com/market/stock-market-news/bank-stock-under-rs-200-city-union-bank-shares-recover-after-biggest-fall-since-feb-2023-rbi-gold-loan-rules-in-focus-11797916023083.html

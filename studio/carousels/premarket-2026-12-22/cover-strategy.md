@@ -1,28 +1,28 @@
-## The idea
-Gold has slipped a little and sits near its recent low. The cover shows that literally: a gold bar near the bottom of a playground slide.
+## Idea
+A move in America is felt in India. The Newton's cradle shows it without a chart: the globe ball knocks, the marigold ball swings.
 
 ## Why this picture tells the news
-- The slope is the fall, the lip is the recent low, and the gap between them is what investors are watching.
-- The mood stays light because the move is small: down 0.1%. No crash, no cracks, no alarm red on the cover.
+- The left ball is the US rate bet: an 85% chance of a January hike (F03).
+- The right ball is the Indian investor, shown as a marigold and not a flag or map.
+- The dek says money *could* follow, because the flow effect is a possibility and not a reported fact.
 
 ## Palette story
-- Lilac is the quiet before the open, and it makes the gold look brighter.
-- Gold is paint for the metal only. Plum marks the tension word. Crimson is for falls, green for rises.
-- Cobalt, butter yellow, navy, sage and dark teal rest after the recent posts.
+- Cyan is the clear air between the two markets, and full strength belongs to the cover only.
+- Marigold is always the Indian side, as object paint. Blue is always the US side.
+- Plum marks one word per headline. Red is only for falls, green only for rises.
 
-## What each slide carries from the cover
-- 2: the gold bar close up on the steel, with $3,614.83 and −0.1% in crimson.
-- 3: the character echo, described below.
-- 4: plum rails frame ₹3,500 crore, at ₹220 a share. Gold loans are about 46–48% of the loan book.
-- 5: an empty steel chute, with the 20% lower circuit at ₹306.40 in crimson. Keep the raids worded as reports.
-- 6: a blank paper folder at the top of the slide: Acko has filed and has not listed yet. Fresh issue ₹1,250 crore.
-- 7: the slide seen whole, with $785.7 billion at the top and $702.04 billion lower down.
-- 8: the lilac wall and the slide's empty lip, with room for the follow line.
+## The series
+- **2, January hike:** the globe ball pulled back, about to drop. 85% in blue.
+- **3, gold:** the character echo. The marigold ball returns, hanging beside a gold ball that sits slightly lower. $3,614.83 in ink, 0.1% fall in red.
+- **4, Capri Global:** steel balls being added to a row, for new shares. ₹3,500 crore, at ₹220 apiece.
+- **5, AGI Infra:** one ball stopped at the bottom of its wire. 20% lower circuit at ₹306.40 in red. Say "following reports of raids" and show no police or arrest imagery.
+- **6, Acko:** a new ball being hung on the frame. Fresh issue of ₹1,250 crore, plus an offer for sale of up to 1.9 crore shares.
+- **7, December hike:** the globe ball at rest after its knock. 4.00%-4.25% in blue.
+- **8, follow:** the marigold alone on aqua, still gently swinging.
 
-## Slide-3 character echo
-The same gold bar now stands on the slide's ladder, one rung up, beside plain bundles of unmarked paper. Reserves rose by $3.45 billion to $702.04 billion, in green. The bar is one item among several, because gold is only part of the story.
+## Craft notes
+- Keep one light direction (top left) and one backdrop family across all pictures.
+- Use the cradle in full on the cover only; later slides take one part of it.
 
-## Checks for the editor
-- F90 (GIFT Nifty) is stamped 22:40 IST on 22 December, after the open this post previews. It is left off the cover; confirm the time before using it.
-- F07 and F09 describe Tuesday's trading session, so slide 5 needs wording that suits a pre-market post.
-- The cover price is as of 0150 GMT; state that time on slide 2.
+## Check before publishing
+- The label says "Open", but F09 is stamped 2:00 PM and F90 (GIFT Nifty) 22:49 IST, both on 22 December. Confirm the edition date; if this is for the next morning's open, the label should read 23 December.
