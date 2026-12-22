@@ -1341,3 +1341,10 @@ cover call is now told, and its answer checked first. A subject in leaders.json 
 (`slide_review.from_review`). A sentence the review left out stays empty and stops the post. Code never makes one up.
 **Also.** A `-v2` test slug now follows its edition's 8-slide format (`carousel.FORMAT_SLUG`).
 **Check.** `test_slide_review.py::test_the_combined_review_fills_the_record`.
+
+## E-128 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
+Symptom: test 16's art stage ran 14 minutes; its cover step was silent for 12 min 20 s, and test 17, which reused the enlarged copy,
+did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×4 copy of a 1280×1600 picture (208 tiles) that is then
+shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (test slug only until
+the editor has seen both looks): a Seedream cover picture that needs less than ×2 is enlarged with Lanczos in about 2 s; the editor's art,
+photos and smaller pictures keep Real-ESRGAN. Check: engine/test_fast_upscale.py.
