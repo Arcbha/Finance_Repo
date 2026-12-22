@@ -584,10 +584,24 @@ def finish(slug, pick=None):
     # the carousel's slide-1 coverTest is read OVER poster.json by the audit (carousel.artwork_problems): an older run's record
     # there ("taste-sheet.jpg was not in the post folder") outlived the creative call's own (test 6 of premarket-2026-12-22)
     cj = ROOT / "studio/carousels" / slug / "carousel.json"
-    if cj.is_file() and o.get("coverTest"):
+    if cj.is_file():
         cs = json.loads(cj.read_text())
-        if cs.get("slides") and cs["slides"][0].get("coverTest"):
-            cs["slides"][0]["coverTest"] = json.loads(json.dumps(p["coverTest"]))
+        s1 = (cs.get("slides") or [{}])[0]
+        before = json.dumps(s1, sort_keys=True)
+        if o.get("coverTest") and s1.get("coverTest"):
+            s1["coverTest"] = json.loads(json.dumps(p["coverTest"]))
+        # the words the audit looks for on slide 1 are the cover's own (test 7 of premarket-2026-12-22: the plan's heading and
+        # dek were checked against a cover that printed the creative call's "India's cushion gets fatter" → Headline + dek)
+        said = lambda b: " ".join(str(x) for x in (b or {}).get("lines") or [(b or {}).get("text", "")]).replace("*", "").strip()
+        if said(o.get("claim")):
+            s1["title"] = said(o["claim"])
+            if "heading" in s1:
+                s1["heading"] = s1["title"]
+        if said(o.get("dek")):
+            s1["dek"] = said(o["dek"])
+            if "sub" in s1:
+                s1["sub"] = s1["dek"]
+        if cs.get("slides") and json.dumps(s1, sort_keys=True) != before:
             cj.write_text(json.dumps(cs, indent=2, ensure_ascii=False) + "\n")
     for n in notes:
         print("·", n)

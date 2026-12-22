@@ -26,7 +26,7 @@ def plan(n=4, cite="n50cl"):
     for i in range(2, n):
         slides.append({"n": i, "component": "CLOSING" if i == n - 1 else "BODY 1", "cite": cite if i == 2 else "nbnk",
                        "who": "Indian stock investors", "heading": f"Point {chr(64 + i)}" if i != 2 else "Nifty 50 rose 0.27%",
-                       "dek": "For Indian stock investors, the index rose.", "block": "bullets", "items": ["a", "b"], "picture": pic})
+                       "dek": "For Indian stock investors, the index rose.", "block": "bullets", "items": ["a", "b", "c"], "picture": pic})
     slides.append({"n": n, "component": "CTA"})
     return {"picks": [{"key": "n50cl", "why": "the close"}, {"key": "nbnk", "why": "banks"}, {"key": "n50cl2", "why": "x"}][:2]
             + [{"key": "nbnk", "why": "again"}],
@@ -136,7 +136,7 @@ class Coordinator(unittest.TestCase):
     def test_recorded_responses_replay_offline(self):
         # 2026-12-22: the plan now also runs the audit's picture-plan, slide-2 payoff and slide-3 line-length rules (test 4 of
         # premarket-2026-12-22 found them only after the render). A recorded PASS may fail on those new rules alone, nothing else.
-        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact")
+        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact", "items on a story slide")
         for run in sorted(ec.BENCH.rglob("responses")):
             for slug, want, got in ec.regression(run.parent):
                 if not (ROOT / "studio/carousels" / slug).is_dir() or got == want:

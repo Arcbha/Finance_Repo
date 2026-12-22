@@ -109,7 +109,8 @@ def fact_text(r):
 
 def slide_line(r):
     """the slide-2 sentence editorial.market_issues reads: name, value and "<±x.xx%> vs previous close" together"""
-    return f"GIFT Nifty was at {fmt(r['value'])}, {r['pct']} vs previous close."
+    # "… of <close>": the audit's Plain English asks "% of what?" of a % with no "of" (test 7 of premarket-2026-12-22)
+    return f"GIFT Nifty was at {fmt(r['value'])}, {r['pct']} vs previous close of {fmt(r['previousClose'])}."
 
 
 def add_to_notes(slug, r):

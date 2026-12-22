@@ -81,7 +81,7 @@ Rules (the engine checks every one; a failure costs a repair call):
 - The HOOK, LOCK-IN, REHOOK and CLOSING sentences appear word for word in the slide words you write.
 - Headlines: who did what, a name or a number a reader can check; never a mood or metaphor alone. Plain words for jargon,
   explained by what it did in this story. "this/that/it" only after the thing is named on the same slide.
-- block "rows" 2-4 rows (name, value, note); "numbered"/"bullets" 2-4 items ≤14 words; "para" one copy line ≤18 words.
+- block "rows" 2-4 rows (name, value, note); "numbered"/"bullets" 3-5 items ≤14 words (closing slide: 2-4); "para" one copy line ≤18 words.
 - Capitals only for real acronyms (NSE, RBI, FTSE…). No emoji, no exclamation marks.
 - Both follow lines are this post's own words (never "Follow X for such insights"); they name what the reader gets next.
 - Picks: the 4-5 notes keys a trader/investor needs today, balanced across the format; drop what is stale or single-source.
@@ -531,6 +531,10 @@ def validate(plan, n, notes, slug="", skeleton=None):
             continue
         if s.get("block") not in BLOCKS:
             out.append(f"slide {k}: block must be one of {', '.join(BLOCKS)}")
+        elif s["block"] in ("numbered", "bullets") and k <= n - 2:      # grammar.py "Body block" (test 7: bullets with 2 items)
+            m = len(s.get("items") or s.get("bullets") or [])
+            if not 3 <= m <= 5:
+                out.append(f"slide {k}: {s['block']} with {m} items — 3-5 items on a story slide")
         if not str(s.get("who") or "").strip():
             out.append(f"slide {k}: who (the affected group) is missing")
         for f in ("heading", "dek"):
