@@ -21,11 +21,11 @@
 
 ## Structure
 
-HOOK: Gold slips towards a multi-week low
-LOCK-IN (double-down): Gold buyers in India pay in rupees for a metal priced globally in dollars.
-BODY 1 — slides 3 — insight: India's foreign currency reserves provide context for understanding local gold prices.
-REHOOK 1: Gold prices also matter to companies lending against jewellery.
-BODY 2 — slides 5, 6 — insight: Capri's exposure to gold loans and its fresh equity reveal different aspects of its lending business.
-CLOSING: For gold loan investors, the local gold price matters to the value of pledged jewellery.
-CTA: Follow The Rupee Magazine for gold, rupee and lending updates
+HOOK: Gold slips abroad, rupee matters at home
+LOCK-IN (contrast): Gold investors see cheaper gold abroad, but Indian prices also depend on the rupee.
+BODY 1 — slides 3 — insight: India's foreign exchange reserves provide a cushion against pressure on the rupee.
+REHOOK 1: But what could cheaper gold mean for Indian lenders?
+BODY 2 — slides 4, 5, 6 — insight: Gold prices matter to lenders because pledged jewellery backs their loans, while fresh capital changes their funding position.
+CLOSING: For gold-loan investors, the next question is what happens to the value of pledged jewellery.
+CTA: Follow The Rupee Magazine for the market links gold investors need.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

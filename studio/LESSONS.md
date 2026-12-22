@@ -19,7 +19,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Follow accent — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
-- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (48, 41, 56) vs body (43, 34, 56), ΔE 6 < 25) — set it in the post's contrasting accent
+- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" not found on the render
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[3].chromeColors.brand` → #0F6E5C; `slides[3].chromeColors.swipeBg` → #E2F2EE; `slides[3].chromeColors.wmBg` → #E2F2EE; `slides[4].chromeColors.brand` → #0F6E5C
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #EEF0F1; `slides[2].follow3` → Follow The Rupee Magazine for how index changes move real stocks.
 
@@ -60,7 +60,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Headline + dek — failed in 8 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
-- **Last seen:** premarket-2026-12-22 — slide 1: the dek “For gold buyers, Tuesday began with a so” is not on the slide
+- **Last seen:** premarket-2026-12-22 — slide 1: the dek “For gold investors in India, a cheaper g” is not on the slide
 - **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares accounted for much of Friday's gains.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].dek` → Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.
 
@@ -90,14 +90,20 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Words per slide — failed in 5 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 - **Last seen:** premarket-2026-12-22 — 3:line 13w · words/limit per slide 1:18/38 2:16/38 3:22/50 4:8/38 5:18/50 6:24/50 7:6/38 8:18/38
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[2].line` → Follow The Rupee Magazine for how global gold prices reach India.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[2].line` → Follow The Rupee Magazine for more on gold prices.
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → Gold gets cheaper abroad, but what happens to the Indian companies lending money; `picks[0].why` → Weak global gold prices could affect Indian gold holdings and lenders.; `picks[1].why` → Foreign exchange reserves matter for the rupee and domestic gold prices.; `picks[2].why` → Capri Global's gold-loan exposure makes gold prices relevant to its shareholders
 
 ## Reader clarity — failed in 5 of the last 10 posts
 - **Needs:** state the event, keep each figure in one place and label the comparison base
 - **Last seen:** premarket-2026-12-22 — slide 2: GIFT Nifty: supply a cited marketMoves row
 - **Cleared before** on premarket-2026-12-17 by changing: `slides[1].copy[5]` → Indian investors face a lower open.; `slides[2].copy[1]` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[2].dek` → US investors saw AMD's share price rise 9.30%, Micron's 7.87%. A report says US ; `slides[4].copy[0]` → Tankers reportedly hit near Hormuz; Brent rises.
 - **Cleared before** on midday-2026-12-19 by changing: `artShelf.bookmark` → 20261128-191440-shots-34; `artShelf.why` → editor's note on it: a CEO caricature for a news item; Vedanta has a public-faci; `slides[1].palette.accent` → #A3140E; `slides[1].palette.ground` → #CDD3D8
+
+## Writing — failed in 5 of the last 10 posts
+- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
+- **Last seen:** premarket-2026-12-22 — named, one home, no gloss · slide 1: the headline names nothing a reader can check — say who did what, with the name or the number (‘Gold slips abroad, rupee matters at home’)
+- **Cleared before** on premarket-2026-12-18 by changing: `slides[2].fact` → Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag; `slides[2].rows[1].name` → Philadelphia semis index, second day; `slides[2].rows[1].value` → Up again
+- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].dek` → If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.; `slides[2].heading` → Nifty IT stocks rose for the first time in seven sessions; `slides[4].dek` → Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.
 
 ## Say what happened — failed in 5 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -126,12 +132,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-21 — 8 “The Rupee Magazine” 1.3:1
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #111214; `slides[2].bullets[2]` → **Since listing:** the stock is down, and an index fund must still buy it.; `slides[5].copy[1]` → The 35% is the fall from the 52-week high of ₹537 to Friday's close.
 - **Cleared before** on evening-2026-12-19 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #F3EEE2; `slides[0].chromeColors.wm` → #000000
-
-## Writing — failed in 4 of the last 10 posts
-- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
-- **Last seen:** evening-2026-12-18 — named, one home, no gloss · slide 5: 6 % already said on slide 2 — give it one home and say something new; slide 6: 50 bps already said on slide 2 — give it one home and say something new
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[2].fact` → Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag; `slides[2].rows[1].name` → Philadelphia semis index, second day; `slides[2].rows[1].value` → Up again
-- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].dek` → If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.; `slides[2].heading` → Nifty IT stocks rose for the first time in seven sessions; `slides[4].dek` → Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.
 
 ## Poster cover — failed in 4 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
@@ -195,8 +195,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Picture plan — failed in 3 of the last 10 posts
 - **Needs:** every slide 2…n−1 declares picture {subject, kind, why}; metaphors only on the cover, slide 3 and the wild; no subject twice (§5)
 - **Last seen:** premarket-2026-12-22 — slide 3: `picture` {subject, kind (document|leader|literal|market|metaphor|place|product), why} missing; slide 5: a metaphor picture on a body slide — body slides show the real thing (the market, the company, the place, the leader); slide 6
-- **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 - **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares outpaced the broad index.; `slides[1].palette.ground` → #EAF0F2; `slides[1].palette.type` → #0E2433; `slides[2].follow3[0]` → Follow The Rupee Magazine for the next US close and the open it sets.
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → Gold gets cheaper abroad, but what happens to the Indian companies lending money; `picks[0].why` → Weak global gold prices could affect Indian gold holdings and lenders.; `picks[1].why` → Foreign exchange reserves matter for the rupee and domestic gold prices.; `picks[2].why` → Capri Global's gold-loan exposure makes gold prices relevant to its shareholders
 
 ## Audit read every slide — failed in 3 of the last 10 posts
 - **Needs:** a gate that reads nothing fails instead of passing (E-060)
@@ -218,5 +218,5 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Closes on the follow slide — failed in 3 of the last 10 posts
 - **Needs:** the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last
 - **Last seen:** premarket-2026-12-22 — end
-- **Cleared before** on postmarket-2026-12-16 by changing: `acronyms[0]` → EU; `acronyms[1]` → NSE; `acronyms[2]` → BSE; `acronyms[3]` → PSU
 - **Cleared before** on evening-2026-12-19 by changing: `slides[1].chromeColors.swipeBg` → #DDE7E9; `slides[1].chromeColors.wmBg` → #DDE7E9; `slides[1].palette.ground` → #DDE7E9; `slides[2].chromeColors.swipeBg` → #DDE7E9
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → Gold gets cheaper abroad, but what happens to the Indian companies lending money; `picks[0].why` → Weak global gold prices could affect Indian gold holdings and lenders.; `picks[1].why` → Foreign exchange reserves matter for the rupee and domestic gold prices.; `picks[2].why` → Capri Global's gold-loan exposure makes gold prices relevant to its shareholders

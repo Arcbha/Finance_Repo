@@ -2,19 +2,21 @@
   "step": "render",
   "status": "failed",
   "problems": [
-    "✗ preflight (financial): slide 6: numbers outside fact ['3,500'] — fix the copy or the facts; nothing was rendered"
+    "✓ Photo resolution · all photos and clips ≥ 1000 px short side · want ≥ 1000 px — upscale and use: python3 engine/upscale.py <file> --min-short 1350 (images and clips; studio/UPSCALE.md — never search online for a bigger copy)",
+    "✓ 8 slides → studio/carousels/premarket-2026-12-22/out/ · contact.jpg",
+    "✓ preview → studio/previews/carousels/premarket-2026-12-22/ (8 slides) + studio/previews/index.json"
   ],
   "calls": [
     {
       "model": "none",
-      "seconds": 0.1,
+      "seconds": 59.9,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "8c0f78827ff56c51a024cb39b065e95f3b58e989bce50fce14bc5ee61814eacf"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "837ba013f53762335270fcad914e7ad20c0b9f521c4f7a0b8d5e7c4e4de3cb99"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "5908b178cb7633683aecf120c7ea77137dccb818562b5200405e1f71150a5c66"
   }
 }

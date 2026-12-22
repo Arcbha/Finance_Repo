@@ -2364,19 +2364,6 @@
  ],
  "Words per slide": [
   {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-19T00:53:55Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[2].line",
-     "from": "Follow The Rupee Magazine to see which sector turns next after a week like this.",
-     "to": "Follow The Rupee Magazine"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T03:46:01Z",
@@ -2485,6 +2472,74 @@
      "path": "slides[2].line",
      "from": "Follow The Rupee Magazine to understand how global gold prices reach Indian mark",
      "to": "Follow The Rupee Magazine for more on gold prices."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T13:22:39Z",
+   "changed": 139,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Gold slipped overnight. Why does that matter to an Indian company lending money ",
+     "to": "Gold gets cheaper abroad, but what happens to the Indian companies lending money"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Early global gold movements can affect Indian gold prices and gold lenders.",
+     "to": "Weak global gold prices could affect Indian gold holdings and lenders."
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Foreign exchange reserves matter to the rupee and the cost of imports.",
+     "to": "Foreign exchange reserves matter for the rupee and domestic gold prices."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's exposure to gold loans makes gold prices particularly relevant to shareh",
+     "to": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh equity changes Capri's capital position and the ownership of existing shar",
+     "to": "Fresh capital changes Capri Global's funding position and share count."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "Gold traded at $3,614.83 per ounce early Tuesday.",
+     "to": null
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].picture.kind",
+     "from": "metaphor",
+     "to": "product"
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "One plain gold bangle sliding down a sloping drape of fuchsia silk against a pal",
+     "to": "Gold biscuits beside Indian rupee notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "a bangle is gold as Indian buyers know it and what borrowers pledge; the ring sl",
+     "to": "Connects the global commodity with the currency used to buy it in India."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For gold buyers, Tuesday began with a softer global gold price.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Gold slips towards a multi-week low at $3,614.83",
+     "to": "Gold slips abroad, rupee matters at home"
     }
    ]
   }
@@ -7707,6 +7762,74 @@
      "to": "#FAF6C8"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T13:22:39Z",
+   "changed": 139,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Gold slipped overnight. Why does that matter to an Indian company lending money ",
+     "to": "Gold gets cheaper abroad, but what happens to the Indian companies lending money"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Early global gold movements can affect Indian gold prices and gold lenders.",
+     "to": "Weak global gold prices could affect Indian gold holdings and lenders."
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Foreign exchange reserves matter to the rupee and the cost of imports.",
+     "to": "Foreign exchange reserves matter for the rupee and domestic gold prices."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's exposure to gold loans makes gold prices particularly relevant to shareh",
+     "to": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh equity changes Capri's capital position and the ownership of existing shar",
+     "to": "Fresh capital changes Capri Global's funding position and share count."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "Gold traded at $3,614.83 per ounce early Tuesday.",
+     "to": null
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].picture.kind",
+     "from": "metaphor",
+     "to": "product"
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "One plain gold bangle sliding down a sloping drape of fuchsia silk against a pal",
+     "to": "Gold biscuits beside Indian rupee notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "a bangle is gold as Indian buyers know it and what borrowers pledge; the ring sl",
+     "to": "Connects the global commodity with the currency used to buy it in India."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For gold buyers, Tuesday began with a softer global gold price.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Gold slips towards a multi-week low at $3,614.83",
+     "to": "Gold slips abroad, rupee matters at home"
+    }
+   ]
   }
  ],
  "Slide grammar": [
@@ -8550,6 +8673,74 @@
      "path": "slides[5].palette.ground",
      "from": "#F3EEE2",
      "to": "#DDE7E9"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T13:22:39Z",
+   "changed": 139,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Gold slipped overnight. Why does that matter to an Indian company lending money ",
+     "to": "Gold gets cheaper abroad, but what happens to the Indian companies lending money"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Early global gold movements can affect Indian gold prices and gold lenders.",
+     "to": "Weak global gold prices could affect Indian gold holdings and lenders."
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Foreign exchange reserves matter to the rupee and the cost of imports.",
+     "to": "Foreign exchange reserves matter for the rupee and domestic gold prices."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's exposure to gold loans makes gold prices particularly relevant to shareh",
+     "to": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh equity changes Capri's capital position and the ownership of existing shar",
+     "to": "Fresh capital changes Capri Global's funding position and share count."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "Gold traded at $3,614.83 per ounce early Tuesday.",
+     "to": null
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].picture.kind",
+     "from": "metaphor",
+     "to": "product"
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "One plain gold bangle sliding down a sloping drape of fuchsia silk against a pal",
+     "to": "Gold biscuits beside Indian rupee notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "a bangle is gold as Indian buyers know it and what borrowers pledge; the ring sl",
+     "to": "Connects the global commodity with the currency used to buy it in India."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For gold buyers, Tuesday began with a softer global gold price.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Gold slips towards a multi-week low at $3,614.83",
+     "to": "Gold slips abroad, rupee matters at home"
     }
    ]
   }
@@ -10286,6 +10477,74 @@
      "path": "slides[4].picture.why",
      "from": "Brent climbs and fuel buyers carry the cost",
      "to": "Brent climbs and fuel carriers shoulder the higher cost"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T13:22:39Z",
+   "changed": 139,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Gold slipped overnight. Why does that matter to an Indian company lending money ",
+     "to": "Gold gets cheaper abroad, but what happens to the Indian companies lending money"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Early global gold movements can affect Indian gold prices and gold lenders.",
+     "to": "Weak global gold prices could affect Indian gold holdings and lenders."
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Foreign exchange reserves matter to the rupee and the cost of imports.",
+     "to": "Foreign exchange reserves matter for the rupee and domestic gold prices."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's exposure to gold loans makes gold prices particularly relevant to shareh",
+     "to": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh equity changes Capri's capital position and the ownership of existing shar",
+     "to": "Fresh capital changes Capri Global's funding position and share count."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "Gold traded at $3,614.83 per ounce early Tuesday.",
+     "to": null
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].picture.kind",
+     "from": "metaphor",
+     "to": "product"
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "One plain gold bangle sliding down a sloping drape of fuchsia silk against a pal",
+     "to": "Gold biscuits beside Indian rupee notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "a bangle is gold as Indian buyers know it and what borrowers pledge; the ring sl",
+     "to": "Connects the global commodity with the currency used to buy it in India."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For gold buyers, Tuesday began with a softer global gold price.",
+     "to": "For gold investors in India, a cheaper global price tells only part of the story"
+    },
+    {
+     "path": "slides[0].title",
+     "from": "Gold slips towards a multi-week low at $3,614.83",
+     "to": "Gold slips abroad, rupee matters at home"
     }
    ]
   }
