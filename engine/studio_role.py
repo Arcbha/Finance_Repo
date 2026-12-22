@@ -136,8 +136,32 @@ ROLE_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch",
 WORKER_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "Bash"]
 
 
+LEAN_PHASE = "10_lean_roles"
+LEAN_NOTE = ("Your shell starts in an empty scratch folder, not the repository. The repository is {root}: run `cd {root}` first "
+             "(the shell keeps the folder between commands) and read every path in this brief as relative to it; use absolute "
+             "paths under {root} for Read, Write and Edit. CLAUDE.md and AGENTS.md are not loaded: your role instructions below "
+             "and the playbooks they name are the rules.\n\n")
+
+
+def lean(slug):
+    """token plan S10a: run an Opus role without the repo's auto-loaded context (switch economics.budget.phases 10_lean_roles)"""
+    try:
+        import post_budget
+        return post_budget.phase_on(LEAN_PHASE, slug)
+    except Exception:  # noqa: BLE001 — an unreadable switch is off
+        return False
+
+
 def run_opus(directory, slug, role, model, brief, env):
-    return run_claude(directory, role["name"], model, role_prompt(slug, role, brief), env)
+    text = role_prompt(slug, role, brief)
+    if lean(slug):
+        try:
+            return run_claude(directory, role["name"], model, LEAN_NOTE.format(root=ROOT) + text, {**env, "CLAUDE_RUN_LEAN": str(ROOT)})
+        except RoleFailure as exc:
+            if exc.args and "unavailable" in str(exc.args[0]):
+                raise                          # account limits: the normal mode would hit the same wall
+            print(f"lean {role['name']} run failed ({exc.args[0] if exc.args else exc}); once more in the normal mode", file=sys.stderr)
+    return run_claude(directory, role["name"], model, text, env)
 
 
 def run_claude(directory, name, model, text, env, tools=ROLE_TOOLS, budget=1800, detail=None, own_tmp=False):
