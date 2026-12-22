@@ -161,14 +161,14 @@ def corroborate(rows, quotes):
 
 
 def saved_quotes(slug):
-    if not re.fullmatch(r"premarket-\d{4}-\d{2}-\d{2}", slug):
+    if not re.fullmatch(r"premarket-\d{4}-\d{2}-\d{2}(-v\d+)?", slug):
         return []
     try:
-        snapshot = json.loads((morning.OUT / slug[-10:] / "candidates.json").read_text())
+        snapshot = json.loads((morning.OUT / morning.slug_day(slug) / "candidates.json").read_text())
         day = datetime.fromisoformat(snapshot["since"])
     except (OSError, ValueError, KeyError):
         from datetime import date
-        day = morning.last_close(date.fromisoformat(slug[-10:]))
+        day = morning.last_close(date.fromisoformat(morning.slug_day(slug)))
     path = morning.ROOT / "studio/carousels" / slug / "market-evidence.json"
     if path.exists():
         quotes = json.loads(path.read_text())
@@ -186,7 +186,7 @@ INDEX_LABEL = re.compile(r"^(Nasdaq(?: Composite)?|S&P 500|Dow(?: Jones)?|Nifty(
 
 def check_rows(slug, slides):
     """Validate displayed dated close rows even when facts were prepared manually."""
-    if not re.fullmatch(r"premarket-\d{4}-\d{2}-\d{2}", slug):
+    if not re.fullmatch(r"premarket-\d{4}-\d{2}-\d{2}(-v\d+)?", slug):
         return []
     from fig_meaning import same_number
     problems = []

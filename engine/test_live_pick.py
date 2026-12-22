@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -122,3 +123,17 @@ def test_slide_two_leaves_room_for_the_gift_sentence(monkeypatch):
     spec = {"slides": [{}, {"block": "para", "copy": ["One line."]}, {}]}
     slide_build.with_gift(SLUG, spec)
     assert slide_build.visible_words(spec["slides"][1]) == n + 2
+
+
+def test_a_rehearsal_slug_runs_as_the_same_day_and_never_as_a_rival(monkeypatch):
+    import carousel, morning, trial_start
+    r = "premarket-2026-12-23-v9"
+    assert produce.fill("{kind} {date} {session}", r) == produce.fill("{kind} {date} {session}", r[:-3]) == "premarket 2026-12-23 pre"
+    assert morning.slug_day("titan-q3") == "" and carousel.same_post(r, r[:-3]) and carousel.FORMAT_SLUG.match(r)
+    assert carousel.date_label_problems(Path("/nonexistent"), r, []) == carousel.date_label_problems(Path("/nonexistent"), r[:-3], [])
+    monkeypatch.setattr(morning, "gather", lambda *a: (_ for _ in ()).throw(ValueError("gathered")))
+    monkeypatch.setattr(morning, "OUT", Path("/nonexistent"))
+    now = datetime(2026, 12, 23, 1, 30, tzinfo=morning.IST)
+    for slug, said in ((r, "gathered"), ("premarket-2026-12-22-v9", "differs"), ("midday-2026-12-23", "differs")):
+        with pytest.raises(ValueError, match=said):
+            trial_start.prepare(slug, now)

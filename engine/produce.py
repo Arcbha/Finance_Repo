@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import autofix
+import morning
 import paid_calls
 import slide_build
 
@@ -194,7 +195,7 @@ ALWAYS = ("readiness", "market")
 
 def fill(text, slug):
     kind = slug.split("-")[0]
-    date = slug[-10:] if re.search(r"\d{4}-\d{2}-\d{2}$", slug) else ""
+    date = morning.slug_day(slug)
     session = "post" if kind == "postmarket" else "pre"
     return text.format(slug=slug, kind=kind, date=date, session=session, pre="post-" if session == "post" else "")
 
@@ -348,7 +349,7 @@ def ensure_job(slug):
     picked = bool(os.environ.get("RM_COVER_PICK")) and str(job.get("blocked", "")).startswith("COVER OPTIONS")
     if job and not picked:
         return True
-    r = subprocess.run([sys.executable, str(ROOT / "engine/jobs.py"), "start", slug, f"/{slug.split('-')[0]} {slug[-10:]}",
+    r = subprocess.run([sys.executable, str(ROOT / "engine/jobs.py"), "start", slug, f"/{slug.split('-')[0]} {morning.slug_day(slug)}",
                         "--pipeline", "carousel"], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         print(f"job record: {(r.stderr or r.stdout).strip()[-200:]}")
